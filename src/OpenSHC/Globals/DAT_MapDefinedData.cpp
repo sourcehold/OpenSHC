@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
+#include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -132,7 +133,8 @@ OpenSHC::Map::MapDefinedData DAT_MapDefinedData = {
         { &OpenSHC::DAT_GameCore.section1076, 0, 4, 0, 1076 },
         { &OpenSHC::DAT_GameSynchronyState.currentPlayerSlotID, 0, 4, 0, 1051 },
         { &OpenSHC::DAT_GameSynchronyState.skirmishPoints, 0, 4, 0, 1093 },
-        { &OpenSHC::DAT_SoundSystemState.sec_Section1055_0x3274, 0, 4, 0, 1055 }, { "", 0, 32, 0, 1078 },
+        { &OpenSHC::DAT_SoundSystemState.sec_Section1055_0x3274, 0, 4, 0, 1055 },
+        { &OpenSHC::DAT_BlendingDefinedData.PlayerSlotUnitColor, 0, 32, 0, 1078 },
         { &OpenSHC::DAT_MapPropertiesState.SEC_Section1080, 0, 4, 0, 1080 },
         { &OpenSHC::DAT_MapPropertiesState.SEC_Section1081, 0, 4, 0, 1081 },
         { &OpenSHC::DAT_MapPropertiesState.SEC_Section1090, 0, 4, 0, 1090 },

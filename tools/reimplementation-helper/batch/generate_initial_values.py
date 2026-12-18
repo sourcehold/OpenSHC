@@ -216,16 +216,18 @@ class Generator:
             return "&" + self.functions[v]
         if v in self.globals:
             return "&" + self.globals[v]
-        if any(lo <= v < hi for lo, hi in self.strings):
-            text = self.original.read(v, 512)
-            s = cstring(text.split(b"\0", 1)[0] + b"\0")
-            if s or text[0] == 0:
-                return s or '""'
+        # Inside a global before as a string: a zero byte in .data reads as "", and a literal would point at a copy
+        # (DAT_MapDefinedData's map section 1078 is DAT_BlendingDefinedData.PlayerSlotUnitColor, which starts zeroed).
         for base, size, name in self.ranges:
             if base <= v < base + size:
                 sub = self.types.path_at(self.types.globals[name].type, v - base)
                 if sub is not None:
                     return "&%s%s" % (name, sub)
+        if any(lo <= v < hi for lo, hi in self.strings):
+            text = self.original.read(v, 512)
+            s = cstring(text.split(b"\0", 1)[0] + b"\0")
+            if s or text[0] == 0:
+                return s or '""'
         self.problems.append("%s: pointer 0x%08X" % (path, v))
         return "0"
 
@@ -352,11 +354,16 @@ def write(names, types, globals_by_address, functions):
             print("skipped %s: %s" % (name, e))
             continue
         m = re.search(r"^(\S[^\n;]*?) %s;\n" % name, defs, re.M)
-        if m is None:
-            print("skipped %s: no plain definition in Globals.cpp" % name)
-            continue
-        defs = defs[:m.start()] + defs[m.end():]
-        defs = defs.replace('#include "OpenSHC/Globals/%s.hpp"\n' % name, "")
+        if m is not None:
+            defs = defs[:m.start()] + defs[m.end():]
+            defs = defs.replace('#include "OpenSHC/Globals/%s.hpp"\n' % name, "")
+        else:
+            # Written before: regenerate it with the type of its definition there.
+            existing = GLOBALS_DIR / ("%s.cpp" % name)
+            m = existing.exists() and re.search(r"^(\S[^\n;=]*?) %s = " % name, existing.read_text(), re.M)
+            if not m:
+                print("skipped %s: no plain definition in Globals.cpp or %s.cpp" % (name, name))
+                continue
         headers = set()
         for ref in re.findall(r"&OpenSHC::([A-Za-z_0-9:]+)", text):
             scope = ref.rsplit("::", 1)
