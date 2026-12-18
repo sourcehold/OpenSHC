@@ -1,7 +1,6 @@
 #include "../AlliesOrder.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/Allies.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"

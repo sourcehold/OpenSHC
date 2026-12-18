@@ -6,6 +6,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Skirmish/Enums/LeaderBoardFilter.hpp"
@@ -49,7 +50,7 @@ namespace UI {
             int const mouseX = DAT_MouseState.screenSpaceX;
             int const mouseY = DAT_MouseState.screenSpaceY;
             int hoveredRow = -1;
-            OpenSHC::UI::Drawing::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             DAT_PencilRenderCore.drawBorderedBoxWithBlendedBackground(DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16,
                 DAT_WindowAndDirectDraw.mainMenuBorderHeight + 12, 768, 576);

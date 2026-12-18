@@ -2,7 +2,6 @@
 
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/ScrollingHandler.func.hpp"
 #include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"

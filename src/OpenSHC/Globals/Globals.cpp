@@ -977,7 +977,7 @@ DWORD DWORD_00ee0fd4;
 OpenSHC::WindowsHelper::Enums::BOOLEnum BOOLEnum_00ee0fd8;
 DWORD DWORD_00ee0fdc;
 OpenSHC::WindowsHelper::Enums::BOOLEnum BOOLEnum_00ee0fe0;
-undefined4 DAT_00ee0fe8[16];
+uint DAT_00ee0fe8[16];
 undefined4 DAT_00ee1028;
 undefined4 DAT_00ee102c;
 undefined4 DAT_00ee1030;

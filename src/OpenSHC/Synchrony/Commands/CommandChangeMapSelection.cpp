@@ -3,6 +3,7 @@
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
@@ -59,7 +60,7 @@ namespace Synchrony {
         if (selectionIndex < 0) {
             DAT_GameSynchronyState.mapName[0] = '\0';
         }
-        OpenSHC::UI::Drawing::DisplayMapDescriptionAndAllocatePlayersToSlots();
+        OpenSHC::UI::MenuItems::LobbyMenu::DisplayMapDescriptionAndAllocatePlayersToSlots();
         DAT_GameSynchronyState.skirmishRelated1 = -1;
     }
 

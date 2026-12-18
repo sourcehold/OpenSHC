@@ -3,6 +3,7 @@
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
+#include "OpenSHC/UI/MenuItems/OnlineVoteQuitAndQuitGame.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
@@ -39,7 +40,8 @@ namespace Synchrony {
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         if (DAT_GameSynchronyState.DAT_GameCommandParam0 == 0) {
             DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
-            OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+            OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
+                MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
             return;
         }
         // nobody is left alive, and the mission ends

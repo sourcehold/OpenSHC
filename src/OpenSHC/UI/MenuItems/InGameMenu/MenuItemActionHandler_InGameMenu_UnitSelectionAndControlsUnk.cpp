@@ -14,7 +14,6 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -447,7 +446,7 @@ namespace UI {
                 if (DAT_MouseState.leftClickStart) {
                     BOOLEnum_00b98414 = FALSE;
                     DAT_UnitsState.someSelectedUnitID = -1;
-                    UI::Helpers::SetTribesPatrolButtonPressed(FALSE);
+                    OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed(FALSE);
                     if (DAT_TileMapState.shiftRelated0or3 == 2) {
                         DAT_UnitsState.lastSelectedUnitID = 0;
                         DAT_UnitsState.deselectAllUnitsOneByOne();
@@ -560,7 +559,7 @@ namespace UI {
                         }
                         DAT_MouseState.setupHitBox(4, 4);
                         targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_ENEMY_TEAM);
-                        if (targetUnitID && UI::Helpers::SomeUnitAndViewportCheck(targetUnitID)
+                        if (targetUnitID && OpenSHC::UI::MenuItems::InGameMenu::SomeUnitAndViewportCheck(targetUnitID)
                             && (!DAT_UnitsState.selectionContainsEngineersOnly()
                                 || DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID))) {
                             targetArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile];
@@ -637,7 +636,7 @@ namespace UI {
                         } else {
                             targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_OWN_SIEGE_ENGINE);
                             if (targetUnitID && !DAT_MinimapViewState.minimapClickEnabled
-                                && UI::Helpers::SomeUnitAndViewportCheck(targetUnitID)) {
+                                && OpenSHC::UI::MenuItems::InGameMenu::SomeUnitAndViewportCheck(targetUnitID)) {
                                 DAT_TileMapState.instructionTargetUnitID = targetUnitID;
                                 if (DAT_UnitsState.getRemainingRequiredEngineers(targetUnitID)
                                     && DAT_UnitsState.returnFirstSelectedEngineer()) {
@@ -712,7 +711,8 @@ namespace UI {
                                     }
                                     targetUnitID
                                         = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_ENEMY_TEAM);
-                                    if (!targetUnitID || !UI::Helpers::SomeUnitAndViewportCheck(targetUnitID)
+                                    if (!targetUnitID
+                                        || !OpenSHC::UI::MenuItems::InGameMenu::SomeUnitAndViewportCheck(targetUnitID)
                                         || (DAT_UnitsState.selectionContainsEngineersOnly()
                                             && !DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID))) {
                                         if ((!DAT_ViewportRenderState.viewportState.mouseRayBuildingID)
@@ -1961,7 +1961,7 @@ namespace UI {
                                     }
                                     break;
                                 }
-                                UI::Helpers::SetTribesPatrolButtonPressed(setRallying);
+                                OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed(setRallying);
                             }
                         }
                     }

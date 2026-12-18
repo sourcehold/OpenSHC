@@ -7,7 +7,8 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/CrusadeMissionIntro.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -44,7 +45,7 @@ namespace UI {
             if (!DAT_MissionDefinedData.field_0xaf8) {
                 return;
             }
-            OpenSHC::UI::Drawing::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
             // the four are read before the tests, as the original does; the campaign data is loaded with them
             int const trailType = DAT_GameCore.currentTrailType;
             int const extremeProgress = DAT_GameCore.extremeTrailProgress;
@@ -116,7 +117,7 @@ namespace UI {
             int const previewX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 568;
             int const previewY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 10;
             if (!INT_00eb9ae8) {
-                OpenSHC::UI::Helpers::ReadMapHeaderFromFile(CHAR_ARRAY_00eb0ab0);
+                OpenSHC::UI::MenuItems::CrusadeMissionIntro::ReadMapHeaderFromFile(CHAR_ARRAY_00eb0ab0);
             }
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             DAT_PencilRenderCore.drawBorderedBoxWithBlendedBackground(previewX, previewY, 216, 216);
@@ -394,7 +395,7 @@ namespace UI {
                 if (noLord[id] && (int)DAT_GameCore.mapTimeInTicks > (int)(DAT_GameCore.section1127 + 200)) {
                     DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, listX, iconY);
                 }
-                OpenSHC::UI::Drawing::RenderPlayerAvatars(id, avatarX, avatarY);
+                OpenSHC::UI::MenuViews::CrusadeMissionIntro::RenderPlayerAvatars(id, avatarX, avatarY);
                 // the same test again after the avatar, as the original makes it
                 if (noLord[id] && (int)DAT_GameCore.mapTimeInTicks > (int)(DAT_GameCore.section1127 + 200)) {
                     DAT_PencilRenderCore.dimBox(markX, avatarY + 2, avatarX + 69, avatarY + 69);

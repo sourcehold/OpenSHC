@@ -9,7 +9,6 @@
 #pragma once
 
 #include "OpenSHC/UI/Drawing.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "WinDef.h"
 #include "ddraw.h"

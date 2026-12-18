@@ -6,7 +6,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Audio/SFX/AmbientSFXType.hpp"
@@ -61,18 +61,18 @@ namespace UI {
             if (!OpenSHC::Util::Timing::TicksSinceCounterStart()) {
                 return;
             }
-            UI::Drawing::RenderGfxHelperUnk(0, 0, 0);
-            UI::Drawing::RenderHistoryBookEdgeUnk();
+            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderHistoryBookEdgeUnk();
             int blendStrength = 0;
             if (DAT_00ed2780 == UI::Enums::MFP_FADING_IN) {
                 blendStrength = 31 - (long)FLOAT_00ec0834;
             } else if (DAT_00ed2780 == UI::Enums::MFP_FADING_OUT) {
                 blendStrength = (long)FLOAT_00ec0834;
             } else if (DAT_00ed2780 == UI::Enums::MFP_SHOWING) {
-                UI::Drawing::RenderGfxHelperUnk(DAT_00eb0b20, 36, 86);
+                OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(DAT_00eb0b20, 36, 86);
             }
             if (DAT_00ed2780 != UI::Enums::MFP_SHOWING) {
-                UI::Drawing::RenderMenuGfxHelper(DAT_00eb0b20, 36, 86, blendStrength);
+                OpenSHC::UI::MenuViews::Campaign::RenderMenuGfxHelper(DAT_00eb0b20, 36, 86, blendStrength);
             }
             if (DAT_00ed2780 == UI::Enums::MFP_FADING_OUT) {
                 int const textY = DAT_00eb9b34;
@@ -84,7 +84,8 @@ namespace UI {
             } else if (DAT_00ed2780 == UI::Enums::MFP_SHOWING) {
                 UI::Credits::RenderScrollingCreditsTextFrame(30.0f);
             }
-            UI::Drawing::DrawLoadedMenuStringHelperWithBlending(0, 350, 170, 400, 0, 17, FALSE, blendStrength);
+            OpenSHC::UI::MenuViews::Campaign::DrawLoadedMenuStringHelperWithBlending(
+                0, 350, 170, 400, 0, 17, FALSE, blendStrength);
             DAT_TextManagerObject.renderMultilineText5Unk(DAT_ArrayOfStoredMenuStrings[1],
                 DAT_WindowAndDirectDraw.mainMenuBorderWidth + 350, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 210,
                 400, 0, 17, blendStrength);

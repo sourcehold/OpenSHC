@@ -1,7 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MouseState.hpp"
@@ -13,7 +13,7 @@ namespace Synchrony {
     void GameSynchronyState::disconnectDPlay()
     {
         DAT_MouseState.waitCursorToggle = 1;
-        UI::Helpers::SetCursorDependingOnProgramState();
+        OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState();
         this->clearSessionsList();
         // The original reads the provider and modem lists through the global instance, not this.
         for (int provider = 0; provider < this->scrollBarItemCount; ++provider) {

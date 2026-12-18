@@ -1,6 +1,7 @@
 #include "../BuildMenu.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Map/Units/Selection/UnitSelectionEnum.hpp"
 #include "OpenSHC/Map/Units/Selection/UnitSelectionEnumInt.hpp"
@@ -108,7 +109,8 @@ namespace UI {
                 } else {
                     DAT_CurrentButtonGmDataIndex = troopType + 380;
                 }
-                General::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 DAT_TextManagerObject.renderNumber2(DAT_UnitsState.selectionUnitType[troopType],
                     DAT_ButtonW / 2 + buttonX, buttonY + 83, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_FFFFFF,
                     0, 17, FALSE, 0);

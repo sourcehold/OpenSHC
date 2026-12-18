@@ -4,6 +4,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
@@ -34,7 +35,8 @@ namespace UI {
         void AlliesOrder::MenuItemRenderFunction_AlliesOrder_Main(int button, ...)
         {
             if (button == -2) {
-                OpenSHC::UI::Drawing::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
                 return;
             }
             if (button >= 10) {
@@ -42,7 +44,8 @@ namespace UI {
                 if (button == 10) {
                     DAT_00df5200 = 0;
                 }
-                OpenSHC::UI::Drawing::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
                 if (DAT_ButtonCurrentlyInteracting) {
                     if (button == 10) {
                         // "Clear Orders"

@@ -6,7 +6,6 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -33,7 +32,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042B4C0
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectTable(int row, ...)
         {
-            if (OpenSHC::UI::Helpers::AModalDialogIsActiveButIsNotQuitting()) {
+            if (OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                 return;
             }
             // TRUE for the host while an AI setup dialog is open (no flag: quick_diff 0.9781 -> 0.9607)

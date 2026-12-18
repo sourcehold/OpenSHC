@@ -1,6 +1,5 @@
 #include "../DisplayElements.func.hpp"
 
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/DisplayElement.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"

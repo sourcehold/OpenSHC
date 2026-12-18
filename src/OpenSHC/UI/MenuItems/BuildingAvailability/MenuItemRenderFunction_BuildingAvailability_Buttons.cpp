@@ -4,6 +4,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuViews/EditScenario.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -109,7 +110,7 @@ namespace UI {
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 }
-                Drawing::RenderScenarioButtonWithText(button);
+                OpenSHC::UI::MenuViews::EditScenario::RenderScenarioButtonWithText(button);
             }
 
         }

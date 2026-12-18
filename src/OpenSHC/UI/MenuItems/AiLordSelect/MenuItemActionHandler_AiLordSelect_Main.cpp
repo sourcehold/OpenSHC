@@ -1,9 +1,9 @@
 #include "../AiLordSelect.func.hpp"
 
 #include "OpenSHC/Input/MouseState.func.hpp"
+#include "OpenSHC/Rendering/Bink.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -50,7 +50,7 @@ namespace UI {
             DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_112);
             DAT_GameSynchronyState.reparseMaps = TRUE;
             // message 22: the lord's line when he is added to the lobby
-            OpenSHC::UI::Helpers::PlayAMessageFromAI(DAT_GameSynchronyState.currentAIArray[slot], 22);
+            OpenSHC::Rendering::Bink::PlayAMessageFromAI(DAT_GameSynchronyState.currentAIArray[slot], 22);
             DAT_GameSynchronyState.reorderTeamsAndPositions();
             int occupied = 0;
             // slots 1 to 8 again, compared with <= 8 as above

@@ -11,8 +11,8 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/UI/MenuViews/MainMenu.func.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -78,7 +78,7 @@ namespace UI {
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_combat3.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat3_tgx_005a2134);
-            OpenSHC::UI::Helpers::LoadTGX_shc_back();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             DAT_GameCore.isNameEntryActive = FALSE;
             DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_ZERO);
             // "Lord Crusader"

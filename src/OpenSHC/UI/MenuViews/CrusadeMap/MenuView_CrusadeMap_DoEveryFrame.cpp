@@ -4,6 +4,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -83,7 +84,7 @@ namespace UI {
                     lordFrame = 36;
                 }
             }
-            OpenSHC::UI::Drawing::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             int const left = DAT_WindowAndDirectDraw.mainMenuBorderWidth
                 - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[204].originX - 11;

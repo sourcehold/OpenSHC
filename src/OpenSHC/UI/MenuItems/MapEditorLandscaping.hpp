@@ -22,8 +22,6 @@ namespace UI {
 
             void __cdecl MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback();
 
-            void __cdecl MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons(int param_1, ...);
-
         } // namespace MapEditorLandscaping
     } // namespace MenuItems
 } // namespace UI

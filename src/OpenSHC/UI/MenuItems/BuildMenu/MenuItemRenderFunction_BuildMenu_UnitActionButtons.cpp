@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -44,7 +45,7 @@ namespace UI {
             case OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_376_PIC_325:
                 // == TRUE: a truth test loses the match
                 if (DAT_UnitsState.hasEngineerSelected == TRUE) {
-                    General::
+                    OpenSHC::UI::MenuItems::ButtonRenderers::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                     return;
                 }
@@ -73,7 +74,8 @@ namespace UI {
                     return;
                 }
                 // written out behind one || test: a break or separate ifs lose the match
-                General::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 DAT_ButtonUnknownZero = FALSE;
                 return;
             case OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_220_PIC_305:
@@ -89,7 +91,8 @@ namespace UI {
                     DAT_ButtonUnknownZero = TRUE;
                     return;
                 }
-                General::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 DAT_TextManagerObject.renderNumber(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].availableCows,
                     DAT_ButtonX + 2, DAT_ButtonY + 2, OpenSHC::Rendering::Colors::COL_FFFFFF,
@@ -121,7 +124,7 @@ namespace UI {
                         Map::Units::UT_S_CATAPULT, Map::Units::UT_S_TREBUCHET)
                     != 0) {
                     DAT_CurrentButtonGmDataIndex = OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_375_PIC_323;
-                    General::
+                    OpenSHC::UI::MenuItems::ButtonRenderers::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                     DAT_TextManagerObject.renderNumber(DAT_UnitsState.getMaxStoneAmmoInSelectedSiegeEngines(),
                         DAT_ButtonX + 2, DAT_ButtonY + 2, OpenSHC::Rendering::Colors::COL_FFFFFF,
@@ -132,7 +135,7 @@ namespace UI {
                 if (DAT_UnitsState.selectionContainsRangedOnlyUnits()) {
                     DAT_CurrentButtonGmDataIndex = OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_375_PIC_323;
                     // written out, not a break: a break here loses the match
-                    General::
+                    OpenSHC::UI::MenuItems::ButtonRenderers::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                     DAT_ButtonUnknownZero = FALSE;
                     return;
@@ -143,7 +146,8 @@ namespace UI {
                     return;
                 }
                 // written out behind one || test, as in 218: a break or separate ifs lose the match
-                General::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 DAT_ButtonUnknownZero = FALSE;
                 return;
             case OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_370_PIC_309:
@@ -224,7 +228,8 @@ namespace UI {
                 }
                 break;
             }
-            General::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+            OpenSHC::UI::MenuItems::ButtonRenderers::
+                MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             DAT_ButtonUnknownZero = FALSE;
         }
 

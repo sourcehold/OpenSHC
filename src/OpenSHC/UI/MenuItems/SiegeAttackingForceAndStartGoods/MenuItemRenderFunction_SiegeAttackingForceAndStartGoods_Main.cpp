@@ -5,6 +5,7 @@
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuViews/EditScenario.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
@@ -141,7 +142,7 @@ namespace UI {
                             + 15);
                 }
             } else if (button < 1000) {
-                OpenSHC::UI::Drawing::RenderScenarioButtonWithText(button);
+                OpenSHC::UI::MenuViews::EditScenario::RenderScenarioButtonWithText(button);
             } else if (!DAT_ButtonCurrentlyInteracting) {
                 DAT_PencilRenderCore.drawBoxWithRoundedEdges(DAT_ButtonX, DAT_ButtonY, DAT_ButtonX + DAT_ButtonW,
                     DAT_ButtonY + DAT_ButtonH, OpenSHC::UI::Enums::RBERL_SLIGHT);

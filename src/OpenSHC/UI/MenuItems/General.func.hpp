@@ -10,6 +10,5 @@
 
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/MenuItems/General.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "WinDef.h"

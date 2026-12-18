@@ -3,6 +3,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/MenuViews/InGamePanel.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -143,7 +144,7 @@ namespace UI {
             }
         }
         if (DAT_GameCore.popularityMessagePage == 0) {
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_MenuHandlerState.x + 171, DAT_MenuHandlerState.y + 474, foodValue, FALSE);
         }
         total += foodValue;
@@ -193,7 +194,7 @@ namespace UI {
             }
         }
         if (DAT_GameCore.popularityMessagePage == 0) {
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_MenuHandlerState.x + 171, DAT_MenuHandlerState.y + 498, taxValue, FALSE);
         }
         total += taxValue;
@@ -226,7 +227,7 @@ namespace UI {
             }
         }
         if (DAT_GameCore.popularityMessagePage == 0) {
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_MenuHandlerState.x + 171, DAT_MenuHandlerState.y + 522, crowdingValue, FALSE);
         }
         total += crowdingValue;
@@ -250,7 +251,7 @@ namespace UI {
             fearValue = 0;
         }
         if (DAT_GameCore.popularityMessagePage == 0) {
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_MenuHandlerState.x + 171, DAT_MenuHandlerState.y + 546, fearValue, FALSE);
         }
         total += fearValue;
@@ -284,7 +285,7 @@ namespace UI {
             religionValue += 50;
         }
         if (DAT_GameCore.popularityMessagePage == 0) {
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_MenuHandlerState.x + 333, DAT_MenuHandlerState.y + 474, religionValue, FALSE);
         }
         total += religionValue;
@@ -312,7 +313,7 @@ namespace UI {
             aleValue = 200;
         }
         if (DAT_GameCore.popularityMessagePage == 0) {
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_MenuHandlerState.x + 333, DAT_MenuHandlerState.y + 498, aleValue, FALSE);
         }
         total += aleValue;
@@ -326,7 +327,7 @@ namespace UI {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 9), textX, textY,
                 OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_PopularityMessageLayout[eventRows[0]][1] - 22 + DAT_MenuHandlerState.x,
                 DAT_PopularityMessageLayout[eventRows[0]][2] - 1 + DAT_MenuHandlerState.y, 400, FALSE);
         }
@@ -340,7 +341,7 @@ namespace UI {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 149), textX,
                 textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_PopularityMessageLayout[row][1] - 22 + DAT_MenuHandlerState.x,
                 DAT_PopularityMessageLayout[row][2] - 1 + DAT_MenuHandlerState.y,
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentMarriageBoost, FALSE);
@@ -353,7 +354,7 @@ namespace UI {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 150), textX,
                 textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_PopularityMessageLayout[eventRows[2]][1] - 22 + DAT_MenuHandlerState.x,
                 DAT_PopularityMessageLayout[eventRows[2]][2] - 1 + DAT_MenuHandlerState.y,
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentJesterBoost, FALSE);
@@ -366,7 +367,7 @@ namespace UI {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 139), textX,
                 textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_PopularityMessageLayout[eventRows[3]][1] - 22 + DAT_MenuHandlerState.x,
                 DAT_PopularityMessageLayout[eventRows[3]][2] - 1 + DAT_MenuHandlerState.y,
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentPlaguePenalty, FALSE);
@@ -379,7 +380,7 @@ namespace UI {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 145), textX,
                 textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_PopularityMessageLayout[eventRows[4]][1] - 22 + DAT_MenuHandlerState.x,
                 DAT_PopularityMessageLayout[eventRows[4]][2] - 1 + DAT_MenuHandlerState.y,
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentLionsPenalty, FALSE);
@@ -392,7 +393,7 @@ namespace UI {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 146), textX,
                 textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_PopularityMessageLayout[eventRows[5]][1] - 22 + DAT_MenuHandlerState.x,
                 DAT_PopularityMessageLayout[eventRows[5]][2] - 1 + DAT_MenuHandlerState.y,
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentBanditsPenalty, FALSE);
@@ -405,7 +406,7 @@ namespace UI {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 179), textX,
                 textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
                 DAT_PopularityMessageLayout[eventRows[6]][1] - 22 + DAT_MenuHandlerState.x,
                 DAT_PopularityMessageLayout[eventRows[6]][2] - 1 + DAT_MenuHandlerState.y,
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentFirePenalty, FALSE);
@@ -416,7 +417,7 @@ namespace UI {
         DAT_TextManagerObject.renderTextToScreen(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 4), monthX, monthY,
             OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-        OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+        OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
             DAT_TextManagerObject.currentXOffset_0x0 + 250 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 577,
             total, TRUE);
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;

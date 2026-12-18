@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -35,13 +36,14 @@ namespace UI {
                     if (DAT_ButtonCurrentlyInteracting && button == 2) {
                         DAT_ButtonX -= 4;
                     }
-                    General::
+                    OpenSHC::UI::MenuItems::ButtonRenderers::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                     return;
                 }
                 // 0 is buy and 1 is sell: the label and the price of the selected goods, centred on the button.
                 // The text number stays written out as button + 5: a local for it moves the registers.
-                General::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 if (!DAT_ButtonCurrentlyInteracting) {
                     int const width
                         = DAT_TextManagerObject.computeTextWidth(DAT_TextManagerObject.getTextStringInGroupAtOffset(

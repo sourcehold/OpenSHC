@@ -1,7 +1,6 @@
 #include "../NewMapMaptype.func.hpp"
 
 #include "OpenSHC/Game/GameCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -31,7 +30,7 @@ namespace UI {
                     DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPSIZE, 0);
                     return;
                 case 3:
-                    UI::Helpers::InitializeBasicMap();
+                    OpenSHC::UI::MenuItems::NewMapMaptype::InitializeBasicMap();
                     DAT_GameCore.U2_mapType_singleOrMulti = 1;
                     DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPSIZE, 0);
                     for (int playerSlot = 0; playerSlot < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor);

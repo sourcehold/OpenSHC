@@ -5,6 +5,7 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
+#include "OpenSHC/UI/MenuItems/OnlineVoteQuitAndQuitGame.func.hpp"
 #include "OpenSHC/Audio/mss/SoundFlagsAndLoopCountBitwiseFlagEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
@@ -47,7 +48,8 @@ namespace Synchrony {
             DAT_GameSynchronyState.kickedAtTime = timeGetTime();
             DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
             DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
-            OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+            OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
+                MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
         } else if (DAT_GameSynchronyState.currentAIArray[DAT_GameSynchronyState.DAT_GameCommandParam0] != 0) {
             // an AI player's slot is cleared, tested before the store (a plain store loses the match)
             DAT_GameSynchronyState.currentAIArray[DAT_GameSynchronyState.DAT_GameCommandParam0] = 0;

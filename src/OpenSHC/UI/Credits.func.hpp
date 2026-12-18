@@ -11,3 +11,4 @@
 #include "OpenSHC/Audio/MSS/SoundFlagsAndLoopCount.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStreamInt.hpp"
 #include "OpenSHC/UI/Credits.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"

@@ -6,7 +6,6 @@
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuHandlerState.func.hpp"
 #include "OpenSHC/UI/Tutorial.func.hpp"
 

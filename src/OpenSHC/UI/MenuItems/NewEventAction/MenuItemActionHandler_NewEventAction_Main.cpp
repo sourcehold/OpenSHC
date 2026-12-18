@@ -1,6 +1,6 @@
 #include "../NewEventAction.func.hpp"
 
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/EditScenario.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -115,7 +115,7 @@ namespace UI {
                         .data.scenario.actionData,
                     (undefined*)&DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.actionData,
-                    UI::Helpers::CaptureCurrentTimeToUnknownTime01);
+                    OpenSHC::UI::MenuItems::EditScenario::CaptureCurrentTimeToUnknownTime01);
                 DAT_MapPropertiesState.sliderPopupDelay = 2;
                 DAT_MapPropertiesState.sliderPopupX = DAT_ButtonX + 58;
                 DAT_MapPropertiesState.sliderPopupY = DAT_ButtonY + 28;

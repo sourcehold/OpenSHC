@@ -4,7 +4,8 @@
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/Campaign.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -30,20 +31,24 @@ namespace UI {
             char fileName[16];
             // "m%dpic.tgx"
             OpenSHC::OS::_sprintf(fileName, s_m_dpic_tgx_005ab0a0, (DAT_GameCore.missionNumber1to20 - 1) / 5 + 1);
-            OpenSHC::UI::Helpers::PrepareHistoryBook();
+            OpenSHC::UI::MenuItems::Campaign::PrepareHistoryBook();
             DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(fileName);
             // the mission's story group: "Mission N" and its title
             DAT_NumberOfStoredMenuStrings = 0;
-            OpenSHC::UI::Helpers::StoreStringInMenuStringArray(DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                (eTextSections)((DAT_GameCore.missionNumber1to20 - 1) * 4 + OpenSHC::DE::SHCDE::TEXT_MISSION1_STORY),
-                0));
-            OpenSHC::UI::Helpers::StoreStringInMenuStringArray(DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                (eTextSections)((DAT_GameCore.missionNumber1to20 - 1) * 4 + OpenSHC::DE::SHCDE::TEXT_MISSION1_STORY),
-                1));
+            OpenSHC::UI::MenuItems::Campaign::StoreStringInMenuStringArray(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                    (eTextSections)((DAT_GameCore.missionNumber1to20 - 1) * 4
+                        + OpenSHC::DE::SHCDE::TEXT_MISSION1_STORY),
+                    0));
+            OpenSHC::UI::MenuItems::Campaign::StoreStringInMenuStringArray(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                    (eTextSections)((DAT_GameCore.missionNumber1to20 - 1) * 4
+                        + OpenSHC::DE::SHCDE::TEXT_MISSION1_STORY),
+                    1));
             FLOAT_00ec0834 = 0.0;
             DAT_00ed2780 = 1;
             OpenSHC::Util::Timing::TicksStartCounter();
-            OpenSHC::UI::Helpers::LoadTGX_shc_back();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
         }
 
     }

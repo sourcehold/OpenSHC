@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/NewMapMaptype.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -29,7 +29,7 @@ namespace UI {
                 DAT_MenuTextInputState.activateLoadOrSaveMapUI(UI::Enums::MMT_LOAD_MAP);
                 return;
             case 2:
-                UI::Helpers::InitializeBasicMap();
+                OpenSHC::UI::MenuItems::NewMapMaptype::InitializeBasicMap();
                 DAT_GameCore.U2_mapType_singleOrMulti = 0;
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPTYPE, 0);
                 for (int i = 0; i < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor); ++i) {
@@ -38,7 +38,7 @@ namespace UI {
                 }
                 return;
             case 3:
-                UI::Helpers::InitializeBasicMap();
+                OpenSHC::UI::MenuItems::NewMapMaptype::InitializeBasicMap();
                 DAT_GameCore.U2_mapType_singleOrMulti = 1;
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPSIZE, 0);
                 for (int i = 0; i < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor); ++i) {

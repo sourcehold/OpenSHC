@@ -3,7 +3,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -35,7 +35,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042A480
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_SkirmishTypeAndBalance(int buttonID, ...)
         {
-            if (OpenSHC::UI::Helpers::AModalDialogIsActiveButIsNotQuitting()) {
+            if (OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                 return;
             }
             // DAT_ButtonUnknownZero is set for the host while one of three AI setup dialogs is open, and for a guest
@@ -145,7 +145,7 @@ namespace UI {
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             }
             // not the chosen type, or no longer after the draw: the plain button
-            OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+            OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
                 (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
         }
 

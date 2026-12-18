@@ -1,7 +1,6 @@
 #include "../LobbyMenu.func.hpp"
 
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -27,7 +26,7 @@ namespace UI {
             if (DAT_MenuModalComposition1.activeModalDialogID != UI::Enums::MMT_ROUNDTABLE
                 && DAT_MenuModalComposition1.activeModalDialogID != UI::Enums::MMT_BASIC_AI_LORD_SELECT
                 && DAT_MenuModalComposition1.activeModalDialogID != UI::Enums::MMT_EXTENDED_AI_LORD_SELECT) {
-                if (UI::Helpers::AModalDialogIsActiveButIsNotQuitting()) {
+                if (OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                     return;
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;

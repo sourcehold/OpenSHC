@@ -5,6 +5,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
@@ -135,7 +136,7 @@ namespace UI {
                             DAT_ButtonCurrentlyInteracting = FALSE;
                         }
                     }
-                    OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
                         (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
@@ -143,7 +144,7 @@ namespace UI {
                 if (itemIndex == 100 || itemIndex == 101) {
                     DAT_ButtonUnknownZero = DAT_00df423c != 0;
                     if (DAT_GameSynchronyState.isHost) {
-                        OpenSHC::UI::MenuItems::General::
+                        OpenSHC::UI::MenuItems::ButtonRenderers::
                             MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                         if (DAT_ButtonCurrentlyInteracting) {
                             DAT_00df4288 = 1;

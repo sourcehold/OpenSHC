@@ -3,7 +3,7 @@
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/SaveLoadMap.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -23,7 +23,7 @@ namespace UI {
     void MenuTextInputState::loadOrSaveMap(MenuModalType dialogType)
     {
         DAT_MouseState.waitCursorToggle = 1;
-        OpenSHC::UI::Helpers::SetCursorDependingOnProgramState();
+        OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState();
         OpenSHC::OS::_memset(DAT_MinimapViewState.loadedMiniMap, 0, sizeof(DAT_MinimapViewState.loadedMiniMap));
         INT_00b95b64 = 1;
         DAT_ResourceManager.discoverMapFiles(

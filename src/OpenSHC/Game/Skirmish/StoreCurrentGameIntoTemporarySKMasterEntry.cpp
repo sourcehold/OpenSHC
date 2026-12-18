@@ -1,6 +1,7 @@
 #include "../Skirmish.func.hpp"
 
 #include "OpenSHC/UI/GreatestLord.func.hpp"
+#include "OpenSHC/UI/MenuItems/RankingGames.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -16,8 +17,8 @@ namespace Game {
         {
             DAT_SkMasterDataEntry.score = score;
             strcpy(DAT_SkMasterDataEntry.mapName, DAT_GameSynchronyState.mapName);
-            DAT_SkMasterDataEntry.skMasterScore
-                = UI::GreatestLord::ComputeSkMasterScore(DAT_GameSynchronyState.currentPlayerSlotID);
+            DAT_SkMasterDataEntry.skMasterScore = OpenSHC::UI::MenuItems::RankingGames::ComputeSkMasterScore(
+                DAT_GameSynchronyState.currentPlayerSlotID);
             int activePlayerCount = 0;
             for (int player = 1; player < countof(DAT_GameSynchronyState.finalResults.active); ++player) {
                 if (DAT_GameSynchronyState.finalResults.active[player] == 0) {

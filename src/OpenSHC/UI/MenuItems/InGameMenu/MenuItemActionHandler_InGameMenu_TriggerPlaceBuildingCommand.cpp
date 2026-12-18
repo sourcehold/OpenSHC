@@ -11,7 +11,6 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/HoveredState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -946,12 +945,12 @@ namespace UI {
                         != Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE) {
                         DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(1, DE::SHCDE::TEXT_PANEL_FEEDBACK,
                             DAT_TileMapState.buildingPlacementFailReason, 0, 100, 6000);
-                        UI::Helpers::PlayPlacementWarning(
+                        OpenSHC::UI::MenuItems::InGameMenu::PlayPlacementWarning(
                             (Map::Buildings::BuildingFailReasonEnum)DAT_TileMapState.buildingPlacementFailReason);
                         return;
                     }
                     if (DAT_TileMapState.placementWarning != Map::Buildings::Enums::BPW_NONE) {
-                        UI::Helpers::PlayPlacementWarning(
+                        OpenSHC::UI::MenuItems::InGameMenu::PlayPlacementWarning(
                             (Map::Buildings::BuildingFailReasonEnum)(Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE1
                                 - DAT_TileMapState.placementWarning));
                         return;
@@ -959,7 +958,8 @@ namespace UI {
                     if (DAT_TileMapState.currentMapperCommand == M_MAPPER_PITCH_DITCH && DAT_00b96110 != 0) {
                         return;
                     }
-                    UI::Helpers::PlayPlacementWarning(Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE1);
+                    OpenSHC::UI::MenuItems::InGameMenu::PlayPlacementWarning(
+                        Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE1);
                     return;
                 }
             }
@@ -1045,7 +1045,7 @@ namespace UI {
             case M_MAPPER_POND3_LARGE1:
             case M_MAPPER_POND4_LARGE2:
             case M_MAPPER_WELL:
-                UI::Helpers::SetTaxesSetting_unknown(2);
+                OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(2);
                 break;
             case M_MAPPER_GALLOWS:
             case M_MAPPER_STOCKS:
@@ -1059,7 +1059,7 @@ namespace UI {
             case M_MAPPER_RACK_STRETCHING:
             case M_MAPPER_CHOPPING_BLOCK:
             case M_MAPPER_DUNKING_STOOL:
-                UI::Helpers::SetTaxesSetting_unknown(3);
+                OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(3);
                 break;
             }
         }

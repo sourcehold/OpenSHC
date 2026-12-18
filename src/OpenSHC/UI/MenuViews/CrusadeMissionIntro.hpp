@@ -15,6 +15,8 @@ namespace UI {
 
             void __cdecl MenuView_CrusadeMissionIntro_Prepare();
 
+            void __cdecl RenderPlayerAvatars(int imageID, int x, int y);
+
             void __cdecl MenuView_CrusadeMissionIntro_DoEveryFrame();
 
         } // namespace CrusadeMissionIntro

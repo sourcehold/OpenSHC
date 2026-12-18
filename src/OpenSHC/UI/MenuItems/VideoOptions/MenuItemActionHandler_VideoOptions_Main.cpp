@@ -4,6 +4,7 @@
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 #include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusPanel.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
@@ -68,7 +69,7 @@ namespace UI {
                         (OpenSHC::Rendering::ScreenResolutionEnum)
                             DAT_MenuTextInputState.menuCurrentlySelectedResolution);
                     DAT_ViewportRenderState.resetupViewportThunk();
-                    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+                    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                         MenuItemActionHandler_BuildingAndStatusMenu_StopBuildingOrPeasantBinkPlayback();
                     DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
                     if (DAT_MenuModalComposition3.activeModalDialogID == OpenSHC::UI::Enums::MMT_TACTICAL_POWER_BAR) {

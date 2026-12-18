@@ -11,7 +11,7 @@
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/InGameMenu.func.hpp"
 #include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Audio/SFX/ResourceLackSFX.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
@@ -115,11 +115,11 @@ namespace UI {
                     return;
                 }
                 if (DAT_TribesState.patrolButtonPressed) {
-                    OpenSHC::UI::Helpers::SetTribesPatrolButtonPressed(FALSE);
+                    OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed(FALSE);
                     DAT_TribesState.rallyCount = 1;
                     return;
                 }
-                OpenSHC::UI::Helpers::SetTribesPatrolButtonPressed(TRUE);
+                OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed(TRUE);
                 DAT_TribesState.rallyCount = 1;
                 return;
             // each building case has its own copy; MSVC merges them into the first, as the original has it
@@ -252,7 +252,7 @@ namespace UI {
                     DAT_StopHandlingMenuItems = 0;
                     return;
                 }
-                OpenSHC::UI::Helpers::SetTribesPatrolButtonPressed(FALSE);
+                OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed(FALSE);
                 break;
             case OpenSHC::Map::M_MAPPER_GATE_WOOD1A:
             case OpenSHC::Map::M_MAPPER_GATE_WOOD1B:
@@ -289,7 +289,7 @@ namespace UI {
             case OpenSHC::Map::M_MAPPER_PORTABLE_SHIELD:
             case OpenSHC::Map::M_MAPPER_ARAB_BALLISTA:
                 if (DAT_UnitsState.returnFirstSelectedEngineer()) {
-                    OpenSHC::UI::Helpers::SetTribesPatrolButtonPressed(FALSE);
+                    OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed(FALSE);
                     break;
                 }
                 DAT_StopHandlingMenuItems = 0;
@@ -321,7 +321,7 @@ namespace UI {
                         return;
                     }
                 }
-                OpenSHC::UI::Helpers::SetTribesPatrolButtonPressed(FALSE);
+                OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed(FALSE);
                 DAT_UnitsState.hasEngineerSelected = TRUE;
                 return;
             case OpenSHC::Map::M_MAPPER_BUILD_BACK:

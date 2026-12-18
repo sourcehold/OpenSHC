@@ -21,12 +21,6 @@ namespace UI {
         using OpenSHC::UI::Enums::DisplayElementID;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        void __cdecl RenderConnectAndPathLinkageInfoTextDisplayElement(int posX, int posY, DWORD tileType);
-
-        void __cdecl RenderBottomLeftDateDisplayElement(int posX, int posY, DWORD elementState);
-
-        void __cdecl RenderStartingGoodDisplayElement(int posX, int posY, DWORD elementState);
-
         DisplayElement* __cdecl FindDisplayElementWithID(int elementID);
 
         void __cdecl CheckDisplayElementByIDAndSetForUnlimitedDisplay(

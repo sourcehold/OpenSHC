@@ -2,7 +2,7 @@
 
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 
@@ -32,10 +32,10 @@ namespace UI {
     void Credits::RenderActiveCreditsElements()
     {
         if (INT_00ed27a4 == 0) {
-            OpenSHC::UI::Helpers::ColorEntireScreen(COL_BLACK.shortValue);
+            OpenSHC::UI::MenuViews::Campaign::ColorEntireScreen(COL_BLACK.shortValue);
         }
         if (INT_00ed27a4 == 1) {
-            OpenSHC::UI::Drawing::RenderGfxHelperUnk(DAT_00eb9af4, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(DAT_00eb9af4, 0, 0);
         }
         if (DAT_00eb0e40 == 5) {
             DAT_PencilRenderCore.drawBlendedBlackBox(0, 0, DAT_WindowAndDirectDraw.resolutionX - 1,
@@ -67,9 +67,9 @@ namespace UI {
                         gfxIndex = element.field_0x2c;
                     }
                     if (element.fadeMode == 0) {
-                        OpenSHC::UI::Drawing::RenderGfxHelperUnk(gfxIndex, element.x, element.y);
+                        OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(gfxIndex, element.x, element.y);
                     } else {
-                        OpenSHC::UI::Drawing::RenderMenuGfxHelper(
+                        OpenSHC::UI::MenuViews::Campaign::RenderMenuGfxHelper(
                             gfxIndex, element.x, element.y, (int)element.blendStrength);
                         if (element.fadeMode == 1) {
                             element.blendStrength -= FLOAT_Between1And5 * 0.5 * 2.0;
@@ -120,11 +120,11 @@ namespace UI {
                         break;
                     }
                     if (element.fadeMode == 0) {
-                        OpenSHC::UI::Drawing::DrawLoadedMenuStringHelper(element.xSpace, element.x, element.y,
+                        OpenSHC::UI::Credits::DrawLoadedMenuStringHelper(element.xSpace, element.x, element.y,
                             element.width, color, element.field_0x20, element.field_0x24);
                     } else {
-                        OpenSHC::UI::Drawing::DrawLoadedMenuStringHelperWithBlending(element.xSpace, element.x,
-                            element.y, element.width, color, element.field_0x20, element.field_0x24,
+                        OpenSHC::UI::MenuViews::Campaign::DrawLoadedMenuStringHelperWithBlending(element.xSpace,
+                            element.x, element.y, element.width, color, element.field_0x20, element.field_0x24,
                             (int)element.blendStrength);
                         if (element.fadeMode == 1) {
                             element.blendStrength -= FLOAT_Between1And5 * 0.5;
@@ -146,16 +146,16 @@ namespace UI {
                         && DAT_MouseState.screenSpaceY - DAT_WindowAndDirectDraw.mainMenuBorderHeight >= element.y
                         && DAT_MouseState.screenSpaceY - DAT_WindowAndDirectDraw.mainMenuBorderHeight
                             < element.height + element.y) {
-                        OpenSHC::UI::Drawing::RenderGfxHelperUnk(element.xSpace + 1, element.x, element.y);
+                        OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(element.xSpace + 1, element.x, element.y);
                     } else {
-                        OpenSHC::UI::Drawing::RenderGfxHelperUnk(element.xSpace, element.x, element.y);
+                        OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(element.xSpace, element.x, element.y);
                     }
                 }
             }
         }
 
         if (DWORD_00eb9ac4 != 0) {
-            OpenSHC::UI::Drawing::RenderTextPageProgressBar();
+            OpenSHC::UI::Credits::RenderTextPageProgressBar();
         }
         if (DAT_00eb0e40 == 0 || DAT_00eb0e40 == 5) {
             return;

@@ -1,6 +1,7 @@
 #include "../TribesState.func.hpp"
 
 #include "OpenSHC/Map/Units.func.hpp"
+#include "OpenSHC/Map/Units/Tribes.func.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 
 namespace OpenSHC {
@@ -13,10 +14,10 @@ namespace Map {
         void TribesState::upgradeMapTribesState(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
-            OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_Unknown1();
-            OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_Unknown2();
+            OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateVersionTo_Unknown1();
+            OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateVersionTo_Unknown2();
             if (receivedMapVersion != packagerMapVersion && receivedMapVersion < 142) {
-                OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_142();
+                OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateVersionTo_142();
             }
         }
 

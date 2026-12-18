@@ -26,11 +26,13 @@
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/HoveredState.func.hpp"
 #include "OpenSHC/UI/Menu.func.hpp"
 #include "OpenSHC/UI/MenuHandlerState.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
+#include "OpenSHC/UI/MenuItems/TacticalPowerBar.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuViews.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/UI/ScrollingHandler.func.hpp"
 #include "OpenSHC/Util/Timing/Stopwatch.func.hpp"
@@ -144,7 +146,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     OpenSHC::Game::Skirmish::ReadSkMasters2();
     DAT_WindowAndDirectDraw.createCrusaderWindow(hInstance, s_Crusader_005a22b8, 101);
     DAT_MouseState.waitCursorToggle = 1;
-    OpenSHC::UI::Helpers::SetCursorDependingOnProgramState();
+    OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState();
     DAT_WindowAndDirectDraw.prepareWindowAndDDraw_2Unk(
         TRUE, (ScreenResolutionEnum)DAT_WindowAndDirectDraw.currentGameResolution);
     DAT_SoundSystemState.initMiles();
@@ -241,7 +243,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                     DAT_GameSynchronyState.receiveAllTransmittedCommands();
                     if (!DAT_WindowAndDirectDraw.isNotProcessingInputEvents && DAT_WindowAndDirectDraw.gameFocused) {
                         DAT_MouseState.updateMouseStateBasedOnCursorAndTime();
-                        OpenSHC::UI::Helpers::SetCursorDependingOnProgramState();
+                        OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState();
                     }
                     DAT_GameCore.gameTicksLastLoop = DAT_GameCore.gameTicksThisLoop;
                     DAT_GameCore.gameTicksThisLoop = DAT_GameSynchronyState.determineGameTicksToPerform(
@@ -262,7 +264,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                         DAT_GameState.processGameTick();
                         DAT_GameSynchronyState.receiveAllTransmittedCommands();
                         DAT_BinkControlState.processBinkFrames();
-                        OpenSHC::UI::Helpers::TacticalPowersFill();
+                        OpenSHC::UI::MenuItems::TacticalPowerBar::TacticalPowersFill();
                         if (DAT_GameSynchronyState.DAT_GameHalted) {
                             break;
                         }
@@ -317,7 +319,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                                 DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
                             }
                             DAT_BinkControlState.copyBinkToVideoBuffer(2);
-                            OpenSHC::UI::Drawing::RenderCurrentMenuView();
+                            OpenSHC::UI::MenuViews::RenderCurrentMenuView();
                             DAT_BinkControlState.copyBinkToVideoBuffer(1);
                             renderCurrentMenu(DAT_MenuHandlerState.currentMenu);
                         } else if (DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {

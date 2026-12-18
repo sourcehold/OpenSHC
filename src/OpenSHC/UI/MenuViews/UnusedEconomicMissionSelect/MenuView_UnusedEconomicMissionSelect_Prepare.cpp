@@ -1,7 +1,7 @@
 #include "../UnusedEconomicMissionSelect.func.hpp"
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -19,7 +19,7 @@ namespace UI {
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_economics2.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_economics2_tgx_005a203c);
-            OpenSHC::UI::Helpers::LoadTGX_shc_back();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             DAT_GameCore.section1066 = 0;
             DAT_MenuTextInputState.lastListClickTime = 0;
             DAT_GameCore.missionNumber1to20 = 33;

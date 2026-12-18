@@ -1,7 +1,8 @@
 #include "../ScenarioDescription.func.hpp"
 
 #include "OpenSHC/UI/Drawing.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
@@ -21,9 +22,9 @@ namespace UI {
             menu->yPosition = borderHeight;
             DAT_MenuHandlerState.x = borderWidth;
             DAT_MenuHandlerState.y = borderHeight;
-            UI::Helpers::ColorEntireScreen(COL_BLACK.shortValue);
-            UI::Drawing::DrawOuterMenuBorder();
-            UI::Drawing::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::ColorEntireScreen(COL_BLACK.shortValue);
+            OpenSHC::UI::MenuViews::General::DrawOuterMenuBorder();
+            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
         }
 
     }

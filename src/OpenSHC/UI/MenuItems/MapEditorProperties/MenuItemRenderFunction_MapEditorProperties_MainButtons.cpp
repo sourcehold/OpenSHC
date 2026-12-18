@@ -5,6 +5,7 @@
 #include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -58,7 +59,7 @@ namespace UI {
                     }
                 } else if (button == 5) {
                     // "Main Menu"
-                    OpenSHC::UI::MenuItems::General::
+                    OpenSHC::UI::MenuItems::ButtonRenderers::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                     return;
                 }

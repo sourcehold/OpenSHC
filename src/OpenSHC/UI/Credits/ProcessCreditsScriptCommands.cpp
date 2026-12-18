@@ -310,7 +310,7 @@ namespace UI {
                 DAT_UnknownBinkIndex++;
                 break;
             case 27:
-                UI::Drawing::DisplayFullScreenTextPage(DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream);
+                OpenSHC::UI::Credits::DisplayFullScreenTextPage(DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream);
                 DWORD_00eb9ac4 = 1;
                 DAT_UnknownBinkIndex++;
                 break;

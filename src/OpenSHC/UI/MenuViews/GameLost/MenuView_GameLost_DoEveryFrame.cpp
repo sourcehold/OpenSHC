@@ -10,7 +10,9 @@
 #include "OpenSHC/UI/MenuItems/CustomScenarios.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/MainMenu.func.hpp"
+#include "OpenSHC/UI/MenuItems/OnlineVoteQuitAndQuitGame.func.hpp"
 #include "OpenSHC/UI/MenuItems/SelectCrusade.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -47,7 +49,7 @@ namespace UI {
                         DAT_MouseState.draggingStopped = TRUE;
                     }
                 } else {
-                    OpenSHC::UI::Drawing::RenderGreatestLordScreen();
+                    OpenSHC::UI::MenuViews::Campaign::RenderGreatestLordScreen();
                 }
                 // in a campaign mission, leave 5 seconds after the first frame that gets here
                 BOOLEnum timedOut = FALSE;
@@ -115,8 +117,8 @@ namespace UI {
                     } else {
                         // 7 is the "Quit Mission" action
                         DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
-                        OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(
-                            22);
+                        OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
+                            MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
                         if (DAT_GameSynchronyState.isHost) {
                             SEC_SkirmishLobbySetupStructure.restoreSkirmishLobbySetup();
                             DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);

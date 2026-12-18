@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -36,7 +37,7 @@ namespace UI {
                 return;
             }
             if (buttonID == 7) {
-                OpenSHC::UI::MenuItems::General::
+                OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 return;
             }
@@ -44,7 +45,7 @@ namespace UI {
                 if (DAT_TextureRenderCoreObject.unknownSfxAndGmRelatedFlag) {
                     DAT_CurrentButtonGmDataIndex = OpenSHC::Rendering::Enums::GDI_ICONS_FRONT_END_353_PIC_17;
                 }
-                OpenSHC::UI::MenuItems::General::
+                OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 DAT_CurrentButtonPictureInGm
                     = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
@@ -59,7 +60,7 @@ namespace UI {
                 if (DAT_TextureRenderCoreObject.unknownSfxAndGmRelatedFlag) {
                     DAT_CurrentButtonGmDataIndex = OpenSHC::Rendering::Enums::GDI_ICONS_FRONT_END_353_PIC_17;
                 }
-                OpenSHC::UI::MenuItems::General::
+                OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             }
             int textY = 19;

@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -29,7 +29,7 @@ namespace UI {
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_builder_tgx_005a2084);
             // "frontend_builder2.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_builder2_tgx_005a206c);
-            UI::Helpers::LoadTGX_shc_back();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             DWORD const now = timeGetTime();
             // the four buttons start their animation 1600 ms apart
             for (int i = 0; i < 4; ++i) {

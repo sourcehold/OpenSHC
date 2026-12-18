@@ -4,8 +4,8 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
@@ -65,7 +65,7 @@ namespace UI {
                             0, 0, 360, OpenSHC::Rendering::Colors::COL_000000, 0, 1);
                     }
                 }
-                OpenSHC::UI::Helpers::LoadTGX_shc_back();
+                OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             }
 
         }

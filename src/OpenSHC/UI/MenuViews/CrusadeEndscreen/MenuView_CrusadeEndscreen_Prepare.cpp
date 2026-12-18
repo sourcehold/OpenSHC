@@ -4,7 +4,8 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/Campaign.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -48,19 +49,19 @@ namespace UI {
             DAT_NumberOfStoredMenuStrings = 0;
             // the five texts are written out: a loop over them loses (quick_diff 0.9985 -> 0.9718)
             // "Congratulations!"
-            UI::Helpers::StoreStringInMenuStringArray(
+            OpenSHC::UI::MenuItems::Campaign::StoreStringInMenuStringArray(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKTRAIL_WIN, 0));
             // "Many have set out..."
-            UI::Helpers::StoreStringInMenuStringArray(
+            OpenSHC::UI::MenuItems::Campaign::StoreStringInMenuStringArray(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKTRAIL_WIN, 1));
             // "...but few will have survived this journey."
-            UI::Helpers::StoreStringInMenuStringArray(
+            OpenSHC::UI::MenuItems::Campaign::StoreStringInMenuStringArray(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKTRAIL_WIN, 2));
             // "You have bested the Crusader Trail!"
-            UI::Helpers::StoreStringInMenuStringArray(
+            OpenSHC::UI::MenuItems::Campaign::StoreStringInMenuStringArray(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKTRAIL_WIN, 3));
             // "You have bested the Crusader Extreme Trail!"
-            UI::Helpers::StoreStringInMenuStringArray(
+            OpenSHC::UI::MenuItems::Campaign::StoreStringInMenuStringArray(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SKTRAIL_WIN, 4));
             UI::Credits::AppendCreditsSoundEntry(1, 0);
             // the repeated blocks are written out: the original has no loop here
@@ -227,7 +228,7 @@ namespace UI {
             UI::Credits::AppendCreditsSoundStreamCommand(24, 0);
             UI::Credits::AppendCreditsClearImageCommand();
             OpenSHC::Util::Timing::TicksStartCounter();
-            UI::Helpers::LoadTGX_shc_back();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
         }
 
     }

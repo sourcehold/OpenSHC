@@ -18,6 +18,7 @@
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/HoveredState.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -143,7 +144,7 @@ namespace Map {
         DAT_WildlifeState.updateWildlife();
         DAT_WildlifeState.updateSection1034Info();
         DAT_WildlifeState.updateNofFpoints();
-        OpenSHC::Map::ResetSomeValuesFunctionUnk();
+        OpenSHC::UI::MenuItems::General::ResetSomeValuesFunctionUnk();
         DAT_WallAndPitchState.countdown = 0;
         DAT_HoveredState.clearHoveredState();
         DAT_GameCore.gamePausedLogical = 0xffffffff;

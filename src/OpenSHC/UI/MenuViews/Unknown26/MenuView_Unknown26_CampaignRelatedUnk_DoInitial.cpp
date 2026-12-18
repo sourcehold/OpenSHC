@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
@@ -22,7 +22,7 @@ namespace UI {
             menu->yPosition = borderHeight;
             DAT_MenuHandlerState.x = borderWidth;
             DAT_MenuHandlerState.y = borderHeight;
-            UI::Helpers::ColorEntireScreen(COL_BLACK.shortValue);
+            OpenSHC::UI::MenuViews::Campaign::ColorEntireScreen(COL_BLACK.shortValue);
             OpenSHC::UI::Credits::RenderActiveCreditsElements();
         }
 

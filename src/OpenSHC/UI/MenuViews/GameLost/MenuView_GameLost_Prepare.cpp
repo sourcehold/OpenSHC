@@ -5,9 +5,9 @@
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
@@ -96,7 +96,7 @@ namespace UI {
                         DAT_MenuHandlerState.y + 60, 2);
                 }
             }
-            OpenSHC::UI::Helpers::LoadTGX_shc_back();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             DAT_MenuTextInputState.DAT_SomeTextArrayIndex = OpenSHC::Text::TAIT_NINE__FILTER_B;
             DAT_MenuTextInputState.clearAnyOtherModalDialogs();
         }

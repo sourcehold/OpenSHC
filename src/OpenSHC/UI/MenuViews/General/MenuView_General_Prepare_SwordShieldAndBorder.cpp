@@ -1,7 +1,6 @@
 #include "../General.func.hpp"
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -18,7 +17,7 @@ namespace UI {
                 DAT_GameSynchronyState.field_0x106ee4 = 0;
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat3_tgx_005a2134);
-                OpenSHC::UI::Helpers::LoadTGX_shc_back();
+                OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             }
 
         }

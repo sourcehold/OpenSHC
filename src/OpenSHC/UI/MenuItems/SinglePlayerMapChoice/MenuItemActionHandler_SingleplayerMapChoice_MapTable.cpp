@@ -7,7 +7,7 @@
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -51,7 +51,7 @@ namespace UI {
                     == DAT_MenuTextInputState.lastClickedListIndex
                 && (int)(currentTime - DAT_MenuTextInputState.lastListClickTime) < 500) {
                 DAT_MouseState.waitCursorToggle = 1;
-                OpenSHC::UI::Helpers::SetCursorDependingOnProgramState();
+                OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState();
                 OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
                     MenuItemActionHandler_SingleplayerMapChoice_ButtonsAndHands(65);
             }
@@ -85,7 +85,7 @@ namespace UI {
             if (DAT_MapMissionType != 2) {
                 return;
             }
-            OpenSHC::UI::Helpers::ClearSiegeInformationArray2();
+            OpenSHC::UI::MenuItems::SinglePlayerMapChoice::ClearSiegeInformationArray2();
             // section 1059 holds the map's siege army
             FilePackagerObj.readMapHeaderSectionByID(DAT_MapDefinedData.MapSectionAddressArray, 1059);
             // the siege army's 21 unit counts as one array (nested [7][3] searches: quick_diff 0.9807 -> 0.8696)
@@ -109,8 +109,8 @@ namespace UI {
                 DAT_SH1_SiegeAdvancedMode = 1;
                 DAT_GameSynchronyState.currentPlayerSlotID = 2;
                 DAT_GameState.mapAndTime.difficulty = 1;
-                OpenSHC::UI::Helpers::SomeSiegeUnitsComputation(1);
-                OpenSHC::UI::Helpers::SomeSiegeRelatedCopying(1);
+                OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeUnitsComputation(1);
+                OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeRelatedCopying(1);
                 return;
             }
             // an army with no units yet gets 70% of the map's own, with no points left
@@ -127,8 +127,8 @@ namespace UI {
             // slot 10 takes 70% of the tunnelers, over the loop's value
             siegeUnits[10] = DAT_MapPropertiesState.SEC_Section1067.tunnelersCount * 7 / 10;
             DAT_SiegeRemainingPoints = 0;
-            OpenSHC::UI::Helpers::SomeSiegeUnitsComputation(1);
-            OpenSHC::UI::Helpers::SomeSiegeRelatedCopying(DAT_GameState.mapAndTime.difficulty);
+            OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeUnitsComputation(1);
+            OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeRelatedCopying(DAT_GameState.mapAndTime.difficulty);
         }
 
     }

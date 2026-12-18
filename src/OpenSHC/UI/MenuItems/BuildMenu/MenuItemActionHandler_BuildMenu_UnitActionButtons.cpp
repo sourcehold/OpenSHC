@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
+#include "OpenSHC/UI/MenuItems/InGameMenu.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
@@ -45,7 +45,7 @@ namespace UI {
                         return;
                     }
                 }
-                Helpers::SetTribesPatrolButtonPressed(FALSE);
+                OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed(FALSE);
                 // Most buttons set a unit control mode and the cursor image for it; 3 and 8 also queue a command for
                 // the selected units, 30 and 31 only queue one.
                 switch (button) {

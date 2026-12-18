@@ -11,6 +11,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuModals/ProgressBarBox.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -131,7 +132,7 @@ namespace UI {
                 DAT_WindowAndDirectDraw.renderBltAndFlip(0);
                 // "auto_backup_map.map"
                 DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, STR_AutoBackupMap);
-                FilePackagerObj.loadAndSaveBarFunc = UI::Drawing::RenderLoadAndSaveBar;
+                FilePackagerObj.loadAndSaveBarFunc = OpenSHC::UI::MenuModals::ProgressBarBox::RenderLoadAndSaveBar;
                 FilePackagerObj.writeMapOrSaveFile(DAT_MapDefinedData.MapSectionAddressArray);
                 if (DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                     DAT_BlendingDefinedData.PlayerSlotUnitColor[1] = 1;

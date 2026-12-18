@@ -4,7 +4,7 @@
 #include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -40,16 +40,17 @@ namespace UI {
                 if (OpenSHC::Util::Timing::TicksSinceCounterStart() == 0) {
                     return;
                 }
-                UI::Drawing::RenderGfxHelperUnk(0, 0, 0);
-                UI::Drawing::RenderHistoryBookEdgeUnk();
+                OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
+                OpenSHC::UI::MenuViews::Campaign::RenderHistoryBookEdgeUnk();
                 if (DAT_00ed2780 == 0) {
-                    UI::Drawing::RenderGfxHelperUnk(DAT_00eb0b20, 62, 103);
+                    OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(DAT_00eb0b20, 62, 103);
                 }
                 if (DAT_00ed2780 == 1) {
-                    UI::Drawing::RenderMenuGfxHelper(DAT_00eb0b20, 62, 103, 31 - (int)FLOAT_00ec0834);
+                    OpenSHC::UI::MenuViews::Campaign::RenderMenuGfxHelper(
+                        DAT_00eb0b20, 62, 103, 31 - (int)FLOAT_00ec0834);
                 }
                 if (DAT_00ed2780 == 2) {
-                    UI::Drawing::RenderMenuGfxHelper(DAT_00eb0b20, 62, 103, (int)FLOAT_00ec0834);
+                    OpenSHC::UI::MenuViews::Campaign::RenderMenuGfxHelper(DAT_00eb0b20, 62, 103, (int)FLOAT_00ec0834);
                 }
                 int blendStrength = 0;
                 if (DAT_00ed2780 == 1) {
@@ -57,8 +58,10 @@ namespace UI {
                 } else if (DAT_00ed2780 == 2) {
                     blendStrength = (int)FLOAT_00ec0834;
                 }
-                UI::Drawing::DrawLoadedMenuStringHelperWithBlending(0, 400, 70, 0, 0, 16, TRUE, blendStrength);
-                UI::Drawing::DrawLoadedMenuStringHelperWithBlending(1, 400, 110, 0, 0, 16, TRUE, blendStrength);
+                OpenSHC::UI::MenuViews::Campaign::DrawLoadedMenuStringHelperWithBlending(
+                    0, 400, 70, 0, 0, 16, TRUE, blendStrength);
+                OpenSHC::UI::MenuViews::Campaign::DrawLoadedMenuStringHelperWithBlending(
+                    1, 400, 110, 0, 0, 16, TRUE, blendStrength);
                 if (DAT_00ed2780 == 0) {
                     return;
                 }

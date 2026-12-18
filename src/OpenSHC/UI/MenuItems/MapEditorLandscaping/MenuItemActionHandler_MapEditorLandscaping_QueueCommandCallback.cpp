@@ -5,7 +5,7 @@
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/InGameMenu.func.hpp"
 #include "OpenSHC/Map/Enums/EditorAffectType.hpp"
 #include "OpenSHC/Map/Enums/LoweredViewTransition.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
@@ -67,7 +67,7 @@ namespace UI {
                 DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(Enums::DEID_PEOPLE_LEFT_TO_PLACE, 0);
             }
             if (DAT_TileMapState.currentMapperCommand == Map::M_MAPPER_RIPPLE) {
-                Helpers::HandleWallTerrainMouseDrag();
+                OpenSHC::UI::MenuItems::InGameMenu::HandleWallTerrainMouseDrag();
                 return;
             }
             if (DAT_ViewportRenderState.viewportState.field_0x0 == 0) {

@@ -4,6 +4,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -47,7 +48,7 @@ namespace UI {
                     && (button == 1 || button == 2 || button == 3)) {
                     DAT_CurrentButtonGmDataIndex = 353;
                 }
-                OpenSHC::UI::MenuItems::General::
+                OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             } else {
                 if (button == 5) {
@@ -61,10 +62,10 @@ namespace UI {
                     DAT_CurrentButtonGmDataIndex = 353;
                 }
                 if (button < 10) {
-                    OpenSHC::UI::MenuItems::General::
+                    OpenSHC::UI::MenuItems::ButtonRenderers::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 } else {
-                    OpenSHC::UI::Drawing::RenderCurrentButtonOnScreenMenu();
+                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonOnScreenMenu();
                 }
                 DAT_CurrentButtonPictureInGm
                     = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;

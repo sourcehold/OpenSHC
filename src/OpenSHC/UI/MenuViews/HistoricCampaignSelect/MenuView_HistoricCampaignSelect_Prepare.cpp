@@ -1,8 +1,8 @@
 #include "../HistoricCampaignSelect.func.hpp"
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -24,7 +24,7 @@ namespace UI {
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat_tgx_005a2028);
             // "frontend_combat2.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat2_tgx_005a2010);
-            UI::Helpers::LoadTGX_shc_back();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             DWORD const now = timeGetTime();
             // the four buttons start their animation 1600 ms apart
             for (int i = 0; i < 4; ++i) {

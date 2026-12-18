@@ -5,7 +5,6 @@
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -96,7 +95,8 @@ namespace UI {
                     return;
                 }
                 DAT_MenuModalComposition2.setSliderParameters(0, 100, DAT_MapPropertiesState.SEC_StartingPopularity,
-                    (undefined*)&DAT_MapPropertiesState.SEC_StartingPopularity, OpenSHC::UI::Helpers::SumUnitPoints);
+                    (undefined*)&DAT_MapPropertiesState.SEC_StartingPopularity,
+                    OpenSHC::UI::MenuItems::EditScenario::SumUnitPoints);
                 DAT_MenuModalComposition2.textGroup = OpenSHC::DE::SHCDE::TEXT_SCENARIO;
                 // "Popularity"
                 DAT_MenuModalComposition2.textIndex = 79;
@@ -198,7 +198,7 @@ namespace UI {
                 DAT_MenuModalComposition2.setSliderParameters(0, 10000,
                     DAT_MapPropertiesState.SEC_StartingResources[OpenSHC::Game::Resources::RT_GOLD],
                     (undefined*)&DAT_MapPropertiesState.SEC_StartingResources[OpenSHC::Game::Resources::RT_GOLD],
-                    OpenSHC::UI::Helpers::SumUnitPoints);
+                    OpenSHC::UI::MenuItems::EditScenario::SumUnitPoints);
                 DAT_MenuModalComposition2.textGroup = OpenSHC::DE::SHCDE::TEXT_SCENARIO;
                 // "Starting Gold"
                 DAT_MenuModalComposition2.textIndex = 168;
@@ -214,7 +214,7 @@ namespace UI {
                     DAT_MapPropertiesState.SEC_StartingResources[OpenSHC::Game::Resources::RT_PARTIALPITCH],
                     (undefined*)&DAT_MapPropertiesState
                         .SEC_StartingResources[OpenSHC::Game::Resources::RT_PARTIALPITCH],
-                    OpenSHC::UI::Helpers::SumUnitPoints);
+                    OpenSHC::UI::MenuItems::EditScenario::SumUnitPoints);
                 DAT_MenuModalComposition2.textGroup = OpenSHC::DE::SHCDE::TEXT_SCENARIO;
                 // "Starting Pitch"
                 DAT_MenuModalComposition2.textIndex = 169;
@@ -233,7 +233,7 @@ namespace UI {
                 }
                 DAT_CopyOfScenarioGold = DAT_GameState.mapAndTime.scenarioGold;
                 DAT_MenuModalComposition2.setSliderParameters(0, 10000, DAT_CopyOfScenarioGold,
-                    (undefined*)&DAT_CopyOfScenarioGold, OpenSHC::UI::Helpers::RestoreScenarioGold);
+                    (undefined*)&DAT_CopyOfScenarioGold, OpenSHC::UI::MenuItems::EditScenario::RestoreScenarioGold);
                 DAT_MenuModalComposition2.textGroup = OpenSHC::DE::SHCDE::TEXT_SCENARIO;
                 // "Gold"
                 DAT_MenuModalComposition2.textIndex = 61;

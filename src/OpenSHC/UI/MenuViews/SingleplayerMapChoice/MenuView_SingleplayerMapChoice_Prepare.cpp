@@ -4,8 +4,8 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/SinglePlayerMapChoice.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
@@ -70,7 +70,7 @@ namespace UI {
                 // "frontend_combat2.tgx"
                 DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat2_tgx_005a2010);
             }
-            UI::Helpers::LoadTGX_shc_back();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
             int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
             Menu* const menu = DAT_MenuHandlerState.currentMenu;

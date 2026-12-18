@@ -10,9 +10,10 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/Campaign.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
@@ -148,9 +149,10 @@ namespace UI {
                 DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SCORES, fileName);
                 // the file name first, then the call (the name inside the call: quick_diff 0.9845 -> 0.9741)
                 char* const scoresFile = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
-                OpenSHC::UI::Helpers::WriteMissionToScoresFile(scoresFile, DAT_MapPropertiesState.missionScore);
+                OpenSHC::UI::MenuItems::Campaign::WriteMissionToScoresFile(
+                    scoresFile, DAT_MapPropertiesState.missionScore);
             }
-            OpenSHC::UI::Helpers::LoadTGX_shc_back();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
         }
 
     }

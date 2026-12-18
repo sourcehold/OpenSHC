@@ -5,7 +5,6 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -33,7 +32,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004285F0
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapDesc(int buttonID, ...)
         {
-            if (OpenSHC::UI::Helpers::AModalDialogIsActiveButIsNotQuitting()) {
+            if (OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                 return;
             }
             int const x = DAT_ButtonX;

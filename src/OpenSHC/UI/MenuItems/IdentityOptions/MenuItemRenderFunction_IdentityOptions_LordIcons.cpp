@@ -3,6 +3,7 @@
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
@@ -22,10 +23,11 @@ namespace UI {
             // 40 and 41 are the two image buttons beside the face; inside a game they are drawn inactive
             if (button >= 40) {
                 if (DAT_GameCore.getAreWeInAInGameMenu()) {
-                    OpenSHC::UI::Drawing::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
+                    OpenSHC::UI::MenuItems::ButtonRenderers::
+                        RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
                     return;
                 }
-                OpenSHC::UI::MenuItems::General::
+                OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 return;
             }

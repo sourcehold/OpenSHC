@@ -1,8 +1,8 @@
 #include "../MainMenu.func.hpp"
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -29,7 +29,7 @@ namespace UI {
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_main_tgx_005a1fb0);
             // "frontend_main2.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_main2_tgx_005a1f9c);
-            OpenSHC::UI::Helpers::LoadTGX_shc_back();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             INT_00b95abc = -1;
             DAT_UnknownGFXIndex = 0;
             DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;

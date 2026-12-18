@@ -6,7 +6,8 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -57,9 +58,9 @@ namespace UI {
             if (!OpenSHC::Util::Timing::TicksSinceCounterStart()) {
                 return;
             }
-            UI::Helpers::ColorEntireScreen(COL_BLACK.shortValue);
-            UI::Drawing::DrawOuterMenuBorder();
-            UI::Drawing::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::ColorEntireScreen(COL_BLACK.shortValue);
+            OpenSHC::UI::MenuViews::General::DrawOuterMenuBorder();
+            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
             if (DAT_00ed2794 && (int)(now - DAT_00ed2794) > 1500) {
                 int const missionIndex = DAT_GameCore.missionNumber1to20 - 1;
                 DAT_00ed2794 = 0;
@@ -74,7 +75,8 @@ namespace UI {
                 INT_00ed3130 = timeGetTime();
             }
             if (frame < 26) {
-                UI::Drawing::RenderGfxHelperUnk(DAT_MissionDefinedData.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
+                OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(
+                    DAT_MissionDefinedData.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
             }
             if (INT_00ed27bc == 1) {
                 DAT_TextManagerObject.field_0x24 = 1;
@@ -86,11 +88,11 @@ namespace UI {
                 textOffset = 40;
             } else {
                 if (DAT_00ed2798 == UI::Enums::SDP_BRIEFING) {
-                    textOffset
-                        = UI::Drawing::RenderMissionObjectivesUnk() - DAT_WindowAndDirectDraw.mainMenuBorderHeight - 30;
+                    textOffset = OpenSHC::UI::MenuViews::ScenarioDescription::RenderMissionObjectivesUnk()
+                        - DAT_WindowAndDirectDraw.mainMenuBorderHeight - 30;
                 }
                 if (DAT_00ed2798 == UI::Enums::SDP_OBJECTIVES) {
-                    UI::Drawing::RenderMissionObjectivesUnk();
+                    OpenSHC::UI::MenuViews::ScenarioDescription::RenderMissionObjectivesUnk();
                     return;
                 }
                 if (DAT_00ed2798 == UI::Enums::SDP_HINTS) {

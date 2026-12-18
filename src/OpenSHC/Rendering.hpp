@@ -11,6 +11,10 @@
 namespace OpenSHC {
 namespace Rendering {
 
+    void __cdecl InitBlendFilterArraysUnk();
+
+    void __cdecl RenderTerrainTilesCenterPiece();
+
     void __cdecl ApplyBlending(int param_1);
 
     void __cdecl BlitMapImageWithVerticalClip();

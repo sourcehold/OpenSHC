@@ -2,7 +2,6 @@
 
 #include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/Units/EuroRecruitableState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"

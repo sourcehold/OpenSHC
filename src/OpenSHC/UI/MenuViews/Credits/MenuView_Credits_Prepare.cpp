@@ -3,7 +3,7 @@
 #include "OpenSHC/Text/TextEditorState.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
@@ -50,7 +50,7 @@ namespace UI {
                 INT_00b960d0 = timeGetTime();
                 DAT_00b95b70 = 0;
                 DAT_00b9610c = 1;
-                OpenSHC::UI::Helpers::LoadTGX_shc_back();
+                OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
                 INT_00b960d4 = timeGetTime();
                 DAT_PencilRenderCore.drawColorBox(0, 0, DAT_WindowAndDirectDraw.resolutionX,
                     DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);

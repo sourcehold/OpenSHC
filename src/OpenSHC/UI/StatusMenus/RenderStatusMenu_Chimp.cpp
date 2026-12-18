@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/BuildingMenus.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -78,12 +79,12 @@ namespace UI {
                     DAT_MenuHandlerState.x + 160, DAT_MenuHandlerState.y + 486, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE);
             }
             // what the unit is doing; written in both arms, as the original evaluates the arguments in each
-            OpenSHC::UI::Drawing::RenderPeasantMenu_CurrentActionUnk(
+            OpenSHC::UI::BuildingMenus::RenderPeasantMenu_CurrentActionUnk(
                 unitID, DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 521);
         } else {
             renderTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_CHIMP_NAMES, type, DAT_MenuHandlerState.x + 140,
                 DAT_MenuHandlerState.y + 481, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
-            OpenSHC::UI::Drawing::RenderPeasantMenu_CurrentActionUnk(
+            OpenSHC::UI::BuildingMenus::RenderPeasantMenu_CurrentActionUnk(
                 unitID, DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 521);
         }
         // the comment, chosen once per selected unit; these types have none

@@ -4,6 +4,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuViews/InGamePanel.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
@@ -415,7 +416,8 @@ namespace UI {
                 int const percentageX = DAT_TextManagerObject.currentXOffset_0x0 + DAT_ButtonX + scroll + 28;
                 if (percentageX + 20 > DAT_TextManagerObject.textClipMin
                     && percentageX < DAT_TextManagerObject.textClipMax) {
-                    Drawing::TransformAndRenderPercentage(percentageX, DAT_ButtonY, percentage, FALSE);
+                    OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                        percentageX, DAT_ButtonY, percentage, FALSE);
                 }
                 DAT_TextureRenderCoreObject.renderGMWithAlphaMask(
                     IO::Graphics::GID_INTERFACE_ICONS_2, 206, 124, 578, IO::Graphics::GID_INTERFACE_ICONS_2, 208, 0);

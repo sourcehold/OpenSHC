@@ -4,7 +4,9 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
+#include "OpenSHC/UI/MenuViews/EditScenario.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -34,7 +36,7 @@ namespace UI {
         {
             // 3 is "Exit"
             if (button == 3) {
-                OpenSHC::UI::MenuItems::General::
+                OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 return;
             }
@@ -192,7 +194,7 @@ namespace UI {
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 return;
             }
-            OpenSHC::UI::Drawing::RenderScenarioButtonWithText(button);
+            OpenSHC::UI::MenuViews::EditScenario::RenderScenarioButtonWithText(button);
         }
 
     }

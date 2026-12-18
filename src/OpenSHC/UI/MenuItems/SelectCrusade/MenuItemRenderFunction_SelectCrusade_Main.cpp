@@ -1,5 +1,6 @@
 #include "../SelectCrusade.func.hpp"
 
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -22,7 +23,7 @@ namespace UI {
                 if (DAT_ButtonCurrentlyInteracting != FALSE) {
                     DAT_HighlightedSkirmishType = skirmishType;
                 }
-                OpenSHC::UI::MenuItems::General::
+                OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             }
 

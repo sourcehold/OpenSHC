@@ -7,7 +7,6 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -75,7 +74,8 @@ namespace UI {
                     INT_00b960cc = 2;
                     DAT_MenuModalComposition2.setSliderParameters(20, 90, DAT_GameSynchronyState.skirmishGameSpeedLevel,
                         (undefined*)&DAT_GameSynchronyState.skirmishGameSpeedLevel,
-                        (Util::FunctionTypes::NoArgCallback*)UI::Helpers::CallbackSetMultiplayerSpeedLevel);
+                        (Util::FunctionTypes::NoArgCallback*)
+                            OpenSHC::UI::MenuItems::LobbyMenu::CallbackSetMultiplayerSpeedLevel);
                     DAT_MenuModalComposition2.setExtraActiveModalDialog(
                         (UI::Enums::MenuModalType)23, DAT_ButtonX + 72, DAT_ButtonY + 4);
                 }

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
@@ -18,7 +19,7 @@ namespace UI {
         {
             DAT_PencilRenderCore.drawColorBox(
                 0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
-            UI::Drawing::DrawOuterMenuBorder();
+            OpenSHC::UI::MenuViews::General::DrawOuterMenuBorder();
             int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
             int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
             Menu* const menu = DAT_MenuHandlerState.currentMenu;

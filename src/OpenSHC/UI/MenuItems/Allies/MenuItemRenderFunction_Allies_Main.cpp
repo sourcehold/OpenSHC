@@ -5,6 +5,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -62,7 +63,7 @@ namespace UI {
                             == player)
                     || DAT_GameState.playerDataArray[player].isNotNervousByEnemyTroopValue) {
                     DAT_ButtonUnknownZero = FALSE;
-                    OpenSHC::UI::Drawing::RenderButtonImageWithBlending();
+                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderButtonImageWithBlending();
                     return;
                 }
                 DAT_ButtonUnknownZero = TRUE;
@@ -348,7 +349,8 @@ namespace UI {
                 return;
             }
             // above 19, and -1: a plain button (moved before the portraits, the match is lost)
-            OpenSHC::UI::Drawing::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
+            OpenSHC::UI::MenuItems::ButtonRenderers::
+                RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
             if (!DAT_ButtonCurrentlyInteracting) {
                 return;
             }

@@ -1,5 +1,6 @@
 #include "../BuildMenu.func.hpp"
 
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 
@@ -22,7 +23,7 @@ namespace UI {
                     return;
                 }
                 DAT_ButtonUnknownZero = 0;
-                OpenSHC::UI::MenuItems::General::
+                OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             }
 

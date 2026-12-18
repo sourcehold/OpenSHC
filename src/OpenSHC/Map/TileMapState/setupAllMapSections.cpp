@@ -11,6 +11,7 @@
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -111,7 +112,7 @@ namespace Map {
         DAT_MinimapViewState.setTileColorsDependingOnMapSize(0, 100);
         DAT_MinimapViewState.setMapPropertyDependingOnMapSize(0, 100);
         DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
-        OpenSHC::Map::ResetSomeValuesFunctionUnk();
+        OpenSHC::UI::MenuItems::General::ResetSomeValuesFunctionUnk();
     }
 
 }

@@ -4,7 +4,8 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/InGameMenu.func.hpp"
+#include "OpenSHC/UI/MenuViews/InGamePanel.func.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -47,11 +48,11 @@ namespace UI {
             if (2000 < now - DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange) {
                 int rations = DAT_GameState.playerDataArray[playerID].rationsSetting3;
                 if (rations == 4) {
-                    OpenSHC::UI::Helpers::SetTaxesSetting_unknown(2);
+                    OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(2);
                 } else if (rations == 0) {
-                    OpenSHC::UI::Helpers::SetTaxesSetting_unknown(3);
+                    OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(3);
                 } else {
-                    OpenSHC::UI::Helpers::SetTaxesSetting_unknown(1);
+                    OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(1);
                 }
             }
             now = timeGetTime();
@@ -173,7 +174,7 @@ namespace UI {
                 popularity = -200;
             }
         }
-        OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+        OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
             DAT_MenuHandlerState.x + 520, DAT_MenuHandlerState.y + 483, popularity, FALSE);
         int months = DAT_GameState.playerDataArray[playerID].foodStorageLevel;
         if (months != -1) {
@@ -236,7 +237,7 @@ namespace UI {
         } else if (varieties == 4) {
             popularity = 75;
         }
-        OpenSHC::UI::Drawing::TransformAndRenderPercentage(
+        OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
             DAT_MenuHandlerState.x + 60 + eatenWidth, DAT_MenuHandlerState.y + 568, popularity, FALSE);
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }

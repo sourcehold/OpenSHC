@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/Campaign.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -16,7 +16,8 @@ namespace UI {
             void MenuView_Unknown26_CampaignRelatedUnk_Prepare()
             {
                 OpenSHC::UI::Credits::ResetCredits();
-                OpenSHC::UI::Helpers::BuildIntroLogoSequence(DAT_GameCore.missionNumber1to20, DAT_GameCore.section1066);
+                OpenSHC::UI::MenuItems::Campaign::BuildIntroLogoSequence(
+                    DAT_GameCore.missionNumber1to20, DAT_GameCore.section1066);
                 OpenSHC::Util::Timing::TicksStartCounter();
             }
 

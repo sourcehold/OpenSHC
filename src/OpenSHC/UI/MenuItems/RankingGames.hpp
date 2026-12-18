@@ -16,6 +16,8 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            int __cdecl ComputeSkMasterScore(int playerID);
+
             void __cdecl Skirmish_SortAIOpponentOrder(int reverseOrder);
 
             void __cdecl Skirmish_PrepareLeaderboardView();

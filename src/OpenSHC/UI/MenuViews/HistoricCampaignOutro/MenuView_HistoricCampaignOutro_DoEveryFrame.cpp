@@ -5,7 +5,7 @@
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -45,23 +45,24 @@ namespace UI {
                 if (OpenSHC::Util::Timing::TicksSinceCounterStart() == 0) {
                     return;
                 }
-                UI::Drawing::RenderGfxHelperUnk(0, 0, 0);
-                UI::Drawing::RenderHistoryBookEdgeUnk();
+                OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
+                OpenSHC::UI::MenuViews::Campaign::RenderHistoryBookEdgeUnk();
                 int blendStrength = 0;
                 if (DAT_00ed2780 == 1) {
                     blendStrength = 31 - (int)FLOAT_00ec0834;
                 } else if (DAT_00ed2780 == 2) {
                     blendStrength = (int)FLOAT_00ec0834;
                 }
-                UI::Drawing::DrawLoadedMenuStringHelperWithBlending(0, 300, 150, 600, 0, 15, FALSE, blendStrength);
+                OpenSHC::UI::MenuViews::Campaign::DrawLoadedMenuStringHelperWithBlending(
+                    0, 300, 150, 600, 0, 15, FALSE, blendStrength);
                 DAT_TextManagerObject.renderMultilineText5Unk(DAT_ArrayOfStoredMenuStrings[1],
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 280, 740, 0, 17, blendStrength);
                 if (DAT_00ed2780 == 0) {
-                    UI::Drawing::RenderGfxHelperUnk(DAT_00eb0b20, 43, 63);
+                    OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(DAT_00eb0b20, 43, 63);
                 }
                 if (DAT_00ed2780 != 0) {
-                    UI::Drawing::RenderMenuGfxHelper(DAT_00eb0b20, 43, 63, blendStrength);
+                    OpenSHC::UI::MenuViews::Campaign::RenderMenuGfxHelper(DAT_00eb0b20, 43, 63, blendStrength);
                 }
                 if (DAT_00ed2780 == 0) {
                     return;

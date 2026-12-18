@@ -5,7 +5,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -42,7 +42,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042AE90
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_NonBoxedButtons(int buttonID, ...)
         {
-            if (OpenSHC::UI::Helpers::AModalDialogIsActiveButIsNotQuitting()) {
+            if (OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                 return;
             }
             // while the round table or an AI lord select is open, only some buttons stay live
@@ -109,18 +109,18 @@ namespace UI {
                 }
                 if (DAT_GameSynchronyState.checkPlayerSetValid() >= 2 && allReady) {
                     // the fade written the long way round, for the match; it comes back to the blend strength itself
-                    OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
                         (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 } else {
                     DAT_ButtonCurrentlyInteracting = FALSE;
-                    OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
                         (DAT_ButtonBackgroundBlendStrength - 32) * 16 / 32 + 32);
                 }
                 break;
             }
             // 2: Main Menu (leave the lobby), always lit
             case 2:
-                OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 break;
             // 3: a Ready text button (its click toggles ready, as -20's does); the text is lighter while it is
@@ -161,7 +161,7 @@ namespace UI {
                     == 0) {
                     ++DAT_CurrentButtonGmDataIndex;
                 }
-                OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 break;
             // 4: the host's Launch Game button, lit once every human player is ready, checkPlayerSetValid gives 2 or
@@ -193,7 +193,7 @@ namespace UI {
                     DAT_ButtonCurrentlyInteracting = FALSE;
                     strength = 16;
                 }
-                OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
                     32 - (32 - DAT_ButtonBackgroundBlendStrength) * strength / 32);
                 break;
             }
@@ -253,7 +253,7 @@ namespace UI {
                     DAT_ButtonUnknownZero = TRUE;
                     break;
                 }
-                OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 break;
             }

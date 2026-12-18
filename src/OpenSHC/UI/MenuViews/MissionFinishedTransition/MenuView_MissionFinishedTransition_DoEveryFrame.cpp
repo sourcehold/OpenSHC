@@ -11,7 +11,9 @@
 #include "OpenSHC/UI/MenuItems/CustomScenarios.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/MainMenu.func.hpp"
+#include "OpenSHC/UI/MenuItems/OnlineVoteQuitAndQuitGame.func.hpp"
 #include "OpenSHC/UI/MenuItems/SelectCrusade.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -55,7 +57,7 @@ namespace UI {
                         (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height)
                             / 2);
                 }
-                OpenSHC::UI::Drawing::RenderGreatestLordScreen();
+                OpenSHC::UI::MenuViews::Campaign::RenderGreatestLordScreen();
             }
             // a flag, not a goto: the timed-out path skips the return below
             BOOLEnum waitedLongEnough = FALSE;
@@ -209,7 +211,8 @@ namespace UI {
                     DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_RANKING_GAMES, 0);
                 } else {
                     DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
-                    OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                    OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
+                        MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
                     if (DAT_GameSynchronyState.isHost) {
                         SEC_SkirmishLobbySetupStructure.restoreSkirmishLobbySetup();
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);

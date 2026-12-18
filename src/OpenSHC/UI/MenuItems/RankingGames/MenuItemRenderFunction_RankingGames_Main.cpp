@@ -2,6 +2,7 @@
 
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -72,7 +73,7 @@ namespace UI {
                     return;
                 }
             }
-            OpenSHC::UI::MenuItems::General::
+            OpenSHC::UI::MenuItems::ButtonRenderers::
                 MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
         }
 

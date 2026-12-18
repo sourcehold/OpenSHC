@@ -19,6 +19,8 @@ namespace UI {
 
             void __cdecl MenuItemRenderFunction_AiLordSelect_Main(int param_1, ...);
 
+            void __cdecl SyncPlayerGroupArrays();
+
         } // namespace AiLordSelect
     } // namespace MenuItems
 } // namespace UI

@@ -3,7 +3,6 @@
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -109,7 +108,8 @@ namespace UI {
                     if (DAT_GameState.mapAndTime.difficulty >= 4) {
                         DAT_GameState.mapAndTime.difficulty = 0;
                     }
-                    OpenSHC::UI::Helpers::SomeSiegeRelatedCopying(DAT_GameState.mapAndTime.difficulty);
+                    OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeRelatedCopying(
+                        DAT_GameState.mapAndTime.difficulty);
                 }
                 return;
             case 74:

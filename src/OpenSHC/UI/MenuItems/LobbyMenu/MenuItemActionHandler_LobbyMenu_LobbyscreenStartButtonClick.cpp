@@ -7,6 +7,7 @@
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
+#include "OpenSHC/UI/MenuItems/OnlineVoteQuitAndQuitGame.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -93,7 +94,8 @@ namespace UI {
                     DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
                     DAT_UserTextHandlerState.resetToTextIndex(9);
                     DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
-                    OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                    OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
+                        MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
                     if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE
                         || DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT
                         || DAT_MenuModalComposition1.activeModalDialogID

@@ -138,10 +138,11 @@ namespace Map {
             }
         }
         // AI tribe type 23 and unit logic state 5 have no constants.
+        DAT_TroopValueState.addUnitToNewTribe(unitID, DAT_BuildingsState.buildings[DAT_CurrentBuildingID].attackWave,
+            (OpenSHC::AI::Tribes::AITribeType)23, owner);
+        DAT_UnitsState.units[unitID].logicalState = 5;
         DAT_UnitsState.units[unitID].unknownSiegeTentRelated02
             = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unknownSiegeTentRelated01 + 1;
-        DAT_UnitsState.units[unitID].logicalState = 5;
-        DAT_TroopValueState.addUnitToNewTribe(unitID, attackWave, (OpenSHC::AI::Tribes::AITribeType)23, owner);
         if (DAT_GameSynchronyState.currentGameMode == 99) {
             DAT_UnitsState.units[unitID].siegeTargetPlayerID = DAT_GameState.playerDataArray[owner].attackedPlayerID;
         }

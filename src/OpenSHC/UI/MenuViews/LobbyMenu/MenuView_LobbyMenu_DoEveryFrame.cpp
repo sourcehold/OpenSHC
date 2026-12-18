@@ -9,7 +9,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
@@ -77,7 +77,7 @@ namespace UI {
                 }
             }
 
-            if (!OpenSHC::UI::Helpers::AModalDialogIsActiveButIsNotQuitting()) {
+            if (!OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 DAT_PencilRenderCore.drawBorderedBoxWithCustomBlendedBackground(
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 5,
@@ -179,14 +179,14 @@ namespace UI {
                         DAT_GameSynchronyState.queueCommand(
                             OpenSHC::Synchrony::GCT_TRIGGER_LOBBY_PLAYER_INFORMATION_REFRESH);
                     } else if (INT_00b95958 == 0) {
-                        OpenSHC::UI::Drawing::DisplayMapDescriptionAndAllocatePlayersToSlots();
+                        OpenSHC::UI::MenuItems::LobbyMenu::DisplayMapDescriptionAndAllocatePlayersToSlots();
                     }
                 }
 
                 if (DAT_GameSynchronyState.reparseMaps) {
                     int const playerCount = DAT_GameSynchronyState.countOccupiedPlayerSlots();
                     DAT_MouseState.waitCursorToggle = 1;
-                    OpenSHC::UI::Helpers::SetCursorDependingOnProgramState();
+                    OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState();
                     DAT_GameSynchronyState.reparseMaps = FALSE;
                     DAT_ResourceManager.mapNames_syncLoadedMapNames();
                     if (DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected != -1) {
@@ -296,7 +296,7 @@ namespace UI {
                         OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectTable(
                             DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected);
                         if (!DAT_GameSynchronyState.isHost) {
-                            OpenSHC::UI::Drawing::DisplayMapDescriptionAndAllocatePlayersToSlots();
+                            OpenSHC::UI::MenuItems::LobbyMenu::DisplayMapDescriptionAndAllocatePlayersToSlots();
                         }
                         DAT_MenuModalComposition1.activeModalDialogID = openDialog;
                     }

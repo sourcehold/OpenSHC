@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -41,14 +42,14 @@ namespace UI {
                     if (DAT_TextureRenderCoreObject.unknownSfxAndGmRelatedFlag && button < 5) {
                         DAT_CurrentButtonGmDataIndex = 353;
                     }
-                    General::
+                    OpenSHC::UI::MenuItems::ButtonRenderers::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 } else {
                     // under this flag buttons 1 to 4 use button picture 353, as MainMenu_Main does
                     if (DAT_TextureRenderCoreObject.unknownSfxAndGmRelatedFlag && button < 5) {
                         DAT_CurrentButtonGmDataIndex = 353;
                     }
-                    General::
+                    OpenSHC::UI::MenuItems::ButtonRenderers::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                     DAT_CurrentButtonPictureInGm
                         = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;

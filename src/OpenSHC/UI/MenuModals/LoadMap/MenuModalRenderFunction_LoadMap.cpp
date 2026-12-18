@@ -1,7 +1,6 @@
 #include "../LoadMap.func.hpp"
 
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 

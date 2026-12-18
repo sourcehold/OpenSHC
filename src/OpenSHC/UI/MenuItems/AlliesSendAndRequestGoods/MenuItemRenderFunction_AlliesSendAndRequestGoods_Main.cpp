@@ -4,6 +4,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -145,13 +146,14 @@ namespace UI {
             }
             // the amount buttons
             if (actionParam >= 100) {
-                OpenSHC::UI::Drawing::RenderButtonImageWithBlending();
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderButtonImageWithBlending();
                 return;
             }
             if (actionParam < 50) {
                 return;
             }
-            OpenSHC::UI::Drawing::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
+            OpenSHC::UI::MenuItems::ButtonRenderers::
+                RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
             if (actionParam == 50) {
                 DAT_TextManagerObject.renderNumber2(10, DAT_ButtonX + 18, DAT_ButtonY + 16, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);

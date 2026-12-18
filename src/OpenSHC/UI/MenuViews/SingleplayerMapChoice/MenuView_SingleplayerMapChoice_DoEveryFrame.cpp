@@ -7,7 +7,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/SinglePlayerMapChoice.func.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
 #include "OpenSHC/Map/MapLockState.hpp"
@@ -64,7 +64,7 @@ namespace UI {
                 if (DAT_GameSynchronyState.reparseMaps) {
                     DAT_GameSynchronyState.reparseMaps = FALSE;
                     DAT_MouseState.waitCursorToggle = 1;
-                    OpenSHC::UI::Helpers::SetCursorDependingOnProgramState();
+                    OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState();
                     DAT_ResourceManager.mapNames_syncLoadedMapNames();
                     int count = 0;
                     int selected = -1;

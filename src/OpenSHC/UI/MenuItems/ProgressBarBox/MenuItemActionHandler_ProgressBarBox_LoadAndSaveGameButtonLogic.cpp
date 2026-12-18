@@ -18,6 +18,7 @@
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuModals/ProgressBarBox.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
@@ -108,7 +109,7 @@ namespace UI {
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
                 DAT_UserTextHandlerState.allowUserTextInput = 1;
                 DAT_SFXState.playSpeechSFX(OpenSHC::Audio::SFX::SEID_GENERAL_SAVING);
-                FilePackagerObj.loadAndSaveBarFunc = OpenSHC::UI::Drawing::RenderLoadAndSaveBar;
+                FilePackagerObj.loadAndSaveBarFunc = OpenSHC::UI::MenuModals::ProgressBarBox::RenderLoadAndSaveBar;
                 FilePackagerObj.writeMapOrSaveFile(DAT_MapDefinedData.MapSectionAddressArray);
                 INT_00b95b64 = 1;
                 DAT_WallAndPitchState.countdown = 0;
@@ -177,7 +178,7 @@ namespace UI {
                 DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);
                 DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2);
                 DAT_SFXState.playSpeechSFX(OpenSHC::Audio::SFX::SEID_GENERAL_LOADING);
-                FilePackagerObj.loadAndSaveBarFunc = OpenSHC::UI::Drawing::RenderLoadAndSaveBar;
+                FilePackagerObj.loadAndSaveBarFunc = OpenSHC::UI::MenuModals::ProgressBarBox::RenderLoadAndSaveBar;
                 FilePackagerObj.readMapOrSavFile(DAT_MapDefinedData.MapSectionAddressArray);
                 INT_00b95b64 = 1;
                 DAT_GameCore.isBinkVideoPlaying = FALSE;

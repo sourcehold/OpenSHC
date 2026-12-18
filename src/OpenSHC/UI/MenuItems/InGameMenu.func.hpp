@@ -8,4 +8,6 @@
 
 #pragma once
 
+#include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
 #include "OpenSHC/UI/MenuItems/InGameMenu.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
