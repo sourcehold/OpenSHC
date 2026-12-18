@@ -21,8 +21,7 @@ namespace Map {
         BOOLEnum PathFindingState::findAIZoneWithFlags(int maxDistance, uint ySpace, uint y, byte aiInfoFlags)
         {
             this->calculations += 1;
-            if (ySpace > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(ySpace, y)) {
                 return FALSE;
             }
             this->searchGeneration += 1;

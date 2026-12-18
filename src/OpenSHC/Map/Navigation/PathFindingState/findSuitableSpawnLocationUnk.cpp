@@ -19,11 +19,9 @@ namespace Map {
         BOOLEnum PathFindingState::findSuitableSpawnLocationUnk(
             int x, int y, int x2, int y2, int maxIterations, BOOLEnum continuePreviousSearch)
         {
-            // An else-if chain with empty arms keeps the single early return inline behind the three
-            // tests like the original; guards with their own returns place it at the end of the function.
-            if ((uint)x > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if ((uint)y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            // An empty arm keeps the single early return inline behind the test like the original; a guard
+            // with its own return places it at the end of the function.
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             } else {
                 // an unreachable target caps the search
                 if (x2 != -1

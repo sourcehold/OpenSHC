@@ -129,8 +129,7 @@ namespace Map {
             this->grid[cellX][cellY].field_0x3c = 1;
             uint const tileX = cellX * 10 + 5;
             uint const tileY = cellY * 10 + 5;
-            if (tileX <= 399 && tileY <= 399
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * 400 + tileX] != '\0') {
+            if (DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
                 DAT_PathFindingState.pathFindingDeerAndLionsUnk(areaID, tileX, tileY);
                 DAT_TribesState.tribes[tribeID].rallyPointArray[DAT_TribesState.tribes[tribeID].rallyPointCount][0]
                     = (short)DAT_PathFindingState.climbX;

@@ -19,13 +19,11 @@ namespace Map {
         undefined4 PathFindingState::findBestAdjacentClimbTileToTarget(
             int param_1, uint param_2, uint param_3, uint param_4, uint param_5)
         {
-            bool const startOnMap = param_2 <= MC_MAP_XY_LIMIT_MIN_1 && param_3 <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[param_3 * MC_MAP_XY_LIMIT + param_2] != 0;
+            bool const startOnMap = DAT_ViewportRenderState.xyAreValid(param_2, param_3);
             if (!startOnMap) {
                 return FALSE;
             }
-            bool const targetOnMap = param_4 <= MC_MAP_XY_LIMIT_MIN_1 && param_5 <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[param_5 * MC_MAP_XY_LIMIT + param_4] != 0;
+            bool const targetOnMap = DAT_ViewportRenderState.xyAreValid(param_4, param_5);
             if (!targetOnMap) {
                 return FALSE;
             }

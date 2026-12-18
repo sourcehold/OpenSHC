@@ -312,15 +312,7 @@ namespace Map {
             this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
             uint const tileX = this->buildingX + x;
             uint const tileY = this->buildingY + y;
-            if (tileX > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                this->buildingPlacementFail = BPFS_OFF_MAP;
-                return;
-            }
-            if (tileY > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                this->buildingPlacementFail = BPFS_OFF_MAP;
-                return;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
                 this->buildingPlacementFail = BPFS_OFF_MAP;
                 return;
             }

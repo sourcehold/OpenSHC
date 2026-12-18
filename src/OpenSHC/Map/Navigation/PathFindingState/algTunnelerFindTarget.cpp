@@ -44,8 +44,7 @@ namespace Map {
             this->ALG_TargetTile = 0;
             this->ALG_TargetY = 0;
             this->ALG_TargetX = 0;
-            if ((uint)originX > MC_MAP_XY_LIMIT_INCLUSIVE || (uint)originY > MC_MAP_XY_LIMIT_INCLUSIVE
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[originY * MC_MAP_XY_LIMIT + originX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(originX, originY)) {
                 return;
             }
             this->searchGeneration++;

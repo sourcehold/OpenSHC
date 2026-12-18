@@ -28,9 +28,7 @@ namespace Map {
             for (; index < candidateCount; ++index) {
                 uint const candidateX = DAT_UnitSelectionDefinedData.field_0xcc4[index].x + x;
                 uint const candidateY = DAT_UnitSelectionDefinedData.field_0xcc4[index].y + y;
-                if (candidateX <= Map::MC_MAP_XY_LIMIT_INCLUSIVE && candidateY <= Map::MC_MAP_XY_LIMIT_INCLUSIVE
-                    && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[candidateY * Map::MC_MAP_XY_LIMIT + candidateX]
-                        != 0) {
+                if (DAT_ViewportRenderState.xyAreValid(candidateX, candidateY)) {
                     if (this->isTribePathToDestinationClear(tribeID, x, y, candidateX, candidateY)) {
                         this->giveTribeMoveInstruction(
                             tribeID, candidateX, candidateY, 0, 0, Map::Units::Instructions::UMSE_0);

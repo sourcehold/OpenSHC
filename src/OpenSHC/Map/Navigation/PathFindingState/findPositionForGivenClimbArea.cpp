@@ -14,8 +14,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00497690
         void PathFindingState::findPositionForGivenClimbArea(int area, uint ySpace, uint y)
         {
-            if (ySpace > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(ySpace, y)) {
                 return;
             }
             int _baseTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + ySpace;

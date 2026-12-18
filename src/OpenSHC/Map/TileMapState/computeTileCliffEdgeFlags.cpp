@@ -46,8 +46,7 @@ namespace Map {
             uint const neighbourY = offset.y + y;
             uint const neighbourX = offset.x + x;
             heights[i] = height;
-            if (neighbourX > MC_MAP_XY_LIMIT_INCLUSIVE || neighbourY > MC_MAP_XY_LIMIT_INCLUSIVE
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[neighbourY * MC_MAP_XY_LIMIT + neighbourX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(neighbourX, neighbourY)) {
                 continue;
             }
             int const neighbour = DAT_ViewportRenderState.translationMatrix[neighbourY].addXgetTile + offset.x + x;

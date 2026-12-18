@@ -12,10 +12,7 @@ namespace Map {
     {
         this->buildingMinHeight = 1000;
         this->buildingMaxHeight = 0;
-        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            return;
-        }
-        if (!DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]) {
+        if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             return;
         }
 
@@ -24,8 +21,7 @@ namespace Map {
             this->getBuildingSizeIndexMappingData(buildingSizeTileIndex, buildingWidthAndHeight);
             uint footprintY = this->buildingY + y;
             uint footprintX = this->buildingX + x;
-            if (footprintX <= MC_MAP_XY_LIMIT_INCLUSIVE && footprintY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[footprintY * MC_MAP_XY_LIMIT + footprintX]) {
+            if (DAT_ViewportRenderState.xyAreValid(footprintX, footprintY)) {
                 int const height = this->HeightLayer[DAT_ViewportRenderState.translationMatrix[footprintY].addXgetTile
                     + this->buildingX + x];
                 if (height > this->buildingMaxHeight) {

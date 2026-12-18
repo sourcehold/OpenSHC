@@ -27,8 +27,7 @@ namespace Map {
         y += DAT_EntityDefinedData.XYOffsetsInAllDirections[random & 0x3f][1];
         uint const tileX = x / 8;
         uint const tileY = y / 8;
-        bool const onMap = tileX <= MC_MAP_XY_LIMIT_INCLUSIVE && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
-            && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] != 0;
+        bool const onMap = DAT_ViewportRenderState.xyAreValid(tileX, tileY);
         if (!onMap) {
             return 0;
         }

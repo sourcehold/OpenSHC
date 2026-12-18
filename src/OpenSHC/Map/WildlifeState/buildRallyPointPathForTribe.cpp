@@ -109,8 +109,7 @@ namespace Map {
                 this->grid[cellX][cellY].field_0x3c = 1;
                 uint const tileY = cellY * 10 + 5;
                 uint const tileX = cellX * 10 + 5;
-                if (tileX <= MC_MAP_XY_LIMIT_INCLUSIVE && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] != 0) {
+                if (DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
                     DAT_TribesState.tribes[tribeID].rallyPointArray[DAT_TribesState.tribes[tribeID].rallyPointCount][0]
                         = (short)cellX * 10 + 5;
                     DAT_TribesState.tribes[tribeID].rallyPointArray[DAT_TribesState.tribes[tribeID].rallyPointCount][1]

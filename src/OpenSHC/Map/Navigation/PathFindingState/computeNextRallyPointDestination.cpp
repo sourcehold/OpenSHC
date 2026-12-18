@@ -21,8 +21,7 @@ namespace Map {
             this->ALG_ResultTile = 0;
             this->ALG_ResultY = 0;
             this->ALG_ResultX = 0;
-            if (xPos <= MC_MAP_XY_LIMIT_MIN_1 && yPos <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[yPos * MC_MAP_XY_LIMIT + xPos] != 0) {
+            if (DAT_ViewportRenderState.xyAreValid(xPos, yPos)) {
                 this->searchGeneration += 1;
                 if (Enums::PFC_SEARCH_GENERATION_LIMIT < this->searchGeneration) {
                     this->searchGeneration = 1;

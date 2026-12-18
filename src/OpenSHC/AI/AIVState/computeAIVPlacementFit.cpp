@@ -42,9 +42,7 @@ namespace AI {
                 ++this->buildingCounter;
                 uint const realX = this->aivs[playerID].keepXOffset + x;
                 uint const realY = this->aivs[playerID].keepYOffset + y;
-                if (realX > OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1 || realY > OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-                    || !DAT_ViewportRenderState
-                        .DAT_BinaryTileMap400x400[realY * OpenSHC::Map::MC_MAP_XY_LIMIT + realX]) {
+                if (!DAT_ViewportRenderState.xyAreValid(realX, realY)) {
                     continue;
                 }
                 int const tile = DAT_ViewportRenderState.translationMatrix[realY].addXgetTile + realX;

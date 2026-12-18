@@ -15,14 +15,10 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00500980
     BOOLEnum TileMapState::findNearestValidDigTileNearTarget(int x1, int y1, int x2, int y2)
     {
-        if (x1 < 0 || x1 > MC_MAP_XY_LIMIT_INCLUSIVE || y1 < 0 || y1 > MC_MAP_XY_LIMIT_INCLUSIVE) {
+        if (!DAT_ViewportRenderState.xyAreValid(x1, y1)) {
             return FALSE;
         }
-        if (!DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1]) {
-            return FALSE;
-        }
-        if (x2 < 0 || x2 > MC_MAP_XY_LIMIT_INCLUSIVE || y2 < 0 || y2 > MC_MAP_XY_LIMIT_INCLUSIVE
-            || !DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2]) {
+        if (!DAT_ViewportRenderState.xyAreValid(x2, y2)) {
             return FALSE;
         }
 

@@ -29,10 +29,7 @@ namespace Map {
         {
             int _bestCost = 1000;
             int _bestTile = 0;
-            if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return 1000;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 return 1000;
             }
             this->calculations++;

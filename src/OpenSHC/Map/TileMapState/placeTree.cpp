@@ -33,10 +33,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00515DA0
     void TileMapState::placeTree(uint x, uint y, MappersEnumShort treeType)
     {
-        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            return;
-        }
-        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+        if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             return;
         }
 

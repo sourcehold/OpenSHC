@@ -37,12 +37,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004381D0
     void Actions::PlaceUnit()
     {
-        if (DAT_TileMapState.DAT_ClickedTileX > OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-            || DAT_TileMapState.DAT_ClickedTileY > OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-            || DAT_ViewportRenderState
-                    .DAT_BinaryTileMap400x400[DAT_TileMapState.DAT_ClickedTileY * OpenSHC::Map::MC_MAP_XY_LIMIT
-                        + DAT_TileMapState.DAT_ClickedTileX]
-                == 0) {
+        if (!DAT_ViewportRenderState.xyAreValid(DAT_TileMapState.DAT_ClickedTileX, DAT_TileMapState.DAT_ClickedTileY)) {
             return;
         }
         int secondImageID = -1;

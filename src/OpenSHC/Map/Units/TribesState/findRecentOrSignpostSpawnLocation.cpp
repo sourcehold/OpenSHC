@@ -26,11 +26,7 @@ namespace Map {
                     uint const _spawnY = DAT_GameState.mapAndTime.lionLocationsXY[_slot].y;
                     *_outY = _spawnY;
                     uint const _candidateX = *_outX;
-                    if (_candidateX <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-                        && _spawnY <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-                        && DAT_ViewportRenderState
-                                .DAT_BinaryTileMap400x400[_spawnY * OpenSHC::Map::MC_MAP_XY_LIMIT + _candidateX]
-                            != 0
+                    if (DAT_ViewportRenderState.xyAreValid(_candidateX, _spawnY)
                         && !(DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.translationMatrix[_spawnY].addXgetTile
                                  + _candidateX]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE

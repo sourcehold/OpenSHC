@@ -56,7 +56,7 @@ namespace Map {
             int result = 1;
             this->entityArray[entityID].tile = tile;
             if (this->entityArray[entityID].entityType == Map::Entities::ET_SEAGULLUnk) {
-                if (x <= 399 && y <= 399 && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] != 0
+                if (DAT_ViewportRenderState.xyAreValid(x, y)
                     && !(DAT_TileMapState.LogicLayer[tile] & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
                     && this->entityArray[entityID].height > 0) {
                     this->entityArray[entityID].nextEntityOnThisTileByID = DAT_TileMapState.EntityLayer[tile];
@@ -66,11 +66,7 @@ namespace Map {
                 this->entityArray[entityID].tile = 0;
                 return 0;
             }
-            if (x > 399 || y > 399) {
-                this->entityArray[entityID].logicalState = Enums::ELS_REMOVE;
-                return 0;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 this->entityArray[entityID].logicalState = Enums::ELS_REMOVE;
                 return 0;
             }

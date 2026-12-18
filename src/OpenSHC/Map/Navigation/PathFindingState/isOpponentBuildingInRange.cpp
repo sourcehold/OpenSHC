@@ -23,10 +23,7 @@ namespace Map {
         BOOLEnum PathFindingState::isOpponentBuildingInRange(
             int playerID, int x, int y, int range, int param_5, int param_6, int keepRange)
         {
-            if ((uint)x > MC_MAP_XY_LIMIT_INCLUSIVE || (uint)y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return FALSE;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 return FALSE;
             }
             this->calculations++;

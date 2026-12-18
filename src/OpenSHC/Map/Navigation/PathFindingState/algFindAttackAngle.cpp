@@ -20,8 +20,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049F540
         int PathFindingState::algFindAttackAngle(int maxDistance200, uint x, uint y, int tribeID)
         {
-            bool const onMap = x <= MC_MAP_XY_LIMIT_MIN_1 && y <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            bool const onMap = DAT_ViewportRenderState.xyAreValid(x, y);
             if (!onMap) {
                 return 0;
             }

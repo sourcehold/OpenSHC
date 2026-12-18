@@ -33,13 +33,7 @@ namespace Map {
         {
             int _destIndex = 0;
             BOOLEnum const _assassinsTribe = DAT_TribesState.isTribeAllAssassins(tribeID);
-            if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return;
-            }
-            if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 return;
             }
             this->searchGeneration++;

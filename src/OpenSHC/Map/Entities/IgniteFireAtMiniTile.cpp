@@ -30,10 +30,7 @@ namespace Map {
         miniTileY += DAT_EntityDefinedData.XYOffsetsInAllDirections[randomJitter & 0x3f][1];
         uint const x = miniTileX / 8;
         uint const y = miniTileY / 8;
-        if (x > 399 || y > 399) {
-            return 0;
-        }
-        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+        if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             return 0;
         }
         int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;

@@ -25,8 +25,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A97D0
         void PathFindingState::traceAndCommitPathPlan(uint ySpace, uint y, uint x2, uint y2, int param_5)
         {
-            if (ySpace <= 399 && y <= 399 && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + ySpace] != '\0'
-                && x2 <= 399 && y2 <= 399 && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y2 * 400 + x2] != '\0') {
+            if (DAT_ViewportRenderState.xyAreValid(ySpace, y) && DAT_ViewportRenderState.xyAreValid(x2, y2)) {
                 int curY = y2;
                 int next = 0;
                 int tileUnk = DAT_ViewportRenderState.translationMatrix[y2].addXgetTile + x2;

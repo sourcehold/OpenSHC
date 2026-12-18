@@ -18,13 +18,15 @@ namespace AI {
     {
         // What is left is the stack slot assignment: the frame is 0x24 on both sides and the slots are
         // permuted rather than shifted, so the set of locals is right and only their order is wrong. Score this
-        // function with `quick_diff -s`; without it the baseline reads 0.9842 against reccmp's 93.0, because
+        // function with `quick_diff -s`; without it the baseline read 0.9842 against reccmp's 93.0, because
         // the whole gap sits in the displacements -s is what keeps. Measured against that 0.9402 baseline:
         // declaring keepDefined after index 0.9376, selected before startY 0.9402, mapper before step 0.9402,
         // declaring realX before realY 0.9315, passing realY to xyAreValid instead of recomputing the
         // expression 0.8677, building the tile from realX/realY 0.6964. slot_weight.py reports the weights as
         // non-monotone here, so this is not a declaration-order tie-break; slot_map.py cannot aim it either -
         // its depth tracking drifts across this function's call-argument pushes and it says so.
+        // Testing the map bounds with xyAreValid, as computeAIVPlacementFit in the same unit does, raised reccmp
+        // to 95.3.
         BOOLEnum keepDefined = FALSE;
         FilePackagerObj.unpackAIVFile(DAT_AIVDefinedData.AIVSectionAddressArray,
             DAT_AIVDefinedData.AIVFileNames[this->aivs[aivID].aiType - 2][this->aivs[aivID].castleID]);
@@ -111,15 +113,7 @@ namespace AI {
                     }
                     int const realY = this->aivs[aivID].keepYOffset + y;
                     int const realX = this->aivs[aivID].keepXOffset + x;
-                    if (realX < 0 || realX > 399) {
-                        this->isHandled[index] = 1;
-                        continue;
-                    }
-                    if (realY < 0 || realY > 399) {
-                        this->isHandled[index] = 1;
-                        continue;
-                    }
-                    if (!DAT_ViewportRenderState.DAT_BinaryTileMap400x400[realY * 400 + realX]) {
+                    if (!DAT_ViewportRenderState.xyAreValid(realX, realY)) {
                         this->isHandled[index] = 1;
                         continue;
                     }

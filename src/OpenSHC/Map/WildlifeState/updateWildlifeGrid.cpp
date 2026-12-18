@@ -78,8 +78,7 @@ namespace Map {
                 for (int dx = 0; dx < MC_MAP_SECTOR_SIZE; dx++) {
                     uint const tileX = dx + x;
                     uint const tileY = dy + tileY10;
-                    if (tileX > MC_MAP_XY_LIMIT_INCLUSIVE || tileY > MC_MAP_XY_LIMIT_INCLUSIVE
-                        || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
+                    if (!DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
                         continue;
                     }
                     this->grid[gridX][gridY].firstMember++;

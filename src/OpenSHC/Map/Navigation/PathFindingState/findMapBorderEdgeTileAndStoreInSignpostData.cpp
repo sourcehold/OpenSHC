@@ -25,10 +25,7 @@ namespace Map {
             this->resultTile = 0;
             this->resultY = 0;
             this->resultX = 0;
-            if (x > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1) {
-                return;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 return;
             }
             ++this->searchGeneration;

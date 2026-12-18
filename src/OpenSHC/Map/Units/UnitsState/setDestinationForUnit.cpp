@@ -24,8 +24,7 @@ namespace Map {
             // check by unit type
             int _ableToClimbTowers = DAT_UnitPropertiesDefinedData.ABLE_TO_CLIMB_TOWERS[this->units[unitID].unitType];
             // a flag, not the whole test in the if (inline, the exit moves out of line and loses the match)
-            bool const _onMap = x <= MC_MAP_XY_LIMIT_INCLUSIVE && y <= MC_MAP_XY_LIMIT_INCLUSIVE
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            bool const _onMap = DAT_ViewportRenderState.xyAreValid(x, y);
             if (!_onMap) {
                 DAT_PathFindingState.allAssassinsUnk = 0;
                 return FALSE;

@@ -23,8 +23,7 @@ namespace Map {
             dword _candidate = 1000;
             int _bestScore = 1000;
             dword _bestTile = 0;
-            if (x > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 return _candidate;
             }
             this->calculations += 1;

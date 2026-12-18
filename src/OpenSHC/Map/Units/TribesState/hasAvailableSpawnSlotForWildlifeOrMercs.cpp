@@ -24,8 +24,7 @@ namespace Map {
                 if (i < 4) {
                     uint const spawnX = DAT_GameState.mapAndTime.rabbitSpawnXY[i][0];
                     uint const spawnY = DAT_GameState.mapAndTime.rabbitSpawnXY[i][1];
-                    if (spawnX <= 399 && spawnY <= 399
-                        && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[spawnY * 400 + spawnX] != 0) {
+                    if (DAT_ViewportRenderState.xyAreValid(spawnX, spawnY)) {
                         return TRUE;
                     }
                 } else if (DAT_GameState.mapAndTime.signpostIDs[i - 4] != 0) {

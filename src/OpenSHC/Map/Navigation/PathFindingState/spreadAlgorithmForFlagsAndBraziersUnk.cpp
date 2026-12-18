@@ -36,10 +36,7 @@ namespace Map {
         BOOLEnum PathFindingState::spreadAlgorithmForFlagsAndBraziersUnk(
             int playerID, uint x, uint y, int maxDistance, int destroyFound)
         {
-            if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return FALSE;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 return FALSE;
             }
             this->calculations++;

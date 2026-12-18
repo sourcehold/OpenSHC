@@ -17,10 +17,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049CD60
         BOOLEnum PathFindingState::findDirectNeighbourWalkableTile(uint ySpace, uint y)
         {
-            if (ySpace > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1) {
-                return FALSE;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(ySpace, y)) {
                 return FALSE;
             }
             int _rowTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + ySpace;
@@ -28,8 +25,7 @@ namespace Map {
                 uint _x
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_directionIndex].int_.xOffset + ySpace;
                 uint _y = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_directionIndex].int_.yOffset + y;
-                if (_x <= MC_MAP_XY_LIMIT_MIN_1 && _y <= MC_MAP_XY_LIMIT_MIN_1
-                    && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[_y * MC_MAP_XY_LIMIT + _x] != 0) {
+                if (DAT_ViewportRenderState.xyAreValid(_x, _y)) {
                     int _tile = DAT_TileMapState.directionTranslationMatrix[y][_directionIndex] + _rowTile;
                     uint _logic = DAT_TileMapState.LogicLayer[_tile];
                     if ((_logic

@@ -36,8 +36,7 @@ namespace Map {
                     x = DAT_GameState.mapAndTime.signpostsMapEdge[_slot - 4][0].x;
                     y = DAT_GameState.mapAndTime.signpostsMapEdge[_slot - 4][0].y;
                 }
-                if (x <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1 && y <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-                    && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * OpenSHC::Map::MC_MAP_XY_LIMIT + x] != 0) {
+                if (DAT_ViewportRenderState.xyAreValid(x, y)) {
                     int const _tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
                     if ((DAT_TileMapState.LogicLayer[_tile]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_WALL_OR_GATEHOUSE

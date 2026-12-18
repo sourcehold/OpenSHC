@@ -58,8 +58,7 @@ namespace Map {
             // projectiles come in from the right, unless that side is off the map
             int _side = 1;
             uint const _sideX = _startX + 100;
-            if (_sideX > MC_MAP_XY_LIMIT_INCLUSIVE || _startY > MC_MAP_XY_LIMIT_INCLUSIVE
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[_startY * MC_MAP_XY_LIMIT + _sideX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(_sideX, _startY)) {
                 _side = -1;
             }
             this->searchQueue.yQueue[0] = (short)_startY;
