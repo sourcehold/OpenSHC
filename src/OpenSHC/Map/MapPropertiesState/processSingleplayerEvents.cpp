@@ -14,8 +14,8 @@
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
+#include "OpenSHC/UI/MenuItems/OnlineVoteQuitAndQuitGame.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
@@ -239,7 +239,7 @@ namespace Map {
                     } else if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk) {
                         if (DAT_GameCore::instance.field_0x6c) {
                             DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 7;
-                            MACRO_CALL(UI::MenuItems::General_Func::
+                            MACRO_CALL(OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame_Func::
                                     MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(22);
                         } else {
                             if (DAT_GameState::instance

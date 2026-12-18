@@ -1,7 +1,7 @@
 #include "../SiegeAttackingForceAndStartGoods.func.hpp"
 
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/EditScenario.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -39,7 +39,8 @@ namespace UI {
                     int* resPtr = &DAT_MapPropertiesState::instance.SEC_StartingResources[resIdx];
                     MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::setSliderParameters,
                         DAT_MenuModalComposition2::ptr)(0, maxVal, *resPtr, (undefined*)resPtr,
-                        (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(UI::Helpers_Func::SumUnitPoints));
+                        (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(
+                            OpenSHC::UI::MenuItems::EditScenario_Func::SumUnitPoints));
                     DAT_MenuModalComposition2::instance.textIndex
                         = DAT_MissionAestheticsDefinedData::instance
                               .field_0x3554[DAT_MapPropertiesState::instance.indexStored];
@@ -64,7 +65,8 @@ namespace UI {
                                   .field_0x3554[DAT_MapPropertiesState::instance.indexStored]
                             : *countPtr - (int)DAT_MapPropertiesState::instance.DAT_MapEditorUnitPointsSum + 500,
                         *countPtr, (undefined*)countPtr,
-                        (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(UI::Helpers_Func::SumUnitPoints));
+                        (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(
+                            OpenSHC::UI::MenuItems::EditScenario_Func::SumUnitPoints));
                     DAT_MenuModalComposition2::instance.textIndex
                         = DAT_MissionAestheticsDefinedData::instance
                               .InvasionUnitLimits[DAT_MapPropertiesState::instance.indexStored + 4];
@@ -91,7 +93,8 @@ namespace UI {
                                   .field_0x184[30][11 + DAT_MapPropertiesState::instance.indexStored]
                             : *countPtr - (int)DAT_MapPropertiesState::instance.DAT_MapEditorUnitPointsSum + 500,
                         *countPtr, (undefined*)countPtr,
-                        (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(UI::Helpers_Func::SumUnitPoints));
+                        (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(
+                            OpenSHC::UI::MenuItems::EditScenario_Func::SumUnitPoints));
                     DAT_MenuModalComposition2::instance.textIndex
                         = (int)DAT_MissionAestheticsDefinedData::instance
                               .field_0xa64[30][11 + DAT_MapPropertiesState::instance.indexStored];

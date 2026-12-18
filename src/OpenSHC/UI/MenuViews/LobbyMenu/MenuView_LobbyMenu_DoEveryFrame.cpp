@@ -9,7 +9,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
@@ -82,7 +82,7 @@ namespace UI {
                 }
             }
 
-            if (!MACRO_CALL(OpenSHC::UI::Helpers_Func::AModalDialogIsActiveButIsNotQuitting)()) {
+            if (!MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::AModalDialogIsActiveButIsNotQuitting)()) {
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithCustomBlendedBackground,
@@ -202,7 +202,8 @@ namespace UI {
                             OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                             OpenSHC::Synchrony::GCT_TRIGGER_LOBBY_PLAYER_INFORMATION_REFRESH);
                     } else if (INT_00b95958::instance == 0) {
-                        MACRO_CALL(OpenSHC::UI::Drawing_Func::DisplayMapDescriptionAndAllocatePlayersToSlots)();
+                        MACRO_CALL(
+                            OpenSHC::UI::MenuItems::LobbyMenu_Func::DisplayMapDescriptionAndAllocatePlayersToSlots)();
                     }
                 }
 
@@ -211,7 +212,7 @@ namespace UI {
                         = MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::countOccupiedPlayerSlots,
                             DAT_GameSynchronyState::ptr)();
                     DAT_MouseState::instance.waitCursorToggle = 1;
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetCursorDependingOnProgramState)();
+                    MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::SetCursorDependingOnProgramState)();
                     DAT_GameSynchronyState::instance.reparseMaps = FALSE;
                     MACRO_CALL_MEMBER(
                         OpenSHC::IO::ResourceManager_Func::mapNames_syncLoadedMapNames, DAT_ResourceManager::ptr)();
@@ -333,7 +334,8 @@ namespace UI {
                             OpenSHC::UI::MenuItems::LobbyMenu_Func::MenuItemActionHandler_LobbyMenu_MapSelectTable)(
                             DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected);
                         if (!DAT_GameSynchronyState::instance.isHost) {
-                            MACRO_CALL(OpenSHC::UI::Drawing_Func::DisplayMapDescriptionAndAllocatePlayersToSlots)();
+                            MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::
+                                    DisplayMapDescriptionAndAllocatePlayersToSlots)();
                         }
                         DAT_MenuModalComposition1::instance.activeModalDialogID = openDialog;
                     }

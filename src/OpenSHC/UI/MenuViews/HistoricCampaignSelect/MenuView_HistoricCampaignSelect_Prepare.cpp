@@ -1,8 +1,8 @@
 #include "../HistoricCampaignSelect.func.hpp"
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -26,7 +26,7 @@ namespace UI {
             // "frontend_combat2.tgx"
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                 s_frontend_combat2_tgx_005a2010);
-            MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
+            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
             DWORD const now = timeGetTime();
             // the four buttons start their animation 1600 ms apart
             for (int i = 0; i < 4; ++i) {

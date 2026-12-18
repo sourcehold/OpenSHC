@@ -1,6 +1,6 @@
 #include "../NewEventCondition.func.hpp"
 
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/EditScenario.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventConditionIndex.hpp"
@@ -127,7 +127,7 @@ namespace UI {
                             .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
                             .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
                             .value,
-                        MACRO_CALL(UI::Helpers_Func::CaptureCurrentTimeToUnknownTime01));
+                        MACRO_CALL(OpenSHC::UI::MenuItems::EditScenario_Func::CaptureCurrentTimeToUnknownTime01));
                     MACRO_CALL_MEMBER(
                         UI::MenuModalComposition_Func::setExtraActiveModalDialog, DAT_MenuModalComposition2::ptr)(
                         UI::Enums::MMT_OVERLAY_SLIDER, DAT_ButtonX::instance + 58, DAT_ButtonY::instance + 28);

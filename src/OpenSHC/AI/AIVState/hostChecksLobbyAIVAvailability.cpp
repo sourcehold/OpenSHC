@@ -1,7 +1,6 @@
 #include "../AIVState.func.hpp"
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/AiLordSelect.func.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"

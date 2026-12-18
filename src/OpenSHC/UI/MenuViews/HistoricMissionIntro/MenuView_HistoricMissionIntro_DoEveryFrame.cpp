@@ -6,7 +6,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Audio/SFX/AmbientSFXType.hpp"
@@ -63,18 +63,19 @@ namespace UI {
             if (!MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)()) {
                 return;
             }
-            MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
-            MACRO_CALL(UI::Drawing_Func::RenderHistoryBookEdgeUnk)();
+            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(0, 0, 0);
+            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderHistoryBookEdgeUnk)();
             int blendStrength = 0;
             if (DAT_00ed2780::instance == UI::Enums::MFP_FADING_IN) {
                 blendStrength = 31 - (long)FLOAT_00ec0834::instance;
             } else if (DAT_00ed2780::instance == UI::Enums::MFP_FADING_OUT) {
                 blendStrength = (long)FLOAT_00ec0834::instance;
             } else if (DAT_00ed2780::instance == UI::Enums::MFP_SHOWING) {
-                MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(DAT_00eb0b20::instance, 36, 86);
+                MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(DAT_00eb0b20::instance, 36, 86);
             }
             if (DAT_00ed2780::instance != UI::Enums::MFP_SHOWING) {
-                MACRO_CALL(UI::Drawing_Func::RenderMenuGfxHelper)(DAT_00eb0b20::instance, 36, 86, blendStrength);
+                MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderMenuGfxHelper)(
+                    DAT_00eb0b20::instance, 36, 86, blendStrength);
             }
             if (DAT_00ed2780::instance == UI::Enums::MFP_FADING_OUT) {
                 int const textY = DAT_00eb9b34::instance;
@@ -87,7 +88,7 @@ namespace UI {
             } else if (DAT_00ed2780::instance == UI::Enums::MFP_SHOWING) {
                 MACRO_CALL(UI::Credits_Func::RenderScrollingCreditsTextFrame)(30.0f);
             }
-            MACRO_CALL(UI::Drawing_Func::DrawLoadedMenuStringHelperWithBlending)(
+            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::DrawLoadedMenuStringHelperWithBlending)(
                 0, 350, 170, 400, 0, 17, FALSE, blendStrength);
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
                 DAT_ArrayOfStoredMenuStrings::instance[1], DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 350,

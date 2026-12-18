@@ -1,9 +1,9 @@
 #include "../AiLordSelect.func.hpp"
 
 #include "OpenSHC/Input/MouseState.func.hpp"
+#include "OpenSHC/Rendering/Bink.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -51,7 +51,7 @@ namespace UI {
                 OpenSHC::Synchrony::GCT_UNKNOWN_112);
             DAT_GameSynchronyState::instance.reparseMaps = TRUE;
             // message 22: the lord's line when he is added to the lobby
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::PlayAMessageFromAI)(
+            MACRO_CALL(OpenSHC::Rendering::Bink_Func::PlayAMessageFromAI)(
                 DAT_GameSynchronyState::instance.currentAIArray[slot], 22);
             MACRO_CALL_MEMBER(
                 OpenSHC::Synchrony::GameSynchronyState_Func::reorderTeamsAndPositions, DAT_GameSynchronyState::ptr)();

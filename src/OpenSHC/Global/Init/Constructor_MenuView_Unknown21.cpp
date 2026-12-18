@@ -1,4 +1,3 @@
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -9,7 +8,7 @@
 template <>
 OpenSHC::UI::MenuView
     StructResolver::ConstructedInstance<OpenSHC::UI::MenuView, Address::SHC_3BB0A8C1_0x00B966DC>::instance(
-        OpenSHC::UI::Enums::MVT_UNKNOWN_21, OpenSHC::UI::Helpers_Func::MainMenu_Unknown21_Prepare::get(),
+        OpenSHC::UI::Enums::MVT_UNKNOWN_21, OpenSHC::UI::MenuViews::General_Func::MainMenu_Unknown21_Prepare::get(),
         OpenSHC::UI::MenuViews::General_Func::MenuView_General_DoInitial_DefaultMainMenuStructure::get(),
         OpenSHC::UI::MenuViews::General_Func::MenuView_General_DoEveryFrame_FirstGfxCentered::get());
 

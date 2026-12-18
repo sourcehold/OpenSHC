@@ -3,8 +3,9 @@
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/ScenarioDescription.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/ScenarioEvents/InGameEventExtra.hpp"
@@ -121,7 +122,7 @@ namespace UI {
                 }
             }
             DAT_MouseState::instance.waitCursorToggle = FALSE;
-            MACRO_CALL(UI::Helpers_Func::ResetEventStatusUnk)();
+            MACRO_CALL(OpenSHC::UI::MenuItems::ScenarioDescription_Func::ResetEventStatusUnk)();
             INT_00eb0b24::instance = 0;
             INT_00ed27c4::instance = 1;
             DAT_ARRAY_00ed26d0::instance[0].y = 0;
@@ -130,7 +131,7 @@ namespace UI {
             if (DAT_MenuView_TriggerPrepare::instance != 2 && !DAT_GameCore::instance.gameSuspended) {
                 DAT_00ed2794::instance = timeGetTime();
             }
-            MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
+            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
         }
 
     } // namespace MenuViews

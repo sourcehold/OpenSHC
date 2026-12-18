@@ -1,3 +1,4 @@
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/UI/MenuViews/HistoricCampaignOutro.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -11,7 +12,7 @@ OpenSHC::UI::MenuView
     StructResolver::ConstructedInstance<OpenSHC::UI::MenuView, Address::SHC_3BB0A8C1_0x00B97FE4>::instance(
         OpenSHC::UI::Enums::MVT_HISTORIC_CAMPAIGN_OUTRO,
         OpenSHC::UI::MenuViews::HistoricCampaignOutro_Func::MenuView_HistoricCampaignOutro_Prepare::get(),
-        OpenSHC::UI::MenuViews::General_Func::MenuView_General_DoInitial_BlackBorderAndGfx::get(),
+        OpenSHC::UI::MenuViews::Campaign_Func::MenuView_General_DoInitial_BlackBorderAndGfx::get(),
         OpenSHC::UI::MenuViews::HistoricCampaignOutro_Func::MenuView_HistoricCampaignOutro_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A910

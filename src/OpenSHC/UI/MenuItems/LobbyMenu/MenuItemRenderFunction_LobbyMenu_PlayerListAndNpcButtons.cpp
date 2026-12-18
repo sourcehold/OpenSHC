@@ -4,7 +4,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -38,7 +38,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00427810
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_PlayerListAndNpcButtons(int button, ...)
         {
-            if (MACRO_CALL(OpenSHC::UI::Helpers_Func::AModalDialogIsActiveButIsNotQuitting)()) {
+            if (MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::AModalDialogIsActiveButIsNotQuitting)()) {
                 return;
             }
             // 0: the list's three headings
@@ -249,7 +249,8 @@ namespace UI {
                         DAT_CurrentButtonGmDataIndex::instance
                             = OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_207_PIC_262;
                     }
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                    MACRO_CALL(
+                        OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                         (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                     return;
                 }
@@ -275,7 +276,8 @@ namespace UI {
                 }
                 DAT_ButtonX::instance -= 6;
                 DAT_ButtonY::instance -= 3;
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(
+                    OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 return;
             }
@@ -320,7 +322,8 @@ namespace UI {
                 if (!DAT_GameSynchronyState::instance.isHost) {
                     return;
                 }
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(
+                    OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 return;
             }
@@ -339,7 +342,8 @@ namespace UI {
                     if (DAT_GameSynchronyState::instance.slotActionPending[slot] != 0) {
                         return;
                     }
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                    MACRO_CALL(
+                        OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                         (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                     return;
                 }
@@ -351,7 +355,8 @@ namespace UI {
                         OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer, DAT_GameSynchronyState::ptr)(slot)) {
                     return;
                 }
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(
+                    OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 return;
             }

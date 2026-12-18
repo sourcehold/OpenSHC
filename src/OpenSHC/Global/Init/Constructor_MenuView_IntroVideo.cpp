@@ -1,3 +1,4 @@
+#include "OpenSHC/UI/MenuViews/EditScenario.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/UI/MenuViews/IntroVideo.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -11,7 +12,7 @@ OpenSHC::UI::MenuView
     StructResolver::ConstructedInstance<OpenSHC::UI::MenuView, Address::SHC_3BB0A8C1_0x00B97CCC>::instance(
         OpenSHC::UI::Enums::MVT_INTRO_VIDEO,
         OpenSHC::UI::MenuViews::IntroVideo_Func::MenuView_IntroVideo_Prepare::get(),
-        OpenSHC::UI::MenuViews::General_Func::MenuView_General_DoInitial_OnlySetMenuXY::get(),
+        OpenSHC::UI::MenuViews::EditScenario_Func::MenuView_General_DoInitial_OnlySetMenuXY::get(),
         OpenSHC::UI::MenuViews::IntroVideo_Func::MenuView_IntroVideo_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A850

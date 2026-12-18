@@ -4,6 +4,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -47,7 +48,7 @@ namespace UI {
                     && (button == 1 || button == 2 || button == 3)) {
                     DAT_CurrentButtonGmDataIndex::instance = 353;
                 }
-                MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
+                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
             } else {
                 if (button == 5) {
@@ -62,10 +63,10 @@ namespace UI {
                     DAT_CurrentButtonGmDataIndex::instance = 353;
                 }
                 if (button < 10) {
-                    MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
+                    MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                             MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                 } else {
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonOnScreenMenu)();
+                    MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonOnScreenMenu)();
                 }
                 DAT_CurrentButtonPictureInGm::instance
                     = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]

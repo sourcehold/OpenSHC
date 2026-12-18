@@ -2,7 +2,7 @@
 
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 
@@ -32,10 +32,10 @@ namespace UI {
     void Credits::RenderActiveCreditsElements()
     {
         if (INT_00ed27a4::instance == 0) {
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
+            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
         }
         if (INT_00ed27a4::instance == 1) {
-            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(DAT_00eb9af4::instance, 0, 0);
+            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(DAT_00eb9af4::instance, 0, 0);
         }
         if (DAT_00eb0e40::instance == 5) {
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
@@ -72,9 +72,10 @@ namespace UI {
                         gfxIndex = element.field_0x2c;
                     }
                     if (element.fadeMode == 0) {
-                        MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(gfxIndex, element.x, element.y);
+                        MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(
+                            gfxIndex, element.x, element.y);
                     } else {
-                        MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderMenuGfxHelper)(
+                        MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderMenuGfxHelper)(
                             gfxIndex, element.x, element.y, (int)element.blendStrength);
                         if (element.fadeMode == 1) {
                             element.blendStrength -= FLOAT_Between1And5::instance * 0.5 * 2.0;
@@ -132,12 +133,12 @@ namespace UI {
                         break;
                     }
                     if (element.fadeMode == 0) {
-                        MACRO_CALL(OpenSHC::UI::Drawing_Func::DrawLoadedMenuStringHelper)(element.xSpace, element.x,
+                        MACRO_CALL(OpenSHC::UI::Credits_Func::DrawLoadedMenuStringHelper)(element.xSpace, element.x,
                             element.y, element.width, color, element.field_0x20, element.field_0x24);
                     } else {
-                        MACRO_CALL(OpenSHC::UI::Drawing_Func::DrawLoadedMenuStringHelperWithBlending)(element.xSpace,
-                            element.x, element.y, element.width, color, element.field_0x20, element.field_0x24,
-                            (int)element.blendStrength);
+                        MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::DrawLoadedMenuStringHelperWithBlending)(
+                            element.xSpace, element.x, element.y, element.width, color, element.field_0x20,
+                            element.field_0x24, (int)element.blendStrength);
                         if (element.fadeMode == 1) {
                             element.blendStrength -= FLOAT_Between1And5::instance * 0.5;
                             if (element.blendStrength < 1.0) {
@@ -162,17 +163,18 @@ namespace UI {
                         && DAT_MouseState::instance.screenSpaceY
                                 - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
                             < element.height + element.y) {
-                        MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(
+                        MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(
                             element.xSpace + 1, element.x, element.y);
                     } else {
-                        MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(element.xSpace, element.x, element.y);
+                        MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(
+                            element.xSpace, element.x, element.y);
                     }
                 }
             }
         }
 
         if (DWORD_00eb9ac4::instance != 0) {
-            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderTextPageProgressBar)();
+            MACRO_CALL(OpenSHC::UI::Credits_Func::RenderTextPageProgressBar)();
         }
         if (DAT_00eb0e40::instance == 0 || DAT_00eb0e40::instance == 5) {
             return;

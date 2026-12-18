@@ -7,7 +7,6 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -81,7 +80,7 @@ namespace UI {
                         DAT_MenuModalComposition2::ptr)(20, 90, DAT_GameSynchronyState::instance.skirmishGameSpeedLevel,
                         (undefined*)&DAT_GameSynchronyState::instance.skirmishGameSpeedLevel,
                         (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(
-                            UI::Helpers_Func::CallbackSetMultiplayerSpeedLevel));
+                            OpenSHC::UI::MenuItems::LobbyMenu_Func::CallbackSetMultiplayerSpeedLevel));
                     MACRO_CALL_MEMBER(
                         UI::MenuModalComposition_Func::setExtraActiveModalDialog, DAT_MenuModalComposition2::ptr)(
                         (UI::Enums::MenuModalType)23, DAT_ButtonX::instance + 72, DAT_ButtonY::instance + 4);

@@ -6,8 +6,8 @@
 #include "OpenSHC/Text/TextEditorState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusPanel.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -106,7 +106,8 @@ namespace UI {
                         DAT_BuildingsState::instance.DAT_IsBuildingOrPeasantBinkPlaying = TRUE;
                     }
                 }
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::HandleBuildingSelectionSpeech)(buildingID);
+                MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusPanel_Func::HandleBuildingSelectionSpeech)(
+                    buildingID);
             }
             int const playerID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
             DAT_GameState::instance.playerDataArray[playerID].timeTaxesOrRationsChange = 0;
@@ -517,7 +518,7 @@ namespace UI {
                 // "armys26.tgx"
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                     DAT_TextureRenderCoreObject::ptr)(s_armys26_tgx_005a27fc);
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::CountPlayerUnitsByType)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusPanel_Func::CountPlayerUnitsByType)();
                 break;
             case OpenSHC::UI::Enums::BASMTT_STATUS_RELIGION:
                 DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;

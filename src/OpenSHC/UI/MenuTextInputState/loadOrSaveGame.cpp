@@ -4,7 +4,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/SaveLoadMap.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -36,7 +36,7 @@ namespace UI {
             return;
         }
         DAT_MouseState::instance.waitCursorToggle = 1;
-        MACRO_CALL(UI::Helpers_Func::SetCursorDependingOnProgramState)();
+        MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::SetCursorDependingOnProgramState)();
         MACRO_CALL(OS_Func::_memset)(DAT_MinimapViewState::instance.loadedMiniMap, 0, 80000);
         INT_00b95b64::instance = 1;
         if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY

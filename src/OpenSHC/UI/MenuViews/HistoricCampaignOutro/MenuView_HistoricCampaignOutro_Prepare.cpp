@@ -3,7 +3,8 @@
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/Campaign.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -23,7 +24,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DBE30
         void HistoricCampaignOutro::MenuView_HistoricCampaignOutro_Prepare()
         {
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::PrepareHistoryBook)();
+            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::PrepareHistoryBook)();
             // the campaign's picture
             switch (DAT_GameCore::instance.historicCampaignNumber) {
             case 1:
@@ -47,13 +48,13 @@ namespace UI {
                     DAT_TextureRenderCoreObject::ptr)(s_c4pic_tgx_005ab0c8);
                 break;
             }
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::LoadTGX_shc_back)();
+            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
             // "Aftermath" and the campaign's closing text, the last two of its six in TEXT_CAMPAIGN_INFO
             DAT_NumberOfStoredMenuStrings::instance = 0;
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::StoreStringInMenuStringArray)(MACRO_CALL_MEMBER(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::StoreStringInMenuStringArray)(MACRO_CALL_MEMBER(
                 OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                 OpenSHC::DE::SHCDE::TEXT_CAMPAIGN_INFO, DAT_GameCore::instance.historicCampaignNumber * 6 - 2));
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::StoreStringInMenuStringArray)(MACRO_CALL_MEMBER(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::StoreStringInMenuStringArray)(MACRO_CALL_MEMBER(
                 OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                 OpenSHC::DE::SHCDE::TEXT_CAMPAIGN_INFO, DAT_GameCore::instance.historicCampaignNumber * 6 - 1));
             FLOAT_00ec0834::instance = 0.0;

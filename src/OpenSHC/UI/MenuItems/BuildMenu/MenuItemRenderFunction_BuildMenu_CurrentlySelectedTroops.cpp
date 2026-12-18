@@ -1,6 +1,7 @@
 #include "../BuildMenu.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Map/Units/Selection/UnitSelectionEnum.hpp"
 #include "OpenSHC/Map/Units/Selection/UnitSelectionEnumInt.hpp"
@@ -109,7 +110,7 @@ namespace UI {
                 } else {
                     DAT_CurrentButtonGmDataIndex::instance = troopType + 380;
                 }
-                MACRO_CALL(General_Func::
+                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
                     DAT_UnitsState::instance.selectionUnitType[troopType], DAT_ButtonW::instance / 2 + buttonX,

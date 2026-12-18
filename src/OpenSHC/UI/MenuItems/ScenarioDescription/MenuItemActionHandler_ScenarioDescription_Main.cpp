@@ -8,7 +8,6 @@
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextEditorState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -182,11 +181,11 @@ namespace UI {
                     }
                     if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
                         DAT_GameCore::instance.missionDifficulty = DAT_GameState::instance.mapAndTime.difficulty;
-                        MACRO_CALL(OpenSHC::UI::Helpers_Func::ResetEventStatusUnk)();
+                        MACRO_CALL(OpenSHC::UI::MenuItems::ScenarioDescription_Func::ResetEventStatusUnk)();
                         return;
                     }
                     DAT_GameCore::instance.missionDifficulty2 = DAT_GameState::instance.mapAndTime.difficulty;
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::ResetEventStatusUnk)();
+                    MACRO_CALL(OpenSHC::UI::MenuItems::ScenarioDescription_Func::ResetEventStatusUnk)();
                 }
                 return;
             case -2: // "View Briefing"

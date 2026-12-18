@@ -3,6 +3,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units.func.hpp"
+#include "OpenSHC/Map/Units/TroopValue.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -27,7 +28,7 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo.playerID_0x2c850 = 2;
             } else {
                 DAT_TroopValueState::instance.attackInfo.pitchRelatedPlayerID
-                    = MACRO_CALL(Map::Units_Func::FindFirstOpponentWithKeep)();
+                    = MACRO_CALL(OpenSHC::Map::Units::TroopValue_Func::FindFirstOpponentWithKeep)();
                 DAT_TroopValueState::instance.attackInfo.playerID_0x2c850 = 1;
             }
             if (!DAT_TroopValueState::instance.attackInfo.aiTickPhase) {

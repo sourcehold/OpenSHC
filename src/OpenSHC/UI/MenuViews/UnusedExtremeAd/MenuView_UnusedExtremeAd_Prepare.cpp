@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/UnusedExtremeAd.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -25,7 +25,7 @@ namespace UI {
                 MACRO_CALL(OpenSHC::UI::Credits_Func::ResetCredits)();
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
                     DAT_MenuModalComposition3::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::BuildExtremeDemoIntroScript)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::UnusedExtremeAd_Func::BuildExtremeDemoIntroScript)();
                 MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
                 DAT_00ed278c::instance = 0;
             }

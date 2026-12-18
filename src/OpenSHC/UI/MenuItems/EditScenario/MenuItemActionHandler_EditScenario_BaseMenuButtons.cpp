@@ -5,7 +5,6 @@
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -111,7 +110,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::setSliderParameters,
                     DAT_MenuModalComposition2::ptr)(0, 100, DAT_MapPropertiesState::instance.SEC_StartingPopularity,
                     (undefined*)&DAT_MapPropertiesState::instance.SEC_StartingPopularity,
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SumUnitPoints));
+                    MACRO_CALL(OpenSHC::UI::MenuItems::EditScenario_Func::SumUnitPoints));
                 DAT_MenuModalComposition2::instance.textGroup = OpenSHC::DE::SHCDE::TEXT_SCENARIO;
                 // "Popularity"
                 DAT_MenuModalComposition2::instance.textIndex = 79;
@@ -230,7 +229,7 @@ namespace UI {
                     10000, DAT_MapPropertiesState::instance.SEC_StartingResources[OpenSHC::Game::Resources::RT_GOLD],
                     (undefined*)&DAT_MapPropertiesState::instance
                         .SEC_StartingResources[OpenSHC::Game::Resources::RT_GOLD],
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SumUnitPoints));
+                    MACRO_CALL(OpenSHC::UI::MenuItems::EditScenario_Func::SumUnitPoints));
                 DAT_MenuModalComposition2::instance.textGroup = OpenSHC::DE::SHCDE::TEXT_SCENARIO;
                 // "Starting Gold"
                 DAT_MenuModalComposition2::instance.textIndex = 168;
@@ -248,7 +247,7 @@ namespace UI {
                     DAT_MapPropertiesState::instance.SEC_StartingResources[OpenSHC::Game::Resources::RT_PARTIALPITCH],
                     (undefined*)&DAT_MapPropertiesState::instance
                         .SEC_StartingResources[OpenSHC::Game::Resources::RT_PARTIALPITCH],
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SumUnitPoints));
+                    MACRO_CALL(OpenSHC::UI::MenuItems::EditScenario_Func::SumUnitPoints));
                 DAT_MenuModalComposition2::instance.textGroup = OpenSHC::DE::SHCDE::TEXT_SCENARIO;
                 // "Starting Pitch"
                 DAT_MenuModalComposition2::instance.textIndex = 169;
@@ -271,7 +270,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::MenuModalComposition_Func::setSliderParameters, DAT_MenuModalComposition2::ptr)(0,
                     10000, DAT_CopyOfScenarioGold::instance, (undefined*)DAT_CopyOfScenarioGold::ptr,
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::RestoreScenarioGold));
+                    MACRO_CALL(OpenSHC::UI::MenuItems::EditScenario_Func::RestoreScenarioGold));
                 DAT_MenuModalComposition2::instance.textGroup = OpenSHC::DE::SHCDE::TEXT_SCENARIO;
                 // "Gold"
                 DAT_MenuModalComposition2::instance.textIndex = 61;

@@ -1,7 +1,7 @@
 #include "../NewMapMaptype.func.hpp"
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -18,7 +18,7 @@ namespace UI {
                 DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                     DAT_TextureRenderCoreObject::ptr)(s_frontend_builder_tgx_005a2084);
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::LoadTGX_shc_back)();
+                MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
                 DAT_GameCore::instance.mapU3EndInt = 0;
             }
 

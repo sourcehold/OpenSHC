@@ -5,7 +5,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -42,7 +42,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042AE90
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_NonBoxedButtons(int buttonID, ...)
         {
-            if (MACRO_CALL(OpenSHC::UI::Helpers_Func::AModalDialogIsActiveButIsNotQuitting)()) {
+            if (MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::AModalDialogIsActiveButIsNotQuitting)()) {
                 return;
             }
             // while the round table or an AI lord select is open, only some buttons stay live
@@ -120,18 +120,21 @@ namespace UI {
                         >= 2
                     && allReady) {
                     // the fade written the long way round, for the match; it comes back to the blend strength itself
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                    MACRO_CALL(
+                        OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                         (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 } else {
                     DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                    MACRO_CALL(
+                        OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                         (DAT_ButtonBackgroundBlendStrength::instance - 32) * 16 / 32 + 32);
                 }
                 break;
             }
             // 2: Main Menu (leave the lobby), always lit
             case 2:
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(
+                    OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 break;
             // 3: a Ready text button (its click toggles ready, as -20's does); the text is lighter while it is
@@ -176,7 +179,8 @@ namespace UI {
                     == 0) {
                     ++DAT_CurrentButtonGmDataIndex::instance;
                 }
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(
+                    OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 break;
             // 4: the host's Launch Game button, lit once every human player is ready, checkPlayerSetValid gives 2 or
@@ -211,7 +215,8 @@ namespace UI {
                     DAT_ButtonCurrentlyInteracting::instance = FALSE;
                     strength = 16;
                 }
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(
+                    OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     32 - (32 - DAT_ButtonBackgroundBlendStrength::instance) * strength / 32);
                 break;
             }
@@ -276,7 +281,8 @@ namespace UI {
                     DAT_ButtonUnknownZero::instance = TRUE;
                     break;
                 }
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(
+                    OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 break;
             }

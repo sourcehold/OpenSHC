@@ -3,6 +3,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -30,7 +31,7 @@ namespace UI {
         void NetworkSessions::MenuItemRenderFunction_NetworkSessions_Buttons(int button, ...)
         {
             if (button == -10000) {
-                MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
+                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                 return;
             }
@@ -58,7 +59,7 @@ namespace UI {
                 }
                 if (button == -10) {
                     if (DAT_GameSynchronyState::instance.gameSpyArcadeAvailable != 0) {
-                        MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
+                        MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                                 MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                     }
                     return;

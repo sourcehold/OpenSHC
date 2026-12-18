@@ -18,6 +18,7 @@
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuModals/ProgressBarBox.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
@@ -123,7 +124,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
                     OpenSHC::Audio::SFX::SEID_GENERAL_SAVING);
                 FilePackagerObj::instance.loadAndSaveBarFunc
-                    = MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderLoadAndSaveBar);
+                    = MACRO_CALL(OpenSHC::UI::MenuModals::ProgressBarBox_Func::RenderLoadAndSaveBar);
                 MACRO_CALL_MEMBER(OpenSHC::IO::FilePackager_Func::writeMapOrSaveFile, FilePackagerObj::ptr)(
                     DAT_MapDefinedData::instance.MapSectionAddressArray);
                 INT_00b95b64::instance = 1;
@@ -211,7 +212,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
                     OpenSHC::Audio::SFX::SEID_GENERAL_LOADING);
                 FilePackagerObj::instance.loadAndSaveBarFunc
-                    = MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderLoadAndSaveBar);
+                    = MACRO_CALL(OpenSHC::UI::MenuModals::ProgressBarBox_Func::RenderLoadAndSaveBar);
                 MACRO_CALL_MEMBER(OpenSHC::IO::FilePackager_Func::readMapOrSavFile, FilePackagerObj::ptr)(
                     DAT_MapDefinedData::instance.MapSectionAddressArray);
                 INT_00b95b64::instance = 1;

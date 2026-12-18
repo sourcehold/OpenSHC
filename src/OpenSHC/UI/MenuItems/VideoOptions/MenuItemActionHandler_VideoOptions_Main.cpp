@@ -4,6 +4,7 @@
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 #include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusPanel.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
@@ -69,7 +70,7 @@ namespace UI {
                             DAT_MenuTextInputState::instance.menuCurrentlySelectedResolution);
                     MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::resetupViewportThunk,
                         DAT_ViewportRenderState::ptr)();
-                    MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::
+                    MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusPanel_Func::
                             MenuItemActionHandler_BuildingAndStatusMenu_StopBuildingOrPeasantBinkPlayback)();
                     DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
                     if (DAT_MenuModalComposition3::instance.activeModalDialogID

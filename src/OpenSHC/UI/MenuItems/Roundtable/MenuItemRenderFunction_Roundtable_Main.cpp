@@ -5,6 +5,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
@@ -154,7 +155,8 @@ namespace UI {
                             DAT_ButtonCurrentlyInteracting::instance = FALSE;
                         }
                     }
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                    MACRO_CALL(
+                        OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                         (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -163,7 +165,7 @@ namespace UI {
                 if (itemIndex == 100 || itemIndex == 101) {
                     DAT_ButtonUnknownZero::instance = DAT_00df423c::instance != 0;
                     if (DAT_GameSynchronyState::instance.isHost) {
-                        MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
+                        MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                                 MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                         if (DAT_ButtonCurrentlyInteracting::instance) {
                             DAT_00df4288::instance = 1;

@@ -3,6 +3,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuViews/InGamePanel.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -79,7 +80,7 @@ namespace UI {
         } else {
             effect = 200;
         }
-        MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
+        MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
             DAT_TextManagerObject::instance.currentXOffset_0x0 + 240 + x, y + 82, effect, TRUE);
         int const blessedNow
             = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -152,7 +153,7 @@ namespace UI {
             bonus += 50;
         }
         if (bonus != 0) {
-            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
                 DAT_TextManagerObject::instance.currentXOffset_0x0 + 250 + x, y + 140, bonus, TRUE);
         }
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;

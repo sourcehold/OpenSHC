@@ -2,6 +2,7 @@
 
 #include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -103,7 +104,7 @@ namespace UI {
                     break;
                 }
             }
-            MACRO_CALL(General_Func::
+            MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
         }
 
