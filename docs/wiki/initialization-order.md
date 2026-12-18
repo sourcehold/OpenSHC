@@ -50,10 +50,20 @@ object files.
 - A local list in `cmake/openshc-sources.txt.local` replaces the main list. If it holds `Global/Init` files, copy them
   in the order they have in the main list.
 
-reccmp compares functions, not the order of the initializer table, so nothing reports a wrong order except the game
-itself. To check a build, read the table of both executables: the original's at `0x0059E314`, and ours where the
-pointer to our copy of `0x0059C9A0` sits in `.rdata`. Map our entries back to original addresses with the
-`recomp` and `address` fields of `reccmp/exe/diff.json`; they must come out in ascending order.
+reccmp compares functions, not the order of the initializer table, so `cmake/check-init-order.py` checks it after
+every link of `OpenSHC.exe`. It reads the table between `__xc_a` and `__xc_z` from the exe, names its entries with the
+linker's map file (`build-*/EXE/OpenSHC.map`), and compares their order with the addresses in the `SYNTHETIC`
+markers. When two run in the wrong order it names them, fails the build and deletes the exe, so the next build links
+and checks again:
+
+```
+check-init-order: error: DAT_MapPropertiesState (0x0059CCB0, Constructor_MapPropertiesState.cpp.obj) runs before
+DAT_TextureRenderCoreObject (0x0059C9A0, Constructor_TextureRenderingCore.cpp.obj), the original's order is the other
+way round
+```
+
+It also lists the initializers it cannot check because their file has no marker. At the moment those are seven
+globals in `src/OpenSHC/Globals/Globals.cpp`, which is linked last.
 
 ## Porting to another compiler or linker
 

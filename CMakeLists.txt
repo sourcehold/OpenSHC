@@ -206,6 +206,17 @@ set_target_properties(OpenSHC.exe PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_B
 target_compile_definitions(OpenSHC.exe PRIVATE OPEN_SHC_EXE)
 target_precompile_headers(OpenSHC.exe PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${PCH_FILE}>)
 
+# The dynamic initializers of the globals must run in the original's order, which only the link order gives
+# (docs/wiki/initialization-order.md). The map file names the functions in the exe's initializer table, and
+# cmake/check-init-order.py fails the build, and deletes the exe, when two of them run in the wrong order.
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(EXE_MAP "${CMAKE_BINARY_DIR}/EXE/OpenSHC.map")
+target_link_options(OpenSHC.exe PRIVATE "/MAP:${EXE_MAP}")
+add_custom_command(TARGET OpenSHC.exe POST_BUILD
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-init-order.py"
+        "${CMAKE_SOURCE_DIR}" "${EXE_MAP}" "$<TARGET_FILE:OpenSHC.exe>"
+    VERBATIM)
+
 # The exe's resources. cmake/make-exe-resources.py writes src/resources/OpenSHC.ico as the icon group 101, which
 # Explorer shows for the exe and WinMain gives the game window, into a .res file the linker takes as an object. The
 # exe also needs the original's other resources: MouseState::loadAndSetCursor loads the static cursors 104, 105 and 114

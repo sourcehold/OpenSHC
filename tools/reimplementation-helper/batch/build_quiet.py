@@ -75,8 +75,9 @@ if PDB_ERROR_RE.search(text):
     text = run_build(endpoint)
 
 def compile_errors(text):
+    # cmake/check-init-order.py runs after the link and reports initializers that run in the wrong order
     return [line for line in text.splitlines()
-            if re.search(r" error |warning C4700|warning C4715", line) and "U1077" not in line]
+            if re.search(r" error |warning C4700|warning C4715|^check-init-order: error", line) and "U1077" not in line]
 
 
 CMAKE_ERROR_RE = re.compile(r"^CMake Error")
