@@ -16,9 +16,39 @@ namespace UI {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+#ifdef OPENSHC_COMPATIBILITY
+        // Not in the original: asks DirectDraw for an RGB565 surface instead of one in the display's format.
+        static void requestRGB565(DDSURFACEDESC* desc)
+        {
+            desc->dwFlags |= DDSD_PIXELFORMAT;
+            desc->ddpfPixelFormat.dwSize = sizeof(desc->ddpfPixelFormat);
+            desc->ddpfPixelFormat.dwFlags = DDPF_RGB;
+            desc->ddpfPixelFormat.dwRGBBitCount = 16;
+            desc->ddpfPixelFormat.dwRBitMask = 0xF800;
+            desc->ddpfPixelFormat.dwGBitMask = 0x07E0;
+            desc->ddpfPixelFormat.dwBBitMask = 0x001F;
+        }
+#endif
+
         // FUNCTION: STRONGHOLDCRUSADER 0x0046FA70
         BOOLEnum WindowAndDirectDraw::initializeDirectDraw()
         {
+#ifdef OPENSHC_COMPATIBILITY
+            // Not in the original: Windows 8 and later (TestOSVersion) refuse 16-bit display modes unless the
+            // compatibility database applies its DWM8And16Bit shim, and asking for one is what makes the Program
+            // Compatibility Assistant apply it for good, which on a multi-monitor setup can show the game on another
+            // monitor than the one with its window and cursor. So there the display runs at 32 bits from the start:
+            // the game keeps drawing into RGB565 offscreen surfaces, and DirectDraw converts them when they are blitted
+            // to the backbuffer. Only the default driver converts; the emulation-only DirectDraw the original creates
+            // there fails those blits with DDERR_UNSUPPORTED.
+            BOOL const displayIs32Bit = OpenSHC::Global::TestOSVersion();
+            if (this->pointerToIDirectDrawInterface == NULL) {
+                if (DirectDrawCreate(NULL, &this->pointerToIDirectDrawInterface, NULL) != DD_OK) {
+                    return FALSE;
+                }
+                this->NOTSelfBufferOrWindowMode_0xf8 = TRUE;
+            }
+#else
             if (this->pointerToIDirectDrawInterface == NULL) {
                 // Both creates are checked: the emulation-only branch jumps to the same result test.
                 HRESULT result;
@@ -34,6 +64,7 @@ namespace UI {
                     return FALSE;
                 }
             }
+#endif
 
             DDCAPS caps;
             OpenSHC::OS::_memset(&caps, 0, sizeof(caps));
@@ -71,8 +102,14 @@ namespace UI {
                 if (this->pointerToIDirectDrawInterface->SetCooperativeLevel(
                         this->windowHandle, DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE | DDSCL_ALLOWREBOOT)
                         != DD_OK
+#ifdef OPENSHC_COMPATIBILITY
+                    || this->pointerToIDirectDrawInterface->SetDisplayMode(
+                           this->resolutionX, this->resolutionY, displayIs32Bit ? 32 : 16)
+                        != DD_OK) {
+#else
                     || this->pointerToIDirectDrawInterface->SetDisplayMode(this->resolutionX, this->resolutionY, 16)
                         != DD_OK) {
+#endif
                     this->releaseSurfacesAndDirectDraw(TRUE);
                     return FALSE;
                 }
@@ -124,6 +161,11 @@ namespace UI {
             desc.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN | DDSCAPS_SYSTEMMEMORY;
             desc.dwHeight = this->resolutionY;
             desc.dwWidth = this->resolutionX;
+#ifdef OPENSHC_COMPATIBILITY
+            if (displayIs32Bit) {
+                requestRGB565(&desc);
+            }
+#endif
             if (this->pointerToIDirectDrawInterface->CreateSurface(
                     &desc, &this->directDrawOffscreenSurfacePointer_screenMenu, NULL)
                 != DD_OK) {
@@ -147,6 +189,11 @@ namespace UI {
             // size of the map rendering surface
             desc.dwHeight = 2076;
             desc.dwWidth = 4056;
+#ifdef OPENSHC_COMPATIBILITY
+            if (displayIs32Bit) {
+                requestRGB565(&desc);
+            }
+#endif
             // The original keeps this field's address in a register for both uses below.
             LPDIRECTDRAWSURFACE* const mapGameSurface = &this->directDrawOffscreenSurfacePointer_mapGame;
             if (this->pointerToIDirectDrawInterface->CreateSurface(&desc, mapGameSurface, NULL) != DD_OK) {
@@ -166,7 +213,13 @@ namespace UI {
             desc.dwSize = sizeof(desc);
             desc.ddpfPixelFormat.dwSize = sizeof(desc.ddpfPixelFormat);
             desc.dwFlags = DDSD_PIXELFORMAT;
+#ifdef OPENSHC_COMPATIBILITY
+            // Not in the original, which reads the backbuffer: the screen surface the game draws into has the same
+            // format as the backbuffer on a 16-bit display, and stays RGB565 on a 32-bit one.
+            this->directDrawOffscreenSurfacePointer_screenMenu->GetSurfaceDesc(&desc);
+#else
             this->directDrawBackbufferSurfacePointer->GetSurfaceDesc(&desc);
+#endif
             this->colorBitMode = OpenSHC::Rendering::RGB_555;
             // a 6-bit green mask means RGB565
             if (desc.ddpfPixelFormat.dwGBitMask == 2016) {
