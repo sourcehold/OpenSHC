@@ -75,6 +75,9 @@ namespace Map {
             BDBU_TUNNELER_WALL = 6,
             BDBU_TUNNELER_GATE_OR_TOWER = 4,
             BDBU_TUNNELER_OTHER = 20,
+            BDBU_LORD_WALL = 10,
+            BDBU_LORD_GATE_OR_TOWER = 6,
+            BDBU_LORD_OTHER = 70,
             BDBU_ARABIAN_ARCHER_WALL = 2,
             BDBU_ARABIAN_ARCHER_GATE_OR_TOWER = 1,
             BDBU_ARABIAN_ARCHER_OTHER = 4,
@@ -176,6 +179,20 @@ namespace Map {
 
         // UpdateHorseArcher: ticks between a riding horse archer's checks for something to shoot
         typedef enum HorseArcherShooting { HRSA_CHECK_INTERVAL_TICKS = 100 } HorseArcherShooting;
+
+        // UpdateLord: an AI lord shot at more than LRDB_AI_RETREAT_UNDER_FIRE times retreats; it goes to the
+        // campfire when the enemy troops are weaker than the _SAFE_ values. Any lord retreats to the keep when more
+        // than LRDB_DANGEROUS_ANIMALS_LIMIT war dogs and lions are on the map
+        typedef enum LordBehaviour {
+            LRDB_AI_RETREAT_UNDER_FIRE = 10,
+            LRDB_SAFE_ENEMY_RANGED_TROOP_VALUE = 100,
+            LRDB_SAFE_ENEMY_TROOP_VALUE = 200,
+            LRDB_DANGEROUS_ANIMALS_LIMIT = 2
+        } LordBehaviour;
+
+        // UpdateLord: the killer of a lord takes this percentage of the victim's gold (at least LDLT_MIN_GOLD, at most
+        // LDLT_MAX_GOLD) and of the victim's goods
+        typedef enum LordLoot { LDLT_PERCENTAGE = 25, LDLT_MIN_GOLD = 500, LDLT_MAX_GOLD = 100000 } LordLoot;
 
         // UpdateAppleFarmer, UpdateArmorer, UpdateBaker, UpdateBlacksmith, UpdateBrewer, UpdateDairyFarmer,
         // UpdateFletcher, UpdateHopsFarmer, UpdateMiller, UpdatePitchman, UpdatePoleTurner, UpdateQuarryMason,

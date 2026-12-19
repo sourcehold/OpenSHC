@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
@@ -81,11 +82,11 @@ namespace Game {
             }
             if (receivedMapVersion < 136) {
                 DAT_GameState.mapAndTime.gameEventRelatedCountdown = 0;
-                DAT_GameState.mapAndTime.signpostNoBuildDistance = 30;
+                DAT_GameState.mapAndTime.signpostNoBuildDistance = SPR_DEFAULT_NO_BUILD_DISTANCE;
             }
             if (receivedMapVersion < 138) {
                 for (int playerID = 1; playerID < 9; ++playerID) {
-                    DAT_GameState.playerDataArray[playerID].aiHoldBackTicks = -1000;
+                    DAT_GameState.playerDataArray[playerID].aiHoldBackTicks = AIPT_HOLD_BACK_TICKS_START;
                 }
             }
             if (receivedMapVersion < 139) {
