@@ -183,8 +183,8 @@ OpenSHC::Game::Skirmish::SkirmishDefinedData DAT_SkirmishDefinedData = {
     { 2, 3, 4, 4, 1, 2 }, // SiegeEngineTypeRequiredEngineers
     { { 192, 8 }, { 190, 2 }, { 12, 1 }, { 11, 1 }, { 186, 3 }, { 189, 1 }, { 15, 2 }, { 17, 1 }, { 18, 1 }, { 14, 1 },
         { 13, 1 } }, // MaxBreachTribes
-    { 0, 0, 3, 4, 2, 19, 3, 9, 1, 7, 1, 2, 2, 1, 2, 5, 2, 3, 1, 15, 3, 10, 1, 14, 3, 0, 2, 13, 2, 17, 2, 8, 1,
-        11 }, // field_0x3f94
+    { { 0, 0 }, { 3, 4 }, { 2, 19 }, { 3, 9 }, { 1, 7 }, { 1, 2 }, { 2, 1 }, { 2, 5 }, { 2, 3 }, { 1, 15 }, { 3, 10 },
+        { 1, 14 }, { 3, 0 }, { 2, 13 }, { 2, 17 }, { 2, 8 }, { 1, 11 } }, // tauntResponses
 };
 
 } // namespace OpenSHC
