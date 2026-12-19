@@ -19,7 +19,9 @@ open source reimplementation that benefits modding to those that own the origina
 
 ## Usage
 
-OpenSHC builds as a DLL that is loaded at game start. Functions that have a functionally identical reimplementation are hooked, such that the reimplemented versions are run instead of the original. This enables easy modding, although modding itself is currently beyond the scope of the OpenSHC project. Instead, the project currently focuses on reimplementing functionality.
+OpenSHC builds as an EXE. The project currently focuses on reimplementing functionality, so you currently will get the original experience without any bugfixes or mods.
+
+Copy paste the exe to the game folder and launch it! It should work. If it doesn't, send us a message!
 
 ## Contribute
 
@@ -30,9 +32,6 @@ All developers are welcome to contribute.
 Get an overview [here](https://sourcehold.github.io/OpenSHC/wiki.html) or dive straight in [here](https://sourcehold.github.io/OpenSHC/wiki/tutorials/reimplementation-tutorial-0.html)!
 
 Get a poorly matching function and improve it! Use: `python tools/pick_work.py`
-
-Note, that you can use the commands `/label-add <label>, <label>, ...` and `/label-remove <label>, <label>, ...` in a PR comment(!) to add or remove the labels `declaration/type change`, `in progress`, `documentation`, `help wanted` and `halted` to inform the maintainers about the progress of the PR.
-The commands need to be alone on a single line.
 
 ### Requirements
 
