@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
-#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -21,7 +21,7 @@ namespace Map {
             if (this->buildings[buildingID].owner != playerID) {
                 return 0;
             }
-            int capacity = SBC_ARMORY;
+            int capacity = Units::STRC_ARMORY_WEAPON;
             for (int resourceType = 0; resourceType < 25; ++resourceType) {
                 capacity -= this->buildings[buildingID].resources[resourceType];
             }

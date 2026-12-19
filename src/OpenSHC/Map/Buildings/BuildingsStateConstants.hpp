@@ -9,11 +9,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        // addResourceToArmory, addResourceToGranary, computeArmoryRemainingCapacity, getArmoryIDIfSpaceLeft,
-        // getBuildingThatCanStoreThisResource, getResourceSpace, UpdateGranary: how many goods one armory or granary
-        // holds in total
-        typedef enum StorageBuildingCapacity { SBC_ARMORY = 50, SBC_GRANARY = 250 } StorageBuildingCapacity;
-
         // getBuildingCost, getPriceForDisbandedUnitType: gold price of a unit (siege engines take theirs from the
         // building costs). getBuildingCost answers several units with one case and uses the first unit's price for
         // the group: pikemen for macemen, crossbowmen and tunnelers, swordsmen for knights, laddermen for the moat.
@@ -39,6 +34,10 @@ namespace Map {
         // Update<Engine>Building of the siege tents: engineers that operate a siege engine.
         // getRequiredEngineerCountForSiegeBuilding answers the catapult with the fire ballista's and the battering ram
         // with the siege tower's count, and SECR_NO_BUILDING when no building is given.
+        // UnitsState::getRemainingRequiredEngineers: engineers still needed to man a siege engine unit; a siege tent
+        // needs SECR_SIEGE_TENT_LARGER when bit 1 of the unit's fixed random number is set.
+        // TribesState::giveTribeMoveInstruction, giveTribeAnInstruction: a siege engine moves only with its full crew
+        // on board.
         typedef enum SiegeEngineCrew {
             SECR_NO_BUILDING = 2,
             SECR_FIRE_BALLISTA = 2,
@@ -46,7 +45,11 @@ namespace Map {
             SECR_TREBUCHET = 3,
             SECR_SIEGE_TOWER = 4,
             SECR_BATTERING_RAM = 4,
-            SECR_PORTABLE_SHIELD = 1
+            SECR_PORTABLE_SHIELD = 1,
+            SECR_MANGONEL = 2,
+            SECR_BALLISTA = 2,
+            SECR_SIEGE_TENT = 2,
+            SECR_SIEGE_TENT_LARGER = 3
         } SiegeEngineCrew;
 
         // harmWheatFarmsOfPlayer, harmHopFarmsOfPlayer, harmAppleFarmTreesOfPlayer, setDairyFarmCheeseCounter: the

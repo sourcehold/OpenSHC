@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
-#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 
@@ -38,7 +38,7 @@ namespace Map {
                     if (this->buildings[buildingID].logicalState == BLS_NORMAL
                         && this->buildings[buildingID].buildingType == BT_GRANARY
                         && this->buildings[buildingID].owner == playerID
-                        && (int)this->computeResourceSumForBuilding(buildingID) < SBC_GRANARY
+                        && (int)this->computeResourceSumForBuilding(buildingID) < Units::STRC_GRANARY_FOOD
                         && this->buildingIsAccessible(buildingID, 0) != 0) {
                         return buildingID;
                     }

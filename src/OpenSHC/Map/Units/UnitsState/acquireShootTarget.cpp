@@ -9,6 +9,7 @@
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -112,10 +113,10 @@ namespace Map {
                         }
                     } else {
                         int const _shootDistanceScore = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
-                            _microXUnit, _microYUnit, _unitTotalHeight + TLOS_SHOOTER,
+                            _microXUnit, _microYUnit, _unitTotalHeight + PAIM_SHOOTER_HEIGHT,
                             this->units[_targetID].microXPosition, this->units[_targetID].microYPosition,
                             this->units[_targetID].buildingHeight + this->units[_targetID].terrainOrClimbHeight
-                                + TLOS_TARGET);
+                                + PAIM_TARGET_UNIT_HEIGHT);
                         if (_shootDistanceScore > 0
                             && this->units[unitID].unitType != OpenSHC::Map::Units::UT_S_MANGONEL
                             && this->units[unitID].unitType != OpenSHC::Map::Units::UT_S_BALLISTA) {
@@ -465,10 +466,10 @@ namespace Map {
                         }
                         if (_score < _bestScore || _score < _bestUntargetedScore) {
                             int const _shotFlightDistance = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
-                                _microXUnit, _microYUnit, _unitTotalHeight + TLOS_SHOOTER,
+                                _microXUnit, _microYUnit, _unitTotalHeight + PAIM_SHOOTER_HEIGHT,
                                 this->units[_targetID].microXPosition, _enemyMicroY,
                                 this->units[_targetID].terrainOrClimbHeight + this->units[_targetID].buildingHeight
-                                    + TLOS_TARGET);
+                                    + PAIM_TARGET_UNIT_HEIGHT);
                             if (_shotFlightDistance > 0) {
                                 if (_score < _bestScore) {
                                     _shotDistance = _shotFlightDistance;

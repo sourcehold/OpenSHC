@@ -6,8 +6,8 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
-#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/BuildingsConstants.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
@@ -43,7 +43,7 @@ namespace Map {
             && DAT_GameState.playerDataArray[owner].goodsDeliveryDelay == 0) {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
-                    < Buildings::SBC_GRANARY) {
+                    < Units::STRC_GRANARY_FOOD) {
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD] += 1;
@@ -52,7 +52,7 @@ namespace Map {
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
-                    < Buildings::SBC_GRANARY) {
+                    < Units::STRC_GRANARY_FOOD) {
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] -= 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
@@ -61,7 +61,7 @@ namespace Map {
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MEAT] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
-                    < Buildings::SBC_GRANARY) {
+                    < Units::STRC_GRANARY_FOOD) {
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_MEAT] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MEAT] -= 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_MEAT] += 1;
@@ -70,7 +70,7 @@ namespace Map {
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_APPLE] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
-                    < Buildings::SBC_GRANARY) {
+                    < Units::STRC_GRANARY_FOOD) {
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_APPLE] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_APPLE] -= 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_APPLE] += 1;

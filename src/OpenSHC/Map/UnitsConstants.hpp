@@ -104,8 +104,9 @@ namespace Map {
         // unit is timed by the line of sight between PAIM_SHOOTER_HEIGHT (PAIM_HORSE_ARCHER_SHOOTER_HEIGHT) and
         // PAIM_TARGET_UNIT_HEIGHT; the projectile is aimed PAIM_TARGET_POINT_HEIGHT above the target point
         // (PAIM_BALLISTA_TARGET_POINT_HEIGHT for a ballista, PAIM_BOILING_OIL_TARGET_HEIGHT for an engineer's boiling
-        // oil). PAIM_DEFAULT_FLIGHT_TIME is passed to prepareProjectileTarget for a shot not timed by line of sight
-        // acquireShootTarget picks targets with the same line-of-sight heights: TLOS_* in UnitsStateConstants.hpp
+        // oil). PAIM_DEFAULT_FLIGHT_TIME is passed to prepareProjectileTarget for a shot not timed by line of sight.
+        // UnitsState::acquireShootTarget and findNearestShootableDeer check the line of sight between the same two
+        // heights when they pick a target
         typedef enum ProjectileAim {
             PAIM_SHOOTER_HEIGHT = 30,
             PAIM_HORSE_ARCHER_SHOOTER_HEIGHT = 45,
@@ -173,10 +174,6 @@ namespace Map {
             CTRL_FRIENDLY_HITS_LIMIT = 4
         } CatapultRelocation;
 
-        // UpdateEngineer: an AI player keeps at most this many engineers harassing with siege equipment; any more are
-        // removed
-        typedef enum AISiegeHarass { AISH_MAX_ENGINEERS = 20 } AISiegeHarass;
-
         // UpdateHorseArcher: ticks between a riding horse archer's checks for something to shoot
         typedef enum HorseArcherShooting { HRSA_CHECK_INTERVAL_TICKS = 100 } HorseArcherShooting;
 
@@ -241,7 +238,10 @@ namespace Map {
         } HarvestWork;
 
         // Update<Worker>: most goods of one kind a storage building takes from a worker (the maxCapacity of
-        // addResourceToStockpile and the storage limit of getResourceCountThatCanBeDeposited)
+        // addResourceToStockpile and the storage limit of getResourceCountThatCanBeDeposited). An armory or granary
+        // holds STRC_ARMORY_WEAPON or STRC_GRANARY_FOOD goods in total, which BuildingsState's addResourceToArmory,
+        // addResourceToGranary, computeArmoryRemainingCapacity, getArmoryIDIfSpaceLeft,
+        // getBuildingThatCanStoreThisResource, getResourceSpace and UpdateGranary test against
         typedef enum StorageCapacity {
             STRC_GRANARY_FOOD = 250,
             STRC_ARMORY_WEAPON = 50,

@@ -10,6 +10,7 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -66,7 +67,7 @@ namespace Map {
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].aiUnitBehaviourType == OpenSHC::AI::AIUBT_HARASS_SIEGE) {
                 DAT_GameState.playerDataArray[owner].harassingSiegeEngineerCount++;
                 if (DAT_GameState.playerDataArray[owner].harassingSiegeEngineerCount
-                    > OpenSHC::Map::Units::AISH_MAX_ENGINEERS) {
+                    > OpenSHC::AI::AHSE_MAX_ENGINEERS) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
                 }
             }

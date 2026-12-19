@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -44,10 +45,10 @@ namespace Map {
                     if (DAT_DirectionAlgorithmState.distanceHigh < HUDS_SHOT_CHECK_RANGE) {
                         int _shotResult = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
                             this->units[unitID].microXPosition, this->units[unitID].microYPosition,
-                            this->units[unitID].buildingHeight + TLOS_SHOOTER
+                            this->units[unitID].buildingHeight + PAIM_SHOOTER_HEIGHT
                                 + this->units[unitID].terrainOrClimbHeight,
                             this->units[_deerUnitID].microXPosition, this->units[_deerUnitID].microYPosition,
-                            this->units[_deerUnitID].terrainOrClimbHeight + TLOS_TARGET
+                            this->units[_deerUnitID].terrainOrClimbHeight + PAIM_TARGET_UNIT_HEIGHT
                                 + this->units[_deerUnitID].buildingHeight);
                         if (_shotResult <= 0) {
                             continue;

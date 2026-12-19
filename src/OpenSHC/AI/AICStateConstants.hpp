@@ -209,7 +209,8 @@ namespace AI {
     } AIAttackBorderDistance;
 
     // recruitHarrassingSiegeEngines: gold needed, the most engineers working on harassing siege engines, the engineers
-    // the tribe needs before a tent is placed, and the recruit turns the AI waits after each step
+    // the tribe needs before a tent is placed, and the recruit turns the AI waits after each step. UpdateEngineer
+    // removes the engineers of an AI player above AHSE_MAX_ENGINEERS
     typedef enum AIHarassingSiegeEngines {
         AHSE_MIN_GOLD = 500,
         AHSE_MAX_ENGINEERS = 20,

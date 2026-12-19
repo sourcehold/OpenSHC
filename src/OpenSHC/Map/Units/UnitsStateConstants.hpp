@@ -144,21 +144,6 @@ namespace Map {
             SSAM_TREBUCHET_AI_OTHER = 20
         } SiegeStoneAmmunition;
 
-        // getRemainingRequiredEngineers: engineers needed to man each siege engine. A siege tent needs the larger
-        // number when bit 1 of the unit's fixed random number is set
-        typedef enum RequiredEngineers {
-            REQE_TREBUCHET = 3,
-            REQE_CATAPULT = 2,
-            REQE_SIEGE_TOWER = 4,
-            REQE_BATTERING_RAM = 4,
-            REQE_PORTABLE_SHIELD = 1,
-            REQE_MANGONEL = 2,
-            REQE_BALLISTA = 2,
-            REQE_FIRE_BALLISTA = 2,
-            REQE_SIEGE_TENT_LARGER = 3,
-            REQE_SIEGE_TENT = 2
-        } RequiredEngineers;
-
         // setUnitValues: ticks before a newly placed animal (other than a war dog) may hunt
         typedef enum AnimalHuntCooldown { ANHC_INITIAL_TICKS = 500 } AnimalHuntCooldown;
 
@@ -316,11 +301,6 @@ namespace Map {
             LDTG_ALREADY_TARGETED_PENALTY = 10,
             LDTG_TARGETED_TICKS = 25
         } LaddermanTargeting;
-
-        // acquireShootTarget, findNearestShootableDeer: heights above the shooter's and the target's feet between
-        // which a clear line of sight is checked. The shooting units' Update<Unit> use the same heights to time a shot:
-        // PAIM_SHOOTER_HEIGHT and PAIM_TARGET_UNIT_HEIGHT in UnitsConstants.hpp
-        typedef enum TargetLineOfSightHeight { TLOS_SHOOTER = 30, TLOS_TARGET = 26 } TargetLineOfSightHeight;
 
         // acquireShootTarget: a shot longer than SHAE_LONG_SHOT_DISTANCE is aimed level; otherwise the shooter
         // aims down or up when it stands more than SHAE_HEIGHT_DIFFERENCE above or below the target

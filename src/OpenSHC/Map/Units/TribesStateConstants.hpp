@@ -98,15 +98,6 @@ namespace Map {
         // processDeerMoving, updateRabbitTribeBehavior: ticks a herd stays scared after a predator came near
         typedef enum AnimalFleeTicks { ANFT_DEER = 800, ANFT_RABBIT = 3000 } AnimalFleeTicks;
 
-        // giveTribeMoveInstruction, giveTribeAnInstruction: engineers a siege engine needs on board to be moved
-        typedef enum SiegeEngineMoveCrew {
-            SEMC_CATAPULT = 2,
-            SEMC_FIRE_BALLISTA = 2,
-            SEMC_SIEGE_TOWER = 4,
-            SEMC_BATTERING_RAM = 4,
-            SEMC_PORTABLE_SHIELD = 1
-        } SiegeEngineMoveCrew;
-
         // commandUnitsToLocation: a unit this close (in tiles) to the destination is not sent there again
         typedef enum TribeCommandDistance { TCMD_ALREADY_THERE = 4 } TribeCommandDistance;
 
