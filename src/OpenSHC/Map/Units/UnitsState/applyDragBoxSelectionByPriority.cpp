@@ -67,10 +67,10 @@ namespace Map {
                             + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                         < _boxTop
                     || (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_TUNNELER
-                        && (this->units[DAT_CurrentUnitSlotID].state.generic
-                                == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk
-                            || this->units[DAT_CurrentUnitSlotID].state.generic
-                                == OpenSHC::Map::Units::States::US_STAND_UPUnk))) {
+                        && (this->units[DAT_CurrentUnitSlotID].state.tunneler
+                                == OpenSHC::Map::Units::States::UST_WALKING_TO_TUNNEL_SITE
+                            || this->units[DAT_CurrentUnitSlotID].state.tunneler
+                                == OpenSHC::Map::Units::States::UST_DIGGING_TUNNEL_ENTRANCE))) {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].owner == DAT_GameSynchronyState.currentPlayerSlotID) {
@@ -136,10 +136,10 @@ namespace Map {
                             + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                         < _boxTop
                     || (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_TUNNELER
-                        && (this->units[DAT_CurrentUnitSlotID].state.generic
-                                == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk
-                            || this->units[DAT_CurrentUnitSlotID].state.generic
-                                == OpenSHC::Map::Units::States::US_STAND_UPUnk))) {
+                        && (this->units[DAT_CurrentUnitSlotID].state.tunneler
+                                == OpenSHC::Map::Units::States::UST_WALKING_TO_TUNNEL_SITE
+                            || this->units[DAT_CurrentUnitSlotID].state.tunneler
+                                == OpenSHC::Map::Units::States::UST_DIGGING_TUNNEL_ENTRANCE))) {
                     continue;
                 }
                 switch (_priority) {

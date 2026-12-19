@@ -83,10 +83,10 @@ namespace Map {
                 if (this->units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }
-                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+                if (this->units[unitID].state.peasant == OpenSHC::Map::Units::States::USP_WALKING_TO_CAMPFIRE) {
                     continue;
                 }
-                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+                if (this->units[unitID].state.peasant == OpenSHC::Map::Units::States::USP_SWEARING_LOYALTY) {
                     continue;
                 }
                 if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
@@ -105,10 +105,10 @@ namespace Map {
                 this->units[unitID].unitTypeToChangeInto = unitType;
                 this->units[unitID].engineerManningSiegeStateRef_checkType = 1;
                 this->units[unitID].isDisappearingUnk = 1;
-                this->units[unitID].state_2 = 0;
+                this->units[unitID].stateAfterTypeChange.generic = 0;
                 this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 this->units[unitID].disappearFadeAlphaCountdown = 0;
-                this->units[unitID].cachedState = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
+                this->units[unitID].cachedState.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
                     -= _unitCost;
                 DAT_BuildingsState.processResourceLoss(playerID, (ResourceType)_weaponResource, 1, 0);

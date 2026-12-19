@@ -42,7 +42,7 @@ namespace Map {
                     int const _rowStartTile = DAT_ViewportRenderState.translationMatrix[_targetTileY].addXgetTile;
                     DAT_UnitsState.units[unitID].targetY = _targetTileY;
                     DAT_UnitsState.units[unitID].targetX = _targetTile - _rowStartTile;
-                    DAT_UnitsState.units[unitID].state.generic = 209;
+                    DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_WAIT_TO_SCATTER;
                 }
             }
             return TRUE;

@@ -28,8 +28,9 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 2;
         }
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState
-            = OpenSHC::Map::Units::States::US_IDLEUnk;
-        UnitStateShort const state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
+            = OpenSHC::Map::Units::States::USPT_WAITING_FOR_WOOD;
+        OpenSHC::Map::Units::States::UnitState_PoleTurnerShort const state
+            = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown--;
@@ -43,12 +44,12 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED_NO_BREAK;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                    = OpenSHC::Map::Units::States::USPT_GOING_TO_WORKPLACE;
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
+        if (state == OpenSHC::Map::Units::States::USPT_WAITING_FOR_WOOD) {
             // idling in the workshop
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -119,11 +120,12 @@ namespace Map {
             if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                     DAT_BuildingsState.buildings[stockpile].buildingEntryX,
                     DAT_BuildingsState.buildings[stockpile].buildingEntryY, 0)) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                    = OpenSHC::Map::Units::States::USPT_GOING_TO_GET_WOOD;
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
+        if (state == OpenSHC::Map::Units::States::USPT_GOING_TO_GET_WOOD) {
             // taking wood from the stockpile
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
@@ -140,8 +142,8 @@ namespace Map {
                     OpenSHC::Game::Resources::RT_WOOD, 1, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner);
                 if (DAT_BuildingsState.buildingIsAccessible(stockpile, 1) == 0) {
                     if (DAT_UnitsState.setWorkplaceBuildingEntryAsTarget(DAT_CurrentUnitSlotID, 1)) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                            = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                            = OpenSHC::Map::Units::States::USPT_GOING_TO_WORKPLACE;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                             = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                         return;
@@ -154,14 +156,15 @@ namespace Map {
                 if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                         DAT_BuildingsState.buildings[stockpile].buildingEntryX,
                         DAT_BuildingsState.buildings[stockpile].buildingEntryY, 0)) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                        = OpenSHC::Map::Units::States::USPT_GOING_TO_GET_WOOD;
                 }
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 1;
             if (DAT_UnitsState.setWorkplaceBuildingEntryAsTarget(DAT_CurrentUnitSlotID, 1)) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_3Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                    = OpenSHC::Map::Units::States::USPT_RETURNING_WITH_WOOD;
                 if (!DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetX_2,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetY_2, 0)) {
@@ -179,7 +182,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+        if (state == OpenSHC::Map::Units::States::USPT_RETURNING_WITH_WOOD) {
             // bringing the wood to the workshop
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 385;
@@ -203,15 +206,16 @@ namespace Map {
                     = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 2;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState
-                    = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.poleTurner
+                    = OpenSHC::Map::Units::States::USPT_LOADING_WOOD;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                = OpenSHC::Map::Units::States::USPT_WAITING_FOR_WOOD;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+        if (state == OpenSHC::Map::Units::States::USPT_GOING_TO_WORKPLACE) {
             // walking to the workshop
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
@@ -230,11 +234,12 @@ namespace Map {
             }
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                    = OpenSHC::Map::Units::States::USPT_WAITING_FOR_WOOD;
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+        if (state == OpenSHC::Map::Units::States::USPT_TURNING_POLE) {
             // the pole is finished
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
@@ -249,7 +254,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = -2;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState = OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.poleTurner
+                = OpenSHC::Map::Units::States::USPT_AWAITING_STORE_SPACE;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
                 = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 1, TRUE);
@@ -259,7 +265,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+        if (state == OpenSHC::Map::Units::States::USPT_LOADING_WOOD) {
             // turning the pole
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
@@ -276,19 +282,20 @@ namespace Map {
                 DAT_BuildingsState.buildings[workshop].resources[OpenSHC::Game::Resources::RT_WOOD] = 0;
                 DAT_BuildingsState.updateBuildingSignpostCounter(workshop, 2);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                    = OpenSHC::Map::Units::States::USPT_TURNING_POLE;
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                = OpenSHC::Map::Units::States::USPT_WAITING_FOR_WOOD;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.resetUnitMovementState(DAT_CurrentUnitSlotID);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 257;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk) {
+        if (state == OpenSHC::Map::Units::States::USPT_AWAITING_STORE_SPACE) {
             // leaving the workshop with the weapon
             // a ternary: the original picks the offset without a branch
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset
@@ -323,10 +330,11 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID = (short)armory;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID = DAT_BuildingsState.buildings[armory].uid;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                = OpenSHC::Map::Units::States::USPT_TAKING_WEAPON_TO_ARMORY;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+        if (state == OpenSHC::Map::Units::States::USPT_TAKING_WEAPON_TO_ARMORY) {
             // carrying the weapon to the armory
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             // a ternary: the original picks the offset without a branch
@@ -391,7 +399,7 @@ namespace Map {
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, TRUE);
             if (OpenSHC::Map::Units::ConsiderHavingABreakNow(
-                    DAT_CurrentUnitSlotID, OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk)) {
+                    DAT_CurrentUnitSlotID, OpenSHC::Map::Units::States::USPT_GOING_TO_WORKPLACE)) {
                 return;
             }
             // a pike needs two pieces of wood, a spear one
@@ -410,14 +418,14 @@ namespace Map {
                 if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                         DAT_BuildingsState.buildings[stockpile].buildingEntryX,
                         DAT_BuildingsState.buildings[stockpile].buildingEntryY, 0)) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                        = OpenSHC::Map::Units::States::USPT_GOING_TO_GET_WOOD;
                 }
                 return;
             }
             if (DAT_UnitsState.setWorkplaceBuildingEntryAsTarget(DAT_CurrentUnitSlotID, 1)) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+                    = OpenSHC::Map::Units::States::USPT_GOING_TO_WORKPLACE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 return;
@@ -452,7 +460,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
                 DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
             }
@@ -530,7 +538,8 @@ namespace Map {
                 .workerLossCountdown = 4000;
             return;
         }
-        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.poleTurner
+            = OpenSHC::Map::Units::States::USPT_WAITING_FOR_WOOD;
         DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
     }
 

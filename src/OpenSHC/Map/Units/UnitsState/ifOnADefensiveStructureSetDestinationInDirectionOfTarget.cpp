@@ -65,8 +65,7 @@ namespace Map {
                 return FALSE;
             }
             DAT_UnitsState.setDestinationForUnit(unitID, _freeTileX, _freeTileY, 0);
-            DAT_UnitsState.units[unitID].state.generic
-                = (OpenSHC::Map::Units::States::US_APPEAR | OpenSHC::Map::Units::States::US_IDLEUnk);
+            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_REPOSITION_TO_SHOOT;
             return TRUE;
         }
 

@@ -17,15 +17,15 @@ namespace Map {
     {
         int const unitID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unitRefID;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIncrement = 1;
-        // Unit states 3 and 9 have no UnitState constant.
-        if (DAT_UnitsState.units[unitID].state.generic == 3
-            || DAT_UnitsState.units[unitID].state.generic == Units::States::US_RELOAD_WEAPONUnk
+        // the tunnel's tunneler: underground, or collapsing the tunnel behind it
+        if (DAT_UnitsState.units[unitID].state.tunneler == Units::States::UST_TUNNELING
+            || DAT_UnitsState.units[unitID].state.tunneler == Units::States::UST_COLLAPSING_TUNNEL
             || DAT_UnitsState.units[unitID].dying != 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
             return;
         }
-        if (DAT_UnitsState.units[unitID].state.generic != 9) {
+        if (DAT_UnitsState.units[unitID].state.tunneler != Units::States::UST_ENTERING_TUNNEL) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame
@@ -40,7 +40,7 @@ namespace Map {
         if (frame == -1) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
-            DAT_UnitsState.units[unitID].state.generic = 3;
+            DAT_UnitsState.units[unitID].state.tunneler = Units::States::UST_TUNNELING;
             DAT_UnitsState.units[unitID].tunnelerFinishedDigging = 2;
             return;
         }

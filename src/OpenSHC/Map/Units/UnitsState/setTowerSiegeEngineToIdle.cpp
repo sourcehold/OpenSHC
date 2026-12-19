@@ -23,8 +23,7 @@ namespace Map {
                         && !this->units[unitID].dying
                         && this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_MANGONEL
                         && DAT_TileMapState.BuildingLayer[this->units[unitID].tile] == buildingID) {
-                        this->units[unitID].state.generic
-                            = (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk);
+                        this->units[unitID].state.mangonel = OpenSHC::Map::Units::States::USMG_REMOVING_WITH_CREW;
                         return;
                     }
                 }
@@ -35,8 +34,7 @@ namespace Map {
                         && !this->units[unitID].dying
                         && this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_BALLISTA
                         && DAT_TileMapState.BuildingLayer[this->units[unitID].tile] == buildingID) {
-                        this->units[unitID].state.generic
-                            = (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk);
+                        this->units[unitID].state.ballista = OpenSHC::Map::Units::States::USBA_REMOVING_WITH_CREW;
                         return;
                     }
                 }

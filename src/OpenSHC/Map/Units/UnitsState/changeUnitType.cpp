@@ -12,7 +12,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053E6C0
         int UnitsState::changeUnitType(int unitID)
         {
-            this->units[unitID].state.generic = this->units[unitID].state_2;
+            this->units[unitID].state.generic = this->units[unitID].stateAfterTypeChange.generic;
             UnitTypeShort _previousUnitType = this->units[unitID].unitType;
             this->units[unitID].logicalState = OpenSHC::Map::Units::ULS_NORMAL;
             this->units[unitID].goToRallyPoint = 1;

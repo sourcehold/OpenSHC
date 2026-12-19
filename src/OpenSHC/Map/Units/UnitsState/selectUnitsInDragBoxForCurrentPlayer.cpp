@@ -77,16 +77,15 @@ namespace Map {
                         continue;
                     }
                     if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_S_TOWER
-                        && this->units[DAT_CurrentUnitSlotID].state.generic
-                            == (OpenSHC::Map::Units::States::US_STAND_UPUnk
-                                | OpenSHC::Map::Units::States::US_IDLEUnk)) {
+                        && this->units[DAT_CurrentUnitSlotID].state.siegeTower
+                            == OpenSHC::Map::Units::States::USTW_DOCKED) {
                         continue;
                     }
                     if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_TUNNELER
-                        && (this->units[DAT_CurrentUnitSlotID].state.generic
-                                == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk
-                            || this->units[DAT_CurrentUnitSlotID].state.generic
-                                == OpenSHC::Map::Units::States::US_STAND_UPUnk)) {
+                        && (this->units[DAT_CurrentUnitSlotID].state.tunneler
+                                == OpenSHC::Map::Units::States::UST_WALKING_TO_TUNNEL_SITE
+                            || this->units[DAT_CurrentUnitSlotID].state.tunneler
+                                == OpenSHC::Map::Units::States::UST_DIGGING_TUNNEL_ENTRANCE)) {
                         continue;
                     }
                 }

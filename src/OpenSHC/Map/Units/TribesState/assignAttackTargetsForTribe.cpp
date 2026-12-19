@@ -53,27 +53,30 @@ namespace Map {
                 if (targetType != Map::Units::STBT_0x3fd) {
                     UnitStateShort const state = DAT_UnitsState.units[unitID].state.generic;
                     if (state == Map::Units::States::US_MELEE_ATTACK_WALL
-                        || state == Map::Units::States::US_MOVE_TO_DESTINATION || state == (UnitState)0x67) {
+                        || state == Map::Units::States::US_MOVE_TO_DESTINATION
+                        || state == Map::Units::States::US_MOVE_TO_SCALE_POINT) {
                         continue;
                     }
+                    // `state` serves every unit type below; each test names that unit's own constant
                     UnitTypeShort const unitType = DAT_UnitsState.units[unitID].unitType;
                     if (unitType == Map::Units::UT_E_SPEAR) {
-                        if (state == Map::Units::States::US_AIM_WEAPONUnk) {
+                        if (state == Map::Units::States::USSP_FILLING_MOAT_LEGACY) {
                             continue;
                         }
                     } else if (unitType == Map::Units::UT_E_ENGINEER) {
-                        if (state == Map::Units::States::US_RELOAD_WEAPONUnk) {
+                        if (state == Map::Units::States::USEN_FILLING_MOAT_LEGACY) {
                             continue;
                         }
                     } else if (unitType == Map::Units::UT_E_LADDER) {
-                        if (state == (UnitState)3) {
+                        if (state == Map::Units::States::USLD_HOLDING_LADDER) {
                             continue;
                         }
                     } else if (unitType == Map::Units::UT_TUNNELER) {
-                        if (state == (UnitState)2 || state == (UnitState)3
-                            || state == Map::Units::States::US_RELOAD_WEAPONUnk
-                            || state == Map::Units::States::US_STAND_UPUnk
-                            || state == (Map::Units::States::US_STAND_UPUnk | Map::Units::States::US_IDLEUnk)) {
+                        if (state == Map::Units::States::UST_WORKING_UNUSED
+                            || state == Map::Units::States::UST_TUNNELING
+                            || state == Map::Units::States::UST_COLLAPSING_TUNNEL
+                            || state == Map::Units::States::UST_DIGGING_TUNNEL_ENTRANCE
+                            || state == Map::Units::States::UST_ENTERING_TUNNEL) {
                             continue;
                         }
                     }
@@ -152,7 +155,7 @@ namespace Map {
                     x = DAT_TroopValueState.x;
                     y = DAT_TroopValueState.y;
                     tile = DAT_TroopValueState.tile;
-                    DAT_UnitsState.units[unitID].state.generic = (UnitState)103;
+                    DAT_UnitsState.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_SCALE_POINT;
                 } else {
                     DAT_UnitsState.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
                     if (targetType == Map::Units::STBT_0x414) {

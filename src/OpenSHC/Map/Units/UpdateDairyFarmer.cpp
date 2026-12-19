@@ -27,8 +27,10 @@ namespace Map {
     {
         int unitID = DAT_CurrentUnitSlotID;
         int const workplace = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
-        DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState = 1;
-        UnitStateShort const state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
+        DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState
+            = OpenSHC::Map::Units::States::USDF_WAITING_AT_DAIRY;
+        OpenSHC::Map::Units::States::UnitState_DairyFarmerShort const state
+            = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             DAT_BuildingsState.buildings[workplace].workers[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workerIndex]
                 = (short)DAT_CurrentUnitSlotID;
@@ -44,9 +46,10 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED_NO_BREAK;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
+                    = OpenSHC::Map::Units::States::USDF_GOING_TO_WORKPLACE;
             }
-        } else if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USDF_WAITING_AT_DAIRY) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
@@ -75,13 +78,14 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
+                    = OpenSHC::Map::Units::States::USDF_GOING_TO_WORKPLACE;
                 return;
             }
             // a cow was milked
             if (DAT_BuildingsState.buildings[workplace].resources[OpenSHC::Game::Resources::RT_CHEESE] != 0) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
+                    = OpenSHC::Map::Units::States::USDF_AWAITING_STORE_SPACE;
                 DAT_BuildingsState.buildings[workplace].resources[OpenSHC::Game::Resources::RT_CHEESE] = 0;
                 DAT_BuildingsState.buildings[workplace].extraAnimationSprite4 = 0;
                 return;
@@ -92,11 +96,12 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown++;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown > 32) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_3Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
+                    = OpenSHC::Map::Units::States::USDF_MILKING_COW;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
                 DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
             }
-        } else if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
+        } else if (state == OpenSHC::Map::Units::States::USDF_GOING_TO_WORKPLACE) {
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
@@ -112,7 +117,8 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
+                        = OpenSHC::Map::Units::States::USDF_WAITING_AT_DAIRY;
                     return;
                 }
             }
@@ -122,9 +128,10 @@ namespace Map {
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
+                    = OpenSHC::Map::Units::States::USDF_WAITING_AT_DAIRY;
             }
-        } else if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+        } else if (state == OpenSHC::Map::Units::States::USDF_MILKING_COW) {
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_BuildingsState.buildings[workplace].workers[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workerIndex]
                 = (short)DAT_CurrentUnitSlotID;
@@ -138,10 +145,11 @@ namespace Map {
             DAT_UnitsState.resetUnitMovementState(DAT_CurrentUnitSlotID);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown--;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown <= 0) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
+                    = OpenSHC::Map::Units::States::USDF_WAITING_AT_DAIRY;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             }
-        } else if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USDF_AWAITING_STORE_SPACE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1265;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
@@ -164,12 +172,12 @@ namespace Map {
                     DAT_BuildingsState.buildings[storage].buildingEntryY, 0)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID = (short)storage;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID = DAT_BuildingsState.buildings[storage].uid;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
+                    = OpenSHC::Map::Units::States::USDF_TAKING_GOODS_TO_STORE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
                     = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 3, TRUE);
             }
-        } else if (state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USDF_TAKING_GOODS_TO_STORE) {
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1265;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -210,7 +218,8 @@ namespace Map {
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit <= 0) {
                 OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, TRUE);
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
+                    = OpenSHC::Map::Units::States::USDF_GOING_TO_WORKPLACE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             }
@@ -275,7 +284,8 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                 .workerLossCountdown = 4000;
         } else {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
+                = OpenSHC::Map::Units::States::USDF_WAITING_AT_DAIRY;
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
         }
     }

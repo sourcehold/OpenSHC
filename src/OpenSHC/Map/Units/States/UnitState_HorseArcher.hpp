@@ -14,10 +14,8 @@ namespace Map {
         namespace States {
             typedef enum UnitState_HorseArcher {
 
-                USHA_IDLE = 1, // 0x00000001
-                USHA_MOVE_TO_DESTINATION = 101, // 0x00000065
-                USHA_MELEE = 106, // 0x0000006A
-                USHA_MELEE_ATTACK_BUILDING = 107 // 0x0000006B
+                USHA_IDLING = 1, // 0x00000001
+                USHA_SHOOTING_STANDING = 4 // 0x00000004
 
             } UnitState_HorseArcher;
 

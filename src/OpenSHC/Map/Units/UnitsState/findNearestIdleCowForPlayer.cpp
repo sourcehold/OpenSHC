@@ -29,7 +29,7 @@ namespace Map {
                 if (this->units[unitID].unitType != OpenSHC::Map::Units::UT_COW) {
                     continue;
                 }
-                if (this->units[unitID].state.generic != OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
+                if (this->units[unitID].state.cow != OpenSHC::Map::Units::States::USCW_GRAZING) {
                     continue;
                 }
                 DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(

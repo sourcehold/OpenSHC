@@ -28,7 +28,7 @@ namespace Map {
                 BOOLEnum const isAIPlayerWithKeep = this->getPlayerNot1AndHasKeep(DAT_UnitsState.units[unitID].owner);
                 if (!isAIPlayerWithKeep || DAT_UnitsState.units[unitID].unitType != Map::Units::UT_E_ENGINEER
                     || DAT_UnitsState.units[unitID].dying != 0
-                    || DAT_UnitsState.units[unitID].state.generic != Map::Units::States::US_SIT_DOWNUnk) {
+                    || DAT_UnitsState.units[unitID].state.engineer != Map::Units::States::USEN_HOLDING_OIL_POT) {
                     continue;
                 }
                 int radius = 3;

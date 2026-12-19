@@ -25,7 +25,8 @@ namespace Map {
         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             DAT_UnitsState.units[unitID].movementSpeed = 1;
         }
-        UnitStateShort const state = DAT_UnitsState.units[unitID].state.generic;
+        OpenSHC::Map::Units::States::UnitState_QuarryMasonShort const state
+            = DAT_UnitsState.units[unitID].state.quarryMason;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -39,22 +40,23 @@ namespace Map {
             }
             if (DAT_UnitsState.units[unitID].goToRallyPoint != 0) {
                 DAT_UnitsState.units[unitID].goToRallyPoint = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryMason
+                    = OpenSHC::Map::Units::States::USQM_GOING_TO_WORKPLACE;
                 DAT_UnitsState.setDestinationForUnit(
                     unitID, DAT_UnitsState.units[unitID].targetX_2, DAT_UnitsState.units[unitID].targetY_2, 0);
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
+        if (state == OpenSHC::Map::Units::States::USQM_GOING_TO_WORKPLACE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[unitID].loopAnimationType = 16;
             if (DAT_UnitsState.hasUnitReachedDestination(unitID)) {
-                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[unitID].state.quarryMason = OpenSHC::Map::Units::States::USQM_WORKING_AT_QUARRY;
                 DAT_UnitsState.commitUnitLocation(unitID);
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
+        if (state == OpenSHC::Map::Units::States::USQM_WORKING_AT_QUARRY) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_BuildingsState.buildings[workplace].workers[DAT_UnitsState.units[unitID].workerIndex] = unitID;
             return;

@@ -34,7 +34,7 @@ namespace Map {
                 int const damage = (char)DAT_TileMapState.DamageLayer[tile];
                 DAT_BuildingsState.farmerDestinationTile = tile;
                 int const height = DAT_TileMapState.getTotalHeightAtTile(tile);
-                if (this->buildings[buildingID].farmGrowState == 5) {
+                if (this->buildings[buildingID].farmerNextState == 5) {
                     if (damage < 14 || damage > 27) {
                         continue;
                     }
@@ -53,7 +53,7 @@ namespace Map {
                             direction = 0;
                         }
                     }
-                } else if (this->buildings[buildingID].farmGrowState == 3) {
+                } else if (this->buildings[buildingID].farmerNextState == 3) {
                     if (damage < 0 || damage > 1) {
                         continue;
                     }

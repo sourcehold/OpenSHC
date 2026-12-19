@@ -66,13 +66,14 @@ namespace Map {
                 return TRUE;
             }
             this->units[unitID].logicalState = OpenSHC::Map::Units::ULS_TRANSITIONING;
-            this->units[unitID].state_2 = 0;
+            this->units[unitID].stateAfterTypeChange.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             int const unitTypeID = unitType;
             switch (unitTypeID) {
             case OpenSHC::Map::Units::UT_ANTELOPESHDEER:
                 if (this->units[unitID].antelopeBasedRngValue == 2) {
                     this->units[unitID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_BURNING_ANIMAL_SMALL;
-                    this->units[unitID].state_2 = 1;
+                    this->units[unitID].stateAfterTypeChange.burningAnimalSmall
+                        = OpenSHC::Map::Units::States::USBL_STARTING_TO_BURN;
                     break;
                 }
                 /* a large deer burns like the large animals below */
@@ -82,13 +83,15 @@ namespace Map {
             case OpenSHC::Map::Units::UT_COW:
             case OpenSHC::Map::Units::UT_CAGEDOG:
                 this->units[unitID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_BURNING_ANIMAL_BIG;
-                this->units[unitID].state_2 = 1;
+                this->units[unitID].stateAfterTypeChange.burningAnimalBig
+                    = OpenSHC::Map::Units::States::USBB_STARTING_TO_BURN;
                 break;
             case OpenSHC::Map::Units::UT_RABBIT:
             case OpenSHC::Map::Units::UT_HUNTERDOG:
             case OpenSHC::Map::Units::UT_CHICKEN:
                 this->units[unitID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_BURNING_ANIMAL_SMALL;
-                this->units[unitID].state_2 = 1;
+                this->units[unitID].stateAfterTypeChange.burningAnimalSmall
+                    = OpenSHC::Map::Units::States::USBL_STARTING_TO_BURN;
                 break;
             default:
                 this->units[unitID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_BURNINGMAN;

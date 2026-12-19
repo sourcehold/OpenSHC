@@ -33,10 +33,12 @@ namespace Map {
         // state_2 is stored in both arms: one store after the if turns the type store into a select
         if ((DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng & 2) != 0) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_S_TREBUCHET;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state_2 = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateAfterTypeChange.trebuchet
+                = OpenSHC::Map::Units::States::USTB_WAITING_FOR_CREW;
         } else {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_S_CATAPULT;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state_2 = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateAfterTypeChange.catapult
+                = OpenSHC::Map::Units::States::USCP_WAITING_FOR_CREW;
         }
         // face the keep of player 1 (y is read before x)
         int const keepY

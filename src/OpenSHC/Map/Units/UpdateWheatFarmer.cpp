@@ -31,10 +31,11 @@ namespace Map {
     void Units::UpdateWheatFarmer()
     {
         int const farm = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
-        DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState = 1;
+        DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState
+            = OpenSHC::Map::Units::States::USWF_WAITING_FOR_FIELD_WORK;
         OpenSHC::Map::Units::States::UnitState_WheatFarmerShort const state
             = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer;
-        if (state == OpenSHC::Map::Units::States::USWF_WAITING_0) {
+        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown--;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown >= 0) {
@@ -54,7 +55,7 @@ namespace Map {
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED_NO_BREAK;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::USWF_WAITING_1) {
+        if (state == OpenSHC::Map::Units::States::USWF_WAITING_FOR_FIELD_WORK) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
@@ -87,8 +88,8 @@ namespace Map {
             if (!DAT_BuildingsState.isFarmTileReadyForWheatStageChange(farm)) {
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_BuildingsState.buildings[farm].farmGrowState;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
+                = DAT_BuildingsState.buildings[farm].farmerNextState;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationYPosition
                 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[DAT_BuildingsState.farmerDestinationTile];
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationXPosition = DAT_BuildingsState.farmerDestinationTile
@@ -99,7 +100,7 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationXPosition,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationYPosition, 0)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
-                    = OpenSHC::Map::Units::States::USWF_WAITING_1;
+                    = OpenSHC::Map::Units::States::USWF_WAITING_FOR_FIELD_WORK;
                 return;
             }
             DAT_UnitsState.changeDestinationByAmount(DAT_CurrentUnitSlotID, 1);
@@ -132,9 +133,10 @@ namespace Map {
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer = OpenSHC::Map::Units::States::USWF_WAITING_1;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
+                = OpenSHC::Map::Units::States::USWF_WAITING_FOR_FIELD_WORK;
             return;
-        } else if (state == OpenSHC::Map::Units::States::USWF_WORKING_3) {
+        } else if (state == OpenSHC::Map::Units::States::USWF_WALKING_TO_PLOUGH) {
             // walking to the field to plough
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -148,7 +150,7 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer = OpenSHC::Map::Units::States::USWF_WORKING_4;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer = OpenSHC::Map::Units::States::USWF_PLOUGHING;
             int const tile = DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationTilePosition;
             DAT_UnitHasBecomeIdle = 0;
             DAT_DirectionAlgorithmState.calculateOrientation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
@@ -163,7 +165,7 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = DAT_DirectionAlgorithmState.orientation;
             return;
-        } else if (state == OpenSHC::Map::Units::States::USWF_WORKING_4) {
+        } else if (state == OpenSHC::Map::Units::States::USWF_PLOUGHING) {
             // ploughing
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -194,7 +196,8 @@ namespace Map {
                 return;
             }
             if (!DAT_BuildingsState.isFarmTileReadyForWheatStageChange(farm)
-                || DAT_BuildingsState.buildings[farm].farmGrowState != 3) {
+                || DAT_BuildingsState.buildings[farm].farmerNextState
+                    != OpenSHC::Map::Units::States::USWF_WALKING_TO_PLOUGH) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
                     = OpenSHC::Map::Units::States::USWF_GOING_TO_WORKPLACE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -202,7 +205,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer = OpenSHC::Map::Units::States::USWF_WORKING_3;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
+                = OpenSHC::Map::Units::States::USWF_WALKING_TO_PLOUGH;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationYPosition
                 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[DAT_BuildingsState.farmerDestinationTile];
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationXPosition = DAT_BuildingsState.farmerDestinationTile
@@ -217,7 +221,7 @@ namespace Map {
                 = DAT_BuildingsState.farmerDestinationTile;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile = DAT_BuildingsState.farmerDestinationTile;
             return;
-        } else if (state == OpenSHC::Map::Units::States::USWF_WORKING_5) {
+        } else if (state == OpenSHC::Map::Units::States::USWF_SOWING) {
             // walking to the next tile to sow
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 257;
@@ -230,7 +234,7 @@ namespace Map {
             }
             DAT_TileMapState.DamageLayer[DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationTilePosition] = 2;
             if (!DAT_BuildingsState.isFarmTileReadyForWheatStageChange(farm)
-                || DAT_BuildingsState.buildings[farm].farmGrowState != 5) {
+                || DAT_BuildingsState.buildings[farm].farmerNextState != OpenSHC::Map::Units::States::USWF_SOWING) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
                     = OpenSHC::Map::Units::States::USWF_GOING_TO_WORKPLACE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -250,7 +254,7 @@ namespace Map {
                 = DAT_BuildingsState.farmerDestinationTile;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile = DAT_BuildingsState.farmerDestinationTile;
             return;
-        } else if (state == OpenSHC::Map::Units::States::USWF_WORKING_6) {
+        } else if (state == OpenSHC::Map::Units::States::USWF_WALKING_TO_HARVEST) {
             // walking to the wheat to harvest
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -265,7 +269,8 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer = OpenSHC::Map::Units::States::USWF_WORKING_7;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
+                = OpenSHC::Map::Units::States::USWF_HARVESTING;
             int const tile = DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationTilePosition;
             DAT_UnitHasBecomeIdle = 0;
             DAT_DirectionAlgorithmState.calculateOrientation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
@@ -282,7 +287,7 @@ namespace Map {
             DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_HARVEST);
             return;
-        } else if (state == OpenSHC::Map::Units::States::USWF_WORKING_7) {
+        } else if (state == OpenSHC::Map::Units::States::USWF_HARVESTING) {
             // harvesting
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -317,16 +322,18 @@ namespace Map {
                 return;
             }
             if (!DAT_BuildingsState.isFarmTileReadyForWheatStageChange(farm)
-                || (DAT_BuildingsState.buildings[farm].farmGrowState != 6
-                    && DAT_BuildingsState.buildings[farm].farmGrowState != 8)) {
+                || (DAT_BuildingsState.buildings[farm].farmerNextState
+                        != OpenSHC::Map::Units::States::USWF_WALKING_TO_HARVEST
+                    && DAT_BuildingsState.buildings[farm].farmerNextState
+                        != OpenSHC::Map::Units::States::USWF_COLLECTING_SHEAF)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
                     = OpenSHC::Map::Units::States::USWF_GOING_TO_WORKPLACE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_BuildingsState.buildings[farm].farmGrowState;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
+                = DAT_BuildingsState.buildings[farm].farmerNextState;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationYPosition
                 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[DAT_BuildingsState.farmerDestinationTile];
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationXPosition = DAT_BuildingsState.farmerDestinationTile
@@ -341,7 +348,7 @@ namespace Map {
                 = DAT_BuildingsState.farmerDestinationTile;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile = DAT_BuildingsState.farmerDestinationTile;
             return;
-        } else if (state == OpenSHC::Map::Units::States::USWF_WORKING_8) {
+        } else if (state == OpenSHC::Map::Units::States::USWF_COLLECTING_SHEAF) {
             // walking to the next tile to harvest
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
@@ -429,8 +436,10 @@ namespace Map {
             // read again, not `farm`: the original reloads the workplace after the calls
             int const workplace = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
             if (!DAT_BuildingsState.isFarmTileReadyForWheatStageChange(workplace)
-                || (DAT_BuildingsState.buildings[workplace].farmGrowState != 6
-                    && DAT_BuildingsState.buildings[workplace].farmGrowState != 8)) {
+                || (DAT_BuildingsState.buildings[workplace].farmerNextState
+                        != OpenSHC::Map::Units::States::USWF_WALKING_TO_HARVEST
+                    && DAT_BuildingsState.buildings[workplace].farmerNextState
+                        != OpenSHC::Map::Units::States::USWF_COLLECTING_SHEAF)) {
                 OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, TRUE);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
                     = OpenSHC::Map::Units::States::USWF_GOING_TO_WORKPLACE;
@@ -438,8 +447,8 @@ namespace Map {
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_BuildingsState.buildings[workplace].farmGrowState;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
+                = DAT_BuildingsState.buildings[workplace].farmerNextState;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationYPosition
                 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[DAT_BuildingsState.farmerDestinationTile];
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationXPosition = DAT_BuildingsState.farmerDestinationTile
@@ -522,7 +531,8 @@ namespace Map {
                         .workerLossCountdown = 4000;
                     return;
                 }
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
+                    = OpenSHC::Map::Units::States::USWF_WAITING_FOR_FIELD_WORK;
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
                 return;
             }

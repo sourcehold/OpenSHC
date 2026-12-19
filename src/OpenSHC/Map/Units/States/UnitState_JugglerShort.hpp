@@ -3,20 +3,20 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Map/Units/States/UnitState_DogUnitShort.hpp'
+  path: 'OpenSHC/Map/Units/States/UnitState_JugglerShort.hpp'
 */
 
 #pragma once
 
-#include "OpenSHC/Map/Units/States/UnitState_DogUnit.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_Juggler.hpp"
 
 namespace OpenSHC {
 namespace Map {
     namespace Units {
         namespace States {
-            typedef short UnitState_DogUnitShort;
+            typedef short UnitState_JugglerShort;
 
-            static_assert_cpp98_obj(sizeof(UnitState_DogUnitShort) == 2, UnitState_DogUnitShort);
+            static_assert_cpp98_obj(sizeof(UnitState_JugglerShort) == 2, UnitState_JugglerShort);
         } // namespace States
     } // namespace Units
 } // namespace Map

@@ -48,7 +48,7 @@ namespace Game {
             if (unitID != 0) {
                 DAT_UnitsState.units[unitID].resourceToDeposit = 0;
                 DAT_UnitsState.units[unitID].substate = SEC_RNG.currentNumber2 & 1;
-                DAT_UnitsState.units[unitID].state.generic = Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[unitID].state.drunkard = Map::Units::States::USDR_STAGGERING_AROUND;
                 DAT_UnitsState.units[unitID].destinationNeeded = Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             }
         }

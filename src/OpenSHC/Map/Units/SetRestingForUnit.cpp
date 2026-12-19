@@ -32,7 +32,7 @@ namespace Map {
                     DAT_BuildingsState.buildings[buildingID].buildingEntryY, 0);
             } else {
                 // No positive fear factor building available, resume normal state
-                DAT_UnitsState.units[unitID].state.generic = DAT_UnitsState.units[unitID].cachedState;
+                DAT_UnitsState.units[unitID].state.generic = DAT_UnitsState.units[unitID].cachedState.generic;
                 DAT_UnitsState.units[unitID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED_NO_BREAK;
             }
@@ -45,7 +45,7 @@ namespace Map {
                         = DAT_UnitsState.units[unitID].idle - DAT_UnitsState.units[unitID].target;
                 }
                 DAT_UnitsState.units[unitID].isResting = 0;
-                DAT_UnitsState.units[unitID].state.generic = DAT_UnitsState.units[unitID].cachedState;
+                DAT_UnitsState.units[unitID].state.generic = DAT_UnitsState.units[unitID].cachedState.generic;
                 DAT_UnitsState.units[unitID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED_NO_BREAK;
                 return TRUE;

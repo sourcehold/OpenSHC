@@ -29,8 +29,9 @@ namespace Map {
         DAT_UnitsState.clearHiddenFlagAndUpdatePosition(DAT_CurrentUnitSlotID);
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex
             = DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng & 7;
-        UnitStateShort const state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
-        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
+        OpenSHC::Map::Units::States::UnitState_PeasantShort const state
+            = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.peasant;
+        if (state == OpenSHC::Map::Units::States::USP_CHOOSING_CAMPFIRE_SPOT) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 4;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].tribeID = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
@@ -45,8 +46,8 @@ namespace Map {
                     = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = -1;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState
-                    = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.peasant
+                    = OpenSHC::Map::Units::States::USP_WALKING_TO_CAMPFIRE;
                 return;
             }
             if (DAT_GameState.moveUnitAroundCampfire(
@@ -64,14 +65,15 @@ namespace Map {
                 DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetX_2,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetY_2, 0);
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.peasant
+                    = OpenSHC::Map::Units::States::USP_WALKING_TO_CAMPFIRE_SPOT;
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.peasant
+                = OpenSHC::Map::Units::States::USP_WAITING_AT_CAMPFIRE;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = -1;
-        } else if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USP_WALKING_TO_CAMPFIRE) {
             // walking to the campfire
             DAT_GameState.playerDataArray[owner].unrecruitablePeasantCount++;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -82,9 +84,10 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.peasant
+                = OpenSHC::Map::Units::States::USP_SWEARING_LOYALTY;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
-        } else if (state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USP_SWEARING_LOYALTY) {
             // warming up at the campfire
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -120,8 +123,8 @@ namespace Map {
             }
             if (DAT_UnitHasBecomeIdle != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.peasant
+                    = OpenSHC::Map::Units::States::USP_CHOOSING_CAMPFIRE_SPOT;
             }
         } else if (state == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -146,8 +149,8 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.peasant
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.peasant;
         } else if (state == OpenSHC::Map::Units::States::US_UNKNOWN_108) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -160,8 +163,8 @@ namespace Map {
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown >= 32) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 31;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState
-                == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.peasant
+                == OpenSHC::Map::Units::States::USP_WALKING_TO_CAMPFIRE) {
                 DAT_GameState.playerDataArray[owner].unrecruitablePeasantCount++;
             }
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0
@@ -202,8 +205,8 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.peasant
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.peasant;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk == 0) {
                     return;
@@ -285,7 +288,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             }
-        } else if (state == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USP_WALKING_TO_CAMPFIRE_SPOT) {
             // walking to a free place at the campfire
             DAT_BuildingsState.buildings[campfire].arrivingPeasantCount++;
             DAT_GameState.playerDataArray[owner].idlePeasantsCount++;
@@ -310,9 +313,10 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.peasant
+                = OpenSHC::Map::Units::States::USP_WAITING_AT_CAMPFIRE;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = -1;
-        } else if (state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USP_WAITING_AT_CAMPFIRE) {
             // idling at the campfire
             DAT_GameState.playerDataArray[owner].idlePeasantsCount++;
             DAT_GameState.playerDataArray[owner].availablePeasantsAtFire++;
@@ -551,13 +555,13 @@ namespace Map {
             DAT_UnitHasBecomeIdle = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingUID
                 != DAT_BuildingsState.buildings[campfire].uid) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.peasant
+                    = OpenSHC::Map::Units::States::USP_CHOOSING_CAMPFIRE_SPOT;
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].idInTribe
                 != DAT_GameState.playerDataArray[owner].availablePeasantsOrHousedPeasants) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.peasant
+                    = OpenSHC::Map::Units::States::USP_CHOOSING_CAMPFIRE_SPOT;
             }
             if (DAT_BuildingsState.buildings[campfire].campStage == 1) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = 102;

@@ -53,7 +53,8 @@ namespace Map {
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex = 0;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].displayColorPlayerID = 0;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 9;
-        UnitStateShort state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
+        OpenSHC::Map::Units::States::UnitState_SiegeTowerShort state
+            = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.siegeTower;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = -1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -82,13 +83,13 @@ namespace Map {
                     = (DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 4) % 8 + 73;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageID2YOffset_OR_trailImageID = 0;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.siegeTower
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     != 4
-                ? OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk
+                ? OpenSHC::Map::Units::States::USTW_WAITING_FOR_CREW
                 : OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
-        } else if (state == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USTW_WAITING_FOR_CREW) {
             // waiting for engineers to man the tower
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -169,7 +170,8 @@ namespace Map {
                         DAT_UnitsState.units[engineer].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                         DAT_UnitsState.units[engineer].disappearFadeAlphaCountdown = 0;
                         DAT_UnitsState.units[engineer].engineerManningSiegeStateRef_checkType = 2;
-                        DAT_UnitsState.units[engineer].cachedState = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                        DAT_UnitsState.units[engineer].cachedState.engineer
+                            = OpenSHC::Map::Units::States::USEN_CREWING_SIEGE_ENGINE;
                         DAT_UnitsState.units[engineer].updateTickTracker = 0;
                     }
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
@@ -179,8 +181,8 @@ namespace Map {
             if (((DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng ^ DAT_GameState.mapAndTime.totalGameTicks ^ 8)
                     & 15)
                     != 0
-                || DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    != OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+                || DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.siegeTower
+                    != OpenSHC::Map::Units::States::USTW_WAITING_FOR_CREW) {
                 return;
             }
             // look for four engineers of the same player next to the tower
@@ -252,7 +254,8 @@ namespace Map {
                 DAT_UnitsState.units[engineer].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[engineer].disappearFadeAlphaCountdown = 0;
                 DAT_UnitsState.units[engineer].engineerManningSiegeStateRef_checkType = 2;
-                DAT_UnitsState.units[engineer].cachedState = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                DAT_UnitsState.units[engineer].cachedState.engineer
+                    = OpenSHC::Map::Units::States::USEN_CREWING_SIEGE_ENGINE;
                 DAT_UnitsState.units[engineer].updateTickTracker = 0;
                 DAT_UnitsState.units[engineer].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].manningEngineerRef[i] = (short)engineer;
@@ -266,7 +269,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 = 4;
         } else if (state == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
-            || state == OpenSHC::Map::Units::States::US_IDLEUnk) {
+            || state == OpenSHC::Map::Units::States::USTW_MOVING) {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected == 0
                 || DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected == 6
                 || DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected == 7) {
@@ -307,8 +310,8 @@ namespace Map {
                                 DAT_CurrentUnitSlotID, DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile)
                             == DAT_UnitsState.units[DAT_CurrentUnitSlotID].digTileTarget) {
                             // arrived at the wall
-                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                                = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.siegeTower
+                                = OpenSHC::Map::Units::States::USTW_DOCKING_AT_WALL;
                             return;
                         }
                     } else if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
@@ -374,7 +377,7 @@ namespace Map {
                 }
                 return;
             }
-        } else if (state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USTW_DOCKING_AT_WALL) {
             // docking at the wall
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -414,7 +417,7 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_9Unk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.siegeTower = OpenSHC::Map::Units::States::USTW_DOCKED;
             // warn the player whose wall is attacked
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner != DAT_GameSynchronyState.currentPlayerSlotID
                 && DAT_GameSynchronyState.currentPlayerSlotID
@@ -450,7 +453,8 @@ namespace Map {
                     DAT_UnitsState.units[engineer].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                     DAT_UnitsState.units[engineer].disappearFadeAlphaCountdown = 32;
                     DAT_UnitsState.units[engineer].engineerManningSiegeStateRef_checkType = 254;
-                    DAT_UnitsState.units[engineer].cachedState = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
+                    DAT_UnitsState.units[engineer].cachedState.generic
+                        = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                     DAT_UnitsState.units[engineer].updateTickTracker = 0;
                     DAT_UnitsState.units[engineer].faceViewer = 1;
                     DAT_UnitsState.units[engineer].totalSizeOfPathPlan = 0;
@@ -513,7 +517,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1 = (short)towerBase;
             DAT_BuildingsState.buildings[towerBase].unitRefID = (short)DAT_CurrentUnitSlotID;
             DAT_BuildingsState.buildings[towerBase].unitRefUID = DAT_UnitsState.units[DAT_CurrentUnitSlotID].uid;
-        } else if (state == OpenSHC::Map::Units::States::US_STATE_9Unk) {
+        } else if (state == OpenSHC::Map::Units::States::USTW_DOCKED) {
             // docked
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].renderBatchMode = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;

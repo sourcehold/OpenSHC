@@ -48,7 +48,7 @@ namespace Map {
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime = 1;
         DAT_TribesState.addUnitToNewTribe(DAT_CurrentUnitSlotID);
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex = owner;
-        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic) {
+        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.swordsman) {
         case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = -1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -64,7 +64,7 @@ namespace Map {
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = (UnitState)105;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_RALLYING;
                 if (DAT_BuildingsState.isSpaceAvailableAtUnitRallyPoint(owner, 5, DAT_CurrentUnitSlotID)) {
                     DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID, DAT_BuildingsState.DAT_TempXOffset,
                         DAT_BuildingsState.DAT_TempYOffset, 0);
@@ -75,12 +75,13 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].aiHoldBackTicks > 0
                 && (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400
                     || DAT_GameState.playerDataArray[owner].aiHoldBackTicks == 100000)) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_3Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.swordsman
+                    = OpenSHC::Map::Units::States::USSW_CHEERING;
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.swordsman = OpenSHC::Map::Units::States::USSW_IDLING;
             break;
-        case (UnitState)105:
+        case OpenSHC::Map::Units::States::US_RALLYING:
             // gathering at the rally point
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -355,7 +356,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.resumeMovementIfNoAttackTarget(DAT_CurrentUnitSlotID);
             break;
-        case OpenSHC::Map::Units::States::US_STATE_3Unk:
+        case OpenSHC::Map::Units::States::USSW_CHEERING:
             // cheering
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].seated = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 4;
@@ -390,7 +391,7 @@ namespace Map {
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
             break;
-        case OpenSHC::Map::Units::States::US_IDLEUnk: {
+        case OpenSHC::Map::Units::States::USSW_IDLING: {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 10;
@@ -467,7 +468,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                     DAT_BuildingsState.prepareCampgroundCoords(owner);

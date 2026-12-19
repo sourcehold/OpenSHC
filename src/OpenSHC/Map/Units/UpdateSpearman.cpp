@@ -48,7 +48,7 @@ namespace Map {
         DAT_GameState.playerDataArray[owner].currentSpearmen++;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime = 1;
         DAT_TribesState.addUnitToNewTribe(DAT_CurrentUnitSlotID);
-        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic) {
+        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.spearman) {
         case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = -1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -115,7 +115,7 @@ namespace Map {
                                     DAT_TileMapState.ALG_MoatXResult, DAT_TileMapState.ALG_MoatYResult, 0)) {
                                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                                    = OpenSHC::Map::Units::States::US_DIG;
+                                    = OpenSHC::Map::Units::States::US_FILL_MOAT;
                                 return;
                             }
                             DAT_TileMapState.moats[moat].diggerCrowding -= 20;
@@ -129,17 +129,18 @@ namespace Map {
                 if (DAT_GameState.playerDataArray[owner].aiHoldBackTicks > 0
                     && (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400
                         || DAT_GameState.playerDataArray[owner].aiHoldBackTicks == 100000)) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.spearman
+                        = OpenSHC::Map::Units::States::USSP_CHEERING;
                     return;
                 }
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.spearman
+                        = OpenSHC::Map::Units::States::USSP_IDLING_RELAXED;
                     return;
                 }
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 96) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.spearman
+                        = OpenSHC::Map::Units::States::USSP_IDLING_ALERT;
                     return;
                 }
                 // push away the ladders of attackers close by
@@ -148,21 +149,22 @@ namespace Map {
                             DAT_CurrentUnitSlotID, DAT_UnitsState.climbX2, DAT_UnitsState.climbY2, 0)) {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].aimElevation_OR_lifetimeTicks = 0;
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                            = OpenSHC::Map::Units::States::US_STATE_3Unk;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.spearman
+                            = OpenSHC::Map::Units::States::USSP_PUSHING_AWAY_LADDER;
                         return;
                     }
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.spearman
+                        = OpenSHC::Map::Units::States::USSP_IDLING_ALERT;
                     return;
                 }
                 // the if keeps the call: with its result unused the compiler drops it, and the original calls it
                 if (DAT_UnitsState.returnFalseStub(DAT_CurrentUnitSlotID)) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.spearman
+                        = OpenSHC::Map::Units::States::USSP_IDLING_ALERT;
                     return;
                 }
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.spearman
+                    = OpenSHC::Map::Units::States::USSP_IDLING_ALERT;
             }
             return;
         case OpenSHC::Map::Units::States::US_RALLYING:
@@ -182,7 +184,7 @@ namespace Map {
             }
             DAT_GameState.playerDataArray[owner].rallyingUnitCounts[2]++;
             return;
-        case OpenSHC::Map::Units::States::US_STATE_3Unk:
+        case OpenSHC::Map::Units::States::USSP_PUSHING_AWAY_LADDER:
             // pushing away a ladder
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
@@ -270,7 +272,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].digTileTarget = DAT_TileMapState.returnOwnedMoatAtTile(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile);
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].digTileTarget != 0) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DIG;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+                        = OpenSHC::Map::Units::States::US_FILL_MOAT;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .digTileY__OR__countLifeCycleEngineersSentToManSiegeEngine
                         = DAT_ViewportRenderState.tileTranslationMatrix_YComponent
@@ -465,7 +468,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                     DAT_BuildingsState.prepareCampgroundCoords(owner);
@@ -506,7 +509,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.resumeMovementIfNoAttackTarget(DAT_CurrentUnitSlotID);
             return;
-        case OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk:
+        case OpenSHC::Map::Units::States::USSP_DIGGING_MOAT_LEGACY:
         case OpenSHC::Map::Units::States::US_DIG_MOAT: {
             // digging a moat
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DIG_MOAT;
@@ -579,10 +582,10 @@ namespace Map {
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             return;
         }
-        case OpenSHC::Map::Units::States::US_AIM_WEAPONUnk:
-        case OpenSHC::Map::Units::States::US_DIG: {
+        case OpenSHC::Map::Units::States::USSP_FILLING_MOAT_LEGACY:
+        case OpenSHC::Map::Units::States::US_FILL_MOAT: {
             // filling a moat
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DIG;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FILL_MOAT;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -671,7 +674,7 @@ namespace Map {
             }
             return;
         }
-        case OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk:
+        case OpenSHC::Map::Units::States::USSP_CHEERING:
             // cheering
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].seated = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 4;
@@ -704,7 +707,7 @@ namespace Map {
                     = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             }
             return;
-        case OpenSHC::Map::Units::States::US_STATE_2Unk:
+        case OpenSHC::Map::Units::States::USSP_IDLING_ALERT:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].SA = 1;
@@ -732,7 +735,7 @@ namespace Map {
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
             return;
-        case OpenSHC::Map::Units::States::US_IDLEUnk: {
+        case OpenSHC::Map::Units::States::USSP_IDLING_RELAXED: {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             int variant = DAT_CurrentUnitSlotID & 3;

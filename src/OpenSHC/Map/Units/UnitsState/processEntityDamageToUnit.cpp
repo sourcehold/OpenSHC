@@ -233,7 +233,7 @@ namespace Map {
                     UnitTypeShort const _targetUnitType = this->units[unitID].unitType;
                     _damage = DAT_UnitPropertiesDefinedData.ARROW_DAMAGE[_targetUnitType];
                     if (_targetUnitType == OpenSHC::Map::Units::UT_E_LADDER
-                        && this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+                        && this->units[unitID].state.ladderman == OpenSHC::Map::Units::States::USLD_HOLDING_LADDER) {
                         _damage /= 4;
                     }
                 } else if (_projectileType == OpenSHC::Map::Entities::ET_SLINGER) {

@@ -79,7 +79,7 @@ namespace Map {
                 DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[workerID].disappearFadeAlphaCountdown = 32;
                 DAT_UnitsState.units[workerID].engineerManningSiegeStateRef_checkType = 254;
-                DAT_UnitsState.units[workerID].cachedState = 0;
+                DAT_UnitsState.units[workerID].cachedState.generic = 0;
                 DAT_UnitsState.units[workerID].totalSizeOfPathPlan = 0;
                 DAT_UnitsState.units[workerID].movementCooldown = 0;
                 DAT_UnitsState.resetUnitMovementState(workerID);
@@ -97,8 +97,8 @@ namespace Map {
                 DAT_UnitsState.units[unitID].aiUnitBehaviourType = OpenSHC::AI::AIUBT_SIEGE_01;
             }
             for (int i = 0; i != 2; ++i) {
-                DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i]].state.generic
-                    = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i]].state.engineer
+                    = OpenSHC::Map::Units::States::USEN_CREWING_SIEGE_ENGINE;
             }
         }
         DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(DAT_UnitsState.units[unitID].x,

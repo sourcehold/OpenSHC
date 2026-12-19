@@ -158,12 +158,12 @@ namespace Map {
             short movementRunUpTime; // 0x000002BC length: 2
             short stateBasedSpeed; // 0x000002BE length: 2
             UnitStateUnion state; // 0x000002C0 length: 2
-            UnitStateShort cachedState; // 0x000002C2 length: 2
+            UnitStateUnion cachedState; // 0x000002C2 length: 2
             short stateBeforeUpdate; // 0x000002C4 length: 2
             UnitStateUnion state_3; // 0x000002C6 length: 2
             short updateTickTracker; // 0x000002C8 length: 2
             UnitTypeShort unitTypeToChangeInto; // 0x000002CA length: 2
-            short state_2; // 0x000002CC length: 2
+            UnitStateUnion stateAfterTypeChange; // 0x000002CC length: 2
             UnitTypeShort unitType_3; // 0x000002CE length: 2
             short canMelee; // 0x000002D0 length: 2
             short movementCooldown; // 0x000002D2 length: 2

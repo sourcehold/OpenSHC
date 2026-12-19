@@ -45,11 +45,11 @@ namespace Map {
         }
         DAT_TribesState.addUnitToNewTribe(DAT_CurrentUnitSlotID);
         if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].laddermanIsInPosition != 0
-            && DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                != OpenSHC::Map::Units::States::US_STATE_3Unk) {
+            && DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ladderman
+                != OpenSHC::Map::Units::States::USLD_HOLDING_LADDER) {
             OpenSHC::Map::Units::DetachLadderman(DAT_CurrentUnitSlotID);
         }
-        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic) {
+        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ladderman) {
         case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteOriginY += 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = -1;
@@ -75,13 +75,14 @@ namespace Map {
             }
             // cower when enemies are close
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ladderman
+                    = OpenSHC::Map::Units::States::USLD_IDLING_RELAXED;
             } else {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ladderman
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 96
                     // a ternary: the original picks the state without a branch
-                    ? OpenSHC::Map::Units::States::US_STATE_2Unk
-                    : OpenSHC::Map::Units::States::US_IDLEUnk;
+                    ? OpenSHC::Map::Units::States::USLD_IDLING_ALERT
+                    : OpenSHC::Map::Units::States::USLD_IDLING_RELAXED;
             }
             if (DAT_TribesState.tribes[DAT_UnitsState.units[DAT_CurrentUnitSlotID].tribeID].tribeBehaviorType
                 == OpenSHC::Map::Units::STBT_0x400) {
@@ -176,7 +177,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].fadeCounter = 0;
             }
             break;
-        case 103:
+        case OpenSHC::Map::Units::States::US_MOVE_TO_SCALE_POINT:
             // walking to the wall with the ladder
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteOriginY += 32;
@@ -200,11 +201,13 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_3Unk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ladderman
+                = OpenSHC::Map::Units::States::USLD_HOLDING_LADDER;
             DAT_DirectionAlgorithmState.orientation = DAT_TileMapState.getOrientationThatIsWallTowerOrGatehouse(
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y);
             if (DAT_DirectionAlgorithmState.orientation == 15) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ladderman
+                    = OpenSHC::Map::Units::States::USLD_IDLING_RELAXED;
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = DAT_DirectionAlgorithmState.orientation;
@@ -212,7 +215,7 @@ namespace Map {
             DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_LADDER_PLACE);
             break;
-        case OpenSHC::Map::Units::States::US_STATE_3Unk:
+        case OpenSHC::Map::Units::States::USLD_HOLDING_LADDER:
             // holding the ladder against the wall
             DAT_TroopValueState.attackInfo.attackWaveSweepActive++;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].seated = 0;
@@ -221,7 +224,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 161;
             break;
-        case OpenSHC::Map::Units::States::US_IDLEUnk:
+        case OpenSHC::Map::Units::States::USLD_IDLING_RELAXED:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteOriginY += 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -249,7 +252,7 @@ namespace Map {
                 DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
             }
             break;
-        case OpenSHC::Map::Units::States::US_STATE_2Unk:
+        case OpenSHC::Map::Units::States::USLD_IDLING_ALERT:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteOriginY += 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -297,7 +300,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                     DAT_BuildingsState.prepareCampgroundCoords(owner);

@@ -128,8 +128,8 @@ namespace Map {
                                         DAT_TileMapState
                                             .HeightLayer[DAT_ViewportRenderState.translationMatrix[_targetY].addXgetTile
                                                 + _targetX]);
-                                    this->units[DAT_CurrentUnitSlotID].state.generic
-                                        = OpenSHC::Map::Units::States::US_IDLEUnk;
+                                    this->units[DAT_CurrentUnitSlotID].state.lord
+                                        = OpenSHC::Map::Units::States::USLO_RETURNING_TO_KEEP;
                                     this->units[DAT_CurrentUnitSlotID].destinationNeeded
                                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
                                 } else {
@@ -316,10 +316,11 @@ namespace Map {
                 }
                 if ((this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_E_ARCHER
                         || this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_A_ARCHER)
-                    && (this->units[DAT_CurrentUnitSlotID].state.generic
-                            == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk
-                        || this->units[DAT_CurrentUnitSlotID].state.generic
-                            == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk)) {
+                    // the arabian archer's USAA_AIMING and USAA_SHOOTING have the same values
+                    && (this->units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                            == OpenSHC::Map::Units::States::USCA_AIMING
+                        || this->units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                            == OpenSHC::Map::Units::States::USCA_SHOOTING)) {
                     int const _targetID = this->units[DAT_CurrentUnitSlotID].shootTargetedUnit;
                     if (_targetID > 0 && this->units[_targetID].uid == this->units[DAT_CurrentUnitSlotID].targetUID) {
                         this->units[_targetID].isShotTarget = 1;
@@ -443,7 +444,8 @@ namespace Map {
                         if (this->units[DAT_CurrentUnitSlotID].stepProgress >= 8) {
                             this->units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_TRANSITIONING;
                             this->units[DAT_CurrentUnitSlotID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_PEASANT;
-                            this->units[DAT_CurrentUnitSlotID].state_2 = 0;
+                            this->units[DAT_CurrentUnitSlotID].stateAfterTypeChange.peasant
+                                = OpenSHC::Map::Units::States::USP_CHOOSING_CAMPFIRE_SPOT;
                             this->units[DAT_CurrentUnitSlotID].workplaceBuildingID_1 = 0;
                             this->clearHiddenFlagAndUpdatePosition(DAT_CurrentUnitSlotID);
                         }
@@ -452,7 +454,8 @@ namespace Map {
                         if (this->units[DAT_CurrentUnitSlotID].stepProgress >= 8) {
                             this->units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_TRANSITIONING;
                             this->units[DAT_CurrentUnitSlotID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_PEASANT;
-                            this->units[DAT_CurrentUnitSlotID].state_2 = 0;
+                            this->units[DAT_CurrentUnitSlotID].stateAfterTypeChange.peasant
+                                = OpenSHC::Map::Units::States::USP_CHOOSING_CAMPFIRE_SPOT;
                             this->units[DAT_CurrentUnitSlotID].workplaceBuildingID_1 = 0;
                             this->clearHiddenFlagAndUpdatePosition(DAT_CurrentUnitSlotID);
                         }
@@ -472,7 +475,8 @@ namespace Map {
                 UnitStateShort const _previousState = this->units[DAT_CurrentUnitSlotID].stateBeforeUpdate;
                 // a digger that just left one of its two digging states (0x7c has no name yet)
                 if (_previousState != this->units[DAT_CurrentUnitSlotID].state.generic
-                    && (_previousState == (UnitState)124 || _previousState == OpenSHC::Map::Units::States::US_DIG)) {
+                    && (_previousState == OpenSHC::Map::Units::States::US_DIG_MOAT
+                        || _previousState == OpenSHC::Map::Units::States::US_FILL_MOAT)) {
                     int const _digTile = this->units[DAT_CurrentUnitSlotID].digTileTarget;
                     if (DAT_TileMapState.moats[_digTile].owner != 0) {
                         DAT_TileMapState.moats[_digTile].diggerCrowding -= 20;

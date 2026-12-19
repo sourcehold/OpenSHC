@@ -14,17 +14,16 @@ namespace Map {
         namespace States {
             typedef enum UnitState_Tunneler {
 
-                UST_WAITING_0 = 0, // 0x00000000
-                UST_WAITING_1 = 1, // 0x00000001
-                UST_WORKING_2 = 2, // 0x00000002
-                UST_WORKING_3 = 3, // 0x00000003
-                UST_WAITING_4 = 4, // 0x00000004
-                UST_WAITING_5 = 5, // 0x00000005
-                UST_WAITING_6 = 6, // 0x00000006
-                UST_MOVING = 7, // 0x00000007
-                UST_WORKING_8 = 8, // 0x00000008
-                UST_WORKING_9 = 9, // 0x00000009
-                UST_ATTACKING = 106 // 0x0000006A
+                UST_CHOOSING_IDLE_ANIMATION = 0, // 0x00000000
+                UST_WALKING_HIDDEN = 1, // 0x00000001
+                UST_WORKING_UNUSED = 2, // 0x00000002
+                UST_TUNNELING = 3, // 0x00000003
+                UST_COLLAPSING_TUNNEL = 4, // 0x00000004
+                UST_IDLING = 5, // 0x00000005
+                UST_IDLING_NEAR_ENEMY = 6, // 0x00000006
+                UST_WALKING_TO_TUNNEL_SITE = 7, // 0x00000007
+                UST_DIGGING_TUNNEL_ENTRANCE = 8, // 0x00000008
+                UST_ENTERING_TUNNEL = 9 // 0x00000009
 
             } UnitState_Tunneler;
 

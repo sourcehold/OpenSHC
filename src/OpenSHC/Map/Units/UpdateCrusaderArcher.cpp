@@ -62,7 +62,7 @@ namespace Map {
             // the pitch is already burning
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
         }
-        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic) {
+        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher) {
         case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = -1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -135,7 +135,7 @@ namespace Map {
                                 DAT_TileMapState.ALG_MoatXResult, DAT_TileMapState.ALG_MoatYResult, 0)) {
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                                = OpenSHC::Map::Units::States::US_DIG;
+                                = OpenSHC::Map::Units::States::US_FILL_MOAT;
                             return;
                         }
                         DAT_TileMapState.moats[moat].diggerCrowding -= 20;
@@ -154,29 +154,32 @@ namespace Map {
                 && DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     != OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                        = OpenSHC::Map::Units::States::USCA_DRAWING_ARROW;
                     DAT_UnitsState.ifOnADefensiveStructureSetDestinationInDirectionOfTarget(DAT_CurrentUnitSlotID);
                 }
             } else if (DAT_GameState.playerDataArray[owner].aiHoldBackTicks > 0
                 && (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400
                     || DAT_GameState.playerDataArray[owner].aiHoldBackTicks == 100000)) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                    = OpenSHC::Map::Units::States::USCA_CHEERING;
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_SIT_DOWNUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                    = OpenSHC::Map::Units::States::USCA_IDLING_RELAXED;
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 432) {
                 // the original has this arm although it can never be true behind the > 400 test above
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                    = OpenSHC::Map::Units::States::USCA_IDLING_ALERT;
             } else if (DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     != OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                        = OpenSHC::Map::Units::States::USCA_DRAWING_ARROW;
                     DAT_UnitsState.ifOnADefensiveStructureSetDestinationInDirectionOfTarget(DAT_CurrentUnitSlotID);
                 }
             } else {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                    = OpenSHC::Map::Units::States::USCA_IDLING_ALERT;
             }
             return;
         case OpenSHC::Map::Units::States::US_RALLYING:
@@ -190,8 +193,8 @@ namespace Map {
                 if (((int)DAT_GameCore.mapTimeInTicks + DAT_CurrentUnitSlotID) % 40 == 0) {
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance <= 432
                         && DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                            = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                            = OpenSHC::Map::Units::States::USCA_DRAWING_ARROW;
                     } else if (DAT_BuildingsState.isSpaceAvailableAtUnitRallyPoint(owner, 0, DAT_CurrentUnitSlotID)) {
                         DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID, DAT_BuildingsState.DAT_TempXOffset,
                             DAT_BuildingsState.DAT_TempYOffset, 0);
@@ -200,9 +203,9 @@ namespace Map {
             }
             DAT_GameState.playerDataArray[owner].rallyingUnitCounts[0]++;
             return;
-        case OpenSHC::Map::Units::States::US_STATE_2Unk:
+        case OpenSHC::Map::Units::States::USCA_MOVING_LEGACY:
         case OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION:
-        case (UnitState)123:
+        case OpenSHC::Map::Units::States::US_REPOSITION_TO_SHOOT:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             // arms storing the same values: the original keeps them apart
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
@@ -252,14 +255,15 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBeforeUpdate == 123) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBeforeUpdate
+                    == OpenSHC::Map::Units::States::US_REPOSITION_TO_SHOOT) {
                     DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher
                         = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                             != OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
                         // a ternary: the original picks the state without a branch
-                        ? OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk
-                        : (UnitState)123;
+                        ? OpenSHC::Map::Units::States::USCA_DRAWING_ARROW
+                        : OpenSHC::Map::Units::States::US_REPOSITION_TO_SHOOT;
                 }
                 if (DAT_TribesState.tribes[DAT_UnitsState.units[DAT_CurrentUnitSlotID].tribeID].tribeBehaviorType
                     == OpenSHC::Map::Units::STBT_0x400) {
@@ -273,7 +277,8 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].digTileTarget = DAT_TileMapState.returnOwnedMoatAtTile(
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile);
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].digTileTarget != 0) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DIG;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+                            = OpenSHC::Map::Units::States::US_FILL_MOAT;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                             .digTileY__OR__countLifeCycleEngineersSentToManSiegeEngine
                             = DAT_ViewportRenderState.tileTranslationMatrix_YComponent
@@ -424,7 +429,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             return;
         }
-        case OpenSHC::Map::Units::States::US_STATE_12Unk:
+        case OpenSHC::Map::Units::States::USCA_DIGGING_MOAT_LEGACY:
         case OpenSHC::Map::Units::States::US_DIG_MOAT: {
             // digging a moat
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DIG_MOAT;
@@ -498,10 +503,10 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             return;
         }
-        case OpenSHC::Map::Units::States::US_UNKNOWN_13:
-        case OpenSHC::Map::Units::States::US_DIG: {
+        case OpenSHC::Map::Units::States::USCA_FILLING_MOAT_LEGACY:
+        case OpenSHC::Map::Units::States::US_FILL_MOAT: {
             // filling a moat
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DIG;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FILL_MOAT;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -588,7 +593,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             return;
-        case OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk:
+        case OpenSHC::Map::Units::States::USCA_DRAWING_ARROW:
             // drawing an arrow
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -598,15 +603,15 @@ namespace Map {
                       .crusaderArcherDrawArrow[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                    = OpenSHC::Map::Units::States::USCA_AIMING;
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 249
                 + DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame * 8;
             return;
-        case OpenSHC::Map::Units::States::US_AIM_WEAPONUnk: {
+        case OpenSHC::Map::Units::States::USCA_AIMING: {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_BUILDING) {
@@ -687,10 +692,11 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ
                     = DAT_UnitsState.units[target].terrainOrClimbHeight + DAT_UnitsState.units[target].buildingHeight;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                = OpenSHC::Map::Units::States::USCA_SHOOTING;
             return;
         }
-        case OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk:
+        case OpenSHC::Map::Units::States::USCA_SHOOTING:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             // each arm reads the same table, only the sprite differs: the original keeps the arms apart
@@ -765,8 +771,8 @@ namespace Map {
                                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                         } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                             != OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
-                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                                = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.crusaderArcher
+                                = OpenSHC::Map::Units::States::USCA_AIMING;
                         }
                     } else {
                         DAT_UnitsState.prepareProjectileTarget(DAT_CurrentUnitSlotID, target, flightTime);
@@ -832,7 +838,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             return;
-        case OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk:
+        case OpenSHC::Map::Units::States::USCA_CHEERING:
             // cheering
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -875,7 +881,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             return;
-        case OpenSHC::Map::Units::States::US_STAND_UPUnk:
+        case OpenSHC::Map::Units::States::USCA_IDLING_ALERT:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f8 == 0
@@ -929,7 +935,7 @@ namespace Map {
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
             return;
-        case OpenSHC::Map::Units::States::US_SIT_DOWNUnk:
+        case OpenSHC::Map::Units::States::USCA_IDLING_RELAXED:
             // idling, sitting down now and then
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].seated = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
@@ -1083,7 +1089,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                     DAT_BuildingsState.prepareCampgroundCoords(owner);

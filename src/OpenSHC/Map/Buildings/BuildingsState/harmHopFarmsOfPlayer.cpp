@@ -19,7 +19,7 @@ namespace Map {
                         DAT_TileMapState.DamageLayer[tile] = (char)DAT_TileMapState.DamageLayer[tile] < 6 ? 0 : 28;
                     }
                     this->buildings[buildingID].growCounter = -1800;
-                    this->buildings[buildingID].farmGrowState = 2;
+                    this->buildings[buildingID].farmerNextState = 2;
                 }
             }
         }

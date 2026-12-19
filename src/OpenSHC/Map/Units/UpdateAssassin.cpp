@@ -54,7 +54,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageID2 = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageID2YOffset_OR_trailImageID = 0;
         }
-        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic) {
+        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.assassin) {
         case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = -1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -73,7 +73,7 @@ namespace Map {
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = (UnitState)105;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_RALLYING;
                 if (DAT_BuildingsState.getKeepLocationForAIUnit(owner, 13, DAT_CurrentUnitSlotID)) {
                     DAT_PathFindingState.isAssassinMove = 1;
                     DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID, DAT_BuildingsState.DAT_TempXOffset,
@@ -82,9 +82,9 @@ namespace Map {
                 DAT_GameState.playerDataArray[owner].countAssassinsAndArabianSwordsman++;
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.assassin = OpenSHC::Map::Units::States::USAS_IDLING;
             return;
-        case (UnitState)105:
+        case OpenSHC::Map::Units::States::US_RALLYING:
             // gathering at the keep
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].ropeClimbProgress = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].SA = 1;
@@ -146,7 +146,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].digTileTarget = DAT_TileMapState.returnOwnedMoatAtTile(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile);
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].digTileTarget != 0) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DIG;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+                        = OpenSHC::Map::Units::States::US_FILL_MOAT;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .digTileY__OR__countLifeCycleEngineersSentToManSiegeEngine
                         = DAT_ViewportRenderState.tileTranslationMatrix_YComponent
@@ -510,7 +511,7 @@ namespace Map {
             DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_ASS_LAND);
             break;
-        case (UnitState)104:
+        case OpenSHC::Map::Units::States::US_CLIMBING_LADDER:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleCounterUnk = 0;
@@ -539,7 +540,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                     DAT_BuildingsState.prepareCampgroundCoords(owner);
@@ -606,7 +607,7 @@ namespace Map {
             DAT_UnitsState.resumeMovementIfNoAttackTarget(DAT_CurrentUnitSlotID);
             break;
         }
-        case OpenSHC::Map::Units::States::US_IDLEUnk: {
+        case OpenSHC::Map::Units::States::USAS_IDLING: {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].ropeClimbProgress = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;

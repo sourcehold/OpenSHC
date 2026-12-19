@@ -32,7 +32,7 @@ namespace Map {
                         climbing = DAT_UnitsState.computeLadderClimbPath(unitID, 1, 0, 1);
                     }
                     if (climbing != FALSE) {
-                        DAT_UnitsState.units[unitID].state.generic = States::US_DEATH_02 | States::US_STAND_UPUnk;
+                        DAT_UnitsState.units[unitID].state.generic = States::US_WANDER_RANDOMLY;
                     }
                 }
             }

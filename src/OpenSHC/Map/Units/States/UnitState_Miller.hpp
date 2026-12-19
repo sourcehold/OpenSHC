@@ -14,16 +14,14 @@ namespace Map {
         namespace States {
             typedef enum UnitState_Miller {
 
-                USM_WAITING_0 = 0, // 0x00000000
-                USM_WAITING_1 = 1, // 0x00000001
+                USM_WAITING_FOR_WHEAT = 1, // 0x00000001
                 USM_GOING_TO_WORKPLACE = 2, // 0x00000002
-                USM_GOING_TO_GET_SUPPLIES = 3, // 0x00000003
-                USM_RETURNING_WITH_SUPPLIES = 4, // 0x00000004
-                USM_WORKING = 5, // 0x00000005
-                USM_WAITING_6 = 6, // 0x00000006
+                USM_GOING_TO_GET_WHEAT = 3, // 0x00000003
+                USM_RETURNING_WITH_WHEAT = 4, // 0x00000004
+                USM_MILLING_FLOUR = 5, // 0x00000005
+                USM_WAITING_FOR_FREE_MILL = 6, // 0x00000006
                 USM_AWAITING_STORE_SPACE = 7, // 0x00000007
-                USM_TAKING_GOODS_TO_STORE = 8, // 0x00000008
-                USM_ATTACKING = 106 // 0x0000006A
+                USM_TAKING_GOODS_TO_STORE = 8 // 0x00000008
 
             } UnitState_Miller;
 

@@ -15,22 +15,6 @@ namespace Map {
             typedef enum UnitState {
 
                 US_DETERMINE_NEXT_STATE = 0, // 0x00000000
-                US_IDLEUnk = 1, // 0x00000001
-                US_STATE_2Unk = 2, // 0x00000002
-                US_STATE_3Unk = 3, // 0x00000003
-                US_RELOAD_WEAPONUnk = 4, // 0x00000004
-                US_AIM_WEAPONUnk = 5, // 0x00000005
-                US_FIRE_WEAPONUnk = 6, // 0x00000006
-                US_LOOK_AROUNDUnk = 7, // 0x00000007
-                US_STAND_UPUnk = 8, // 0x00000008
-                US_STATE_9Unk = 9, // 0x00000009
-                US_UNKNOWN_10 = 10, // 0x0000000A
-                US_SIT_DOWNUnk = 11, // 0x0000000B
-                US_STATE_12Unk = 12, // 0x0000000C
-                US_UNKNOWN_13 = 13, // 0x0000000D
-                US_UNKNOWN_14 = 14, // 0x0000000E
-                US_UNKNOWN_15 = 15, // 0x0000000F
-                US_UNKNOWN_16 = 16, // 0x00000010
                 US_MOVE_TO_DESTINATION = 101, // 0x00000065
                 US_MOVE_TO_SCALE_POINT = 103, // 0x00000067
                 US_CLIMBING_LADDER = 104, // 0x00000068
@@ -52,7 +36,7 @@ namespace Map {
                 US_APPEAR = 122, // 0x0000007A
                 US_REPOSITION_TO_SHOOT = 123, // 0x0000007B
                 US_DIG_MOAT = 124, // 0x0000007C
-                US_DIG = 125, // 0x0000007D
+                US_FILL_MOAT = 125, // 0x0000007D
                 US_ASSASSIN_THROWING_HOOK = 126, // 0x0000007E
                 US_ASSASSIN_CLIMBING_UP = 127, // 0x0000007F
                 US_ASSASSIN_START_CLIMBING_DOWN = 128, // 0x00000080

@@ -307,7 +307,7 @@ namespace Map {
                             /*
                               ranged units
                              */
-                            if (DAT_UnitsState.units[_unitID_0x04].state.generic == (UnitState)105) {
+                            if (DAT_UnitsState.units[_unitID_0x04].state.generic == Map::Units::States::US_RALLYING) {
                                 DAT_UnitsState.units[_unitID_0x04].state.generic
                                     = Map::Units::States::US_MOVE_TO_DESTINATION;
                             }
@@ -531,7 +531,7 @@ namespace Map {
                             case Map::Units::UT_A_SLINGER:
                             case Map::Units::UT_A_HARCHER:
                             case Map::Units::UT_A_FIRETHROWER:
-                                if (unitState == (UnitState)105) {
+                                if (unitState == Map::Units::States::US_RALLYING) {
                                     DAT_UnitsState.units[unitIndexUnk].state.generic
                                         = Map::Units::States::US_MOVE_TO_DESTINATION;
                                 }
@@ -753,7 +753,8 @@ namespace Map {
                             case Map::Units::UT_A_HARCHER:
                             case Map::Units::UT_A_FIRETHROWER:
                             case Map::Units::UT_S_FBALLISTA:
-                                if (DAT_UnitsState.units[_unitID_0x05_0x16].state.generic == (UnitState)105) {
+                                if (DAT_UnitsState.units[_unitID_0x05_0x16].state.generic
+                                    == Map::Units::States::US_RALLYING) {
                                     DAT_UnitsState.units[_unitID_0x05_0x16].state.generic
                                         = Map::Units::States::US_MOVE_TO_DESTINATION;
                                 }
@@ -940,7 +941,8 @@ namespace Map {
                                 /*
                                   attack buildings
                                  */
-                                if (DAT_UnitsState.units[unitIndexUnk].state.generic == (UnitState)105) {
+                                if (DAT_UnitsState.units[unitIndexUnk].state.generic
+                                    == Map::Units::States::US_RALLYING) {
                                     DAT_UnitsState.units[unitIndexUnk].state.generic
                                         = Map::Units::States::US_MOVE_TO_DESTINATION;
                                 }
@@ -1563,7 +1565,8 @@ namespace Map {
                             case Map::Units::UT_E_MACE:
                             case Map::Units::UT_E_ENGINEER:
                             case Map::Units::UT_A_SLAVE:
-                                if (DAT_UnitsState.units[_unitID_digMoat].state.generic == (UnitState)105) {
+                                if (DAT_UnitsState.units[_unitID_digMoat].state.generic
+                                    == Map::Units::States::US_RALLYING) {
                                     DAT_UnitsState.units[_unitID_digMoat].state.generic
                                         = Map::Units::States::US_MOVE_TO_DESTINATION;
                                 }
@@ -1609,16 +1612,14 @@ namespace Map {
                         if (DAT_UnitsState.units[unitOrTileUnk].logicalState == Map::Units::ULS_NORMAL
                             && DAT_UnitsState.units[unitOrTileUnk].dying == 0
                             && DAT_UnitsState.units[unitOrTileUnk].unitType == Map::Units::UT_E_ENGINEER
-                            && (unitState = DAT_UnitsState.units[unitOrTileUnk].state.generic,
-                                unitState != (Map::Units::States::US_STAND_UPUnk | Map::Units::States::US_IDLEUnk)
-                                    && (unitState != ((UnitState)10)))
-                            && unitState != Map::Units::States::US_SIT_DOWNUnk
-                            && unitState
-                                != (Map::Units::States::US_STAND_UPUnk | Map::Units::States::US_RELOAD_WEAPONUnk)
-                            && unitState != (Map::Units::States::US_STAND_UPUnk | Map::Units::States::US_AIM_WEAPONUnk)
-                            && unitState != (Map::Units::States::US_STAND_UPUnk | Map::Units::States::US_FIRE_WEAPONUnk)
-                            && unitState
-                                != (Map::Units::States::US_STAND_UPUnk | Map::Units::States::US_LOOK_AROUNDUnk)) {
+                            && (unitState = DAT_UnitsState.units[unitOrTileUnk].state.engineer,
+                                unitState != Map::Units::States::USEN_WORKING_AT_OIL_SMELTER
+                                    && (unitState != Map::Units::States::USEN_THROWING_OIL))
+                            && unitState != Map::Units::States::USEN_HOLDING_OIL_POT
+                            && unitState != Map::Units::States::USEN_FETCHING_PITCH
+                            && unitState != Map::Units::States::USEN_CARRYING_PITCH_TO_SMELTER
+                            && unitState != Map::Units::States::USEN_TIPPING_PITCH_INTO_SMELTER
+                            && unitState != Map::Units::States::USEN_FILLING_OIL_POT) {
                             DAT_UnitsState.units[unitOrTileUnk].savedDestinationX = 0;
                             DAT_UnitsState.units[unitOrTileUnk].savedDestinationY = 0;
                             entryAccessible = DAT_BuildingsState.resolveBuildingEntryAccessibility(targetIndexUnk, 1,
@@ -1641,12 +1642,12 @@ namespace Map {
                                     unitOrTileUnk, (uint)(shortScratchUnk), (uint)(coordinateUnk), 0);
                                 if (DAT_BuildingsState.buildings[targetIndexUnk].buildingType
                                     == Map::Buildings::BT_OILSMELTER) {
-                                    DAT_UnitsState.units[unitOrTileUnk].state.generic
-                                        = Map::Units::States::US_STAND_UPUnk | Map::Units::States::US_IDLEUnk;
+                                    DAT_UnitsState.units[unitOrTileUnk].state.engineer
+                                        = Map::Units::States::USEN_WORKING_AT_OIL_SMELTER;
                                     DAT_UnitsState.units[unitOrTileUnk].workplaceBuildingID_1 = (short)targetIndexUnk;
                                 } else {
-                                    DAT_UnitsState.units[unitOrTileUnk].state.generic
-                                        = Map::Units::States::US_STAND_UPUnk;
+                                    DAT_UnitsState.units[unitOrTileUnk].state.engineer
+                                        = Map::Units::States::USEN_WALKING_TO_SIEGE_TENT;
                                     DAT_UnitsState.units[unitOrTileUnk].resourceToDeposit = 0;
                                     DAT_UnitsState.deselectUnit(unitOrTileUnk);
                                     DAT_UnitsState.clearOrDeselectUnitFromSelection(
@@ -1752,14 +1753,15 @@ namespace Map {
                 /*
                   disband siege engines?
                  */
-                _param_4_unitUID_Y_copy = param_5 != 0 ? 16 : 0;
+                _param_4_unitUID_Y_copy = param_5 != 0 ? Map::Units::States::USEN_DISBANDING : 0;
                 param_5 = (int)SEC_RNG.currentNumber2 & 0x8000000f;
                 if (param_5 < 0) {
                     param_5 = (param_5 - 1U | 0xfffffff0) + 1;
                 }
                 SEC_RNG.nextRandomNumber2();
                 if (DAT_UnitsState.units[targetIndexUnk].uid == unitUID) {
-                    DAT_UnitsState.units[targetIndexUnk].state.generic = Map::Units::States::US_FIRE_WEAPONUnk;
+                    // any crewed siege engine; every one's WAITING_FOR_CREW has the same value
+                    DAT_UnitsState.units[targetIndexUnk].state.catapult = Map::Units::States::USCP_WAITING_FOR_CREW;
                     unitInstructionType = ((UnitInstructionType)0);
                     if (0 < DAT_UnitsState.units[targetIndexUnk]
                             .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300) {
@@ -1773,7 +1775,8 @@ namespace Map {
                             DAT_UnitsState.units[_unitID_0x11].state.generic = Map::Units::States::US_FADE_IN_OR_OUT;
                             DAT_UnitsState.units[_unitID_0x11].disappearFadeAlphaCountdown = 32;
                             DAT_UnitsState.units[_unitID_0x11].engineerManningSiegeStateRef_checkType = 254;
-                            DAT_UnitsState.units[_unitID_0x11].cachedState = (UnitStateShort)_param_4_unitUID_Y_copy;
+                            DAT_UnitsState.units[_unitID_0x11].cachedState.engineer
+                                = (Map::Units::States::UnitState_EngineerShort)_param_4_unitUID_Y_copy;
                             memberUnitType = DAT_UnitsState.units[targetIndexUnk].unitType;
                             if ((memberUnitType == Map::Units::UT_S_MANGONEL)
                                 || (memberUnitType == Map::Units::UT_S_BALLISTA)) {
@@ -1952,8 +1955,8 @@ namespace Map {
                                 DAT_UnitsState.units[unitOrTileUnk].targetUID = targetIndexUnk;
                                 DAT_UnitsState.setDestinationForUnit(
                                     unitOrTileUnk, (uint)(shortScratchUnk), (uint)(coordinateUnk), 0);
-                                DAT_UnitsState.units[unitOrTileUnk].state.generic
-                                    = Map::Units::States::US_LOOK_AROUNDUnk;
+                                DAT_UnitsState.units[unitOrTileUnk].state.tunneler
+                                    = Map::Units::States::UST_WALKING_TO_TUNNEL_SITE;
                                 DAT_UnitsState.units[unitOrTileUnk].targetingType = ((UnitInstructionType)21);
                                 DAT_UnitsState.deselectUnit(unitOrTileUnk);
                                 DAT_UnitsState.clearOrDeselectUnitFromSelection(

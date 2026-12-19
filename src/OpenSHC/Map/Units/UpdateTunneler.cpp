@@ -54,7 +54,7 @@ namespace Map {
         DAT_TribesState.addUnitToNewTribe(unitID);
         OpenSHC::Map::Units::States::UnitState_TunnelerShort const state
             = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler;
-        if (state == OpenSHC::Map::Units::States::UST_WAITING_0) {
+        if (state == OpenSHC::Map::Units::States::UST_CHOOSING_IDLE_ANIMATION) {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown--;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown >= 0) {
@@ -75,15 +75,15 @@ namespace Map {
                 return;
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler = OpenSHC::Map::Units::States::UST_WAITING_5;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler = OpenSHC::Map::Units::States::UST_IDLING;
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 96
                 // a ternary: the original picks the state without a branch
-                ? OpenSHC::Map::Units::States::UST_WAITING_6
-                : OpenSHC::Map::Units::States::UST_WAITING_5;
-        } else if (state == OpenSHC::Map::Units::States::UST_WAITING_1) {
+                ? OpenSHC::Map::Units::States::UST_IDLING_NEAR_ENEMY
+                : OpenSHC::Map::Units::States::UST_IDLING;
+        } else if (state == OpenSHC::Map::Units::States::UST_WALKING_HIDDEN) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].isHidden = 1;
@@ -129,7 +129,8 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler = OpenSHC::Map::Units::States::UST_WAITING_0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
+                = OpenSHC::Map::Units::States::UST_CHOOSING_IDLE_ANIMATION;
             // read in front of the call, as the original reads it
             int const tribe = DAT_UnitsState.units[DAT_CurrentUnitSlotID].tribeID;
             if (DAT_UnitsState.handleUnitMovementWhenTargetingBuildings(DAT_CurrentUnitSlotID) > 0) {
@@ -138,7 +139,8 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].digTileTarget = DAT_TileMapState.returnOwnedMoatAtTile(
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile);
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].digTileTarget != 0) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DIG;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+                            = OpenSHC::Map::Units::States::US_FILL_MOAT;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                             .digTileY__OR__countLifeCycleEngineersSentToManSiegeEngine
                             = DAT_ViewportRenderState.tileTranslationMatrix_YComponent
@@ -193,7 +195,7 @@ namespace Map {
                 = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].fadeType = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].fadeCounter = 0;
-        } else if (state == OpenSHC::Map::Units::States::UST_MOVING) {
+        } else if (state == OpenSHC::Map::Units::States::UST_WALKING_TO_TUNNEL_SITE) {
             // walking to the tunnel building
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].isHidden = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -210,14 +212,15 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler = OpenSHC::Map::Units::States::UST_WORKING_8;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
+                = OpenSHC::Map::Units::States::UST_DIGGING_TUNNEL_ENTRANCE;
             building = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
             DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(
                 DAT_BuildingsState.buildings[building].buildingEntryX,
                 DAT_BuildingsState.buildings[building].buildingEntryY, DAT_BuildingsState.buildings[building].x + 1,
                 DAT_BuildingsState.buildings[building].y + 1);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = DAT_DirectionAlgorithmState.orientation;
-        } else if (state == OpenSHC::Map::Units::States::UST_WORKING_8) {
+        } else if (state == OpenSHC::Map::Units::States::UST_DIGGING_TUNNEL_ENTRANCE) {
             // digging the tunnel building
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -245,7 +248,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState = OpenSHC::Map::Units::States::UST_WORKING_9;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.tunneler
+                = OpenSHC::Map::Units::States::UST_ENTERING_TUNNEL;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             building = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX = DAT_BuildingsState.buildings[building].x;
@@ -254,7 +258,7 @@ namespace Map {
             DAT_BuildingsState.destroyBuilding(building);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1 = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID = 0;
-        } else if (state == OpenSHC::Map::Units::States::UST_WORKING_9) {
+        } else if (state == OpenSHC::Map::Units::States::UST_ENTERING_TUNNEL) {
             // going underground
             if (DAT_UnitsState.findTunnelTarget(DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].siegeTargetPlayerID)) {
@@ -273,7 +277,7 @@ namespace Map {
                     goto removeTunnelAndUnit;
                 }
             }
-        } else if (state == OpenSHC::Map::Units::States::UST_WORKING_3) {
+        } else if (state == OpenSHC::Map::Units::States::UST_TUNNELING) {
             // tunneling
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].tunnelerFinishedDigging == 1) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
@@ -305,8 +309,9 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].tunnelerFrame = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler = OpenSHC::Map::Units::States::UST_WAITING_4;
-        } else if (state == OpenSHC::Map::Units::States::UST_WAITING_4) {
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
+                = OpenSHC::Map::Units::States::UST_COLLAPSING_TUNNEL;
+        } else if (state == OpenSHC::Map::Units::States::UST_COLLAPSING_TUNNEL) {
             // collapsing the tunnel under the target
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -344,7 +349,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             }
-        } else if (state == OpenSHC::Map::Units::States::UST_WAITING_5) {
+        } else if (state == OpenSHC::Map::Units::States::UST_IDLING) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 10;
@@ -377,13 +382,14 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = SEC_RNG.currentNumber2 & 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler = OpenSHC::Map::Units::States::UST_WAITING_0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
+                = OpenSHC::Map::Units::States::UST_CHOOSING_IDLE_ANIMATION;
             if (DAT_TribesState.tribes[DAT_UnitsState.units[DAT_CurrentUnitSlotID].tribeID].tribeBehaviorType
                 != OpenSHC::Map::Units::STBT_0x400) {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
-        } else if (state == OpenSHC::Map::Units::States::UST_WAITING_6) {
+        } else if (state == OpenSHC::Map::Units::States::UST_IDLING_NEAR_ENEMY) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 10;
@@ -407,7 +413,8 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler = OpenSHC::Map::Units::States::UST_WAITING_0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
+                = OpenSHC::Map::Units::States::UST_CHOOSING_IDLE_ANIMATION;
             if (DAT_TribesState.tribes[DAT_UnitsState.units[DAT_CurrentUnitSlotID].tribeID].tribeBehaviorType
                 != OpenSHC::Map::Units::STBT_0x400) {
                 return;
@@ -452,7 +459,7 @@ namespace Map {
                 building = DAT_TileMapState.BuildingLayer[tile];
                 if (building <= 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
-                        = OpenSHC::Map::Units::States::UST_WAITING_0;
+                        = OpenSHC::Map::Units::States::UST_CHOOSING_IDLE_ANIMATION;
                     return;
                 }
                 damage = DAT_BuildingDefinedData.IsGateOrTowerArray[DAT_BuildingsState.buildings[building].buildingType]
@@ -475,7 +482,7 @@ namespace Map {
                 if (!DAT_TribesState.moveUnitToBehaviorTarget(
                         DAT_CurrentUnitSlotID, DAT_UnitsState.units[DAT_CurrentUnitSlotID].behaviorTargetType)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
-                        = OpenSHC::Map::Units::States::UST_WAITING_0;
+                        = OpenSHC::Map::Units::States::UST_CHOOSING_IDLE_ANIMATION;
                 }
             } else {
                 // read again, not `owner`: the original loads the owner from the unit here
@@ -502,13 +509,13 @@ namespace Map {
                         if (!DAT_TribesState.moveUnitToBehaviorTarget(DAT_CurrentUnitSlotID,
                                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].behaviorTargetType)) {
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
-                                = OpenSHC::Map::Units::States::UST_WAITING_0;
+                                = OpenSHC::Map::Units::States::UST_CHOOSING_IDLE_ANIMATION;
                         }
                     }
                 }
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-        } else if (state == OpenSHC::Map::Units::States::UST_ATTACKING) {
+        } else if (state == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
@@ -555,7 +562,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.tunneler;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType <= 0) {
                 return;
             }

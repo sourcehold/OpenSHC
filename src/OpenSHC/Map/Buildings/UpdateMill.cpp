@@ -56,7 +56,7 @@ namespace Map {
             if (DAT_UnitsState.units[unitID].unitType != OpenSHC::Map::Units::UT_MILLER) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unitID = 0;
             }
-            if (DAT_UnitsState.units[unitID].state.generic != OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+            if (DAT_UnitsState.units[unitID].state.miller != OpenSHC::Map::Units::States::USM_MILLING_FLOUR) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unitID = 0;
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unitID == 0) {

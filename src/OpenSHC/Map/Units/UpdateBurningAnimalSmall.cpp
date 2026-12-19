@@ -20,11 +20,13 @@ namespace Map {
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelected = 0;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 8;
-        if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic == OpenSHC::Map::Units::States::US_IDLEUnk) {
+        if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.burningAnimalSmall
+            == OpenSHC::Map::Units::States::USBL_STARTING_TO_BURN) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.burningAnimalSmall
+                = OpenSHC::Map::Units::States::USBL_BURNING;
             return;
         }
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;

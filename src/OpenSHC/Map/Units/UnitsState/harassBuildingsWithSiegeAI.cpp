@@ -153,8 +153,8 @@ namespace Map {
                         && (this->units[unitID].aiUnitBehaviourType == 21
                             || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                             || this->units[unitID].unknownSiegeTentRelated02 == 3)) {
-                        this->units[unitID].state.generic
-                            = (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk);
+                        // the fire ballista's USFB_REPOSITIONING has the same value
+                        this->units[unitID].state.catapult = OpenSHC::Map::Units::States::USCP_REPOSITIONING;
                         this->units[unitID].destinationNeeded
                             = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     }

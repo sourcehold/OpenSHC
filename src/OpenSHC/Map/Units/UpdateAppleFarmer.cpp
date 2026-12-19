@@ -30,10 +30,10 @@ namespace Map {
     {
         int const orchard = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState
-            = OpenSHC::Map::Units::States::USAF_WAITING_1;
+            = OpenSHC::Map::Units::States::USAF_RESTING;
         OpenSHC::Map::Units::States::UnitState_AppleFarmerShort const state
             = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer;
-        if (state == OpenSHC::Map::Units::States::USAF_WAITING_0) {
+        if (state == OpenSHC::Map::Units::States::USAF_CHOOSING_APPLE_TREE) {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;
             }
@@ -60,17 +60,17 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, 0);
             if (tree != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
-                    = OpenSHC::Map::Units::States::USAF_START_TAKING_APPLES;
+                    = OpenSHC::Map::Units::States::USAF_WALKING_TO_APPLE_TREE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingTilePosition = (short)tree;
                 if (!DAT_UnitsState.setDestinationForUnit(
                         DAT_CurrentUnitSlotID, DAT_LandscapeState.x, DAT_LandscapeState.y, 0)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
-                        = OpenSHC::Map::Units::States::USAF_WAITING_1;
+                        = OpenSHC::Map::Units::States::USAF_RESTING;
                 }
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer = OpenSHC::Map::Units::States::USAF_WAITING_1;
-        } else if (state == OpenSHC::Map::Units::States::USAF_WAITING_1) {
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer = OpenSHC::Map::Units::States::USAF_RESTING;
+        } else if (state == OpenSHC::Map::Units::States::USAF_RESTING) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
@@ -91,9 +91,9 @@ namespace Map {
             if (!OpenSHC::Map::Units::SetStateToFreetimeWalking(DAT_CurrentUnitSlotID, idle, 0) && idle != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
-                    = OpenSHC::Map::Units::States::USAF_WAITING_0;
+                    = OpenSHC::Map::Units::States::USAF_CHOOSING_APPLE_TREE;
             }
-        } else if (state == OpenSHC::Map::Units::States::USAF_START_TAKING_APPLES) {
+        } else if (state == OpenSHC::Map::Units::States::USAF_WALKING_TO_APPLE_TREE) {
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -112,7 +112,7 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
                 = OpenSHC::Map::Units::States::USAF_PICKING_APPLES;
-        } else if (state == OpenSHC::Map::Units::States::USAF_GATHER_APPLES) {
+        } else if (state == OpenSHC::Map::Units::States::USAF_WALKING_TO_NEXT_APPLE_TREE) {
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1041;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -124,7 +124,7 @@ namespace Map {
                     .stage
                 != 3) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
-                    = OpenSHC::Map::Units::States::USAF_WALKING;
+                    = OpenSHC::Map::Units::States::USAF_CARRYING_APPLES_TO_ORCHARD;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED_NO_BREAK;
                 return;
@@ -167,13 +167,13 @@ namespace Map {
                             DAT_BuildingsState.buildings[granary].buildingEntryX,
                             DAT_BuildingsState.buildings[granary].buildingEntryY, 0)) {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
-                            = OpenSHC::Map::Units::States::USAF_TAKE_RESOURCE_TO_GRANARY;
+                            = OpenSHC::Map::Units::States::USAF_TAKING_GOODS_TO_STORE;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
                             = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 3, TRUE);
                         return;
                     }
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
-                        = OpenSHC::Map::Units::States::USAF_WALKING;
+                        = OpenSHC::Map::Units::States::USAF_CARRYING_APPLES_TO_ORCHARD;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     return;
@@ -185,17 +185,18 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourcesGatheredCount);
                 if (tree != 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
-                        = OpenSHC::Map::Units::States::USAF_GATHER_APPLES;
+                        = OpenSHC::Map::Units::States::USAF_WALKING_TO_NEXT_APPLE_TREE;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingTilePosition = (short)tree;
                     DAT_UnitsState.setDestinationForUnit(
                         DAT_CurrentUnitSlotID, DAT_LandscapeState.x, DAT_LandscapeState.y, 0);
                     return;
                 }
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer = OpenSHC::Map::Units::States::USAF_WALKING;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
+                = OpenSHC::Map::Units::States::USAF_CARRYING_APPLES_TO_ORCHARD;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-        } else if (state == OpenSHC::Map::Units::States::USAF_WALKING) {
+        } else if (state == OpenSHC::Map::Units::States::USAF_CARRYING_APPLES_TO_ORCHARD) {
             // carrying the apples back to the orchard
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -211,7 +212,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
-                    = OpenSHC::Map::Units::States::USAF_WORKSHOP_TIMER_CHECK;
+                    = OpenSHC::Map::Units::States::USAF_AWAITING_STORE_SPACE;
             }
         } else if (state == OpenSHC::Map::Units::States::USAF_GOING_TO_WORKPLACE) {
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
@@ -237,9 +238,9 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
-                    = OpenSHC::Map::Units::States::USAF_WAITING_0;
+                    = OpenSHC::Map::Units::States::USAF_CHOOSING_APPLE_TREE;
             }
-        } else if (state == OpenSHC::Map::Units::States::USAF_WORKSHOP_TIMER_CHECK) {
+        } else if (state == OpenSHC::Map::Units::States::USAF_AWAITING_STORE_SPACE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1041;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
@@ -261,11 +262,11 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID = (short)granary;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID = DAT_BuildingsState.buildings[granary].uid;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
-                    = OpenSHC::Map::Units::States::USAF_TAKE_RESOURCE_TO_GRANARY;
+                    = OpenSHC::Map::Units::States::USAF_TAKING_GOODS_TO_STORE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
                     = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 3, TRUE);
             }
-        } else if (state == OpenSHC::Map::Units::States::USAF_TAKE_RESOURCE_TO_GRANARY) {
+        } else if (state == OpenSHC::Map::Units::States::USAF_TAKING_GOODS_TO_STORE) {
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1041;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -370,7 +371,8 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                 .workerLossCountdown = 4000;
         } else {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer = OpenSHC::Map::Units::States::USAF_WAITING_0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.appleFarmer
+                = OpenSHC::Map::Units::States::USAF_CHOOSING_APPLE_TREE;
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
         }
     }

@@ -40,7 +40,7 @@ namespace UI {
             yOrWorkerID, alignment, color, fontSize, paused, blendStrength);
         yOrWorkerID = (int)DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].workerID[0];
         if ((yOrWorkerID != 0)
-            && (DAT_UnitsState.units[yOrWorkerID].state.generic == OpenSHC::Map::Units::States::US_IDLEUnk)) {
+            && (DAT_UnitsState.units[yOrWorkerID].state.tanner == OpenSHC::Map::Units::States::USTN_WAITING_FOR_COW)) {
             paused = OpenSHC::Map::Units::CheckUnitProductionPaused(yOrWorkerID);
             if (paused == FALSE) {
                 blendStrength = 0;

@@ -29,7 +29,7 @@ namespace Map {
 
         void __cdecl IncrementWorkTimerAndOptionallyUpdateAverage(int unitID, BOOLEnum updateAV);
 
-        BOOLEnum __cdecl ConsiderHavingABreakNow(int unitID, UnitState nextUnitState);
+        BOOLEnum __cdecl ConsiderHavingABreakNow(int unitID, int nextUnitState);
 
         BOOLEnum __cdecl SetStateToFreetimeWalking(int unitID, int shouldFindNewGoodThing, int param_3);
 

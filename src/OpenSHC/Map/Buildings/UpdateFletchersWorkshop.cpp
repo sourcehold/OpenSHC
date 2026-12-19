@@ -148,10 +148,10 @@ namespace Map {
 
         int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[0];
         if (workerID != 0) {
-            if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+            if (DAT_UnitsState.units[workerID].state.fletcher == OpenSHC::Map::Units::States::USF_PREPARING_TO_CRAFT) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
-            } else if (DAT_UnitsState.units[workerID].state.generic
-                == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+            } else if (DAT_UnitsState.units[workerID].state.fletcher
+                == OpenSHC::Map::Units::States::USF_CRAFTING_WEAPON) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;

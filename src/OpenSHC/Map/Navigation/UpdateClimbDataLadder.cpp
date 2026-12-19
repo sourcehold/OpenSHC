@@ -17,7 +17,7 @@ namespace Map {
         int const unitID = DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].unitID;
         bool const ladderStillHeld
             = DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].sourceUID == DAT_UnitsState.units[unitID].uid
-            && DAT_UnitsState.units[unitID].state.generic == OpenSHC::Map::Units::States::US_STATE_3Unk
+            && DAT_UnitsState.units[unitID].state.ladderman == OpenSHC::Map::Units::States::USLD_HOLDING_LADDER
             && !DAT_UnitsState.units[unitID].dying;
         if (!ladderStillHeld) {
             DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].canBeUsed = FALSE;

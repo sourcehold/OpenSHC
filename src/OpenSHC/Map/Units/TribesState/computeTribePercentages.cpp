@@ -67,9 +67,11 @@ namespace Map {
                     countDiggingMoat++;
                 }
                 if (DAT_UnitsState.units[unitID].isRangedUnit != 0
-                    && (DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_RELOAD_WEAPONUnk
-                        || DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_AIM_WEAPONUnk
-                        || DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_FIRE_WEAPONUnk)) {
+                    // the crossbowman, arabian archer, slinger and fire thrower load, aim and shoot with the same
+                    // values; the horse archer's 4 is USHA_SHOOTING_STANDING
+                    && (DAT_UnitsState.units[unitID].state.crusaderArcher == Map::Units::States::USCA_DRAWING_ARROW
+                        || DAT_UnitsState.units[unitID].state.crusaderArcher == Map::Units::States::USCA_AIMING
+                        || DAT_UnitsState.units[unitID].state.crusaderArcher == Map::Units::States::USCA_SHOOTING)) {
                     countShooting++;
                 }
                 UnitTypeShort const unitType = this->tribes[tribeID].unitType;

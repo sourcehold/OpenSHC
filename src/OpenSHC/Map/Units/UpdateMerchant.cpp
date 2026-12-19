@@ -22,7 +22,7 @@ namespace Map {
     {
         int const unitID = DAT_CurrentUnitSlotID;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex = 1;
-        UnitStateShort const state = DAT_UnitsState.units[unitID].state.generic;
+        OpenSHC::Map::Units::States::UnitState_MerchantShort const state = DAT_UnitsState.units[unitID].state.merchant;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             DAT_UnitsState.units[unitID].gfxNumber = 1;
             DAT_UnitsState.units[unitID].loopAnimationType = 16;
@@ -33,13 +33,14 @@ namespace Map {
                 DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                     DAT_BuildingsState.buildings[marketplace].buildingEntryX,
                     DAT_BuildingsState.buildings[marketplace].buildingEntryY, 0);
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.merchant
+                    = OpenSHC::Map::Units::States::USMR_GOING_TO_MARKETPLACE;
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
+        if (state == OpenSHC::Map::Units::States::USMR_GOING_TO_MARKETPLACE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = DAT_TroopValueState.attackInfo.aiTroops > 1;
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[unitID].loopAnimationType = 16;
@@ -51,12 +52,13 @@ namespace Map {
                     = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 2;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.merchant
+                    = OpenSHC::Map::Units::States::USMR_TRADING_AT_MARKETPLACE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
+        if (state == OpenSHC::Map::Units::States::USMR_TRADING_AT_MARKETPLACE) {
             DAT_UnitsState.units[unitID].gfxNumber = 1;
             DAT_UnitsState.units[unitID].loopAnimationType = 16;
             if (DAT_GameState.mapAndTime.traderState == 1) {
@@ -66,13 +68,14 @@ namespace Map {
                 DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown = 32;
                 DAT_UnitsState.units[unitID].engineerManningSiegeStateRef_checkType = -2;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState = OpenSHC::Map::Units::States::US_STATE_3Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.merchant
+                    = OpenSHC::Map::Units::States::USMR_GOING_HOME;
                 DAT_UnitsState.units[unitID].updateTickTracker = 0;
                 DAT_UnitsState.resetUnitMovementState(DAT_CurrentUnitSlotID);
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+        if (state == OpenSHC::Map::Units::States::USMR_GOING_HOME) {
             if (DAT_UnitsState.units[unitID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
@@ -124,7 +127,7 @@ namespace Map {
                 DAT_UnitsState.units[unitID].updateTickTracker = 0;
                 DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                    = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
                 if ((char)DAT_UnitsState.units[unitID].engineerManningSiegeStateRef_checkType > 0) {
                     DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
                 }

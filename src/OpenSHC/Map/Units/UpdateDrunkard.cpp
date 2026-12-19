@@ -25,11 +25,11 @@ namespace Map {
         if (DAT_UnitsState.units[unitID].blockedWaitCountdown > 1) {
             DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
         }
-        UnitStateShort const state = DAT_UnitsState.units[unitID].state.generic;
+        OpenSHC::Map::Units::States::UnitState_DrunkardShort const state = DAT_UnitsState.units[unitID].state.drunkard;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
+        if (state == OpenSHC::Map::Units::States::USDR_STAGGERING_AROUND) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[unitID].destinationNeeded
@@ -45,12 +45,13 @@ namespace Map {
                 return;
             }
             if (DAT_UnitsState.hasTunnelerNotFinishedDigging(unitID)) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_3Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.drunkard
+                    = OpenSHC::Map::Units::States::USDR_SWAYING_IN_PLACE;
                 DAT_UnitsState.units[unitID].animationCycleNumber = 0;
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+        if (state == OpenSHC::Map::Units::States::USDR_SWAYING_IN_PLACE) {
             DAT_UnitsState.units[unitID].animationSpeed = 4;
             DAT_UnitsState.units[unitID].loopAnimationType = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate == 0) {
@@ -92,17 +93,18 @@ namespace Map {
                 if (DAT_UnitsState.units[unitID].resourceToDeposit >= 6) {
                     DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
                 } else {
-                    DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                    DAT_UnitsState.units[unitID].state.drunkard = OpenSHC::Map::Units::States::USDR_STAGGERING_AROUND;
                 }
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
+        if (state == OpenSHC::Map::Units::States::USDR_TURNING_INTO_PEASANT) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_TRANSITIONING;
             DAT_UnitsState.units[unitID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_PEASANT;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state_2 = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateAfterTypeChange.peasant
+                = OpenSHC::Map::Units::States::USP_CHOOSING_CAMPFIRE_SPOT;
             DAT_UnitsState.units[unitID].buildingID = 0;
             return;
         }

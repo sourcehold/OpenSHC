@@ -47,7 +47,7 @@ namespace Map {
         }
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].isRangedUnit = 1;
         DAT_TribesState.addUnitToNewTribe(DAT_CurrentUnitSlotID);
-        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic) {
+        switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger) {
         case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = -1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -79,23 +79,26 @@ namespace Map {
                 && DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     != OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger
+                        = OpenSHC::Map::Units::States::USSL_LOADING_SLING;
                     DAT_UnitsState.ifOnADefensiveStructureSetDestinationInDirectionOfTarget(DAT_CurrentUnitSlotID);
                 }
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_SIT_DOWNUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger
+                    = OpenSHC::Map::Units::States::USSL_IDLING_RELAXED;
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 432) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger
+                    = OpenSHC::Map::Units::States::USSL_IDLING_ALERT;
             } else if (DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     != OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger
+                        = OpenSHC::Map::Units::States::USSL_LOADING_SLING;
                     DAT_UnitsState.ifOnADefensiveStructureSetDestinationInDirectionOfTarget(DAT_CurrentUnitSlotID);
                 }
             } else {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger
+                    = OpenSHC::Map::Units::States::USSL_IDLING_ALERT;
             }
             return;
         case OpenSHC::Map::Units::States::US_RALLYING:
@@ -110,8 +113,8 @@ namespace Map {
                 if (((int)DAT_GameCore.mapTimeInTicks + DAT_CurrentUnitSlotID) % 40 == 0) {
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance <= 432
                         && DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                            = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger
+                            = OpenSHC::Map::Units::States::USSL_LOADING_SLING;
                         DAT_GameState.playerDataArray[owner].countSlingers++;
                         return;
                     }
@@ -123,7 +126,7 @@ namespace Map {
             }
             DAT_GameState.playerDataArray[owner].countSlingers++;
             return;
-        case OpenSHC::Map::Units::States::US_STATE_2Unk:
+        case OpenSHC::Map::Units::States::USSL_MOVING_LEGACY:
         case OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION:
         case OpenSHC::Map::Units::States::US_REPOSITION_TO_SHOOT:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -179,8 +182,8 @@ namespace Map {
                     DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         != OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                            = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger
+                            = OpenSHC::Map::Units::States::USSL_LOADING_SLING;
                     } else {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                             = OpenSHC::Map::Units::States::US_REPOSITION_TO_SHOOT;
@@ -338,7 +341,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             return;
-        case OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk: {
+        case OpenSHC::Map::Units::States::USSL_LOADING_SLING: {
             // loading the sling
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -362,8 +365,8 @@ namespace Map {
                                 .uid
                             != DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                                 .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                            = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger
+                            = OpenSHC::Map::Units::States::USSL_SWINGING_SLING;
                         return;
                     }
                     targetX = DAT_BuildingsState
@@ -394,8 +397,8 @@ namespace Map {
                         return;
                     }
                 }
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger
+                    = OpenSHC::Map::Units::States::USSL_SWINGING_SLING;
                 return;
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].aimElevation_OR_lifetimeTicks == 0) {
@@ -413,7 +416,7 @@ namespace Map {
             }
             return;
         }
-        case OpenSHC::Map::Units::States::US_AIM_WEAPONUnk: {
+        case OpenSHC::Map::Units::States::USSL_SWINGING_SLING: {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber == 1
@@ -498,10 +501,10 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ
                     = DAT_UnitsState.units[target].terrainOrClimbHeight + DAT_UnitsState.units[target].buildingHeight;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger = OpenSHC::Map::Units::States::USSL_THROWING;
             return;
         }
-        case OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk:
+        case OpenSHC::Map::Units::States::USSL_THROWING:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].aimElevation_OR_lifetimeTicks == 0) {
@@ -555,8 +558,8 @@ namespace Map {
                                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                         } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                             != OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
-                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                                = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.slinger
+                                = OpenSHC::Map::Units::States::USSL_SWINGING_SLING;
                         }
                     } else {
                         DAT_UnitsState.prepareProjectileTarget(DAT_CurrentUnitSlotID, target, flightTime);
@@ -582,7 +585,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             return;
-        case OpenSHC::Map::Units::States::US_STAND_UPUnk:
+        case OpenSHC::Map::Units::States::USSL_IDLING_ALERT:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f8 == 0
@@ -636,7 +639,7 @@ namespace Map {
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
             return;
-        case OpenSHC::Map::Units::States::US_SIT_DOWNUnk: {
+        case OpenSHC::Map::Units::States::USSL_IDLING_RELAXED: {
             // idling, sitting down now and then
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].seated = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
@@ -781,7 +784,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                     DAT_BuildingsState.prepareCampgroundCoords(owner);

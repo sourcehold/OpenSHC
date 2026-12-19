@@ -43,8 +43,8 @@ namespace UI {
                  && (workerIDOrPosition
                      = (int)DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].workerID[0],
                      workerIDOrPosition != 0))
-                && (DAT_UnitsState.units[workerIDOrPosition].state.generic
-                    == OpenSHC::Map::Units::States::US_STAND_UPUnk))
+                && (DAT_UnitsState.units[workerIDOrPosition].state.fletcher
+                    == OpenSHC::Map::Units::States::USF_RESTING))
             && (paused = OpenSHC::Map::Units::CheckUnitProductionPaused(workerIDOrPosition), paused == FALSE)) {
             // "Not producing - No Wood"
             DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 11,
@@ -52,7 +52,8 @@ namespace UI {
         } else if (((DAT_BuildingsState.buildings[buildingIDOrY].buildingType == OpenSHC::Map::Buildings::BT_POLETURNER)
                        && (workerIDOrPosition = (int)DAT_BuildingsState.buildings[buildingIDOrY].workerID[0],
                            workerIDOrPosition != 0))
-            && ((DAT_UnitsState.units[workerIDOrPosition].state.generic == OpenSHC::Map::Units::States::US_IDLEUnk
+            && ((DAT_UnitsState.units[workerIDOrPosition].state.poleTurner
+                    == OpenSHC::Map::Units::States::USPT_WAITING_FOR_WOOD
                 && (paused = OpenSHC::Map::Units::CheckUnitProductionPaused(workerIDOrPosition), paused == FALSE)))) {
             // "Not producing - No Wood"
             DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 11,
@@ -60,8 +61,8 @@ namespace UI {
         } else if (((DAT_BuildingsState.buildings[buildingIDOrY].buildingType == OpenSHC::Map::Buildings::BT_BLACKSMITH)
                        && (workerIDOrPosition = (int)DAT_BuildingsState.buildings[buildingIDOrY].workerID[0],
                            workerIDOrPosition != 0))
-            && ((DAT_UnitsState.units[workerIDOrPosition].state.generic
-                    == (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk)
+            && ((DAT_UnitsState.units[workerIDOrPosition].state.blacksmith
+                    == OpenSHC::Map::Units::States::USBS_WAITING_FOR_IRON
                 && (paused = OpenSHC::Map::Units::CheckUnitProductionPaused(workerIDOrPosition), paused == FALSE)))) {
             // "Not producing - No Iron"
             DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 12,

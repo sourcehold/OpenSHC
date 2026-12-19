@@ -76,7 +76,8 @@ namespace Map {
             DAT_UnitsState.units[_minUnitID].targetingType = Map::Units::UIT_LIGHT_PITCH;
             DAT_UnitsState.units[_minUnitID].field_0x3f8 = 0;
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(_minUnitID);
-            DAT_UnitsState.units[_minUnitID].state.generic = Map::Units::States::US_FIRE_WEAPONUnk;
+            // the arabian archer's USAA_SHOOTING has the same value
+            DAT_UnitsState.units[_minUnitID].state.crusaderArcher = Map::Units::States::USCA_SHOOTING;
             DAT_UnitsState.units[_minUnitID].forceShotPending = true;
             return 1;
         }

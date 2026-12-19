@@ -27,7 +27,8 @@ namespace Map {
                     if (DAT_GameState.mapAndTime.playerTeams[owner]
                             != DAT_GameState.mapAndTime.playerTeams[this->units[_otherUnitID].owner]
                         && owner != 0 && this->units[_otherUnitID].unitType == OpenSHC::Map::Units::UT_E_LADDER
-                        && this->units[_otherUnitID].state.generic == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+                        && this->units[_otherUnitID].state.ladderman
+                            == OpenSHC::Map::Units::States::USLD_HOLDING_LADDER) {
                         if (checkOnly != 0) {
                             return direction;
                         }

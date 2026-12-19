@@ -48,10 +48,11 @@ namespace Map {
         } else if (DAT_BuildingsState.buildings[building].workerID[0] == 0) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
         } else {
-            UnitStateShort const workerState = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
-            if (workerState == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk
-                || workerState == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk
-                || workerState == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk
+            OpenSHC::Map::Units::States::UnitState_CowShort const workerState
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.cow;
+            if (workerState == OpenSHC::Map::Units::States::USCW_FOLLOWING_TANNER
+                || workerState == OpenSHC::Map::Units::States::USCW_WAITING_AT_TANNERY
+                || workerState == OpenSHC::Map::Units::States::USCW_BEING_SLAUGHTERED
                 || workerState == OpenSHC::Map::Units::States::US_DISAPPEAR) {
                 if (DAT_BuildingsState.buildings[building]
                         .workerID[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workerIndex]
@@ -75,8 +76,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             }
         }
-        UnitStateShort state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
-        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
+        OpenSHC::Map::Units::States::UnitState_CowShort state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.cow;
+        if (state == OpenSHC::Map::Units::States::USCW_GRAZING) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -145,7 +146,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = 101;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-        } else if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+        } else if (state == OpenSHC::Map::Units::States::USCW_GIVING_MILK) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
             if ((char)DAT_BuildingsState.buildings[building].dairyProductionStage >= 3
                 && (char)DAT_BuildingsState.buildings[building].dairyProductionStage <= 4) {
@@ -154,7 +155,7 @@ namespace Map {
             DAT_UnitsState.resetUnitMovementState(DAT_CurrentUnitSlotID);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 255;
-        } else if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USCW_FOLLOWING_TANNER) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 8;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID]
@@ -171,8 +172,8 @@ namespace Map {
                 if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID) != FALSE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = 0;
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.cow
+                        = OpenSHC::Map::Units::States::USCW_WAITING_AT_TANNERY;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
                 }
                 return;
@@ -182,14 +183,14 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
-        } else if (state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USCW_WAITING_AT_TANNERY) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker += 1;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker > 1000) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.cow
+                    = OpenSHC::Map::Units::States::USCW_BEING_SLAUGHTERED;
             }
         } else if (state == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
@@ -209,15 +210,14 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType < 0) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.cow = OpenSHC::Map::Units::States::USCW_GRAZING;
                 return;
             }
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
                 DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_3Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.cow = OpenSHC::Map::Units::States::USCW_GIVING_MILK;
             }
-        } else if (state == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk
+        } else if (state == OpenSHC::Map::Units::States::USCW_BEING_SLAUGHTERED
             || state == OpenSHC::Map::Units::States::US_DEATH_03
             || state == OpenSHC::Map::Units::States::US_STONE_DEATH_01
             || state == OpenSHC::Map::Units::States::US_DEATH_01) {
@@ -233,8 +233,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame + 384;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    != OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.cow
+                    != OpenSHC::Map::Units::States::USCW_BEING_SLAUGHTERED
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented != FALSE) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame == 2) {
                     DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
@@ -262,8 +262,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             }
         } else {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.cow = OpenSHC::Map::Units::States::USCW_GRAZING;
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
         }
     }

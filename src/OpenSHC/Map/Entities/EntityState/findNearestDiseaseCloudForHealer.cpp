@@ -34,10 +34,10 @@ namespace Map {
                 short claimingHealerID = this->entityArray[entityID].unitID_healer;
                 if (claimingHealerID != 0) {
                     if (this->entityArray[entityID].unitUID == DAT_UnitsState.units[claimingHealerID].uid
-                        && (DAT_UnitsState.units[claimingHealerID].state.generic
-                                == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk
-                            || DAT_UnitsState.units[claimingHealerID].state.generic
-                                == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk)) {
+                        && (DAT_UnitsState.units[claimingHealerID].state.healer
+                                == OpenSHC::Map::Units::States::USHL_GOING_TO_PLAGUE_CLOUD
+                            || DAT_UnitsState.units[claimingHealerID].state.healer
+                                == OpenSHC::Map::Units::States::USHL_CURING_PLAGUE)) {
                         continue;
                     }
                     this->entityArray[entityID].unitID_healer = 0;

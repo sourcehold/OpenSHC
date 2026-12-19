@@ -1259,3 +1259,5 @@ Map/AnimationFrameData.hpp	0x720C	field_0x720c	rabbitStandUp	medium	only use Upd
 Map/Units/UnitPropertiesDefinedData.hpp	0x8B78	Frames_Shared_UnitClimbingUp	animationFrames	high	WRONG NAME: the AnimationFrameData holding every unit type's frame tables, not only climbing
 Map/Units/UnitPropertiesDefinedData.hpp	0x0	Frames_Shared_UnitClimbingDown	unitClimbingDown	high	unitClimbing.cpp:80 frame table for climbing down, twin of animationFrames.unitClimbingUp
 Game/Skirmish/SkirmishDefinedData.hpp	0x3B94	DefenseTribesUnitTypeArray	raidTribesUnitTypes	high	getRaidTribeForUnit.cpp maps the matching index to one of the AITI_RAID_* tribes
+Map/Units/Unit.hpp	0x2CC	state_2	stateAfterTypeChange	high	changeUnitType.cpp:15 copies it into state when the unit changes type (siege tent -> engine, burning animals, drunkard -> peasant); now a UnitStateUnion like state and cachedState
+Map/Buildings/Building.hpp	0x258	farmGrowState	farmerNextState	high	growWheat.cpp/growHops.cpp store a wheat or hops farmer state (USWF_/USHF_) in it, UpdateWheatFarmer/UpdateHopsFarmer copy it into the farmer's state

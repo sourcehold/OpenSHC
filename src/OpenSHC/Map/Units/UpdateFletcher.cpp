@@ -32,10 +32,10 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 2;
         }
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState
-            = OpenSHC::Map::Units::States::USF_WAITING_OR_RESTING;
+            = OpenSHC::Map::Units::States::USF_RESTING;
         OpenSHC::Map::Units::States::UnitState_FletcherShort const state
             = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher;
-        if (state == OpenSHC::Map::Units::States::USF_WAITING) {
+        if (state == OpenSHC::Map::Units::States::USF_CHOOSING_NEXT_TASK) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown--;
@@ -80,12 +80,10 @@ namespace Map {
                         = OpenSHC::Map::Units::States::USF_GOING_TO_GET_SUPPLIES;
                     return;
                 }
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
-                    = OpenSHC::Map::Units::States::USF_WAITING_OR_RESTING;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher = OpenSHC::Map::Units::States::USF_RESTING;
                 return;
             } else {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
-                    = OpenSHC::Map::Units::States::USF_WAITING_OR_RESTING;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher = OpenSHC::Map::Units::States::USF_RESTING;
             }
         } else if (state == OpenSHC::Map::Units::States::USF_GOING_TO_GET_SUPPLIES) {
             // taking wood from the stockpile
@@ -178,12 +176,14 @@ namespace Map {
                     .producedItemTypeNext
                     = DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                           .producedItemType;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher = OpenSHC::Map::Units::States::USF_WORKING_5;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
+                    = OpenSHC::Map::Units::States::USF_PREPARING_TO_CRAFT;
                 DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher = OpenSHC::Map::Units::States::USF_WAITING;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
+                = OpenSHC::Map::Units::States::USF_CHOOSING_NEXT_TASK;
         } else if (state == OpenSHC::Map::Units::States::USF_GOING_TO_WORKPLACE) {
             // walking to the workshop
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
@@ -211,8 +211,9 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher = OpenSHC::Map::Units::States::USF_WAITING;
-        } else if (state == OpenSHC::Map::Units::States::USF_WORKING_4) {
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
+                = OpenSHC::Map::Units::States::USF_CHOOSING_NEXT_TASK;
+        } else if (state == OpenSHC::Map::Units::States::USF_CRAFTING_WEAPON) {
             // the weapon is finished
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
@@ -230,7 +231,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
                 = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 1, TRUE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
-        } else if (state == OpenSHC::Map::Units::States::USF_WORKING_5) {
+        } else if (state == OpenSHC::Map::Units::States::USF_PREPARING_TO_CRAFT) {
             // carving
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
@@ -247,12 +248,14 @@ namespace Map {
                 DAT_BuildingsState.buildings[workshop].resources[OpenSHC::Game::Resources::RT_WOOD] = 0;
                 DAT_BuildingsState.updateBuildingSignpostCounter(workshop, 2);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher = OpenSHC::Map::Units::States::USF_WORKING_4;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
+                    = OpenSHC::Map::Units::States::USF_CRAFTING_WEAPON;
                 return;
             }
             DAT_UnitsState.resetUnitMovementState(DAT_CurrentUnitSlotID);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher = OpenSHC::Map::Units::States::USF_WAITING;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
+                = OpenSHC::Map::Units::States::USF_CHOOSING_NEXT_TASK;
         } else if (state == OpenSHC::Map::Units::States::USF_AWAITING_STORE_SPACE) {
             // leaving the workshop with the weapon
             // a ternary: the original picks the offset without a branch
@@ -353,7 +356,7 @@ namespace Map {
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, TRUE);
             if (OpenSHC::Map::Units::ConsiderHavingABreakNow(
-                    DAT_CurrentUnitSlotID, OpenSHC::Map::Units::States::US_STATE_3Unk)) {
+                    DAT_CurrentUnitSlotID, OpenSHC::Map::Units::States::USF_GOING_TO_WORKPLACE)) {
                 return;
             }
             // a crossbow needs three pieces of wood, a bow two
@@ -388,7 +391,7 @@ namespace Map {
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit != 0 ? 129 : 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             OpenSHC::Map::Units::SetRestingForUnit(DAT_CurrentUnitSlotID);
-        } else if (state == OpenSHC::Map::Units::States::USF_WAITING_OR_RESTING) {
+        } else if (state == OpenSHC::Map::Units::States::USF_RESTING) {
             // idling in the workshop
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -443,7 +446,8 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = SEC_RNG.currentNumber2 & 7;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher = OpenSHC::Map::Units::States::USF_WAITING;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
+                = OpenSHC::Map::Units::States::USF_CHOOSING_NEXT_TASK;
         } else if (state == OpenSHC::Map::Units::States::US_UNKNOWN_108) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
@@ -498,7 +502,8 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                 .workerLossCountdown = 4000;
         } else {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher = OpenSHC::Map::Units::States::USF_WAITING;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
+                = OpenSHC::Map::Units::States::USF_CHOOSING_NEXT_TASK;
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
         }
     }

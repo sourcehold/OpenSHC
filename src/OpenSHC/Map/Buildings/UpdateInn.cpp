@@ -75,7 +75,7 @@ namespace Map {
             } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 += 1;
             }
-            if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+            if (DAT_UnitsState.units[workerID].state.innkeeper == OpenSHC::Map::Units::States::USIK_SERVING_IN_INN) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3
                     = (char)DAT_BuildingDefinedData.InnAnimationFrames1
                           [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2];

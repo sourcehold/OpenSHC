@@ -14,7 +14,13 @@ namespace Map {
         namespace States {
             typedef enum UnitState_ArabianArcher {
 
-                USAA_IDLE = 11 // 0x0000000B
+                USAA_MOVING_LEGACY = 2, // 0x00000002
+                USAA_DRAWING_ARROW = 4, // 0x00000004
+                USAA_AIMING = 5, // 0x00000005
+                USAA_SHOOTING = 6, // 0x00000006
+                USAA_CHEERING = 7, // 0x00000007
+                USAA_IDLING_ALERT = 8, // 0x00000008
+                USAA_IDLING_RELAXED = 11 // 0x0000000B
 
             } UnitState_ArabianArcher;
 

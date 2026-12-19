@@ -15,8 +15,7 @@ namespace Map {
                 if (this->units[unitID].logicalState == OpenSHC::Map::Units::ULS_NORMAL && !this->units[unitID].dying
                     && this->units[unitID].owner == playerID
                     && this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_TOWER
-                    && this->units[unitID].state.generic
-                        == (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk)) {
+                    && this->units[unitID].state.siegeTower == OpenSHC::Map::Units::States::USTW_DOCKED) {
                     this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_01;
                     this->units[unitID].animationCycleNumber = 0;
                     this->units[unitID].dying = 1;

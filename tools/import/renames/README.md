@@ -36,5 +36,24 @@ Apply with `tools/mcp/ghidra_scripts/applyfunctionrenames.py`.
 
 Apply with `tools/mcp/ghidra_scripts/applyenumrenames.py`.
 
+## Unit state enums (`unitstates-*.tsv`)
+
+`Unit::state` is a `UnitStateUnion`: the generic `UnitState` keeps the states every unit shares (0, 100 and up), and
+each unit type has its own enum `UnitState_<Name>` for the values whose meaning depends on the type, named after what
+the unit's `Update<Name>` function does in that state.
+
+| column | meaning |
+|---|---|
+| `header`, `enum` | the enum's header below `src/OpenSHC` and its name |
+| `member` | the `UnitStateUnion` member for that unit type |
+| `unitType`, `value` | the unit type and the state value |
+| `oldName` | the generic placeholder (`US_STATE_3Unk`), the bare number, or the earlier per-unit name it replaces |
+| `newName`, `confidence`, `evidence` | as for fields |
+
+Apply with `tools/mcp/ghidra_scripts/applyunitstateenums.py`. Unlike the rename scripts it creates the enums: each gets
+exactly the TSV's values, `UnitStateUnion` is rebuilt from the TSV's members, and `Unit::cachedState` and
+`Unit::stateAfterTypeChange` become `UnitStateUnion`. The placeholders `US_IDLEUnk` ... `US_UNKNOWN_16` (1-16) were
+deleted from `UnitState` and its Int/Short variants by hand.
+
 The scripts run from the Script Manager and ask for the TSV. They rename an item only while it still has `oldName`
 and skip items that already have `newName`, so running them twice is harmless.

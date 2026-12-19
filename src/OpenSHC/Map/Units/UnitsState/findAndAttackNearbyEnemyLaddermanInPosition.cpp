@@ -32,7 +32,7 @@ namespace Map {
                     if (this->units[_enemyUnitID].unitType != OpenSHC::Map::Units::UT_E_LADDER) {
                         continue;
                     }
-                    if (this->units[_enemyUnitID].state.generic != OpenSHC::Map::Units::States::US_STATE_3Unk) {
+                    if (this->units[_enemyUnitID].state.ladderman != OpenSHC::Map::Units::States::USLD_HOLDING_LADDER) {
                         continue;
                     }
                     if (!DAT_PathFindingState.isUsableClimbWithinArea(

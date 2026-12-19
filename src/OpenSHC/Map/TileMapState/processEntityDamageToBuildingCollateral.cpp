@@ -300,8 +300,8 @@ namespace Map {
             } break;
             case OpenSHC::Map::Buildings::BT_TUNNEL: {
                 int tunneller = DAT_BuildingsState.buildings[buildingID].unitRefID;
-                if (DAT_UnitsState.units[tunneller].state.generic
-                    != (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk)) {
+                if (DAT_UnitsState.units[tunneller].state.tunneler
+                    != OpenSHC::Map::Units::States::UST_ENTERING_TUNNEL) {
                     DAT_UnitsState.units[tunneller].totalSizeOfPathPlan
                         = DAT_UnitsState.units[tunneller].currentIndexInPathPlan;
                     DAT_UnitsState.applyTunnelDamageAlongPathPlan(tunneller);

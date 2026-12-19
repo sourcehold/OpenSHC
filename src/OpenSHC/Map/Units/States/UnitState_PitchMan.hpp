@@ -15,11 +15,11 @@ namespace Map {
             typedef enum UnitState_PitchMan {
 
                 USPM_WAITING = 0, // 0x00000000
-                USPM_WORKING = 1, // 0x00000001
+                USPM_COLLECTING_PITCH = 1, // 0x00000001
                 USPM_AWAITING_STORE_SPACE = 2, // 0x00000002
                 USPM_TAKING_GOODS_TO_STORE = 3, // 0x00000003
                 USPM_GOING_TO_WORKPLACE = 4, // 0x00000004
-                USPM_ATTACKING = 106 // 0x0000006A
+                USPM_RESTING = 5 // 0x00000005
 
             } UnitState_PitchMan;
 

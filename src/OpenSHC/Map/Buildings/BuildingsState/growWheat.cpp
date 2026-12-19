@@ -1,5 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
+#include "OpenSHC/Map/Units/States/UnitState_WheatFarmer.hpp"
+
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 
 namespace OpenSHC {
@@ -54,29 +56,29 @@ namespace Map {
             }
 
             if (stage121 >= 4) {
-                this->buildings[buildingID].farmGrowState = 8;
+                this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USWF_COLLECTING_SHEAF;
                 return;
             }
             if (growing >= 12 || (growing != 0 && stage120 != 0)) {
-                this->buildings[buildingID].farmGrowState = 6;
+                this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USWF_WALKING_TO_HARVEST;
                 return;
             }
             if (stage121 != 0) {
-                this->buildings[buildingID].farmGrowState = 8;
+                this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USWF_COLLECTING_SHEAF;
                 return;
             }
             if (empty != 0) {
-                this->buildings[buildingID].farmGrowState = 3;
+                this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USWF_WALKING_TO_PLOUGH;
             } else if (stage120 != 0) {
-                this->buildings[buildingID].farmGrowState = 3;
+                this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USWF_WALKING_TO_PLOUGH;
             } else if (stage102 != 0) {
-                this->buildings[buildingID].farmGrowState = 3;
+                this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USWF_WALKING_TO_PLOUGH;
             } else if (stage103To119 != 0) {
-                this->buildings[buildingID].farmGrowState = 3;
+                this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USWF_WALKING_TO_PLOUGH;
             } else if (seeded != 0) {
-                this->buildings[buildingID].farmGrowState = 5;
+                this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USWF_SOWING;
             } else {
-                this->buildings[buildingID].farmGrowState = 2;
+                this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USWF_GOING_TO_WORKPLACE;
             }
         }
 

@@ -72,7 +72,7 @@ namespace Map {
                       .horseArcherShootRelease[DAT_UnitsState.units[unitID].animationCycleNumber];
         }
         if (DAT_UnitsState.units[unitID].animationFrame > 0) {
-            if (DAT_UnitsState.units[unitID].state.generic == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+            if (DAT_UnitsState.units[unitID].state.horseArcher == OpenSHC::Map::Units::States::USHA_SHOOTING_STANDING) {
                 DAT_UnitsState.units[unitID].gfxNumber
                     = DAT_UnitsState.units[unitID].facingDirectionMapOrientationCorrected + 337;
             }
@@ -135,8 +135,8 @@ namespace Map {
                     || DAT_UnitsState.units[target].dying) {
                     // the failure arm first: the original falls through into it
                     if (!DAT_UnitsState.acquireShootTarget(unitID)) {
-                        if (DAT_UnitsState.units[unitID].state.generic
-                            == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+                        if (DAT_UnitsState.units[unitID].state.horseArcher
+                            == OpenSHC::Map::Units::States::USHA_SHOOTING_STANDING) {
                             DAT_UnitsState.units[unitID].state.generic
                                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                         }
@@ -168,7 +168,7 @@ namespace Map {
         }
         DAT_UnitsState.units[unitID].animationCycleNumber = 0;
     resetShooting:
-        if (DAT_UnitsState.units[unitID].state.generic == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+        if (DAT_UnitsState.units[unitID].state.horseArcher == OpenSHC::Map::Units::States::USHA_SHOOTING_STANDING) {
             DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
         }
         DAT_UnitsState.units[unitID].horseArcherShootingVariation = 0;

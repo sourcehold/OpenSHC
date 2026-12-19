@@ -27,7 +27,7 @@ namespace Map {
     void Units::UpdatePitchman()
     {
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState
-            = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+            = OpenSHC::Map::Units::States::USPM_RESTING;
         OpenSHC::Map::Units::States::UnitState_PitchManShort const state
             = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.pitchMan;
         // one chain whose arms fall out of it: with a block per state that returns, the match is lost
@@ -68,7 +68,7 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
-        } else if (state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USPM_RESTING) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
@@ -116,10 +116,11 @@ namespace Map {
                     = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 2;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState = OpenSHC::Map::Units::States::USPM_WORKING;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.pitchMan
+                    = OpenSHC::Map::Units::States::USPM_COLLECTING_PITCH;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             }
-        } else if (state == OpenSHC::Map::Units::States::USPM_WORKING) {
+        } else if (state == OpenSHC::Map::Units::States::USPM_COLLECTING_PITCH) {
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_BuildingsState.updateBuildingSignpostCounter(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1, 1)
@@ -131,7 +132,7 @@ namespace Map {
                     = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = -2;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.pitchMan
                     = OpenSHC::Map::Units::States::USPM_AWAITING_STORE_SPACE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 1;
@@ -233,8 +234,8 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker > 16) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.pitchMan
+                    = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.pitchMan;
                 if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
                     DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
                 }

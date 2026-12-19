@@ -17,7 +17,7 @@
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
-#include "OpenSHC/Map/Units/States/UnitState_DogUnit.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_CageDog.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
@@ -366,7 +366,7 @@ namespace Map {
                         DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
                         DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
                         DAT_UnitsState.commitUnitLocation(dogID);
-                        DAT_UnitsState.units[dogID].state.dog = OpenSHC::Map::Units::States::USDU_WAITING_IN_CAGE;
+                        DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
                         DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 0;
                         this->buildings[buildingID].insideUnitID[0] = dogID;
                         this->buildings[buildingID].insideUnitUID[0] = DAT_UnitsState.units[dogID].uid;
@@ -380,7 +380,7 @@ namespace Map {
                         DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
                         DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
                         DAT_UnitsState.commitUnitLocation(dogID);
-                        DAT_UnitsState.units[dogID].state.dog = OpenSHC::Map::Units::States::USDU_WAITING_IN_CAGE;
+                        DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
                         DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 1;
                         this->buildings[buildingID].insideUnitID[1] = dogID;
                         this->buildings[buildingID].insideUnitUID[1] = DAT_UnitsState.units[dogID].uid;
@@ -394,7 +394,7 @@ namespace Map {
                         DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
                         DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
                         DAT_UnitsState.commitUnitLocation(dogID);
-                        DAT_UnitsState.units[dogID].state.dog = OpenSHC::Map::Units::States::USDU_WAITING_IN_CAGE;
+                        DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
                         DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 2;
                         this->buildings[buildingID].insideUnitID[2] = dogID;
                         this->buildings[buildingID].insideUnitUID[2] = DAT_UnitsState.units[dogID].uid;
@@ -408,7 +408,7 @@ namespace Map {
                         DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
                         DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
                         DAT_UnitsState.commitUnitLocation(dogID);
-                        DAT_UnitsState.units[dogID].state.dog = OpenSHC::Map::Units::States::USDU_WAITING_IN_CAGE;
+                        DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
                         DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 3;
                         this->buildings[buildingID].insideUnitID[3] = dogID;
                         this->buildings[buildingID].insideUnitUID[3] = DAT_UnitsState.units[dogID].uid;

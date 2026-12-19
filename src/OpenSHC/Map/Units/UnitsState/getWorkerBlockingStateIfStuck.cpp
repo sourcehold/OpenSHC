@@ -49,7 +49,7 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::USF_AWAITING_STORE_SPACE:
                     return OpenSHC::Map::Units::States::WBS_ARMOURY_FULL;
-                case OpenSHC::Map::Units::States::USF_WAITING_OR_RESTING:
+                case OpenSHC::Map::Units::States::USF_RESTING:
                     if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
                             OpenSHC::Game::Resources::RT_WOOD, 1, this->units[unitID].owner)
                         != 0) {
@@ -62,7 +62,7 @@ namespace Map {
                 if (_state == OpenSHC::Map::Units::States::USH_AWAITING_STORE_SPACE) {
                     return OpenSHC::Map::Units::States::WBS_GRANARY_FULL;
                 }
-                if (_state == OpenSHC::Map::Units::States::USH_RESTING_7) {
+                if (_state == OpenSHC::Map::Units::States::USH_RESTING) {
                     if (this->findNearestShootableDeer(unitID) != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
@@ -72,7 +72,8 @@ namespace Map {
             case OpenSHC::Map::Units::UT_QUARRYWORKER:
             case OpenSHC::Map::Units::UT_PITCHMAN:
                 switch (_state) {
-                case OpenSHC::Map::Units::States::USQW_AWAITING_STORE_SPACE:
+                // the pitchman's USPM_AWAITING_STORE_SPACE has the same value
+                case OpenSHC::Map::Units::States::USQW_WAITING_FOR_STONE_AT_QUARRY:
                     return OpenSHC::Map::Units::States::WBS_STOCKPILE_FULL;
                 }
                 break;
@@ -82,23 +83,23 @@ namespace Map {
                 }
                 break;
             case OpenSHC::Map::Units::UT_HOPSFARMER:
-                if (_state == OpenSHC::Map::Units::States::USHF_AWAIT_STORE_SPACE) {
+                if (_state == OpenSHC::Map::Units::States::USHF_AWAITING_STORE_SPACE) {
                     return OpenSHC::Map::Units::States::WBS_STOCKPILE_FULL;
                 }
                 break;
             case OpenSHC::Map::Units::UT_APPLEFARMER:
-                if (_state == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+                if (_state == OpenSHC::Map::Units::States::USAF_AWAITING_STORE_SPACE) {
                     return OpenSHC::Map::Units::States::WBS_GRANARY_FULL;
                 }
                 break;
             case OpenSHC::Map::Units::UT_DAIRYFARMER:
-                if (_state == OpenSHC::Map::Units::States::USDF_AWAIT_STORE_SPACE) {
+                if (_state == OpenSHC::Map::Units::States::USDF_AWAITING_STORE_SPACE) {
                     return OpenSHC::Map::Units::States::WBS_GRANARY_FULL;
                 }
                 break;
             case OpenSHC::Map::Units::UT_MILLER:
                 switch (_state) {
-                case OpenSHC::Map::Units::States::USM_WAITING_1:
+                case OpenSHC::Map::Units::States::USM_WAITING_FOR_WHEAT:
                     if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
                             OpenSHC::Game::Resources::RT_WHEAT, 1, this->units[unitID].owner)
                         != 0) {
@@ -111,8 +112,8 @@ namespace Map {
                 break;
             case OpenSHC::Map::Units::UT_BAKER:
                 switch (_state) {
-                case OpenSHC::Map::Units::States::USB_WAITING_0:
-                case OpenSHC::Map::Units::States::USB_WAITING_1:
+                case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
+                case OpenSHC::Map::Units::States::USB_WAITING_FOR_FLOUR:
                     if (DAT_BuildingsState.getBuildingResourceAmountByUid(
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1,
                             DAT_BuildingsState
@@ -129,79 +130,79 @@ namespace Map {
                 break;
             case OpenSHC::Map::Units::UT_BREWER:
                 switch (_state) {
-                case OpenSHC::Map::Units::States::US_IDLEUnk:
+                case OpenSHC::Map::Units::States::USBR_WAITING_FOR_HOPS:
                     if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
                             OpenSHC::Game::Resources::RT_HOPS, 1, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
                     return OpenSHC::Map::Units::States::WBS_NO_HOPS;
-                case OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk:
+                case OpenSHC::Map::Units::States::USBR_AWAITING_STORE_SPACE:
                     return OpenSHC::Map::Units::States::WBS_STOCKPILE_FULL;
                 }
                 break;
             case OpenSHC::Map::Units::UT_POLETURNER:
                 switch (_state) {
-                case OpenSHC::Map::Units::States::US_IDLEUnk:
+                case OpenSHC::Map::Units::States::USPT_WAITING_FOR_WOOD:
                     if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
                             OpenSHC::Game::Resources::RT_WOOD, 1, this->units[unitID].owner)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
                     return OpenSHC::Map::Units::States::WBS_NO_WOOD;
-                case OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk:
+                case OpenSHC::Map::Units::States::USPT_AWAITING_STORE_SPACE:
                     return OpenSHC::Map::Units::States::WBS_ARMOURY_FULL;
                 }
                 break;
             case OpenSHC::Map::Units::UT_SMITH:
                 switch (_state) {
-                case OpenSHC::Map::Units::States::US_IDLEUnk:
-                case OpenSHC::Map::Units::States::US_STATE_9Unk:
+                case OpenSHC::Map::Units::States::USBS_LOOKING_FOR_IRON:
+                case OpenSHC::Map::Units::States::USBS_WAITING_FOR_IRON:
                     if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
                             OpenSHC::Game::Resources::RT_IRON, 1, this->units[unitID].owner)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
                     return OpenSHC::Map::Units::States::WBS_NO_IRON;
-                case OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk:
+                case OpenSHC::Map::Units::States::USBS_AWAITING_STORE_SPACE:
                     return OpenSHC::Map::Units::States::WBS_ARMOURY_FULL;
                 }
                 break;
             case OpenSHC::Map::Units::UT_ARMORER:
                 switch (_state) {
-                case OpenSHC::Map::Units::States::US_IDLEUnk:
-                case OpenSHC::Map::Units::States::US_STATE_9Unk:
+                case OpenSHC::Map::Units::States::USAR_LOOKING_FOR_IRON:
+                case OpenSHC::Map::Units::States::USAR_WAITING_FOR_IRON:
                     if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
                             OpenSHC::Game::Resources::RT_IRON, 1, this->units[unitID].owner)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
                     return OpenSHC::Map::Units::States::WBS_NO_IRON;
-                case OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk:
+                case OpenSHC::Map::Units::States::USAR_AWAITING_STORE_SPACE:
                     return OpenSHC::Map::Units::States::WBS_ARMOURY_FULL;
                 }
                 break;
             case OpenSHC::Map::Units::UT_TANNER:
                 switch (_state) {
-                case OpenSHC::Map::Units::States::US_IDLEUnk:
+                case OpenSHC::Map::Units::States::USTN_WAITING_FOR_COW:
                     if (this->findNearestIdleCowForPlayer(
                             this->units[unitID].owner, this->units[unitID].x, this->units[unitID].y)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
                     return OpenSHC::Map::Units::States::WBS_NO_COWS;
-                case OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk:
+                case OpenSHC::Map::Units::States::USTN_AWAITING_STORE_SPACE:
                     return OpenSHC::Map::Units::States::WBS_ARMOURY_FULL;
                 }
                 break;
             case OpenSHC::Map::Units::UT_TRANSPORTMINER:
-                if (_state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+                if (_state == OpenSHC::Map::Units::States::USIF_AWAITING_STORE_SPACE) {
                     return OpenSHC::Map::Units::States::WBS_STOCKPILE_FULL;
                 }
                 break;
             case OpenSHC::Map::Units::UT_INNKEEPER:
                 switch (_state) {
-                case OpenSHC::Map::Units::States::US_IDLEUnk:
+                case OpenSHC::Map::Units::States::USIK_WAITING_FOR_ALE:
                     if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
                             OpenSHC::Game::Resources::RT_ALE, 1, this->units[unitID].owner)
                         != 0) {

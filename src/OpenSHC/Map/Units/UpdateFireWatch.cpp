@@ -23,7 +23,8 @@ namespace Map {
     {
         int const workplace = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].hasWaitedForFire = 1;
-        UnitStateShort const state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
+        OpenSHC::Map::Units::States::UnitState_FireWatchShort const state
+            = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireWatch;
         DAT_BuildingsState.buildings[workplace].workers[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workerIndex]
             = (short)DAT_CurrentUnitSlotID;
         // one chain whose arms fall out of it: with a block per state that returns, the match is lost
@@ -40,12 +41,13 @@ namespace Map {
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireWatch
+                    = OpenSHC::Map::Units::States::USFW_RETURNING_FOR_WATER;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef = 0;
             }
-        } else if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USFW_RETURNING_FOR_WATER) {
             // walking to the patrol point
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -76,7 +78,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             int const burning = DAT_BuildingsState.findClosestReachableAlliedBuilding(DAT_CurrentUnitSlotID);
             if (burning != 0) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_3Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireWatch
+                    = OpenSHC::Map::Units::States::USFW_GOING_TO_FIRE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef
                     = (short)burning;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID]
@@ -91,8 +94,9 @@ namespace Map {
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
-        } else if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireWatch
+                = OpenSHC::Map::Units::States::USFW_LOOKING_OUT_FOR_FIRE;
+        } else if (state == OpenSHC::Map::Units::States::USFW_LOOKING_OUT_FOR_FIRE) {
             // looking out for fires
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
@@ -133,7 +137,8 @@ namespace Map {
             if (burning == 0) {
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_3Unk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireWatch
+                = OpenSHC::Map::Units::States::USFW_GOING_TO_FIRE;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef
                 = (short)burning;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID]
@@ -141,7 +146,7 @@ namespace Map {
                 = DAT_BuildingsState.buildings[burning].uid;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-        } else if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+        } else if (state == OpenSHC::Map::Units::States::USFW_GOING_TO_FIRE) {
             // walking to the fire
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
@@ -160,8 +165,8 @@ namespace Map {
                         DAT_BuildingsState.buildings[target].buildingEntryY, 0)) {
                     int const burning = DAT_BuildingsState.findClosestReachableAlliedBuilding(DAT_CurrentUnitSlotID);
                     if (burning != 0) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                            = OpenSHC::Map::Units::States::US_STATE_3Unk;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireWatch
+                            = OpenSHC::Map::Units::States::USFW_GOING_TO_FIRE;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef
                             = (short)burning;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID]
@@ -170,8 +175,8 @@ namespace Map {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                             = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     } else {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                            = OpenSHC::Map::Units::States::US_IDLEUnk;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireWatch
+                            = OpenSHC::Map::Units::States::USFW_RETURNING_FOR_WATER;
                     }
                 } else {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -189,8 +194,8 @@ namespace Map {
                             .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                         == DAT_BuildingsState.buildings[target].uid
                     && DAT_BuildingsState.buildings[target].fireDuration != 0) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireWatch
+                        = OpenSHC::Map::Units::States::USFW_DOUSING_FIRE;
                     return;
                 }
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -207,7 +212,7 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
-        } else if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USFW_DOUSING_FIRE) {
             // throwing water
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
@@ -232,7 +237,8 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireWatch
+                = OpenSHC::Map::Units::States::USFW_RETURNING_FOR_WATER;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             int const target
@@ -278,7 +284,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
                 DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
             }
@@ -341,7 +347,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             }
         } else {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireWatch
+                = OpenSHC::Map::Units::States::USFW_RETURNING_FOR_WATER;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef = 0;

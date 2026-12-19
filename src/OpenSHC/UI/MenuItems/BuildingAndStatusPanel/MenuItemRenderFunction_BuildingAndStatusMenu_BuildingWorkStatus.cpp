@@ -99,34 +99,34 @@ namespace UI {
                 for (int i = 0; i < employees; i++) {
                     switch (DAT_UnitsState
                             .units[DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].workerID[i]]
-                            .state.generic) {
-                    case OpenSHC::Map::Units::States::US_AIM_WEAPONUnk:
+                            .state.miller) {
+                    case OpenSHC::Map::Units::States::USM_MILLING_FLOUR:
                         status = 0;
                         break;
-                    case OpenSHC::Map::Units::States::US_STAND_UPUnk:
+                    case OpenSHC::Map::Units::States::USM_TAKING_GOODS_TO_STORE:
                         if (status > 1) {
                             status = 1;
                         }
                         break;
-                    case OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk:
+                    case OpenSHC::Map::Units::States::USM_RETURNING_WITH_WHEAT:
                         if (status > 2) {
                             status = 2;
                         }
                         break;
-                    case ((UnitState)3):
+                    case OpenSHC::Map::Units::States::USM_GOING_TO_GET_WHEAT:
                         if (status > 3) {
                             status = 3;
                         }
                         break;
                     case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
-                    case ((UnitState)2):
-                    case OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk:
-                    case OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk:
+                    case OpenSHC::Map::Units::States::USM_GOING_TO_WORKPLACE:
+                    case OpenSHC::Map::Units::States::USM_WAITING_FOR_FREE_MILL:
+                    case OpenSHC::Map::Units::States::USM_AWAITING_STORE_SPACE:
                         if (status > 4) {
                             status = 4;
                         }
                         break;
-                    case OpenSHC::Map::Units::States::US_IDLEUnk:
+                    case OpenSHC::Map::Units::States::USM_WAITING_FOR_WHEAT:
                         if (status > 5) {
                             status = 5;
                         }

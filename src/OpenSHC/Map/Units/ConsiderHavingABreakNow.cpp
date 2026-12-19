@@ -10,11 +10,10 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Map::Units::States::UnitState;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00530C40
-    BOOLEnum Units::ConsiderHavingABreakNow(int unitID, UnitState nextUnitState)
+    BOOLEnum Units::ConsiderHavingABreakNow(int unitID, int nextUnitState)
     {
         // read here and used twice below: read at its use, or with the productivity in a local, it loses the match
         int const owner = DAT_UnitsState.units[unitID].owner;
@@ -30,7 +29,7 @@ namespace Map {
                 DAT_UnitsState.units[unitID].banked -= DAT_UnitsState.units[unitID].target;
                 return FALSE;
             }
-            DAT_UnitsState.units[unitID].cachedState = nextUnitState;
+            DAT_UnitsState.units[unitID].cachedState.generic = nextUnitState;
             DAT_UnitsState.units[unitID].idle = DAT_UnitsState.units[unitID].banked;
             DAT_UnitsState.units[unitID].isResting = 0;
             DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_TAKING_A_BREAK;

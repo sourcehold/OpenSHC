@@ -144,10 +144,10 @@ namespace Map {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state = 8;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_PITCH] -= 1;
-                // Unit state 9 has no UnitState constant.
                 int const engineerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].engineerUnitID;
                 if (engineerID != 0 && DAT_UnitsState.units[engineerID].unitType == OpenSHC::Map::Units::UT_E_ENGINEER
-                    && DAT_UnitsState.units[engineerID].state.generic == 9) {
+                    && DAT_UnitsState.units[engineerID].state.engineer
+                        == OpenSHC::Map::Units::States::USEN_WORKING_AT_OIL_SMELTER) {
                     DAT_UnitsState.units[engineerID].resourceToDeposit = 1;
                 }
             } else {

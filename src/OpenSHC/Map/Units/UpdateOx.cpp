@@ -9,7 +9,7 @@
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
-#include "OpenSHC/Map/Units/States/UnitState_OxState.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_Ox.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -45,7 +45,7 @@ namespace Map {
         DAT_GameState.playerDataArray[owner].nonInteractiveCitizenCount++;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex = 0;
         short const state = DAT_UnitsState.units[unitID].state.ox;
-        if (state == OpenSHC::Map::Units::States::USOS_RESET) {
+        if (state == OpenSHC::Map::Units::States::USOX_CHOOSING_NEXT_TASK) {
             DAT_UnitsState.units[unitID].animationSpeed = 4;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             // both paths write the two stores that send the ox back: written once behind the if, they lose the match
@@ -61,22 +61,22 @@ namespace Map {
                         DAT_BuildingsState.buildings[storage].buildingEntryX,
                         DAT_BuildingsState.buildings[storage].buildingEntryY, 0)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox
-                        = OpenSHC::Map::Units::States::USOS_TAKING_GOODS_TO_STORE;
+                        = OpenSHC::Map::Units::States::USOX_CARRYING_STONE_TO_STOCKPILE;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker = 80;
                     return;
                 }
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox
-                    = OpenSHC::Map::Units::States::USOS_GOING_TO_WORKPLACE;
+                    = OpenSHC::Map::Units::States::USOX_GOING_TO_WORKPLACE;
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox = OpenSHC::Map::Units::States::USOS_GOING_TO_WORKPLACE;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox = OpenSHC::Map::Units::States::USOX_GOING_TO_WORKPLACE;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::USOS_EATING_GRASS) {
+        if (state == OpenSHC::Map::Units::States::USOX_EATING_GRASS) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 4;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_DirectionAlgorithmState.calculateOrientation(DAT_UnitsState.units[unitID].x,
@@ -105,7 +105,8 @@ namespace Map {
             if (reset) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitHasBecomeIdle = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox = OpenSHC::Map::Units::States::USOS_RESET;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox
+                    = OpenSHC::Map::Units::States::USOX_CHOOSING_NEXT_TASK;
                 return;
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit < 8
@@ -113,12 +114,12 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox = OpenSHC::Map::Units::States::USOS_RESET;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox = OpenSHC::Map::Units::States::USOX_CHOOSING_NEXT_TASK;
             DAT_UnitHasBecomeIdle = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f2 = 1;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::USOS_TAKING_GOODS_TO_STORE) {
+        if (state == OpenSHC::Map::Units::States::USOX_CARRYING_STONE_TO_STOCKPILE) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.units[unitID].movementSpeed = 3;
@@ -135,18 +136,19 @@ namespace Map {
             }
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox = OpenSHC::Map::Units::States::USOS_WAITING;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox
+                    = OpenSHC::Map::Units::States::USOX_UNLOADING_STONE;
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::USOS_WAITING) {
+        if (state == OpenSHC::Map::Units::States::USOX_UNLOADING_STONE) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f2 = 0;
             if (DAT_UnitsState.units[unitID].resourceToDeposit <= 0) {
                 if (DAT_UnitsState.setWorkplaceBuildingEntryAsTarget(DAT_CurrentUnitSlotID, 1)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox
-                        = OpenSHC::Map::Units::States::USOS_GOING_TO_WORKPLACE;
+                        = OpenSHC::Map::Units::States::USOX_GOING_TO_WORKPLACE;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
@@ -187,7 +189,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 0;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::USOS_GOING_TO_WORKPLACE) {
+        if (state == OpenSHC::Map::Units::States::USOX_GOING_TO_WORKPLACE) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.units[unitID].movementSpeed = 3;
@@ -221,7 +223,7 @@ namespace Map {
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox = OpenSHC::Map::Units::States::USOS_EATING_GRASS;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ox = OpenSHC::Map::Units::States::USOX_EATING_GRASS;
             }
             return;
         }
@@ -270,7 +272,7 @@ namespace Map {
             }
             return;
         }
-        DAT_UnitsState.units[unitID].state.ox = OpenSHC::Map::Units::States::USOS_RESET;
+        DAT_UnitsState.units[unitID].state.ox = OpenSHC::Map::Units::States::USOX_CHOOSING_NEXT_TASK;
         DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
     }
 

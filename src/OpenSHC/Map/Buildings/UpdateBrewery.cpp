@@ -34,9 +34,9 @@ namespace Map {
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x1c2 = 1;
         int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[0];
         if (workerID != 0) {
-            if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+            if (DAT_UnitsState.units[workerID].state.brewer == OpenSHC::Map::Units::States::USBR_LOADING_HOPS) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
-            } else if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+            } else if (DAT_UnitsState.units[workerID].state.brewer == OpenSHC::Map::Units::States::USBR_BREWING_ALE) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;

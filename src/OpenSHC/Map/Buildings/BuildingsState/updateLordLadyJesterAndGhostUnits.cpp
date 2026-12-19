@@ -88,7 +88,7 @@ namespace Map {
                     DAT_GameState.playerDataArray[playerID].ghostID = 0;
                     DAT_UnitsState.units[ghostID].animationCycleNumber = 0;
                     DAT_UnitsState.units[ghostID].dying = 1;
-                    DAT_UnitsState.units[ghostID].state.generic = (UnitState)2;
+                    DAT_UnitsState.units[ghostID].state.ghost = OpenSHC::Map::Units::States::USGH_VANISHING;
                     return;
                 }
             } else if (DAT_GameCore.mapU4Int0 != 0 && playerID == DAT_GameState.mapAndTime.neutralKeepPlayerID) {
@@ -104,7 +104,7 @@ namespace Map {
                     DAT_GameState.playerDataArray[playerID].ladyUID = DAT_UnitsState.units[ladyID].uid;
                     DAT_GameState.playerDataArray[playerID].ladyID = ladyID;
                     DAT_UnitsState.commitUnitLocation(ladyID);
-                    DAT_UnitsState.units[ladyID].state.generic = (UnitState)2;
+                    DAT_UnitsState.units[ladyID].state.lady = OpenSHC::Map::Units::States::USLA_RESTING_IN_KEEP;
                 }
             }
             if (ladyID != 0) {
@@ -126,7 +126,7 @@ namespace Map {
                     DAT_GameState.playerDataArray[playerID].lordUID = DAT_UnitsState.units[lordID].uid;
                     DAT_GameState.playerDataArray[playerID].lordID = lordID;
                     DAT_UnitsState.commitUnitLocation(lordID);
-                    DAT_UnitsState.units[lordID].state.generic = (UnitState)2;
+                    DAT_UnitsState.units[lordID].state.lord = OpenSHC::Map::Units::States::USLO_RESTING_AT_KEEP;
                     if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                         if (DAT_GameSynchronyState.getLordTypeForPlayer(playerID) == 1) {
                             DAT_UnitsState.units[lordID].isArabLord = 1;
@@ -176,7 +176,7 @@ namespace Map {
                     DAT_GameState.playerDataArray[playerID].jesterID = jesterID;
                     DAT_GameState.playerDataArray[playerID].jesterUID = DAT_UnitsState.units[jesterID].uid;
                     DAT_UnitsState.commitUnitLocation(jesterID);
-                    DAT_UnitsState.units[jesterID].state.generic = (UnitState)2;
+                    DAT_UnitsState.units[jesterID].state.jester = OpenSHC::Map::Units::States::USJE_RESTING_IN_KEEP;
                 }
             }
             if (jesterID != 0) {
@@ -209,7 +209,7 @@ namespace Map {
                 }
                 DAT_GameState.playerDataArray[playerID].ghostID = ghostID;
                 DAT_GameState.playerDataArray[playerID].ghostUID = DAT_UnitsState.units[ghostID].uid;
-                DAT_UnitsState.units[ghostID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
+                DAT_UnitsState.units[ghostID].state.ghost = OpenSHC::Map::Units::States::USGH_FADING_IN;
                 DAT_UnitsState.units[ghostID].disappearFadeAlphaCountdown = 32;
             }
             if (DAT_GameState.playerDataArray[playerID].ghostUID != DAT_UnitsState.units[ghostID].uid) {

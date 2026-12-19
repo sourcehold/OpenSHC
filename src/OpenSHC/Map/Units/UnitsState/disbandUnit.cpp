@@ -40,8 +40,8 @@ namespace Map {
             }
             if (DAT_GameState.playerHasACampground(this->units[unitID].owner)) {
                 this->units[unitID].disappearFadeAlphaCountdown = 0;
-                this->units[unitID].state_2 = 0;
-                this->units[unitID].cachedState = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
+                this->units[unitID].stateAfterTypeChange.generic = 0;
+                this->units[unitID].cachedState.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 this->units[unitID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_PEASANT;
                 this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 this->units[unitID].engineerManningSiegeStateRef_checkType = 1;

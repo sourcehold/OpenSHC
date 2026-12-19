@@ -172,8 +172,8 @@ namespace Rendering {
             this->viewportState.mouseRayLastUnitID = this->viewportState.mouseRayUnitID;
             this->viewportState.mouseRayLastUnitTime = timeGetTime();
             if (DAT_UnitsState.units[this->viewportState.mouseRayUnitID].unitType == OpenSHC::Map::Units::UT_S_TOWER
-                && DAT_UnitsState.units[this->viewportState.mouseRayUnitID].state.generic
-                    == (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk)) {
+                && DAT_UnitsState.units[this->viewportState.mouseRayUnitID].state.siegeTower
+                    == OpenSHC::Map::Units::States::USTW_DOCKED) {
                 this->viewportState.mouseRayBuildingID
                     = DAT_UnitsState.units[this->viewportState.mouseRayUnitID].workplaceBuildingID_1;
                 this->viewportState.mouseRayUnitID = 0;
