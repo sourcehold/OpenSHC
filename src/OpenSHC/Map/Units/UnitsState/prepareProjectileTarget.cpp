@@ -19,7 +19,7 @@ namespace Map {
             } else {
                 _targetFixedRng = this->units[targetID].fixedRng;
                 // the three stores stand in both arms (once above the if loses the match)
-                if (this->units[targetID].tunnelerFinishedDigging != 2) {
+                if (this->units[targetID].movementStatus != 2) {
                     this->units[shooterID].shootTargetMicroX = this->units[targetID].x * 8 + 4;
                     this->units[shooterID].shootTargetMicroY = this->units[targetID].y * 8 + 4;
                     this->units[shooterID].shootTargetZ

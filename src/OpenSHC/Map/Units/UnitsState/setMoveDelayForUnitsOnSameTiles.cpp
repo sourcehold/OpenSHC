@@ -64,7 +64,7 @@ namespace Map {
                 if (_sameTileUnitID <= 0) {
                     break;
                 }
-                if (this->units[_sameTileUnitID].tunnelerFinishedDigging == 2
+                if (this->units[_sameTileUnitID].movementStatus == 2
                     && this->units[_sameTileUnitID].movementSpeed < _lowestMovementSpeed) {
                     _lowestMovementSpeed = this->units[_sameTileUnitID].movementSpeed;
                 }
@@ -77,8 +77,7 @@ namespace Map {
                 if (_sameTileUnitID <= 0) {
                     break;
                 }
-                if (this->units[_sameTileUnitID].tunnelerFinishedDigging == 2
-                    && this->units[_sameTileUnitID].moveDelay == 0) {
+                if (this->units[_sameTileUnitID].movementStatus == 2 && this->units[_sameTileUnitID].moveDelay == 0) {
                     if (this->units[_sameTileUnitID].movementSpeed > _lowestMovementSpeed) {
                         this->units[_sameTileUnitID].moveDelay
                             = this->units[_sameTileUnitID].unitOrderWhenOnSameTile / 2 + 1;

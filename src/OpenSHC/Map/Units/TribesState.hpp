@@ -241,7 +241,7 @@ namespace Map {
 
             void applyMovementDistanceToUnitsInTribeBasedOnUnitNumberInTribe(int tribeID);
 
-            BOOLEnum isTribeFreeOfTunnelingUnits(int tribeID, int param_2);
+            BOOLEnum hasEveryTribeUnitStoppedWalking(int tribeID, int param_2);
 
             void setTargetUnitForTribe(int tribeID);
 

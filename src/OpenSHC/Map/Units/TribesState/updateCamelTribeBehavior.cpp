@@ -18,14 +18,13 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0052B630
         void TribesState::updateCamelTribeBehavior(int tribeID)
         {
-            BOOLEnum const noTunnelers = this->isTribeFreeOfTunnelingUnits(tribeID, this->tribes[tribeID].uid);
+            BOOLEnum const allStopped = this->hasEveryTribeUnitStoppedWalking(tribeID, this->tribes[tribeID].uid);
             ++this->tribes[tribeID].hungerCounter;
             this->tribes[tribeID].isAnimalTribe = TRUE;
             if (this->tribes[tribeID].hungerCounter >= 8000) {
                 this->tribes[tribeID].hungerCounter = 4000;
             }
-            if (noTunnelers
-                && this->trySpawnAdditionalWildlifeForTribe(tribeID, 1000, 10, Map::Units::UT_CAMELSHBEAR)) {
+            if (allStopped && this->trySpawnAdditionalWildlifeForTribe(tribeID, 1000, 10, Map::Units::UT_CAMELSHBEAR)) {
                 this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_GIVEN;
                 this->tribes[tribeID].behaviorTickCounter = 0;
                 return;
@@ -71,7 +70,7 @@ namespace Map {
                             this->tribes[tribeID].rallyPointArray[lastRallyPoint - 1][0],
                             this->tribes[tribeID].rallyPointArray[lastRallyPoint - 1][1], 0, 0);
                     }
-                } else if (noTunnelers) {
+                } else if (allStopped) {
                     this->tribes[tribeID].tribeBehaviorType = Map::Units::STBT_1;
                     this->tribes[tribeID].behaviorTickCounter = 0;
                 }

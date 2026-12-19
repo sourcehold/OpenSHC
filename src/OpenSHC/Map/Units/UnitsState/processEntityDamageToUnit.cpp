@@ -132,7 +132,7 @@ namespace Map {
                     this->units[unitID].dying = 1;
                     this->units[unitID].animationCycleNumber = 0;
                     this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_02;
-                    this->units[unitID].tunnelerFinishedDigging = 1;
+                    this->units[unitID].movementStatus = 1;
                 }
                 _healthPercentage = DAT_DirectionAlgorithmState.computeHealthPercentage(
                     this->units[unitID].health, this->units[unitID].maxHealth);
@@ -325,7 +325,7 @@ namespace Map {
                     }
                     this->units[unitID].animationCycleNumber = 0;
                     this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_01;
-                    this->units[unitID].tunnelerFinishedDigging = 1;
+                    this->units[unitID].movementStatus = 1;
                     DAT_SFXState.playSFXAtLocation(
                         this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_SPLAT);
                     this->units[unitID].health = 0;
@@ -391,7 +391,7 @@ namespace Map {
                 } else {
                     this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_DEATH_01;
                 }
-                this->units[unitID].tunnelerFinishedDigging = 1;
+                this->units[unitID].movementStatus = 1;
                 if (this->units[unitID].isStalked != 0) {
                     if (!_shotBySlinger) {
                         DAT_SFXState.playSFXAtLocation(

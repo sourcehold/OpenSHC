@@ -99,7 +99,7 @@ namespace Map {
                             .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                     && this->units[_targetID].dying == 0
                     && this->units[_targetID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
-                    && !DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(_targetID)
+                    && !DAT_UnitsState.isUnitInDeathState(_targetID)
                     && DAT_UnitsState.units[_targetID].state.generic != OpenSHC::Map::Units::States::US_CORPSE
                     && DAT_GameState.mapAndTime.playerTeams[this->units[_targetID].owner]
                         != DAT_GameState.mapAndTime.playerTeams[_unitPlayerID]) {

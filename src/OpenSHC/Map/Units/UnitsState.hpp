@@ -157,7 +157,7 @@ namespace Map {
 
             void setMissionNumberSpecificLord(int missionNumber);
 
-            BOOLEnum checkIfCitizenUnitIsAliveBasedOnState(int param_1);
+            BOOLEnum isUnitInDeathState(int unitID);
 
             BOOLEnum shouldUnitsEngageInMelee(int param_1, int param_2);
 
@@ -195,9 +195,10 @@ namespace Map {
 
             BOOLEnum hasUnitReachedDestination(int unitID);
 
-            BOOLEnum hasTunnelerNotFinishedDigging(int param_1);
+            BOOLEnum hasUnitStoppedMoving(int unitID);
 
-            BOOLEnum computeLadderClimbPath(int unitID, uint param_2, int param_3, int param_4);
+            BOOLEnum planRandomWalkForUnit(
+                int unitID, uint searchBudgetLevel, int allowReturnPhase, int skipEqualDistance);
 
             void changeDestinationByAmount(int unitID, int leftover);
 
@@ -378,7 +379,7 @@ namespace Map {
 
             BOOLEnum tryAttackUnitID(int unitID_1, int unitID_2);
 
-            void setTowerSiegeEngineToIdle(int buildingID);
+            void removeSiegeEngineFromTower(int buildingID);
 
             void holdBackAllAIPlayers();
 
@@ -388,7 +389,7 @@ namespace Map {
 
             BOOLEnum chooseHusbandAndWife(int* husbandID, int* wifeID);
 
-            BOOLEnum isWorkerAtProductionIdleState(int param_1);
+            BOOLEnum isWorkerTakingGoodsToStore(int unitID);
 
             int getWorkerBlockingStateIfStuck(int param_1);
 

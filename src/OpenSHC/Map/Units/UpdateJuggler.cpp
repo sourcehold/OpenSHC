@@ -58,7 +58,7 @@ namespace Map {
             // targetingType counts the steps of the performance
             switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType) {
             case 0:
-                DAT_UnitsState.computeLadderClimbPath(DAT_CurrentUnitSlotID, 2, 0, 1);
+                DAT_UnitsState.planRandomWalkForUnit(DAT_CurrentUnitSlotID, 2, 0, 1);
                 DAT_UnitsState.changeDestinationByAmount(DAT_CurrentUnitSlotID, 8);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_WANDER_RANDOMLY;
@@ -89,7 +89,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType++;
                 break;
             case 5:
-                DAT_UnitsState.computeLadderClimbPath(DAT_CurrentUnitSlotID, 1, 0, 1);
+                DAT_UnitsState.planRandomWalkForUnit(DAT_CurrentUnitSlotID, 1, 0, 1);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_WANDER_RANDOMLY;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType = (SEC_RNG.currentNumber2 & 1) + 3;
@@ -135,7 +135,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
             }
-            if (DAT_UnitsState.hasTunnelerNotFinishedDigging(DAT_CurrentUnitSlotID)
+            if (DAT_UnitsState.hasUnitStoppedMoving(DAT_CurrentUnitSlotID)
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     == OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
@@ -262,7 +262,7 @@ namespace Map {
             if (DAT_UnitHasBecomeIdle != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             }
-        } else if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
+        } else if (DAT_UnitsState.isUnitInDeathState(DAT_CurrentUnitSlotID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;

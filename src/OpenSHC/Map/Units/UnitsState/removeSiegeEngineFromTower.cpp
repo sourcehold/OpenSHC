@@ -13,7 +13,7 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00537E00
-        void UnitsState::setTowerSiegeEngineToIdle(int buildingID)
+        void UnitsState::removeSiegeEngineFromTower(int buildingID)
         {
             /* the original writes the search out once per siege engine type */
             switch (DAT_BuildingsState.buildings[buildingID].defensiveTowerEngineType) {

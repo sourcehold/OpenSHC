@@ -41,7 +41,7 @@ namespace Map {
             if (_unitX == x && this->units[unitID].y == y) {
                 this->units[unitID].destinationYPosition = y;
                 this->units[unitID].totalSizeOfPathPlan = 0;
-                this->units[unitID].tunnelerFinishedDigging = 0;
+                this->units[unitID].movementStatus = 0;
                 this->units[unitID].currentIndexInPathPlan = 0;
                 this->units[unitID].destinationXPosition = x;
                 this->units[unitID].destinationTilePosition
@@ -174,7 +174,7 @@ namespace Map {
             // the success path first (with the early exit first, its despawn exit is a copy, not the shared one)
             if (_pathPlanSize > 0) {
                 this->units[unitID].totalSizeOfPathPlan = _pathPlanSize;
-                this->units[unitID].tunnelerFinishedDigging = 2;
+                this->units[unitID].movementStatus = 2;
                 this->units[unitID].currentIndexInPathPlan = 0;
                 this->units[unitID].destinationXPosition = x;
                 this->units[unitID].destinationYPosition = y;

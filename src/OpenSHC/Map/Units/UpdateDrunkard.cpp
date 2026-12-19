@@ -34,7 +34,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[unitID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
-                if (!DAT_UnitsState.computeLadderClimbPath(unitID, 0, 0, 0)) {
+                if (!DAT_UnitsState.planRandomWalkForUnit(unitID, 0, 0, 0)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_DISAPPEAR;
                 } else {
@@ -44,7 +44,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = (SEC_RNG.currentNumber2 & 3) + 6;
                 return;
             }
-            if (DAT_UnitsState.hasTunnelerNotFinishedDigging(unitID)) {
+            if (DAT_UnitsState.hasUnitStoppedMoving(unitID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.drunkard
                     = OpenSHC::Map::Units::States::USDR_SWAYING_IN_PLACE;
                 DAT_UnitsState.units[unitID].animationCycleNumber = 0;
@@ -129,7 +129,7 @@ namespace Map {
             }
             return;
         }
-        if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(unitID)) {
+        if (DAT_UnitsState.isUnitInDeathState(unitID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             DAT_UnitsState.units[unitID].updateTickTracker = 0;
             return;

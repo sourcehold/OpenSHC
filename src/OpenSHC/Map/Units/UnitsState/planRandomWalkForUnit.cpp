@@ -16,8 +16,8 @@ namespace Map {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00533A10
-        BOOLEnum UnitsState::computeLadderClimbPath(
-            int unitID, uint walkLayerArg1Unk, int walkLayerArg2Unk, int walkLayerArg3Unk)
+        BOOLEnum UnitsState::planRandomWalkForUnit(
+            int unitID, uint searchBudgetLevel, int allowReturnPhase, int skipEqualDistance)
         {
             this->units[unitID].climbDataID = 0;
             DAT_PathFindingState.climbIsIllegal = 0;
@@ -30,13 +30,13 @@ namespace Map {
             DAT_PathFindingState.unitX = this->units[unitID].x;
             DAT_PathFindingState.unitY = this->units[unitID].y;
             int _pathPlanSize = DAT_PathFindingState.commitUnitPathPlanUsingWalkLayer(
-                walkLayerArg1Unk, walkLayerArg2Unk, walkLayerArg3Unk);
+                searchBudgetLevel, allowReturnPhase, skipEqualDistance);
             if (_pathPlanSize > 0) {
                 this->units[unitID].ladderExitYPosition = this->units[unitID].y;
                 this->units[unitID].totalSizeOfPathPlan = _pathPlanSize;
                 this->units[unitID].currentIndexInPathPlan = 0;
                 this->units[unitID].ladderExitXPosition = this->units[unitID].x;
-                this->units[unitID].tunnelerFinishedDigging = 2;
+                this->units[unitID].movementStatus = 2;
                 this->units[unitID].previousTilePosition = this->units[unitID].x
                     + DAT_ViewportRenderState.translationMatrix[this->units[unitID].y].addXgetTile;
                 this->units[unitID].cannotClimb = 0;

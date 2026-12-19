@@ -194,7 +194,7 @@ namespace Map {
             }
             if (_productivity > 100) {
                 ++_candidateCount;
-                if (this->units[unitID].productivityDiv100 == 0 || this->isWorkerAtProductionIdleState(unitID) == 0) {
+                if (this->units[unitID].productivityDiv100 == 0 || this->isWorkerTakingGoodsToStore(unitID) == 0) {
                     if (_productivity < 110) {
                         _weight = 5;
                         _candidateSpeechID = _rngMod4 + 27;

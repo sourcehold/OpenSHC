@@ -30,7 +30,7 @@ namespace Map {
                                        .grid[DAT_UnitsState.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
                                             [DAT_UnitsState.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
                                        .marshTiles;
-            BOOLEnum const noTunnelers = this->isTribeFreeOfTunnelingUnits(tribeID, this->tribes[tribeID].uid);
+            BOOLEnum const allStopped = this->hasEveryTribeUnitStoppedWalking(tribeID, this->tribes[tribeID].uid);
             this->tribes[tribeID].isAnimalTribe = TRUE;
             int spawnInterval = 80;
             if (DAT_GameState.mapAndTime.eventCountdownRabbitInfestation) {
@@ -82,7 +82,7 @@ namespace Map {
                             this->tribes[tribeID].rallyPointArray[lastRallyPoint - 1][0],
                             this->tribes[tribeID].rallyPointArray[lastRallyPoint - 1][1], 0, 0);
                     }
-                } else if (noTunnelers) {
+                } else if (allStopped) {
                     this->tribes[tribeID].tribeBehaviorType = Map::Units::STBT_1;
                     this->tribes[tribeID].behaviorTickCounter = 0;
                 }

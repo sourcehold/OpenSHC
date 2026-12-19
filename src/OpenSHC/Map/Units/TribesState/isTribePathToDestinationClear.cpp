@@ -64,7 +64,7 @@ namespace Map {
                 if (DAT_UnitsState.units[occupantUnitID].tribeID == tribeID) {
                     continue;
                 }
-                if (DAT_UnitsState.units[occupantUnitID].tunnelerFinishedDigging == 2) {
+                if (DAT_UnitsState.units[occupantUnitID].movementStatus == 2) {
                     continue;
                 }
                 return 0;

@@ -11,7 +11,7 @@ namespace Map {
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0053A070
-        BOOLEnum UnitsState::isWorkerAtProductionIdleState(int unitID)
+        BOOLEnum UnitsState::isWorkerTakingGoodsToStore(int unitID)
         {
             int const _state = this->units[unitID].state.generic;
             // one arm per type (one arm per state loses the match)

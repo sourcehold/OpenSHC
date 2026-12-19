@@ -12,7 +12,7 @@ namespace Map {
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00525210
-        BOOLEnum TribesState::isTribeFreeOfTunnelingUnits(int tribeID, int param_2)
+        BOOLEnum TribesState::hasEveryTribeUnitStoppedWalking(int tribeID, int param_2)
         {
             int const _size = this->tribes[tribeID].size;
             int unitSelectionIndex = 0;
@@ -20,8 +20,7 @@ namespace Map {
                 int const unitID = this->getUnitIDForIndexInTribe(tribeID, unitSelectionIndex);
                 unitSelectionIndex++;
                 if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                    && !DAT_UnitsState.units[unitID].dying
-                    && DAT_UnitsState.units[unitID].tunnelerFinishedDigging == 2) {
+                    && !DAT_UnitsState.units[unitID].dying && DAT_UnitsState.units[unitID].movementStatus == 2) {
                     return FALSE;
                 }
             }

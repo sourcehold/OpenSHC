@@ -8,7 +8,7 @@ namespace Map {
         void UnitsState::commitUnitLocation(int unitID)
         {
             this->units[unitID].currentIndexInPathPlan = 0;
-            this->units[unitID].tunnelerFinishedDigging = 0;
+            this->units[unitID].movementStatus = 0;
             this->units[unitID].enteredNextTile = FALSE;
             this->units[unitID].movementCooldown = 0;
             this->units[unitID].stepProgress = 8;

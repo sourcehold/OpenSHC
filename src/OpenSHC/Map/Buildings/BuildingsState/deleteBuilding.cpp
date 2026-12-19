@@ -30,7 +30,7 @@ namespace Map {
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
             }
             this->subtractResourcesStoredInBuilding(buildingID);
-            DAT_UnitsState.setTowerSiegeEngineToIdle(buildingID);
+            DAT_UnitsState.removeSiegeEngineFromTower(buildingID);
             if ((this->buildings[buildingID].buildingType == BT_OUTPOST_EUROPEAN
                     || this->buildings[buildingID].buildingType == BT_OUTPOST_ARABIAN)
                 && this->buildings[buildingID].tribeID > 0

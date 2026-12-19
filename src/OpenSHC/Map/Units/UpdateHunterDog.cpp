@@ -60,7 +60,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 409;
             }
             if ((SEC_RNG.currentNumber2 & 3) == 0) {
-                if (DAT_UnitsState.computeLadderClimbPath(DAT_CurrentUnitSlotID, 3, 1, 1)) {
+                if (DAT_UnitsState.planRandomWalkForUnit(DAT_CurrentUnitSlotID, 3, 1, 1)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_WANDER_RANDOMLY;
                 }
@@ -82,7 +82,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 14;
-            if (DAT_UnitsState.hasTunnelerNotFinishedDigging(DAT_CurrentUnitSlotID)) {
+            if (DAT_UnitsState.hasUnitStoppedMoving(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hunterDog
@@ -134,7 +134,7 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            if (DAT_UnitsState.computeLadderClimbPath(DAT_CurrentUnitSlotID, 2, 1, 0)) {
+            if (DAT_UnitsState.planRandomWalkForUnit(DAT_CurrentUnitSlotID, 2, 1, 0)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hunterDog
                     = OpenSHC::Map::Units::States::USHD_CIRCLING_KILL;
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
@@ -149,7 +149,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 14;
-            if (!DAT_UnitsState.hasTunnelerNotFinishedDigging(DAT_CurrentUnitSlotID)) {
+            if (!DAT_UnitsState.hasUnitStoppedMoving(DAT_CurrentUnitSlotID)) {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
@@ -447,7 +447,7 @@ namespace Map {
             if (DAT_UnitHasBecomeIdle != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             }
-        } else if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
+        } else if (DAT_UnitsState.isUnitInDeathState(DAT_CurrentUnitSlotID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;

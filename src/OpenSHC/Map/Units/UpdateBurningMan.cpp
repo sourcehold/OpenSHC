@@ -26,7 +26,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 1;
-            if (DAT_UnitsState.computeLadderClimbPath(unitID, 0, 0, 0)) {
+            if (DAT_UnitsState.planRandomWalkForUnit(unitID, 0, 0, 0)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_WANDER_RANDOMLY;
                 DAT_UnitsState.changeDestinationByAmount(DAT_CurrentUnitSlotID, 4);
@@ -43,7 +43,7 @@ namespace Map {
             DAT_UnitsState.units[unitID].stateBasedSpeed = 0;
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[unitID].loopAnimationType = 16;
-            if (DAT_UnitsState.hasTunnelerNotFinishedDigging(unitID)) {
+            if (DAT_UnitsState.hasUnitStoppedMoving(unitID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
@@ -51,7 +51,7 @@ namespace Map {
             }
             return;
         }
-        if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(unitID)) {
+        if (DAT_UnitsState.isUnitInDeathState(unitID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame

@@ -46,7 +46,7 @@ namespace Map {
                 DAT_UnitsState.units[unitID].state.generic = Units::States::US_STONE_DEATH_01;
                 DAT_UnitsState.units[unitID].animationCycleNumber = 0;
                 DAT_UnitsState.units[unitID].dying = 1;
-                DAT_UnitsState.units[unitID].tunnelerFinishedDigging = 1;
+                DAT_UnitsState.units[unitID].movementStatus = 1;
             }
             DAT_UnitsState.units[unitID].healthPercentage = DAT_DirectionAlgorithmState.computeHealthPercentage(
                 DAT_UnitsState.units[unitID].health, DAT_UnitsState.units[unitID].maxHealth);

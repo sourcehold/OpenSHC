@@ -112,7 +112,7 @@ namespace Map {
             }
             return;
         }
-        if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(unitID)) {
+        if (DAT_UnitsState.isUnitInDeathState(unitID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.clearHiddenFlagAndUpdatePosition(unitID);

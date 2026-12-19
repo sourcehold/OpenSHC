@@ -271,7 +271,7 @@ namespace Map {
                 if (DAT_UnitsState.setDestinationForUnit(
                         DAT_CurrentUnitSlotID, DAT_PathFindingState.ALG_TargetX, DAT_PathFindingState.ALG_TargetY, 2)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveRelatedFlag = 1;
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].tunnelerFinishedDigging = 1;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementStatus = 1;
                 } else {
                     // the original shares the collapse state's removal tail: a second copy of it loses the match
                     goto removeTunnelAndUnit;
@@ -279,7 +279,7 @@ namespace Map {
             }
         } else if (state == OpenSHC::Map::Units::States::UST_TUNNELING) {
             // tunneling
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].tunnelerFinishedDigging == 1) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementStatus == 1) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
                 building = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
                 DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;
@@ -601,7 +601,7 @@ namespace Map {
             if (DAT_UnitHasBecomeIdle != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             }
-        } else if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
+        } else if (DAT_UnitsState.isUnitInDeathState(DAT_CurrentUnitSlotID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;

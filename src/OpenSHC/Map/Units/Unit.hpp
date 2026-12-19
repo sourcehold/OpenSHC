@@ -129,7 +129,7 @@ namespace Map {
             short savedDestinationX; // 0x000000F0 length: 2
             short savedDestinationY; // 0x000000F2 length: 2
             short moveDelay; // 0x000000F4 length: 2
-            short tunnelerFinishedDigging; // 0x000000F6 length: 2
+            short movementStatus; // 0x000000F6 length: 2
             short stepProgress; // 0x000000F8 length: 2
             short currentIndexInPathPlan; // 0x000000FA length: 2
             short totalSizeOfPathPlan; // 0x000000FC length: 2

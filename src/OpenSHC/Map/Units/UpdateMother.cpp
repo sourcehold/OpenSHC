@@ -131,7 +131,7 @@ namespace Map {
             case 9:
             case 10:
             case 11:
-                if (DAT_UnitsState.computeLadderClimbPath(DAT_CurrentUnitSlotID, 1, 1, 1)) {
+                if (DAT_UnitsState.planRandomWalkForUnit(DAT_CurrentUnitSlotID, 1, 1, 1)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_WANDER_RANDOMLY;
                 }
@@ -500,7 +500,7 @@ namespace Map {
             }
             return;
         }
-        if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
+        if (DAT_UnitsState.isUnitInDeathState(DAT_CurrentUnitSlotID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             return;
         }

@@ -11,7 +11,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x005339A0
         BOOLEnum UnitsState::hasUnitReachedDestination(int unitID)
         {
-            if (this->units[unitID].tunnelerFinishedDigging != 0) {
+            if (this->units[unitID].movementStatus != 0) {
                 return FALSE;
             }
             if (this->units[unitID].climbDataID != 0) {

@@ -480,7 +480,7 @@ namespace Map {
                 DAT_UnitsState.units[unitID].updateTickTracker = 0;
             }
         } else {
-            if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(unitID)) {
+            if (DAT_UnitsState.isUnitInDeathState(unitID)) {
                 DAT_UnitsState.units[unitID].facingDirection = 0;
                 DAT_UnitsState.units[unitID].animationSpeed = 2;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;

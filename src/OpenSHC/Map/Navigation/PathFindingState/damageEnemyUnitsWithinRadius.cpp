@@ -108,7 +108,7 @@ namespace Map {
                                 DAT_SFXState.playSFXAtLocation(
                                     DAT_UnitsState.units[_unitID].x, DAT_UnitsState.units[_unitID].y, FX_SPLAT);
                             }
-                            DAT_UnitsState.units[_unitID].tunnelerFinishedDigging = 1;
+                            DAT_UnitsState.units[_unitID].movementStatus = 1;
                         }
                         int _healthPercentage;
                         if (DAT_UnitsState.units[_unitID].maxHealth == 0) {

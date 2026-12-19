@@ -105,7 +105,7 @@ namespace Map {
             if (DAT_UnitHasBecomeIdle != 0) {
                 DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             }
-        } else if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(unitID)) {
+        } else if (DAT_UnitsState.isUnitInDeathState(unitID)) {
             DAT_UnitsState.units[unitID].facingDirection = 0;
             DAT_UnitsState.units[unitID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;

@@ -21,17 +21,17 @@ namespace Map {
                     && DAT_UnitsState.units[unitID].dying == 0) {
                     if (DAT_UnitsState.units[unitID].usingTeleport != 0
                         || DAT_UnitsState.units[unitID].isRopeClimbing != 0
-                        || DAT_UnitsState.units[unitID].tunnelerFinishedDigging == 2
+                        || DAT_UnitsState.units[unitID].movementStatus == 2
                         || DAT_UnitsState.units[unitID].state.generic == States::US_MELEE_ATTACK) {
                         return;
                     }
-                    BOOLEnum climbing;
+                    BOOLEnum walking;
                     if (this->tribes[tribeID].unknownBool02 != 0) {
-                        climbing = DAT_UnitsState.computeLadderClimbPath(unitID, 0, 0, 0);
+                        walking = DAT_UnitsState.planRandomWalkForUnit(unitID, 0, 0, 0);
                     } else {
-                        climbing = DAT_UnitsState.computeLadderClimbPath(unitID, 1, 0, 1);
+                        walking = DAT_UnitsState.planRandomWalkForUnit(unitID, 1, 0, 1);
                     }
-                    if (climbing != FALSE) {
+                    if (walking != FALSE) {
                         DAT_UnitsState.units[unitID].state.generic = States::US_WANDER_RANDOMLY;
                     }
                 }

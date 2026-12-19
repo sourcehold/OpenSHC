@@ -465,7 +465,7 @@ namespace Map {
             return;
         }
         // any other state: back to state 1, as this test's else (after it, behind a return, the object code differs)
-        if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
+        if (DAT_UnitsState.isUnitInDeathState(DAT_CurrentUnitSlotID)) {
             // the other death states: dying
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;

@@ -338,7 +338,7 @@ namespace Map {
                             == DAT_UnitsState.units[unitID].destinationXPosition
                         && DAT_UnitsState.units[unitID].plannedDestinationY
                             == DAT_UnitsState.units[unitID].destinationYPosition
-                        && DAT_UnitsState.units[unitID].tunnelerFinishedDigging == 2) {
+                        && DAT_UnitsState.units[unitID].movementStatus == 2) {
                         DAT_UnitsState.units[unitID].destinationCursorCountdown = 16;
                     } else if (DAT_UnitsState.setDestinationForUnit(unitID,
                                    DAT_UnitsState.units[unitID].plannedDestinationX,

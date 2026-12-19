@@ -1486,7 +1486,7 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::WarnIfPlayersGranaryIsFull
     OpenSHC::Map::Units::PlayStockpileIsFullWarning
     OpenSHC::Map::Units::PlayArmoryIsFullWarning
-    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::isUnitInDeathState
     OpenSHC::Map::Units::UnitsState::shouldUnitsEngageInMelee
     OpenSHC::Map::Units::UnitsState::computeDamageFearFactorBonus
     OpenSHC::Map::Units::UnitsState::processUnitAttackOtherUnit
@@ -1505,8 +1505,8 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::UnitsState::getDestination2EqualsGivenCoordinates
     OpenSHC::Map::Units::UnitsState::isAtSecondaryDestination
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
-    OpenSHC::Map::Units::UnitsState::hasTunnelerNotFinishedDigging
-    OpenSHC::Map::Units::UnitsState::computeLadderClimbPath
+    OpenSHC::Map::Units::UnitsState::hasUnitStoppedMoving
+    OpenSHC::Map::Units::UnitsState::planRandomWalkForUnit
     OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
     OpenSHC::Map::Units::UnitsState::changeDestinationByLeftover
     OpenSHC::Map::Units::UnitsState::tracePathFromLadderExitSetDestination
@@ -1594,13 +1594,13 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::UnitsState::findClosestAnimalStoreResult
     OpenSHC::Map::Units::UnitsState::findClosestEnemyByAreaAndRange
     OpenSHC::Map::Units::UnitsState::tryAttackUnitID
-    OpenSHC::Map::Units::UnitsState::setTowerSiegeEngineToIdle
+    OpenSHC::Map::Units::UnitsState::removeSiegeEngineFromTower
     OpenSHC::Map::Units::UnitsState::holdBackAllAIPlayers
     OpenSHC::Map::Units::UnitsState::getUnitStateTextParameterAndResourceType
     OpenSHC::Map::Units::UnitsState::getPeasantGmID
     OpenSHC::Map::Units::UnitsState::chooseHusbandAndWife
     OpenSHC::Map::Units::CurrentUnitHasHealer
-    OpenSHC::Map::Units::UnitsState::isWorkerAtProductionIdleState
+    OpenSHC::Map::Units::UnitsState::isWorkerTakingGoodsToStore
     OpenSHC::Map::Units::UnitsState::getWorkerBlockingStateIfStuck
     OpenSHC::Map::Units::UnitsState::findActiveSiegeEngineForTribe
     OpenSHC::Map::Units::UnitsState::getLivingSelectableUnit

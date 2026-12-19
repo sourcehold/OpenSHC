@@ -311,13 +311,13 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
-                int climbing = 0;
+                int walking = 0;
                 if (DAT_GameState.playerDataArray[owner].totalEnemyUnitsCount <= 0
                     && DAT_GameState.mapAndTime.isInvasionImminent == 0
                     && DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount <= 2) {
-                    climbing = DAT_UnitsState.computeLadderClimbPath(DAT_CurrentUnitSlotID, 2, 1, 1);
+                    walking = DAT_UnitsState.planRandomWalkForUnit(DAT_CurrentUnitSlotID, 2, 1, 1);
                 }
-                if (climbing == 0) {
+                if (walking == 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.lord
                         = OpenSHC::Map::Units::States::USLO_RETURNING_TO_KEEP;
                     return;
@@ -329,7 +329,7 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].totalEnemyUnitsCount <= 0
                 && DAT_GameState.mapAndTime.isInvasionImminent == 0
                 && DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount <= 2) {
-                if (DAT_UnitsState.hasTunnelerNotFinishedDigging(DAT_CurrentUnitSlotID) == FALSE) {
+                if (DAT_UnitsState.hasUnitStoppedMoving(DAT_CurrentUnitSlotID) == FALSE) {
                     return;
                 }
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.lord
@@ -815,7 +815,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
-        } else if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID) != FALSE) {
+        } else if (DAT_UnitsState.isUnitInDeathState(DAT_CurrentUnitSlotID) != FALSE) {
             if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                 if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR) {
                     for (int player = 1; player <= 8; ++player) {

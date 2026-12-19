@@ -104,7 +104,7 @@ namespace Map {
             case 8:
             case 9:
             case 18:
-                if (DAT_UnitsState.computeLadderClimbPath(DAT_CurrentUnitSlotID, 1, 0, 0)) {
+                if (DAT_UnitsState.planRandomWalkForUnit(DAT_CurrentUnitSlotID, 1, 0, 0)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_WANDER_RANDOMLY;
                 }
@@ -149,7 +149,7 @@ namespace Map {
             // climbing around
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
-            if (!DAT_UnitsState.hasTunnelerNotFinishedDigging(DAT_CurrentUnitSlotID)) {
+            if (!DAT_UnitsState.hasUnitStoppedMoving(DAT_CurrentUnitSlotID)) {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
@@ -795,7 +795,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
-                    DAT_UnitsState.computeLadderClimbPath(DAT_CurrentUnitSlotID, 2, 0, 1);
+                    DAT_UnitsState.planRandomWalkForUnit(DAT_CurrentUnitSlotID, 2, 0, 1);
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
                 }
@@ -820,7 +820,7 @@ namespace Map {
                     DAT_GameState.playerDataArray[owner].childGroupLeaderUID = 0;
                     return;
                 }
-                if (!DAT_UnitsState.hasTunnelerNotFinishedDigging(DAT_CurrentUnitSlotID)) {
+                if (!DAT_UnitsState.hasUnitStoppedMoving(DAT_CurrentUnitSlotID)) {
                     return;
                 }
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker--;
@@ -1061,7 +1061,7 @@ namespace Map {
                     }
                 }
             } else {
-                if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
+                if (DAT_UnitsState.isUnitInDeathState(DAT_CurrentUnitSlotID)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_DISAPPEAR;
                     return;

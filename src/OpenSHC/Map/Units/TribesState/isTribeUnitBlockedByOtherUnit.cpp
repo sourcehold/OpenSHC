@@ -32,7 +32,7 @@ namespace Map {
                 if (DAT_UnitsState.units[unitID].isRopeClimbing) {
                     return FALSE;
                 }
-                if (DAT_UnitsState.units[unitID].tunnelerFinishedDigging == 2) {
+                if (DAT_UnitsState.units[unitID].movementStatus == 2) {
                     return FALSE;
                 }
                 if (DAT_UnitsState.units[unitID].state.generic == States::US_MELEE_ATTACK) {
@@ -43,7 +43,7 @@ namespace Map {
                 }
                 int const otherUnitID = DAT_TileMapState.UnitLayer[DAT_UnitsState.units[unitID].tile];
                 if (otherUnitID != 0 && unitID != otherUnitID
-                    && DAT_UnitsState.units[otherUnitID].tunnelerFinishedDigging != 2) {
+                    && DAT_UnitsState.units[otherUnitID].movementStatus != 2) {
                     return TRUE;
                 }
             }

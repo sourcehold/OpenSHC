@@ -176,7 +176,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
-                if (!DAT_UnitsState.computeLadderClimbPath(DAT_CurrentUnitSlotID, 2, 0, 1)) {
+                if (!DAT_UnitsState.planRandomWalkForUnit(DAT_CurrentUnitSlotID, 2, 0, 1)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.healer
                         = OpenSHC::Map::Units::States::USHL_GOING_TO_APOTHECARY;
                     return;
@@ -185,7 +185,7 @@ namespace Map {
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
                 return;
             }
-            if (DAT_UnitsState.hasTunnelerNotFinishedDigging(DAT_CurrentUnitSlotID)) {
+            if (DAT_UnitsState.hasUnitStoppedMoving(DAT_CurrentUnitSlotID)) {
                 int cloud = DAT_EntityState.findNearestDiseaseCloudForHealer(DAT_CurrentUnitSlotID);
                 if (cloud != 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.healer
@@ -390,7 +390,7 @@ namespace Map {
             if (DAT_UnitHasBecomeIdle != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             }
-        } else if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
+        } else if (DAT_UnitsState.isUnitInDeathState(DAT_CurrentUnitSlotID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;

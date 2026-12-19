@@ -53061,7 +53061,7 @@ enum {
     // location: OpenSHC/Map/Units/TribesState
     // type: function
     SHC_3BB0A8C1_0x005251A0 = 0x005251A0,
-    // label: isTribeFreeOfTunnelingUnits
+    // label: hasEveryTribeUnitStoppedWalking
     // location: OpenSHC/Map/Units/TribesState
     // type: function
     SHC_3BB0A8C1_0x00525210 = 0x00525210,
@@ -55993,7 +55993,7 @@ enum {
     // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x00530F20 = 0x00530F20,
-    // label: checkIfCitizenUnitIsAliveBasedOnState
+    // label: isUnitInDeathState
     // location: OpenSHC/Map/Units/UnitsState
     // type: function
     SHC_3BB0A8C1_0x00530FD0 = 0x00530FD0,
@@ -57055,11 +57055,11 @@ enum {
     // location: OpenSHC/Map/Units/UnitsState
     // type: function
     SHC_3BB0A8C1_0x005339A0 = 0x005339A0,
-    // label: hasTunnelerNotFinishedDigging
+    // label: hasUnitStoppedMoving
     // location: OpenSHC/Map/Units/UnitsState
     // type: function
     SHC_3BB0A8C1_0x005339F0 = 0x005339F0,
-    // label: computeLadderClimbPath
+    // label: planRandomWalkForUnit
     // location: OpenSHC/Map/Units/UnitsState
     // type: function
     SHC_3BB0A8C1_0x00533A10 = 0x00533A10,
@@ -57809,7 +57809,7 @@ enum {
     // location: OpenSHC/Map/Units/UnitsState
     // type: function
     SHC_3BB0A8C1_0x00537D60 = 0x00537D60,
-    // label: setTowerSiegeEngineToIdle
+    // label: removeSiegeEngineFromTower
     // location: OpenSHC/Map/Units/UnitsState
     // type: function
     SHC_3BB0A8C1_0x00537E00 = 0x00537E00,
@@ -65989,7 +65989,7 @@ enum {
     // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053A020 = 0x0053A020,
-    // label: isWorkerAtProductionIdleState
+    // label: isWorkerTakingGoodsToStore
     // location: OpenSHC/Map/Units/UnitsState
     // type: function
     SHC_3BB0A8C1_0x0053A070 = 0x0053A070,

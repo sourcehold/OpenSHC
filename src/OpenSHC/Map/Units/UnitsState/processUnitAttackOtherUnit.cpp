@@ -121,7 +121,7 @@ namespace Map {
                 } else {
                     this->units[unit2ID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_01;
                 }
-                this->units[unit2ID].tunnelerFinishedDigging = 1;
+                this->units[unit2ID].movementStatus = 1;
                 // read behind the flag store, as in the original: declared at its first use it loses the match
                 uint const _deathVariant = this->units[unit2ID].fixedRng & 1;
                 // no early return below: a second `return TRUE` loses the match

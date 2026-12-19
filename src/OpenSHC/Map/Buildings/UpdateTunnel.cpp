@@ -41,7 +41,7 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
             DAT_UnitsState.units[unitID].state.tunneler = Units::States::UST_TUNNELING;
-            DAT_UnitsState.units[unitID].tunnelerFinishedDigging = 2;
+            DAT_UnitsState.units[unitID].movementStatus = 2;
             return;
         }
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;

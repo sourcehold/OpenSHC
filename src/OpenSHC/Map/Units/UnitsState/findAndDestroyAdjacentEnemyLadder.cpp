@@ -35,7 +35,7 @@ namespace Map {
                         this->units[_otherUnitID].dying = 1;
                         this->units[_otherUnitID].animationCycleNumber = 0;
                         this->units[_otherUnitID].state.generic = OpenSHC::Map::Units::States::US_DEATH_02;
-                        this->units[_otherUnitID].tunnelerFinishedDigging = 1;
+                        this->units[_otherUnitID].movementStatus = 1;
                         return 1;
                     }
                     _otherUnitID = this->units[_otherUnitID].nextUnitOnTheSameTile;

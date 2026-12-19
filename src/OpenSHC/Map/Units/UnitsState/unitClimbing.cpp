@@ -121,7 +121,7 @@ namespace Map {
             if (this->units[unitID].usingTeleport == 1) {
                 short const _climbingState = this->units[unitID].climbingState;
                 this->units[unitID].animationCycleNumber = 0;
-                this->units[unitID].tunnelerFinishedDigging = 1;
+                this->units[unitID].movementStatus = 1;
                 this->units[unitID].usingTeleport = 0;
                 if (_climbingState >= 0) {
                     this->units[unitID].dying = 1;

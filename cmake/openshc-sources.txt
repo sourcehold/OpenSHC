@@ -2833,7 +2833,7 @@ src/OpenSHC/Map/Units/TribesState/playArcherCommandSpeech.cpp
 src/OpenSHC/Map/Units/TribesState/anyUnitsOfTribeAreOutsideCoverageOfPathFindingAlg.cpp
 src/OpenSHC/Map/Units/TribesState/applyMovementDistanceToUnitsInTribe.cpp
 src/OpenSHC/Map/Units/TribesState/applyMovementDistanceToUnitsInTribeBasedOnUnitNumberInTribe.cpp
-src/OpenSHC/Map/Units/TribesState/isTribeFreeOfTunnelingUnits.cpp
+src/OpenSHC/Map/Units/TribesState/hasEveryTribeUnitStoppedWalking.cpp
 src/OpenSHC/Map/Units/TribesState/setTargetUnitForTribe.cpp
 src/OpenSHC/Map/Units/TribesState/setStateForAllTribeUnits.cpp
 src/OpenSHC/Map/Units/TribesState/standUpAllTribeUnits.cpp
@@ -2931,7 +2931,7 @@ src/OpenSHC/Map/Units/ComputeGoodsProduced.cpp
 src/OpenSHC/Map/Units/WarnIfPlayersGranaryIsFull.cpp
 src/OpenSHC/Map/Units/PlayStockpileIsFullWarning.cpp
 src/OpenSHC/Map/Units/PlayArmoryIsFullWarning.cpp
-src/OpenSHC/Map/Units/UnitsState/checkIfCitizenUnitIsAliveBasedOnState.cpp
+src/OpenSHC/Map/Units/UnitsState/isUnitInDeathState.cpp
 src/OpenSHC/Map/Units/UnitsState/shouldUnitsEngageInMelee.cpp
 src/OpenSHC/Map/Units/UnitsState/computeDamageFearFactorBonus.cpp
 src/OpenSHC/Map/Units/UnitsState/processUnitAttackOtherUnit.cpp
@@ -2950,8 +2950,8 @@ src/OpenSHC/Map/Units/UnitsState/findAndDestroyAdjacentEnemyLadder.cpp
 src/OpenSHC/Map/Units/UnitsState/getDestination2EqualsGivenCoordinates.cpp
 src/OpenSHC/Map/Units/UnitsState/isAtSecondaryDestination.cpp
 src/OpenSHC/Map/Units/UnitsState/hasUnitReachedDestination.cpp
-src/OpenSHC/Map/Units/UnitsState/hasTunnelerNotFinishedDigging.cpp
-src/OpenSHC/Map/Units/UnitsState/computeLadderClimbPath.cpp
+src/OpenSHC/Map/Units/UnitsState/hasUnitStoppedMoving.cpp
+src/OpenSHC/Map/Units/UnitsState/planRandomWalkForUnit.cpp
 src/OpenSHC/Map/Units/UnitsState/changeDestinationByAmount.cpp
 src/OpenSHC/Map/Units/UnitsState/changeDestinationByLeftover.cpp
 src/OpenSHC/Map/Units/UnitsState/tracePathFromLadderExitSetDestination.cpp
@@ -3039,13 +3039,13 @@ src/OpenSHC/Map/Units/UnitsState/findNearestIdleCowForPlayer.cpp
 src/OpenSHC/Map/Units/UnitsState/findClosestAnimalStoreResult.cpp
 src/OpenSHC/Map/Units/UnitsState/findClosestEnemyByAreaAndRange.cpp
 src/OpenSHC/Map/Units/UnitsState/tryAttackUnitID.cpp
-src/OpenSHC/Map/Units/UnitsState/setTowerSiegeEngineToIdle.cpp
+src/OpenSHC/Map/Units/UnitsState/removeSiegeEngineFromTower.cpp
 src/OpenSHC/Map/Units/UnitsState/holdBackAllAIPlayers.cpp
 src/OpenSHC/Map/Units/UnitsState/getUnitStateTextParameterAndResourceType.cpp
 src/OpenSHC/Map/Units/UnitsState/getPeasantGmID.cpp
 src/OpenSHC/Map/Units/UnitsState/chooseHusbandAndWife.cpp
 src/OpenSHC/Map/Units/CurrentUnitHasHealer.cpp
-src/OpenSHC/Map/Units/UnitsState/isWorkerAtProductionIdleState.cpp
+src/OpenSHC/Map/Units/UnitsState/isWorkerTakingGoodsToStore.cpp
 src/OpenSHC/Map/Units/UnitsState/getWorkerBlockingStateIfStuck.cpp
 src/OpenSHC/Map/Units/UnitsState/findActiveSiegeEngineForTribe.cpp
 src/OpenSHC/Map/Units/UnitsState/getLivingSelectableUnit.cpp

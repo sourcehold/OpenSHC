@@ -59,7 +59,7 @@ namespace Map {
             this->units[unitID].killedByFire = 1;
             if (unitType == OpenSHC::Map::Units::UT_LORD) {
                 this->units[unitID].dying = 1;
-                this->units[unitID].tunnelerFinishedDigging = 1;
+                this->units[unitID].movementStatus = 1;
                 this->units[unitID].health = 0;
                 this->units[unitID].animationCycleNumber = 0;
                 this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_01;

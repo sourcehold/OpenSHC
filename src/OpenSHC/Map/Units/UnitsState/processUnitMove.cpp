@@ -42,13 +42,13 @@ namespace Map {
                     return FALSE;
                 }
             }
-            if (this->units[unitID].tunnelerFinishedDigging == 5) {
+            if (this->units[unitID].movementStatus == 5) {
                 this->setupUnitSharingCurrentTilePosition(unitID);
                 this->commitPendingUnitPosition(unitID);
                 this->units[unitID].faceViewer = 0;
                 return FALSE;
             }
-            if (this->units[unitID].tunnelerFinishedDigging != 4 && this->units[unitID].tunnelerFinishedDigging != 2) {
+            if (this->units[unitID].movementStatus != 4 && this->units[unitID].movementStatus != 2) {
                 this->units[unitID].stepProgress = 8;
                 this->updateMicroPosition(unitID);
                 if (this->units[unitID].climbDataID != 0 && !this->updateClimbing(unitID)) {
@@ -92,7 +92,7 @@ namespace Map {
                     if (_pathIndex >= this->units[unitID].totalSizeOfPathPlan
                         && this->units[unitID].blockedWaitCountdown == 0) {
                         this->units[unitID].movementCooldown = 0;
-                        this->units[unitID].tunnelerFinishedDigging = 0;
+                        this->units[unitID].movementStatus = 0;
                         this->units[unitID].stepProgress = 8;
                         this->units[unitID].requestedDestinationX = this->units[unitID].x;
                         this->units[unitID].requestedDestinationY = this->units[unitID].y;

@@ -9,7 +9,7 @@ namespace Map {
         {
             int _wasPositionPending = this->units[unitID].isHidden;
             this->units[unitID].currentIndexInPathPlan = 0;
-            this->units[unitID].tunnelerFinishedDigging = 0;
+            this->units[unitID].movementStatus = 0;
             this->units[unitID].stepProgress = 8;
             this->units[unitID].isHidden = 0;
             this->units[unitID].enteredNextTile = FALSE;

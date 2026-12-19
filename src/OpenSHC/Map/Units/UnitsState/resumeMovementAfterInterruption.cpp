@@ -23,7 +23,7 @@ namespace Map {
             short _destinationY = this->units[unitID].requestedDestinationY;
             short _destinationX = this->units[unitID].requestedDestinationX;
             this->units[unitID].state = this->units[unitID].state_3;
-            this->units[unitID].tunnelerFinishedDigging = 0;
+            this->units[unitID].movementStatus = 0;
             this->setDestinationForUnit(unitID, _destinationX, _destinationY, 0);
             this->changeDestinationByLeftover(unitID);
             if (this->units[unitID].unitType != OpenSHC::Map::Units::UT_LIONSHWOLF

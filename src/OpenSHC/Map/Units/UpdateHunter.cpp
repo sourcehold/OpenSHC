@@ -183,7 +183,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 10;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].stepProgress != 0
-                && DAT_UnitsState.units[DAT_CurrentUnitSlotID].tunnelerFinishedDigging == 2) {
+                && DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementStatus == 2) {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType = OpenSHC::Map::Units::UIT_UNIT_ATTACK_UNIT;
@@ -204,7 +204,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 10;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].tunnelerFinishedDigging != 0) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementStatus != 0) {
                 return;
             }
             if (DAT_UnitsState.setUnitFacingDirectionTowardsTarget(
@@ -615,7 +615,7 @@ namespace Map {
             if (DAT_UnitHasBecomeIdle != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             }
-        } else if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
+        } else if (DAT_UnitsState.isUnitInDeathState(DAT_CurrentUnitSlotID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;

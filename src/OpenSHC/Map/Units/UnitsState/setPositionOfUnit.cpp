@@ -18,7 +18,7 @@ namespace Map {
                 return;
             }
             this->units[unitID].currentIndexInPathPlan = 0;
-            this->units[unitID].tunnelerFinishedDigging = 0;
+            this->units[unitID].movementStatus = 0;
             this->units[unitID].enteredNextTile = FALSE;
             this->units[unitID].stepProgress = 8;
             this->setupUnitSharingCurrentTilePosition(unitID);

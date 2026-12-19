@@ -20,7 +20,7 @@ namespace Map {
         {
             *unitCurrentX = DAT_UnitsState.units[unitID].x;
             *unitCurrentY = DAT_UnitsState.units[unitID].y;
-            if (DAT_UnitsState.units[unitID].tunnelerFinishedDigging != 2) {
+            if (DAT_UnitsState.units[unitID].movementStatus != 2) {
                 return;
             }
             short const unitTribeID = DAT_UnitsState.units[unitID].tribeID;

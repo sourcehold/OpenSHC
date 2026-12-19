@@ -100,7 +100,7 @@ namespace UI {
                                 0, 0, 0, OpenSHC::Map::Entities::ET_EXPLOSION, 0);
                         }
                         DAT_UnitsState.units[unitID].dying = 1;
-                        DAT_UnitsState.units[unitID].tunnelerFinishedDigging = 1;
+                        DAT_UnitsState.units[unitID].movementStatus = 1;
                         DAT_UnitsState.units[unitID].animationCycleNumber = 0;
                         DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_01;
                         // EntityType has no constant for 30.

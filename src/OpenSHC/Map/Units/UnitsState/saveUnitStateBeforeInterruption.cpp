@@ -9,7 +9,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00533F90
         void UnitsState::saveUnitStateBeforeInterruption(int unitID)
         {
-            this->units[unitID].tunnelerFinishedDigging = 5;
+            this->units[unitID].movementStatus = 5;
             this->units[unitID].state_3 = this->units[unitID].state;
         }
 
