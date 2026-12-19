@@ -8,7 +8,7 @@ namespace UI {
         namespace Chat {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x0047FFA0
-            void MenuItemActionHandler_Chat_SendMessageToPlayer(int receiver, ...)
+            void MenuItemActionHandler_Chat_SendMessageToPlayer(int receiver)
             {
                 if (receiver < 0) {
                     unsigned int const playerID = -receiver;

@@ -24,7 +24,7 @@ namespace UI {
         using OpenSHC::Rendering::Colors::BGR24;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004AA970
-        void UnusedWinCondition::MenuItemRenderFunction_UnusedWinCondition_Options(int value, ...)
+        void UnusedWinCondition::MenuItemRenderFunction_UnusedWinCondition_Options(int value)
         {
             // only the dialog's options, as its handler does
             if (value >= (int)DAT_MenuModalComposition1.optionCount) {

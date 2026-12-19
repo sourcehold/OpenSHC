@@ -24,7 +24,7 @@ namespace UI {
         namespace EditorMapTypeQuickChange {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004AC040
-            void MenuItemRenderFunction_EditorMapTypeQuickChange_Main(int button, ...)
+            void MenuItemRenderFunction_EditorMapTypeQuickChange_Main(int button)
             {
                 // The button of the map's current setting is drawn pressed; hovering only changes the text colour.
                 BOOLEnum const hovered = DAT_ButtonCurrentlyInteracting;

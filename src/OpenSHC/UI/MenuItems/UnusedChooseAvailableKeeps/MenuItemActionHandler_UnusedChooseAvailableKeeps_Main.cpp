@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00430050
-        void UnusedChooseAvailableKeeps::MenuItemActionHandler_UnusedChooseAvailableKeeps_Main(int button, ...)
+        void UnusedChooseAvailableKeeps::MenuItemActionHandler_UnusedChooseAvailableKeeps_Main(int button)
         {
             if (DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
                 || DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {

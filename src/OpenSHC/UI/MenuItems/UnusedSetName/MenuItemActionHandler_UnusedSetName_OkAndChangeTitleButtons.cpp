@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004267F0
-        void UnusedSetName::MenuItemActionHandler_UnusedSetName_OkAndChangeTitleButtons(int button, ...)
+        void UnusedSetName::MenuItemActionHandler_UnusedSetName_OkAndChangeTitleButtons(int button)
         {
             switch (button) {
             case 8:

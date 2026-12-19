@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace MainMenu {
 
-            void __cdecl MenuItemRenderFunction_MainMenu_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_MainMenu_Main(int param_1);
 
-            void __cdecl MenuItemActionHandler_MainMenu_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_MainMenu_Main(int param_1);
 
         } // namespace MainMenu
     } // namespace MenuItems

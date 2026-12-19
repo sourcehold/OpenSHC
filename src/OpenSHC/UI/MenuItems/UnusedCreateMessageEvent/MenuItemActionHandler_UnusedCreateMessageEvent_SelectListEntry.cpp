@@ -7,7 +7,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BA560
-        void UnusedCreateMessageEvent::MenuItemActionHandler_UnusedCreateMessageEvent_SelectListEntry(int index, ...)
+        void UnusedCreateMessageEvent::MenuItemActionHandler_UnusedCreateMessageEvent_SelectListEntry(int index)
         {
             if (DAT_MapPropertiesState.offset + index >= (int)DAT_MapPropertiesState.total) {
                 return;

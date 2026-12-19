@@ -31,7 +31,7 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004909E0
         void ChooseNetworkServiceProvider::MenuItemActionHandler_ChooseNetworkServiceProvider_Buttons(
-            ChooseNetworkServiceProviderButtonActions action, ...)
+            ChooseNetworkServiceProviderButtonActions action)
         {
             // the cases in the original's block order
             switch (action) {

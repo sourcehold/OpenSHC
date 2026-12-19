@@ -28,7 +28,7 @@ namespace UI {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BFFA0
-        void EditScenario::MenuItemRenderFunction_General_EventButtonAndData(int param_1, ...)
+        void EditScenario::MenuItemRenderFunction_General_EventButtonAndData(int param_1)
         {
             if (param_1 != -1) {
                 OpenSHC::UI::MenuViews::EditScenario::RenderScenarioButtonWithText(param_1);

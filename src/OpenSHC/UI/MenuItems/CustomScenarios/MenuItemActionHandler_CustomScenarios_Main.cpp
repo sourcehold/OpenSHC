@@ -20,7 +20,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00440770
-        void CustomScenarios::MenuItemActionHandler_CustomScenarios_Main(int button, ...)
+        void CustomScenarios::MenuItemActionHandler_CustomScenarios_Main(int button)
         {
             switch (button) {
             case 1:

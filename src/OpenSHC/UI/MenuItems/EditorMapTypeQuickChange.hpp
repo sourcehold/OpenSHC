@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace EditorMapTypeQuickChange {
 
-            void __cdecl MenuItemActionHandler_EditorMapTypeQuickChange_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_EditorMapTypeQuickChange_Main(int param_1);
 
-            void __cdecl MenuItemRenderFunction_EditorMapTypeQuickChange_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_EditorMapTypeQuickChange_Main(int param_1);
 
         } // namespace EditorMapTypeQuickChange
     } // namespace MenuItems

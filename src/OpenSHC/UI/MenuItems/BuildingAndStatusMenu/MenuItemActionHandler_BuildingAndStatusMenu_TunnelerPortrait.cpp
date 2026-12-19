@@ -22,7 +22,7 @@ namespace UI {
         namespace BuildingAndStatusMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00466F60
-            void MenuItemActionHandler_BuildingAndStatusMenu_TunnelerPortrait(int unitType, ...)
+            void MenuItemActionHandler_BuildingAndStatusMenu_TunnelerPortrait(int unitType)
             {
                 if (!DAT_EnoughGoldForRequestedUnit) {
                     return;

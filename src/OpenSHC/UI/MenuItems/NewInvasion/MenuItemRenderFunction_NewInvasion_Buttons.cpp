@@ -22,7 +22,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BFA60
-        void NewInvasion::MenuItemRenderFunction_NewInvasion_Buttons(int button, ...)
+        void NewInvasion::MenuItemRenderFunction_NewInvasion_Buttons(int button)
         {
             int invaderIndex = -1;
             switch (button) {

@@ -34,8 +34,7 @@ namespace UI {
         using OpenSHC::Map::Units::UnitType;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004674C0
-        void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_MercenaryPostPortraits(
-            int unitType, ...)
+        void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_MercenaryPostPortraits(int unitType)
         {
             EuroRecruitableState const permission
                 = OpenSHC::UI::MenuItems::BuildingAndStatusMenu::GetUnitRecruitPermission((UnitType)unitType);

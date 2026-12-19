@@ -16,7 +16,7 @@ namespace UI {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D8BB0
-        void CrusadeMissionIntro::MenuItemRenderFunction_CrusadeMissionIntro_Main(int button, ...)
+        void CrusadeMissionIntro::MenuItemRenderFunction_CrusadeMissionIntro_Main(int button)
         {
             // the trail is finished once its progress reaches its length: 20, 30 and 50 missions
             BOOLEnum trailComplete = FALSE;

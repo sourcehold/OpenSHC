@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0043FBB0
-        void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_DisableFoodType(int foodType, ...)
+        void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_DisableFoodType(int foodType)
         {
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                 && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {

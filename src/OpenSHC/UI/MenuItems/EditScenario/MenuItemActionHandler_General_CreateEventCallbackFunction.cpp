@@ -52,7 +52,7 @@ namespace UI {
         using OpenSHC::Map::Buildings::BuildingTypeShort;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004C1770
-        void EditScenario::MenuItemActionHandler_General_CreateEventCallbackFunction(int action, ...)
+        void EditScenario::MenuItemActionHandler_General_CreateEventCallbackFunction(int action)
         {
             // zeroed on entry as in the original, which keeps it in ebx for the whole function
             int unitSelectionIndex = 0;

@@ -16,7 +16,7 @@ namespace UI {
         namespace EditScenario {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004BAC90
-            void MenuItemRenderFunction_EditScenario_StartDate(int button, ...)
+            void MenuItemRenderFunction_EditScenario_StartDate(int button)
             {
                 switch (button) {
                 case -5: {

@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace TutorialBox {
 
-            void __cdecl MenuItemActionHandler_TutorialBox_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_TutorialBox_Main(int param_1);
 
-            void __cdecl MenuItemRenderFunction_TutorialBox_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_TutorialBox_Main(int param_1);
 
         } // namespace TutorialBox
     } // namespace MenuItems

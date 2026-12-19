@@ -21,7 +21,7 @@ namespace UI {
         namespace BuildingAndStatusMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00465950
-            void MenuItemRenderFunction_BuildingAndStatusMenu_SelectBuySellGoods(int resourceType, ...)
+            void MenuItemRenderFunction_BuildingAndStatusMenu_SelectBuySellGoods(int resourceType)
             {
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 // Goods the map doesn't let the player trade get no button.

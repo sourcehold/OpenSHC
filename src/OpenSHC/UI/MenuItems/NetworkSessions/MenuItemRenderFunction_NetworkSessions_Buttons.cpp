@@ -28,7 +28,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0047C670
-        void NetworkSessions::MenuItemRenderFunction_NetworkSessions_Buttons(int button, ...)
+        void NetworkSessions::MenuItemRenderFunction_NetworkSessions_Buttons(int button)
         {
             if (button == -10000) {
                 OpenSHC::UI::MenuItems::ButtonRenderers::

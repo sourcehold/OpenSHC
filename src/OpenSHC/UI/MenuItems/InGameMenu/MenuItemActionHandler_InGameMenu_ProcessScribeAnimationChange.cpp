@@ -12,7 +12,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00433370
-        void InGameMenu::MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange(int unused, ...)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange(int unused)
         {
             if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                 || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {

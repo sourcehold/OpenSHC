@@ -21,7 +21,7 @@ namespace UI {
         namespace BuildingAndStatusMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00466620
-            void MenuItemRenderFunction_BuildingAndStatusMenu_OutpostUnitSelection(int bitIndex, ...)
+            void MenuItemRenderFunction_BuildingAndStatusMenu_OutpostUnitSelection(int bitIndex)
             {
                 int const unitBit = 1 << bitIndex;
                 // Each outpost's title comes before its unit names; the Arabian outpost's follow the European ones.

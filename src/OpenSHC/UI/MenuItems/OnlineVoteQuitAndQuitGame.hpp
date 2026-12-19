@@ -13,11 +13,11 @@ namespace UI {
     namespace MenuItems {
         namespace OnlineVoteQuitAndQuitGame {
 
-            void __cdecl MenuItemRenderFunction_OnlineVoteQuitAndQuitGame_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_OnlineVoteQuitAndQuitGame_Main(int param_1);
 
-            void __cdecl MenuItemActionHandler_General_ConfirmationDialogAnswer(int param_1, ...);
+            void __cdecl MenuItemActionHandler_General_ConfirmationDialogAnswer(int param_1);
 
-            void __cdecl MenuItemActionHandler_OnlineVoteQuitAndQuitGame_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_OnlineVoteQuitAndQuitGame_Main(int param_1);
 
         } // namespace OnlineVoteQuitAndQuitGame
     } // namespace MenuItems

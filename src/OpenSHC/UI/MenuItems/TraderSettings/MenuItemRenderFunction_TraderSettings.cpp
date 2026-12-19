@@ -34,7 +34,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004C1070
-        void TraderSettings::MenuItemRenderFunction_TraderSettings(int button, ...)
+        void TraderSettings::MenuItemRenderFunction_TraderSettings(int button)
         {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             // below 0 the goods rows, below 1000 the dialog's buttons, 1100 the trader's name, else the goods list

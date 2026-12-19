@@ -17,7 +17,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00492FD0
-        void SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableHeader(int column, ...)
+        void SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableHeader(int column)
         {
             int textNumInGroup = -1;
             switch (column) {

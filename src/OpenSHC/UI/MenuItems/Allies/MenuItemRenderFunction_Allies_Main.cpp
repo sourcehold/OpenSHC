@@ -40,7 +40,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004AC7A0
-        void Allies::MenuItemRenderFunction_Allies_Main(int button, ...)
+        void Allies::MenuItemRenderFunction_Allies_Main(int button)
         {
             if (button == 100) {
                 return;

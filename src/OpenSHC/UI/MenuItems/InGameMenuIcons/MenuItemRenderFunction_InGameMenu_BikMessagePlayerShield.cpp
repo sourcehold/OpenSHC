@@ -14,7 +14,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B65F0
-        void InGameMenuIcons::MenuItemRenderFunction_InGameMenu_BikMessagePlayerShield(int unused, ...)
+        void InGameMenuIcons::MenuItemRenderFunction_InGameMenu_BikMessagePlayerShield(int unused)
         {
             if (DAT_VideoBikQueue.shieldPlayerID_0x928) {
                 dword shieldIndex = DAT_VideoBikQueue.shieldPlayerID_0x928;

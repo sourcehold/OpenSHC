@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace UnusedSomeMissionStartUnk {
 
-            void __cdecl MenuItemRenderFunction_UnusedStartMission_Buttons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_UnusedStartMission_Buttons(int param_1);
 
-            void __cdecl MenuItemActionHandler_UnusedStartMission_Buttons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_UnusedStartMission_Buttons(int param_1);
 
         } // namespace UnusedSomeMissionStartUnk
     } // namespace MenuItems

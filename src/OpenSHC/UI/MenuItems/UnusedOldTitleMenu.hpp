@@ -13,13 +13,13 @@ namespace UI {
     namespace MenuItems {
         namespace UnusedOldTitleMenu {
 
-            void __cdecl MenuItemRenderFunction_UnusedOldTitleMenu_ExitButton(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_UnusedOldTitleMenu_ExitButton(int param_1);
 
-            void __cdecl MenuItemRenderFunction_UnusedOldTitleMenu_ContinueButton(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_UnusedOldTitleMenu_ContinueButton(int param_1);
 
-            void __cdecl MenuItemRenderFunction_UnusedOldTitleMenu_TestMapButton(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_UnusedOldTitleMenu_TestMapButton(int param_1);
 
-            void __cdecl MenuItemActionHandler_UnusedOldTitleMenu_General(int param_1, ...);
+            void __cdecl MenuItemActionHandler_UnusedOldTitleMenu_General(int param_1);
 
         } // namespace UnusedOldTitleMenu
     } // namespace MenuItems

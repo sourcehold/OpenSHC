@@ -15,7 +15,7 @@ namespace UI {
         using OpenSHC::UI::Enums::SoundMenuClickType;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004940B0
-        void SoundOptions::MenuItemActionHandler_SoundOptions_Buttons(SoundMenuClickType clickType, ...)
+        void SoundOptions::MenuItemActionHandler_SoundOptions_Buttons(SoundMenuClickType clickType)
         {
             // constants in the genie arm and one 8-byte min/max local per reset arm (a shared local adds a store)
             switch (clickType) {

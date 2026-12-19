@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace DeleteGameRecord {
 
-            void __cdecl MenuItemActionHandler_DeleteGameRecord_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_DeleteGameRecord_Main(int param_1);
 
         } // namespace DeleteGameRecord
     } // namespace MenuItems

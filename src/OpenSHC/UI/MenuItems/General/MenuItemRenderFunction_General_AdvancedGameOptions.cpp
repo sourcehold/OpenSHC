@@ -30,7 +30,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00428AC0
-        void General::MenuItemRenderFunction_General_AdvancedGameOptions(int button, ...)
+        void General::MenuItemRenderFunction_General_AdvancedGameOptions(int button)
         {
             // nothing behind the map dialogs, the round table or the lord choices; skirmish options: only their items
             if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_LOAD_MAP

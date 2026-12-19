@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace IntroLogos {
 
-            void __cdecl MenuItemActionHandler_IntroLogos_General(int unused, ...);
+            void __cdecl MenuItemActionHandler_IntroLogos_General(int unused);
 
         } // namespace IntroLogos
     } // namespace MenuItems

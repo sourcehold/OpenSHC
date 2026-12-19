@@ -24,7 +24,7 @@ namespace UI {
         namespace BuildingAndStatusMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00465A20
-            void MenuItemRenderFunction_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int button, ...)
+            void MenuItemRenderFunction_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int button)
             {
                 // 2 and 3 are the hands, shown only while some goods may be sold.
                 if (button == 2 || button == 3) {

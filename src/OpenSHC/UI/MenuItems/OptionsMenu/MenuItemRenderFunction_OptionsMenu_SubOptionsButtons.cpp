@@ -19,7 +19,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00491A30
-        void OptionsMenu::MenuItemRenderFunction_OptionsMenu_SubOptionsButtons(int textIndex, ...)
+        void OptionsMenu::MenuItemRenderFunction_OptionsMenu_SubOptionsButtons(int textIndex)
         {
             AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             int const textX = DAT_ButtonW / 2 + DAT_ButtonX;

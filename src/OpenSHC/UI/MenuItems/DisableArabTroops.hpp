@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace DisableArabTroops {
 
-            void __cdecl MenuItemActionHandler_DisableArabTroops_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_DisableArabTroops_Main(int param_1);
 
-            void __cdecl MenuItemRenderFunction_DisableArabTroops_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_DisableArabTroops_Main(int param_1);
 
         } // namespace DisableArabTroops
     } // namespace MenuItems

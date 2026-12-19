@@ -25,7 +25,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042EBC0
-        void MapEditorProperties::MenuItemRenderFunction_MapEditorProperties_MapDescriptionBox(int unused, ...)
+        void MapEditorProperties::MenuItemRenderFunction_MapEditorProperties_MapDescriptionBox(int unused)
         {
             if (DAT_GameCore.U2_mapType_singleOrMulti == 0
                 || DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU

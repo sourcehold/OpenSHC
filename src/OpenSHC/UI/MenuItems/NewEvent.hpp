@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace NewEvent {
 
-            void __cdecl MenuItemActionHandler_NewEvent_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_NewEvent_Main(int param_1);
 
         } // namespace NewEvent
     } // namespace MenuItems

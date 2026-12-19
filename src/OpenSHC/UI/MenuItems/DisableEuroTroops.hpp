@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace DisableEuroTroops {
 
-            void __cdecl MenuItemActionHandler_DisableEuroTroops_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_DisableEuroTroops_Main(int param_1);
 
-            void __cdecl MenuItemRenderFunction_DisableEuroTroops_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_DisableEuroTroops_Main(int param_1);
 
         } // namespace DisableEuroTroops
     } // namespace MenuItems

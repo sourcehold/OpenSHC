@@ -18,7 +18,7 @@ namespace UI {
         namespace NewEvent {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004C0040
-            void MenuItemActionHandler_NewEvent_Main(int button, ...)
+            void MenuItemActionHandler_NewEvent_Main(int button)
             {
                 switch (button) {
                 case 19:

@@ -19,7 +19,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B9620
-        void NewEventCondition::MenuItemActionHandler_NewEventCondition_Main(int button, ...)
+        void NewEventCondition::MenuItemActionHandler_NewEventCondition_Main(int button)
         {
             // the cases stand in the order of the original's code (in ascending order the match is lost)
             switch (button) {

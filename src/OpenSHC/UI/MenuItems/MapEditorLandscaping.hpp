@@ -16,9 +16,9 @@ namespace UI {
 
             using OpenSHC::Map::MappersEnum;
 
-            void __cdecl MenuItemActionHandler_MapEditorLandscaping_CategoryButtons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_MapEditorLandscaping_CategoryButtons(int param_1);
 
-            void __cdecl MenuItemActionHandler_MapEditorLandscaping_GeneralButtons(MappersEnum param_1, ...);
+            void __cdecl MenuItemActionHandler_MapEditorLandscaping_GeneralButtons(MappersEnum param_1);
 
             void __cdecl MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback();
 

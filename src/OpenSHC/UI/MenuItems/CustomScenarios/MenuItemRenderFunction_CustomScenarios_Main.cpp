@@ -27,7 +27,7 @@ namespace UI {
         namespace CustomScenarios {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00426060
-            void MenuItemRenderFunction_CustomScenarios_Main(int button, ...)
+            void MenuItemRenderFunction_CustomScenarios_Main(int button)
             {
                 // 1 while a dialog is open over the menu
                 if (DAT_UnknownGFXIndex == 1) {

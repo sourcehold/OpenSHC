@@ -15,9 +15,9 @@ namespace UI {
 
             void __cdecl InitializeBasicMap();
 
-            void __cdecl MenuItemRenderFunction_NewMapMaptype_Buttons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_NewMapMaptype_Buttons(int param_1);
 
-            void __cdecl MenuItemActionHandler_NewMapMaptype_Buttons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_NewMapMaptype_Buttons(int param_1);
 
         } // namespace NewMapMaptype
     } // namespace MenuItems

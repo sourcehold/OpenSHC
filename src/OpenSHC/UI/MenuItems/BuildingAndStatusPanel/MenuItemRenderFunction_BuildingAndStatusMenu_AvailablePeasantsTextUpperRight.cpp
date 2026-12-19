@@ -17,7 +17,7 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0043A8E0
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextUpperRight(
-            int param_1, ...)
+            int param_1)
         {
             // x in a local first: without it the two loads swap registers.
             int const x = DAT_ButtonX - 5;

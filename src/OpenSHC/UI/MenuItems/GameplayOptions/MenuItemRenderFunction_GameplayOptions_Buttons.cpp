@@ -20,7 +20,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00491EB0
-        void GameplayOptions::MenuItemRenderFunction_GameplayOptions_Buttons(int button, ...)
+        void GameplayOptions::MenuItemRenderFunction_GameplayOptions_Buttons(int button)
         {
             if (button >= 0) {
                 if (button == 15) {

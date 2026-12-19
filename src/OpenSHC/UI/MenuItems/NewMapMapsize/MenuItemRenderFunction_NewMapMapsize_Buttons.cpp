@@ -32,7 +32,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042F7F0
-        void NewMapMapsize::MenuItemRenderFunction_NewMapMapsize_Buttons(int buttonID, ...)
+        void NewMapMapsize::MenuItemRenderFunction_NewMapMapsize_Buttons(int buttonID)
         {
             if (DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
                 || DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {

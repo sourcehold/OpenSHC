@@ -11,7 +11,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B0F70
-        void OverlaySlider::MenuItemActionHandler_OverlaySlider_Deselect(int unused, ...)
+        void OverlaySlider::MenuItemActionHandler_OverlaySlider_Deselect(int unused)
         {
             if (DAT_MouseState.rightClickStart) {
                 DAT_MenuModalComposition2.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);

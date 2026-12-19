@@ -23,7 +23,7 @@ namespace UI {
         namespace BuildMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00439160
-            void MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroops(int slotID, ...)
+            void MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroops(int slotID)
             {
                 if (DAT_UnitsState.nHasOwnedUnitInSelection == 0) {
                     DAT_ButtonUnknownZero = TRUE;

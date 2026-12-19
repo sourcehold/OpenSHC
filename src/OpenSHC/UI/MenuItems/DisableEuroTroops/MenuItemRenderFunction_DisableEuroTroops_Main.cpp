@@ -25,7 +25,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BB570
-        void DisableEuroTroops::MenuItemRenderFunction_DisableEuroTroops_Main(int troopIndex, ...)
+        void DisableEuroTroops::MenuItemRenderFunction_DisableEuroTroops_Main(int troopIndex)
         {
             if (troopIndex >= 0 && troopIndex <= 7) {
                 // the spearmen's button is drawn 8 pixels further left

@@ -22,7 +22,7 @@ namespace UI {
         namespace BuildingAndStatusMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00465110
-            void MenuItemRenderFunction_BuildingAndStatusMenu_WorkshopWeaponSelection(ResourceType weapon, ...)
+            void MenuItemRenderFunction_BuildingAndStatusMenu_WorkshopWeaponSelection(ResourceType weapon)
             {
                 // Declared here: the original zeroes it on entry, before the producible checks.
                 int pictureOffset = 0;

@@ -20,9 +20,9 @@ namespace UI {
 
             void __cdecl InitSkirmishLobbyData();
 
-            void __cdecl MenuItemRenderFunction_LobbyMenu_MapSelectHeader(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_LobbyMenu_MapSelectHeader(int param_1);
 
-            void __cdecl MenuItemRenderFunction_LobbyMenu_PlayerListAndNpcButtons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_LobbyMenu_PlayerListAndNpcButtons(int param_1);
 
             void __cdecl ResetAiVariationArrayValue(int playerID);
 
@@ -30,7 +30,7 @@ namespace UI {
 
             void __cdecl RemovePositionOfPlayer(int playerID);
 
-            void __cdecl MenuItemRenderFunction_LobbyMenu_MapDesc(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_LobbyMenu_MapDesc(int param_1);
 
             void __cdecl MenuItemActionHandler_LobbyMenu_MapDescScrollbar(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
@@ -44,23 +44,23 @@ namespace UI {
 
             void __cdecl SetupSkirmishBalanceAndOrIntensity();
 
-            void __cdecl MenuItemRenderFunction_LobbyMenu_SkirmishTypeAndBalance(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_LobbyMenu_SkirmishTypeAndBalance(int param_1);
 
-            void __cdecl MenuItemActionHandler_LobbyMenu_SkirmishTypeAndBalance(int param_1, ...);
+            void __cdecl MenuItemActionHandler_LobbyMenu_SkirmishTypeAndBalance(int param_1);
 
             void __cdecl SetAIPlayerNickNames();
 
-            void __cdecl MenuItemRenderFunction_LobbyMenu_DisplayConditionalText(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_LobbyMenu_DisplayConditionalText(int param_1);
 
             int __cdecl GetPlayerPosition(int playerID);
 
-            void __cdecl MenuItemRenderFunction_LobbyMenu_ChatBox(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_LobbyMenu_ChatBox(int param_1);
 
-            void __cdecl MenuItemRenderFunction_LobbyMenu_NonBoxedButtons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_LobbyMenu_NonBoxedButtons(int param_1);
 
-            void __cdecl MenuItemActionHandler_LobbyMenu_MapSelectTable(int param_1, ...);
+            void __cdecl MenuItemActionHandler_LobbyMenu_MapSelectTable(int param_1);
 
-            void __cdecl MenuItemRenderFunction_LobbyMenu_MapSelectTable(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_LobbyMenu_MapSelectTable(int param_1);
 
             void __cdecl MenuItemActionHandler_LobbyMenu_MapSelectScrollbar(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
@@ -68,13 +68,13 @@ namespace UI {
             void __cdecl MenuItemRenderFunction_LobbyMenu_MapSelectScrollbar(
                 int param_1, int thumbYPos, int param_3, int thumbHeight, BOOLEnum isDragged);
 
-            void __cdecl MenuItemActionHandler_LobbyMenu_MapSelectHeader(int param_1, ...);
+            void __cdecl MenuItemActionHandler_LobbyMenu_MapSelectHeader(int param_1);
 
-            void __cdecl MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons(int param_1);
 
             void __cdecl DisplayMapDescriptionAndAllocatePlayersToSlots();
 
-            void __cdecl MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick(int param_1, ...);
+            void __cdecl MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick(int param_1);
 
         } // namespace LobbyMenu
     } // namespace MenuItems

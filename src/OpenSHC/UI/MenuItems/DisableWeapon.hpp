@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace DisableWeapon {
 
-            void __cdecl MenuItemActionHandler_DisableWeapon_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_DisableWeapon_Main(int param_1);
 
-            void __cdecl MenuItemRenderFunction_DisableWeapon_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_DisableWeapon_Main(int param_1);
 
         } // namespace DisableWeapon
     } // namespace MenuItems

@@ -25,7 +25,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004ABEB0
-        void EditorMapTypeQuickChange::MenuItemActionHandler_EditorMapTypeQuickChange_Main(int button, ...)
+        void EditorMapTypeQuickChange::MenuItemActionHandler_EditorMapTypeQuickChange_Main(int button)
         {
             switch (button) {
             case 0: // 0 to 2: editable, playable, mission

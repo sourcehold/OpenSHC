@@ -18,17 +18,17 @@ namespace UI {
 
             using OpenSHC::Map::MappersEnum;
 
-            void __cdecl MenuItemRenderFunction_General_MenuMiniMap(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_General_MenuMiniMap(int param_1);
 
-            void __cdecl MenuItemRenderFunction_General_AdvancedGameOptions(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_General_AdvancedGameOptions(int param_1);
 
-            void __cdecl MenuItemActionHandler_General_AdvancedGameOptions(int param_1, ...);
+            void __cdecl MenuItemActionHandler_General_AdvancedGameOptions(int param_1);
 
             void __cdecl ResetInGameInterfaceState();
 
-            void __cdecl MenuItemActionHandler_General_SetBuildMenuReturnTab(int param_1, ...);
+            void __cdecl MenuItemActionHandler_General_SetBuildMenuReturnTab(int param_1);
 
-            void __cdecl MenuItemActionHandler_General_PassClickThrough(int param_1, ...);
+            void __cdecl MenuItemActionHandler_General_PassClickThrough(int param_1);
 
             HCURSOR __cdecl SetCursorDependingOnProgramState();
 

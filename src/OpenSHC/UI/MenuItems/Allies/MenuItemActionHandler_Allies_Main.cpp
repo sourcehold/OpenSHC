@@ -22,7 +22,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B12D0
-        void Allies::MenuItemActionHandler_Allies_Main(int button, ...)
+        void Allies::MenuItemActionHandler_Allies_Main(int button)
         {
             if (button == -1 || button == 100) {
                 DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;

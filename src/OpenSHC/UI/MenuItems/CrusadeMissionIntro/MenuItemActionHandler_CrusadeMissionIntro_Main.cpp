@@ -17,7 +17,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D8C10
-        void CrusadeMissionIntro::MenuItemActionHandler_CrusadeMissionIntro_Main(int button, ...)
+        void CrusadeMissionIntro::MenuItemActionHandler_CrusadeMissionIntro_Main(int button)
         {
             if (button == 10) {
                 if (DAT_GameCore.gameSuspended == 1) {

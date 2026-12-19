@@ -22,7 +22,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D9EC0
-        void TacticalPowerBar::MenuItemRenderFunction_TacticalPowerBar_Main(int slot, ...)
+        void TacticalPowerBar::MenuItemRenderFunction_TacticalPowerBar_Main(int slot)
         {
             // y, then x, into locals; the icon calls re-read the globals, as the original does
             int const buttonY = DAT_ButtonY;

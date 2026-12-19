@@ -31,7 +31,7 @@ namespace UI {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004476B0
-        void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus(int param_1, ...)
+        void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus(int param_1)
         {
             if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_PEASANT) {
                 return;

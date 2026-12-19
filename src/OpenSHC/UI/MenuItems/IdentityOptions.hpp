@@ -13,11 +13,11 @@ namespace UI {
     namespace MenuItems {
         namespace IdentityOptions {
 
-            void __cdecl MenuItemActionHandler_IdentityOptions_LordIcons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_IdentityOptions_LordIcons(int param_1);
 
-            void __cdecl MenuItemRenderFunction_IdentityOptions_LordIcons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_IdentityOptions_LordIcons(int param_1);
 
-            void __cdecl MenuItemActionHandler_IdentityOptions_Confirm(int param_1, ...);
+            void __cdecl MenuItemActionHandler_IdentityOptions_Confirm(int param_1);
 
         } // namespace IdentityOptions
     } // namespace MenuItems

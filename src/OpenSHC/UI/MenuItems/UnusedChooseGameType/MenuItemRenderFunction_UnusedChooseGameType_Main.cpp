@@ -24,7 +24,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00430550
-        void UnusedChooseGameType::MenuItemRenderFunction_UnusedChooseGameType_Main(int buttonID, ...)
+        void UnusedChooseGameType::MenuItemRenderFunction_UnusedChooseGameType_Main(int buttonID)
         {
             if (DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
                 || DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {

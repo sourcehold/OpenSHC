@@ -65,7 +65,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00494950
-        void OnlineVoteQuitAndQuitGame::MenuItemActionHandler_General_ConfirmationDialogAnswer(int button, ...)
+        void OnlineVoteQuitAndQuitGame::MenuItemActionHandler_General_ConfirmationDialogAnswer(int button)
         {
             switch (button) {
             // 22 carries out what the open dialog asks (DAT_MenuOptionsActionParameter), 23 declines it

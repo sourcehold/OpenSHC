@@ -12,7 +12,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1000
-        void UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_CloseOnClickOutside(int unused, ...)
+        void UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_CloseOnClickOutside(int unused)
         {
             if (DAT_MouseState.rightClickStart) {
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);

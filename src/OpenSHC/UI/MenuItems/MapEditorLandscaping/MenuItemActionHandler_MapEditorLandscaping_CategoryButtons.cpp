@@ -18,7 +18,7 @@ namespace UI {
         namespace MapEditorLandscaping {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00431460
-            void MenuItemActionHandler_MapEditorLandscaping_CategoryButtons(int category, ...)
+            void MenuItemActionHandler_MapEditorLandscaping_CategoryButtons(int category)
             {
                 // -1 opens the pause menu when no dialog is open.
                 if (category == -1) {

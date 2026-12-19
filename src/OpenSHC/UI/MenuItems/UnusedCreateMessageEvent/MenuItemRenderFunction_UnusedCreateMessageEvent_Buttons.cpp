@@ -24,7 +24,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BA980
-        void UnusedCreateMessageEvent::MenuItemRenderFunction_UnusedCreateMessageEvent_Buttons(int button, ...)
+        void UnusedCreateMessageEvent::MenuItemRenderFunction_UnusedCreateMessageEvent_Buttons(int button)
         {
             DAT_ButtonUnknownZero = FALSE;
             // The message library: buttons 4 to 8 open its pages, "Tutor" to "Characters".

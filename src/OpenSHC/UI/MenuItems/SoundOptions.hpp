@@ -18,7 +18,7 @@ namespace UI {
 
             using OpenSHC::UI::Enums::SoundMenuClickType;
 
-            void __cdecl MenuItemRenderFunction_SoundOptions_Buttons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_SoundOptions_Buttons(int param_1);
 
             void __cdecl MenuItemActionHandler_SoundOptions_VolumeSlider(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
@@ -26,7 +26,7 @@ namespace UI {
             void __cdecl MenuItemRenderFunction_SoundOptions_VolumeSlider(
                 int param_1, int thumbYPos, int param_3, int thumbHeight, BOOL isDragged);
 
-            void __cdecl MenuItemActionHandler_SoundOptions_Buttons(SoundMenuClickType param_1, ...);
+            void __cdecl MenuItemActionHandler_SoundOptions_Buttons(SoundMenuClickType param_1);
 
         } // namespace SoundOptions
     } // namespace MenuItems

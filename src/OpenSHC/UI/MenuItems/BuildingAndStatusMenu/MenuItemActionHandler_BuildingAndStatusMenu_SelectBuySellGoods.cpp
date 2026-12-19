@@ -14,8 +14,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004659E0
-        void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_SelectBuySellGoods(
-            int resourceType, ...)
+        void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_SelectBuySellGoods(int resourceType)
         {
             if (DAT_GameState.isResourceTypeTradeable((Game::Resources::ResourceType)resourceType)) {
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].marketSelectedResourceType

@@ -19,7 +19,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0043FBF0
-        void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_DisableFoodType(int foodType, ...)
+        void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_DisableFoodType(int foodType)
         {
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 DAT_ButtonCurrentlyInteracting = FALSE;

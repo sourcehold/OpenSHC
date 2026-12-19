@@ -12,7 +12,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042B470
-        void LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectTable(int row, ...)
+        void LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectTable(int row)
         {
             if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE) {
                 return;

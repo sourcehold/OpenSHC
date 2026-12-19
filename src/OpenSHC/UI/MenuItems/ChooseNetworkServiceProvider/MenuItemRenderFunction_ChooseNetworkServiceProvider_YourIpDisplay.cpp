@@ -17,8 +17,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0047CF50
-        void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_YourIpDisplay(
-            int unused, ...)
+        void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_YourIpDisplay(int unused)
         {
             if (!DAT_GameSynchronyState.hasHostAddress[0]) {
                 return;

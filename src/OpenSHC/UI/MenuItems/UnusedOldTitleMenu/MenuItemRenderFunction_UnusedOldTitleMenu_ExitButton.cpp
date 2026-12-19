@@ -21,7 +21,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042DE20
-        void UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_ExitButton(int unused, ...)
+        void UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_ExitButton(int unused)
         {
             if (DAT_ButtonCurrentlyInteracting) {
                 DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;

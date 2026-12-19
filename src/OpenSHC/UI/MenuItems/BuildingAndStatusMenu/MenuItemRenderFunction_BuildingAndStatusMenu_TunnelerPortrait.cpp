@@ -25,7 +25,7 @@ namespace UI {
         namespace BuildingAndStatusMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00466D10
-            void MenuItemRenderFunction_BuildingAndStatusMenu_TunnelerPortrait(int unitType, ...)
+            void MenuItemRenderFunction_BuildingAndStatusMenu_TunnelerPortrait(int unitType)
             {
                 // Outside solitary and single-player skirmish the portrait stays hidden while the no-rush time runs.
                 if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY

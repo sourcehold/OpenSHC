@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace MissionEndscreen {
 
-            void __cdecl MenuItemActionHandler_MissionEndscreen_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_MissionEndscreen_Main(int param_1);
 
-            void __cdecl MenuItemRenderFunction_MissionEndscreen_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_MissionEndscreen_Main(int param_1);
 
         } // namespace MissionEndscreen
     } // namespace MenuItems

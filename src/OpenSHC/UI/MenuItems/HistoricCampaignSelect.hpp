@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace HistoricCampaignSelect {
 
-            void __cdecl MenuItemRenderFunction_HistoricCampaignSelect_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_HistoricCampaignSelect_Main(int param_1);
 
-            void __cdecl MenuItemActionHandler_HistoricCampaignSelect_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_HistoricCampaignSelect_Main(int param_1);
 
         } // namespace HistoricCampaignSelect
     } // namespace MenuItems

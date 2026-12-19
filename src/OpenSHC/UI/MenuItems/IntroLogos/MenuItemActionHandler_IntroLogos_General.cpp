@@ -16,7 +16,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00424990
-        void IntroLogos::MenuItemActionHandler_IntroLogos_General(int unused, ...)
+        void IntroLogos::MenuItemActionHandler_IntroLogos_General(int unused)
         {
             if (DAT_MouseState.leftClickStart) {
                 BOOLEnum_00b98404 = TRUE;

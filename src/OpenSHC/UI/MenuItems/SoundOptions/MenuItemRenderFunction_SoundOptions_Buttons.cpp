@@ -20,7 +20,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00492690
-        void SoundOptions::MenuItemRenderFunction_SoundOptions_Buttons(int button, ...)
+        void SoundOptions::MenuItemRenderFunction_SoundOptions_Buttons(int button)
         {
             if (button == -10) {
                 // "Genie Speech"

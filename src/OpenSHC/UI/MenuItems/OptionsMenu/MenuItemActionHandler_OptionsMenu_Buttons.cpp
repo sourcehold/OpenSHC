@@ -28,7 +28,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00496B80
-        void OptionsMenu::MenuItemActionHandler_OptionsMenu_Buttons(int button, ...)
+        void OptionsMenu::MenuItemActionHandler_OptionsMenu_Buttons(int button)
         {
             switch (button) {
             case 39:

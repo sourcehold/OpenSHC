@@ -12,7 +12,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004932A0
-        void SaveMap::MenuItemActionHandler_SaveMap_TableContent(int row, ...)
+        void SaveMap::MenuItemActionHandler_SaveMap_TableContent(int row)
         {
             if (DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset + row
                 < DAT_MenuTextInputState.fileListEntryCount) {

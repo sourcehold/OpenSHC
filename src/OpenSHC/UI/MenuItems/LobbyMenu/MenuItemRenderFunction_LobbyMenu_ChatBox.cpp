@@ -30,7 +30,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042AC90
-        void LobbyMenu::MenuItemRenderFunction_LobbyMenu_ChatBox(int buttonID, ...)
+        void LobbyMenu::MenuItemRenderFunction_LobbyMenu_ChatBox(int buttonID)
         {
             if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                 return;

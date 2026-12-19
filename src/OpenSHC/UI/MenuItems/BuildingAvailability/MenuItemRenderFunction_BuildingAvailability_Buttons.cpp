@@ -30,7 +30,7 @@ namespace UI {
         namespace BuildingAvailability {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004BB0D0
-            void MenuItemRenderFunction_BuildingAvailability_Buttons(int button, ...)
+            void MenuItemRenderFunction_BuildingAvailability_Buttons(int button)
             {
                 // Buttons from 1000 show whether a row is allowed, from 2000 the row's own menu button.
                 if (button >= 1000 && button < 2000) {

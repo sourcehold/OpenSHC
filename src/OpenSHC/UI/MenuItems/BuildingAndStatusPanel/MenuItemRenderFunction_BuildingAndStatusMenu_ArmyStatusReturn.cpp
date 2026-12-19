@@ -21,7 +21,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0043FCB0
-        void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusReturn(int unused, ...)
+        void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusReturn(int unused)
         {
             if ((((DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                       || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL)

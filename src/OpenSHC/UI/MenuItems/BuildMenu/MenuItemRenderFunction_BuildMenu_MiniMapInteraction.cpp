@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00434300
-        void BuildMenu::MenuItemRenderFunction_BuildMenu_MiniMapInteraction(int unused, ...)
+        void BuildMenu::MenuItemRenderFunction_BuildMenu_MiniMapInteraction(int unused)
         {
             if (DAT_ButtonCurrentlyInteracting && DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILD_MENU
                 && (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS

@@ -16,7 +16,7 @@ namespace UI {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004668F0
-        void ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons(int mapper, ...)
+        void ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons(int mapper)
         {
             if (DAT_MapPropertiesState.isMapperAvailable((MappersEnum)mapper) != FALSE) {
                 OpenSHC::UI::MenuItems::ButtonRenderers::

@@ -17,7 +17,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004b9110
-        void __cdecl NewInvasion::MenuItemActionHandler_NewInvasion_UnitButtons(int unitTypeMenuID, ...)
+        void __cdecl NewInvasion::MenuItemActionHandler_NewInvasion_UnitButtons(int unitTypeMenuID)
         {
             int textIndex = 0;
             DAT_MapPropertiesState.sumUnitCounts();

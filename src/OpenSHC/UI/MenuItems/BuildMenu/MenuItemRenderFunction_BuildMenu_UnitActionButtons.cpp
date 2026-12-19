@@ -33,7 +33,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00438BE0
-        void BuildMenu::MenuItemRenderFunction_BuildMenu_UnitActionButtons(int mapperValue, ...)
+        void BuildMenu::MenuItemRenderFunction_BuildMenu_UnitActionButtons(int mapperValue)
         {
             if (!DAT_MapPropertiesState.isMapperAvailable((Map::MappersEnum)mapperValue)) {
                 DAT_ButtonUnknownZero = TRUE;

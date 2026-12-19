@@ -21,7 +21,7 @@ namespace UI {
         namespace EditScenario {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004BAC20
-            void MenuItemRenderFunction_EditScenario_StartDateMonth(int param_1, ...)
+            void MenuItemRenderFunction_EditScenario_StartDateMonth(int param_1)
             {
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // One call per colour (one call with a colour local: quick_diff 0.9062 -> 0.5373)

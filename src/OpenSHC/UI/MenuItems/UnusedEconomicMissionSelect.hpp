@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace UnusedEconomicMissionSelect {
 
-            void __cdecl MenuItemRenderFunction_UnusedEconomicMissionSelect_MissionSelect(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_UnusedEconomicMissionSelect_MissionSelect(int param_1);
 
-            void __cdecl MenuItemActionHandler_UnusedEconomicMissionSelect_General(int param_1, ...);
+            void __cdecl MenuItemActionHandler_UnusedEconomicMissionSelect_General(int param_1);
 
         } // namespace UnusedEconomicMissionSelect
     } // namespace MenuItems

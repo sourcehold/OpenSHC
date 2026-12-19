@@ -11,7 +11,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BAE80
-        void EditScenario::MenuItemRenderFunction_General_MessageScrollbarUpDown(int button, ...)
+        void EditScenario::MenuItemRenderFunction_General_MessageScrollbarUpDown(int button)
         {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             if (button == -1) {

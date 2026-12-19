@@ -14,7 +14,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042A840
-        void LobbyMenu::MenuItemActionHandler_LobbyMenu_SkirmishTypeAndBalance(int button, ...)
+        void LobbyMenu::MenuItemActionHandler_LobbyMenu_SkirmishTypeAndBalance(int button)
         {
             if (DAT_00b960dc != 0) {
                 return;

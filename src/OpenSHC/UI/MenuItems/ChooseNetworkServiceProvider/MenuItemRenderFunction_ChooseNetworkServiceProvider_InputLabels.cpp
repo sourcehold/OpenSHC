@@ -15,8 +15,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0047CEE0
-        void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_InputLabels(
-            int textID, ...)
+        void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_InputLabels(int textID)
         {
             // the label's height, so that its last line ends 3 pixels above the button's bottom edge
             int const textHeight = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(

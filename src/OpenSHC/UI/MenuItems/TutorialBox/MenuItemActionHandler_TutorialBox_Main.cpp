@@ -39,7 +39,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BCEC0
-        void TutorialBox::MenuItemActionHandler_TutorialBox_Main(int button, ...)
+        void TutorialBox::MenuItemActionHandler_TutorialBox_Main(int button)
         {
             if (button == 2) {
                 DAT_MouseState.resetMouseButtonStates();

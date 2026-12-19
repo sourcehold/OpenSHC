@@ -27,7 +27,7 @@ namespace UI {
         namespace BuildingAndStatusMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004649D0
-            void MenuItemRenderFunction_BuildingAndStatusMenu_BarracksWeaponAvailability(int resourceType, ...)
+            void MenuItemRenderFunction_BuildingAndStatusMenu_BarracksWeaponAvailability(int resourceType)
             {
                 // Set when the unit under the mouse needs this item.
                 BOOLEnum neededByHoveredUnit = FALSE;

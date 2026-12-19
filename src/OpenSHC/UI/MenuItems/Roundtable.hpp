@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace Roundtable {
 
-            void __cdecl MenuItemActionHandler_Roundtable_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_Roundtable_Main(int param_1);
 
-            void __cdecl MenuItemRenderFunction_Roundtable_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_Roundtable_Main(int param_1);
 
         } // namespace Roundtable
     } // namespace MenuItems

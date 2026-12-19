@@ -33,7 +33,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00424F50
-        void MainMenu::MenuItemRenderFunction_MainMenu_Main(int button, ...)
+        void MainMenu::MenuItemRenderFunction_MainMenu_Main(int button)
         {
             if (DAT_UnknownGFXIndex == 1) {
                 return;

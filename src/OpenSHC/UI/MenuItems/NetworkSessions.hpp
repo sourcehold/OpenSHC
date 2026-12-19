@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace NetworkSessions {
 
-            void __cdecl MenuItemRenderFunction_NetworkSessions_Buttons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_NetworkSessions_Buttons(int param_1);
 
         } // namespace NetworkSessions
     } // namespace MenuItems

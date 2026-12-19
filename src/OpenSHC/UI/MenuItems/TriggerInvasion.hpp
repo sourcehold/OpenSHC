@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace TriggerInvasion {
 
-            void __cdecl MenuItemActionHandler_TriggerInvasion_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_TriggerInvasion_Main(int param_1);
 
-            void __cdecl MenuItemRenderFunction_TriggerInvasion_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_TriggerInvasion_Main(int param_1);
 
         } // namespace TriggerInvasion
     } // namespace MenuItems

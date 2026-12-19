@@ -55,7 +55,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00444B80
-        void InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons(int buttonID, ...)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons(int buttonID)
         {
             if (buttonID == -1 || buttonID == -6) {
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {

@@ -19,7 +19,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004AE7D0
-        void AiLordSelect::MenuItemActionHandler_AiLordSelect_Main(int buttonID, ...)
+        void AiLordSelect::MenuItemActionHandler_AiLordSelect_Main(int buttonID)
         {
             if (buttonID == 100) {
                 DAT_MouseState.resetMouseButtonStates();

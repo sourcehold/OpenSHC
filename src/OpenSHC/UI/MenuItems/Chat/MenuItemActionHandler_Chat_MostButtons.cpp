@@ -21,7 +21,7 @@ namespace UI {
         namespace Chat {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x0048F590
-            void MenuItemActionHandler_Chat_MostButtons(int buttonID, ...)
+            void MenuItemActionHandler_Chat_MostButtons(int buttonID)
             {
                 // one counter for all the loops (a counter per loop swaps the text scan's address registers)
                 int i;

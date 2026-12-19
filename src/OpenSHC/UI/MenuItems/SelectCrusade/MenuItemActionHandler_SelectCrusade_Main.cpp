@@ -26,7 +26,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042BF00
-        void SelectCrusade::MenuItemActionHandler_SelectCrusade_Main(int buttonID, ...)
+        void SelectCrusade::MenuItemActionHandler_SelectCrusade_Main(int buttonID)
         {
             if (buttonID == -1) {
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);

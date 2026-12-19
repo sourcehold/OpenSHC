@@ -14,7 +14,7 @@ namespace UI {
         namespace BuildingAvailability {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004BB2C0
-            void MenuItemActionHandler_BuildingAvailability_Buttons(int action, ...)
+            void MenuItemActionHandler_BuildingAvailability_Buttons(int action)
             {
                 // Buttons from 1000 toggle a row, from 2000 open the row's own menu.
                 if (action >= 1000 && action < 2000) {

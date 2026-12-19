@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace SendReceiveMap {
 
-            void __cdecl MenuItemRenderFunction_SendReceiveMap_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_SendReceiveMap_Main(int param_1);
 
-            void __cdecl MenuItemActionHandler_SendReceiveMap_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_SendReceiveMap_Main(int param_1);
 
         } // namespace SendReceiveMap
     } // namespace MenuItems

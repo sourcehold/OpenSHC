@@ -25,7 +25,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D6D20
-        void MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main(int buttonID, ...)
+        void MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main(int buttonID)
         {
             DAT_ButtonUnknownZero = TRUE;
             if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {

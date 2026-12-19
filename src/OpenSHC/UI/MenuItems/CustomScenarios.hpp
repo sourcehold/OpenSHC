@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace CustomScenarios {
 
-            void __cdecl MenuItemRenderFunction_CustomScenarios_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_CustomScenarios_Main(int param_1);
 
-            void __cdecl MenuItemActionHandler_CustomScenarios_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_CustomScenarios_Main(int param_1);
 
         } // namespace CustomScenarios
     } // namespace MenuItems

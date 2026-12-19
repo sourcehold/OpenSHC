@@ -8,7 +8,7 @@ namespace UI {
         namespace BuildingAndStatusMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00466710
-            void MenuItemActionHandler_BuildingAndStatusMenu_OutpostUnitSelection(int bitIndex, ...)
+            void MenuItemActionHandler_BuildingAndStatusMenu_OutpostUnitSelection(int bitIndex)
             {
                 // Toggle the bit selected by the menu action in the currently selected
                 // building's outpost unit-selection mask.

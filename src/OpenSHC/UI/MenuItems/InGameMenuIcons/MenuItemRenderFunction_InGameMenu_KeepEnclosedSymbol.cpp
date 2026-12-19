@@ -18,7 +18,7 @@ namespace UI {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B65A0
-        void InGameMenuIcons::MenuItemRenderFunction_InGameMenu_KeepEnclosedSymbol(int unused, ...)
+        void InGameMenuIcons::MenuItemRenderFunction_InGameMenu_KeepEnclosedSymbol(int unused)
         {
             BOOLEnum const keepEnclosed = DAT_GameState.checkKeepEnclosed(DAT_GameSynchronyState.currentPlayerSlotID);
             if (keepEnclosed != DAT_MiniMapDefinedData.cachedKeepEnclosed) {

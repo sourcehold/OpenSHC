@@ -13,7 +13,7 @@ namespace UI {
         namespace TraderSettings {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004BA780
-            void MenuItemActionHandler_TraderSettings(int button, ...)
+            void MenuItemActionHandler_TraderSettings(int button)
             {
                 // Buttons -1, -2, ... switch the trader's goods on or off in the order field_0x345c lists them.
                 if (button < 0) {

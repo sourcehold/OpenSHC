@@ -9,7 +9,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
         // FUNCTION: STRONGHOLDCRUSADER 0x00493D80
-        void GameplayOptions::MenuItemActionHandler_GameplayOptions_Buttons(int button, ...)
+        void GameplayOptions::MenuItemActionHandler_GameplayOptions_Buttons(int button)
         {
             switch (button) {
             case 33:

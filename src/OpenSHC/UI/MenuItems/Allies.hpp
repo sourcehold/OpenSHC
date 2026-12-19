@@ -22,7 +22,7 @@ namespace UI {
 
             void __cdecl BuildEnemyPlayerList();
 
-            void __cdecl MenuItemRenderFunction_Allies_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_Allies_Main(int param_1);
 
             void __cdecl ProcessAllyAcceptsRequest(int param_1, int param_2);
 
@@ -39,7 +39,7 @@ namespace UI {
 
             void __cdecl ProcessAllyDeniesRequest(int param_1, int param_2);
 
-            void __cdecl MenuItemActionHandler_Allies_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_Allies_Main(int param_1);
 
         } // namespace Allies
     } // namespace MenuItems

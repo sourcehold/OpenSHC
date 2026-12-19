@@ -31,7 +31,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D9730
-        void RankingGames::MenuItemActionHandler_RankingGames_Main(int button, ...)
+        void RankingGames::MenuItemActionHandler_RankingGames_Main(int button)
         {
             // buttons -10 and -11 scroll the list, which shows 8 rows
             if (button == -10) {

@@ -8,7 +8,7 @@ namespace OpenSHC {
 namespace UI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6A70
-    void MenuItems::MenuItemActionHandler_General_ExpireConditionalText(int param_1, ...)
+    void MenuItems::MenuItemActionHandler_General_ExpireConditionalText(int param_1)
     {
         DAT_BottomLeftTextDisplayState.updateDisplayedTextTimers();
     }

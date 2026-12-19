@@ -19,7 +19,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D8DF0
-        void CrusadeMap::MenuItemRenderFunction_General_CrusadeMapAndEndscreen(int button, ...)
+        void CrusadeMap::MenuItemRenderFunction_General_CrusadeMapAndEndscreen(int button)
         {
             if (button == 1000) {
                 // the skip-mission button, with the number of skips (chickens) left

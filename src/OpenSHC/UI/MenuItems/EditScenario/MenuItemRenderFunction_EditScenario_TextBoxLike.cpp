@@ -31,7 +31,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BF1D0
-        void EditScenario::MenuItemRenderFunction_EditScenario_TextBoxLike(int box, ...)
+        void EditScenario::MenuItemRenderFunction_EditScenario_TextBoxLike(int box)
         {
             if (box == 7
                 && DAT_MissionAestheticsDefinedData.EventConditionMaxValue[DAT_MapPropertiesState.invasionTroopIndex]

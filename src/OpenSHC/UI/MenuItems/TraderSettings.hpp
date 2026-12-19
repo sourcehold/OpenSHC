@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace TraderSettings {
 
-            void __cdecl MenuItemActionHandler_TraderSettings(int param_1, ...);
+            void __cdecl MenuItemActionHandler_TraderSettings(int param_1);
 
-            void __cdecl MenuItemRenderFunction_TraderSettings(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_TraderSettings(int param_1);
 
         } // namespace TraderSettings
     } // namespace MenuItems

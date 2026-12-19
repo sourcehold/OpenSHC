@@ -11,7 +11,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0047CC10
-        void TextInputDisplay::MenuItemActionHandler_General_TextInputDisplay(int field, ...)
+        void TextInputDisplay::MenuItemActionHandler_General_TextInputDisplay(int field)
         {
             switch (field) {
             case 0:

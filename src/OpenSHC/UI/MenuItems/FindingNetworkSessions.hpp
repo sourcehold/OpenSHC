@@ -19,14 +19,14 @@ namespace UI {
             void __cdecl MenuItemActionHandler_FindingNetworkSessions_Scrollbar(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
 
-            void __cdecl MenuItemActionHandler_FindingNetworkSessions_TableRows(int param_1, ...);
+            void __cdecl MenuItemActionHandler_FindingNetworkSessions_TableRows(int param_1);
 
-            void __cdecl MenuItemRenderFunction_FindingNetworkSessions_TableRows(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_FindingNetworkSessions_TableRows(int param_1);
 
-            void __cdecl MenuItemActionHandler_FindingNetworkSessions_EnumerateDPlaySessions(int param_1, ...);
+            void __cdecl MenuItemActionHandler_FindingNetworkSessions_EnumerateDPlaySessions(int param_1);
 
             void __cdecl MenuItemActionHandler_FindingNetworkSessions_Buttons(
-                FindingNetworkSessions_ButtonParameters param_1, ...);
+                FindingNetworkSessions_ButtonParameters param_1);
 
         } // namespace FindingNetworkSessions
     } // namespace MenuItems

@@ -40,7 +40,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004643F0
-        void ButtonRenderers::MenuItemRenderFunction_InGameMenu_MainButtons(int button, ...)
+        void ButtonRenderers::MenuItemRenderFunction_InGameMenu_MainButtons(int button)
         {
             int pictureOffset = 0;
             DAT_ButtonUnknownZero = FALSE;

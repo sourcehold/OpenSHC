@@ -25,7 +25,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D8EC0
-        void CrusadeMap::MenuItemActionHandler_CrusadeMap_Main(int button, ...)
+        void CrusadeMap::MenuItemActionHandler_CrusadeMap_Main(int button)
         {
             // Skip Current Mission: the trail's next mission is marked skipped with the chicken (-1200 months)
             if (button == 1000) {

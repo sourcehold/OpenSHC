@@ -10,7 +10,7 @@ namespace UI {
         namespace NetworkOptions {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004941F0
-            void MenuItemActionHandler_NetworkOptions_BackButton(int action, ...)
+            void MenuItemActionHandler_NetworkOptions_BackButton(int action)
             {
                 if (action == 17) {
                     DAT_MenuTextInputState.popModalDialog();

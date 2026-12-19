@@ -9,6 +9,7 @@
 #pragma once
 
 #include "OpenSHC/UI/Callbacks/GMDataImageRenderFunction.hpp"
+#include "OpenSHC/UI/Callbacks/NoArgumentRenderFunction.hpp"
 #include "OpenSHC/UI/Callbacks/ScrollbarRenderFunction.hpp"
 #include "OpenSHC/UI/Callbacks/SimpleRenderFunction.hpp"
 #include "OpenSHC/UI/Callbacks/SliderRenderFunction.hpp"
@@ -18,6 +19,7 @@ namespace UI {
     namespace Callbacks {
 
         using OpenSHC::UI::Callbacks::GMDataImageRenderFunction;
+        using OpenSHC::UI::Callbacks::NoArgumentRenderFunction;
         using OpenSHC::UI::Callbacks::ScrollbarRenderFunction;
         using OpenSHC::UI::Callbacks::SimpleRenderFunction;
         using OpenSHC::UI::Callbacks::SliderRenderFunction;
@@ -26,11 +28,12 @@ namespace UI {
         // SIZE: 0x00000004
         typedef union MenuItemRenderFunctionUnion {
 
+            pointer pointer; // 0x00000000 length: 4
             SimpleRenderFunction* simple; // 0x00000000 length: 4
             GMDataImageRenderFunction* gmDataImage; // 0x00000000 length: 4
             SliderRenderFunction* slider; // 0x00000000 length: 4
             ScrollbarRenderFunction* scrollbar; // 0x00000000 length: 4
-            pointer pointer; // 0x00000000 length: 4
+            NoArgumentRenderFunction* noArgument; // 0x00000000 length: 4
             ulong address; // 0x00000000 length: 4
 
         } MenuItemRenderFunctionUnion;

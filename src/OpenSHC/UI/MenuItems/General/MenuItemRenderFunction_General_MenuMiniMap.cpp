@@ -27,7 +27,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00428150
-        void General::MenuItemRenderFunction_General_MenuMiniMap(int unused, ...)
+        void General::MenuItemRenderFunction_General_MenuMiniMap(int unused)
         {
             if (OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                 return;

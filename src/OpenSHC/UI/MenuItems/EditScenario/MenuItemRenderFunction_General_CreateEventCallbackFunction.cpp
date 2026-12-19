@@ -26,7 +26,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BBA60
-        void EditScenario::MenuItemRenderFunction_General_CreateEventCallbackFunction(int textNumInGroup, ...)
+        void EditScenario::MenuItemRenderFunction_General_CreateEventCallbackFunction(int textNumInGroup)
         {
             int option = -1;
             int iconOffset = 2;

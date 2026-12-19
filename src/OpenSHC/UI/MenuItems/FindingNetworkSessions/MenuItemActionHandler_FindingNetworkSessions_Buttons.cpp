@@ -27,7 +27,7 @@ namespace UI {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00490D90
             void __cdecl MenuItemActionHandler_FindingNetworkSessions_Buttons(
-                FindingNetworkSessions_ButtonParameters param_1, ...)
+                FindingNetworkSessions_ButtonParameters param_1)
             {
                 switch ((int)param_1) {
                 case -2:

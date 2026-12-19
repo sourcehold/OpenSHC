@@ -18,7 +18,7 @@ namespace UI {
         namespace BuildingAndStatusMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004658B0
-            void MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender(int param_1, ...)
+            void MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender(int param_1)
             {
                 ButtonGmData* const buttonGmData
                     = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];

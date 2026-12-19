@@ -20,7 +20,7 @@ namespace UI {
             void __cdecl MenuItemRenderFunction_OverlaySlider_Slider(
                 int param_1, int thumbYPos, int param_3, int thumbHeight, BOOL isDragged);
 
-            void __cdecl MenuItemActionHandler_OverlaySlider_Deselect(int param_1, ...);
+            void __cdecl MenuItemActionHandler_OverlaySlider_Deselect(int param_1);
 
         } // namespace OverlaySlider
     } // namespace MenuItems

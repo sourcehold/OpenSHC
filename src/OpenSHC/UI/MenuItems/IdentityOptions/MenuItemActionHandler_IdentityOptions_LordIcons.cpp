@@ -7,7 +7,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00491CE0
-        void IdentityOptions::MenuItemActionHandler_IdentityOptions_LordIcons(int button, ...)
+        void IdentityOptions::MenuItemActionHandler_IdentityOptions_LordIcons(int button)
         {
             if (button == 21) {
                 DAT_GameCore.selectedLordType = 0;

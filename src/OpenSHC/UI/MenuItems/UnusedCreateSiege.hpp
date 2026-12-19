@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace UnusedCreateSiege {
 
-            void __cdecl MenuItemRenderFunction_UnusedCreateSiege_SiegeThat(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_UnusedCreateSiege_SiegeThat(int param_1);
 
-            void __cdecl MenuItemActionHandler_UnusedCreateSiege_SiegeThat(int param_1, ...);
+            void __cdecl MenuItemActionHandler_UnusedCreateSiege_SiegeThat(int param_1);
 
         } // namespace UnusedCreateSiege
     } // namespace MenuItems

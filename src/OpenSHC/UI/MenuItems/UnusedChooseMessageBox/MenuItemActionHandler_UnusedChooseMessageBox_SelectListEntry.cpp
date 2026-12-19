@@ -7,7 +7,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BF720
-        void UnusedChooseMessageBox::MenuItemActionHandler_UnusedChooseMessageBox_SelectListEntry(int row, ...)
+        void UnusedChooseMessageBox::MenuItemActionHandler_UnusedChooseMessageBox_SelectListEntry(int row)
         {
             DWORD const currentTime = timeGetTime();
             int const absoluteIndex = DAT_MapPropertiesState.offset + row;

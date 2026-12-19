@@ -37,7 +37,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004AEF70
-        void Roundtable::MenuItemRenderFunction_Roundtable_Main(int itemIndex, ...)
+        void Roundtable::MenuItemRenderFunction_Roundtable_Main(int itemIndex)
         {
             int aiType = OpenSHC::AI::AIT_NULL;
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;

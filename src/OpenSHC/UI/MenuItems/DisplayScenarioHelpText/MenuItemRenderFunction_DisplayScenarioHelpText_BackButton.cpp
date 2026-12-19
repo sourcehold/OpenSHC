@@ -11,7 +11,7 @@ namespace UI {
         namespace DisplayScenarioHelpText {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x0045F120
-            void MenuItemRenderFunction_DisplayScenarioHelpText_BackButton(int param_1, ...)
+            void MenuItemRenderFunction_DisplayScenarioHelpText_BackButton(int param_1)
             {
                 if (DAT_TextEditorState.helpSectionHistoryStack[0] != -1) {
                     OpenSHC::UI::MenuItems::ButtonRenderers::

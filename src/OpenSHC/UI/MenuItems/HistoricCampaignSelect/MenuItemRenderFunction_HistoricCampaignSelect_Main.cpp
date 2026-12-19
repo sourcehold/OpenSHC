@@ -29,7 +29,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004255D0
-        void HistoricCampaignSelect::MenuItemRenderFunction_HistoricCampaignSelect_Main(int button, ...)
+        void HistoricCampaignSelect::MenuItemRenderFunction_HistoricCampaignSelect_Main(int button)
         {
             if (DAT_UnknownGFXIndex == 1) {
                 return;

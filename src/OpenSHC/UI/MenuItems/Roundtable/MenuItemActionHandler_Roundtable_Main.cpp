@@ -26,7 +26,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004AEA50
-        void Roundtable::MenuItemActionHandler_Roundtable_Main(int button, ...)
+        void Roundtable::MenuItemActionHandler_Roundtable_Main(int button)
         {
             if (!DAT_GameSynchronyState.isHost) {
                 return;

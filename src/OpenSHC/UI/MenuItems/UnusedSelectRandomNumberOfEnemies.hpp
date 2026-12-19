@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace UnusedSelectRandomNumberOfEnemies {
 
-            void __cdecl MenuItemActionHandler_UnusedSelectRandomNumberOfEnemies_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_UnusedSelectRandomNumberOfEnemies_Main(int param_1);
 
         } // namespace UnusedSelectRandomNumberOfEnemies
     } // namespace MenuItems

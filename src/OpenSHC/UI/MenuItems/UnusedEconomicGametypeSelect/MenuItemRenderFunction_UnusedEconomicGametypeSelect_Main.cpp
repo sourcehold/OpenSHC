@@ -23,7 +23,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00425AD0
-        void UnusedEconomicGametypeSelect::MenuItemRenderFunction_UnusedEconomicGametypeSelect_Main(int button, ...)
+        void UnusedEconomicGametypeSelect::MenuItemRenderFunction_UnusedEconomicGametypeSelect_Main(int button)
         {
             if (button != 5 && !DAT_ButtonCurrentlyInteracting) {
                 // not hovered: the button's 16-frame animation, one frame every 100 ms; & 63 holds frame 0 for the

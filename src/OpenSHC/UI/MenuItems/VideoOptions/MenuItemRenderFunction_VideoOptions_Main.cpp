@@ -27,7 +27,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00492170
-        void VideoOptions::MenuItemRenderFunction_VideoOptions_Main(int button, ...)
+        void VideoOptions::MenuItemRenderFunction_VideoOptions_Main(int button)
         {
             if (button <= -10) {
                 // 0 or 2 first, then the base added, as the original computes the icon

@@ -17,7 +17,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1410
-        void AlliesOrder::MenuItemActionHandler_AlliesOrder_Main(int button, ...)
+        void AlliesOrder::MenuItemActionHandler_AlliesOrder_Main(int button)
         {
             // -2 shows the allies dialog again
             if (button == -2) {
