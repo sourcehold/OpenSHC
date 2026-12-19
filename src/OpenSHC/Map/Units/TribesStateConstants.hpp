@@ -18,15 +18,17 @@ namespace Map {
             AHSS_CAMEL = 2
         } AnimalHerdStartSize;
 
-        // createAnimal, processDeerMoving: a herd grows back towards its size divided by AHSL_MIN_SIZE_DIVISOR quickly
-        // and stops growing at its size times AHSL_MAX_SIZE_MULTIPLIER (lions do not grow past their start size)
+        // createAnimal, processDeerMoving, Tribes::UpgradeMapTribesStateTrimHerdSizes: a herd grows back towards its
+        // size divided by AHSL_MIN_SIZE_DIVISOR quickly and stops growing at its size times AHSL_MAX_SIZE_MULTIPLIER
+        // (lions do not grow past their start size)
         typedef enum AnimalHerdSizeLimit {
             AHSL_MIN_SIZE_DIVISOR = 2,
             AHSL_MAX_SIZE_MULTIPLIER = 2,
-            // processDeerMoving: a deer herd larger than this is trimmed to it and gets the fixed limits below
-            AHSL_DEER_MAX_HERD = 30,
-            AHSL_DEER_TRIMMED_MIN_SIZE = 15,
-            AHSL_DEER_TRIMMED_MAX_SIZE = 60
+            // processDeerMoving (deer herds) and Tribes::UpgradeMapTribesStateTrimHerdSizes (every tribe of a loaded
+            // map): a herd larger than this is trimmed to it and gets the fixed limits below
+            AHSL_MAX_HERD = 30,
+            AHSL_TRIMMED_MIN_SIZE = 15,
+            AHSL_TRIMMED_MAX_SIZE = 60
         } AnimalHerdSizeLimit;
 
         // processDeerMoving, updateLionWolfTribeBehavior, updateRabbitTribeBehavior, updateCamelTribeBehavior,

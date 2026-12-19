@@ -44,10 +44,10 @@ namespace Map {
                       .lionCount;
             short const size = this->tribes[tribeID].size;
             this->tribes[tribeID].isAnimalTribe = TRUE;
-            if (size > AHSL_DEER_MAX_HERD) {
-                this->trimTribeToSize(tribeID, AHSL_DEER_MAX_HERD);
-                this->tribes[tribeID].herdMinSize = AHSL_DEER_TRIMMED_MIN_SIZE;
-                this->tribes[tribeID].herdMaxSize = AHSL_DEER_TRIMMED_MAX_SIZE;
+            if (size > AHSL_MAX_HERD) {
+                this->trimTribeToSize(tribeID, AHSL_MAX_HERD);
+                this->tribes[tribeID].herdMinSize = AHSL_TRIMMED_MIN_SIZE;
+                this->tribes[tribeID].herdMaxSize = AHSL_TRIMMED_MAX_SIZE;
             } else {
                 this->tribes[tribeID].herdMinSize = size / AHSL_MIN_SIZE_DIVISOR;
                 this->tribes[tribeID].herdMaxSize = size * AHSL_MAX_SIZE_MULTIPLIER;
