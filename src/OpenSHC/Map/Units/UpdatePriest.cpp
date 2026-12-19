@@ -10,6 +10,7 @@
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -96,7 +97,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker <= 300) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker
+                <= OpenSHC::Map::Units::PRST_CHURCH_TICKS) {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
@@ -275,11 +277,11 @@ namespace Map {
             DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, DAT_UnitsState.units[target].x,
                 DAT_UnitsState.units[target].y);
-            if (DAT_DirectionAlgorithmState.distanceHigh < 5) {
+            if (DAT_DirectionAlgorithmState.distanceHigh < OpenSHC::Map::Units::PRST_BLESSING_REACH) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.priest = OpenSHC::Map::Units::States::USPR_BLESSING;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-                DAT_UnitsState.units[target].blessedAmount = 8000;
+                DAT_UnitsState.units[target].blessedAmount = OpenSHC::Map::Units::PRST_BLESSING_DURATION;
                 return;
             }
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
@@ -334,7 +336,8 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit++;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit < 4) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
+                < OpenSHC::Map::Units::PRST_BLESSINGS_PER_OUTING) {
                 int const target = DAT_UnitsState.selectNewBlessingTarget(DAT_CurrentUnitSlotID);
                 if (target != 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.priest

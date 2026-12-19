@@ -1,6 +1,7 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Entities.func.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -36,7 +37,7 @@ namespace Map {
                 this->pitchDitches[id].burnTimer = 0;
             } else if (this->pitchDitches[id].state == PDS_BURNING) {
                 this->pitchDitches[id].burnTimer += 1;
-                if (this->pitchDitches[id].burnTimer == 20) {
+                if (this->pitchDitches[id].burnTimer == PDFI_TICKS_BEFORE_SPREADING) {
                     this->pitchDitches[id].state += 1;
                     this->pitchDitches[id].burnTimer = 0;
                     int height = DAT_TileMapState.HeightLayer[tile];
@@ -53,17 +54,17 @@ namespace Map {
                         if (other == 0 || this->pitchDitches[other].state != PDS_READY) {
                             continue;
                         }
-                        if (abs(height - DAT_TileMapState.HeightLayer[neighbour]) < 25) {
+                        if (abs(height - DAT_TileMapState.HeightLayer[neighbour]) < PDFI_MAX_SPREAD_HEIGHT_DIFFERENCE) {
                             OpenSHC::Map::Entities::SetPlaceOnFire(this->pitchDitches[other].owner,
                                 this->pitchDitches[other].x * 8, this->pitchDitches[other].y * 8,
-                                DAT_TileMapState.HeightLayer[this->pitchDitches[other].tile], 3);
+                                DAT_TileMapState.HeightLayer[this->pitchDitches[other].tile], PDFI_FIRE_STRENGTH);
                             this->pitchDitches[other].state = PDS_BURNING;
                         }
                     }
                 }
             } else if (this->pitchDitches[id].state == PDS_BURNT_OUT) {
                 this->pitchDitches[id].burnTimer += 1;
-                if (this->pitchDitches[id].burnTimer == 200) {
+                if (this->pitchDitches[id].burnTimer == PDFI_BURNT_OUT_TICKS_BEFORE_REMOVAL) {
                     DAT_TileMapState.HeightLayer[tile] = DAT_TileMapState.DefaultHeightLayer[tile];
                     this->pitchDitches[id].state = PDS_REMOVE;
                 }

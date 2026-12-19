@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -39,11 +40,11 @@ namespace Map {
         int enemyRange;
         int searchRange;
         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-            enemyRange = 15;
-            searchRange = 7;
+            enemyRange = PLED_UNIT_MULTIPLAYER;
+            searchRange = PLED_BUILDING_MULTIPLAYER;
         } else {
-            enemyRange = 30;
-            searchRange = 30;
+            enemyRange = PLED_UNIT_SOLITARY;
+            searchRange = PLED_BUILDING_SOLITARY;
         }
 
         for (int index = 0; index < 9; index++) {
@@ -77,7 +78,7 @@ namespace Map {
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 int const buildRange = this->getCastleBuildRangeForMapSize();
                 if (DAT_PathFindingState.isOpponentBuildingInRange(DAT_GameSynchronyState.currentPlayerSlotID, tileX,
-                        brushY, searchRange, -1, -1, buildRange + 5)) {
+                        brushY, searchRange, -1, -1, buildRange + CBRG_OPPONENT_MARGIN)) {
                     continue;
                 }
             }

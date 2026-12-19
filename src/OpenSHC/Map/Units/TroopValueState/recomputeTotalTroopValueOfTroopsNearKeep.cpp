@@ -3,6 +3,7 @@
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
@@ -42,7 +43,7 @@ namespace Map {
                         .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                         .yEntry,
                     unit->x, unit->y);
-                if (DAT_DirectionAlgorithmState.distanceHigh <= 40) {
+                if (DAT_DirectionAlgorithmState.distanceHigh <= KDD_TROOPS_NEAR_CAMPGROUND) {
                     int const troopValue = this->getValueOfTroopType((Map::Units::UnitType)unit->unitType);
                     DAT_TroopValueState.attackInfo.playerTotalTroopValueOfTroopsNearKeep[playerID] += troopValue;
                 }

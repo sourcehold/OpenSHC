@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 
@@ -23,7 +24,7 @@ namespace AI {
             return TRUE;
         int aicIndex = aiType - 1;
         if (DAT_GameState.playerDataArray[DAT_GameState.playerDataArray[playerID].attackedPlayerID].totalTroopValue
-            <= 100)
+            <= AAST_WEAK_TARGET_TROOP_VALUE)
             DAT_GameState.playerDataArray[playerID].currentWaveRandomAttackingStrength = 0;
         int readyTeamMembers = 0;
         int unreadyTeamMembers = 0;
@@ -59,7 +60,7 @@ namespace AI {
             if (readyTeamMembers < DAT_GameState.playerDataArray[playerID].aiAttackCoordinationLevel
                 && unreadyTeamMembers != 0) {
                 ++DAT_GameState.playerDataArray[playerID].aiCoordinatedAttackPatience;
-                if (DAT_GameState.playerDataArray[playerID].aiCoordinatedAttackPatience <= 48
+                if (DAT_GameState.playerDataArray[playerID].aiCoordinatedAttackPatience <= AACO_MAX_PATIENCE
                     || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION)
                     return FALSE;
             }

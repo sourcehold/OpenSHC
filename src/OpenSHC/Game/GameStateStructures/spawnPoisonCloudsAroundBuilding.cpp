@@ -5,6 +5,7 @@
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
@@ -25,9 +26,11 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00459A20
     void GameStateStructures::spawnPoisonCloudsAroundBuilding(int buildingID)
     {
-        for (int attemptsLeft = 20; attemptsLeft > 0;) {
-            uint const xPosition = SEC_RNG.currentNumber2 % 30 - 15 + DAT_BuildingsState.buildings[buildingID].x;
-            uint const yPosition = (SEC_RNG.currentNumber2 >> 8) % 30 - 15 + DAT_BuildingsState.buildings[buildingID].y;
+        for (int attemptsLeft = PCSP_PLACEMENT_ATTEMPTS; attemptsLeft > 0;) {
+            uint const xPosition = SEC_RNG.currentNumber2 % PCSP_SPREAD_RANGE - PCSP_SPREAD_HALF
+                + DAT_BuildingsState.buildings[buildingID].x;
+            uint const yPosition = (SEC_RNG.currentNumber2 >> 8) % PCSP_SPREAD_RANGE - PCSP_SPREAD_HALF
+                + DAT_BuildingsState.buildings[buildingID].y;
             SEC_RNG.nextRandomNumber2();
             if (!DAT_ViewportRenderState.xyAreValid(xPosition, yPosition)) {
                 attemptsLeft--;
@@ -40,7 +43,8 @@ namespace Game {
                 attemptsLeft--;
                 continue;
             }
-            for (int cloudIndex = SEC_RNG.currentNumber2 % 5 - 2; cloudIndex < 8; ++cloudIndex) {
+            for (int cloudIndex = SEC_RNG.currentNumber2 % PCSP_CLOUD_START_RANGE - PCSP_CLOUD_START_OFFSET;
+                cloudIndex < PCSP_CLOUD_INDEX_END; ++cloudIndex) {
                 DAT_EntityState.spawnProjectileEntity(0, 0, 0, xPosition * 8, yPosition * 8,
                     DAT_TileMapState.HeightLayer[tile], 0, 0, 0, Map::Entities::ET_COW_POISON_CLOUD, 0);
             }

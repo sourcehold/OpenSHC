@@ -1,6 +1,7 @@
 #include "../LandscapeState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/LandscapeStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 
@@ -23,7 +24,7 @@ namespace Map {
                 }
             }
         }
-        if (closestDistance >= 30) {
+        if (closestDistance >= APTS_MAX_DISTANCE) {
             return 0;
         }
         if (closestTreeID <= 0) {

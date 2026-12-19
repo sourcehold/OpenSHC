@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -45,7 +46,7 @@ namespace Map {
                         int const _unitY = _ditchY - _pUnit->y;
                         int const _unitX = _ditchX - _pUnit->x;
                         int _distancePyth = _unitX * _unitX + _unitY * _unitY;
-                        if (_distancePyth <= 2500
+                        if (_distancePyth <= PTLT_ARCHER_MAX_DISTANCE_SQUARED
                             && 0 < DAT_EntityState.computeLineOfSightDistanceEitherDirection(
                                    (int)_pUnit->microXPosition, (int)(_pUnit->microYPosition),
                                    (int)(_pUnit->buildingHeight + 30 + _pUnit->terrainOrClimbHeight), _ditchX * 8 + 4,

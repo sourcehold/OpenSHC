@@ -1,5 +1,6 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 
 namespace OpenSHC {
@@ -11,7 +12,7 @@ namespace Game {
         for (int playerID = 1; playerID < 9; ++playerID) {
             if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id > 0
                 && this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id > 0) {
-                this->playerDataArray[playerID].aleRate = 36;
+                this->playerDataArray[playerID].aleRate = ALER_WITH_KEEP_AND_CAMPGROUND;
             }
         }
     }

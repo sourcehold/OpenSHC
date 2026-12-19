@@ -11,6 +11,8 @@
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -64,7 +66,7 @@ namespace Map {
         }
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress
             += DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount;
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress <= 120) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress <= Buildings::SEBT_PORTABLE_SHIELD) {
             return;
         }
         int const unitID = DAT_UnitsState.spawnUnit(DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner,
@@ -77,7 +79,8 @@ namespace Map {
                 -= DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount;
             return;
         }
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != 1) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount
+            != Buildings::SECR_PORTABLE_SHIELD) {
             int position = SEC_RNG.currentNumber2 % 16;
             SEC_RNG.nextRandomNumber2();
             for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -23,7 +24,7 @@ namespace Map {
                         .isRecognizedByPathfinding = 1;
                     DAT_BuildingsState.buildings[buildingID].gatePhase = OpenSHC::Map::Buildings::Enums::GP_OPEN;
                     DAT_BuildingsState.buildings[buildingID].gateCommand = OpenSHC::Map::Buildings::Enums::GC_OPEN;
-                    DAT_BuildingsState.buildings[buildingID].gateCloseOpenTimer = 2500;
+                    DAT_BuildingsState.buildings[buildingID].gateCloseOpenTimer = GAO_INITIAL_OPEN_TICKS;
                     DAT_PathFindingState.updateGatePassagePathLinkage(buildingID);
                 }
             }

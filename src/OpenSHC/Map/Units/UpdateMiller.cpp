@@ -9,6 +9,7 @@
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -189,7 +190,8 @@ namespace Map {
             DAT_BuildingsState.addResourceToStockpile(
                 granary, granaryUID, OpenSHC::Game::Resources::RT_WHEAT, -1, 32, 1);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
-                = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 1, FALSE);
+                = (short)OpenSHC::Map::Units::ComputeGoodsProduced(
+                    DAT_CurrentUnitSlotID, OpenSHC::Map::Units::GPPC_MILLER, FALSE);
             if (DAT_UnitsState.setWorkplaceBuildingEntryAsTarget(
                     DAT_CurrentUnitSlotID, DAT_UnitsState.units[DAT_CurrentUnitSlotID].workerIndex + 1)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.miller
@@ -287,8 +289,8 @@ namespace Map {
                 != 0) {
                 DAT_BuildingsState.addResourceToStockpile(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_FLOUR, 1, 32,
-                    1);
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_FLOUR, 1,
+                    OpenSHC::Map::Units::STRC_STOCKPILE_FLOUR, 1);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 0;
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_STOCK_HOPS);
@@ -409,7 +411,7 @@ namespace Map {
             }
             // read again, not `workplace`: the original loads the workplace from the unit here
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-                .workerLossCountdown = 4000;
+                .workerLossCountdown = OpenSHC::Map::Units::WPWL_COUNTDOWN_TICKS;
         } else {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.miller
                 = OpenSHC::Map::Units::States::USM_WAITING_FOR_WHEAT;

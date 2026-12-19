@@ -2,6 +2,7 @@
 
 #include "OpenSHC/AI/AIVState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -34,12 +35,12 @@ namespace AI {
                 DAT_BuildingsState.buildings[buildingID].lostWorkerPenalty = countdown - 1;
             return FALSE;
         }
-        if (countdown < 20)
+        if (countdown < AIDM_UNMANNED_PENALTY)
             return FALSE;
 
         DAT_AIVState.resetCountdownInHeatMap(
             DAT_BuildingsState.buildings[buildingID].x, DAT_BuildingsState.buildings[buildingID].y);
-        DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, owner, 50);
+        DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, owner, AIDM_REFUND_PERCENTAGE);
         DAT_BuildingsState.destroyBuilding(buildingID);
         return TRUE;
     }

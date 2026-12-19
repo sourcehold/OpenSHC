@@ -4,6 +4,7 @@
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
@@ -35,13 +36,13 @@ namespace Game {
             }
             if (DAT_GameCore.gameMode_2 == GM_CUSTOM_MAP && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                 this->playerDataArray[playerID].popularity
-                    = DAT_GameSynchronyState.currentPlayerSlotID != 2 ? 10000 : 0;
+                    = DAT_GameSynchronyState.currentPlayerSlotID != 2 ? POPL_MAXIMUM : 0;
                 continue;
             }
-            if (this->playerDataArray[playerID].currentPopulation <= 3
-                && this->playerDataArray[playerID].popularity < 5000) {
-                // 75(00)
-                this->playerDataArray[playerID].popularity = 7500;
+            if (this->playerDataArray[playerID].currentPopulation <= POPL_SMALL_POPULATION
+                && this->playerDataArray[playerID].popularity < POPL_SMALL_POPULATION_LOW_POPULARITY) {
+                // popularity is stored in hundredths of a percent
+                this->playerDataArray[playerID].popularity = POPL_SMALL_POPULATION_POPULARITY;
                 continue;
             }
             int currentGold = this->playerDataArray[playerID].currentResources[Resources::RT_GOLD];
@@ -54,26 +55,26 @@ namespace Game {
                 this->playerDataArray[playerID].weeksWithoutFood = 0;
             }
             if (this->playerDataArray[playerID].currentPopulation <= 0) {
-                popularityChange = 200;
+                popularityChange = FPE_NO_POPULATION;
             } else if (this->playerDataArray[playerID].foodTypesInStock <= 0) {
-                popularityChange = -200;
+                popularityChange = FPE_NO_FOOD;
             } else if (this->playerDataArray[playerID].rationsSetting == 0) {
-                popularityChange = -200;
+                popularityChange = FPE_NO_RATIONS;
             } else if (this->playerDataArray[playerID].rationsSetting == 1) {
-                popularityChange = -100;
+                popularityChange = FPE_SMALL_RATIONS;
             } else if (this->playerDataArray[playerID].rationsSetting == 2) {
                 popularityChange = 0;
             } else if (this->playerDataArray[playerID].rationsSetting == 4) {
-                popularityChange = 200;
+                popularityChange = FPE_DOUBLE_RATIONS;
             } else if (this->playerDataArray[playerID].rationsSetting == 3) {
-                popularityChange = 100;
+                popularityChange = FPE_EXTRA_RATIONS;
             }
             if (this->playerDataArray[playerID].foodTypesCurrentlyEaten == 2) {
-                popularityChange += 25;
+                popularityChange += FPE_TWO_FOOD_TYPES;
             } else if (this->playerDataArray[playerID].foodTypesCurrentlyEaten == 3) {
-                popularityChange += 50;
+                popularityChange += FPE_THREE_FOOD_TYPES;
             } else if (this->playerDataArray[playerID].foodTypesCurrentlyEaten == 4) {
-                popularityChange += 75;
+                popularityChange += FPE_FOUR_FOOD_TYPES;
             }
             // sets popularity
             this->playerDataArray[playerID].popularity += popularityChange;
@@ -82,18 +83,18 @@ namespace Game {
                 worstChange = popularityChange;
                 worstChangeReason = 1;
             }
-            if (this->playerDataArray[playerID].crowding <= 100) {
+            if (this->playerDataArray[playerID].crowding <= CPE_NOT_CROWDED_LIMIT) {
                 popularityChange = 0;
-            } else if (this->playerDataArray[playerID].crowding <= 120) {
-                popularityChange = -50;
-            } else if (this->playerDataArray[playerID].crowding <= 140) {
-                popularityChange = -100;
-            } else if (this->playerDataArray[playerID].crowding <= 160) {
-                popularityChange = -150;
-            } else if (this->playerDataArray[playerID].crowding <= 180) {
-                popularityChange = -200;
+            } else if (this->playerDataArray[playerID].crowding <= CPE_SLIGHTLY_CROWDED_LIMIT) {
+                popularityChange = CPE_SLIGHTLY_CROWDED;
+            } else if (this->playerDataArray[playerID].crowding <= CPE_CROWDED_LIMIT) {
+                popularityChange = CPE_CROWDED;
+            } else if (this->playerDataArray[playerID].crowding <= CPE_VERY_CROWDED_LIMIT) {
+                popularityChange = CPE_VERY_CROWDED;
+            } else if (this->playerDataArray[playerID].crowding <= CPE_OVERCROWDED_LIMIT) {
+                popularityChange = CPE_OVERCROWDED;
             } else {
-                popularityChange = -250;
+                popularityChange = CPE_EXTREMELY_OVERCROWDED;
             }
             this->playerDataArray[playerID].popularity += popularityChange;
             this->playerDataArray[playerID].popularityChangeBasedOnCrowding = popularityChange;
@@ -102,31 +103,31 @@ namespace Game {
                 worstChangeReason = 2;
             }
             if (this->playerDataArray[playerID].taxesSetting < 3 && currentGold <= 0) {
-                popularityChange = 25;
+                popularityChange = TXPE_UNPAID_BRIBE;
             } else if (this->playerDataArray[playerID].taxesSetting == 0) {
-                popularityChange = 175;
+                popularityChange = TXPE_BRIBE_LEVEL_3;
             } else if (this->playerDataArray[playerID].taxesSetting == 1) {
-                popularityChange = 125;
+                popularityChange = TXPE_BRIBE_LEVEL_2;
             } else if (this->playerDataArray[playerID].taxesSetting == 2) {
-                popularityChange = 75;
+                popularityChange = TXPE_BRIBE_LEVEL_1;
             } else if (this->playerDataArray[playerID].taxesSetting == 3) {
-                popularityChange = 25;
+                popularityChange = TXPE_NO_TAXES;
             } else if (this->playerDataArray[playerID].taxesSetting == 4) {
-                popularityChange = -50;
+                popularityChange = TXPE_TAX_LEVEL_1;
             } else if (this->playerDataArray[playerID].taxesSetting == 5) {
-                popularityChange = -100;
+                popularityChange = TXPE_TAX_LEVEL_2;
             } else if (this->playerDataArray[playerID].taxesSetting == 6) {
-                popularityChange = -150;
+                popularityChange = TXPE_TAX_LEVEL_3;
             } else if (this->playerDataArray[playerID].taxesSetting == 7) {
-                popularityChange = -200;
+                popularityChange = TXPE_TAX_LEVEL_4;
             } else if (this->playerDataArray[playerID].taxesSetting == 8) {
-                popularityChange = -300;
+                popularityChange = TXPE_TAX_LEVEL_5;
             } else if (this->playerDataArray[playerID].taxesSetting == 9) {
-                popularityChange = -400;
+                popularityChange = TXPE_TAX_LEVEL_6;
             } else if (this->playerDataArray[playerID].taxesSetting == 10) {
-                popularityChange = -500;
+                popularityChange = TXPE_TAX_LEVEL_7;
             } else {
-                popularityChange = -600;
+                popularityChange = TXPE_TAX_LEVEL_8;
             }
             this->playerDataArray[playerID].popularity += popularityChange;
             int const popularityAfterTax = this->playerDataArray[playerID].popularity;
@@ -140,29 +141,29 @@ namespace Game {
                 worstChange = 0;
                 worstChangeReason = 3;
             }
-            popularityChange = this->playerDataArray[playerID].areCarnivalUnitsPresent ? 400 : 0;
+            popularityChange = this->playerDataArray[playerID].areCarnivalUnitsPresent ? EVPE_FAIR : 0;
             this->playerDataArray[playerID].popularity = popularityAfterTax + popularityChange;
             this->playerDataArray[playerID].popularityChangeBasedOnFair = popularityChange;
             if (popularityChange < worstChange) {
                 worstChange = popularityChange;
                 worstChangeReason = 5;
             }
-            if (this->playerDataArray[playerID].blessedPeoplePercentage <= 24) {
+            if (this->playerDataArray[playerID].blessedPeoplePercentage <= RLPE_NO_BONUS_LIMIT) {
                 popularityChange = 0;
-            } else if (this->playerDataArray[playerID].blessedPeoplePercentage <= 49) {
-                popularityChange = 50;
-            } else if (this->playerDataArray[playerID].blessedPeoplePercentage <= 74) {
-                popularityChange = 100;
-            } else if (this->playerDataArray[playerID].blessedPeoplePercentage <= 94) {
-                popularityChange = 150;
+            } else if (this->playerDataArray[playerID].blessedPeoplePercentage <= RLPE_LEVEL_1_LIMIT) {
+                popularityChange = RLPE_LEVEL_1;
+            } else if (this->playerDataArray[playerID].blessedPeoplePercentage <= RLPE_LEVEL_2_LIMIT) {
+                popularityChange = RLPE_LEVEL_2;
+            } else if (this->playerDataArray[playerID].blessedPeoplePercentage <= RLPE_LEVEL_3_LIMIT) {
+                popularityChange = RLPE_LEVEL_3;
             } else {
-                popularityChange = 200;
+                popularityChange = RLPE_LEVEL_4;
             }
             if (DAT_GameState.playerDataArray[playerID].churchCount != 0) {
-                popularityChange += 25;
+                popularityChange += RLPE_CHURCH;
             }
             if (DAT_GameState.playerDataArray[playerID].cathedralCount != 0) {
-                popularityChange += 50;
+                popularityChange += RLPE_CATHEDRAL;
             }
             if (popularityChange < 0) {
                 popularityChange = 0;
@@ -175,16 +176,16 @@ namespace Game {
                 worstChangeReason = 6;
             }
             this->playerDataArray[playerID].beerPercentage = this->computeAleCoverage(playerID);
-            if (this->playerDataArray[playerID].beerPercentage < 25) {
+            if (this->playerDataArray[playerID].beerPercentage < ALPE_LEVEL_1_MINIMUM) {
                 popularityChange = 0;
-            } else if (this->playerDataArray[playerID].beerPercentage < 50) {
-                popularityChange = 50;
-            } else if (this->playerDataArray[playerID].beerPercentage < 75) {
-                popularityChange = 100;
-            } else if (this->playerDataArray[playerID].beerPercentage < 100) {
-                popularityChange = 150;
+            } else if (this->playerDataArray[playerID].beerPercentage < ALPE_LEVEL_2_MINIMUM) {
+                popularityChange = ALPE_LEVEL_1;
+            } else if (this->playerDataArray[playerID].beerPercentage < ALPE_LEVEL_3_MINIMUM) {
+                popularityChange = ALPE_LEVEL_2;
+            } else if (this->playerDataArray[playerID].beerPercentage < ALPE_LEVEL_4_MINIMUM) {
+                popularityChange = ALPE_LEVEL_3;
             } else {
-                popularityChange = 200;
+                popularityChange = ALPE_LEVEL_4;
             }
             this->playerDataArray[playerID].popularity += popularityChange;
             this->playerDataArray[playerID].popularityChangeAleBased = popularityChange;
@@ -193,9 +194,9 @@ namespace Game {
                 worstChangeReason = 7;
             }
             if ((int)this->playerDataArray[playerID].fearFactorLevel >= 1) {
-                popularityChange = this->playerDataArray[playerID].fearFactorLevel * 25;
+                popularityChange = this->playerDataArray[playerID].fearFactorLevel * FFPE_PER_LEVEL;
             } else if ((int)this->playerDataArray[playerID].fearFactorLevel <= -1) {
-                popularityChange = this->playerDataArray[playerID].fearFactorLevel * 25;
+                popularityChange = this->playerDataArray[playerID].fearFactorLevel * FFPE_PER_LEVEL;
             } else {
                 popularityChange = 0;
             }
@@ -211,17 +212,17 @@ namespace Game {
                 }
                 int plaguePenalty;
                 if (this->playerDataArray[playerID].eventPlagueHealerActivity <= 0) {
-                    plaguePenalty = -150;
-                } else if (this->playerDataArray[playerID].eventPlagueHealerActivity <= 5) {
-                    plaguePenalty = -125;
-                } else if (this->playerDataArray[playerID].eventPlagueHealerActivity <= 10) {
-                    plaguePenalty = -100;
-                } else if (this->playerDataArray[playerID].eventPlagueHealerActivity <= 15) {
-                    plaguePenalty = -75;
-                } else if (this->playerDataArray[playerID].eventPlagueHealerActivity <= 20) {
-                    plaguePenalty = -50;
-                } else if (this->playerDataArray[playerID].eventPlagueHealerActivity <= 25) {
-                    plaguePenalty = -25;
+                    plaguePenalty = PLPE_NO_HEALERS;
+                } else if (this->playerDataArray[playerID].eventPlagueHealerActivity <= PLPE_ACTIVITY_1_LIMIT) {
+                    plaguePenalty = PLPE_ACTIVITY_1;
+                } else if (this->playerDataArray[playerID].eventPlagueHealerActivity <= PLPE_ACTIVITY_2_LIMIT) {
+                    plaguePenalty = PLPE_ACTIVITY_2;
+                } else if (this->playerDataArray[playerID].eventPlagueHealerActivity <= PLPE_ACTIVITY_3_LIMIT) {
+                    plaguePenalty = PLPE_ACTIVITY_3;
+                } else if (this->playerDataArray[playerID].eventPlagueHealerActivity <= PLPE_ACTIVITY_4_LIMIT) {
+                    plaguePenalty = PLPE_ACTIVITY_4;
+                } else if (this->playerDataArray[playerID].eventPlagueHealerActivity <= PLPE_ACTIVITY_5_LIMIT) {
+                    plaguePenalty = PLPE_ACTIVITY_5;
                 } else {
                     plaguePenalty = 0;
                 }
@@ -233,36 +234,36 @@ namespace Game {
             }
             if (this->playerDataArray[playerID].eventLionsCountdown != 0) {
                 --this->playerDataArray[playerID].eventLionsCountdown;
-                this->playerDataArray[playerID].popularity -= 75;
-                this->playerDataArray[playerID].currentLionsPenalty = -75;
+                this->playerDataArray[playerID].popularity -= EVPE_LIONS;
+                this->playerDataArray[playerID].currentLionsPenalty = -EVPE_LIONS;
             } else {
                 this->playerDataArray[playerID].currentLionsPenalty = 0;
             }
             if (this->playerDataArray[playerID].eventBanditsCountdown != 0) {
                 --this->playerDataArray[playerID].eventBanditsCountdown;
-                this->playerDataArray[playerID].popularity -= 125;
-                this->playerDataArray[playerID].currentBanditsPenalty = -125;
+                this->playerDataArray[playerID].popularity -= EVPE_BANDITS;
+                this->playerDataArray[playerID].currentBanditsPenalty = -EVPE_BANDITS;
             } else {
                 this->playerDataArray[playerID].currentBanditsPenalty = 0;
             }
             if (this->playerDataArray[playerID].eventFireCountdown != 0) {
                 --this->playerDataArray[playerID].eventFireCountdown;
-                this->playerDataArray[playerID].popularity -= 50;
-                this->playerDataArray[playerID].currentFirePenalty = -50;
+                this->playerDataArray[playerID].popularity -= EVPE_FIRE;
+                this->playerDataArray[playerID].currentFirePenalty = -EVPE_FIRE;
             } else {
                 this->playerDataArray[playerID].currentFirePenalty = 0;
             }
             if (this->playerDataArray[playerID].eventMarriageCountdown != 0) {
                 --this->playerDataArray[playerID].eventMarriageCountdown;
-                this->playerDataArray[playerID].popularity += 200;
-                this->playerDataArray[playerID].currentMarriageBoost = 200;
+                this->playerDataArray[playerID].popularity += EVPE_MARRIAGE;
+                this->playerDataArray[playerID].currentMarriageBoost = EVPE_MARRIAGE;
             } else {
                 this->playerDataArray[playerID].currentMarriageBoost = 0;
             }
             if (this->playerDataArray[playerID].eventJesterCountdown != 0) {
                 --this->playerDataArray[playerID].eventJesterCountdown;
-                this->playerDataArray[playerID].popularity += 50;
-                this->playerDataArray[playerID].currentJesterBoost = 50;
+                this->playerDataArray[playerID].popularity += EVPE_JESTER;
+                this->playerDataArray[playerID].currentJesterBoost = EVPE_JESTER;
             } else {
                 this->playerDataArray[playerID].currentJesterBoost = 0;
             }
@@ -270,8 +271,8 @@ namespace Game {
             if (this->playerDataArray[playerID].popularity < 0) {
                 this->playerDataArray[playerID].popularity = 0;
             }
-            if (this->playerDataArray[playerID].popularity > 10000) {
-                this->playerDataArray[playerID].popularity = 10000;
+            if (this->playerDataArray[playerID].popularity > POPL_MAXIMUM) {
+                this->playerDataArray[playerID].popularity = POPL_MAXIMUM;
             }
             if (this->playerDataArray[playerID].storedPopularityPercent > this->playerDataArray[playerID].popularity) {
                 if ((int)this->playerDataArray[playerID].popularityAtLastSpeech

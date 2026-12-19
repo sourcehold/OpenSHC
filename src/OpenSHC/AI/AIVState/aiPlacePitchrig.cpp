@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/AI/AIVStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -14,7 +15,7 @@ namespace AI {
     void AIVState::aiPlacePitchrig(int playerID)
     {
         if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(Map::M_MAPPER_PITCH_WORKINGS, playerID, FALSE)
-            || DAT_BuildingsState.freeBuildingSlots < 20) {
+            || DAT_BuildingsState.freeBuildingSlots < AIVBC_MIN_FREE_BUILDING_SLOTS) {
             return;
         }
         this->findAppropriateGridLocationForResourceTypeBuilding(playerID, AIGCRT_OIL);

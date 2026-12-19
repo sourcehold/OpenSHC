@@ -1,5 +1,7 @@
 #include "../GameCore.func.hpp"
 
+#include "OpenSHC/Game/GameCoreConstants.hpp"
+
 namespace OpenSHC {
 namespace Game {
 
@@ -8,21 +10,21 @@ namespace Game {
     {
         // trailNumber 0 resets all trails, otherwise 1 = skirmish, 2 = warchest, 3 = extreme
         if (trailNumber == 0 || trailNumber == 1) {
-            this->skirmishTrailYearReached = 1100 * 12;
+            this->skirmishTrailYearReached = TRSY_SKIRMISH_TRAIL * 12;
         }
         if (trailNumber == 0 || trailNumber == 2) {
-            this->warchestTrailYearReached = 1130 * 12;
+            this->warchestTrailYearReached = TRSY_WARCHEST_TRAIL * 12;
         }
         if (trailNumber == 0 || trailNumber == 3) {
-            this->extremeTrailYearReached = 1130 * 12;
+            this->extremeTrailYearReached = TRSY_EXTREME_TRAIL * 12;
         }
 
         if (trailNumber == 0 || trailNumber == 1) {
             int mission;
             for (mission = 0; mission < 50; ++mission) {
-                if (this->skirmishTrailMonthsTakenOrChicken[mission] == -1200) {
+                if (this->skirmishTrailMonthsTakenOrChicken[mission] == -TRCH_PENALTY_MONTHS) {
                     this->skirmishTrailStartDateInMonths[mission] = this->skirmishTrailYearReached;
-                    this->skirmishTrailYearReached += 1200;
+                    this->skirmishTrailYearReached += TRCH_PENALTY_MONTHS;
                     continue;
                 }
                 if (this->skirmishTrailMonthsTakenOrChicken[mission] < 0) {
@@ -39,9 +41,9 @@ namespace Game {
         if (trailNumber == 0 || trailNumber == 2) {
             int mission;
             for (mission = 0; mission < 30; ++mission) {
-                if (this->warchestTrailMonthsTakenOrChicken[mission] == -1200) {
+                if (this->warchestTrailMonthsTakenOrChicken[mission] == -TRCH_PENALTY_MONTHS) {
                     this->warchestTrailStartDatesInMonths[mission] = this->warchestTrailYearReached;
-                    this->warchestTrailYearReached += 1200;
+                    this->warchestTrailYearReached += TRCH_PENALTY_MONTHS;
                     continue;
                 }
                 if (this->warchestTrailMonthsTakenOrChicken[mission] < 0) {
@@ -58,9 +60,9 @@ namespace Game {
         if (trailNumber == 0 || trailNumber == 3) {
             int mission;
             for (mission = 0; mission < 20; ++mission) {
-                if (this->extremeTrailMonthsTakenOrChicken[mission] == -1200) {
+                if (this->extremeTrailMonthsTakenOrChicken[mission] == -TRCH_PENALTY_MONTHS) {
                     this->extremeTrailStartDatesInMonths[mission] = this->extremeTrailYearReached;
-                    this->extremeTrailYearReached += 1200;
+                    this->extremeTrailYearReached += TRCH_PENALTY_MONTHS;
                     continue;
                 }
                 if (this->extremeTrailMonthsTakenOrChicken[mission] < 0) {

@@ -1,6 +1,7 @@
 #include "../LandscapeState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/LandscapeStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 
@@ -22,7 +23,7 @@ namespace Map {
             }
             DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                 x, y, this->trees[treeID].xPosition, this->trees[treeID].yPosition);
-            if (DAT_DirectionAlgorithmState.distanceHigh < 4) {
+            if (DAT_DirectionAlgorithmState.distanceHigh < CRWT_TREE_RANGE) {
                 this->trees[treeID].hasCrow = 1;
             }
         }

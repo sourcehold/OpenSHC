@@ -9,6 +9,7 @@
 #include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 #include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -73,7 +74,8 @@ namespace Map {
             anchorY = DAT_BuildingsState.buildings[buildingID].y;
         }
 
-        int const enemyDistance = DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY ? 15 : 30;
+        int const enemyDistance
+            = DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY ? DLED_MULTIPLAYER : DLED_SOLITARY;
         if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
             && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
             && DAT_PathFindingState.isEnemyUnitWithinDistance(playerID, anchorX, anchorY, enemyDistance)) {

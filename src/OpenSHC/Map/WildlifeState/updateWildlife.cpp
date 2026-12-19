@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Map/WildlifeStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 
@@ -36,14 +37,14 @@ namespace Map {
         for (int y = 0; y < 40; y++) {
             for (int x = 0; x < 40; x++) {
                 if (this->grid[x][y].unstalkedUnitCount) {
-                    this->floodFillField13FromCell(x, y, 2);
+                    this->floodFillField13FromCell(x, y, WLDG_UNIT_STRENGTH);
                 } else if (this->grid[x][y].buildingTiles) {
-                    this->floodFillField13FromCell(x, y, 2);
+                    this->floodFillField13FromCell(x, y, WLDG_BUILDING_STRENGTH);
                 } else if (this->grid[x][y].lionCount) {
-                    this->floodFillField13FromCell(x, y, 3);
+                    this->floodFillField13FromCell(x, y, WLDG_LION_STRENGTH);
                 }
                 if (this->grid[x][y].farmFieldTiles) {
-                    this->floodFillField20FromCell(x, y, 6);
+                    this->floodFillField20FromCell(x, y, WLDG_FARM_FIELD_STRENGTH);
                 }
             }
         }

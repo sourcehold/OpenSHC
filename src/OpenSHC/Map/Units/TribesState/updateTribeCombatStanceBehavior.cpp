@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -85,11 +86,13 @@ namespace Map {
                                     - DAT_UnitsState.units[enemyUnitID].microYPosition;
                                 index = DAT_UnitsState.units[targetUnitID].microXPosition
                                     - DAT_UnitsState.units[enemyUnitID].microXPosition;
-                                // closer than 500 micro units
-                                if (index * index + unitID2 * unitID2 < 500 * 500) {
-                                    // one tick before the aggressive stance counter below reaches 60
+                                // within the aggressive stance's engage distance
+                                if (index * index + unitID2 * unitID2
+                                    < TCST_AGGRESSIVE_ENGAGE_MICRO_DISTANCE * TCST_AGGRESSIVE_ENGAGE_MICRO_DISTANCE) {
+                                    // one tick before the aggressive stance check below
                                     if (this->tribes[tribeID].behaviorTickCounter == 0
-                                        && this->tribes[tribeID].aggressiveStanceCounter == 59) {
+                                        && this->tribes[tribeID].aggressiveStanceCounter
+                                            == TCST_AGGRESSIVE_CHECK_TICKS - 1) {
                                         // the idle melee check sits out of line behind gotos: a flag with the check
                                         // after the loop costs 2.3 points (83.7 -> 81.4), inlined in the loop
                                         // quick_diff 0.88 -> 0.76
@@ -146,7 +149,7 @@ namespace Map {
               [esi + 0x56]`, `cmp ax, 0x32`, signed `jle`). A fresh read of the ushort
               field folds into `cmp word ptr [mem]` instead, and the test is unsigned.
              */
-            if (*counter > 50) {
+            if (*counter > TCST_RALLY_CHECK_TICKS) {
                 /*
                   The rallying arm comes first: `xor ebx, ebx; cmp word ptr [esi + 0x22e],
                   bx; je 0x109` jumps away when the flag is clear, so the tribe-is-rallying
@@ -179,13 +182,15 @@ namespace Map {
                                 || targetUnitType == Map::Units::UT_A_ARCHER
                                 || targetUnitType == Map::Units::UT_A_SLINGER
                                 || targetUnitType == Map::Units::UT_A_FIRETHROWER) {
-                                if (DAT_UnitsState.units[targetUnitID].closestEnemyMicroDistance > 432) {
+                                if (DAT_UnitsState.units[targetUnitID].closestEnemyMicroDistance
+                                    > TCST_RALLY_RANGED_ENEMY_MICRO_DISTANCE) {
                                     this->giveTribeMoveInstruction(
                                         tribeID, x1, y1, 0, 0, Map::Units::Instructions::UMSE_0);
                                 }
                             } else if (targetUnitType == Map::Units::UT_A_HARCHER) {
                                 this->giveUnitSelectionMoveInstructionNoMatchedSpeed(tribeID, x1, y1, 0, 0);
-                            } else if (DAT_UnitsState.units[targetUnitID].closestEnemyMicroDistance > 96
+                            } else if (DAT_UnitsState.units[targetUnitID].closestEnemyMicroDistance
+                                    > TCST_RALLY_MELEE_ENEMY_MICRO_DISTANCE
                                 || this->tribes[tribeID].unitStance != Map::Units::Behavior::USE_AGGRESSIVE) {
                                 this->giveUnitSelectionMoveInstructionNoMatchedSpeed(tribeID, x1, y1, 0, 0);
                             }
@@ -200,7 +205,7 @@ namespace Map {
                           reset and the arm entered on every tick. The original's
                           `cmp ax, 0x3c; jl` skips the whole arm.
                          */
-                        if (*counter >= 60) {
+                        if (*counter >= TCST_AGGRESSIVE_CHECK_TICKS) {
                             short const tribeSize = this->tribes[tribeID].size;
                             this->tribes[tribeID].aggressiveStanceCounter = 0;
                             // a tribe with an idle melee unit does not look for a building
@@ -237,7 +242,8 @@ namespace Map {
                                 } while (index < this->tribes[tribeID].size);
                             }
                             if (!idleMelee) {
-                                DAT_PathFindingState.aggressiveStanceTargetBuildingAtRange(targetUnitID, 15);
+                                DAT_PathFindingState.aggressiveStanceTargetBuildingAtRange(
+                                    targetUnitID, TCST_AGGRESSIVE_BUILDING_RANGE);
                                 if (DAT_PathFindingState.ALG_ResultTile) {
                                     short const buildingID
                                         = DAT_TileMapState.BuildingLayer[DAT_PathFindingState.ALG_ResultTile];

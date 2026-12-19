@@ -1,6 +1,7 @@
 #include "../WildlifeState.func.hpp"
 
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/WildlifeStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
 
@@ -10,13 +11,13 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052D690
     BOOLEnum WildlifeState::isAttackStagingCandidateCell(int cellX, int cellY)
     {
-        if (this->grid[cellX][cellY].unclaimedArea > 8) {
+        if (this->grid[cellX][cellY].unclaimedArea > ASCL_MAX_IMPASSABLE_TILES) {
             return FALSE;
         }
-        if (this->grid[cellX][cellY].trees > 4) {
+        if (this->grid[cellX][cellY].trees > ASCL_MAX_TREES) {
             return FALSE;
         }
-        if (this->grid[cellX][cellY].firstMember < 50) {
+        if (this->grid[cellX][cellY].firstMember < ASCL_MIN_MAP_TILES) {
             return FALSE;
         }
         for (int direction = OpenSHC::Map::Enums::CD_NORTH; direction < OpenSHC::Map::Enums::CD_UPPER_LIMIT;

@@ -1,5 +1,6 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -27,9 +28,9 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].taxesSetting = 2;
             if (DAT_GameState.playerDataArray[playerID].totalFood <= 0)
                 DAT_GameState.playerDataArray[playerID].rationsSetting = 0;
-            else if (DAT_GameState.playerDataArray[playerID].totalFood <= 4)
+            else if (DAT_GameState.playerDataArray[playerID].totalFood <= ATXR_CRITICAL_NORMAL_RATIONS_MAX_FOOD)
                 DAT_GameState.playerDataArray[playerID].rationsSetting = 2;
-            else if (DAT_GameState.playerDataArray[playerID].totalFood <= 8)
+            else if (DAT_GameState.playerDataArray[playerID].totalFood <= ATXR_CRITICAL_EXTRA_RATIONS_MAX_FOOD)
                 DAT_GameState.playerDataArray[playerID].rationsSetting = 3;
             else
                 DAT_GameState.playerDataArray[playerID].rationsSetting = 4;
@@ -41,7 +42,7 @@ namespace AI {
 
             if (DAT_GameState.playerDataArray[playerID].totalFood <= 0)
                 DAT_GameState.playerDataArray[playerID].rationsSetting = 0;
-            else if (DAT_GameState.playerDataArray[playerID].totalFood <= 10)
+            else if (DAT_GameState.playerDataArray[playerID].totalFood <= ATXR_LOW_NORMAL_RATIONS_MAX_FOOD)
                 DAT_GameState.playerDataArray[playerID].rationsSetting = 2;
             else
                 DAT_GameState.playerDataArray[playerID].rationsSetting = 3;
@@ -51,12 +52,12 @@ namespace AI {
         } else if (DAT_GameState.playerDataArray[playerID].aiPopularityDecisionValue == 0) {
             if (DAT_GameState.playerDataArray[playerID].taxesSetting < this->aics[aicIndex].taxesMax) {
                 int lowerTaxesLimit;
-                if (DAT_GameState.playerDataArray[playerID].previousAvailablePeasants >= 15)
-                    lowerTaxesLimit = 6;
-                else if (DAT_GameState.playerDataArray[playerID].previousAvailablePeasants >= 10)
-                    lowerTaxesLimit = 5;
+                if (DAT_GameState.playerDataArray[playerID].previousAvailablePeasants >= ATXR_MANY_PEASANTS)
+                    lowerTaxesLimit = ATXR_MANY_PEASANTS_MIN_TAXES;
+                else if (DAT_GameState.playerDataArray[playerID].previousAvailablePeasants >= ATXR_SOME_PEASANTS)
+                    lowerTaxesLimit = ATXR_SOME_PEASANTS_MIN_TAXES;
                 else
-                    lowerTaxesLimit = 4;
+                    lowerTaxesLimit = ATXR_FEW_PEASANTS_MIN_TAXES;
 
                 if (DAT_GameState.playerDataArray[playerID].storedPopularityPercent <= popularity)
                     DAT_GameState.playerDataArray[playerID].taxesSetting++;
@@ -66,7 +67,7 @@ namespace AI {
                 DAT_GameState.playerDataArray[playerID].taxesSetting = this->aics[aicIndex].taxesMax;
             }
 
-            if (DAT_GameState.playerDataArray[playerID].totalFood <= 10) {
+            if (DAT_GameState.playerDataArray[playerID].totalFood <= ATXR_HIGH_NO_RATIONS_MAX_FOOD) {
                 DAT_GameState.playerDataArray[playerID].rationsSetting = 0;
             } else {
                 DAT_GameState.playerDataArray[playerID].rationsSetting = 2;

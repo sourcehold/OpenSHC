@@ -4,6 +4,7 @@
 #include "OpenSHC/Game.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -66,7 +67,8 @@ namespace Game {
             DAT_GameSynchronyState.finalResults.finalKillMatrix[enemyPlayerID][playerID]++;
             if (DAT_GameState.mapAndTime.playerTeams[enemyPlayerID] != DAT_GameState.mapAndTime.playerTeams[playerID]) {
                 if (DAT_UnitsState.units[unitID].killedByFire != 0) {
-                    DAT_GameSynchronyState.finalResults.finalTroopsKilledWeighted[enemyPlayerID] += lossValue / 4;
+                    DAT_GameSynchronyState.finalResults.finalTroopsKilledWeighted[enemyPlayerID]
+                        += lossValue / KSC_FIRE_KILL_DIVISOR;
                 } else {
                     DAT_GameSynchronyState.finalResults.finalTroopsKilledWeighted[enemyPlayerID] += lossValue;
                 }

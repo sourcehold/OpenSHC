@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Random/RNG.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AINervousDestroyBuildingCategory.hpp"
 #include "OpenSHC/AI/AINervousDestroyBuildingCategoryInt.hpp"
 #include "OpenSHC/AI/AIRecruitUnitChoice.hpp"
@@ -46,46 +47,46 @@ namespace AI {
 
         int _currentGold = DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD];
         DAT_GameState.playerDataArray[playerID].aiStrengthState = 0;
-        if (_currentGold < 200) {
+        if (_currentGold < ASSC_GOLD_MEDIUM) {
             DAT_GameState.playerDataArray[playerID].aiStrengthState = 0;
-        } else if (_currentGold < 2000) {
-            DAT_GameState.playerDataArray[playerID].aiStrengthState = 1;
+        } else if (_currentGold < ASSC_GOLD_HIGH) {
+            DAT_GameState.playerDataArray[playerID].aiStrengthState = ASSC_GOLD_MEDIUM_POINTS;
         } else {
-            DAT_GameState.playerDataArray[playerID].aiStrengthState = 2;
+            DAT_GameState.playerDataArray[playerID].aiStrengthState = ASSC_GOLD_HIGH_POINTS;
         }
 
         int _currentPopulation = DAT_GameState.playerDataArray[playerID].currentPopulation;
-        if (_currentPopulation >= 15) {
-            if (_currentPopulation < 40) {
-                DAT_GameState.playerDataArray[playerID].aiStrengthState += 1;
+        if (_currentPopulation >= ASSC_POPULATION_MEDIUM) {
+            if (_currentPopulation < ASSC_POPULATION_HIGH) {
+                DAT_GameState.playerDataArray[playerID].aiStrengthState += ASSC_POPULATION_MEDIUM_POINTS;
             } else {
-                DAT_GameState.playerDataArray[playerID].aiStrengthState += 2;
+                DAT_GameState.playerDataArray[playerID].aiStrengthState += ASSC_POPULATION_HIGH_POINTS;
             }
         }
 
         int _totalFood = DAT_GameState.playerDataArray[playerID].totalFood;
-        if (_totalFood >= 20) {
-            if (_totalFood < 200) {
-                DAT_GameState.playerDataArray[playerID].aiStrengthState += 1;
+        if (_totalFood >= ASSC_FOOD_MEDIUM) {
+            if (_totalFood < ASSC_FOOD_HIGH) {
+                DAT_GameState.playerDataArray[playerID].aiStrengthState += ASSC_FOOD_MEDIUM_POINTS;
             } else {
-                DAT_GameState.playerDataArray[playerID].aiStrengthState += 2;
+                DAT_GameState.playerDataArray[playerID].aiStrengthState += ASSC_FOOD_HIGH_POINTS;
             }
         }
 
         int _totalTroopCount = DAT_GameState.playerDataArray[playerID].totalAttackTroops
             + DAT_GameState.playerDataArray[playerID].totalRaidingTroops
             + DAT_GameState.playerDataArray[playerID].totalDefensiveTroops;
-        if (_totalTroopCount >= 8) {
-            if (_totalTroopCount < 40) {
-                DAT_GameState.playerDataArray[playerID].aiStrengthState += 2;
+        if (_totalTroopCount >= ASSC_TROOPS_MEDIUM) {
+            if (_totalTroopCount < ASSC_TROOPS_HIGH) {
+                DAT_GameState.playerDataArray[playerID].aiStrengthState += ASSC_TROOPS_MEDIUM_POINTS;
             } else {
-                DAT_GameState.playerDataArray[playerID].aiStrengthState += 4;
+                DAT_GameState.playerDataArray[playerID].aiStrengthState += ASSC_TROOPS_HIGH_POINTS;
             }
         }
 
-        if (DAT_GameState.playerDataArray[playerID].aiStrengthState <= 2) {
+        if (DAT_GameState.playerDataArray[playerID].aiStrengthState <= ASSC_WEAK_MAX) {
             DAT_GameState.playerDataArray[playerID].aiStrengthFeeling = OpenSHC::AI::AIST_WEAK;
-        } else if (DAT_GameState.playerDataArray[playerID].aiStrengthState <= 7) {
+        } else if (DAT_GameState.playerDataArray[playerID].aiStrengthState <= ASSC_DEFAULT_MAX) {
             DAT_GameState.playerDataArray[playerID].aiStrengthFeeling = OpenSHC::AI::AIST_DEFAULT;
         } else {
             DAT_GameState.playerDataArray[playerID].aiStrengthFeeling = OpenSHC::AI::AIST_STRONG;
@@ -113,7 +114,7 @@ namespace AI {
             int _random = SEC_RNG.currentNumber2 % _totalRecruitProb;
             SEC_RNG.nextRandomNumber2();
 
-            if ((int)DAT_GameCore.mapTimeInTicks < 4800) {
+            if ((int)DAT_GameCore.mapTimeInTicks < ASSC_DEFENSIVE_ONLY_TICKS) {
                 _aiRecruitUnitChoice = OpenSHC::AI::AIRUC_DEFENSIVE;
             } else if (_random < _recruitProbDefensive) {
                 _aiRecruitUnitChoice = OpenSHC::AI::AIRUC_DEFENSIVE;
@@ -156,19 +157,21 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].aiStrengthFeeling = OpenSHC::AI::AIST_WEAK;
             DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState = OpenSHC::AI::AIRUC_DEFENSIVE;
 
-            if (_gold > 500) {
-                if (_gold > 2500) {
+            if (_gold > ANAC_LOW_GOLD) {
+                if (_gold > ANAC_SHARE_GOLD) {
                     DAT_GameState.playerDataArray[playerID].aiStateCounter++;
                     if ((DAT_GameState.playerDataArray[playerID].aiStateCounter & 1)
-                        && DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy <= 20) {
-                        this->shareGoldAmongTeamMembers(playerID, _gold / 10);
+                        && DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy
+                            <= ANAC_SHARE_MAX_TEAM_STRENGTH) {
+                        this->shareGoldAmongTeamMembers(playerID, _gold / ANAC_SHARE_DIVISOR);
                     }
                 }
-            } else if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker <= 7) {
+            } else if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker <= ANAC_DEMOLISH_FROM) {
                 this->destroyAnyBuildingInCategory(playerID, OpenSHC::AI::AINDBC_FEAR_FACTOR_BUILDINGS);
                 this->destroyAnyBuildingInCategory(playerID, OpenSHC::AI::AINDBC_WORKSHOPS_AND_RELIGIOUS_BUILDINGS);
-            } else if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker <= 5) {
-                // unreachable in the original as well: anything <= 5 is already handled by the <= 7 branch
+            } else if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker
+                <= ANAC_DEMOLISH_RESOURCES_FROM) {
+                // unreachable in the original as well: the branch above already takes these values
                 this->destroyAnyBuildingInCategory(playerID, OpenSHC::AI::AINDBC_RESOURCE_BUILDINGS);
             }
 
@@ -185,31 +188,32 @@ namespace AI {
                 return;
             }
 
-            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[OpenSHC::Game::Resources::RT_WOOD] = 20;
+            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[OpenSHC::Game::Resources::RT_WOOD]
+                = ASSH_WOOD;
             DAT_GameState.playerDataArray[playerID].aiStrengthFeeling = OpenSHC::AI::AIST_WEAK;
             DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState = OpenSHC::AI::AIRUC_DEFENSIVE;
 
-            if (_destroyChoice == 8) {
+            if (_destroyChoice == ASSH_DESTROY_FEAR_FACTOR_BUILDINGS) {
                 this->destroyAnyBuildingInCategory(playerID, OpenSHC::AI::AINDBC_FEAR_FACTOR_BUILDINGS);
-            } else if (_destroyChoice == 7) {
+            } else if (_destroyChoice == ASSH_DESTROY_WORKSHOPS) {
                 this->destroyAnyBuildingInCategory(playerID, OpenSHC::AI::AINDBC_WORKSHOPS_AND_RELIGIOUS_BUILDINGS);
-            } else if (_destroyChoice == 6) {
+            } else if (_destroyChoice == ASSH_DESTROY_MILITARY_BUILDINGS) {
                 this->destroyAnyBuildingInCategory(playerID, OpenSHC::AI::AINDBC_GATEHOUSES_TOWERS_GUILDS);
                 this->destroyAnyBuildingInCategory(playerID, OpenSHC::AI::AINDBC_BARRACKS_MERCPOST_STABLES);
                 this->destroyAnyBuildingInCategory(playerID, OpenSHC::AI::AINDBC_WATER_BUILDINGS);
-            } else if (_destroyChoice == 5) {
+            } else if (_destroyChoice == ASSH_DESTROY_RESOURCE_BUILDINGS) {
                 this->destroyAnyBuildingInCategory(playerID, OpenSHC::AI::AINDBC_RESOURCE_BUILDINGS);
-            } else if (_destroyChoice == 4) {
+            } else if (_destroyChoice == ASSH_DESTROY_FARMS) {
                 this->destroyAnyBuildingInCategory(playerID, OpenSHC::AI::AINDBC_FARMS);
             }
 
             DAT_GameState.playerDataArray[playerID].aiBuildingDestroyChoiceTracker--;
         } else if (this->teamIsWeakRelativeToEnemy(playerID, FALSE)) {
             this->playNervous2BikFromPlayer(playerID);
-            DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker = 8;
+            DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker = ANAC_DURATION;
             DAT_GameState.playerDataArray[playerID].aiStateCounter = 0;
         } else if (this->hasNotEnoughSupplies(playerID)) {
-            DAT_GameState.playerDataArray[playerID].aiBuildingDestroyChoiceTracker = 8;
+            DAT_GameState.playerDataArray[playerID].aiBuildingDestroyChoiceTracker = ASSH_DESTROY_COUNTDOWN;
         }
     }
 }

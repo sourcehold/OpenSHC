@@ -1,5 +1,6 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -31,7 +32,7 @@ namespace AI {
                     continue;
 
                 activeTribes++;
-                if (DAT_TribesState.tribes[tribeID].percentageMoving < 20)
+                if (DAT_TribesState.tribes[tribeID].percentageMoving < ATAP_RALLIED_BELOW)
                     rallyingTribes++;
             }
         }

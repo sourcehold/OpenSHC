@@ -3,6 +3,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/Buildings/Enums/GiveBackResourceSource.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -29,7 +30,7 @@ namespace Map {
             }
             int percentage = returnPercentage;
             if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
-                percentage = 100;
+                percentage = DBRF_SIEGE_THAT_PERCENTAGE;
             }
 
             if (buildingIDORIfNegResourceType == Enums::GBRS_WALL_STONE) {
@@ -38,7 +39,8 @@ namespace Map {
                     ++DAT_GameState.playerDataArray[playerID].startResources[OpenSHC::Game::Resources::RT_STONE];
                     return;
                 }
-                DAT_GameState.playerDataArray[playerID].stoneGainedFraction += percentage * 2 / 100;
+                DAT_GameState.playerDataArray[playerID].stoneGainedFraction
+                    += percentage * DBRF_WALL_STONE_QUARTERS / 100;
                 int const stone = DAT_GameState.playerDataArray[playerID].stoneGainedFraction / 4;
                 DAT_GameState.playerDataArray[playerID].stoneGainedFraction -= stone * 4;
                 if (!DAT_BuildingsState.processResourceGain(playerID, OpenSHC::Game::Resources::RT_STONE, stone)) {
@@ -47,7 +49,7 @@ namespace Map {
                 return;
             }
             if (buildingIDORIfNegResourceType == Enums::GBRS_WOOD) {
-                DAT_GameState.playerDataArray[playerID].woodGainedFraction += percentage * 2 / 100;
+                DAT_GameState.playerDataArray[playerID].woodGainedFraction += percentage * DBRF_WOOD_QUARTERS / 100;
                 int const wood = DAT_GameState.playerDataArray[playerID].woodGainedFraction / 4;
                 DAT_GameState.playerDataArray[playerID].woodGainedFraction -= wood * 4;
                 if (!DAT_BuildingsState.processResourceGain(playerID, OpenSHC::Game::Resources::RT_WOOD, wood)) {

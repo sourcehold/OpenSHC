@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/Bink/AIMessageQueue.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -25,7 +26,7 @@ namespace AI {
             return;
         }
 
-        DAT_GameState.playerDataArray[playerID].anger2BikCooldown = 96;
+        DAT_GameState.playerDataArray[playerID].anger2BikCooldown = AMCD_ANGER2;
         if (targetPlayerID != DAT_GameSynchronyState.currentPlayerSlotID) {
             return;
         }

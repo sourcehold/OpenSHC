@@ -8,6 +8,8 @@
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
@@ -66,11 +68,11 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].surroundingsRevealed = 1;
             int const half = (int)DAT_BuildingsState.buildings[DAT_CurrentBuildingID].widthOrHeight / 2;
             int const centerX = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + half;
-            int const xEnd = centerX + 8;
+            int const xEnd = centerX + Buildings::OPAP_RECRUIT_RADIUS;
             int const centerY = half + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y;
-            int const yStart = centerY - 8;
-            int const yEnd = centerY + 8;
-            for (int x = centerX - 8; x < xEnd; ++x) {
+            int const yStart = centerY - Buildings::OPAP_RECRUIT_RADIUS;
+            int const yEnd = centerY + Buildings::OPAP_RECRUIT_RADIUS;
+            for (int x = centerX - Buildings::OPAP_RECRUIT_RADIUS; x < xEnd; ++x) {
                 for (int y = yStart; y < yEnd; ++y) {
                     // Faithful to the original, which tests the map cell at (x, x) rather than (x, y)
                     if ((uint)x <= 399 && DAT_ViewportRenderState.validTiles[x * 400 + x] != 0) {
@@ -98,11 +100,11 @@ namespace Map {
             tribeID = 0;
         }
 
-        // Keep 6-7 archers in the outpost's garrison slots
+        // Keep the outpost's garrison slots filled with archers
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].garrisonTarget_OR_tetheredUnitCount > 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer -= 1;
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer < 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = 1200;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = Buildings::OPG_TICKS_BETWEEN_CHECKS;
                 int aliveUnits = 0;
                 for (int i = 0; i < 4; ++i) {
                     if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitID[i] > 0
@@ -139,11 +141,13 @@ namespace Map {
                         for (int attempt = 0; attempt < 15; ++attempt) {
                             int const x = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x
                                 + (int)DAT_BuildingsState.buildings[DAT_CurrentBuildingID].widthOrHeight / 2
-                                + SEC_RNG.currentNumber2 % 14 - 7;
+                                + SEC_RNG.currentNumber2 % Buildings::OPAP_DESTINATION_RANGE
+                                - Buildings::OPAP_DESTINATION_OFFSET;
                             SEC_RNG.nextRandomNumber2();
                             int const y = (int)DAT_BuildingsState.buildings[DAT_CurrentBuildingID].widthOrHeight / 2
-                                + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y + SEC_RNG.currentNumber2 % 14
-                                - 7;
+                                + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y
+                                + SEC_RNG.currentNumber2 % Buildings::OPAP_DESTINATION_RANGE
+                                - Buildings::OPAP_DESTINATION_OFFSET;
                             SEC_RNG.nextRandomNumber2();
                             if ((uint)x > 399 || (uint)y > 399
                                 || DAT_ViewportRenderState.validTiles[y * 400 + x] == 0) {
@@ -208,20 +212,21 @@ namespace Map {
             }
         } else {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].garrisonTarget_OR_tetheredUnitCount
-                = SEC_RNG.currentNumber2 % 2 + 6;
+                = SEC_RNG.currentNumber2 % Buildings::OPG_RANDOM_RANGE + Buildings::OPG_MIN_SIZE;
             SEC_RNG.nextRandomNumber2();
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = 1200;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = Buildings::OPG_TICKS_BETWEEN_CHECKS;
         }
 
         // Without a live tribe, wait, then pick one of the unit types enabled in outpostRelatedUnk1 and start a tribe
         if (tribeID == 0) {
-            int delay = 2000 - DAT_BuildingsState.buildings[DAT_CurrentBuildingID].waveDelayReduction;
+            int delay
+                = Buildings::OPW_BASE_DELAY - DAT_BuildingsState.buildings[DAT_CurrentBuildingID].waveDelayReduction;
             if (DAT_GameSynchronyState.currentGameMode != 0 && DAT_GameSynchronyState.currentGameMode != 99) {
-                if (delay < 400) {
-                    delay = 400;
+                if (delay < Buildings::OPW_MIN_DELAY_MULTIPLAYER) {
+                    delay = Buildings::OPW_MIN_DELAY_MULTIPLAYER;
                 }
-            } else if (delay < 100) {
-                delay = 100;
+            } else if (delay < Buildings::OPW_MIN_DELAY) {
+                delay = Buildings::OPW_MIN_DELAY;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer += 1;
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer < delay) {
@@ -325,7 +330,7 @@ namespace Map {
             SEC_RNG.nextRandomNumber2();
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].catapultPending = 1;
             DAT_TribesState.tribes[tribeID].tribeSubtype1 = DAT_BuildingDefinedData.SpawnUnitProperties[index][12];
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer = 2000;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer = Buildings::OPW_FIRST_BATCH_TIMER;
         }
 
         // Grow the tribe one batch at a time, then send it off once it is full
@@ -335,15 +340,18 @@ namespace Map {
             interval = DAT_BuildingDefinedData.SpawnUnitProperties[index][1];
         }
         if (DAT_GameSynchronyState.currentGameMode != 0 && DAT_GameSynchronyState.currentGameMode != 99
-            && interval < 50) {
-            interval = 50;
+            && interval < Buildings::OPW_MIN_INTERVAL_MULTIPLAYER) {
+            interval = Buildings::OPW_MIN_INTERVAL_MULTIPLAYER;
         }
-        int const percent = 100 - DAT_BuildingsState.buildings[DAT_CurrentBuildingID].sizeSetting * 15;
+        int const percent = 100
+            - DAT_BuildingsState.buildings[DAT_CurrentBuildingID].sizeSetting
+                * Buildings::OPW_INTERVAL_PERCENT_PER_SIZE;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer += 1;
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer < percent * interval / 100) {
             return;
         }
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer = SEC_RNG.currentNumber2 % 40;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer
+            = SEC_RNG.currentNumber2 % Buildings::OPW_RANDOM_TIMER_START;
         SEC_RNG.nextRandomNumber2();
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].delaySetting > 0
             && DAT_TribesState.tribes[tribeID].size
@@ -400,17 +408,17 @@ namespace Map {
             switch (unitType) {
             case OpenSHC::Map::Units::UT_S_CATAPULT:
             case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                crew = 2;
+                crew = Buildings::SECR_CATAPULT;
                 break;
             case OpenSHC::Map::Units::UT_S_TREBUCHET:
-                crew = 3;
+                crew = Buildings::SECR_TREBUCHET;
                 break;
             case OpenSHC::Map::Units::UT_S_TOWER:
             case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
-                crew = 4;
+                crew = Buildings::SECR_SIEGE_TOWER;
                 break;
             case OpenSHC::Map::Units::UT_S_SHIELD:
-                crew = 1;
+                crew = Buildings::SECR_PORTABLE_SHIELD;
                 break;
             }
             for (int i = 0; i < crew; ++i) {
@@ -437,8 +445,10 @@ namespace Map {
             DAT_AICState.aiRegisterTribeAndAssignTarget(
                 tribeID, DAT_BuildingsState.buildings[DAT_CurrentBuildingID].tribeUID);
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].tribeID = 0;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].waveDelayReduction += 100;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnIntervalReduction += 4;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].waveDelayReduction
+                += Buildings::OPW_DELAY_REDUCTION_PER_WAVE;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnIntervalReduction
+                += Buildings::OPW_INTERVAL_REDUCTION_PER_WAVE;
         }
     }
 

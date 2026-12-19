@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/LandscapeState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AITypeInt.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -34,9 +35,9 @@ namespace AI {
         int const aicIndex = DAT_GameState.playerDataArray[playerID].aiType - 1;
         int extraDistance;
         if (aicIndex == OpenSHC::AI::AIT_SULTAN - 1) {
-            extraDistance = 8;
+            extraDistance = AAED_SULTAN;
         } else {
-            extraDistance = 20;
+            extraDistance = AAED_OTHER;
         }
         DAT_PathFindingState.findLinkageBasedPathOrWalkRadius(DAT_GameState.playerDataArray[playerID].shortestDistanceX,
             DAT_GameState.playerDataArray[playerID].shortestDistanceY, -1, -1, 10000, FALSE);

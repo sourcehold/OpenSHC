@@ -1,6 +1,7 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -10,15 +11,15 @@ namespace Map {
     {
         switch (this->mapSize) {
         case MC_MAP_SIZE_160:
-            return 45;
+            return CBRG_MAP_SIZE_160;
         case MC_MAP_SIZE_200:
-            return 50;
+            return CBRG_MAP_SIZE_200;
         case MC_MAP_SIZE_300:
-            return 60;
+            return CBRG_MAP_SIZE_300;
         case MC_MAP_SIZE_400:
-            return 70;
+            return CBRG_MAP_SIZE_400;
         }
-        return 70;
+        return CBRG_OTHER_MAP_SIZE;
     }
 
 }

@@ -5,6 +5,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 #include "OpenSHC/Map/TileMapState/NeighbourFlagsGlobalAsm.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -59,11 +60,11 @@ namespace Map {
         int const baseTile = tile;
         uint const baseY = yParam;
         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-            moatEnemyDistance = 15;
-            moatOpponentRange = 7;
+            moatEnemyDistance = PLED_UNIT_MULTIPLAYER;
+            moatOpponentRange = PLED_BUILDING_MULTIPLAYER;
         } else {
-            moatEnemyDistance = 30;
-            moatOpponentRange = 30;
+            moatEnemyDistance = PLED_UNIT_SOLITARY;
+            moatOpponentRange = PLED_BUILDING_SOLITARY;
         }
 
         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR && flags1 != L_MOAT
@@ -368,8 +369,8 @@ namespace Map {
                     continue;
                 }
                 if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-                    if (DAT_PathFindingState.isOpponentBuildingInRange(
-                            playerID, x, yParam, moatOpponentRange, -1, -1, this->getCastleBuildRangeForMapSize() + 5)
+                    if (DAT_PathFindingState.isOpponentBuildingInRange(playerID, x, yParam, moatOpponentRange, -1, -1,
+                            this->getCastleBuildRangeForMapSize() + CBRG_OPPONENT_MARGIN)
                         != 0) {
                         continue;
                     }

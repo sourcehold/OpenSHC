@@ -8,6 +8,7 @@
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
+#include "OpenSHC/Map/MapPropertiesStateConstants.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
@@ -88,7 +89,7 @@ namespace Map {
                 for (int i = 1; i < countof(DAT_GameState.mapAndTime.emenyHitArray); ++i) {
                     hits += DAT_GameState.mapAndTime.emenyHitArray[i];
                 }
-                if (hits >= 8) {
+                if (hits >= MCHT_MISSION_16_ENEMY_HITS) {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 1;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 1),
@@ -110,7 +111,8 @@ namespace Map {
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 2),
                         (char*)s_good_soldier_nervous_bik_005aa81c, (char*)s_Ap_Milit22_wav_005aaa48);
-                    this->spawnAttackWaveForPlayer(2, 24, 5, 75, 10, 3);
+                    this->spawnAttackWaveForPlayer(
+                        2, 24, MCWV_MISSION_16_SPEARMEN, 75, MCWV_MISSION_16_ARABIAN_SWORDSMEN, 3);
                     DAT_GameState.playerDataArray[2].currentWaveRandomAttackingStrength = 0;
                     DAT_GameState.mapAndTime.yearCopy = DAT_GameState.mapAndTime.year;
                     DAT_GameState.mapAndTime.monthCopy = DAT_GameState.mapAndTime.month + 1;
@@ -179,7 +181,7 @@ namespace Map {
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 6),
                         (char*)s_good_soldier_nervous_bik_005aa81c, (char*)s_Ap_Milit26_wav_005aa9f0);
-                    this->spawnAttackWaveForPlayer(2, 72, 50, 71, 20, 3);
+                    this->spawnAttackWaveForPlayer(2, 72, MCWV_MISSION_17_SLINGERS, 71, MCWV_MISSION_17_SLAVES, 3);
                     DAT_GameState.playerDataArray[2].currentWaveRandomAttackingStrength = 0;
                 }
                 if (DAT_GameState.playerDataArray[2].lordKilledByPlayerID != 0) {
@@ -301,7 +303,8 @@ namespace Map {
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 14),
                         (char*)s_bad_soldier_taunt_bik_005a7824, (char*)s_Ap_Milit34_wav_005aa980);
-                    this->spawnAttackWaveForPlayer(2, 70, 8, 72, 22, 2);
+                    this->spawnAttackWaveForPlayer(
+                        2, 70, MCWV_MISSION_19_ARABIAN_ARCHERS, 72, MCWV_MISSION_19_SLINGERS, 2);
                     DAT_GameState.playerDataArray[2].currentWaveRandomAttackingStrength = 0;
                 }
                 if (DAT_GameState.playerDataArray[2].lordKilledByPlayerID != 0
@@ -332,7 +335,7 @@ namespace Map {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 5;
                 }
             } else if (DAT_GameState.mapAndTime.militaryCampaignStage == 3) {
-                if (DAT_GameState.mapAndTime.emenyHitArray[3] >= 15) {
+                if (DAT_GameState.mapAndTime.emenyHitArray[3] >= MCHT_MISSION_19_PLAYER_3_ENEMY_HITS) {
                     DAT_GameState.mapAndTime.militaryCampaignStage = 4;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 17),

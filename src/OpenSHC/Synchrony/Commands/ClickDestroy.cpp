@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/Synchrony/CommandsConstants.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
@@ -48,8 +49,9 @@ namespace Synchrony {
         }
         if (DAT_TileMapState.HeightLayer[DAT_GameSynchronyState.DAT_GameCommandParam0]
                 - DAT_TileMapState.DefaultHeightLayer[DAT_GameSynchronyState.DAT_GameCommandParam0]
-            <= 60) {
-            DAT_GameSynchronyState.DAT_GameCommandParam1 = (int)DAT_GameSynchronyState.DAT_GameCommandParam1 / 2;
+            <= OpenSHC::Synchrony::Commands::EWRF_LOW_WALL_MAX_HEIGHT) {
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = (int)DAT_GameSynchronyState.DAT_GameCommandParam1
+                / OpenSHC::Synchrony::Commands::EWRF_LOW_WALL_REFUND_DIVISOR;
         }
         DAT_BuildingsState.giveBackResourceForDestroyedBuilding(
             -1, DAT_GameSynchronyState.protocolInvokerPlayerID, DAT_GameSynchronyState.DAT_GameCommandParam1);

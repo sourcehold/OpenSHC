@@ -9,6 +9,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -109,22 +110,22 @@ namespace Map {
                     return FALSE;
                 }
                 if (tileDistance == 0) {
-                    _damage = 400;
+                    _damage = PCD_SAME_TILE;
                 } else if (tileDistance == 1) {
-                    _damage = 200;
+                    _damage = PCD_ADJACENT_TILE;
                 } else {
-                    _damage = 150;
+                    _damage = PCD_FURTHER_AWAY;
                 }
                 int const _healerCount = DAT_GameState.playerDataArray[this->units[unitID].owner].healerCount;
                 if (_healerCount >= 3) {
                     /* * 40 */
-                    _damage = (_damage * 40) / 100;
+                    _damage = (_damage * PCHP_THREE_OR_MORE_HEALERS) / 100;
                 } else if (_healerCount == 2) {
                     /* * 60 */
-                    _damage = (_damage * 60) / 100;
+                    _damage = (_damage * PCHP_TWO_HEALERS) / 100;
                 } else if (_healerCount == 1) {
                     /* * 80 */
-                    _damage = (_damage * 80) / 100;
+                    _damage = (_damage * PCHP_ONE_HEALER) / 100;
                 }
                 this->units[unitID].health -= _damage;
                 if (this->units[unitID].health <= 0) {
@@ -142,31 +143,31 @@ namespace Map {
             }
             int _unitHeight;
             if (_unitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
-                _unitHeight = tileDistance == 0 ? 80 : 40;
+                _unitHeight = tileDistance == 0 ? PHH_TREBUCHET_ON_ITS_TILE : PHH_TREBUCHET_NEARBY;
                 _unitIsSiegeEngine = TRUE;
             } else if (_unitType == OpenSHC::Map::Units::UT_S_TOWER) {
-                _unitHeight = 80;
+                _unitHeight = PHH_SIEGE_TOWER;
                 _unitIsSiegeEngine = TRUE;
             } else if (_unitType == OpenSHC::Map::Units::UT_S_CATAPULT) {
-                _unitHeight = 50;
+                _unitHeight = PHH_CATAPULT;
                 _unitIsSiegeEngine = TRUE;
             } else if (_unitType == OpenSHC::Map::Units::UT_S_SHIELD) {
-                _unitHeight = 90;
+                _unitHeight = PHH_PORTABLE_SHIELD;
                 _unitIsSiegeEngine = TRUE;
             } else if (_unitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM) {
-                _unitHeight = 40;
+                _unitHeight = PHH_BATTERING_RAM;
                 _unitIsSiegeEngine = TRUE;
             } else if (_unitType == OpenSHC::Map::Units::UT_S_MANGONEL) {
-                _unitHeight = 70;
+                _unitHeight = PHH_MANGONEL;
                 _unitIsSiegeEngine = TRUE;
             } else if (_unitType == OpenSHC::Map::Units::UT_S_BALLISTA) {
                 _unitIsSiegeEngine = TRUE;
-                _unitHeight = 42;
+                _unitHeight = PHH_BALLISTA;
             } else if (_unitType == OpenSHC::Map::Units::UT_S_FBALLISTA) {
                 _unitIsSiegeEngine = TRUE;
-                _unitHeight = 42;
+                _unitHeight = PHH_FIRE_BALLISTA;
             } else {
-                _unitHeight = 42;
+                _unitHeight = PHH_DEFAULT;
             }
             if (DAT_EntityState.entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_TREBUCHET
                 || DAT_EntityState.entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_CATAPULT
@@ -234,7 +235,7 @@ namespace Map {
                     _damage = DAT_UnitPropertiesDefinedData.ARROW_DAMAGE[_targetUnitType];
                     if (_targetUnitType == OpenSHC::Map::Units::UT_E_LADDER
                         && this->units[unitID].state.ladderman == OpenSHC::Map::Units::States::USLD_HOLDING_LADDER) {
-                        _damage /= 4;
+                        _damage /= MDD_LADDERMAN_HOLDING_LADDER;
                     }
                 } else if (_projectileType == OpenSHC::Map::Entities::ET_SLINGER) {
                     _damage = DAT_UnitPropertiesDefinedData.STONE_DAMAGE[this->units[unitID].unitType];
@@ -243,41 +244,41 @@ namespace Map {
                 }
                 _damage = this->computeDamageFearFactorBonus(_damage, DAT_EntityState.entityArray[entityID].owner);
                 if (_unitIsSiegeEngine) {
-                    _damage /= 2;
+                    _damage /= MDD_SIEGE_ENGINE;
                 }
                 if (this->units[unitID].isStalked == 0) {
-                    DAT_GameCore.battleIntensityAccumulator += 50;
+                    DAT_GameCore.battleIntensityAccumulator += BI_PER_PROJECTILE_HIT;
                 }
             } else {
                 if (_projectileType == OpenSHC::Map::Entities::ET_COW_FLYING) {
                     if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_LORD) {
-                        _damage = 50;
+                        _damage = FCD_LORD;
                     } else {
-                        /* flying cow: 50 against a shield, 500 against anything else */
-                        _damage = this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_SHIELD ? 50 : 500;
+                        _damage = this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_SHIELD ? FCD_PORTABLE_SHIELD
+                                                                                                   : FCD_OTHER;
                     }
                 } else if (_projectileType == OpenSHC::Map::Entities::ET_MANGONEL) {
                     UnitTypeShort const _targetUnitType = this->units[unitID].unitType;
                     if (_targetUnitType == OpenSHC::Map::Units::UT_LORD) {
-                        _damage = 50;
+                        _damage = MD_LORD;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_SHIELD) {
-                        _damage = 1500;
+                        _damage = MD_PORTABLE_SHIELD;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_BALLISTA) {
-                        _damage = 1000;
+                        _damage = MD_BALLISTA;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_FBALLISTA) {
-                        _damage = 1000;
+                        _damage = MD_FIRE_BALLISTA;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_MANGONEL) {
-                        _damage = 500;
+                        _damage = MD_MANGONEL;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_CATAPULT) {
-                        _damage = 5000;
+                        _damage = MD_CATAPULT;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
-                        _damage = 5000;
+                        _damage = MD_TREBUCHET;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM) {
-                        _damage = 10000;
+                        _damage = MD_BATTERING_RAM;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_TOWER) {
-                        _damage = 10000;
+                        _damage = MD_SIEGE_TOWER;
                     } else {
-                        _damage = 30000;
+                        _damage = MD_OTHER;
                     }
                 } else if (_projectileType == OpenSHC::Map::Entities::ET_BALLISTA) {
                     /*
@@ -286,39 +287,39 @@ namespace Map {
 
                     UnitTypeShort const _targetUnitType = this->units[unitID].unitType;
                     if (_targetUnitType == OpenSHC::Map::Units::UT_LORD) {
-                        _damage = 50;
+                        _damage = BD_LORD;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_SHIELD) {
-                        _damage = 500;
+                        _damage = BD_PORTABLE_SHIELD;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_BALLISTA) {
-                        _damage = 2000;
+                        _damage = BD_BALLISTA;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_MANGONEL) {
-                        _damage = 2000;
+                        _damage = BD_MANGONEL;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_FBALLISTA) {
-                        _damage = 2000;
+                        _damage = BD_FIRE_BALLISTA;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_CATAPULT) {
-                        _damage = 2500;
+                        _damage = BD_CATAPULT;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
-                        _damage = 4000;
+                        _damage = BD_TREBUCHET;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM) {
-                        _damage = 20000;
+                        _damage = BD_BATTERING_RAM;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_TOWER) {
-                        _damage = 20000;
+                        _damage = BD_SIEGE_TOWER;
                     } else {
-                        _damage = 10000;
+                        _damage = BD_OTHER;
                     }
                     if (DAT_EntityState.entityArray[entityID].isFireBallistaBolt != 0) {
                         /*
                           if is fire ballista
                          */
 
-                        _damage = (_damage * 2) / 3;
+                        _damage = (_damage * BD_FIRE_BALLISTA_BOLT_NUMERATOR) / BD_FIRE_BALLISTA_BOLT_DENOMINATOR;
                     }
                 } else {
-                    /* every other siege projectile: 50 against the lord, 30000 otherwise */
-                    _damage = this->units[unitID].unitType == OpenSHC::Map::Units::UT_LORD ? 50 : 30000;
+                    /* every other siege projectile */
+                    _damage = this->units[unitID].unitType == OpenSHC::Map::Units::UT_LORD ? SPD_LORD : SPD_OTHER;
                 }
-                DAT_GameCore.battleIntensityAccumulator += 50;
-                if (_damage > 20000) {
+                DAT_GameCore.battleIntensityAccumulator += BI_PER_PROJECTILE_HIT;
+                if (_damage > SPD_INSTANT_KILL_ABOVE) {
                     this->units[unitID].dying = 1;
                     if (_tribeID > 0) {
                         DAT_TribesState.tribes[_tribeID].predatorNearby = 1;
@@ -333,15 +334,15 @@ namespace Map {
                 }
             }
             if (DAT_EntityState.entityArray[entityID].startingHeight
-                < DAT_EntityState.entityArray[entityID].targetZ - 30) {
+                < DAT_EntityState.entityArray[entityID].targetZ - SFA_HEIGHT_DIFFERENCE) {
                 /* shot down from above */
                 if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_E_ENGINEER
                     && this->units[unitID].resourceToDeposit != 0) {
-                    _damage /= 20;
+                    _damage /= SFA_ENGINEER_CARRYING_DIVISOR;
                 } else if (_projectileType == OpenSHC::Map::Entities::ET_BALLISTA) {
-                    _damage /= 2;
+                    _damage /= SFA_BALLISTA_DIVISOR;
                 } else {
-                    _damage /= 3;
+                    _damage /= SFA_OTHER_DIVISOR;
                 }
             }
             this->units[unitID].health -= _damage;
@@ -349,12 +350,12 @@ namespace Map {
                 this->units[unitID].health = 0;
             }
             if (_shooterID != 0) {
-                if (this->units[unitID].underFireCounter < 1000) {
-                    this->units[unitID].underFireCounter += 200;
+                if (this->units[unitID].underFireCounter < UF_UNIT_COUNTER_LIMIT) {
+                    this->units[unitID].underFireCounter += UF_UNIT_COUNTER_PER_HIT;
                 }
                 /* the tribe remembers the last ten units that shot at it */
                 ++DAT_TribesState.tribes[_tribeID].attackerRingIndex;
-                DAT_TribesState.tribes[_tribeID].recentlyAttackedCountdown = 100;
+                DAT_TribesState.tribes[_tribeID].recentlyAttackedCountdown = UF_TRIBE_RECENTLY_ATTACKED_TICKS;
                 if (DAT_TribesState.tribes[_tribeID].attackerRingIndex >= 10) {
                     DAT_TribesState.tribes[_tribeID].attackerRingIndex = 0;
                 }

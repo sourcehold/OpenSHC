@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Map/Entities/EntityStateConstants.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
@@ -55,7 +56,7 @@ namespace Map {
                         DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                             DAT_BuildingsState.buildings[workplaceID].x, DAT_BuildingsState.buildings[workplaceID].y,
                             this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition);
-                        if (DAT_DirectionAlgorithmState.distanceHigh > 30) {
+                        if (DAT_DirectionAlgorithmState.distanceHigh > PCCU_HEALER_RANGE_FROM_WORKPLACE) {
                             continue;
                         }
                     }

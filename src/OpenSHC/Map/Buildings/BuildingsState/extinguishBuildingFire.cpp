@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -24,7 +25,7 @@ namespace Map {
             int const y = this->buildings[buildingID].y;
             int size = this->buildings[buildingID].widthOrHeight;
             this->buildings[buildingID].fireDuration = 0;
-            this->buildings[buildingID].cooldownTimer = 2000;
+            this->buildings[buildingID].cooldownTimer = BFC_AFTER_EXTINGUISHED;
             if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_WHEATFARM) {
                 size = 9;
             } else if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_HOPFARM) {

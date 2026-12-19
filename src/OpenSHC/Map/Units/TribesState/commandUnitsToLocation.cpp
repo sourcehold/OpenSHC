@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -43,7 +44,7 @@ namespace Map {
                     }
                     DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                         destinationX, destinationY, DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y);
-                    if (DAT_DirectionAlgorithmState.distanceHigh <= 4) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh <= TCMD_ALREADY_THERE) {
                         DAT_UnitsState.units[unitID].rallyRelatedFlag = TRUE;
                         continue;
                     }

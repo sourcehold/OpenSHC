@@ -1,6 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -14,37 +15,37 @@ namespace Map {
             *pGold = this->buildingCosts[buildingType].requiredGold;
             switch (commandBuildingType) {
             case Map::M_MAPPER_PEOPLE_ARCHERS:
-                *pGold = 12;
+                *pGold = UGP_ARCHER;
                 break;
             case Map::M_MAPPER_PEOPLE_SPEARMEN:
-                *pGold = 8;
+                *pGold = UGP_SPEARMAN;
                 break;
             case Map::M_MAPPER_PEOPLE_PIKEMEN:
             case Map::M_MAPPER_PEOPLE_MACEMEN:
             case Map::M_MAPPER_PEOPLE_XBOWMEN:
             case Map::M_MAPPER_PEOPLE_TUNNELERS:
-                *pGold = 20;
+                *pGold = UGP_PIKEMAN;
                 break;
             case Map::M_MAPPER_PEOPLE_SWORDSMEN:
             case Map::M_MAPPER_PEOPLE_KNIGHTS:
-                *pGold = 40;
+                *pGold = UGP_SWORDSMAN;
                 break;
             case Map::M_MAPPER_MOAT:
             case Map::M_MAPPER_PEOPLE_LADDERMEN:
-                *pGold = 1;
+                *pGold = UGP_LADDERMAN;
                 break;
             case Map::M_MAPPER_PEOPLE_ENGINEERS:
-                *pGold = 30;
+                *pGold = UGP_ENGINEER;
                 break;
             case Map::M_MAPPER_PEOPLE_MONKS:
-                *pGold = 10;
+                *pGold = UGP_MONK;
                 break;
             case Map::M_MAPPER_PITCH_DITCH:
-                *pGold = 2;
+                *pGold = PGC_PITCH_DITCH;
                 break;
             case Map::M_MAPPER_KILLING_PIT:
             case Map::M_MAPPER_BRAZIER:
-                *pGold = 5;
+                *pGold = PGC_KILLING_PIT;
                 break;
             case Map::M_MAPPER_PEOPLE_CATAPULTS:
                 *pGold = this->buildingCosts[BT_CATAPULT].requiredGold;

@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -49,18 +50,20 @@ namespace Map {
             int prey = 0;
             if (DAT_UnitsState.units[slot].huntCooldown == 0 && DAT_TribesState.tribes[tribe].unknownBool02 == 0) {
                 if (DAT_TribesState.tribes[tribe].isEnraged != 0) {
-                    prey = DAT_UnitsState.findClosestAnimalStoreResult(
-                        200, TRUE, DAT_UnitsState.units[slot].x, DAT_UnitsState.units[slot].y);
+                    prey = DAT_UnitsState.findClosestAnimalStoreResult(OpenSHC::Map::Units::LNHT_ENRAGED_SEARCH_RADIUS,
+                        TRUE, DAT_UnitsState.units[slot].x, DAT_UnitsState.units[slot].y);
                     slot = DAT_CurrentUnitSlotID;
                 } else {
                     DAT_TribesState.tribes[tribe].hungerCounter++;
-                    if (DAT_TribesState.tribes[tribe].hungerCounter >= 3000) {
+                    if (DAT_TribesState.tribes[tribe].hungerCounter >= OpenSHC::Map::Units::LNHT_STARVING_TICKS) {
                         prey = DAT_UnitsState.findClosestAnimalStoreResult(
-                            50, TRUE, DAT_UnitsState.units[slot].x, DAT_UnitsState.units[slot].y);
+                            OpenSHC::Map::Units::LNHT_STARVING_SEARCH_RADIUS, TRUE, DAT_UnitsState.units[slot].x,
+                            DAT_UnitsState.units[slot].y);
                         slot = DAT_CurrentUnitSlotID;
-                    } else if (DAT_TribesState.tribes[tribe].hungerCounter >= 10) {
+                    } else if (DAT_TribesState.tribes[tribe].hungerCounter >= OpenSHC::Map::Units::LNHT_HUNGRY_TICKS) {
                         prey = DAT_UnitsState.findClosestAnimalStoreResult(
-                            25, FALSE, DAT_UnitsState.units[slot].x, DAT_UnitsState.units[slot].y);
+                            OpenSHC::Map::Units::LNHT_HUNGRY_SEARCH_RADIUS, FALSE, DAT_UnitsState.units[slot].x,
+                            DAT_UnitsState.units[slot].y);
                         slot = DAT_CurrentUnitSlotID;
                     }
                 }
@@ -199,7 +202,7 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.resumeMovementIfNoAttackTarget(DAT_CurrentUnitSlotID);
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].huntCooldown = 1000;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].huntCooldown = OpenSHC::Map::Units::LNHT_COOLDOWN_TICKS;
             DAT_TribesState.tribes[tribe].hungerCounter = 0;
             // "Lions are attacking" at most every 90 seconds
             if (timeGetTime() - DWORD_00ee1058 <= 90000) {

@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -22,13 +23,13 @@ namespace Map {
             int const unitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             DAT_BuildingsState.updatePathLinkageTileMap(1);
             int tile = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[unitID].x,
-                DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, 12, 0);
+                DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, AISD_CASTLE_TILE_NEAR, 0);
             if (tile <= 0) {
                 tile = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[unitID].x,
-                    DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, 30, 0);
+                    DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, AISD_CASTLE_TILE_MIDDLE, 0);
                 if (tile <= 0) {
                     tile = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[unitID].x,
-                        DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, 50, 0);
+                        DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, AISD_CASTLE_TILE_FAR, 0);
                 }
             }
             DAT_BuildingsState.updatePathLinkageTileMap(0);

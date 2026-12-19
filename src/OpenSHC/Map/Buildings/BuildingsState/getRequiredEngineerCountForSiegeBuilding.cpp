@@ -1,6 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -10,19 +11,19 @@ namespace Map {
         undefined4 BuildingsState::getRequiredEngineerCountForSiegeBuilding(int buildingID)
         {
             if (buildingID == 0) {
-                return 2;
+                return SECR_NO_BUILDING;
             }
             switch (this->buildings[buildingID].buildingType) {
             case BT_FIREBALLISTA:
             case BT_CATAPULT:
-                return 2;
+                return SECR_FIRE_BALLISTA;
             case BT_TREBUCHET:
-                return 3;
+                return SECR_TREBUCHET;
             case BT_SIEGE_TOWER:
             case BT_BATTERING_RAM:
-                return 4;
+                return SECR_SIEGE_TOWER;
             case BT_SHIELD:
-                return 1;
+                return SECR_PORTABLE_SHIELD;
             default:
                 return 0;
             }

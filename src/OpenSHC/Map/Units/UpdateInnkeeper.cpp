@@ -5,6 +5,7 @@
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -173,15 +174,15 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.innkeeper
                 = OpenSHC::Map::Units::States::USIK_SERVING_IN_INN;
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-                .flagonsOfAleOrCheeseOrReleaseDogs += 160;
+                .flagonsOfAleOrCheeseOrReleaseDogs += OpenSHC::Map::Units::INKP_FLAGONS_PER_ALE;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             // The full inn follows the then-arm, as in the original (an early return: quick_diff 1.0000 -> 0.9822)
             if (DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                     .flagonsOfAleOrCheeseOrReleaseDogs
-                < 400) {
+                < OpenSHC::Map::Units::INKP_INN_FULL) {
                 DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-                    .drunkardSpawnCountdown = 300;
+                    .drunkardSpawnCountdown = OpenSHC::Map::Units::INKP_DRUNKARD_SPAWN_TICKS;
                 int const storage = DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
                     OpenSHC::Game::Resources::RT_ALE, 1, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner);
                 // The failure follows the then-arm, as in the original (an early return: quick_diff 1.0000 -> 0.9881)
@@ -215,7 +216,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-                .drunkardSpawnCountdown = 300;
+                .drunkardSpawnCountdown = OpenSHC::Map::Units::INKP_DRUNKARD_SPAWN_TICKS;
             if (DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                     .flagonsOfAleOrCheeseOrReleaseDogs
                 <= 0) {
@@ -227,7 +228,7 @@ namespace Map {
             }
             if (DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                     .flagonsOfAleOrCheeseOrReleaseDogs
-                >= 400) {
+                >= OpenSHC::Map::Units::INKP_INN_FULL) {
                 return;
             }
             int const storage = DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(

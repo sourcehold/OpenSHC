@@ -10,6 +10,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/Buildings/Enums/BuildingEntranceSearchResult.hpp"
 #include "OpenSHC/Map/Navigation/PathHelper12.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
@@ -988,7 +989,7 @@ namespace Map {
                                     != Map::Buildings::BT_PITCHDITCH)
                                 && (DAT_UnitsState.units[unitIndexUnk]
                                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                                    == 4)) {
+                                    == Buildings::SECR_BATTERING_RAM)) {
                                 id++;
                                 _ramOrHorse++;
                             }
@@ -1085,7 +1086,7 @@ namespace Map {
                                         goto readPathTile;
                                     if (DAT_UnitsState.units[_unitID]
                                             .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                                        != 4)
+                                        != Buildings::SECR_BATTERING_RAM)
                                         break;
                                     if (accessPointSearchedUnk) {
                                     // three paths share the path-tile read, as in the original
@@ -1262,7 +1263,7 @@ namespace Map {
                         case Map::Units::UT_S_BATTERINGRAM:
                             if (DAT_UnitsState.units[unitOrTileUnk]
                                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                                != 4) {
+                                != Buildings::SECR_BATTERING_RAM) {
                                 break;
                             }
                             savedValueUnk++;
@@ -1367,7 +1368,7 @@ namespace Map {
                                     if (memberUnitType == Map::Units::UT_S_BATTERINGRAM) {
                                         if (DAT_UnitsState.units[_unitID_attackWall]
                                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                                            != 4)
+                                            != Buildings::SECR_BATTERING_RAM)
                                             break;
                                         if (!accessPointSearchedUnk) {
                                             accessPointSearchedUnk = TRUE;

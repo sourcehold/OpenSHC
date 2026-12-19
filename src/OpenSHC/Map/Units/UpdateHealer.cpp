@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -101,8 +102,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 return;
             }
-            // stop walking every 8 ticks when a plague cloud is near
-            if (DAT_GameState.mapAndTime.totalGameTicks % 8 == 0
+            // stop walking every HLR_CLOUD_CHECK_INTERVAL ticks when a plague cloud is near
+            if (DAT_GameState.mapAndTime.totalGameTicks % OpenSHC::Map::Units::HLR_CLOUD_CHECK_INTERVAL == 0
                 && DAT_EntityState.findNearestDiseaseCloudForHealer(DAT_CurrentUnitSlotID) != 0) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
             }
@@ -111,7 +112,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker > 300) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker
+                > OpenSHC::Map::Units::HLR_APOTHECARY_TICKS) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
@@ -209,7 +211,7 @@ namespace Map {
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 return;
             }
-            if (DAT_GameState.mapAndTime.totalGameTicks % 8 == 0
+            if (DAT_GameState.mapAndTime.totalGameTicks % OpenSHC::Map::Units::HLR_CLOUD_CHECK_INTERVAL == 0
                 && DAT_EntityState.findNearestDiseaseCloudForHealer(DAT_CurrentUnitSlotID) != 0) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
             }
@@ -274,7 +276,7 @@ namespace Map {
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 return;
             }
-            if (DAT_GameState.mapAndTime.totalGameTicks % 8 == 0
+            if (DAT_GameState.mapAndTime.totalGameTicks % OpenSHC::Map::Units::HLR_CLOUD_CHECK_INTERVAL == 0
                 && DAT_EntityState.findNearestDiseaseCloudForHealer(DAT_CurrentUnitSlotID) != 0) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
             }
@@ -336,7 +338,8 @@ namespace Map {
                 DAT_EntityState.entityArray[cloud].animationFrame = 1016;
             }
             DAT_EntityState.refreshPoisonCloudNearUnit(DAT_CurrentUnitSlotID);
-            DAT_GameState.playerDataArray[owner].eventPlagueHealerActivity += 2;
+            DAT_GameState.playerDataArray[owner].eventPlagueHealerActivity
+                += OpenSHC::Map::Units::HLR_PLAGUE_ACTIVITY_PER_CLOUD;
             cloud = DAT_EntityState.findNearestDiseaseCloudForHealer(DAT_CurrentUnitSlotID);
             if (cloud == 0) {
                 return;

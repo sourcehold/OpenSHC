@@ -6,6 +6,7 @@
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 #include "OpenSHC/Map/Entities/Enums/FirePhase.hpp"
+#include "OpenSHC/Map/EntitiesConstants.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -109,12 +110,15 @@ namespace Map {
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState = Entities::Enums::FP_BURNING;
             } else if (phase == Entities::Enums::FP_BURNING) {
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter++;
-                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter == 6
-                    && DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength > 2) {
-                    DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength = 2;
+                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter
+                        == Entities::FBR_WEAKEN_AT_BURN_COUNT
+                    && DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength
+                        > Entities::FBR_WEAKENED_STRENGTH) {
+                    DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength = Entities::FBR_WEAKENED_STRENGTH;
                 }
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter++;
-                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter > 8) {
+                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter
+                    > Entities::FBR_BURN_OUT_ABOVE_BURN_COUNT) {
                     DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState
                         = Entities::Enums::FP_BURNT_OUT;
                 }
@@ -126,8 +130,10 @@ namespace Map {
                                     .BuildingLayer[DAT_EntityState.entityArray[DAT_CurrentEntityID].tile]]
                             .fireDuration
                         != 0) {
-                        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength < 3) {
-                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength = 3;
+                        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength
+                            < Entities::FBR_BURNING_BUILDING_MIN_STRENGTH) {
+                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength
+                                = Entities::FBR_BURNING_BUILDING_MIN_STRENGTH;
                         }
                         DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState
                             = Entities::Enums::FP_BURNING;
@@ -151,7 +157,8 @@ namespace Map {
             // field_0xb8 walks the neighbours to spread to (not a Direction): x - 1, x + 1, y + 1, y - 1
             if (neighbour < 4 && DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength > 1) {
                 if (neighbour == 0) {
-                    if (abs(height - DAT_TileMapState.getTotalHeightAtTile(tile - 1)) < 25) {
+                    if (abs(height - DAT_TileMapState.getTotalHeightAtTile(tile - 1))
+                        < Entities::FBR_MAX_SPREAD_HEIGHT_DIFFERENCE) {
                         Map::Entities::IgniteFireAtMiniTile(DAT_EntityState.entityArray[DAT_CurrentEntityID].owner,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microX - 8,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microY,
@@ -160,7 +167,8 @@ namespace Map {
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].fireIntensity);
                     }
                 } else if (neighbour == 1) {
-                    if (abs(height - DAT_TileMapState.getTotalHeightAtTile(tile + 1)) < 25) {
+                    if (abs(height - DAT_TileMapState.getTotalHeightAtTile(tile + 1))
+                        < Entities::FBR_MAX_SPREAD_HEIGHT_DIFFERENCE) {
                         Map::Entities::IgniteFireAtMiniTile(DAT_EntityState.entityArray[DAT_CurrentEntityID].owner,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microX + 8,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microY,
@@ -173,7 +181,8 @@ namespace Map {
                         + DAT_ViewportRenderState
                               .translationMatrix[DAT_EntityState.entityArray[DAT_CurrentEntityID].yPosition + 1]
                               .addXgetTile;
-                    if (abs(height - DAT_TileMapState.getTotalHeightAtTile(neighbourTile)) < 25) {
+                    if (abs(height - DAT_TileMapState.getTotalHeightAtTile(neighbourTile))
+                        < Entities::FBR_MAX_SPREAD_HEIGHT_DIFFERENCE) {
                         Map::Entities::IgniteFireAtMiniTile(DAT_EntityState.entityArray[DAT_CurrentEntityID].owner,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microX,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microY + 8,
@@ -186,7 +195,8 @@ namespace Map {
                         + DAT_ViewportRenderState
                               .translationMatrix[DAT_EntityState.entityArray[DAT_CurrentEntityID].yPosition - 1]
                               .addXgetTile;
-                    if (abs(height - DAT_TileMapState.getTotalHeightAtTile(neighbourTile)) < 25) {
+                    if (abs(height - DAT_TileMapState.getTotalHeightAtTile(neighbourTile))
+                        < Entities::FBR_MAX_SPREAD_HEIGHT_DIFFERENCE) {
                         Map::Entities::IgniteFireAtMiniTile(DAT_EntityState.entityArray[DAT_CurrentEntityID].owner,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microX,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microY - 8,

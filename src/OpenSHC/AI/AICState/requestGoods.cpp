@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 
@@ -32,14 +33,14 @@ namespace AI {
         if ((resourceType == OpenSHC::Game::Resources::RT_BREAD || resourceType == OpenSHC::Game::Resources::RT_CHEESE
                 || resourceType == OpenSHC::Game::Resources::RT_MEAT
                 || resourceType == OpenSHC::Game::Resources::RT_APPLE)
-            && DAT_GameState.playerDataArray[playerID].totalFood >= 5) {
+            && DAT_GameState.playerDataArray[playerID].totalFood >= AGRQ_FOOD_BELOW) {
             return;
         }
         // fixme: NOTE: the original performs the exact same food check a second time, it cannot be removed
         if ((resourceType == OpenSHC::Game::Resources::RT_BREAD || resourceType == OpenSHC::Game::Resources::RT_CHEESE
                 || resourceType == OpenSHC::Game::Resources::RT_MEAT
                 || resourceType == OpenSHC::Game::Resources::RT_APPLE)
-            && DAT_GameState.playerDataArray[playerID].totalFood >= 5) {
+            && DAT_GameState.playerDataArray[playerID].totalFood >= AGRQ_FOOD_BELOW) {
             return;
         }
 

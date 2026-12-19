@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -19,7 +20,8 @@ namespace AI {
             = DAT_BuildingsState.findFirstBuildingIDForPlayerAndType(playerID, OpenSHC::Map::Buildings::BT_QUARRY);
         int highestQuarryID = 0;
         int highestStonePerTether = 0;
-        if (DAT_BuildingsState.countBuildingsForPlayer(playerID, OpenSHC::Map::Buildings::BT_OXTETHER, TRUE) >= 10)
+        if (DAT_BuildingsState.countBuildingsForPlayer(playerID, OpenSHC::Map::Buildings::BT_OXTETHER, TRUE)
+            >= AOXT_MAX_OXTETHERS)
             return FALSE;
 
         DAT_GameState.playerDataArray[playerID].oxTetherTargetQuarryID = 0;
@@ -49,7 +51,7 @@ namespace AI {
             }
         }
 
-        if (highestStonePerTether > 20) {
+        if (highestStonePerTether > AOXT_STONE_PER_TETHER) {
             DAT_GameState.playerDataArray[playerID].oxTetherTargetQuarryID = highestQuarryID;
             return TRUE;
         }

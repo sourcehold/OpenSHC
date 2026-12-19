@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
@@ -35,19 +36,19 @@ namespace AI {
         DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
 
         if (DAT_PathFindingState.findSearchedTileInCastleDistance40To45(
-                DAT_GameState.playerDataArray[playerID].attackedPlayerID, 200)) {
+                DAT_GameState.playerDataArray[playerID].attackedPlayerID, AAAD_FIRST)) {
             DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_PathFindingState.ALG_ResultX,
                 DAT_PathFindingState.ALG_ResultY, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
         } else if (DAT_PathFindingState.findSearchedTileInCastleDistance40To45(
-                       DAT_GameState.playerDataArray[playerID].attackedPlayerID, 150)) {
+                       DAT_GameState.playerDataArray[playerID].attackedPlayerID, AAAD_SECOND)) {
             DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_PathFindingState.ALG_ResultX,
                 DAT_PathFindingState.ALG_ResultY, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
         } else if (DAT_PathFindingState.findSearchedTileInCastleDistance40To45(
-                       DAT_GameState.playerDataArray[playerID].attackedPlayerID, 100)) {
+                       DAT_GameState.playerDataArray[playerID].attackedPlayerID, AAAD_THIRD)) {
             DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_PathFindingState.ALG_ResultX,
                 DAT_PathFindingState.ALG_ResultY, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
         } else if (DAT_PathFindingState.findSearchedTileInCastleDistance40To45(
-                       DAT_GameState.playerDataArray[playerID].attackedPlayerID, 50)) {
+                       DAT_GameState.playerDataArray[playerID].attackedPlayerID, AAAD_LAST)) {
             DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_PathFindingState.ALG_ResultX,
                 DAT_PathFindingState.ALG_ResultY, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
         }

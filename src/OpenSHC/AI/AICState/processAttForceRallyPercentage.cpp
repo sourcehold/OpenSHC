@@ -1,5 +1,6 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AITypeInt.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
@@ -50,7 +51,7 @@ namespace AI {
                 }
 
                 tribeTotal++;
-                if (DAT_TribesState.tribes[tribeID].percentageMoving < 20) {
+                if (DAT_TribesState.tribes[tribeID].percentageMoving < ATAP_RALLIED_BELOW) {
                     notReallyMoving++;
                 }
                 DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_STAND_GROUND;

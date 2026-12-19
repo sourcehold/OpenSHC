@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -74,19 +75,19 @@ namespace Map {
             // the original has the catapult and trebuchet arms apart (one test with || loses the match)
             if (unitType == OpenSHC::Map::Units::UT_S_CATAPULT) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
-                    this->units[_unitID].stoneAmmunition = 20;
+                    this->units[_unitID].stoneAmmunition = SSAM_CATAPULT_HUMAN;
                 } else if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-                    this->units[_unitID].stoneAmmunition = 40;
+                    this->units[_unitID].stoneAmmunition = SSAM_CATAPULT_AI_SOLITARY_GAME;
                 } else {
-                    this->units[_unitID].stoneAmmunition = 20;
+                    this->units[_unitID].stoneAmmunition = SSAM_CATAPULT_AI_OTHER;
                 }
             } else if (unitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
-                    this->units[_unitID].stoneAmmunition = 20;
+                    this->units[_unitID].stoneAmmunition = SSAM_TREBUCHET_HUMAN;
                 } else if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-                    this->units[_unitID].stoneAmmunition = 40;
+                    this->units[_unitID].stoneAmmunition = SSAM_TREBUCHET_AI_SOLITARY_GAME;
                 } else {
-                    this->units[_unitID].stoneAmmunition = 20;
+                    this->units[_unitID].stoneAmmunition = SSAM_TREBUCHET_AI_OTHER;
                 }
             } else if (unitType == OpenSHC::Map::Units::UT_S_MANGONEL) {
                 int const buildingID = DAT_TileMapState.BuildingLayer[this->units[_unitID].tile];

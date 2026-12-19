@@ -15,6 +15,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -85,13 +86,15 @@ namespace Map {
                     return;
                 }
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                > OpenSHC::Map::Units::CEDI_NEARBY) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireThrower
                     = OpenSHC::Map::Units::States::USFT_IDLING_RELAXED;
                 return;
             }
-            // the original has this arm although it can never be true behind the > 400 test above
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 432) {
+            // the original has this arm although it can never be true behind the CEDI_NEARBY test above
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                > OpenSHC::Map::Units::CEDI_RANGED_ATTACK) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireThrower
                     = OpenSHC::Map::Units::States::USFT_IDLING_ALERT;
                 return;
@@ -117,8 +120,11 @@ namespace Map {
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed;
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 4;
-                if (((int)DAT_GameCore.mapTimeInTicks + DAT_CurrentUnitSlotID) % 40 == 0) {
-                    if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance <= 160
+                if (((int)DAT_GameCore.mapTimeInTicks + DAT_CurrentUnitSlotID)
+                        % OpenSHC::Map::Units::UICI_TICKS_BETWEEN_CHECKS
+                    == 0) {
+                    if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                            <= OpenSHC::Map::Units::CEDI_FIRE_THROWER_ATTACK
                         && DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fireThrower
                             = OpenSHC::Map::Units::States::USFT_PREPARING_THROW;
@@ -139,7 +145,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -197,7 +204,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -257,10 +265,10 @@ namespace Map {
             int const isWall = DAT_TileMapState.LogicLayer[tile] & LogicHelpers::L_WALL_OR_GATEHOUSE;
             // no value on the wall path, where the original leaves its stack slot unset
             int building;
-            // set in each arm below: 2 for a wall, 1 or 4 for a building
+            // set in each arm below: one value for a wall, two for a building
             int damage;
             if (isWall != 0) {
-                damage = 2;
+                damage = OpenSHC::Map::Units::BDBU_FIRE_THROWER_WALL;
             } else {
                 building = DAT_TileMapState.BuildingLayer[tile];
                 if (building <= 0) {
@@ -270,8 +278,8 @@ namespace Map {
                 }
                 damage = DAT_BuildingDefinedData.IsGateOrTowerArray[DAT_BuildingsState.buildings[building].buildingType]
                     // a ternary: the original picks the damage without a branch
-                    ? 1
-                    : 4;
+                    ? OpenSHC::Map::Units::BDBU_FIRE_THROWER_GATE_OR_TOWER
+                    : OpenSHC::Map::Units::BDBU_FIRE_THROWER_OTHER;
             }
             if (DAT_TileMapState.processDamageToBuildingWithoutUnit(tile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
@@ -300,7 +308,8 @@ namespace Map {
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                         .currentPlayerID_OR_attackedPlayerID_OR_one]
                                 [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 15) {
+                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                + OpenSHC::Map::Units::ABAG_WALL_PATH_COST_MARGIN) {
                             if (DAT_UnitsState.setDestinationNearTargetedBuilding(DAT_CurrentUnitSlotID, 1)) {
                                 return;
                             }
@@ -311,7 +320,8 @@ namespace Map {
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                         .currentPlayerID_OR_attackedPlayerID_OR_one]
                                 [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 10) {
+                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                + OpenSHC::Map::Units::ABAG_GATE_OR_TOWER_PATH_COST_MARGIN) {
                         if (!DAT_TribesState.moveUnitToBehaviorTarget(DAT_CurrentUnitSlotID,
                                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].behaviorTargetType)) {
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
@@ -391,8 +401,10 @@ namespace Map {
                     // too far away to throw
                     int const dy = targetY - DAT_UnitsState.units[DAT_CurrentUnitSlotID].y;
                     int const dx = targetX - DAT_UnitsState.units[DAT_CurrentUnitSlotID].x;
-                    if (dx * dx + dy * dy > 11 * 11) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
+                    if (dx * dx + dy * dy
+                        > OpenSHC::Map::Units::ARIT_FIRE_THROWER * OpenSHC::Map::Units::ARIT_FIRE_THROWER) {
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                            = -OpenSHC::Map::Units::RTD_NO_TARGET_TICKS;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                             = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                         return;
@@ -484,7 +496,8 @@ namespace Map {
                     int const flightTime = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microXPosition,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].terrainOrClimbHeight + 30
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].terrainOrClimbHeight
+                            + OpenSHC::Map::Units::PAIM_SHOOTER_HEIGHT
                             + DAT_UnitsState.units[DAT_CurrentUnitSlotID].buildingHeight,
                         DAT_UnitsState.units[target].microXPosition, DAT_UnitsState.units[target].microYPosition,
                         DAT_UnitsState.units[target].terrainOrClimbHeight
@@ -512,12 +525,14 @@ namespace Map {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f8 = 0;
                     }
                 } else {
-                    DAT_UnitsState.prepareProjectileTarget(DAT_CurrentUnitSlotID, -1, 200);
+                    DAT_UnitsState.prepareProjectileTarget(
+                        DAT_CurrentUnitSlotID, -1, OpenSHC::Map::Units::PAIM_DEFAULT_FLIGHT_TIME);
                     DAT_UnitsState.shootProjectile(DAT_CurrentUnitSlotID,
                         OpenSHC::Map::Entities::ET_FIRETHROWER_UNTARGETED,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroX,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroY,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ + 30);
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ
+                            + OpenSHC::Map::Units::PAIM_TARGET_POINT_HEIGHT);
                     DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_FIRE_THROW);
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f8 = 0;
@@ -573,7 +588,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 10;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance < 400
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance < OpenSHC::Map::Units::CEDI_NEARBY
                 || (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f8 == 0
                     && (DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
                             == OpenSHC::Map::Units::UIT_UNIT_ATTACK_UNIT
@@ -605,7 +620,8 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance <= 400
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                    <= OpenSHC::Map::Units::CEDI_NEARBY
                 || DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
                     == OpenSHC::Map::Units::UIT_UNIT_ATTACK_UNIT
                 || DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_BUILDING

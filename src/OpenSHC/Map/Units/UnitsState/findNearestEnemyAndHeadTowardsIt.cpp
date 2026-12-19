@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -46,10 +47,10 @@ namespace Map {
                     _isRallying = DAT_TribesState.tribes[_tribeID].rallyMode;
                     switch (DAT_TribesState.tribes[_tribeID].unitStance) {
                     case OpenSHC::Map::Units::Behavior::USE_DEFENSIVE:
-                        _stanceBasedRange = 40;
+                        _stanceBasedRange = MCHR_DEFENSIVE;
                         break;
                     case OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE:
-                        _stanceBasedRange = 200;
+                        _stanceBasedRange = MCHR_AGGRESSIVE;
                         break;
                     }
                 }
@@ -104,8 +105,8 @@ namespace Map {
                             unitID, this->units[unitID].attackAtTileX, this->units[unitID].attackAtTileY, 0);
                         int _lookAhead = -(this->units[unitID].totalSizeOfPathPlan / 2);
                         this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
-                        if (_lookAhead >= -50) {
-                            _lookAhead = -50;
+                        if (_lookAhead >= ESPA_MINIMUM) {
+                            _lookAhead = ESPA_MINIMUM;
                         }
                         this->units[unitID].lookForEnemy = _lookAhead;
                     }
@@ -115,10 +116,10 @@ namespace Map {
             if (DAT_UnitsState.units[unitID].isSelectable_OR_matchTime == 0) {
                 _skipStanceSearch = TRUE;
             }
-            if (DAT_GameState.playerDataArray[_playerID].enemies < 5) {
-                _visionDivisor = 5;
-            } else if (DAT_GameState.playerDataArray[_playerID].enemies < 15) {
-                _visionDivisor = 2;
+            if (DAT_GameState.playerDataArray[_playerID].enemies < EVSC_FEW_ENEMIES_BELOW) {
+                _visionDivisor = EVSC_FEW_ENEMIES_DIVISOR;
+            } else if (DAT_GameState.playerDataArray[_playerID].enemies < EVSC_SOME_ENEMIES_BELOW) {
+                _visionDivisor = EVSC_SOME_ENEMIES_DIVISOR;
             }
             for (int _enemyIndex = 0; _enemyIndex < DAT_GameState.playerDataArray[_playerID].enemies; ++_enemyIndex) {
                 int _enemyUnitID = DAT_GameState.playerDataArray[_playerID].enemyIDArray[_enemyIndex];
@@ -155,7 +156,8 @@ namespace Map {
                 if (_skipStanceSearch || _stanceBasedRange == 0 || this->units[unitID].lookForEnemy < 0) {
                     continue;
                 }
-                if (this->units[unitID].savedDestinationX != 0 && _isRallying == 0 && _stanceBasedRange == 40) {
+                if (this->units[unitID].savedDestinationX != 0 && _isRallying == 0
+                    && _stanceBasedRange == MCHR_DEFENSIVE) {
                     int const _savedX = this->units[unitID].savedDestinationX * 8;
                     int const _savedY = this->units[unitID].savedDestinationY * 8;
                     int _savedDistanceX;
@@ -188,14 +190,15 @@ namespace Map {
                     += DAT_UnitPropertiesDefinedData.UnitVisionBonus[(this->units[unitID].fixedRng + _enemyUnitID) % 10]
                     / _visionDivisor;
                 if (this->units[_enemyUnitID].state.generic == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
-                    _score = (this->units[_enemyUnitID].attackedBy * 50 + _score) * 2;
-                    if (this->units[_enemyUnitID].attackedBy > 2) {
+                    _score = (this->units[_enemyUnitID].attackedBy * MTSC_PER_ATTACKER + _score)
+                        * MTSC_FIGHTING_MULTIPLIER;
+                    if (this->units[_enemyUnitID].attackedBy > MTSC_MAX_ATTACKERS) {
                         continue;
                     }
                 }
                 if (this->units[_enemyUnitID].huntedBy > 1) {
-                    _score += this->units[_enemyUnitID].huntedBy * 50;
-                    if (this->units[_enemyUnitID].huntedBy >= 3
+                    _score += this->units[_enemyUnitID].huntedBy * MTSC_PER_HUNTER;
+                    if (this->units[_enemyUnitID].huntedBy >= MTSC_MAX_HUNTERS
                         && this->units[unitID].chasedEnemyUnitID != _enemyUnitID) {
                         continue;
                     }
@@ -207,7 +210,7 @@ namespace Map {
                 }
                 switch (this->units[_enemyUnitID].unitType) {
                 case OpenSHC::Map::Units::UT_LORD:
-                    _score /= 4;
+                    _score /= MTSC_LORD_DIVISOR;
                     break;
                 case OpenSHC::Map::Units::UT_E_ENGINEER:
                 case OpenSHC::Map::Units::UT_S_CATAPULT:
@@ -218,7 +221,7 @@ namespace Map {
                 case OpenSHC::Map::Units::UT_S_SHIELD:
                 case OpenSHC::Map::Units::UT_S_BALLISTA:
                 case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                    _score += 25;
+                    _score += MTSC_SIEGE_PENALTY;
                     break;
                 case OpenSHC::Map::Units::UT_E_SPEAR:
                 case OpenSHC::Map::Units::UT_E_PIKE:
@@ -231,7 +234,7 @@ namespace Map {
                 case OpenSHC::Map::Units::UT_A_SLINGER:
                 case OpenSHC::Map::Units::UT_A_ASSASSIN:
                 case OpenSHC::Map::Units::UT_A_SWORDSMAN:
-                    _score = _score * 2 + 100;
+                    _score = _score * MTSC_MELEE_FACTOR + MTSC_MELEE_BIAS;
                     break;
                 case OpenSHC::Map::Units::UT_E_ARCHER:
                 case OpenSHC::Map::Units::UT_E_XBOW:
@@ -240,14 +243,14 @@ namespace Map {
                 case OpenSHC::Map::Units::UT_A_FIRETHROWER:
                     break;
                 case OpenSHC::Map::Units::UT_PEASANT:
-                    _score = _score * 8 + 200;
+                    _score = _score * MTSC_PEASANT_FACTOR + MTSC_PEASANT_BIAS;
                     break;
                 default:
-                    _score = _score * 4 + 200;
+                    _score = _score * MTSC_OTHER_FACTOR + MTSC_OTHER_BIAS;
                     break;
                 }
                 if (this->units[unitID].chasedEnemyUnitID == _enemyUnitID) {
-                    _score /= 2;
+                    _score /= MTSC_CHASED_DIVISOR;
                 }
                 if (_score >= _bestScore) {
                     continue;
@@ -267,10 +270,10 @@ namespace Map {
                         continue;
                     }
                     uint _tileHeight = DAT_TileMapState.getTotalHeightAtTile(_approachTile);
-                    if (_enemyTotalHeight >= (int)(_tileHeight + 16)) {
+                    if (_enemyTotalHeight >= (int)(_tileHeight + MLRH_APPROACH_MAX_HEIGHT_DIFFERENCE)) {
                         continue;
                     }
-                    if (_enemyTotalHeight <= (int)(_tileHeight - 16)) {
+                    if (_enemyTotalHeight <= (int)(_tileHeight - MLRH_APPROACH_MAX_HEIGHT_DIFFERENCE)) {
                         continue;
                     }
                     int _approachY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_approachTile];
@@ -321,10 +324,10 @@ namespace Map {
                                 this->units[unitID].y, this->units[_foundEnemyID].x, this->units[_foundEnemyID].y);
                             this->setDestinationForUnit(unitID, DAT_TileMapState.destinationNearTargetX,
                                 DAT_TileMapState.destinationNearTargetY, 0);
-                            int _lookAhead = -30 - _chosenRawDistance;
+                            int _lookAhead = ESPA_CHASE_BASE - _chosenRawDistance;
                             this->units[unitID].moveDelay = 0;
-                            if (_lookAhead >= -50) {
-                                _lookAhead = -50;
+                            if (_lookAhead >= ESPA_MINIMUM) {
+                                _lookAhead = ESPA_MINIMUM;
                             }
                             this->units[unitID].lookForEnemy = _lookAhead;
                             if (this->units[unitID].chasedEnemyUnitID != _foundEnemyID) {
@@ -332,7 +335,7 @@ namespace Map {
                                 ++DAT_UnitsState.units[_foundEnemyID].huntedBy;
                             }
                         } else {
-                            this->units[unitID].lookForEnemy = -8;
+                            this->units[unitID].lookForEnemy = ESPA_UNREACHABLE;
                             this->units[unitID].chasedEnemyUnitID = 0;
                             _restoreSavedDestination = TRUE;
                         }

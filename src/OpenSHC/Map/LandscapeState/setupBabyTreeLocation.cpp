@@ -1,6 +1,7 @@
 #include "../LandscapeState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/LandscapeStateConstants.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_OrganismDefinedData.hpp"
@@ -65,7 +66,7 @@ namespace Map {
                 continue;
             }
             int const babyHeight = DAT_TileMapState.HeightLayer[tile];
-            if (babyHeight > height + 64 || babyHeight < height - 64) {
+            if (babyHeight > height + TSDH_MAX_HEIGHT_DIFFERENCE || babyHeight < height - TSDH_MAX_HEIGHT_DIFFERENCE) {
                 continue;
             }
             if (DAT_PathFindingState.setupBabyTreeLocationInfo(climbValueUnk, treeType, babyX, babyY)) {

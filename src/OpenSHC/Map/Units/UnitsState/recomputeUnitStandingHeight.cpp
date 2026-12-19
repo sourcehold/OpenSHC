@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -26,23 +27,24 @@ namespace Map {
             this->units[unitID].offsetGraphicsHeight = 0;
             if (_logicFlags != 0) {
                 if ((_logicFlags & LogicHelpers::L_STAIRS) != 0) {
-                    this->units[unitID].buildingHeight = 12;
+                    this->units[unitID].buildingHeight = STHT_STAIRS;
                 } else if ((_logicFlags & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                     if (_buildingID != 0) {
                         if (this->units[unitID].gatePassageCountdown != 0) {
-                            this->units[unitID].buildingHeight = -90;
-                            if (this->units[unitID].terrainOrClimbHeight - 90 < 8) {
+                            this->units[unitID].buildingHeight = -STHT_GATEHOUSE_PASSAGE_DEPTH;
+                            if (this->units[unitID].terrainOrClimbHeight - STHT_GATEHOUSE_PASSAGE_DEPTH
+                                < STHT_GATEHOUSE_PASSAGE_MIN_HEIGHT) {
                                 this->units[unitID].buildingHeight = 0;
                             }
                             this->units[unitID].wasOnStoneGate = 1;
                         } else {
-                            this->units[unitID].buildingHeight = 40;
+                            this->units[unitID].buildingHeight = STHT_GATEHOUSE_TOP;
                         }
                     } else {
-                        this->units[unitID].buildingHeight = 4;
+                        this->units[unitID].buildingHeight = STHT_WALL;
                     }
                 } else if ((_logicFlags & LogicHelpers::L_BUILDING) != 0) {
-                    this->units[unitID].buildingHeight = 2;
+                    this->units[unitID].buildingHeight = STHT_BUILDING;
                 } else if ((_logicFlags & LogicHelpers::L_KEEP_NON_MANOR_HOUSE) != 0) {
                     if (this->units[unitID].gatePassageCountdown == 0
                         && this->units[unitID].unitType != OpenSHC::Map::Units::UT_S_TOWER) {
@@ -55,7 +57,7 @@ namespace Map {
                 }
             } else if (_buildingID != 0) {
                 if (DAT_BuildingsState.buildings[_buildingID].buildingType == OpenSHC::Map::Buildings::BT_DRAWBRIDGE) {
-                    this->units[unitID].buildingHeight = 8 - this->units[unitID].terrainOrClimbHeight;
+                    this->units[unitID].buildingHeight = STHT_DRAWBRIDGE - this->units[unitID].terrainOrClimbHeight;
                 }
             } else if (this->units[unitID].wasOnStoneGate != 0) {
                 this->units[unitID].terrainOrClimbHeight = DAT_TileMapState.HeightLayer[_tile];

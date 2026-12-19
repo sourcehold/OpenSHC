@@ -6,6 +6,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -25,7 +26,8 @@ namespace Map {
         {
             int const playerID = DAT_TroopValueState.attackInfo.attackingPlayerID;
             if (DAT_TroopValueState.attackInfo.macemenTribeCount <= 0
-                || DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < 4 || (SEC_RNG.currentNumber2 & 7)) {
+                || DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < ETAD_MACEMEN
+                || (SEC_RNG.currentNumber2 & 7)) {
                 return;
             }
             BOOLEnum const isNotCampaignMission = DAT_GameCore.gameMode_2 != Game::GM_CAMPAIGN_MISSION;

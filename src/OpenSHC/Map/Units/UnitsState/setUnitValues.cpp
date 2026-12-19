@@ -1,6 +1,7 @@
 #include "../UnitsState.func.hpp"
 
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_UnitPropertiesDefinedData.hpp"
@@ -63,7 +64,7 @@ namespace Map {
             this->units[unitID].isSelectable_OR_matchTime = 0;
             this->units[unitID].isRangedUnit = 0;
             if (unitType != OpenSHC::Map::Units::UT_CAGEDOG) {
-                this->units[unitID].huntCooldown = 500;
+                this->units[unitID].huntCooldown = ANHC_INITIAL_TICKS;
             }
             if (unitType == OpenSHC::Map::Units::UT_A_ASSASSIN) {
                 this->units[unitID].assassinNearestEnemyMicroDistance = 32000;

@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
@@ -208,23 +209,23 @@ namespace Map {
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_CATAPULT
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == Buildings::SECR_CATAPULT)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_FBALLISTA
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == Buildings::SECR_FIRE_BALLISTA)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TOWER
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == Buildings::SECR_SIEGE_TOWER)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_BATTERINGRAM
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == Buildings::SECR_BATTERING_RAM)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_SHIELD
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 1)) {
+                            == Buildings::SECR_PORTABLE_SHIELD)) {
                     if (DAT_UnitsState.units[unitID].unitType == Map::Units::UT_E_ENGINEER) {
                         DAT_UnitsState.units[unitID].isHeatingOil = 0;
                     }
@@ -300,23 +301,23 @@ namespace Map {
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_CATAPULT
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == Buildings::SECR_CATAPULT)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_FBALLISTA
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == Buildings::SECR_FIRE_BALLISTA)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TOWER
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == Buildings::SECR_SIEGE_TOWER)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_BATTERINGRAM
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == Buildings::SECR_BATTERING_RAM)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_SHIELD
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 1)) {
+                            == Buildings::SECR_PORTABLE_SHIELD)) {
                     if (unitState == Map::Units::States::US_MELEE_ATTACK) {
                         DAT_UnitsState.units[unitID].movementCooldown = DAT_UnitsState.units[unitID].movementSpeed * -4;
                     }
@@ -394,23 +395,23 @@ namespace Map {
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_CATAPULT
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == Buildings::SECR_CATAPULT)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_FBALLISTA
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == Buildings::SECR_FIRE_BALLISTA)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TOWER
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == Buildings::SECR_SIEGE_TOWER)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_BATTERINGRAM
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == Buildings::SECR_BATTERING_RAM)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_SHIELD
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 1)) {
+                            == Buildings::SECR_PORTABLE_SHIELD)) {
                     int const delayIndex = DAT_UnitsState.units[unitID].topSpeedDelayIndex;
                     if (tribe.isAnimalTribe) {
                         DAT_UnitsState.units[unitID].moveInstructionSpeedDelayTracker

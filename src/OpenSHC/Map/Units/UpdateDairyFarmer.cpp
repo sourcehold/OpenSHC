@@ -9,6 +9,7 @@
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -175,7 +176,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
                     = OpenSHC::Map::Units::States::USDF_TAKING_GOODS_TO_STORE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
-                    = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 3, TRUE);
+                    = (short)OpenSHC::Map::Units::ComputeGoodsProduced(
+                        DAT_CurrentUnitSlotID, OpenSHC::Map::Units::GPPC_DAIRY_FARMER, TRUE);
             }
         } else if (state == OpenSHC::Map::Units::States::USDF_TAKING_GOODS_TO_STORE) {
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
@@ -190,12 +192,13 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             if (DAT_BuildingsState.getResourceCountThatCanBeDeposited(
-                    DAT_UnitsState.units[unitID].targetID_OR_targetBuildingID, OpenSHC::Game::Resources::RT_CHEESE, 250)
+                    DAT_UnitsState.units[unitID].targetID_OR_targetBuildingID, OpenSHC::Game::Resources::RT_CHEESE,
+                    OpenSHC::Map::Units::STRC_GRANARY_FOOD)
                 != 0) {
                 DAT_BuildingsState.addResourceToStockpile(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_CHEESE, 1, 250,
-                    1);
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_CHEESE, 1,
+                    OpenSHC::Map::Units::STRC_GRANARY_FOOD, 1);
                 DAT_GameSynchronyState.finalResults
                     .finalFoodProduced[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]++;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit--;
@@ -282,7 +285,7 @@ namespace Map {
             }
             // The original reads the unit's workplace again here instead of reusing workplace.
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-                .workerLossCountdown = 4000;
+                .workerLossCountdown = OpenSHC::Map::Units::WPWL_COUNTDOWN_TICKS;
         } else {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.dairyFarmer
                 = OpenSHC::Map::Units::States::USDF_WAITING_AT_DAIRY;

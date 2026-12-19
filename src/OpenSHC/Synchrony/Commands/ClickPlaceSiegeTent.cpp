@@ -9,6 +9,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Synchrony/CommandsConstants.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
@@ -113,7 +114,8 @@ namespace Synchrony {
                 if (buildingType == OpenSHC::Map::Buildings::BT_TOWER1
                     || buildingType == OpenSHC::Map::Buildings::BT_TOWER4) {
                     DAT_BuildingsState.buildings[buildingID].hasUnitsOntop = 1;
-                    DAT_BuildingsState.buildings[buildingID].tileScanCountdown = 100;
+                    DAT_BuildingsState.buildings[buildingID].tileScanCountdown
+                        = OpenSHC::Synchrony::Commands::TESD_TICKS_AFTER_ENGINE_PLACED;
                 }
             }
         }

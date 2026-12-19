@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -65,10 +66,11 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4 = 0;
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage == 0) {
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals < 3
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals < Buildings::DFH_MAX_COWS
                 && DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagonsOfAleOrCheeseOrReleaseDogs == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer += 1;
-                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 400) {
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer
+                    > Buildings::DFH_TICKS_PER_NEW_COW) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage = 1;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = 0;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 32;
@@ -77,7 +79,8 @@ namespace Map {
                            .resources[OpenSHC::Game::Resources::RT_CHEESE]
                 == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer += 1;
-                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 400) {
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer
+                    > Buildings::DFH_TICKS_BETWEEN_MILKINGS) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerRotationIndex += 1;
                     if ((char)DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerRotationIndex > 3) {
                         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerRotationIndex = 1;

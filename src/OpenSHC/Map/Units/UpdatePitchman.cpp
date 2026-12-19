@@ -10,6 +10,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/States/UnitState_PitchMan.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -162,7 +163,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.pitchMan
                     = OpenSHC::Map::Units::States::USPM_TAKING_GOODS_TO_STORE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
-                    = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 1, TRUE);
+                    = (short)OpenSHC::Map::Units::ComputeGoodsProduced(
+                        DAT_CurrentUnitSlotID, OpenSHC::Map::Units::GPPC_PITCHMAN, TRUE);
             }
         } else if (state == OpenSHC::Map::Units::States::USPM_TAKING_GOODS_TO_STORE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
@@ -182,8 +184,8 @@ namespace Map {
                 != 0) {
                 DAT_BuildingsState.addResourceToStockpile(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_PITCH, 1, 16,
-                    1);
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_PITCH, 1,
+                    OpenSHC::Map::Units::STRC_STOCKPILE_PITCH, 1);
                 DAT_GameSynchronyState.finalResults
                     .finalPitchProduced[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]++;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit--;
@@ -290,7 +292,7 @@ namespace Map {
                 }
             }
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-                .workerLossCountdown = 4000;
+                .workerLossCountdown = OpenSHC::Map::Units::WPWL_COUNTDOWN_TICKS;
         } else {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.pitchMan = OpenSHC::Map::Units::States::USPM_WAITING;
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);

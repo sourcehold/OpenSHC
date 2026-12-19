@@ -1,5 +1,6 @@
 #include "../EntityState.func.hpp"
 
+#include "OpenSHC/Map/Entities/EntityStateConstants.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/Enums/PathAxisCase.hpp"
 #include "OpenSHC/Map/Entities/Enums/ProjectileCurveType.hpp"
@@ -125,8 +126,8 @@ namespace Map {
                 this->entityArray[entityID].totalFlightDistance = distanceRaw;
                 this->entityArray[entityID].clearanceStepsRemaining = this->lineOfSightClearanceSteps;
                 short const distance = distanceRaw;
-                if (distance > 150) {
-                    this->entityArray[entityID].launchVelocity = 125;
+                if (distance > CLV_DISTANCE_ABOVE) {
+                    this->entityArray[entityID].launchVelocity = CLV_VELOCITY;
                 }
                 this->entityArray[entityID].startingAngle = this->computeLaunchAngle(
                     this->entityArray[entityID].entityType, this->entityArray[entityID].launchVelocity, distance,

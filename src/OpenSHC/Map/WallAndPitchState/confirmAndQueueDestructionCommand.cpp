@@ -1,6 +1,7 @@
 #include "../WallAndPitchState.func.hpp"
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/Map/WallAndPitchStateConstants.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -26,7 +27,7 @@ namespace Map {
                     int id = this->id;
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = id;
                     int const uid = DAT_BuildingsState.buildings[id].uid;
-                    DAT_GameSynchronyState.DAT_GameCommandParam1 = 100;
+                    DAT_GameSynchronyState.DAT_GameCommandParam1 = QDRF_REFUND_PERCENT;
                     DAT_GameSynchronyState.DAT_GameCommandParam2 = uid;
                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_DESTROY_BUILDING);
                     break;

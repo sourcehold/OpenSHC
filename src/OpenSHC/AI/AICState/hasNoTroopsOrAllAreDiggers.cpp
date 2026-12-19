@@ -1,5 +1,7 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
+
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 
 namespace OpenSHC {
@@ -15,8 +17,8 @@ namespace AI {
 
         if (DAT_GameState.playerDataArray[playerID].aiPlayerState == 6) {
             totalTroops += DAT_GameState.playerDataArray[playerID].totalDiggingUnitTroops;
-            if (DAT_GameState.playerDataArray[playerID].attackTicker > 16)
-                totalTroops += DAT_GameState.playerDataArray[playerID].totalUnitBackupTroops / 8;
+            if (DAT_GameState.playerDataArray[playerID].attackTicker > ATLC_BREACHED_BACKUP_TICKS)
+                totalTroops += DAT_GameState.playerDataArray[playerID].totalUnitBackupTroops / ATLC_LATE_BACKUP_DIVISOR;
             else
                 totalTroops += DAT_GameState.playerDataArray[playerID].totalUnitBackupTroops;
             totalTroops += DAT_GameState.playerDataArray[playerID].totalUnitEngageTroops
@@ -24,8 +26,8 @@ namespace AI {
                 + DAT_GameState.playerDataArray[playerID].totalMaxDefaultTroops;
         } else {
             halfOfDiggingTroops = DAT_GameState.playerDataArray[playerID].totalDiggingUnitTroops / 2;
-            if (DAT_GameState.playerDataArray[playerID].attackTicker > 12)
-                totalTroops += DAT_GameState.playerDataArray[playerID].totalUnitBackupTroops / 8;
+            if (DAT_GameState.playerDataArray[playerID].attackTicker > ATLC_BACKUP_TICKS)
+                totalTroops += DAT_GameState.playerDataArray[playerID].totalUnitBackupTroops / ATLC_LATE_BACKUP_DIVISOR;
             else
                 totalTroops += DAT_GameState.playerDataArray[playerID].totalUnitBackupTroops;
             totalTroops += DAT_GameState.playerDataArray[playerID].totalUnitEngageTroops
@@ -35,7 +37,7 @@ namespace AI {
 
         if (totalTroops <= 1)
             return TRUE;
-        if (totalTroops <= 4 && halfOfDiggingTroops > totalTroops * 2)
+        if (totalTroops <= ATLC_FEW_TROOPS && halfOfDiggingTroops > totalTroops * 2)
             return TRUE;
         return FALSE;
     }

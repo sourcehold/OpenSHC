@@ -1,7 +1,9 @@
 #include "../Entities.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/Entities/EntityStateConstants.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
+#include "OpenSHC/Map/EntitiesConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -43,7 +45,7 @@ namespace Map {
                       + DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame - 8)
                     % 8
                 + DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2Base;
-            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2 >= 800) {
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2 >= Entities::PCL_TICKS) {
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame = 1016;
             }
         }
@@ -56,7 +58,7 @@ namespace Map {
                     DAT_EntityState.entityArray[linkedID].yPosition,
                     DAT_EntityState.entityArray[DAT_CurrentEntityID].xPosition,
                     DAT_EntityState.entityArray[DAT_CurrentEntityID].yPosition);
-                if (DAT_DirectionAlgorithmState.distanceHigh >= 7) {
+                if (DAT_DirectionAlgorithmState.distanceHigh >= Entities::PCCU_RADIUS) {
                     DAT_EntityState.entityArray[DAT_CurrentEntityID].nearbyClaimedCloudID = 0;
                 }
             } else {

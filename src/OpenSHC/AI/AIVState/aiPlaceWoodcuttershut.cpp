@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/AI/AIVStateConstants.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -15,7 +16,7 @@ namespace AI {
     void AIVState::aiPlaceWoodcuttershut(int playerID)
     {
         if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(Map::M_MAPPER_WOODSMAN, playerID, FALSE)
-            || DAT_BuildingsState.freeBuildingSlots < 20) {
+            || DAT_BuildingsState.freeBuildingSlots < AIVBC_MIN_FREE_BUILDING_SLOTS) {
             return;
         }
         this->findAppropriateWoodCutterGridLocation(playerID);
@@ -23,7 +24,7 @@ namespace AI {
             return;
         }
         this->heatMaps[(uint)this->buildingApproriateGridXPosition][this->buildingAppropriateGridYPosition]
-            .woodRelatedCountdownTo0 = 4;
+            .woodRelatedCountdownTo0 = AIVCD_WOODCUTTER_PLACED;
         // search around the result of the woodcutter search
         this->findSuitableGridLocationFittingCriteria(
             this->buildingApproriateGridXPosition, this->buildingAppropriateGridYPosition);

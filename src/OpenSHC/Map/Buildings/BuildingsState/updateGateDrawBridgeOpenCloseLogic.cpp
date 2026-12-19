@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -234,13 +235,13 @@ namespace Map {
                 } else {
                     distance = distanceY;
                 }
-                if (distance < 200) {
+                if (distance < GAO_ENEMY_NEAR_DISTANCE) {
                     enemyNear = true;
                     break;
                 }
             }
             if (enemyNear) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gateKeepClosedTimer = 1200;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gateKeepClosedTimer = GAO_KEEP_CLOSED_TICKS;
                 if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gatePhase
                     == OpenSHC::Map::Buildings::Enums::GP_OPEN) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gateCommand

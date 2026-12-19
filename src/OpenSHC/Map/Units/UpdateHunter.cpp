@@ -15,6 +15,7 @@
 #include "OpenSHC/Map/Units/States/UnitState_Hunter.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -92,7 +93,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hunter = OpenSHC::Map::Units::States::USH_RESTING;
                 return;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                > OpenSHC::Map::Units::CEDI_NEARBY) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hunter = OpenSHC::Map::Units::States::USH_RESTING;
                 return;
             }
@@ -235,10 +237,11 @@ namespace Map {
                     int const flightTime = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microXPosition,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].terrainOrClimbHeight + 30
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].terrainOrClimbHeight
+                            + OpenSHC::Map::Units::PAIM_SHOOTER_HEIGHT
                             + DAT_UnitsState.units[DAT_CurrentUnitSlotID].buildingHeight,
                         DAT_UnitsState.units[target].microXPosition, DAT_UnitsState.units[target].microYPosition,
-                        DAT_UnitsState.units[target].terrainOrClimbHeight + 26
+                        DAT_UnitsState.units[target].terrainOrClimbHeight + OpenSHC::Map::Units::PAIM_TARGET_UNIT_HEIGHT
                             + DAT_UnitsState.units[target].buildingHeight);
                     if (flightTime > 0
                         && DAT_UnitsState.units[target].uid == DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID
@@ -248,7 +251,8 @@ namespace Map {
                             OpenSHC::Map::Entities::ET_ARROW_AND_DEFAULT,
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroX,
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroY,
-                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ + 30);
+                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ
+                                + OpenSHC::Map::Units::PAIM_TARGET_POINT_HEIGHT);
                         DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_ARROW_FIRE);
                         arrowFired = TRUE;
@@ -387,7 +391,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hunter
                 = OpenSHC::Map::Units::States::USH_TAKING_GOODS_TO_STORE;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
-                = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 6, TRUE);
+                = (short)OpenSHC::Map::Units::ComputeGoodsProduced(
+                    DAT_CurrentUnitSlotID, OpenSHC::Map::Units::GPPC_HUNTER, TRUE);
         } else if (state == OpenSHC::Map::Units::States::USH_TAKING_GOODS_TO_STORE) {
             // carrying the meat to the granary
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
@@ -403,12 +408,12 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             if (DAT_BuildingsState.getResourceCountThatCanBeDeposited(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID,
-                    OpenSHC::Game::Resources::RT_MEAT, 250)
+                    OpenSHC::Game::Resources::RT_MEAT, OpenSHC::Map::Units::STRC_GRANARY_FOOD)
                 != 0) {
                 DAT_BuildingsState.addResourceToStockpile(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_MEAT, 1, 250,
-                    1);
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_MEAT, 1,
+                    OpenSHC::Map::Units::STRC_GRANARY_FOOD, 1);
                 DAT_GameSynchronyState.finalResults
                     .finalFoodProduced[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]++;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit--;

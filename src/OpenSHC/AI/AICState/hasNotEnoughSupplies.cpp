@@ -1,5 +1,6 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 
@@ -27,7 +28,7 @@ namespace AI {
             && DAT_GameState.playerDataArray[playerID].noLabourerBuildingCount <= 1)
             return TRUE;
         if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] <= 0
-            && DAT_GameState.playerDataArray[playerID].popularity <= 25
+            && DAT_GameState.playerDataArray[playerID].popularity <= ASSH_MAX_POPULARITY
             && DAT_GameState.playerDataArray[playerID].totalFood <= 0)
             return TRUE;
         return FALSE;

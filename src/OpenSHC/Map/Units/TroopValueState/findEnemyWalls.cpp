@@ -3,6 +3,7 @@
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Enums/SiegeSpotScore.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
@@ -33,7 +34,7 @@ namespace Map {
                 DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                     DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, fromXPosition, fromYPosition);
                 int const distance = DAT_DirectionAlgorithmState.distanceHigh
-                    + DAT_TroopValueState.attackInfo.playerInfo[owner - 1].hackValuesArray[i].score * 8;
+                    + DAT_TroopValueState.attackInfo.playerInfo[owner - 1].hackValuesArray[i].score * ATSW_WALL;
                 DAT_DirectionAlgorithmState.distanceHigh = distance;
                 if (distance < minDistance) {
                     minDistance = distance;

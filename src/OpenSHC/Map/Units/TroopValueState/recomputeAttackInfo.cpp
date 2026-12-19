@@ -11,6 +11,7 @@
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.asm.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -87,7 +88,7 @@ namespace Map {
                 DAT_TroopValueState.attackInfo.someDistanceLimit = 4;
             } else {
                 DAT_TroopValueState.attackInfo.someDistanceLimit
-                    = ((3000 <= DAT_TroopValueState.attackInfo.zoneSize) - 1 & 6) + 4;
+                    = ((AZSZ_SMALL <= DAT_TroopValueState.attackInfo.zoneSize) - 1 & 6) + 4;
             }
             DAT_LowLevelMemory.fillMemory_ByteValue(
                 sizeof(DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].hackValuesArray), '\0',
@@ -179,8 +180,8 @@ namespace Map {
                                                                                          [_directionStep]
                                             + _tile;
                                         uint _height1 = DAT_TileMapState.getTotalHeightAtTile(_neighbourTile);
-                                        if ((int)_defaultHeight <= (int)(_height1 + 16)
-                                            && (int)_defaultHeight >= (int)(_height1 - 16)) {
+                                        if ((int)_defaultHeight <= (int)(_height1 + ASHT_MAX_STEP_HEIGHT)
+                                            && (int)_defaultHeight >= (int)(_height1 - ASHT_MAX_STEP_HEIGHT)) {
                                             DAT_TroopValueState.attackInfo
                                                 .peopleValuesArray[DAT_TroopValueState.attackInfo.people2]
                                                 .tile = _tile;
@@ -262,8 +263,9 @@ namespace Map {
                                         if (!(DAT_TileMapState.LogicLayer[_candidateTile] & 0x10000100U)
                                             && (_totalHeight = DAT_TileMapState.getTotalHeightAtTile(_candidateTile),
                                                 _someY = DAT_TileMapState.scanTileY,
-                                                _tileDefaultHeight <= (int)(_totalHeight + 16)
-                                                    && (_tileDefaultHeight >= (int)(_totalHeight - 16)))) {
+                                                _tileDefaultHeight <= (int)(_totalHeight + ASHT_MAX_STEP_HEIGHT)
+                                                    && (_tileDefaultHeight
+                                                        >= (int)(_totalHeight - ASHT_MAX_STEP_HEIGHT)))) {
                                             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                                 .moatValuesArray[DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                                         .moat2]
@@ -294,7 +296,7 @@ namespace Map {
                         } else if (0 < DAT_TileMapState.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]
                             && (DAT_TileMapState.WallOwnerLayer[_tile] & 7) + 1 == attackedPlayerID
                             && (_totalHeight = (uint)DAT_TileMapState.DefaultHeightLayer[_tile],
-                                20 < (int)(DAT_TileMapState.HeightLayer[_tile] - _totalHeight))
+                                ASHT_MIN_WALL_HEIGHT < (int)(DAT_TileMapState.HeightLayer[_tile] - _totalHeight))
                             && !_buildingID) {
                             DAT_TileMapState.scanTile = _tile;
                             DAT_TileMapState.scanTileY
@@ -333,8 +335,9 @@ namespace Map {
                                         if ((DAT_TileMapState.LogicLayer[_directionStep] & 0x10000100U)
                                             || (_neighbourTotalHeight
                                                 = DAT_TileMapState.getTotalHeightAtTile(_directionStep),
-                                                (int)_totalHeight > (int)(_neighbourTotalHeight + 16)
-                                                    || ((int)_totalHeight < (int)(_neighbourTotalHeight - 16)))) {
+                                                (int)_totalHeight > (int)(_neighbourTotalHeight + ASHT_MAX_STEP_HEIGHT)
+                                                    || ((int)_totalHeight
+                                                        < (int)(_neighbourTotalHeight - ASHT_MAX_STEP_HEIGHT)))) {
                                             continue;
                                         }
                                         DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
@@ -381,8 +384,9 @@ namespace Map {
                                     if (!(DAT_TileMapState.LogicLayer[_candidateTile] & 0x10000100U)
                                         && (_neighbourTotalHeight
                                             = DAT_TileMapState.getTotalHeightAtTile(_candidateTile),
-                                            (int)_totalHeight <= (int)(_neighbourTotalHeight + 16)
-                                                && ((int)_totalHeight >= (int)(_neighbourTotalHeight - 16)))) {
+                                            (int)_totalHeight <= (int)(_neighbourTotalHeight + ASHT_MAX_STEP_HEIGHT)
+                                                && ((int)_totalHeight
+                                                    >= (int)(_neighbourTotalHeight - ASHT_MAX_STEP_HEIGHT)))) {
                                         DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                             .hackValuesArray[DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                                     .hack2]
@@ -441,8 +445,9 @@ namespace Map {
                                         if (!(DAT_TileMapState.LogicLayer[_candidateTile] & 0x10000100U)
                                             && (_neighbourTotalHeight
                                                 = DAT_TileMapState.getTotalHeightAtTile(_candidateTile),
-                                                (int)_totalHeight <= (int)(_neighbourTotalHeight + 16)
-                                                    && ((int)_totalHeight >= (int)(_neighbourTotalHeight - 16)))) {
+                                                (int)_totalHeight <= (int)(_neighbourTotalHeight + ASHT_MAX_STEP_HEIGHT)
+                                                    && ((int)_totalHeight
+                                                        >= (int)(_neighbourTotalHeight - ASHT_MAX_STEP_HEIGHT)))) {
                                             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                                 .scaleValuesArray
                                                     [DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].scale2]
@@ -505,8 +510,9 @@ namespace Map {
                                         if ((DAT_TileMapState.LogicLayer[_candidateTile] & 0x10000100U)
                                             || (_neighbourTotalHeight
                                                 = DAT_TileMapState.getTotalHeightAtTile(_candidateTile),
-                                                (int)_totalHeight > (int)(_neighbourTotalHeight + 16)
-                                                    || ((int)_totalHeight < (int)(_neighbourTotalHeight - 16)))) {
+                                                (int)_totalHeight > (int)(_neighbourTotalHeight + ASHT_MAX_STEP_HEIGHT)
+                                                    || ((int)_totalHeight
+                                                        < (int)(_neighbourTotalHeight - ASHT_MAX_STEP_HEIGHT)))) {
                                             continue;
                                         }
                                         DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
@@ -561,8 +567,8 @@ namespace Map {
                                                 DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY]
                                                                                            [_directionStep]
                                                 + _tile);
-                                            if ((int)_totalHeight <= (int)(_heightTown + 16)
-                                                && (int)_totalHeight >= (int)(_heightTown - 16)) {
+                                            if ((int)_totalHeight <= (int)(_heightTown + ASHT_MAX_STEP_HEIGHT)
+                                                && (int)_totalHeight >= (int)(_heightTown - ASHT_MAX_STEP_HEIGHT)) {
                                                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                                     .townValuesArray
                                                         [DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].town2]

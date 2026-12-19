@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -44,7 +45,7 @@ namespace Map {
                     return;
                 }
             } else if (buildingType == BT_PITCHDITCH) {
-                // Only every fourth pitch ditch tile costs pitch
+                // Only one in PDPC_TILES_PER_PITCH pitch ditch tiles costs pitch
                 if (DAT_GameState.playerDataArray[playerID].pitchDitchCounterTo4 == 0) {
                     this->processResourceLoss(playerID, OpenSHC::Game::Resources::RT_PITCH, 1, dryRun);
                     if (dryRun != 0) {
@@ -57,7 +58,7 @@ namespace Map {
                     return;
                 }
                 ++DAT_GameState.playerDataArray[playerID].pitchDitchCounterTo4;
-                if (DAT_GameState.playerDataArray[playerID].pitchDitchCounterTo4 == 4) {
+                if (DAT_GameState.playerDataArray[playerID].pitchDitchCounterTo4 == PDPC_TILES_PER_PITCH) {
                     DAT_GameState.playerDataArray[playerID].pitchDitchCounterTo4 = 0;
                 }
                 return;

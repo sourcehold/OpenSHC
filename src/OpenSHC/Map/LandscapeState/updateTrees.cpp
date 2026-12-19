@@ -1,5 +1,7 @@
 #include "../LandscapeState.func.hpp"
 
+#include "OpenSHC/Map/LandscapeStateConstants.hpp"
+
 #include "OpenSHC/Globals/DAT_00ed31a0.hpp"
 #include "OpenSHC/Globals/DAT_CurrentTreeID.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -26,7 +28,7 @@ namespace Map {
                 }
             }
         }
-        if (DAT_GameState.gameTicksLoadBalancer % 8 == 4) {
+        if (DAT_GameState.gameTicksLoadBalancer % TSTU_TICKS_BETWEEN_UPDATES == TSTU_TICK_OFFSET) {
             updateStages = TRUE;
             stageRng = (byte)SEC_RNG.currentNumber2 & 0x3f;
         }

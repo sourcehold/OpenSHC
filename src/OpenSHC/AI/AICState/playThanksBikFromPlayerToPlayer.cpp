@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/Bink/AIMessageQueue.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -30,7 +31,7 @@ namespace AI {
         }
 
         DWORD now = timeGetTime();
-        if (TIME_LastThanksBikPlaybackTime != 0 && now - TIME_LastThanksBikPlaybackTime < 1200000) {
+        if (TIME_LastThanksBikPlaybackTime != 0 && now - TIME_LastThanksBikPlaybackTime < AMCD_THANKS_MS) {
             return;
         }
 

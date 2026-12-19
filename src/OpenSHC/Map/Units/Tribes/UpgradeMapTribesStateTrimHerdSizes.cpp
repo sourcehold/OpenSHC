@@ -1,6 +1,7 @@
 #include "../Tribes.func.hpp"
 
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
 
@@ -13,13 +14,15 @@ namespace Map {
         {
             for (int tribeID = 1; tribeID < 1250; ++tribeID) {
                 if (DAT_TribesState.tribes[tribeID].tribeState != 0) {
-                    if (DAT_TribesState.tribes[tribeID].size > 30) {
-                        DAT_TribesState.trimTribeToSize(tribeID, 30);
-                        DAT_TribesState.tribes[tribeID].herdMinSize = 15;
-                        DAT_TribesState.tribes[tribeID].herdMaxSize = 60;
+                    if (DAT_TribesState.tribes[tribeID].size > AHSL_MAX_HERD) {
+                        DAT_TribesState.trimTribeToSize(tribeID, AHSL_MAX_HERD);
+                        DAT_TribesState.tribes[tribeID].herdMinSize = AHSL_TRIMMED_MIN_SIZE;
+                        DAT_TribesState.tribes[tribeID].herdMaxSize = AHSL_TRIMMED_MAX_SIZE;
                     } else {
-                        DAT_TribesState.tribes[tribeID].herdMinSize = DAT_TribesState.tribes[tribeID].size / 2;
-                        DAT_TribesState.tribes[tribeID].herdMaxSize = DAT_TribesState.tribes[tribeID].size * 2;
+                        DAT_TribesState.tribes[tribeID].herdMinSize
+                            = DAT_TribesState.tribes[tribeID].size / AHSL_MIN_SIZE_DIVISOR;
+                        DAT_TribesState.tribes[tribeID].herdMaxSize
+                            = DAT_TribesState.tribes[tribeID].size * AHSL_MAX_SIZE_MULTIPLIER;
                     }
                     DAT_TribesState.tribes[tribeID].herdSpawnTimer = 0;
                 }

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/AI/AIVStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -15,7 +16,7 @@ namespace AI {
     void AIVState::aiPlaceQuarryAndOxtether(int playerID)
     {
         if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(Map::M_MAPPER_QUARRY, playerID, FALSE)
-            || DAT_BuildingsState.freeBuildingSlots < 20) {
+            || DAT_BuildingsState.freeBuildingSlots < AIVBC_MIN_FREE_BUILDING_SLOTS) {
             return;
         }
         this->findAppropriateGridLocationForResourceTypeBuilding(playerID, AIGCRT_BOULDER);

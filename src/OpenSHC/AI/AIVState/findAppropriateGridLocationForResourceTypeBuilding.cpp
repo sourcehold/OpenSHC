@@ -1,5 +1,6 @@
 #include "../AIVState.func.hpp"
 
+#include "OpenSHC/AI/AIVStateConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -65,7 +66,7 @@ namespace AI {
             int const x = this->heatMapXArray[this->algAIndex];
             int const y = this->heatMapYArray[this->algAIndex];
             this->visitCount = this->heatMaps[x][y].searchDistance;
-            if (this->visitCount > 40) {
+            if (this->visitCount > AIVRS_MAX_SEARCH_DISTANCE) {
                 break;
             }
             // only the four cardinal directions
@@ -84,39 +85,40 @@ namespace AI {
                 this->heatMaps[gridX][gridY].algorithmIterationNumber = this->mapExtraInfo.algorithmIterationNumber;
                 int const blockedCount = this->heatMaps[gridX][gridY].tilesNotPartOfLargestAreaCount
                     - this->heatMaps[gridX][gridY].impassableCount;
-                if (blockedCount >= 16) {
+                if (blockedCount >= AIVRS_UNUSABLE_TILES_LIMIT) {
                     continue;
                 }
                 int const owner = this->heatMaps[gridX][gridY].tileOwnership;
-                if ((blockedCount == 0 || resourceType == AIGCRT_IRON) && blockedCount <= 4
+                if ((blockedCount == 0 || resourceType == AIGCRT_IRON) && blockedCount <= AIVRS_IRON_MAX_BLOCKED_TILES
                     && !this->heatMaps[gridX][gridY].structureCount
                     && !this->heatMaps[gridX][gridY].destructionBasedPlacementCooldown
                     && (!this->heatMaps[gridX][gridY].tileOwnership
                         || DAT_GameState.mapAndTime.playerTeams[playerID]
                             == DAT_GameState.mapAndTime.playerTeams[owner])) {
                     if (resourceType == AIGCRT_OIL) {
-                        if (this->heatMaps[gridX][gridY].oilCount > 2 && this->heatMaps[gridX][gridY].marshCount >= 10
+                        if (this->heatMaps[gridX][gridY].oilCount > AIVRS_OIL_TILES_MORE_THAN
+                            && this->heatMaps[gridX][gridY].marshCount >= AIVRS_MIN_MARSH_TILES
                             && this->heatMaps[gridX][gridY].highestTerrainHeight
                                     - this->heatMaps[gridX][gridY].lowestTerrainHeight
-                                < 12) {
+                                < AIVRS_HEIGHT_DIFFERENCE_BELOW) {
                             this->buildingApproriateGridXPosition = gridX;
                             this->buildingAppropriateGridYPosition = gridY;
                             return;
                         }
                     } else if (resourceType == AIGCRT_IRON) {
-                        if (this->heatMaps[gridX][gridY].ironCount > 6
+                        if (this->heatMaps[gridX][gridY].ironCount > AIVRS_IRON_TILES_MORE_THAN
                             && this->heatMaps[gridX][gridY].highestTerrainHeight
                                     - this->heatMaps[gridX][gridY].lowestTerrainHeight
-                                < 12) {
+                                < AIVRS_HEIGHT_DIFFERENCE_BELOW) {
                             this->buildingApproriateGridXPosition = gridX;
                             this->buildingAppropriateGridYPosition = gridY;
                             return;
                         }
                     } else if (resourceType == AIGCRT_BOULDER) {
-                        if (this->heatMaps[gridX][gridY].bouldersCount >= 8
+                        if (this->heatMaps[gridX][gridY].bouldersCount >= AIVRS_MIN_BOULDER_TILES
                             && this->heatMaps[gridX][gridY].highestTerrainHeight
                                     - this->heatMaps[gridX][gridY].lowestTerrainHeight
-                                < 40) {
+                                < AIVRS_QUARRY_HEIGHT_DIFFERENCE_BELOW) {
                             this->buildingApproriateGridXPosition = gridX;
                             this->buildingAppropriateGridYPosition = gridY;
                             return;
@@ -139,15 +141,15 @@ namespace AI {
 
         // nothing found, wait before searching again
         if (resourceType == AIGCRT_OIL) {
-            DAT_GameState.playerDataArray[playerID].algoOilCooldown = 5;
+            DAT_GameState.playerDataArray[playerID].algoOilCooldown = AIVCD_FAILED_SEARCH;
             return;
         }
         if (resourceType == AIGCRT_IRON) {
-            DAT_GameState.playerDataArray[playerID].algoIronCooldown = 5;
+            DAT_GameState.playerDataArray[playerID].algoIronCooldown = AIVCD_FAILED_SEARCH;
             return;
         }
         if (resourceType == AIGCRT_BOULDER) {
-            DAT_GameState.playerDataArray[playerID].algoBoulderCooldown = 5;
+            DAT_GameState.playerDataArray[playerID].algoBoulderCooldown = AIVCD_FAILED_SEARCH;
         }
     }
 

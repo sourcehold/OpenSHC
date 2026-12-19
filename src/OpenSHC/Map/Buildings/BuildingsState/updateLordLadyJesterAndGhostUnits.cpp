@@ -8,6 +8,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
@@ -196,7 +197,7 @@ namespace Map {
                 return;
             }
             int shrineID = this->findFirstBuildingIDForPlayerAndType(playerID, BT_SHRINE);
-            if (shrineID <= 0 || DAT_GameState.playerDataArray[playerID].currentPopulation < 40) {
+            if (shrineID <= 0 || DAT_GameState.playerDataArray[playerID].currentPopulation < SGH_MIN_POPULATION) {
                 return;
             }
             int ghostID = DAT_GameState.playerDataArray[playerID].ghostID;

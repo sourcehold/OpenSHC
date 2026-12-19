@@ -1,6 +1,7 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -29,7 +30,7 @@ namespace Map {
         int tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
         uint logic = this->LogicLayer[tile];
         int const building = this->BuildingLayer[tile];
-        if ((logic & L_WALL_OR_GATEHOUSE) != 0 && this->DamageLayer[tile] < 12) {
+        if ((logic & L_WALL_OR_GATEHOUSE) != 0 && this->DamageLayer[tile] < WRBD_MIN_DAMAGE) {
             return;
         }
         if ((logic & L_BUILDING) != 0) {
@@ -44,10 +45,10 @@ namespace Map {
         if ((logic & (L_SEA | L_ROCKY | L_RIVER | L_FORD | L_MARSH | L_MOAT)) != 0) {
             return;
         }
-        if (DAT_PathFindingState.isEnemyUnitWithinDistance(playerID, x, y, 5)) {
+        if (DAT_PathFindingState.isEnemyUnitWithinDistance(playerID, x, y, PLED_UNIT_WALL)) {
             return;
         }
-        if (DAT_PathFindingState.isEnemyStructureWithinDistance(playerID, x, y, 2)) {
+        if (DAT_PathFindingState.isEnemyStructureWithinDistance(playerID, x, y, PLED_ENEMY_STRUCTURE)) {
             return;
         }
 

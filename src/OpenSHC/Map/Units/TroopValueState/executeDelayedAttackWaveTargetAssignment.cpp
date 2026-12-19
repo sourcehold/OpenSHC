@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -40,7 +41,7 @@ namespace Map {
                 return;
             }
             DAT_TroopValueState.attackInfo.attackWaveTicker[attackID]++;
-            if (400 <= DAT_TroopValueState.attackInfo.attackWaveTicker[attackID]) {
+            if (AWTM_DELAYED_REASSIGN_TICKS <= DAT_TroopValueState.attackInfo.attackWaveTicker[attackID]) {
                 DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] = 0;
                 DAT_TroopValueState.attackInfo.attackStageCounter++;
                 this->aiRecomputeAttacks(DAT_TroopValueState.attackInfo.attackWaveSignpostShorts[attackID]++, attackID);
@@ -49,7 +50,7 @@ namespace Map {
                 this->sortAttackInfoTribeIDArrayBasedOn(attackID, 1000, 10000, Map::Units::STBT_0x418);
                 this->applyTribeBehaviorTypes(Map::Units::STBT_0x418, Map::Units::STBT_1, 20, 70);
                 if ((DAT_TroopValueState.attackInfo.people3)
-                    && (10 <= DAT_TroopValueState.attackInfo.attackTribeCount)) {
+                    && (AWRL_DELAYED_PEOPLE_ATTACK_MIN_TRIBES <= DAT_TroopValueState.attackInfo.attackTribeCount)) {
                     this->sortAttackInfoTribeIDArrayBasedOn(
                         attackID, 1, DAT_TroopValueState.attackInfo.people3, Map::Units::STBT_0x3fb);
                     this->applyTribeBehaviorTypes(Map::Units::STBT_0x3fb, Map::Units::STBT_1, 5, 15);

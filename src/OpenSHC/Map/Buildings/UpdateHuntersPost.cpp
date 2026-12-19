@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -45,7 +46,8 @@ namespace Map {
             && (DAT_UnitsState.units[secondWorkerID].unitType == OpenSHC::Map::Units::UT_BURNINGMAN
                 || DAT_UnitsState.units[secondWorkerID].unitType == OpenSHC::Map::Units::UT_BURNING_ANIMAL_BIG
                 || DAT_UnitsState.units[secondWorkerID].unitType == OpenSHC::Map::Units::UT_BURNING_ANIMAL_SMALL)) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].burningWorkerCountdown = 400;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].burningWorkerCountdown
+                = Buildings::HDR_TICKS_AFTER_BURNING;
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].burningWorkerCountdown > 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].burningWorkerCountdown -= 1;
@@ -108,8 +110,8 @@ namespace Map {
                     <= 0) {
                     animationDone = TRUE;
                     DAT_BuildingsState.addResourceToStockpile(DAT_CurrentBuildingID,
-                        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].uid, OpenSHC::Game::Resources::RT_MEAT, 1,
-                        6, 1);
+                        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].uid, OpenSHC::Game::Resources::RT_MEAT,
+                        Buildings::WPO_HUNTERS_POST_MEAT, Buildings::WPS_HUNTERS_POST_MEAT, 1);
                 } else {
                     if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0
                         && DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 4) {

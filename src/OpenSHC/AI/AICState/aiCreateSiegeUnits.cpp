@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
@@ -52,9 +53,9 @@ namespace AI {
             int locationCount = DAT_GameState.playerDataArray[playerID].aivUnitLocationSlotLocationCount
                                     [DAT_SkirmishDefinedData.SiegeEngineMetaInfoArray[siegeIndex].slot];
             int i = 0;
-            // only the slot's first three locations are used
-            if (locationCount > 3)
-                locationCount = 3;
+            // only the slot's first locations are used
+            if (locationCount > ADSE_MAX_LOCATIONS)
+                locationCount = ADSE_MAX_LOCATIONS;
             else if (locationCount <= 0)
                 continue;
 

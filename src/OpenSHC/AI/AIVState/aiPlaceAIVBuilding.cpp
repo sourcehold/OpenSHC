@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/AI/AIVStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -41,13 +42,14 @@ namespace AI {
             return FALSE;
         }
         if (this->aivs[aivID].aivBuildingSteps[step].buildStatus == AIVBSS_built) {
-            if (DAT_GameState.playerDataArray[playerID].closestEnemyDistanceToTheLord < 120) {
+            if (DAT_GameState.playerDataArray[playerID].closestEnemyDistanceToTheLord
+                < AIVBC_ENEMY_TOO_CLOSE_DISTANCE) {
                 return FALSE;
             }
         } else if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(mapper, playerID, FALSE)) {
             return FALSE;
         }
-        if (DAT_BuildingsState.freeBuildingSlots < 20) {
+        if (DAT_BuildingsState.freeBuildingSlots < AIVBC_MIN_FREE_BUILDING_SLOTS) {
             return FALSE;
         }
         if (DAT_AICState.mapperIsWoodCuttersHutWhileNoWoodAvailable(playerID, mapper)) {
@@ -67,7 +69,7 @@ namespace AI {
                     playerID, tile, DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile]);
             }
             this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_built;
-            this->aivs[aivID].aivBuildingSteps[step].wait = 50;
+            this->aivs[aivID].aivBuildingSteps[step].wait = AIVSW_MOAT;
             return FALSE;
         }
 
@@ -94,7 +96,7 @@ namespace AI {
                     15);
             }
             this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_built;
-            this->aivs[aivID].aivBuildingSteps[step].wait = 200;
+            this->aivs[aivID].aivBuildingSteps[step].wait = AIVSW_PITCH_DITCH;
             return FALSE;
         }
 
@@ -112,7 +114,8 @@ namespace AI {
                         > 0) {
                         return FALSE;
                     }
-                    DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[Game::Resources::RT_STONE] = 5;
+                    DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[Game::Resources::RT_STONE]
+                        = AIVBC_STONE_TO_REQUEST;
                     return FALSE;
                 }
             }
@@ -125,7 +128,7 @@ namespace AI {
                 DAT_TileMapState.placeDefensiveStructureTile(playerID, x, y, mapper);
             }
             this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_built;
-            this->aivs[aivID].aivBuildingSteps[step].wait = 20;
+            this->aivs[aivID].aivBuildingSteps[step].wait = AIVSW_WALL;
             if (!DAT_TileMapState.illegalBuild) {
                 return TRUE;
             }
@@ -143,12 +146,12 @@ namespace AI {
             DAT_TileMapState.prepareAreaForBuildingPlacement(playerID, x, y, mapper, 1);
             DAT_TileMapState.placeDefensiveStructureTile(playerID, x, y, mapper);
             this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_built;
-            this->aivs[aivID].aivBuildingSteps[step].wait = 1;
+            this->aivs[aivID].aivBuildingSteps[step].wait = AIVSW_STAIRS;
             if (!DAT_TileMapState.illegalBuild) {
                 return TRUE;
             }
             this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_insufficient_resources;
-            this->aivs[aivID].aivBuildingSteps[step].wait = 4;
+            this->aivs[aivID].aivBuildingSteps[step].wait = AIVSW_STAIRS_FAILED;
         } else {
             if (DAT_AICState.shouldNotBeBuildingGranary(playerID, mapper)) {
                 return FALSE;
@@ -275,7 +278,8 @@ namespace AI {
                 this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_insufficient_resources;
             }
             this->aivs[aivID].aivBuildingSteps[step].wait
-                = this->aivs[aivID].aivBuildingSteps[step].buildStatus == AIVBSS_built ? 10 : 16;
+                = this->aivs[aivID].aivBuildingSteps[step].buildStatus == AIVBSS_built ? AIVSW_BUILDING_BUILT
+                                                                                       : AIVSW_BUILDING_FAILED;
             if (!DAT_TileMapState.buildingPlacementFail) {
                 return TRUE;
             }

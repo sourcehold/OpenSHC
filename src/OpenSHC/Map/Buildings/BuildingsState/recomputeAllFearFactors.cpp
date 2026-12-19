@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -69,9 +70,10 @@ namespace Map {
                 }
             }
 
-            // Every 16 peasants need one more good or bad thing for the next fear factor level
+            // A larger population needs more good or bad things for the next fear factor level
             for (int p = 1; p < countof(DAT_GameState.playerDataArray); ++p) {
-                int const thingsPerLevel = DAT_GameState.playerDataArray[p].currentPopulation / 16 + 1;
+                int const thingsPerLevel
+                    = DAT_GameState.playerDataArray[p].currentPopulation / FFLV_POPULATION_PER_STEP + 1;
                 int balance
                     = DAT_GameState.playerDataArray[p].goodStuffCount - DAT_GameState.playerDataArray[p].badStuffCount;
                 if (balance < 0) {
@@ -80,16 +82,16 @@ namespace Map {
                     DAT_GameState.playerDataArray[p].fearFactorLevel = level;
                     DAT_GameState.playerDataArray[p].objectsLeftUntilNextLevel
                         = thingsPerLevel - balance % thingsPerLevel;
-                    if (level < -5) {
-                        DAT_GameState.playerDataArray[p].fearFactorLevel = -5;
+                    if (level < -FFLV_MAX) {
+                        DAT_GameState.playerDataArray[p].fearFactorLevel = -FFLV_MAX;
                     }
                 } else if (balance > 0) {
                     int const level = balance / thingsPerLevel;
                     DAT_GameState.playerDataArray[p].fearFactorLevel = level;
                     DAT_GameState.playerDataArray[p].objectsLeftUntilNextLevel
                         = thingsPerLevel - balance % thingsPerLevel;
-                    if (level > 5) {
-                        DAT_GameState.playerDataArray[p].fearFactorLevel = 5;
+                    if (level > FFLV_MAX) {
+                        DAT_GameState.playerDataArray[p].fearFactorLevel = FFLV_MAX;
                     }
                 } else {
                     DAT_GameState.playerDataArray[p].objectsLeftUntilNextLevel = 0;

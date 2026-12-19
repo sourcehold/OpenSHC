@@ -1,5 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
+
 namespace OpenSHC {
 namespace Game {
 
@@ -10,7 +12,7 @@ namespace Game {
         if (taxStep < 3) {
             bribeIncome = this->calculateTaxBribeExpenseForPlayer(playerIndex, taxStep, currentPopulation) * 4;
         }
-        return bribeIncome / 10;
+        return bribeIncome / TGR_ACCUMULATOR_DIVISOR;
     }
 
 }

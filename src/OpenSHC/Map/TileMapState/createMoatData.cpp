@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -41,7 +42,7 @@ namespace Map {
             this->moats[moatID].zeroOrTwo = 2;
             if (filled) {
                 this->moats[moatID].stage = 2;
-                this->moats[moatID].fillProgress = 4;
+                this->moats[moatID].fillProgress = MDIG_STEPS_PER_TILE;
             } else {
                 this->moats[moatID].stage = 1;
                 this->moats[moatID].fillProgress = 0;

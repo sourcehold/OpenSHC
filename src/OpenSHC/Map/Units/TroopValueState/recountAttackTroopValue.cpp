@@ -5,6 +5,7 @@
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Map/Enums/TribeState.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -24,15 +25,15 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051FB90
         void TroopValueState::recountAttackTroopValue(BOOLEnum recountNow)
         {
-            // recounts every 16th call, or now
+            // recounts every TRCT_INTERVAL-th call, or now
             int counter;
             if (recountNow) {
-                counter = 16;
+                counter = TRCT_INTERVAL;
             } else {
                 counter = DAT_TroopValueState.attackInfo.troopRecountCounter;
             }
             DAT_TroopValueState.attackInfo.troopRecountCounter = counter + 1;
-            if (DAT_TroopValueState.attackInfo.troopRecountCounter >= 16) {
+            if (DAT_TroopValueState.attackInfo.troopRecountCounter >= TRCT_INTERVAL) {
                 DAT_TroopValueState.attackInfo.troopRecountCounter = 0;
                 DAT_TroopValueState.attackInfo.attackForceTooWeak = FALSE;
                 DAT_TroopValueState.attackInfo.size = 0;
@@ -123,22 +124,23 @@ namespace Map {
                         DAT_TroopValueState.attackInfo.knights = 0;
                     }
                 }
-                int aiTroopsLimit = 6;
+                int aiTroopsLimit = AFTW_MAX_AI_TROOPS;
                 if (!DAT_GameState.mapAndTime.difficulty) {
-                    aiTroopsLimit = 3;
+                    aiTroopsLimit = AFTW_MAX_AI_TROOPS_DIFFICULTY_0;
                 }
                 if (DAT_TroopValueState.attackInfo.aiTroops <= 0
                     || DAT_TroopValueState.attackInfo.attackTribeCount <= 0) {
                     DAT_TroopValueState.attackInfo.attackForceTooWeak = TRUE;
                 }
-                if (DAT_TroopValueState.attackInfo.size > DAT_TroopValueState.attackInfo.aiTroops * 3
+                if (DAT_TroopValueState.attackInfo.size
+                        > DAT_TroopValueState.attackInfo.aiTroops * AFTW_ENEMY_SIZE_MULTIPLIER
                     && DAT_TroopValueState.attackInfo.aiTroops < aiTroopsLimit) {
                     this->recountTotalTroopValue();
                     if (DAT_TroopValueState.attackInfo.playerTotalTroopValueArray[2]
                             + DAT_TroopValueState.attackInfo.playerTotalTroopValueArray[3]
                             + DAT_TroopValueState.attackInfo.playerTotalTroopValueArray[4]
                             + DAT_TroopValueState.attackInfo.playerTotalTroopValueArray[5]
-                        < 30) {
+                        < AFTW_MIN_AI_TROOP_VALUE) {
                         DAT_TroopValueState.attackInfo.attackForceTooWeak = TRUE;
                     }
                 }

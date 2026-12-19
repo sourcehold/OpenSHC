@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
@@ -29,16 +30,16 @@ namespace Map {
             UnitTypeShort unitType = this->units[unitID].unitType;
             int damage;
             if (unitType == OpenSHC::Map::Units::UT_LORD) {
-                damage = 25;
+                damage = FDMG_LORD;
             } else if (unitType == OpenSHC::Map::Units::UT_FIREFIGHTER) {
-                damage = 1;
+                damage = FDMG_FIREFIGHTER;
             } else if (unitType == OpenSHC::Map::Units::UT_A_FIRETHROWER) {
-                damage = 10;
+                damage = FDMG_FIRE_THROWER;
             } else {
-                damage = 100;
+                damage = FDMG_OTHER;
             }
             if (halfTheDamage != 0) {
-                damage /= 2;
+                damage /= FDMG_HALF_DAMAGE_DIVISOR;
             }
             if (playerID != 0 && playerID != this->units[unitID].owner) {
                 this->units[unitID].lastEncounteredEnemyPlayerID = playerID;

@@ -1,6 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 
@@ -18,7 +19,7 @@ namespace Map {
                         int const tile = this->buildings[buildingID].tileRefs[tileIndex];
                         DAT_TileMapState.DamageLayer[tile] = (char)DAT_TileMapState.DamageLayer[tile] < 6 ? 0 : 28;
                     }
-                    this->buildings[buildingID].growCounter = -1800;
+                    this->buildings[buildingID].growCounter = FDEV_HOPS_GROW_COUNTER;
                     this->buildings[buildingID].farmerNextState = 2;
                 }
             }

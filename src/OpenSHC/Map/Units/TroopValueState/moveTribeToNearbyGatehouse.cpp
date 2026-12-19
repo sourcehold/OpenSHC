@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -23,10 +24,10 @@ namespace Map {
         {
             int const unitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             int gatehouseID = DAT_PathFindingState.findNearestEnemyGatehouse(DAT_TribesState.tribes[tribeID].owner,
-                DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, 80);
+                DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, AISD_GATEHOUSE_NEAR);
             if (!gatehouseID) {
                 gatehouseID = DAT_PathFindingState.findNearestEnemyGatehouse(DAT_TribesState.tribes[tribeID].owner,
-                    DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, 200);
+                    DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, AISD_GATEHOUSE_FAR);
                 if (!gatehouseID) {
                     return FALSE;
                 }

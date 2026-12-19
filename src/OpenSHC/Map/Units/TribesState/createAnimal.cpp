@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -46,28 +47,28 @@ namespace Map {
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_DEER;
                 unitType = Map::Units::UT_ANTELOPESHDEER;
-                animalCount = (SEC_RNG.currentNumber2 & 3) + 9;
+                animalCount = (SEC_RNG.currentNumber2 & 3) + AHSS_DEER;
             } else if (animalType == Map::M_MAPPER_LION) {
                 if (DAT_TileMapState.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_LION;
                 unitType = Map::Units::UT_LIONSHWOLF;
-                animalCount = (SEC_RNG.currentNumber2 & 1) + 3;
+                animalCount = (SEC_RNG.currentNumber2 & 1) + AHSS_LION;
             } else if (animalType == Map::M_MAPPER_RABBIT) {
                 if (DAT_TileMapState.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_RABBIT;
                 unitType = Map::Units::UT_RABBIT;
-                animalCount = (SEC_RNG.currentNumber2 & 7) + 14;
+                animalCount = (SEC_RNG.currentNumber2 & 7) + AHSS_RABBIT;
             } else if (animalType == Map::M_MAPPER_CAMEL) {
                 if (DAT_TileMapState.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_CAMEL;
                 unitType = Map::Units::UT_CAMELSHBEAR;
-                animalCount = (SEC_RNG.currentNumber2 & 3) + 2;
+                animalCount = (SEC_RNG.currentNumber2 & 3) + AHSS_CAMEL;
             } else {
                 if (animalType == Map::M_MAPPER_CROW_SEAGULL) {
                     DAT_LandscapeState.markNearbyTreesAsCrowTargets(x, y);
@@ -108,12 +109,12 @@ namespace Map {
                 }
             }
             short const herdSize = this->tribes[tribeID].size;
-            this->tribes[tribeID].herdMinSize = herdSize / 2;
+            this->tribes[tribeID].herdMinSize = herdSize / AHSL_MIN_SIZE_DIVISOR;
             if (animalType == Map::M_MAPPER_LION) {
                 this->tribes[tribeID].herdMaxSize = herdSize;
                 this->storeLionXAndYInMapInfo(x, y);
             } else {
-                this->tribes[tribeID].herdMaxSize = herdSize * 2;
+                this->tribes[tribeID].herdMaxSize = herdSize * AHSL_MAX_SIZE_MULTIPLIER;
                 if (animalType == Map::M_MAPPER_DEER) {
                     this->storeDeerXAndYinMapInfo(x, y);
                 } else if (animalType == Map::M_MAPPER_RABBIT) {

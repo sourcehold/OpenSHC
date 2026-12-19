@@ -1,6 +1,7 @@
 #include "../Units.func.hpp"
 
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -21,9 +22,9 @@ namespace Map {
         if (productivity <= 100) {
             productivity = 100;
         }
-        // Every mode but solitary boosts productivity by 50.
+        // Every mode but solitary boosts productivity.
         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY && boost) {
-            productivity += 50;
+            productivity += OpenSHC::Map::Units::GDPB_NON_SOLITARY_PRODUCTIVITY;
         }
         // Fractional bonus goods are kept as a percentage and added next time.
         // the original multiplies by 100 and divides by 100 again (without: quick_diff 0.9737 -> 0.4058)

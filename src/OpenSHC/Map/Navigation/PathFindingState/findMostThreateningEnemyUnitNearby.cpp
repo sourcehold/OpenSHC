@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
+#include "OpenSHC/Map/Navigation/PathFindingStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -126,26 +127,26 @@ namespace Map {
                     switch (DAT_UnitsState.units[_unitID].unitType) {
                     case UT_S_MANGONEL:
                     case UT_S_BALLISTA:
-                        _threat = 40;
+                        _threat = EUTH_MANGONEL_OR_BALLISTA;
                         break;
                     case UT_S_TREBUCHET:
-                        _threat = 30;
+                        _threat = EUTH_TREBUCHET;
                         break;
                     case UT_E_ENGINEER:
                     case UT_S_CATAPULT:
                     case UT_A_FIRETHROWER:
-                        _threat = 20;
+                        _threat = EUTH_ENGINEER_CATAPULT_OR_FIRETHROWER;
                         break;
                     case UT_E_ARCHER:
                     case UT_E_XBOW:
                     case UT_A_ARCHER:
                     case UT_A_HARCHER:
                     case UT_S_FBALLISTA:
-                        _threat = 12;
+                        _threat = EUTH_ARCHER_CROSSBOWMAN_OR_FIRE_BALLISTA;
                         break;
                     case UT_LORD:
                     case UT_A_SLINGER:
-                        _threat = 8;
+                        _threat = EUTH_LORD_OR_SLINGER;
                         break;
                     case UT_E_SPEAR:
                     case UT_E_LADDER:
@@ -153,11 +154,11 @@ namespace Map {
                     case UT_S_BATTERINGRAM:
                     case UT_S_SHIELD:
                     case UT_A_SLAVE:
-                        _threat = 4;
+                        _threat = EUTH_SPEARMAN_LADDERMAN_SIEGE_EQUIPMENT_OR_SLAVE;
                         break;
                     case UT_E_MACE:
                     case UT_E_MONK:
-                        _threat = 2;
+                        _threat = EUTH_MACEMAN_OR_MONK;
                         break;
                     case UT_E_PIKE:
                     case UT_E_SWORD:

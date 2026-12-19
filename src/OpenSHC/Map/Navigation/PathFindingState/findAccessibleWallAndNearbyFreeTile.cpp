@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
+#include "OpenSHC/Map/Navigation/PathFindingStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -62,11 +63,11 @@ namespace Map {
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
                     return FALSE;
                 }
-                // search up to 12 tiles away, and only take a wall more than 3 tiles away
-                if (this->searchQueue.currentDistance > 12) {
+                // search up to the maximum distance, and only take a wall beyond the minimum distance
+                if (this->searchQueue.currentDistance > STWS_MAX_DISTANCE) {
                     return FALSE;
                 }
-                if (this->searchQueue.currentDistance > 3
+                if (this->searchQueue.currentDistance > STWS_MIN_DISTANCE
                     && (DAT_TileMapState.LogicLayer[_tile] & L_WALL_OR_GATEHOUSE) != 0) {
                     *pFreeTile = DAT_UnitsState.findFreeTileNearby(unitID, _tile);
                     if (*pFreeTile != 0) {

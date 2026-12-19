@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
@@ -54,10 +55,10 @@ namespace AI {
             if (rallyPointCount <= 1) {
                 DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                     DAT_UnitsState.units[targetUnitID].x, DAT_UnitsState.units[targetUnitID].y, x, y);
-                if (DAT_DirectionAlgorithmState.distanceHigh <= 5)
+                if (DAT_DirectionAlgorithmState.distanceHigh <= AARD_RALLY_POINT_REACHED)
                     continue;
             } else {
-                if (DAT_UnitsState.units[targetUnitID].closestEnemyMicroDistance <= 96)
+                if (DAT_UnitsState.units[targetUnitID].closestEnemyMicroDistance <= AARD_ENEMY_NEAR)
                     continue;
             }
 

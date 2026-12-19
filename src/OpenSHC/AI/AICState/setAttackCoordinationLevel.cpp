@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Random/RNG.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -17,13 +18,13 @@ namespace AI {
             return;
         }
         int willingnessPercentage = this->aics[aiType - 1].AttCoordinationPreference
-            + DAT_GameState.playerDataArray[playerID].currentAttackWave * 4;
-        if (90 < willingnessPercentage) {
-            willingnessPercentage = 90;
+            + DAT_GameState.playerDataArray[playerID].currentAttackWave * AACO_WILLINGNESS_PER_WAVE;
+        if (AACO_MAX_WILLINGNESS < willingnessPercentage) {
+            willingnessPercentage = AACO_MAX_WILLINGNESS;
         }
         int const rngMod100 = SEC_RNG.currentNumber2 % 100;
         SEC_RNG.nextRandomNumber2();
-        if (rngMod100 < willingnessPercentage / 2) {
+        if (rngMod100 < willingnessPercentage / AACO_FULL_COORDINATION_DIVISOR) {
             DAT_GameState.playerDataArray[playerID].aiAttackCoordinationLevel = 2;
             return;
         }

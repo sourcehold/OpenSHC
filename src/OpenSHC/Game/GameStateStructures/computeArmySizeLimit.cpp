@@ -1,6 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -12,7 +13,7 @@ namespace Game {
     void GameStateStructures::computeArmySizeLimit()
     {
         if (DAT_GameSynchronyState.currentGameMode == GM_SOLITARY) {
-            this->mapAndTime.armySizeLimit = 10000;
+            this->mapAndTime.armySizeLimit = ASZL_UNLIMITED;
             return;
         }
         int livingPlayers = 0;
@@ -29,10 +30,10 @@ namespace Game {
             }
         }
         if (livingPlayers != 0) {
-            this->mapAndTime.armySizeLimit = 2400 / livingPlayers - 40;
+            this->mapAndTime.armySizeLimit = ASZL_TOTAL_FOR_ALL_PLAYERS / livingPlayers - ASZL_DEDUCTION_PER_PLAYER;
             return;
         }
-        this->mapAndTime.armySizeLimit = 10000;
+        this->mapAndTime.armySizeLimit = ASZL_UNLIMITED;
     }
 
 }

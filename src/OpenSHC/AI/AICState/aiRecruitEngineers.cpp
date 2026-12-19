@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
@@ -25,7 +26,7 @@ namespace AI {
             return;
         if (this->aics[aiType - 1].defSiegeEngineGoldThreshold
                 + DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
-            < 30)
+            < AIER_MIN_GOLD)
             return;
         int const guildID = DAT_GameState.playerDataArray[playerID]
                                 .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]

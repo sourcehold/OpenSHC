@@ -1,5 +1,6 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -24,11 +25,11 @@ namespace AI {
         case Map::M_MAPPER_RACK_FLOGGING:
         case Map::M_MAPPER_CHOPPING_BLOCK:
         case Map::M_MAPPER_DUNKING_STOOL:
-            if (DAT_GameState.playerDataArray[playerID].popularity < 5000) {
+            if (DAT_GameState.playerDataArray[playerID].popularity < AFFB_BAD_THINGS_MIN_POPULARITY) {
                 return TRUE;
             }
             DAT_GameState.playerDataArray[playerID].aivNegativeFearFactorDelay++;
-            if (DAT_GameState.playerDataArray[playerID].aivNegativeFearFactorDelay < 100) {
+            if (DAT_GameState.playerDataArray[playerID].aivNegativeFearFactorDelay < AFFB_BAD_THINGS_DELAY) {
                 return TRUE;
             }
             DAT_GameState.playerDataArray[playerID].aivNegativeFearFactorDelay = 0;

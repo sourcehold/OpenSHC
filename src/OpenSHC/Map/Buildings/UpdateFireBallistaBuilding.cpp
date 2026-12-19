@@ -10,6 +10,8 @@
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -59,7 +61,7 @@ namespace Map {
         }
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress
             += DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount;
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress <= 320) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress <= Buildings::SEBT_FIRE_BALLISTA) {
             return;
         }
         int const unitID = DAT_UnitsState.spawnUnit(DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner,
@@ -74,7 +76,7 @@ namespace Map {
         }
         DAT_AICState.generateSiegeCreationInformation(
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner, DAT_CurrentBuildingID, unitID);
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != 2) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != Buildings::SECR_FIRE_BALLISTA) {
             for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
                 int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
                 DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
@@ -97,7 +99,7 @@ namespace Map {
                 == OpenSHC::AI::AIUBT_HARASS_SIEGE) {
                 DAT_UnitsState.units[unitID].aiUnitBehaviourType = OpenSHC::AI::AIUBT_SIEGE_01;
             }
-            for (int i = 0; i != 2; ++i) {
+            for (int i = 0; i != Buildings::SECR_FIRE_BALLISTA; ++i) {
                 DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i]].state.engineer
                     = OpenSHC::Map::Units::States::USEN_CREWING_SIEGE_ENGINE;
             }

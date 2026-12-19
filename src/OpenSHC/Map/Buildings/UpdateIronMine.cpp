@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
@@ -365,8 +366,8 @@ namespace Map {
                 } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState3 == 1) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState3 = 0;
                     DAT_BuildingsState.addResourceToStockpile(DAT_CurrentBuildingID,
-                        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].uid, OpenSHC::Game::Resources::RT_IRON, 1,
-                        8, 1);
+                        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].uid, OpenSHC::Game::Resources::RT_IRON,
+                        Buildings::WPO_IRON_MINE_IRON, Buildings::WPS_IRON_MINE_IRON, 1);
                 }
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState3 == 0) {

@@ -1,5 +1,7 @@
 #include "../AIVState.func.hpp"
 
+#include "OpenSHC/AI/AIVStateConstants.hpp"
+
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
 
 namespace OpenSHC {
@@ -42,7 +44,7 @@ namespace AI {
                 }
                 this->heatMaps[candidateX][candidateY].algorithmIterationNumber
                     = this->mapExtraInfo.algorithmIterationNumber;
-                if (notInLargestArea >= 15) {
+                if (notInLargestArea >= AIVRS_SPREAD_UNUSABLE_TILES_LIMIT) {
                     continue;
                 }
                 if (!this->heatMaps[candidateX][candidateY].terrainDiffHigherThan12

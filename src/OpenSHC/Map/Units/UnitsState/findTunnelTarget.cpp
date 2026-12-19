@@ -1,6 +1,7 @@
 #include "../UnitsState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -20,17 +21,17 @@ namespace Map {
             }
             int _distance;
             if (DAT_BuildingsState.buildings[originBuildingID].tunnelerCounter <= 0) {
-                _distance = 20;
+                _distance = TUSD_ATTEMPT_1;
             } else if (DAT_BuildingsState.buildings[originBuildingID].tunnelerCounter <= 1) {
-                _distance = 20;
+                _distance = TUSD_ATTEMPT_2;
             } else if (DAT_BuildingsState.buildings[originBuildingID].tunnelerCounter <= 2) {
-                _distance = 40;
+                _distance = TUSD_ATTEMPT_3;
             } else if (DAT_BuildingsState.buildings[originBuildingID].tunnelerCounter <= 3) {
-                _distance = 40;
+                _distance = TUSD_ATTEMPT_4;
             } else if (DAT_BuildingsState.buildings[originBuildingID].tunnelerCounter <= 4) {
-                _distance = 80;
+                _distance = TUSD_ATTEMPT_5;
             } else if (DAT_BuildingsState.buildings[originBuildingID].tunnelerCounter <= 5) {
-                _distance = 80;
+                _distance = TUSD_ATTEMPT_6;
             } else {
                 DAT_BuildingsState.buildings[originBuildingID].tunnelerCounter = -1;
                 return FALSE;

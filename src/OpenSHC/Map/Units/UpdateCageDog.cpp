@@ -8,6 +8,7 @@
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -54,7 +55,7 @@ namespace Map {
             DAT_UnitsState.setUnitFacingDirectionTowardsTarget(
                 DAT_CurrentUnitSlotID, DAT_TribesState.tribes[tribe].selectionTargetUnitID);
             if (!DAT_UnitsState.tryAttackUnitID(DAT_CurrentUnitSlotID,
-                    DAT_UnitsState.findClosestEnemyByAreaAndRange(15,
+                    DAT_UnitsState.findClosestEnemyByAreaAndRange(OpenSHC::Map::Units::CGDG_ATTACK_RANGE,
                         DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                             .buildingEntryX,
                         DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
@@ -76,9 +77,10 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cagedogReleaseCheckMoment * 8;
-            DAT_PathFindingState.computeTotalUnitsWithinDistance(
-                DAT_BuildingsState.buildings[kennel].owner, 0, 1, DAT_UnitsState.units[DAT_CurrentUnitSlotID].tile, 16);
-            if (DAT_PathFindingState.ALGO_TotalTroopValue >= 25 || DAT_PathFindingState.ALGO_TotalTroopCount > 5) {
+            DAT_PathFindingState.computeTotalUnitsWithinDistance(DAT_BuildingsState.buildings[kennel].owner, 0, 1,
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].tile, OpenSHC::Map::Units::CGDG_ENEMY_SCAN_RADIUS);
+            if (DAT_PathFindingState.ALGO_TotalTroopValue >= OpenSHC::Map::Units::CGDG_RELEASE_TROOP_VALUE
+                || DAT_PathFindingState.ALGO_TotalTroopCount > OpenSHC::Map::Units::CGDG_RELEASE_TROOP_COUNT) {
                 DAT_UnitsState.resetUnitMovementState(DAT_CurrentUnitSlotID);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;

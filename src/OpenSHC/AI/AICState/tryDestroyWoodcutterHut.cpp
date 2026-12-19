@@ -2,6 +2,7 @@
 
 #include "OpenSHC/AI/AIVState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
@@ -25,13 +26,14 @@ namespace AI {
             buildingID
                 = DAT_BuildingsState.findFirstBuildingIDForPlayerAndType(playerID, Map::Buildings::BT_WOODCUTTERSHUT);
         } else {
-            if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_WOOD] <= 20) {
+            if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_WOOD]
+                <= AIDM_WOODCUTTER_MIN_WOOD) {
                 return FALSE;
             }
-            if (DAT_GameState.playerDataArray[playerID].noLabourerBuildingCount < 2) {
+            if (DAT_GameState.playerDataArray[playerID].noLabourerBuildingCount < AIDM_WOODCUTTER_MIN_IDLE_BUILDINGS) {
                 return FALSE;
             }
-            if (DAT_GameState.playerDataArray[playerID].longestWoodcutterPathLength < 25) {
+            if (DAT_GameState.playerDataArray[playerID].longestWoodcutterPathLength < AIDM_WOODCUTTER_MIN_PATH_LENGTH) {
                 return FALSE;
             }
             buildingID = DAT_GameState.playerDataArray[playerID].longestWoodcutterPathBuildingID;
@@ -40,7 +42,7 @@ namespace AI {
         if (buildingID != 0) {
             DAT_AIVState.resetCountdownInHeatMap(
                 DAT_BuildingsState.buildings[buildingID].x, DAT_BuildingsState.buildings[buildingID].y);
-            DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, playerID, 50);
+            DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, playerID, AIDM_REFUND_PERCENTAGE);
             DAT_BuildingsState.destroyBuilding(buildingID);
             return TRUE;
         }

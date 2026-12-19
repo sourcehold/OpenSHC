@@ -4,6 +4,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -26,7 +27,7 @@ namespace Game {
             this->playerDataArray[playerID].largestPopularityChangeReason = 0;
             this->playerDataArray[playerID].foodStorageLevelLastLastMonth = 0;
             this->playerDataArray[playerID].foodStorageLevelLastMonth = 0;
-            this->playerDataArray[playerID].vclock = 2000;
+            this->playerDataArray[playerID].vclock = PSCL_RESET;
             this->playerDataArray[playerID].someCount43 = 0;
             this->playerDataArray[playerID].popularity = this->mapAndTime.startingPopularity * 10;
             this->playerDataArray[playerID].storedPopularityPercent = this->playerDataArray[playerID].popularity;
@@ -82,7 +83,7 @@ namespace Game {
                 int gameTypeMultiplier = 1;
                 if (DAT_GameCore.gameMode_2 == GM_SKIRMISH_AND_MULTIPLAYER && DAT_GameCore.isSkirmishTrail == TRUE
                     && DAT_GameCore.currentTrailType == TT_EXTREME) {
-                    gameTypeMultiplier = 3;
+                    gameTypeMultiplier = STGM_EXTREME_TRAIL;
                 }
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                     this->playerDataArray[playerID].startResources[Resources::RT_GOLD]
@@ -107,13 +108,13 @@ namespace Game {
                 = (short)this->playerDataArray[playerID].currentResources[Resources::RT_GOLD];
             this->playerDataArray[playerID].lastMonthsGold
                 = (short)this->playerDataArray[playerID].currentResources[Resources::RT_GOLD];
-            this->playerDataArray[playerID].aiHoldBackTicks = -1000;
+            this->playerDataArray[playerID].aiHoldBackTicks = AIPT_HOLD_BACK_TICKS_START;
             for (int foodType = 0; foodType < countof(this->playerDataArray[playerID].isFoodTypeBanned); ++foodType) {
                 this->playerDataArray[playerID].isFoodTypeBanned[foodType] = 0;
             }
             DAT_AICState.setCurrentAttackStrength(playerID);
             DAT_AICState.setCurrentAttackRaidParameter(playerID);
-            DAT_GameState.playerDataArray[playerID].nervousBikCountdown = 48;
+            DAT_GameState.playerDataArray[playerID].nervousBikCountdown = AIPT_NERVOUS_BIK_COUNTDOWN_START;
             this->playerDataArray[playerID].tacticalPowersBarLevel = 0;
             this->playerDataArray[playerID].goldDonation = 0;
         }

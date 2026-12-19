@@ -1,12 +1,14 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
+
 namespace OpenSHC {
 namespace Game {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004588D0
     int GameStateStructures::getBuyPriceForOneUnit(int resourceType)
     {
-        return this->mapAndTime.buyAndSalesPriceArray[resourceType].buyPrice / 5;
+        return this->mapAndTime.buyAndSalesPriceArray[resourceType].buyPrice / TRDL_GOODS_PER_PRICE;
     }
 
 }

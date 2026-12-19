@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 
 #include "OpenSHC/Globals/SEC_RNG.hpp"
 
@@ -40,23 +41,23 @@ namespace Map {
             if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
                 _spreadAlong = 0;
                 if ((_rng & 3) == 0) {
-                    _spreadAlong = _rng % 96 - 48;
+                    _spreadAlong = _rng % SSPR_TREBUCHET_ALONG_RANDOM - SSPR_TREBUCHET_ALONG_SHIFT;
                 }
-                _spreadAcross = (_rng / 256) % 96 - 48;
-                z = z - 16 + (_rng / 128) % 32;
+                _spreadAcross = (_rng / 256) % SSPR_TREBUCHET_ACROSS_RANDOM - SSPR_TREBUCHET_ACROSS_SHIFT;
+                z = z - SSPR_TREBUCHET_HEIGHT_SHIFT + (_rng / 128) % SSPR_TREBUCHET_HEIGHT_RANDOM;
             } else if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_CATAPULT) {
-                _spreadAlong = _rng % 128 - 96;
-                _spreadAcross = (_rng / 256) % 96 - 48;
-                z = z - 48 + (_rng / 128) % 64;
+                _spreadAlong = _rng % SSPR_CATAPULT_ALONG_RANDOM - SSPR_CATAPULT_ALONG_SHIFT;
+                _spreadAcross = (_rng / 256) % SSPR_CATAPULT_ACROSS_RANDOM - SSPR_CATAPULT_ACROSS_SHIFT;
+                z = z - SSPR_CATAPULT_HEIGHT_SHIFT + (_rng / 128) % SSPR_CATAPULT_HEIGHT_RANDOM;
             } else if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_MANGONEL) {
-                _spreadAlong = _rng % 224 - 112;
-                _spreadAcross = (_rng / 256) % 128 - 64;
-                z = z - 64 + (_rng / 128) % 128;
+                _spreadAlong = _rng % SSPR_MANGONEL_ALONG_RANDOM - SSPR_MANGONEL_ALONG_SHIFT;
+                _spreadAcross = (_rng / 256) % SSPR_MANGONEL_ACROSS_RANDOM - SSPR_MANGONEL_ACROSS_SHIFT;
+                z = z - SSPR_MANGONEL_HEIGHT_SHIFT + (_rng / 128) % SSPR_MANGONEL_HEIGHT_RANDOM;
             } else if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_BALLISTA) {
                 if (this->units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_LAND) {
-                    _spreadAlong = _rng % 32 - 24;
-                    _spreadAcross = (_rng / 256) % 40 - 20;
-                    z = z - 20 + (_rng / 128) % 40;
+                    _spreadAlong = _rng % SSPR_BALLISTA_ALONG_RANDOM - SSPR_BALLISTA_ALONG_SHIFT;
+                    _spreadAcross = (_rng / 256) % SSPR_BALLISTA_ACROSS_RANDOM - SSPR_BALLISTA_ACROSS_SHIFT;
+                    z = z - SSPR_BALLISTA_HEIGHT_SHIFT + (_rng / 128) % SSPR_BALLISTA_HEIGHT_RANDOM;
                 } else {
                     _spreadAlong = 0;
                     _spreadAcross = 0;
@@ -65,11 +66,11 @@ namespace Map {
                 && this->units[unitID].targetingType != OpenSHC::Map::Units::UIT_ATTACK_LAND) {
                 _spreadAlong = 0;
                 _spreadAcross = 0;
-                z += (_rng / 128) % 30;
+                z += (_rng / 128) % SSPR_FIRE_BALLISTA_HEIGHT_RANDOM;
             } else {
-                _spreadAlong = _rng % 96 - 48;
-                _spreadAcross = (_rng / 256) % 80 - 40;
-                z = z - 40 + (_rng / 128) % 80;
+                _spreadAlong = _rng % SSPR_OTHER_ALONG_RANDOM - SSPR_OTHER_ALONG_SHIFT;
+                _spreadAcross = (_rng / 256) % SSPR_OTHER_ACROSS_RANDOM - SSPR_OTHER_ACROSS_SHIFT;
+                z = z - SSPR_OTHER_HEIGHT_SHIFT + (_rng / 128) % SSPR_OTHER_HEIGHT_RANDOM;
             }
             if (z < 8) {
                 z = 8;

@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -22,29 +23,30 @@ namespace AI {
         DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy = relativeStrength;
 
         // the team counts as weak below a threshold that is lower with an enclosed keep
-        // and much higher during the first 12000 ticks
+        // and much higher early in the game
         if (alreadyNervous) {
             if (DAT_GameState.checkKeepEnclosed(playerID)) {
-                if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy >= 70)
+                if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy >= ATWK_CALM_ENCLOSED)
                     return FALSE;
-            } else if ((int)DAT_GameCore.mapTimeInTicks < 12000) {
-                if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy >= 300)
+            } else if ((int)DAT_GameCore.mapTimeInTicks < ATWK_EARLY_GAME_TICKS) {
+                if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy >= ATWK_CALM_EARLY)
                     return FALSE;
-            } else if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy >= 100) {
+            } else if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy >= ATWK_CALM) {
                 return FALSE;
             }
             return TRUE;
         } else {
             // without enemy ranged troops there is no reason to become nervous
-            if (DAT_GameState.playerDataArray[playerID].totalEnemyRangedTroopValue < 100)
+            if (DAT_GameState.playerDataArray[playerID].totalEnemyRangedTroopValue < ATWK_MIN_ENEMY_RANGED_VALUE)
                 return FALSE;
             if (DAT_GameState.checkKeepEnclosed(playerID)) {
-                if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy >= 50)
+                if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy
+                    >= ATWK_NERVOUS_ENCLOSED)
                     return FALSE;
-            } else if ((int)DAT_GameCore.mapTimeInTicks < 12000) {
-                if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy >= 250)
+            } else if ((int)DAT_GameCore.mapTimeInTicks < ATWK_EARLY_GAME_TICKS) {
+                if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy >= ATWK_NERVOUS_EARLY)
                     return FALSE;
-            } else if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy >= 75) {
+            } else if (DAT_GameState.playerDataArray[playerID].relativeStrengthOfTeamComparedToEnemy >= ATWK_NERVOUS) {
                 return FALSE;
             }
             return TRUE;

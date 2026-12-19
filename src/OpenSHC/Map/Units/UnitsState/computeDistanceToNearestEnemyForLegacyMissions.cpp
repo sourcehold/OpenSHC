@@ -1,6 +1,7 @@
 #include "../UnitsState.func.hpp"
 
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -21,7 +22,7 @@ namespace Map {
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 return 10000;
             }
-            if (this->unitCount > 100) {
+            if (this->unitCount > LBUC_MANY_UNITS) {
                 return 10000;
             }
             for (int i = 0; i < DAT_GameState.playerDataArray[_owner].enemies; ++i) {

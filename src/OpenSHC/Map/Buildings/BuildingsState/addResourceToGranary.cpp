@@ -1,6 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 
@@ -14,10 +15,11 @@ namespace Map {
             for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
                 if (this->buildings[buildingID].owner == playerID
                     && this->buildings[buildingID].buildingType == BT_GRANARY) {
-                    for (int space = this->getResourceCountThatCanBeDeposited(buildingID, resourceType, 250);
+                    for (int space
+                        = this->getResourceCountThatCanBeDeposited(buildingID, resourceType, Units::STRC_GRANARY_FOOD);
                         space != 0; --space) {
                         DAT_BuildingsState.addResourceToStockpile(
-                            buildingID, this->buildings[buildingID].uid, resourceType, 1, 250, 1);
+                            buildingID, this->buildings[buildingID].uid, resourceType, 1, Units::STRC_GRANARY_FOOD, 1);
                         amount -= 1;
                         if (amount == 0) {
                             return;

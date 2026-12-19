@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -36,7 +37,8 @@ namespace Map {
                     int const _neighbourTile
                         = DAT_TileMapState.directionTranslationMatrix[_y][_outerDirection] + _candidateTile;
                     int _height = DAT_TileMapState.HeightLayer[_neighbourTile];
-                    if (_height > _baseHeight + 6 || _height < _baseHeight - 6
+                    if (_height > _baseHeight + STSP_MAX_HEIGHT_DIFFERENCE_NEAR
+                        || _height < _baseHeight - STSP_MAX_HEIGHT_DIFFERENCE_NEAR
                         || DAT_TileMapState.UnitLayer[_neighbourTile] != 0
                         || (short)DAT_TileMapState.PathConnectionLayer[_neighbourTile]
                             != DAT_TroopValueState.attackInfo.startCon
@@ -50,7 +52,8 @@ namespace Map {
                             = DAT_TileMapState.directionTranslationMatrix[_y][_innerDirection] + _neighbourTile;
                         _height = DAT_TileMapState.HeightLayer[_inner];
                         // the four LogicLayer tests stay separate: one combined mask unrolls differently
-                        if (_height > _baseHeight + 8 || _height < _baseHeight - 8
+                        if (_height > _baseHeight + STSP_MAX_HEIGHT_DIFFERENCE_FAR
+                            || _height < _baseHeight - STSP_MAX_HEIGHT_DIFFERENCE_FAR
                             || DAT_TileMapState.UnitLayer[_inner] != 0
                             || (short)DAT_TileMapState.PathConnectionLayer[_inner]
                                 != DAT_TroopValueState.attackInfo.startCon
@@ -67,7 +70,7 @@ namespace Map {
                     continue;
                 }
                 int const _x = _candidateTile - DAT_ViewportRenderState.translationMatrix[_y].addXgetTile;
-                if (DAT_PathFindingState.findAIZoneWithFlags(6, _x, _y, 128)) {
+                if (DAT_PathFindingState.findAIZoneWithFlags(STSP_SPACING_RADIUS, _x, _y, 128)) {
                     continue;
                 }
                 // AIInfoLayer bit 0x80: a tent point, also what findAIZoneWithFlags looks for above

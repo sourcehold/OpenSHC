@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AITypeInt.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
@@ -87,7 +88,7 @@ namespace AI {
             DAT_TribesState.tribes[tribeID].attackWave = DAT_GameState.playerDataArray[playerID].currentAttackWave;
 
             DAT_TroopValueState.placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers(
-                tribeID, siegeEngineType, 60, OpenSHC::Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING);
+                tribeID, siegeEngineType, ASSD_SIEGE_TENT, OpenSHC::Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING);
         }
     }
 

@@ -8,6 +8,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -36,7 +37,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
         }
         // too many children
-        if (DAT_GameState.playerDataArray[owner].motherCount + DAT_GameState.playerDataArray[owner].childCount > 75) {
+        if (DAT_GameState.playerDataArray[owner].motherCount + DAT_GameState.playerDataArray[owner].childCount
+            > OpenSHC::Map::Units::MACH_MOTHERS_AND_CHILDREN_LIMIT) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
         }
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -46,7 +48,7 @@ namespace Map {
             && DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex == 3) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex = 4;
         }
-        DAT_UnitsState.units[DAT_CurrentUnitSlotID].health = 60000;
+        DAT_UnitsState.units[DAT_CurrentUnitSlotID].health = OpenSHC::Map::Units::MACH_HEALTH;
         OpenSHC::Map::Units::States::UnitState_ChildShort state
             = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.child;
         if (state == OpenSHC::Map::Units::States::USCI_CHOOSING_NEXT_GAME) {
@@ -74,7 +76,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
                 return;
             }
-            if (DAT_GameState.playerDataArray[owner].popularity / 100 < 50) {
+            if (DAT_GameState.playerDataArray[owner].popularity / 100
+                < OpenSHC::Map::Units::MACH_CHILDREN_GO_HOME_BELOW_POPULARITY) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.child
                     = OpenSHC::Map::Units::States::USCI_WALKING_HOME;
                 return;

@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
@@ -112,8 +113,8 @@ namespace Map {
 
                 // Burning buildings take damage, grounds only burn for a while
                 if (this->buildings[DAT_CurrentBuildingID].fireDuration != 0) {
-                    if (DAT_GameState.gameTicksLoadBalancer % 20 == 5) {
-                        int damage = 1;
+                    if (DAT_GameState.gameTicksLoadBalancer % BFDM_TICKS_BETWEEN_DAMAGE == 5) {
+                        int damage = BFDM_DEFAULT;
                         switch (this->buildings[DAT_CurrentBuildingID].buildingType) {
                         case BT_HOVEL:
                         case BT_WOODCUTTERSHUT:
@@ -122,7 +123,7 @@ namespace Map {
                         case BT_HOPFARM:
                         case BT_APPLEFARM:
                         case BT_DAIRYFARM:
-                            damage = 4;
+                            damage = BFDM_WOODEN_BUILDING;
                             break;
                         }
                         DAT_TileMapState.processDamageToBuilding(
@@ -133,8 +134,8 @@ namespace Map {
                         if (buildingType == BT_PARADEGROUND
                             || (buildingType >= BT_CAMPGROUND && buildingType <= BT_PARADEGROUND5)) {
                             --this->buildings[DAT_CurrentBuildingID].currentHealth;
-                            if (this->buildings[DAT_CurrentBuildingID].currentHealth < 490) {
-                                this->buildings[DAT_CurrentBuildingID].currentHealth = 500;
+                            if (this->buildings[DAT_CurrentBuildingID].currentHealth < BGRD_GOES_OUT_BELOW) {
+                                this->buildings[DAT_CurrentBuildingID].currentHealth = BGRD_HEALTH;
                                 this->extinguishBuildingFire(DAT_CurrentBuildingID);
                                 this->buildings[DAT_CurrentBuildingID].fireDuration = -1;
                             }
@@ -152,7 +153,7 @@ namespace Map {
                         || this->buildings[DAT_CurrentBuildingID].buildingType == BT_CATAPULT)
                     && DAT_GameSynchronyState.currentPlayerFullIDArray[owner] == -1
                     && DAT_GameSynchronyState.currentAIArray[owner] != 0
-                    && this->buildings[DAT_CurrentBuildingID].timeAlive > 2400) {
+                    && this->buildings[DAT_CurrentBuildingID].timeAlive > AISR_AFTER_TICKS) {
                     this->buildings[DAT_CurrentBuildingID].logicalState = BLS_REMOVE;
                 }
                 if (this->buildings[DAT_CurrentBuildingID].cooldownTimer != 0) {

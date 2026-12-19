@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
@@ -36,24 +37,26 @@ namespace Game {
                 int wantedChickens;
                 if (this->playerDataArray[playerID].totalFood <= 0) {
                     wantedChickens = 0;
-                } else if (this->playerDataArray[playerID].totalFood < 10) {
-                    wantedChickens = 1;
-                } else if (this->playerDataArray[playerID].totalFood < 20) {
-                    wantedChickens = 2;
-                } else if (this->playerDataArray[playerID].totalFood < 30) {
-                    wantedChickens = 3;
+                } else if (this->playerDataArray[playerID].totalFood < CHKC_FEW_FOOD_LIMIT) {
+                    wantedChickens = CHKC_FEW_FOOD_CHICKENS;
+                } else if (this->playerDataArray[playerID].totalFood < CHKC_LITTLE_FOOD_LIMIT) {
+                    wantedChickens = CHKC_LITTLE_FOOD_CHICKENS;
+                } else if (this->playerDataArray[playerID].totalFood < CHKC_SOME_FOOD_LIMIT) {
+                    wantedChickens = CHKC_SOME_FOOD_CHICKENS;
                 } else {
-                    int populationTwice = this->playerDataArray[playerID].currentPopulation * 2;
+                    int populationTwice
+                        = this->playerDataArray[playerID].currentPopulation * CHKC_POPULATION_MULTIPLIER;
                     if (populationTwice <= 1) {
                         populationTwice = 1;
                     }
-                    wantedChickens = this->playerDataArray[playerID].totalFood / populationTwice + 3;
-                    if (wantedChickens > 10) {
-                        wantedChickens = 10;
+                    wantedChickens
+                        = this->playerDataArray[playerID].totalFood / populationTwice + CHKC_PLENTY_FOOD_BASE;
+                    if (wantedChickens > CHKC_MAXIMUM) {
+                        wantedChickens = CHKC_MAXIMUM;
                     }
                 }
                 if (DAT_GameCore.jokeChickenSpam != 0) {
-                    wantedChickens = 100;
+                    wantedChickens = CHKC_JOKE_CHICKEN_SPAM;
                 }
                 if (this->playerDataArray[playerID].chickenCount2 < wantedChickens) {
                     int const buildingID = DAT_BuildingsState.pickARandomBuildingIDOfTheseThreeTypes(

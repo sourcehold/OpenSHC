@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -67,7 +68,7 @@ namespace Map {
             if (this->buildings[buildingID].owner == DAT_GameSynchronyState.currentPlayerSlotID
                 && (int)DAT_GameCore.mapTimeInTicks
                         - DAT_GameState.playerDataArray[this->buildings[buildingID].owner].ignitionTime
-                    > 800) {
+                    > FALM_TICKS_BETWEEN_WARNINGS) {
                 DAT_GameState.playerDataArray[this->buildings[buildingID].owner].ignitionTime
                     = DAT_GameCore.mapTimeInTicks;
                 DAT_SFXState.playWAVSFX(SFX_BuildingsAreOnFireSire);

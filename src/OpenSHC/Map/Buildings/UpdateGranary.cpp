@@ -6,6 +6,8 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
@@ -40,7 +42,8 @@ namespace Map {
             && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
             && DAT_GameState.playerDataArray[owner].goodsDeliveryDelay == 0) {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] > 0
-                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID) < 250) {
+                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
+                    < Units::STRC_GRANARY_FOOD) {
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD] += 1;
@@ -48,7 +51,8 @@ namespace Map {
                 resourceGiven = TRUE;
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] > 0
-                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID) < 250) {
+                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
+                    < Units::STRC_GRANARY_FOOD) {
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] -= 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
@@ -56,7 +60,8 @@ namespace Map {
                 resourceGiven = TRUE;
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MEAT] > 0
-                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID) < 250) {
+                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
+                    < Units::STRC_GRANARY_FOOD) {
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_MEAT] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MEAT] -= 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_MEAT] += 1;
@@ -64,7 +69,8 @@ namespace Map {
                 resourceGiven = TRUE;
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_APPLE] > 0
-                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID) < 250) {
+                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
+                    < Units::STRC_GRANARY_FOOD) {
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_APPLE] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_APPLE] -= 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_APPLE] += 1;
@@ -75,7 +81,8 @@ namespace Map {
                 DAT_BuildingsState.countPlayerResources(owner);
             }
         }
-        if ((int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID) < 230) {
+        if ((int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
+            < Buildings::SAF_GRANARY_BELOW) {
             DAT_GameState.playerDataArray[owner].granaryIsAlmostFilledUp = 0;
         }
         if (DAT_GameState.mapAndTime.playerTeams[owner]

@@ -12,6 +12,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -38,13 +39,14 @@ namespace Map {
         if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].blockedWaitCountdown > 1) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
         }
-        if (DAT_GameState.playerDataArray[owner].childCount + DAT_GameState.playerDataArray[owner].motherCount > 75) {
+        if (DAT_GameState.playerDataArray[owner].childCount + DAT_GameState.playerDataArray[owner].motherCount
+            > OpenSHC::Map::Units::MACH_MOTHERS_AND_CHILDREN_LIMIT) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
         }
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex
             = DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng % 9;
-        DAT_UnitsState.units[DAT_CurrentUnitSlotID].health = 60000;
+        DAT_UnitsState.units[DAT_CurrentUnitSlotID].health = OpenSHC::Map::Units::MACH_HEALTH;
         OpenSHC::Map::Units::States::UnitState_MotherShort const state
             = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.mother;
         if (state == OpenSHC::Map::Units::States::USMO_CHOOSING_NEXT_ACTIVITY) {

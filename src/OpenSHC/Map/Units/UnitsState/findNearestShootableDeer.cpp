@@ -4,6 +4,8 @@
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -20,7 +22,7 @@ namespace Map {
             int _bestUnitID = 0;
             int _shooterX = this->units[unitID].x;
             int _shooterY = this->units[unitID].y;
-            int _minimumDistance = 20;
+            int _minimumDistance = HUDS_PREFERRED_MIN_DISTANCE;
             for (;;) {
                 for (int _deerUnitID = 1; _deerUnitID < this->maxUnitCount; ++_deerUnitID) {
                     if (this->units[_deerUnitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
@@ -40,17 +42,18 @@ namespace Map {
                     if (DAT_DirectionAlgorithmState.distanceHigh <= _minimumDistance) {
                         continue;
                     }
-                    if (DAT_DirectionAlgorithmState.distanceHigh < 54) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh < HUDS_SHOT_CHECK_RANGE) {
                         int _shotResult = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
                             this->units[unitID].microXPosition, this->units[unitID].microYPosition,
-                            this->units[unitID].buildingHeight + 30 + this->units[unitID].terrainOrClimbHeight,
+                            this->units[unitID].buildingHeight + PAIM_SHOOTER_HEIGHT
+                                + this->units[unitID].terrainOrClimbHeight,
                             this->units[_deerUnitID].microXPosition, this->units[_deerUnitID].microYPosition,
-                            this->units[_deerUnitID].terrainOrClimbHeight + 26
+                            this->units[_deerUnitID].terrainOrClimbHeight + PAIM_TARGET_UNIT_HEIGHT
                                 + this->units[_deerUnitID].buildingHeight);
                         if (_shotResult <= 0) {
                             continue;
                         }
-                        if (_shotResult > 432) {
+                        if (_shotResult > HUDS_MAX_SHOT_DISTANCE) {
                             continue;
                         }
                     }
@@ -59,10 +62,10 @@ namespace Map {
                         _bestUnitID = _deerUnitID;
                     }
                 }
-                if (_bestUnitID != 0 || _minimumDistance != 20) {
+                if (_bestUnitID != 0 || _minimumDistance != HUDS_PREFERRED_MIN_DISTANCE) {
                     return _bestUnitID;
                 }
-                _minimumDistance = 5;
+                _minimumDistance = HUDS_FALLBACK_MIN_DISTANCE;
             }
         }
     }

@@ -11,11 +11,14 @@
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -88,7 +91,7 @@ namespace Map {
                                 = OpenSHC::Map::Units::States::US_DIG_MOAT;
                             return;
                         }
-                        DAT_TileMapState.moats[moat].diggerCrowding -= 20;
+                        DAT_TileMapState.moats[moat].diggerCrowding -= OpenSHC::Map::MDIG_CROWDING_PER_DIGGER;
                     }
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                 } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
@@ -109,7 +112,7 @@ namespace Map {
                             == 0) {
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
                                 = OpenSHC::Map::Units::UIT_NO_TARGET;
-                            DAT_TileMapState.moats[moat].diggerCrowding -= 20;
+                            DAT_TileMapState.moats[moat].diggerCrowding -= OpenSHC::Map::MDIG_CROWDING_PER_DIGGER;
                         } else {
                             if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                                     DAT_TileMapState.ALG_MoatXResult, DAT_TileMapState.ALG_MoatYResult, 0)) {
@@ -118,7 +121,7 @@ namespace Map {
                                     = OpenSHC::Map::Units::States::US_FILL_MOAT;
                                 return;
                             }
-                            DAT_TileMapState.moats[moat].diggerCrowding -= 20;
+                            DAT_TileMapState.moats[moat].diggerCrowding -= OpenSHC::Map::MDIG_CROWDING_PER_DIGGER;
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
                                 = OpenSHC::Map::Units::UIT_NO_TARGET;
                         }
@@ -127,18 +130,22 @@ namespace Map {
                     }
                 }
                 if (DAT_GameState.playerDataArray[owner].aiHoldBackTicks > 0
-                    && (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400
-                        || DAT_GameState.playerDataArray[owner].aiHoldBackTicks == 100000)) {
+                    && (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                            > OpenSHC::Map::Units::CEDI_NEARBY
+                        || DAT_GameState.playerDataArray[owner].aiHoldBackTicks
+                            == OpenSHC::Map::Units::AIHB_ALL_AI_PLAYERS_TICKS)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.spearman
                         = OpenSHC::Map::Units::States::USSP_CHEERING;
                     return;
                 }
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                    > OpenSHC::Map::Units::CEDI_NEARBY) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.spearman
                         = OpenSHC::Map::Units::States::USSP_IDLING_RELAXED;
                     return;
                 }
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 96) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                    > OpenSHC::Map::Units::CEDI_CLOSE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.spearman
                         = OpenSHC::Map::Units::States::USSP_IDLING_ALERT;
                     return;
@@ -176,7 +183,9 @@ namespace Map {
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed;
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 4;
-                if (((int)DAT_GameCore.mapTimeInTicks + DAT_CurrentUnitSlotID) % 40 == 0
+                if (((int)DAT_GameCore.mapTimeInTicks + DAT_CurrentUnitSlotID)
+                            % OpenSHC::Map::Units::UICI_TICKS_BETWEEN_CHECKS
+                        == 0
                     && DAT_BuildingsState.isSpaceAvailableAtUnitRallyPoint(owner, 2, DAT_CurrentUnitSlotID)) {
                     DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID, DAT_BuildingsState.DAT_TempXOffset,
                         DAT_BuildingsState.DAT_TempYOffset, 0);
@@ -238,7 +247,8 @@ namespace Map {
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -299,7 +309,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -374,7 +385,7 @@ namespace Map {
             }
             int damage;
             if ((logic & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
-                damage = 4;
+                damage = OpenSHC::Map::Units::BDBU_SPEARMAN_WALL;
             } else {
                 if (building <= 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
@@ -382,9 +393,9 @@ namespace Map {
                     return;
                 }
                 if (DAT_BuildingDefinedData.IsGateOrTowerArray[DAT_BuildingsState.buildings[building].buildingType]) {
-                    damage = 3;
+                    damage = OpenSHC::Map::Units::BDBU_SPEARMAN_GATE_OR_TOWER;
                 } else {
-                    damage = 8;
+                    damage = OpenSHC::Map::Units::BDBU_SPEARMAN_OTHER;
                 }
             }
             if (DAT_TileMapState.processDamageToBuildingWithoutUnit(
@@ -414,7 +425,8 @@ namespace Map {
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                         .currentPlayerID_OR_attackedPlayerID_OR_one]
                                 [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 15) {
+                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                + OpenSHC::Map::Units::ABAG_WALL_PATH_COST_MARGIN) {
                             if (DAT_TribesState.moveUnitToBehaviorTarget(DAT_CurrentUnitSlotID,
                                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].behaviorTargetType)) {
                                 return;
@@ -431,7 +443,8 @@ namespace Map {
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                         .currentPlayerID_OR_attackedPlayerID_OR_one]
                                 [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 10) {
+                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                + OpenSHC::Map::Units::ABAG_GATE_OR_TOWER_PATH_COST_MARGIN) {
                         if (!DAT_TribesState.moveUnitToBehaviorTarget(DAT_CurrentUnitSlotID,
                                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].behaviorTargetType)) {
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic

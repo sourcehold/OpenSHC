@@ -8,6 +8,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -83,7 +84,7 @@ namespace Map {
                     }
                     DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                         DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, x1, y1);
-                    if (DAT_DirectionAlgorithmState.distanceHigh >= 30) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh >= KDD_GATHER_DISTANCE) {
                         continue;
                     }
                     DAT_TribesState.removeUnitFromTribe(unitID, DAT_UnitsState.units[unitID].tribeID);

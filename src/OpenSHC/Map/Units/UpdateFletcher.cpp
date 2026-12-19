@@ -11,6 +11,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/States/UnitState_Fletcher.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -229,14 +230,16 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
                 = OpenSHC::Map::Units::States::USF_AWAITING_STORE_SPACE;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
-                = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 1, TRUE);
+                = (short)OpenSHC::Map::Units::ComputeGoodsProduced(
+                    DAT_CurrentUnitSlotID, OpenSHC::Map::Units::GPPC_FLETCHER, TRUE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
         } else if (state == OpenSHC::Map::Units::States::USF_PREPARING_TO_CRAFT) {
             // carving
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker < 30) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker
+                < OpenSHC::Map::Units::WSWT_WORKSHOP_ITEM) {
                 DAT_BuildingsState.updateBuildingSignpostCounter(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1, 3);
                 return;
@@ -325,7 +328,7 @@ namespace Map {
                         (OpenSHC::Game::Resources::ResourceType)DAT_BuildingsState
                             .buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                             .producedItemTypeNext,
-                        1, 50, 1);
+                        1, OpenSHC::Map::Units::STRC_ARMORY_WEAPON, 1);
                     DAT_GameSynchronyState.finalResults
                         .finalWeaponsProduced[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]++;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit--;
@@ -500,7 +503,7 @@ namespace Map {
                 }
             }
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-                .workerLossCountdown = 4000;
+                .workerLossCountdown = OpenSHC::Map::Units::WPWL_COUNTDOWN_TICKS;
         } else {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
                 = OpenSHC::Map::Units::States::USF_CHOOSING_NEXT_TASK;

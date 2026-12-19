@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"
+#include "OpenSHC/Map/MapPropertiesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -73,7 +74,7 @@ namespace Map {
                 case 12:
                 case 13:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
                     break;
                 case 17:
                 case 18:
@@ -84,15 +85,15 @@ namespace Map {
                 case 23:
                 case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WEAPON_OR_ARMOUR;
                     break;
                 case 6:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 20;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_IRON;
                     break;
                 default:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 10;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_OTHER;
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
@@ -114,7 +115,7 @@ namespace Map {
                 case 12:
                 case 13:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
                     break;
                 case 17:
                 case 18:
@@ -125,15 +126,15 @@ namespace Map {
                 case 23:
                 case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WEAPON_OR_ARMOUR;
                     break;
                 case 6:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 20;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_IRON;
                     break;
                 default:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 10;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_OTHER;
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
@@ -155,7 +156,7 @@ namespace Map {
                 case 12:
                 case 13:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
                     break;
                 case 17:
                 case 18:
@@ -166,15 +167,15 @@ namespace Map {
                 case 23:
                 case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WEAPON_OR_ARMOUR;
                     break;
                 case 6:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 20;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_IRON;
                     break;
                 default:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 10;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_OTHER;
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
@@ -196,7 +197,7 @@ namespace Map {
                 case 12:
                 case 13:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WOOD_OR_FOOD;
                     break;
                 case 17:
                 case 18:
@@ -207,15 +208,15 @@ namespace Map {
                 case 23:
                 case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_WEAPON_OR_ARMOUR;
                     break;
                 case 6:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 20;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_IRON;
                     break;
                 default:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
-                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 10;
+                        = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * MSNS_PER_SURPLUS_OTHER;
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
@@ -251,7 +252,7 @@ namespace Map {
             int const months
                 = (deadlineYear - DAT_GameState.mapAndTime.year) * 12 - DAT_GameState.mapAndTime.month + deadlineMonth;
             this->monthsRemaining = months > 0 ? months : 0;
-            this->timeBonusScore = this->monthsRemaining * 100;
+            this->timeBonusScore = this->monthsRemaining * MSNS_PER_MONTH_REMAINING;
         }
         this->missionScore = this->timeBonusScore;
         this->missionScore
@@ -276,7 +277,7 @@ namespace Map {
             int const total = lost + surviving;
             if (total != 0) {
                 this->troopLossPercent = lost * 100 / total;
-                this->troopSurvivalScore = (100 - this->troopLossPercent) * 100;
+                this->troopSurvivalScore = (100 - this->troopLossPercent) * MSNS_PER_TROOP_SURVIVAL_PERCENT;
                 this->missionScore += this->troopSurvivalScore;
             }
         }

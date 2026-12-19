@@ -1,6 +1,7 @@
 #include "../EntityState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/Entities/EntityStateConstants.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
@@ -18,8 +19,8 @@ namespace Map {
                     && this->entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_BRAZIER) {
                     DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                         unitX, unitY, this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition);
-                    if (DAT_DirectionAlgorithmState.distanceHigh <= 3
-                        && abs(unitZ - this->entityArray[entityID].height) < 45) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh <= BRR_TILES
+                        && abs(unitZ - this->entityArray[entityID].height) < BRR_MAX_HEIGHT_DIFFERENCE) {
                         return TRUE;
                     }
                 }

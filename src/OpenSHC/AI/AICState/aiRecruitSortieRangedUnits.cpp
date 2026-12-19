@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -25,7 +26,7 @@ namespace AI {
         if (this->aics[aicIndex].SortieUnitRangedMin < 0)
             return;
         if (DAT_GameState.playerDataArray[playerID].totalSortieRangedTroops
-            >= DAT_GameState.playerDataArray[playerID].enemyEncounterCounter / 2
+            >= DAT_GameState.playerDataArray[playerID].enemyEncounterCounter / ASRT_ENCOUNTER_DIVISOR
                 + this->aics[aicIndex].SortieUnitRangedMin)
             return;
         if (DAT_GameState.playerDataArray[playerID].idlePeasantsCount <= 0)

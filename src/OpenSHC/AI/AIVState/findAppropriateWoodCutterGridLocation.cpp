@@ -1,5 +1,6 @@
 #include "../AIVState.func.hpp"
 
+#include "OpenSHC/AI/AIVStateConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -43,7 +44,7 @@ namespace AI {
             int const x = this->heatMapXArray[this->algAIndex];
             int const y = this->heatMapYArray[this->algAIndex];
             this->visitCount = this->heatMaps[x][y].searchDistance;
-            if (this->visitCount > 40) {
+            if (this->visitCount > AIVRS_MAX_SEARCH_DISTANCE) {
                 break;
             }
             // only the four cardinal directions
@@ -61,18 +62,20 @@ namespace AI {
                 }
                 this->heatMaps[gridX][gridY].algorithmIterationNumber = this->mapExtraInfo.algorithmIterationNumber;
                 char const notInLargestArea = this->heatMaps[gridX][gridY].tilesNotPartOfLargestAreaCount;
-                if (notInLargestArea >= 16 || this->heatMaps[gridX][gridY].destructionBasedPlacementCooldown) {
+                if (notInLargestArea >= AIVRS_UNUSABLE_TILES_LIMIT
+                    || this->heatMaps[gridX][gridY].destructionBasedPlacementCooldown) {
                     continue;
                 }
-                if (notInLargestArea < 6 && this->heatMaps[gridX][gridY].treeCount > 0) {
+                if (notInLargestArea < AIVRS_WOOD_BLOCKED_TILES_BELOW && this->heatMaps[gridX][gridY].treeCount > 0) {
                     ++foundCount;
-                    int score = this->heatMaps[gridX][gridY].treeCount * 5 - this->visitCount * 3;
+                    int score = this->heatMaps[gridX][gridY].treeCount * AIVWS_TREE_WEIGHT
+                        - this->visitCount * AIVWS_DISTANCE_WEIGHT;
                     // prefer cells that were not used for a woodcutter recently
                     if (this->heatMaps[gridX][gridY].woodRelatedCountdownTo0) {
                         if (score > 0) {
-                            score /= 2;
+                            score /= AIVWS_RECENTLY_USED_FACTOR;
                         } else {
-                            score *= 2;
+                            score *= AIVWS_RECENTLY_USED_FACTOR;
                         }
                     }
                     if (score > bestScore) {
@@ -80,8 +83,9 @@ namespace AI {
                         bestY = gridY;
                         bestScore = score;
                     }
-                    if (foundCount > 10 || (foundCount > 5 && this->visitCount > 20)
-                        || (foundCount > 0 && this->visitCount > 30)) {
+                    if (foundCount > AIVWS_ENOUGH_FOUND
+                        || (foundCount > AIVWS_SOME_FOUND && this->visitCount > AIVWS_SOME_FOUND_DISTANCE)
+                        || (foundCount > 0 && this->visitCount > AIVWS_ANY_FOUND_DISTANCE)) {
                         break;
                     }
                 }
@@ -103,7 +107,7 @@ namespace AI {
             this->buildingAppropriateGridYPosition = bestY;
             return;
         }
-        DAT_GameState.playerDataArray[playerID].algoTreeCooldown = 5;
+        DAT_GameState.playerDataArray[playerID].algoTreeCooldown = AIVCD_FAILED_SEARCH;
     }
 
 }

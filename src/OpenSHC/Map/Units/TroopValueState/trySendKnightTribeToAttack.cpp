@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
@@ -21,8 +22,8 @@ namespace Map {
         {
             int const playerID = DAT_TroopValueState.attackInfo.attackingPlayerID;
             if (DAT_TroopValueState.attackInfo.knightTribeCount <= 0
-                || DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < 10
-                || (DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < 100
+                || DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < ETAD_KNIGHTS
+                || (DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < ETAD_KNIGHTS_WITHOUT_SIEGE
                     && DAT_GameState.playerDataArray[playerID].previousSiegeWeaponsCount <= 0)
                 || (SEC_RNG.currentNumber2 & 7)) {
                 return;

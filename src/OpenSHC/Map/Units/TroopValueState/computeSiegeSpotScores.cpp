@@ -3,6 +3,7 @@
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -46,10 +47,10 @@ namespace Map {
                 } else {
                     int const minimumDistance
                         = DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].minHackPathCost;
-                    if (minimumDistance >= 50) {
+                    if (minimumDistance >= SSPC_HACK_NEAREST) {
                         DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score
                             = 9999;
-                    } else if (cost >= minimumDistance + 15) {
+                    } else if (cost >= minimumDistance + SSPC_HACK_BEYOND_NEAREST) {
                         DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score
                             = 9999;
                     } else {
@@ -67,7 +68,7 @@ namespace Map {
                           [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1]
                                   .currentPlayerID_OR_attackedPlayerID_OR_one]
                           [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].scaleValuesArray[i].tile];
-                if (cost > 5) {
+                if (cost > SSPC_SCALE) {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].scaleValuesArray[i].score = 9999;
                 } else {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].scaleValuesArray[i].score = 0;
@@ -102,14 +103,14 @@ namespace Map {
                           [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1]
                                   .currentPlayerID_OR_attackedPlayerID_OR_one]
                           [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].tile];
-                if (DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].minGatePathCost > 10) {
-                    if (cost > 20) {
+                if (DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].minGatePathCost > SSPC_GATE_NEAR) {
+                    if (cost > SSPC_GATE_FAR) {
                         DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score
                             = 9999;
                     } else {
                         DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score = 0;
                     }
-                } else if (cost > 10) {
+                } else if (cost > SSPC_GATE_NEAR) {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score = 9999;
                 } else {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score = 0;
@@ -121,7 +122,7 @@ namespace Map {
                             [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1]
                                     .currentPlayerID_OR_attackedPlayerID_OR_one]
                             [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].wideValuesArray[i].tile]
-                        > 5
+                        > SSPC_WIDE
                     ? 9999
                     : 0;
             }
@@ -133,23 +134,23 @@ namespace Map {
                           [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].tile];
                 if (cost <= 0) {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score = 9999;
-                } else if (cost <= 10) {
+                } else if (cost <= MSCW_TIER_1_MAX_COST) {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score = cost;
-                } else if (cost <= 15) {
+                } else if (cost <= MSCW_TIER_2_MAX_COST) {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
-                        = cost * 2;
-                } else if (cost <= 20) {
+                        = cost * MSCW_TIER_2_WEIGHT;
+                } else if (cost <= MSCW_TIER_3_MAX_COST) {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
-                        = cost * 3;
-                } else if (cost <= 25) {
+                        = cost * MSCW_TIER_3_WEIGHT;
+                } else if (cost <= MSCW_TIER_4_MAX_COST) {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
-                        = cost * 4;
-                } else if (cost <= 50) {
+                        = cost * MSCW_TIER_4_WEIGHT;
+                } else if (cost <= MSCW_TIER_5_MAX_COST) {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
-                        = cost * 5;
-                } else if (cost <= 70) {
+                        = cost * MSCW_TIER_5_WEIGHT;
+                } else if (cost <= MSCW_TIER_6_MAX_COST) {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
-                        = cost * 6;
+                        = cost * MSCW_TIER_6_WEIGHT;
                 } else {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score = 9999;
                 }

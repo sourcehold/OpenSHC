@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
@@ -73,7 +74,7 @@ namespace AI {
                         DAT_GameState.mapAndTime.attackVectors[attackedPlayerID][vector].x,
                         DAT_GameState.mapAndTime.attackVectors[attackedPlayerID][vector].y);
 
-                    if (DAT_DirectionAlgorithmState.distanceHigh > 4) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh > AARD_ATTACK_VECTOR_REACHED) {
                         attackedPlayerID = DAT_GameState.playerDataArray[attackingPlayerIndex].attackedPlayerID;
                         DAT_TribesState.giveTribeMoveInstruction(tribeID,
                             DAT_GameState.mapAndTime.attackVectors[attackedPlayerID][vector].x,

@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 
@@ -24,7 +25,7 @@ namespace AI {
                 continue;
 
             if (DAT_GameState.playerDataArray[playerID].aiBuildingDestroyChoiceTracker != 0
-                && DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_WOOD] < 20)
+                && DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_WOOD] < ASSH_WOOD)
                 resourceType = Game::Resources::RT_WOOD;
 
             int amount = DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[resourceType];
@@ -37,7 +38,7 @@ namespace AI {
 
             if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
                 < DAT_GameState.getBuyPrice(playerID, resourceType, amount)) {
-                this->requestGoods(playerID, resourceType, amount * 2);
+                this->requestGoods(playerID, resourceType, amount * AGRQ_AMOUNT_MULTIPLIER);
                 continue;
             }
 

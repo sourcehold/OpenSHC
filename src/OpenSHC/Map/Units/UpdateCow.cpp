@@ -6,6 +6,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -188,7 +189,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker += 1;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker > 1000) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker
+                > OpenSHC::Map::Units::TNCW_WAIT_BEFORE_SLAUGHTER) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.cow
                     = OpenSHC::Map::Units::States::USCW_BEING_SLAUGHTERED;
             }

@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -29,14 +30,14 @@ namespace Map {
         BOOLEnum TroopValueState::ifNecessaryThrowOilAutomatically(int unitID)
         {
             int const tribeID = DAT_UnitsState.units[unitID].tribeID;
-            int searchRadius = 4;
-            if (DAT_UnitsState.units[unitID].terrainOrClimbHeight > 110) {
-                searchRadius = 5;
+            int searchRadius = AOT_RADIUS;
+            if (DAT_UnitsState.units[unitID].terrainOrClimbHeight > AOT_HIGH_GROUND_HEIGHT) {
+                searchRadius = AOT_RADIUS_HIGH_GROUND;
             }
             if (tribeID <= 0) {
                 return FALSE;
             }
-            if (DAT_UnitsState.units[unitID].closestEnemyMicroDistance > 80) {
+            if (DAT_UnitsState.units[unitID].closestEnemyMicroDistance > AOT_MAX_ENEMY_MICRO_DISTANCE) {
                 return FALSE;
             }
             int const playerID = DAT_UnitsState.units[unitID].owner;
@@ -45,7 +46,7 @@ namespace Map {
                 return FALSE;
             }
             DAT_UnitsState.units[unitID].updateTickTracker++;
-            if (DAT_UnitsState.units[unitID].updateTickTracker < 8) {
+            if (DAT_UnitsState.units[unitID].updateTickTracker < AOT_TICKS_BETWEEN_CHECKS) {
                 return FALSE;
             }
             DAT_UnitsState.units[unitID].updateTickTracker = 0;
@@ -55,8 +56,8 @@ namespace Map {
                 if (DAT_PathFindingState.ALGO_TotalTroopCount < 1) {
                     return FALSE;
                 }
-            } else if (DAT_PathFindingState.ALGO_TotalTroopCount <= 3
-                && DAT_PathFindingState.ALGO_TotalTroopValue < 20) {
+            } else if (DAT_PathFindingState.ALGO_TotalTroopCount <= AOT_SMALL_GROUP_COUNT
+                && DAT_PathFindingState.ALGO_TotalTroopValue < AOT_SMALL_GROUP_MIN_VALUE) {
                 return FALSE;
             }
             int const targetUnitID = DAT_PathFindingState.firstFoundUnitID;

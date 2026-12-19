@@ -7,6 +7,7 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Player/Enums/RationsSettingEnum.hpp"
 #include "OpenSHC/Game/Resources/FoodTypeEnum.hpp"
@@ -65,12 +66,12 @@ namespace Game {
                 this->playerDataArray[playerID].foodTypesCurrentlyEaten = 0;
                 continue;
             }
-            int clockSpeed = this->playerDataArray[playerID].currentPopulation * 3;
+            int clockSpeed = this->playerDataArray[playerID].currentPopulation * FDC_CLOCK_SPEED_PER_PEASANT;
             this->playerDataArray[playerID].foodClockSpeed = clockSpeed;
             if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY
                 && DAT_GameSynchronyState.isAIPlayer(playerID) != FALSE) {
-                // AI players eat at 60% speed
-                this->playerDataArray[playerID].foodClockSpeed = (clockSpeed * 60) / 100;
+                // AI players eat slower
+                this->playerDataArray[playerID].foodClockSpeed = (clockSpeed * FDC_AI_SPEED_PERCENTAGE) / 100;
             }
             switch (this->playerDataArray[playerID].rationsSetting) {
             case Player::Enums::RSE_NO_RATIONS:
@@ -78,24 +79,25 @@ namespace Game {
                 this->playerDataArray[playerID].foodTypesCurrentlyEaten = 0;
                 break;
             case Player::Enums::RSE_SMALL_RATIONS:
-                this->playerDataArray[playerID].foodClockSpeed /= 2;
+                this->playerDataArray[playerID].foodClockSpeed /= FDC_SMALL_RATIONS_DIVISOR;
                 break;
             case Player::Enums::RSE_EXTRA_RATIONS:
                 this->playerDataArray[playerID].foodClockSpeed
-                    = (this->playerDataArray[playerID].foodClockSpeed * 3) / 2;
+                    = (this->playerDataArray[playerID].foodClockSpeed * FDC_EXTRA_RATIONS_NUMERATOR)
+                    / FDC_EXTRA_RATIONS_DENOMINATOR;
                 break;
             case Player::Enums::RSE_DOUBLE_RATIONS:
-                this->playerDataArray[playerID].foodClockSpeed *= 2;
+                this->playerDataArray[playerID].foodClockSpeed *= FDC_DOUBLE_RATIONS_MULTIPLIER;
             }
             if (this->playerDataArray[playerID].foodClockSpeed != 0) {
                 this->playerDataArray[playerID].foodStorageLevel
-                    = ((15000 / this->playerDataArray[playerID].foodClockSpeed)
+                    = ((FDC_CLOCK_PER_FOOD_ITEM / this->playerDataArray[playerID].foodClockSpeed)
                           * this->playerDataArray[playerID].totalFood)
-                    / 800;
+                    / FDC_TICKS_PER_STORAGE_LEVEL;
             }
             if (DAT_GameState.mapAndTime.monthChanged != 0) {
-                // the food storage level (stock in 800-tick steps), kept as a short like the two stored levels;
-                // the warnings below fire when it drops to 1 or 0 and differs from two months ago
+                // the food storage level (the stock in storage level steps), kept as a short like the two stored
+                // levels; the warnings below fire when it drops to 1 or 0 and differs from two months ago
                 short const leftover = this->playerDataArray[playerID].foodStorageLevel;
                 this->playerDataArray[playerID].foodStorageLevelLastLastMonth
                     = this->playerDataArray[playerID].foodStorageLevelLastMonth;
@@ -127,8 +129,8 @@ namespace Game {
                 }
             }
             this->playerDataArray[playerID].foodClock += this->playerDataArray[playerID].foodClockSpeed;
-            // one food item is eaten each time the food clock passes 15000
-            if (this->playerDataArray[playerID].foodClock > 15000) {
+            // one food item is eaten each time the food clock passes FDC_CLOCK_PER_FOOD_ITEM
+            if (this->playerDataArray[playerID].foodClock > FDC_CLOCK_PER_FOOD_ITEM) {
                 this->playerDataArray[playerID].foodClock = 0;
                 this->playerDataArray[playerID].foodTypesCurrentlyEaten
                     = this->playerDataArray[playerID].foodTypesInStock;

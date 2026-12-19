@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -20,11 +21,11 @@ namespace Map {
             int const selectedUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             int targetUnitID
                 = DAT_PathFindingState.findMostThreateningEnemyUnitNearby(DAT_TribesState.tribes[tribeID].owner,
-                    DAT_UnitsState.units[selectedUnitID].x, DAT_UnitsState.units[selectedUnitID].y, 80);
+                    DAT_UnitsState.units[selectedUnitID].x, DAT_UnitsState.units[selectedUnitID].y, AISD_THREAT_NEAR);
             if (!targetUnitID) {
-                targetUnitID
-                    = DAT_PathFindingState.findMostThreateningEnemyUnitNearby(DAT_TribesState.tribes[tribeID].owner,
-                        DAT_UnitsState.units[selectedUnitID].x, DAT_UnitsState.units[selectedUnitID].y, 200);
+                targetUnitID = DAT_PathFindingState.findMostThreateningEnemyUnitNearby(
+                    DAT_TribesState.tribes[tribeID].owner, DAT_UnitsState.units[selectedUnitID].x,
+                    DAT_UnitsState.units[selectedUnitID].y, AISD_THREAT_FAR);
                 if (!targetUnitID) {
                     return;
                 }

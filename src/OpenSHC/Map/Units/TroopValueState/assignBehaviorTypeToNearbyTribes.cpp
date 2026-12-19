@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -32,7 +33,8 @@ namespace Map {
                     DAT_TribesState.tribes[tribeID].behaviorAssignmentIndex
                         = DAT_TroopValueState.attackInfo.behaviorAssignedTribeCount;
                     DAT_TroopValueState.attackInfo.behaviorAssignedTribeCount++;
-                    if (DAT_TroopValueState.attackInfo.behaviorAssignedTribeCount >= 5) {
+                    if (DAT_TroopValueState.attackInfo.behaviorAssignedTribeCount
+                        >= AWRL_NEARBY_TRIBES_PER_ASSIGNMENT) {
                         return;
                     }
                 }

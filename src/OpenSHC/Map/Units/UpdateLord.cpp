@@ -25,6 +25,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -167,7 +168,8 @@ namespace Map {
             } else if (DAT_GameState.mapAndTime.isInvasionImminent != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.lord
                     = OpenSHC::Map::Units::States::USLO_RETREATING_TO_KEEP;
-            } else if (DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount > 2) {
+            } else if (DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount
+                > OpenSHC::Map::Units::LRDB_DANGEROUS_ANIMALS_LIMIT) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.lord
                     = OpenSHC::Map::Units::States::USLO_RETREATING_TO_KEEP;
             } else if (DAT_GameState.playerDataArray[owner].totalEnemyUnitsCount > 0) {
@@ -221,7 +223,8 @@ namespace Map {
             if (DAT_UnitsState.units[lady].state.lady != OpenSHC::Map::Units::States::USLA_GOING_TO_GARDEN || lady == 0
                 || DAT_GameState.playerDataArray[owner].totalEnemyUnitsCount > 0
                 || DAT_GameState.mapAndTime.isInvasionImminent != 0
-                || DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount > 2) {
+                || DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount
+                    > OpenSHC::Map::Units::LRDB_DANGEROUS_ANIMALS_LIMIT) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].stepProgress < 8) {
                     return;
@@ -278,7 +281,8 @@ namespace Map {
                     == DAT_UnitsState.units[target].uid
                 && DAT_GameState.playerDataArray[owner].totalEnemyUnitsCount <= 0
                 && DAT_GameState.mapAndTime.isInvasionImminent == 0
-                && DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount <= 2) {
+                && DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount
+                    <= OpenSHC::Map::Units::LRDB_DANGEROUS_ANIMALS_LIMIT) {
                 DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, DAT_UnitsState.units[target].x,
                     DAT_UnitsState.units[target].y);
@@ -314,7 +318,8 @@ namespace Map {
                 int walking = 0;
                 if (DAT_GameState.playerDataArray[owner].totalEnemyUnitsCount <= 0
                     && DAT_GameState.mapAndTime.isInvasionImminent == 0
-                    && DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount <= 2) {
+                    && DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount
+                        <= OpenSHC::Map::Units::LRDB_DANGEROUS_ANIMALS_LIMIT) {
                     walking = DAT_UnitsState.planRandomWalkForUnit(DAT_CurrentUnitSlotID, 2, 1, 1);
                 }
                 if (walking == 0) {
@@ -328,7 +333,8 @@ namespace Map {
             }
             if (DAT_GameState.playerDataArray[owner].totalEnemyUnitsCount <= 0
                 && DAT_GameState.mapAndTime.isInvasionImminent == 0
-                && DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount <= 2) {
+                && DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount
+                    <= OpenSHC::Map::Units::LRDB_DANGEROUS_ANIMALS_LIMIT) {
                 if (DAT_UnitsState.hasUnitStoppedMoving(DAT_CurrentUnitSlotID) == FALSE) {
                     return;
                 }
@@ -400,7 +406,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             if (DAT_GameState.playerDataArray[owner].totalEnemyUnitsCount <= 0
                 && DAT_GameState.mapAndTime.isInvasionImminent == 0
-                && DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount <= 2) {
+                && DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount
+                    <= OpenSHC::Map::Units::LRDB_DANGEROUS_ANIMALS_LIMIT) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit += 1;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit < 3) {
                     int unit = DAT_UnitsState.findEligibleUnitByTimeAndLocation(DAT_CurrentUnitSlotID, owner,
@@ -442,7 +449,8 @@ namespace Map {
             }
             if (DAT_GameState.playerDataArray[owner].totalEnemyUnitsCount > 0
                 || DAT_GameState.mapAndTime.isInvasionImminent != 0
-                || DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount > 2) {
+                || DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount
+                    > OpenSHC::Map::Units::LRDB_DANGEROUS_ANIMALS_LIMIT) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].stepProgress >= 8) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.lord
@@ -494,7 +502,8 @@ namespace Map {
             if (DAT_GameState.mapAndTime.isInvasionImminent != 0) {
                 return;
             }
-            if (DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount > 2) {
+            if (DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount
+                > OpenSHC::Map::Units::LRDB_DANGEROUS_ANIMALS_LIMIT) {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit += 1;
@@ -530,7 +539,8 @@ namespace Map {
                 int y = (DAT_UnitsState.units[DAT_CurrentUnitSlotID].underFireCounter + SEC_RNG.currentNumber2 & 3)
                     + DAT_BuildingsState.buildings[keep].defensePointY;
                 if (DAT_GameSynchronyState.isAIPlayer(DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner) != FALSE
-                    && DAT_UnitsState.units[DAT_CurrentUnitSlotID].underFireCounter > 10) {
+                    && DAT_UnitsState.units[DAT_CurrentUnitSlotID].underFireCounter
+                        > OpenSHC::Map::Units::LRDB_AI_RETREAT_UNDER_FIRE) {
                     if (DAT_GameState.checkKeepEnclosed(owner) != FALSE) {
                         x = DAT_GameState.playerDataArray[owner]
                                 .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
@@ -539,8 +549,10 @@ namespace Map {
                                 .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                                 .yEntry;
                     } else {
-                        if (DAT_GameState.playerDataArray[owner].totalEnemyRangedTroopValue < 100
-                            && DAT_GameState.playerDataArray[owner].totalEnemyTroopValue < 200) {
+                        if (DAT_GameState.playerDataArray[owner].totalEnemyRangedTroopValue
+                                < OpenSHC::Map::Units::LRDB_SAFE_ENEMY_RANGED_TROOP_VALUE
+                            && DAT_GameState.playerDataArray[owner].totalEnemyTroopValue
+                                < OpenSHC::Map::Units::LRDB_SAFE_ENEMY_TROOP_VALUE) {
                             x = DAT_GameState.playerDataArray[owner]
                                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                                     .xEntry;
@@ -623,14 +635,16 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].totalEnemyUnitsCount > 0
                 || DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                 || DAT_GameState.mapAndTime.isInvasionImminent != 0
-                || DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount > 2) {
+                || DAT_GameState.mapAndTime.cageDogCount + DAT_GameState.mapAndTime.lionCount
+                    > OpenSHC::Map::Units::LRDB_DANGEROUS_ANIMALS_LIMIT) {
                 int keep = DAT_GameState.playerDataArray[owner]
                                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                                .id;
                 if (keep == 0) {
                     return;
                 }
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].underFireCounter > 10
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].underFireCounter
+                        > OpenSHC::Map::Units::LRDB_AI_RETREAT_UNDER_FIRE
                     && DAT_GameState.checkKeepEnclosed(owner) != FALSE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
@@ -638,7 +652,8 @@ namespace Map {
                         = OpenSHC::Map::Units::States::USLO_RETURNING_TO_KEEP;
                     return;
                 }
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].underFireCounter > 10) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].underFireCounter
+                    > OpenSHC::Map::Units::LRDB_AI_RETREAT_UNDER_FIRE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.lord
@@ -734,7 +749,7 @@ namespace Map {
             int isWall = DAT_TileMapState.LogicLayer[tile] & OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
             int damage;
             if (isWall != 0) {
-                damage = 10;
+                damage = OpenSHC::Map::Units::BDBU_LORD_WALL;
             } else {
                 building = (short)DAT_TileMapState.BuildingLayer[tile];
                 if (building <= 0) {
@@ -746,8 +761,8 @@ namespace Map {
                 }
                 damage = DAT_BuildingDefinedData.IsGateOrTowerArray[DAT_BuildingsState.buildings[building].buildingType]
                         != FALSE
-                    ? 6
-                    : 70;
+                    ? OpenSHC::Map::Units::BDBU_LORD_GATE_OR_TOWER
+                    : OpenSHC::Map::Units::BDBU_LORD_OTHER;
             }
             if (DAT_TileMapState.processDamageToBuildingWithoutUnit(tile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
@@ -783,7 +798,8 @@ namespace Map {
                                     [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                             .currentPlayerID_OR_attackedPlayerID_OR_one]
                                     [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                                > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 15
+                                > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                    + OpenSHC::Map::Units::ABAG_WALL_PATH_COST_MARGIN
                             && DAT_UnitsState.setDestinationNearTargetedBuilding(DAT_CurrentUnitSlotID, 1) != 0) {
                             return;
                         }
@@ -794,7 +810,8 @@ namespace Map {
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                         .currentPlayerID_OR_attackedPlayerID_OR_one]
                                 [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 10
+                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                + OpenSHC::Map::Units::ABAG_GATE_OR_TOWER_PATH_COST_MARGIN
                         && DAT_TribesState.moveUnitToBehaviorTarget(
                                DAT_CurrentUnitSlotID, DAT_UnitsState.units[DAT_CurrentUnitSlotID].behaviorTargetType)
                             == 0) {
@@ -843,18 +860,19 @@ namespace Map {
                 if (owner != 0 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].skipLossStatistic == 0) {
                     // the killer takes a part of the gold and goods of the victim
                     int gold = DAT_GameState.playerDataArray[victim].currentResources[OpenSHC::Game::Resources::RT_GOLD]
-                        * 25 / 100;
-                    if (gold < 500) {
-                        gold = 500;
-                    } else if (gold > 100000) {
-                        gold = 100000;
+                        * OpenSHC::Map::Units::LDLT_PERCENTAGE / 100;
+                    if (gold < OpenSHC::Map::Units::LDLT_MIN_GOLD) {
+                        gold = OpenSHC::Map::Units::LDLT_MIN_GOLD;
+                    } else if (gold > OpenSHC::Map::Units::LDLT_MAX_GOLD) {
+                        gold = OpenSHC::Map::Units::LDLT_MAX_GOLD;
                     }
                     DAT_GameSynchronyState.finalResults.finalKilledLords[owner] += 1;
                     DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_GOLD] += gold;
                     int looted = 0;
                     for (int i = 0; i < 20; ++i) {
                         int resource = DAT_UnitPropertiesDefinedData.lordLootResourceTypes[i];
-                        int amount = DAT_GameState.playerDataArray[victim].currentResources[resource] * 25 / 100;
+                        int amount = DAT_GameState.playerDataArray[victim].currentResources[resource]
+                            * OpenSHC::Map::Units::LDLT_PERCENTAGE / 100;
                         DAT_GameState.playerDataArray[owner].startResources[resource] += amount;
                         looted += amount;
                     }

@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -23,27 +24,27 @@ namespace Map {
             this->euroUnitAcquisitionFailReason = 0;
             int _unitCost;
             if (unitType == OpenSHC::Map::Units::UT_E_ENGINEER) {
-                _unitCost = 30;
+                _unitCost = RCGC_ENGINEER;
             } else if (unitType == OpenSHC::Map::Units::UT_TUNNELER) {
-                _unitCost = 30;
+                _unitCost = RCGC_TUNNELER;
             } else if (unitType == OpenSHC::Map::Units::UT_E_LADDER) {
-                _unitCost = 4;
+                _unitCost = RCGC_LADDERMAN;
             } else if (unitType == OpenSHC::Map::Units::UT_E_MONK) {
-                _unitCost = 10;
+                _unitCost = RCGC_MONK;
             } else if (unitType == OpenSHC::Map::Units::UT_A_ARCHER) {
-                _unitCost = 75;
+                _unitCost = RCGC_ARABIAN_ARCHER;
             } else if (unitType == OpenSHC::Map::Units::UT_A_SLAVE) {
-                _unitCost = 5;
+                _unitCost = RCGC_SLAVE;
             } else if (unitType == OpenSHC::Map::Units::UT_A_SLINGER) {
-                _unitCost = 12;
+                _unitCost = RCGC_SLINGER;
             } else if (unitType == OpenSHC::Map::Units::UT_A_ASSASSIN) {
-                _unitCost = 60;
+                _unitCost = RCGC_ASSASSIN;
             } else if (unitType == OpenSHC::Map::Units::UT_A_HARCHER) {
-                _unitCost = 80;
+                _unitCost = RCGC_HORSE_ARCHER;
             } else if (unitType == OpenSHC::Map::Units::UT_A_SWORDSMAN) {
-                _unitCost = 80;
+                _unitCost = RCGC_ARABIAN_SWORDSMAN;
             } else if (unitType == OpenSHC::Map::Units::UT_A_FIRETHROWER) {
-                _unitCost = 100;
+                _unitCost = RCGC_FIRE_THROWER;
             } else {
                 return 0;
             }

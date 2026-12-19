@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
@@ -30,11 +31,11 @@ namespace Map {
                 DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                     x, y, this->buildings[buildingID].x, this->buildings[buildingID].y);
                 int score = 400 - DAT_DirectionAlgorithmState.distanceHigh;
-                if (DAT_UnitsState.units[unitID].field_0x410 != 0 && stone >= 8) {
-                    if (stone > 40) {
+                if (DAT_UnitsState.units[unitID].field_0x410 != 0 && stone >= QPC_MIN_STONE_FOR_BONUS) {
+                    if (stone > QPC_FULL_BONUS_ABOVE) {
                         score += stone;
                     } else {
-                        score += stone / 2;
+                        score += stone / QPC_SMALL_PILE_DIVISOR;
                     }
                 }
                 if (score >= bestScore) {
