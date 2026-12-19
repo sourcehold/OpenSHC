@@ -10,9 +10,8 @@ namespace Map {
         void TribesState::reassignOwnerForTribesOfBehaviorType2(int fromPlayerID, int toPlayerID)
         {
             for (int i = 1; i < 1250; ++i) {
-                if (DAT_TribesState::instance.tribes[i].tribeState == 2
-                    && DAT_TribesState::instance.tribes[i].owner == fromPlayerID) {
-                    DAT_TribesState::instance.tribes[i].owner = toPlayerID;
+                if (DAT_TribesState.tribes[i].tribeState == 2 && DAT_TribesState.tribes[i].owner == fromPlayerID) {
+                    DAT_TribesState.tribes[i].owner = toPlayerID;
                 }
             }
         }

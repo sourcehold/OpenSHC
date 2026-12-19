@@ -9,16 +9,3 @@
 #pragma once
 
 #include "OpenSHC/UI/MenuModals/NewEvent.hpp"
-namespace OpenSHC {
-namespace UI {
-    namespace MenuModals {
-        namespace NewEvent_Func {
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int x, int y, int width, int height), false,
-                Address::SHC_3BB0A8C1_0x004AB790, &OpenSHC::UI::MenuModals::NewEvent::MenuModalRenderFunction_NewEvent)
-            MenuModalRenderFunction_NewEvent;
-
-        } // namespace NewEvent_Func
-    } // namespace MenuModals
-} // namespace UI
-} // namespace OpenSHC

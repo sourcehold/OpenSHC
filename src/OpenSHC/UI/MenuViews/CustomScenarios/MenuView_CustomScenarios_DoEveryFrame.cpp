@@ -19,22 +19,19 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00425FF0
         void CustomScenarios::MenuView_CustomScenarios_DoEveryFrame()
         {
-            DAT_UnknownGFXIndex::instance
-                = DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                DAT_TextureRenderCoreObject::ptr)(DAT_UnknownGFXIndex::instance,
-                (DAT_WindowAndDirectDraw::instance.resolutionX
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[DAT_UnknownGFXIndex::instance].width)
+            DAT_UnknownGFXIndex = DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE;
+            DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(DAT_UnknownGFXIndex,
+                (DAT_WindowAndDirectDraw.resolutionX
+                    - DAT_TextureRenderCoreObject.loadedGfxArray[DAT_UnknownGFXIndex].width)
                     / 2,
-                (DAT_WindowAndDirectDraw::instance.resolutionY
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[DAT_UnknownGFXIndex::instance].height)
+                (DAT_WindowAndDirectDraw.resolutionY
+                    - DAT_TextureRenderCoreObject.loadedGfxArray[DAT_UnknownGFXIndex].height)
                     / 2);
-            if (DAT_MenuTextInputState::instance.dialogResult == 1) {
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES, 0);
+            if (DAT_MenuTextInputState.dialogResult == 1) {
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES, 0);
             }
-            if (DAT_MenuTextInputState::instance.dialogResult == -1) {
-                MACRO_CALL(OpenSHC::UI::MenuViews::CustomScenarios_Func::MenuView_CustomScenarios_Prepare)();
+            if (DAT_MenuTextInputState.dialogResult == -1) {
+                OpenSHC::UI::MenuViews::CustomScenarios::MenuView_CustomScenarios_Prepare();
             }
         }
 

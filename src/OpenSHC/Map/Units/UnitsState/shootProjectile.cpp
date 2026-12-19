@@ -21,19 +21,17 @@ namespace Map {
             int _offsetX = 0;
             int _offsetY = 0;
             if (projectileType == OpenSHC::Map::Entities::ET_TREBUCHET) {
-                if (DAT_UnitsState::instance.units[unitID].field_0x3b0 != 0) {
+                if (DAT_UnitsState.units[unitID].field_0x3b0 != 0) {
                     /* loaded with a dead cow */
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(unitID,
-                        this->units[unitID].owner, this->units[unitID].calculatedOwnerPlayerIndex,
-                        this->units[unitID].microXPosition, this->units[unitID].microYPosition,
+                    DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
+                        this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
+                        this->units[unitID].microYPosition,
                         this->units[unitID].buildingHeight + 130 + this->units[unitID].terrainOrClimbHeight, targetX,
                         targetY, targetZUnk, OpenSHC::Map::Entities::ET_COW_FLYING, 0);
                 } else {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(unitID,
-                        this->units[unitID].owner, this->units[unitID].calculatedOwnerPlayerIndex,
-                        this->units[unitID].microXPosition, this->units[unitID].microYPosition,
+                    DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
+                        this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
+                        this->units[unitID].microYPosition,
                         this->units[unitID].buildingHeight + 130 + this->units[unitID].terrainOrClimbHeight, targetX,
                         targetY, targetZUnk, OpenSHC::Map::Entities::ET_TREBUCHET, 0);
                 }
@@ -68,18 +66,16 @@ namespace Map {
                     _offsetX = -7;
                     break;
                 }
-                if (DAT_UnitsState::instance.units[unitID].field_0x3b0 != 0) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(unitID,
-                        this->units[unitID].owner, this->units[unitID].calculatedOwnerPlayerIndex,
-                        this->units[unitID].microXPosition + _offsetX, this->units[unitID].microYPosition + _offsetY,
+                if (DAT_UnitsState.units[unitID].field_0x3b0 != 0) {
+                    DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
+                        this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition + _offsetX,
+                        this->units[unitID].microYPosition + _offsetY,
                         this->units[unitID].buildingHeight + 56 + this->units[unitID].terrainOrClimbHeight, targetX,
                         targetY, targetZUnk, OpenSHC::Map::Entities::ET_COW_FLYING, 0);
                 } else {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(unitID,
-                        this->units[unitID].owner, this->units[unitID].calculatedOwnerPlayerIndex,
-                        this->units[unitID].microXPosition + _offsetX, this->units[unitID].microYPosition + _offsetY,
+                    DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
+                        this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition + _offsetX,
+                        this->units[unitID].microYPosition + _offsetY,
                         this->units[unitID].buildingHeight + 56 + this->units[unitID].terrainOrClimbHeight, targetX,
                         targetY, targetZUnk, OpenSHC::Map::Entities::ET_CATAPULT, 0);
                 }
@@ -112,10 +108,9 @@ namespace Map {
                     _offsetX = 0;
                     break;
                 }
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(unitID,
-                    this->units[unitID].owner, this->units[unitID].calculatedOwnerPlayerIndex,
-                    this->units[unitID].microXPosition + _offsetX, this->units[unitID].microYPosition + _offsetY,
+                DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
+                    this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition + _offsetX,
+                    this->units[unitID].microYPosition + _offsetY,
                     this->units[unitID].buildingHeight + 64 + this->units[unitID].terrainOrClimbHeight, targetX,
                     targetY, targetZUnk, OpenSHC::Map::Entities::ET_MANGONEL, 0);
             } else if (projectileType != OpenSHC::Map::Entities::ET_BALLISTA
@@ -123,16 +118,14 @@ namespace Map {
                 /* -1 has no name yet */
                 if (projectileType != OpenSHC::Map::Entities::ET_UNKNOWN_8 && projectileType != (EntityType)-1) {
                     if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_A_HARCHER) {
-                        MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity,
-                            DAT_EntityState::ptr)(unitID, this->units[unitID].owner,
+                        DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                             this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
                             this->units[unitID].microYPosition,
                             this->units[unitID].buildingHeight + 45 + this->units[unitID].terrainOrClimbHeight, targetX,
                             targetY, targetZUnk, projectileType, this->units[unitID].shootTargetedUnit);
                     } else {
                         /* This limits the range of arrow type projectiles */
-                        MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity,
-                            DAT_EntityState::ptr)(unitID, this->units[unitID].owner,
+                        DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                             this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
                             this->units[unitID].microYPosition,
                             this->units[unitID].buildingHeight + 30 + this->units[unitID].terrainOrClimbHeight, targetX,
@@ -169,24 +162,22 @@ namespace Map {
                         _offsetX = -10;
                         break;
                     }
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(unitID,
-                        this->units[unitID].owner, this->units[unitID].calculatedOwnerPlayerIndex,
-                        this->units[unitID].microXPosition + _offsetX, this->units[unitID].microYPosition + _offsetY,
+                    DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
+                        this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition + _offsetX,
+                        this->units[unitID].microYPosition + _offsetY,
                         this->units[unitID].buildingHeight + 12 + this->units[unitID].terrainOrClimbHeight, targetX,
                         targetY, targetZUnk, projectileType, 0);
                 }
             } else {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(unitID,
-                    this->units[unitID].owner, this->units[unitID].calculatedOwnerPlayerIndex,
-                    this->units[unitID].microXPosition, this->units[unitID].microYPosition,
+                DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
+                    this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
+                    this->units[unitID].microYPosition,
                     this->units[unitID].buildingHeight + 25 + this->units[unitID].terrainOrClimbHeight, targetX,
                     targetY, targetZUnk, projectileType, 0);
             }
             int const _tribeID = this->units[unitID].tribeID;
             if (_tribeID != 0) {
-                DAT_TribesState::instance.tribes[_tribeID].countdown2 = 500;
+                DAT_TribesState.tribes[_tribeID].countdown2 = 500;
             }
         }
 

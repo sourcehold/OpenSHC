@@ -17,22 +17,18 @@ namespace UI {
         void ChooseNetworkServiceProvider::MenuItemActionHandler_ChooseNetworkServiceProvider_ProviderTableRows(
             int row, ...)
         {
-            if (DAT_GameSynchronyState::instance.scrollBarItemOffset + row
-                >= DAT_GameSynchronyState::instance.scrollBarItemCount) {
+            if (DAT_GameSynchronyState.scrollBarItemOffset + row >= DAT_GameSynchronyState.scrollBarItemCount) {
                 return;
             }
-            DAT_GameSynchronyState::instance.selectedProviderIndex = row;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::setMenuTypeBasedOnDirectPlayGUID,
-                DAT_GameSynchronyState::ptr)();
+            DAT_GameSynchronyState.selectedProviderIndex = row;
+            DAT_GameSynchronyState.setMenuTypeBasedOnDirectPlayGUID();
             // a sparse switch; the TCPIP arm comes first in the original's layout
-            switch (DAT_GameCore::instance.activeMenuTab.tabType) {
+            switch (DAT_GameCore.activeMenuTab.tabType) {
             case OpenSHC::UI::Enums::BASMTT_GRANARY_OR_MPMENU_TCPIP:
-                MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
-                    OpenSHC::Text::TAIT_FIVE__NUMERIC_DOT);
+                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_FIVE__NUMERIC_DOT);
                 break;
             case OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM:
-                MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
-                    OpenSHC::Text::TAIT_SEVEN__NUMERIC_ONLY);
+                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_SEVEN__NUMERIC_ONLY);
                 break;
             }
         }

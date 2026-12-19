@@ -20,23 +20,19 @@ namespace Synchrony {
         this->DAT_ChatEventArray[this->DAT_ChatMessageArrayIndex].time = timeGetTime();
         this->DAT_ChatEventArray[this->DAT_ChatMessageArrayIndex].flag = 1;
         this->DAT_ChatEventArray[this->DAT_ChatMessageArrayIndex].objectPlayer = objectPlayerID;
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(sizeof(this->receivedChatMessage),
-            this->receivedChatMessage, this->DAT_ChatMessageArray[this->DAT_ChatMessageArrayIndex]);
+        DAT_LowLevelMemory.copyData(sizeof(this->receivedChatMessage), this->receivedChatMessage,
+            this->DAT_ChatMessageArray[this->DAT_ChatMessageArrayIndex]);
         if (!subjectPlayerID) {
             // "Host"
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-                sizeof(this->receivedChatMessage),
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                    (DE::SHCDE::eTextSections)76, 7),
+            DAT_LowLevelMemory.copyData(sizeof(this->receivedChatMessage),
+                DAT_TextManagerObject.getTextStringInGroupAtOffset((DE::SHCDE::eTextSections)76, 7),
                 this->DAT_ChatMessageSubjectPlayerNameArray[this->DAT_ChatMessageArrayIndex]);
         } else {
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-                sizeof(this->receivedChatMessage), this->DAT_PlayerNames[subjectPlayerID],
+            DAT_LowLevelMemory.copyData(sizeof(this->receivedChatMessage), this->DAT_PlayerNames[subjectPlayerID],
                 this->DAT_ChatMessageSubjectPlayerNameArray[this->DAT_ChatMessageArrayIndex]);
         }
         if (objectPlayerID) {
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-                sizeof(this->receivedChatMessage), this->DAT_PlayerNames[objectPlayerID],
+            DAT_LowLevelMemory.copyData(sizeof(this->receivedChatMessage), this->DAT_PlayerNames[objectPlayerID],
                 this->DAT_ChatMessageObjectPlayerNameArray[this->DAT_ChatMessageArrayIndex]);
         }
         this->chatScrollOffset = 0;

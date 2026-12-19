@@ -25,52 +25,43 @@ namespace Synchrony {
         int selectionIndex;
         WCHAR wideMapName[1002];
         // the selected row of the map list and the map's name (1000 wide characters)
-        DAT_GameSynchronyState::instance.DAT_CommandSize = 2004;
-        DAT_GameSynchronyState::instance.DAT_GameCommandArray[DAT_GameSynchronyState::instance.DAT_CurrentGameCommandID]
-            .time = 0;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
-            selectionIndex = DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset
-                + DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&selectionIndex, 4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+        DAT_GameSynchronyState.DAT_CommandSize = 2004;
+        DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            selectionIndex = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
+                + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected;
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&selectionIndex, 4,
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             int mapIndex;
             if (selectionIndex < 0) {
                 mapIndex = 0;
             } else {
-                mapIndex = DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[selectionIndex];
+                mapIndex = DAT_MenuTextInputState.DAT_ArrayOfMapIndices[selectionIndex];
             }
-            MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
-                DAT_WideCharMultiByteState::ptr)(wideMapName,
-                MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                    DAT_ResourceManager::ptr)(mapIndex),
-                1000);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(wideMapName, 2000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
+            DAT_WideCharMultiByteState.multiByteToWideCharWithSize(
+                wideMapName, DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(mapIndex), 1000);
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideMapName, 2000,
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&selectionIndex, 4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&selectionIndex, 4,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         // a skirmish trail game keeps its own map name; compared with TRUE: the original tests isSkirmishTrail == 1
-        if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
-            || DAT_GameCore::instance.isSkirmishTrail != TRUE) {
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(wideMapName, 2000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-            MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                DAT_WideCharMultiByteState::ptr)(DAT_GameSynchronyState::instance.mapName, wideMapName, 1000);
+        if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
+            || DAT_GameCore.isSkirmishTrail != TRUE) {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideMapName, 2000,
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+            DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.mapName, wideMapName, 1000);
         }
         if (selectionIndex < 0) {
-            DAT_GameSynchronyState::instance.mapName[0] = '\0';
+            DAT_GameSynchronyState.mapName[0] = '\0';
         }
-        MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::DisplayMapDescriptionAndAllocatePlayersToSlots)();
-        DAT_GameSynchronyState::instance.skirmishRelated1 = -1;
+        OpenSHC::UI::MenuItems::LobbyMenu::DisplayMapDescriptionAndAllocatePlayersToSlots();
+        DAT_GameSynchronyState.skirmishRelated1 = -1;
     }
 
 }

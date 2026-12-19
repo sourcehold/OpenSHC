@@ -19,30 +19,27 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D020
         void TroopValueState::trySendKnightTribeToAttack()
         {
-            int const playerID = DAT_TroopValueState::instance.attackInfo.playerID_0x2c850;
-            if (DAT_TroopValueState::instance.attackInfo.knightTribeCount <= 0
-                || DAT_TroopValueState::instance.attackInfo.attackInfoTickWrapCount < 10
-                || (DAT_TroopValueState::instance.attackInfo.attackInfoTickWrapCount < 100
-                    && DAT_GameState::instance.playerDataArray[playerID].previousSiegeWeaponsCount <= 0)
-                || (SEC_RNG::instance.currentNumber2 & 7)) {
+            int const playerID = DAT_TroopValueState.attackInfo.playerID_0x2c850;
+            if (DAT_TroopValueState.attackInfo.knightTribeCount <= 0
+                || DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < 10
+                || (DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < 100
+                    && DAT_GameState.playerDataArray[playerID].previousSiegeWeaponsCount <= 0)
+                || (SEC_RNG.currentNumber2 & 7)) {
                 return;
             }
-            int const siegeWeaponsCount = DAT_GameState::instance.playerDataArray[playerID].previousSiegeWeaponsCount;
-            --DAT_TroopValueState::instance.attackInfo.knightTribeCount;
-            int const tribeID = DAT_TroopValueState::instance.attackInfo
-                                    .knightTribeArray[DAT_TroopValueState::instance.attackInfo.knightTribeCount];
-            DAT_TribesState::instance.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
+            int const siegeWeaponsCount = DAT_GameState.playerDataArray[playerID].previousSiegeWeaponsCount;
+            --DAT_TroopValueState.attackInfo.knightTribeCount;
+            int const tribeID
+                = DAT_TroopValueState.attackInfo.knightTribeArray[DAT_TroopValueState.attackInfo.knightTribeCount];
+            DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
             int unitID;
             if (siegeWeaponsCount) {
-                unitID = MACRO_CALL_MEMBER(
-                    Map::Units::UnitsState_Func::findActiveSiegeEngineForTribe, DAT_UnitsState::ptr)(playerID);
+                unitID = DAT_UnitsState.findActiveSiegeEngineForTribe(playerID);
             } else {
-                unitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getLivingSelectableUnit, DAT_UnitsState::ptr)(
-                    playerID);
+                unitID = DAT_UnitsState.getLivingSelectableUnit(playerID);
             }
-            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(tribeID,
-                DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 0, 0,
-                Map::Units::Instructions::UMSE_0);
+            DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_UnitsState.units[unitID].x,
+                DAT_UnitsState.units[unitID].y, 0, 0, Map::Units::Instructions::UMSE_0);
         }
 
     }

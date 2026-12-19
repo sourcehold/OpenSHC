@@ -17,9 +17,8 @@ namespace UI {
                 return;
             }
             this->drawBufferChoiceValue = this->currentRenderSurfaceIdentifierUnk_0x8;
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderInterfaceOrBuildingOccupationArea, this)(x, y,
-                this->loadedGfxArray[gfxIndex].width, this->loadedGfxArray[gfxIndex].height, source, blendStrengthUnk);
+            this->renderInterfaceOrBuildingOccupationArea(x, y, this->loadedGfxArray[gfxIndex].width,
+                this->loadedGfxArray[gfxIndex].height, source, blendStrengthUnk);
             this->drawBufferChoiceValue = savedTarget;
         }
 

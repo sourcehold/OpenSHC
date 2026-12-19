@@ -36,196 +36,165 @@ namespace UI {
         {
             // 3 is "Exit"
             if (button == 3) {
-                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 return;
             }
             // the extra options: 61 "Gold", 166 "Rationing" and 167 "Tax Rate"
             if (button == 61 || button == 166 || button == 167) {
                 // the extra options are only drawn once they are switched on
-                if (DAT_GameState::instance.mapAndTime.editScenarioExtraOptions == 0) {
+                if (DAT_GameState.mapAndTime.editScenarioExtraOptions == 0) {
                     return;
                 }
                 if (button == 61) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    if (!DAT_ButtonCurrentlyInteracting::instance) {
+                    AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    if (!DAT_ButtonCurrentlyInteracting) {
                         // "Gold"
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                            OpenSHC::DE::SHCDE::TEXT_SCENARIO, 61, DAT_ButtonX::instance + 10,
-                            DAT_ButtonY::instance + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB,
-                            18, FALSE);
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
-                            DAT_TextManagerObject::ptr)(DAT_CopyOfScenarioGold::instance,
-                            DAT_ButtonW::instance - 10 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                            OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 61, DAT_ButtonX + 10,
+                            DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18,
+                            FALSE);
+                        DAT_TextManagerObject.renderNumberToScreen2(DAT_CopyOfScenarioGold,
+                            DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_RIGHT,
+                            OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                         return;
                     }
                     // "Gold"
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_SCENARIO, 61, DAT_ButtonX::instance + 10, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
-                        DAT_TextManagerObject::ptr)(DAT_CopyOfScenarioGold::instance,
-                        DAT_ButtonW::instance - 10 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 61, DAT_ButtonX + 10,
+                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                    DAT_TextManagerObject.renderNumberToScreen2(DAT_CopyOfScenarioGold, DAT_ButtonW - 10 + DAT_ButtonX,
+                        DAT_ButtonY + 6, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
+                        0);
                     return;
                 }
                 if (button == 166) {
                     // "No rations" to "Extra rations"
-                    int const rationsTextID
-                        = DAT_MissionAestheticsDefinedData::instance
-                              .field_0x3448[DAT_GameState::instance.mapAndTime.scenarioRationsSetting];
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    if (!DAT_ButtonCurrentlyInteracting::instance) {
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                            OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, rationsTextID,
-                            DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    int const rationsTextID = DAT_MissionAestheticsDefinedData
+                                                  .field_0x3448[DAT_GameState.mapAndTime.scenarioRationsSetting];
+                    AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    if (!DAT_ButtonCurrentlyInteracting) {
+                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, rationsTextID,
+                            DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                            OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                         return;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, rationsTextID,
-                        DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, rationsTextID,
+                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                     return;
                 }
                 if (button == 167) {
                     // the tax names start at 7, "Generous bribe"
-                    int const taxesTextID = DAT_GameState::instance.mapAndTime.scenarioTaxesSetting + 7;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    if (!DAT_ButtonCurrentlyInteracting::instance) {
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                            OpenSHC::DE::SHCDE::TEXT_IN_KEEP, taxesTextID,
-                            DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                            OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    int const taxesTextID = DAT_GameState.mapAndTime.scenarioTaxesSetting + 7;
+                    AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    if (!DAT_ButtonCurrentlyInteracting) {
+                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, taxesTextID,
+                            DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                            OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                         return;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_IN_KEEP, taxesTextID,
-                        DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, taxesTextID,
+                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 }
                 return;
             }
             if (button == 168) {
                 // only a siege map has the starting gold button
-                if (DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 != OpenSHC::Map::MT_SIEGE) {
+                if (DAT_MapPropertiesState.SEC_U3_MapType2_1 != OpenSHC::Map::MT_SIEGE) {
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // fixme: both states draw the label in COL_C2F0EB, the number in COL_CCFAFF; other buttons switch
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
+                if (!DAT_ButtonCurrentlyInteracting) {
                     // "Starting Gold"
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_SCENARIO, 168, DAT_ButtonX::instance + 10, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                        DAT_MapPropertiesState::instance.SEC_StartingResources[OpenSHC::Game::Resources::RT_GOLD],
-                        DAT_ButtonW::instance - 10 + DAT_ButtonX::instance, DAT_ButtonY::instance + 8,
-                        OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 168, DAT_ButtonX + 10,
+                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_MapPropertiesState.SEC_StartingResources[OpenSHC::Game::Resources::RT_GOLD],
+                        DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_RIGHT,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 } else {
                     // "Starting Gold"
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_SCENARIO, 168, DAT_ButtonX::instance + 10, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                        DAT_MapPropertiesState::instance.SEC_StartingResources[OpenSHC::Game::Resources::RT_GOLD],
-                        DAT_ButtonW::instance - 10 + DAT_ButtonX::instance, DAT_ButtonY::instance + 8,
-                        OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 168, DAT_ButtonX + 10,
+                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_MapPropertiesState.SEC_StartingResources[OpenSHC::Game::Resources::RT_GOLD],
+                        DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_RIGHT,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 }
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                    OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 72, DAT_ButtonX::instance + 10, DAT_ButtonY::instance);
+                DAT_TextureRenderCoreObject.renderGM(
+                    OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 72, DAT_ButtonX + 10, DAT_ButtonY);
                 return;
             }
             if (button == 169) {
                 // only a siege map has the starting pitch button
-                if (DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 != OpenSHC::Map::MT_SIEGE) {
+                if (DAT_MapPropertiesState.SEC_U3_MapType2_1 != OpenSHC::Map::MT_SIEGE) {
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // fixme: both states draw the label in COL_C2F0EB, the number in COL_CCFAFF; other buttons switch
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
+                if (!DAT_ButtonCurrentlyInteracting) {
                     // "Starting Pitch"
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_SCENARIO, 169, DAT_ButtonX::instance + 10, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 169, DAT_ButtonX + 10,
+                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                     // pitch is kept in the partial-pitch slot
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                        DAT_MapPropertiesState::instance
-                            .SEC_StartingResources[OpenSHC::Game::Resources::RT_PARTIALPITCH],
-                        DAT_ButtonW::instance - 10 + DAT_ButtonX::instance, DAT_ButtonY::instance + 8,
-                        OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                    DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_MapPropertiesState.SEC_StartingResources[OpenSHC::Game::Resources::RT_PARTIALPITCH],
+                        DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_RIGHT,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 } else {
                     // "Starting Pitch"
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_SCENARIO, 169, DAT_ButtonX::instance + 10, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 169, DAT_ButtonX + 10,
+                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                     // pitch is kept in the partial-pitch slot
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                        DAT_MapPropertiesState::instance
-                            .SEC_StartingResources[OpenSHC::Game::Resources::RT_PARTIALPITCH],
-                        DAT_ButtonW::instance - 10 + DAT_ButtonX::instance, DAT_ButtonY::instance + 8,
-                        OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                    DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_MapPropertiesState.SEC_StartingResources[OpenSHC::Game::Resources::RT_PARTIALPITCH],
+                        DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_RIGHT,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 }
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                    OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 58, DAT_ButtonX::instance + 10, DAT_ButtonY::instance);
+                DAT_TextureRenderCoreObject.renderGM(
+                    OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 58, DAT_ButtonX + 10, DAT_ButtonY);
                 return;
             }
             // 42 "New Invasion" belongs to invasion maps
-            if (button == 42 && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 != OpenSHC::Map::MT_INVASION) {
+            if (button == 42 && DAT_MapPropertiesState.SEC_U3_MapType2_1 != OpenSHC::Map::MT_INVASION) {
                 return;
             }
-            if (DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE) {
+            if (DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE) {
                 // a siege has no 38 "Trader" and no 79 "Popularity"
                 if (button == 38 || button == 79) {
                     return;
                 }
-            } else if (DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == OpenSHC::Map::MT_JUST_BUILD
+            } else if (DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_JUST_BUILD
                 && (button == 42 || button == 17 || button == 43)) {
                 // a just-build map has no 42 "New Invasion", 17 "New Message" or 43 "New Event"
                 return;
             }
             if (button == 41) {
                 // a siege shows "Attacking Force" (164) instead of "Start Goods"
-                if (DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE) {
+                if (DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE) {
                     button = 164;
                 }
             } else if (button == 79) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
+                AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                if (!DAT_ButtonCurrentlyInteracting) {
                     // "Popularity"
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79, DAT_ButtonX::instance + 10, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
-                        DAT_TextManagerObject::ptr)(DAT_MapPropertiesState::instance.SEC_StartingPopularity,
-                        DAT_ButtonW::instance - 10 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79, DAT_ButtonX + 10,
+                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderNumberToScreen2(DAT_MapPropertiesState.SEC_StartingPopularity,
+                        DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_RIGHT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     return;
                 }
                 // "Popularity"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79, DAT_ButtonX::instance + 10, DAT_ButtonY::instance + 6,
-                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_MapPropertiesState::instance.SEC_StartingPopularity,
-                    DAT_ButtonW::instance - 10 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                    OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79, DAT_ButtonX + 10,
+                    DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                DAT_TextManagerObject.renderNumberToScreen2(DAT_MapPropertiesState.SEC_StartingPopularity,
+                    DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_RIGHT,
+                    OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 return;
             }
-            MACRO_CALL(OpenSHC::UI::MenuViews::EditScenario_Func::RenderScenarioButtonWithText)(button);
+            OpenSHC::UI::MenuViews::EditScenario::RenderScenarioButtonWithText(button);
         }
 
     }

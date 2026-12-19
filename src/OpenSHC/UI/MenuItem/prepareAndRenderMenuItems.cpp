@@ -28,46 +28,44 @@ namespace UI {
             return;
         }
         if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_GM_DATA_IMAGE) {
-            int const image = GMFirstPictureIndex::instance[DAT_UIButtonDefinedData::instance
-                                      .ButtonGmDataArray[this->firstItemTypeData.gmDataIndex]
-                                      .gmId_0x0]
-                + DAT_UIButtonDefinedData::instance.ButtonGmDataArray[this->firstItemTypeData.gmDataIndex]
-                      .pictureInGm_0x4
-                - 1;
-            this->itemWidth = DAT_GMImageHeaders::instance.imh[image].width;
-            this->itemHeight = DAT_GMImageHeaders::instance.imh[image].height;
+            int const image
+                = GMFirstPictureIndex[DAT_UIButtonDefinedData.ButtonGmDataArray[this->firstItemTypeData.gmDataIndex]
+                          .gmId_0x0]
+                + DAT_UIButtonDefinedData.ButtonGmDataArray[this->firstItemTypeData.gmDataIndex].pictureInGm_0x4 - 1;
+            this->itemWidth = DAT_GMImageHeaders.imh[image].width;
+            this->itemHeight = DAT_GMImageHeaders.imh[image].height;
         }
-        DAT_ButtonX::instance = this->menuPointer->xPosition - this->menuPointer->currentBuildMenuButtonShiftUnk_0x14
+        DAT_ButtonX = this->menuPointer->xPosition - this->menuPointer->currentBuildMenuButtonShiftUnk_0x14
             + this->position.position.x;
-        DAT_ButtonY::instance = this->menuPointer->yPosition + this->position.position.y;
-        DAT_ButtonW::instance = this->itemWidth;
-        DAT_ButtonH::instance = this->itemHeight;
+        DAT_ButtonY = this->menuPointer->yPosition + this->position.position.y;
+        DAT_ButtonW = this->itemWidth;
+        DAT_ButtonH = this->itemHeight;
         // the low 23 bits are the index (the same mask as MIT_MENU_ITEM_TYPE_ID_PARTUnk)
         int const gmDataIndexMask = 0x7fffff;
-        DAT_CurrentButtonGmDataIndex::instance = this->firstItemTypeData.gmDataIndex & gmDataIndexMask;
-        DAT_ButtonCurrentlyInteracting::instance = this->clicked | this->hovering;
-        DAT_ButtonBlendStrength::instance = 0;
-        DAT_ButtonUnknownZero::instance = this->unknownZero;
-        if (DAT_GameCore::instance.hasMenuRenderedUnk) {
-            DAT_ButtonCurrentlyInteracting::instance = FALSE;
+        DAT_CurrentButtonGmDataIndex = this->firstItemTypeData.gmDataIndex & gmDataIndexMask;
+        DAT_ButtonCurrentlyInteracting = this->clicked | this->hovering;
+        DAT_ButtonBlendStrength = 0;
+        DAT_ButtonUnknownZero = this->unknownZero;
+        if (DAT_GameCore.hasMenuRenderedUnk) {
+            DAT_ButtonCurrentlyInteracting = FALSE;
         }
         int const shift = this->menuPointer->currentBuildMenuButtonShiftUnk_0x14;
         if (shift != 0) {
             // while the build menu slides, items outside its area aren't drawn, and none are around the halfway point
-            if (this->position.position.x - shift < (int)DAT_MenuHandlerState::instance.const017) {
+            if (this->position.position.x - shift < (int)DAT_MenuHandlerState.const017) {
                 return;
             }
-            if (this->position.position.x - shift + this->itemWidth > (int)DAT_MenuHandlerState::instance.const516) {
+            if (this->position.position.x - shift + this->itemWidth > (int)DAT_MenuHandlerState.const516) {
                 return;
             }
-            int const progress = DAT_MenuHandlerState::instance.buildMenuTransitionProgress_0x38;
+            int const progress = DAT_MenuHandlerState.buildMenuTransitionProgress_0x38;
             if (progress > 45 && progress < 55) {
                 return;
             }
             if (progress < 50) {
-                DAT_ButtonBlendStrength::instance = progress * 32 / 45;
+                DAT_ButtonBlendStrength = progress * 32 / 45;
             } else {
-                DAT_ButtonBlendStrength::instance = (100 - progress) * 32 / 45;
+                DAT_ButtonBlendStrength = (100 - progress) * 32 / 45;
             }
         }
         if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_SLIDER_OR_SCROLLBAR) {
@@ -124,13 +122,13 @@ namespace UI {
             (*this->menuItemRenderFunction.simple)(this->callbackParameter.parameter);
         } else if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_GM_DATA_IMAGE) {
             (*this->menuItemRenderFunction.gmDataImage)(this->callbackParameter.parameter);
-            this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc = DAT_CurrentButtonPictureInGm::instance;
+            this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc = DAT_CurrentButtonPictureInGm;
         }
         if (this->menuPointer->hoveredItem == this
-            && DAT_ButtonCurrentlyInteracting::instance != (this->clicked | this->hovering)) {
+            && DAT_ButtonCurrentlyInteracting != (this->clicked | this->hovering)) {
             this->menuPointer->zero = 0;
         }
-        this->unknownZero = DAT_ButtonUnknownZero::instance;
+        this->unknownZero = DAT_ButtonUnknownZero;
     }
 
 }

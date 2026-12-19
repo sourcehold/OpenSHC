@@ -14,19 +14,19 @@ namespace Text {
         *param_1 += 1;
 
         if (result >= L' ') {
-            DAT_ARRAY_00df2b78::instance[0] = result;
+            DAT_ARRAY_00df2b78[0] = result;
 
             int length = 1;
             while (this->DAT_PointerToTemporaryTextMemory[*param_1] >= L' ') {
-                DAT_ARRAY_00df2b78::instance[length] = this->DAT_PointerToTemporaryTextMemory[*param_1];
+                DAT_ARRAY_00df2b78[length] = this->DAT_PointerToTemporaryTextMemory[*param_1];
                 *param_1 += 1;
                 ++length;
                 if (this->DAT_PointerToTemporaryTextMemory[*param_1 - 1] == L' ') {
                     break;
                 }
             }
-            DAT_ARRAY_00df2b78::instance[length] = L'\0';
-            result = (int)DAT_ARRAY_00df2b78::instance;
+            DAT_ARRAY_00df2b78[length] = L'\0';
+            result = (int)DAT_ARRAY_00df2b78;
         }
         return (uint)result;
     }

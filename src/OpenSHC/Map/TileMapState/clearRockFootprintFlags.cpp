@@ -11,13 +11,12 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB970
     void TileMapState::clearRockFootprintFlags(int rockID)
     {
-        int const rockX = DAT_LandscapeState::instance.rocks[rockID].x;
-        int const rockY = DAT_LandscapeState::instance.rocks[rockID].y;
+        int const rockX = DAT_LandscapeState.rocks[rockID].x;
+        int const rockY = DAT_LandscapeState.rocks[rockID].y;
         int buildingSizeTileIndex = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                buildingSizeTileIndex, DAT_LandscapeState::instance.rocks[rockID].size);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + rockY].addXgetTile
+            this->getBuildingSizeIndexMappingData(buildingSizeTileIndex, DAT_LandscapeState.rocks[rockID].size);
+            int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + rockY].addXgetTile
                 + this->buildingX + rockX;
             buildingSizeTileIndex++;
             this->LogicLayer[tile] &= ~L_ROCKY;

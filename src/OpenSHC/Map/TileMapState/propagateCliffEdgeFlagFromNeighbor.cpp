@@ -21,21 +21,16 @@ namespace Map {
             return;
         }
 
-        for (int index = 0; index < countof(DAT_TerrainDefinedData::instance.field_0x372c); index++) {
+        for (int index = 0; index < countof(DAT_TerrainDefinedData.field_0x372c); index++) {
             XYPair offset;
-            offset.x = DAT_TerrainDefinedData::instance.field_0x372c[index].x;
-            offset.y = DAT_TerrainDefinedData::instance.field_0x372c[index].y;
+            offset.x = DAT_TerrainDefinedData.field_0x372c[index].x;
+            offset.y = DAT_TerrainDefinedData.field_0x372c[index].y;
             uint const neighbourY = offset.y + y;
             uint const neighbourX = offset.x + x;
-            if (neighbourX > MC_MAP_XY_LIMIT_INCLUSIVE || neighbourY > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            if (!DAT_ViewportRenderState.xyAreValid(neighbourX, neighbourY)) {
                 continue;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[neighbourY * MC_MAP_XY_LIMIT + neighbourX]
-                == 0) {
-                continue;
-            }
-            int const neighbour
-                = DAT_ViewportRenderState::instance.translationMatrix[neighbourY].addXgetTile + offset.x + x;
+            int const neighbour = DAT_ViewportRenderState.translationMatrix[neighbourY].addXgetTile + offset.x + x;
             if ((this->LogicLayer[neighbour] & L_RIVER) == 0) {
                 continue;
             }

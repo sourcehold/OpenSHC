@@ -12,25 +12,18 @@ namespace Map {
     {
         this->buildingMinHeight = 1000;
         this->buildingMaxHeight = 0;
-        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            return;
-        }
-        if (!DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]) {
+        if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             return;
         }
 
         int buildingSizeTileIndex = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                buildingSizeTileIndex, buildingWidthAndHeight);
+            this->getBuildingSizeIndexMappingData(buildingSizeTileIndex, buildingWidthAndHeight);
             uint footprintY = this->buildingY + y;
             uint footprintX = this->buildingX + x;
-            if (footprintX <= MC_MAP_XY_LIMIT_INCLUSIVE && footprintY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                && DAT_ViewportRenderState::instance
-                    .DAT_BinaryTileMap400x400[footprintY * MC_MAP_XY_LIMIT + footprintX]) {
-                int const height
-                    = this->HeightLayer[DAT_ViewportRenderState::instance.translationMatrix[footprintY].addXgetTile
-                        + this->buildingX + x];
+            if (DAT_ViewportRenderState.xyAreValid(footprintX, footprintY)) {
+                int const height = this->HeightLayer[DAT_ViewportRenderState.translationMatrix[footprintY].addXgetTile
+                    + this->buildingX + x];
                 if (height > this->buildingMaxHeight) {
                     this->buildingMaxHeight = height;
                 }

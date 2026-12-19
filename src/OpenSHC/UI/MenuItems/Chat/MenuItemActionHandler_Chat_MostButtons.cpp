@@ -28,54 +28,50 @@ namespace UI {
                 // the player buttons (-1 to -8) address the next message to that one player only
                 // both arms end in the sender's store below (a return in this arm builds the 1 from the 0 register)
                 if (buttonID < 0) {
-                    for (i = 0; i < countof(DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray); ++i) {
-                        DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[i] = FALSE;
+                    for (i = 0; i < countof(DAT_GameSynchronyState.DAT_ChatMessageReceiverArray); ++i) {
+                        DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[i] = FALSE;
                     }
                     // the conditional, not -buttonID or abs() (both lose the match: -buttonID folds into the address)
-                    DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[buttonID < 0 ? -buttonID : buttonID]
-                        = TRUE;
+                    DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[buttonID < 0 ? -buttonID : buttonID] = TRUE;
                 } else {
                     switch (buttonID) {
                     case 31:
                         // everyone
-                        for (i = 0; i < countof(DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray); ++i) {
-                            DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[i] = TRUE;
+                        for (i = 0; i < countof(DAT_GameSynchronyState.DAT_ChatMessageReceiverArray); ++i) {
+                            DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[i] = TRUE;
                         }
                         break;
                     case 32:
                         // nobody but the sender (no button of the chat menu passes 32)
-                        for (i = 0; i < countof(DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray); ++i) {
-                            DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[i] = FALSE;
+                        for (i = 0; i < countof(DAT_GameSynchronyState.DAT_ChatMessageReceiverArray); ++i) {
+                            DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[i] = FALSE;
                         }
                         break;
                     case 35: {
                         // the own team (before 33 as in the original; in number order the match is lost)
-                        int const team = DAT_GameState::instance.mapAndTime
-                                             .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID];
-                        for (i = 0; i < countof(DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray); ++i) {
-                            DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[i] = FALSE;
+                        int const team
+                            = DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID];
+                        for (i = 0; i < countof(DAT_GameSynchronyState.DAT_ChatMessageReceiverArray); ++i) {
+                            DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[i] = FALSE;
                         }
                         // the players' slots, 1 to 8
-                        for (i = 1; i < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++i) {
-                            if (DAT_GameState::instance.mapAndTime.playerTeams[i] == team) {
-                                DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[i] = TRUE;
+                        for (i = 1; i < countof(DAT_GameState.mapAndTime.playerTeams); ++i) {
+                            if (DAT_GameState.mapAndTime.playerTeams[i] == team) {
+                                DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[i] = TRUE;
                             }
                         }
                         break;
                     }
                     case 33: {
                         // send, unless the message is empty or only spaces
-                        char* const text = MACRO_CALL_MEMBER(
-                            OpenSHC::Text::UserTextHandler_Func::getCurrentText, DAT_UserTextHandlerState::ptr)();
+                        char* const text = DAT_UserTextHandlerState.getCurrentText();
                         int const length = strlen(text);
                         for (i = 0; i < length; ++i) {
                             if (text[i] != ' ') {
                                 // 0: the typed text (the taunt buttons store the taunt's number, 1 to 20)
-                                DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 0;
-                                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_TAUNT_OR_CHAT);
-                                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                                DAT_GameSynchronyState.DAT_ChatTauntOrMessage = 0;
+                                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_TAUNT_OR_CHAT);
+                                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                                 break;
                             }
                         }
@@ -83,24 +79,20 @@ namespace UI {
                     }
                     case 34:
                         // close the dialog without sending
-                        MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                            DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                        DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                         break;
                     case 69:
                         // the allies dialog
-                        MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                            DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
-                        if (DAT_GameCore::instance.genieVoiceActive) {
+                        DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
+                        if (DAT_GameCore.genieVoiceActive) {
                             // "Genie_11.wav": "Your allies"
-                            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                SFX_YourAllies);
+                            DAT_SFXState.playWAVSFX(SFX_YourAllies);
                         }
                         break;
                     }
                 }
                 // the sender always gets the message too
-                DAT_GameSynchronyState::instance
-                    .DAT_ChatMessageReceiverArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = TRUE;
+                DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[DAT_GameSynchronyState.currentPlayerSlotID] = TRUE;
             }
 
         }

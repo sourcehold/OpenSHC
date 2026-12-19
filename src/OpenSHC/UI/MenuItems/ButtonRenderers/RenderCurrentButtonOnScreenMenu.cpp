@@ -22,18 +22,13 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00464300
         void ButtonRenderers::RenderCurrentButtonOnScreenMenu()
         {
-            ButtonGmData* const buttonGmData
-                = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
-                DAT_TextureRenderCoreObject::ptr)((GmID)buttonGmData->gmId_0x0,
-                MACRO_CALL_MEMBER(UI::Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                    DAT_ButtonCurrentlyInteracting::instance),
-                DAT_ButtonX::instance, DAT_ButtonY::instance);
-            DAT_CurrentButtonPictureInGm::instance
-                = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                      .pictureInGm_0x4;
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            ButtonGmData* const buttonGmData = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.drawTgxGmOnFlaggedSurface((GmID)buttonGmData->gmId_0x0,
+                buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX, DAT_ButtonY);
+            DAT_CurrentButtonPictureInGm
+                = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         }
 
     }

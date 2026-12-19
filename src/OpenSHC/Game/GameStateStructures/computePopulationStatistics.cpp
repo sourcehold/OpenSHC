@@ -23,17 +23,17 @@ namespace Game {
                       - this->playerDataArray[playerID].field_0x2174)
                 - this->playerDataArray[playerID].armySize;
             if (this->playerDataArray[playerID].lordID != 0
-                && DAT_UnitsState::instance.units[this->playerDataArray[playerID].lordID].uid
+                && DAT_UnitsState.units[this->playerDataArray[playerID].lordID].uid
                     == this->playerDataArray[playerID].lordUID) {
                 --this->playerDataArray[playerID].currentPopulation;
             }
             if (this->playerDataArray[playerID].ladyIDUnk != 0
-                && DAT_UnitsState::instance.units[this->playerDataArray[playerID].ladyIDUnk].uid
+                && DAT_UnitsState.units[this->playerDataArray[playerID].ladyIDUnk].uid
                     == this->playerDataArray[playerID].someUnitIDSelfRef) {
                 --this->playerDataArray[playerID].currentPopulation;
             }
             if (this->playerDataArray[playerID].jesterIDUnk != 0
-                && DAT_UnitsState::instance.units[this->playerDataArray[playerID].jesterIDUnk].uid
+                && DAT_UnitsState.units[this->playerDataArray[playerID].jesterIDUnk].uid
                     == this->playerDataArray[playerID].someUnitIDSelfRef_2) {
                 --this->playerDataArray[playerID].currentPopulation;
             }
@@ -87,11 +87,11 @@ namespace Game {
                 }
             }
             if (this->playerDataArray[playerID].currentPopulation
-                > DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[playerID]) {
-                DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[playerID]
+                > DAT_GameSynchronyState.finalResults.finalMaxPopulation[playerID]) {
+                DAT_GameSynchronyState.finalResults.finalMaxPopulation[playerID]
                     = (short)this->playerDataArray[playerID].currentPopulation;
             }
-            if (DAT_GameCore::instance.gameMode_2 != GM_EDITOR) {
+            if (DAT_GameCore.gameMode_2 != GM_EDITOR) {
                 if (this->playerDataArray[playerID].tacticalPowersBarLevel < 7000) {
                     ++this->playerDataArray[playerID].tacticalPowersBarLevel;
                 }
@@ -102,9 +102,9 @@ namespace Game {
                     }
                     this->playerDataArray[playerID].currentResources[Resources::RT_GOLD] += goldIncrement;
                     this->playerDataArray[playerID].goldDonation -= goldIncrement;
-                    if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                        DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
-                        DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 1;
+                    if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                        DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
+                        DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
                     }
                 }
             }
@@ -112,7 +112,7 @@ namespace Game {
         if (this->mapAndTime.monthChanged != 0) {
             ++this->mapAndTime.populationIndex;
         }
-        MACRO_CALL_MEMBER(GameStateStructures_Func::updateFoodTypesInStockForAllPlayers, this)();
+        this->updateFoodTypesInStockForAllPlayers();
     }
 
 } // namespace Game

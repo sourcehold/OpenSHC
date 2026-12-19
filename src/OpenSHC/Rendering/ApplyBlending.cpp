@@ -28,42 +28,38 @@ using OpenSHC::Rendering::Enums::RC_MAP_ROW;
 // FUNCTION: STRONGHOLDCRUSADER 0x00453600
 void Rendering::ApplyBlending(int blendLevel)
 {
-    // The asm below names DAT_RenderMap_DrawSomeX, which inline asm can only do once C++ code has instantiated it;
-    // sizeof does that without generating any code.
-    (void)sizeof(DAT_RenderMap_DrawSomeX::instance);
     // Declared up front because both branches assign them; the asm reads them by frame slot.
     int* offsets;
     short* destinationTable;
     short* sourceTable;
-    char* source = (char*)DAT_TextureRenderCoreObject::instance.gmProcessedImageData;
-    if (!DAT_TextureRenderCoreObject::instance.isZoom2) {
-        offsets = DAT_BlendingDefinedData::instance.field_0x27fc;
-        int const drawY
-            = DAT_RenderMap_DrawSomeY::instance + (INT_00ed3154::instance - DAT_RenderMap_YOffset::instance);
-        if (drawY < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start
-            || drawY >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end) {
+    char* source = (char*)DAT_TextureRenderCoreObject.gmProcessedImageData;
+    if (!DAT_TextureRenderCoreObject.isZoom2) {
+        offsets = DAT_BlendingDefinedData.field_0x27fc;
+        int const drawY = DAT_RenderMap_DrawSomeY + (INT_00ed3154 - DAT_RenderMap_YOffset);
+        if (drawY < DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start
+            || drawY >= DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end) {
             return;
         }
-        source += DAT_GMImageOffsets::instance[DAT_GmImageAddressToBeRendered::instance];
+        source += DAT_GMImageOffsets[DAT_GmImageAddressToBeRendered];
         // Built on first use: the full-strength table's last entry is 0 until then.
-        if (DAT_BlendFilterArrays::instance[32][31][0] == 0) {
-            MACRO_CALL(OpenSHC::Rendering_Func::InitBlendFilterArraysUnk)();
+        if (DAT_BlendFilterArrays[32][31][0] == 0) {
+            OpenSHC::Rendering::InitBlendFilterArraysUnk();
         }
-        destinationTable = DAT_BlendFilterArrays::instance[blendLevel][0];
-        sourceTable = DAT_BlendFilterArrays::instance[32 - blendLevel][0];
-        if (DAT_WindowAndDirectDraw::instance.colorBitMode == Rendering::RGB_555) {
+        destinationTable = DAT_BlendFilterArrays[blendLevel][0];
+        sourceTable = DAT_BlendFilterArrays[32 - blendLevel][0];
+        if (DAT_WindowAndDirectDraw.colorBitMode == Rendering::RGB_555) {
             // clang-format off
             __asm {
                 mov esi, source
-                mov edi, DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame
-                mov eax, DAT_RenderMap_DrawSomeX::instance
+                mov edi, DAT_WindowAndDirectDraw.surfacePointer_mapGame
+                mov eax, DAT_RenderMap_DrawSomeX
                 add eax, eax
                 add edi, eax
                 mov eax, drawY
                 mov edx, RC_MAP_ROW
                 mul edx
                 add edi, eax
-                mov DAT_WindowAndDirectDraw::instance.unknownSpecificPointer, edi
+                mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
                 mov ecx, 256
             pixel_555:
                 mov ax, word ptr [esi]
@@ -125,15 +121,15 @@ void Rendering::ApplyBlending(int blendLevel)
         // clang-format off
         __asm {
             mov esi, source
-            mov edi, DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame
-            mov eax, DAT_RenderMap_DrawSomeX::instance
+            mov edi, DAT_WindowAndDirectDraw.surfacePointer_mapGame
+            mov eax, DAT_RenderMap_DrawSomeX
             add eax, eax
             add edi, eax
             mov eax, drawY
             mov edx, RC_MAP_ROW
             mul edx
             add edi, eax
-            mov DAT_WindowAndDirectDraw::instance.unknownSpecificPointer, edi
+            mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
             mov ecx, 256
         pixel_565:
             mov ax, word ptr [esi]
@@ -193,26 +189,26 @@ void Rendering::ApplyBlending(int blendLevel)
         return;
     }
 
-    offsets = DAT_BlendingDefinedData::instance.field_0x2dfc;
-    int* evenRowOffsets = DAT_BlendingDefinedData::instance.field_0x2bfc;
-    int const drawY = DAT_RenderMap_DrawSomeY::instance + (INT_00ed3154::instance - DAT_RenderMap_YOffset::instance);
-    if (drawY < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start
-        || drawY >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end) {
+    offsets = DAT_BlendingDefinedData.field_0x2dfc;
+    int* evenRowOffsets = DAT_BlendingDefinedData.field_0x2bfc;
+    int const drawY = DAT_RenderMap_DrawSomeY + (INT_00ed3154 - DAT_RenderMap_YOffset);
+    if (drawY < DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start
+        || drawY >= DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end) {
         return;
     }
-    source += DAT_GMImageOffsets::instance[DAT_GmImageAddressToBeRendered::instance];
+    source += DAT_GMImageOffsets[DAT_GmImageAddressToBeRendered];
     // Built on first use: the full-strength table's last entry is 0 until then.
-    if (DAT_BlendFilterArrays::instance[32][31][0] == 0) {
-        MACRO_CALL(OpenSHC::Rendering_Func::InitBlendFilterArraysUnk)();
+    if (DAT_BlendFilterArrays[32][31][0] == 0) {
+        OpenSHC::Rendering::InitBlendFilterArraysUnk();
     }
-    destinationTable = DAT_BlendFilterArrays::instance[blendLevel][0];
-    sourceTable = DAT_BlendFilterArrays::instance[32 - blendLevel][0];
-    if (DAT_WindowAndDirectDraw::instance.colorBitMode == Rendering::RGB_555) {
+    destinationTable = DAT_BlendFilterArrays[blendLevel][0];
+    sourceTable = DAT_BlendFilterArrays[32 - blendLevel][0];
+    if (DAT_WindowAndDirectDraw.colorBitMode == Rendering::RGB_555) {
         // clang-format off
         __asm {
             mov esi, source
-            mov edi, DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame
-            mov eax, DAT_RenderMap_DrawSomeX::instance
+            mov edi, DAT_WindowAndDirectDraw.surfacePointer_mapGame
+            mov eax, DAT_RenderMap_DrawSomeX
             and eax, 0xfffffffe
             add edi, eax
             mov eax, drawY
@@ -221,7 +217,7 @@ void Rendering::ApplyBlending(int blendLevel)
             mov edx, RC_MAP_ROW
             mul edx
             add edi, eax
-            mov DAT_WindowAndDirectDraw::instance.unknownSpecificPointer, edi
+            mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
             and ebx, 1
             cmp ebx, 0
             jne zoom_rows_chosen_555
@@ -291,8 +287,8 @@ void Rendering::ApplyBlending(int blendLevel)
     // clang-format off
     __asm {
         mov esi, source
-        mov edi, DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame
-        mov eax, DAT_RenderMap_DrawSomeX::instance
+        mov edi, DAT_WindowAndDirectDraw.surfacePointer_mapGame
+        mov eax, DAT_RenderMap_DrawSomeX
         and eax, 0xfffffffe
         add edi, eax
         mov eax, drawY
@@ -301,7 +297,7 @@ void Rendering::ApplyBlending(int blendLevel)
         mov edx, RC_MAP_ROW
         mul edx
         add edi, eax
-        mov DAT_WindowAndDirectDraw::instance.unknownSpecificPointer, edi
+        mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
         and ebx, 1
         cmp ebx, 0
         jne zoom_rows_chosen_565

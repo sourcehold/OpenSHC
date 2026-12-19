@@ -13,16 +13,14 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004BAE80
         void EditScenario::MenuItemRenderFunction_General_MessageScrollbarUpDown(int button, ...)
         {
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             if (button == -1) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
-                    DAT_PencilRenderCore::ptr)(0, 0);
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_PencilRenderCore.renderUpDownButtonUnk(0, 0);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 return;
             }
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk, DAT_PencilRenderCore::ptr)(1, 0);
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            DAT_PencilRenderCore.renderUpDownButtonUnk(1, 0);
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         }
 
     }

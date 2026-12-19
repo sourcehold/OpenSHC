@@ -9,7 +9,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F0A0
         int UnitsState::checkUnitHasPropertyBasedOnUnitType(int unitID, int property)
         {
-            return DAT_UnitPropertiesDefinedData::instance.UnitClimbStateFlags[property][this->units[unitID].unitType];
+            return DAT_UnitPropertiesDefinedData.UnitClimbStateFlags[property][this->units[unitID].unitType];
         }
 
     }

@@ -15,34 +15,30 @@ namespace Game {
         // FUNCTION: STRONGHOLDCRUSADER 0x004D1700
         BOOLEnum StoreCurrentGameIntoTemporarySKMasterEntry(int score)
         {
-            DAT_SkMasterDataEntry::instance.score = score;
-            strcpy(DAT_SkMasterDataEntry::instance.mapName, DAT_GameSynchronyState::instance.mapName);
-            DAT_SkMasterDataEntry::instance.skMasterScore
-                = MACRO_CALL(OpenSHC::UI::MenuItems::RankingGames_Func::ComputeSkMasterScore)(
-                    DAT_GameSynchronyState::instance.currentPlayerSlotID);
+            DAT_SkMasterDataEntry.score = score;
+            strcpy(DAT_SkMasterDataEntry.mapName, DAT_GameSynchronyState.mapName);
+            DAT_SkMasterDataEntry.skMasterScore = OpenSHC::UI::MenuItems::RankingGames::ComputeSkMasterScore(
+                DAT_GameSynchronyState.currentPlayerSlotID);
             int activePlayerCount = 0;
-            for (int player = 1; player < countof(DAT_GameSynchronyState::instance.finalResults.active); ++player) {
-                if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
+            for (int player = 1; player < countof(DAT_GameSynchronyState.finalResults.active); ++player) {
+                if (DAT_GameSynchronyState.finalResults.active[player] == 0) {
                     break;
                 }
                 ++activePlayerCount;
             }
-            DAT_SkMasterDataEntry::instance.activePlayerCount = activePlayerCount;
-            for (int player = 1; player < countof(DAT_SkMasterDataEntry::instance.array1); ++player) {
-                DAT_SkMasterDataEntry::instance.array1[player]
-                    = DAT_GameState::instance.mapAndTime.playerGroupArray[player];
+            DAT_SkMasterDataEntry.activePlayerCount = activePlayerCount;
+            for (int player = 1; player < countof(DAT_SkMasterDataEntry.array1); ++player) {
+                DAT_SkMasterDataEntry.array1[player] = DAT_GameState.mapAndTime.playerGroupArray[player];
             }
-            for (int player = 1; player < countof(DAT_SkMasterDataEntry::instance.aiArray); ++player) {
-                DAT_SkMasterDataEntry::instance.aiArray[player]
-                    = DAT_GameSynchronyState::instance.currentAIArray[player];
+            for (int player = 1; player < countof(DAT_SkMasterDataEntry.aiArray); ++player) {
+                DAT_SkMasterDataEntry.aiArray[player] = DAT_GameSynchronyState.currentAIArray[player];
             }
-            for (int player = 1; player < countof(DAT_SkMasterDataEntry::instance.aliveArray); ++player) {
-                DAT_SkMasterDataEntry::instance.aliveArray[player]
-                    = DAT_GameState::instance.mapAndTime.playerIsAlive[player];
+            for (int player = 1; player < countof(DAT_SkMasterDataEntry.aliveArray); ++player) {
+                DAT_SkMasterDataEntry.aliveArray[player] = DAT_GameState.mapAndTime.playerIsAlive[player];
             }
-            DAT_SkMasterDataEntry::instance.lordType = DAT_GameCore::instance.selectedLordTypeUnk;
-            MACRO_CALL(Skirmish_Func::StoreLocalTime)();
-            DAT_SkMasterDataEntry::instance.results = DAT_GameSynchronyState::instance.finalResults;
+            DAT_SkMasterDataEntry.lordType = DAT_GameCore.selectedLordTypeUnk;
+            Skirmish::StoreLocalTime();
+            DAT_SkMasterDataEntry.results = DAT_GameSynchronyState.finalResults;
             return TRUE;
         }
 

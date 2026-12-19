@@ -16,25 +16,23 @@ namespace AI {
     void AICState::setTribe0xbToAggressiveAndAttack(int playerID)
     {
         int tribeIndex = OpenSHC::AI::Tribes::AITI_BREACH_BASIC_01_01;
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == AITA_NULL) {
+        if (DAT_GameState.playerDataArray[playerID].aiType == AITA_NULL) {
             return;
         }
 
-        int const tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[tribeIndex];
+        int const tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[tribeIndex];
         if (tribeID == 0) {
             return;
         }
-        if (DAT_TribesState::instance.tribes[tribeID].uid
-            != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[tribeIndex]) {
+        if (DAT_TribesState.tribes[tribeID].uid != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[tribeIndex]) {
             return;
         }
-        if (DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID == 0) {
+        if (DAT_TribesState.tribes[tribeID].selectionTargetUnitID == 0) {
             return;
         }
 
-        DAT_TribesState::instance.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::assignAttackTargetsForTribe, DAT_TribesState::ptr)(
-            tribeID, Map::Units::STBT_0x3f2);
+        DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
+        DAT_TribesState.assignAttackTargetsForTribe(tribeID, Map::Units::STBT_0x3f2);
     }
 }
 }

@@ -14,17 +14,16 @@ namespace UI {
         void GreatestLord::MenuItemActionHandler_GreatestLord_Main(int button, ...)
         {
             if (button == 1 || button == 100) {
-                MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
-                    UI::Enums::MMT_NONE, FALSE);
+                DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
             }
             if (button == 10) {
-                DAT_GreatestLordDefinedData::instance.tableSortBy = -1;
+                DAT_GreatestLordDefinedData.tableSortBy = -1;
             }
             if (button == 11) {
-                DAT_GreatestLordDefinedData::instance.tableSortBy = 1;
+                DAT_GreatestLordDefinedData.tableSortBy = 1;
             }
             if (button == 12) {
-                DAT_GreatestLordDefinedData::instance.tableSortBy = 0;
+                DAT_GreatestLordDefinedData.tableSortBy = 0;
             }
         }
 

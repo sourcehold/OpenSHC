@@ -17,38 +17,32 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x005119D0
     void HoveredState::calculateHoveredTile()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
             return;
         }
         // kept across the loop, as in the original (declared at first use: quick_diff 0.9690 -> 0.6590)
         int imageID = 0;
         int flagX = 0;
         int flagY = 0;
-        int const rotation = DAT_TileMapState::instance.uiBuildingRotation;
+        int const rotation = DAT_TileMapState.uiBuildingRotation;
         for (int i = 0; i < countof(this->elements); ++i) {
             if (this->elements[i].type == Map::M_MAPPER_NULL) {
                 continue;
             }
             switch (this->elements[i].type) {
             case Map::M_MAPPER_MANGONEL:
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_MANGONEL, 1, 0, 0,
-                    DAT_ViewportRenderState::instance.translationMatrix[this->elements[i].y].addXgetTile
-                        + this->elements[i].x,
+                DAT_ViewportRenderState.createFloatingLayerElement(IO::Graphics::GID_BODY_MANGONEL, 1, 0, 0,
+                    DAT_ViewportRenderState.translationMatrix[this->elements[i].y].addXgetTile + this->elements[i].x,
                     Map::Floaters::FVF_SECOND_PASS | Map::Floaters::FVF_SET_RENDERED_OWNER);
                 break;
             case Map::M_MAPPER_BALLISTA:
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_BALLISTA, 1, 0, 0,
-                    DAT_ViewportRenderState::instance.translationMatrix[this->elements[i].y].addXgetTile
-                        + this->elements[i].x,
+                DAT_ViewportRenderState.createFloatingLayerElement(IO::Graphics::GID_BODY_BALLISTA, 1, 0, 0,
+                    DAT_ViewportRenderState.translationMatrix[this->elements[i].y].addXgetTile + this->elements[i].x,
                     Map::Floaters::FVF_SECOND_PASS | Map::Floaters::FVF_SET_RENDERED_OWNER);
                 break;
             case Map::M_MAPPER_BRAZIER:
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7,
-                    DAT_ViewportRenderState::instance.translationMatrix[this->elements[i].y].addXgetTile
-                        + this->elements[i].x,
+                DAT_ViewportRenderState.createFloatingLayerElement(IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7,
+                    DAT_ViewportRenderState.translationMatrix[this->elements[i].y].addXgetTile + this->elements[i].x,
                     Map::Floaters::FVF_SECOND_PASS | Map::Floaters::FVF_SET_RENDERED_OWNER
                         | Map::Floaters::FVF_USE_TOTAL_HEIGHT | Map::Floaters::FVF_RENDERED_OWNER_0);
                 break;
@@ -56,8 +50,8 @@ namespace UI {
             case Map::M_MAPPER_FLAG_TYPE1:
             case Map::M_MAPPER_FLAG_TYPE2:
             case Map::M_MAPPER_FLAG_TYPE3: {
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->elements[i].y].addXgetTile
-                    + this->elements[i].x;
+                int const tile
+                    = DAT_ViewportRenderState.translationMatrix[this->elements[i].y].addXgetTile + this->elements[i].x;
                 switch (this->elements[i].type) {
                 case Map::M_MAPPER_FLAG_TYPE0:
                     imageID = 9;
@@ -80,18 +74,16 @@ namespace UI {
                     flagY = 7;
                     break;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(IO::Graphics::GID_ANIM_FLAGS, imageID, flagX, flagY, tile,
+                DAT_ViewportRenderState.createFloatingLayerElement(IO::Graphics::GID_ANIM_FLAGS, imageID, flagX, flagY,
+                    tile,
                     Map::Floaters::FVF_SECOND_PASS | Map::Floaters::FVF_SET_RENDERED_OWNER
                         | Map::Floaters::FVF_USE_TOTAL_HEIGHT);
                 break;
             }
             case Map::M_MAPPER_HEADS:
                 imageID = this->elements[i].size + 1;
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(IO::Graphics::GID_ANIM_HEADS, imageID, 15, 7,
-                    DAT_ViewportRenderState::instance.translationMatrix[this->elements[i].y].addXgetTile
-                        + this->elements[i].x,
+                DAT_ViewportRenderState.createFloatingLayerElement(IO::Graphics::GID_ANIM_HEADS, imageID, 15, 7,
+                    DAT_ViewportRenderState.translationMatrix[this->elements[i].y].addXgetTile + this->elements[i].x,
                     Map::Floaters::FVF_SECOND_PASS | Map::Floaters::FVF_SET_RENDERED_OWNER
                         | Map::Floaters::FVF_USE_TOTAL_HEIGHT | Map::Floaters::FVF_RENDERED_OWNER_0);
                 break;
@@ -106,7 +98,7 @@ namespace UI {
                 int y = this->elements[i].y;
                 int imageX = 0;
                 int imageY = 0;
-                switch (DAT_TileMapState::instance.mapOrientation) {
+                switch (DAT_TileMapState.mapOrientation) {
                 case 0:
                     ++x;
                     imageX = 13;
@@ -132,24 +124,22 @@ namespace UI {
                     --y;
                     break;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_TENT, 1, imageX, imageY,
-                    DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x,
+                DAT_ViewportRenderState.createFloatingLayerElement(IO::Graphics::GID_BODY_TENT, 1, imageX, imageY,
+                    DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x,
                     Map::Floaters::FVF_SECOND_PASS | Map::Floaters::FVF_SET_RENDERED_OWNER);
                 break;
             }
             default:
                 // any other mapper is a building placement preview, in the element's rotation
-                DAT_TileMapState::instance.skipPlacementFailChecks = 1;
-                DAT_TileMapState::instance.uiBuildingRotation = this->elements[i].rotationOrExtraInfo;
+                DAT_TileMapState.skipPlacementFailChecks = 1;
+                DAT_TileMapState.uiBuildingRotation = this->elements[i].rotationOrExtraInfo;
                 // the type goes as a word (movzx), though the header's parameter is a MappersEnum
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setConstructionGFXLayerBasedOnPlacementChecks,
-                    DAT_TileMapState::ptr)(this->elements[i].x, this->elements[i].y,
+                DAT_TileMapState.setConstructionGFXLayerBasedOnPlacementChecks(this->elements[i].x, this->elements[i].y,
                     (Map::MappersEnum)(ushort)this->elements[i].type, this->elements[i].size);
                 break;
             }
         }
-        DAT_TileMapState::instance.uiBuildingRotation = rotation;
+        DAT_TileMapState.uiBuildingRotation = rotation;
     }
 
 }

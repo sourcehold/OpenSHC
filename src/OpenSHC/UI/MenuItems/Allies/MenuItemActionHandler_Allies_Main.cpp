@@ -25,63 +25,57 @@ namespace UI {
         void Allies::MenuItemActionHandler_Allies_Main(int button, ...)
         {
             if (button == -1 || button == 100) {
-                DAT_MenuModalComposition1::instance.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
+                DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
                 return;
             }
             if (button <= 6) {
                 // buttons 1 to 6 pick an ally
-                MACRO_CALL(OpenSHC::UI::MenuItems::Allies_Func::RecalculateAllies)();
+                OpenSHC::UI::MenuItems::Allies::RecalculateAllies();
                 int const ally = button - 1;
-                if (ally < DAT_AlliesCount::instance) {
-                    DAT_LastTeamMemberIndex::instance = ally;
+                if (ally < DAT_AlliesCount) {
+                    DAT_LastTeamMemberIndex = ally;
                 }
                 return;
             }
             if (button == 20) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_ALLIES_ORDER, FALSE);
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ALLIES_ORDER, FALSE);
                 return;
             }
             if (button == 21) {
-                DAT_RequestedGoodsByWhoArray::instance[0] = -1;
-                int const allyPlayerID = DAT_SomeTeamMemberPlayerIDArray::instance[DAT_LastTeamMemberIndex::instance];
+                DAT_RequestedGoodsByWhoArray[0] = -1;
+                int const allyPlayerID = DAT_SomeTeamMemberPlayerIDArray[DAT_LastTeamMemberIndex];
                 short const requestedResource
-                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                           .goodsRequestTypeByPlayer[allyPlayerID];
-                DAT_SentOrRequestedGoodsAmount::instance = 0;
-                DAT_00df4284::instance = 0;
+                DAT_SentOrRequestedGoodsAmount = 0;
+                DAT_00df4284 = 0;
                 if (requestedResource >= OpenSHC::Game::Resources::RT_WOOD) {
-                    DAT_00df4284::instance = 1;
-                    DAT_RequestedGoodsByWhoArray::instance[0] = requestedResource - 1;
-                    DAT_SentOrRequestedGoodsAmount::instance
-                        = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    DAT_00df4284 = 1;
+                    DAT_RequestedGoodsByWhoArray[0] = requestedResource - 1;
+                    DAT_SentOrRequestedGoodsAmount
+                        = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                               .goodsRequestAmountByPlayer[allyPlayerID];
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_ALLIES_SEND_GOODS, FALSE);
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ALLIES_SEND_GOODS, FALSE);
                 return;
             }
             if (button == 22) {
-                DAT_RequestedGoodsByWhoArray::instance[0] = -1;
-                DAT_SentOrRequestedGoodsAmount::instance = 0;
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_ALLIES_REQUEST_GOODS, FALSE);
+                DAT_RequestedGoodsByWhoArray[0] = -1;
+                DAT_SentOrRequestedGoodsAmount = 0;
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ALLIES_REQUEST_GOODS, FALSE);
                 return;
             }
             // the answer to the ally's request: 4 accepts it, 5 denies it
             if (button == 110) {
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 4;
+                DAT_GameSynchronyState.DAT_GameCommandParam0 = 4;
             } else if (button == 111) {
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 5;
+                DAT_GameSynchronyState.DAT_GameCommandParam0 = 5;
             } else {
                 return;
             }
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1
-                = DAT_SomeTeamMemberPlayerIDArray::instance[DAT_LastTeamMemberIndex::instance];
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam4
-                = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_SomeTeamMemberPlayerIDArray[DAT_LastTeamMemberIndex];
+            DAT_GameSynchronyState.DAT_GameCommandParam4 = DAT_GameSynchronyState.currentPlayerSlotID;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
         }
 
     }

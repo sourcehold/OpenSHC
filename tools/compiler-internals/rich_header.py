@@ -2,7 +2,7 @@
 """Decode the Rich header of a PE file: which tools built its objects, and how many each.
 
     python tools/compiler-internals/rich_header.py "_original/Stronghold Crusader.exe"
-    python tools/compiler-internals/rich_header.py build-RelWithDebInfo/DLL/OpenSHC.dll
+    python tools/compiler-internals/rich_header.py build-RelWithDebInfo/EXE/OpenSHC.exe
 
 Every object the linker consumed carries a product id and a build number; the linker counts them
 into the Rich header. The ids below were measured with the bundled MSVC1400-SP1 toolchain (a one

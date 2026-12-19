@@ -13,10 +13,9 @@ void Map::UpgradeMapLogicToVersion_102()
 {
     // Older maps stored the logic layer as 16-bit values: widen them in place
     ushort oldLogicLayer[OpenSHC::Map::MC_MAP_TILES_COUNT];
-    MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-        sizeof(oldLogicLayer), DAT_TileMapState::instance.LogicLayer, oldLogicLayer);
+    DAT_LowLevelMemory.copyData(sizeof(oldLogicLayer), DAT_TileMapState.LogicLayer, oldLogicLayer);
     for (int tile = 0; tile < OpenSHC::Map::MC_MAP_TILES_COUNT; ++tile) {
-        DAT_TileMapState::instance.LogicLayer[tile] = oldLogicLayer[tile];
+        DAT_TileMapState.LogicLayer[tile] = oldLogicLayer[tile];
     }
 }
 

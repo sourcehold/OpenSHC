@@ -34,11 +34,9 @@ namespace UI {
             {
                 // Buttons from 1000 show whether a row is allowed, from 2000 the row's own menu button.
                 if (button >= 1000 && button < 2000) {
-                    short const available
-                        = DAT_MapPropertiesState::instance.buildingAvailability
-                              [DAT_MissionAestheticsDefinedData::instance.BuildingAvailabilityStructIndexForNameArray
-                                      [DAT_MapPropertiesState::instance.DAT_BuildingAvailabilityScrollbarOffset + button
-                                          - 1000]];
+                    short const available = DAT_MapPropertiesState.buildingAvailability[DAT_MissionAestheticsDefinedData
+                            .BuildingAvailabilityStructIndexForNameArray
+                                [DAT_MapPropertiesState.DAT_BuildingAvailabilityScrollbarOffset + button - 1000]];
                     // Set in each branch, for the original's neg/sbb (a default overridden: quick_diff 0.9000 ->
                     // 0.8545)
                     int textID;
@@ -47,36 +45,33 @@ namespace UI {
                     } else {
                         textID = 173;
                     }
-                    MACRO_CALL_MEMBER(Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     // One call per colour, which MSVC merges (one call with a colour local: quick_diff 0.9000 ->
                     // 0.7763) The position in each branch (once, before the test: quick_diff 0.9000 -> 0.8909)
-                    if (!DAT_ButtonCurrentlyInteracting::instance) {
-                        int const textY = DAT_ButtonY::instance + 6;
-                        int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                        MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                            MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_SCENARIO, textID),
-                            textX, textY, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
+                    if (!DAT_ButtonCurrentlyInteracting) {
+                        int const textY = DAT_ButtonY + 6;
+                        int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                        DAT_TextManagerObject.renderTextToScreen(
+                            DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SCENARIO, textID), textX,
+                            textY, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
                         return;
                     }
-                    int const textY = DAT_ButtonY::instance + 6;
-                    int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_SCENARIO, textID),
-                        textX, textY, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
+                    int const textY = DAT_ButtonY + 6;
+                    int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                    DAT_TextManagerObject.renderTextToScreen(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SCENARIO, textID), textX,
+                        textY, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
                     return;
                 }
                 if (button >= 2000 && button < 3000) {
                     // Only the weapon workshops and the two barracks have a menu.
                     // Set before the switch, cleared in the cases (in a default: arm: quick_diff 0.9000 -> 0.8869)
-                    DAT_ButtonUnknownZero::instance = TRUE;
-                    switch (DAT_MissionAestheticsDefinedData::instance
-                            .BuildingNameRelatedStructArray[DAT_MissionAestheticsDefinedData::instance
+                    DAT_ButtonUnknownZero = TRUE;
+                    switch (DAT_MissionAestheticsDefinedData
+                            .BuildingNameRelatedStructArray[DAT_MissionAestheticsDefinedData
                                     .BuildingAvailabilityStructIndexForNameArray
-                                        [DAT_MapPropertiesState::instance.DAT_BuildingAvailabilityScrollbarOffset
-                                            + button - 2000]]
+                                        [DAT_MapPropertiesState.DAT_BuildingAvailabilityScrollbarOffset + button
+                                            - 2000]]
                             .field_0x4[0]
                             .identifier1) {
                     case Map::M_MAPPER_FLETCHER:
@@ -84,22 +79,19 @@ namespace UI {
                     case Map::M_MAPPER_BLACKSMITH:
                     case Map::M_MAPPER_BARRACKS_EURO:
                     case Map::M_MAPPER_BARRACKS_ARAB:
-                        DAT_ButtonUnknownZero::instance = FALSE;
-                        MACRO_CALL_MEMBER(Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                            AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                        DAT_ButtonUnknownZero = FALSE;
+                        AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                         // One call per colour (one call with a colour local: quick_diff 0.9000 -> 0.8018)
-                        if (!DAT_ButtonCurrentlyInteracting::instance) {
+                        if (!DAT_ButtonCurrentlyInteracting) {
                             // "!"
-                            MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                                s___005aa7fc, DAT_ButtonW::instance / 2 + DAT_ButtonX::instance,
-                                DAT_ButtonY::instance + 6, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
-                                FALSE, 0);
+                            DAT_TextManagerObject.renderTextToScreen(s___005aa7fc, DAT_ButtonW / 2 + DAT_ButtonX,
+                                DAT_ButtonY + 6, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE,
+                                0);
                         } else {
                             // "!"
-                            MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                                s___005aa7fc, DAT_ButtonW::instance / 2 + DAT_ButtonX::instance,
-                                DAT_ButtonY::instance + 6, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 19,
-                                FALSE, 0);
+                            DAT_TextManagerObject.renderTextToScreen(s___005aa7fc, DAT_ButtonW / 2 + DAT_ButtonX,
+                                DAT_ButtonY + 6, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE,
+                                0);
                         }
                         return;
                     }
@@ -108,23 +100,17 @@ namespace UI {
                 // -2 and -1 are the scroll buttons.
                 switch (button) {
                 case -2:
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    MACRO_CALL_MEMBER(Drawing::PencilRenderCore_Func::renderUpDownButtonUnk, DAT_PencilRenderCore::ptr)(
-                        1, 0);
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                    DAT_PencilRenderCore.renderUpDownButtonUnk(1, 0);
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 case -1:
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    MACRO_CALL_MEMBER(Drawing::PencilRenderCore_Func::renderUpDownButtonUnk, DAT_PencilRenderCore::ptr)(
-                        0, 0);
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                    DAT_PencilRenderCore.renderUpDownButtonUnk(0, 0);
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 }
-                MACRO_CALL(OpenSHC::UI::MenuViews::EditScenario_Func::RenderScenarioButtonWithText)(button);
+                OpenSHC::UI::MenuViews::EditScenario::RenderScenarioButtonWithText(button);
             }
 
         }

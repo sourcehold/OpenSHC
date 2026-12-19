@@ -1,6 +1,6 @@
 """Generate the translation units that cmake/function-visibility.txt asks for.
 
-    python cmake/function-visibility-units.py ROOT MANIFEST SOURCES_LIST OUT_DIR
+    python cmake/function-visibility-units.py ROOT MANIFEST SOURCES_LIST OUT_DIR [DATA_MANIFEST]
 
 Called by CMakeLists.txt when OPENSHC_FUNCTION_VISIBILITY_UNITS is ON. The manifest lists, per caller, the callees
 whose bodies the caller must see when it is compiled. A function can be defined only once, so every caller and callee
@@ -11,6 +11,7 @@ ROOT          the source tree (CMAKE_SOURCE_DIR)
 MANIFEST      cmake/function-visibility.txt
 SOURCES_LIST  a file with the build's OpenSHC sources, one per line, as CMake has them
 OUT_DIR       where the wrappers and units.cmake are written (in the build tree)
+DATA_MANIFEST cmake/data-visibility.txt (optional)
 
 Manifest syntax, one name per line (fully qualified, as the definition in the .cpp spells it):
 
@@ -31,14 +32,21 @@ Manifest syntax, one name per line (fully qualified, as the definition in the .c
   no group gets a wrapper of its own with the include. The header function's .cpp also stays in the normal source
   list, so it is still built when no wrapper includes it.
 - That is only legal C++ when the definition is `inline`: the definition line after the FUNCTION marker must say
-  `inline`, otherwise the generator stops with an error. A header function cannot be a caller with unit-mates.
+  `HEADER_INLINE` (src/precomp/CompileMacros.h), otherwise the generator stops with an error. The macro is `inline`
+  when the units are built; without them (Debug builds) the .cpp is the only definition and must emit the function.
+  A header function cannot be a caller with unit-mates.
 
 A manifest without `inline` lines and comments means what it meant before header functions existed, and gives the
 same wrappers and units.cmake.
 
-units.cmake sets OPENSHC_VISIBILITY_UNIT_FILES (the wrappers) and OPENSHC_VISIBILITY_MEMBER_FILES (the sources they
-replace, spelled as in SOURCES_LIST). Only sources in the build are grouped; an entry whose caller or callee is not
-in the build simply has no effect.
+units.cmake sets OPENSHC_VISIBILITY_UNIT_FILES (the wrappers), OPENSHC_VISIBILITY_MEMBER_FILES (the sources they
+replace, spelled as in SOURCES_LIST) and OPENSHC_VISIBILITY_SOURCES_IN_ORDER (SOURCES_LIST with each wrapper in the
+place of its first member, so the link order stays that of the list). Only sources in the build are grouped; an
+entry whose caller or callee is not in the build simply has no effect.
+
+A wrapper includes its members in the order of SOURCES_LIST, which is the original's address order, except that the
+definitions of globals (cmake/data-visibility.txt) come first. Both choices change the code of some members: a
+global defined after the function that uses it lost 6 points on two slider render functions.
 
 Two things would break a wrapper:
 - a .cpp included twice: groups are formed over files, not functions, so a file that defines several listed
@@ -50,6 +58,20 @@ Two things would break a wrapper:
   body). The header functions a wrapper includes take part in the check.
 
 Names in the manifest that no .cpp in the build defines are skipped, and their count and names are printed.
+
+DATA_MANIFEST lists, per global, the functions that must see the global's definition when they are compiled. MSVC
+reads a 16-bit global it sees only `extern` with `mov ax, word ptr [g]` and extends the value later, and a global
+whose definition is in the translation unit with one `movzx eax, word ptr [g]`; some functions of the original show
+the second form:
+
+    # a comment; blank lines are ignored
+    OpenSHC::COL_MAGENTA                                        global: starts an entry
+        OpenSHC::IO::BitMapState::blitBitmap24BitToSurface565   a function that sees its definition
+
+The .cpp that defines the global joins the group of each listed function, like a unit-mate, so the definition stays
+plain C++ and is compiled once. Every global, function and group of one entry therefore becomes one unit, and the
+whole .cpp joins it: a global listed here should have a .cpp of its own (src/OpenSHC/Globals/NAME.cpp), not share
+Globals.cpp with the others. Globals and functions that are not in the build are skipped and printed, as above.
 """
 import io
 import os
@@ -90,11 +112,51 @@ def defined_names(text):
 
 
 def is_inline_definition(text, name):
-    """True when the definition of NAME in TEXT (the line after its FUNCTION marker) is declared `inline`."""
+    """True when the definition of NAME in TEXT (the line after its FUNCTION marker) is declared `HEADER_INLINE` (or
+    `inline`)."""
     for _, n, prefix in marked_functions(text):
         if n == name:
-            return re.search(r'\binline\b', prefix) is not None
+            return re.search(r'\b(HEADER_INLINE|inline)\b', prefix) is not None
     return False
+
+
+def namespace_path(text, end):
+    """The namespaces open at END in TEXT, or None when END is inside any other brace."""
+    stack = []  # namespace name, or None for any other brace
+    for t in NAMESPACE.finditer(text, 0, end):
+        if t.group(1) or t.group(2):
+            stack.append(t.group(1))
+        elif stack:
+            stack.pop()
+    return None if None in stack else stack
+
+
+def defines_global(text, name):
+    """True when TEXT defines the global NAME (fully qualified) at namespace scope, not only declares it."""
+    short = name.rsplit('::', 1)[-1]
+    for m in re.finditer(r'^[ \t]*(?!extern\b|typedef\b|using\b|return\b|//|#)[^;(){}\n]*\b%s[ \t]*(?:=|;|\[)'
+                         % re.escape(short), text, re.M):
+        path = namespace_path(text, m.start())
+        if path is not None and '::'.join(path + [short]) == name:
+            return True
+    return False
+
+
+def parse_data_manifest(manifest):
+    """[(global, [function])] in file order."""
+    entries = []
+    for number, line in enumerate(io.open(manifest, encoding='utf-8'), 1):
+        text = line.strip()
+        if not text or text.startswith('#'):
+            continue
+        if line.startswith((' ', '\t')):
+            if not entries:
+                sys.exit('%s:%d: an indented function before any global; each entry starts with an unindented global'
+                         % (manifest, number))
+            entries[-1][1].append(text)
+        else:
+            entries.append((text, []))
+    return entries
 
 
 def internal_names(text):
@@ -155,7 +217,8 @@ def parse_manifest(manifest):
 
 
 def main(argv):
-    root, manifest, sources_list, out_dir = argv
+    root, manifest, sources_list, out_dir = argv[:4]
+    data_manifest = argv[4] if len(argv) > 4 else None
     root = os.path.abspath(root)
     sources = [l.strip() for l in io.open(sources_list, encoding='utf-8') if l.strip()]
 
@@ -177,8 +240,8 @@ def main(argv):
     # Header functions must be defined `inline`, and are never grouped.
     not_inline = sorted(h for h in headers if h in where and not is_inline_definition(read(os.path.join(root, where[h])), h))
     if not_inline:
-        sys.exit('function-visibility: header functions must be defined `inline` in their .cpp (the definition line '
-                 'after the FUNCTION marker), or a wrapper that includes them would define them twice: %s'
+        sys.exit('function-visibility: header functions must be defined `HEADER_INLINE` in their .cpp (the definition '
+                 'line after the FUNCTION marker), or a wrapper that includes them would define them twice: %s'
                  % '; '.join('%s (%s)' % (h, where[h]) for h in not_inline))
     bad_callers = sorted(set(c for c, callees in entries if c in headers and any(n not in headers for n, _ in callees)))
     if bad_callers:
@@ -209,6 +272,26 @@ def main(argv):
                 sees.setdefault(where[caller], set()).add(where[c])
             else:
                 parent[find(where[caller])] = find(where[c])
+    data_entries = parse_data_manifest(data_manifest) if data_manifest else []
+    data_files = set()
+    for name, functions in data_entries:
+        short = name.rsplit('::', 1)[-1]
+        defining = [s for s in sources if s.endswith('.cpp') and short in read(os.path.join(root, s))
+                    and defines_global(read(os.path.join(root, s)), name)]
+        if not defining:
+            missing.add(name)
+            continue
+        data = defining[0]
+        if data in header_files:
+            sys.exit('function-visibility: %s is defined in %s, the .cpp of a header function, which never joins a '
+                     'group' % (name, data))
+        data_files.add(data)
+        find(data)
+        for f in functions:
+            if f not in where:
+                missing.add(f)
+                continue
+            parent[find(where[f])] = find(data)
     if missing:
         print('function-visibility: %d names have no .cpp in this build and are skipped: %s'
               % (len(missing), ', '.join(sorted(missing))))
@@ -222,10 +305,11 @@ def main(argv):
 
     if not os.path.isdir(out_dir):
         os.makedirs(out_dir)
-    units, members = [], []
+    units, members, unit_groups = [], [], []
     order = dict((s, i) for i, s in enumerate(sources))
-    with_headers = 0
-    for g in sorted((sorted(g, key=order.get) for g in groups.values()), key=lambda g: order[g[0]]):
+    with_headers = with_data = 0
+    for g in sorted((sorted(g, key=lambda f: (f not in data_files, order[f])) for g in groups.values()),
+                    key=lambda g: min(order[f] for f in g)):
         included = sorted(set(h for f in g for h in sees.get(f, ())), key=order.get)
         seen, clash = {}, []
         for f in included + g:
@@ -247,14 +331,32 @@ def main(argv):
         if not os.path.exists(path) or read(path) != text:  # unchanged wrappers keep their timestamps
             io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
         units.append(path)
+        unit_groups.append(g)
+        with_data += any(f in data_files for f in g)
         members.extend(g)
     with io.open(os.path.join(out_dir, 'units.cmake'), 'w', encoding='utf-8', newline='\n') as o:
         o.write('set(OPENSHC_VISIBILITY_UNIT_FILES\n%s)\n' % ''.join('    "%s"\n' % u for u in units))
         o.write('set(OPENSHC_VISIBILITY_MEMBER_FILES\n%s)\n' % ''.join('    "%s"\n' % m for m in members))
+        unit_of = {}
+        for u, g in zip(units, unit_groups):
+            for f in g:
+                unit_of[f] = u
+        in_order, placed = [], set()
+        for s in sources:
+            u = unit_of.get(s)
+            if u is None:
+                in_order.append(s)
+            elif u not in placed:
+                in_order.append(u)
+                placed.add(u)
+        o.write('set(OPENSHC_VISIBILITY_SOURCES_IN_ORDER\n%s)\n' % ''.join('    "%s"\n' % s for s in in_order))
     print('function-visibility: %d units holding %d source files' % (len(units), len(members)))
     if headers:
         print('function-visibility: %d header functions (%d in this build), included by %d units'
               % (len(headers), len(header_files), with_headers))
+    if data_entries:
+        print('function-visibility: %d globals (%d .cpp files in this build), defined in %d units'
+              % (len(data_entries), len(data_files), with_data))
     return 0
 
 

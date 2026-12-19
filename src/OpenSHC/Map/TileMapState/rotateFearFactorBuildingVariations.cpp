@@ -45,7 +45,7 @@ namespace Map {
             }
         }
 
-        switch (DAT_TileMapState::instance.currentMapperCommand) {
+        switch (DAT_TileMapState.currentMapperCommand) {
         case OpenSHC::Map::M_MAPPER_GARDEN1:
         case OpenSHC::Map::M_MAPPER_GARDEN2:
         case OpenSHC::Map::M_MAPPER_GARDEN3:
@@ -65,32 +65,32 @@ namespace Map {
         case OpenSHC::Map::M_MAPPER_SHRINE1:
         case OpenSHC::Map::M_MAPPER_POND1:
         case OpenSHC::Map::M_MAPPER_POND3_LARGE1:
-            DAT_TileMapState::instance.currentMapperCommand
-                = (MappersEnum)(DAT_TileMapState::instance.currentMapperCommand + OpenSHC::Map::M_MAPPER_AREA);
+            DAT_TileMapState.currentMapperCommand
+                = (MappersEnum)(DAT_TileMapState.currentMapperCommand + OpenSHC::Map::M_MAPPER_AREA);
             return;
         case OpenSHC::Map::M_MAPPER_GARDEN6:
-            DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_GARDEN1;
+            DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_GARDEN1;
             return;
         case OpenSHC::Map::M_MAPPER_GARDEN9:
-            DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_GARDEN7;
+            DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_GARDEN7;
             return;
         case OpenSHC::Map::M_MAPPER_GARDEN12:
-            DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_GARDEN10;
+            DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_GARDEN10;
             return;
         case OpenSHC::Map::M_MAPPER_STATUE5:
-            DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_STATUE1;
+            DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_STATUE1;
             return;
         case OpenSHC::Map::M_MAPPER_POND2_SMALL:
-            DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_POND1;
+            DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_POND1;
             return;
         case OpenSHC::Map::M_MAPPER_POND4_LARGE2:
-            DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_POND3_LARGE1;
+            DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_POND3_LARGE1;
             return;
         case OpenSHC::Map::M_MAPPER_SHRINE2:
-            DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_SHRINE1;
+            DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_SHRINE1;
             return;
         case OpenSHC::Map::M_MAPPER_CESS_PIT4:
-            DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_CESS_PIT1;
+            DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_CESS_PIT1;
             return;
         }
     }

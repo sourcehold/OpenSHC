@@ -23,86 +23,77 @@ namespace Synchrony {
         WCHAR wideName[36]; // the size of the original's buffer
         // the save's time, the hash of its units, whether the game is being saved (one byte), and the short map name
         // (33 wide characters)
-        DAT_GameSynchronyState::instance.DAT_CommandSize = 75;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam0,
-                sizeof(DAT_GameSynchronyState::instance.DAT_GameCommandParam0),
+        DAT_GameSynchronyState.DAT_CommandSize = 75;
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
+                sizeof(DAT_GameSynchronyState.DAT_GameCommandParam0),
                 OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam1,
-                sizeof(DAT_GameSynchronyState::instance.DAT_GameCommandParam1),
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam1,
+                sizeof(DAT_GameSynchronyState.DAT_GameCommandParam1),
                 OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam2, 1,
-                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam2,
+                1, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
-                DAT_WideCharMultiByteState::ptr)(wideName, DAT_GameSynchronyState::instance.shortMapName, 33);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(wideName, 66, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+            DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideName, DAT_GameSynchronyState.shortMapName, 33);
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 66,
+                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             // every other player still has to answer; empty slots and this machine's own count as answered
-            for (int slot = 1; slot < countof(DAT_GameSynchronyState::instance.announcementReceivedByPlayer); ++slot) {
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[slot] == -1
-                    || slot == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                    DAT_GameSynchronyState::instance.announcementReceivedByPlayer[slot] = 1;
+            for (int slot = 1; slot < countof(DAT_GameSynchronyState.announcementReceivedByPlayer); ++slot) {
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[slot] == -1
+                    || slot == DAT_GameSynchronyState.currentPlayerSlotID) {
+                    DAT_GameSynchronyState.announcementReceivedByPlayer[slot] = 1;
                 } else {
-                    DAT_GameSynchronyState::instance.announcementReceivedByPlayer[slot] = 0;
+                    DAT_GameSynchronyState.announcementReceivedByPlayer[slot] = 0;
                 }
             }
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam0,
-            sizeof(DAT_GameSynchronyState::instance.DAT_GameCommandParam0),
-            OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam1,
-            sizeof(DAT_GameSynchronyState::instance.DAT_GameCommandParam1),
-            OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
+            sizeof(DAT_GameSynchronyState.DAT_GameCommandParam0), OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam1,
+            sizeof(DAT_GameSynchronyState.DAT_GameCommandParam1), OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         char isSaving;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&isSaving, sizeof(isSaving),
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&isSaving, sizeof(isSaving),
             OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = isSaving;
-        if (DAT_GameSynchronyState::instance.isHost) {
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(wideName, 66, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+        DAT_GameSynchronyState.DAT_GameCommandParam2 = isSaving;
+        if (DAT_GameSynchronyState.isHost) {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 66,
+                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-            MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                DAT_WideCharMultiByteState::ptr)(DAT_GameSynchronyState::instance.shortMapName, wideName, 1000);
+            DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.shortMapName, wideName, 1000);
         } else {
             // a client keeps the name Base64 encoded
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(wideName, 66, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 66,
+                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             OpenSHC::IO::Base64State base64State;
-            MACRO_CALL(OpenSHC::IO_Func::Base64EncodeInit)(&base64State);
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_IntegerValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_GameSynchronyState::instance.shortMapName), 0,
-                DAT_GameSynchronyState::instance.shortMapName);
-            MACRO_CALL(OpenSHC::IO_Func::Base64Encode)((char*)wideName, wcslen(wideName) * sizeof(WCHAR),
-                DAT_GameSynchronyState::instance.shortMapName, &base64State);
+            OpenSHC::IO::Base64EncodeInit(&base64State);
+            DAT_LowLevelMemory.fillMemory_IntegerValue(
+                sizeof(DAT_GameSynchronyState.shortMapName), 0, DAT_GameSynchronyState.shortMapName);
+            OpenSHC::IO::Base64Encode(
+                (char*)wideName, wcslen(wideName) * sizeof(WCHAR), DAT_GameSynchronyState.shortMapName, &base64State);
         }
-        DAT_GameSynchronyState::instance.savedMapTimeInTicks = DAT_GameSynchronyState::instance.DAT_GameCommandParam0;
-        DAT_GameSynchronyState::instance.savedUnitsCRC32Hash = DAT_GameSynchronyState::instance.DAT_GameCommandParam1;
-        MACRO_CALL(OpenSHC::UI::MenuItems::ProgressBarBox_Func::ShowProgressBarSaveLoadDialog)(
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam2);
-        DAT_GameSynchronyState::instance.lastAutoSaveTime = timeGetTime();
-        DAT_GameSynchronyState::instance.saveRelated = 1;
+        DAT_GameSynchronyState.savedMapTimeInTicks = DAT_GameSynchronyState.DAT_GameCommandParam0;
+        DAT_GameSynchronyState.savedUnitsCRC32Hash = DAT_GameSynchronyState.DAT_GameCommandParam1;
+        OpenSHC::UI::MenuItems::ProgressBarBox::ShowProgressBarSaveLoadDialog(
+            DAT_GameSynchronyState.DAT_GameCommandParam2);
+        DAT_GameSynchronyState.lastAutoSaveTime = timeGetTime();
+        DAT_GameSynchronyState.saveRelated = 1;
         // a client announces its save; the host waits for the announcements
-        if (!DAT_GameSynchronyState::instance.isHost) {
-            DAT_GameSynchronyState::instance.shouldSendAnnouncementUnk = 1;
+        if (!DAT_GameSynchronyState.isHost) {
+            DAT_GameSynchronyState.shouldSendAnnouncementUnk = 1;
             return;
         }
-        DAT_GameSynchronyState::instance.announcementReceiveTime = timeGetTime();
-        DAT_GameSynchronyState::instance.announcementReceivedBool = FALSE;
+        DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();
+        DAT_GameSynchronyState.announcementReceivedBool = FALSE;
     }
 
 }

@@ -16,9 +16,10 @@ namespace Map {
         int BuildingsState::canNavigateToDefensiveBuilding(
             int playerID, int buildingXPosition, int buildingYPosition, int buildingID)
         {
-            int const fromArea = (short)DAT_TileMapState::instance.PathConnectionLayer
-                                     [DAT_ViewportRenderState::instance.translationMatrix[buildingYPosition].addXgetTile
-                                         + buildingXPosition];
+            int const fromArea
+                = (short)DAT_TileMapState
+                      .PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[buildingYPosition].addXgetTile
+                          + buildingXPosition];
             for (int i = 0; i < this->maxBuildingsCount; ++i) {
                 ++buildingID;
                 if (buildingID >= this->maxBuildingsCount) {
@@ -46,13 +47,12 @@ namespace Map {
                 if (this->buildings[buildingID].someX == 0) {
                     continue;
                 }
-                int const toArea = (short)DAT_TileMapState::instance
-                                       .PathConnectionLayer[DAT_ViewportRenderState::instance
-                                                                .translationMatrix[this->buildings[buildingID].someY]
-                                                                .addXgetTile
-                                           + this->buildings[buildingID].someX];
-                if (MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                        DAT_PathFindingState::ptr)(this->buildings[buildingID].owner, fromArea, toArea, 0)
+                int const toArea
+                    = (short)DAT_TileMapState.PathConnectionLayer
+                          [DAT_ViewportRenderState.translationMatrix[this->buildings[buildingID].someY].addXgetTile
+                              + this->buildings[buildingID].someX];
+                if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                        this->buildings[buildingID].owner, fromArea, toArea, 0)
                     != 0) {
                     return buildingID;
                 }

@@ -26,17 +26,17 @@ namespace Map {
             this->climbData[climbID].canBeUsed = TRUE;
             this->climbData[climbID].type = size;
             this->climbData[climbID].isRecognizedByPathfinding = 0;
-            this->climbData[climbID].climbDataRelated = DAT_GameCore::instance.uniqueGameObjectTracker;
-            ++DAT_GameCore::instance.uniqueGameObjectTracker;
+            this->climbData[climbID].climbDataRelated = DAT_GameCore.uniqueGameObjectTracker;
+            ++DAT_GameCore.uniqueGameObjectTracker;
             this->climbData[climbID].buildingID = buildingID;
             this->climbData[climbID].unitID = unitID;
             if (buildingID != 0) {
-                this->climbData[climbID].sourceUID = DAT_BuildingsState::instance.buildings[buildingID].uid;
-                this->climbData[climbID].owner = DAT_BuildingsState::instance.buildings[buildingID].owner;
-                this->climbData[climbID].bottomXPosition = DAT_BuildingsState::instance.buildings[buildingID].x;
-                this->climbData[climbID].bottomYPosition = DAT_BuildingsState::instance.buildings[buildingID].y;
+                this->climbData[climbID].sourceUID = DAT_BuildingsState.buildings[buildingID].uid;
+                this->climbData[climbID].owner = DAT_BuildingsState.buildings[buildingID].owner;
+                this->climbData[climbID].bottomXPosition = DAT_BuildingsState.buildings[buildingID].x;
+                this->climbData[climbID].bottomYPosition = DAT_BuildingsState.buildings[buildingID].y;
                 this->climbData[climbID].bottomTilePosition
-                    = DAT_BuildingsState::instance.buildings[buildingID].currentTilePositionAdjusted;
+                    = DAT_BuildingsState.buildings[buildingID].currentTilePositionAdjusted;
                 // one test and return per size: the original merges them into two blocks (|| or a range reads lower)
                 if (size == OpenSHC::Map::Enums::CDT_6Unk) {
                     this->climbData[climbID].ladderDirection = direction;
@@ -56,16 +56,16 @@ namespace Map {
                 return climbID;
             }
             if (unitID != 0) {
-                this->climbData[climbID].sourceUID = DAT_UnitsState::instance.units[unitID].uid;
-                this->climbData[climbID].owner = DAT_UnitsState::instance.units[unitID].owner;
-                this->climbData[climbID].bottomXPosition = DAT_UnitsState::instance.units[unitID].x;
-                this->climbData[climbID].bottomYPosition = DAT_UnitsState::instance.units[unitID].y;
-                this->climbData[climbID].bottomTilePosition = DAT_UnitsState::instance.units[unitID].tile;
-                DAT_UnitsState::instance.units[unitID].wallDataID = (short)climbID;
+                this->climbData[climbID].sourceUID = DAT_UnitsState.units[unitID].uid;
+                this->climbData[climbID].owner = DAT_UnitsState.units[unitID].owner;
+                this->climbData[climbID].bottomXPosition = DAT_UnitsState.units[unitID].x;
+                this->climbData[climbID].bottomYPosition = DAT_UnitsState.units[unitID].y;
+                this->climbData[climbID].bottomTilePosition = DAT_UnitsState.units[unitID].tile;
+                DAT_UnitsState.units[unitID].wallDataID = (short)climbID;
                 return climbID;
             }
             // neither a building nor a unit: nothing to climb
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::clearClimbData, this)(climbID);
+            this->clearClimbData(climbID);
             return climbID;
         }
 

@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF295C
-// StructResolver::Instance<unsigned int,14625116>::instance
+// OpenSHC::DAT_RotateMapOrPullDownTerrain
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(undefined4, false, Address::SHC_3BB0A8C1_0x00DF295C) DAT_RotateMapOrPullDownTerrain;
+extern undefined4 DAT_RotateMapOrPullDownTerrain;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF295C);

@@ -14,21 +14,15 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x005110B0
     int TileMapState::createMoatData(undefined4 playerID, uint x, uint y, int filled)
     {
-        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            return 0;
-        }
-        if (!DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]) {
+        if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             return 0;
         }
 
-        int existingMoatID = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::returnOwnedMoatAtTile, this)(
-            DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x);
+        int existingMoatID = this->returnOwnedMoatAtTile(DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x);
         if (existingMoatID != 0) {
             return existingMoatID;
         }
-        if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT
-            && !MACRO_CALL_MEMBER(
-                OpenSHC::Map::Buildings::BuildingsState_Func::hasEnoughGoldForMoat, DAT_BuildingsState::ptr)()) {
+        if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT && !DAT_BuildingsState.hasEnoughGoldForMoat()) {
             return 0;
         }
 
@@ -43,7 +37,7 @@ namespace Map {
             this->moats[moatID].owner = playerID;
             this->moats[moatID].x = x;
             this->moats[moatID].y = y;
-            this->moats[moatID].tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            this->moats[moatID].tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             this->moats[moatID].zeroOrTwo = 2;
             if (filled) {
                 this->moats[moatID].stage = 2;

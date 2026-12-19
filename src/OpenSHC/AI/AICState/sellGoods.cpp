@@ -13,15 +13,12 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CBFA0
     void AICState::sellGoods(int playerID, ResourceType resourceType, int amount)
     {
-        int const reward = MACRO_CALL_MEMBER(Game::GameStateStructures_Func::getSellPrice, DAT_GameState::ptr)(
-            playerID, resourceType, amount);
-        DAT_GameSynchronyState::instance.finalResults.finalGold[playerID] += reward;
-        DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] += reward;
-        DAT_GameState::instance.playerDataArray[playerID].marketGold += reward;
-        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss, DAT_BuildingsState::ptr)(
-            playerID, resourceType, amount, 0);
-        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::displayPlayerTradeVisualEffect, DAT_GameState::ptr)(
-            playerID, 1, -amount, resourceType);
+        int const reward = DAT_GameState.getSellPrice(playerID, resourceType, amount);
+        DAT_GameSynchronyState.finalResults.finalGold[playerID] += reward;
+        DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] += reward;
+        DAT_GameState.playerDataArray[playerID].marketGold += reward;
+        DAT_BuildingsState.processResourceLoss(playerID, resourceType, amount, 0);
+        DAT_GameState.displayPlayerTradeVisualEffect(playerID, 1, -amount, resourceType);
     }
 }
 }

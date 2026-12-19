@@ -24,13 +24,13 @@ namespace Map {
         {
             if (forceUpdate) {
                 this->toggleUpdateSeparateAreaTileMap = 1;
-                DAT_GameState::instance.mapAndTime.counterForUpdatingSeparateAreaTileMaps = 0;
+                DAT_GameState.mapAndTime.counterForUpdatingSeparateAreaTileMaps = 0;
             }
-            DAT_GameState::instance.mapAndTime.counterForUpdatingSeparateAreaTileMaps--;
-            if (0 < DAT_GameState::instance.mapAndTime.counterForUpdatingSeparateAreaTileMaps) {
+            DAT_GameState.mapAndTime.counterForUpdatingSeparateAreaTileMaps--;
+            if (0 < DAT_GameState.mapAndTime.counterForUpdatingSeparateAreaTileMaps) {
                 return FALSE;
             }
-            DAT_GameState::instance.mapAndTime.counterForUpdatingSeparateAreaTileMaps = 200;
+            DAT_GameState.mapAndTime.counterForUpdatingSeparateAreaTileMaps = 200;
             if (this->toggleUpdateSeparateAreaTileMap == 0) {
                 return FALSE;
             }
@@ -54,25 +54,22 @@ namespace Map {
             this->totalZones = 0;
             this->sum = 0;
             _readIndex = 0;
-            _areaLayer = DAT_TileMapState::instance.PathConnectionLayer;
-            _linkage = DAT_TileMapState::instance.PathLinkageLayer;
-            _dirMatrix = &DAT_TileMapState::instance.directionTranslationMatrix[0][0];
+            _areaLayer = DAT_TileMapState.PathConnectionLayer;
+            _linkage = DAT_TileMapState.PathLinkageLayer;
+            _dirMatrix = &DAT_TileMapState.directionTranslationMatrix[0][0];
             _yQueue = this->searchQueue.yQueue;
             _tilesQueue = this->searchQueue.tilesQueue;
             _zoneSizes = this->zoneSizesArray;
             forceUpdate = 1;
             int _areaID = 1;
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TileMapState::instance.PathConnectionLayer), 0,
-                (void*)(DAT_TileMapState::instance.PathConnectionLayer));
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                4000, 0, (void*)(this->zoneSizesArray));
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, DAT_BuildingsState::ptr)(1);
+            DAT_LowLevelMemory.fillMemory_ByteValue(
+                sizeof(DAT_TileMapState.PathConnectionLayer), 0, (void*)(DAT_TileMapState.PathConnectionLayer));
+            DAT_LowLevelMemory.fillMemory_ByteValue(4000, 0, (void*)(this->zoneSizesArray));
+            DAT_BuildingsState.updatePathLinkageTileMap(1);
             int _row = 0;
             int* _rowEnd;
             int _first = 0;
-            _rowEnd = &DAT_ViewportRenderState::instance.translationMatrix[1].firstTileOfRow;
+            _rowEnd = &DAT_ViewportRenderState.translationMatrix[1].firstTileOfRow;
             for (; _first < MC_MAP_TILES_COUNT; _first = _first + 1) {
                 if (_first >= *_rowEnd) {
                     _row += 1;
@@ -83,8 +80,8 @@ namespace Map {
                   (cmp byte ptr [eax*2 + ..], 0), so an area ID that is a multiple of 256
                   reads as unassigned here. Kept as the original has it.
                  */
-                if ((char)DAT_TileMapState::instance.PathConnectionLayer[_first] != 0
-                    || (DAT_TileMapState::instance.LogicLayer[_first]
+                if ((char)DAT_TileMapState.PathConnectionLayer[_first] != 0
+                    || (DAT_TileMapState.LogicLayer[_first]
                            & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
@@ -97,7 +94,7 @@ namespace Map {
                 this->searchQueue.tilesQueue[0] = _first;
                 forceUpdate = 1;
                 _readIndex = 0;
-                DAT_TileMapState::instance.PathConnectionLayer[_first] = _areaID;
+                DAT_TileMapState.PathConnectionLayer[_first] = _areaID;
 
                 // clang-format off
                 __asm {
@@ -157,8 +154,7 @@ namespace Map {
             for (int _zone = 1; _zone < countof(this->zoneSizesArray); _zone = _zone + 1) {
                 this->sum += this->zoneSizesArray[_zone];
             }
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, DAT_BuildingsState::ptr)(0);
+            DAT_BuildingsState.updatePathLinkageTileMap(0);
             return TRUE;
         }
 

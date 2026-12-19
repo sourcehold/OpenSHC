@@ -28,8 +28,8 @@ namespace Map {
         // one pair of cell coordinates for the flood fill and the walk: the original shares their stack slots
         int cellY;
         int cellX;
-        int x = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID].x / 10;
-        int y = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID].y / 10;
+        int x = DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID].x / 10;
+        int y = DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID].y / 10;
         this->casDisRelated = minimumScore;
         this->candidateIndex = 0;
         this->candidateIndex2 = 1;
@@ -51,11 +51,9 @@ namespace Map {
             cellY = this->DAT_Y10_Array_Section1034[this->candidateIndex];
             for (int direction = Enums::CD_NORTH; direction < Enums::CD_UPPER_LIMIT; direction++) {
                 uint const neighbourX
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset
-                    + cellX;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + cellX;
                 uint const neighbourY
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset
-                    + cellY;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + cellY;
                 if (neighbourX <= countof(this->grid) - 1 && neighbourY <= countof(this->grid[0]) - 1
                     && this->grid[neighbourX][neighbourY].firstMember > 0
                     && areaID == this->grid[neighbourX][neighbourY].separateAreaID
@@ -75,10 +73,10 @@ namespace Map {
                 this->candidateIndex = 0;
             }
         }
-        uint const rng = (byte)SEC_RNG::instance.currentNumber2 & 7;
+        uint const rng = (byte)SEC_RNG.currentNumber2 & 7;
         int threshold = minimumScore;
-        DAT_TribesState::instance.tribes[tribeID].currentRallyPointIndex = 0;
-        DAT_TribesState::instance.tribes[tribeID].rallyPointCount = 0;
+        DAT_TribesState.tribes[tribeID].currentRallyPointIndex = 0;
+        DAT_TribesState.tribes[tribeID].rallyPointCount = 0;
         cellY = y;
         cellX = x;
         this->grid[x][y].field_0x3c = 1;
@@ -92,11 +90,9 @@ namespace Map {
                     direction -= Enums::CD_UPPER_LIMIT;
                 }
                 uint const neighbourX
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset
-                    + cellX;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + cellX;
                 uint const neighbourY
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset
-                    + cellY;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + cellY;
                 if (neighbourX <= countof(this->grid) - 1 && neighbourY <= countof(this->grid[0]) - 1
                     && this->grid[neighbourX][neighbourY].firstMember > 0
                     && this->grid[neighbourX][neighbourY].casDisRelated2 != 0
@@ -108,23 +104,17 @@ namespace Map {
                 }
             }
             if (bestDirection > -1) {
-                cellX
-                    += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
-                cellY
-                    += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
+                cellX += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
+                cellY += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
                 this->grid[cellX][cellY].field_0x3c = 1;
                 uint const tileY = cellY * 10 + 5;
                 uint const tileX = cellX * 10 + 5;
-                if (tileX <= MC_MAP_XY_LIMIT_INCLUSIVE && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX]
-                        != 0) {
-                    DAT_TribesState::instance.tribes[tribeID]
-                        .rallyPointArray[DAT_TribesState::instance.tribes[tribeID].rallyPointCount][0]
+                if (DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
+                    DAT_TribesState.tribes[tribeID].rallyPointArray[DAT_TribesState.tribes[tribeID].rallyPointCount][0]
                         = (short)cellX * 10 + 5;
-                    DAT_TribesState::instance.tribes[tribeID]
-                        .rallyPointArray[DAT_TribesState::instance.tribes[tribeID].rallyPointCount][1]
+                    DAT_TribesState.tribes[tribeID].rallyPointArray[DAT_TribesState.tribes[tribeID].rallyPointCount][1]
                         = (short)cellY * 10 + 5;
-                    DAT_TribesState::instance.tribes[tribeID].rallyPointCount++;
+                    DAT_TribesState.tribes[tribeID].rallyPointCount++;
                 }
             }
         } while (bestDirection > -1);

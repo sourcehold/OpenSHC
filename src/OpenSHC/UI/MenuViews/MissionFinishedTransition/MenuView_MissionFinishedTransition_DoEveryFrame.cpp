@@ -46,269 +46,206 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DC500
         void MissionFinishedTransition::MenuView_MissionFinishedTransition_DoEveryFrame()
         {
-            if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
-                if (DAT_BinkControlState::instance.binkObjPtrArray[0] == NULL) {
-                    DAT_MouseState::instance.draggingStopped = TRUE;
+            if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
+                if (DAT_BinkControlState.binkObjPtrArray[0] == NULL) {
+                    DAT_MouseState.draggingStopped = TRUE;
                 }
             } else {
-                if (DAT_GameSynchronyState::instance.currentGameMode
-                    == OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                        DAT_TextureRenderCoreObject::ptr)(0,
-                        (DAT_WindowAndDirectDraw::instance.resolutionX
-                            - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
-                            / 2,
-                        (DAT_WindowAndDirectDraw::instance.resolutionY
-                            - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
+                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
+                    DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(0,
+                        (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2,
+                        (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height)
                             / 2);
                 }
-                MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGreatestLordScreen)();
+                OpenSHC::UI::MenuViews::Campaign::RenderGreatestLordScreen();
             }
             // a flag, not a goto: the timed-out path skips the return below
             BOOLEnum waitedLongEnough = FALSE;
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
-                && DAT_GameSynchronyState::instance.currentGameMode
-                    != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER
-                && DAT_BinkControlState::instance.unknown02_zero[0] != 0) {
-                if (DWORD_00ed27b4::instance == 0) {
-                    DWORD_00ed27b4::instance = timeGetTime();
-                } else if (timeGetTime() - DWORD_00ed27b4::instance > 5000) {
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
+                && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER
+                && DAT_BinkControlState.unknown02_zero[0] != 0) {
+                if (DWORD_00ed27b4 == 0) {
+                    DWORD_00ed27b4 = timeGetTime();
+                } else if (timeGetTime() - DWORD_00ed27b4 > 5000) {
                     waitedLongEnough = TRUE;
                 }
             }
             if (!waitedLongEnough
-                && (!DAT_MouseState::instance.draggingStopped
-                    || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER)
-                && !BOOLEnum_00ed279c::instance) {
+                && (!DAT_MouseState.draggingStopped
+                    || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER)
+                && !BOOLEnum_00ed279c) {
                 return;
             }
             // endSpeechStreamsAndResetLoopFlags, written out inline
-            DAT_SoundSystemState::instance.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2]
-                = 0;
-            DAT_SoundSystemState::instance.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1]
-                = 0;
-            MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
-                OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);
-            MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
-                OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2);
-            MACRO_CALL_MEMBER(
-                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopAllBinkPlayback, DAT_BinkControlState::ptr)();
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
-                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                    if (!DAT_GameCore::instance.isSkirmishTrail) {
-                        if (!DAT_GameCore::instance.skipStoreSKMasters) {
-                            MACRO_CALL(OpenSHC::Game::Skirmish_Func::StoreGameIntoSKMasters)(0);
+            DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
+            DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
+            DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);
+            DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2);
+            DAT_BinkControlState.stopAllBinkPlayback();
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
+                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                    if (!DAT_GameCore.isSkirmishTrail) {
+                        if (!DAT_GameCore.skipStoreSKMasters) {
+                            OpenSHC::Game::Skirmish::StoreGameIntoSKMasters(0);
                         }
-                        MACRO_CALL(
-                            OpenSHC::UI::MenuItems::SelectCrusade_Func::MenuItemActionHandler_SelectCrusade_Main)(2);
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::Game::Skirmish::SkirmishLobbySetupStructure_Func::restoreSkirmishLobbySetup,
-                            SEC_SkirmishLobbySetupStructure::ptr)();
+                        OpenSHC::UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main(2);
+                        SEC_SkirmishLobbySetupStructure.restoreSkirmishLobbySetup();
                     }
                     // compared with TRUE, as the original does
-                    if (DAT_GameCore::instance.isSkirmishTrail == TRUE) {
-                        if (!DAT_GameCore::instance.skipStoreSKMasters) {
-                            if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_EXTREME) {
-                                MACRO_CALL(OpenSHC::Game::Skirmish_Func::StoreGameIntoSKMasters)(
-                                    DAT_GameCore::instance.extremeTrailProgress + 81);
-                            } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
-                                MACRO_CALL(OpenSHC::Game::Skirmish_Func::StoreGameIntoSKMasters)(
-                                    DAT_GameCore::instance.warchestTrailProgress + 51);
+                    if (DAT_GameCore.isSkirmishTrail == TRUE) {
+                        if (!DAT_GameCore.skipStoreSKMasters) {
+                            if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
+                                OpenSHC::Game::Skirmish::StoreGameIntoSKMasters(DAT_GameCore.extremeTrailProgress + 81);
+                            } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
+                                OpenSHC::Game::Skirmish::StoreGameIntoSKMasters(
+                                    DAT_GameCore.warchestTrailProgress + 51);
                             } else {
-                                MACRO_CALL(OpenSHC::Game::Skirmish_Func::StoreGameIntoSKMasters)(
-                                    DAT_GameCore::instance.skirmishTrailProgress + 1);
+                                OpenSHC::Game::Skirmish::StoreGameIntoSKMasters(DAT_GameCore.skirmishTrailProgress + 1);
                             }
                         }
-                        int progressBefore = DAT_GameCore::instance.skirmishTrailProgress;
-                        if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_EXTREME) {
-                            progressBefore = DAT_GameCore::instance.extremeTrailProgress;
-                        } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
-                            progressBefore = DAT_GameCore::instance.warchestTrailProgress;
+                        int progressBefore = DAT_GameCore.skirmishTrailProgress;
+                        if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
+                            progressBefore = DAT_GameCore.extremeTrailProgress;
+                        } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
+                            progressBefore = DAT_GameCore.warchestTrailProgress;
                         }
-                        if (DAT_GameState::instance.mapAndTime
-                                .playerIsAlive[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            != 0) {
-                            int const months = DAT_GameState::instance.mapAndTime.month
-                                + DAT_GameState::instance.mapAndTime.year * 12;
-                            if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_EXTREME) {
-                                if (months - DAT_GameCore::instance.extremeTrailStartDateMonths
-                                        < DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken[DAT_GameCore::instance
-                                                .extremeTrailProgress]
-                                    || DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken[DAT_GameCore::instance
-                                               .extremeTrailProgress]
+                        if (DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] != 0) {
+                            int const months = DAT_GameState.mapAndTime.month + DAT_GameState.mapAndTime.year * 12;
+                            if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
+                                if (months - DAT_GameCore.extremeTrailStartDateMonths < DAT_GameCore
+                                            .extremeTrailMonthsTakenOrChicken[DAT_GameCore.extremeTrailProgress]
+                                    || DAT_GameCore.extremeTrailMonthsTakenOrChicken[DAT_GameCore.extremeTrailProgress]
                                         < 0) {
-                                    DAT_GameCore::instance
-                                        .extremeTrailMonthsTakenOrChicken[DAT_GameCore::instance.extremeTrailProgress]
-                                        = months - DAT_GameCore::instance.extremeTrailStartDateMonths;
-                                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::setStartDateUnk, DAT_GameCore::ptr)(
-                                        3);
+                                    DAT_GameCore.extremeTrailMonthsTakenOrChicken[DAT_GameCore.extremeTrailProgress]
+                                        = months - DAT_GameCore.extremeTrailStartDateMonths;
+                                    DAT_GameCore.setStartDateUnk(3);
                                 }
-                            } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
-                                if (months - DAT_GameCore::instance.warchestTrailStartDateMonths
-                                        < DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken
-                                            [DAT_GameCore::instance.warchestTrailProgress]
-                                    || DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken[DAT_GameCore::instance
-                                               .warchestTrailProgress]
+                            } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
+                                if (months - DAT_GameCore.warchestTrailStartDateMonths < DAT_GameCore
+                                            .warchestTrailMonthsTakenOrChicken[DAT_GameCore.warchestTrailProgress]
+                                    || DAT_GameCore
+                                            .warchestTrailMonthsTakenOrChicken[DAT_GameCore.warchestTrailProgress]
                                         < 0) {
-                                    DAT_GameCore::instance
-                                        .warchestTrailMonthsTakenOrChicken[DAT_GameCore::instance.warchestTrailProgress]
-                                        = months - DAT_GameCore::instance.warchestTrailStartDateMonths;
-                                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::setStartDateUnk, DAT_GameCore::ptr)(
-                                        2);
+                                    DAT_GameCore.warchestTrailMonthsTakenOrChicken[DAT_GameCore.warchestTrailProgress]
+                                        = months - DAT_GameCore.warchestTrailStartDateMonths;
+                                    DAT_GameCore.setStartDateUnk(2);
                                 }
                             } else {
-                                if (months - DAT_GameCore::instance.skirmishTrailStartDateMonths
-                                        < DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken
-                                            [DAT_GameCore::instance.skirmishTrailProgress]
-                                    || DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[DAT_GameCore::instance
-                                               .skirmishTrailProgress]
+                                if (months - DAT_GameCore.skirmishTrailStartDateMonths < DAT_GameCore
+                                            .skirmishTrailMonthsTakenOrChicken[DAT_GameCore.skirmishTrailProgress]
+                                    || DAT_GameCore
+                                            .skirmishTrailMonthsTakenOrChicken[DAT_GameCore.skirmishTrailProgress]
                                         < 0) {
-                                    DAT_GameCore::instance
-                                        .skirmishTrailMonthsTakenOrChicken[DAT_GameCore::instance.skirmishTrailProgress]
-                                        = months - DAT_GameCore::instance.skirmishTrailStartDateMonths;
-                                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::setStartDateUnk, DAT_GameCore::ptr)(
-                                        1);
+                                    DAT_GameCore.skirmishTrailMonthsTakenOrChicken[DAT_GameCore.skirmishTrailProgress]
+                                        = months - DAT_GameCore.skirmishTrailStartDateMonths;
+                                    DAT_GameCore.setStartDateUnk(1);
                                 }
                             }
                         }
                         // each trail's step nested like this, as the original lays out the three trails
-                        if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_EXTREME) {
-                            if (DAT_GameState::instance.mapAndTime
-                                        .playerIsAlive[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                    != 0
-                                && DAT_GameCore::instance.extremeTrailProgress
-                                    >= DAT_GameCore::instance.furthestExtremeTrailMission) {
-                                DAT_GameCore::instance.furthestExtremeTrailMission
-                                    = DAT_GameCore::instance.extremeTrailProgress + 1;
-                                if (DAT_GameCore::instance.extremeTrailProgress < 19) {
-                                    ++DAT_GameCore::instance.extremeTrailProgress;
+                        if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
+                            if (DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] != 0
+                                && DAT_GameCore.extremeTrailProgress >= DAT_GameCore.furthestExtremeTrailMission) {
+                                DAT_GameCore.furthestExtremeTrailMission = DAT_GameCore.extremeTrailProgress + 1;
+                                if (DAT_GameCore.extremeTrailProgress < 19) {
+                                    ++DAT_GameCore.extremeTrailProgress;
                                 }
-                            } else if (DAT_GameState::instance.mapAndTime
-                                           .playerIsAlive[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            } else if (DAT_GameState.mapAndTime
+                                           .playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID]
                                     != 0
-                                && DAT_GameCore::instance.extremeTrailProgress < 19) {
-                                ++DAT_GameCore::instance.extremeTrailProgress;
+                                && DAT_GameCore.extremeTrailProgress < 19) {
+                                ++DAT_GameCore.extremeTrailProgress;
                             }
-                            if (DAT_GameState::instance.mapAndTime
-                                        .playerIsAlive[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                    != 0
-                                && DAT_GameCore::instance.extremeTrailProgress == 19
-                                && progressBefore == DAT_GameCore::instance.extremeTrailProgress) {
-                                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                                    OpenSHC::UI::Enums::MVT_CRUSADE_ENDSCREEN, 0);
+                            if (DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] != 0
+                                && DAT_GameCore.extremeTrailProgress == 19
+                                && progressBefore == DAT_GameCore.extremeTrailProgress) {
+                                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_CRUSADE_ENDSCREEN, 0);
                             } else {
-                                MACRO_CALL(OpenSHC::UI::MenuItems::SelectCrusade_Func::
-                                        MenuItemActionHandler_SelectCrusade_Main)(4);
+                                OpenSHC::UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main(4);
                             }
-                        } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
-                            if (DAT_GameState::instance.mapAndTime
-                                        .playerIsAlive[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                    != 0
-                                && DAT_GameCore::instance.warchestTrailProgress
-                                    >= DAT_GameCore::instance.furthestWarchestTrailMission) {
-                                DAT_GameCore::instance.furthestWarchestTrailMission
-                                    = DAT_GameCore::instance.warchestTrailProgress + 1;
-                                if (DAT_GameCore::instance.warchestTrailProgress < 29) {
-                                    ++DAT_GameCore::instance.warchestTrailProgress;
+                        } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
+                            if (DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] != 0
+                                && DAT_GameCore.warchestTrailProgress >= DAT_GameCore.furthestWarchestTrailMission) {
+                                DAT_GameCore.furthestWarchestTrailMission = DAT_GameCore.warchestTrailProgress + 1;
+                                if (DAT_GameCore.warchestTrailProgress < 29) {
+                                    ++DAT_GameCore.warchestTrailProgress;
                                 }
-                            } else if (DAT_GameState::instance.mapAndTime
-                                           .playerIsAlive[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            } else if (DAT_GameState.mapAndTime
+                                           .playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID]
                                     != 0
-                                && DAT_GameCore::instance.warchestTrailProgress < 29) {
-                                ++DAT_GameCore::instance.warchestTrailProgress;
+                                && DAT_GameCore.warchestTrailProgress < 29) {
+                                ++DAT_GameCore.warchestTrailProgress;
                             }
-                            if (DAT_GameState::instance.mapAndTime
-                                        .playerIsAlive[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                    != 0
-                                && DAT_GameCore::instance.warchestTrailProgress == 29
-                                && progressBefore == DAT_GameCore::instance.warchestTrailProgress) {
-                                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                                    OpenSHC::UI::Enums::MVT_CRUSADE_ENDSCREEN, 0);
+                            if (DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] != 0
+                                && DAT_GameCore.warchestTrailProgress == 29
+                                && progressBefore == DAT_GameCore.warchestTrailProgress) {
+                                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_CRUSADE_ENDSCREEN, 0);
                             } else {
-                                MACRO_CALL(OpenSHC::UI::MenuItems::SelectCrusade_Func::
-                                        MenuItemActionHandler_SelectCrusade_Main)(3);
+                                OpenSHC::UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main(3);
                             }
                         } else {
-                            if (DAT_GameState::instance.mapAndTime
-                                        .playerIsAlive[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                    != 0
-                                && DAT_GameCore::instance.skirmishTrailProgress
-                                    >= DAT_GameCore::instance.furthestSkirmishTrailMission) {
-                                DAT_GameCore::instance.furthestSkirmishTrailMission
-                                    = DAT_GameCore::instance.skirmishTrailProgress + 1;
-                                if (DAT_GameCore::instance.skirmishTrailProgress < 49) {
-                                    ++DAT_GameCore::instance.skirmishTrailProgress;
+                            if (DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] != 0
+                                && DAT_GameCore.skirmishTrailProgress >= DAT_GameCore.furthestSkirmishTrailMission) {
+                                DAT_GameCore.furthestSkirmishTrailMission = DAT_GameCore.skirmishTrailProgress + 1;
+                                if (DAT_GameCore.skirmishTrailProgress < 49) {
+                                    ++DAT_GameCore.skirmishTrailProgress;
                                 }
-                            } else if (DAT_GameState::instance.mapAndTime
-                                           .playerIsAlive[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            } else if (DAT_GameState.mapAndTime
+                                           .playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID]
                                     != 0
-                                && DAT_GameCore::instance.skirmishTrailProgress < 49) {
-                                ++DAT_GameCore::instance.skirmishTrailProgress;
+                                && DAT_GameCore.skirmishTrailProgress < 49) {
+                                ++DAT_GameCore.skirmishTrailProgress;
                             }
-                            if (DAT_GameState::instance.mapAndTime
-                                        .playerIsAlive[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                    != 0
-                                && DAT_GameCore::instance.skirmishTrailProgress == 49
-                                && progressBefore == DAT_GameCore::instance.skirmishTrailProgress) {
-                                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                                    OpenSHC::UI::Enums::MVT_CRUSADE_ENDSCREEN, 0);
+                            if (DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] != 0
+                                && DAT_GameCore.skirmishTrailProgress == 49
+                                && progressBefore == DAT_GameCore.skirmishTrailProgress) {
+                                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_CRUSADE_ENDSCREEN, 0);
                             } else {
-                                MACRO_CALL(OpenSHC::UI::MenuItems::SelectCrusade_Func::
-                                        MenuItemActionHandler_SelectCrusade_Main)(1);
+                                OpenSHC::UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main(1);
                             }
                         }
                     }
-                } else if (DAT_GameSynchronyState::instance.currentGameMode
+                } else if (DAT_GameSynchronyState.currentGameMode
                     == OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
-                    DAT_GameSynchronyState::instance.currentGameMode = OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER;
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        OpenSHC::UI::Enums::MVT_RANKING_GAMES, 0);
+                    DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER;
+                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_RANKING_GAMES, 0);
                 } else {
-                    DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 7;
-                    MACRO_CALL(OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame_Func::
-                            MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(22);
-                    if (DAT_GameSynchronyState::instance.isHost) {
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::Game::Skirmish::SkirmishLobbySetupStructure_Func::restoreSkirmishLobbySetup,
-                            SEC_SkirmishLobbySetupStructure::ptr)();
-                        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);
+                    DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
+                    OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
+                        MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                    if (DAT_GameSynchronyState.isHost) {
+                        SEC_SkirmishLobbySetupStructure.restoreSkirmishLobbySetup();
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);
                     }
                 }
-            } else if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
-                DAT_GameCore::instance.gameSuspended = 0;
-                if (DAT_GameCore::instance.missionNumber1to20 > DAT_GameCore::instance.historicCampaignNumber * 5) {
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        OpenSHC::UI::Enums::MVT_HISTORIC_CAMPAIGN_OUTRO, 0);
+            } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
+                DAT_GameCore.gameSuspended = 0;
+                if (DAT_GameCore.missionNumber1to20 > DAT_GameCore.historicCampaignNumber * 5) {
+                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_HISTORIC_CAMPAIGN_OUTRO, 0);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        OpenSHC::UI::Enums::MVT_HISTORIC_MISSION_PICTURE, 0);
+                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_HISTORIC_MISSION_PICTURE, 0);
                 }
-            } else if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1) {
-                DAT_GameCore::instance.gameSuspended = 0;
-                if (DAT_GameCore::instance.missionNumber1to20 > 37) {
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
+            } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1) {
+                DAT_GameCore.gameSuspended = 0;
+                if (DAT_GameCore.missionNumber1to20 > 37) {
+                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        OpenSHC::UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
+                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
                 }
-            } else if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+            } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
                 // a switch on the map type, as the original dispatches it
-                switch (DAT_MapPropertiesState::instance.SEC_U3_MapType2_1) {
+                switch (DAT_MapPropertiesState.SEC_U3_MapType2_1) {
                 case OpenSHC::Map::MT_ECONOMIC:
-                    MACRO_CALL(OpenSHC::UI::MenuItems::MainMenu_Func::MenuItemActionHandler_MainMenu_Main)(3);
+                    OpenSHC::UI::MenuItems::MainMenu::MenuItemActionHandler_MainMenu_Main(3);
                     break;
                 default:
-                    MACRO_CALL(
-                        OpenSHC::UI::MenuItems::CustomScenarios_Func::MenuItemActionHandler_CustomScenarios_Main)(4);
+                    OpenSHC::UI::MenuItems::CustomScenarios::MenuItemActionHandler_CustomScenarios_Main(4);
                     break;
                 }
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
             }
-            DAT_GameCore::instance.skipStoreSKMasters = 0;
+            DAT_GameCore.skipStoreSKMasters = 0;
         }
 
     }

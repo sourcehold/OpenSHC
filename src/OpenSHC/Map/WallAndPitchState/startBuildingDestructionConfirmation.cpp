@@ -16,9 +16,9 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00500C20
     void WallAndPitchState::startBuildingDestructionConfirmation(int buildingID)
     {
-        if ((DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER)
-            && (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT)) {
-            int buildingType = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
+        if ((DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER)
+            && (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT)) {
+            int buildingType = DAT_BuildingsState.buildings[buildingID].buildingType;
             if (buildingType >= OpenSHC::Map::Buildings::BT_MANORHOUSE
                 && buildingType <= OpenSHC::Map::Buildings::BT_KEEPFIVE) {
                 this->countdown = 0;
@@ -27,8 +27,8 @@ namespace Map {
             this->state = 0;
             this->countdown = 400;
             this->id = buildingID;
-            this->uid = DAT_BuildingsState::instance.buildings[buildingID].uid;
-            DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
+            this->uid = DAT_BuildingsState.buildings[buildingID].uid;
+            DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
         }
     }
 

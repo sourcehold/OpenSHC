@@ -39,17 +39,15 @@ namespace UI {
         int fontSizeOrPriceX = 18;
         BGR24 color = 0;
         TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-        int yOrColumnX = DAT_MenuHandlerState::instance.y + 468;
-        int xOrRowY = DAT_MenuHandlerState::instance.x + 25;
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+        int yOrColumnX = DAT_MenuHandlerState.y + 468;
+        int xOrRowY = DAT_MenuHandlerState.x + 25;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         // "Here's what I sell and what they cost."
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_TRADEPOST, 1),
-            xOrRowY, yOrColumnX, alignment, color, fontSizeOrPriceX, keepOffsetXOrTradeable, blendStrengthOrPriceY);
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_TRADEPOST, 1), xOrRowY,
+            yOrColumnX, alignment, color, fontSizeOrPriceX, keepOffsetXOrTradeable, blendStrengthOrPriceY);
         for (int index = 0; index < 20; ++index) {
-            ResourceType resourceType
-                = (OpenSHC::Game::Resources::ResourceType)(DAT_MarketStonksOrder::instance[index]);
+            ResourceType resourceType = (OpenSHC::Game::Resources::ResourceType)(DAT_MarketStonksOrder[index]);
             if (resourceType != ((ResourceType)0)) {
                 if (index >= 13) {
                     yOrColumnX = index - 11;
@@ -62,25 +60,22 @@ namespace UI {
                     xOrRowY = 40;
                 }
                 yOrColumnX *= 47;
-                keepOffsetXOrTradeable = MACRO_CALL_MEMBER(
-                    OpenSHC::Game::GameStateStructures_Func::isResourceTypeTradeable, DAT_GameState::ptr)(resourceType);
+                keepOffsetXOrTradeable = DAT_GameState.isResourceTypeTradeable(resourceType);
                 if (keepOffsetXOrTradeable != FALSE) {
                     ResourceType iconType = resourceType;
                     if (resourceType == OpenSHC::Game::Resources::RT_PITCH) {
                         iconType = OpenSHC::Game::Resources::RT_PARTIALPITCH;
                     }
-                    if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .currentResources[resourceType]
                         <= -100) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
-                            DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
-                            (int)(iconType * 2 + 42), DAT_MenuHandlerState::instance.x + 66 + yOrColumnX,
-                            DAT_MenuHandlerState::instance.y + 447 + xOrRowY, 16);
+                        DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
+                            (int)(iconType * 2 + 42), DAT_MenuHandlerState.x + 66 + yOrColumnX,
+                            DAT_MenuHandlerState.y + 447 + xOrRowY, 16);
                     } else {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                            DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                            (int)(iconType * 2 + 42), DAT_MenuHandlerState::instance.x + 66 + yOrColumnX,
-                            DAT_MenuHandlerState::instance.y + 447 + xOrRowY);
+                        DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
+                            (int)(iconType * 2 + 42), DAT_MenuHandlerState.x + 66 + yOrColumnX,
+                            DAT_MenuHandlerState.y + 447 + xOrRowY);
                     }
                     if (index == 10) {
                         yOrColumnX -= 10;
@@ -97,26 +92,22 @@ namespace UI {
                     } else if ((index == 13) || (index == 14)) {
                         yOrColumnX -= 2;
                     }
-                    blendStrengthOrPriceY = DAT_MenuHandlerState::instance.y + xOrRowY + 485;
-                    fontSizeOrPriceX = DAT_MenuHandlerState::instance.x + yOrColumnX + 70;
-                    int price = MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::getBuyPriceForOneUnit,
-                        DAT_GameState::ptr)(resourceType);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(price,
-                        fontSizeOrPriceX, blendStrengthOrPriceY, OpenSHC::Text::TTA_LEFT, 12775659, 0, 18, FALSE, 0);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow,
-                        DAT_TextManagerObject::ptr)("/", DAT_MenuHandlerState::instance.x + 70 + yOrColumnX,
-                        DAT_MenuHandlerState::instance.y + 485 + xOrRowY, OpenSHC::Text::TTA_LEFT, 12775659, 0, 18,
-                        TRUE, 0);
-                    blendStrengthOrPriceY = DAT_MenuHandlerState::instance.y + xOrRowY + 485;
-                    fontSizeOrPriceX = DAT_MenuHandlerState::instance.x + yOrColumnX + 70;
-                    price = MACRO_CALL_MEMBER(
-                        OpenSHC::Game::GameStateStructures_Func::getSalePriceOfGood, DAT_GameState::ptr)(resourceType);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(price,
-                        fontSizeOrPriceX, blendStrengthOrPriceY, OpenSHC::Text::TTA_LEFT, 12775659, 0, 18, TRUE, 0);
+                    blendStrengthOrPriceY = DAT_MenuHandlerState.y + xOrRowY + 485;
+                    fontSizeOrPriceX = DAT_MenuHandlerState.x + yOrColumnX + 70;
+                    int price = DAT_GameState.getBuyPriceForOneUnit(resourceType);
+                    DAT_TextManagerObject.renderNumber2(price, fontSizeOrPriceX, blendStrengthOrPriceY,
+                        OpenSHC::Text::TTA_LEFT, 12775659, 0, 18, FALSE, 0);
+                    DAT_TextManagerObject.renderInGameTextWithShadow("/", DAT_MenuHandlerState.x + 70 + yOrColumnX,
+                        DAT_MenuHandlerState.y + 485 + xOrRowY, OpenSHC::Text::TTA_LEFT, 12775659, 0, 18, TRUE, 0);
+                    blendStrengthOrPriceY = DAT_MenuHandlerState.y + xOrRowY + 485;
+                    fontSizeOrPriceX = DAT_MenuHandlerState.x + yOrColumnX + 70;
+                    price = DAT_GameState.getSalePriceOfGood(resourceType);
+                    DAT_TextManagerObject.renderNumber2(price, fontSizeOrPriceX, blendStrengthOrPriceY,
+                        OpenSHC::Text::TTA_LEFT, 12775659, 0, 18, TRUE, 0);
                 }
             }
         }
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }
 
 }

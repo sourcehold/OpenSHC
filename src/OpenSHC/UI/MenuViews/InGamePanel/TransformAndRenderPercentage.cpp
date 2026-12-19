@@ -22,9 +22,9 @@ namespace UI {
         void InGamePanel::TransformAndRenderPercentage(int xPos, int yPos, int valueUnk, BOOLEnum otherImageFlagUnk)
         {
             OpenSHC::Rendering::Enums::RenderTargetInt const previousDrawBuffer
-                = DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue;
+                = DAT_TextureRenderCoreObject.drawBufferChoiceValue;
             int const displayedValue = (valueUnk * 4) / 100;
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             int imageID;
             if (displayedValue > 0) {
                 imageID = 128;
@@ -48,13 +48,13 @@ namespace UI {
             } else {
                 color = OpenSHC::Rendering::Colors::COL_B8EEFB;
             }
-            DAT_TextManagerObject::instance.renderPlusSignForNumbers = TRUE;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
+            DAT_TextManagerObject.renderPlusSignForNumbers = TRUE;
+            DAT_TextManagerObject.renderNumber2(
                 displayedValue, xPos - 2, yPos + 1, OpenSHC::Text::TTA_RIGHT, color, 0, 18, FALSE, 0);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            DAT_TextureRenderCoreObject.renderGM(
                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, imageID, xPos, yOffset + yPos);
-            DAT_TextManagerObject::instance.renderPlusSignForNumbers = FALSE;
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = previousDrawBuffer;
+            DAT_TextManagerObject.renderPlusSignForNumbers = FALSE;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = previousDrawBuffer;
         }
 
     }

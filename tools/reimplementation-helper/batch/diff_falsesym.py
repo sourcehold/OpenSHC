@@ -27,7 +27,7 @@ no source change can raise its score; record it rather than chasing it. Beware t
 too: a constant that *should* be an address, spelled as a literal in our source, produces the same
 diff and is a real bug.
 
---run re-runs reccmp first (otherwise reccmp/dll/diff.json from the last run is used).
+--run re-runs reccmp first (otherwise reccmp/exe/diff.json from the last run is used).
 """
 
 import re

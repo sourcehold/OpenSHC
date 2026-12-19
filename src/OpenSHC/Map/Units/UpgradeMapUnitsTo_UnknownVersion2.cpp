@@ -13,28 +13,24 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B260
     void Units::UpgradeMapUnitsTo_UnknownVersion2()
     {
-        for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < 2500;
-            ++DAT_CurrentUnitSlotID::instance) {
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].logicalState == Units::ULS_NORMAL) {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].someUnitStat2_meleeDamageUnk
-                    = (short)DAT_UnitPropertiesDefinedData::instance
-                          .UNIT_CAN_MELEE[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].unitType];
-                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].movementCooldown > 1) {
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].movementCooldown = 0;
+        for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < 2500; ++DAT_CurrentUnitSlotID) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState == Units::ULS_NORMAL) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].someUnitStat2_meleeDamageUnk
+                    = (short)DAT_UnitPropertiesDefinedData
+                          .UNIT_CAN_MELEE[DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType];
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementCooldown > 1) {
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementCooldown = 0;
                 }
-                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].health
-                    >= DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].maxHealth) {
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].health
-                        = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].maxHealth
-                        = DAT_UnitPropertiesDefinedData::instance
-                              .BASE_HP[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].unitType];
-                    int maxHealth = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].maxHealth;
-                    int percentage = maxHealth == 0
-                        ? 100
-                        : DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].health * 100 / maxHealth;
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].healthPercentage
-                        = (short)percentage;
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].healthbar = (short)percentage / 10;
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].health
+                    >= DAT_UnitsState.units[DAT_CurrentUnitSlotID].maxHealth) {
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].health
+                        = DAT_UnitsState.units[DAT_CurrentUnitSlotID].maxHealth
+                        = DAT_UnitPropertiesDefinedData.BASE_HP[DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType];
+                    int maxHealth = DAT_UnitsState.units[DAT_CurrentUnitSlotID].maxHealth;
+                    int percentage
+                        = maxHealth == 0 ? 100 : DAT_UnitsState.units[DAT_CurrentUnitSlotID].health * 100 / maxHealth;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].healthPercentage = (short)percentage;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].healthbar = (short)percentage / 10;
                 }
             }
         }

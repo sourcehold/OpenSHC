@@ -11,8 +11,8 @@ namespace Map {
     LandscapeState::LandscapeState()
     {
         this->creationTime = timeGetTime();
-        MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::clearRocksAndTrees, this)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::resetWind, this)();
+        this->clearRocksAndTrees();
+        this->resetWind();
         this->field_0x4 = 1;
     }
 

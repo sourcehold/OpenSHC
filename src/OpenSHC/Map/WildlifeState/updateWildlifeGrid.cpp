@@ -33,17 +33,17 @@ namespace Map {
     {
         int const tileY10 = gridY * MC_MAP_SECTOR_SIZE;
         // indexed by player ID, slot 0 unused
-        int campgroundAreaIDs[countof(DAT_GameState::instance.playerDataArray)];
+        int campgroundAreaIDs[countof(DAT_GameState.playerDataArray)];
         for (int playerID = 1; playerID < countof(campgroundAreaIDs); playerID++) {
             campgroundAreaIDs[playerID] = -1;
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                 campgroundAreaIDs[playerID]
-                    = DAT_TileMapState::instance.PathConnectionLayer[DAT_GameState::instance.playerDataArray[playerID]
+                    = DAT_TileMapState.PathConnectionLayer[DAT_GameState.playerDataArray[playerID]
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                             .tileEntry];
             }
         }
-        if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
             return;
         }
         for (int x = 0; x < MC_MAP_XY_LIMIT; x += MC_MAP_SECTOR_SIZE) {
@@ -78,14 +78,12 @@ namespace Map {
                 for (int dx = 0; dx < MC_MAP_SECTOR_SIZE; dx++) {
                     uint const tileX = dx + x;
                     uint const tileY = dy + tileY10;
-                    if (tileX > MC_MAP_XY_LIMIT_INCLUSIVE || tileY > MC_MAP_XY_LIMIT_INCLUSIVE
-                        || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX]
-                            == 0) {
+                    if (!DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
                         continue;
                     }
                     this->grid[gridX][gridY].firstMember++;
-                    int const tile = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + dx + x;
-                    int const areaID = DAT_TileMapState::instance.PathConnectionLayer[tile];
+                    int const tile = DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + dx + x;
+                    int const areaID = DAT_TileMapState.PathConnectionLayer[tile];
                     if (areaID == 0) {
                         this->grid[gridX][gridY].unclaimedArea++;
                     }
@@ -107,8 +105,8 @@ namespace Map {
                             }
                         }
                     }
-                    this->grid[gridX][gridY].field_0x70 += DAT_TileMapState::instance.HeightLayer[tile];
-                    uint const logic = DAT_TileMapState::instance.LogicLayer[tile];
+                    this->grid[gridX][gridY].field_0x70 += DAT_TileMapState.HeightLayer[tile];
+                    uint const logic = DAT_TileMapState.LogicLayer[tile];
                     if (logic & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) {
                         this->grid[gridX][gridY].wallTiles++;
                         this->grid[gridX][gridY].castlebuildings++;
@@ -131,83 +129,74 @@ namespace Map {
                     if (logic & Map::LogicHelpers::L_FARM_FIELD_HOP) {
                         this->grid[gridX][gridY].farmFieldTiles++;
                     }
-                    int const treeID = DAT_TileMapState::instance.OrganismLayer[tile];
+                    int const treeID = DAT_TileMapState.OrganismLayer[tile];
                     if (treeID > 0 && treeID < Map::Enums::OLC_ROCK_ID_OFFSET) {
-                        TreeTypeShort const treeType = DAT_LandscapeState::instance.trees[treeID].treeType;
+                        TreeTypeShort const treeType = DAT_LandscapeState.trees[treeID].treeType;
                         if (treeType == Map::Trees::TT_TREE_OLIVE || treeType == Map::Trees::TT_TREE_DATE
                             || treeType == Map::Trees::TT_TREE_COCONUT || treeType == Map::Trees::TT_TREE_CHERRY) {
                             this->grid[gridX][gridY].trees++;
                         }
                     }
-                    int const buildingID = DAT_TileMapState::instance.BuildingLayer[tile];
+                    int const buildingID = DAT_TileMapState.BuildingLayer[tile];
                     if (buildingID != 0) {
-                        if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                            == Map::Buildings::BT_MANORHOUSE) {
+                        if (DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_MANORHOUSE) {
                             this->grid[gridX][gridY].keeps++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType
                             == Map::Buildings::BT_STONEKEEP) {
                             this->grid[gridX][gridY].keeps++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType
                             == Map::Buildings::BT_STRONGHOLD) {
                             this->grid[gridX][gridY].keeps++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType
                             == Map::Buildings::BT_KEEPFOUR) {
                             this->grid[gridX][gridY].keeps++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType
                             == Map::Buildings::BT_KEEPFIVE) {
                             this->grid[gridX][gridY].keeps++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType
                             == Map::Buildings::BT_CAMPGROUND) {
                             this->grid[gridX][gridY].keeps++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType
                             == Map::Buildings::BT_GATEHOUSELARGE) {
                             this->grid[gridX][gridY].castlebuildings++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType
                             == Map::Buildings::BT_GATEHOUSESMALL) {
                             this->grid[gridX][gridY].castlebuildings++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType
                             == Map::Buildings::BT_WOODGATE1) {
                             this->grid[gridX][gridY].castlebuildings++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType
                             == Map::Buildings::BT_WOODGATE2) {
                             this->grid[gridX][gridY].castlebuildings++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType
                             == Map::Buildings::BT_DRAWBRIDGE) {
                             this->grid[gridX][gridY].castlebuildings++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                            == Map::Buildings::BT_TOWER1) {
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_TOWER1) {
                             this->grid[gridX][gridY].castlebuildings++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                            == Map::Buildings::BT_TOWER2) {
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_TOWER2) {
                             this->grid[gridX][gridY].castlebuildings++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                            == Map::Buildings::BT_TOWER3) {
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_TOWER3) {
                             this->grid[gridX][gridY].castlebuildings++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                            == Map::Buildings::BT_TOWER4) {
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_TOWER4) {
                             this->grid[gridX][gridY].castlebuildings++;
-                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                            == Map::Buildings::BT_TOWER5) {
+                        } else if (DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_TOWER5) {
                             this->grid[gridX][gridY].castlebuildings++;
                         }
-                        if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                            != Map::Buildings::BT_SIGNPOST) {
+                        if (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_SIGNPOST) {
                             this->grid[gridX][gridY].buildingTiles++;
                         }
                     }
-                    int const unitID = DAT_TileMapState::instance.UnitLayer[tile];
+                    int const unitID = DAT_TileMapState.UnitLayer[tile];
                     if (unitID == 0) {
                         continue;
                     }
                     this->grid[gridX][gridY].unitCount++;
-                    if (DAT_UnitsState::instance.units[unitID].isStalked != 0) {
+                    if (DAT_UnitsState.units[unitID].isStalked != 0) {
                         this->grid[gridX][gridY].stalkedUnitCount++;
-                        UnitTypeShort const unitType = DAT_UnitsState::instance.units[unitID].unitType;
+                        UnitTypeShort const unitType = DAT_UnitsState.units[unitID].unitType;
                         if (unitType == Map::Units::UT_ANTELOPESHDEER) {
                             this->grid[gridX][gridY].deerCount++;
-                            if (DAT_TribesState::instance.tribes[DAT_UnitsState::instance.units[unitID].tribeID]
-                                    .predatorNearby
-                                != 0) {
+                            if (DAT_TribesState.tribes[DAT_UnitsState.units[unitID].tribeID].predatorNearby != 0) {
                                 this->grid[gridX][gridY].field_0x48++;
                             }
                         } else if (unitType == Map::Units::UT_RABBIT) {

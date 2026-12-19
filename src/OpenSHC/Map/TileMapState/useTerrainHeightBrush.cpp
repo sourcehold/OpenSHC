@@ -37,13 +37,12 @@ namespace Map {
     {
         int const baseTile = tile;
         int const baseY = y;
-        int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
+        int const brushSize = DAT_TerrainDefinedData.BrushSizeArray[brush];
 
         int highest = 0;
         int lowest = 200;
         for (int index = 0; index < brushSize; index++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, &y, baseTile, baseY);
+            this->getTileForBrush(1, index, &tile, &y, baseTile, baseY);
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 continue;
             }
@@ -59,8 +58,7 @@ namespace Map {
         tile = baseTile;
         y = baseY;
         for (int index = 0; index < brushSize; index++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, &y, baseTile, baseY);
+            this->getTileForBrush(1, index, &tile, &y, baseTile, baseY);
             int const brushTile = tile;
             if ((this->LogicLayer[brushTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 continue;
@@ -99,8 +97,7 @@ namespace Map {
             if ((this->LogicLayer[brushTile] & L_ROCKY) != 0) {
                 int const organism = this->OrganismLayer[brushTile];
                 if (organism >= 2000) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeRock, DAT_LandscapeState::ptr)(
-                        organism - 2000);
+                    DAT_LandscapeState.removeRock(organism - 2000);
                 }
             }
             this->LogicLayer[brushTile] &= ~L_ROCKY;
@@ -119,8 +116,7 @@ namespace Map {
             this->DAT_SomeY = brushY;
 
             MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL();
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(brushY, brushTile);
+            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(brushY, brushTile);
         }
         this->forceUpdateLogicalAndMiscDisplayLayers = 1;
     }

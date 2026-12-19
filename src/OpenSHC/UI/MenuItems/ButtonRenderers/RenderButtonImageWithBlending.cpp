@@ -22,33 +22,23 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004641A0
         void ButtonRenderers::RenderButtonImageWithBlending()
         {
-            if (DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                    .alphaGmIdUnk_0xc
-                != 0) {
-                if (DAT_ButtonBlendStrength::instance != 32) {
+            if (DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].alphaGmIdUnk_0xc != 0) {
+                if (DAT_ButtonBlendStrength != 32) {
                     ButtonGmData* const buttonGmData
-                        = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
-                        DAT_TextureRenderCoreObject::ptr)((GmID)buttonGmData->gmId_0x0,
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                            DAT_ButtonCurrentlyInteracting::instance),
-                        DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonBlendStrength::instance);
+                        = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+                    DAT_TextureRenderCoreObject.renderGMWithBlending((GmID)buttonGmData->gmId_0x0,
+                        buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX, DAT_ButtonY,
+                        DAT_ButtonBlendStrength);
                 }
-                DAT_CurrentButtonPictureInGm::instance
-                    = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                          .pictureInGm_0x4;
+                DAT_CurrentButtonPictureInGm
+                    = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
                 return;
             }
-            ButtonGmData* const buttonGmData
-                = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                (OpenSHC::DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                    DAT_ButtonCurrentlyInteracting::instance),
-                DAT_ButtonX::instance, DAT_ButtonY::instance);
-            DAT_CurrentButtonPictureInGm::instance
-                = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                      .pictureInGm_0x4;
+            ButtonGmData* const buttonGmData = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+            DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX, DAT_ButtonY);
+            DAT_CurrentButtonPictureInGm
+                = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
         }
 
     }

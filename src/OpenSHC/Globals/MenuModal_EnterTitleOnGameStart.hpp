@@ -11,18 +11,11 @@
 #include "OpenSHC/UI/MenuModal.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF454C
-// StructResolver::ConstructedInstance<OpenSHC::UI::MenuModal,14632268>::instance
+// OpenSHC::MenuModal_EnterTitleOnGameStart
 
 namespace OpenSHC {
 
 using OpenSHC::UI::MenuModal;
 
-MACRO_STRUCT_RESOLVER(MenuModal, false, Address::SHC_3BB0A8C1_0x00DF454C) MenuModal_EnterTitleOnGameStart;
+extern MenuModal MenuModal_EnterTitleOnGameStart;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF454C);
-
-// Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance.
-template <>
-struct StructResolver::Instance<OpenSHC::UI::MenuModal, Address::SHC_3BB0A8C1_0x00DF454C>
-    : StructResolver::ConstructedInstance<OpenSHC::UI::MenuModal, Address::SHC_3BB0A8C1_0x00DF454C> {};

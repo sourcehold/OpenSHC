@@ -1,4 +1,4 @@
-"""Build OpenSHC.dll with the object compiles run in parallel, then link through build.bat.
+"""Build OpenSHC.exe (or $OPENSHC_TARGET) with the object compiles run in parallel, then link through build.bat.
 
 usage: build_parallel.py [-j N] [--max N] [--no-link] [--no-configure] [--dry-run] [filter...]
 
@@ -6,9 +6,9 @@ The presets use the NMake Makefiles generator and nmake has no -j, so a full bui
 whole source list compiles one file at a time on one core. This script does the bulk of
 that work concurrently and then hands the result back to the normal build:
 
-  1. configure with the RelWithDebInfo preset, exactly as build.bat does;
+  1. configure with the RelWithDebInfo preset ($OPENSHC_PRESET), exactly as build.bat does;
   2. build the precompiled header, which every other object depends on;
-  3. compile every out-of-date object of the OpenSHC.dll target, -j at a time;
+  3. compile every out-of-date object of the target, -j at a time;
   4. run build_quiet.py, which assembles the .asm, links, and gives the verdict.
 
 It is not a second build system. Step 3 replays the command nmake would have run for each
@@ -45,11 +45,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import common
-from common import BUILD_DIR, PDB_ERROR_RE, TMP, build_env, kill_pdb_server, win_cmd
+from common import BUILD_DIR, PDB_ERROR_RE, PRESET, TMP, build_env, kill_pdb_server, win_cmd
 
 HERE = Path(__file__).resolve().parent
-PRESET = "RelWithDebInfo"
-TARGET_DIR = BUILD_DIR / "CMakeFiles/OpenSHC.dll.dir"
+TARGET_DIR = BUILD_DIR / ("CMakeFiles/%s.dir" % common.TARGET)
 RSP_DIR = TMP / "rsp"
 WINDOWS = os.name == "nt"
 
@@ -207,7 +206,7 @@ def win_argv(argv):
 # ---------------------------------------------------------------- preset environment
 
 def preset_environment():
-    """The `environment` block of the RelWithDebInfo build preset, as the build sees it.
+    """The `environment` block of the build preset, as the build sees it.
 
     build.bat gets this from CMakePresets.json when it runs `cmake --build --preset`, so a
     compiler invoked directly - as this script does - has to set it up itself or cl.exe
@@ -295,7 +294,7 @@ def read_jobs():
     pch, jobs = None, []
     for rule in RULE_RE.finditer(text):
         dep = unquote(rule.group("dep"))
-        if "OpenSHC.dll.dir" not in dep:
+        if common.TARGET + ".dir" not in dep:
             continue
         obj = dep[:-2]  # the rule names the .obj.d, we want the .obj
         body = rule.group("body").strip()
@@ -314,7 +313,7 @@ def read_jobs():
         # derive the source from the object path: no drive-letter mapping needed, and it is
         # the path the rest of the tooling (the sources list, git) uses
         rel = obj.replace("\\", "/")
-        prefix = "CMakeFiles/OpenSHC.dll.dir/"
+        prefix = "CMakeFiles/%s.dir/" % common.TARGET
         source = rel[len(prefix):-4] if rel.startswith(prefix) and rel.endswith(".obj") else None
         if source is not None and not (common.ROOT / source).exists():
             source = None  # generated, e.g. the PCH's own cmake_pch.cxx

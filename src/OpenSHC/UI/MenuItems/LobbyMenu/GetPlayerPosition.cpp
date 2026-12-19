@@ -10,7 +10,7 @@ namespace UI {
         int LobbyMenu::GetPlayerPosition(int playerID)
         {
             for (int position = 0; position < 8; ++position) {
-                if (DAT_GameSynchronyState::instance.playerPositionsArray[position] + 1 == playerID) {
+                if (DAT_GameSynchronyState.playerPositionsArray[position] + 1 == playerID) {
                     return position + 1;
                 }
             }

@@ -12,7 +12,7 @@ namespace Map {
     {
         BOOLEnum const previousPlacementFail = this->buildingPlacementFail;
         this->buildingPlacementFail = FALSE;
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::determineBuildingPlacementRotation, this)(x, y);
+        this->determineBuildingPlacementRotation(x, y);
         this->buildingPlacementFail = previousPlacementFail;
     }
 

@@ -7,8 +7,7 @@ namespace Map {
     uint Entities::IgniteFireAtMiniTile_Convenience(
         int playerID, int miniTileX, int miniTileY, int tileHeightMin8, int two)
     {
-        return MACRO_CALL(OpenSHC::Map::Entities_Func::IgniteFireAtMiniTile)(
-            playerID, miniTileX, miniTileY, tileHeightMin8, two, 0);
+        return OpenSHC::Map::Entities::IgniteFireAtMiniTile(playerID, miniTileX, miniTileY, tileHeightMin8, two, 0);
     }
 
 }

@@ -13,20 +13,20 @@ namespace Audio {
         void SFXState::readVolumeFileAndSetupSoundVolumes()
         {
             if (this->DAT_SoundFileNameArrayMemoryPointer) {
-                MACRO_CALL(OS_Func::_free_base)(this->DAT_SoundFileNameArrayMemoryPointer);
+                OS::_free_base(this->DAT_SoundFileNameArrayMemoryPointer);
             }
-            FILE* _File = MACRO_CALL(OS_Func::_fopen)(s_fx_volume_txt_005a4e08, s_rb_005a4e18);
+            FILE* _File = OS::_fopen(s_fx_volume_txt_005a4e08, s_rb_005a4e18);
             if (!_File) {
                 return;
             }
 
-            MACRO_CALL(OS_Func::_fseek)(_File, 0, FILE_END);
-            long const _Size = MACRO_CALL(OS_Func::_ftell)(_File);
-            MACRO_CALL(OS_Func::_fseek)(_File, 0, FILE_BEGIN);
+            OS::_fseek(_File, 0, FILE_END);
+            long const _Size = OS::_ftell(_File);
+            OS::_fseek(_File, 0, FILE_BEGIN);
 
-            this->DAT_SoundFileNameArrayMemoryPointer = (char*)MACRO_CALL(OS_Func::_malloc)(_Size);
-            MACRO_CALL(OS_Func::_fread)(this->DAT_SoundFileNameArrayMemoryPointer, 1, _Size, _File);
-            MACRO_CALL(OS_Func::_fclose)(_File);
+            this->DAT_SoundFileNameArrayMemoryPointer = (char*)OS::_malloc(_Size);
+            OS::_fread(this->DAT_SoundFileNameArrayMemoryPointer, 1, _Size, _File);
+            OS::_fclose(_File);
 
             int fileIndex = 0;
             int soundIndex = 0;
@@ -99,8 +99,8 @@ namespace Audio {
                         && this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] != '\r'
                         && this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] != '\n') {
 
-                        this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] = (char)MACRO_CALL(OS_Func::__tolower)(
-                            this->DAT_SoundFileNameArrayMemoryPointer[fileIndex]);
+                        this->DAT_SoundFileNameArrayMemoryPointer[fileIndex]
+                            = (char)OS::__tolower(this->DAT_SoundFileNameArrayMemoryPointer[fileIndex]);
                         ++fileIndex;
                         if (fileIndex >= _Size)
                             goto break_parse;
@@ -171,15 +171,14 @@ namespace Audio {
                 if (!this->DAT_SoundStructures[i].pointerToFilename) {
                     continue;
                 }
-                this->DAT_SoundStructures[i].baseVolumePercentageUnk = MACRO_CALL_MEMBER(
-                    SFXState_Func::getSoundVolumeForFilename, this)(this->DAT_SoundStructures[i].pointerToFilename);
+                this->DAT_SoundStructures[i].baseVolumePercentageUnk
+                    = this->getSoundVolumeForFilename(this->DAT_SoundStructures[i].pointerToFilename);
             }
 
             for (int i = 0; i < 10; ++i) {
                 for (int j = 0; j < 8; ++j) {
-                    DAT_SpeechDefinedData::instance.AmbientSounds[i].volumeUnk_0x28[j]
-                        = MACRO_CALL_MEMBER(SFXState_Func::getSoundVolumeForFilename, this)(
-                            DAT_SpeechDefinedData::instance.AmbientSounds[i].ambientWavs_0x8[j]);
+                    DAT_SpeechDefinedData.AmbientSounds[i].volumeUnk_0x28[j]
+                        = this->getSoundVolumeForFilename(DAT_SpeechDefinedData.AmbientSounds[i].ambientWavs_0x8[j]);
                 }
             }
         }

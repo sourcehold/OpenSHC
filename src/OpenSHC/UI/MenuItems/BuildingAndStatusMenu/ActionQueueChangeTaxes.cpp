@@ -18,39 +18,31 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00465700
         void BuildingAndStatusMenu::ActionQueueChangeTaxes()
         {
-            if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .taxesSliderUI
-                == DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .taxesSetting2) {
+            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSliderUI
+                == DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSetting2) {
                 return;
             }
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                if (!MACRO_CALL(OpenSHC::UI::Tutorial_Func::Tutorial_IsActionAllowed)(4,
-                        DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .taxesSliderUI)) {
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
+                if (!OpenSHC::UI::Tutorial::Tutorial_IsActionAllowed(
+                        4, DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSliderUI)) {
                     // the tutorial doesn't allow the change yet: the slider goes back
-                    DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .taxesSliderUI
-                        = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .taxesSetting2;
-                    MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialHintActiveWithTimestamp)();
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSliderUI
+                        = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSetting2;
+                    OpenSHC::UI::Tutorial::SetTutorialHintActiveWithTimestamp();
                     return;
                 }
-                MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(13,
-                    (OpenSHC::Map::Buildings::BuildingType)DAT_GameState::instance
-                        .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                OpenSHC::UI::Tutorial::SetTutorialBuildingActionState(13,
+                    (OpenSHC::Map::Buildings::BuildingType)DAT_GameState
+                        .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .taxesSliderUI);
             }
-            DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .timeTaxesOrRationsChange = timeGetTime();
-            DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID].taxesSetting2
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .taxesSliderUI;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .taxesSliderUI;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_CHANGE_TAXES);
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].timeTaxesOrRationsChange
+                = timeGetTime();
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSetting2
+                = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSliderUI;
+            DAT_GameSynchronyState.DAT_GameCommandParam0
+                = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSliderUI;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_TAXES);
         }
 
     }

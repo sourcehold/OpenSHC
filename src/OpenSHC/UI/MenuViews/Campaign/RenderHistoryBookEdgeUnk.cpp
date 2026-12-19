@@ -11,13 +11,13 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB490
         void Campaign::RenderHistoryBookEdgeUnk()
         {
-            FLOAT_00ed312c::instance += FLOAT_Between1And5::instance / 6.0;
-            if (FLOAT_00ed312c::instance >= 50.0) {
-                FLOAT_00ed312c::instance = 0.0;
+            FLOAT_00ed312c += FLOAT_Between1And5 / 6.0;
+            if (FLOAT_00ed312c >= 50.0) {
+                FLOAT_00ed312c = 0.0;
             }
-            int const frame = (int)FLOAT_00ed312c::instance;
-            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(
-                DAT_MissionDefinedData::instance.HistoryBookEdgeSpriteIDs[frame] + 1, 672, 15);
+            int const frame = (int)FLOAT_00ed312c;
+            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(
+                DAT_MissionDefinedData.HistoryBookEdgeSpriteIDs[frame] + 1, 672, 15);
         }
 
     }

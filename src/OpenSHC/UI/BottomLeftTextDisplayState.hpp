@@ -36,7 +36,6 @@ namespace UI {
 
     public:
         BottomLeftTextDisplayState() {};
-        ~BottomLeftTextDisplayState() {};
 
         void setBottomLeftTextDisplayText(int messageTypeUnk, int textGroupIndex, int textNumInGroup,
             int associatedTypeUnk, int importanceUnk, int displayDurationUnk);

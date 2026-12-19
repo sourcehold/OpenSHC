@@ -9,9 +9,9 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F28F0
     void Trees::UpdatePipeCactus()
     {
-        int const frame = (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].rng1 & 7U) + 10;
-        DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameUnk = frame;
-        DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrame2Unk = frame;
+        int const frame = (DAT_LandscapeState.trees[DAT_CurrentTreeID].rng1 & 7U) + 10;
+        DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk = frame;
+        DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrame2Unk = frame;
     }
 
 }

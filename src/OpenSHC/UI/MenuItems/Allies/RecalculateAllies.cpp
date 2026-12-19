@@ -17,45 +17,39 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AC570
         void Allies::RecalculateAllies()
         {
-            if ((int)DAT_GameCore::instance.mapTimeInTicks - (int)DAT_GameCore::instance.section1127 > 400
-                && MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(
-                       DAT_GameSynchronyState::instance.currentPlayerSlotID)
-                    == 0) {
-                DAT_AlliesCount::instance = 0;
+            if ((int)DAT_GameCore.mapTimeInTicks - (int)DAT_GameCore.section1127 > 400
+                && DAT_UnitsState.getAliveLordForPlayer(DAT_GameSynchronyState.currentPlayerSlotID) == 0) {
+                DAT_AlliesCount = 0;
                 return;
             }
-            int const team
-                = DAT_GameState::instance.mapAndTime.playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID];
-            DAT_AlliesCount::instance = 0;
-            for (int player = 1; player < countof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray);
-                ++player) {
-                if (player == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+            int const team = DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID];
+            DAT_AlliesCount = 0;
+            for (int player = 1; player < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++player) {
+                if (player == DAT_GameSynchronyState.currentPlayerSlotID) {
                     continue;
                 }
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[player] == -1
-                    && DAT_GameSynchronyState::instance.currentAIArray[player] == 0) {
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] == -1
+                    && DAT_GameSynchronyState.currentAIArray[player] == 0) {
                     continue;
                 }
-                if ((int)DAT_GameCore::instance.mapTimeInTicks - (int)DAT_GameCore::instance.section1127 > 400
-                    && MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(
-                           player)
-                        == 0) {
+                if ((int)DAT_GameCore.mapTimeInTicks - (int)DAT_GameCore.section1127 > 400
+                    && DAT_UnitsState.getAliveLordForPlayer(player) == 0) {
                     continue;
                 }
-                if (team != DAT_GameState::instance.mapAndTime.playerTeams[player]) {
+                if (team != DAT_GameState.mapAndTime.playerTeams[player]) {
                     continue;
                 }
-                DAT_SomeTeamMemberPlayerIDArray::instance[DAT_AlliesCount::instance] = player;
-                DAT_AlliesCount::instance += 1;
-                if (DAT_AlliesCount::instance >= 6) {
+                DAT_SomeTeamMemberPlayerIDArray[DAT_AlliesCount] = player;
+                DAT_AlliesCount += 1;
+                if (DAT_AlliesCount >= 6) {
                     break;
                 }
             }
-            if ((int)DAT_LastTeamMemberIndex::instance >= DAT_AlliesCount::instance) {
-                DAT_LastTeamMemberIndex::instance = DAT_AlliesCount::instance - 1;
+            if ((int)DAT_LastTeamMemberIndex >= DAT_AlliesCount) {
+                DAT_LastTeamMemberIndex = DAT_AlliesCount - 1;
             }
-            if ((int)DAT_LastTeamMemberIndex::instance < 0) {
-                DAT_LastTeamMemberIndex::instance = 0;
+            if ((int)DAT_LastTeamMemberIndex < 0) {
+                DAT_LastTeamMemberIndex = 0;
             }
         }
 

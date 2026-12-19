@@ -20,13 +20,11 @@ namespace UI {
             if (!isDownButtonUnk) {
                 _imageID = 85;
             }
-            if (DAT_ButtonCurrentlyInteracting::instance) {
+            if (DAT_ButtonCurrentlyInteracting) {
                 ++_imageID;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, _imageID,
-                DAT_ButtonX::instance, DAT_ButtonY::instance, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
-                _imageID + 2, blendStrengthUnk);
+            DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, _imageID,
+                DAT_ButtonX, DAT_ButtonY, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, _imageID + 2, blendStrengthUnk);
         }
 
     }

@@ -33,7 +33,7 @@ instruction with a different constant", was tried and removed: every one of its 
 was a loop-induction stride (`imul reg, 0x39f4` against a different element size, `add reg, 4`
 against `add reg, 0x14`), never a constant the source chose.
 
---run re-runs reccmp first (otherwise reccmp/dll/diff.json from the last run is used).
+--run re-runs reccmp first (otherwise reccmp/exe/diff.json from the last run is used).
 """
 
 import re

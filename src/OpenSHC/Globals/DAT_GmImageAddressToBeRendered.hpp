@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00ED3174
-// StructResolver::Instance<int,15544692>::instance
+// OpenSHC::DAT_GmImageAddressToBeRendered
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(int, false, Address::SHC_3BB0A8C1_0x00ED3174) DAT_GmImageAddressToBeRendered;
+extern int DAT_GmImageAddressToBeRendered;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00ED3174);

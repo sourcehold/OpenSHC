@@ -20,16 +20,14 @@ namespace UI {
         void BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_HorizontalSlider(
             int unused, int thumbXPos, int sliderValue, int thumbWidth, BOOLEnum isDragged)
         {
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            for (int trackOffset = 0; trackOffset < DAT_ButtonW::instance; trackOffset += 26) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 281,
-                    DAT_ButtonX::instance + trackOffset, DAT_ButtonY::instance);
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            for (int trackOffset = 0; trackOffset < DAT_ButtonW; trackOffset += 26) {
+                DAT_TextureRenderCoreObject.renderGM(
+                    OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 281, DAT_ButtonX + trackOffset, DAT_ButtonY);
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 280, DAT_ButtonX::instance + thumbXPos,
-                DAT_ButtonY::instance - 5);
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            DAT_TextureRenderCoreObject.renderGM(
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 280, DAT_ButtonX + thumbXPos, DAT_ButtonY - 5);
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         }
 
     }

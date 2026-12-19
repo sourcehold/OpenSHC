@@ -24,11 +24,10 @@ namespace Map {
     void TileMapState::raiseLand(int tile, int y, uint brush, int change)
     {
         int const baseTile = tile;
-        int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
+        int const brushSize = DAT_TerrainDefinedData.BrushSizeArray[brush];
         int const baseY = y;
         for (int index = 0; index < brushSize; index++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                TRUE, index, &tile, &y, baseTile, baseY);
+            this->getTileForBrush(TRUE, index, &tile, &y, baseTile, baseY);
             int const brushTile = *(int volatile*)&tile;
             uint const logic = this->LogicLayer[brushTile];
             if ((logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
@@ -82,8 +81,7 @@ namespace Map {
             if ((this->LogicLayer[brushTile] & L_RIVER) != 0) {
                 this->HeightLayer[brushTile] -= 8;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(y, brushTile);
+            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, brushTile);
         }
         this->forceUpdateTextureTilemap = 1;
         this->forceUpdateLogicalAndMiscDisplayLayers = 1;

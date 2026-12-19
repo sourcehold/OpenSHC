@@ -32,12 +32,12 @@ namespace Game {
                 return;
             }
 
-            DAT_BuildingsState::instance.menuSelectedBuildingID = DAT_BuildingsState::instance.newSelectedBuildingID;
-            DAT_BuildingsState::instance.menuSelectedUnitID = DAT_BuildingsState::instance.newSelectedUnitID;
+            DAT_BuildingsState.menuSelectedBuildingID = DAT_BuildingsState.newSelectedBuildingID;
+            DAT_BuildingsState.menuSelectedUnitID = DAT_BuildingsState.newSelectedUnitID;
             if (this->currentMenuViewType == this->menuViewToSwitchTo
                 && this->activeMenuTab.tabType == this->menuTabToSwitchTo.tabType) {
-                DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
-                DAT_MenuView_TriggerPrepare::instance = TRUE;
+                DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
+                DAT_MenuView_TriggerPrepare = TRUE;
                 this->menuSwitchDelay = -1;
                 return;
             }
@@ -47,35 +47,31 @@ namespace Game {
                 this->menuType7_MenuItemClickHandlerUnk = NULL;
             }
             if (this->menuViewToSwitchTo == UI::Enums::MVT_MAIN_MENU
-                && DAT_GameSynchronyState::instance.currentGameMode == GM_SKIRMISH_SINGLE_PLAYER) {
-                DAT_GameSynchronyState::instance.currentGameMode = GM_SOLITARY;
+                && DAT_GameSynchronyState.currentGameMode == GM_SKIRMISH_SINGLE_PLAYER) {
+                DAT_GameSynchronyState.currentGameMode = GM_SOLITARY;
             }
 
             // this code is executed when changing menus
             this->currentMenuViewType = this->menuViewToSwitchTo;
             this->activeMenuTab = this->menuTabToSwitchTo;
-            MACRO_CALL_MEMBER(
-                Rendering::ViewportRenderState_Func::resetupViewportThunk, DAT_ViewportRenderState::ptr)();
-            DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
-            DAT_MenuView_TriggerPrepare::instance = TRUE;
-            DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
-            MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
-            MACRO_CALL_MEMBER(UI::MenuHandlerState_Func::setupMenuForRendering, DAT_MenuHandlerState::ptr)(
-                (MenuViewType)this->currentMenuViewType);
-            UI::Menu* const currentMenu = DAT_MenuHandlerState::instance.currentMenu;
+            DAT_ViewportRenderState.resetupViewportThunk();
+            DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
+            DAT_MenuView_TriggerPrepare = TRUE;
+            DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+            DAT_MouseState.resetMouseCursorState();
+            DAT_MenuHandlerState.setupMenuForRendering((MenuViewType)this->currentMenuViewType);
+            UI::Menu* const currentMenu = DAT_MenuHandlerState.currentMenu;
             currentMenu->xPosition = 0;
             currentMenu->yPosition = 0;
-            DAT_MenuHandlerState::instance.x = 0;
-            DAT_MenuHandlerState::instance.y = 0;
+            DAT_MenuHandlerState.x = 0;
+            DAT_MenuHandlerState.y = 0;
 
             // clear the bottom left text tooltip
-            MACRO_CALL_MEMBER(UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                DAT_BottomLeftTextDisplayState::ptr)(0, 0, 0, 0, 50, 0);
-            MACRO_CALL_MEMBER(
-                UI::Drawing::TextureRenderCore_Func::setActiveMenuTabIndexToZero, DAT_TextureRenderCoreObject::ptr)();
+            DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(0, 0, 0, 0, 50, 0);
+            DAT_TextureRenderCoreObject.setActiveMenuTabIndexToZero();
             this->menuSwitchDelay = -1;
             if (this->currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
-                DAT_GameCore::instance.currentlyInGameUnk_0xa4 = TRUE;
+                DAT_GameCore.currentlyInGameUnk_0xa4 = TRUE;
             }
         }
 
@@ -84,14 +80,13 @@ namespace Game {
         }
 
         for (int i = 0; i < 9; ++i) {
-            DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
+            DAT_GameSynchronyState.currentPlayerFullIDArray[i] = -1;
         }
-        DAT_GameSynchronyState::instance.currentPlayerFullIDArray[this->newPlayerID] = 1;
-        if (DAT_ModifierKeyState::instance.shift) {
-            MACRO_CALL_MEMBER(GameStateStructures_Func::changePlayerOwnership, DAT_GameState::ptr)(
-                DAT_GameSynchronyState::instance.currentPlayerSlotID, this->newPlayerID);
+        DAT_GameSynchronyState.currentPlayerFullIDArray[this->newPlayerID] = 1;
+        if (DAT_ModifierKeyState.shift) {
+            DAT_GameState.changePlayerOwnership(DAT_GameSynchronyState.currentPlayerSlotID, this->newPlayerID);
         }
-        DAT_GameSynchronyState::instance.currentPlayerSlotID = this->newPlayerID;
+        DAT_GameSynchronyState.currentPlayerSlotID = this->newPlayerID;
         this->newPlayerID = 0;
     }
 

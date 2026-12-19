@@ -21,22 +21,19 @@ namespace UI {
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectScrollbar(
             int unused, int thumbYPos, int sliderValue, int thumbHeight, BOOLEnum isDragged)
         {
-            if (MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::AModalDialogIsActiveButIsNotQuitting)()) {
+            if (OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                 return;
             }
-            if (DAT_MenuModalComposition1::instance.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE
-                || DAT_MenuModalComposition1::instance.activeModalDialogID
-                    == OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT
-                || DAT_MenuModalComposition1::instance.activeModalDialogID
-                    == OpenSHC::UI::Enums::MMT_EXTENDED_AI_LORD_SELECT) {
-                DAT_ButtonUnknownZero::instance = 1;
+            if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE
+                || DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT
+                || DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_EXTENDED_AI_LORD_SELECT) {
+                DAT_ButtonUnknownZero = 1;
                 return;
             }
-            DAT_ButtonUnknownZero::instance = 0;
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawScrollbar, DAT_PencilRenderCore::ptr)(
-                DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonH::instance, thumbYPos, isDragged, thumbHeight,
-                DAT_ButtonBackgroundBlendStrength::instance);
+            DAT_ButtonUnknownZero = 0;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_PencilRenderCore.drawScrollbar(DAT_ButtonX, DAT_ButtonY, DAT_ButtonH, thumbYPos, isDragged, thumbHeight,
+                DAT_ButtonBackgroundBlendStrength);
         }
 
     }

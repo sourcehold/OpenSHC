@@ -23,12 +23,11 @@ namespace AI {
         int candidateCount = 0;
         int candidates[9];
         for (int i = 1; i < 9; i++) {
-            if ((DAT_GameSynchronyState::instance.currentAIArray[i] != 0
-                    || DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] != -1)
+            if ((DAT_GameSynchronyState.currentAIArray[i] != 0
+                    || DAT_GameSynchronyState.currentPlayerFullIDArray[i] != -1)
                 && i != playerID
-                && DAT_GameState::instance.mapAndTime.playerTeams[i]
-                    == DAT_GameState::instance.mapAndTime.playerTeams[playerID]
-                && DAT_GameState::instance.playerDataArray[i].lordKilledByPlayerID == 0) {
+                && DAT_GameState.mapAndTime.playerTeams[i] == DAT_GameState.mapAndTime.playerTeams[playerID]
+                && DAT_GameState.playerDataArray[i].lordKilledByPlayerID == 0) {
                 candidates[candidateCount] = i;
                 candidateCount++;
             }
@@ -45,27 +44,21 @@ namespace AI {
 
         for (int j = 0; j < candidateCount; j++) {
             int const targetPlayer = candidates[j];
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[targetPlayer] != -1) {
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[targetPlayer] != -1) {
                 // "Goods received from ally"
-                strcpy(DAT_GameSynchronyState::instance.receivedChatMessage,
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        DE::SHCDE::TEXT_ALLIES2, 1));
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-                    DAT_GameSynchronyState::ptr)(targetPlayer, 0);
+                strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 1));
+                DAT_GameSynchronyState.addChatMessageToDisplayList(targetPlayer, 0);
 
                 // "Gold"
-                MACRO_CALL(OS_Func::_sprintf)(DAT_GameSynchronyState::instance.receivedChatMessage, s__d__s___005a7674,
-                    goldPerPlayer,
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
+                OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, s__d__s___005a7674, goldPerPlayer,
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         DE::SHCDE::TEXT_GOODS, Game::Resources::RT_GOLD));
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-                    DAT_GameSynchronyState::ptr)(targetPlayer, playerID);
+                DAT_GameSynchronyState.addChatMessageToDisplayList(targetPlayer, playerID);
             }
 
-            DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
-                -= goldPerPlayer;
-            DAT_GameState::instance.playerDataArray[targetPlayer].currentResources[Game::Resources::RT_GOLD]
-                += goldPerPlayer;
+            DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] -= goldPerPlayer;
+            DAT_GameState.playerDataArray[targetPlayer].currentResources[Game::Resources::RT_GOLD] += goldPerPlayer;
         }
     }
 

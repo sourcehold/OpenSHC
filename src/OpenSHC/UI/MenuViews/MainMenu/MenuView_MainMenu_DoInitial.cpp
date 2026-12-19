@@ -24,31 +24,29 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00424CD0
         void MainMenu::MenuView_MainMenu_DoInitial()
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0,
-                0, DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
-                COL_BLACK::instance.shortValue);
-            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::DrawOuterMenuBorder)();
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                DAT_TextureRenderCoreObject::ptr)(DAT_UnknownGFXIndex::instance,
-                (DAT_WindowAndDirectDraw::instance.resolutionX
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[DAT_UnknownGFXIndex::instance].width)
+            DAT_PencilRenderCore.drawColorBox(
+                0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
+            OpenSHC::UI::MenuViews::General::DrawOuterMenuBorder();
+            DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(DAT_UnknownGFXIndex,
+                (DAT_WindowAndDirectDraw.resolutionX
+                    - DAT_TextureRenderCoreObject.loadedGfxArray[DAT_UnknownGFXIndex].width)
                     / 2,
-                (DAT_WindowAndDirectDraw::instance.resolutionY
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[DAT_UnknownGFXIndex::instance].height)
+                (DAT_WindowAndDirectDraw.resolutionY
+                    - DAT_TextureRenderCoreObject.loadedGfxArray[DAT_UnknownGFXIndex].height)
                     / 2);
-            int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-            int const borderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-            Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+            int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            Menu* const menu = DAT_MenuHandlerState.currentMenu;
             menu->xPosition = borderWidth;
             menu->yPosition = borderHeight;
-            DAT_MenuHandlerState::instance.x = borderWidth;
-            DAT_MenuHandlerState::instance.y = borderHeight;
-            INT_00b95f68::instance = FALSE;
+            DAT_MenuHandlerState.x = borderWidth;
+            DAT_MenuHandlerState.y = borderHeight;
+            INT_00b95f68 = FALSE;
             // "richard_swordswing.bik"
-            MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::playBINK, DAT_BinkControlState::ptr)(0,
-                s_richard_swordswing_bik_005a1fc4, 0, 0, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 508,
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 22, 0);
-            DAT_MainMenuSwingSwordBool::instance = 0;
+            DAT_BinkControlState.playBINK(0, s_richard_swordswing_bik_005a1fc4, 0, 0,
+                DAT_WindowAndDirectDraw.mainMenuBorderWidth + 508, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 22,
+                0);
+            DAT_MainMenuSwingSwordBool = 0;
         }
 
     }

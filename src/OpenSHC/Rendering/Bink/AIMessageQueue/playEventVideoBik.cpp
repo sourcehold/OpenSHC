@@ -27,8 +27,7 @@ namespace Rendering {
                 this->currentMessageText_0x8 = eventText;
                 this->currentMessageUnknownValue_0x4 = 1;
                 this->currentMessageUnknownValue2_0xd4 = 0;
-                MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playVideoOverMap, this)(
-                    eventVideoBik, eventWavFile);
+                this->playVideoOverMap(eventVideoBik, eventWavFile);
             }
         }
 

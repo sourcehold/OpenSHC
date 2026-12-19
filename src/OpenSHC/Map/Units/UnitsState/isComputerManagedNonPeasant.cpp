@@ -20,7 +20,7 @@ namespace Map {
             if (unitType == OpenSHC::Map::Units::UT_PEASANT) {
                 return FALSE;
             }
-            return DAT_UnitPropertiesDefinedData::instance.COMPUTER_MANAGED[unitType] != 0;
+            return DAT_UnitPropertiesDefinedData.COMPUTER_MANAGED[unitType] != 0;
         }
 
     }

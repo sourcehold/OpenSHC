@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B96118
-// StructResolver::Instance<int,12149016>::instance
+// OpenSHC::DAT_IntroBlendStrength
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(int, false, Address::SHC_3BB0A8C1_0x00B96118) DAT_IntroBlendStrength;
+extern int DAT_IntroBlendStrength;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B96118);

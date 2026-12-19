@@ -29,129 +29,117 @@ namespace Map {
             if (recountNow) {
                 counter = 16;
             } else {
-                counter = DAT_TroopValueState::instance.attackInfo.counter;
+                counter = DAT_TroopValueState.attackInfo.counter;
             }
-            DAT_TroopValueState::instance.attackInfo.counter = counter + 1;
-            if (DAT_TroopValueState::instance.attackInfo.counter >= 16) {
-                DAT_TroopValueState::instance.attackInfo.counter = 0;
-                DAT_TroopValueState::instance.attackInfo.lowTroopValueRelated = FALSE;
-                DAT_TroopValueState::instance.attackInfo.size = 0;
-                DAT_TroopValueState::instance.attackInfo.aiTroops = 0;
-                DAT_TroopValueState::instance.attackInfo.attackTribeCount = 0;
-                DAT_TroopValueState::instance.attackInfo.spearmenAndMacemen = 0;
-                DAT_TroopValueState::instance.attackInfo.pikemenSwordsmenAndMore = 0;
-                DAT_TroopValueState::instance.attackInfo.engineers = 0;
-                DAT_TroopValueState::instance.attackInfo.laddermen = 0;
-                DAT_TroopValueState::instance.attackInfo.assassinTribeCount = 0;
-                DAT_TroopValueState::instance.attackInfo.catapults = 0;
-                DAT_TroopValueState::instance.attackInfo.knights = 0;
-                DAT_TroopValueState::instance.attackInfo.ranged = 0;
-                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType), 0,
-                    DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType);
-                for (int tribeID = 1; tribeID < countof(DAT_TribesState::instance.tribes); ++tribeID) {
-                    if (DAT_TribesState::instance.tribes[tribeID].tribeState != Map::Enums::TS_UNUSED) {
+            DAT_TroopValueState.attackInfo.counter = counter + 1;
+            if (DAT_TroopValueState.attackInfo.counter >= 16) {
+                DAT_TroopValueState.attackInfo.counter = 0;
+                DAT_TroopValueState.attackInfo.lowTroopValueRelated = FALSE;
+                DAT_TroopValueState.attackInfo.size = 0;
+                DAT_TroopValueState.attackInfo.aiTroops = 0;
+                DAT_TroopValueState.attackInfo.attackTribeCount = 0;
+                DAT_TroopValueState.attackInfo.spearmenAndMacemen = 0;
+                DAT_TroopValueState.attackInfo.pikemenSwordsmenAndMore = 0;
+                DAT_TroopValueState.attackInfo.engineers = 0;
+                DAT_TroopValueState.attackInfo.laddermen = 0;
+                DAT_TroopValueState.attackInfo.assassinTribeCount = 0;
+                DAT_TroopValueState.attackInfo.catapults = 0;
+                DAT_TroopValueState.attackInfo.knights = 0;
+                DAT_TroopValueState.attackInfo.ranged = 0;
+                DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.aiTribeSizesPerTribeType),
+                    0, DAT_TroopValueState.attackInfo.aiTribeSizesPerTribeType);
+                for (int tribeID = 1; tribeID < countof(DAT_TribesState.tribes); ++tribeID) {
+                    if (DAT_TribesState.tribes[tribeID].tribeState != Map::Enums::TS_UNUSED) {
                         BOOLEnum const fullIDIsMinus1
-                            = MACRO_CALL_MEMBER(Game::GameStateStructures_Func::isFullIDEqualsToMinus1,
-                                DAT_GameState::ptr)(DAT_TribesState::instance.tribes[tribeID].owner);
+                            = DAT_GameState.isFullIDEqualsToMinus1(DAT_TribesState.tribes[tribeID].owner);
                         if (!fullIDIsMinus1) {
-                            if (DAT_TribesState::instance.tribes[tribeID].owner
-                                == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                                DAT_TroopValueState::instance.attackInfo.size
-                                    += DAT_TribesState::instance.tribes[tribeID].size;
+                            if (DAT_TribesState.tribes[tribeID].owner == DAT_GameSynchronyState.currentPlayerSlotID) {
+                                DAT_TroopValueState.attackInfo.size += DAT_TribesState.tribes[tribeID].size;
                             }
                         } else {
-                            DAT_TroopValueState::instance.attackInfo
-                                .aiTribeSizesPerTribeType[DAT_TribesState::instance.tribes[tribeID].tribeType]
-                                += DAT_TribesState::instance.tribes[tribeID].size;
-                            if (DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_ENGINEERS) {
-                                DAT_TroopValueState::instance.attackInfo.engineers++;
-                            } else if (DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_LADDERMEN) {
-                                DAT_TroopValueState::instance.attackInfo.laddermen++;
-                            } else if (DAT_TribesState::instance.tribes[tribeID].tribeType != AITT_BATTERING_RAM
-                                && DAT_TribesState::instance.tribes[tribeID].tribeType != AITT_SIEGE_TOWER
-                                && DAT_TribesState::instance.tribes[tribeID].tribeType != AITT_PORTABLE_SHIELD) {
-                                if (DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_CATAPULT) {
-                                    if (DAT_UnitsState::instance
-                                            .units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID]
+                            DAT_TroopValueState.attackInfo
+                                .aiTribeSizesPerTribeType[DAT_TribesState.tribes[tribeID].tribeType]
+                                += DAT_TribesState.tribes[tribeID].size;
+                            if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ENGINEERS) {
+                                DAT_TroopValueState.attackInfo.engineers++;
+                            } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_LADDERMEN) {
+                                DAT_TroopValueState.attackInfo.laddermen++;
+                            } else if (DAT_TribesState.tribes[tribeID].tribeType != AITT_BATTERING_RAM
+                                && DAT_TribesState.tribes[tribeID].tribeType != AITT_SIEGE_TOWER
+                                && DAT_TribesState.tribes[tribeID].tribeType != AITT_PORTABLE_SHIELD) {
+                                if (DAT_TribesState.tribes[tribeID].tribeType == AITT_CATAPULT) {
+                                    if (DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID]
                                             .stoneAmmunition
                                         > 0) {
-                                        DAT_TroopValueState::instance.attackInfo.catapults++;
+                                        DAT_TroopValueState.attackInfo.catapults++;
                                     }
-                                } else if (DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_TREBUCHET) {
-                                    if (DAT_UnitsState::instance
-                                            .units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID]
+                                } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_TREBUCHET) {
+                                    if (DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID]
                                             .stoneAmmunition
                                         > 0) {
-                                        DAT_TroopValueState::instance.attackInfo.catapults++;
+                                        DAT_TroopValueState.attackInfo.catapults++;
                                     }
-                                } else if (DAT_TribesState::instance.tribes[tribeID].tribeType != AITT_TUNNELERS
-                                    && (DAT_TribesState::instance.tribes[tribeID].tribeType < AITT_DEER
-                                        || DAT_TribesState::instance.tribes[tribeID].tribeType >= AITT_ARAB_ARCHER)) {
-                                    DAT_TroopValueState::instance.attackInfo.aiTroops
-                                        += DAT_TribesState::instance.tribes[tribeID].size;
-                                    DAT_TroopValueState::instance.attackInfo.attackTribeCount++;
-                                    if (DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_SPEARMEN) {
-                                        DAT_TroopValueState::instance.attackInfo.spearmenAndMacemen++;
-                                    } else if (DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_MACEMEN) {
-                                        DAT_TroopValueState::instance.attackInfo.spearmenAndMacemen++;
-                                    } else if (DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_ARAB_SLAVE) {
-                                        DAT_TroopValueState::instance.attackInfo.assassinTribeCount++;
-                                    } else if (DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_PIKEMEN) {
-                                        DAT_TroopValueState::instance.attackInfo.pikemenSwordsmenAndMore++;
-                                    } else if (DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_SWORDSMEN) {
-                                        DAT_TroopValueState::instance.attackInfo.pikemenSwordsmenAndMore++;
-                                    } else if (DAT_TribesState::instance.tribes[tribeID].tribeType
-                                        == AITT_ARAB_SWORDSMAN) {
-                                        DAT_TroopValueState::instance.attackInfo.pikemenSwordsmenAndMore++;
-                                    } else if (DAT_TribesState::instance.tribes[tribeID].tribeType
-                                        == AITT_ARAB_ASSASSIN) {
-                                        DAT_TroopValueState::instance.attackInfo.pikemenSwordsmenAndMore++;
-                                    } else if (DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_KNIGHTS) {
-                                        DAT_TroopValueState::instance.attackInfo.knights++;
-                                    } else if (DAT_TribesState::instance.tribes[tribeID].tribeType
-                                        == AITT_HOPS_FARMER_UNK) {
-                                        DAT_TroopValueState::instance.attackInfo.pikemenSwordsmenAndMore++;
-                                    } else if (DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_ARCHERS
-                                        || DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_CROSSBOWMEN
-                                        || DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_ARAB_ARCHER
-                                        || DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_ARAB_HORSE_ARCHER
-                                        || DAT_TribesState::instance.tribes[tribeID].tribeType == AITT_ARAB_SLINGER
-                                        || DAT_TribesState::instance.tribes[tribeID].tribeType
-                                            == AITT_ARAB_FIRETHROWER) {
-                                        DAT_TroopValueState::instance.attackInfo.ranged++;
+                                } else if (DAT_TribesState.tribes[tribeID].tribeType != AITT_TUNNELERS
+                                    && (DAT_TribesState.tribes[tribeID].tribeType < AITT_DEER
+                                        || DAT_TribesState.tribes[tribeID].tribeType >= AITT_ARAB_ARCHER)) {
+                                    DAT_TroopValueState.attackInfo.aiTroops += DAT_TribesState.tribes[tribeID].size;
+                                    DAT_TroopValueState.attackInfo.attackTribeCount++;
+                                    if (DAT_TribesState.tribes[tribeID].tribeType == AITT_SPEARMEN) {
+                                        DAT_TroopValueState.attackInfo.spearmenAndMacemen++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_MACEMEN) {
+                                        DAT_TroopValueState.attackInfo.spearmenAndMacemen++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_SLAVE) {
+                                        DAT_TroopValueState.attackInfo.assassinTribeCount++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_PIKEMEN) {
+                                        DAT_TroopValueState.attackInfo.pikemenSwordsmenAndMore++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_SWORDSMEN) {
+                                        DAT_TroopValueState.attackInfo.pikemenSwordsmenAndMore++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_SWORDSMAN) {
+                                        DAT_TroopValueState.attackInfo.pikemenSwordsmenAndMore++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_ASSASSIN) {
+                                        DAT_TroopValueState.attackInfo.pikemenSwordsmenAndMore++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_KNIGHTS) {
+                                        DAT_TroopValueState.attackInfo.knights++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_HOPS_FARMER_UNK) {
+                                        DAT_TroopValueState.attackInfo.pikemenSwordsmenAndMore++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARCHERS
+                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_CROSSBOWMEN
+                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_ARCHER
+                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_HORSE_ARCHER
+                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_SLINGER
+                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_FIRETHROWER) {
+                                        DAT_TroopValueState.attackInfo.ranged++;
                                     }
                                 }
                             }
                         }
                     }
                 }
-                if (DAT_TroopValueState::instance.attackInfo.knights) {
-                    if (DAT_TroopValueState::instance.attackInfo.spearmenAndMacemen) {
-                        DAT_TroopValueState::instance.attackInfo.knights = 0;
+                if (DAT_TroopValueState.attackInfo.knights) {
+                    if (DAT_TroopValueState.attackInfo.spearmenAndMacemen) {
+                        DAT_TroopValueState.attackInfo.knights = 0;
                     }
-                    if (DAT_TroopValueState::instance.attackInfo.pikemenSwordsmenAndMore) {
-                        DAT_TroopValueState::instance.attackInfo.knights = 0;
+                    if (DAT_TroopValueState.attackInfo.pikemenSwordsmenAndMore) {
+                        DAT_TroopValueState.attackInfo.knights = 0;
                     }
                 }
                 int aiTroopsLimit = 6;
-                if (!DAT_GameState::instance.mapAndTime.difficulty) {
+                if (!DAT_GameState.mapAndTime.difficulty) {
                     aiTroopsLimit = 3;
                 }
-                if (DAT_TroopValueState::instance.attackInfo.aiTroops <= 0
-                    || DAT_TroopValueState::instance.attackInfo.attackTribeCount <= 0) {
-                    DAT_TroopValueState::instance.attackInfo.lowTroopValueRelated = TRUE;
+                if (DAT_TroopValueState.attackInfo.aiTroops <= 0
+                    || DAT_TroopValueState.attackInfo.attackTribeCount <= 0) {
+                    DAT_TroopValueState.attackInfo.lowTroopValueRelated = TRUE;
                 }
-                if (DAT_TroopValueState::instance.attackInfo.size
-                        > DAT_TroopValueState::instance.attackInfo.aiTroops * 3
-                    && DAT_TroopValueState::instance.attackInfo.aiTroops < aiTroopsLimit) {
-                    MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recountTotalTroopValue, this)();
-                    if (DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[2]
-                            + DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[3]
-                            + DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[4]
-                            + DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[5]
+                if (DAT_TroopValueState.attackInfo.size > DAT_TroopValueState.attackInfo.aiTroops * 3
+                    && DAT_TroopValueState.attackInfo.aiTroops < aiTroopsLimit) {
+                    this->recountTotalTroopValue();
+                    if (DAT_TroopValueState.attackInfo.playerTotalTroopValueArray[2]
+                            + DAT_TroopValueState.attackInfo.playerTotalTroopValueArray[3]
+                            + DAT_TroopValueState.attackInfo.playerTotalTroopValueArray[4]
+                            + DAT_TroopValueState.attackInfo.playerTotalTroopValueArray[5]
                         < 30) {
-                        DAT_TroopValueState::instance.attackInfo.lowTroopValueRelated = TRUE;
+                        DAT_TroopValueState.attackInfo.lowTroopValueRelated = TRUE;
                     }
                 }
             }

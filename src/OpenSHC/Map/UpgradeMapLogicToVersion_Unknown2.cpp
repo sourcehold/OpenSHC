@@ -11,14 +11,14 @@ namespace OpenSHC {
 void Map::UpgradeMapLogicToVersion_Unknown2()
 {
     for (int tile = 0; tile < OpenSHC::Map::MC_MAP_TILES_COUNT; ++tile) {
-        if ((DAT_TileMapState::instance.LogicLayer[tile] & LogicHelpers::L_STAIRS) != 0
-            && DAT_TileMapState::instance.HeightLayer[tile] <= DAT_TileMapState::instance.DefaultHeightLayer[tile]) {
-            DAT_TileMapState::instance.HeightLayer[tile] = DAT_TileMapState::instance.DefaultHeightLayer[tile];
-            DAT_TileMapState::instance.LogicLayer[tile] &= ~LogicHelpers::L_WALL_OR_GATEHOUSE;
-            DAT_TileMapState::instance.LogicLayer[tile] &= ~LogicHelpers::L_CRENEL;
-            DAT_TileMapState::instance.LogicLayer[tile] &= ~LogicHelpers::L_STAIRS;
-            DAT_TileMapState::instance.LogicLayer[tile] &= ~LogicHelpers::L_UNKNOWN_WALL_RELATED;
-            DAT_TileMapState::instance.LogicLayer[tile] &= ~LogicHelpers::L_CRENEL_VARIATIONUnk;
+        if ((DAT_TileMapState.LogicLayer[tile] & LogicHelpers::L_STAIRS) != 0
+            && DAT_TileMapState.HeightLayer[tile] <= DAT_TileMapState.DefaultHeightLayer[tile]) {
+            DAT_TileMapState.HeightLayer[tile] = DAT_TileMapState.DefaultHeightLayer[tile];
+            DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_WALL_OR_GATEHOUSE;
+            DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_CRENEL;
+            DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_STAIRS;
+            DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_UNKNOWN_WALL_RELATED;
+            DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_CRENEL_VARIATIONUnk;
         }
     }
 }

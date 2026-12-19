@@ -24,10 +24,10 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004580C0
     void GameStateStructures::spawnChicken()
     {
-        if (DAT_GameCore::instance.gameMode_2 == GM_EDITOR) {
+        if (DAT_GameCore.gameMode_2 == GM_EDITOR) {
             return;
         }
-        if (DAT_GameCore::instance.gameMode_2 == GM_SIEGE_THAT) {
+        if (DAT_GameCore.gameMode_2 == GM_SIEGE_THAT) {
             return;
         }
         for (int playerID = 1; playerID < 9; ++playerID) {
@@ -52,41 +52,34 @@ namespace Game {
                         wantedChickens = 10;
                     }
                 }
-                if (DAT_GameCore::instance.jokeChickenSpam != 0) {
+                if (DAT_GameCore.jokeChickenSpam != 0) {
                     wantedChickens = 100;
                 }
                 if (this->playerDataArray[playerID].chickenCount2 < wantedChickens) {
-                    int const buildingID
-                        = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::pickARandomBuildingIDOfTheseThreeTypes,
-                            DAT_BuildingsState::ptr)(
-                            playerID, Map::Buildings::BT_BAKERY, Map::Buildings::BT_MILL, Map::Buildings::BT_GRANARY);
-                    if (MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::buildingIsAccessible,
-                            DAT_BuildingsState::ptr)(buildingID, 0)
-                        != 0) {
-                        int const tile
-                            = DAT_ViewportRenderState::instance
-                                  .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY]
-                                  .addXgetTile
-                            + DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
-                        int const chickenUnitID
-                            = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(playerID,
-                                playerID, DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX * 8,
-                                DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY * 8,
-                                DAT_TileMapState::instance.HeightLayer[tile], Map::Units::UT_CHICKEN);
+                    int const buildingID = DAT_BuildingsState.pickARandomBuildingIDOfTheseThreeTypes(
+                        playerID, Map::Buildings::BT_BAKERY, Map::Buildings::BT_MILL, Map::Buildings::BT_GRANARY);
+                    if (DAT_BuildingsState.buildingIsAccessible(buildingID, 0) != 0) {
+                        int const tile = DAT_ViewportRenderState
+                                             .translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
+                                             .addXgetTile
+                            + DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+                        int const chickenUnitID = DAT_UnitsState.spawnUnit(playerID, playerID,
+                            DAT_BuildingsState.buildings[buildingID].buildingEntryX * 8,
+                            DAT_BuildingsState.buildings[buildingID].buildingEntryY * 8,
+                            DAT_TileMapState.HeightLayer[tile], Map::Units::UT_CHICKEN);
                         if (chickenUnitID != 0) {
-                            int const chickenY = DAT_UnitsState::instance.units[chickenUnitID].y;
-                            int const chickenX = DAT_UnitsState::instance.units[chickenUnitID].x;
-                            DAT_UnitsState::instance.units[chickenUnitID].isDisappearingUnk = 1;
-                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                                chickenX, chickenY, DE::SHCDE::FX_CHICKEN_START);
+                            int const chickenY = DAT_UnitsState.units[chickenUnitID].y;
+                            int const chickenX = DAT_UnitsState.units[chickenUnitID].x;
+                            DAT_UnitsState.units[chickenUnitID].isDisappearingUnk = 1;
+                            DAT_SFXState.playSFXAtLocation(chickenX, chickenY, DE::SHCDE::FX_CHICKEN_START);
                         }
                     }
                 } else if (wantedChickens < this->playerDataArray[playerID].chickenCount2) {
-                    for (int unitID = 1; unitID < (int)DAT_UnitsState::instance.maxUnitCount; ++unitID) {
-                        if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
-                            && DAT_UnitsState::instance.units[unitID].owner == playerID
-                            && DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_CHICKEN) {
-                            DAT_UnitsState::instance.units[unitID].state.generic = Map::Units::States::US_DISAPPEAR;
+                    for (int unitID = 1; unitID < (int)DAT_UnitsState.maxUnitCount; ++unitID) {
+                        if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
+                            && DAT_UnitsState.units[unitID].owner == playerID
+                            && DAT_UnitsState.units[unitID].unitType == Map::Units::UT_CHICKEN) {
+                            DAT_UnitsState.units[unitID].state.generic = Map::Units::States::US_DISAPPEAR;
                             break;
                         }
                     }

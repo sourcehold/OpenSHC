@@ -36,35 +36,33 @@ namespace UI {
             int heightMax;
             int heightStart;
             int lineTail;
-            void** repeatedPixelHandlers = TGX_RepeatRunHandlers::instance;
-            void** streamRunHandlers = TGX_StreamRunHandlers::instance;
+            void** repeatedPixelHandlers = TGX_RepeatRunHandlers;
+            void** streamRunHandlers = TGX_StreamRunHandlers;
             if (imageHeight <= 0) {
                 return;
             }
 
-            if (!DAT_TextureRenderCoreObject::instance.isZoom2) {
+            if (!DAT_TextureRenderCoreObject.isZoom2) {
                 switch (this->drawBufferChoiceValue) {
                 case OpenSHC::Rendering::Enums::RT_MAP_GAME:
-                    DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                        = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                    DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                     lineTail = 4056 * 2 - imageWidth * 2;
                     lineStride = 4056 * 2;
                     heightStart = this->mapGameSurfaceHeightRange.start;
                     heightMax = this->mapGameSurfaceHeightRange.end;
                     break;
                 case OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA:
-                    DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                        = AlphaAndButtonSurfaceObj::instance.surfacePtr;
-                    lineTail = AlphaAndButtonSurfaceObj::instance.currentImageWidth * 2 - imageWidth * 2;
-                    lineStride = AlphaAndButtonSurfaceObj::instance.currentImageWidth * 2;
+                    DAT_TextureRenderCoreObject.currentRenderSurface = AlphaAndButtonSurfaceObj.surfacePtr;
+                    lineTail = AlphaAndButtonSurfaceObj.currentImageWidth * 2 - imageWidth * 2;
+                    lineStride = AlphaAndButtonSurfaceObj.currentImageWidth * 2;
                     heightStart = 0;
                     heightMax = imageHeight;
                     break;
                 default:
-                    DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                        = DAT_WindowAndDirectDraw::instance.surfacePointer_screenMenu;
-                    lineTail = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine - imageWidth * 2;
-                    lineStride = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine;
+                    DAT_TextureRenderCoreObject.currentRenderSurface
+                        = DAT_WindowAndDirectDraw.surfacePointer_screenMenu;
+                    lineTail = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine - imageWidth * 2;
+                    lineStride = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine;
                     heightStart = this->screenMenuSurfaceHeightRange.start;
                     heightMax = this->screenMenuSurfaceHeightRange.end;
                     break;
@@ -83,7 +81,7 @@ namespace UI {
                         je fill_tables
                 draw_start:
                         mov esi, imageAddress
-                        mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                        mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                         mov eax, drawX
                         cmp eax, 0
                         jl done
@@ -155,9 +153,9 @@ namespace UI {
                         shl ebx, 16
                         add eax, ebx
                         add esi, 2
-                        jmp TGX_RepeatRunHandlers::instance[ecx*4]
+                        jmp TGX_RepeatRunHandlers[ecx*4]
                 token_stream:
-                        jmp TGX_StreamRunHandlers::instance[ecx*4]
+                        jmp TGX_StreamRunHandlers[ecx*4]
                 stream_run_1:
                         mov ax, word ptr [esi]
                         mov word ptr [edi], ax
@@ -1334,8 +1332,7 @@ namespace UI {
                 }
                 // clang-format on
             } else {
-                DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                    = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                 lineTail = 4056 * 2;
                 lineStride = 4056 * 2;
                 heightStart = this->mapGameSurfaceHeightRange.start;
@@ -1348,7 +1345,7 @@ namespace UI {
                 // clang-format off
                 __asm {
                         mov esi, imageAddress
-                        mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                        mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                         mov eax, drawX
                         cmp eax, 0
                         jl zoom_done

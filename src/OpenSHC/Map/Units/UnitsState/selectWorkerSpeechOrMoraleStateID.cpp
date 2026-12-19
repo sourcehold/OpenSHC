@@ -20,62 +20,61 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053DDD0
         int UnitsState::selectWorkerSpeechOrMoraleStateID(int unitID)
         {
-            int _blockingState
-                = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getWorkerBlockingStateIfStuck, this)(unitID);
+            int _blockingState = this->getWorkerBlockingStateIfStuck(unitID);
             if (_blockingState != 0) {
                 return _blockingState;
             }
             int _rng = this->units[unitID].fixedRng;
             int _rngMod4 = _rng % 4;
-            if (unitID != INT_00ee1038::instance) {
-                INT_00ee1038::instance = unitID;
-                if (DAT_UnitPropertiesDefinedData::instance.field_0x12260 == 25) {
-                    DAT_UnitPropertiesDefinedData::instance.field_0x12260 = 0;
-                    DAT_UnitPropertiesDefinedData::instance.field_0x12264 = 25;
-                    DAT_UnitPropertiesDefinedData::instance.field_0x12268 = 10;
-                } else if (DAT_UnitPropertiesDefinedData::instance.field_0x12264 == 25) {
-                    DAT_UnitPropertiesDefinedData::instance.field_0x12260 = 10;
-                    DAT_UnitPropertiesDefinedData::instance.field_0x12264 = 0;
-                    DAT_UnitPropertiesDefinedData::instance.field_0x12268 = 25;
-                } else if (DAT_UnitPropertiesDefinedData::instance.field_0x12268 == 25) {
-                    DAT_UnitPropertiesDefinedData::instance.field_0x12260 = 25;
-                    DAT_UnitPropertiesDefinedData::instance.field_0x12264 = 10;
-                    DAT_UnitPropertiesDefinedData::instance.field_0x12268 = 0;
+            if (unitID != INT_00ee1038) {
+                INT_00ee1038 = unitID;
+                if (DAT_UnitPropertiesDefinedData.field_0x12260 == 25) {
+                    DAT_UnitPropertiesDefinedData.field_0x12260 = 0;
+                    DAT_UnitPropertiesDefinedData.field_0x12264 = 25;
+                    DAT_UnitPropertiesDefinedData.field_0x12268 = 10;
+                } else if (DAT_UnitPropertiesDefinedData.field_0x12264 == 25) {
+                    DAT_UnitPropertiesDefinedData.field_0x12260 = 10;
+                    DAT_UnitPropertiesDefinedData.field_0x12264 = 0;
+                    DAT_UnitPropertiesDefinedData.field_0x12268 = 25;
+                } else if (DAT_UnitPropertiesDefinedData.field_0x12268 == 25) {
+                    DAT_UnitPropertiesDefinedData.field_0x12260 = 25;
+                    DAT_UnitPropertiesDefinedData.field_0x12264 = 10;
+                    DAT_UnitPropertiesDefinedData.field_0x12268 = 0;
                 }
             }
             int _worstPopularityReason = -1;
             int _worstPopularityValue = 0;
-            for (int i = 0; i < countof(DAT_GameState::instance.mapAndTime.scenarioEventTimers); ++i) {
+            for (int i = 0; i < countof(DAT_GameState.mapAndTime.scenarioEventTimers); ++i) {
                 if (i < 5) {
                     continue;
                 }
                 if ((i > 5 && i < 11) || i == 20 || i > 22) {
                     continue;
                 }
-                if (DAT_GameState::instance.mapAndTime.scenarioEventTimers[i] < 40) {
+                if (DAT_GameState.mapAndTime.scenarioEventTimers[i] < 40) {
                     continue;
                 }
                 if (_worstPopularityReason == -1
-                    || DAT_GameState::instance.mapAndTime.scenarioEventTimers[i] < _worstPopularityValue) {
+                    || DAT_GameState.mapAndTime.scenarioEventTimers[i] < _worstPopularityValue) {
                     _worstPopularityReason = i;
-                    _worstPopularityValue = DAT_GameState::instance.mapAndTime.scenarioEventTimers[i];
+                    _worstPopularityValue = DAT_GameState.mapAndTime.scenarioEventTimers[i];
                 }
             }
             if (_worstPopularityReason != -1) {
-                if (DAT_UnitPropertiesDefinedData::instance.field_0x1225c == _worstPopularityReason) {
-                    ++DAT_00ee1034::instance;
-                    if ((int)DAT_00ee1034::instance >= 2) {
-                        DAT_GameState::instance.mapAndTime.scenarioEventTimers[_worstPopularityReason] = 0;
+                if (DAT_UnitPropertiesDefinedData.field_0x1225c == _worstPopularityReason) {
+                    ++DAT_00ee1034;
+                    if ((int)DAT_00ee1034 >= 2) {
+                        DAT_GameState.mapAndTime.scenarioEventTimers[_worstPopularityReason] = 0;
                     }
                 } else {
-                    DAT_UnitPropertiesDefinedData::instance.field_0x1225c = _worstPopularityReason;
-                    DAT_00ee1034::instance = 0;
+                    DAT_UnitPropertiesDefinedData.field_0x1225c = _worstPopularityReason;
+                    DAT_00ee1034 = 0;
                 }
                 switch (_worstPopularityReason) {
                 case 5:
                     return _rngMod4 + 116;
                 case 11:
-                    return (MACRO_CALL(OpenSHC::Map::Units_Func::CurrentUnitHasHealer)() != FALSE) + 103;
+                    return (OpenSHC::Map::Units::CurrentUnitHasHealer() != FALSE) + 103;
                 case 12:
                     return 121;
                 case 13:
@@ -102,19 +101,17 @@ namespace Map {
             int _bestWeight = 0;
             int _candidateCount = 0;
             int _candidateSpeechID = _worstPopularityReason;
-            if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .totalEnemyUnitsCount
-                    < 10
-                || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER
-                || (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
-                    && DAT_GameCore::instance.missionNumber1to20 >= 16)) {
-                DAT_00ee1030::instance = 0;
+            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].totalEnemyUnitsCount < 10
+                || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER
+                || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
+                    && DAT_GameCore.missionNumber1to20 >= 16)) {
+                DAT_00ee1030 = 0;
             } else {
                 _candidateSpeechID = _rngMod4 + 98;
                 int _startWeight = 80;
-                ++DAT_00ee1030::instance;
-                if ((int)DAT_00ee1030::instance > 2) {
-                    _startWeight = (4 - DAT_00ee1030::instance) * 20;
+                ++DAT_00ee1030;
+                if ((int)DAT_00ee1030 > 2) {
+                    _startWeight = (4 - DAT_00ee1030) * 20;
                     if (_startWeight < 20) {
                         _startWeight = 20;
                     }
@@ -124,33 +121,25 @@ namespace Map {
                 _candidateCount = 100;
             }
             int _weight = 0;
-            if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .rationsSetting
-                == 0) {
+            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting == 0) {
                 _weight = 10;
                 _candidateSpeechID = _rngMod4 + 60;
-            } else if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                           .rationsSetting
-                == 1) {
+            } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting == 1) {
                 _weight = 20;
                 _candidateSpeechID = _rngMod4 + 64;
-            } else if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                           .rationsSetting
-                == 4) {
+            } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting == 4) {
                 _weight = 20;
                 _candidateSpeechID = _rngMod4 + 68;
             }
             if (_weight != 0) {
-                _weight += DAT_UnitPropertiesDefinedData::instance.field_0x12260;
+                _weight += DAT_UnitPropertiesDefinedData.field_0x12260;
                 ++_candidateCount;
                 if (_bestSpeechID == -1 || _weight > _bestWeight) {
                     _bestSpeechID = _candidateSpeechID;
                     _bestWeight = _weight;
                 }
             }
-            int _taxesSetting
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .taxesSetting;
+            int _taxesSetting = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSetting;
             if (_taxesSetting <= 3 || _taxesSetting >= 8) {
                 _weight = 0;
                 if (_taxesSetting == 0) {
@@ -174,7 +163,7 @@ namespace Map {
                 }
                 if (_weight != 0) {
                     ++_candidateCount;
-                    _weight += DAT_UnitPropertiesDefinedData::instance.field_0x12264;
+                    _weight += DAT_UnitPropertiesDefinedData.field_0x12264;
                     if (_bestSpeechID == -1 || _weight > _bestWeight) {
                         _bestSpeechID = _candidateSpeechID;
                         _bestWeight = _weight;
@@ -182,8 +171,7 @@ namespace Map {
                 }
             }
             int _productivity
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .fearFactorProductivityUnk;
+                = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorProductivityUnk;
             _weight = 0;
             if (_productivity < 100) {
                 ++_candidateCount;
@@ -206,10 +194,7 @@ namespace Map {
             }
             if (_productivity > 100) {
                 ++_candidateCount;
-                if (this->units[unitID].productivityDiv100 == 0
-                    || MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::isWorkerAtProductionIdleState, this)(
-                           unitID)
-                        == 0) {
+                if (this->units[unitID].productivityDiv100 == 0 || this->isWorkerAtProductionIdleState(unitID) == 0) {
                     if (_productivity < 110) {
                         _weight = 5;
                         _candidateSpeechID = _rngMod4 + 27;
@@ -251,18 +236,17 @@ namespace Map {
                 }
             }
             if (_productivity > 100 || _weight > 0) {
-                if (_bestSpeechID == -1
-                    || DAT_UnitPropertiesDefinedData::instance.field_0x12268 + _weight > _bestWeight) {
+                if (_bestSpeechID == -1 || DAT_UnitPropertiesDefinedData.field_0x12268 + _weight > _bestWeight) {
                     _bestSpeechID = _candidateSpeechID;
                 }
             }
-            if (_candidateCount == 1 && SEC_RNG::instance.currentNumber1 % 3 == 0) {
+            if (_candidateCount == 1 && SEC_RNG.currentNumber1 % 3 == 0) {
                 _bestSpeechID = 1;
             }
             if (_bestSpeechID == -1) {
                 _bestSpeechID = 1;
             } else if (_candidateSpeechID < 98) {
-                DAT_00ee1030::instance = 0;
+                DAT_00ee1030 = 0;
             }
             return _bestSpeechID;
         }

@@ -25,32 +25,29 @@ namespace UI {
             switch (button) {
             // all of the conditions, or any of them
             case 104:
-                DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                     .data.scenario.allOrAnyCondition ^= 1;
                 return;
             // back to the event's dialog; the auto stop does not stay on beside another condition
             case 37:
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[Game::ScenarioEvents::Enums::SECI_AUTO_STOP]
                         .enabled) {
-                    for (int i = 1; i < countof(DAT_MapPropertiesState::instance
-                                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                                            .data.scenario.conditions);
+                    for (int i = 1;
+                        i < countof(DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                                .data.scenario.conditions);
                         ++i) {
-                        if (DAT_MapPropertiesState::instance
-                                .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.conditions[i]
                                 .enabled) {
-                            DAT_MapPropertiesState::instance
-                                .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                            DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.conditions[Game::ScenarioEvents::Enums::SECI_AUTO_STOP]
                                 .enabled = 0;
                             break;
                         }
                     }
                 }
-                MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
-                    UI::Enums::MMT_NEW_EVENT, FALSE);
+                DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NEW_EVENT, FALSE);
                 return;
             // conditions 20 to 39: the button less 64, then the code of 106 to 125
             case 190:
@@ -95,59 +92,55 @@ namespace UI {
             case 123:
             case 124:
             case 125:
-                DAT_MapPropertiesState::instance.invasionTroopIndex = button - 106;
+                DAT_MapPropertiesState.invasionTroopIndex = button - 106;
                 // through the stored index (through button - 106 again, the match is lost)
-                DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                    .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                    .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                     .enabled = 1;
-                DAT_UnknownTime_01::instance = 0;
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                DAT_UnknownTime_01 = 0;
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                        .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                         .value
-                    < DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionMinValue[DAT_MapPropertiesState::instance.invasionTroopIndex]) {
-                    DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                        .value = DAT_MissionAestheticsDefinedData::instance
-                                     .EventConditionMinValue[DAT_MapPropertiesState::instance.invasionTroopIndex];
+                    < DAT_MissionAestheticsDefinedData
+                        .EventConditionMinValue[DAT_MapPropertiesState.invasionTroopIndex]) {
+                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                        .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
+                        .value = DAT_MissionAestheticsDefinedData
+                                     .EventConditionMinValue[DAT_MapPropertiesState.invasionTroopIndex];
                 }
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionMaxValue[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionMaxValue[DAT_MapPropertiesState.invasionTroopIndex]
                     != 0) {
-                    MACRO_CALL_MEMBER(
-                        UI::MenuModalComposition_Func::setSliderParameters2, DAT_MenuModalComposition2::ptr)(
-                        DAT_MissionAestheticsDefinedData::instance
-                            .EventConditionMinValue[DAT_MapPropertiesState::instance.invasionTroopIndex],
-                        DAT_MissionAestheticsDefinedData::instance
-                            .EventConditionMaxValue[DAT_MapPropertiesState::instance.invasionTroopIndex],
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                    DAT_MenuModalComposition2.setSliderParameters2(
+                        DAT_MissionAestheticsDefinedData
+                            .EventConditionMinValue[DAT_MapPropertiesState.invasionTroopIndex],
+                        DAT_MissionAestheticsDefinedData
+                            .EventConditionMaxValue[DAT_MapPropertiesState.invasionTroopIndex],
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                             .value,
-                        (dword)&DAT_MapPropertiesState::instance
-                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                        (dword)&DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                             .value,
-                        MACRO_CALL(OpenSHC::UI::MenuItems::EditScenario_Func::CaptureCurrentTimeToUnknownTime01));
-                    MACRO_CALL_MEMBER(
-                        UI::MenuModalComposition_Func::setExtraActiveModalDialog, DAT_MenuModalComposition2::ptr)(
-                        UI::Enums::MMT_OVERLAY_SLIDER, DAT_ButtonX::instance + 58, DAT_ButtonY::instance + 28);
+                        OpenSHC::UI::MenuItems::EditScenario::CaptureCurrentTimeToUnknownTime01);
+                    DAT_MenuModalComposition2.setExtraActiveModalDialog(
+                        UI::Enums::MMT_OVERLAY_SLIDER, DAT_ButtonX + 58, DAT_ButtonY + 28);
                 }
                 return;
             // the selected condition off
             case 19:
-                DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                    .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                    .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                     .enabled = 0;
                 return;
             // the selected condition's value one down, not below its minimum
             case 1000:
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                        .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                         .value
-                    > DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionMinValue[DAT_MapPropertiesState::instance.invasionTroopIndex]) {
-                    --DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                          .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                    > DAT_MissionAestheticsDefinedData
+                        .EventConditionMinValue[DAT_MapPropertiesState.invasionTroopIndex]) {
+                    --DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                          .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                           .value;
                 }
                 return;
@@ -156,20 +149,16 @@ namespace UI {
                 // declared before the kind test (declared at its search loop, the match is lost)
                 int optionIndex = 0;
                 // option kinds: 0 none, 1 a list of goods (ResourceType ids, ended by -1), 2 an opponent (0 to 4)
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     == 0) {
                     return;
                 }
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     == 1) {
-                    for (; DAT_MissionAestheticsDefinedData::instance
-                               .EventConditionOptionValues[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                                                          [optionIndex]
-                        != DAT_MapPropertiesState::instance
-                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                    for (; DAT_MissionAestheticsDefinedData
+                               .EventConditionOptionValues[DAT_MapPropertiesState.invasionTroopIndex][optionIndex]
+                        != DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                             .subType;
                         ++optionIndex) {}
                     --optionIndex;
@@ -177,41 +166,36 @@ namespace UI {
                         // 100 is the original's bound: a row's bytes, not its 25 entries (a while loop loses the match)
                         int last = 0;
                         for (; last < 100; ++last) {
-                            if (DAT_MissionAestheticsDefinedData::instance
-                                    .EventConditionOptionValues[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                                                               [last]
+                            if (DAT_MissionAestheticsDefinedData
+                                    .EventConditionOptionValues[DAT_MapPropertiesState.invasionTroopIndex][last]
                                 == -1) {
                                 --last;
                                 break;
                             }
                         }
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                            .subType
-                            = DAT_MissionAestheticsDefinedData::instance
-                                  .EventConditionOptionValues[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                                                             [last];
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
+                            .subType = DAT_MissionAestheticsDefinedData
+                                           .EventConditionOptionValues[DAT_MapPropertiesState.invasionTroopIndex][last];
                     } else {
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                             .subType
-                            = DAT_MissionAestheticsDefinedData::instance
-                                  .EventConditionOptionValues[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                                                             [optionIndex];
+                            = DAT_MissionAestheticsDefinedData
+                                  .EventConditionOptionValues[DAT_MapPropertiesState.invasionTroopIndex][optionIndex];
                     }
                 }
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     == 2) {
-                    --DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                          .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                    --DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                          .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                           .subType;
-                    if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                    if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                             .subType
                         < 0) {
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                             .subType = 4;
                     }
                 }
@@ -219,13 +203,13 @@ namespace UI {
             }
             // the selected condition's value one up, not above its maximum
             case 1001:
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                        .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                         .value
-                    < DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionMaxValue[DAT_MapPropertiesState::instance.invasionTroopIndex]) {
-                    ++DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                          .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                    < DAT_MissionAestheticsDefinedData
+                        .EventConditionMaxValue[DAT_MapPropertiesState.invasionTroopIndex]) {
+                    ++DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                          .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                           .value;
                 }
                 return;
@@ -234,62 +218,54 @@ namespace UI {
             case 2002: {
                 // declared before the kind test (declared at its search loop, the match is lost)
                 int optionIndex = 0;
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     == 0) {
                     return;
                 }
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     == 1) {
                     // a local for the option (compared from the field, the search loses the match)
-                    int option = DAT_MapPropertiesState::instance
-                                     .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                                     .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                    int option = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                                     .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                                      .subType;
                     // an option of 0 is taken as bread, the first entry of every goods list
                     if (option == 0) {
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                             .subType = Game::Resources::RT_BREAD;
                         option = Game::Resources::RT_BREAD;
                     }
-                    for (; DAT_MissionAestheticsDefinedData::instance
-                               .EventConditionOptionValues[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                                                          [optionIndex]
+                    for (; DAT_MissionAestheticsDefinedData
+                               .EventConditionOptionValues[DAT_MapPropertiesState.invasionTroopIndex][optionIndex]
                         != option;
                         ++optionIndex) {}
                     ++optionIndex;
-                    if (DAT_MissionAestheticsDefinedData::instance
-                            .EventConditionOptionValues[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                                                       [optionIndex]
+                    if (DAT_MissionAestheticsDefinedData
+                            .EventConditionOptionValues[DAT_MapPropertiesState.invasionTroopIndex][optionIndex]
                         == -1) {
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                            .subType
-                            = DAT_MissionAestheticsDefinedData::instance
-                                  .EventConditionOptionValues[DAT_MapPropertiesState::instance.invasionTroopIndex][0];
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
+                            .subType = DAT_MissionAestheticsDefinedData
+                                           .EventConditionOptionValues[DAT_MapPropertiesState.invasionTroopIndex][0];
                     } else {
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                             .subType
-                            = DAT_MissionAestheticsDefinedData::instance
-                                  .EventConditionOptionValues[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                                                             [optionIndex];
+                            = DAT_MissionAestheticsDefinedData
+                                  .EventConditionOptionValues[DAT_MapPropertiesState.invasionTroopIndex][optionIndex];
                     }
                 }
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     == 2) {
-                    ++DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                          .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                    ++DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                          .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                           .subType;
-                    if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                    if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                             .subType
                         > 4) {
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                            .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                             .subType = 0;
                     }
                 }
@@ -338,14 +314,14 @@ namespace UI {
             case 5123:
             case 5124:
             case 5125:
-                if (DAT_MenuModalComposition2::instance.activeModalDialogID != UI::Enums::MMT_NONE) {
+                if (DAT_MenuModalComposition2.activeModalDialogID != UI::Enums::MMT_NONE) {
                     return;
                 }
-                if (timeGetTime() - DAT_UnknownTime_01::instance <= 1000 && DAT_UnknownTime_01::instance != 0) {
+                if (timeGetTime() - DAT_UnknownTime_01 <= 1000 && DAT_UnknownTime_01 != 0) {
                     return;
                 }
-                DAT_UnknownTime_01::instance = 0;
-                DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                DAT_UnknownTime_01 = 0;
+                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                     .data.scenario.conditions[button - 5106]
                     .enabled = 0;
                 return;

@@ -30,168 +30,155 @@ namespace Audio {
         {
             int forcedAmbientEventUnk = -1;
             int sortedCount = 0;
-            FLOAT_00b98708::instance = (float)timeGetTime();
-            if (FLOAT_00b98708::instance == FLOAT_00b98704::instance) {
-                FLOAT_00b98704::instance = FLOAT_00b98708::instance - 1.0f;
+            FLOAT_00b98708 = (float)timeGetTime();
+            if (FLOAT_00b98708 == FLOAT_00b98704) {
+                FLOAT_00b98704 = FLOAT_00b98708 - 1.0f;
             }
-            float _fadeDelta = (FLOAT_00b98708::instance - FLOAT_00b98704::instance) * 0.0625f;
+            float _fadeDelta = (FLOAT_00b98708 - FLOAT_00b98704) * 0.0625f;
             if (_fadeDelta > 20.0) {
                 _fadeDelta = 20.0;
             }
-            FLOAT_00b98704::instance = FLOAT_00b98708::instance;
-            if (DAT_SpeechDefinedData::instance.currentStreamID == -1) {
-                DAT_SFXFadeDeltaAccumulator::instance += _fadeDelta;
+            FLOAT_00b98704 = FLOAT_00b98708;
+            if (DAT_SpeechDefinedData.currentStreamID == -1) {
+                DAT_SFXFadeDeltaAccumulator += _fadeDelta;
             } else {
-                DAT_SFXFadeDeltaAccumulator::instance = 0.0;
+                DAT_SFXFadeDeltaAccumulator = 0.0;
             }
-            if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+            if (!DAT_GameCore.getAreWeInAInGameMenu()) {
                 for (int i = 0; i < 10; ++i) {
-                    DAT_SFXAmbientEventCountersRescaled::instance[i] = 0;
+                    DAT_SFXAmbientEventCountersRescaled[i] = 0;
                     this->ambientEventCounters[i][0] = 0;
                 }
-                MACRO_CALL_MEMBER(MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
-                    MSS::enums::SND_STR_SFX_1Unk);
-                DAT_SFXFadeState::instance = SFXFS_IDLE;
-                DAT_SpeechDefinedData::instance.currentStreamID = -1;
+                DAT_SoundSystemState.endSoundStream(MSS::enums::SND_STR_SFX_1Unk);
+                DAT_SFXFadeState = SFXFS_IDLE;
+                DAT_SpeechDefinedData.currentStreamID = -1;
             } else {
                 for (int i = 0; i < 10; ++i) {
                     int _datum = this->ambientEventCounters[i][0];
                     /* These 10 slots appear to be per-frame sound event accumulators (e.g. how many
                        sword clashes, arrows, fire crackles happened this frame), written by other
                        systems and consumed here. */
-                    DAT_SFXAmbientEventCountersRescaled::instance[i] = _datum;
+                    DAT_SFXAmbientEventCountersRescaled[i] = _datum;
                     if (i == 4) {
-                        DAT_SFXAmbientEventCountersRescaled::instance[i] = _datum >> 2;
+                        DAT_SFXAmbientEventCountersRescaled[i] = _datum >> 2;
                     }
                     if (i == 8) {
-                        DAT_SFXAmbientEventCountersRescaled::instance[i] = _datum >> 1;
+                        DAT_SFXAmbientEventCountersRescaled[i] = _datum >> 1;
                     }
                     if (i == 2) {
-                        DAT_SFXAmbientEventCountersRescaled::instance[i] = _datum >> 5;
+                        DAT_SFXAmbientEventCountersRescaled[i] = _datum >> 5;
                     }
                     if (i == 7) {
-                        DAT_SFXAmbientEventCountersRescaled::instance[i] = _datum >> 4;
+                        DAT_SFXAmbientEventCountersRescaled[i] = _datum >> 4;
                     }
                     if (i == 6) {
-                        DAT_SFXAmbientEventCountersRescaled::instance[i] = (_datum > 1) ? 100 : 0;
+                        DAT_SFXAmbientEventCountersRescaled[i] = (_datum > 1) ? 100 : 0;
                     }
-                    if (99 < DAT_SFXAmbientEventCountersRescaled::instance[i]) {
-                        DAT_SFXAmbientEventCountersRescaled::instance[i] = 99;
+                    if (99 < DAT_SFXAmbientEventCountersRescaled[i]) {
+                        DAT_SFXAmbientEventCountersRescaled[i] = 99;
                         if (i == 6) {
-                            DAT_SFXAmbientEventCountersRescaled::instance[i] = 100;
+                            DAT_SFXAmbientEventCountersRescaled[i] = 100;
                         }
                         if (i == 5) {
-                            DAT_SFXAmbientEventCountersRescaled::instance[i] = 101;
+                            DAT_SFXAmbientEventCountersRescaled[i] = 101;
                         }
                     }
                     this->ambientEventCounters[i][0] = 0;
                 }
             }
-            if (DAT_SFXAmbientEventCountersRescaled::instance[7] <= 3
-                || (DAT_SpeechDefinedData::instance.currentStreamID == 6
-                    && DAT_SFXFadeState::instance != SFXFS_FADE_OUT)
-                || DAT_SFXAmbientEventCountersRescaled::instance[6] == 100) {
-                if (10 < DAT_SFXAmbientEventCountersRescaled::instance[8]) {
-                    MACRO_CALL_MEMBER(SFX::SFXState_Func::tweakVolume, this)(
-                        8, _fadeDelta, DAT_SpeechDefinedData::instance.currentStreamID);
+            if (DAT_SFXAmbientEventCountersRescaled[7] <= 3
+                || (DAT_SpeechDefinedData.currentStreamID == 6 && DAT_SFXFadeState != SFXFS_FADE_OUT)
+                || DAT_SFXAmbientEventCountersRescaled[6] == 100) {
+                if (10 < DAT_SFXAmbientEventCountersRescaled[8]) {
+                    this->tweakVolume(8, _fadeDelta, DAT_SpeechDefinedData.currentStreamID);
                 } else {
-                    MACRO_CALL_MEMBER(SFX::SFXState_Func::tweakVolume, this)(
-                        0, _fadeDelta, DAT_SpeechDefinedData::instance.currentStreamID);
+                    this->tweakVolume(0, _fadeDelta, DAT_SpeechDefinedData.currentStreamID);
                 }
-            } else if (DAT_SFXAmbientEventCountersRescaled::instance[7] > 28) {
-                MACRO_CALL_MEMBER(SFX::SFXState_Func::tweakVolume, this)(
-                    7, _fadeDelta, DAT_SpeechDefinedData::instance.currentStreamID);
+            } else if (DAT_SFXAmbientEventCountersRescaled[7] > 28) {
+                this->tweakVolume(7, _fadeDelta, DAT_SpeechDefinedData.currentStreamID);
             } else {
-                MACRO_CALL_MEMBER(SFX::SFXState_Func::tweakVolume, this)(
-                    8, _fadeDelta, DAT_SpeechDefinedData::instance.currentStreamID);
+                this->tweakVolume(8, _fadeDelta, DAT_SpeechDefinedData.currentStreamID);
             }
 
-            if (DAT_SFXFadeState::instance == SFXFS_IDLE || DAT_SpeechDefinedData::instance.currentStreamID != -1) {
-                if (DAT_SFXFadeState::instance == SFXFS_FADE_IN) {
-                    FLOAT_00b986f8::instance += _fadeDelta + _fadeDelta;
-                    if (100.0 < FLOAT_00b986f8::instance) {
-                        DAT_SFXFadeState::instance = 100;
+            if (DAT_SFXFadeState == SFXFS_IDLE || DAT_SpeechDefinedData.currentStreamID != -1) {
+                if (DAT_SFXFadeState == SFXFS_FADE_IN) {
+                    FLOAT_00b986f8 += _fadeDelta + _fadeDelta;
+                    if (100.0 < FLOAT_00b986f8) {
+                        DAT_SFXFadeState = 100;
                     }
-                    if (DAT_SpeechDefinedData::instance.currentStreamID == 6) {
-                        MACRO_CALL_MEMBER(MSS::SoundSystem_Func::setStreamAndSampleVolumeUnk,
-                            DAT_SoundSystemState::ptr)(MSS::enums::SND_STR_SFX_1Unk,
-                            (int)((DAT_SpeechDefinedData::instance.AmbientSounds[4].volumeUnk_0x28
-                                          [DAT_SpeechDefinedData::instance.AmbientSounds[4].variationIndex]
-                                      * FLOAT_00b986f8::instance)
+                    if (DAT_SpeechDefinedData.currentStreamID == 6) {
+                        DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
+                            (int)((DAT_SpeechDefinedData.AmbientSounds[4]
+                                          .volumeUnk_0x28[DAT_SpeechDefinedData.AmbientSounds[4].variationIndex]
+                                      * FLOAT_00b986f8)
                                 / 100.0));
                     }
-                    if (DAT_SpeechDefinedData::instance.currentStreamID == 5) {
-                        MACRO_CALL_MEMBER(MSS::SoundSystem_Func::setStreamAndSampleVolumeUnk,
-                            DAT_SoundSystemState::ptr)(MSS::enums::SND_STR_SFX_1Unk,
-                            (int)((DAT_SpeechDefinedData::instance.AmbientSounds[3].volumeUnk_0x28
-                                          [DAT_SpeechDefinedData::instance.AmbientSounds[3].variationIndex]
-                                      * FLOAT_00b986f8::instance)
+                    if (DAT_SpeechDefinedData.currentStreamID == 5) {
+                        DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
+                            (int)((DAT_SpeechDefinedData.AmbientSounds[3]
+                                          .volumeUnk_0x28[DAT_SpeechDefinedData.AmbientSounds[3].variationIndex]
+                                      * FLOAT_00b986f8)
                                 / 100.0));
                     }
-                    if (!(FLOAT_00b986f8::instance >= 100.0f)) {
+                    if (!(FLOAT_00b986f8 >= 100.0f)) {
                         return;
                     }
-                    DAT_SFXFadeState::instance = SFXFS_IDLE;
+                    DAT_SFXFadeState = SFXFS_IDLE;
                     return;
                 }
-                if (DAT_SFXFadeState::instance == SFXFS_FADE_OUT) {
-                    FLOAT_00b986f8::instance -= 2 * _fadeDelta;
-                    if (FLOAT_00b986f8::instance < 1.0) {
-                        FLOAT_00b986f8::instance = 1.0;
+                if (DAT_SFXFadeState == SFXFS_FADE_OUT) {
+                    FLOAT_00b986f8 -= 2 * _fadeDelta;
+                    if (FLOAT_00b986f8 < 1.0) {
+                        FLOAT_00b986f8 = 1.0;
                     }
-                    if (DAT_SpeechDefinedData::instance.currentStreamID == 6) {
-                        MACRO_CALL_MEMBER(MSS::SoundSystem_Func::setStreamAndSampleVolumeUnk,
-                            DAT_SoundSystemState::ptr)(MSS::enums::SND_STR_SFX_1Unk,
-                            (int)((DAT_SpeechDefinedData::instance.AmbientSounds[4].volumeUnk_0x28
-                                          [DAT_SpeechDefinedData::instance.AmbientSounds[4].variationIndex]
-                                      * FLOAT_00b986f8::instance)
+                    if (DAT_SpeechDefinedData.currentStreamID == 6) {
+                        DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
+                            (int)((DAT_SpeechDefinedData.AmbientSounds[4]
+                                          .volumeUnk_0x28[DAT_SpeechDefinedData.AmbientSounds[4].variationIndex]
+                                      * FLOAT_00b986f8)
                                 / 100.0));
                     }
-                    if (DAT_SpeechDefinedData::instance.currentStreamID == 5) {
-                        MACRO_CALL_MEMBER(MSS::SoundSystem_Func::setStreamAndSampleVolumeUnk,
-                            DAT_SoundSystemState::ptr)(MSS::enums::SND_STR_SFX_1Unk,
-                            (int)((DAT_SpeechDefinedData::instance.AmbientSounds[3].volumeUnk_0x28
-                                          [DAT_SpeechDefinedData::instance.AmbientSounds[3].variationIndex]
-                                      * FLOAT_00b986f8::instance)
+                    if (DAT_SpeechDefinedData.currentStreamID == 5) {
+                        DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
+                            (int)((DAT_SpeechDefinedData.AmbientSounds[3]
+                                          .volumeUnk_0x28[DAT_SpeechDefinedData.AmbientSounds[3].variationIndex]
+                                      * FLOAT_00b986f8)
                                 / 100.0));
                     }
-                    if (FLOAT_00b986f8::instance <= 1.0) {
-                        DAT_SFXFadeState::instance = SFXFS_IDLE;
-                        forcedAmbientEventUnk = DAT_SpeechDefinedData::instance.field_0x49d4b8;
-                        MACRO_CALL_MEMBER(MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
-                            MSS::enums::SND_STR_SFX_1Unk);
-                        DAT_SpeechDefinedData::instance.currentStreamID = -1;
+                    if (FLOAT_00b986f8 <= 1.0) {
+                        DAT_SFXFadeState = SFXFS_IDLE;
+                        forcedAmbientEventUnk = DAT_SpeechDefinedData.field_0x49d4b8;
+                        DAT_SoundSystemState.endSoundStream(MSS::enums::SND_STR_SFX_1Unk);
+                        DAT_SpeechDefinedData.currentStreamID = -1;
                     }
                 }
-                if (DAT_SpeechDefinedData::instance.currentStreamID != -1) {
-                    if (!MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
-                            MSS::enums::SND_STR_SFX_1Unk)) {
-                        DAT_SpeechDefinedData::instance.currentStreamID = -1;
-                    } else if (DAT_SpeechDefinedData::instance.currentStreamID != -1
-                        && DAT_SpeechDefinedData::instance.currentStreamID != 6
-                        && DAT_SpeechDefinedData::instance.currentStreamID != 5) {
+                if (DAT_SpeechDefinedData.currentStreamID != -1) {
+                    if (!DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SFX_1Unk)) {
+                        DAT_SpeechDefinedData.currentStreamID = -1;
+                    } else if (DAT_SpeechDefinedData.currentStreamID != -1 && DAT_SpeechDefinedData.currentStreamID != 6
+                        && DAT_SpeechDefinedData.currentStreamID != 5) {
                         return;
                     }
                 }
             } else {
-                DAT_SFXFadeState::instance = SFXFS_IDLE;
+                DAT_SFXFadeState = SFXFS_IDLE;
             }
 
             PriorityListEntry _prioritySortedList[10];
             for (int ambientEventIndex = 0; ambientEventIndex < 7; ++ambientEventIndex) {
-                if (DAT_SFXAmbientEventCountersRescaled::instance[ambientEventIndex] == 0) {
+                if (DAT_SFXAmbientEventCountersRescaled[ambientEventIndex] == 0) {
                     continue;
                 }
                 if (sortedCount == 0) {
                     _prioritySortedList[sortedCount].index = ambientEventIndex;
                     _prioritySortedList[sortedCount].ambientEventCounterRescaled
-                        = DAT_SFXAmbientEventCountersRescaled::instance[ambientEventIndex];
+                        = DAT_SFXAmbientEventCountersRescaled[ambientEventIndex];
                     ++sortedCount;
                     continue;
                 }
                 int insertIndex = sortedCount;
                 for (int searchIndex = 0; searchIndex < sortedCount; ++searchIndex) {
-                    if (DAT_SFXAmbientEventCountersRescaled::instance[ambientEventIndex]
+                    if (DAT_SFXAmbientEventCountersRescaled[ambientEventIndex]
                         > _prioritySortedList[searchIndex].ambientEventCounterRescaled) {
                         insertIndex = searchIndex;
                         break;
@@ -200,7 +187,7 @@ namespace Audio {
                 if (insertIndex == sortedCount) {
                     _prioritySortedList[sortedCount].index = ambientEventIndex;
                     _prioritySortedList[sortedCount].ambientEventCounterRescaled
-                        = DAT_SFXAmbientEventCountersRescaled::instance[ambientEventIndex];
+                        = DAT_SFXAmbientEventCountersRescaled[ambientEventIndex];
                     ++sortedCount;
                     continue;
                 }
@@ -211,35 +198,32 @@ namespace Audio {
                 }
                 _prioritySortedList[insertIndex].index = ambientEventIndex;
                 _prioritySortedList[insertIndex].ambientEventCounterRescaled
-                    = DAT_SFXAmbientEventCountersRescaled::instance[ambientEventIndex];
+                    = DAT_SFXAmbientEventCountersRescaled[ambientEventIndex];
                 ++sortedCount;
             }
 
-            if ((DAT_SpeechDefinedData::instance.currentStreamID == 6
-                    && DAT_SFXAmbientEventCountersRescaled::instance[6] == 0)
-                || (DAT_SpeechDefinedData::instance.currentStreamID == 5
-                    && DAT_SFXAmbientEventCountersRescaled::instance[5] == 0)) {
-                if (DAT_SFXFadeState::instance == SFXFS_FADE_OUT) {
+            if ((DAT_SpeechDefinedData.currentStreamID == 6 && DAT_SFXAmbientEventCountersRescaled[6] == 0)
+                || (DAT_SpeechDefinedData.currentStreamID == 5 && DAT_SFXAmbientEventCountersRescaled[5] == 0)) {
+                if (DAT_SFXFadeState == SFXFS_FADE_OUT) {
                     return;
                 }
-                FLOAT_00b986f8::instance = 100.0;
-                DAT_SFXFadeState::instance = SFXFS_FADE_OUT;
-                DAT_SpeechDefinedData::instance.field_0x49d4b8 = 0xffffffff;
+                FLOAT_00b986f8 = 100.0;
+                DAT_SFXFadeState = SFXFS_FADE_OUT;
+                DAT_SpeechDefinedData.field_0x49d4b8 = 0xffffffff;
                 return;
             }
             if (sortedCount == 0) {
                 return;
             }
-            if (DAT_SpeechDefinedData::instance.currentStreamID == 5
-                && DAT_SFXAmbientEventCountersRescaled::instance[5] > 8) {
+            if (DAT_SpeechDefinedData.currentStreamID == 5 && DAT_SFXAmbientEventCountersRescaled[5] > 8) {
                 return;
             }
             int _pick = _prioritySortedList[0].index;
             if (_pick != 6) {
                 if (forcedAmbientEventUnk > -1) {
-                    if (0 < DAT_SFXAmbientEventCountersRescaled::instance[forcedAmbientEventUnk]
+                    if (0 < DAT_SFXAmbientEventCountersRescaled[forcedAmbientEventUnk]
                         && (_prioritySortedList[0].ambientEventCounterRescaled
-                               - DAT_SFXAmbientEventCountersRescaled::instance[forcedAmbientEventUnk])
+                               - DAT_SFXAmbientEventCountersRescaled[forcedAmbientEventUnk])
                             < 40) {
                         // the original reads the forced event back from its stack slot here
                         _pick = *(int volatile*)&forcedAmbientEventUnk;
@@ -251,68 +235,66 @@ namespace Audio {
                             >= 20) {
                             continue;
                         }
-                        MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
-                        if (!(SEC_RNG::instance.currentNumber1 & 1)) {
+                        SEC_RNG.nextRandomNumber1();
+                        if (!(SEC_RNG.currentNumber1 & 1)) {
                             continue;
                         }
                         _pick = _prioritySortedList[i].index;
                     }
                 }
             }
-            if (_pick == DAT_SpeechDefinedData::instance.currentStreamID) {
+            if (_pick == DAT_SpeechDefinedData.currentStreamID) {
                 return;
             }
-            if (_pick == 4 && DAT_LandscapeState::instance.wind.valueIs2 == 0
-                && DAT_LandscapeState::instance.wind.valueIs1 == 0) {
+            if (_pick == 4 && DAT_LandscapeState.wind.valueIs2 == 0 && DAT_LandscapeState.wind.valueIs1 == 0) {
                 return;
             }
-            if (DAT_SFXFadeDeltaAccumulator::instance < 300.0 && _pick != 6 && _pick != 5) {
+            if (DAT_SFXFadeDeltaAccumulator < 300.0 && _pick != 6 && _pick != 5) {
                 if (_pick != 4) {
                     return;
                 }
-                if (DAT_SFXFadeDeltaAccumulator::instance < 150.0) {
+                if (DAT_SFXFadeDeltaAccumulator < 150.0) {
                     return;
                 }
             }
-            if (DAT_SpeechDefinedData::instance.currentStreamID != 6
-                && DAT_SpeechDefinedData::instance.currentStreamID != 5) {
+            if (DAT_SpeechDefinedData.currentStreamID != 6 && DAT_SpeechDefinedData.currentStreamID != 5) {
                 switch (_pick) {
                 case 4:
-                    if (DAT_LandscapeState::instance.wind.valueIs2 != 0) {
-                        MACRO_CALL_MEMBER(SFX::SFXState_Func::playAmbientSoundStreamUnk, this)(ASFXT_WIND_1);
-                    } else if (DAT_LandscapeState::instance.wind.valueIs1 != 0) {
-                        MACRO_CALL_MEMBER(SFX::SFXState_Func::playAmbientSoundStreamUnk, this)(ASFXT_WIND_0);
+                    if (DAT_LandscapeState.wind.valueIs2 != 0) {
+                        this->playAmbientSoundStreamUnk(ASFXT_WIND_1);
+                    } else if (DAT_LandscapeState.wind.valueIs1 != 0) {
+                        this->playAmbientSoundStreamUnk(ASFXT_WIND_0);
                     }
-                    DAT_SpeechDefinedData::instance.currentStreamID = 4;
+                    DAT_SpeechDefinedData.currentStreamID = 4;
                     return;
                 case 2:
-                    MACRO_CALL_MEMBER(SFX::SFXState_Func::playAmbientSoundStreamUnk, this)(ASFXT_UNKNOWN);
-                    DAT_SpeechDefinedData::instance.currentStreamID = 2;
+                    this->playAmbientSoundStreamUnk(ASFXT_UNKNOWN);
+                    DAT_SpeechDefinedData.currentStreamID = 2;
                     return;
                 case 5:
-                    MACRO_CALL_MEMBER(SFX::SFXState_Func::playAmbientSoundStreamUnk, this)(ASFXT_HEAVY);
-                    DAT_SpeechDefinedData::instance.currentStreamID = 5;
-                    FLOAT_00b986f8::instance = 1.0;
-                    DAT_SFXFadeState::instance = SFXFS_FADE_IN;
-                    DAT_SoundSystemState::instance.streamFileVolumeNextUnk_0x48[1] = 1;
+                    this->playAmbientSoundStreamUnk(ASFXT_HEAVY);
+                    DAT_SpeechDefinedData.currentStreamID = 5;
+                    FLOAT_00b986f8 = 1.0;
+                    DAT_SFXFadeState = SFXFS_FADE_IN;
+                    DAT_SoundSystemState.streamFileVolumeNextUnk_0x48[1] = 1;
                     return;
                 case 6:
-                    MACRO_CALL_MEMBER(SFX::SFXState_Func::playAmbientSoundStreamUnk, this)(ASFXT_BATTLE_OR_INTENSE);
-                    DAT_SpeechDefinedData::instance.currentStreamID = 6;
-                    FLOAT_00b986f8::instance = 1.0;
-                    DAT_SFXFadeState::instance = SFXFS_FADE_IN;
-                    DAT_SoundSystemState::instance.streamFileVolumeNextUnk_0x48[1] = 1;
+                    this->playAmbientSoundStreamUnk(ASFXT_BATTLE_OR_INTENSE);
+                    DAT_SpeechDefinedData.currentStreamID = 6;
+                    FLOAT_00b986f8 = 1.0;
+                    DAT_SFXFadeState = SFXFS_FADE_IN;
+                    DAT_SoundSystemState.streamFileVolumeNextUnk_0x48[1] = 1;
                     return;
                 default:
                     return;
                 }
             }
-            if (DAT_SFXFadeState::instance == SFXFS_FADE_OUT) {
+            if (DAT_SFXFadeState == SFXFS_FADE_OUT) {
                 return;
             }
-            FLOAT_00b986f8::instance = 100.0;
-            DAT_SpeechDefinedData::instance.field_0x49d4b8 = _pick;
-            DAT_SFXFadeState::instance = SFXFS_FADE_OUT;
+            FLOAT_00b986f8 = 100.0;
+            DAT_SpeechDefinedData.field_0x49d4b8 = _pick;
+            DAT_SFXFadeState = SFXFS_FADE_OUT;
         }
 
     }

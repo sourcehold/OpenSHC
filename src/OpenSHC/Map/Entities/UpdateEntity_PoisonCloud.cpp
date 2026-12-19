@@ -13,66 +13,54 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00401FF0
     void Entities::UpdateEntity_PoisonCloud()
     {
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = -1;
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_2++;
-        short const animFrame
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = -1;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2++;
+        short const animFrame = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
         if (animFrame < 8) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-                = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2RelatedOffset
-                - animFrame + 15;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+                = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset - animFrame + 15;
         } else if (animFrame > 1016) {
             if (animFrame == 1024) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState
                     = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
             } else {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-                    = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2RelatedOffset
-                    + animFrame - 1008;
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
-                    = (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
-                          - 1016)
-                    * 4;
-                if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength > 31) {
-                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 31;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+                    = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset + animFrame - 1008;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength
+                    = (DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated - 1016) * 4;
+                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength > 31) {
+                    DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = 31;
                 }
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
-                    = -1 - DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength
+                    = -1 - DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength;
             }
         } else {
             if (animFrame >= 16) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 8;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 8;
             }
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-                = (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_1
-                      + DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
-                          .unknownAnimationFrameRelated
-                      - 8)
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+                = (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_1
+                      + DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated - 8)
                     % 8
-                + DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2RelatedOffset;
-            if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_2 >= 800) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
-                    = 1016;
+                + DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset;
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2 >= 800) {
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 1016;
             }
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].imageID
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 + 16;
-        short const linkedID
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownDistanceRelatedValue;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].imageID
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 + 16;
+        short const linkedID = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownDistanceRelatedValue;
         if (linkedID != 0) {
-            if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].uidRef
-                == DAT_EntityState::instance.entityArray[linkedID].uid) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                    DAT_DirectionAlgorithmState::ptr)(DAT_EntityState::instance.entityArray[linkedID].xPosition,
-                    DAT_EntityState::instance.entityArray[linkedID].yPosition,
-                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].xPosition,
-                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].yPosition);
-                if (DAT_DirectionAlgorithmState::instance.distanceHigh >= 7) {
-                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownDistanceRelatedValue
-                        = 0;
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].uidRef == DAT_EntityState.entityArray[linkedID].uid) {
+                DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(DAT_EntityState.entityArray[linkedID].xPosition,
+                    DAT_EntityState.entityArray[linkedID].yPosition,
+                    DAT_EntityState.entityArray[DAT_CurrentEntityID].xPosition,
+                    DAT_EntityState.entityArray[DAT_CurrentEntityID].yPosition);
+                if (DAT_DirectionAlgorithmState.distanceHigh >= 7) {
+                    DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownDistanceRelatedValue = 0;
                 }
             } else {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownDistanceRelatedValue = 0;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownDistanceRelatedValue = 0;
             }
         }
     }

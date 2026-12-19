@@ -20,36 +20,32 @@ namespace Map {
         {
             int closestBuildingID = 0;
             int closestDistance = 1000;
-            int const fromArea
-                = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
+            int const fromArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[unitID].tile];
             for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
                 if (this->buildings[buildingID].logicalState == 0
                     || this->buildings[buildingID].logicalState == BLS_REMOVE) {
                     continue;
                 }
-                if (DAT_GameState::instance.mapAndTime.playerTeams[this->buildings[buildingID].owner]
-                    != DAT_GameState::instance.mapAndTime.playerTeams[DAT_UnitsState::instance.units[unitID].owner]) {
+                if (DAT_GameState.mapAndTime.playerTeams[this->buildings[buildingID].owner]
+                    != DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[unitID].owner]) {
                     continue;
                 }
                 if (this->buildings[buildingID].fireDuration == 0) {
                     continue;
                 }
-                MACRO_CALL_MEMBER(Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                    DAT_DirectionAlgorithmState::ptr)(DAT_UnitsState::instance.units[unitID].x,
-                    DAT_UnitsState::instance.units[unitID].y, this->buildings[buildingID].buildingEntryX,
+                DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(DAT_UnitsState.units[unitID].x,
+                    DAT_UnitsState.units[unitID].y, this->buildings[buildingID].buildingEntryX,
                     this->buildings[buildingID].buildingEntryY);
-                if (DAT_DirectionAlgorithmState::instance.distanceHigh >= closestDistance) {
+                if (DAT_DirectionAlgorithmState.distanceHigh >= closestDistance) {
                     continue;
                 }
                 int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[this->buildings[buildingID].buildingEntryY]
-                          .addXgetTile
+                    = DAT_ViewportRenderState.translationMatrix[this->buildings[buildingID].buildingEntryY].addXgetTile
                     + this->buildings[buildingID].buildingEntryX;
-                if (MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                        DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[unitID].owner, fromArea,
-                        DAT_TileMapState::instance.PathConnectionLayer[tile], 0)
+                if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                        DAT_UnitsState.units[unitID].owner, fromArea, DAT_TileMapState.PathConnectionLayer[tile], 0)
                     != 0) {
-                    closestDistance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                    closestDistance = DAT_DirectionAlgorithmState.distanceHigh;
                     closestBuildingID = buildingID;
                 }
             }

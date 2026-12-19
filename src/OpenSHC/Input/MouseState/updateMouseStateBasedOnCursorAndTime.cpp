@@ -47,16 +47,16 @@ namespace Input {
         this->cursorPosX = _cursorPos.x;
         this->cursorPosY = _cursorPos.y;
         if (this->cursorPosX <= 0) {
-            DAT_ScrollingHandler::instance.scrollLeft = TRUE;
+            DAT_ScrollingHandler.scrollLeft = TRUE;
         }
-        if (this->cursorPosX >= DAT_WindowAndDirectDraw::instance.screenHorizontalResolutionInPixels - 1) {
-            DAT_ScrollingHandler::instance.scrollRight = TRUE;
+        if (this->cursorPosX >= DAT_WindowAndDirectDraw.screenHorizontalResolutionInPixels - 1) {
+            DAT_ScrollingHandler.scrollRight = TRUE;
         }
         if (this->cursorPosY <= 0) {
-            DAT_ScrollingHandler::instance.scrollUp = TRUE;
+            DAT_ScrollingHandler.scrollUp = TRUE;
         }
-        if (this->cursorPosY >= DAT_WindowAndDirectDraw::instance.screenVerticalResolutionInPixels - 1) {
-            DAT_ScrollingHandler::instance.scrollDown = TRUE;
+        if (this->cursorPosY >= DAT_WindowAndDirectDraw.screenVerticalResolutionInPixels - 1) {
+            DAT_ScrollingHandler.scrollDown = TRUE;
         }
 
         if (this->mouseClickTypes & Mouse::CTBME_RIGHT_DOWN) {

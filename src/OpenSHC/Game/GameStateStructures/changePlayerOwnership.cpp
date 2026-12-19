@@ -18,18 +18,12 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00457A70
     void GameStateStructures::changePlayerOwnership(int fromPlayer, int toPlayer)
     {
-        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::transferNonCourtUnitsToPlayer, DAT_UnitsState::ptr)(
-            fromPlayer, toPlayer);
-        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::copyPlayerDataArrayValues, DAT_BuildingsState::ptr)(
-            fromPlayer, toPlayer);
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::reassignOwnerForTribesOfBehaviorType2, DAT_TribesState::ptr)(
-            fromPlayer, toPlayer);
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::reassignWallOwnershipForPlayer, DAT_TileMapState::ptr)(
-            fromPlayer, toPlayer);
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::setMoatOwnerForAllMatching, DAT_TileMapState::ptr)(
-            fromPlayer, toPlayer);
-        MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::reassignEntitiesOwner, DAT_EntityState::ptr)(
-            fromPlayer, toPlayer);
+        DAT_UnitsState.transferNonCourtUnitsToPlayer(fromPlayer, toPlayer);
+        DAT_BuildingsState.copyPlayerDataArrayValues(fromPlayer, toPlayer);
+        DAT_TribesState.reassignOwnerForTribesOfBehaviorType2(fromPlayer, toPlayer);
+        DAT_TileMapState.reassignWallOwnershipForPlayer(fromPlayer, toPlayer);
+        DAT_TileMapState.setMoatOwnerForAllMatching(fromPlayer, toPlayer);
+        DAT_EntityState.reassignEntitiesOwner(fromPlayer, toPlayer);
     }
 
 }

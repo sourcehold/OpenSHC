@@ -14,12 +14,11 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00522950
         int TribesState::createPlayerTribe(int playerID, undefined4 one, int tribeID)
         {
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(Tribe), '\0', &this->tribes[tribeID]);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(Tribe), '\0', &this->tribes[tribeID]);
             this->tribes[tribeID].tribeState = 2;
             this->tribes[tribeID].owner = playerID;
-            this->tribes[tribeID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
-            DAT_GameCore::instance.uniqueGameObjectTracker++;
+            this->tribes[tribeID].uid = DAT_GameCore.uniqueGameObjectTracker;
+            DAT_GameCore.uniqueGameObjectTracker++;
             this->tribes[tribeID].tribeType = 0;
             this->tribes[tribeID].field_0x1c = 0;
             this->tribes[tribeID].field_0x1e = 0;

@@ -14,13 +14,13 @@ namespace Text {
         int finishedParsing = FALSE;
         int quoteActive = FALSE;
         int reachedWEOF = FALSE;
-        wchar_t* bufferPtr = HLP_WCHAR_Buffer::instance;
+        wchar_t* bufferPtr = HLP_WCHAR_Buffer;
         while (!reachedWEOF) {
             if (finishedParsing) {
-                return HLP_WCHAR_Buffer::instance;
+                return HLP_WCHAR_Buffer;
             }
 
-            int readWChar = MACRO_CALL(OS_Func::_fgetwc)(filePointer);
+            int readWChar = OS::_fgetwc(filePointer);
             switch (readWChar) {
             case L'"':
                 quoteActive ^= TRUE;
@@ -33,7 +33,7 @@ namespace Text {
                 if (!quoteActive) {
                     int consumed = FALSE;
                     while (!reachedWEOF && !consumed) {
-                        readWChar = MACRO_CALL(OS_Func::_fgetwc)(filePointer);
+                        readWChar = OS::_fgetwc(filePointer);
 
                         if (readWChar == WEOF) {
                             reachedWEOF = TRUE;
@@ -42,7 +42,7 @@ namespace Text {
 
                         switch (readWChar) {
                         default:
-                            MACRO_CALL(OS_Func::_fseek)(filePointer, -2, FILE_CURRENT);
+                            OS::_fseek(filePointer, -2, FILE_CURRENT);
                         case L'>':
                             consumed = true;
                         case L'\t':

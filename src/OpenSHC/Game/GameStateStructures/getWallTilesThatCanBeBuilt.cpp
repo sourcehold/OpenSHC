@@ -13,8 +13,8 @@ namespace Game {
     int GameStateStructures::getWallTilesThatCanBeBuilt(int playerID, int wallMaterial)
     {
         int wallTiles = 0;
-        if (!DAT_GameCore::instance.solitaryAllBuildingsAreFree && DAT_GameCore::instance.gameMode_2 != GM_EDITOR) {
-            if (DAT_GameCore::instance.gameMode_2 == GM_SIEGE_THAT) {
+        if (!DAT_GameCore.solitaryAllBuildingsAreFree && DAT_GameCore.gameMode_2 != GM_EDITOR) {
+            if (DAT_GameCore.gameMode_2 == GM_SIEGE_THAT) {
                 return this->playerDataArray[playerID].startResources[Resources::RT_STONE];
             }
             if (wallMaterial == Resources::RT_STONE) {

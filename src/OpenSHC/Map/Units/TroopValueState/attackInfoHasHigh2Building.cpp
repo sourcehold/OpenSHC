@@ -16,7 +16,7 @@ namespace Map {
         BOOLEnum TroopValueState::attackInfoHasHigh2Building(int buildingID)
         {
             for (int i = 0; i < 1000; ++i) {
-                if (buildingID == DAT_TroopValueState::instance.attackInfo.high2ValuesArray[i].buildingID) {
+                if (buildingID == DAT_TroopValueState.attackInfo.high2ValuesArray[i].buildingID) {
                     return TRUE;
                 }
             }

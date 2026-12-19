@@ -6,7 +6,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00500720
     void TileMapState::setMoatVisualStateAtTile(int tile, undefined4 zeroOrTwo)
     {
-        int const moatID = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::returnOwnedMoatAtTile, this)(tile);
+        int const moatID = this->returnOwnedMoatAtTile(tile);
         if (moatID != 0) {
             this->moats[moatID].zeroOrTwo = zeroOrTwo;
         }

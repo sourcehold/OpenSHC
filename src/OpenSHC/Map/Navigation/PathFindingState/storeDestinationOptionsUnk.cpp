@@ -20,17 +20,14 @@ namespace Map {
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                uint x = _tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-                if (DAT_TileMapState::instance.CertainPathLayer[_tile] != 100) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::PathFindingState_Func::budgetFloodFillOnCertainPathLayer, this)(
-                        x, y, 100, 30);
-                    DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[signpostID][_destinationCount].x = x;
-                    DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[signpostID][_destinationCount].y = y;
+                uint x = _tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
+                if (DAT_TileMapState.CertainPathLayer[_tile] != 100) {
+                    this->budgetFloodFillOnCertainPathLayer(x, y, 100, 30);
+                    DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[signpostID][_destinationCount].x = x;
+                    DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[signpostID][_destinationCount].y = y;
                     _destinationCount += 1;
                 }
-                if (_destinationCount
-                    >= countof(DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[signpostID])) {
+                if (_destinationCount >= countof(DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[signpostID])) {
                     return;
                 }
                 this->searchQueue.readIndex += 1;

@@ -45,14 +45,11 @@ namespace Synchrony {
         }
         if (!this->flag_0x7aad8) {
             if (wasMatching
-                && (this->DAT_MultiplayerGameVersions[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    > lowestVersion)) {
+                && (this->DAT_MultiplayerGameVersions[DAT_GameSynchronyState.currentPlayerSlotID] > lowestVersion)) {
                 // "Someone has an old version, please get him or her to upgrade"
-                strcpy(DAT_GameSynchronyState::instance.receivedChatMessage,
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        DE::SHCDE::TEXT_MP_VERSION_CONTROL, 2));
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-                    DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.DAT_GameCommandParam0, 0);
+                strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MP_VERSION_CONTROL, 2));
+                DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.DAT_GameCommandParam0, 0);
                 int savedReceivers[9];
                 for (int receiver = 0; receiver < 9; ++receiver) {
                     savedReceivers[receiver] = this->DAT_ChatMessageReceiverArray[receiver];
@@ -60,35 +57,27 @@ namespace Synchrony {
                     // fixme: player is always 9 here, so this reads currentPlayerFullIDArray[9], one past the end,
                     // which is DAT_CurrentPlayerFullIDArray2[0], not the receiver's slot
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->DAT_MultiplayerGameVersions[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                        && this->DAT_MultiplayerGameVersions[DAT_GameSynchronyState.currentPlayerSlotID]
                             > this->DAT_MultiplayerGameVersions[receiver]) {
                         this->DAT_ChatMessageReceiverArray[receiver] = 1;
                     }
                 }
                 this->DAT_ChatTauntOrMessage = 0;
                 char currentText[100];
-                strcpy(currentText,
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getCurrentText, DAT_UserTextHandlerState::ptr)());
+                strcpy(currentText, DAT_UserTextHandlerState.getCurrentText());
                 // "You have an old version, please upgrade to the latest version"
-                char* const oldVersionText = MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_MP_VERSION_CONTROL, 1);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::setTextEntryAndUpdateCursor,
-                    DAT_UserTextHandlerState::ptr)(4, oldVersionText);
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Synchrony::GCT_TAUNT_OR_CHAT);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::setTextEntryAndUpdateCursor,
-                    DAT_UserTextHandlerState::ptr)(4, currentText);
+                char* const oldVersionText
+                    = DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MP_VERSION_CONTROL, 1);
+                DAT_UserTextHandlerState.setTextEntryAndUpdateCursor(4, oldVersionText);
+                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_TAUNT_OR_CHAT);
+                DAT_UserTextHandlerState.setTextEntryAndUpdateCursor(4, currentText);
                 for (int receiver = 0; receiver < 9; ++receiver) {
                     this->DAT_ChatMessageReceiverArray[receiver] = savedReceivers[receiver];
                 }
             }
-            if (DAT_GameSynchronyState::instance
-                    .DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                != 0) {
-                DAT_GameSynchronyState::instance
-                    .DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 0;
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
+            if (DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID] != 0) {
+                DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID] = 0;
+                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
             }
         }
     }

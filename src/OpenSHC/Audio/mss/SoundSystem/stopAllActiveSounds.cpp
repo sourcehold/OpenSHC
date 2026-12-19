@@ -18,8 +18,8 @@ namespace Audio {
             this->streamFlagsUnkAndLoopCount_0x34[3] &= ~FLAG_SOUND_UNINTERRUPTABLE;
             this->streamFlagsUnkAndLoopCount_0x34[4] &= ~FLAG_SOUND_UNINTERRUPTABLE;
             // Strangely only produces matching code if not using "this"
-            MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(enums::SND_STR_SPEECH_1);
-            MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(enums::SND_STR_SPEECH_2);
+            DAT_SoundSystemState.endSoundStream(enums::SND_STR_SPEECH_1);
+            DAT_SoundSystemState.endSoundStream(enums::SND_STR_SPEECH_2);
             for (int i = 1; i < 32; ++i) {
                 AIL_end_sample(this->sample[i]);
                 this->sampleSoundIndex_0x20c[i] = 0;

@@ -15,9 +15,8 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004246E0
         void AlphaAndButtonSurface::renderNonInteractingButtonBackground(int blendStrength)
         {
-            DAT_ButtonCurrentlyInteracting::instance = FALSE;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton, this)(
-                blendStrength, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+            DAT_ButtonCurrentlyInteracting = FALSE;
+            this->renderBasicButton(blendStrength, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
         }
 
     }

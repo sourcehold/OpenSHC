@@ -21,17 +21,15 @@ namespace Map {
         int index = 0;
         x -= radius;
         y -= radius;
-        for (int xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].x; xOffset != -1;
-            xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].x) {
-            int const yOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].y;
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[yOffset + y].addXgetTile + xOffset + x;
+        for (int xOffset = DAT_TerrainDefinedData.field_0x2764[radius][index].x; xOffset != -1;
+            xOffset = DAT_TerrainDefinedData.field_0x2764[radius][index].x) {
+            int const yOffset = DAT_TerrainDefinedData.field_0x2764[radius][index].y;
+            int const tile = DAT_ViewportRenderState.translationMatrix[yOffset + y].addXgetTile + xOffset + x;
             if ((this->LogicLayer[tile] & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) == 0
                 && (index & 1) == 0) {
                 int const frame
-                    = (DAT_TileMapState::instance.cursorOverlayAnimationFrame + yOffset + xOffset + index + x + y - 1)
-                    % 16;
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(
+                    = (DAT_TileMapState.cursorOverlayAnimationFrame + yOffset + xOffset + index + x + y - 1) % 16;
+                DAT_ViewportRenderState.createFloatingLayerElement(
                     OpenSHC::IO::Graphics::GID_FLOATS_NEW, frame + 229, 16, 14, tile, 0x100021);
             }
             index++;

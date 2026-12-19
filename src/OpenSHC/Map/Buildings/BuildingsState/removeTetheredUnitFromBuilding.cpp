@@ -11,13 +11,13 @@ namespace Map {
         {
             for (int slot = 0; slot < 4; ++slot) {
                 if (this->buildings[buildingID].insideUnitID[slot] == unitID
-                    && this->buildings[buildingID].insideUnitUID[slot] == DAT_UnitsState::instance.units[unitID].uid) {
+                    && this->buildings[buildingID].insideUnitUID[slot] == DAT_UnitsState.units[unitID].uid) {
                     this->buildings[buildingID].numberOfAnimals -= 1;
                     this->buildings[buildingID].insideUnitID[slot] = 0;
                     this->buildings[buildingID].insideUnitUID[slot] = 0;
                 }
             }
-            MACRO_CALL_MEMBER(BuildingsState_Func::validateBuildingTetheredUnits, this)(buildingID);
+            this->validateBuildingTetheredUnits(buildingID);
         }
 
     }

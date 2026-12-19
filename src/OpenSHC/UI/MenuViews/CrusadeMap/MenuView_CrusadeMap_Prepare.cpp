@@ -21,82 +21,79 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004D8CB0
             void MenuView_CrusadeMap_Prepare()
             {
-                DWORD_00ed311c::instance = 0;
+                DWORD_00ed311c = 0;
                 // the trail's map (one totalLoadedGfx store after picking the name: quick_diff 0.9708 -> 0.9123)
-                if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_EXTREME) {
-                    DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+                if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
+                    DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "shcx_map.tgx"
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                        DAT_TextureRenderCoreObject::ptr)(s_shcx_map_tgx_005aafcc);
-                } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
-                    DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+                    DAT_TextureRenderCoreObject.loadGfxFile(s_shcx_map_tgx_005aafcc);
+                } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
+                    DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "skirmish_trail2.tgx"
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                        DAT_TextureRenderCoreObject::ptr)(s_skirmish_trail2_tgx_005aafb8);
+                    DAT_TextureRenderCoreObject.loadGfxFile(s_skirmish_trail2_tgx_005aafb8);
                 } else {
-                    DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+                    DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "skirmish_trail.tgx"
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                        DAT_TextureRenderCoreObject::ptr)(s_skirmish_trail_tgx_005aafa4);
+                    DAT_TextureRenderCoreObject.loadGfxFile(s_skirmish_trail_tgx_005aafa4);
                 }
-                MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
+                OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
                 // each trail's progress stays within its 50, 30 and 20 missions
-                if (DAT_GameCore::instance.skirmishTrailProgress > 49) {
-                    DAT_GameCore::instance.skirmishTrailProgress = 49;
+                if (DAT_GameCore.skirmishTrailProgress > 49) {
+                    DAT_GameCore.skirmishTrailProgress = 49;
                 }
-                if (DAT_GameCore::instance.warchestTrailProgress > 29) {
-                    DAT_GameCore::instance.warchestTrailProgress = 29;
+                if (DAT_GameCore.warchestTrailProgress > 29) {
+                    DAT_GameCore.warchestTrailProgress = 29;
                 }
                 // fixme: the original clamps the warchest progress here, not the extreme one
-                if (DAT_GameCore::instance.extremeTrailProgress > 19) {
-                    DAT_GameCore::instance.warchestTrailProgress = 19;
+                if (DAT_GameCore.extremeTrailProgress > 19) {
+                    DAT_GameCore.warchestTrailProgress = 19;
                 }
-                INT_00eb9b48::instance = 1;
-                DWORD_00ed27a8::instance = timeGetTime();
+                INT_00eb9b48 = 1;
+                DWORD_00ed27a8 = timeGetTime();
                 // three, less one for each mission of the trail skipped with the chicken (-1200), but not below 0
-                DAT_SkirmishTrailRelated1::instance = 3;
-                if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_FIRST_EDITION) {
-                    int const furthestMission = DAT_GameCore::instance.furthestSkirmishTrailMission;
+                DAT_SkirmishTrailRelated1 = 3;
+                if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_FIRST_EDITION) {
+                    int const furthestMission = DAT_GameCore.furthestSkirmishTrailMission;
                     // the counter outside the for (in it: quick_diff 0.9708 -> 0.9379)
                     int mission = 0;
                     if (furthestMission > 0) {
                         for (; mission < furthestMission; ++mission) {
-                            if (DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[mission] == -1200) {
-                                --DAT_SkirmishTrailRelated1::instance;
+                            if (DAT_GameCore.skirmishTrailMonthsTakenOrChicken[mission] == -1200) {
+                                --DAT_SkirmishTrailRelated1;
                             }
                         }
-                        if (DAT_SkirmishTrailRelated1::instance < 0) {
-                            DAT_SkirmishTrailRelated1::instance = 0;
+                        if (DAT_SkirmishTrailRelated1 < 0) {
+                            DAT_SkirmishTrailRelated1 = 0;
                         }
                     }
-                } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
-                    int const furthestMission = DAT_GameCore::instance.furthestWarchestTrailMission;
+                } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
+                    int const furthestMission = DAT_GameCore.furthestWarchestTrailMission;
                     int mission = 0;
                     if (furthestMission > 0) {
                         for (; mission < furthestMission; ++mission) {
-                            if (DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken[mission] == -1200) {
-                                --DAT_SkirmishTrailRelated1::instance;
+                            if (DAT_GameCore.warchestTrailMonthsTakenOrChicken[mission] == -1200) {
+                                --DAT_SkirmishTrailRelated1;
                             }
                         }
-                        if (DAT_SkirmishTrailRelated1::instance < 0) {
-                            DAT_SkirmishTrailRelated1::instance = 0;
+                        if (DAT_SkirmishTrailRelated1 < 0) {
+                            DAT_SkirmishTrailRelated1 = 0;
                         }
                     }
-                } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_EXTREME) {
-                    int const furthestMission = DAT_GameCore::instance.furthestExtremeTrailMission;
+                } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
+                    int const furthestMission = DAT_GameCore.furthestExtremeTrailMission;
                     int mission = 0;
                     if (furthestMission > 0) {
                         for (; mission < furthestMission; ++mission) {
-                            if (DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken[mission] == -1200) {
-                                --DAT_SkirmishTrailRelated1::instance;
+                            if (DAT_GameCore.extremeTrailMonthsTakenOrChicken[mission] == -1200) {
+                                --DAT_SkirmishTrailRelated1;
                             }
                         }
-                        if (DAT_SkirmishTrailRelated1::instance < 0) {
-                            DAT_SkirmishTrailRelated1::instance = 0;
+                        if (DAT_SkirmishTrailRelated1 < 0) {
+                            DAT_SkirmishTrailRelated1 = 0;
                         }
                     }
                 }
-                INT_00ed2bdc::instance = FALSE;
+                INT_00ed2bdc = FALSE;
             }
 
         }

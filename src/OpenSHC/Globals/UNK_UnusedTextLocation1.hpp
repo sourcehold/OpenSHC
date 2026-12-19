@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x021AE7EC
-// StructResolver::Instance<unsigned char [1004],35317740>::instance
+// OpenSHC::UNK_UnusedTextLocation1
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(byte[1004], false, Address::SHC_3BB0A8C1_0x021AE7EC) UNK_UnusedTextLocation1;
+extern byte UNK_UnusedTextLocation1[1004];
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x021AE7EC);

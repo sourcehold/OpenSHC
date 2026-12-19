@@ -102,30 +102,24 @@ namespace UI {
                 imageID = 24;
                 break;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-            int const unitCount
-                = DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                      .data.invasion.unitCountsPerUnitType[unitType];
+            AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+            int const unitCount = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                                      .data.invasion.unitCountsPerUnitType[unitType];
             if (unitCount != 0) {
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(unitCount,
-                        DAT_ButtonX::instance + DAT_ButtonW::instance - 10, DAT_ButtonY::instance + 7,
-                        OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    DAT_TextManagerObject.renderNumberToScreen2(unitCount, DAT_ButtonX + DAT_ButtonW - 10,
+                        DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE,
+                        0);
                 } else {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(unitCount,
-                        DAT_ButtonX::instance + DAT_ButtonW::instance - 10, DAT_ButtonY::instance + 7,
-                        OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                    DAT_TextManagerObject.renderNumberToScreen2(unitCount, DAT_ButtonX + DAT_ButtonW - 10,
+                        DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
+                        0);
                 }
             }
             // the unit's picture, its middle at y + 15
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                OpenSHC::DE::SHCDE::GM_ARMY_UNITS, imageID, DAT_ButtonX::instance,
-                DAT_ButtonY::instance
-                    - DAT_GMImageHeaders::instance
-                            .imh[GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_ARMY_UNITS] + imageID - 1]
+            DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_ARMY_UNITS, imageID, DAT_ButtonX,
+                DAT_ButtonY
+                    - DAT_GMImageHeaders.imh[GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_ARMY_UNITS] + imageID - 1]
                             .height
                         / 2
                     + 15);

@@ -6,7 +6,7 @@ namespace OpenSHC {
 namespace Synchrony {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00482280
-    void Commands::_REMOVED_COMMAND1_() { DAT_GameSynchronyState::instance.DAT_CommandSize = 0; }
+    void Commands::_REMOVED_COMMAND1_() { DAT_GameSynchronyState.DAT_CommandSize = 0; }
 
 }
 }

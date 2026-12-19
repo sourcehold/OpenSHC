@@ -15,12 +15,11 @@ namespace UI {
             if (pair->menuID == menuID) {
                 Menu* const menu = pair->menuAddress;
                 this->currentMenu = menu;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Menu_Func::handleMenuItems, menu)(
-                    OpenSHC::UI::Enums::MIHS_RESET_MENU_ITEM_STATEUnk);
+                menu->handleMenuItems(OpenSHC::UI::Enums::MIHS_RESET_MENU_ITEM_STATEUnk);
                 menu->zero = 0;
                 // currentMenu is read again for these two, as the original does
                 this->currentMenu->one = 1;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Menu_Func::loadMenuElements, this->currentMenu)(0);
+                this->currentMenu->loadMenuElements(0);
                 return;
             }
         }

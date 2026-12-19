@@ -15,7 +15,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x005114C0
     void TileMapState::updatePitchDitches()
     {
-        if (DAT_GameState::instance.gameTicksLoadBalancer % 10 == 3) {
+        if (DAT_GameState.gameTicksLoadBalancer % 10 == 3) {
             this->maxPitchDitchCount = 0;
             for (int id = 1; id < countof(this->pitchDitches); id++) {
                 if (this->pitchDitches[id].owner != 0) {
@@ -30,7 +30,7 @@ namespace Map {
             }
             int tile = this->pitchDitches[id].tile;
             if ((this->LogicLayer[tile] & L_PLAIN2_AND_PITCH) == 0 || this->pitchDitches[id].state == PDS_REMOVE) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::destroyPitchDitch, this)(id);
+                this->destroyPitchDitch(id);
             } else if (this->pitchDitches[id].state == PDS_PLACED) {
                 this->pitchDitches[id].state += 1;
                 this->pitchDitches[id].burnTimer = 0;
@@ -39,25 +39,24 @@ namespace Map {
                 if (this->pitchDitches[id].burnTimer == 20) {
                     this->pitchDitches[id].state += 1;
                     this->pitchDitches[id].burnTimer = 0;
-                    int height = DAT_TileMapState::instance.HeightLayer[tile];
-                    for (int i = 0; i < countof(DAT_TerrainDefinedData::instance.field_0x376c); i++) {
-                        int neighbour = DAT_ViewportRenderState::instance
+                    int height = DAT_TileMapState.HeightLayer[tile];
+                    for (int i = 0; i < countof(DAT_TerrainDefinedData.field_0x376c); i++) {
+                        int neighbour = DAT_ViewportRenderState
                                             .translationMatrix[this->pitchDitches[id].y
-                                                + DAT_TerrainDefinedData::instance.field_0x376c[i].y]
+                                                + DAT_TerrainDefinedData.field_0x376c[i].y]
                                             .addXgetTile
-                            + this->pitchDitches[id].x + DAT_TerrainDefinedData::instance.field_0x376c[i].x;
+                            + this->pitchDitches[id].x + DAT_TerrainDefinedData.field_0x376c[i].x;
                         if ((this->LogicLayer[neighbour] & L_PLAIN2_AND_PITCH) == 0) {
                             continue;
                         }
-                        int other = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getPitchDitchIDForTile, this)(
-                            neighbour);
+                        int other = this->getPitchDitchIDForTile(neighbour);
                         if (other == 0 || this->pitchDitches[other].state != PDS_READY) {
                             continue;
                         }
-                        if (abs(height - DAT_TileMapState::instance.HeightLayer[neighbour]) < 25) {
-                            MACRO_CALL(OpenSHC::Map::Entities_Func::SetPlaceOnFire)(this->pitchDitches[other].owner,
+                        if (abs(height - DAT_TileMapState.HeightLayer[neighbour]) < 25) {
+                            OpenSHC::Map::Entities::SetPlaceOnFire(this->pitchDitches[other].owner,
                                 this->pitchDitches[other].x * 8, this->pitchDitches[other].y * 8,
-                                DAT_TileMapState::instance.HeightLayer[this->pitchDitches[other].tile], 3);
+                                DAT_TileMapState.HeightLayer[this->pitchDitches[other].tile], 3);
                             this->pitchDitches[other].state = PDS_BURNING;
                         }
                     }
@@ -65,7 +64,7 @@ namespace Map {
             } else if (this->pitchDitches[id].state == PDS_BURNT_OUT) {
                 this->pitchDitches[id].burnTimer += 1;
                 if (this->pitchDitches[id].burnTimer == 200) {
-                    DAT_TileMapState::instance.HeightLayer[tile] = DAT_TileMapState::instance.DefaultHeightLayer[tile];
+                    DAT_TileMapState.HeightLayer[tile] = DAT_TileMapState.DefaultHeightLayer[tile];
                     this->pitchDitches[id].state = PDS_REMOVE;
                 }
             }

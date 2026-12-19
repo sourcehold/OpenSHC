@@ -17,13 +17,11 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004BEC10
             void MenuView_EditScenario_Prepare()
             {
-                DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+                DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "frontend_builder2.tgx"
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                    DAT_TextureRenderCoreObject::ptr)(s_frontend_builder2_tgx_005a206c);
-                MACRO_CALL_MEMBER(OpenSHC::Map::MapPropertiesState_Func::updateEventYearsAndCommitBuildingAvailability,
-                    DAT_MapPropertiesState::ptr)();
-                DAT_CopyOfScenarioGold::instance = DAT_GameState::instance.mapAndTime.scenarioGold;
+                DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_builder2_tgx_005a206c);
+                DAT_MapPropertiesState.updateEventYearsAndCommitBuildingAvailability();
+                DAT_CopyOfScenarioGold = DAT_GameState.mapAndTime.scenarioGold;
             }
 
         }

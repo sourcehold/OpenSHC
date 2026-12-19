@@ -19,20 +19,18 @@ namespace UI {
             if (buildingType >= Map::Buildings::BT_CESSPIT) {
                 return;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[buildingType]) {
-                DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[buildingType] = false;
-                if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                        s_other_warning7_wav_005a58b0);
+            if (DAT_GameState.playerDataArray[playerID].snoozedBuildings[buildingType]) {
+                DAT_GameState.playerDataArray[playerID].snoozedBuildings[buildingType] = false;
+                if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                    DAT_SFXState.playWAVSFX(s_other_warning7_wav_005a58b0);
                 }
             } else {
-                DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[buildingType] = true;
-                if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(SFX_WorkHaltedMyLord);
+                DAT_GameState.playerDataArray[playerID].snoozedBuildings[buildingType] = true;
+                if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                    DAT_SFXState.playWAVSFX(SFX_WorkHaltedMyLord);
                 }
             }
-            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::updateAllBuildingsSnoozedState,
-                DAT_BuildingsState::ptr)(playerID, buildingType);
+            DAT_BuildingsState.updateAllBuildingsSnoozedState(playerID, buildingType);
         }
 
     }

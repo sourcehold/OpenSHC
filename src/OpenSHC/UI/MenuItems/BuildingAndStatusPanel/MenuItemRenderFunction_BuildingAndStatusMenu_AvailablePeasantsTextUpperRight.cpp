@@ -20,19 +20,16 @@ namespace UI {
             int param_1, ...)
         {
             // x in a local first: without it the two loads swap registers.
-            int const x = DAT_ButtonX::instance - 5;
+            int const x = DAT_ButtonX - 5;
             // "Available Peasants"
-            MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                    DE::SHCDE::TEXT_IN_BARRACKS, 3),
-                x, DAT_ButtonY::instance, Text::TTA_RIGHT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
-            MACRO_CALL_MEMBER(Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            DAT_TextManagerObject.renderInGameTextWithShadow(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_IN_BARRACKS, 3), x, DAT_ButtonY,
+                Text::TTA_RIGHT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
+            DAT_TextManagerObject.renderNumber2(
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .availablePeasantsOrHousedPeasants
-                    - DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .count,
-                DAT_ButtonX::instance, DAT_ButtonY::instance, Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18,
-                FALSE, 0);
+                    - DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].count,
+                DAT_ButtonX, DAT_ButtonY, Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
         }
 
     }

@@ -43,7 +43,6 @@ namespace Rendering {
 
         public:
             AIMessageQueue() {};
-            ~AIMessageQueue() {};
 
             void playVideoOverMap(char* binkFileName, char* sfxFileName);
 

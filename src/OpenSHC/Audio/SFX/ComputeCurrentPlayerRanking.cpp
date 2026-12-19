@@ -9,7 +9,7 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C400
         int ComputeCurrentPlayerRanking()
         {
-            return MACRO_CALL(SFX_Func::ComputePlayerRanking)(DAT_GameSynchronyState::instance.currentPlayerSlotID);
+            return SFX::ComputePlayerRanking(DAT_GameSynchronyState.currentPlayerSlotID);
         }
 
     }

@@ -9,7 +9,7 @@ namespace Rendering {
     void ViewportRenderState::clearAllFloatingLayerElements()
     {
         for (int floaterIndex = 1; floaterIndex < this->availableFloaterIndex; floaterIndex++) {
-            DAT_TileMapState::instance.FloatingLayer[this->floatersArray[floaterIndex].tile] = 0;
+            DAT_TileMapState.FloatingLayer[this->floatersArray[floaterIndex].tile] = 0;
             this->floatersArray[floaterIndex].nextFloaterID = 0;
         }
         this->availableFloaterIndex = 1;

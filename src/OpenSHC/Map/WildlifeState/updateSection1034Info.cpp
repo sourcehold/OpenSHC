@@ -10,7 +10,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052E020
     void WildlifeState::updateSection1034Info()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
             return;
         }
         // the volatile read keeps the pass counter counting up in its stack slot; a plain `pass++` lets MSVC
@@ -21,9 +21,7 @@ namespace Map {
                 for (int x = 0; x < countof(this->grid); x++) {
                     this->grid[x][y].unknownNonZero01 = 0;
                     this->grid[x][y].field_0x6c = 0;
-                    if (this->grid[x][y].castlebuildings != 0
-                        && MACRO_CALL_MEMBER(Map::WildlifeState_Func::hasAdjacentCellWithField24Or25, this)(x, y)
-                            != 0) {
+                    if (this->grid[x][y].castlebuildings != 0 && this->hasAdjacentCellWithField24Or25(x, y) != 0) {
                         this->grid[x][y].field_0x64++;
                     }
                 }
@@ -32,14 +30,13 @@ namespace Map {
         for (int y = 0; y < countof(this->grid[0]); y++) {
             for (int x = 0; x < countof(this->grid); x++) {
                 if (this->grid[x][y].field_0x60 != 0 || this->grid[x][y].field_0x64 != 0) {
-                    MACRO_CALL_MEMBER(Map::WildlifeState_Func::floodFillZoneProximityFromCell, this)(x, y, 6);
+                    this->floodFillZoneProximityFromCell(x, y, 6);
                 }
             }
         }
         for (int y = 0; y < countof(this->grid[0]); y++) {
             for (int x = 0; x < countof(this->grid); x++) {
-                if (this->grid[x][y].unknownNonZero01 == 0
-                    && MACRO_CALL_MEMBER(Map::WildlifeState_Func::isAttackStagingCandidateCell, this)(x, y) != 0) {
+                if (this->grid[x][y].unknownNonZero01 == 0 && this->isAttackStagingCandidateCell(x, y) != 0) {
                     this->grid[x][y].field_0x6c++;
                 }
             }

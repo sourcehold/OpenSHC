@@ -9,22 +9,3 @@
 #pragma once
 
 #include "OpenSHC/UI/GreatestLord.hpp"
-namespace OpenSHC {
-namespace UI {
-    namespace GreatestLord_Func {
-
-        MACRO_FUNCTION_RESOLVER(int(__cdecl*)(int rankingPosition), false, Address::SHC_3BB0A8C1_0x0044B760,
-            &OpenSHC::UI::GreatestLord::GetPlayerAtRank)
-        GetPlayerAtRank;
-
-        MACRO_FUNCTION_RESOLVER(int(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0044B7D0,
-            &OpenSHC::UI::GreatestLord::IfAiGreatestLordGetAiType)
-        IfAiGreatestLordGetAiType;
-
-        MACRO_FUNCTION_RESOLVER(int(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0044B800,
-            &OpenSHC::UI::GreatestLord::GetLowestRankedAlivePlayer)
-        GetLowestRankedAlivePlayer;
-
-    } // namespace GreatestLord_Func
-} // namespace UI
-} // namespace OpenSHC

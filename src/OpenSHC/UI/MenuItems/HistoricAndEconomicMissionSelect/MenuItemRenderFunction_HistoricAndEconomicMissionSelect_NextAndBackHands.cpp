@@ -27,29 +27,26 @@ namespace UI {
         void HistoricAndEconomicMissionSelect::MenuItemRenderFunction_HistoricAndEconomicMissionSelect_NextAndBackHands(
             int buttonID, ...)
         {
-            if (DAT_MenuTextInputState::instance.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
-                || DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
+            if (DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
+                || DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                 return;
             }
             // buttons 18 and 13, the next and back hands, are pictures; the other buttons are text
             if (buttonID == 18 || buttonID == 13) {
-                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-            if (DAT_ButtonCurrentlyInteracting::instance) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, buttonID, DAT_ButtonW::instance / 2 + DAT_ButtonX::instance,
-                    DAT_ButtonY::instance + 8, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 17,
-                    FALSE);
+            AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+            if (DAT_ButtonCurrentlyInteracting) {
+                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, buttonID,
+                    DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
+                    OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, buttonID, DAT_ButtonW::instance / 2 + DAT_ButtonX::instance,
-                DAT_ButtonY::instance + 8, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17,
-                FALSE);
+            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, buttonID,
+                DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
+                OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE);
         }
 
     }

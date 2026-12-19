@@ -16,59 +16,49 @@ namespace Map {
         int buildingSizeTileIndex = 0;
 
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                buildingSizeTileIndex, DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight);
-            int tileUnk = DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].y + this->buildingY]
+            this->getBuildingSizeIndexMappingData(
+                buildingSizeTileIndex, DAT_BuildingsState.buildings[buildingID].widthOrHeight);
+            int tileUnk = DAT_ViewportRenderState
+                              .translationMatrix[DAT_BuildingsState.buildings[buildingID].y + this->buildingY]
                               .addXgetTile
-                + DAT_BuildingsState::instance.buildings[buildingID].x + this->buildingX;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(
-                DAT_BuildingsState::instance.buildings[buildingID].y + this->buildingY, tileUnk);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoat, this)(tileUnk);
+                + DAT_BuildingsState.buildings[buildingID].x + this->buildingX;
+            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(
+                DAT_BuildingsState.buildings[buildingID].y + this->buildingY, tileUnk);
+            this->clearMoat(tileUnk);
             buildingSizeTileIndex++;
         } while (buildingSizeTileIndex < this->constructionTileCount);
 
-        short buildingType = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
+        short buildingType = DAT_BuildingsState.buildings[buildingID].buildingType;
         if (buildingType == OpenSHC::Map::Buildings::BT_GATEHOUSELARGE) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageTileMapRelatedToGates,
-                DAT_PathFindingState::ptr)(buildingID);
+            DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_GATEHOUSESMALL) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageTileMapRelatedToGates,
-                DAT_PathFindingState::ptr)(buildingID);
+            DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_WOODGATE1) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageTileMapRelatedToGates,
-                DAT_PathFindingState::ptr)(buildingID);
+            DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_STONEKEEP) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageTileMapRelatedToKeeps,
-                DAT_PathFindingState::ptr)(buildingID);
+            DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_STRONGHOLD) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageTileMapRelatedToKeeps,
-                DAT_PathFindingState::ptr)(buildingID);
+            DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_KEEPFOUR) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageTileMapRelatedToKeeps,
-                DAT_PathFindingState::ptr)(buildingID);
+            DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_KEEPFIVE) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageTileMapRelatedToKeeps,
-                DAT_PathFindingState::ptr)(buildingID);
+            DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED) {
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageTileMapRelatedToSiegeTower,
-                DAT_PathFindingState::ptr)(buildingID);
+            DAT_PathFindingState.updatePathLinkageTileMapRelatedToSiegeTower(buildingID);
         }
     }
 

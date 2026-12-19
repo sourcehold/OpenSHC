@@ -29,7 +29,7 @@ Global::DirectDrawStatus Global::DetectDXVersionByLoadingDDRAW()
         FreeLibrary(ddrawModule);
         return Rendering::Enums::DD7_NOT_LOADED;
     }
-    if (directDrawCreateEx(NULL, (void**)&directDraw, IID_IDirectDraw7::instance, NULL) < 0) {
+    if (directDrawCreateEx(NULL, (void**)&directDraw, IID_IDirectDraw7, NULL) < 0) {
         FreeLibrary(ddrawModule);
         return Rendering::Enums::DD7_NOT_LOADED;
     }

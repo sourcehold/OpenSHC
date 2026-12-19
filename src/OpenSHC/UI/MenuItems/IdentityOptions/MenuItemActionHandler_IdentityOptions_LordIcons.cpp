@@ -10,24 +10,24 @@ namespace UI {
         void IdentityOptions::MenuItemActionHandler_IdentityOptions_LordIcons(int button, ...)
         {
             if (button == 21) {
-                DAT_GameCore::instance.selectedLordTypeUnk = 0;
-                if (DAT_GameCore::instance.lordIconUnk < 20) {
-                    DAT_GameCore::instance.lordIconUnk = 2;
+                DAT_GameCore.selectedLordTypeUnk = 0;
+                if (DAT_GameCore.lordIconUnk < 20) {
+                    DAT_GameCore.lordIconUnk = 2;
                 }
             } else if (button == 22) {
-                DAT_GameCore::instance.selectedLordTypeUnk = 1;
-                if (DAT_GameCore::instance.lordIconUnk < 20) {
-                    DAT_GameCore::instance.lordIconUnk = 3;
+                DAT_GameCore.selectedLordTypeUnk = 1;
+                if (DAT_GameCore.lordIconUnk < 20) {
+                    DAT_GameCore.lordIconUnk = 3;
                 }
             } else if (button == 40) {
-                --DAT_GameCore::instance.lordIconUnk;
-                if (DAT_GameCore::instance.lordIconUnk < 2) {
-                    DAT_GameCore::instance.lordIconUnk = 21;
+                --DAT_GameCore.lordIconUnk;
+                if (DAT_GameCore.lordIconUnk < 2) {
+                    DAT_GameCore.lordIconUnk = 21;
                 }
             } else if (button == 41) {
-                ++DAT_GameCore::instance.lordIconUnk;
-                if (DAT_GameCore::instance.lordIconUnk > 21) {
-                    DAT_GameCore::instance.lordIconUnk = 2;
+                ++DAT_GameCore.lordIconUnk;
+                if (DAT_GameCore.lordIconUnk > 21) {
+                    DAT_GameCore.lordIconUnk = 2;
                 }
             }
         }

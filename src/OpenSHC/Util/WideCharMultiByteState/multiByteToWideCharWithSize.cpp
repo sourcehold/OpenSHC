@@ -9,8 +9,8 @@ namespace Util {
     int WideCharMultiByteState::multiByteToWideCharWithSize(
         LPWSTR lpWideCharStr, LPCSTR lpMultiByteStr, int numberOfSymbols)
     {
-        int numberOfCharsWritten = MultiByteToWideChar(DAT_TextManagerObject::instance.codePage, MB_PRECOMPOSED,
-            lpMultiByteStr, numberOfSymbols, lpWideCharStr, numberOfSymbols);
+        int numberOfCharsWritten = MultiByteToWideChar(DAT_TextManagerObject.codePage, MB_PRECOMPOSED, lpMultiByteStr,
+            numberOfSymbols, lpWideCharStr, numberOfSymbols);
         lpWideCharStr[numberOfSymbols] = L'\0';
         return numberOfCharsWritten;
     }

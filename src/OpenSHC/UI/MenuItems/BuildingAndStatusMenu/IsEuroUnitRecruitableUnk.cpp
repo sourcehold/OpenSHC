@@ -19,39 +19,38 @@ namespace UI {
         EuroRecruitableState BuildingAndStatusMenu::IsEuroUnitRecruitableUnk(int unitType)
         {
             int const barracksUnit = unitType - Map::Units::UT_E_ARCHER;
-            int goldCost = DAT_TroopDefinedData::instance.BarracksUnitCost[barracksUnit];
-            if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
-                && !DAT_GameSynchronyState::instance.skirmishTroopsCostGold) {
+            int goldCost = DAT_TroopDefinedData.BarracksUnitCost[barracksUnit];
+            if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
+                && !DAT_GameSynchronyState.skirmishTroopsCostGold) {
                 goldCost = 0;
             }
             // Indexed from unitType again, as the original does: barracksUnit here changes the code.
-            if (DAT_GameState::instance.mapAndTime.euroRecruitable[unitType - Map::Units::UT_E_ARCHER] == 0) {
+            if (DAT_GameState.mapAndTime.euroRecruitable[unitType - Map::Units::UT_E_ARCHER] == 0) {
                 return Map::Units::ERS_NOT_ALLOWED_TO_RECRUIT;
             }
-            int const player = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-            if (DAT_GameState::instance.playerDataArray[player].armySize
-                    + DAT_GameState::instance.playerDataArray[player].count_2
-                >= DAT_GameState::instance.mapAndTime.armySizeLimit) {
+            int const player = DAT_GameSynchronyState.currentPlayerSlotID;
+            if (DAT_GameState.playerDataArray[player].armySize + DAT_GameState.playerDataArray[player].count_2
+                >= DAT_GameState.mapAndTime.armySizeLimit) {
                 return Map::Units::ERS_UNABLE_BECAUSE_MAX_ARMY;
             }
-            if (DAT_GameState::instance.playerDataArray[player].currentResources[Game::Resources::RT_GOLD] < goldCost) {
+            if (DAT_GameState.playerDataArray[player].currentResources[Game::Resources::RT_GOLD] < goldCost) {
                 return Map::Units::ERS_CAN_NOT_RECRUIT;
             }
             // The unit needs one of each of up to four goods; -1 stands for a horse.
             for (int good = 0; good < 4; ++good) {
-                int const resource = DAT_UnitPropertiesDefinedData::instance.EuroUnitResourceCosts[barracksUnit][good];
+                int const resource = DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[barracksUnit][good];
                 if (resource == -1) {
-                    if (DAT_GameState::instance.playerDataArray[player].availableHorses == 0) {
+                    if (DAT_GameState.playerDataArray[player].availableHorses == 0) {
                         return Map::Units::ERS_CAN_NOT_RECRUIT;
                     }
                 } else if (resource != 0) {
-                    if (DAT_GameState::instance.playerDataArray[player].currentResources[resource] == 0) {
+                    if (DAT_GameState.playerDataArray[player].currentResources[resource] == 0) {
                         return Map::Units::ERS_CAN_NOT_RECRUIT;
                     }
                 }
             }
-            if (DAT_GameState::instance.playerDataArray[player].availablePeasantsOrHousedPeasants
-                    - DAT_GameState::instance.playerDataArray[player].count
+            if (DAT_GameState.playerDataArray[player].availablePeasantsOrHousedPeasants
+                    - DAT_GameState.playerDataArray[player].count
                 <= 0) {
                 return Map::Units::ERS_UNABLE_MISSING_PEASANTS;
             }

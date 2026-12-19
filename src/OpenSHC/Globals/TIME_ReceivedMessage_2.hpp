@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE2398
-// StructResolver::Instance<unsigned int,15606680>::instance
+// OpenSHC::TIME_ReceivedMessage_2
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(uint, false, Address::SHC_3BB0A8C1_0x00EE2398) TIME_ReceivedMessage_2;
+extern uint TIME_ReceivedMessage_2;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00EE2398);

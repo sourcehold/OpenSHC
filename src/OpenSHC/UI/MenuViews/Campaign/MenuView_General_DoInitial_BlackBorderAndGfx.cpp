@@ -15,11 +15,10 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB5C0
         void Campaign::MenuView_General_DoInitial_BlackBorderAndGfx()
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0,
-                0, DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
-                COL_BLACK::instance.shortValue);
-            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::DrawOuterMenuBorder)();
-            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(0, 0, 0);
+            DAT_PencilRenderCore.drawColorBox(
+                0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
+            OpenSHC::UI::MenuViews::General::DrawOuterMenuBorder();
+            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
         }
 
     }

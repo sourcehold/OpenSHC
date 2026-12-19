@@ -11,7 +11,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00467E40
         void WindowAndDirectDraw::finalizeDirectDrawShutdown()
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::releaseSurfacesAndDirectDraw, this)(TRUE);
+            this->releaseSurfacesAndDirectDraw(TRUE);
             CoUninitialize();
         }
 

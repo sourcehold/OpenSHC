@@ -27,53 +27,45 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051CA50
         void TroopValueState::collectArcherUnitsByLocation()
         {
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TroopValueState::instance.attackInfo.unitIDArray_0x2b57c), 0,
-                DAT_TroopValueState::instance.attackInfo.unitIDArray_0x2b57c);
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TroopValueState::instance.attackInfo.tileArray_0x2bd50), 0,
-                DAT_TroopValueState::instance.attackInfo.tileArray_0x2bd50);
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TroopValueState::instance.attackInfo.unitIDArray_0x2c070), 0,
-                DAT_TroopValueState::instance.attackInfo.unitIDArray_0x2c070);
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TroopValueState::instance.attackInfo.uidArray_0x2c200), 0,
-                DAT_TroopValueState::instance.attackInfo.uidArray_0x2c200);
-            DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c = 0;
-            DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520 = 0;
-            for (int _unitID = 1; _unitID < DAT_UnitsState::instance.maxUnitCount; ++_unitID) {
-                if (DAT_UnitsState::instance.units[_unitID].logicalState != Map::Units::ULS_INVISIBLE
-                    && MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(
-                        DAT_UnitsState::instance.units[_unitID].owner)
-                    && (DAT_UnitsState::instance.units[_unitID].unitType == Map::Units::UT_E_ARCHER
-                        || DAT_UnitsState::instance.units[_unitID].unitType == Map::Units::UT_E_XBOW)) {
-                    if (DAT_TileMapState::instance.LogicLayer[DAT_UnitsState::instance.units[_unitID].tile]
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.unitIDArray_0x2b57c), 0,
+                DAT_TroopValueState.attackInfo.unitIDArray_0x2b57c);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.tileArray_0x2bd50), 0,
+                DAT_TroopValueState.attackInfo.tileArray_0x2bd50);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.unitIDArray_0x2c070), 0,
+                DAT_TroopValueState.attackInfo.unitIDArray_0x2c070);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.uidArray_0x2c200), 0,
+                DAT_TroopValueState.attackInfo.uidArray_0x2c200);
+            DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c = 0;
+            DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520 = 0;
+            for (int _unitID = 1; _unitID < DAT_UnitsState.maxUnitCount; ++_unitID) {
+                if (DAT_UnitsState.units[_unitID].logicalState != Map::Units::ULS_INVISIBLE
+                    && this->getPlayerNot1AndHasKeep(DAT_UnitsState.units[_unitID].owner)
+                    && (DAT_UnitsState.units[_unitID].unitType == Map::Units::UT_E_ARCHER
+                        || DAT_UnitsState.units[_unitID].unitType == Map::Units::UT_E_XBOW)) {
+                    if (DAT_TileMapState.LogicLayer[DAT_UnitsState.units[_unitID].tile]
                         & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) {
-                        if (DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520
-                            < countof(DAT_TroopValueState::instance.attackInfo.tileArray_0x2bd50)) {
-                            int const _tribeID = DAT_UnitsState::instance.units[_unitID].tribeID;
-                            if (_tribeID == 0 || DAT_TribesState::instance.tribes[_tribeID].isRallyingUnk == 0) {
-                                DAT_TroopValueState::instance.attackInfo
-                                    .tileArray_0x2bd50[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520]
-                                    = DAT_UnitsState::instance.units[_unitID].tile;
-                                DAT_TroopValueState::instance.attackInfo
-                                    .uidArray_0x2c200[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520]
-                                    = DAT_UnitsState::instance.units[_unitID].uid;
-                                DAT_TroopValueState::instance.attackInfo
-                                    .unitIDArray_0x2c070[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520]
-                                    = _unitID;
-                                DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520++;
+                        if (DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520
+                            < countof(DAT_TroopValueState.attackInfo.tileArray_0x2bd50)) {
+                            int const _tribeID = DAT_UnitsState.units[_unitID].tribeID;
+                            if (_tribeID == 0 || DAT_TribesState.tribes[_tribeID].isRallyingUnk == 0) {
+                                DAT_TroopValueState.attackInfo
+                                    .tileArray_0x2bd50[DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520]
+                                    = DAT_UnitsState.units[_unitID].tile;
+                                DAT_TroopValueState.attackInfo
+                                    .uidArray_0x2c200[DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520]
+                                    = DAT_UnitsState.units[_unitID].uid;
+                                DAT_TroopValueState.attackInfo
+                                    .unitIDArray_0x2c070[DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520] = _unitID;
+                                DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520++;
                             }
                         }
                     } else {
-                        if (DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c
-                            < countof(DAT_TroopValueState::instance.attackInfo.unitIDArray_0x2b57c)) {
-                            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(
-                                _unitID, DAT_UnitsState::instance.units[_unitID].tribeID);
-                            DAT_TroopValueState::instance.attackInfo
-                                .unitIDArray_0x2b57c[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c]
-                                = _unitID;
-                            DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c++;
+                        if (DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c
+                            < countof(DAT_TroopValueState.attackInfo.unitIDArray_0x2b57c)) {
+                            DAT_TribesState.removeUnitFromTribe(_unitID, DAT_UnitsState.units[_unitID].tribeID);
+                            DAT_TroopValueState.attackInfo
+                                .unitIDArray_0x2b57c[DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c] = _unitID;
+                            DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c++;
                         }
                     }
                 }

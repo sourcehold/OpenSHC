@@ -15,10 +15,10 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00430CC0
             void MenuView_MapEditorLandscaping_Prepare()
             {
-                DAT_WindowAndDirectDraw::instance.pendingMenuRedraw = 1;
-                MACRO_CALL(OpenSHC::UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
+                DAT_WindowAndDirectDraw.pendingMenuRedraw = 1;
+                OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                     OpenSHC::UI::Enums::DEID_PEOPLE_LEFT_TO_PLACE, 0);
-                MACRO_CALL(OpenSHC::UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
+                OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                     OpenSHC::UI::Enums::DEID_PLAYER_INFO_ON_HOVER, 1);
             }
 

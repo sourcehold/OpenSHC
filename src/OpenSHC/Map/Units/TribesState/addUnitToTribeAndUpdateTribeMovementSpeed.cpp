@@ -16,18 +16,17 @@ namespace Map {
             int maxSpeed = 0;
             int healthSum = 0;
             int minSpeed = 100;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, this)(unitID, tribeID);
-            for (int i = 1; i < (int)DAT_UnitsState::instance.maxUnitCount; ++i) {
-                if (DAT_UnitsState::instance.units[i].logicalState == ULS_NORMAL
-                    && DAT_UnitsState::instance.units[i].dying == 0
-                    && DAT_UnitsState::instance.units[i].ifSelectedThenPlayerID == playerID) {
-                    if (DAT_UnitsState::instance.units[i].movementSpeed < minSpeed) {
-                        minSpeed = DAT_UnitsState::instance.units[i].movementSpeed;
+            this->addUnitToTribe(unitID, tribeID);
+            for (int i = 1; i < (int)DAT_UnitsState.maxUnitCount; ++i) {
+                if (DAT_UnitsState.units[i].logicalState == ULS_NORMAL && DAT_UnitsState.units[i].dying == 0
+                    && DAT_UnitsState.units[i].ifSelectedThenPlayerID == playerID) {
+                    if (DAT_UnitsState.units[i].movementSpeed < minSpeed) {
+                        minSpeed = DAT_UnitsState.units[i].movementSpeed;
                     }
-                    if (DAT_UnitsState::instance.units[i].movementSpeed > maxSpeed) {
-                        maxSpeed = DAT_UnitsState::instance.units[i].movementSpeed;
+                    if (DAT_UnitsState.units[i].movementSpeed > maxSpeed) {
+                        maxSpeed = DAT_UnitsState.units[i].movementSpeed;
                     }
-                    healthSum += DAT_UnitsState::instance.units[i].healthPercentage;
+                    healthSum += DAT_UnitsState.units[i].healthPercentage;
                 }
             }
             this->tribes[tribeID].size2Unk = this->tribes[tribeID].size;

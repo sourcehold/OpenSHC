@@ -18,15 +18,15 @@ namespace Map {
             int start = 0;
             int unchangedLeft = 3;
             int i;
-            if (DAT_BuildingsState::instance.field_0x18e024 == 0) {
-                start = DAT_BuildingsState::instance.buildings[buildingID].wheatFieldIndexToGrow;
+            if (DAT_BuildingsState.field_0x18e024 == 0) {
+                start = DAT_BuildingsState.buildings[buildingID].wheatFieldIndexToGrow;
                 i = 0;
             } else {
                 i = 0;
             }
             for (; i < 24; ++i) {
                 int const tile = this->buildings[buildingID].tileRefs[(i + start) % 24];
-                char const stage = DAT_TileMapState::instance.DamageLayer[tile];
+                char const stage = DAT_TileMapState.DamageLayer[tile];
                 int frame;
                 if (stage == 0) {
                     frame = 0;
@@ -52,18 +52,18 @@ namespace Map {
                     frame = 0;
                 }
 
-                int const gfx = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_FARMLAND]
-                    + (DAT_TileMapState::instance.RandomLayer[tile] & 1) * 9 + 37 + frame;
-                if (gfx == DAT_TileMapState::instance.GfxLayer[tile]) {
+                int const gfx = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_FARMLAND]
+                    + (DAT_TileMapState.RandomLayer[tile] & 1) * 9 + 37 + frame;
+                if (gfx == DAT_TileMapState.GfxLayer[tile]) {
                     if (--unchangedLeft == 0) {
                         continue;
                     }
                 } else {
-                    DAT_TileMapState::instance.GfxLayer[tile] = gfx;
+                    DAT_TileMapState.GfxLayer[tile] = gfx;
                 }
-                if (DAT_BuildingsState::instance.field_0x18e024 == 0) {
+                if (DAT_BuildingsState.field_0x18e024 == 0) {
                     // Note: wraps at 36 instead of 24 like the tile index above
-                    DAT_BuildingsState::instance.buildings[buildingID].wheatFieldIndexToGrow = (i + 1 + start) % 36;
+                    DAT_BuildingsState.buildings[buildingID].wheatFieldIndexToGrow = (i + 1 + start) % 36;
                     return;
                 }
             }

@@ -6,7 +6,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D3940
     AICState::AICState()
     {
-        MACRO_CALL_MEMBER(AICState_Func::setInitialAIC, this)();
+        this->setInitialAIC();
         this->aiTauntResponseTimeWindow = 0;
     }
 

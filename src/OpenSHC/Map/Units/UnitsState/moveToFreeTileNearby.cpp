@@ -19,39 +19,34 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0054C610
         BOOLEnum UnitsState::moveToFreeTileNearby(int unitID)
         {
-            if ((DAT_TileMapState::instance.LogicLayer[this->units[unitID].tile]
+            if ((DAT_TileMapState.LogicLayer[this->units[unitID].tile]
                     & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
                 != 0) {
-                if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findDirectNeighbourWalkableTile,
-                        DAT_PathFindingState::ptr)(this->units[unitID].x, this->units[unitID].y)) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setPositionOfUnit, this)(unitID,
-                        DAT_PathFindingState::instance.ALG_ResultX, DAT_PathFindingState::instance.ALG_ResultY,
-                        DAT_TileMapState::instance.HeightLayer[DAT_PathFindingState::instance.ALG_ResultTile]);
+                if (DAT_PathFindingState.findDirectNeighbourWalkableTile(
+                        this->units[unitID].x, this->units[unitID].y)) {
+                    this->setPositionOfUnit(unitID, DAT_PathFindingState.ALG_ResultX, DAT_PathFindingState.ALG_ResultY,
+                        DAT_TileMapState.HeightLayer[DAT_PathFindingState.ALG_ResultTile]);
                 }
                 return FALSE;
             }
-            if (DAT_TileMapState::instance.UnitLayer[this->units[unitID].tile] == unitID) {
+            if (DAT_TileMapState.UnitLayer[this->units[unitID].tile] == unitID) {
                 return FALSE;
             }
-            if ((DAT_TileMapState::instance.LogicLayer[this->units[unitID].tile] & LogicHelpers::L_WALL_OR_GATEHOUSE)
-                != 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findFreeTileOnDefensiveStructure,
-                    DAT_PathFindingState::ptr)(-1, this->units[unitID].x, this->units[unitID].y);
+            if ((DAT_TileMapState.LogicLayer[this->units[unitID].tile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
+                DAT_PathFindingState.findFreeTileOnDefensiveStructure(-1, this->units[unitID].x, this->units[unitID].y);
             } else {
                 /* not a wall tower or gatehouse */
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Navigation::PathFindingState_Func::findPathableTileWithoutUnitWithBuildingAtXY,
-                    DAT_PathFindingState::ptr)(-1, this->units[unitID].x, this->units[unitID].y);
+                DAT_PathFindingState.findPathableTileWithoutUnitWithBuildingAtXY(
+                    -1, this->units[unitID].x, this->units[unitID].y);
             }
-            if (DAT_PathFindingState::instance.ALG_ResultTile == 0) {
+            if (DAT_PathFindingState.ALG_ResultTile == 0) {
                 return FALSE;
             }
-            if (!MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
-                    unitID, DAT_PathFindingState::instance.ALG_ResultX, DAT_PathFindingState::instance.ALG_ResultY,
-                    0)) {
+            if (!DAT_UnitsState.setDestinationForUnit(
+                    unitID, DAT_PathFindingState.ALG_ResultX, DAT_PathFindingState.ALG_ResultY, 0)) {
                 return FALSE;
             }
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                 = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
             return TRUE;
         }

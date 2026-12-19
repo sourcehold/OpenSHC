@@ -21,29 +21,28 @@ namespace AI {
     {
         // Clear a tree standing on the target tile
         int const organismID
-            = DAT_TileMapState::instance.OrganismLayer
-                  [DAT_ViewportRenderState::instance
-                          .translationMatrix[DAT_GameState::instance.playerDataArray[playerID].shortestDistanceY]
-                          .addXgetTile
-                      + DAT_GameState::instance.playerDataArray[playerID].shortestDistanceX];
+            = DAT_TileMapState
+                  .OrganismLayer[DAT_ViewportRenderState
+                                     .translationMatrix[DAT_GameState.playerDataArray[playerID].shortestDistanceY]
+                                     .addXgetTile
+                      + DAT_GameState.playerDataArray[playerID].shortestDistanceX];
         if (organismID != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeTree, DAT_LandscapeState::ptr)(organismID);
+            DAT_LandscapeState.removeTree(organismID);
         }
 
         // Hardcoded exception: the Sultan keeps a smaller distance than all other AIs
-        int const aicIndex = DAT_GameState::instance.playerDataArray[playerID].aiType - 1;
+        int const aicIndex = DAT_GameState.playerDataArray[playerID].aiType - 1;
         int extraDistance;
         if (aicIndex == OpenSHC::AI::AIT_SULTAN - 1) {
             extraDistance = 8;
         } else {
             extraDistance = 20;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findLinkageBasedPathOrWalkRadius,
-            DAT_PathFindingState::ptr)(DAT_GameState::instance.playerDataArray[playerID].shortestDistanceX,
-            DAT_GameState::instance.playerDataArray[playerID].shortestDistanceY, -1, -1, 10000, FALSE);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::setMoveDestinationPairs,
-            DAT_PathFindingState::ptr)(playerID - 1, DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID,
-            DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].someMinimumDistance + extraDistance);
+        DAT_PathFindingState.findLinkageBasedPathOrWalkRadius(DAT_GameState.playerDataArray[playerID].shortestDistanceX,
+            DAT_GameState.playerDataArray[playerID].shortestDistanceY, -1, -1, 10000, FALSE);
+        DAT_PathFindingState.setMoveDestinationPairs(playerID - 1,
+            DAT_GameState.playerDataArray[playerID].attackedPlayerID,
+            DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].someMinimumDistance + extraDistance);
     }
 
 }

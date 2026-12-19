@@ -19,26 +19,24 @@ namespace Map {
             } else if (unitType == Map::Units::UT_E_LADDER) {
                 _index = 3;
             } else if (unitType == Map::Units::UT_E_MONK) {
-                int _monkTribe = DAT_GameState::instance.playerDataArray[playerID].monkTribeIDUnk;
+                int _monkTribe = DAT_GameState.playerDataArray[playerID].monkTribeIDUnk;
                 if (!_monkTribe || this->tribes[_monkTribe].tribeState == 0
-                    || this->tribes[_monkTribe].uid
-                        != DAT_GameState::instance.playerDataArray[playerID].monkTribeUIDUnk) {
-                    _monkTribe = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, this)(playerID, 0);
-                    DAT_GameState::instance.playerDataArray[playerID].monkTribeIDUnk = _monkTribe;
-                    DAT_GameState::instance.playerDataArray[playerID].monkTribeUIDUnk = this->tribes[_monkTribe].uid;
+                    || this->tribes[_monkTribe].uid != DAT_GameState.playerDataArray[playerID].monkTribeUIDUnk) {
+                    _monkTribe = this->createTribe(playerID, 0);
+                    DAT_GameState.playerDataArray[playerID].monkTribeIDUnk = _monkTribe;
+                    DAT_GameState.playerDataArray[playerID].monkTribeUIDUnk = this->tribes[_monkTribe].uid;
                 }
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, this)(unitID, _monkTribe);
+                this->addUnitToTribe(unitID, _monkTribe);
                 return;
             }
-            int _tribe = DAT_GameState::instance.playerDataArray[playerID].freshUnitTribeIDs[_index];
+            int _tribe = DAT_GameState.playerDataArray[playerID].freshUnitTribeIDs[_index];
             if (!_tribe || this->tribes[_tribe].tribeState == 0
-                || this->tribes[_tribe].uid
-                    != DAT_GameState::instance.playerDataArray[playerID].freshUnitTribeUIDs[_index]) {
-                _tribe = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, this)(playerID, 0);
-                DAT_GameState::instance.playerDataArray[playerID].freshUnitTribeIDs[_index] = _tribe;
-                DAT_GameState::instance.playerDataArray[playerID].freshUnitTribeUIDs[_index] = this->tribes[_tribe].uid;
+                || this->tribes[_tribe].uid != DAT_GameState.playerDataArray[playerID].freshUnitTribeUIDs[_index]) {
+                _tribe = this->createTribe(playerID, 0);
+                DAT_GameState.playerDataArray[playerID].freshUnitTribeIDs[_index] = _tribe;
+                DAT_GameState.playerDataArray[playerID].freshUnitTribeUIDs[_index] = this->tribes[_tribe].uid;
             }
-            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, this)(unitID, _tribe);
+            this->addUnitToTribe(unitID, _tribe);
         }
 
     }

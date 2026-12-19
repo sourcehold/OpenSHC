@@ -21,18 +21,18 @@ namespace Audio {
         }
         int count = 0;
         for (int player = 1; player < 9; player++) {
-            if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
+            if (DAT_GameSynchronyState.finalResults.active[player] == 0) {
                 continue;
             }
             playerPoints[count][0] = player;
-            if (!MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(player)) {
+            if (!DAT_UnitsState.getAliveLordForPlayer(player)) {
                 if (player == playerID) {
                     return 0;
                 }
                 deadPlayers[player] = 1;
                 playerPoints[count][1] = 0;
             } else {
-                playerPoints[count][1] = MACRO_CALL(Audio::SFX_Func::ComputePlayerPoints1)(player);
+                playerPoints[count][1] = Audio::SFX::ComputePlayerPoints1(player);
             }
             count++;
         }

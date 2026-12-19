@@ -19,15 +19,13 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BDE0
         BOOLEnum TroopValueState::getPlayerNot1AndHasKeep(int playerID)
         {
-            if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk
-                && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
+            if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                 if (playerID == 1) {
                     return TRUE;
                 }
             } else if (playerID != 1
-                && 0 < DAT_GameState::instance.playerDataArray[playerID]
-                        .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
-                        .id) {
+                && 0 < DAT_GameState.playerDataArray[playerID].buildingEntryInfos[Game::Player::Enums::BEIE_KEEP].id) {
                 return TRUE;
             }
             return FALSE;

@@ -11,8 +11,8 @@ namespace UI {
         {
             this->renderingRect_16c854.left = 0;
             this->renderingRect_16c854.top = 0;
-            this->renderingRect_16c854.right = DAT_WindowAndDirectDraw::instance.resolutionX;
-            this->renderingRect_16c854.bottom = DAT_WindowAndDirectDraw::instance.resolutionY;
+            this->renderingRect_16c854.right = DAT_WindowAndDirectDraw.resolutionX;
+            this->renderingRect_16c854.bottom = DAT_WindowAndDirectDraw.resolutionY;
         }
 
     }

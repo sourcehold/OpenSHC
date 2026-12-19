@@ -23,40 +23,32 @@ namespace UI {
         void
         ButtonRenderers::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface()
         {
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            if (DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                    .alphaGmIdUnk_0xc
-                != 0) {
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            if (DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].alphaGmIdUnk_0xc != 0) {
                 // a button with an alpha GM is drawn blended, and not at all at blend strength 32
-                if (DAT_ButtonBlendStrength::instance != 32) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
-                        DAT_TextureRenderCoreObject::ptr)((OpenSHC::IO::Graphics::GmID)DAT_UIButtonDefinedData::instance
-                                                              .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                                              .gmId_0x0,
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
-                            &DAT_UIButtonDefinedData::instance
-                                .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(
-                            DAT_ButtonCurrentlyInteracting::instance),
-                        DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonBlendStrength::instance);
+                if (DAT_ButtonBlendStrength != 32) {
+                    DAT_TextureRenderCoreObject.renderGMWithBlending(
+                        (OpenSHC::IO::Graphics::GmID)DAT_UIButtonDefinedData
+                            .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
+                            .gmId_0x0,
+                        DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].getPictureNumberInGm(
+                            DAT_ButtonCurrentlyInteracting),
+                        DAT_ButtonX, DAT_ButtonY, DAT_ButtonBlendStrength);
                 }
-                DAT_CurrentButtonPictureInGm::instance
-                    = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                          .pictureInGm_0x4;
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_CurrentButtonPictureInGm
+                    = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
-                    .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
+            DAT_TextureRenderCoreObject.renderGM(
+                (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
                     .gmId_0x0,
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
-                    &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(
-                    DAT_ButtonCurrentlyInteracting::instance),
-                DAT_ButtonX::instance, DAT_ButtonY::instance);
-            DAT_CurrentButtonPictureInGm::instance
-                = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                      .pictureInGm_0x4;
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].getPictureNumberInGm(
+                    DAT_ButtonCurrentlyInteracting),
+                DAT_ButtonX, DAT_ButtonY);
+            DAT_CurrentButtonPictureInGm
+                = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         }
 
     }

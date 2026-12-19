@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF3388
-// StructResolver::Instance<unsigned int,14627720>::instance
+// OpenSHC::TIME_PreviousQuery
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(undefined4, false, Address::SHC_3BB0A8C1_0x00DF3388) TIME_PreviousQuery;
+extern undefined4 TIME_PreviousQuery;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF3388);

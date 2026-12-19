@@ -56,13 +56,13 @@ namespace Rendering {
             quadrantX = ((this->viewportState.viewportX % 32 + screenX * 2) - this->windowX) >> 1 & 0xf;
         }
 
-        if (DAT_TileMapState::instance.mapOrientation == 0) {
+        if (DAT_TileMapState.mapOrientation == 0) {
             orientationBase = 8;
-        } else if (DAT_TileMapState::instance.mapOrientation == 6) {
+        } else if (DAT_TileMapState.mapOrientation == 6) {
             orientationBase = 80408;
-        } else if (DAT_TileMapState::instance.mapOrientation == 4) {
+        } else if (DAT_TileMapState.mapOrientation == 4) {
             orientationBase = 160808;
-        } else if (DAT_TileMapState::instance.mapOrientation == 2) {
+        } else if (DAT_TileMapState.mapOrientation == 2) {
             orientationBase = 241208;
         }
         int probeOffset = probeScreenY - screenY;
@@ -70,8 +70,7 @@ namespace Rendering {
 
         // a do-while on purpose: the same loop as a for adds an entry test the original does not have (0.88 -> 0.59)
         do {
-            if ((DAT_TileMapState::instance.disableElevationRendering != 0
-                    || DAT_TileMapState::instance.flatViewToggleValue2 != 0)
+            if ((DAT_TileMapState.disableElevationRendering != 0 || DAT_TileMapState.flatViewToggleValue2 != 0)
                 && probeOffset != -8) {
                 break;
             }
@@ -90,7 +89,7 @@ namespace Rendering {
                 lookupIndex = (unclampedY / 16) * 401 + (unclampedX / 32) + orientationBase;
             }
 
-            int quadrant = DAT_MapRenderDefinedData::instance.field_0xc24[tileRowY][quadrantX];
+            int quadrant = DAT_MapRenderDefinedData.field_0xc24[tileRowY][quadrantX];
             if (quadrant == 1) {
                 lookupIndex += 200;
             } else if (quadrant == 2) {
@@ -100,18 +99,15 @@ namespace Rendering {
             }
 
             int tile = this->screenPointToTileNumber[lookupIndex];
-            if ((DAT_TileMapState::instance.LogicLayer[tile]
-                    & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE))
+            if ((DAT_TileMapState.LogicLayer[tile] & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE))
                 != 0) {
                 break;
             }
 
-            int tileHeightOffset
-                = DAT_TileMapState::instance.heightBasedScreenYOffset[DAT_TileMapState::instance.HeightLayer[tile]];
-            if ((DAT_TileMapState::instance.LogicLayer[tile] & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE) != 0) {
+            int tileHeightOffset = DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[tile]];
+            if ((DAT_TileMapState.LogicLayer[tile] & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE) != 0) {
                 tileHeightOffset
-                    += MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[tile]);
+                    += DAT_BuildingsState.getBuildingHeightForBuildingID(DAT_TileMapState.BuildingLayer[tile]);
             }
             zoomedOut = this->viewportState.isZoomedOutUnk;
             if (zoomedOut != 0) {
@@ -119,8 +115,7 @@ namespace Rendering {
             }
 
             if ((probeOffset - tileHeightOffset) + 8 + screenY <= screenY
-                || DAT_TileMapState::instance.disableElevationRendering != 0
-                || DAT_TileMapState::instance.flatViewToggleValue2 != 0) {
+                || DAT_TileMapState.disableElevationRendering != 0 || DAT_TileMapState.flatViewToggleValue2 != 0) {
                 foundTile = tile;
             }
 
@@ -130,23 +125,20 @@ namespace Rendering {
         } while (probeOffset < 255);
 
         this->viewportState.mouseAtomRefFloorTile = foundTile;
-        if (DAT_TileMapState::instance.PathConnectionLayer[foundTile] == 0
-            || (DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_CRENEL) != 0) {
+        if (DAT_TileMapState.PathConnectionLayer[foundTile] == 0
+            || (DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_CRENEL) != 0) {
             int neighbourTile
-                = DAT_TileMapState::instance
-                      .directionTranslationMatrix[this->tileTranslationMatrix_YComponent[foundTile]]
-                                                 [(DAT_TileMapState::instance.screenSouthEastDirection + 4) % 8]
+                = DAT_TileMapState.directionTranslationMatrix[this->tileTranslationMatrix_YComponent[foundTile]]
+                                                             [(DAT_TileMapState.screenSouthEastDirection + 4) % 8]
                 + foundTile;
-            uint tileFlags = DAT_TileMapState::instance.LogicLayer[foundTile];
+            uint tileFlags = DAT_TileMapState.LogicLayer[foundTile];
             if ((tileFlags & Map::LogicHelpers::L_MOAT) == 0) {
                 if ((tileFlags & Map::LogicHelpers::L_CRENEL) != 0) {
-                    if ((DAT_TileMapState::instance.LogicLayer[neighbourTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
-                        != 0) {
+                    if ((DAT_TileMapState.LogicLayer[neighbourTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                         foundTile = neighbourTile;
                     }
                 } else if ((tileFlags & Map::LogicHelpers::L_BUILDING) != 0) {
-                    switch (DAT_BuildingsState::instance.buildings[DAT_TileMapState::instance.BuildingLayer[foundTile]]
-                            .buildingType) {
+                    switch (DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[foundTile]].buildingType) {
                     case OpenSHC::Map::Buildings::BT_MANORHOUSE:
                     case OpenSHC::Map::Buildings::BT_STONEKEEP:
                     case OpenSHC::Map::Buildings::BT_STRONGHOLD:
@@ -158,8 +150,7 @@ namespace Rendering {
                     case OpenSHC::Map::Buildings::BT_TOWER3:
                     case OpenSHC::Map::Buildings::BT_TOWER4:
                     case OpenSHC::Map::Buildings::BT_TOWER5:
-                        if ((DAT_TileMapState::instance.LogicLayer[neighbourTile]
-                                & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE)
+                        if ((DAT_TileMapState.LogicLayer[neighbourTile] & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE)
                             != 0) {
                             foundTile = neighbourTile;
                         }
@@ -174,11 +165,11 @@ namespace Rendering {
             }
         }
 
-        if ((DAT_TileMapState::instance.LogicLayer[foundTile]
+        if ((DAT_TileMapState.LogicLayer[foundTile]
                 & (Map::LogicHelpers::L_WALL_OR_GATEHOUSE | Map::LogicHelpers::L_CRENEL
                     | Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                 != 0
-            && (DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_STOCKPILEUnk) == 0) {
+            && (DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_STOCKPILEUnk) == 0) {
             this->viewportState.field_0x6c = 1;
         }
         this->viewportState.cursorTile = foundTile;
@@ -186,31 +177,27 @@ namespace Rendering {
         if (foundTile != 0) {
             this->viewportState.mouseY = this->tileTranslationMatrix_YComponent[foundTile];
             this->viewportState.mouseX = foundTile - this->translationMatrix[this->viewportState.mouseY].addXgetTile;
-            if (DAT_TileMapState::instance.flatViewToggleValue1 != 0) {
+            if (DAT_TileMapState.flatViewToggleValue1 != 0) {
                 foundTile = this->viewportState.mouseFlatTile;
             }
-            this->viewportState.field_0x38
-                = DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT;
+            this->viewportState.field_0x38 = DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT;
             this->viewportState.field_0x40
-                = DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
-            int moatID = MACRO_CALL_MEMBER(
-                OpenSHC::Map::TileMapState_Func::returnOwnedMoatAtTile, DAT_TileMapState::ptr)(foundTile);
+                = DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
+            int moatID = DAT_TileMapState.returnOwnedMoatAtTile(foundTile);
             if (moatID == 0) {
                 this->viewportState.field_0x38 = 0;
                 this->viewportState.field_0x40 = 0;
             }
             this->viewportState.field_0x3c = this->viewportState.field_0x38;
-            if (DAT_GameState::instance.mapAndTime.playerTeams[DAT_TileMapState::instance.moats[moatID].owner]
-                == DAT_GameState::instance.mapAndTime
-                    .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]) {
+            if (DAT_GameState.mapAndTime.playerTeams[DAT_TileMapState.moats[moatID].owner]
+                == DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {
                 this->viewportState.field_0x38 = 0;
             } else {
                 this->viewportState.field_0x40 = 0;
                 this->viewportState.field_0x3c = 0;
             }
-            if ((DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_PLAIN2_AND_PITCH) != 0) {
-                this->viewportState.somePitchDitchID = MACRO_CALL_MEMBER(
-                    OpenSHC::Map::TileMapState_Func::getPitchDitchIDForTile, DAT_TileMapState::ptr)(foundTile);
+            if ((DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_PLAIN2_AND_PITCH) != 0) {
+                this->viewportState.somePitchDitchID = DAT_TileMapState.getPitchDitchIDForTile(foundTile);
             }
         } else {
             this->viewportState.mouseY = 0;

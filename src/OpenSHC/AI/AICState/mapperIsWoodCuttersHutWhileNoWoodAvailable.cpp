@@ -11,8 +11,7 @@ namespace AI {
     BOOLEnum AICState::mapperIsWoodCuttersHutWhileNoWoodAvailable(
         undefined4 playerID, Map::MappersEnum commandBuildingType)
     {
-        if (commandBuildingType == Map::M_MAPPER_WOODSMAN
-            && DAT_AIVState::instance.mapExtraInfo.totalWoodAvailable <= 0)
+        if (commandBuildingType == Map::M_MAPPER_WOODSMAN && DAT_AIVState.mapExtraInfo.totalWoodAvailable <= 0)
             return TRUE;
         return FALSE;
     }

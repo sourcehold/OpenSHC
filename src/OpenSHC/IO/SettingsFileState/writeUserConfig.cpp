@@ -28,155 +28,118 @@ namespace IO {
     {
         char configPath[1000];
         // NOTE: Requires direct, non-resolved call due to copy elision.
-        strcpy(configPath, DAT_ResourceManager::ptr->paths_getDocumentsFolderString(true).c_str());
+        strcpy(configPath, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
         strcat(configPath, s_crusader_cfg_005a75bc);
 
-        FILE* _File = MACRO_CALL(OS_Func::_fopen)(configPath, s_wb_005a5510);
+        FILE* _File = OS::_fopen(configPath, s_wb_005a5510);
         if (!_File) {
             return;
         }
         WCHAR _wideCharBuffer[265];
 
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
-            DAT_WideCharMultiByteState::ptr)(_wideCharBuffer,
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(5), 15);
-        MACRO_CALL(OS_Func::_fwrite)(_wideCharBuffer, sizeof(WCHAR), 15, _File);
+        DAT_WideCharMultiByteState.multiByteToWideCharWithSize(
+            _wideCharBuffer, DAT_UserTextHandlerState.getTextArrayPointer(5), 15);
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), 15, _File);
 
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
-            DAT_WideCharMultiByteState::ptr)(_wideCharBuffer,
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(6), 5);
-        MACRO_CALL(OS_Func::_fwrite)(_wideCharBuffer, sizeof(WCHAR), 5, _File);
+        DAT_WideCharMultiByteState.multiByteToWideCharWithSize(
+            _wideCharBuffer, DAT_UserTextHandlerState.getTextArrayPointer(6), 5);
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), 5, _File);
 
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
-            DAT_WideCharMultiByteState::ptr)(_wideCharBuffer,
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(7), 15);
-        MACRO_CALL(OS_Func::_fwrite)(_wideCharBuffer, sizeof(WCHAR), 15, _File);
+        DAT_WideCharMultiByteState.multiByteToWideCharWithSize(
+            _wideCharBuffer, DAT_UserTextHandlerState.getTextArrayPointer(7), 15);
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), 15, _File);
 
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
-            DAT_WideCharMultiByteState::ptr)(_wideCharBuffer,
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0), 256);
-        MACRO_CALL(OS_Func::_fwrite)(_wideCharBuffer, sizeof(WCHAR), 256, _File);
+        DAT_WideCharMultiByteState.multiByteToWideCharWithSize(
+            _wideCharBuffer, DAT_UserTextHandlerState.getTextArrayPointer(0), 256);
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), 256, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.gameSpeedLevel, sizeof(DAT_GameCore::instance.gameSpeedLevel), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.settingBubbleHelp, sizeof(DAT_GameCore::instance.settingBubbleHelp), 1, _File);
+        OS::_fwrite(&DAT_GameCore.gameSpeedLevel, sizeof(DAT_GameCore.gameSpeedLevel), 1, _File);
+        OS::_fwrite(&DAT_GameCore.settingBubbleHelp, sizeof(DAT_GameCore.settingBubbleHelp), 1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_WindowAndDirectDraw::instance.currentGameResolution,
-            sizeof(DAT_WindowAndDirectDraw::instance.currentGameResolution), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk,
-            sizeof(DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_ScrollingHandler::instance.scrollSpeedSetting_0x38,
-            sizeof(DAT_ScrollingHandler::instance.scrollSpeedSetting_0x38), 1, _File);
+        OS::_fwrite(&DAT_WindowAndDirectDraw.currentGameResolution,
+            sizeof(DAT_WindowAndDirectDraw.currentGameResolution), 1, _File);
+        OS::_fwrite(&DAT_ViewportRenderState.viewportState.isZoomedOutUnk,
+            sizeof(DAT_ViewportRenderState.viewportState.isZoomedOutUnk), 1, _File);
+        OS::_fwrite(&DAT_ScrollingHandler.scrollSpeedSetting_0x38, sizeof(DAT_ScrollingHandler.scrollSpeedSetting_0x38),
+            1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_SoundSystemState::instance.soundActiveUnk_0x0,
-            sizeof(DAT_SoundSystemState::instance.soundActiveUnk_0x0), 1, _File);
+        OS::_fwrite(
+            &DAT_SoundSystemState.soundActiveUnk_0x0, sizeof(DAT_SoundSystemState.soundActiveUnk_0x0), 1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_SoundSystemState::instance.streamVolume[0],
-            sizeof(DAT_SoundSystemState::instance.streamVolume[0]), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_SoundSystemState::instance.streamVolume[1],
-            sizeof(DAT_SoundSystemState::instance.streamVolume[1]), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_SoundSystemState::instance.streamVolume[3],
-            sizeof(DAT_SoundSystemState::instance.streamVolume[3]), 1, _File);
+        OS::_fwrite(&DAT_SoundSystemState.streamVolume[0], sizeof(DAT_SoundSystemState.streamVolume[0]), 1, _File);
+        OS::_fwrite(&DAT_SoundSystemState.streamVolume[1], sizeof(DAT_SoundSystemState.streamVolume[1]), 1, _File);
+        OS::_fwrite(&DAT_SoundSystemState.streamVolume[3], sizeof(DAT_SoundSystemState.streamVolume[3]), 1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.scenarioProgress, sizeof(DAT_GameCore::instance.scenarioProgress), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.furthestMission, sizeof(DAT_GameCore::instance.furthestMission), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameCore::instance.unused1, sizeof(DAT_GameCore::instance.unused1), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes,
-            sizeof(DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes), 1, _File);
+        OS::_fwrite(&DAT_GameCore.scenarioProgress, sizeof(DAT_GameCore.scenarioProgress), 1, _File);
+        OS::_fwrite(&DAT_GameCore.furthestMission, sizeof(DAT_GameCore.furthestMission), 1, _File);
+        OS::_fwrite(&DAT_GameCore.unused1, sizeof(DAT_GameCore.unused1), 1, _File);
+        OS::_fwrite(&DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes,
+            sizeof(DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes), 1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.missionDifficulty, sizeof(DAT_GameCore::instance.missionDifficulty), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.missionDifficulty2, sizeof(DAT_GameCore::instance.missionDifficulty2), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.missionDifficulty_2, sizeof(DAT_GameCore::instance.missionDifficulty_2), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.missionDifficulty_3, sizeof(DAT_GameCore::instance.missionDifficulty_3), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.missionDifficulty_1, sizeof(DAT_GameCore::instance.missionDifficulty_1), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.missionDifficulty_0, sizeof(DAT_GameCore::instance.missionDifficulty_0), 1, _File);
+        OS::_fwrite(&DAT_GameCore.missionDifficulty, sizeof(DAT_GameCore.missionDifficulty), 1, _File);
+        OS::_fwrite(&DAT_GameCore.missionDifficulty2, sizeof(DAT_GameCore.missionDifficulty2), 1, _File);
+        OS::_fwrite(&DAT_GameCore.missionDifficulty_2, sizeof(DAT_GameCore.missionDifficulty_2), 1, _File);
+        OS::_fwrite(&DAT_GameCore.missionDifficulty_3, sizeof(DAT_GameCore.missionDifficulty_3), 1, _File);
+        OS::_fwrite(&DAT_GameCore.missionDifficulty_1, sizeof(DAT_GameCore.missionDifficulty_1), 1, _File);
+        OS::_fwrite(&DAT_GameCore.missionDifficulty_0, sizeof(DAT_GameCore.missionDifficulty_0), 1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_MouseState::instance.cursorType, sizeof(DAT_MouseState::instance.cursorType), 1, _File);
+        OS::_fwrite(&DAT_MouseState.cursorType, sizeof(DAT_MouseState.cursorType), 1, _File);
 
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
-            DAT_WideCharMultiByteState::ptr)(_wideCharBuffer, DAT_GameSynchronyState::instance.ipRelatedArray[0],
-            sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[0]));
-        MACRO_CALL(OS_Func::_fwrite)(
-            _wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[0]), _File);
+        DAT_WideCharMultiByteState.multiByteToWideCharWithSize(_wideCharBuffer,
+            DAT_GameSynchronyState.ipRelatedArray[0], sizeof(DAT_GameSynchronyState.ipRelatedArray[0]));
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.ipRelatedArray[0]), _File);
 
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
-            DAT_WideCharMultiByteState::ptr)(_wideCharBuffer, DAT_GameSynchronyState::instance.ipRelatedArray[1],
-            sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[1]));
-        MACRO_CALL(OS_Func::_fwrite)(
-            _wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[1]), _File);
+        DAT_WideCharMultiByteState.multiByteToWideCharWithSize(_wideCharBuffer,
+            DAT_GameSynchronyState.ipRelatedArray[1], sizeof(DAT_GameSynchronyState.ipRelatedArray[1]));
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.ipRelatedArray[1]), _File);
 
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
-            DAT_WideCharMultiByteState::ptr)(_wideCharBuffer, DAT_GameSynchronyState::instance.ipRelatedArray[2],
-            sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[2]));
-        MACRO_CALL(OS_Func::_fwrite)(
-            _wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[2]), _File);
+        DAT_WideCharMultiByteState.multiByteToWideCharWithSize(_wideCharBuffer,
+            DAT_GameSynchronyState.ipRelatedArray[2], sizeof(DAT_GameSynchronyState.ipRelatedArray[2]));
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.ipRelatedArray[2]), _File);
 
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
-            DAT_WideCharMultiByteState::ptr)(_wideCharBuffer, DAT_GameSynchronyState::instance.ipRelatedArray[3],
-            sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[3]));
-        MACRO_CALL(OS_Func::_fwrite)(
-            _wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[3]), _File);
+        DAT_WideCharMultiByteState.multiByteToWideCharWithSize(_wideCharBuffer,
+            DAT_GameSynchronyState.ipRelatedArray[3], sizeof(DAT_GameSynchronyState.ipRelatedArray[3]));
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.ipRelatedArray[3]), _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameCore::instance.furthestSkirmishTrailMission,
-            sizeof(DAT_GameCore::instance.furthestSkirmishTrailMission), 1, _File);
+        OS::_fwrite(
+            &DAT_GameCore.furthestSkirmishTrailMission, sizeof(DAT_GameCore.furthestSkirmishTrailMission), 1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.lordIconUnk, sizeof(DAT_GameCore::instance.lordIconUnk), 1, _File);
+        OS::_fwrite(&DAT_GameCore.lordIconUnk, sizeof(DAT_GameCore.lordIconUnk), 1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameCore::instance.skirmishTrailProgress,
-            sizeof(DAT_GameCore::instance.skirmishTrailProgress), 1, _File);
+        OS::_fwrite(&DAT_GameCore.skirmishTrailProgress, sizeof(DAT_GameCore.skirmishTrailProgress), 1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.selectedLordTypeUnk, sizeof(DAT_GameCore::instance.selectedLordTypeUnk), 1, _File);
+        OS::_fwrite(&DAT_GameCore.selectedLordTypeUnk, sizeof(DAT_GameCore.selectedLordTypeUnk), 1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameCore::instance.skirmishTrailYearReached,
-            sizeof(DAT_GameCore::instance.skirmishTrailYearReached), 1, _File);
+        OS::_fwrite(&DAT_GameCore.skirmishTrailYearReached, sizeof(DAT_GameCore.skirmishTrailYearReached), 1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken,
-            sizeof(DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[0]),
-            sizeof(DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken)
-                / sizeof(DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[0]),
+        OS::_fwrite(DAT_GameCore.skirmishTrailMonthsTakenOrChicken,
+            sizeof(DAT_GameCore.skirmishTrailMonthsTakenOrChicken[0]),
+            sizeof(DAT_GameCore.skirmishTrailMonthsTakenOrChicken)
+                / sizeof(DAT_GameCore.skirmishTrailMonthsTakenOrChicken[0]),
             _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.genieVoiceActive, sizeof(DAT_GameCore::instance.genieVoiceActive), 1, _File);
+        OS::_fwrite(&DAT_GameCore.genieVoiceActive, sizeof(DAT_GameCore.genieVoiceActive), 1, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameCore::instance.furthestWarchestTrailMission,
-            sizeof(DAT_GameCore::instance.furthestWarchestTrailMission), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameCore::instance.warchestTrailProgress,
-            sizeof(DAT_GameCore::instance.warchestTrailProgress), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameCore::instance.warchestTrailYearReached,
-            sizeof(DAT_GameCore::instance.warchestTrailYearReached), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken,
-            sizeof(DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken[0]), 30, _File);
+        OS::_fwrite(
+            &DAT_GameCore.furthestWarchestTrailMission, sizeof(DAT_GameCore.furthestWarchestTrailMission), 1, _File);
+        OS::_fwrite(&DAT_GameCore.warchestTrailProgress, sizeof(DAT_GameCore.warchestTrailProgress), 1, _File);
+        OS::_fwrite(&DAT_GameCore.warchestTrailYearReached, sizeof(DAT_GameCore.warchestTrailYearReached), 1, _File);
+        OS::_fwrite(DAT_GameCore.warchestTrailMonthsTakenOrChicken,
+            sizeof(DAT_GameCore.warchestTrailMonthsTakenOrChicken[0]), 30, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameCore::instance.furthestExtremeTrailMission,
-            sizeof(DAT_GameCore::instance.furthestExtremeTrailMission), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameCore::instance.extremeTrailProgress,
-            sizeof(DAT_GameCore::instance.extremeTrailProgress), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameCore::instance.extremeTrailYearReached,
-            sizeof(DAT_GameCore::instance.extremeTrailYearReached), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken,
-            sizeof(DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken[0]), 30, _File);
+        OS::_fwrite(
+            &DAT_GameCore.furthestExtremeTrailMission, sizeof(DAT_GameCore.furthestExtremeTrailMission), 1, _File);
+        OS::_fwrite(&DAT_GameCore.extremeTrailProgress, sizeof(DAT_GameCore.extremeTrailProgress), 1, _File);
+        OS::_fwrite(&DAT_GameCore.extremeTrailYearReached, sizeof(DAT_GameCore.extremeTrailYearReached), 1, _File);
+        OS::_fwrite(DAT_GameCore.extremeTrailMonthsTakenOrChicken,
+            sizeof(DAT_GameCore.extremeTrailMonthsTakenOrChicken[0]), 30, _File);
 
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_GameCore::instance.tacticalPowersDisplayFlag,
-            sizeof(DAT_GameCore::instance.tacticalPowersDisplayFlag), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(
-            &DAT_GameCore::instance.unusedOption1, sizeof(DAT_GameCore::instance.unusedOption1), 1, _File);
-        MACRO_CALL(OS_Func::_fwrite)(&DAT_WindowAndDirectDraw::instance.currentGameResolution,
-            sizeof(DAT_WindowAndDirectDraw::instance.currentGameResolution), 1, _File);
+        OS::_fwrite(&DAT_GameCore.tacticalPowersDisplayFlag, sizeof(DAT_GameCore.tacticalPowersDisplayFlag), 1, _File);
+        OS::_fwrite(&DAT_GameCore.unusedOption1, sizeof(DAT_GameCore.unusedOption1), 1, _File);
+        OS::_fwrite(&DAT_WindowAndDirectDraw.currentGameResolution,
+            sizeof(DAT_WindowAndDirectDraw.currentGameResolution), 1, _File);
 
-        MACRO_CALL(OS_Func::_fclose)(_File);
+        OS::_fclose(_File);
     }
 
 }

@@ -13,22 +13,18 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004EFD90
     void AIVState::aiPlacePitchrig(int playerID)
     {
-        if (!MACRO_CALL_MEMBER(Game::GameStateStructures_Func::checkRequiredResourcesForBuildingOrPlanToBuy,
-                DAT_GameState::ptr)(Map::M_MAPPER_PITCH_WORKINGS, playerID, FALSE)
-            || DAT_BuildingsState::instance.unknownCountdown01 < 20) {
+        if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(Map::M_MAPPER_PITCH_WORKINGS, playerID, FALSE)
+            || DAT_BuildingsState.unknownCountdown01 < 20) {
             return;
         }
-        MACRO_CALL_MEMBER(AIVState_Func::findAppropriateGridLocationForResourceTypeBuilding, this)(
-            playerID, AIGCRT_OIL);
+        this->findAppropriateGridLocationForResourceTypeBuilding(playerID, AIGCRT_OIL);
         if (this->buildingApproriateGridXPosition == -1) {
             return;
         }
         ++this->heatMaps[this->buildingApproriateGridXPosition][this->buildingAppropriateGridYPosition].structureCount;
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID,
-            this->buildingApproriateGridXPosition * 5, this->buildingAppropriateGridYPosition * 5,
-            Map::M_MAPPER_PITCH_WORKINGS,
-            MACRO_CALL_MEMBER(Map::TileMapState_Func::getBuildingSizeForCommandBuildingType, DAT_TileMapState::ptr)(
-                Map::M_MAPPER_PITCH_WORKINGS),
+        DAT_TileMapState.placeBuilding(playerID, this->buildingApproriateGridXPosition * 5,
+            this->buildingAppropriateGridYPosition * 5, Map::M_MAPPER_PITCH_WORKINGS,
+            DAT_TileMapState.getBuildingSizeForCommandBuildingType(Map::M_MAPPER_PITCH_WORKINGS),
             // rotation 15 is a magic value: the building ends up with rotation 0
             // unless DAT_TileMapState::skipPlacementCheck is set
             15);

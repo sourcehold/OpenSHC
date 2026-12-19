@@ -11,7 +11,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045DAE0
     int TextEditorState::findOrAddSoundName(char* param_1)
     {
-        int index = MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::findSoundIndexByName, this)(param_1);
+        int index = this->findSoundIndexByName(param_1);
         if (index != -1) {
             return index;
         }

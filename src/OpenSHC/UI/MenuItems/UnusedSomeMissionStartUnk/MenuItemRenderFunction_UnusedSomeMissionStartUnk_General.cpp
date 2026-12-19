@@ -27,36 +27,30 @@ namespace UI {
         void UnusedSomeMissionStartUnk::MenuItemRenderFunction_UnusedSomeMissionStartUnk_General(int button, ...)
         {
             // nothing while a dialog is open
-            if (DAT_MenuTextInputState::instance.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
-                || DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
+            if (DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
+                || DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                 return;
             }
             // two calls, one per colour (one call with colour locals: 100.0% -> 71.1%)
-            if (DAT_ButtonCurrentlyInteracting::instance) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
-                    DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                    DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonY::instance + DAT_ButtonH::instance,
-                    COL_BLUE::instance.shortValue, OpenSHC::UI::Enums::RBERL_SLIGHT);
-                int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                int const textY = DAT_ButtonY::instance + 8;
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, button),
+            if (DAT_ButtonCurrentlyInteracting) {
+                DAT_PencilRenderCore.drawBoxWithRoundedEdgesAndColor(DAT_ButtonX, DAT_ButtonY,
+                    DAT_ButtonW + DAT_ButtonX, DAT_ButtonY + DAT_ButtonH, COL_BLUE.shortValue,
+                    OpenSHC::UI::Enums::RBERL_SLIGHT);
+                int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                int const textY = DAT_ButtonY + 8;
+                DAT_TextManagerObject.renderInGameTextWithShadow(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, button),
                     textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_FFFFFF,
                     OpenSHC::Rendering::Colors::COL_000000, 17, FALSE, 0);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
-                DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonY::instance + DAT_ButtonH::instance,
-                OpenSHC::UI::Enums::RBERL_SLIGHT);
-            int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-            int const textY = DAT_ButtonY::instance + 8;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, button),
-                textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_00A2FF,
+            DAT_PencilRenderCore.drawBoxWithRoundedEdges(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
+                DAT_ButtonY + DAT_ButtonH, OpenSHC::UI::Enums::RBERL_SLIGHT);
+            int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+            int const textY = DAT_ButtonY + 8;
+            DAT_TextManagerObject.renderInGameTextWithShadow(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, button), textX,
+                textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_00A2FF,
                 OpenSHC::Rendering::Colors::COL_003E66, 17, FALSE, 0);
         }
 

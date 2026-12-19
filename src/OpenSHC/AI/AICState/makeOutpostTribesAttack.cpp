@@ -12,10 +12,10 @@ namespace AI {
             int const tribeID = this->tribeIDArray[i];
             if (tribeID == 0)
                 continue;
-            if (DAT_TribesState::instance.tribes[tribeID].uid != this->tribeUIDArray[i])
+            if (DAT_TribesState.tribes[tribeID].uid != this->tribeUIDArray[i])
                 continue;
 
-            MACRO_CALL_MEMBER(AICState_Func::decideOnTribeAttackLocation, this)(tribeID);
+            this->decideOnTribeAttackLocation(tribeID);
         }
     }
 }

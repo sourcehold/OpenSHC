@@ -69,7 +69,7 @@ def compile_project(truncated: bool = True, no_output_on_succes: bool = True) ->
     Tuple of (success, stdout, stderr)
   """
   # Build compiler command
-  cmd = [str(cwd / "build.bat"), "RelWithDebInfo", "OpenSHC.dll"]
+  cmd = [str(cwd / "build.bat"), "RelWithDebInfo", "OpenSHC.exe"]
   
   try:
     result = subprocess.run(
@@ -111,7 +111,7 @@ def extract_multiple_functions_assembly_diffs(function_names: List[str], match_p
   Returns:
     Tuple of (success, diffs of the functions, stdout, stderr)
   """
-  cmd = [str(cwd / "reccmp" / "dll" / "run.bat"), "reccmp-reccmp", "--target", "STRONGHOLDCRUSADER", "--json", "diff.json", "--resolve-wrapped-calls", "--cache", "--quiet"]
+  cmd = [str(cwd / "reccmp" / "exe" / "run.bat"), "reccmp-reccmp", "--target", "STRONGHOLDCRUSADER", "--json", "diff.json", "--resolve-wrapped-calls", "--cache", "--quiet"]
   
   try:
     result = subprocess.run(
@@ -124,11 +124,11 @@ def extract_multiple_functions_assembly_diffs(function_names: List[str], match_p
     if result.returncode != 0:
       raise Exception(f"could not create diff: {result.stderr}, command: {' '.join(cmd)}")
   except Exception as e:
-    return False, ["error"], "", f"could not execute reccmp/dll/run: {str(e)}"
+    return False, ["error"], "", f"could not execute reccmp/exe/run: {str(e)}"
   try:
-    diff = json.loads(Path("reccmp/dll/diff.json").read_text())
+    diff = json.loads(Path("reccmp/exe/diff.json").read_text())
   except Exception as e:
-    return False, ["error"], "", f"could not load reccmp/dll/diff.json: {str(e)}"
+    return False, ["error"], "", f"could not load reccmp/exe/diff.json: {str(e)}"
   all_data = diff['data']
   results = []
   for function_name in function_names:

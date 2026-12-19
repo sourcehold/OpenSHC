@@ -20,8 +20,8 @@ namespace Map {
             this->DAT_Ass = 0;
             this->calculations = 0;
             this->DAT_Mini_spreads = 0;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::clearPathFindingTileMaps, this)();
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::clearAllClimbData, this)();
+            this->clearPathFindingTileMaps();
+            this->clearAllClimbData();
             this->searchGeneration = 1;
         }
 

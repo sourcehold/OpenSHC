@@ -9,7 +9,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045D8F0
     int TextEditorState::findOrAddHelpGraphicName(char* param_1)
     {
-        int graphicIndex = MACRO_CALL_MEMBER(TextEditorState_Func::findHelpGraphicIndexByName, this)(param_1);
+        int graphicIndex = this->findHelpGraphicIndexByName(param_1);
         if (graphicIndex != -1) {
             return graphicIndex;
         }

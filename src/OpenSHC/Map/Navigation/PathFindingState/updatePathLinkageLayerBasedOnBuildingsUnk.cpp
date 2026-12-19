@@ -43,27 +43,25 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004999C0
         BOOLEnum PathFindingState::updatePathLinkageLayerBasedOnBuildingsUnk(int yUnk, int tile)
         {
-            uint _logic = DAT_TileMapState::instance.LogicLayer[tile];
-            uint _height = DAT_TileMapState::instance.HeightLayer[tile];
-            int const _building = DAT_TileMapState::instance.BuildingLayer[tile];
+            uint _logic = DAT_TileMapState.LogicLayer[tile];
+            uint _height = DAT_TileMapState.HeightLayer[tile];
+            int const _building = DAT_TileMapState.BuildingLayer[tile];
             int _minHeight = _height - 16;
             uint _maxHeight = _height + 16;
             BOOLEnum _result = FALSE;
             if ((_logic & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                _height
-                    += MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(_building);
+                _height += DAT_BuildingsState.getBuildingHeightForBuildingID(_building);
                 _minHeight = _height - 16;
                 _maxHeight = _height + 16;
             }
             if (_building != 0) {
-                if (DAT_BuildingDefinedData::instance
-                        .BuildingIsGateHouseArray[(short)DAT_BuildingsState::instance.buildings[_building].buildingType]
+                if (DAT_BuildingDefinedData
+                        .BuildingIsGateHouseArray[(short)DAT_BuildingsState.buildings[_building].buildingType]
                     != 0) {
                     _result = TRUE;
                 }
-                if (DAT_BuildingDefinedData::instance
-                        .BuildingIsKeepArray[(short)DAT_BuildingsState::instance.buildings[_building].buildingType]
+                if (DAT_BuildingDefinedData
+                        .BuildingIsKeepArray[(short)DAT_BuildingsState.buildings[_building].buildingType]
                     != 0) {
                     _result = TRUE;
                 }
@@ -76,7 +74,7 @@ namespace Map {
             int _kind = 0;
             byte _linkageResult = 0;
             byte _blocked = 0;
-            DAT_TileMapState::instance.PathLinkageLayer[tile] = 0;
+            DAT_TileMapState.PathLinkageLayer[tile] = 0;
             // classify the tile itself
             if ((_logic & L_CLIMBABLE) == 0) {
                 if ((_logic & L_KEEP_NON_MANOR_HOUSE) != 0) {
@@ -92,7 +90,7 @@ namespace Map {
                     return _result;
                 } else if ((_logic & L_WALL_OR_GATEHOUSE) != 0) {
                     _onWall = TRUE;
-                    if (DAT_TileMapState::instance.BuildingLayer[tile] != 0) {
+                    if (DAT_TileMapState.BuildingLayer[tile] != 0) {
                         _kind = 2;
                     }
                 } else if ((_logic & IMPASSABLE_LOGIC) != 0) {
@@ -103,8 +101,8 @@ namespace Map {
             }
             uint _neighbourLogic[CD_UPPER_LIMIT];
             for (int _direction = 0; _direction < CD_UPPER_LIMIT; ++_direction) {
-                int _tile = DAT_TileMapState::instance.directionTranslationMatrix[yUnk][_direction] + tile;
-                _logic = DAT_TileMapState::instance.LogicLayer[_tile];
+                int _tile = DAT_TileMapState.directionTranslationMatrix[yUnk][_direction] + tile;
+                _logic = DAT_TileMapState.LogicLayer[_tile];
                 _neighbourLogic[_direction] = _logic;
                 // which neighbours can be linked at all; structures count into _blocked for the corner checks below
                 if ((_logic & L_FORD) == 0) {
@@ -112,33 +110,33 @@ namespace Map {
                         if (_kind == 1) {
                             continue;
                         }
-                        if ((char)DAT_TileMapState::instance.DamageLayer[_tile] > 20) {
+                        if ((char)DAT_TileMapState.DamageLayer[_tile] > 20) {
                             continue;
                         }
                     } else if ((_logic & L_STOCKPILEUnk) != 0) {
                         if (_onKeep) {
                             continue;
                         }
-                        if ((_logic & L_BUILDING) != 0 && DAT_TileMapState::instance.BuildingLayer[_tile] != 0) {
+                        if ((_logic & L_BUILDING) != 0 && DAT_TileMapState.BuildingLayer[_tile] != 0) {
                             continue;
                         }
                     } else if ((_logic & L_BUILDING) != 0) {
-                        if (DAT_BuildingDefinedData::instance.field_0x1774[(short)DAT_BuildingsState::instance
-                                    .buildings[DAT_TileMapState::instance.BuildingLayer[_tile]]
-                                    .buildingType]
+                        if (DAT_BuildingDefinedData
+                                .field_0x1774[(short)DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[_tile]]
+                                        .buildingType]
                             != FALSE) {
-                            _blocked += DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction];
+                            _blocked += DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[_direction];
                         }
                         continue;
                     } else if ((_logic & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                        _blocked += DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction];
+                        _blocked += DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[_direction];
                     } else if ((_logic & L_CRENEL_VARIATIONUnk) != 0) {
-                        _blocked += DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction];
+                        _blocked += DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[_direction];
                         continue;
                     } else if ((_logic & L_WALL_OR_GATEHOUSE) != 0) {
-                        _blocked += DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction];
+                        _blocked += DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[_direction];
                     } else if ((_logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                        _blocked += DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction];
+                        _blocked += DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[_direction];
                         continue;
                     } else if ((_logic & IMPASSABLE_LOGIC) != 0) {
                         continue;
@@ -150,21 +148,21 @@ namespace Map {
                         if (!_onWall) {
                             continue;
                         }
-                        if ((char)DAT_TileMapState::instance.DamageLayer[tile] > 20) {
+                        if ((char)DAT_TileMapState.DamageLayer[tile] > 20) {
                             continue;
                         }
                     }
                 } else if ((_logic & L_WALL_OR_GATEHOUSE) != 0 && _kind != 0) {
-                    if ((char)DAT_TileMapState::instance.DamageLayer[_tile] > 20) {
+                    if ((char)DAT_TileMapState.DamageLayer[_tile] > 20) {
                         continue;
                     }
                 } else if ((_onWall || _onStairs) && (_logic & L_WALL_OR_GATEHOUSE) != 0
-                    && DAT_TileMapState::instance.BuildingLayer[_tile] != 0) {
-                    if ((char)DAT_TileMapState::instance.DamageLayer[tile] > 20) {
+                    && DAT_TileMapState.BuildingLayer[_tile] != 0) {
+                    if ((char)DAT_TileMapState.DamageLayer[tile] > 20) {
                         continue;
                     }
                 } else {
-                    _logic = (uint)DAT_TileMapState::instance.HeightLayer[_tile];
+                    _logic = (uint)DAT_TileMapState.HeightLayer[_tile];
                     if ((int)_logic < _minHeight) {
                         continue;
                     }
@@ -172,7 +170,7 @@ namespace Map {
                         continue;
                     }
                 }
-                _linkageResult |= DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction];
+                _linkageResult |= DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[_direction];
             }
             // linkage bits: 0x01 N, 0x02 NE, 0x04 E, 0x08 SE, 0x10 S, 0x20 SW, 0x40 W, 0x80 NW; a diagonal is
             // unlinked when both cardinal neighbours beside it are blocked
@@ -223,7 +221,7 @@ namespace Map {
                     _linkageResult &= 0xdf;
                 }
             }
-            DAT_TileMapState::instance.PathLinkageLayer[tile] = _linkageResult;
+            DAT_TileMapState.PathLinkageLayer[tile] = _linkageResult;
             return _result;
         }
 

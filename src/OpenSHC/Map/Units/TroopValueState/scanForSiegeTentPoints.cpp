@@ -20,44 +20,44 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051F5C0
         void TroopValueState::scanForSiegeTentPoints()
         {
-            DAT_TroopValueState::instance.attackInfo.tentPoints = 0;
+            DAT_TroopValueState.attackInfo.tentPoints = 0;
             for (int _candidateTile = 0; _candidateTile < Map::MC_MAP_TILES_COUNT; ++_candidateTile) {
-                if (DAT_TileMapState::instance.AIInfoLayer[_candidateTile] != 8) {
+                if (DAT_TileMapState.AIInfoLayer[_candidateTile] != 8) {
                     continue;
                 }
-                if (DAT_TileMapState::instance.UnitLayer[_candidateTile] != 0) {
+                if (DAT_TileMapState.UnitLayer[_candidateTile] != 0) {
                     continue;
                 }
                 // counts the flat, free and reachable tiles around the candidate: 8 neighbours, 8 each
                 int _flatTileCount = 0;
-                int const _y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_candidateTile];
-                int const _baseHeight = DAT_TileMapState::instance.HeightLayer[_candidateTile];
+                int const _y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_candidateTile];
+                int const _baseHeight = DAT_TileMapState.HeightLayer[_candidateTile];
                 for (int _outerDirection = 0; _outerDirection < 8; _outerDirection++) {
                     int const _neighbourTile
-                        = DAT_TileMapState::instance.directionTranslationMatrix[_y][_outerDirection] + _candidateTile;
-                    int _height = DAT_TileMapState::instance.HeightLayer[_neighbourTile];
+                        = DAT_TileMapState.directionTranslationMatrix[_y][_outerDirection] + _candidateTile;
+                    int _height = DAT_TileMapState.HeightLayer[_neighbourTile];
                     if (_height > _baseHeight + 6 || _height < _baseHeight - 6
-                        || DAT_TileMapState::instance.UnitLayer[_neighbourTile] != 0
-                        || (short)DAT_TileMapState::instance.PathConnectionLayer[_neighbourTile]
-                            != DAT_TroopValueState::instance.attackInfo.startCon
-                        || (DAT_TileMapState::instance.LogicLayer[_neighbourTile]
+                        || DAT_TileMapState.UnitLayer[_neighbourTile] != 0
+                        || (short)DAT_TileMapState.PathConnectionLayer[_neighbourTile]
+                            != DAT_TroopValueState.attackInfo.startCon
+                        || (DAT_TileMapState.LogicLayer[_neighbourTile]
                             & (LogicHelpers::L_OIL | LogicHelpers::L_MARSH | LogicHelpers::L_TREE_VARIATION
                                 | LogicHelpers::L_BUILDING))) {
                         break;
                     }
                     for (int _innerDirection = 0; _innerDirection < 8; _innerDirection++) {
-                        int const _inner = DAT_TileMapState::instance.directionTranslationMatrix[_y][_innerDirection]
-                            + _neighbourTile;
-                        _height = DAT_TileMapState::instance.HeightLayer[_inner];
+                        int const _inner
+                            = DAT_TileMapState.directionTranslationMatrix[_y][_innerDirection] + _neighbourTile;
+                        _height = DAT_TileMapState.HeightLayer[_inner];
                         // the four LogicLayer tests stay separate: one combined mask unrolls differently
                         if (_height > _baseHeight + 8 || _height < _baseHeight - 8
-                            || DAT_TileMapState::instance.UnitLayer[_inner] != 0
-                            || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
-                                != DAT_TroopValueState::instance.attackInfo.startCon
-                            || (DAT_TileMapState::instance.LogicLayer[_inner] & LogicHelpers::L_TREE_VARIATION)
-                            || (DAT_TileMapState::instance.LogicLayer[_inner] & LogicHelpers::L_MARSH)
-                            || (DAT_TileMapState::instance.LogicLayer[_inner] & LogicHelpers::L_OIL)
-                            || (DAT_TileMapState::instance.LogicLayer[_inner] & LogicHelpers::L_BUILDING)) {
+                            || DAT_TileMapState.UnitLayer[_inner] != 0
+                            || (short)DAT_TileMapState.PathConnectionLayer[_inner]
+                                != DAT_TroopValueState.attackInfo.startCon
+                            || (DAT_TileMapState.LogicLayer[_inner] & LogicHelpers::L_TREE_VARIATION)
+                            || (DAT_TileMapState.LogicLayer[_inner] & LogicHelpers::L_MARSH)
+                            || (DAT_TileMapState.LogicLayer[_inner] & LogicHelpers::L_OIL)
+                            || (DAT_TileMapState.LogicLayer[_inner] & LogicHelpers::L_BUILDING)) {
                             break;
                         }
                         _flatTileCount++;
@@ -66,32 +66,30 @@ namespace Map {
                 if (_flatTileCount < 64) {
                     continue;
                 }
-                int const _x = _candidateTile - DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile;
-                if (MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findAIZoneWithFlags,
-                        DAT_PathFindingState::ptr)(6, _x, _y, 128)) {
+                int const _x = _candidateTile - DAT_ViewportRenderState.translationMatrix[_y].addXgetTile;
+                if (DAT_PathFindingState.findAIZoneWithFlags(6, _x, _y, 128)) {
                     continue;
                 }
                 // AIInfoLayer bit 0x80: a tent point, also what findAIZoneWithFlags looks for above
-                DAT_TileMapState::instance.AIInfoLayer[_candidateTile] |= 0x80;
-                int const _sIndex
-                    = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getSiegeIndexForTile, this)(_candidateTile);
+                DAT_TileMapState.AIInfoLayer[_candidateTile] |= 0x80;
+                int const _sIndex = this->getSiegeIndexForTile(_candidateTile);
                 if (_sIndex) {
-                    DAT_TroopValueState::instance.attackInfo.tentPointsValues[_sIndex].someCounter
-                        = DAT_TroopValueState::instance.attackInfo.someCounter1;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_sIndex].someCounter
+                        = DAT_TroopValueState.attackInfo.someCounter1;
                 } else {
-                    int const _index = DAT_TroopValueState::instance.attackInfo.tentPointsNext;
-                    DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].x = _x;
-                    DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].y = _y;
-                    DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].tile = _candidateTile;
-                    DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].someCounter
-                        = DAT_TroopValueState::instance.attackInfo.someCounter1;
-                    DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].zero = 0;
-                    DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].three = 0;
-                    DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].tribeUID = 0;
-                    DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].tribeID = 0;
+                    int const _index = DAT_TroopValueState.attackInfo.tentPointsNext;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].x = _x;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].y = _y;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].tile = _candidateTile;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].someCounter
+                        = DAT_TroopValueState.attackInfo.someCounter1;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].zero = 0;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].three = 0;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].tribeUID = 0;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].tribeID = 0;
                 }
-                DAT_TroopValueState::instance.attackInfo.tentPoints++;
-                if (2000 <= DAT_TroopValueState::instance.attackInfo.tentPoints) {
+                DAT_TroopValueState.attackInfo.tentPoints++;
+                if (2000 <= DAT_TroopValueState.attackInfo.tentPoints) {
                     return;
                 }
             }

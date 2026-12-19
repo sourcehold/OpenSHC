@@ -30,7 +30,7 @@ namespace Map {
                 || _unitType == OpenSHC::Map::Units::UT_S_MANGONEL || _unitType == OpenSHC::Map::Units::UT_S_BALLISTA
                 || _unitType == OpenSHC::Map::Units::UT_S_TOWER
                 || _unitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                DAT_SFXState.playSFXAtLocation(
                     this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_ATTACK_WOOD);
                 return;
             }
@@ -41,33 +41,33 @@ namespace Map {
             } else if (_unitType == OpenSHC::Map::Units::UT_BREWER || _unitType == OpenSHC::Map::Units::UT_TANNER
                 || _unitType == OpenSHC::Map::Units::UT_LADY || _unitType == OpenSHC::Map::Units::UT_MOTHER
                 || (_unitType == OpenSHC::Map::Units::UT_CHILD && this->units[unitID].spriteID == 129)) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                DAT_SFXState.playSFXAtLocation(
                     this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_GIRL_GRUNT);
                 return;
             }
             if ((this->units[unitID].fixedRng & 7) == 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                DAT_SFXState.playSFXAtLocation(
                     this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT);
             } else if ((this->units[unitID].fixedRng & 7) == 1) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                DAT_SFXState.playSFXAtLocation(
                     this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT2);
             } else if ((this->units[unitID].fixedRng & 7) == 2) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                DAT_SFXState.playSFXAtLocation(
                     this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT3);
             } else if ((this->units[unitID].fixedRng & 7) == 3) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                DAT_SFXState.playSFXAtLocation(
                     this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT4);
             } else if ((this->units[unitID].fixedRng & 7) == 4) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                DAT_SFXState.playSFXAtLocation(
                     this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT5);
             } else if ((this->units[unitID].fixedRng & 7) == 5) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                DAT_SFXState.playSFXAtLocation(
                     this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT6);
             } else if ((this->units[unitID].fixedRng & 7) == 6) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                DAT_SFXState.playSFXAtLocation(
                     this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT7);
             } else if ((this->units[unitID].fixedRng & 7) == 7) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                DAT_SFXState.playSFXAtLocation(
                     this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT8);
             }
         }

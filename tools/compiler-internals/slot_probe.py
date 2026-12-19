@@ -76,7 +76,7 @@ def is_gl(src):
 
 
 def _gl_obj(rel):
-    return common.ROOT / common.BUILD_DIR / 'CMakeFiles' / 'OpenSHC.dll.dir' / (rel + '.obj')
+    return common.ROOT / common.BUILD_DIR / 'CMakeFiles' / 'OpenSHC.exe.dir' / (rel + '.obj')
 
 
 def gl_callee_objects(src):
@@ -105,7 +105,7 @@ def compile_command(src, tag='r'):
     object with its callees' /GL objects, as in quick_gl.py: the code c2 generates there is the code the build
     produces, inlining and callee register knowledge included."""
     cc = json.loads(common.read_text(common.BUILD_DIR / 'compile_commands.json'))
-    ours = [e for e in cc if 'OpenSHC.dll.dir' in e['command']
+    ours = [e for e in cc if 'OpenSHC.exe.dir' in e['command']
             and '/src/OpenSHC/' in e['file'].replace('\\', '/')]
     if not ours:
         sys.exit('configure the build first')

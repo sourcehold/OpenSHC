@@ -19,16 +19,15 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CE040
     void AICState::recomputeAIPathCostToAttackedKeep(int playerID, int useBorderDistance)
     {
-        int const attackedPlayerID = DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID;
-        int const keepArea
-            = DAT_TileMapState::instance.PathConnectionLayer[DAT_GameState::instance.playerDataArray[playerID]
-                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
-                    .tileEntry];
+        int const attackedPlayerID = DAT_GameState.playerDataArray[playerID].attackedPlayerID;
+        int const keepArea = DAT_TileMapState.PathConnectionLayer[DAT_GameState.playerDataArray[playerID]
+                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
+                .tileEntry];
 
         int borderDistance;
-        if (DAT_GameState::instance.playerDataArray[attackedPlayerID].unknownPathBorderDistanceRelated > 120) {
+        if (DAT_GameState.playerDataArray[attackedPlayerID].unknownPathBorderDistanceRelated > 120) {
             borderDistance = 98;
-        } else if (DAT_GameState::instance.playerDataArray[attackedPlayerID].unknownPathBorderDistanceRelated > 90) {
+        } else if (DAT_GameState.playerDataArray[attackedPlayerID].unknownPathBorderDistanceRelated > 90) {
             borderDistance = 70;
         } else {
             borderDistance = 50;
@@ -37,23 +36,19 @@ namespace AI {
             borderDistance = 0;
         }
 
-        DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one
+        DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one
             = attackedPlayerID;
 
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(DAT_TileMapState::instance.AIZoneLayer), 0, DAT_TileMapState::instance.AIZoneLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TileMapState.AIZoneLayer), 0, DAT_TileMapState.AIZoneLayer);
 
-        if (MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::canNavigateFromKeepToKeep, DAT_GameState::ptr)(
-                playerID, DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID)) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::computeAIZoneLayer,
-                DAT_PathFindingState::ptr)(DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID, 1, 1);
+        if (DAT_GameState.canNavigateFromKeepToKeep(
+                playerID, DAT_GameState.playerDataArray[playerID].attackedPlayerID)) {
+            DAT_PathFindingState.computeAIZoneLayer(DAT_GameState.playerDataArray[playerID].attackedPlayerID, 1, 1);
         } else {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::computeAIZoneLayer,
-                DAT_PathFindingState::ptr)(DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID, 0, 1);
+            DAT_PathFindingState.computeAIZoneLayer(DAT_GameState.playerDataArray[playerID].attackedPlayerID, 0, 1);
         }
 
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkLayerAndAIPathCostLayer,
-            DAT_PathFindingState::ptr)(110, borderDistance, keepArea, playerID);
+        DAT_PathFindingState.updateWalkLayerAndAIPathCostLayer(110, borderDistance, keepArea, playerID);
     }
 
 }

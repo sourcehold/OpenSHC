@@ -12,12 +12,11 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0046FFB0
         void WindowAndDirectDraw::prepareWindowAndDDrawUnk()
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::releaseSurfacesAndDirectDraw, this)(TRUE);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::getDeviceCapsAndSetup, this)();
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::setupPreferredScreenResolution, this)();
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::setWindowStyleRectAndPosition, this)();
-            this->drawingReady_0x0
-                = MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::initializeDirectDraw, this)();
+            this->releaseSurfacesAndDirectDraw(TRUE);
+            this->getDeviceCapsAndSetup();
+            this->setupPreferredScreenResolution();
+            this->setWindowStyleRectAndPosition();
+            this->drawingReady_0x0 = this->initializeDirectDraw();
             // I think it tries again with the default resolution of 800x600 (assuming the DAT_CurrentResolution is
             // right). If it fails again, it sets another flag and also returns. -TheRedDaemon
             while (!this->drawingReady_0x0) {
@@ -26,21 +25,16 @@ namespace UI {
                     break;
                 }
                 this->currentGameResolution = OpenSHC::Rendering::SRE_800x600;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::getDeviceCapsAndSetup, this)();
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::setupPreferredScreenResolution, this)();
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::setWindowStyleRectAndPosition, this)();
-                this->drawingReady_0x0
-                    = MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::initializeDirectDraw, this)();
+                this->getDeviceCapsAndSetup();
+                this->setupPreferredScreenResolution();
+                this->setWindowStyleRectAndPosition();
+                this->drawingReady_0x0 = this->initializeDirectDraw();
             }
             this->unk_resetViewportRelated = 2;
             // The original writes this field through the global instance, not through this.
-            DAT_WindowAndDirectDraw::instance.pendingMenuRedraw = 1;
-            MACRO_CALL_MEMBER(
-                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, DAT_BinkControlState::ptr)(0);
-            MACRO_CALL_MEMBER(
-                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, DAT_BinkControlState::ptr)(1);
+            DAT_WindowAndDirectDraw.pendingMenuRedraw = 1;
+            DAT_BinkControlState.stopBinkPlayback(0);
+            DAT_BinkControlState.stopBinkPlayback(1);
         }
 
     }

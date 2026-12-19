@@ -24,9 +24,9 @@ namespace Synchrony {
         teamSizes[3] = 0;
         teamSizes[4] = 0;
         for (int slot = 1; slot < 9; slot++) {
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[slot] == -1
-                && !(DAT_GameSynchronyState::instance.currentPlayerFullIDArray[slot] == -1
-                    && DAT_GameSynchronyState::instance.currentAIArray[slot] != 0)) {
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[slot] == -1
+                && !(DAT_GameSynchronyState.currentPlayerFullIDArray[slot] == -1
+                    && DAT_GameSynchronyState.currentAIArray[slot] != 0)) {
                 this->DAT_PlayerGroupArray[slot] = -1;
             } else {
                 if (this->DAT_PlayerGroupArray[slot] < 0) {
@@ -92,15 +92,13 @@ namespace Synchrony {
             if (bestSlot < 0) {
                 break;
             }
-            DAT_GameSynchronyState::instance.DAT_RoundTableOrderArray[order] = bestSlot;
+            DAT_GameSynchronyState.DAT_RoundTableOrderArray[order] = bestSlot;
             placed[bestSlot] = 1;
         }
-        if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
-            && DAT_GameSynchronyState::instance.isHost) {
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                (Synchrony::GameCommandType)110);
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
+        if (DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
+            && DAT_GameSynchronyState.isHost) {
+            DAT_GameSynchronyState.queueCommand((Synchrony::GameCommandType)110);
+            DAT_GameSynchronyState.queueCommand(Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
         }
         return TRUE;
     }

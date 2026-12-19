@@ -15,10 +15,10 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004A9E80
     void MenuModalComposition::loadAllMenuElementsOfMenuModals()
     {
-        for (MenuModal* modal = DAT_ModalMenuArrayPointerToStackTop::instance; modal != NULL;
+        for (MenuModal* modal = DAT_ModalMenuArrayPointerToStackTop; modal != NULL;
             modal = modal->pointerToNextModalMenu) {
             if (modal->pointerToMenu != NULL) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Menu_Func::loadMenuElements, modal->pointerToMenu)(0);
+                modal->pointerToMenu->loadMenuElements(0);
             }
         }
     }

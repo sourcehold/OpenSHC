@@ -31,10 +31,10 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042F940
         void NewMapMapsize::MenuItemActionHandler_NewMapMapsize_Buttons(int button, ...)
         {
-            if (DAT_MenuTextInputState::instance.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU) {
+            if (DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU) {
                 return;
             }
-            if (DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
+            if (DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                 return;
             }
             // buttons 1 to 4 make a map of that size (set after the returns: quick_diff 0.9704 -> 0.9586)
@@ -44,8 +44,7 @@ namespace UI {
             }
             if (button > 4) {
                 if (button == 7) {
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        OpenSHC::UI::Enums::MVT_CUSTOM_SCENARIOS, 0);
+                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_CUSTOM_SCENARIOS, 0);
                 }
                 return;
             }
@@ -56,45 +55,35 @@ namespace UI {
             } else if (button == 3) {
                 mapSize = OpenSHC::Map::MC_MAP_SIZE_300;
             }
-            DAT_TileMapState::instance.mapSize = mapSize;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::resetHeightAndMapBorders, DAT_TileMapState::ptr)(
-                mapSize);
-            DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageLayerForEachBuildingAtEachTile,
-                DAT_PathFindingState::ptr)();
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateSeparateAreaTileMap,
-                DAT_PathFindingState::ptr)(1);
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updatePathLinkageLayerForAllBuildings,
-                DAT_BuildingsState::ptr)();
-            DAT_TileMapState::instance.forceUpdateMacroLayerFlag = 1;
-            DAT_TileMapState::instance.field_0x55487c = 200;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::forceFullTileMapRedraw, DAT_TileMapState::ptr)();
-            MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::processGameTick, DAT_GameState::ptr)();
+            DAT_TileMapState.mapSize = mapSize;
+            DAT_TileMapState.resetHeightAndMapBorders(mapSize);
+            DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+            DAT_PathFindingState.updatePathLinkageLayerForEachBuildingAtEachTile();
+            DAT_PathFindingState.updateSeparateAreaTileMap(1);
+            DAT_BuildingsState.updatePathLinkageLayerForAllBuildings();
+            DAT_TileMapState.forceUpdateMacroLayerFlag = 1;
+            DAT_TileMapState.field_0x55487c = 200;
+            DAT_TileMapState.forceFullTileMapRedraw();
+            DAT_GameState.processGameTick();
             for (int row = 0; row < 40; ++row) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateWildlifeGrid, DAT_WildlifeState::ptr)(row);
+                DAT_WildlifeState.updateWildlifeGrid(row);
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateWildlife, DAT_WildlifeState::ptr)();
-            MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateSection1034Info, DAT_WildlifeState::ptr)();
-            MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateNofFpoints, DAT_WildlifeState::ptr)();
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::MinimapViewState_Func::setTileColorsDependingOnMapSize, DAT_MinimapViewState::ptr)(0, 100);
-            MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::setMapPropertyDependingOnMapSize,
-                DAT_MinimapViewState::ptr)(0, 100);
-            MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::setViewportBasedOnMapSize,
-                DAT_ViewportRenderState::ptr)();
-            DAT_GameCore::instance.descriptionUseStringTable = FALSE;
-            DAT_GameCore::instance.U3_mapLockedState = OpenSHC::Map::MLS_EDITABLE;
-            DAT_GameCore::instance.temporaryTextBufferOfSize1000[0] = '\0';
+            DAT_WildlifeState.updateWildlife();
+            DAT_WildlifeState.updateSection1034Info();
+            DAT_WildlifeState.updateNofFpoints();
+            DAT_MinimapViewState.setTileColorsDependingOnMapSize(0, 100);
+            DAT_MinimapViewState.setMapPropertyDependingOnMapSize(0, 100);
+            DAT_ViewportRenderState.setViewportBasedOnMapSize();
+            DAT_GameCore.descriptionUseStringTable = FALSE;
+            DAT_GameCore.U3_mapLockedState = OpenSHC::Map::MLS_EDITABLE;
+            DAT_GameCore.temporaryTextBufferOfSize1000[0] = '\0';
             // both arms the same; the original still compares (one call: quick_diff 0.9704 -> 0.7636)
-            if (DAT_GameCore::instance.U2_mapType_singleOrMulti == 1) {
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES, 0);
+            if (DAT_GameCore.U2_mapType_singleOrMulti == 1) {
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES, 0);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES, 0);
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES, 0);
             }
-            DAT_GameCore::instance.mapLoadedForEditor = TRUE;
+            DAT_GameCore.mapLoadedForEditor = TRUE;
         }
 
     }

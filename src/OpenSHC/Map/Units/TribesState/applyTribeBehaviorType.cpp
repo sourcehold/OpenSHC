@@ -10,9 +10,9 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x005221A0
         void TribesState::applyTribeBehaviorType(int attackWave, SomeTribeBehaviorType tribeBehaviorType)
         {
-            int const attackInfoCounter1 = DAT_TroopValueState::instance.attackInfo.someCounter1;
-            for (int _tribeID = 1; _tribeID < countof(DAT_TribesState::instance.tribes); ++_tribeID) {
-                Tribe& _tribe = DAT_TribesState::instance.tribes[_tribeID];
+            int const attackInfoCounter1 = DAT_TroopValueState.attackInfo.someCounter1;
+            for (int _tribeID = 1; _tribeID < countof(DAT_TribesState.tribes); ++_tribeID) {
+                Tribe& _tribe = DAT_TribesState.tribes[_tribeID];
                 if (_tribe.tribeState && _tribe.attackWave == attackWave
                     && _tribe.tribeBehaviorType != tribeBehaviorType
                     && _tribe.attackInfo_someCounter1 != attackInfoCounter1) {

@@ -50,149 +50,134 @@ namespace UI {
         void ScenarioDescription::MenuView_ScenarioDescription_DoEveryFrame()
         {
             int textOffset = 0;
-            if (!(INT_00ed3134::instance & 1U)) {
-                INT_00ed3134::instance |= 1;
-                INT_00ed3130::instance = timeGetTime();
+            if (!(INT_00ed3134 & 1U)) {
+                INT_00ed3134 |= 1;
+                INT_00ed3130 = timeGetTime();
             }
             DWORD const now = timeGetTime();
-            if (!MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)()) {
+            if (!OpenSHC::Util::Timing::TicksSinceCounterStart()) {
                 return;
             }
-            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
-            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::DrawOuterMenuBorder)();
-            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(0, 0, 0);
-            if (DAT_00ed2794::instance && (int)(now - DAT_00ed2794::instance) > 1500) {
-                int const missionIndex = DAT_GameCore::instance.missionNumber1to20 - 1;
-                DAT_00ed2794::instance = 0;
+            OpenSHC::UI::MenuViews::Campaign::ColorEntireScreen(COL_BLACK.shortValue);
+            OpenSHC::UI::MenuViews::General::DrawOuterMenuBorder();
+            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
+            if (DAT_00ed2794 && (int)(now - DAT_00ed2794) > 1500) {
+                int const missionIndex = DAT_GameCore.missionNumber1to20 - 1;
+                DAT_00ed2794 = 0;
                 if (missionIndex < 20) {
-                    MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::playSoundOnStream3Unk, DAT_SoundSystemState::ptr)(
-                        DAT_MissionDefinedData::instance.MissionSpeechFileNames[missionIndex], 1);
+                    DAT_SoundSystemState.playSoundOnStream3Unk(
+                        DAT_MissionDefinedData.MissionSpeechFileNames[missionIndex], 1);
                 }
             }
-            int frame = (now - INT_00ed3130::instance) / 250;
+            int frame = (now - INT_00ed3130) / 250;
             if (frame >= 60) {
                 frame = 0;
-                INT_00ed3130::instance = timeGetTime();
+                INT_00ed3130 = timeGetTime();
             }
             if (frame < 26) {
-                MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(
-                    DAT_MissionDefinedData::instance.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
+                OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(
+                    DAT_MissionDefinedData.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
             }
-            if (INT_00ed27bc::instance == 1) {
-                DAT_TextManagerObject::instance.field_0x24 = 1;
+            if (INT_00ed27bc == 1) {
+                DAT_TextManagerObject.field_0x24 = 1;
                 // "Briefing"
-                MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        DE::SHCDE::TEXT_MISSION_BUTTONS, 6),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 50, Text::TTA_LEFT,
-                    Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MISSION_BUTTONS, 6),
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 50,
+                    Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 textOffset = 40;
             } else {
-                if (DAT_00ed2798::instance == UI::Enums::SDP_BRIEFING) {
-                    textOffset
-                        = MACRO_CALL(OpenSHC::UI::MenuViews::ScenarioDescription_Func::RenderMissionObjectivesUnk)()
-                        - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight - 30;
+                if (DAT_00ed2798 == UI::Enums::SDP_BRIEFING) {
+                    textOffset = OpenSHC::UI::MenuViews::ScenarioDescription::RenderMissionObjectivesUnk()
+                        - DAT_WindowAndDirectDraw.mainMenuBorderHeight - 30;
                 }
-                if (DAT_00ed2798::instance == UI::Enums::SDP_OBJECTIVES) {
-                    MACRO_CALL(OpenSHC::UI::MenuViews::ScenarioDescription_Func::RenderMissionObjectivesUnk)();
+                if (DAT_00ed2798 == UI::Enums::SDP_OBJECTIVES) {
+                    OpenSHC::UI::MenuViews::ScenarioDescription::RenderMissionObjectivesUnk();
                     return;
                 }
-                if (DAT_00ed2798::instance == UI::Enums::SDP_HINTS) {
-                    int const mission = DAT_GameCore::instance.missionNumber1to20;
+                if (DAT_00ed2798 == UI::Enums::SDP_HINTS) {
+                    int const mission = DAT_GameCore.missionNumber1to20;
                     int hintCount;
                     eTextSections hintSection;
-                    if (DAT_GameCore::instance.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
+                    if (DAT_GameCore.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
                         hintSection = (eTextSections)(mission + DE::SHCDE::TEXT_MISSION15_HINTS);
                         // one entry per economic mission (33 .. 37)
-                        hintCount = DAT_MissionDefinedData::instance.field_0xae4[mission - 33];
+                        hintCount = DAT_MissionDefinedData.field_0xae4[mission - 33];
                     } else {
-                        hintCount = DAT_MissionDefinedData::instance.MissionHintCounts[mission - 1];
+                        hintCount = DAT_MissionDefinedData.MissionHintCounts[mission - 1];
                         hintSection
                             = (eTextSections)(mission * 4 + (DE::SHCDE::TEXT_TUTORIAL_BUTTONS | DE::SHCDE::TEXT_GOODS));
                     }
-                    int y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 50;
-                    DAT_TextManagerObject::instance.field_0x24 = 1;
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        DE::SHCDE::TEXT_HINTS, 1, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30, y,
-                        Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 17, FALSE);
+                    int y = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 50;
+                    DAT_TextManagerObject.field_0x24 = 1;
+                    DAT_TextManagerObject.renderText2(DE::SHCDE::TEXT_HINTS, 1,
+                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30, y, Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 17, FALSE);
                     y += 30;
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText2Unk, DAT_TextManagerObject::ptr)(
-                        hintSection, 1, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 40, y, 720,
-                        Rendering::Colors::COL_C2F0EB, 18);
-                    y += DAT_TextManagerObject::instance.field_0x4 + 30;
+                    DAT_TextManagerObject.renderMultilineText2Unk(hintSection, 1,
+                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40, y, 720, Rendering::Colors::COL_C2F0EB, 18);
+                    y += DAT_TextManagerObject.field_0x4 + 30;
                     if (hintCount > 0) {
-                        DAT_TextManagerObject::instance.field_0x24 = 1;
+                        DAT_TextManagerObject.field_0x24 = 1;
                         // "Hints"
                         if (hintCount == 1) {
-                            MACRO_CALL_MEMBER(Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                                DE::SHCDE::TEXT_HINTS, 3, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30, y,
-                                Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 17, FALSE);
+                            DAT_TextManagerObject.renderText2(DE::SHCDE::TEXT_HINTS, 3,
+                                DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30, y, Text::TTA_LEFT,
+                                Rendering::Colors::COL_CCFAFF, 17, FALSE);
                         } else if (hintCount > 1) {
-                            MACRO_CALL_MEMBER(Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                                DE::SHCDE::TEXT_HINTS, 2, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30, y,
-                                Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 17, FALSE);
+                            DAT_TextManagerObject.renderText2(DE::SHCDE::TEXT_HINTS, 2,
+                                DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30, y, Text::TTA_LEFT,
+                                Rendering::Colors::COL_CCFAFF, 17, FALSE);
                         }
                         y += 30;
                         for (int i = 0; i < hintCount; i++) {
-                            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
+                            DAT_TextureRenderCoreObject.drawBufferChoiceValue
                                 = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM,
-                                DAT_TextureRenderCoreObject::ptr)(DE::SHCDE::GM_INTERFACE_ICONS3, 20,
-                                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 40, y - 2);
-                            int const textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 65;
-                            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                                = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                            if (DAT_GameState::instance.mapAndTime.hintRevealed[i] == 0) {
+                            DAT_TextureRenderCoreObject.renderGM(DE::SHCDE::GM_INTERFACE_ICONS3, 20,
+                                DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40, y - 2);
+                            int const textX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 65;
+                            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                            if (DAT_GameState.mapAndTime.hintRevealed[i] == 0) {
                                 // "Click to reveal a hint"
-                                MACRO_CALL_MEMBER(
-                                    Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                                    MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                        DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_HINTS, 4),
-                                    textX, y, Text::TTA_LEFT, Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-                                if (DAT_MouseState::instance.draggingStopped
-                                    && MACRO_CALL_MEMBER(Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
-                                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 40, y - 2, 19, 19)) {
-                                    DAT_GameState::instance.mapAndTime.hintRevealed[i] = 1;
+                                DAT_TextManagerObject.renderTextToScreen(
+                                    DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_HINTS, 4), textX,
+                                    y, Text::TTA_LEFT, Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                                if (DAT_MouseState.draggingStopped
+                                    && DAT_MouseState.isMouseInsideBox(
+                                        DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40, y - 2, 19, 19)) {
+                                    DAT_GameState.mapAndTime.hintRevealed[i] = 1;
                                 }
                                 break;
                             }
-                            MACRO_CALL_MEMBER(
-                                Text::TextManager_Func::renderMultilineText2Unk, DAT_TextManagerObject::ptr)(
+                            DAT_TextManagerObject.renderMultilineText2Unk(
                                 hintSection, i + 2, textX, y, 695, Rendering::Colors::COL_C2F0EB, 18);
-                            y += DAT_TextManagerObject::instance.field_0x4;
+                            y += DAT_TextManagerObject.field_0x4;
                         }
                     }
                 }
-                if (DAT_00ed2798::instance != UI::Enums::SDP_BRIEFING) {
+                if (DAT_00ed2798 != UI::Enums::SDP_BRIEFING) {
                     return;
                 }
             }
             eTextSections briefingSection;
             int briefingIndex;
-            if (DAT_GameCore::instance.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
+            if (DAT_GameCore.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
                 briefingSection = DE::SHCDE::TEXT_ECO_MISSION_BRIEFINGS;
-                briefingIndex = DAT_GameCore::instance.missionNumber1to20 - 32;
+                briefingIndex = DAT_GameCore.missionNumber1to20 - 32;
             } else {
-                briefingSection
-                    = (eTextSections)(DAT_00ed2798::instance + 96 + DAT_GameCore::instance.missionNumber1to20 * 4);
+                briefingSection = (eTextSections)(DAT_00ed2798 + 96 + DAT_GameCore.missionNumber1to20 * 4);
                 briefingIndex = 1;
             }
-            int const height = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
-                &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                    briefingSection, briefingIndex),
-                0, 0, 720, 0, 0, 1);
-            if (height + 50 + textOffset > 420 && INT_00ed27bc::instance != 1) {
-                DAT_ARRAY_00ed26d0::instance[0].y = 1;
+            int const height = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineTextUnk(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(briefingSection, briefingIndex), 0, 0, 720, 0, 0, 1);
+            if (height + 50 + textOffset > 420 && INT_00ed27bc != 1) {
+                DAT_ARRAY_00ed26d0[0].y = 1;
                 return;
             }
-            int const textY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 50 + textOffset;
-            MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                    briefingSection, briefingIndex),
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 40, textY, 720, Rendering::Colors::COL_C2F0EB,
-                18, 0);
+            int const textY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 50 + textOffset;
+            DAT_TextManagerObject.renderMultilineText5Unk(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(briefingSection, briefingIndex),
+                DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40, textY, 720, Rendering::Colors::COL_C2F0EB, 18, 0);
         }
 
     }

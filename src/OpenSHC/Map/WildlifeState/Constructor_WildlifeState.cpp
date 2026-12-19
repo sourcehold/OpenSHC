@@ -6,7 +6,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052DF10
     WildlifeState::WildlifeState()
     {
-        MACRO_CALL_MEMBER(WildlifeState_Func::clearWildlifeState, this)();
+        this->clearWildlifeState();
         this->DAT_DebugDataMapDataDisplayType = 8;
     }
 

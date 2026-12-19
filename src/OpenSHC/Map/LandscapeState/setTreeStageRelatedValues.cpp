@@ -9,10 +9,10 @@ namespace Map {
     void LandscapeState::setTreeStageRelatedValues(int treeID, int stage)
     {
         int const treeType = this->trees[treeID].treeType;
-        short const woodChunks = DAT_OrganismDefinedData::instance.TreeRelated1[treeType][stage];
+        short const woodChunks = DAT_OrganismDefinedData.TreeRelated1[treeType][stage];
         this->trees[treeID].stageRelated4 = woodChunks;
         this->trees[treeID].treeAdultHoodStageRelatedVisual3 = woodChunks;
-        short const stageRelated1 = DAT_OrganismDefinedData::instance.TreeRelated2[treeType][stage];
+        short const stageRelated1 = DAT_OrganismDefinedData.TreeRelated2[treeType][stage];
         this->trees[treeID].stageRelated2 = stageRelated1;
         this->trees[treeID].stageRelated1 = stageRelated1;
     }

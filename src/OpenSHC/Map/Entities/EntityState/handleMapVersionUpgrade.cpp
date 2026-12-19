@@ -12,20 +12,20 @@ namespace Map {
         void EntityState::handleMapVersionUpgrade(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
-            if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
-                MACRO_CALL(OpenSHC::Map::Entities_Func::VersionUpgradeDeleteSeagull)();
+            if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
+                OpenSHC::Map::Entities::VersionUpgradeDeleteSeagull();
             }
             if (receivedMapVersion == packagerMapVersion) {
                 return;
             }
             if (receivedMapVersion == 100) {
-                MACRO_CALL(OpenSHC::Map::Entities_Func::VersionUpgradeSetCurrentEntityID3000)();
+                OpenSHC::Map::Entities::VersionUpgradeSetCurrentEntityID3000();
             }
             if (receivedMapVersion < 145) {
-                MACRO_CALL(OpenSHC::Map::Entities_Func::VersionUpgradeSetFlagEntityColor)();
+                OpenSHC::Map::Entities::VersionUpgradeSetFlagEntityColor();
             }
             if (receivedMapVersion < 160) {
-                MACRO_CALL(OpenSHC::Map::Entities_Func::VersionUpgradeFirst25Entities)();
+                OpenSHC::Map::Entities::VersionUpgradeFirst25Entities();
             }
         }
 

@@ -16,15 +16,15 @@ namespace Map {
                     && this->buildings[buildingID].buildingType == BT_SIGNPOST) {
                     bool alreadyListed = false;
                     for (int slot = 0; slot < 8; ++slot) {
-                        if (DAT_GameState::instance.mapAndTime.signpostIDs[slot] == buildingID) {
+                        if (DAT_GameState.mapAndTime.signpostIDs[slot] == buildingID) {
                             alreadyListed = true;
                             break;
                         }
                     }
                     if (!alreadyListed) {
                         for (int slot = 0; slot < 8; ++slot) {
-                            if (DAT_GameState::instance.mapAndTime.signpostIDs[slot] <= 0) {
-                                DAT_GameState::instance.mapAndTime.signpostIDs[slot] = buildingID;
+                            if (DAT_GameState.mapAndTime.signpostIDs[slot] <= 0) {
+                                DAT_GameState.mapAndTime.signpostIDs[slot] = buildingID;
                                 break;
                             }
                         }

@@ -52,23 +52,19 @@ namespace Rendering {
             this->viewportState.field_0x0 = 0;
         }
 
-        if (DAT_TextureRenderCoreObject::instance.activeMenuTabIndex != 0) {
-            int const tab = DAT_TextureRenderCoreObject::instance.activeMenuTabIndex - 1;
-            for (int i = 0; DAT_MapRenderDefinedData::instance.BuildingPreviewPositionRelatedOffsets[tab][i][0].x != -1;
-                i++) {
-                if (mouseXScreenSpace >= DAT_MenuHandlerState::instance.x
-                            + DAT_MapRenderDefinedData::instance.BuildingPreviewPositionRelatedOffsets[tab][i][0].x
-                    && mouseXScreenSpace
-                        <= DAT_MapRenderDefinedData::instance.BuildingPreviewPositionRelatedOffsets[tab][i][1].x
-                            + DAT_MapRenderDefinedData::instance.BuildingPreviewPositionRelatedOffsets[tab][i][0].x
-                            + DAT_MenuHandlerState::instance.x
-                    && mouseYScreenSpace
-                        >= DAT_MapRenderDefinedData::instance.BuildingPreviewPositionRelatedOffsets[tab][i][0].y
-                            + DAT_MenuHandlerState::instance.y
-                    && mouseYScreenSpace
-                        <= DAT_MapRenderDefinedData::instance.BuildingPreviewPositionRelatedOffsets[tab][i][1].y
-                            + DAT_MapRenderDefinedData::instance.BuildingPreviewPositionRelatedOffsets[tab][i][0].y
-                            + DAT_MenuHandlerState::instance.y) {
+        if (DAT_TextureRenderCoreObject.activeMenuTabIndex != 0) {
+            int const tab = DAT_TextureRenderCoreObject.activeMenuTabIndex - 1;
+            for (int i = 0; DAT_MapRenderDefinedData.BuildingPreviewPositionRelatedOffsets[tab][i][0].x != -1; i++) {
+                if (mouseXScreenSpace >= DAT_MenuHandlerState.x
+                            + DAT_MapRenderDefinedData.BuildingPreviewPositionRelatedOffsets[tab][i][0].x
+                    && mouseXScreenSpace <= DAT_MapRenderDefinedData.BuildingPreviewPositionRelatedOffsets[tab][i][1].x
+                            + DAT_MapRenderDefinedData.BuildingPreviewPositionRelatedOffsets[tab][i][0].x
+                            + DAT_MenuHandlerState.x
+                    && mouseYScreenSpace >= DAT_MapRenderDefinedData.BuildingPreviewPositionRelatedOffsets[tab][i][0].y
+                            + DAT_MenuHandlerState.y
+                    && mouseYScreenSpace <= DAT_MapRenderDefinedData.BuildingPreviewPositionRelatedOffsets[tab][i][1].y
+                            + DAT_MapRenderDefinedData.BuildingPreviewPositionRelatedOffsets[tab][i][0].y
+                            + DAT_MenuHandlerState.y) {
                     this->viewportState.field_0x0 = 0;
                     return;
                 }
@@ -76,35 +72,34 @@ namespace Rendering {
         }
 
         if (this->viewportState.field_0x0 == 0) {
-            if (DAT_GameCore::instance.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILD_MENU) {
+            if (DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILD_MENU) {
                 return;
             }
-            if (DAT_GameCore::instance.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
-                && DAT_TileMapState::instance.shiftRelated0or3 != 1) {
+            if (DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
+                && DAT_TileMapState.shiftRelated0or3 != 1) {
                 return;
             }
 
             mouseXScreenSpace = 0;
             mouseYScreenSpace = 0;
-            MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::convertMinimapClickToTileXY,
-                DAT_MinimapViewState::ptr)(&mouseXScreenSpace, &mouseYScreenSpace);
+            DAT_MinimapViewState.convertMinimapClickToTileXY(&mouseXScreenSpace, &mouseYScreenSpace);
             if (mouseXScreenSpace == -1) {
                 return;
             }
 
             int minimapTile = this->translationMatrix[mouseYScreenSpace].addXgetTile + mouseXScreenSpace;
             this->viewportState.field_0x48 = 0;
-            this->viewportState.field_0x18 = DAT_TileMapState::instance.BuildingLayer[minimapTile];
-            this->viewportState.field_0x20 = DAT_TileMapState::instance.UnitLayer[minimapTile];
-            this->viewportState.mouseRayEntityID = DAT_TileMapState::instance.EntityLayer[minimapTile];
+            this->viewportState.field_0x18 = DAT_TileMapState.BuildingLayer[minimapTile];
+            this->viewportState.field_0x20 = DAT_TileMapState.UnitLayer[minimapTile];
+            this->viewportState.mouseRayEntityID = DAT_TileMapState.EntityLayer[minimapTile];
 
             int minimapGateTile = 0;
-            short minimapBuildingID = DAT_TileMapState::instance.BuildingLayer[minimapTile];
+            short minimapBuildingID = DAT_TileMapState.BuildingLayer[minimapTile];
             if (minimapBuildingID <= 0
-                && (DAT_TileMapState::instance.LogicLayer[minimapTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
+                && (DAT_TileMapState.LogicLayer[minimapTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                 minimapGateTile = minimapTile;
-            } else if (DAT_TileMapState::instance.BuildingLayer[minimapTile] <= 0) {
-                this->viewportState.field_0x48 = DAT_TileMapState::instance.BuildingWasLayer[minimapTile];
+            } else if (DAT_TileMapState.BuildingLayer[minimapTile] <= 0) {
+                this->viewportState.field_0x48 = DAT_TileMapState.BuildingWasLayer[minimapTile];
             }
             if (0 <= minimapGateTile) {
                 this->viewportState.mouseRayBuildingID = 0;
@@ -118,15 +113,12 @@ namespace Rendering {
             this->viewportState.mouseFlatTile = minimapTile;
             this->viewportState.mouseY = mouseYScreenSpace;
             this->viewportState.mouseTileY = mouseYScreenSpace;
-            this->viewportState.field_0x38
-                = DAT_TileMapState::instance.LogicLayer[minimapTile] & Map::LogicHelpers::L_MOAT;
-            if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::returnOwnedMoatAtTile, DAT_TileMapState::ptr)(
-                    minimapTile)
-                == 0) {
+            this->viewportState.field_0x38 = DAT_TileMapState.LogicLayer[minimapTile] & Map::LogicHelpers::L_MOAT;
+            if (DAT_TileMapState.returnOwnedMoatAtTile(minimapTile) == 0) {
                 this->viewportState.field_0x38 = 0;
             }
             this->viewportState.field_0x40
-                = DAT_TileMapState::instance.LogicLayer[minimapTile] & Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
+                = DAT_TileMapState.LogicLayer[minimapTile] & Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
             return;
         }
 
@@ -141,13 +133,13 @@ namespace Rendering {
         }
         quadrantY &= 0xf;
 
-        if (DAT_TileMapState::instance.mapOrientation == 0) {
+        if (DAT_TileMapState.mapOrientation == 0) {
             orientationBase = 8;
-        } else if (DAT_TileMapState::instance.mapOrientation == 6) {
+        } else if (DAT_TileMapState.mapOrientation == 6) {
             orientationBase = 80408;
-        } else if (DAT_TileMapState::instance.mapOrientation == 4) {
+        } else if (DAT_TileMapState.mapOrientation == 4) {
             orientationBase = 160808;
-        } else if (DAT_TileMapState::instance.mapOrientation == 2) {
+        } else if (DAT_TileMapState.mapOrientation == 2) {
             orientationBase = 241208;
         }
 
@@ -161,7 +153,7 @@ namespace Rendering {
             int const unclampedX = ((mouseXScreenSpace * 2 + 160) - this->windowX) + this->viewportState.viewportX;
             lookupIndex = unclampedX / 32 + orientationBase + unclampedY / 16 * 401;
         }
-        int quadrant = DAT_MapRenderDefinedData::instance.field_0xc24[quadrantY][quadrantX];
+        int quadrant = DAT_MapRenderDefinedData.field_0xc24[quadrantY][quadrantX];
         if (quadrant == 1) {
             lookupIndex += 200;
         } else if (quadrant == 2) {
@@ -171,57 +163,54 @@ namespace Rendering {
         }
 
         this->viewportState.mouseFlatTile = this->screenPointToTileNumber[lookupIndex];
-        this->viewportState.field_0x14 = DAT_TileMapState::instance.EntityLayer[this->viewportState.mouseFlatTile];
-        this->viewportState.field_0x14 = DAT_TileMapState::instance.LogicLayer[this->viewportState.mouseFlatTile];
-        this->viewportState.field_0x18 = DAT_TileMapState::instance.BuildingLayer[this->viewportState.mouseFlatTile];
-        this->viewportState.field_0x20 = DAT_TileMapState::instance.UnitLayer[this->viewportState.mouseFlatTile];
+        this->viewportState.field_0x14 = DAT_TileMapState.EntityLayer[this->viewportState.mouseFlatTile];
+        this->viewportState.field_0x14 = DAT_TileMapState.LogicLayer[this->viewportState.mouseFlatTile];
+        this->viewportState.field_0x18 = DAT_TileMapState.BuildingLayer[this->viewportState.mouseFlatTile];
+        this->viewportState.field_0x20 = DAT_TileMapState.UnitLayer[this->viewportState.mouseFlatTile];
         this->viewportState.field_0x48 = 0;
 
         if (this->viewportState.mouseRayUnitID != 0) {
             this->viewportState.mouseRayLastUnitID = this->viewportState.mouseRayUnitID;
             this->viewportState.field_0x34 = timeGetTime();
-            if (DAT_UnitsState::instance.units[this->viewportState.mouseRayUnitID].unitType
-                    == OpenSHC::Map::Units::UT_S_TOWER
-                && DAT_UnitsState::instance.units[this->viewportState.mouseRayUnitID].state.generic
+            if (DAT_UnitsState.units[this->viewportState.mouseRayUnitID].unitType == OpenSHC::Map::Units::UT_S_TOWER
+                && DAT_UnitsState.units[this->viewportState.mouseRayUnitID].state.generic
                     == (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk)) {
                 this->viewportState.mouseRayBuildingID
-                    = DAT_UnitsState::instance.units[this->viewportState.mouseRayUnitID].workplaceBuildingID_1;
+                    = DAT_UnitsState.units[this->viewportState.mouseRayUnitID].workplaceBuildingID_1;
                 this->viewportState.mouseRayUnitID = 0;
             }
         }
 
-        int subX = DAT_MapRenderDefinedData::instance.field_0x1024[quadrantY][quadrantX];
+        int subX = DAT_MapRenderDefinedData.field_0x1024[quadrantY][quadrantX];
         this->viewportState.field_0x4c = subX;
-        int subY = DAT_MapRenderDefinedData::instance.field_0x1424[quadrantY][quadrantX];
+        int subY = DAT_MapRenderDefinedData.field_0x1424[quadrantY][quadrantX];
         this->viewportState.field_0x50 = subY;
         subX *= 2;
         subY *= 16;
-        this->viewportState.field_0x58 = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[0][subX + subY];
-        this->viewportState.field_0x5c = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[0][subX + subY + 1];
-        MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::setupMouseTileXY2, this)();
+        this->viewportState.field_0x58 = DAT_UnitPropertiesDefinedData.field_0x10f4c[0][subX + subY];
+        this->viewportState.field_0x5c = DAT_UnitPropertiesDefinedData.field_0x10f4c[0][subX + subY + 1];
+        this->setupMouseTileXY2();
 
         int lastBuildingID = -1;
         int hoveredBuildingID = -1;
         int hoveredGateTile = -1;
-        short hoveredBuildingLayer = DAT_TileMapState::instance.BuildingLayer[this->viewportState.mouseFlatTile];
+        short hoveredBuildingLayer = DAT_TileMapState.BuildingLayer[this->viewportState.mouseFlatTile];
         if (hoveredBuildingLayer <= 0
-            && (DAT_TileMapState::instance.LogicLayer[this->viewportState.mouseFlatTile]
-                   & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
+            && (DAT_TileMapState.LogicLayer[this->viewportState.mouseFlatTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
                 != 0) {
             hoveredGateTile = this->viewportState.mouseFlatTile;
-        } else if (DAT_TileMapState::instance.BuildingLayer[this->viewportState.mouseFlatTile] <= 0) {
-            this->viewportState.field_0x48
-                = DAT_TileMapState::instance.BuildingWasLayer[this->viewportState.mouseFlatTile];
+        } else if (DAT_TileMapState.BuildingLayer[this->viewportState.mouseFlatTile] <= 0) {
+            this->viewportState.field_0x48 = DAT_TileMapState.BuildingWasLayer[this->viewportState.mouseFlatTile];
         }
 
         orientationBase = 8;
-        if (DAT_TileMapState::instance.mapOrientation == 0) {
+        if (DAT_TileMapState.mapOrientation == 0) {
             orientationBase = 8;
-        } else if (DAT_TileMapState::instance.mapOrientation == 6) {
+        } else if (DAT_TileMapState.mapOrientation == 6) {
             orientationBase = 80408;
-        } else if (DAT_TileMapState::instance.mapOrientation == 4) {
+        } else if (DAT_TileMapState.mapOrientation == 4) {
             orientationBase = 160808;
-        } else if (DAT_TileMapState::instance.mapOrientation == 2) {
+        } else if (DAT_TileMapState.mapOrientation == 2) {
             orientationBase = 241208;
         }
 
@@ -233,8 +222,7 @@ namespace Rendering {
         int probeDoubledY = mouseYScreenSpace * 2 + 8;
         int probeScreenY = mouseYScreenSpace - 8;
         for (int probeOffset = -8; probeOffset < 255; probeOffset++) {
-            if ((DAT_TileMapState::instance.disableElevationRendering != 0
-                    || DAT_TileMapState::instance.flatViewToggleValue2 != 0)
+            if ((DAT_TileMapState.disableElevationRendering != 0 || DAT_TileMapState.flatViewToggleValue2 != 0)
                 && probeOffset != -8) {
                 break;
             }
@@ -254,7 +242,7 @@ namespace Rendering {
                 probeIndex = (probeY / 16) * 401 + (probeX / 32) + orientationBase;
             }
 
-            int probeQuadrant = DAT_MapRenderDefinedData::instance.field_0xc24[probeRowY][quadrantX];
+            int probeQuadrant = DAT_MapRenderDefinedData.field_0xc24[probeRowY][quadrantX];
             if (probeQuadrant == 1) {
                 probeIndex += 200;
             } else if (probeQuadrant == 2) {
@@ -264,42 +252,37 @@ namespace Rendering {
             }
 
             int probeTile = this->screenPointToTileNumber[probeIndex];
-            if ((DAT_TileMapState::instance.LogicLayer[probeTile]
+            if ((DAT_TileMapState.LogicLayer[probeTile]
                     & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE))
                 != 0) {
                 break;
             }
 
-            int probeBuildingID = DAT_TileMapState::instance.BuildingLayer[probeTile];
+            int probeBuildingID = DAT_TileMapState.BuildingLayer[probeTile];
             if (probeBuildingID <= 0) {
-                if ((DAT_TileMapState::instance.LogicLayer[probeTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
+                if ((DAT_TileMapState.LogicLayer[probeTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                     if (probeScreenY
-                                - DAT_TileMapState::instance
-                                        .heightBasedScreenYOffset[DAT_TileMapState::instance.HeightLayer[probeTile]]
+                                - DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[probeTile]]
                                     / zoomDivisor
                             <= mouseYScreenSpace
-                        || DAT_TileMapState::instance.disableElevationRendering != 0
-                        || DAT_TileMapState::instance.flatViewToggleValue2 != 0) {
+                        || DAT_TileMapState.disableElevationRendering != 0
+                        || DAT_TileMapState.flatViewToggleValue2 != 0) {
                         hoveredBuildingID = -1;
                         hoveredGateTile = probeTile;
                     }
                 } else if (probeScreenY
-                            - DAT_TileMapState::instance
-                                    .heightBasedScreenYOffset[DAT_TileMapState::instance.HeightLayer[probeTile]]
+                            - DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[probeTile]]
                                 / zoomDivisor
                         <= mouseYScreenSpace
-                    || DAT_TileMapState::instance.disableElevationRendering != 0
-                    || DAT_TileMapState::instance.flatViewToggleValue2 != 0) {
+                    || DAT_TileMapState.disableElevationRendering != 0 || DAT_TileMapState.flatViewToggleValue2 != 0) {
                     hoveredBuildingID = -1;
-                    this->viewportState.field_0x48 = DAT_TileMapState::instance.BuildingWasLayer[probeTile];
+                    this->viewportState.field_0x48 = DAT_TileMapState.BuildingWasLayer[probeTile];
                 }
             } else if (probeBuildingID != this->viewportState.field_0x18 && probeBuildingID != hoveredBuildingID
                 && probeBuildingID != lastBuildingID) {
                 if ((probeScreenY
-                        - DAT_GMImageHeaders::instance.imh[DAT_TileMapState::instance.GfxLayer[probeTile]].tileOffset
-                            / zoomDivisor)
-                        - DAT_TileMapState::instance
-                                .heightBasedScreenYOffset[DAT_TileMapState::instance.HeightLayer[probeTile]]
+                        - DAT_GMImageHeaders.imh[DAT_TileMapState.GfxLayer[probeTile]].tileOffset / zoomDivisor)
+                        - DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[probeTile]]
                             / zoomDivisor
                     <= mouseYScreenSpace) {
                     hoveredBuildingID = probeBuildingID;
@@ -314,11 +297,10 @@ namespace Rendering {
 
         this->viewportState.cursorWallTile = 0;
         if (hoveredBuildingID != -1) {
-            BuildingTypeShort hoveredBuildingType
-                = DAT_BuildingsState::instance.buildings[hoveredBuildingID].buildingType;
+            BuildingTypeShort hoveredBuildingType = DAT_BuildingsState.buildings[hoveredBuildingID].buildingType;
             if ((hoveredBuildingType == OpenSHC::Map::Buildings::BT_GRANARY
                     || hoveredBuildingType == OpenSHC::Map::Buildings::BT_ARMORY)
-                && DAT_BuildingsState::instance.buildings[hoveredBuildingID].buildingIsVisuallyActive != 0) {
+                && DAT_BuildingsState.buildings[hoveredBuildingID].buildingIsVisuallyActive != 0) {
                 this->viewportState.mouseRayBuildingID = hoveredBuildingID;
                 this->viewportState.mouseRayUnitID = 0;
             }
@@ -353,12 +335,10 @@ namespace Rendering {
                 break;
             }
             // set the text also for ruins tooltip: "This was a Round Tower"
-            MACRO_CALL_MEMBER(OpenSHC::UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                DAT_BottomLeftTextDisplayState::ptr)(5, 78, textNumInGroup, 0, 40, -1);
+            DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(5, 78, textNumInGroup, 0, 40, -1);
         }
 
-        MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::computeMouseTileFromScreenPosition, this)(
-            mouseXScreenSpace, mouseYScreenSpace);
+        this->computeMouseTileFromScreenPosition(mouseXScreenSpace, mouseYScreenSpace);
     }
 
 }

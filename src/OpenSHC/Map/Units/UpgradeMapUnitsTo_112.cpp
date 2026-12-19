@@ -12,11 +12,10 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B340
     void Units::UpgradeMapUnitsTo_112()
     {
-        for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < 2500;
-            ++DAT_CurrentUnitSlotID::instance) {
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].logicalState == Units::ULS_NORMAL) {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].buildingID
-                    = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1;
+        for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < 2500; ++DAT_CurrentUnitSlotID) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState == Units::ULS_NORMAL) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].buildingID
+                    = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
             }
         }
     }

@@ -23,52 +23,48 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00418740
     void Buildings::UpdateGoodBuildingMaypole()
     {
-        int const owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].playerColorUnk
-            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 % 9;
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        int const buildingID = DAT_CurrentBuildingID::instance;
-        DAT_BuildingsState::instance.buildings[buildingID].renderBlendStrength = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updateBuildingSignpostCounter,
-            DAT_BuildingsState::ptr)(buildingID, 1);
-        DAT_BuildingsState::instance.buildings[buildingID].renderAnimation
-            = DAT_GameState::instance.playerDataArray[owner].fearFactorLevel > 0;
+        int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].playerColorUnk
+            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 % 9;
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        int const buildingID = DAT_CurrentBuildingID;
+        DAT_BuildingsState.buildings[buildingID].renderBlendStrength = 0;
+        DAT_BuildingsState.updateBuildingSignpostCounter(buildingID, 1);
+        DAT_BuildingsState.buildings[buildingID].renderAnimation
+            = DAT_GameState.playerDataArray[owner].fearFactorLevel > 0;
         // assignment via a local stack pointer is required for 100% match
-        short* spriteOffetXPtr = &DAT_BuildingsState::instance.buildings[buildingID].spriteOffetX;
+        short* spriteOffetXPtr = &DAT_BuildingsState.buildings[buildingID].spriteOffetX;
         *spriteOffetXPtr = -35;
         // assignment via a local stack pointer is required for 100% match
-        short* spriteOffetYPtr = &DAT_BuildingsState::instance.buildings[buildingID].spriteOffetY;
+        short* spriteOffetYPtr = &DAT_BuildingsState.buildings[buildingID].spriteOffetY;
         *spriteOffetYPtr = -79;
-        if (DAT_GameState::instance.playerDataArray[owner].popularity
-            < (DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1 & 0xff) + 5000) {
-            DAT_BuildingsState::instance.buildings[buildingID].animationFrame
-                = (char)DAT_BuildingDefinedData::instance.GoodBuildingMaypoleAnimationFrames2
-                      [DAT_BuildingsState::instance.buildings[buildingID].animationIndex]
+        if (DAT_GameState.playerDataArray[owner].popularity
+            < (DAT_BuildingsState.buildings[buildingID].fireRelatedRNG1 & 0xff) + 5000) {
+            DAT_BuildingsState.buildings[buildingID].animationFrame
+                = (char)DAT_BuildingDefinedData
+                      .GoodBuildingMaypoleAnimationFrames2[DAT_BuildingsState.buildings[buildingID].animationIndex]
                 + 32;
-            if (DAT_BuildingsState::instance.buildings[buildingID].animationFrame <= 32) {
+            if (DAT_BuildingsState.buildings[buildingID].animationFrame <= 32) {
                 // assignment via a local stack pointer is required for 100% match
-                short* animationIndexPtr = &DAT_BuildingsState::instance.buildings[buildingID].animationIndex;
+                short* animationIndexPtr = &DAT_BuildingsState.buildings[buildingID].animationIndex;
                 *animationIndexPtr = 0;
-                DAT_BuildingsState::instance.buildings[buildingID].animationFrame = 33;
+                DAT_BuildingsState.buildings[buildingID].animationFrame = 33;
             }
             return;
         }
-        DAT_BuildingsState::instance.buildings[buildingID].animationFrame
-            = (char)DAT_BuildingDefinedData::instance.GoodBuildingMaypoleAnimationFrames1
-                  [DAT_BuildingsState::instance.buildings[buildingID].animationIndex];
-        if (DAT_BuildingsState::instance.buildings[buildingID].animationFrame <= 0) {
-            DAT_BuildingsState::instance.buildings[buildingID].animationCycleCount += 1;
-            DAT_BuildingsState::instance.buildings[buildingID].animationIndex = 0;
+        DAT_BuildingsState.buildings[buildingID].animationFrame
+            = (char)DAT_BuildingDefinedData
+                  .GoodBuildingMaypoleAnimationFrames1[DAT_BuildingsState.buildings[buildingID].animationIndex];
+        if (DAT_BuildingsState.buildings[buildingID].animationFrame <= 0) {
+            DAT_BuildingsState.buildings[buildingID].animationCycleCount += 1;
+            DAT_BuildingsState.buildings[buildingID].animationIndex = 0;
             // assignment via a local stack pointer is required for 100% match
-            int* animationFramePtr = &DAT_BuildingsState::instance.buildings[buildingID].animationFrame;
+            int* animationFramePtr = &DAT_BuildingsState.buildings[buildingID].animationFrame;
             *animationFramePtr = 1;
-            if ((DAT_BuildingsState::instance.buildings[buildingID].animationCycleCount & 7) == 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                    DAT_BuildingsState::instance.buildings[buildingID].x,
-                    DAT_BuildingsState::instance.buildings[buildingID].y, OpenSHC::DE::SHCDE::FX_MAYPOLE);
+            if ((DAT_BuildingsState.buildings[buildingID].animationCycleCount & 7) == 0) {
+                DAT_SFXState.playSFXAtLocation(DAT_BuildingsState.buildings[buildingID].x,
+                    DAT_BuildingsState.buildings[buildingID].y, OpenSHC::DE::SHCDE::FX_MAYPOLE);
             }
         }
     }

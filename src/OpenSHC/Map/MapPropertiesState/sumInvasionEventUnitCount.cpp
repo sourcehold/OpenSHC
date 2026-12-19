@@ -10,7 +10,7 @@ namespace Map {
     {
         int sum = 0;
         for (int i = 0; i < 25; ++i) {
-            sum += DAT_MapPropertiesState::instance.invasionEventContent.unitCountsPerUnitType[i];
+            sum += DAT_MapPropertiesState.invasionEventContent.unitCountsPerUnitType[i];
         }
         this->DAT_InvasionEventItemUnitCountSum = sum;
         return sum;

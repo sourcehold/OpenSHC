@@ -27,9 +27,9 @@ namespace Synchrony {
             if ((this->currentPlayerFullIDArray[_somePlayerID] == -1) && (this->currentAIArray[_somePlayerID] == 0)) {
                 continue;
             }
-            _teamMemberCounts[DAT_GameState::instance.mapAndTime.playerTeams[_somePlayerID]]
-                = _teamMemberCounts[DAT_GameState::instance.mapAndTime.playerTeams[_somePlayerID]] + 1;
-            if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER) {
+            _teamMemberCounts[DAT_GameState.mapAndTime.playerTeams[_somePlayerID]]
+                = _teamMemberCounts[DAT_GameState.mapAndTime.playerTeams[_somePlayerID]] + 1;
+            if (DAT_GameSynchronyState.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER) {
                 ++_someCounter;
             }
         }

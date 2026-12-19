@@ -34,24 +34,23 @@ namespace Map {
             return;
         }
 
-        int walls[countof(DAT_TerrainDefinedData::instance.footprintSideOffsets)];
+        int walls[countof(DAT_TerrainDefinedData.footprintSideOffsets)];
         int* volatile wall = walls;
         for (int rotation = 0; rotation < countof(walls); rotation++, wall++) {
             *wall = 0;
             {
-                int const tileY = DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].y + y;
-                if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].x + x)
-                        <= MC_MAP_XY_LIMIT_INCLUSIVE
+                int const tileY = DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].y + y;
+                if ((uint)(DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].x + x) <= MC_MAP_XY_LIMIT_INCLUSIVE
                     && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
-                           + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].x + x]
+                    && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
+                           + DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].x + x]
                         != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].x + x]
+                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
+                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].x + x]
                            & L_WALL_OR_GATEHOUSE)
                         != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].x + x]
+                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
+                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].x + x]
                            & (L_STOCKPILEUnk | L_STAIRS))
                         == 0) {
                     wallTileCount++;
@@ -59,19 +58,18 @@ namespace Map {
                 }
             }
             {
-                int const tileY = DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].y + y;
-                if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].x + x)
-                        <= MC_MAP_XY_LIMIT_INCLUSIVE
+                int const tileY = DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].y + y;
+                if ((uint)(DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].x + x) <= MC_MAP_XY_LIMIT_INCLUSIVE
                     && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
-                           + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].x + x]
+                    && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
+                           + DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].x + x]
                         != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].x + x]
+                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
+                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].x + x]
                            & L_WALL_OR_GATEHOUSE)
                         != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].x + x]
+                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
+                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].x + x]
                            & (L_STOCKPILEUnk | L_STAIRS))
                         == 0) {
                     *wall += 1;
@@ -79,19 +77,18 @@ namespace Map {
                 }
             }
             {
-                int const tileY = DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].y + y;
-                if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].x + x)
-                        <= MC_MAP_XY_LIMIT_INCLUSIVE
+                int const tileY = DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].y + y;
+                if ((uint)(DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].x + x) <= MC_MAP_XY_LIMIT_INCLUSIVE
                     && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
-                           + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].x + x]
+                    && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
+                           + DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].x + x]
                         != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].x + x]
+                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
+                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].x + x]
                            & L_WALL_OR_GATEHOUSE)
                         != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].x + x]
+                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
+                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].x + x]
                            & (L_STOCKPILEUnk | L_STAIRS))
                         == 0) {
                     *wall += 1;
@@ -99,19 +96,18 @@ namespace Map {
                 }
             }
             {
-                int const tileY = DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].y + y;
-                if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].x + x)
-                        <= MC_MAP_XY_LIMIT_INCLUSIVE
+                int const tileY = DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].y + y;
+                if ((uint)(DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].x + x) <= MC_MAP_XY_LIMIT_INCLUSIVE
                     && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
-                           + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].x + x]
+                    && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
+                           + DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].x + x]
                         != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].x + x]
+                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
+                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].x + x]
                            & L_WALL_OR_GATEHOUSE)
                         != 0
-                    && (this->LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile
-                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].x + x]
+                    && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
+                            + DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].x + x]
                            & (L_STOCKPILEUnk | L_STAIRS))
                         == 0) {
                     *wall += 1;

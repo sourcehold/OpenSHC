@@ -19,40 +19,38 @@ namespace AI {
         int y = 0;
         for (int i = 0; i < 11; i++) {
             int targetUnitID = 0;
-            int const tribeType = DAT_SkirmishDefinedData::instance.MaxAttackTribes1[i].tribeType;
-            int const tribeCount = DAT_SkirmishDefinedData::instance.MaxAttackTribes1[i].tribeCount;
+            int const tribeType = DAT_SkirmishDefinedData.MaxAttackTribes1[i].tribeType;
+            int const tribeCount = DAT_SkirmishDefinedData.MaxAttackTribes1[i].tribeCount;
             for (int j = 0; j < tribeCount; j++) {
-                int const tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[tribeType + j];
+                int const tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[tribeType + j];
                 if (tribeID == 0)
                     continue;
-                if (DAT_TribesState::instance.tribes[tribeID].uid
-                    != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[j + tribeType])
+                if (DAT_TribesState.tribes[tribeID].uid
+                    != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[j + tribeType])
                     continue;
 
-                targetUnitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
-                x = DAT_UnitsState::instance.units[targetUnitID].x;
-                y = DAT_UnitsState::instance.units[targetUnitID].y;
+                targetUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
+                x = DAT_UnitsState.units[targetUnitID].x;
+                y = DAT_UnitsState.units[targetUnitID].y;
                 break;
             }
             if (targetUnitID != 0)
                 break;
         }
 
-        DAT_GameState::instance.playerDataArray[playerID].someTile = 0;
+        DAT_GameState.playerDataArray[playerID].someTile = 0;
         if (x == 0)
             return;
 
-        int const tile = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Navigation::PathFindingState_Func::tracePathToFriendlyDefensesAndReturnTileUnk,
-            DAT_PathFindingState::ptr)(playerID, x, y);
+        int const tile = DAT_PathFindingState.tracePathToFriendlyDefensesAndReturnTileUnk(playerID, x, y);
         if (tile <= 0)
             return;
 
-        int const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-        DAT_GameState::instance.playerDataArray[playerID].someTile = tile;
-        DAT_GameState::instance.playerDataArray[playerID].someY = tileY;
-        DAT_GameState::instance.playerDataArray[playerID].someX
-            = tile - DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile;
+        int const tileY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+        DAT_GameState.playerDataArray[playerID].someTile = tile;
+        DAT_GameState.playerDataArray[playerID].someY = tileY;
+        DAT_GameState.playerDataArray[playerID].someX
+            = tile - DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile;
     }
 }
 }

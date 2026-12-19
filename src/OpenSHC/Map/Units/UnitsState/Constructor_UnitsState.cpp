@@ -12,7 +12,7 @@ namespace Map {
         UnitsState::UnitsState()
         {
             this->creationTime = timeGetTime();
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::clearAllUnits, this)();
+            this->clearAllUnits();
             this->lastSelectedUnitID = 0;
             this->unknownInitially0_01 = 0;
             this->lostChimps = 0;

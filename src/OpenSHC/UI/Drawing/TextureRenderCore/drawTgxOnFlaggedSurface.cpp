@@ -32,17 +32,15 @@ namespace UI {
             int lineBytes;
             switch (this->currentRenderSurfaceIdentifierUnk_0x8) {
             case OpenSHC::Rendering::Enums::RT_MAP_GAME:
-                DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                    = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                 // the map surface is 4056 pixels wide
                 lineJump = (4056 - gfxWidth) * 2;
                 lineBytes = 4056 * 2;
                 break;
             case OpenSHC::Rendering::Enums::RT_SCREEN_MENU:
-                DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                    = DAT_WindowAndDirectDraw::instance.surfacePointer_screenMenu;
-                lineJump = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine - gfxWidth * 2;
-                lineBytes = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine;
+                DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_screenMenu;
+                lineJump = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine - gfxWidth * 2;
+                lineBytes = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine;
                 break;
             }
             if (gfxHeight + yPos > bottom) {
@@ -54,7 +52,7 @@ namespace UI {
             // clang-format off
             __asm {
                 mov esi, tgxSourcePtr
-                mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                 mov eax, xPos
                 add eax, eax
                 add edi, eax

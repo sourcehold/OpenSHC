@@ -8,17 +8,15 @@ namespace UI {
         void WindowAndDirectDraw::createCrusaderWindow(HINSTANCE hInstance, LPCSTR windowName, uint cursorResource)
         {
             this->hInstanceUnk_0xa8 = hInstance;
-            if (!MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::createWindow, this)(
-                    windowName, cursorResource)) {
+            if (!this->createWindow(windowName, cursorResource)) {
                 return;
             }
             CoInitialize(NULL);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::getDeviceCapsAndSetup, this)();
+            this->getDeviceCapsAndSetup();
             if (this->currentGameResolution >= 0) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::setupPreferredScreenResolution, this)();
+                this->setupPreferredScreenResolution();
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::setWindowStyleRectAndPosition, this)();
+            this->setWindowStyleRectAndPosition();
             this->windowRenderTimeUnk_0x1e0 = timeGetTime();
         }
 

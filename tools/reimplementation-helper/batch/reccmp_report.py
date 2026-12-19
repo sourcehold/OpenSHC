@@ -6,7 +6,7 @@ usage:
   reccmp_report.py [--run] cmp SNAPSHOT.json [filter] compare against a snapshot (better / WORSE)
   reccmp_report.py [--run] diff NAME-SUBSTRING...     compact asm diff (-orig / +recomp)
 
---run re-runs reccmp first (otherwise reccmp/dll/diff.json from the last run is used,
+--run re-runs reccmp first (otherwise reccmp/exe/diff.json from the last run is used,
 e.g. from the openshc-mcp extract_*_assembly_diff tools).
 "normalized" ignores call/tail-jump targets and resolver addresses: 100 there means
 only call-name differences remain.

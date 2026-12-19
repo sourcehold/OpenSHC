@@ -19,8 +19,8 @@ Reads
 
 Writes cmake/function-visibility.txt (syntax: see the docstring of cmake/function-visibility-units.py) in three
 sections:
-  1. header functions  `inline NAME` for every header function whose .cpp defines it `inline` (the others are
-                       reported and left out: a wrapper cannot include a non-inline definition)
+  1. header functions  `inline NAME` for every header function whose .cpp defines it `HEADER_INLINE` (the others
+                       are reported and left out: a wrapper cannot include a non-inline definition)
   2. proven spans      one entry per proven span: the span's first function with a .cpp (address order) as the
                        caller, every other one indented below it, so the wrapper generator puts the whole span in
                        one unit
@@ -94,7 +94,7 @@ def tree_functions(fvu):
                 path = os.path.join(d, f)
                 rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
                 for address, name, prefix in fvu.marked_functions(fvu.read(path)):
-                    out.setdefault(address, (name, rel, 'inline' in prefix.split()))
+                    out.setdefault(address, (name, rel, bool({'inline', 'HEADER_INLINE'} & set(prefix.split()))))
     return out
 
 

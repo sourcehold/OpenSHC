@@ -23,17 +23,16 @@ namespace Map {
             if (resourceType == 0) {
                 return;
             }
-            if (DAT_GameCore::instance.gameMode_2 == Game::GM_SIEGE_THAT) {
+            if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
                 if (param_4 == 0) {
-                    DAT_GameState::instance.playerDataArray[playerID].startResources[resourceType] -= amount;
+                    DAT_GameState.playerDataArray[playerID].startResources[resourceType] -= amount;
                 }
                 return;
             }
-            BuildingType const storageType
-                = MACRO_CALL_MEMBER(BuildingsState_Func::getBuildingStorageTypeForResourceType, this)(resourceType);
+            BuildingType const storageType = this->getBuildingStorageTypeForResourceType(resourceType);
             if (storageType == BT_MANORHOUSE) {
                 if (param_4 == 0) {
-                    DAT_GameState::instance.playerDataArray[playerID].currentResources[resourceType] -= amount;
+                    DAT_GameState.playerDataArray[playerID].currentResources[resourceType] -= amount;
                 }
                 return;
             }
@@ -55,7 +54,7 @@ namespace Map {
                         this->buildings[buildingID].someResourceNumber = amount;
                     } else {
                         this->buildings[buildingID].resources[resourceType] -= amount;
-                        DAT_GameState::instance.playerDataArray[playerID].currentResources[resourceType] -= amount;
+                        DAT_GameState.playerDataArray[playerID].currentResources[resourceType] -= amount;
                     }
                     amount = 0;
                 } else {
@@ -66,17 +65,17 @@ namespace Map {
                     } else {
                         int const left = this->buildings[buildingID].resources[resourceType];
                         this->buildings[buildingID].resources[resourceType] = 0;
-                        DAT_GameState::instance.playerDataArray[playerID].currentResources[resourceType] -= left;
+                        DAT_GameState.playerDataArray[playerID].currentResources[resourceType] -= left;
                     }
                 }
                 if (param_4 == 0) {
-                    MACRO_CALL_MEMBER(BuildingsState_Func::computeResourceSumForBuilding, this)(buildingID);
-                    MACRO_CALL_MEMBER(BuildingsState_Func::countPlayerResources, this)(playerID);
+                    this->computeResourceSumForBuilding(buildingID);
+                    this->countPlayerResources(playerID);
                 }
-                MACRO_CALL_MEMBER(TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(buildingID);
+                DAT_TileMapState.updateBuildingGraphicsLayer(buildingID);
             }
             if (!foundStorage) {
-                DAT_GameState::instance.playerDataArray[playerID].currentResources[resourceType] = 0;
+                DAT_GameState.playerDataArray[playerID].currentResources[resourceType] = 0;
             }
         }
 

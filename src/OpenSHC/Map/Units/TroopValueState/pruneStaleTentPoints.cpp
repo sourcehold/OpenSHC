@@ -16,26 +16,25 @@ namespace Map {
         {
             // The original walks slots 1..1999 (end 0x17A52B4): the tent point table really has 2000 entries,
             // tentPointsValues is declared with only 216.
-            for (int slot = 1; slot < countof(DAT_TroopValueState::instance.attackInfo.tentPointsValues) - 1; ++slot) {
-                if (DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].someCounter
-                    != DAT_TroopValueState::instance.attackInfo.someCounter1) {
-                    MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                        sizeof(DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]), 0,
-                        &DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]);
+            for (int slot = 1; slot < countof(DAT_TroopValueState.attackInfo.tentPointsValues) - 1; ++slot) {
+                if (DAT_TroopValueState.attackInfo.tentPointsValues[slot].someCounter
+                    != DAT_TroopValueState.attackInfo.someCounter1) {
+                    DAT_LowLevelMemory.fillMemory_ByteValue(
+                        sizeof(DAT_TroopValueState.attackInfo.tentPointsValues[slot]), 0,
+                        &DAT_TroopValueState.attackInfo.tentPointsValues[slot]);
                 } else {
-                    if (DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeID != 0) {
-                        int const tribeUID = DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeUID;
-                        if (MACRO_CALL_MEMBER(TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
-                                DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeID, tribeUID)
+                    if (DAT_TroopValueState.attackInfo.tentPointsValues[slot].tribeID != 0) {
+                        int const tribeUID = DAT_TroopValueState.attackInfo.tentPointsValues[slot].tribeUID;
+                        if (DAT_TribesState.tribeCorrespondsWithUID(
+                                DAT_TroopValueState.attackInfo.tentPointsValues[slot].tribeID, tribeUID)
                             == FALSE) {
-                            MACRO_CALL_MEMBER(
-                                OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                                sizeof(DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]), 0,
-                                &DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]);
+                            DAT_LowLevelMemory.fillMemory_ByteValue(
+                                sizeof(DAT_TroopValueState.attackInfo.tentPointsValues[slot]), 0,
+                                &DAT_TroopValueState.attackInfo.tentPointsValues[slot]);
                         }
                     }
-                    if (DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].three > 0) {
-                        DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].three--;
+                    if (DAT_TroopValueState.attackInfo.tentPointsValues[slot].three > 0) {
+                        DAT_TroopValueState.attackInfo.tentPointsValues[slot].three--;
                     }
                 }
             }

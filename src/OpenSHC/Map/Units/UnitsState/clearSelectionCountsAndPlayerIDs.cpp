@@ -12,9 +12,8 @@ namespace Map {
             for (int i = 1; i < countof(this->unitCountOfSelection); ++i) {
                 this->unitCountOfSelection[i] = 0;
             }
-            for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                ++DAT_CurrentUnitSlotID::instance) {
-                this->units[DAT_CurrentUnitSlotID::instance].ifSelectedThenPlayerID = 0;
+            for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
+                this->units[DAT_CurrentUnitSlotID].ifSelectedThenPlayerID = 0;
             }
         }
 

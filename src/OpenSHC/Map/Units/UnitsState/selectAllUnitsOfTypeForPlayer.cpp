@@ -13,17 +13,16 @@ namespace Map {
         void UnitsState::selectAllUnitsOfTypeForPlayer(int playerID, int unitType)
         {
             this->totalUnitsInSelection = 0;
-            for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                ++DAT_CurrentUnitSlotID::instance) {
-                if (this->units[DAT_CurrentUnitSlotID::instance].logicalState == OpenSHC::Map::Units::ULS_NORMAL
-                    && !this->units[DAT_CurrentUnitSlotID::instance].dying
-                    && !this->units[DAT_CurrentUnitSlotID::instance].unknownTestAgainst0_2
-                    && this->units[DAT_CurrentUnitSlotID::instance].state.generic
+            for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
+                if (this->units[DAT_CurrentUnitSlotID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
+                    && !this->units[DAT_CurrentUnitSlotID].dying
+                    && !this->units[DAT_CurrentUnitSlotID].unknownTestAgainst0_2
+                    && this->units[DAT_CurrentUnitSlotID].state.generic
                         != OpenSHC::Map::Units::States::US_JESTER_ROAM_TO
-                    && this->units[DAT_CurrentUnitSlotID::instance].unitType == unitType
-                    && this->units[DAT_CurrentUnitSlotID::instance].drawX != 0
-                    && this->units[DAT_CurrentUnitSlotID::instance].owner == playerID) {
-                    this->units[DAT_CurrentUnitSlotID::instance].isSelected = 1;
+                    && this->units[DAT_CurrentUnitSlotID].unitType == unitType
+                    && this->units[DAT_CurrentUnitSlotID].drawX != 0
+                    && this->units[DAT_CurrentUnitSlotID].owner == playerID) {
+                    this->units[DAT_CurrentUnitSlotID].isSelected = 1;
                     this->totalUnitsInSelection += 1;
                 }
             }

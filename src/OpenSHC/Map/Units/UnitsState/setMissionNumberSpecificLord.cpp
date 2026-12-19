@@ -17,7 +17,7 @@ namespace Map {
                 for (int unitID = 1; unitID < this->maxUnitCount; ++unitID) {
                     if (this->units[unitID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
                         && !this->units[unitID].dying
-                        && this->units[unitID].owner != DAT_GameSynchronyState::instance.currentPlayerSlotID
+                        && this->units[unitID].owner != DAT_GameSynchronyState.currentPlayerSlotID
                         && this->units[unitID].unitType == OpenSHC::Map::Units::UT_LORD) {
                         this->units[unitID].unknownLordTypeBasedMissionSpecificValue_01 = 1;
                     }
@@ -34,15 +34,13 @@ namespace Map {
                 if (this->units[unitID].dying) {
                     continue;
                 }
-                if (this->units[unitID].owner == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                if (this->units[unitID].owner == DAT_GameSynchronyState.currentPlayerSlotID) {
                     continue;
                 }
                 if (this->units[unitID].unitType != OpenSHC::Map::Units::UT_LORD) {
                     continue;
                 }
-                if (MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::getLordTypeForPlayer,
-                        DAT_GameSynchronyState::ptr)(this->units[unitID].owner)
-                    == 1) {
+                if (DAT_GameSynchronyState.getLordTypeForPlayer(this->units[unitID].owner) == 1) {
                     this->units[unitID].unknownLordTypeBasedMissionSpecificValue_01 = 1;
                 }
             }

@@ -10,9 +10,9 @@ namespace Map {
         void TribesState::storeDeerXAndYinMapInfo(undefined4 x, undefined4 y)
         {
             for (int i = 0; i < 4; ++i) {
-                if (DAT_GameState::instance.mapAndTime.deerSpawnLocationsXY[i].x == 0) {
-                    DAT_GameState::instance.mapAndTime.deerSpawnLocationsXY[i].x = x;
-                    DAT_GameState::instance.mapAndTime.deerSpawnLocationsXY[i].y = y;
+                if (DAT_GameState.mapAndTime.deerSpawnLocationsXY[i].x == 0) {
+                    DAT_GameState.mapAndTime.deerSpawnLocationsXY[i].x = x;
+                    DAT_GameState.mapAndTime.deerSpawnLocationsXY[i].y = y;
                 }
             }
         }

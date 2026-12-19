@@ -13,11 +13,11 @@ namespace Map {
         {
             for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
                 if (this->buildings[buildingID].logicalState != 0 && this->buildings[buildingID].owner == playerID) {
-                    DAT_TileMapState::instance.showNoRubbleWhenDestroyingBuilding
-                        = DAT_BuildingDefinedData::instance
+                    DAT_TileMapState.showNoRubbleWhenDestroyingBuilding
+                        = DAT_BuildingDefinedData
                               .BuildingShowRubbleWhenDestroyed[this->buildings[buildingID].buildingType]
                         == 0;
-                    MACRO_CALL_MEMBER(BuildingsState_Func::destroyBuilding, DAT_BuildingsState::ptr)(buildingID);
+                    DAT_BuildingsState.destroyBuilding(buildingID);
                 }
             }
         }

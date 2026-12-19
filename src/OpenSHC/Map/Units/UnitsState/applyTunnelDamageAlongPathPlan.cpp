@@ -21,22 +21,19 @@ namespace Map {
             uint _yPosition = this->units[unitID].ladderExitYPosition;
             int _tile = this->units[unitID].previousTilePosition;
             for (int _stepIndex = 0; _stepIndex < this->units[unitID].totalSizeOfPathPlan; ++_stepIndex) {
-                if ((DAT_TileMapState::instance.LogicLayer[_tile]
+                if ((DAT_TileMapState.LogicLayer[_tile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_MARSH))
                     == 0) {
-                    if (DAT_TileMapState::instance.BuildingLayer[_tile] == 0
-                        && (DAT_TileMapState::instance.HeightLayer[_tile] < 16
-                            || DAT_TileMapState::instance.DefaultHeightLayer[_tile] < 16)) {
-                        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::increaseHeightForTunnelWithBrush,
-                            DAT_TileMapState::ptr)(_tile, _xPosition, _yPosition, -2);
-                        DAT_TileMapState::instance.HeightLayer[_tile] = 0;
+                    if (DAT_TileMapState.BuildingLayer[_tile] == 0
+                        && (DAT_TileMapState.HeightLayer[_tile] < 16
+                            || DAT_TileMapState.DefaultHeightLayer[_tile] < 16)) {
+                        DAT_TileMapState.increaseHeightForTunnelWithBrush(_tile, _xPosition, _yPosition, -2);
+                        DAT_TileMapState.HeightLayer[_tile] = 0;
                     } else {
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::Map::TileMapState_Func::processDamageToBuilding, DAT_TileMapState::ptr)(_tile,
-                            _xPosition, _yPosition, 5, 0, DAT_UnitsState::instance.units[unitID].owner, FALSE, 0);
+                        DAT_TileMapState.processDamageToBuilding(
+                            _tile, _xPosition, _yPosition, 5, 0, DAT_UnitsState.units[unitID].owner, FALSE, 0);
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-                        DAT_PathFindingState::ptr)(1, _xPosition, _yPosition);
+                    DAT_PathFindingState.updateWalkAndPathLayer(1, _xPosition, _yPosition);
                 }
                 int const _packedDirections = (char)this->units[unitID].pathPlanStart[_stepIndex / 2];
                 int _direction;
@@ -45,11 +42,9 @@ namespace Map {
                 } else {
                     _direction = _packedDirections & 15;
                 }
-                _xPosition
-                    += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset;
-                _tile += DAT_TileMapState::instance.directionTranslationMatrix[_yPosition][_direction];
-                _yPosition
-                    += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset;
+                _xPosition += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset;
+                _tile += DAT_TileMapState.directionTranslationMatrix[_yPosition][_direction];
+                _yPosition += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset;
             }
         }
 

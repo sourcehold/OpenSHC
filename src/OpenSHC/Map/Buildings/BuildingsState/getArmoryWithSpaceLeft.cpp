@@ -11,14 +11,12 @@ namespace Map {
             uint targetBuildingID, undefined4 producedItemTypeUnk, int playerID, int resourceToDeposit)
         {
             if (targetBuildingID != 0) {
-                return MACRO_CALL_MEMBER(BuildingsState_Func::getArmoryIDIfSpaceLeft, this)(
-                    targetBuildingID, producedItemTypeUnk, playerID, resourceToDeposit);
+                return this->getArmoryIDIfSpaceLeft(targetBuildingID, producedItemTypeUnk, playerID, resourceToDeposit);
             }
             for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
                 if (this->buildings[buildingID].buildingType == BT_ARMORY
-                    && MACRO_CALL_MEMBER(BuildingsState_Func::buildingIsAccessible, this)(buildingID, 0) != 0
-                    && MACRO_CALL_MEMBER(BuildingsState_Func::getArmoryIDIfSpaceLeft, this)(
-                           buildingID, producedItemTypeUnk, playerID, resourceToDeposit)
+                    && this->buildingIsAccessible(buildingID, 0) != 0
+                    && this->getArmoryIDIfSpaceLeft(buildingID, producedItemTypeUnk, playerID, resourceToDeposit)
                         != 0) {
                     return buildingID;
                 }

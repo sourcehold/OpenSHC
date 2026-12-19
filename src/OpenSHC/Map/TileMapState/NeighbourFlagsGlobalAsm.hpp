@@ -15,12 +15,12 @@
   It is kept unchanged so the functions measured against it are not disturbed.
 
   MSVC inline asm accepts the resolver instance as a bracketed operand,
-  "[DAT_TileMapState::instance]TileMapState.field", but only after the static member has been odr-used
+  "[DAT_TileMapState]TileMapState.field", but only after the static member has been odr-used
   from C++ in the same function; otherwise it reports C2143/C2059. Every macro therefore starts with a
-  "(void)&DAT_TileMapState::instance;" statement, which emits no code. Use the macros as statements.
+  "(void)&DAT_TileMapState;" statement, which emits no code. Use the macros as statements.
 
   The neighbour macros clobber eax, ebx, ecx, edx, esi and edi and leave the result in
-  DAT_TileMapState::instance.bitFlag; MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL clobbers eax, ecx, edx and esi.
+  DAT_TileMapState.bitFlag; MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL clobbers eax, ecx, edx and esi.
 */
 
 #pragma once
@@ -42,14 +42,14 @@
 // clang-format off
 
 #define MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_4(ID, MASK)                                                        \
-    (void)&DAT_TileMapState::instance;                                                                        \
-    __asm mov edi, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_MovementDirectionTranslationMatrix  \
-    __asm mov esi, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_LogicLayer                          \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeTile                            \
+    (void)&DAT_TileMapState;                                                                        \
+    __asm mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
+    __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_LogicLayer                          \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
     __asm shl eax, 0x2                                                                                        \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeY                               \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edi, eax                                                                                        \
     __asm mov edx, 0x0                                                                                        \
@@ -84,17 +84,17 @@
     MACRO_ASM_JZ_NEAR(3)                                                                                      \
     __asm or edx, 0x8                                                                                         \
     __asm south_done_##ID:                                                                                    \
-    __asm mov byte ptr [DAT_TileMapState::instance]TileMapState.bitFlag, dl
+    __asm mov byte ptr [DAT_TileMapState]TileMapState.bitFlag, dl
 
 #define MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(ID, MASK)                                                        \
-    (void)&DAT_TileMapState::instance;                                                                        \
-    __asm mov edi, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_MovementDirectionTranslationMatrix  \
-    __asm mov esi, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_LogicLayer                          \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeTile                            \
+    (void)&DAT_TileMapState;                                                                        \
+    __asm mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
+    __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_LogicLayer                          \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
     __asm shl eax, 0x2                                                                                        \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeY                               \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edi, eax                                                                                        \
     __asm mov edx, 0x0                                                                                        \
@@ -149,17 +149,17 @@
     MACRO_ASM_JZ_NEAR(3)                                                                                      \
     __asm or edx, 0x8                                                                                         \
     __asm south_done_##ID:                                                                                    \
-    __asm mov byte ptr [DAT_TileMapState::instance]TileMapState.bitFlag, dl
+    __asm mov byte ptr [DAT_TileMapState]TileMapState.bitFlag, dl
 
 #define MACRO_NEIGHBOUR_FLAGS_GLOBAL_MISC_8(ID, MASK)                                                         \
-    (void)&DAT_TileMapState::instance;                                                                        \
-    __asm mov edi, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_MovementDirectionTranslationMatrix  \
-    __asm mov esi, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_MiscDisplayLayer                    \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeTile                            \
+    (void)&DAT_TileMapState;                                                                        \
+    __asm mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
+    __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_MiscDisplayLayer                    \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
     __asm shl eax, 0x1                                                                                        \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeY                               \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edi, eax                                                                                        \
     __asm mov edx, 0x0                                                                                        \
@@ -210,16 +210,16 @@
     MACRO_ASM_JZ_NEAR(3)                                                                                      \
     __asm or edx, 0x8                                                                                         \
     __asm south_done_##ID:                                                                                    \
-    __asm mov byte ptr [DAT_TileMapState::instance]TileMapState.bitFlag, dl
+    __asm mov byte ptr [DAT_TileMapState]TileMapState.bitFlag, dl
 
 #define MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(ID, MASK)                                                      \
-    (void)&DAT_TileMapState::instance;                                                                        \
-    __asm mov edi, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_MovementDirectionTranslationMatrix  \
-    __asm mov esi, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_TerrainTypeTileMap                  \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeTile                            \
+    (void)&DAT_TileMapState;                                                                        \
+    __asm mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
+    __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_TerrainTypeTileMap                  \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeY                               \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edi, eax                                                                                        \
     __asm mov edx, 0x0                                                                                        \
@@ -248,16 +248,16 @@
     MACRO_ASM_JZ_NEAR(3)                                                                                      \
     __asm or edx, 0x8                                                                                         \
     __asm south_done_##ID:                                                                                    \
-    __asm mov byte ptr [DAT_TileMapState::instance]TileMapState.bitFlag, dl
+    __asm mov byte ptr [DAT_TileMapState]TileMapState.bitFlag, dl
 
 #define MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_8(ID, MASK)                                                      \
-    (void)&DAT_TileMapState::instance;                                                                        \
-    __asm mov edi, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_MovementDirectionTranslationMatrix  \
-    __asm mov esi, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_TerrainTypeTileMap                  \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeTile                            \
+    (void)&DAT_TileMapState;                                                                        \
+    __asm mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
+    __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_TerrainTypeTileMap                  \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeY                               \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edi, eax                                                                                        \
     __asm mov edx, 0x0                                                                                        \
@@ -306,16 +306,16 @@
     MACRO_ASM_JZ_NEAR(3)                                                                                      \
     __asm or edx, 0x8                                                                                         \
     __asm south_done_##ID:                                                                                    \
-    __asm mov byte ptr [DAT_TileMapState::instance]TileMapState.bitFlag, dl
+    __asm mov byte ptr [DAT_TileMapState]TileMapState.bitFlag, dl
 
 #define MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL()                                                                \
-    (void)&DAT_TileMapState::instance;                                                                        \
-    __asm mov esi, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_ChangedLayer                        \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeTile                            \
+    (void)&DAT_TileMapState;                                                                        \
+    __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_ChangedLayer                        \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
-    __asm mov edx, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_MovementDirectionTranslationMatrix  \
-    __asm mov eax, dword ptr [DAT_TileMapState::instance]TileMapState.DAT_SomeY                               \
+    __asm mov edx, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edx, eax                                                                                        \
     __asm mov byte ptr [esi + 0x1], 0x2                                                                       \

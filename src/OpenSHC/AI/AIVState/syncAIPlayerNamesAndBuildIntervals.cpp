@@ -17,16 +17,15 @@ namespace AI {
     void AIVState::syncAIPlayerNamesAndBuildIntervals()
     {
         for (int playerID = 1; playerID < 9; ++playerID) {
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1
-                || DAT_GameSynchronyState::instance.currentAIArray[playerID] == 0) {
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
+                || DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
                 continue;
             }
-            strcpy(DAT_GameSynchronyState::instance.DAT_PlayerNames[playerID],
-                DAT_GameSynchronyState::instance.finalResults.names[playerID]);
-            int const aivID = DAT_GameState::instance.playerDataArray[playerID].aivID;
+            strcpy(
+                DAT_GameSynchronyState.DAT_PlayerNames[playerID], DAT_GameSynchronyState.finalResults.names[playerID]);
+            int const aivID = DAT_GameState.playerDataArray[playerID].aivID;
             if (aivID != 0) {
-                this->aivs[aivID].aivPoorLimit_OR_AIC_buildInterval
-                    = MACRO_CALL_MEMBER(AICState_Func::getAIBuildInterval, DAT_AICState::ptr)(playerID);
+                this->aivs[aivID].aivPoorLimit_OR_AIC_buildInterval = DAT_AICState.getAIBuildInterval(playerID);
             }
         }
     }

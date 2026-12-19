@@ -15,15 +15,15 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DD0C0
         void CampaignUnk::MenuView_CampaignUnk_DoInitial()
         {
-            int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-            int const borderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-            Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+            int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            Menu* const menu = DAT_MenuHandlerState.currentMenu;
             menu->xPosition = borderWidth;
             menu->yPosition = borderHeight;
-            DAT_MenuHandlerState::instance.x = borderWidth;
-            DAT_MenuHandlerState::instance.y = borderHeight;
-            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
-            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::DrawOuterMenuBorder)();
+            DAT_MenuHandlerState.x = borderWidth;
+            DAT_MenuHandlerState.y = borderHeight;
+            OpenSHC::UI::MenuViews::Campaign::ColorEntireScreen(COL_BLACK.shortValue);
+            OpenSHC::UI::MenuViews::General::DrawOuterMenuBorder();
         }
 
     }

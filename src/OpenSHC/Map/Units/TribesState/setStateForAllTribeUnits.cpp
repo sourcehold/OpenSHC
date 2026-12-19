@@ -16,14 +16,13 @@ namespace Map {
         {
             int unitSelectionIndex = 0;
             while (unitSelectionIndex < this->tribes[tribeID].size) {
-                int const unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
-                    tribeID, unitSelectionIndex);
+                int const unitID = this->getUnitIDForIndexInTribe(tribeID, unitSelectionIndex);
                 unitSelectionIndex++;
-                if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                    && !DAT_UnitsState::instance.units[unitID].dying) {
-                    DAT_UnitsState::instance.units[unitID].state.generic = unitState;
-                    DAT_UnitsState::instance.units[unitID].animationCycleNumber = 0;
-                    DAT_UnitsState::instance.units[unitID].seated = 0;
+                if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
+                    && !DAT_UnitsState.units[unitID].dying) {
+                    DAT_UnitsState.units[unitID].state.generic = unitState;
+                    DAT_UnitsState.units[unitID].animationCycleNumber = 0;
+                    DAT_UnitsState.units[unitID].seated = 0;
                 }
             }
         }

@@ -16,13 +16,13 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00500CF0
     void WallAndPitchState::startUnitDestructionConfirmation(int unitID)
     {
-        if ((DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER)
-            && (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT)) {
+        if ((DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER)
+            && (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT)) {
             this->id = unitID;
             this->state = 2;
             this->countdown = 400;
-            this->uid = DAT_UnitsState::instance.units[unitID].uid;
-            DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
+            this->uid = DAT_UnitsState.units[unitID].uid;
+            DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
         }
     }
 

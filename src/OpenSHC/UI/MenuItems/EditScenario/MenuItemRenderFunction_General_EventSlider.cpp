@@ -33,7 +33,7 @@ namespace UI {
             case -2:
             case -1:
                 // these two sliders belong to the events that have a duration
-                switch (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                switch (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.scenarioEventType) {
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_TRAVELING_FAIR:
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_PLAGUE:
@@ -59,37 +59,31 @@ namespace UI {
             case 19:
             case 21:
                 // the other sliders belong to the event one below their number
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.scenarioEventType
                     != slider - 1) {
                     return;
                 }
                 break;
             }
-            DAT_ButtonCurrentlyInteracting::instance = FALSE;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                AlphaAndButtonSurfaceObj::ptr)(-1, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+            DAT_ButtonCurrentlyInteracting = FALSE;
+            AlphaAndButtonSurfaceObj.renderBasicButton(-1, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             if (!isDragged) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                    DAT_ButtonX::instance + thumbYPos + 1, DAT_ButtonY::instance + 2,
-                    DAT_ButtonX::instance + thumbYPos + thumbHeight - 2,
-                    DAT_ButtonY::instance + DAT_ButtonH::instance - 4, COL_GREYISH_YELLOW::instance.shortValue);
+                DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + thumbYPos + 1, DAT_ButtonY + 2,
+                    DAT_ButtonX + thumbYPos + thumbHeight - 2, DAT_ButtonY + DAT_ButtonH - 4,
+                    COL_GREYISH_YELLOW.shortValue);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                    DAT_ButtonX::instance + thumbYPos + 1, DAT_ButtonY::instance + 2,
-                    DAT_ButtonX::instance + thumbYPos + thumbHeight - 2,
-                    DAT_ButtonY::instance + DAT_ButtonH::instance - 4, COL_DARK_LIME::instance.shortValue);
+                DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + thumbYPos + 1, DAT_ButtonY + 2,
+                    DAT_ButtonX + thumbYPos + thumbHeight - 2, DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
             }
             if (slider == -2 && value == 10) {
                 // "-"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow,
-                    DAT_TextManagerObject::ptr)(s___005a2280, DAT_ButtonX::instance + DAT_ButtonW::instance + 12,
-                    DAT_ButtonY::instance + 6, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18,
-                    FALSE, 0);
+                DAT_TextManagerObject.renderInGameTextWithShadow(s___005a2280, DAT_ButtonX + DAT_ButtonW + 12,
+                    DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, FALSE,
+                    0);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(value,
-                DAT_ButtonX::instance + DAT_ButtonW::instance + 12, DAT_ButtonY::instance + 6,
+            DAT_TextManagerObject.renderNumber2(value, DAT_ButtonX + DAT_ButtonW + 12, DAT_ButtonY + 6,
                 OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, FALSE, 0);
         }
 

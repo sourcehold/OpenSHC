@@ -9,10 +9,10 @@ namespace Synchrony {
     int GameSynchronyState::countPlayersInSameTeam(int playerID)
     {
         int _count = 0;
-        int _team = DAT_GameState::instance.mapAndTime.playerTeams[playerID];
+        int _team = DAT_GameState.mapAndTime.playerTeams[playerID];
         for (int _player = 1; _player < 9; ++_player) {
             if ((this->currentPlayerFullIDArray[_player] != -1)
-                && (DAT_GameState::instance.mapAndTime.playerTeams[_player] == _team)) {
+                && (DAT_GameState.mapAndTime.playerTeams[_player] == _team)) {
                 ++_count;
             }
         }

@@ -20,11 +20,16 @@ os.chdir(ROOT)
 
 # override with OPENSHC_SOURCES_LIST=<file> to work on a different selection
 SOURCES_LIST = Path(os.environ.get("OPENSHC_SOURCES_LIST", "cmake/openshc-sources.txt.local"))
-BUILD_DIR = Path("build-RelWithDebInfo")
+# override with OPENSHC_PRESET=<preset> (Debug, Release) to build another CMakePresets.json preset
+PRESET = os.environ.get("OPENSHC_PRESET", "RelWithDebInfo")
+BUILD_DIR = Path("build-" + PRESET)
 # scratch directory inside the (git-ignored) build directory
 TMP = BUILD_DIR / "batch"
 TMP.mkdir(parents=True, exist_ok=True)
-DIFF_JSON = Path("reccmp/dll/diff.json")
+# override with OPENSHC_TARGET=<target> to build a different target; reccmp compares the executable
+TARGET = os.environ.get("OPENSHC_TARGET", "OpenSHC.exe")
+RECCMP_DIR = Path("reccmp/exe")
+DIFF_JSON = RECCMP_DIR / "diff.json"
 
 FUNCTION_RE = re.compile(r"//\s*FUNCTION:\s*STRONGHOLDCRUSADER\s+(0x[0-9A-Fa-f]+)")
 ORIGINAL_EXE = Path("_original/Stronghold Crusader.exe")
@@ -139,6 +144,9 @@ def kill_pdb_server():
 
 
 def list_files(existing_only=True):
+    if not SOURCES_LIST.exists():
+        # without a list CMake builds every source, see CMakeLists.txt
+        return sorted(p.as_posix() for p in Path("src/OpenSHC").rglob("*.cpp"))
     files = [line.strip() for line in SOURCES_LIST.read_text().splitlines() if line.strip()]
     if not existing_only:
         return files
@@ -207,7 +215,7 @@ def run_reccmp():
     # __security_cookie, and reports the pair as a mismatch although it is the same address. Every /GS
     # function then reads 1-3 points low - six functions looked like regressions this way.
     result = subprocess.run(
-        ["cmd", "/c", r"reccmp\dll\run.bat", "reccmp-reccmp", "--target", "STRONGHOLDCRUSADER", "--resolve-wrapped-calls", "--ignore-security-cookie", "--quiet", "--cache", "--json", "diff.json"],
+        ["cmd", "/c", str(RECCMP_DIR / "run.bat"), "reccmp-reccmp", "--target", "STRONGHOLDCRUSADER", "--resolve-wrapped-calls", "--ignore-security-cookie", "--quiet", "--cache", "--json", "diff.json"],
         capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if result.returncode:
         sys.exit("reccmp failed:\n" + result.stdout[-800:] + result.stderr[-800:])

@@ -11,11 +11,11 @@ namespace Text {
         int const savedXOffset = this->currentXOffset_0x0;
         int const savedField24 = this->field_0x24;
         this->drawingTextShadow = TRUE;
-        MACRO_CALL_MEMBER(TextManager_Func::renderTextToScreen, this)(
+        this->renderTextToScreen(
             textAddress, xParam, yParam, alignment, backgroundColor, fontSize, keepOffsetX, blendStrength);
         this->currentXOffset_0x0 = savedXOffset;
         this->field_0x28 = savedField24;
-        MACRO_CALL_MEMBER(TextManager_Func::renderTextToScreen, this)(
+        this->renderTextToScreen(
             textAddress, xParam - 2, yParam - 1, alignment, foregroundColor, fontSize, keepOffsetX, blendStrength);
         this->drawingTextShadow = FALSE;
     }

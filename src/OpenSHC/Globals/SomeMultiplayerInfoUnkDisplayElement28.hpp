@@ -11,18 +11,11 @@
 #include "OpenSHC/UI/DisplayElement.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4FA8
-// StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement,14634920>::instance
+// OpenSHC::SomeMultiplayerInfoUnkDisplayElement28
 
 namespace OpenSHC {
 
 using OpenSHC::UI::DisplayElement;
 
-MACRO_STRUCT_RESOLVER(DisplayElement, false, Address::SHC_3BB0A8C1_0x00DF4FA8) SomeMultiplayerInfoUnkDisplayElement28;
+extern DisplayElement SomeMultiplayerInfoUnkDisplayElement28;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF4FA8);
-
-// Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance.
-template <>
-struct StructResolver::Instance<OpenSHC::UI::DisplayElement, Address::SHC_3BB0A8C1_0x00DF4FA8>
-    : StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement, Address::SHC_3BB0A8C1_0x00DF4FA8> {};

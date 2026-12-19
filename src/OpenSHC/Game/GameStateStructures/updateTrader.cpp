@@ -14,7 +14,7 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045B6B0
     void GameStateStructures::updateTrader()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY) {
             return;
         }
         ++this->mapAndTime.traderRelatedCounter1;
@@ -23,7 +23,7 @@ namespace Game {
             return;
         }
         if (this->mapAndTime.traderRelated2 == 2) {
-            if (DAT_TroopValueState::instance.attackInfo.aiTroops <= 1
+            if (DAT_TroopValueState.attackInfo.aiTroops <= 1
                 && this->mapAndTime.traderRelatedCounter1 >= this->mapAndTime.traderRelated1) {
                 this->mapAndTime.traderVisitsPlayer = 0;
                 this->mapAndTime.traderRelated2 = 1;
@@ -34,39 +34,34 @@ namespace Game {
         if (this->mapAndTime.traderRelated2 != 0) {
             return;
         }
-        if (DAT_TroopValueState::instance.attackInfo.aiTroops > 1) {
+        if (DAT_TroopValueState.attackInfo.aiTroops > 1) {
             return;
         }
         if (this->mapAndTime.traderRelatedCounter1 < this->mapAndTime.traderRelatedCounter2) {
             return;
         }
         this->mapAndTime.traderRelatedCounter1 = 0;
-        if (MACRO_CALL_MEMBER(GameStateStructures_Func::findNextPlayerWithMarketplace, this)(
-                this->mapAndTime.traderVisitsPlayer)
-            == 0) {
+        if (this->findNextPlayerWithMarketplace(this->mapAndTime.traderVisitsPlayer) == 0) {
             return;
         }
-        int const visitingPlayerID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
+        int const visitingPlayerID = DAT_GameSynchronyState.currentPlayerSlotID;
         this->mapAndTime.traderVisitsPlayer = visitingPlayerID;
         if (visitingPlayerID == 0) {
             return;
         }
         this->mapAndTime.traderRelated2 = 1;
-        int const traderUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(0, 0,
-            this->mapAndTime.signpostsMapEdge[0][0].x * 8, this->mapAndTime.signpostsMapEdge[0][0].y * 8, 8,
-            Map::Units::UT_TRADER);
+        int const traderUnitID = DAT_UnitsState.spawnUnit(0, 0, this->mapAndTime.signpostsMapEdge[0][0].x * 8,
+            this->mapAndTime.signpostsMapEdge[0][0].y * 8, 8, Map::Units::UT_TRADER);
         if (traderUnitID == 0) {
             return;
         }
-        int const horseUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(0, 0,
-            this->mapAndTime.signpostsMapEdge[0][0].x * 8, this->mapAndTime.signpostsMapEdge[0][0].y * 8, 8,
-            Map::Units::UT_TRADERHORSE);
+        int const horseUnitID = DAT_UnitsState.spawnUnit(0, 0, this->mapAndTime.signpostsMapEdge[0][0].x * 8,
+            this->mapAndTime.signpostsMapEdge[0][0].y * 8, 8, Map::Units::UT_TRADERHORSE);
         if (horseUnitID == 0) {
             return;
         }
-        DAT_UnitsState::instance.units[horseUnitID].traderHorsesTrader = traderUnitID;
-        DAT_UnitsState::instance.units[horseUnitID].workplaceBuildingUID
-            = DAT_UnitsState::instance.units[traderUnitID].uid;
+        DAT_UnitsState.units[horseUnitID].traderHorsesTrader = traderUnitID;
+        DAT_UnitsState.units[horseUnitID].workplaceBuildingUID = DAT_UnitsState.units[traderUnitID].uid;
     }
 
 }

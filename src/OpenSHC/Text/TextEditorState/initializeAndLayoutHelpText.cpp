@@ -16,7 +16,7 @@ namespace Text {
             this->lineLayoutTable[i].leftBorder = -1;
         }
         this->imageHotspotCount = 0;
-        while (!MACRO_CALL_MEMBER(TextEditorState_Func::processHelpRichTextTokens, this)(0)) {};
+        while (!this->processHelpRichTextTokens(0)) {};
     }
 
 }

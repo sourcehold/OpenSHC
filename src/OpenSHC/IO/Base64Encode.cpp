@@ -10,7 +10,7 @@ char IO::Base64Encode_CharacterLookup(char param_1)
     if ('?' < param_1) {
         return '=';
     }
-    return DAT_ProtocolDefinedData::instance.field_0x4f4[param_1];
+    return DAT_ProtocolDefinedData.field_0x4f4[param_1];
 }
 
 // FUNCTION: STRONGHOLDCRUSADER 0x004870B0
@@ -30,7 +30,7 @@ int IO::Base64Encode(char* input, int length, char* output, Base64State* state)
             }
             char currentByte = *input;
             ++input;
-            *outputRunPtr = MACRO_CALL(OpenSHC::IO_Func::Base64Encode_CharacterLookup)(currentByte >> 2 & 0x3f);
+            *outputRunPtr = OpenSHC::IO::Base64Encode_CharacterLookup(currentByte >> 2 & 0x3f);
             ++outputRunPtr;
             carryByte = (currentByte & 0x3) << 4;
         }
@@ -42,8 +42,7 @@ int IO::Base64Encode(char* input, int length, char* output, Base64State* state)
             }
             char currentByte = *input;
             ++input;
-            *outputRunPtr
-                = MACRO_CALL(OpenSHC::IO_Func::Base64Encode_CharacterLookup)(currentByte >> 4 & 0xf | carryByte);
+            *outputRunPtr = OpenSHC::IO::Base64Encode_CharacterLookup(currentByte >> 4 & 0xf | carryByte);
             ++outputRunPtr;
             carryByte = (currentByte & 0xf) << 2;
         }
@@ -55,11 +54,10 @@ int IO::Base64Encode(char* input, int length, char* output, Base64State* state)
             }
             char currentByte = *input;
             ++input;
-            *outputRunPtr
-                = MACRO_CALL(OpenSHC::IO_Func::Base64Encode_CharacterLookup)(currentByte >> 6 & 0x3 | carryByte);
+            *outputRunPtr = OpenSHC::IO::Base64Encode_CharacterLookup(currentByte >> 6 & 0x3 | carryByte);
             ++outputRunPtr;
             carryByte = currentByte & 0x3f;
-            *outputRunPtr = MACRO_CALL(OpenSHC::IO_Func::Base64Encode_CharacterLookup)(carryByte);
+            *outputRunPtr = OpenSHC::IO::Base64Encode_CharacterLookup(carryByte);
             ++outputRunPtr;
             ++state->lineCharacterCounter;
             if (state->lineCharacterCounter != 7200) {

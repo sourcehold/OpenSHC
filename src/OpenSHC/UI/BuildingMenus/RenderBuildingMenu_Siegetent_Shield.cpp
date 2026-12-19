@@ -23,35 +23,32 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x0043E280
     void BuildingMenus::RenderBuildingMenu_Siegetent_Shield()
     {
-        int buildingIDOrY = DAT_BuildingsState::instance.menuSelectedBuildingID;
+        int buildingIDOrY = DAT_BuildingsState.menuSelectedBuildingID;
         int blendStrength = 0;
         BOOLEnum keepOffsetX = FALSE;
         int fontSizeOrBlendStrength = 17;
         BGR24 color = 0;
         TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-        int yOrX = DAT_MenuHandlerState::instance.y + 491;
-        int xOrFontSize = DAT_MenuHandlerState::instance.x + 180;
+        int yOrX = DAT_MenuHandlerState.y + 491;
+        int xOrFontSize = DAT_MenuHandlerState.x + 180;
         // "Portable Shield"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_SIEGE_TENT, 5),
-            xOrFontSize, yOrX, alignment, color, fontSizeOrBlendStrength, keepOffsetX, blendStrength);
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-            (DAT_BuildingsState::instance.buildings[buildingIDOrY].buildingProgress * 100) / 120,
-            DAT_MenuHandlerState::instance.x + 180, DAT_MenuHandlerState::instance.y + 521, OpenSHC::Text::TTA_LEFT, 0,
-            17, FALSE, 0);
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_SIEGE_TENT, 5), xOrFontSize,
+            yOrX, alignment, color, fontSizeOrBlendStrength, keepOffsetX, blendStrength);
+        DAT_TextManagerObject.renderNumberToScreen2(
+            (DAT_BuildingsState.buildings[buildingIDOrY].buildingProgress * 100) / 120, DAT_MenuHandlerState.x + 180,
+            DAT_MenuHandlerState.y + 521, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         fontSizeOrBlendStrength = 0;
         keepOffsetX = TRUE;
         xOrFontSize = 17;
         color = 0;
         alignment = OpenSHC::Text::TTA_LEFT;
-        buildingIDOrY = DAT_MenuHandlerState::instance.y + 521;
-        yOrX = DAT_MenuHandlerState::instance.x + 180;
+        buildingIDOrY = DAT_MenuHandlerState.y + 521;
+        yOrX = DAT_MenuHandlerState.x + 180;
         // "% Complete"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_SIEGE_TENT, 6),
-            yOrX, buildingIDOrY, alignment, color, xOrFontSize, keepOffsetX, fontSizeOrBlendStrength);
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_SIEGE_TENT, 6), yOrX,
+            buildingIDOrY, alignment, color, xOrFontSize, keepOffsetX, fontSizeOrBlendStrength);
     }
 
 }

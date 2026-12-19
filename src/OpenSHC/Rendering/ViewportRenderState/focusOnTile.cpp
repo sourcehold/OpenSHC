@@ -12,12 +12,12 @@ namespace Rendering {
     void ViewportRenderState::focusOnTile(int tile)
     {
         int screenPointIndex = Enums::VC_SCREEN_POINT_TABLE_START;
-        if (DAT_TileMapState::instance.mapOrientation != Map::MC_MAP_NORTH) {
-            if (DAT_TileMapState::instance.mapOrientation == Map::MC_MAP_WEST) {
+        if (DAT_TileMapState.mapOrientation != Map::MC_MAP_NORTH) {
+            if (DAT_TileMapState.mapOrientation == Map::MC_MAP_WEST) {
                 screenPointIndex = Enums::VC_SCREEN_POINT_TABLE_START + Enums::VC_SCREEN_POINT_TABLE_SIZE;
-            } else if (DAT_TileMapState::instance.mapOrientation == Map::MC_MAP_SOUTH) {
+            } else if (DAT_TileMapState.mapOrientation == Map::MC_MAP_SOUTH) {
                 screenPointIndex = Enums::VC_SCREEN_POINT_TABLE_START + 2 * Enums::VC_SCREEN_POINT_TABLE_SIZE;
-            } else if (DAT_TileMapState::instance.mapOrientation == Map::MC_MAP_EAST) {
+            } else if (DAT_TileMapState.mapOrientation == Map::MC_MAP_EAST) {
                 screenPointIndex = Enums::VC_SCREEN_POINT_TABLE_START + 3 * Enums::VC_SCREEN_POINT_TABLE_SIZE;
             }
         }
@@ -42,7 +42,7 @@ namespace Rendering {
 
         this->viewportState.viewportX = (tileX - this->viewportState.mbr_0xac) * Enums::VC_TILE_PIXEL_WIDTH;
         this->viewportState.viewportY = (tileY - this->viewportState.mbr_0xb0) * Enums::VC_TILE_ROW_PIXEL_HEIGHT;
-        MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::setViewportBasedOnMapSize, this)();
+        this->setViewportBasedOnMapSize();
     }
 
 }

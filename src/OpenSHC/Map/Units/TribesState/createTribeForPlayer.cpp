@@ -20,8 +20,7 @@ namespace Map {
             int tribeID;
             for (tribeID = countof(this->tribes) - playerID; tribeID > 0; tribeID -= 8) {
                 if (this->tribes[tribeID].tribeState == Map::Enums::TS_UNUSED) {
-                    MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                        sizeof(Tribe), 0, &this->tribes[tribeID]);
+                    DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(Tribe), 0, &this->tribes[tribeID]);
                     break;
                 }
             }
@@ -30,8 +29,8 @@ namespace Map {
             }
             this->tribes[tribeID].owner = playerID;
             this->tribes[tribeID].tribeState = Map::Enums::TS_ACTIVE;
-            this->tribes[tribeID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
-            ++DAT_GameCore::instance.uniqueGameObjectTracker;
+            this->tribes[tribeID].uid = DAT_GameCore.uniqueGameObjectTracker;
+            ++DAT_GameCore.uniqueGameObjectTracker;
             this->tribes[tribeID].tribeType = 0;
             this->tribes[tribeID].field_0x1c = 0;
             this->tribes[tribeID].field_0x1e = 0;

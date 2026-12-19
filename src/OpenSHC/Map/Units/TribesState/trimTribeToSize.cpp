@@ -14,7 +14,7 @@ namespace Map {
         void TribesState::trimTribeToSize(int tribeID, int smallerSize)
         {
             // fixme: the original ignores tribeID and trims the tribe in DAT_CurrentTribeID
-            int const currentTribeID = DAT_CurrentTribeID::instance;
+            int const currentTribeID = OpenSHC::DAT_CurrentTribeID;
             int unitSelectionIndex = 0;
             if (this->tribes[currentTribeID].tribeState == Map::Enums::TS_UNUSED) {
                 return;
@@ -24,14 +24,13 @@ namespace Map {
                 return;
             }
             while (unitSelectionIndex < this->tribes[currentTribeID].size) {
-                int const unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
-                    currentTribeID, unitSelectionIndex);
-                UnitLogicStateShort const logicalState = DAT_UnitsState::instance.units[unitID].logicalState;
+                int const unitID = this->getUnitIDForIndexInTribe(currentTribeID, unitSelectionIndex);
+                UnitLogicStateShort const logicalState = DAT_UnitsState.units[unitID].logicalState;
                 ++unitSelectionIndex;
                 if ((logicalState == Map::Units::ULS_SPAWNED || logicalState == Map::Units::ULS_NORMAL
                         || logicalState == Map::Units::ULS_TRANSITIONING)
                     && unitSelectionIndex >= smallerSize) {
-                    DAT_UnitsState::instance.units[unitID].logicalState = Map::Units::ULS_REMOVE;
+                    DAT_UnitsState.units[unitID].logicalState = Map::Units::ULS_REMOVE;
                 }
             }
         }

@@ -13,31 +13,29 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00497180
         dword PathFindingState::findNextTileByModuloAmongPreviousSearchNotOnDefensiveStructure(int modulo, int x, int y)
         {
-            int const startGeneration = DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]];
-            for (int _index = DAT_TribesState::instance.ALG_ResultTileIndex;;) {
+            int const startGeneration = DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]];
+            for (int _index = DAT_TribesState.ALG_ResultTileIndex;;) {
                 int const _tile = this->searchQueue.tilesQueue[_index];
-                int const _y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_tile];
-                int const _distance = DAT_TileMapState::instance.CertainPathLayer[_tile];
-                if ((DAT_TileMapState::instance.LogicLayer[_tile]
+                int const _y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_tile];
+                int const _distance = DAT_TileMapState.CertainPathLayer[_tile];
+                if ((DAT_TileMapState.LogicLayer[_tile]
                         & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                         == 0
                     && _distance > 0) {
-                    if ((abs(_tile - DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile - x)
-                            + abs(_y - y))
+                    if ((abs(_tile - DAT_ViewportRenderState.translationMatrix[_y].addXgetTile - x) + abs(_y - y))
                                 % modulo
                             == 0
                         && _distance < 4000) {
                         int const foundTile = this->searchQueue.tilesQueue[_index];
-                        DAT_TribesState::instance.ALG_ResultY = this->searchQueue.yQueue[_index];
-                        DAT_TribesState::instance.ALG_ResultTileIndex = _index;
-                        DAT_TribesState::instance.ALG_ResultX = foundTile
-                            - DAT_ViewportRenderState::instance.translationMatrix[DAT_TribesState::instance.ALG_ResultY]
-                                  .addXgetTile;
+                        DAT_TribesState.ALG_ResultY = this->searchQueue.yQueue[_index];
+                        DAT_TribesState.ALG_ResultTileIndex = _index;
+                        DAT_TribesState.ALG_ResultX = foundTile
+                            - DAT_ViewportRenderState.translationMatrix[DAT_TribesState.ALG_ResultY].addXgetTile;
                         return foundTile;
                     }
                 }
                 ++_index;
-                if (_index > 4000 || DAT_TileMapState::instance.WalkLayer[_tile] != startGeneration) {
+                if (_index > 4000 || DAT_TileMapState.WalkLayer[_tile] != startGeneration) {
                     return 0;
                 }
             }

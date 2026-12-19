@@ -15,18 +15,15 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053E790
         void UnitsState::deleteUnit(uint unitID)
         {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::deselectUnit, DAT_UnitsState::ptr)(unitID);
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::clearOrDeselectUnitFromSelection,
-                DAT_UnitsState::ptr)(DAT_UnitsState::instance.units[unitID].owner, unitID, 0);
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[this->units[unitID].owner] == -1
+            DAT_UnitsState.deselectUnit(unitID);
+            DAT_UnitsState.clearOrDeselectUnitFromSelection(DAT_UnitsState.units[unitID].owner, unitID, 0);
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[this->units[unitID].owner] == -1
                 && this->units[unitID].isStalked == 0) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Navigation::PathFindingState_Func::updateUnitDeathHeatmapIn3SpacesAroundTile,
-                    DAT_PathFindingState::ptr)(this->units[unitID].x, this->units[unitID].y);
+                DAT_PathFindingState.updateUnitDeathHeatmapIn3SpacesAroundTile(
+                    this->units[unitID].x, this->units[unitID].y);
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setupUnitSharingCurrentTilePosition, this)(unitID);
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(this->units[unitID]), 0, &this->units[unitID]);
+            this->setupUnitSharingCurrentTilePosition(unitID);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->units[unitID]), 0, &this->units[unitID]);
         }
 
     }

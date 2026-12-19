@@ -15,29 +15,28 @@ namespace UI {
                 switch (scrollbarEvent) {
                 case 1:
                     *minValue = 0;
-                    *maxValue = DAT_GameSynchronyState::instance.DPLAY_SessionsCount - 10;
-                    *currentValue = DAT_GameSynchronyState::instance.scrollBarItemOffset;
+                    *maxValue = DAT_GameSynchronyState.DPLAY_SessionsCount - 10;
+                    *currentValue = DAT_GameSynchronyState.scrollBarItemOffset;
                     return;
                 case 2:
                 case 3:
-                    DAT_GameSynchronyState::instance.scrollBarItemOffset = *currentValue;
+                    DAT_GameSynchronyState.scrollBarItemOffset = *currentValue;
                     return;
                 case 4:
-                    *currentValue = DAT_GameSynchronyState::instance.scrollBarItemOffset;
-                    *maxValue = DAT_GameSynchronyState::instance.DPLAY_SessionsCount - 10;
+                    *currentValue = DAT_GameSynchronyState.scrollBarItemOffset;
+                    *maxValue = DAT_GameSynchronyState.DPLAY_SessionsCount - 10;
                     return;
                 case 5:
-                    if (DAT_GameSynchronyState::instance.scrollBarItemOffset > 0) {
-                        --DAT_GameSynchronyState::instance.scrollBarItemOffset;
+                    if (DAT_GameSynchronyState.scrollBarItemOffset > 0) {
+                        --DAT_GameSynchronyState.scrollBarItemOffset;
                     }
-                    *currentValue = DAT_GameSynchronyState::instance.scrollBarItemOffset;
+                    *currentValue = DAT_GameSynchronyState.scrollBarItemOffset;
                     return;
                 case 6:
-                    if (DAT_GameSynchronyState::instance.scrollBarItemOffset
-                        < DAT_GameSynchronyState::instance.DPLAY_SessionsCount - 10) {
-                        ++DAT_GameSynchronyState::instance.scrollBarItemOffset;
+                    if (DAT_GameSynchronyState.scrollBarItemOffset < DAT_GameSynchronyState.DPLAY_SessionsCount - 10) {
+                        ++DAT_GameSynchronyState.scrollBarItemOffset;
                     }
-                    *currentValue = DAT_GameSynchronyState::instance.scrollBarItemOffset;
+                    *currentValue = DAT_GameSynchronyState.scrollBarItemOffset;
                     return;
                 }
             }

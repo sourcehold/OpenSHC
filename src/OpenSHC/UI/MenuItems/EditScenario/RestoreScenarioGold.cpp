@@ -10,7 +10,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8210
         void EditScenario::RestoreScenarioGold()
         {
-            DAT_GameState::instance.mapAndTime.scenarioGold = (short)DAT_CopyOfScenarioGold::instance;
+            DAT_GameState.mapAndTime.scenarioGold = (short)DAT_CopyOfScenarioGold;
         }
 
     }

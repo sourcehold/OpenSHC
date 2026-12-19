@@ -18,10 +18,10 @@ namespace Rendering {
             return;
         }
 
-        if (DAT_TileMapState::instance.FloatingLayer[tile] == 0) {
+        if (DAT_TileMapState.FloatingLayer[tile] == 0) {
             this->floatersArray[newFloaterIndex].nextFloaterID = 0;
         } else {
-            uint floaterID = DAT_TileMapState::instance.FloatingLayer[tile];
+            uint floaterID = DAT_TileMapState.FloatingLayer[tile];
             if (countof(this->floatersArray) - 1 < floaterID) {
                 return;
             }
@@ -30,16 +30,16 @@ namespace Rendering {
                     return;
                 }
             }
-            this->floatersArray[newFloaterIndex].nextFloaterID = DAT_TileMapState::instance.FloatingLayer[tile];
+            this->floatersArray[newFloaterIndex].nextFloaterID = DAT_TileMapState.FloatingLayer[tile];
         }
 
-        DAT_TileMapState::instance.FloatingLayer[tile] = newFloaterIndex;
+        DAT_TileMapState.FloatingLayer[tile] = newFloaterIndex;
         this->floatersArray[newFloaterIndex].gmID = gmID;
         this->floatersArray[newFloaterIndex].imageID = imageID;
         this->floatersArray[newFloaterIndex].originX
-            = imageX - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[gmID].originX;
+            = imageX - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[gmID].originX;
         this->floatersArray[newFloaterIndex].originY
-            = imageY - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[gmID].originY;
+            = imageY - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[gmID].originY;
         this->floatersArray[newFloaterIndex].tile = tile;
         this->floatersArray[newFloaterIndex].variation = variation;
         this->availableFloaterIndex++;

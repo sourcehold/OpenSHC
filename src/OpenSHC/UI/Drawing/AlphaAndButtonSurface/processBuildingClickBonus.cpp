@@ -21,25 +21,21 @@ namespace UI {
             if (buildingIndex <= 0) {
                 return;
             }
-            int const _playerIndex = DAT_BuildingsState::instance.buildings[buildingIndex].owner;
-            if (DAT_GameState::instance.mapAndTime.playerTeams[_playerIndex]
-                    != DAT_GameState::instance.mapAndTime
-                        .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                && (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[_playerIndex] != -1
-                    || DAT_GameSynchronyState::instance.currentAIArray[_playerIndex] == 0)) {
+            int const _playerIndex = DAT_BuildingsState.buildings[buildingIndex].owner;
+            if (DAT_GameState.mapAndTime.playerTeams[_playerIndex]
+                    != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
+                && (DAT_GameSynchronyState.currentPlayerFullIDArray[_playerIndex] != -1
+                    || DAT_GameSynchronyState.currentAIArray[_playerIndex] == 0)) {
                 return;
             }
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Buildings::BuildingsState_Func::extendResourceCountdownForPlayerBuildingsOfType,
-                DAT_BuildingsState::ptr)(
-                (BuildingType)DAT_BuildingsState::instance.buildings[buildingIndex].buildingType, 1, _playerIndex);
-            BuildingTypeShort const _buildingType = DAT_BuildingsState::instance.buildings[buildingIndex].buildingType;
+            DAT_BuildingsState.extendResourceCountdownForPlayerBuildingsOfType(
+                (BuildingType)DAT_BuildingsState.buildings[buildingIndex].buildingType, 1, _playerIndex);
+            BuildingTypeShort const _buildingType = DAT_BuildingsState.buildings[buildingIndex].buildingType;
             if (_buildingType == OpenSHC::Map::Buildings::BT_MANORHOUSE
                 || _buildingType == OpenSHC::Map::Buildings::BT_STONEKEEP
                 || _buildingType == OpenSHC::Map::Buildings::BT_STRONGHOLD
                 || _buildingType == OpenSHC::Map::Buildings::BT_CAMPGROUND) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::displayPopularityAndGoldPopups,
-                    DAT_BuildingsState::ptr)(buildingIndex, 0, 0, 0);
+                DAT_BuildingsState.displayPopularityAndGoldPopups(buildingIndex, 0, 0, 0);
             }
         }
 

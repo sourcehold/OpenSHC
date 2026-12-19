@@ -20,43 +20,42 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004D6BC0
         void MissionEndscreen::MenuItemActionHandler_MissionEndscreen_Main(int buttonID, ...)
         {
-            if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
+            if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
                 return;
             }
             switch (buttonID) {
             case -1:
-                if (CHAR_00eb0e44::instance != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
-                        DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX,
-                        DAT_WindowAndDirectDraw::instance.resolutionY, COL_BLACK::instance.shortValue);
-                    CHAR_00eb0e44::instance = 0;
+                if (CHAR_00eb0e44 != 0) {
+                    DAT_PencilRenderCore.drawColorBox(0, 0, DAT_WindowAndDirectDraw.resolutionX,
+                        DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
+                    CHAR_00eb0e44 = 0;
                     break;
                 }
-                BOOLEnum_00ed279c::instance = TRUE;
+                BOOLEnum_00ed279c = TRUE;
                 break;
             case -100:
-                if (CHAR_00eb0e44::instance != 0) {
+                if (CHAR_00eb0e44 != 0) {
                     break;
                 }
-                if (INT_00ec082c::instance >= 2) {
-                    INT_00ec082c::instance = 2;
-                    DAT_GameCore::instance.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_KEEP_OR_MPMENU_IPX;
+                if (INT_00ec082c >= 2) {
+                    INT_00ec082c = 2;
+                    DAT_GameCore.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_KEEP_OR_MPMENU_IPX;
                     break;
                 }
-                INT_00ec082c::instance = 0;
-                DAT_GameCore::instance.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
+                INT_00ec082c = 0;
+                DAT_GameCore.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
                 break;
             case -101:
-                if (CHAR_00eb0e44::instance != 0) {
+                if (CHAR_00eb0e44 != 0) {
                     break;
                 }
-                if (INT_00ec082c::instance < 2) {
-                    INT_00ec082c::instance = 1;
-                    DAT_GameCore::instance.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM;
+                if (INT_00ec082c < 2) {
+                    INT_00ec082c = 1;
+                    DAT_GameCore.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM;
                     break;
                 }
-                INT_00ec082c::instance = 3;
-                DAT_GameCore::instance.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_INN_OR_MPMMENU_UNK;
+                INT_00ec082c = 3;
+                DAT_GameCore.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_INN_OR_MPMMENU_UNK;
                 break;
             case -10:
                 break;
@@ -64,8 +63,8 @@ namespace UI {
                 // -2 sorts by the first column; its own two stores cost two instructions
                 buttonID = 0;
             default:
-                DAT_FinalResultsOrderByColumn::instance = buttonID;
-                CHAR_00eb0e44::instance = 0;
+                DAT_FinalResultsOrderByColumn = buttonID;
+                CHAR_00eb0e44 = 0;
                 break;
             }
         }

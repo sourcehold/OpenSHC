@@ -19,14 +19,14 @@ namespace Text {
         this->pendingTokenTypeToSkip = 0;
         this->useWideHelpLayout = 0;
 
-        MACRO_CALL_MEMBER(TextEditorState_Func::resetHelpStateFields, this)();
+        this->resetHelpStateFields();
 
-        this->DAT_PointerToTemporaryTextMemory = (LPWSTR)MACRO_CALL(OS_Func::_malloc)(40000);
+        this->DAT_PointerToTemporaryTextMemory = (LPWSTR)OS::_malloc(40000);
         this->customTextMaxLength = -1;
 
         // FIXME:: Requires a finishing zero case, or it will not set the counter
         for (int counter = 0; counter < 500; ++counter) {
-            if (strlen(DAT_UserHelpDefinedData::instance.HelpSections[counter])) {
+            if (strlen(DAT_UserHelpDefinedData.HelpSections[counter])) {
                 continue;
             }
             this->counter = counter;
@@ -44,7 +44,7 @@ namespace Text {
     TextEditorState::~TextEditorState()
     {
         if (this->DAT_PointerToTemporaryTextMemory != NULL) {
-            MACRO_CALL(OpenSHC::OS_Func::_free_base)(this->DAT_PointerToTemporaryTextMemory);
+            OpenSHC::OS::_free_base(this->DAT_PointerToTemporaryTextMemory);
         }
     }
 

@@ -24,31 +24,28 @@ namespace Synchrony {
         // Small commands go as they are; larger ones are compressed behind the prefix 125.
         if (size <= 200 || commandCategory == Synchrony::GCT_SEND_RESYNC_LOGICALTILEMAP) {
             this->DAT_Packet.packet.commandProtocol = commandCategory;
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::moveLowerThreeBytesIntoParam2, DAT_LowLevelMemory::ptr)(
-                &time, &this->DAT_Packet.packet.time);
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+            DAT_LowLevelMemory.moveLowerThreeBytesIntoParam2(&time, &this->DAT_Packet.packet.time);
+            DAT_LowLevelMemory.copyData(
                 size, addressOfFullCommandObjectOrCommandParameters, this->DAT_Packet.packet.payload);
         } else {
             this->DAT_Packet.prefixedPacket.prefix = 125;
             this->DAT_Packet.prefixedPacket.packet.commandProtocol = commandCategory;
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::moveLowerThreeBytesIntoParam2, DAT_LowLevelMemory::ptr)(
-                &time, &this->DAT_Packet.prefixedPacket.packet.time);
+            DAT_LowLevelMemory.moveLowerThreeBytesIntoParam2(&time, &this->DAT_Packet.prefixedPacket.packet.time);
             int const uncompressedSize = size;
-            size = MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::compressOrCreateLengthPrefixedPacketUnk, this)(
-                       size, addressOfFullCommandObjectOrCommandParameters,
+            size = this->compressOrCreateLengthPrefixedPacketUnk(size, addressOfFullCommandObjectOrCommandParameters,
                        this->DAT_Packet.prefixedPacket.packet.payload)
                 + 1;
             if (size > uncompressedSize) {
                 // A packet that grew is formatted into a debug message that nothing reads.
                 char message[1000];
                 // "packet size:%d new size:%d type:%d"
-                MACRO_CALL(OS_Func::_sprintf)(
+                OS::_sprintf(
                     message, s_packet_size_d_new_size_d_type__005a72b4, uncompressedSize, size, (char)commandCategory);
             }
         }
         this->DAT_CurrentTransmitCommandPacketSize = size;
         if (commandCategory == Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAPSPECIALTRANSMITLOGIC) {
-            if (MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+            if (DAT_GameCore.getAreWeInAInGameMenu()) {
                 this->DPLAYX_SendAndReceiveREsult = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, idTo,
                     DPSEND_GUARANTEED | DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG, &this->DAT_Packet,
                     size + offsetof(Networking::Packet, payload), 65533, 0, NULL, NULL);
@@ -67,7 +64,7 @@ namespace Synchrony {
                 size + offsetof(Networking::Packet, payload), 65535, 0, NULL, NULL);
         }
         if (this->DPLAYX_SendAndReceiveREsult != DP_OK && this->DPLAYX_SendAndReceiveREsult != DPERR_PENDING) {
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::handleUnexpectedDPlayXResult, this)();
+            this->handleUnexpectedDPlayXResult();
         }
     }
 

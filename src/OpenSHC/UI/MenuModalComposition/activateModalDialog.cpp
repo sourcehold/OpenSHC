@@ -24,22 +24,18 @@ namespace UI {
     void MenuModalComposition::activateModalDialog(MenuModalType menuModalID, BOOLEnum retainOther)
     {
         if (!retainOther && this->slot == 0
-            && DAT_MenuTextInputState::instance.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU) {
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
+            && DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU) {
+            DAT_MenuTextInputState.clearAnyOtherModalDialogs();
         }
         if (this->activeModalDialogID == OpenSHC::UI::Enums::MMT_DISPLAY_AI_LORD_MESSAGE) {
             this->activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
-            if (MACRO_CALL_MEMBER(
-                    OpenSHC::Rendering::Bink::AIMessageQueue_Func::playNextStoredAIMessage, DAT_VideoBikQueue::ptr)()) {
+            if (DAT_VideoBikQueue.playNextStoredAIMessage()) {
                 return;
             }
         }
         this->activeModalDialogID = menuModalID;
         if (menuModalID != OpenSHC::UI::Enums::MMT_NONE) {
-            memcpy(&this->modalMenu,
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::findModalMenu, this)(menuModalID),
-                sizeof(MenuModal));
+            memcpy(&this->modalMenu, this->findModalMenu(menuModalID), sizeof(MenuModal));
         }
         this->modalDragDropUnk = 0;
         if ((this->modalMenu.borderStyle
@@ -49,29 +45,28 @@ namespace UI {
             this->modalMenu.width = ((this->modalMenu.width - 1) / 24 + 1) * 24;
             this->modalMenu.height = ((this->modalMenu.height - 1) / 24 + 1) * 24;
         }
-        if (MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+        if (DAT_GameCore.getAreWeInAInGameMenu()) {
             if (this->modalMenu.x == -1) {
-                this->modalMenu.x = DAT_WindowAndDirectDraw::instance.gameResolutionX / 2 - this->modalMenu.width / 2;
+                this->modalMenu.x = DAT_WindowAndDirectDraw.gameResolutionX / 2 - this->modalMenu.width / 2;
             } else {
-                this->modalMenu.x += (DAT_WindowAndDirectDraw::instance.gameResolutionX - 800) / 2;
+                this->modalMenu.x += (DAT_WindowAndDirectDraw.gameResolutionX - 800) / 2;
             }
             if (this->modalMenu.y == -1) {
                 // centred over the map, above the 128 pixel high menu bar
-                this->modalMenu.y
-                    = (DAT_WindowAndDirectDraw::instance.gameResolutionY - 128) / 2 - this->modalMenu.height / 2;
+                this->modalMenu.y = (DAT_WindowAndDirectDraw.gameResolutionY - 128) / 2 - this->modalMenu.height / 2;
             } else {
-                this->modalMenu.y += (DAT_WindowAndDirectDraw::instance.gameResolutionY - 600) / 2;
+                this->modalMenu.y += (DAT_WindowAndDirectDraw.gameResolutionY - 600) / 2;
             }
         } else {
             if (this->modalMenu.x == -1) {
-                this->modalMenu.x = DAT_WindowAndDirectDraw::instance.gameResolutionX / 2 - this->modalMenu.width / 2;
+                this->modalMenu.x = DAT_WindowAndDirectDraw.gameResolutionX / 2 - this->modalMenu.width / 2;
             } else {
-                this->modalMenu.x += (DAT_WindowAndDirectDraw::instance.gameResolutionX - 800) / 2;
+                this->modalMenu.x += (DAT_WindowAndDirectDraw.gameResolutionX - 800) / 2;
             }
             if (this->modalMenu.y == -1) {
-                this->modalMenu.y = DAT_WindowAndDirectDraw::instance.gameResolutionY / 2 - this->modalMenu.height / 2;
+                this->modalMenu.y = DAT_WindowAndDirectDraw.gameResolutionY / 2 - this->modalMenu.height / 2;
             } else {
-                this->modalMenu.y += (DAT_WindowAndDirectDraw::instance.gameResolutionY - 600) / 2;
+                this->modalMenu.y += (DAT_WindowAndDirectDraw.gameResolutionY - 600) / 2;
             }
         }
         this->disappearAfter = 32;
@@ -82,8 +77,7 @@ namespace UI {
         }
         Menu* const menu = this->modalMenu.pointerToMenu;
         if (menu != NULL) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Menu_Func::handleMenuItems, menu)(
-                OpenSHC::UI::Enums::MIHS_RESET_MENU_ITEM_STATEUnk);
+            menu->handleMenuItems(OpenSHC::UI::Enums::MIHS_RESET_MENU_ITEM_STATEUnk);
             menu->zero = 0;
             // pointerToMenu is read again for these two stores, as the original does
             this->modalMenu.pointerToMenu->thousand = 0;

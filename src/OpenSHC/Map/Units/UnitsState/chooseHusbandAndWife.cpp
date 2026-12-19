@@ -30,7 +30,7 @@ namespace Map {
                 if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_NONE) {
                     continue;
                 }
-                if (unitID == DAT_00ee102c::instance || unitID == DAT_00ee1028::instance) {
+                if (unitID == DAT_00ee102c || unitID == DAT_00ee1028) {
                     continue;
                 }
                 switch (this->units[unitID].unitType) {
@@ -75,26 +75,26 @@ namespace Map {
             if (_womenCount < 1 || _menCount < 1) {
                 return FALSE;
             }
-            int _husband = _menIDs[SEC_RNG::instance.currentNumber1 % _menCount];
-            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
-            int _wife = _womenIDs[SEC_RNG::instance.currentNumber1 % _womenCount];
-            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
+            int _husband = _menIDs[SEC_RNG.currentNumber1 % _menCount];
+            SEC_RNG.nextRandomNumber1();
+            int _wife = _womenIDs[SEC_RNG.currentNumber1 % _womenCount];
+            SEC_RNG.nextRandomNumber1();
             /* the eight most recent couples live in the pair array at 0x00EE0FE8 */
             for (int i = 0; i < 8; ++i) {
-                if (_husband == DAT_00ee0fe8::instance[i * 2] && _wife == DAT_00ee0fe8::instance[i * 2 + 1]) {
+                if (_husband == DAT_00ee0fe8[i * 2] && _wife == DAT_00ee0fe8[i * 2 + 1]) {
                     return FALSE;
                 }
             }
             *husbandID = _husband;
             *wifeID = _wife;
             for (int i = 7; i > 0; --i) {
-                DAT_00ee0fe8::instance[i * 2] = DAT_00ee0fe8::instance[(i - 1) * 2];
-                DAT_00ee0fe8::instance[i * 2 + 1] = DAT_00ee0fe8::instance[(i - 1) * 2 + 1];
+                DAT_00ee0fe8[i * 2] = DAT_00ee0fe8[(i - 1) * 2];
+                DAT_00ee0fe8[i * 2 + 1] = DAT_00ee0fe8[(i - 1) * 2 + 1];
             }
-            DAT_00ee0fe8::instance[0] = _husband;
-            DAT_00ee0fe8::instance[1] = _wife;
-            DAT_00ee102c::instance = _husband;
-            DAT_00ee1028::instance = _wife;
+            DAT_00ee0fe8[0] = _husband;
+            DAT_00ee0fe8[1] = _wife;
+            DAT_00ee102c = _husband;
+            DAT_00ee1028 = _wife;
             return TRUE;
         }
 

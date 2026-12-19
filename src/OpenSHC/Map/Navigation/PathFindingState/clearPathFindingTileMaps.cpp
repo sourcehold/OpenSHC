@@ -12,15 +12,13 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00496E40
         void PathFindingState::clearPathFindingTileMaps()
         {
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TileMapState::instance.PathConnectionLayer), 0,
-                DAT_TileMapState::instance.PathConnectionLayer);
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TileMapState::instance.PathLinkageLayer), 0, DAT_TileMapState::instance.PathLinkageLayer);
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TileMapState::instance.CertainPathLayer), 0, DAT_TileMapState::instance.CertainPathLayer);
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
+            DAT_LowLevelMemory.fillMemory_ByteValue(
+                sizeof(DAT_TileMapState.PathConnectionLayer), 0, DAT_TileMapState.PathConnectionLayer);
+            DAT_LowLevelMemory.fillMemory_ByteValue(
+                sizeof(DAT_TileMapState.PathLinkageLayer), 0, DAT_TileMapState.PathLinkageLayer);
+            DAT_LowLevelMemory.fillMemory_ByteValue(
+                sizeof(DAT_TileMapState.CertainPathLayer), 0, DAT_TileMapState.CertainPathLayer);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TileMapState.WalkLayer), 0, DAT_TileMapState.WalkLayer);
         }
 
     }

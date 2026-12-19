@@ -44,7 +44,7 @@
   expansions apart.
 
   The original reaches the layers through the global instance's absolute address; we load them from
-  locals because MSVC inline assembly cannot name DAT_TileMapState::instance ("::" is not parseable
+  locals because MSVC inline assembly cannot name DAT_TileMapState ("::" is not parseable
   in an asm operand). That costs the initial "mov esi, _<layer>" instructions and nothing else - the
   original reloads from a stack slot at exactly those points anyway.
 */

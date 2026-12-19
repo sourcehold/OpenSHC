@@ -15,15 +15,13 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00425580
         void HistoricCampaignSelect::MenuView_HistoricCampaignSelect_DoEveryFrame()
         {
-            DAT_UnknownGFXIndex::instance
-                = DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                DAT_TextureRenderCoreObject::ptr)(DAT_UnknownGFXIndex::instance,
-                (DAT_WindowAndDirectDraw::instance.resolutionX
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[DAT_UnknownGFXIndex::instance].width)
+            DAT_UnknownGFXIndex = DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE;
+            DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(DAT_UnknownGFXIndex,
+                (DAT_WindowAndDirectDraw.resolutionX
+                    - DAT_TextureRenderCoreObject.loadedGfxArray[DAT_UnknownGFXIndex].width)
                     / 2,
-                (DAT_WindowAndDirectDraw::instance.resolutionY
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[DAT_UnknownGFXIndex::instance].height)
+                (DAT_WindowAndDirectDraw.resolutionY
+                    - DAT_TextureRenderCoreObject.loadedGfxArray[DAT_UnknownGFXIndex].height)
                     / 2);
         }
 

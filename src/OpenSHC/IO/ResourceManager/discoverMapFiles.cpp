@@ -29,11 +29,11 @@ namespace IO {
         BOOLEnum _originalMaps = FALSE;
         BOOLEnum originalMapsScanned = FALSE;
 
-        if (!MACRO_CALL(OS_Func::__stricmp)(param_1, s_maps_map_005a64b0)) {
+        if (!OS::__stricmp(param_1, s_maps_map_005a64b0)) {
             _missionMaps = TRUE;
             _originalMaps = TRUE;
         }
-        if (!MACRO_CALL(OS_Func::__stricmp)(param_1, s_mapsExtreme_map_005a649c)) {
+        if (!OS::__stricmp(param_1, s_mapsExtreme_map_005a649c)) {
             _missionMaps = TRUE;
             _originalMaps = TRUE;
         }
@@ -51,8 +51,7 @@ namespace IO {
         filetimeBias.ft_scalar *= 600000000; // transform into filetime ticks
 
         this->mapFileCounter = 0;
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            500000, 0, this->loadedMapNames);
+        DAT_LowLevelMemory.fillMemory_ByteValue(500000, 0, this->loadedMapNames);
 
         HANDLE _handle;
 
@@ -63,7 +62,7 @@ namespace IO {
         }
 
         while (this->mapFileCounter < 500) {
-            MACRO_CALL_MEMBER(LowLevelMemory_Func::copyStringUntilFirstDot, DAT_LowLevelMemory::ptr)(
+            DAT_LowLevelMemory.copyStringUntilFirstDot(
                 _win32FindData.cFileName, this->loadedMapNames[this->mapFileCounter]);
 
             {
@@ -83,8 +82,7 @@ namespace IO {
             // since all strings are of type ptr, I can not get the length of the string during runtime via sizeof
             // "magic numbers" here consider the length of "mission" and in relation to that
 
-            if (_missionMaps
-                && !MACRO_CALL(OS_Func::__strnicmp)(this->loadedMapNames[this->mapFileCounter], s_mission_005a6494, 7)
+            if (_missionMaps && !OS::__strnicmp(this->loadedMapNames[this->mapFileCounter], s_mission_005a6494, 7)
                 && this->loadedMapNames[this->mapFileCounter][7] >= '0'
                 && this->loadedMapNames[this->mapFileCounter][7] <= '9') {
 
@@ -118,8 +116,7 @@ namespace IO {
                     }
                 }
 
-                MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    1000, '\0', this->loadedMapNames[this->mapFileCounter]);
+                DAT_LowLevelMemory.fillMemory_ByteValue(1000, '\0', this->loadedMapNames[this->mapFileCounter]);
                 --this->mapFileCounter;
 
             // a kept map skips the discard; a keep flag instead of the jumps: 92.9% -> 92.8%
@@ -164,12 +161,12 @@ namespace IO {
                     }
 
                     int receiver;
-                    char* _Str2 = MACRO_CALL(Global_Func::GetStringBasedOnHardcodedMaps)(
-                        this->loadedMapNames[_currentMapIndex + 1], &receiver);
-                    char* _Str1 = MACRO_CALL(Global_Func::GetStringBasedOnHardcodedMaps)(
-                        this->loadedMapNames[_currentMapIndex], &receiver);
-                    if (MACRO_CALL(OS_Func::__stricmp)(_Str1, _Str2) > 0) {
-                        MACRO_CALL_MEMBER(ResourceManager_Func::swapMapDataWithNextMap, this)(_currentMapIndex);
+                    char* _Str2
+                        = Global::GetStringBasedOnHardcodedMaps(this->loadedMapNames[_currentMapIndex + 1], &receiver);
+                    char* _Str1
+                        = Global::GetStringBasedOnHardcodedMaps(this->loadedMapNames[_currentMapIndex], &receiver);
+                    if (OS::__stricmp(_Str1, _Str2) > 0) {
+                        this->swapMapDataWithNextMap(_currentMapIndex);
                         _hasSwapped = TRUE;
                     }
                 }
@@ -189,10 +186,10 @@ namespace IO {
                         break;
                     }
 
-                    if (MACRO_CALL(OS_Func::__stricmp)(
+                    if (OS::__stricmp(
                             this->loadedMapNames[_currentMapIndex], this->loadedMapNames[_currentMapIndex + 1])
                         > 0) {
-                        MACRO_CALL_MEMBER(ResourceManager_Func::swapMapDataWithNextMap, this)(_currentMapIndex);
+                        this->swapMapDataWithNextMap(_currentMapIndex);
                         _hasSwapped = TRUE;
                     }
                 }

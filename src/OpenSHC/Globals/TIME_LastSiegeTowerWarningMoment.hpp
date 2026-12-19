@@ -11,11 +11,9 @@
 #include "WinDef.h"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE1040
-// StructResolver::Instance<unsigned long,15601728>::instance
+// OpenSHC::TIME_LastSiegeTowerWarningMoment
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(DWORD, false, Address::SHC_3BB0A8C1_0x00EE1040) TIME_LastSiegeTowerWarningMoment;
+extern DWORD TIME_LastSiegeTowerWarningMoment;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00EE1040);

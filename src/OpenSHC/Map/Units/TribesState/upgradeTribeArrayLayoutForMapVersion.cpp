@@ -17,9 +17,9 @@ namespace Map {
                     char* const oldRecord = (char*)this->tribes + tribeIndex * 620;
                     Tribe* const tribe = &this->tribes[tribeIndex];
                     if ((void*)tribe != oldRecord) {
-                        MACRO_CALL(OpenSHC::OS_Func::_memmove)(tribe, oldRecord, 620);
+                        OpenSHC::OS::_memmove(tribe, oldRecord, 620);
                     }
-                    MACRO_CALL(OpenSHC::OS_Func::_memmove)(&tribe->field_0x1c8, oldRecord + 256, 364);
+                    OpenSHC::OS::_memmove(&tribe->field_0x1c8, oldRecord + 256, 364);
                     for (int wordIndex = 100; wordIndex < countof(tribe->unitSelectionBitMasked); ++wordIndex) {
                         tribe->unitSelectionBitMasked[wordIndex] = 0;
                     }

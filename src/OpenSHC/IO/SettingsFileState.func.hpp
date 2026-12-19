@@ -3,18 +3,3 @@
 */
 
 #include "OpenSHC/IO/SettingsFileState.hpp"
-namespace OpenSHC {
-namespace IO {
-    namespace SettingsFileState_Func {
-
-        MACRO_FUNCTION_RESOLVER(
-            void (SettingsFileState::*)(), false, Address::SHC_3BB0A8C1_0x00495A30, &SettingsFileState::readUserConfig)
-        readUserConfig;
-
-        MACRO_FUNCTION_RESOLVER(
-            void (SettingsFileState::*)(), false, Address::SHC_3BB0A8C1_0x00496400, &SettingsFileState::writeUserConfig)
-        writeUserConfig;
-
-    } // namespace SettingsFileState_Func
-} // namespace IO
-} // namespace OpenSHC

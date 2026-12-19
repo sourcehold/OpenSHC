@@ -18,24 +18,22 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004196D0
     void Buildings::UpdateGoodBuildingDancingBear()
     {
-        int owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        int buildingID = DAT_CurrentBuildingID::instance;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].renderBlendStrength = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updateBuildingSignpostCounter,
-            DAT_BuildingsState::ptr)(buildingID, 1);
-        OpenSHC::Map::Buildings::Building* bear = &DAT_BuildingsState::instance.buildings[buildingID];
-        bear->renderAnimation = DAT_GameState::instance.playerDataArray[owner].fearFactorLevel >= 3;
-        int frame = (char)DAT_BuildingDefinedData::instance.GoodBuildingDancingBearAnimationFrames
-                        [DAT_BuildingsState::instance.buildings[buildingID].animationIndex];
-        DAT_BuildingsState::instance.buildings[buildingID].animationFrame = frame;
+        int owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        int buildingID = DAT_CurrentBuildingID;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
+        DAT_BuildingsState.buildings[buildingID].renderBlendStrength = 0;
+        DAT_BuildingsState.updateBuildingSignpostCounter(buildingID, 1);
+        OpenSHC::Map::Buildings::Building* bear = &DAT_BuildingsState.buildings[buildingID];
+        bear->renderAnimation = DAT_GameState.playerDataArray[owner].fearFactorLevel >= 3;
+        int frame
+            = (char)DAT_BuildingDefinedData
+                  .GoodBuildingDancingBearAnimationFrames[DAT_BuildingsState.buildings[buildingID].animationIndex];
+        DAT_BuildingsState.buildings[buildingID].animationFrame = frame;
         if (frame <= 0) {
-            DAT_BuildingsState::instance.buildings[buildingID].animationIndex = 0;
-            DAT_BuildingsState::instance.buildings[buildingID].animationFrame = 1;
+            DAT_BuildingsState.buildings[buildingID].animationIndex = 0;
+            DAT_BuildingsState.buildings[buildingID].animationFrame = 1;
         }
     }
 

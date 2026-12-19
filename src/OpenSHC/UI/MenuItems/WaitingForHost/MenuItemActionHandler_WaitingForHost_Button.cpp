@@ -20,12 +20,10 @@ namespace UI {
         void WaitingForHost::MenuItemActionHandler_WaitingForHost_Button(int button, ...)
         {
             if (button == 3) {
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::disconnectDPlay, DAT_GameSynchronyState::ptr)();
-                MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
-                    UI::Enums::MMT_NONE, FALSE);
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    UI::Enums::MVT_MAIN_MENU, 0);
-                MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
+                DAT_GameSynchronyState.disconnectDPlay();
+                DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
+                DAT_GameCore.switchToMenuView(UI::Enums::MVT_MAIN_MENU, 0);
+                DAT_MouseState.resetMouseState2();
             }
         }
 

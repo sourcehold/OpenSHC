@@ -14,27 +14,24 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0D40
     void AICState::playRequestHelpBikFromPlayer(int playerID)
     {
-        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(playerID) == 0) {
+        if (DAT_UnitsState.getAliveLordForPlayer(playerID) == 0) {
             return;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].someAiCountdown6 != 0) {
-            return;
-        }
-
-        DAT_GameState::instance.playerDataArray[playerID].someAiCountdown6 = 48;
-
-        if (DAT_GameState::instance.mapAndTime.playerTeams[playerID]
-            != DAT_GameState::instance.mapAndTime.playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]) {
-            return;
-        }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .lordKilledByPlayerID
-            != 0) {
+        if (DAT_GameState.playerDataArray[playerID].someAiCountdown6 != 0) {
             return;
         }
 
-        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, DAT_VideoBikQueue::ptr)(
-            playerID, DAT_GameState::instance.playerDataArray[playerID].aiType - 1, 19);
+        DAT_GameState.playerDataArray[playerID].someAiCountdown6 = 48;
+
+        if (DAT_GameState.mapAndTime.playerTeams[playerID]
+            != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {
+            return;
+        }
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID != 0) {
+            return;
+        }
+
+        DAT_VideoBikQueue.playBikVideoFromPlayer(playerID, DAT_GameState.playerDataArray[playerID].aiType - 1, 19);
     }
 }
 }

@@ -19,16 +19,16 @@ namespace UI {
                 return;
             }
 
-            TrailTypeInt const trailType = DAT_GameCore::instance.currentTrailType;
+            TrailTypeInt const trailType = DAT_GameCore.currentTrailType;
             if (trailType == Game::TT_EXTREME) {
-                MACRO_CALL(UI::MenuItems::SelectCrusade_Func::MenuItemActionHandler_SelectCrusade_Main)(4);
+                UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main(4);
                 return;
             }
             if (trailType == Game::TT_WARCHEST) {
-                MACRO_CALL(UI::MenuItems::SelectCrusade_Func::MenuItemActionHandler_SelectCrusade_Main)(3);
+                UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main(3);
                 return;
             }
-            MACRO_CALL(UI::MenuItems::SelectCrusade_Func::MenuItemActionHandler_SelectCrusade_Main)(1);
+            UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main(1);
         }
 
     }

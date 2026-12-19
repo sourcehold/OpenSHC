@@ -11,7 +11,7 @@ namespace AI {
     BOOLEnum AICState::shouldNotBuildKillingPits(int playerID, Map::MappersEnum commandBuildingType)
     {
         if (commandBuildingType == Map::M_MAPPER_KILLING_PIT) {
-            return DAT_AIVState::instance.mapExtraInfo.playerTotalKillingPits[playerID] >= 100;
+            return DAT_AIVState.mapExtraInfo.playerTotalKillingPits[playerID] >= 100;
         }
         return FALSE;
     }

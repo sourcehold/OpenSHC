@@ -37,7 +37,7 @@ namespace UI {
         {
             // The condition's text, copied at the start (copied after the check: quick_diff 0.9440 -> 0.8940)
             int textNumber = button;
-            DAT_ButtonUnknownZero::instance = FALSE;
+            DAT_ButtonUnknownZero = FALSE;
             if (button > 5000) {
                 return;
             }
@@ -45,98 +45,91 @@ namespace UI {
             case -1:
                 // The event's month: X + W / 2 here (W / 2 + X, as in 2002: reccmp 99.7% -> 99.3%)
                 // One call per colour (one call with a colour local: quick_diff 0.9440 -> 0.9237)
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_MONTHS,
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                                .header.month
-                            + 12,
-                        DAT_ButtonX::instance + DAT_ButtonW::instance / 2, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MONTHS,
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.month + 12,
+                        DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_MONTHS,
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                                .header.month
-                            + 12,
-                        DAT_ButtonX::instance + DAT_ButtonW::instance / 2, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MONTHS,
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.month + 12,
+                        DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 }
                 return;
             case 126:
-                if (!DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (!DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                        .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                         .enabled) {
                     // "Inactive"
                     button = 127;
                 }
                 // as 19
             case 19:
-                MACRO_CALL(OpenSHC::UI::MenuViews::EditScenario_Func::RenderScenarioButtonWithText)(button);
+                OpenSHC::UI::MenuViews::EditScenario::RenderScenarioButtonWithText(button);
                 return;
             case 104:
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.allOrAnyCondition) {
                     // "All of these"
                     button = 105;
                 }
-                MACRO_CALL(OpenSHC::UI::MenuViews::EditScenario_Func::RenderScenarioButtonWithText)(button);
+                OpenSHC::UI::MenuViews::EditScenario::RenderScenarioButtonWithText(button);
                 return;
             case 209: {
                 // "Win Timer" (row 39) only while one of these conditions is on: else DAT_ButtonUnknownZero
                 BOOLEnum anyEnabled = FALSE;
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_POPULATION]
                         .enabled) {
                     anyEnabled = TRUE;
                 }
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_GOLD_ACQUIRED]
                         .enabled) {
                     anyEnabled = TRUE; // Written out (a loop over 4 to 7: quick_diff 0.9440 -> 0.8543)
                 }
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_FOOD_ACQUIRED]
                         .enabled) {
                     anyEnabled = TRUE;
                 }
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_WEAPONS_ACQUIRED]
                         .enabled) {
                     anyEnabled = TRUE;
                 }
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_GOODS_ACQUIRED]
                         .enabled) {
                     anyEnabled = TRUE;
                 }
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_WEAPONS_ACQUIRED_17]
                         .enabled) {
                     anyEnabled = TRUE;
                 }
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_PERCENT_BLESSED]
                         .enabled) {
                     anyEnabled = TRUE; // Written out (a loop over 20 to 22: quick_diff 0.9440 -> 0.8708)
                 }
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_PERCENT_DRINKING_ALE]
                         .enabled) {
                     anyEnabled = TRUE;
                 }
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_MAXIMUM_CRUELTY]
                         .enabled) {
                     anyEnabled = TRUE;
                 }
-                if (!DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (!DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_MAXIMUM_PLEASANTNESS]
                         .enabled
                     && !anyEnabled) {
-                    DAT_ButtonUnknownZero::instance = TRUE;
+                    DAT_ButtonUnknownZero = TRUE;
                     return;
                 }
             }
@@ -182,170 +175,137 @@ namespace UI {
             case 124:
             case 125: {
                 int const slot = button - 106;
-                DAT_ButtonCurrentlyInteracting::instance = DAT_MapPropertiesState::instance.invasionTroopIndex == slot;
+                DAT_ButtonCurrentlyInteracting = DAT_MapPropertiesState.invasionTroopIndex == slot;
                 uint color = OpenSHC::Rendering::Colors::COL_C2F0EB;
-                if (DAT_ButtonCurrentlyInteracting::instance) {
+                if (DAT_ButtonCurrentlyInteracting) {
                     color = OpenSHC::Rendering::Colors::COL_CCFAFF;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // "Food Acquired" (111) and "Weapons Acquired" (112, 123) show "Goods Acquired" (113)
                 if (textNumber == 111 || textNumber == 112 || textNumber == 113 || textNumber == 123) {
                     textNumber = 113;
                 }
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[slot]
                         .enabled) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber, DAT_ButtonX::instance + 5,
-                        DAT_ButtonY::instance + 7, OpenSHC::Text::TTA_LEFT, color, 18, FALSE);
-                    if (DAT_MissionAestheticsDefinedData::instance.EventConditionMaxValue[slot] == 0) {
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber, DAT_ButtonX + 5,
+                        DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, color, 18, FALSE);
+                    if (DAT_MissionAestheticsDefinedData.EventConditionMaxValue[slot] == 0) {
                         return;
                     }
                     // ParamKind 1: one of EventConditionOptionTextOffsets (goods); 2: one of field_0x170 (an opponent)
-                    if (DAT_MissionAestheticsDefinedData::instance.EventConditionParamKind[slot] == 1) {
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                            OpenSHC::DE::SHCDE::TEXT_SCENARIO,
-                            DAT_MissionAestheticsDefinedData::instance
-                                .EventConditionOptionTextOffsets[DAT_MapPropertiesState::instance
-                                        .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                                        .data.scenario.conditions[slot]
-                                        .subType],
-                            DAT_ButtonX::instance + 14, DAT_ButtonY::instance + 7, OpenSHC::Text::TTA_LEFT, color, 18,
-                            TRUE);
-                    }
-                    if (DAT_MissionAestheticsDefinedData::instance.EventConditionParamKind[slot] == 2) {
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                            OpenSHC::DE::SHCDE::TEXT_SCENARIO,
-                            DAT_MissionAestheticsDefinedData::instance.field_0x170[DAT_MapPropertiesState::instance
-                                    .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[slot] == 1) {
+                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
+                            DAT_MissionAestheticsDefinedData.EventConditionOptionTextOffsets[DAT_MapPropertiesState
+                                    .scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                     .data.scenario.conditions[slot]
                                     .subType],
-                            DAT_ButtonX::instance + 14, DAT_ButtonY::instance + 7, OpenSHC::Text::TTA_LEFT, color, 18,
-                            TRUE);
+                            DAT_ButtonX + 14, DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
                     }
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::renderNumberToScreen, DAT_TextManagerObject::ptr)(
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[slot] == 2) {
+                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
+                            DAT_MissionAestheticsDefinedData.field_0x170[DAT_MapPropertiesState
+                                    .scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                                    .data.scenario.conditions[slot]
+                                    .subType],
+                            DAT_ButtonX + 14, DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
+                    }
+                    DAT_TextManagerObject.renderNumberToScreen(
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.conditions[slot]
                                 .value
-                            * DAT_MissionAestheticsDefinedData::instance.EventConditionValueScale[slot],
-                        DAT_ButtonW::instance + DAT_ButtonX::instance - 8, DAT_ButtonY::instance + 7,
-                        OpenSHC::Text::TTA_RIGHT, color, 18, FALSE);
+                            * DAT_MissionAestheticsDefinedData.EventConditionValueScale[slot],
+                        DAT_ButtonW + DAT_ButtonX - 8, DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT, color, 18, FALSE);
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber, DAT_ButtonX::instance + 5, DAT_ButtonY::instance + 7,
-                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_7F7F7F, 18, FALSE);
+                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber, DAT_ButtonX + 5,
+                    DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_7F7F7F, 18, FALSE);
                 return;
             }
             case 1001:
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionMaxValue[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionMaxValue[DAT_MapPropertiesState.invasionTroopIndex]
                     == 0) {
                     return;
                 }
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
-                        DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                        DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                        OpenSHC::UI::Enums::RBERL_SLIGHT);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    DAT_PencilRenderCore.drawBoxWithRoundedEdges(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
+                        DAT_ButtonH + DAT_ButtonY, OpenSHC::UI::Enums::RBERL_SLIGHT);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
-                        DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                        DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                        COL_BLUE::instance.shortValue, OpenSHC::UI::Enums::RBERL_SLIGHT);
+                    DAT_PencilRenderCore.drawBoxWithRoundedEdgesAndColor(DAT_ButtonX, DAT_ButtonY,
+                        DAT_ButtonW + DAT_ButtonX, DAT_ButtonH + DAT_ButtonY, COL_BLUE.shortValue,
+                        OpenSHC::UI::Enums::RBERL_SLIGHT);
                 }
                 return;
             // 2000 before 1000, !interacting first (in turn: quick_diff 0.9440 -> 0.9109; interacting first: 0.8223)
             case 2000:
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     == 0) {
                     return;
                 }
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
-                        DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                        DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                        OpenSHC::UI::Enums::RBERL_SLIGHT);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    DAT_PencilRenderCore.drawBoxWithRoundedEdges(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
+                        DAT_ButtonH + DAT_ButtonY, OpenSHC::UI::Enums::RBERL_SLIGHT);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
-                        DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                        DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                        COL_BLUE::instance.shortValue, OpenSHC::UI::Enums::RBERL_SLIGHT);
+                    DAT_PencilRenderCore.drawBoxWithRoundedEdgesAndColor(DAT_ButtonX, DAT_ButtonY,
+                        DAT_ButtonW + DAT_ButtonX, DAT_ButtonH + DAT_ButtonY, COL_BLUE.shortValue,
+                        OpenSHC::UI::Enums::RBERL_SLIGHT);
                 }
                 return;
             case 1000:
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionMaxValue[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionMaxValue[DAT_MapPropertiesState.invasionTroopIndex]
                     == 0) {
                     return;
                 }
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
-                        DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                        DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                        OpenSHC::UI::Enums::RBERL_SLIGHT);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    DAT_PencilRenderCore.drawBoxWithRoundedEdges(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
+                        DAT_ButtonH + DAT_ButtonY, OpenSHC::UI::Enums::RBERL_SLIGHT);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
-                        DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                        DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                        COL_BLUE::instance.shortValue, OpenSHC::UI::Enums::RBERL_SLIGHT);
+                    DAT_PencilRenderCore.drawBoxWithRoundedEdgesAndColor(DAT_ButtonX, DAT_ButtonY,
+                        DAT_ButtonW + DAT_ButtonX, DAT_ButtonH + DAT_ButtonY, COL_BLUE.shortValue,
+                        OpenSHC::UI::Enums::RBERL_SLIGHT);
                 }
                 return;
             case 2002:
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     == 1) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_SCENARIO,
-                        DAT_MissionAestheticsDefinedData::instance
-                            .EventConditionOptionTextOffsets[DAT_MapPropertiesState::instance
-                                    .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                                    .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                                    .subType],
-                        DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 8,
-                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
+                        DAT_MissionAestheticsDefinedData.EventConditionOptionTextOffsets[DAT_MapPropertiesState
+                                .scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                                .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
+                                .subType],
+                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                 }
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     != 2) {
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_SCENARIO,
-                    DAT_MissionAestheticsDefinedData::instance.field_0x170[DAT_MapPropertiesState::instance
-                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .data.scenario.conditions[DAT_MapPropertiesState::instance.invasionTroopIndex]
-                            .subType],
-                    DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 8,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
+                    DAT_MissionAestheticsDefinedData
+                        .field_0x170[DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                                .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
+                                .subType],
+                    DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
+                    OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                 return;
             case 2001:
-                if (DAT_MissionAestheticsDefinedData::instance
-                        .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     == 0) {
                     return;
                 }
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
-                        DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                        DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                        OpenSHC::UI::Enums::RBERL_SLIGHT);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    DAT_PencilRenderCore.drawBoxWithRoundedEdges(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
+                        DAT_ButtonH + DAT_ButtonY, OpenSHC::UI::Enums::RBERL_SLIGHT);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
-                        DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                        DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                        COL_BLUE::instance.shortValue, OpenSHC::UI::Enums::RBERL_SLIGHT);
+                    DAT_PencilRenderCore.drawBoxWithRoundedEdgesAndColor(DAT_ButtonX, DAT_ButtonY,
+                        DAT_ButtonW + DAT_ButtonX, DAT_ButtonH + DAT_ButtonY, COL_BLUE.shortValue,
+                        OpenSHC::UI::Enums::RBERL_SLIGHT);
                 }
                 return;
             default:
-                MACRO_CALL(OpenSHC::UI::MenuViews::EditScenario_Func::RenderScenarioButtonWithText)(button);
+                OpenSHC::UI::MenuViews::EditScenario::RenderScenarioButtonWithText(button);
                 return;
             }
         }

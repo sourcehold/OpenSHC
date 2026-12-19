@@ -22,27 +22,24 @@ namespace UI {
             {
                 // -1 opens the pause menu when no dialog is open.
                 if (category == -1) {
-                    if (DAT_MenuTextInputState::instance.currentModalDialog == Enums::MMT_NO_MENU) {
-                        MACRO_CALL_MEMBER(MenuTextInputState_Func::activateModalDialogAndClearText,
-                            DAT_MenuTextInputState::ptr)(Enums::MMT_PAUSE_MENU);
+                    if (DAT_MenuTextInputState.currentModalDialog == Enums::MMT_NO_MENU) {
+                        DAT_MenuTextInputState.activateModalDialogAndClearText(Enums::MMT_PAUSE_MENU);
                     }
                     return;
                 }
                 // On a multiplayer map the feature tab opens its multiplayer version.
-                if (category == Map::M_MAPPER_SUB_MODE_FEATURE
-                    && DAT_GameCore::instance.U2_mapType_singleOrMulti >= 1) {
+                if (category == Map::M_MAPPER_SUB_MODE_FEATURE && DAT_GameCore.U2_mapType_singleOrMulti >= 1) {
                     category = Map::M_MAPPER_SUB_MODE_FEATURE_MP;
                 }
-                if (DAT_GameCore::instance.currentMenuViewType == Enums::MVT_MAP_EDITOR_LANDSCAPING
-                    && category == DAT_GameCore::instance.activeMenuTab.buildMenuTab) {
+                if (DAT_GameCore.currentMenuViewType == Enums::MVT_MAP_EDITOR_LANDSCAPING
+                    && category == DAT_GameCore.activeMenuTab.buildMenuTab) {
                     return;
                 }
-                DAT_GameCore::instance.landscapingmenuMenuTabToSwitchTo.buildMenuTab = category;
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    Enums::MVT_MAP_EDITOR_LANDSCAPING, 0);
-                DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
-                DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
-                DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 1;
+                DAT_GameCore.landscapingmenuMenuTabToSwitchTo.buildMenuTab = category;
+                DAT_GameCore.switchToMenuView(Enums::MVT_MAP_EDITOR_LANDSCAPING, 0);
+                DAT_TileMapState.currentMapperCommand = Map::M_MAPPER_NULL;
+                DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
+                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
             }
 
         }

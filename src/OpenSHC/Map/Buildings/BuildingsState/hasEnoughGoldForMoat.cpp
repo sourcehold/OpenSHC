@@ -13,11 +13,10 @@ namespace Map {
         {
             int gold;
             int stone;
-            MACRO_CALL_MEMBER(BuildingsState_Func::getBuildingCost, this)(Map::M_MAPPER_MOAT, &stone, &gold);
-            int const playerID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-            return DAT_GameState::instance.playerDataArray[playerID].startResources[Game::Resources::RT_GOLD]
-                >= ((int)DAT_TileMapState::instance.moatTileCount
-                       - DAT_GameState::instance.playerDataArray[playerID].moatTileCount + 1)
+            this->getBuildingCost(Map::M_MAPPER_MOAT, &stone, &gold);
+            int const playerID = DAT_GameSynchronyState.currentPlayerSlotID;
+            return DAT_GameState.playerDataArray[playerID].startResources[Game::Resources::RT_GOLD]
+                >= ((int)DAT_TileMapState.moatTileCount - DAT_GameState.playerDataArray[playerID].moatTileCount + 1)
                 * gold;
         }
 

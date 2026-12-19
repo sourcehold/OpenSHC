@@ -15,21 +15,21 @@ namespace Text {
     {
         if (this->helpDialogVariant) {
             if (this->helpDialogVariant == 2) {
-                MACRO_CALL_MEMBER(TextEditorState_Func::openScenarioHelpDialog, this)(sectionId);
+                this->openScenarioHelpDialog(sectionId);
                 return;
             }
             if (this->useInGameHelpHandler) {
-                MACRO_CALL_MEMBER(TextEditorState_Func::openInGameHelpDialog, this)(sectionId);
+                this->openInGameHelpDialog(sectionId);
                 return;
             }
-            MACRO_CALL_MEMBER(TextEditorState_Func::openBuildingHelpDialog, this)(sectionId);
+            this->openBuildingHelpDialog(sectionId);
             return;
         }
 
         if (!this->isDialogStateInitialized) {
-            this->savedMenuViewType = DAT_GameCore::instance.currentMenuViewType;
-            this->savedActiveMenuTab = DAT_GameCore::instance.activeMenuTab.tabType;
-            this->savedMenuFlag = DAT_GameCore::instance.unknownAlwaysZero01;
+            this->savedMenuViewType = DAT_GameCore.currentMenuViewType;
+            this->savedActiveMenuTab = DAT_GameCore.activeMenuTab.tabType;
+            this->savedMenuFlag = DAT_GameCore.unknownAlwaysZero01;
             this->field_0x23960 = 1;
             this->isDialogStateInitialized = TRUE;
             this->useInGameHelpHandler = FALSE;
@@ -40,28 +40,26 @@ namespace Text {
             this->helpContentScrollX = 0;
             this->helpContentScrollY = 0;
             this->useWideHelpLayout = FALSE;
-            DAT_UserTextHandlerState::instance.inputBufferIndex = 0;
+            DAT_UserTextHandlerState.inputBufferIndex = 0;
         }
         this->activeHelpHotspotIndex = 0;
         if (sectionId == -1) {
-            MACRO_CALL_MEMBER(TextEditorState_Func::closeHelpDialogAndReturnToMenu, this)();
+            this->closeHelpDialogAndReturnToMenu();
             return;
         }
         if (!this->useAlternateHelpTab) {
             this->isTextHelpDialogMode = TRUE;
-            DAT_GameCore::instance.menuTabToSwitchTo.tabType = 0;
-            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                UI::Enums::MVT_UNUSED_HELP_TEXT_EDITOR, 0);
+            DAT_GameCore.menuTabToSwitchTo.tabType = 0;
+            DAT_GameCore.switchToMenuView(UI::Enums::MVT_UNUSED_HELP_TEXT_EDITOR, 0);
         } else {
             this->isTextHelpDialogMode = TRUE;
-            DAT_GameCore::instance.menuTabToSwitchTo.tabType = 1;
-            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                UI::Enums::MVT_UNUSED_HELP_TEXT_EDITOR, 0);
+            DAT_GameCore.menuTabToSwitchTo.tabType = 1;
+            DAT_GameCore.switchToMenuView(UI::Enums::MVT_UNUSED_HELP_TEXT_EDITOR, 0);
         }
-        Menu_UnusedHelpTextEditor::instance.thousand = 0;
+        Menu_UnusedHelpTextEditor.thousand = 0;
 
-        int const dialogX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 80;
-        int const dialogY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 60;
+        int const dialogX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 80;
+        int const dialogY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 60;
         int const dialogWidth = 640;
         int const dialogHeight = 480;
         this->dialogX = dialogX;
@@ -88,7 +86,7 @@ namespace Text {
 
         this->currentHelpSectionID = sectionId;
         this->helpContentScrollOffsetY = 0;
-        MACRO_CALL_MEMBER(TextEditorState_Func::loadAndLayoutHelpContent, this)();
+        this->loadAndLayoutHelpContent();
     }
 
 }

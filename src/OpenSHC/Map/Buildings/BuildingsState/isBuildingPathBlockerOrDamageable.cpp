@@ -28,18 +28,15 @@ namespace Map {
             case BT_TOWER4:
             case BT_TOWER5: {
                 int const buildingTile
-                    = DAT_ViewportRenderState::instance.translationMatrix[this->buildings[param_1].y + 1].addXgetTile
+                    = DAT_ViewportRenderState.translationMatrix[this->buildings[param_1].y + 1].addXgetTile
                     + this->buildings[param_1].x + 1;
-                return MACRO_CALL_MEMBER(
-                           Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                           DAT_PathFindingState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                           DAT_TileMapState::instance.PathConnectionLayer[param_2],
-                           DAT_TileMapState::instance.PathConnectionLayer[buildingTile], 0)
+                return DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                           DAT_GameSynchronyState.currentPlayerSlotID, DAT_TileMapState.PathConnectionLayer[param_2],
+                           DAT_TileMapState.PathConnectionLayer[buildingTile], 0)
                     == 0;
             }
             default:
-                return DAT_BuildingDefinedData::instance.BuildingTypeHasHealth[this->buildings[param_1].buildingType]
-                    != 0;
+                return DAT_BuildingDefinedData.BuildingTypeHasHealth[this->buildings[param_1].buildingType] != 0;
             }
         }
 

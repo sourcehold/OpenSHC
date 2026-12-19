@@ -9,7 +9,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0043A850
         void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_Unknown_Countdown()
         {
-            DAT_GameCore::instance.countdown = 1;
+            DAT_GameCore.countdown = 1;
         }
 
     }

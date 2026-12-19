@@ -17,21 +17,19 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049A370
         BOOLEnum PathFindingState::tracePathPlanToDestinationViaUnoccupiedTiles(uint x, uint y, uint destX, uint destY)
         {
-            bool const onMap = x <= MC_MAP_XY_LIMIT_MIN_1 && y <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            bool const onMap = DAT_ViewportRenderState.xyAreValid(x, y);
             if (!onMap) {
                 return FALSE;
             }
-            bool const targetOnMap = destX <= MC_MAP_XY_LIMIT_MIN_1 && destY <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[destY * MC_MAP_XY_LIMIT + destX] != 0;
+            bool const targetOnMap = DAT_ViewportRenderState.xyAreValid(destX, destY);
             if (!targetOnMap) {
                 return FALSE;
             }
             ++this->searchGeneration;
             if (Enums::PFC_SEARCH_GENERATION_LIMIT < this->searchGeneration) {
                 this->searchGeneration = 1;
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, &DAT_TileMapState::instance.WalkLayer[0]);
+                DAT_LowLevelMemory.fillMemory_ByteValue(
+                    sizeof(DAT_TileMapState.WalkLayer), 0, &DAT_TileMapState.WalkLayer[0]);
             }
             int _steps = 0;
             BOOLEnum _reached = FALSE;
@@ -39,15 +37,15 @@ namespace Map {
             int _heading = 0;
             // the low 16 bits, which the walk stores into WalkLayer
             uint const _generation = (ushort)this->searchGeneration;
-            int const _fireCount = DAT_EntityState::instance.fireCount;
-            int const _tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            int const _destTile = DAT_ViewportRenderState::instance.translationMatrix[destY].addXgetTile + destX;
+            int const _fireCount = DAT_EntityState.fireCount;
+            int const _tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+            int const _destTile = DAT_ViewportRenderState.translationMatrix[destY].addXgetTile + destX;
             // the walk reaches the layers through these: an asm operand cannot name a resolver global
-            uchar* const _occupancyLayer = DAT_TileMapState::instance.OccupancyLayer;
-            short* const _walkLayer = DAT_TileMapState::instance.WalkLayer;
-            uchar* const _linkageLayer = DAT_TileMapState::instance.PathLinkageLayer;
-            int* const _directionMatrix = &DAT_TileMapState::instance.directionTranslationMatrix[0][0];
-            Point8* const _cardinalOffsets = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix;
+            uchar* const _occupancyLayer = DAT_TileMapState.OccupancyLayer;
+            short* const _walkLayer = DAT_TileMapState.WalkLayer;
+            uchar* const _linkageLayer = DAT_TileMapState.PathLinkageLayer;
+            int* const _directionMatrix = &DAT_TileMapState.directionTranslationMatrix[0][0];
+            Point8* const _cardinalOffsets = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix;
             byte* const _pathPlan = this->searchQueue.ptrPathPlan;
             int _pathPlanIndex = this->searchQueue.pathPlanIndex;
             // handwritten assembly in the original: x, y, the tile and the walk layer live in ebx, ecx, edx and edi

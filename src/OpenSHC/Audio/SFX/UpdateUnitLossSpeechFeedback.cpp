@@ -24,127 +24,118 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044B840
         void UpdateUnitLossSpeechFeedback()
         {
-            if (DAT_GameCore::instance.currentMenuViewType != UI::Enums::MVT_BUILD_MENU) {
+            if (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_BUILD_MENU) {
                 return;
             }
-            if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .playerDeathRelated) {
+            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated) {
                 return;
             }
-            if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .lordKilledByPlayerID) {
+            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID) {
                 return;
             }
-            if (DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
+            if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
                 return;
             }
-            ++DAT_GL_Counter::instance;
+            ++DAT_GL_Counter;
             for (int _offset = 8; _offset >= 0; --_offset) {
-                DAT_CurrentPlayerUnitLossesHistory::instance[_offset + 1]
-                    = DAT_CurrentPlayerUnitLossesHistory::instance[_offset];
-                DAT_TotalUnitValueLossesEnemyHistory::instance[_offset + 1]
-                    = DAT_TotalUnitValueLossesEnemyHistory::instance[_offset];
+                DAT_CurrentPlayerUnitLossesHistory[_offset + 1] = DAT_CurrentPlayerUnitLossesHistory[_offset];
+                DAT_TotalUnitValueLossesEnemyHistory[_offset + 1] = DAT_TotalUnitValueLossesEnemyHistory[_offset];
                 for (int i = 0; i < 9; ++i) {
-                    Dat_UnitValueLossesHistoryPerEnemyPlayer::instance[i][_offset + 1]
-                        = Dat_UnitValueLossesHistoryPerEnemyPlayer::instance[i][_offset];
+                    Dat_UnitValueLossesHistoryPerEnemyPlayer[i][_offset + 1]
+                        = Dat_UnitValueLossesHistoryPerEnemyPlayer[i][_offset];
                 }
             }
-            DAT_CurrentPlayerUnitLossesHistory::instance[0] = DAT_CurrentPlayerUnitLosses::instance;
-            DAT_TotalUnitValueLossesEnemyHistory::instance[0] = 0;
+            DAT_CurrentPlayerUnitLossesHistory[0] = DAT_CurrentPlayerUnitLosses;
+            DAT_TotalUnitValueLossesEnemyHistory[0] = 0;
             for (int i = 1; i < 9; ++i) {
-                DAT_TotalUnitValueLossesEnemyHistory::instance[0] += DAT_UnitValueLossesPerEnemyPlayer::instance[i];
-                Dat_UnitValueLossesHistoryPerEnemyPlayer::instance[i][0]
-                    = DAT_UnitValueLossesPerEnemyPlayer::instance[i];
+                DAT_TotalUnitValueLossesEnemyHistory[0] += DAT_UnitValueLossesPerEnemyPlayer[i];
+                Dat_UnitValueLossesHistoryPerEnemyPlayer[i][0] = DAT_UnitValueLossesPerEnemyPlayer[i];
             }
-            int currentRoundLossesSum
-                = DAT_CurrentPlayerUnitLossesHistory::instance[0] + DAT_TotalUnitValueLossesEnemyHistory::instance[0];
-            int previousRoundsLossesSum = DAT_CurrentPlayerUnitLossesHistory::instance[1]
-                + DAT_TotalUnitValueLossesEnemyHistory::instance[1] + DAT_CurrentPlayerUnitLossesHistory::instance[2]
-                + DAT_TotalUnitValueLossesEnemyHistory::instance[2];
-            if (DAT_GL_Counter::instance >= 2 && 50 > currentRoundLossesSum && previousRoundsLossesSum > 150) {
+            int currentRoundLossesSum = DAT_CurrentPlayerUnitLossesHistory[0] + DAT_TotalUnitValueLossesEnemyHistory[0];
+            int previousRoundsLossesSum = DAT_CurrentPlayerUnitLossesHistory[1]
+                + DAT_TotalUnitValueLossesEnemyHistory[1] + DAT_CurrentPlayerUnitLossesHistory[2]
+                + DAT_TotalUnitValueLossesEnemyHistory[2];
+            if (DAT_GL_Counter >= 2 && 50 > currentRoundLossesSum && previousRoundsLossesSum > 150) {
 
                 int smallPlayerUnitLossesSum
-                    = DAT_CurrentPlayerUnitLossesHistory::instance[1] + DAT_CurrentPlayerUnitLossesHistory::instance[2];
-                int smallTotalEnemyUnitLossesSum = DAT_TotalUnitValueLossesEnemyHistory::instance[1]
-                    + DAT_TotalUnitValueLossesEnemyHistory::instance[2];
-                int _relative1 = MACRO_CALL(SFX_Func::UpdateUnitLossSpeechFeedback_RelativeValueForGenie)(
+                    = DAT_CurrentPlayerUnitLossesHistory[1] + DAT_CurrentPlayerUnitLossesHistory[2];
+                int smallTotalEnemyUnitLossesSum
+                    = DAT_TotalUnitValueLossesEnemyHistory[1] + DAT_TotalUnitValueLossesEnemyHistory[2];
+                int _relative1 = SFX::UpdateUnitLossSpeechFeedback_RelativeValueForGenie(
                     smallPlayerUnitLossesSum, smallTotalEnemyUnitLossesSum);
 
                 int playerUnitLossesSum = 0;
                 for (int i = 1; i < 10; ++i) {
-                    playerUnitLossesSum += DAT_CurrentPlayerUnitLossesHistory::instance[i];
+                    playerUnitLossesSum += DAT_CurrentPlayerUnitLossesHistory[i];
                 }
                 // grouped so the additions run in the original's order, [4] + [5], [6] .. [9], [3], [2], [1];
                 // as a loop like the player's sum above, they start with [3] + [4]
-                int totalEnemyUnitLossesSum = (DAT_TotalUnitValueLossesEnemyHistory::instance[1]
-                                                  + DAT_TotalUnitValueLossesEnemyHistory::instance[2]
-                                                  + DAT_TotalUnitValueLossesEnemyHistory::instance[3])
-                    + (DAT_TotalUnitValueLossesEnemyHistory::instance[9]
-                        + DAT_TotalUnitValueLossesEnemyHistory::instance[8])
-                    + (DAT_TotalUnitValueLossesEnemyHistory::instance[7]
-                        + DAT_TotalUnitValueLossesEnemyHistory::instance[6])
-                    + (DAT_TotalUnitValueLossesEnemyHistory::instance[4]
-                        + DAT_TotalUnitValueLossesEnemyHistory::instance[5]);
-                int _relative2 = MACRO_CALL(SFX_Func::UpdateUnitLossSpeechFeedback_RelativeValueForGenie)(
+                int totalEnemyUnitLossesSum
+                    = (DAT_TotalUnitValueLossesEnemyHistory[1] + DAT_TotalUnitValueLossesEnemyHistory[2]
+                          + DAT_TotalUnitValueLossesEnemyHistory[3])
+                    + (DAT_TotalUnitValueLossesEnemyHistory[9] + DAT_TotalUnitValueLossesEnemyHistory[8])
+                    + (DAT_TotalUnitValueLossesEnemyHistory[7] + DAT_TotalUnitValueLossesEnemyHistory[6])
+                    + (DAT_TotalUnitValueLossesEnemyHistory[4] + DAT_TotalUnitValueLossesEnemyHistory[5]);
+                int _relative2 = SFX::UpdateUnitLossSpeechFeedback_RelativeValueForGenie(
                     playerUnitLossesSum, totalEnemyUnitLossesSum);
 
                 if (_relative1 == 0 && _relative2 == 0) {
-                    if (DAT_GameCore::instance.genieVoiceActive) {
+                    if (DAT_GameCore.genieVoiceActive) {
                         // "A Valliant Effort"
-                        MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_29_wav_005a4ecc);
+                        DAT_SFXState.playWAVSFX(s_Genie_29_wav_005a4ecc);
                     }
-                    DAT_GL_Counter::instance = 0;
+                    DAT_GL_Counter = 0;
                 }
                 if (_relative1 > 0 && _relative2 > 0) {
                     _relative1 = (_relative2 + _relative1) / 2;
-                    if (DAT_GameCore::instance.genieVoiceActive) {
+                    if (DAT_GameCore.genieVoiceActive) {
                         if (_relative1 == 1) {
                             // "Majestic"
-                            MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_30_wav_005a4ebc);
+                            DAT_SFXState.playWAVSFX(s_Genie_30_wav_005a4ebc);
                         } else if (_relative1 == 2) {
                             // "Excellent"
-                            MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_31_wav_005a4eac);
+                            DAT_SFXState.playWAVSFX(s_Genie_31_wav_005a4eac);
                         } else if (_relative1 == 3) {
                             // "Impressive"
-                            MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_32_wav_005a4e9c);
+                            DAT_SFXState.playWAVSFX(s_Genie_32_wav_005a4e9c);
                         } else if (_relative1 == 4) {
                             // "Glorious"
-                            MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_34_wav_005a4e8c);
+                            DAT_SFXState.playWAVSFX(s_Genie_34_wav_005a4e8c);
                         } else if (_relative1 == 5) {
                             // "For the crown"
-                            MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_37_wav_005a4e7c);
+                            DAT_SFXState.playWAVSFX(s_Genie_37_wav_005a4e7c);
                         } else if (_relative1 == 6) {
                             // "Heroic"
-                            MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_38_wav_005a4e6c);
+                            DAT_SFXState.playWAVSFX(s_Genie_38_wav_005a4e6c);
                         } else if (_relative1 >= 7) {
                             // "It's a Rout"
-                            MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_39_wav_005a4e5c);
+                            DAT_SFXState.playWAVSFX(s_Genie_39_wav_005a4e5c);
                         }
                     }
-                    DAT_GL_Counter::instance = 0;
+                    DAT_GL_Counter = 0;
                 }
                 if (_relative1 < 0 && _relative2 < 0) {
                     int averageRelativeValue = (_relative2 + _relative1) / 2;
-                    if (DAT_GameCore::instance.genieVoiceActive) {
+                    if (DAT_GameCore.genieVoiceActive) {
                         if (averageRelativeValue == -1) {
                             // "Vanquished"
-                            MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_42_wav_005a4e4c);
+                            DAT_SFXState.playWAVSFX(s_Genie_42_wav_005a4e4c);
                         } else if (averageRelativeValue == -2) {
                             // "Crest falling"
-                            MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_43_wav_005a4e3c);
+                            DAT_SFXState.playWAVSFX(s_Genie_43_wav_005a4e3c);
                         }
                     }
                     if (averageRelativeValue <= -3) {
-                        if (DAT_GameCore::instance.genieVoiceActive) {
+                        if (DAT_GameCore.genieVoiceActive) {
                             // "Humiliated"
-                            MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_44_wav_005a4e2c);
+                            DAT_SFXState.playWAVSFX(s_Genie_44_wav_005a4e2c);
                         }
                         int playerId = -1;
                         int maxLossesOfEnemy = 0;
                         for (int i = 1; i < 9; ++i) {
                             int summaryEnemyUnitLosses = 0;
                             for (int j = 1; j < 10; ++j) {
-                                summaryEnemyUnitLosses += Dat_UnitValueLossesHistoryPerEnemyPlayer::instance[i][j];
+                                summaryEnemyUnitLosses += Dat_UnitValueLossesHistoryPerEnemyPlayer[i][j];
                             }
                             if (summaryEnemyUnitLosses > maxLossesOfEnemy) {
                                 maxLossesOfEnemy = summaryEnemyUnitLosses;
@@ -152,41 +143,39 @@ namespace Audio {
                             }
                         }
                         if (playerId != -1
-                            && DAT_GameState::instance.mapAndTime.playerTeams[playerId]
-                                != DAT_GameState::instance.mapAndTime
-                                    .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]) {
-                            MACRO_CALL_MEMBER(AI::AICState_Func::playFriendlyVictoryBikFromPlayer, DAT_AICState::ptr)(
-                                playerId);
+                            && DAT_GameState.mapAndTime.playerTeams[playerId]
+                                != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {
+                            DAT_AICState.playFriendlyVictoryBikFromPlayer(playerId);
                         }
                     }
-                    DAT_GL_Counter::instance = 0;
+                    DAT_GL_Counter = 0;
                 }
             }
-            DAT_CurrentPlayerUnitLosses::instance = 0;
+            DAT_CurrentPlayerUnitLosses = 0;
             for (int i = 0; i < 9; ++i) {
-                DAT_UnitValueLossesPerEnemyPlayer::instance[i] = 0;
+                DAT_UnitValueLossesPerEnemyPlayer[i] = 0;
             }
             // the sum, the reset and the shift as loops: written out, the compiler gives them other registers
-            if (DAT_DestroyedBuildingsCountHistory::instance[0] > 1) {
+            if (DAT_DestroyedBuildingsCountHistory[0] > 1) {
                 int destroyedSum = 0;
-                for (int i = 0; i < countof(DAT_DestroyedBuildingsCountHistory::instance); ++i) {
-                    destroyedSum += DAT_DestroyedBuildingsCountHistory::instance[i];
+                for (int i = 0; i < countof(DAT_DestroyedBuildingsCountHistory); ++i) {
+                    destroyedSum += DAT_DestroyedBuildingsCountHistory[i];
                 }
                 if (destroyedSum > 5) {
-                    if (DAT_GameCore::instance.genieVoiceActive) {
+                    if (DAT_GameCore.genieVoiceActive) {
                         // "Where is your Castle"
-                        MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_41_wav_005a4e1c);
+                        DAT_SFXState.playWAVSFX(s_Genie_41_wav_005a4e1c);
                     }
                     // all but the last entry: the shift below gives [4] the zero from [3]
                     for (int i = 0; i < 4; ++i) {
-                        DAT_DestroyedBuildingsCountHistory::instance[i] = 0;
+                        DAT_DestroyedBuildingsCountHistory[i] = 0;
                     }
                 }
             }
             for (int i = 4; i > 0; --i) {
-                DAT_DestroyedBuildingsCountHistory::instance[i] = DAT_DestroyedBuildingsCountHistory::instance[i - 1];
+                DAT_DestroyedBuildingsCountHistory[i] = DAT_DestroyedBuildingsCountHistory[i - 1];
             }
-            DAT_DestroyedBuildingsCountHistory::instance[0] = 0;
+            DAT_DestroyedBuildingsCountHistory[0] = 0;
         }
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0044AAB0

@@ -15,11 +15,11 @@ namespace Game {
     BOOLEnum GameStateStructures::playerHasACampground(int playerID)
     {
         if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id > 0
-            && DAT_BuildingsState::instance
+            && DAT_BuildingsState
                     .buildings[this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id]
                     .owner
                 == playerID
-            && DAT_BuildingsState::instance
+            && DAT_BuildingsState
                     .buildings[this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id]
                     .buildingType
                 == Map::Buildings::BT_CAMPGROUND) {

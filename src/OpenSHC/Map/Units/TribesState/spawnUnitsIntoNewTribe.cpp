@@ -16,27 +16,25 @@ namespace Map {
             if (x <= 0 && y <= 0) {
                 return 0;
             }
-            int const tribeID = MACRO_CALL_MEMBER(TribesState_Func::createTribe, this)(playerID, 0);
+            int const tribeID = this->createTribe(playerID, 0);
             if (tribeID <= 0) {
                 return 0;
             }
             this->tribes[tribeID].tribeType = (AITribeTypeShort)tribeType;
             this->tribes[tribeID].someIndex = (short)counter;
-            this->tribes[tribeID].attackWave = (short)DAT_TroopValueState::instance.attackInfo.inv_count;
+            this->tribes[tribeID].attackWave = (short)DAT_TroopValueState.attackInfo.inv_count;
             for (int i = 0; i < unitType1Count; ++i) {
-                int const unitID = MACRO_CALL_MEMBER(UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
-                    playerID, playerID, x * 8, y * 8, 8, unitType);
+                int const unitID = DAT_UnitsState.spawnUnit(playerID, playerID, x * 8, y * 8, 8, unitType);
                 if (unitID != 0) {
-                    MACRO_CALL_MEMBER(TribesState_Func::addUnitToTribe, this)(unitID, tribeID);
-                    DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType = 0;
+                    this->addUnitToTribe(unitID, tribeID);
+                    DAT_UnitsState.units[unitID].aiUnitBehaviourType = 0;
                 }
             }
             for (int i = 0; i < unitType2Count; ++i) {
-                int const unitID = MACRO_CALL_MEMBER(UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
-                    playerID, playerID, x * 8, y * 8, 8, unitType2);
+                int const unitID = DAT_UnitsState.spawnUnit(playerID, playerID, x * 8, y * 8, 8, unitType2);
                 if (unitID != 0) {
-                    MACRO_CALL_MEMBER(TribesState_Func::addUnitToTribe, this)(unitID, tribeID);
-                    DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType = 0;
+                    this->addUnitToTribe(unitID, tribeID);
+                    DAT_UnitsState.units[unitID].aiUnitBehaviourType = 0;
                 }
             }
             this->tribes[tribeID].pendingScatterMove = 1;

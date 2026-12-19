@@ -20,9 +20,9 @@ namespace Map {
             int prevID;
             // the popup entities below EC_POPUP_RESERVED have their own byte layer
             if (static_cast<int>(entityID) < Enums::EC_POPUP_RESERVED) {
-                prevID = static_cast<unsigned char>(DAT_TileMapState::instance.EntityLayerLT25[tile]);
+                prevID = static_cast<unsigned char>(DAT_TileMapState.EntityLayerLT25[tile]);
                 if (prevID == static_cast<int>(entityID)) {
-                    DAT_TileMapState::instance.EntityLayerLT25[tile]
+                    DAT_TileMapState.EntityLayerLT25[tile]
                         = static_cast<char>(this->entityArray[entityID].nextEntityOnThisTileByID);
                     this->entityArray[entityID].nextEntityOnThisTileByID = 0;
                     return;
@@ -42,9 +42,9 @@ namespace Map {
                     }
                 }
             } else {
-                prevID = DAT_TileMapState::instance.EntityLayer[tile];
+                prevID = DAT_TileMapState.EntityLayer[tile];
                 if (prevID == static_cast<int>(entityID)) {
-                    DAT_TileMapState::instance.EntityLayer[tile] = this->entityArray[entityID].nextEntityOnThisTileByID;
+                    DAT_TileMapState.EntityLayer[tile] = this->entityArray[entityID].nextEntityOnThisTileByID;
                     this->entityArray[entityID].nextEntityOnThisTileByID = 0;
                     return;
                 }

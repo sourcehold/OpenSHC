@@ -16,13 +16,13 @@ namespace Map {
         void UnitsState::setTowerSiegeEngineToIdle(int buildingID)
         {
             /* the original writes the search out once per siege engine type */
-            switch (DAT_BuildingsState::instance.buildings[buildingID].defensiveTowerEngineType) {
+            switch (DAT_BuildingsState.buildings[buildingID].defensiveTowerEngineType) {
             case Buildings::Enums::DTET_MANGONEL:
                 for (int unitID = 0; unitID < this->maxUnitCount; ++unitID) {
                     if (this->units[unitID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
                         && !this->units[unitID].dying
                         && this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_MANGONEL
-                        && DAT_TileMapState::instance.BuildingLayer[this->units[unitID].tile] == buildingID) {
+                        && DAT_TileMapState.BuildingLayer[this->units[unitID].tile] == buildingID) {
                         this->units[unitID].state.generic
                             = (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk);
                         return;
@@ -34,7 +34,7 @@ namespace Map {
                     if (this->units[unitID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
                         && !this->units[unitID].dying
                         && this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_BALLISTA
-                        && DAT_TileMapState::instance.BuildingLayer[this->units[unitID].tile] == buildingID) {
+                        && DAT_TileMapState.BuildingLayer[this->units[unitID].tile] == buildingID) {
                         this->units[unitID].state.generic
                             = (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk);
                         return;

@@ -17,12 +17,12 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041A3F0
     void Buildings::VersionUpgradeSolitaryMapBuildingField3()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             return;
         }
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
-                DAT_BuildingsState::instance.buildings[buildingID].playerColorUnk = 0;
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
+                DAT_BuildingsState.buildings[buildingID].playerColorUnk = 0;
             }
         }
     }

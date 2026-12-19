@@ -42,7 +42,7 @@ def rel(p):
 
 
 def obj_of(src):
-    return ROOT + '/build-RelWithDebInfo/CMakeFiles/OpenSHC.dll.dir/' + rel(src) + '.obj'
+    return ROOT + '/build-RelWithDebInfo/CMakeFiles/OpenSHC.exe.dir/' + rel(src) + '.obj'
 
 
 gl = set(l.strip() for l in open(ROOT + '/cmake/compiler-flags-gl.txt') if l.strip())

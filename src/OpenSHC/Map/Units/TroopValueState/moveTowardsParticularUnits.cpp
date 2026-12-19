@@ -17,26 +17,21 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D510
         void TroopValueState::moveTowardsParticularUnits(int tribeID)
         {
-            int const selectedUnitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
-            int targetUnitID = MACRO_CALL_MEMBER(
-                Map::Navigation::PathFindingState_Func::findDistanceOrThreatLevelToUnitUnk, DAT_PathFindingState::ptr)(
-                DAT_TribesState::instance.tribes[tribeID].owner, DAT_UnitsState::instance.units[selectedUnitID].x,
-                DAT_UnitsState::instance.units[selectedUnitID].y, 80);
+            int const selectedUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
+            int targetUnitID
+                = DAT_PathFindingState.findDistanceOrThreatLevelToUnitUnk(DAT_TribesState.tribes[tribeID].owner,
+                    DAT_UnitsState.units[selectedUnitID].x, DAT_UnitsState.units[selectedUnitID].y, 80);
             if (!targetUnitID) {
                 targetUnitID
-                    = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findDistanceOrThreatLevelToUnitUnk,
-                        DAT_PathFindingState::ptr)(DAT_TribesState::instance.tribes[tribeID].owner,
-                        DAT_UnitsState::instance.units[selectedUnitID].x,
-                        DAT_UnitsState::instance.units[selectedUnitID].y, 200);
+                    = DAT_PathFindingState.findDistanceOrThreatLevelToUnitUnk(DAT_TribesState.tribes[tribeID].owner,
+                        DAT_UnitsState.units[selectedUnitID].x, DAT_UnitsState.units[selectedUnitID].y, 200);
                 if (!targetUnitID) {
                     return;
                 }
             }
-            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, DAT_TribesState::ptr)(
-                tribeID, Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk, 0, 0, 0);
-            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(tribeID,
-                DAT_UnitsState::instance.units[targetUnitID].x, DAT_UnitsState::instance.units[targetUnitID].y, 0, 0,
-                Map::Units::Instructions::UMSE_0);
+            DAT_TribesState.giveTribeAnInstruction(tribeID, Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk, 0, 0, 0);
+            DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_UnitsState.units[targetUnitID].x,
+                DAT_UnitsState.units[targetUnitID].y, 0, 0, Map::Units::Instructions::UMSE_0);
         }
 
     }

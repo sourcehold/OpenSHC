@@ -9,7 +9,7 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x00449FF0
         void SFXState::resetScheduledSoundRequests()
         {
-            for (int i = 0; i < DAT_SoundSystemState::instance.loadedSoundsCountAndIndex_0x316c + 1; ++i) {
+            for (int i = 0; i < DAT_SoundSystemState.loadedSoundsCountAndIndex_0x316c + 1; ++i) {
                 this->DAT_SoundStructures[i].scheduledPlayCounter = 0;
                 this->DAT_SoundStructures[i].volumePercentage = 100;
                 this->DAT_SoundStructures[i].samplePan = 64;

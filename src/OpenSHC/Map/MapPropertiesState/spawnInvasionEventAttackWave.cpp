@@ -26,14 +26,12 @@ namespace Map {
     {
         int tribe = 0;
         int edge = 0;
-        DAT_TroopValueState::instance.attackInfo.inv_count++;
-        if (DAT_TroopValueState::instance.attackInfo.inv_count >= 50) {
-            DAT_TroopValueState::instance.attackInfo.inv_count = 1;
+        DAT_TroopValueState.attackInfo.inv_count++;
+        if (DAT_TroopValueState.attackInfo.inv_count >= 50) {
+            DAT_TroopValueState.attackInfo.inv_count = 1;
         }
-        MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::initializeAttackWaveSlot, DAT_TroopValueState::ptr)(
-            DAT_TroopValueState::instance.attackInfo.inv_count, 0);
-        DAT_TroopValueState::instance.attackInfo
-            .attackWavePlayerIDArray[DAT_TroopValueState::instance.attackInfo.inv_count]
+        DAT_TroopValueState.initializeAttackWaveSlot(DAT_TroopValueState.attackInfo.inv_count, 0);
+        DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[DAT_TroopValueState.attackInfo.inv_count]
             = (char)this->invasionEventContent.crusaderArabian + 2;
         // 25 sliders over 24 counts: the last one reads invasionPoint, as in the original
         for (int slider = 0; slider < 25; slider++) {
@@ -169,23 +167,23 @@ namespace Map {
             int remaining = count;
             // siege engines are only counted
             if (troopType == 22) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][0] += count;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][0]
+                    += count;
             } else if (troopType == 23) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][1] += count;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][1]
+                    += count;
             } else if (troopType == 19) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][2] += count;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][2]
+                    += count;
             } else if (troopType == 20) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][3] += count;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][3]
+                    += count;
             } else if (troopType == 21) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][4] += count;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][4]
+                    += count;
             } else if (troopType == 24) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][8] += count;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][8]
+                    += count;
             } else {
                 // split the troops into groups of about a tenth, one per map edge signpost in turn
                 int perTribe = remaining / (remaining / divisor + 1);
@@ -193,17 +191,16 @@ namespace Map {
                     if (perTribe > remaining) {
                         perTribe = remaining;
                     }
-                    int const signpost
-                        = DAT_TroopValueState::instance.attackInfo
-                              .unknownSignpostRelatedArray[DAT_TroopValueState::instance.attackInfo.inv_count];
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnUnitsIntoNewTribe, DAT_TribesState::ptr)(tribe,
-                        troopType, DAT_GameState::instance.mapAndTime.signpostsMapEdge[signpost][edge].x,
-                        DAT_GameState::instance.mapAndTime.signpostsMapEdge[signpost][edge].y,
+                    int const signpost = DAT_TroopValueState.attackInfo
+                                             .unknownSignpostRelatedArray[DAT_TroopValueState.attackInfo.inv_count];
+                    DAT_TribesState.spawnUnitsIntoNewTribe(tribe, troopType,
+                        DAT_GameState.mapAndTime.signpostsMapEdge[signpost][edge].x,
+                        DAT_GameState.mapAndTime.signpostsMapEdge[signpost][edge].y,
                         this->invasionEventContent.crusaderArabian + 2, (UnitType)unitType, (UnitType)0, perTribe, 0);
                     tribe++;
                     edge++;
                     remaining -= perTribe;
-                    if (edge >= DAT_GameState::instance.mapAndTime.signpostsMapEdgeDataCounter) {
+                    if (edge >= DAT_GameState.mapAndTime.signpostsMapEdgeDataCounter) {
                         edge = 0;
                     }
                 }
@@ -211,12 +208,10 @@ namespace Map {
         }
         switch (this->invasionEventContent.crusaderArabian) {
         case 0:
-            MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
-                "", "sultan_nervous.bik", "infidel_attack.wav");
+            DAT_VideoBikQueue.playEventVideoBik("", "sultan_nervous.bik", "infidel_attack.wav");
             break;
         case 1:
-            MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
-                "", "good_soldier_nervous.bik", "arabian_attack.wav");
+            DAT_VideoBikQueue.playEventVideoBik("", "good_soldier_nervous.bik", "arabian_attack.wav");
             break;
         }
         this->eventsCount = 0;

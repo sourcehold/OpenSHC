@@ -18,43 +18,41 @@ namespace IO {
         RenderLoadAndSaveBar* _loadAndSaveBarFunc = this->loadAndSaveBarFunc;
         this->loadAndSaveBarFunc = NULL;
 
-        this->tempMem = MACRO_CALL(OS_Func::_malloc)(6000000);
+        this->tempMem = OS::_malloc(6000000);
         if (!this->tempMem) {
             return;
         }
 
-        char* _Filename
-            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
+        char* _Filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
 
-        int _fileDescriptor = MACRO_CALL(OS_Func::_ucrt_open)(_Filename, _O_BINARY, 0);
+        int _fileDescriptor = OS::_ucrt_open(_Filename, _O_BINARY, 0);
         if (_fileDescriptor == -1) {
-            MACRO_CALL(OS_Func::_free_base)(this->tempMem);
+            OS::_free_base(this->tempMem);
             this->tempMem = NULL;
             return;
         }
 
-        MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &this->directorySize, sizeof(this->directorySize));
+        OS::_ucrt_read(_fileDescriptor, &this->directorySize, sizeof(this->directorySize));
         if (this->directorySize < 0) {
             int _size;
 
-            MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &_size, sizeof(_size));
+            OS::_ucrt_read(_fileDescriptor, &_size, sizeof(_size));
             while (_size) {
-                MACRO_CALL(OS_Func::_ucrt_lseek)(_fileDescriptor, _size, FILE_CURRENT);
-                MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &_size, sizeof(_size));
+                OS::_ucrt_lseek(_fileDescriptor, _size, FILE_CURRENT);
+                OS::_ucrt_read(_fileDescriptor, &_size, sizeof(_size));
             }
-            MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &this->directorySize, sizeof(this->directorySize));
+            OS::_ucrt_read(_fileDescriptor, &this->directorySize, sizeof(this->directorySize));
         }
 
         if (this->directorySize == sizeof(this->directorySize) + sizeof(this->oldDirectory)) {
-            MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &this->oldDirectory, sizeof(this->oldDirectory));
-            MACRO_CALL_MEMBER(FilePackager_Func::copyFromOldToNewMapDirectory, this)();
+            OS::_ucrt_read(_fileDescriptor, &this->oldDirectory, sizeof(this->oldDirectory));
+            this->copyFromOldToNewMapDirectory();
         } else {
-            MACRO_CALL(OS_Func::_ucrt_read)(
-                _fileDescriptor, &this->directory, this->directorySize - sizeof(this->directorySize));
+            OS::_ucrt_read(_fileDescriptor, &this->directory, this->directorySize - sizeof(this->directorySize));
         }
 
-        MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, this->tempMem, this->directory.filePayloadSize);
-        MACRO_CALL(OS_Func::_ucrt_close)(_fileDescriptor);
+        OS::_ucrt_read(_fileDescriptor, this->tempMem, this->directory.filePayloadSize);
+        OS::_ucrt_close(_fileDescriptor);
         this->versionNumOfCurrentFileTypeUnk = this->directory.magicNumOfFileType;
 
         if (_loadAndSaveBarFunc) {
@@ -82,12 +80,11 @@ namespace IO {
                 && !mapSectionAddrArray->unknown) {
                 if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex]
                     || this->CRASHES_saveUncompressedUnk) {
-                    MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-                        this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
+                    DAT_LowLevelMemory.copyData(this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
                         (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                         this->currentlyReadFileSectionMemory);
                 } else {
-                    MACRO_CALL_MEMBER(IO::DecoderState_Func::decodeData, DAT_DecoderState::ptr)(
+                    DAT_DecoderState.decodeData(
                         (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                         this->currentlyReadFileSectionMemory);
                 }
@@ -95,7 +92,7 @@ namespace IO {
             ++this->currentlyReadFileSectionIndex;
         }
 
-        MACRO_CALL(OS_Func::_free_base)(this->tempMem);
+        OS::_free_base(this->tempMem);
         this->tempMem = NULL;
     }
 

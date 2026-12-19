@@ -33,77 +33,67 @@ namespace UI {
             void MenuView_Credits_DoEveryFrame()
             {
                 DWORD now = timeGetTime();
-                if ((int)DAT_00b9610c::instance > 0) {
-                    int fade = (int)(now - INT_00b960d0::instance) / 50;
-                    DAT_TextEditorState::instance.pendingCreditsFadeBorder = TRUE;
-                    DAT_00b95b70::instance = fade;
+                if ((int)DAT_00b9610c > 0) {
+                    int fade = (int)(now - INT_00b960d0) / 50;
+                    DAT_TextEditorState.pendingCreditsFadeBorder = TRUE;
+                    DAT_00b95b70 = fade;
                     if (fade >= 32) {
-                        DAT_00b9610c::instance = 0;
-                        INT_00b960d0::instance = now;
+                        DAT_00b9610c = 0;
+                        INT_00b960d0 = now;
                     }
-                } else if ((int)DAT_00b9610c::instance < 0) {
-                    int fade = 32 - (int)(now - INT_00b960d0::instance) / 50;
-                    DAT_TextEditorState::instance.pendingCreditsFadeBorder = TRUE;
-                    DAT_00b95b70::instance = fade;
+                } else if ((int)DAT_00b9610c < 0) {
+                    int fade = 32 - (int)(now - INT_00b960d0) / 50;
+                    DAT_TextEditorState.pendingCreditsFadeBorder = TRUE;
+                    DAT_00b95b70 = fade;
                     if (fade <= 0) {
-                        INT_00b960d0::instance = now;
-                        DAT_00b9610c::instance = 1;
-                        DAT_00b95b70::instance = 0;
-                        DAT_00b95b3c::instance += 1;
-                        if ((int)DAT_00b95b3c::instance >= 4) {
-                            DAT_00b95b3c::instance = 0;
+                        INT_00b960d0 = now;
+                        DAT_00b9610c = 1;
+                        DAT_00b95b70 = 0;
+                        DAT_00b95b3c += 1;
+                        if ((int)DAT_00b95b3c >= 4) {
+                            DAT_00b95b3c = 0;
                         }
                     }
-                } else if ((int)(now - INT_00b960d0::instance) > 20000 && INT_00b95954::instance == 0) {
-                    DAT_00b9610c::instance = -1;
-                    INT_00b960d0::instance = now;
+                } else if ((int)(now - INT_00b960d0) > 20000 && INT_00b95954 == 0) {
+                    DAT_00b9610c = -1;
+                    INT_00b960d0 = now;
                 }
                 if (GetAsyncKeyState(VK_DOWN)) {
-                    if (DAT_ModifierKeyState::instance.shift != 0) {
-                        INT_00b960d4::instance -= 200;
+                    if (DAT_ModifierKeyState.shift != 0) {
+                        INT_00b960d4 -= 200;
                     } else {
-                        INT_00b960d4::instance -= 60;
+                        INT_00b960d4 -= 60;
                     }
                 }
-                int scrollOffset = (int)(now - INT_00b960d4::instance) / 30 - 600;
-                if (scrollOffset != DAT_TextEditorState::instance.helpContentScrollOffsetY) {
-                    DAT_TextEditorState::instance.helpContentScrollOffsetY = scrollOffset;
-                    if (scrollOffset > DAT_TextEditorState::instance.topVisibleLineIndex) {
-                        DAT_TextEditorState::instance.helpContentScrollOffsetY = -600;
-                        INT_00b960d4::instance = now;
+                int scrollOffset = (int)(now - INT_00b960d4) / 30 - 600;
+                if (scrollOffset != DAT_TextEditorState.helpContentScrollOffsetY) {
+                    DAT_TextEditorState.helpContentScrollOffsetY = scrollOffset;
+                    if (scrollOffset > DAT_TextEditorState.topVisibleLineIndex) {
+                        DAT_TextEditorState.helpContentScrollOffsetY = -600;
+                        INT_00b960d4 = now;
                     }
-                    DAT_TextEditorState::instance.pendingCreditsFadeBorder = TRUE;
+                    DAT_TextEditorState.pendingCreditsFadeBorder = TRUE;
                 }
-                if (DAT_TextEditorState::instance.pendingCreditsFadeBorder != FALSE) {
-                    MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                        DAT_TextureRenderCoreObject::ptr)(DAT_00b95b3c::instance,
-                        (DAT_WindowAndDirectDraw::instance.resolutionX
-                            - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
-                            / 2,
-                        (DAT_WindowAndDirectDraw::instance.resolutionY
-                            - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
+                if (DAT_TextEditorState.pendingCreditsFadeBorder != FALSE) {
+                    DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(DAT_00b95b3c,
+                        (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2,
+                        (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height)
                             / 2);
-                    if ((int)DAT_00b95b70::instance < 32) {
+                    if ((int)DAT_00b95b70 < 32) {
                         timeGetTime();
-                        if (INT_00b95954::instance == 0) {
-                            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
-                                DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
-                                DAT_MenuHandlerState::instance.y, DAT_MenuHandlerState::instance.x + 800,
-                                DAT_MenuHandlerState::instance.y + 600, DAT_00b95b70::instance);
+                        if (INT_00b95954 == 0) {
+                            DAT_PencilRenderCore.drawBlendedBlackBox(DAT_MenuHandlerState.x, DAT_MenuHandlerState.y,
+                                DAT_MenuHandlerState.x + 800, DAT_MenuHandlerState.y + 600, DAT_00b95b70);
                         } else {
-                            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
-                                DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX / 2,
-                                DAT_WindowAndDirectDraw::instance.resolutionY, DAT_00b95b70::instance);
+                            DAT_PencilRenderCore.drawBlendedBlackBox(0, 0, DAT_WindowAndDirectDraw.resolutionX / 2,
+                                DAT_WindowAndDirectDraw.resolutionY, DAT_00b95b70);
                         }
                     }
                 }
-                if (DAT_MouseState::instance.leftClickStart != 0) {
-                    MACRO_CALL_MEMBER(
-                        Text::TextEditorState_Func::closeHelpDialogAndReturnToMenu, DAT_TextEditorState::ptr)();
-                    MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        UI::Enums::MVT_MAIN_MENU, 0);
-                    MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog,
-                        DAT_MenuModalComposition1::ptr)(UI::Enums::MMT_NONE, FALSE);
+                if (DAT_MouseState.leftClickStart != 0) {
+                    DAT_TextEditorState.closeHelpDialogAndReturnToMenu();
+                    DAT_GameCore.switchToMenuView(UI::Enums::MVT_MAIN_MENU, 0);
+                    DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
                 }
             }
 

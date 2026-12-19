@@ -12,8 +12,8 @@ namespace Audio {
         {
             this->streamFlagsUnkAndLoopCount_0x34[4] = 0;
             this->streamFlagsUnkAndLoopCount_0x34[3] = 0;
-            MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, this)(enums::SND_STR_SPEECH_1);
-            MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, this)(enums::SND_STR_SPEECH_2);
+            this->endSoundStream(enums::SND_STR_SPEECH_1);
+            this->endSoundStream(enums::SND_STR_SPEECH_2);
         }
 
     }

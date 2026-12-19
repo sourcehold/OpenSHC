@@ -14,14 +14,13 @@ namespace OpenSHC {
 void Map::UpgradeMapLogicToVersion_Unknown1()
 {
     for (int tile = 0; tile < OpenSHC::Map::MC_MAP_TILES_COUNT; ++tile) {
-        if ((DAT_TileMapState::instance.MiscDisplayLayer[tile] & LogicHelpers::MD_GATEHOUSE_RAISED) != 0) {
-            short buildingID = DAT_TileMapState::instance.BuildingLayer[tile];
+        if ((DAT_TileMapState.MiscDisplayLayer[tile] & LogicHelpers::MD_GATEHOUSE_RAISED) != 0) {
+            short buildingID = DAT_TileMapState.BuildingLayer[tile];
             int type;
             if (buildingID == 0
-                || (type = DAT_BuildingsState::instance.buildings[buildingID].buildingType)
-                    < Buildings::BT_GATEHOUSELARGE
+                || (type = DAT_BuildingsState.buildings[buildingID].buildingType) < Buildings::BT_GATEHOUSELARGE
                 || type > Buildings::BT_WOODGATE1) {
-                DAT_TileMapState::instance.MiscDisplayLayer[tile] &= ~LogicHelpers::MD_GATEHOUSE_RAISED;
+                DAT_TileMapState.MiscDisplayLayer[tile] &= ~LogicHelpers::MD_GATEHOUSE_RAISED;
             }
         }
     }

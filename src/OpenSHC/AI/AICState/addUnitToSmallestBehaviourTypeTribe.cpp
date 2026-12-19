@@ -16,13 +16,12 @@ namespace AI {
     int AICState::addUnitToSmallestBehaviourTypeTribe(
         undefined4 playerID, undefined4 unitID, undefined4 aiUnitBehaviourType)
     {
-        int aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
+        int aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (aiType == AITA_NULL)
             return 0;
 
         int aicIndex = aiType - 1;
-        int firstSlot
-            = DAT_SkirmishDefinedData::instance.AIUnitBehaviourTypeMapping[aiUnitBehaviourType - AIUBT_ENGINEERING];
+        int firstSlot = DAT_SkirmishDefinedData.AIUnitBehaviourTypeMapping[aiUnitBehaviourType - AIUBT_ENGINEERING];
         int selectedTribeID = 0;
         int selectedSlot = 0;
         int smallestSize = 1000;
@@ -49,28 +48,26 @@ namespace AI {
 
         int resultTribeID = 0;
         if (groupsCount == 1) {
-            int tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[firstSlot];
+            int tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[firstSlot];
             if (tribeID != 0
-                && DAT_TribesState::instance.tribes[tribeID].uid
-                    == DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[firstSlot])
+                && DAT_TribesState.tribes[tribeID].uid
+                    == DAT_GameState.playerDataArray[playerID].aiTribeUIDs[firstSlot])
                 return tribeID;
-            resultTribeID
-                = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribeForPlayer, DAT_TribesState::ptr)(playerID);
+            resultTribeID = DAT_TribesState.createTribeForPlayer(playerID);
         } else {
             // groupsCount becomes the end slot: the original keeps the bound in the register of groupsCount
             groupsCount += firstSlot;
             for (int slot = firstSlot; slot < groupsCount; ++slot) {
-                int tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[slot];
+                int tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[slot];
                 if (tribeID == 0
-                    || DAT_TribesState::instance.tribes[tribeID].uid
-                        != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[slot]) {
-                    selectedTribeID = MACRO_CALL_MEMBER(
-                        Map::Units::TribesState_Func::createTribeForPlayer, DAT_TribesState::ptr)(playerID);
+                    || DAT_TribesState.tribes[tribeID].uid
+                        != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[slot]) {
+                    selectedTribeID = DAT_TribesState.createTribeForPlayer(playerID);
                     selectedSlot = slot;
                     break;
                 }
-                if (DAT_TribesState::instance.tribes[tribeID].size < smallestSize) {
-                    smallestSize = DAT_TribesState::instance.tribes[tribeID].size;
+                if (DAT_TribesState.tribes[tribeID].size < smallestSize) {
+                    smallestSize = DAT_TribesState.tribes[tribeID].size;
                     selectedTribeID = tribeID;
                     selectedSlot = slot;
                 }
@@ -82,9 +79,8 @@ namespace AI {
         }
         if (resultTribeID <= 0)
             return 0;
-        DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[firstSlot] = resultTribeID;
-        DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[firstSlot]
-            = DAT_TribesState::instance.tribes[resultTribeID].uid;
+        DAT_GameState.playerDataArray[playerID].aiTribeIDs[firstSlot] = resultTribeID;
+        DAT_GameState.playerDataArray[playerID].aiTribeUIDs[firstSlot] = DAT_TribesState.tribes[resultTribeID].uid;
         return resultTribeID;
     }
 }

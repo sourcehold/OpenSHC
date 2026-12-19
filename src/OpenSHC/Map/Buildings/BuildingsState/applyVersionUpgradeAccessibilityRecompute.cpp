@@ -8,7 +8,7 @@ namespace Map {
         void BuildingsState::applyVersionUpgradeAccessibilityRecompute(
             PackagedFileMagicNum param_1, PackagedFileMagicNum param_2)
         {
-            MACRO_CALL_MEMBER(BuildingsState_Func::recomputeAccessibilityForAllBuildings, this)();
+            this->recomputeAccessibilityForAllBuildings();
         }
 
     }

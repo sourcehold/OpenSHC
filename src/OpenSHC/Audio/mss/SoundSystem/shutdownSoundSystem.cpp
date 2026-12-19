@@ -17,15 +17,15 @@ namespace Audio {
                 return;
             }
 
-            MACRO_CALL_MEMBER(Rendering::Bink::BinkControlClass_Func::stopAllBinkPlayback, DAT_BinkControlState::ptr)();
-            if (DAT_SFXDefinedData::ptr->SomeTimerIdentifier != UINT_MAX) {
-                timeKillEvent(DAT_SFXDefinedData::ptr->SomeTimerIdentifier);
-                timeEndPeriod(DAT_SoundEffectsHelperData1::ptr->SND_SomeTimerResolution);
-                DAT_SFXDefinedData::ptr->SomeTimerIdentifier = UINT_MAX;
+            DAT_BinkControlState.stopAllBinkPlayback();
+            if (DAT_SFXDefinedData.SomeTimerIdentifier != UINT_MAX) {
+                timeKillEvent(DAT_SFXDefinedData.SomeTimerIdentifier);
+                timeEndPeriod(DAT_SoundEffectsHelperData1.SND_SomeTimerResolution);
+                DAT_SFXDefinedData.SomeTimerIdentifier = UINT_MAX;
             }
             for (int i = 0; i < 5; ++i) {
                 this->streamFlagsUnkAndLoopCount_0x34[i] = 0;
-                MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, this)((SHC_SoundStream)i);
+                this->endSoundStream((SHC_SoundStream)i);
             }
             for (int i = 1; i < 32; ++i) {
                 AIL_end_sample(this->sample[i]);

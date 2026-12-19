@@ -12,10 +12,9 @@ namespace AI {
     {
         this->aivCount = 0;
         for (int aivID = 0; aivID < 9; ++aivID) {
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(this->aivs[aivID]), 0, &this->aivs[aivID]);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->aivs[aivID]), 0, &this->aivs[aivID]);
         }
-        MACRO_CALL_MEMBER(AIVState_Func::clearTheHeatmaps, this)();
+        this->clearTheHeatmaps();
     }
 
 }

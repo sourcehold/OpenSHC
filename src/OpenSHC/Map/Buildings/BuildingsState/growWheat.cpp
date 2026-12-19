@@ -24,11 +24,10 @@ namespace Map {
             int stage121 = 0;
             for (int i = 0; i < 36; ++i) {
                 int tile = this->buildings[buildingID].tileRefs[i];
-                if ((char)DAT_TileMapState::instance.DamageLayer[tile] >= 2
-                    && (char)DAT_TileMapState::instance.DamageLayer[tile] < 103) {
-                    ++DAT_TileMapState::instance.DamageLayer[tile];
+                if ((char)DAT_TileMapState.DamageLayer[tile] >= 2 && (char)DAT_TileMapState.DamageLayer[tile] < 103) {
+                    ++DAT_TileMapState.DamageLayer[tile];
                 }
-                char stage = DAT_TileMapState::instance.DamageLayer[tile];
+                char stage = DAT_TileMapState.DamageLayer[tile];
                 if (stage < 1) {
                     ++empty;
                 } else if (stage < 2) {

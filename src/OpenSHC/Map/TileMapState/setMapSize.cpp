@@ -9,13 +9,13 @@ namespace Map {
     void TileMapState::setMapSize(int size)
     {
         int index = 0;
-        for (; size <= DAT_TerrainDefinedData::instance.MapSizes[index]; index++) {}
+        for (; size <= DAT_TerrainDefinedData.MapSizes[index]; index++) {}
 
-        if (DAT_TerrainDefinedData::instance.MapSizes[index] == -1) {
-            this->mapSize = DAT_TerrainDefinedData::instance.MapSizes[0];
+        if (DAT_TerrainDefinedData.MapSizes[index] == -1) {
+            this->mapSize = DAT_TerrainDefinedData.MapSizes[0];
             return;
         }
-        this->mapSize = DAT_TerrainDefinedData::instance.MapSizes[index];
+        this->mapSize = DAT_TerrainDefinedData.MapSizes[index];
     }
 
 }

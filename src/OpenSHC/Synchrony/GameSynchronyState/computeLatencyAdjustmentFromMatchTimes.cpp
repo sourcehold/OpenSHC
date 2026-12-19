@@ -16,7 +16,7 @@ namespace Synchrony {
                 continue;
             }
             if (this->matchTimes[player] == -1) {
-                this->matchTimes[player] = DAT_GameCore::instance.mapTimeInTicks;
+                this->matchTimes[player] = DAT_GameCore.mapTimeInTicks;
             }
             int matchTime;
             if ((int)this->minPlayerMapTime == -1) {
@@ -46,17 +46,17 @@ namespace Synchrony {
         if ((int)this->ticksBehindFastestPlayer < 0) {
             this->field_0x109eb8 = 1;
             for (int i = 0; i < 12; i++) {
-                if ((int)this->ticksBehindFastestPlayer > DAT_ProtocolDefinedData::instance.field_0x4[i][0]) {
-                    this->field_0x109eb8 = DAT_ProtocolDefinedData::instance.field_0x4[i][1];
+                if ((int)this->ticksBehindFastestPlayer > DAT_ProtocolDefinedData.field_0x4[i][0]) {
+                    this->field_0x109eb8 = DAT_ProtocolDefinedData.field_0x4[i][1];
                     return;
                 }
             }
             return;
         }
         for (int i = 0; i < 40; i++) {
-            if ((int)this->ticksAheadOfSlowestPlayer <= DAT_ProtocolDefinedData::instance.field_0x64[i][0]) {
-                this->field_0x109eb0 = DAT_ProtocolDefinedData::instance.field_0x64[i][1];
-                this->field_0x109eb4 = DAT_ProtocolDefinedData::instance.field_0x64[i][2];
+            if ((int)this->ticksAheadOfSlowestPlayer <= DAT_ProtocolDefinedData.field_0x64[i][0]) {
+                this->field_0x109eb0 = DAT_ProtocolDefinedData.field_0x64[i][1];
+                this->field_0x109eb4 = DAT_ProtocolDefinedData.field_0x64[i][2];
                 return;
             }
         }

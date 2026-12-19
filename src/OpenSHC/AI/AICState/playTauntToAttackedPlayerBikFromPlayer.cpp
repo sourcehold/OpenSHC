@@ -15,28 +15,26 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D07C0
     void AICState::playTauntToAttackedPlayerBikFromPlayer(int playerID)
     {
-        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(playerID) == 0) {
+        if (DAT_UnitsState.getAliveLordForPlayer(playerID) == 0) {
             return;
         }
 
         int bik = 0;
-        int const aicIndex = DAT_GameState::instance.playerDataArray[playerID].aiType - 1;
-        if (DAT_GameState::instance.mapAndTime.playerTeams[playerID]
-            == DAT_GameState::instance.mapAndTime.playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]) {
+        int const aicIndex = DAT_GameState.playerDataArray[playerID].aiType - 1;
+        if (DAT_GameState.mapAndTime.playerTeams[playerID]
+            == DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {
             bik = 23;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID
-            != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+        if (DAT_GameState.playerDataArray[playerID].attackedPlayerID != DAT_GameSynchronyState.currentPlayerSlotID) {
             return;
         }
 
         if (bik == 0) {
-            bik = (SEC_RNG::instance.currentNumber2 & 3) + 1;
+            bik = (SEC_RNG.currentNumber2 & 3) + 1;
         }
 
-        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, DAT_VideoBikQueue::ptr)(
-            playerID, aicIndex, bik);
+        DAT_VideoBikQueue.playBikVideoFromPlayer(playerID, aicIndex, bik);
     }
 }
 }

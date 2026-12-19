@@ -13,20 +13,20 @@ namespace Util {
     // FUNCTION: STRONGHOLDCRUSADER 0x0046CF10
     void Timing::TicksStartCounter()
     {
-        if (!QueryPerformanceFrequency(DAT_PerformanceCounterFrequency::ptr)) {
-            DAT_HasNoQueryPerformanceFrequency::instance = TRUE;
-            TIME_QueryMargin::instance = 16;
-            TIME_PreviousQuery::instance = timeGetTime();
-            FLOAT_Between1and0dot2::instance = 1.0;
-            FLOAT_Between1And5::instance = 1.0;
+        if (!QueryPerformanceFrequency(&DAT_PerformanceCounterFrequency)) {
+            DAT_HasNoQueryPerformanceFrequency = TRUE;
+            TIME_QueryMargin = 16;
+            TIME_PreviousQuery = timeGetTime();
+            FLOAT_Between1and0dot2 = 1.0;
+            FLOAT_Between1And5 = 1.0;
             return;
         }
-        TIME_QueryMargin::instance = DAT_PerformanceCounterFrequency::instance.LowPart / 60;
-        DAT_HasNoQueryPerformanceFrequency::instance = FALSE;
-        QueryPerformanceCounter(DAT_PerformanceCounterFrequency::ptr);
-        TIME_PreviousQuery::instance = DAT_PerformanceCounterFrequency::instance.LowPart;
-        FLOAT_Between1and0dot2::instance = 1.0;
-        FLOAT_Between1And5::instance = 1.0;
+        TIME_QueryMargin = DAT_PerformanceCounterFrequency.LowPart / 60;
+        DAT_HasNoQueryPerformanceFrequency = FALSE;
+        QueryPerformanceCounter(&DAT_PerformanceCounterFrequency);
+        TIME_PreviousQuery = DAT_PerformanceCounterFrequency.LowPart;
+        FLOAT_Between1and0dot2 = 1.0;
+        FLOAT_Between1And5 = 1.0;
     }
 
 }

@@ -23,44 +23,40 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00418530
     void Buildings::UpdateBadBuildingGallows()
     {
-        int const owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        int const buildingID = DAT_CurrentBuildingID::instance;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderBlendStrength = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updateBuildingSignpostCounter,
-            DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance, 1);
-        int const fear = DAT_GameState::instance.playerDataArray[owner].fearFactorLevel;
+        int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        int const buildingID = DAT_CurrentBuildingID;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 0;
+        DAT_BuildingsState.updateBuildingSignpostCounter(DAT_CurrentBuildingID, 1);
+        int const fear = DAT_GameState.playerDataArray[owner].fearFactorLevel;
         if (fear <= -3) {
-            DAT_BuildingsState::instance.buildings[buildingID].renderAnimation = 1;
-            DAT_BuildingsState::instance.buildings[buildingID].buildingIsVisuallyActive = 0;
+            DAT_BuildingsState.buildings[buildingID].renderAnimation = 1;
+            DAT_BuildingsState.buildings[buildingID].buildingIsVisuallyActive = 0;
         } else {
-            DAT_BuildingsState::instance.buildings[buildingID].renderAnimation = 0;
+            DAT_BuildingsState.buildings[buildingID].renderAnimation = 0;
             if (fear <= -1) {
-                DAT_BuildingsState::instance.buildings[buildingID].buildingIsVisuallyActive = 1;
+                DAT_BuildingsState.buildings[buildingID].buildingIsVisuallyActive = 1;
             } else {
-                DAT_BuildingsState::instance.buildings[buildingID].buildingIsVisuallyActive = 0;
+                DAT_BuildingsState.buildings[buildingID].buildingIsVisuallyActive = 0;
             }
         }
-        DAT_BuildingsState::instance.buildings[buildingID].spriteOffetX = -35;
+        DAT_BuildingsState.buildings[buildingID].spriteOffetX = -35;
         // assignment via a local stack pointer is required for 100% match
-        short* spriteOffetYPtr = &DAT_BuildingsState::instance.buildings[buildingID].spriteOffetY;
+        short* spriteOffetYPtr = &DAT_BuildingsState.buildings[buildingID].spriteOffetY;
         *spriteOffetYPtr = -109;
-        DAT_BuildingsState::instance.buildings[buildingID].animationFrame
-            = (char)DAT_BuildingDefinedData::instance
-                  .BadBuildingGallowsAnimationFrames[DAT_BuildingsState::instance.buildings[buildingID].animationIndex];
-        if (DAT_BuildingsState::instance.buildings[buildingID].animationFrame <= 0) {
-            DAT_BuildingsState::instance.buildings[buildingID].animationIndex = 0;
-            DAT_BuildingsState::instance.buildings[buildingID].animationFrame = 1;
+        DAT_BuildingsState.buildings[buildingID].animationFrame
+            = (char)DAT_BuildingDefinedData
+                  .BadBuildingGallowsAnimationFrames[DAT_BuildingsState.buildings[buildingID].animationIndex];
+        if (DAT_BuildingsState.buildings[buildingID].animationFrame <= 0) {
+            DAT_BuildingsState.buildings[buildingID].animationIndex = 0;
+            DAT_BuildingsState.buildings[buildingID].animationFrame = 1;
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].buildingIsVisuallyActive
-            != DAT_BuildingsState::instance.buildings[buildingID].oldVisualActiveState) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                buildingID);
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].oldVisualActiveState
-                = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingIsVisuallyActive;
+        if (DAT_BuildingsState.buildings[buildingID].buildingIsVisuallyActive
+            != DAT_BuildingsState.buildings[buildingID].oldVisualActiveState) {
+            DAT_TileMapState.updateBuildingGraphicsLayer(buildingID);
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState
+                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive;
         }
     }
 

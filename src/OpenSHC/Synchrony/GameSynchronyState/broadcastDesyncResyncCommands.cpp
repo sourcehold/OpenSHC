@@ -10,7 +10,7 @@ namespace Synchrony {
     {
         // Reading the player slot, and queuing the leave and kill commands, through the global instance is needed
         // for the match.
-        this->receivedSyncStatusByPlayerUnk[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 1;
+        this->receivedSyncStatusByPlayerUnk[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
         // Wait for every player's sync status: 45 seconds after the announcement the missing players are dropped,
         // and without an announcement the game is ended after 60 seconds.
         for (int player = 1; player < 9; ++player) {
@@ -24,10 +24,9 @@ namespace Synchrony {
                 for (int other = 1; other < 9; ++other) {
                     if (this->currentPlayerFullIDArray[other] != -1
                         && this->receivedSyncStatusByPlayerUnk[other] == 0) {
-                        DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = other;
-                        DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 63;
-                        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(Synchrony::GCT_LEAVE_GAME);
+                        DAT_GameSynchronyState.DAT_GameCommandParam0 = other;
+                        DAT_GameSynchronyState.DAT_GameCommandParam1 = 63;
+                        DAT_GameSynchronyState.queueCommand(Synchrony::GCT_LEAVE_GAME);
                         this->receivedSyncStatusByPlayerUnk[other] = 2;
                     }
                 }
@@ -36,9 +35,8 @@ namespace Synchrony {
             if (timeGetTime() - this->announcementReceiveTime <= 60000) {
                 return;
             }
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Synchrony::GCT_KILL_GAME);
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
+            DAT_GameSynchronyState.queueCommand(Synchrony::GCT_KILL_GAME);
             return;
         }
         this->field_0xb9c = 0;
@@ -50,11 +48,10 @@ namespace Synchrony {
             for (int index = 0; index < 2500; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Units[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Units[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Units[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_UNIT);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_UNIT);
                         break;
                     }
                 }
@@ -64,11 +61,10 @@ namespace Synchrony {
             for (int index = 0; index < 2000; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Buildings[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Buildings[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Buildings[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_BUILDING);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_BUILDING);
                         break;
                     }
                 }
@@ -78,11 +74,10 @@ namespace Synchrony {
             for (int index = 0; index < 2000; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Trees[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Trees[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Trees[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_TREE);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_TREE);
                         break;
                     }
                 }
@@ -92,11 +87,10 @@ namespace Synchrony {
             for (int index = 0; index < 1250; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Tribes[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Tribes[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Tribes[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_UNITSELECTION);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_UNITSELECTION);
                         break;
                     }
                 }
@@ -106,11 +100,10 @@ namespace Synchrony {
             for (int index = 0; index < 9; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_PlayerDatas[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_PlayerDatas[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_PlayerDatas[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_PLAYERDATA);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_PLAYERDATA);
                         break;
                     }
                 }
@@ -120,11 +113,10 @@ namespace Synchrony {
             for (int index = 0; index < 20; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Section1023[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Section1023[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Section1023[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_UNKNOWN);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_UNKNOWN);
                         break;
                     }
                 }
@@ -134,11 +126,10 @@ namespace Synchrony {
             for (int index = 0; index < 3000; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Entities[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Entities[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Entities[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_ENTITY);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_ENTITY);
                         break;
                     }
                 }
@@ -148,11 +139,10 @@ namespace Synchrony {
             for (int index = 0; index < 160; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Moats[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Moats[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Moats[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_MOAT);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_MOAT);
                         break;
                     }
                 }
@@ -162,11 +152,10 @@ namespace Synchrony {
             for (int index = 0; index < 200; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_ClimbData[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_ClimbData[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_ClimbData[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_CLIMB_DATA);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_CLIMB_DATA);
                         break;
                     }
                 }
@@ -176,11 +165,10 @@ namespace Synchrony {
             for (int index = 0; index < 40; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_PitchDitches[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_PitchDitches[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_PitchDitches[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_PITCH_DITCH);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_PITCH_DITCH);
                         break;
                     }
                 }
@@ -190,11 +178,10 @@ namespace Synchrony {
             for (int index = 0; index < 40; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Unknown2[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Unknown2[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Unknown2[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_UNKNOWN2);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_UNKNOWN2);
                         break;
                     }
                 }
@@ -204,11 +191,10 @@ namespace Synchrony {
             for (int index = 0; index < 9; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_AIVS[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_AIVS[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_AIVS[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_HOST_SHARE_AIV);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_HOST_SHARE_AIV);
                         break;
                     }
                 }
@@ -218,11 +204,10 @@ namespace Synchrony {
             for (int index = 0; index < 80; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_HeatMaps[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_HeatMaps[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_HeatMaps[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_HOST_SHARE_HEATMAP);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_HOST_SHARE_HEATMAP);
                         break;
                     }
                 }
@@ -234,14 +219,13 @@ namespace Synchrony {
             for (int index = 0; index < 128; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_LogicalTileMap[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                        && this->HASH_LogicalTileMap[DAT_GameSynchronyState.currentPlayerSlotID]
                                 .hashDataArray[0]
                                 .componentArray[index]
                             != this->HASH_LogicalTileMap[player].hashDataArray[0].componentArray[index]) {
                         this->DAT_GameCommandParam0 = 0;
                         this->DAT_GameCommandParam1 = index;
-                        resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Synchrony::GCT_SEND_RESYNC_LOGICALTILEMAP);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_LOGICALTILEMAP);
                         break;
                     }
                 }
@@ -250,15 +234,13 @@ namespace Synchrony {
                 for (int entry = 0; entry < 64; ++entry) {
                     for (int player = 1; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
-                            && this->HASH_LogicalTileMap[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            && this->HASH_LogicalTileMap[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .hashDataArray[row]
                                     .componentArray[entry]
                                 != this->HASH_LogicalTileMap[player].hashDataArray[row].componentArray[entry]) {
                             this->DAT_GameCommandParam0 = row;
                             this->DAT_GameCommandParam1 = entry;
-                            resyncSize
-                                += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                                    this)(Synchrony::GCT_SEND_RESYNC_TILEMAPDATA2);
+                            resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_TILEMAPDATA2);
                             break;
                         }
                     }
@@ -268,15 +250,13 @@ namespace Synchrony {
                 for (int entry = 0; entry < 32; ++entry) {
                     for (int player = 1; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
-                            && this->HASH_LogicalTileMap[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            && this->HASH_LogicalTileMap[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .hashDataArray[row]
                                     .componentArray[entry]
                                 != this->HASH_LogicalTileMap[player].hashDataArray[row].componentArray[entry]) {
                             this->DAT_GameCommandParam0 = row;
                             this->DAT_GameCommandParam1 = entry;
-                            resyncSize
-                                += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                                    this)(Synchrony::GCT_SEND_RESYNC_TILEMAPDATA1);
+                            resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_TILEMAPDATA1);
                             break;
                         }
                     }
@@ -307,7 +287,7 @@ namespace Synchrony {
         this->resyncTransferTotalSize = resyncSize;
         this->currentPacketTotalSize = 0;
         this->syncStatus = 2;
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, this)(Synchrony::GCT_UNKNOWN_90);
+        this->queueCommand(Synchrony::GCT_UNKNOWN_90);
     }
 
 }

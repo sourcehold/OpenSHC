@@ -10,7 +10,7 @@ namespace UI {
         AlphaAndButtonSurface::~AlphaAndButtonSurface()
         {
             if (this->surfacePtr != NULL) {
-                MACRO_CALL(OpenSHC::OS_Func::_free_base)(this->surfacePtr);
+                OpenSHC::OS::_free_base(this->surfacePtr);
             }
         }
 

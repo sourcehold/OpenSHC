@@ -23,16 +23,16 @@ namespace IO {
             return FALSE;
         }
         Helpers::BufferHelper _param;
-        MACRO_CALL(OS_Func::_memset)(&_param, 0, sizeof(Helpers::BufferHelper));
+        OS::_memset(&_param, 0, sizeof(Helpers::BufferHelper));
         _param.buffer0.size = sizeUncompressed;
         _param.buffer1.size = sizeUncompressed;
         _param.buffer0.data = src;
         _param.imploding1orexploding2 = 1;
         _param.hash = 0xffffffff;
         _param.buffer1.data = dst;
-        unsigned int const _pkware_status = implode(MACRO_CALL(DecoderBuffer_Func::ReadBufferAndComputeHash),
-            MACRO_CALL(DecoderBuffer_Func::WriteBufferAndComputeHash), (char*)_work_buf, &_param, &this->implodingType,
-            &this->implodingTypeSize);
+        unsigned int const _pkware_status
+            = implode(DecoderBuffer::ReadBufferAndComputeHash, DecoderBuffer::WriteBufferAndComputeHash,
+                (char*)_work_buf, &_param, &this->implodingType, &this->implodingTypeSize);
         if (_pkware_status == CMP_NO_ERROR && _param.underflow == FALSE) {
             _param.hash = ~_param.hash;
             *ptrHash = _param.hash;

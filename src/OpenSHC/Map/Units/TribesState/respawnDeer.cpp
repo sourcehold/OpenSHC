@@ -26,44 +26,40 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x005261B0
         void TribesState::respawnDeer()
         {
-            if (DAT_GameCore::instance.gameMode_2 == Game::GM_EDITOR
-                || DAT_GameCore::instance.gameMode_2 == Game::GM_SIEGE_THAT
-                || (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk
-                    && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE)
-                || DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
-                || !DAT_GameState::instance.mapAndTime.aliveDeerCount
-                || 6 <= DAT_GameState::instance.mapAndTime.deerCount) {
+            if (DAT_GameCore.gameMode_2 == Game::GM_EDITOR || DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT
+                || (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                    && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE)
+                || DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
+                || !DAT_GameState.mapAndTime.aliveDeerCount || 6 <= DAT_GameState.mapAndTime.deerCount) {
                 return;
             }
             for (int spawnCandidate = 0; spawnCandidate < 5; ++spawnCandidate) {
                 uint x;
                 uint y;
                 if (spawnCandidate < 4) {
-                    x = DAT_GameState::instance.mapAndTime.deerSpawnLocationsXY[spawnCandidate].x;
-                    y = DAT_GameState::instance.mapAndTime.deerSpawnLocationsXY[spawnCandidate].y;
+                    x = DAT_GameState.mapAndTime.deerSpawnLocationsXY[spawnCandidate].x;
+                    y = DAT_GameState.mapAndTime.deerSpawnLocationsXY[spawnCandidate].y;
                 } else {
-                    x = DAT_GameState::instance.mapAndTime.signpostsMapEdge[0][0].x;
-                    y = DAT_GameState::instance.mapAndTime.signpostsMapEdge[0][0].y;
+                    x = DAT_GameState.mapAndTime.signpostsMapEdge[0][0].x;
+                    y = DAT_GameState.mapAndTime.signpostsMapEdge[0][0].y;
                 }
-                BOOLEnum const xyAreValid = MACRO_CALL_MEMBER(
-                    Rendering::ViewportRenderState_Func::xyAreValid, DAT_ViewportRenderState::ptr)(x, y);
+                BOOLEnum const xyAreValid = DAT_ViewportRenderState.xyAreValid(x, y);
                 if (!xyAreValid) {
                     continue;
                 }
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-                if (DAT_TileMapState::instance.LogicLayer[tile]
+                int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+                if (DAT_TileMapState.LogicLayer[tile]
                     & (LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_WALL_OR_GATEHOUSE
                         | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE | LogicHelpers::L_RIVER
                         | LogicHelpers::L_CRENEL_VARIATIONUnk | LogicHelpers::L_KEEP_NON_MANOR_HOUSE
                         | LogicHelpers::L_MOAT)) {
-                    int const organismID = DAT_TileMapState::instance.OrganismLayer[tile];
+                    int const organismID = DAT_TileMapState.OrganismLayer[tile];
                     if (organismID == 0) {
                         continue;
                     }
-                    MACRO_CALL_MEMBER(Map::LandscapeState_Func::removeTree, DAT_LandscapeState::ptr)(organismID);
+                    DAT_LandscapeState.removeTree(organismID);
                 }
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createAnimal, this)(
-                    Map::M_MAPPER_DEER, x, y, DAT_TileMapState::instance.HeightLayer[tile]);
+                this->createAnimal(Map::M_MAPPER_DEER, x, y, DAT_TileMapState.HeightLayer[tile]);
                 return;
             }
         }

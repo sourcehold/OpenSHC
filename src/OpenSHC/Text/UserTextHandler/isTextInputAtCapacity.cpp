@@ -14,7 +14,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x00472CB0
     TextInputCapacity UserTextHandler::isTextInputAtCapacity()
     {
-        int const textWidth = MACRO_CALL_MEMBER(TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
+        int const textWidth = DAT_TextManagerObject.computeTextWidth(
             this->textArray[this->textArrayIndex], this->textArrayFontSizes[this->textArrayIndex]);
         if (textWidth >= this->textBoxMaxTextWidthDimensionArray[this->textArrayIndex]) {
             return TIC_FULL;

@@ -8,7 +8,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2A10
     int LandscapeState::getRandomRockImageOffset(int index)
     {
-        return DAT_OrganismDefinedData::instance.RandomRockImageGMImageOffsets[index];
+        return DAT_OrganismDefinedData.RandomRockImageGMImageOffsets[index];
     }
 
 }

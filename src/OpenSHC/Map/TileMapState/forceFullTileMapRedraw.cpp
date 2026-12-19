@@ -9,7 +9,7 @@ namespace Map {
         this->forceUpdateLogicalAndMiscDisplayLayers = TRUE;
         this->forceUpdateTextureTilemap = TRUE;
         this->forceUpdateGFXLayers = TRUE;
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setChangedLayerToThreeAndMapping0x40x40, this)();
+        this->setChangedLayerToThreeAndMapping0x40x40();
     }
 
 }

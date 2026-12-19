@@ -12,9 +12,8 @@ namespace UI {
     {
         for (MenuItem* item = this->menuItemArray; item->menuItemType != 102; ++item) {
             if (item->ucID >= 0) {
-                MACRO_CALL_MEMBER(UCPointerStruct_Func::loadMenuElement, &DAT_MenuHandlerState::instance.ucPtrStruct)(
-                    item->ucID, &item->position.position.x, &item->position.position.y, &item->iconDeactivatedUnk_0x36,
-                    ucPositionIndex);
+                DAT_MenuHandlerState.ucPtrStruct.loadMenuElement(item->ucID, &item->position.position.x,
+                    &item->position.position.y, &item->iconDeactivatedUnk_0x36, ucPositionIndex);
             }
         }
     }

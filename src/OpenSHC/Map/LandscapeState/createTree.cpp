@@ -39,8 +39,8 @@ namespace Map {
         /*
          ***   Assign uid to tree   ***
          */
-        this->trees[_treeID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
-        DAT_GameCore::instance.uniqueGameObjectTracker++;
+        this->trees[_treeID].uid = DAT_GameCore.uniqueGameObjectTracker;
+        DAT_GameCore.uniqueGameObjectTracker++;
         /*
          ***   Set initial state of tree   ***
          */
@@ -62,35 +62,34 @@ namespace Map {
         this->trees[_treeID].size = size;
         this->trees[_treeID].yPosition = y;
         this->trees[_treeID].tile = this->trees[_treeID].xPosition
-            + DAT_ViewportRenderState::instance.translationMatrix[this->trees[_treeID].yPosition].addXgetTile;
+            + DAT_ViewportRenderState.translationMatrix[this->trees[_treeID].yPosition].addXgetTile;
         // 8 micro units per tile, 3 is near the centre
         this->trees[_treeID].microX = x * 8 + 3;
         this->trees[_treeID].microY = y * 8 + 3;
         uint const _tile = this->trees[_treeID].tile;
-        this->trees[_treeID].rng1 = DAT_TileMapState::instance.RandomLayer[_tile] & 0x7ff;
+        this->trees[_treeID].rng1 = DAT_TileMapState.RandomLayer[_tile] & 0x7ff;
         this->trees[_treeID].param_6 = param_6;
         this->trees[_treeID].appleTreeColorVariation = stageRelatedValue;
-        this->trees[_treeID].treeTypeBasedValue1
-            = DAT_OrganismDefinedData::instance.TreeTypeBasedValueMapping[treeType];
-        short const stageVisual = DAT_OrganismDefinedData::instance.TreeRelated1[treeType][stage];
+        this->trees[_treeID].treeTypeBasedValue1 = DAT_OrganismDefinedData.TreeTypeBasedValueMapping[treeType];
+        short const stageVisual = DAT_OrganismDefinedData.TreeRelated1[treeType][stage];
         this->trees[_treeID].stageRelated4 = stageVisual;
         this->trees[_treeID].treeAdultHoodStageRelatedVisual3 = stageVisual;
-        short const stageValue = DAT_OrganismDefinedData::instance.TreeRelated2[treeType][stage];
+        short const stageValue = DAT_OrganismDefinedData.TreeRelated2[treeType][stage];
         this->trees[_treeID].stageRelated2 = stageValue;
         this->trees[_treeID].stageRelated1 = stageValue;
-        this->trees[_treeID].gmOriginX = DAT_TextureRenderCoreObject::instance
-                                             .gmFileHeaderColorpaletteArray[this->trees[_treeID].treeTypeBasedValue1]
-                                             .originX;
-        this->trees[_treeID].gmOriginY = DAT_TextureRenderCoreObject::instance
-                                             .gmFileHeaderColorpaletteArray[this->trees[_treeID].treeTypeBasedValue1]
-                                             .originY;
-        this->trees[_treeID].treeTypeRelated2 = DAT_OrganismDefinedData::instance.field_0x854[treeType];
+        this->trees[_treeID].gmOriginX
+            = DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[this->trees[_treeID].treeTypeBasedValue1]
+                  .originX;
+        this->trees[_treeID].gmOriginY
+            = DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[this->trees[_treeID].treeTypeBasedValue1]
+                  .originY;
+        this->trees[_treeID].treeTypeRelated2 = DAT_OrganismDefinedData.field_0x854[treeType];
         this->trees[_treeID].zero = 0;
-        this->trees[_treeID].animationFrameIndex = DAT_TileMapState::instance.RandomLayer[_tile] & 0x1f;
+        this->trees[_treeID].animationFrameIndex = DAT_TileMapState.RandomLayer[_tile] & 0x1f;
         this->trees[_treeID].one = 1;
         this->trees[_treeID].stage = stage;
-        this->trees[_treeID].stageTracker = DAT_OrganismDefinedData::instance.TreeStageLevels[treeType][stage];
-        DAT_CurrentTreeID::instance = _treeID;
+        this->trees[_treeID].stageTracker = DAT_OrganismDefinedData.TreeStageLevels[treeType][stage];
+        DAT_CurrentTreeID = _treeID;
         int colourVariation;
         /*
          ***   Set tree type dependent values   ***
@@ -170,7 +169,7 @@ namespace Map {
         /*
          ***   Update the tree state   ***
          */
-        (*DAT_OrganismDefinedData::instance.UpdateTree[this->trees[_treeID].treeType])();
+        (*DAT_OrganismDefinedData.UpdateTree[this->trees[_treeID].treeType])();
         this->field_0x0 = savedField0;
         return _treeID;
     }

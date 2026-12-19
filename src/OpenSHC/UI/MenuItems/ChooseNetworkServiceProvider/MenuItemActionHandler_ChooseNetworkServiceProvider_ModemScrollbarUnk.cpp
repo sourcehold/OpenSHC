@@ -14,16 +14,16 @@ namespace UI {
             switch (scrollbarEvent) {
             case 1:
                 *minValue = 0;
-                *maxValue = DAT_GameSynchronyState::instance.modemScrollbarCount - 4;
-                *currentValue = DAT_GameSynchronyState::instance.modemScrollBarOffset;
+                *maxValue = DAT_GameSynchronyState.modemScrollbarCount - 4;
+                *currentValue = DAT_GameSynchronyState.modemScrollBarOffset;
                 return;
             case 2:
             case 3:
-                DAT_GameSynchronyState::instance.modemScrollBarOffset = *currentValue;
+                DAT_GameSynchronyState.modemScrollBarOffset = *currentValue;
                 return;
             case 4:
-                *currentValue = DAT_GameSynchronyState::instance.modemScrollBarOffset;
-                *maxValue = DAT_GameSynchronyState::instance.modemScrollbarCount - 4;
+                *currentValue = DAT_GameSynchronyState.modemScrollBarOffset;
+                *maxValue = DAT_GameSynchronyState.modemScrollbarCount - 4;
             }
         }
 

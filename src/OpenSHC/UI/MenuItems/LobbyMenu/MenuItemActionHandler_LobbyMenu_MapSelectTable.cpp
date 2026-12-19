@@ -14,27 +14,24 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042B470
         void LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectTable(int row, ...)
         {
-            if (DAT_MenuModalComposition1::instance.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE) {
+            if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE) {
                 return;
             }
-            if (DAT_MenuModalComposition1::instance.activeModalDialogID
-                == OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT) {
+            if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT) {
                 return;
             }
-            if (DAT_MenuModalComposition1::instance.activeModalDialogID
-                == OpenSHC::UI::Enums::MMT_EXTENDED_AI_LORD_SELECT) {
+            if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_EXTENDED_AI_LORD_SELECT) {
                 return;
             }
-            if (!DAT_GameSynchronyState::instance.isHost) {
+            if (!DAT_GameSynchronyState.isHost) {
                 return;
             }
-            if (DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset + row
-                >= DAT_GameSynchronyState::instance.DAT_MapSelectionTotalNumber) {
+            if (DAT_GameSynchronyState.DAT_MapSelectionScrollOffset + row
+                >= DAT_GameSynchronyState.DAT_MapSelectionTotalNumber) {
                 return;
             }
-            DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected = row;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
+            DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected = row;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
         }
 
     }

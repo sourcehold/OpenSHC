@@ -15,28 +15,26 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0830
     void AICState::playAnger1BikFromPlayer(int playerID)
     {
-        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(playerID) == 0) {
+        if (DAT_UnitsState.getAliveLordForPlayer(playerID) == 0) {
             return;
         }
 
-        int const aicIndex = DAT_GameState::instance.playerDataArray[playerID].aiType - 1;
-        if (DAT_GameState::instance.mapAndTime.playerTeams[playerID]
-            == DAT_GameState::instance.mapAndTime.playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]) {
+        int const aicIndex = DAT_GameState.playerDataArray[playerID].aiType - 1;
+        if (DAT_GameState.mapAndTime.playerTeams[playerID]
+            == DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {
             return;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID
-            != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+        if (DAT_GameState.playerDataArray[playerID].attackedPlayerID != DAT_GameSynchronyState.currentPlayerSlotID) {
             return;
         }
 
         DWORD now = timeGetTime();
-        if (INT_ARRAY_00eb0af0::instance[playerID] != 0 && now - INT_ARRAY_00eb0af0::instance[playerID] < 600000) {
+        if (INT_ARRAY_00eb0af0[playerID] != 0 && now - INT_ARRAY_00eb0af0[playerID] < 600000) {
             return;
         }
 
-        INT_ARRAY_00eb0af0::instance[playerID] = now;
-        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, DAT_VideoBikQueue::ptr)(
-            playerID, aicIndex, 5);
+        INT_ARRAY_00eb0af0[playerID] = now;
+        DAT_VideoBikQueue.playBikVideoFromPlayer(playerID, aicIndex, 5);
     }
 }
 }

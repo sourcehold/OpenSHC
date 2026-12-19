@@ -68,13 +68,12 @@ namespace UI {
                                 image = frame + 1;
                             }
                         }
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                            DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, image,
-                            column + x + 24, row + y + 24, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, image + 3, 0);
+                        DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                            image, column + x + 24, row + y + 24, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                            image + 3, 0);
                     }
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
-                    DAT_PencilRenderCore::ptr)(x + 48, y + 48, x + frameWidth - 1, y + frameHeight - 1, 20);
+                DAT_PencilRenderCore.drawBlendedBlackBox(x + 48, y + 48, x + frameWidth - 1, y + frameHeight - 1, 20);
                 RankEntry entries[10];
                 for (int i = 0; i < 10; ++i) {
                     entries[i].player = 0;
@@ -82,52 +81,46 @@ namespace UI {
                 // count is stepped as soon as the entry is taken (stepped at the end, the three loops keep a single
                 // entry pointer in memory and lose ~6 points)
                 int count;
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == 1) {
+                if (DAT_GreatestLordDefinedData.tableSortBy == 1) {
                     count = 0;
                     for (int player = 1; player < 9; ++player) {
-                        if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
+                        if (DAT_GameSynchronyState.finalResults.active[player] == 0) {
                             continue;
                         }
                         entries[count].player = player;
-                        if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer,
-                                DAT_UnitsState::ptr)(player)
-                                == 0
-                            && (int)DAT_GameCore::instance.mapTimeInTicks
-                                > (int)(DAT_GameCore::instance.section1127 + 200)) {
+                        if (DAT_UnitsState.getAliveLordForPlayer(player) == 0
+                            && (int)DAT_GameCore.mapTimeInTicks > (int)(DAT_GameCore.section1127 + 200)) {
                             isDead[player] = TRUE;
                             entries[count].value = 0;
                             entries[count].tieBreaker = 0;
                             ++count;
                         } else {
-                            entries[count].value = DAT_GameState::instance.playerDataArray[player]
+                            entries[count].value = DAT_GameState.playerDataArray[player]
                                                        .currentResources[OpenSHC::Game::Resources::RT_GOLD];
                             if (entries[count].value < 0) {
                                 entries[count].value = 0;
                             }
-                            entries[count].tieBreaker = DAT_GameState::instance.playerDataArray[player].armySize;
+                            entries[count].tieBreaker = DAT_GameState.playerDataArray[player].armySize;
                             ++count;
                         }
                     }
                 }
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == 0) {
+                if (DAT_GreatestLordDefinedData.tableSortBy == 0) {
                     count = 0;
                     for (int player = 1; player < 9; ++player) {
-                        if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
+                        if (DAT_GameSynchronyState.finalResults.active[player] == 0) {
                             continue;
                         }
                         entries[count].player = player;
-                        if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer,
-                                DAT_UnitsState::ptr)(player)
-                                == 0
-                            && (int)DAT_GameCore::instance.mapTimeInTicks
-                                > (int)(DAT_GameCore::instance.section1127 + 200)) {
+                        if (DAT_UnitsState.getAliveLordForPlayer(player) == 0
+                            && (int)DAT_GameCore.mapTimeInTicks > (int)(DAT_GameCore.section1127 + 200)) {
                             isDead[player] = TRUE;
                             entries[count].value = 0;
                             entries[count].tieBreaker = 0;
                             ++count;
                         } else {
-                            entries[count].value = DAT_GameState::instance.playerDataArray[player].armySize;
-                            entries[count].tieBreaker = DAT_GameState::instance.playerDataArray[player]
+                            entries[count].value = DAT_GameState.playerDataArray[player].armySize;
+                            entries[count].tieBreaker = DAT_GameState.playerDataArray[player]
                                                             .currentResources[OpenSHC::Game::Resources::RT_GOLD];
                             if (entries[count].tieBreaker < 0) {
                                 entries[count].tieBreaker = 0;
@@ -136,24 +129,21 @@ namespace UI {
                         }
                     }
                 }
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == -1) {
+                if (DAT_GreatestLordDefinedData.tableSortBy == -1) {
                     count = 0;
                     for (int player = 1; player < 9; ++player) {
-                        if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
+                        if (DAT_GameSynchronyState.finalResults.active[player] == 0) {
                             continue;
                         }
                         entries[count].player = player;
-                        if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer,
-                                DAT_UnitsState::ptr)(player)
-                                == 0
-                            && (int)DAT_GameCore::instance.mapTimeInTicks
-                                > (int)(DAT_GameCore::instance.section1127 + 200)) {
+                        if (DAT_UnitsState.getAliveLordForPlayer(player) == 0
+                            && (int)DAT_GameCore.mapTimeInTicks > (int)(DAT_GameCore.section1127 + 200)) {
                             isDead[player] = TRUE;
                             entries[count].value = 0;
                             entries[count].tieBreaker = 0;
                             ++count;
                         } else {
-                            entries[count].value = MACRO_CALL(OpenSHC::Audio::SFX_Func::ComputePlayerPoints1)(player);
+                            entries[count].value = OpenSHC::Audio::SFX::ComputePlayerPoints1(player);
                             entries[count].tieBreaker = 0;
                             ++count;
                         }
@@ -193,61 +183,49 @@ namespace UI {
                     BOOL const playerIsDead = isDead[player];
                     int nameOffsetY = 0;
                     if (playerIsDead) {
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, textX - 20, rowY + 2);
                         nameOffsetY = 6;
-                    } else if (DAT_GameState::instance.mapAndTime.playerGroupArray[player] > 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                            DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                            DAT_GameState::instance.mapAndTime.playerGroupArray[player] * 2 + 492, textX - 20,
-                            rowY - 2);
+                    } else if (DAT_GameState.mapAndTime.playerGroupArray[player] > 0) {
+                        DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
+                            DAT_GameState.mapAndTime.playerGroupArray[player] * 2 + 492, textX - 20, rowY - 2);
                     }
-                    DAT_TextManagerObject::instance.field_0x30 = TRUE;
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText6Unk,
-                        DAT_TextManagerObject::ptr)(DAT_GameSynchronyState::instance.finalResults.names[player], textX,
-                        rowY + nameOffsetY, 260,
-                        DAT_RenderingDefinedData::instance
-                            .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[player]],
-                        0, 18, 0);
+                    DAT_TextManagerObject.field_0x30 = TRUE;
+                    DAT_TextManagerObject.renderMultilineText6Unk(DAT_GameSynchronyState.finalResults.names[player],
+                        textX, rowY + nameOffsetY, 260,
+                        DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0, 18,
+                        0);
                     if (!playerIsDead) {
-                        int gold = DAT_GameState::instance.playerDataArray[player]
-                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                        int gold
+                            = DAT_GameState.playerDataArray[player].currentResources[OpenSHC::Game::Resources::RT_GOLD];
                         if (gold < 0) {
                             gold = 0;
                         }
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
-                            DAT_TextManagerObject::ptr)(gold, x + 365, rowY, OpenSHC::Text::TTA_LEFT,
+                        DAT_TextManagerObject.renderNumberToScreen2(gold, x + 365, rowY, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
-                            DAT_TextManagerObject::ptr)(DAT_GameState::instance.playerDataArray[player].armySize,
+                        DAT_TextManagerObject.renderNumberToScreen2(DAT_GameState.playerDataArray[player].armySize,
                             x + 495, rowY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
                             0);
                     }
                 }
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == 1) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MP_RANK, 2),
-                        textX, y + 360, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 730,
-                        DAT_TextManagerObject::instance.currentXOffset_0x0 + textX + 10, y + 355);
+                if (DAT_GreatestLordDefinedData.tableSortBy == 1) {
+                    DAT_TextManagerObject.renderTextToScreen(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MP_RANK, 2), textX,
+                        y + 360, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                    DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 730,
+                        DAT_TextManagerObject.currentXOffset_0x0 + textX + 10, y + 355);
                 }
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MP_RANK, 3),
-                        textX, y + 360, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 664,
-                        DAT_TextManagerObject::instance.currentXOffset_0x0 + textX + 10, y + 350);
+                if (DAT_GreatestLordDefinedData.tableSortBy == 0) {
+                    DAT_TextManagerObject.renderTextToScreen(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MP_RANK, 3), textX,
+                        y + 360, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                    DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 664,
+                        DAT_TextManagerObject.currentXOffset_0x0 + textX + 10, y + 350);
                 }
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == -1) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MP_RANK, 1),
-                        textX, y + 360, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                if (DAT_GreatestLordDefinedData.tableSortBy == -1) {
+                    DAT_TextManagerObject.renderTextToScreen(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MP_RANK, 1), textX,
+                        y + 360, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 }
             }
 

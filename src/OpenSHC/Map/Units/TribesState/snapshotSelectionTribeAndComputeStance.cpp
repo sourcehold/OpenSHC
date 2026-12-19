@@ -23,11 +23,10 @@ namespace Map {
             stanceCount[USE_AGGRESSIVE] = 0;
             BOOL multipleTribes = FALSE;
             int lastTribeID = -1;
-            for (int unitID = 1; unitID < DAT_UnitsState::instance.maxUnitCount; ++unitID) {
-                if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
-                    && !DAT_UnitsState::instance.units[unitID].dying
-                    && DAT_UnitsState::instance.units[unitID].ifSelectedThenPlayerID == playerID) {
-                    int const tribeID = DAT_UnitsState::instance.units[unitID].tribeID;
+            for (int unitID = 1; unitID < DAT_UnitsState.maxUnitCount; ++unitID) {
+                if (DAT_UnitsState.units[unitID].logicalState == ULS_NORMAL && !DAT_UnitsState.units[unitID].dying
+                    && DAT_UnitsState.units[unitID].ifSelectedThenPlayerID == playerID) {
+                    int const tribeID = DAT_UnitsState.units[unitID].tribeID;
                     if (tribeID > 0) {
                         ++stanceCount[this->tribes[tribeID].unitStance];
                         if (lastTribeID != -1 && tribeID != lastTribeID) {

@@ -26,18 +26,15 @@ namespace Map {
         int variation, int averageHeight)
     {
         int index = 0;
-        int uid = DAT_GameCore::instance.uniqueGameObjectTracker;
-        int quarryID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+        int uid = DAT_GameCore.uniqueGameObjectTracker;
+        int quarryID = DAT_BuildingsState.setupBuildingData(
             playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, variation);
         this->placedBuildingID = quarryID;
-        DAT_BuildingsState::instance.buildings[quarryID].uidWhenPlaced = uid;
+        DAT_BuildingsState.buildings[quarryID].uidWhenPlaced = uid;
 
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                index, buildingSize);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile + x
-                + this->buildingX;
+            this->getBuildingSizeIndexMappingData(index, buildingSize);
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + x + this->buildingX;
             index++;
             this->HeightLayer[tile] = averageHeight;
             this->LogicLayer[tile] |= L_BUILDING;
@@ -45,12 +42,12 @@ namespace Map {
             this->BuildingWasLayer[tile] = buildingType;
             this->ChangedLayer[tile] = 2;
         } while (index < this->constructionTileCount);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(quarryID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(quarryID);
+        this->setMiscDisplayLayer(quarryID);
+        this->updatePathLinkagesForBuilding(quarryID);
 
         for (int attempt = 1; attempt < 10; attempt++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findQuarryPileLocation,
-                DAT_BuildingsState::ptr)(playerID, x, y, buildingSize, 2, attempt, OpenSHC::Map::M_MAPPER_QUARRYPILE);
+            DAT_BuildingsState.findQuarryPileLocation(
+                playerID, x, y, buildingSize, 2, attempt, OpenSHC::Map::M_MAPPER_QUARRYPILE);
             if (this->buildingPlacementFail == FALSE) {
                 break;
             }
@@ -59,16 +56,16 @@ namespace Map {
             return;
         }
 
-        x += DAT_BuildingsState::instance.DAT_TempXOffset;
-        y += DAT_BuildingsState::instance.DAT_TempYOffset;
+        x += DAT_BuildingsState.DAT_TempXOffset;
+        y += DAT_BuildingsState.DAT_TempYOffset;
         int tileIndex = 0;
         int lowest = 1000;
         int highest = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, 2);
+            this->getBuildingSizeIndexMappingData(tileIndex, 2);
             int tileHeight
-                = this->HeightLayer[DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                    + x + this->buildingX];
+                = this->HeightLayer[DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + x
+                    + this->buildingX];
             if (tileHeight > highest) {
                 highest = tileHeight;
             }
@@ -80,17 +77,15 @@ namespace Map {
         averageHeight = (highest - lowest) / 2 + lowest;
 
         tileIndex = 0;
-        int pileID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+        int pileID = DAT_BuildingsState.setupBuildingData(
             playerID, x, y, averageHeight, OpenSHC::Map::Buildings::BT_QUARRYSTOCKPILE, 2, playerID, variation);
-        MACRO_CALL_MEMBER(OpenSHC::AI::AIVState_Func::incrementStructureHeatMapTile, DAT_AIVState::ptr)(x, y);
-        DAT_BuildingsState::instance.buildings[pileID].uidWhenPlaced = uid;
-        DAT_BuildingsState::instance.buildings[quarryID].quarryStockpileID = pileID;
+        DAT_AIVState.incrementStructureHeatMapTile(x, y);
+        DAT_BuildingsState.buildings[pileID].uidWhenPlaced = uid;
+        DAT_BuildingsState.buildings[quarryID].quarryStockpileID = pileID;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, 2);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile + x
-                + this->buildingX;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::resetTileAndClearMoat, this)(tile);
+            this->getBuildingSizeIndexMappingData(tileIndex, 2);
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + x + this->buildingX;
+            this->resetTileAndClearMoat(tile);
             this->HeightLayer[tile] = averageHeight;
             this->LogicLayer[tile] |= L_BUILDING;
             this->BuildingLayer[tile] = pileID;
@@ -98,17 +93,17 @@ namespace Map {
             this->BuildingWasLayer[tile] = buildingType;
             this->ChangedLayer[tile] = 2;
         } while (tileIndex < this->constructionTileCount);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(pileID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(pileID);
+        this->setMiscDisplayLayer(pileID);
+        this->updatePathLinkagesForBuilding(pileID);
 
-        if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
-            && DAT_BuildingsState::instance.buildings[pileID].buildingTypeBasedEmployeeCount
-                > DAT_GameState::instance.playerDataArray[playerID].availablePeasantsAtFire
-            && (DAT_GameState::instance.playerDataArray[playerID].populationCap
-                    <= DAT_GameState::instance.playerDataArray[playerID].currentPopulation
-                || DAT_GameState::instance.playerDataArray[playerID].popularity < 5000)) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                DAT_BottomLeftTextDisplayState::ptr)(1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
+        if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
+            && DAT_BuildingsState.buildings[pileID].buildingTypeBasedEmployeeCount
+                > DAT_GameState.playerDataArray[playerID].availablePeasantsAtFire
+            && (DAT_GameState.playerDataArray[playerID].populationCap
+                    <= DAT_GameState.playerDataArray[playerID].currentPopulation
+                || DAT_GameState.playerDataArray[playerID].popularity < 5000)) {
+            DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(
+                1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
         }
     }
 

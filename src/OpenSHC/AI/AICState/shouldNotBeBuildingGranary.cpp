@@ -13,7 +13,7 @@ namespace AI {
         if (commandBuildingType != Map::M_MAPPER_GRANARY) {
             return FALSE;
         }
-        return !DAT_GameState::instance.playerDataArray[playerID].granaryIsAlmostFilledUp;
+        return !DAT_GameState.playerDataArray[playerID].granaryIsAlmostFilledUp;
     }
 }
 }

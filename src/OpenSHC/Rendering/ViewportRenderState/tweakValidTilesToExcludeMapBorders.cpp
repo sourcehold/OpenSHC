@@ -18,7 +18,7 @@ namespace Rendering {
                 }
                 int tile = this->translationMatrix[y].addXgetTile + x;
                 this->tileTranslationMatrix_YComponent[tile] = (short)y;
-                if (DAT_TileMapState::instance.LogicLayer[tile]
+                if (DAT_TileMapState.LogicLayer[tile]
                     & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE)) {
                     this->DAT_BinaryTileMap400x400[y * Map::MC_MAP_XY_LIMIT + x] = 0;
                 }

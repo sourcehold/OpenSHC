@@ -21,37 +21,33 @@ namespace UI {
         {
             // -2 shows the allies dialog again
             if (button == -2) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
                 return;
             }
             // buttons 1 to 6 name an enemy from the list BuildEnemyPlayerList made
-            if (button <= 6 && button - 1 >= DAT_EnemyArrayIndex::instance) {
+            if (button <= 6 && button - 1 >= DAT_EnemyArrayIndex) {
                 return;
             }
-            int const allyPlayerID = DAT_SomeTeamMemberPlayerIDArray::instance[DAT_LastTeamMemberIndex::instance];
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[allyPlayerID] == -1
-                && DAT_GameSynchronyState::instance.currentAIArray[allyPlayerID] == 0) {
+            int const allyPlayerID = DAT_SomeTeamMemberPlayerIDArray[DAT_LastTeamMemberIndex];
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[allyPlayerID] == -1
+                && DAT_GameSynchronyState.currentAIArray[allyPlayerID] == 0) {
                 return;
             }
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
             if (button <= 6) {
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = DAT_RequestedGoodsByWhoArray::instance[button];
+                DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_RequestedGoodsByWhoArray[button];
             } else {
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 0;
+                DAT_GameSynchronyState.DAT_GameCommandParam1 = 0;
             }
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = allyPlayerID;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam3
-                = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = button;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+            DAT_GameSynchronyState.DAT_GameCommandParam2 = allyPlayerID;
+            DAT_GameSynchronyState.DAT_GameCommandParam3 = DAT_GameSynchronyState.currentPlayerSlotID;
+            DAT_GameSynchronyState.DAT_GameCommandParam4 = button;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
             // 10 shows the allies dialog again after its order, the others close it
             if (button == 10) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
             } else {
-                DAT_MenuModalComposition1::instance.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
+                DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
             }
         }
 

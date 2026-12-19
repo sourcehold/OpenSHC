@@ -44,16 +44,14 @@ namespace Map {
                 if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
                     continue;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::determineBuildingEntranceFromKeepArea,
-                    DAT_BuildingsState::ptr)(buildingID, workerIndex + 1, FALSE);
+                DAT_BuildingsState.determineBuildingEntranceFromKeepArea(buildingID, workerIndex + 1, FALSE);
                 this->units[unitID].workplaceBuildingID_1 = buildingID;
-                this->units[unitID].workplaceBuildingUID = DAT_BuildingsState::instance.buildings[buildingID].uid;
-                this->units[unitID].targetX_2 = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
-                this->units[unitID].targetY_2 = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY;
+                this->units[unitID].workplaceBuildingUID = DAT_BuildingsState.buildings[buildingID].uid;
+                this->units[unitID].targetX_2 = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+                this->units[unitID].targetY_2 = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
                 this->units[unitID].unitTypeToChangeInto = unitType;
                 this->units[unitID].state_2 = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::determineBuildingEntranceFromKeepArea,
-                    DAT_BuildingsState::ptr)(buildingID, 1, FALSE);
+                DAT_BuildingsState.determineBuildingEntranceFromKeepArea(buildingID, 1, FALSE);
                 this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
                 this->units[unitID].disappearFadeAlphaCountdown = 0;
                 this->units[unitID].engineerManningSiegeStateRef_checkType = 1;

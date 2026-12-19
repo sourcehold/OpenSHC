@@ -27,8 +27,7 @@ namespace Map {
             int targetX = 0;
             int targetY = 0;
             int subY = microY & 7;
-            uint const wallFlags = MACRO_CALL_MEMBER(Map::TileMapState_Func::setBitFlagBasedOnWallTowerGatehouseOrKeep,
-                DAT_TileMapState::ptr)(microX / 8, microY / 8);
+            uint const wallFlags = DAT_TileMapState.setBitFlagBasedOnWallTowerGatehouseOrKeep(microX / 8, microY / 8);
             switch (this->entityArray[param_1].orientation) {
             case 60:
             case 64:
@@ -316,9 +315,8 @@ namespace Map {
                 }
                 break;
             }
-            MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::somethingWithProjectileDistance,
-                DAT_DirectionAlgorithmState::ptr)(microX, microY, targetX, targetY);
-            this->entityArray[param_1].orientation = DAT_DirectionAlgorithmState::instance.orientation;
+            DAT_DirectionAlgorithmState.somethingWithProjectileDistance(microX, microY, targetX, targetY);
+            this->entityArray[param_1].orientation = DAT_DirectionAlgorithmState.orientation;
             if (microY > targetY) {
                 this->entityArray[param_1].pathDeltaY = (short)(microY - targetY);
             } else {
@@ -371,10 +369,9 @@ namespace Map {
             this->entityArray[param_1].travelledDistance = 0;
             this->entityArray[param_1].vCos = (float)(this->entityArray[param_1].velocityUnk * cos(radians));
             this->entityArray[param_1].vSin = (float)(this->entityArray[param_1].velocityUnk * sin(radians));
-            this->entityArray[param_1].rotationFrameIndex
-                = (short)MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::angleToRotationFrameIndex, this)(angle);
+            this->entityArray[param_1].rotationFrameIndex = (short)this->angleToRotationFrameIndex(angle);
             this->entityArray[param_1].gmLookupValue = 0;
-            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+            DAT_SFXState.playSFXAtLocation(
                 this->entityArray[param_1].xPosition, this->entityArray[param_1].yPosition, DE::SHCDE::FX_ARROW_BOUNCE);
         }
 

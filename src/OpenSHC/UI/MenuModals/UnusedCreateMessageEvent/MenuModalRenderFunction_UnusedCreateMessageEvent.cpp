@@ -15,27 +15,21 @@ namespace UI {
             int x, int y, int width, int height)
         {
             // "Message"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 47, x, y, width, height);
+            DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 47, x, y, width, height);
             int rightColumnX = x + 690;
             int y1 = y + 215;
             int y2 = y + 394;
             int x2 = rightColumnX + 1;
             int x1 = x + 189;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x1, y1 - 1, x2, y1 - 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x1, y2 + 1, x2, y2 + 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                rightColumnX - 20, y1 + 20, x2, y1 + 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x1, y1, x1, y2, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x2, y1, x2, y2, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                rightColumnX - 20, y1, rightColumnX - 20, y2, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                rightColumnX - 19, y2 - 20, rightColumnX, y2 - 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
+            DAT_PencilRenderCore.drawLine(x1, y1 - 1, x2, y1 - 1, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(x1, y2 + 1, x2, y2 + 1, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(rightColumnX - 20, y1 + 20, x2, y1 + 20, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(x1, y1, x1, y2, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(x2, y1, x2, y2, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(
+                rightColumnX - 20, y1, rightColumnX - 20, y2, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(
+                rightColumnX - 19, y2 - 20, rightColumnX, y2 - 20, COL_VERY_SOFT_YELLOW.shortValue);
         }
 
     }

@@ -11,9 +11,9 @@ namespace Synchrony {
     void GameSynchronyState::clearSessionsList()
     {
         for (int _session = 0; _session < this->DPLAY_SessionsCount; ++_session) {
-            MACRO_CALL(OS_Func::_free_base)(DAT_GameSynchronyState::instance.DPLAY_SessionNames[_session]);
-            GlobalUnlock(GlobalHandle(DAT_GameSynchronyState::instance.DPLAY_SessionGUIDs[_session]));
-            GlobalFree(GlobalHandle(DAT_GameSynchronyState::instance.DPLAY_SessionGUIDs[_session]));
+            OS::_free_base(DAT_GameSynchronyState.DPLAY_SessionNames[_session]);
+            GlobalUnlock(GlobalHandle(DAT_GameSynchronyState.DPLAY_SessionGUIDs[_session]));
+            GlobalFree(GlobalHandle(DAT_GameSynchronyState.DPLAY_SessionGUIDs[_session]));
         }
         this->DPLAY_SessionsCount = 0;
     }

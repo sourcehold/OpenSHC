@@ -22,142 +22,116 @@ namespace Map {
     void Buildings::UpdateStockpile()
     {
         BOOLEnum resourceGiven = FALSE;
-        int const owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
-        if (DAT_GameSynchronyState::instance.currentGameMode != 0
-            && owner == DAT_GameState::instance.mapAndTime.somePlayerID) {
+        int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
+        if (DAT_GameSynchronyState.currentGameMode != 0 && owner == DAT_GameState.mapAndTime.somePlayerID) {
             return;
         }
-        if ((DAT_GameCore::instance.mapTimeInTicks & 3) != 0) {
+        if ((DAT_GameCore.mapTimeInTicks & 3) != 0) {
             return;
         }
-        if (DAT_GameState::instance.playerDataArray[owner].hasInitialResourceRecievingStarted != 0) {
+        if (DAT_GameState.playerDataArray[owner].hasInitialResourceRecievingStarted != 0) {
             return;
         }
-        if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR
-            || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
+        if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
+            || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
             return;
         }
-        if (DAT_GameState::instance.playerDataArray[owner].someCountdown01 != 0) {
+        if (DAT_GameState.playerDataArray[owner].someCountdown01 != 0) {
             return;
         }
 
         // Hand out one unit of each starting resource the stockpile has room for
-        if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_WOOD] > 0
-            && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingHasSpaceForResource,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance, OpenSHC::Game::Resources::RT_WOOD)) {
-            DAT_GameState::instance.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_WOOD] += 1;
-            DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_WOOD] -= 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                .resources[OpenSHC::Game::Resources::RT_WOOD] += 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeResourceSumForBuilding,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance);
-            DAT_GameState::instance.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
+        if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_WOOD] > 0
+            && DAT_BuildingsState.buildingHasSpaceForResource(
+                DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_WOOD)) {
+            DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_WOOD] += 1;
+            DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_WOOD] -= 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_WOOD] += 1;
+            DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID);
+            DAT_GameState.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             resourceGiven = TRUE;
         }
-        if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_HOPS] > 0
-            && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingHasSpaceForResource,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance, OpenSHC::Game::Resources::RT_HOPS)) {
-            DAT_GameState::instance.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_HOPS] += 1;
-            DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_HOPS] -= 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                .resources[OpenSHC::Game::Resources::RT_HOPS] += 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeResourceSumForBuilding,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance);
-            DAT_GameState::instance.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
+        if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_HOPS] > 0
+            && DAT_BuildingsState.buildingHasSpaceForResource(
+                DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_HOPS)) {
+            DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_HOPS] += 1;
+            DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_HOPS] -= 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_HOPS] += 1;
+            DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID);
+            DAT_GameState.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             resourceGiven = TRUE;
         }
-        if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_STONE] > 0
-            && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingHasSpaceForResource,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance, OpenSHC::Game::Resources::RT_STONE)) {
-            DAT_GameState::instance.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_STONE] += 1;
-            DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_STONE] -= 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                .resources[OpenSHC::Game::Resources::RT_STONE] += 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeResourceSumForBuilding,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance);
-            DAT_GameState::instance.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
+        if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_STONE] > 0
+            && DAT_BuildingsState.buildingHasSpaceForResource(
+                DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_STONE)) {
+            DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_STONE] += 1;
+            DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_STONE] -= 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_STONE] += 1;
+            DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID);
+            DAT_GameState.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             resourceGiven = TRUE;
         }
-        if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_IRON] > 0
-            && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingHasSpaceForResource,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance, OpenSHC::Game::Resources::RT_IRON)) {
-            DAT_GameState::instance.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_IRON] += 1;
-            DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_IRON] -= 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                .resources[OpenSHC::Game::Resources::RT_IRON] += 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeResourceSumForBuilding,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance);
-            DAT_GameState::instance.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
+        if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_IRON] > 0
+            && DAT_BuildingsState.buildingHasSpaceForResource(
+                DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_IRON)) {
+            DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_IRON] += 1;
+            DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_IRON] -= 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_IRON] += 1;
+            DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID);
+            DAT_GameState.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             resourceGiven = TRUE;
         }
-        if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_PITCH] > 0
-            && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingHasSpaceForResource,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance, OpenSHC::Game::Resources::RT_PITCH)) {
-            DAT_GameState::instance.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_PITCH] += 1;
-            DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_PITCH] -= 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                .resources[OpenSHC::Game::Resources::RT_PITCH] += 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeResourceSumForBuilding,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance);
-            DAT_GameState::instance.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
+        if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_PITCH] > 0
+            && DAT_BuildingsState.buildingHasSpaceForResource(
+                DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_PITCH)) {
+            DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_PITCH] += 1;
+            DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_PITCH] -= 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_PITCH] += 1;
+            DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID);
+            DAT_GameState.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             resourceGiven = TRUE;
         }
-        if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_WHEAT] > 0
-            && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingHasSpaceForResource,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance, OpenSHC::Game::Resources::RT_WHEAT)) {
-            DAT_GameState::instance.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_WHEAT] += 1;
-            DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_WHEAT] -= 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                .resources[OpenSHC::Game::Resources::RT_WHEAT] += 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeResourceSumForBuilding,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance);
-            DAT_GameState::instance.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
+        if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_WHEAT] > 0
+            && DAT_BuildingsState.buildingHasSpaceForResource(
+                DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_WHEAT)) {
+            DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_WHEAT] += 1;
+            DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_WHEAT] -= 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_WHEAT] += 1;
+            DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID);
+            DAT_GameState.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             resourceGiven = TRUE;
         }
-        if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_ALE] > 0
-            && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingHasSpaceForResource,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance, OpenSHC::Game::Resources::RT_ALE)) {
-            DAT_GameState::instance.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_ALE] += 1;
-            DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_ALE] -= 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                .resources[OpenSHC::Game::Resources::RT_ALE] += 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeResourceSumForBuilding,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance);
-            DAT_GameState::instance.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
+        if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_ALE] > 0
+            && DAT_BuildingsState.buildingHasSpaceForResource(
+                DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_ALE)) {
+            DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_ALE] += 1;
+            DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_ALE] -= 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_ALE] += 1;
+            DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID);
+            DAT_GameState.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             resourceGiven = TRUE;
         }
-        if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_FLOUR] > 0
-            && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingHasSpaceForResource,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance, OpenSHC::Game::Resources::RT_FLOUR)) {
-            DAT_GameState::instance.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_FLOUR] += 1;
-            DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_FLOUR] -= 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                .resources[OpenSHC::Game::Resources::RT_FLOUR] += 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeResourceSumForBuilding,
-                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance);
-            DAT_GameState::instance.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
+        if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_FLOUR] > 0
+            && DAT_BuildingsState.buildingHasSpaceForResource(
+                DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_FLOUR)) {
+            DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_FLOUR] += 1;
+            DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_FLOUR] -= 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_FLOUR] += 1;
+            DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID);
+            DAT_GameState.playerDataArray[owner].hasInitialResourceRecievingStarted = 1;
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             resourceGiven = TRUE;
         }
         if (resourceGiven) {
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Buildings::BuildingsState_Func::countPlayerResources, DAT_BuildingsState::ptr)(owner);
+            DAT_BuildingsState.countPlayerResources(owner);
         }
     }
 

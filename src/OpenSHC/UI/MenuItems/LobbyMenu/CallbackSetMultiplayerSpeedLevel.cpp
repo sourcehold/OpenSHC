@@ -19,28 +19,22 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00429650
         void LobbyMenu::CallbackSetMultiplayerSpeedLevel()
         {
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Synchrony::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
-            DAT_GameSynchronyState::instance.field_0x1072e8 = -1;
-            DAT_GameSynchronyState::instance.field_0x1072ec = -1;
+            DAT_GameSynchronyState.queueCommand(Synchrony::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
+            DAT_GameSynchronyState.field_0x1072e8 = -1;
+            DAT_GameSynchronyState.field_0x1072ec = -1;
             // "Game Speed"
-            MACRO_CALL(OS_Func::_sprintf)(DAT_GameSynchronyState::instance.receivedChatMessage, s__s__d_005a2284,
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                    DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 82),
-                DAT_GameSynchronyState::instance.skirmishGameSpeedLevel);
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                DAT_GameSynchronyState::instance.receivedChatMessage);
+            OS::_sprintf(DAT_GameSynchronyState.receivedChatMessage, s__s__d_005a2284,
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 82),
+                DAT_GameSynchronyState.skirmishGameSpeedLevel);
+            DAT_UserTextHandlerState.copyIntoTextArray(DAT_GameSynchronyState.receivedChatMessage);
             // Tell everyone but the player who changed it.
             for (int receiver = 0; receiver < 9; ++receiver) {
-                DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[receiver] = 1;
+                DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[receiver] = 1;
             }
-            DAT_GameSynchronyState::instance
-                .DAT_ChatMessageReceiverArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 0;
-            DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 10000;
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Synchrony::GCT_TAUNT_OR_CHAT);
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::clearEntry, DAT_UserTextHandlerState::ptr)(
-                DAT_UserTextHandlerState::instance.textArrayIndex);
+            DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[DAT_GameSynchronyState.currentPlayerSlotID] = 0;
+            DAT_GameSynchronyState.DAT_ChatTauntOrMessage = 10000;
+            DAT_GameSynchronyState.queueCommand(Synchrony::GCT_TAUNT_OR_CHAT);
+            DAT_UserTextHandlerState.clearEntry(DAT_UserTextHandlerState.textArrayIndex);
         }
 
     }

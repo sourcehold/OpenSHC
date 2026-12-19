@@ -29,323 +29,309 @@ namespace UI {
             namespace {
                 __declspec(noinline) void RenderBuildingMenu_RecruitingBuilding_Mercpost()
                 {
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_RecruitingBuilding)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_RecruitingBuilding();
                 }
             }
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004494E0
             void MenuView_BuildingAndStatusMenu_DoEveryFrame()
             {
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_640x480) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                        OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 3, 0, DAT_MenuHandlerState::instance.y + 472);
-                } else if (DAT_GameCore::instance.activeMenuTab.tabType
-                    == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
-                        DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
-                        DAT_MenuHandlerState::instance.y + 405, DAT_MenuHandlerState::instance.x + 799,
-                        DAT_MenuHandlerState::instance.y + 471, COL_MAGENTA::instance.shortValue);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 4,
-                        DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 405);
-                } else if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
-                        DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
-                        DAT_MenuHandlerState::instance.y + 405, DAT_MenuHandlerState::instance.x + 799,
-                        DAT_MenuHandlerState::instance.y + 471, COL_MAGENTA::instance.shortValue);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 6,
-                        DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 405);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_640x480) {
+                    DAT_TextureRenderCoreObject.renderGM(
+                        OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 3, 0, DAT_MenuHandlerState.y + 472);
+                } else if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
+                    DAT_PencilRenderCore.drawColorBox(DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 405,
+                        DAT_MenuHandlerState.x + 799, DAT_MenuHandlerState.y + 471, COL_MAGENTA.shortValue);
+                    DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 4,
+                        DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 405);
+                } else if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
+                    DAT_PencilRenderCore.drawColorBox(DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 405,
+                        DAT_MenuHandlerState.x + 799, DAT_MenuHandlerState.y + 471, COL_MAGENTA.shortValue);
+                    DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 6,
+                        DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 405);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
-                        DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
-                        DAT_MenuHandlerState::instance.y + 406, DAT_MenuHandlerState::instance.x + 799,
-                        DAT_MenuHandlerState::instance.y + 471, COL_MAGENTA::instance.shortValue);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 2,
-                        DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 441);
+                    DAT_PencilRenderCore.drawColorBox(DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 406,
+                        DAT_MenuHandlerState.x + 799, DAT_MenuHandlerState.y + 471, COL_MAGENTA.shortValue);
+                    DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 2,
+                        DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 441);
                 }
-                if (DAT_00b96108::instance != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx,
-                        DAT_TextureRenderCoreObject::ptr)(
-                        0, DAT_MenuHandlerState::instance.x + 14, DAT_MenuHandlerState::instance.y + 489);
+                if (DAT_00b96108 != 0) {
+                    DAT_TextureRenderCoreObject.renderLoadedGfx(
+                        0, DAT_MenuHandlerState.x + 14, DAT_MenuHandlerState.y + 489);
                 }
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                switch (DAT_GameCore::instance.activeMenuTab.inBuildingTab) {
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                switch (DAT_GameCore.activeMenuTab.inBuildingTab) {
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_BARRACKS:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_RecruitingBuilding)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_RecruitingBuilding();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_MERCPOST:
                     RenderBuildingMenu_RecruitingBuilding_Mercpost();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_KEEP:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Keep)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Keep();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_INN:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Inn)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Inn();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_GRANARY:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Granary)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Granary();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_OUTPOST:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Outpost)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Outpost();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_HOUSE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_House)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_House();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_WOODCUTTERS_HUT:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_WoodcutterShut)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_WoodcutterShut();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_OXEN_BASE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_OxThether)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_OxThether();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_IRON_MINE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Ironmine)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Ironmine();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_PITCH_DIGGER:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_PitchRig)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_PitchRig();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_HUNTERS_HUT:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_HuntersHut)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_HuntersHut();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_GOODS_YARD:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Stockpile)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Stockpile();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_ARMOURY:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Armory)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Armory();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_FLETCHERS_WORKSHOP:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Fletcher)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Fletcher();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_BLACKSMITHS_WORKSHOP:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Blacksmith)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Blacksmith();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_POLETURNERS_WORKSHOP:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Poleturner)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Poleturner();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_ARMOURERS_WORKSHOP:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Armourer)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Armourer();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TANNERS_WORKSHOP:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Tanner)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Tanner();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_BAKERS_WORKSHOP:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Bakery)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Bakery();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_BREWERS_WORKSHOP:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Brewery)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Brewery();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_QUARRY:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Quarry)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Quarry();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_QUARRYPILE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Quarry_Stonepile)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Quarry_Stonepile();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_HEALERS:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Apothecary)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Apothecary();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_ENGINEERS_GUILD:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Engineersguild)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Engineersguild();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TUNNELLERS_GUILD:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Tunnelersguild)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Tunnelersguild();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_CATHEDRAL:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Cathedral)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Cathedral();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TRADEPOST:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Marketplace)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TRADEPOST_PRICES:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Marketplace_Stonks)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace_Stonks();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TRADEPOST_DO_THE_TRADE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Marketplace_Trade)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace_Trade();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TRADEPOST_FOOD:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Marketplace_Food)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace_Food();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TRADEPOST_BULK:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Marketplace_Resource)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace_Resource();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TRADEPOST_ARMS:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Marketplace_Weapons)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace_Weapons();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_WELL:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Well)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Well();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_WATERPOT:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_WaterPot)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_WaterPot();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_OIL_SMELTER:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Oilsmelter)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Oilsmelter();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_WHEATFARM:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Wheatfarm)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Wheatfarm();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_HOPSFARM:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Hopfarm)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Hopfarm();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_APPLEFARM:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Applefarm)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Applefarm();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_CATTLEFARM:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Diaryfarm)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Diaryfarm();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_MILL:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Mill)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Mill();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_STABLES:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Stables)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Stables();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_CHURCH:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_ChapelAndChurch)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_ChapelAndChurch();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_GATEHOUSE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Gatehouse)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Gatehouse();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_DRAWBRIDGE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Drawbridge)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Drawbridge();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_POSTERN_GATE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Unused_PosternGate)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Unused_PosternGate();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TUNNEL_ENTERANCE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_TunnelEntrance)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_TunnelEntrance();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_SIGNPOST:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Signpost)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Signpost();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_KILLING_PIT:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_KillingPit)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_KillingPit();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_CAMPGROUND:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Campfire)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Campfire();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TOWER:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Tower)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Tower();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_GALLOWS:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Gallows)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Gallows();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_STOCKS:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Stocks)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Stocks();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_WITCH_HOIST:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Unused_Witchhoist)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Unused_Witchhoist();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_MAYPOLE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Maypole)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Maypole();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_GARDEN:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Gardens)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Gardens();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_PARADEGROUND:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_TrainingGrounds)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_TrainingGrounds();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_CATAPULT:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Siegetent_Catapult)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Siegetent_Catapult();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_ARAB_BALLISTA:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Siegetent_Fireballista)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Siegetent_Fireballista();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TREBUCHET:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Siegetent_Trebuchet)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Siegetent_Trebuchet();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_SIEGE_TOWER:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Siegetent_Siegetower)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Siegetent_Siegetower();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_BATTERING_RAM:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Siegetent_BatteringRam)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Siegetent_BatteringRam();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_PORTABLE_SHIELD:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Siegetent_Shield)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Siegetent_Shield();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_CESS_PIT:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_CessPit)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_CessPit();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_BURNING_STAKE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_BurningStake)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_BurningStake();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_GIBBET:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Gibbet)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Gibbet();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_DUNGEON:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Dungeon)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Dungeon();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_STRETCHING_RACK:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_StretchingRack)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_StretchingRack();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_FLOGGING_RACK:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Unused_FloggingRack)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Unused_FloggingRack();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_CHOPPING_BLOCK:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_ChoppingBlock)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_ChoppingBlock();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_DUNKING_STOOL:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_DunkingStool)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_DunkingStool();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_DOG_CAGE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_DogCage)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_DogCage();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_STATUE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Statue)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Statue();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_SHRINE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Shrine)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Shrine();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_BEEHIVE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Unused_BeeHive)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Unused_BeeHive();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_DANCING_BEAR:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_DancingBear)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_DancingBear();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_POND:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Unused_Pond)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Unused_Pond();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_BEAR_CAVE:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Unused_BearCave)();
+                    OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Unused_BearCave();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_CHIMP:
-                    MACRO_CALL(OpenSHC::UI::StatusMenus_Func::RenderStatusMenu_Chimp)();
+                    OpenSHC::UI::StatusMenus::RenderStatusMenu_Chimp();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_SUB_MODE_REPORTS:
-                    MACRO_CALL(OpenSHC::UI::StatusMenus_Func::RenderStatusMenu_Overview)();
+                    OpenSHC::UI::StatusMenus::RenderStatusMenu_Overview();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_SUB_MODE_REPORTS_POPULARITY:
-                    MACRO_CALL(OpenSHC::UI::StatusMenus_Func::RenderStatusMenu_Popularity)();
+                    OpenSHC::UI::StatusMenus::RenderStatusMenu_Popularity();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_SUB_MODE_REPORTS_FEARFACTOR:
-                    MACRO_CALL(OpenSHC::UI::StatusMenus_Func::RenderStatusMenu_FearFactor)();
+                    OpenSHC::UI::StatusMenus::RenderStatusMenu_FearFactor();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_SUB_MODE_REPORTS_POPULATION:
-                    MACRO_CALL(OpenSHC::UI::StatusMenus_Func::RenderStatusMenu_Population)();
+                    OpenSHC::UI::StatusMenus::RenderStatusMenu_Population();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_SUB_MODE_REPORTS_FOOD:
-                    MACRO_CALL(OpenSHC::UI::StatusMenus_Func::RenderStatusMenu_Food)();
+                    OpenSHC::UI::StatusMenus::RenderStatusMenu_Food();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_SUB_MODE_REPORTS_ARMY:
-                    MACRO_CALL(OpenSHC::UI::StatusMenus_Func::RenderStatusMenu_Army)();
+                    OpenSHC::UI::StatusMenus::RenderStatusMenu_Army();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_SUB_MODE_REPORTS_STORES:
-                    MACRO_CALL(OpenSHC::UI::StatusMenus_Func::RenderStatusMenu_Resources)();
+                    OpenSHC::UI::StatusMenus::RenderStatusMenu_Resources();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_SUB_MODE_REPORTS_RELIGION:
-                    MACRO_CALL(OpenSHC::UI::StatusMenus_Func::RenderStatusMenu_Religion)();
+                    OpenSHC::UI::StatusMenus::RenderStatusMenu_Religion();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_SUB_MODE_REPORTS_WEAPONS:
-                    MACRO_CALL(OpenSHC::UI::StatusMenus_Func::RenderStatusMenu_Weapons)();
+                    OpenSHC::UI::StatusMenus::RenderStatusMenu_Weapons();
                     break;
                 }
-                DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
-                if (!DAT_GameCore::instance.isBinkVideoPlaying
-                    && !DAT_BuildingsState::instance.DAT_IsBuildingOrPeasantBinkPlaying
-                    && DAT_WindowAndDirectDraw::instance.currentGameResolution != OpenSHC::Rendering::SRE_640x480) {
-                    DAT_MinimapViewState::instance.needsRedraw = TRUE;
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::MinimapViewState_Func::renderMinimapMain, DAT_MinimapViewState::ptr)();
+                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+                if (!DAT_GameCore.isBinkVideoPlaying && !DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying
+                    && DAT_WindowAndDirectDraw.currentGameResolution != OpenSHC::Rendering::SRE_640x480) {
+                    DAT_MinimapViewState.needsRedraw = TRUE;
+                    DAT_MinimapViewState.renderMinimapMain();
                 }
             }
 

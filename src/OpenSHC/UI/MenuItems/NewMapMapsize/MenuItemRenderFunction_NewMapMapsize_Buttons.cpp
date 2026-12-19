@@ -34,38 +34,36 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042F7F0
         void NewMapMapsize::MenuItemRenderFunction_NewMapMapsize_Buttons(int buttonID, ...)
         {
-            if (DAT_MenuTextInputState::instance.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
-                || DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
+            if (DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
+                || DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                 return;
             }
             if (buttonID == 7) {
-                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 return;
             }
-            if (DAT_ButtonCurrentlyInteracting::instance) {
-                if (DAT_TextureRenderCoreObject::instance.unknownSfxAndGmRelatedFlag) {
-                    DAT_CurrentButtonGmDataIndex::instance = OpenSHC::Rendering::Enums::GDI_ICONS_FRONT_END_353_PIC_17;
+            if (DAT_ButtonCurrentlyInteracting) {
+                if (DAT_TextureRenderCoreObject.unknownSfxAndGmRelatedFlag) {
+                    DAT_CurrentButtonGmDataIndex = OpenSHC::Rendering::Enums::GDI_ICONS_FRONT_END_353_PIC_17;
                 }
-                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
-                DAT_CurrentButtonPictureInGm::instance
-                    = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                          .pictureInGm_0x4;
-                if (INT_00b95abc::instance != buttonID) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                        OpenSHC::Audio::SFX::SEID_UNKNOWN_0x92);
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                DAT_CurrentButtonPictureInGm
+                    = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
+                if (INT_00b95abc != buttonID) {
+                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x92);
                 }
-                INT_00b95abc::instance = buttonID;
+                INT_00b95abc = buttonID;
             } else {
-                if (buttonID == INT_00b95abc::instance) {
-                    INT_00b95abc::instance = -1;
+                if (buttonID == INT_00b95abc) {
+                    INT_00b95abc = -1;
                 }
-                if (DAT_TextureRenderCoreObject::instance.unknownSfxAndGmRelatedFlag) {
-                    DAT_CurrentButtonGmDataIndex::instance = OpenSHC::Rendering::Enums::GDI_ICONS_FRONT_END_353_PIC_17;
+                if (DAT_TextureRenderCoreObject.unknownSfxAndGmRelatedFlag) {
+                    DAT_CurrentButtonGmDataIndex = OpenSHC::Rendering::Enums::GDI_ICONS_FRONT_END_353_PIC_17;
                 }
-                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             }
             int mapSize;
             switch (buttonID) {
@@ -84,11 +82,9 @@ namespace UI {
             }
             char sizeText[20];
             // "%dx%d"
-            MACRO_CALL(OpenSHC::OS_Func::_sprintf)(sizeText, s__dx_d_005a22fc, mapSize, mapSize);
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                sizeText, DAT_ButtonX::instance, DAT_ButtonY::instance + 19,
-                (OpenSHC::Text::TextAlignment)DAT_ButtonW::instance, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17,
-                FALSE, 0);
+            OpenSHC::OS::_sprintf(sizeText, s__dx_d_005a22fc, mapSize, mapSize);
+            DAT_TextManagerObject.renderInGameTextWithShadow(sizeText, DAT_ButtonX, DAT_ButtonY + 19,
+                (OpenSHC::Text::TextAlignment)DAT_ButtonW, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE, 0);
         }
 
     }

@@ -28,46 +28,45 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051C570
         BOOLEnum TroopValueState::ifNecessaryThrowOilAutomatically(int unitID)
         {
-            int const tribeID = DAT_UnitsState::instance.units[unitID].tribeID;
+            int const tribeID = DAT_UnitsState.units[unitID].tribeID;
             int searchRadius = 4;
-            if (DAT_UnitsState::instance.units[unitID].terrainOrClimbHeight > 110) {
+            if (DAT_UnitsState.units[unitID].terrainOrClimbHeight > 110) {
                 searchRadius = 5;
             }
             if (tribeID <= 0) {
                 return FALSE;
             }
-            if (DAT_UnitsState::instance.units[unitID].closestEnemyMicroDistance > 80) {
+            if (DAT_UnitsState.units[unitID].closestEnemyMicroDistance > 80) {
                 return FALSE;
             }
-            int const playerID = DAT_UnitsState::instance.units[unitID].owner;
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1
-                && DAT_TribesState::instance.tribes[tribeID].unitStance == Map::Units::Behavior::USE_STAND_GROUND) {
+            int const playerID = DAT_UnitsState.units[unitID].owner;
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
+                && DAT_TribesState.tribes[tribeID].unitStance == Map::Units::Behavior::USE_STAND_GROUND) {
                 return FALSE;
             }
-            DAT_UnitsState::instance.units[unitID].updateTickTracker++;
-            if (DAT_UnitsState::instance.units[unitID].updateTickTracker < 8) {
+            DAT_UnitsState.units[unitID].updateTickTracker++;
+            if (DAT_UnitsState.units[unitID].updateTickTracker < 8) {
                 return FALSE;
             }
-            DAT_UnitsState::instance.units[unitID].updateTickTracker = 0;
-            MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::computeTotalUnitsWithinDistance,
-                DAT_PathFindingState::ptr)(playerID, 0, 0, DAT_UnitsState::instance.units[unitID].tile, searchRadius);
-            if (DAT_TribesState::instance.tribes[tribeID].unitStance == Map::Units::Behavior::USE_AGGRESSIVE) {
-                if (DAT_PathFindingState::instance.ALGO_TotalTroopCount < 1) {
+            DAT_UnitsState.units[unitID].updateTickTracker = 0;
+            DAT_PathFindingState.computeTotalUnitsWithinDistance(
+                playerID, 0, 0, DAT_UnitsState.units[unitID].tile, searchRadius);
+            if (DAT_TribesState.tribes[tribeID].unitStance == Map::Units::Behavior::USE_AGGRESSIVE) {
+                if (DAT_PathFindingState.ALGO_TotalTroopCount < 1) {
                     return FALSE;
                 }
-            } else if (DAT_PathFindingState::instance.ALGO_TotalTroopCount <= 3
-                && DAT_PathFindingState::instance.ALGO_TotalTroopValue < 20) {
+            } else if (DAT_PathFindingState.ALGO_TotalTroopCount <= 3
+                && DAT_PathFindingState.ALGO_TotalTroopValue < 20) {
                 return FALSE;
             }
-            int const targetUnitID = DAT_PathFindingState::instance.field_0x64;
+            int const targetUnitID = DAT_PathFindingState.field_0x64;
             if (targetUnitID == 0) {
                 return FALSE;
             }
-            short const buildingID
-                = DAT_TileMapState::instance.BuildingLayer[DAT_UnitsState::instance.units[targetUnitID].tile];
+            short const buildingID = DAT_TileMapState.BuildingLayer[DAT_UnitsState.units[targetUnitID].tile];
             if (buildingID != 0) {
                 int buildingSize = 0;
-                switch (DAT_BuildingsState::instance.buildings[buildingID].buildingType) {
+                switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
                 case Map::Buildings::BT_CAMPGROUND:
                     buildingSize = 7;
                     break;
@@ -86,47 +85,41 @@ namespace Map {
                 }
                 if (buildingSize != 0) {
                     int tileIndex = 0;
-                    int const buildingX = DAT_BuildingsState::instance.buildings[buildingID].x;
-                    int const buildingY = DAT_BuildingsState::instance.buildings[buildingID].y;
+                    int const buildingX = DAT_BuildingsState.buildings[buildingID].x;
+                    int const buildingY = DAT_BuildingsState.buildings[buildingID].y;
                     int friendlyTroopValue = 0;
                     int enemyTroopValue = 0;
                     do {
-                        MACRO_CALL_MEMBER(Map::TileMapState_Func::getBuildingSizeIndexMappingData,
-                            DAT_TileMapState::ptr)(tileIndex, buildingSize);
-                        for (int tileUnitID = DAT_TileMapState::instance
-                                 .UnitLayer[DAT_ViewportRenderState::instance
-                                                .translationMatrix[DAT_TileMapState::instance.buildingY + buildingY]
-                                                .addXgetTile
-                                     + DAT_TileMapState::instance.buildingX + buildingX];
-                            tileUnitID != 0;
-                            tileUnitID = DAT_UnitsState::instance.units[tileUnitID].nextUnitOnTheSameTile) {
-                            if (DAT_UnitsState::instance.units[tileUnitID].isSelectable_OR_matchTime == 0) {
+                        DAT_TileMapState.getBuildingSizeIndexMappingData(tileIndex, buildingSize);
+                        for (int tileUnitID
+                            = DAT_TileMapState.UnitLayer[DAT_ViewportRenderState
+                                                             .translationMatrix[DAT_TileMapState.buildingY + buildingY]
+                                                             .addXgetTile
+                                + DAT_TileMapState.buildingX + buildingX];
+                            tileUnitID != 0; tileUnitID = DAT_UnitsState.units[tileUnitID].nextUnitOnTheSameTile) {
+                            if (DAT_UnitsState.units[tileUnitID].isSelectable_OR_matchTime == 0) {
                                 continue;
                             }
-                            if (DAT_GameState::instance.mapAndTime
-                                    .playerTeams[DAT_UnitsState::instance.units[unitID].owner]
-                                != DAT_GameState::instance.mapAndTime
-                                    .playerTeams[DAT_UnitsState::instance.units[tileUnitID].owner]) {
-                                enemyTroopValue += MACRO_CALL_MEMBER(
-                                    Map::Units::TroopValueState_Func::getValueOfTroopType, DAT_TroopValueState::ptr)(
-                                    (Map::Units::UnitType)DAT_UnitsState::instance.units[tileUnitID].unitType);
+                            if (DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[unitID].owner]
+                                != DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[tileUnitID].owner]) {
+                                enemyTroopValue += DAT_TroopValueState.getValueOfTroopType(
+                                    (Map::Units::UnitType)DAT_UnitsState.units[tileUnitID].unitType);
                             } else {
-                                friendlyTroopValue += MACRO_CALL_MEMBER(
-                                    Map::Units::TroopValueState_Func::getValueOfTroopType, DAT_TroopValueState::ptr)(
-                                    (Map::Units::UnitType)DAT_UnitsState::instance.units[tileUnitID].unitType);
+                                friendlyTroopValue += DAT_TroopValueState.getValueOfTroopType(
+                                    (Map::Units::UnitType)DAT_UnitsState.units[tileUnitID].unitType);
                             }
                         }
                         tileIndex++;
-                    } while (tileIndex < DAT_TileMapState::instance.constructionTileCount);
+                    } while (tileIndex < DAT_TileMapState.constructionTileCount);
                     if (friendlyTroopValue > enemyTroopValue) {
                         return FALSE;
                     }
                 }
             }
-            DAT_UnitsState::instance.units[unitID].targetingType = Map::Units::UIT_THROW_OIL;
-            DAT_UnitsState::instance.units[unitID].attackAtTileX = DAT_UnitsState::instance.units[targetUnitID].x;
-            DAT_UnitsState::instance.units[unitID].attackAtTileY = DAT_UnitsState::instance.units[targetUnitID].y;
-            DAT_UnitsState::instance.units[unitID].animationFrame = 4;
+            DAT_UnitsState.units[unitID].targetingType = Map::Units::UIT_THROW_OIL;
+            DAT_UnitsState.units[unitID].attackAtTileX = DAT_UnitsState.units[targetUnitID].x;
+            DAT_UnitsState.units[unitID].attackAtTileY = DAT_UnitsState.units[targetUnitID].y;
+            DAT_UnitsState.units[unitID].animationFrame = 4;
             return TRUE;
         }
 

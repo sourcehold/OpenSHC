@@ -18,20 +18,19 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051C2D0
         void TroopValueState::updateArcherBrazierProximityFlags()
         {
-            for (int unitID = 1; unitID < DAT_UnitsState::instance.maxUnitCount; ++unitID) {
-                Unit* const unit = &DAT_UnitsState::instance.units[unitID];
+            for (int unitID = 1; unitID < DAT_UnitsState.maxUnitCount; ++unitID) {
+                Unit* const unit = &DAT_UnitsState.units[unitID];
                 if (unit->logicalState == Map::Units::ULS_INVISIBLE) {
                     continue;
                 }
-                BOOLEnum const isAIPlayerWithKeep
-                    = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(unit->owner);
+                BOOLEnum const isAIPlayerWithKeep = this->getPlayerNot1AndHasKeep(unit->owner);
                 if (!isAIPlayerWithKeep) {
                     continue;
                 }
                 if ((unit->unitType == Map::Units::UT_E_ARCHER || unit->unitType == Map::Units::UT_A_ARCHER)
                     && !unit->dying) {
-                    BOOLEnum const isBrazierNearby = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::isBrazierNearby,
-                        DAT_EntityState::ptr)(unit->x, unit->y, unit->buildingHeight + unit->terrainOrClimbHeight);
+                    BOOLEnum const isBrazierNearby = DAT_EntityState.isBrazierNearby(
+                        unit->x, unit->y, unit->buildingHeight + unit->terrainOrClimbHeight);
                     unit->field_0x40d = isBrazierNearby != 0;
                 }
             }

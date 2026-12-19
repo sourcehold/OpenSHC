@@ -20,15 +20,15 @@ namespace Synchrony {
         IDirectPlayLobby3* lobby = NULL;
         // TCP/IP, IPX and modem have the first three slots reserved. Setting the count through the global instance
         // is needed for the match.
-        DAT_GameSynchronyState::instance.scrollBarItemCount = 3;
-        if (SUCCEEDED(CoCreateInstance(GUID_CLSID_DirectPlay::instance, NULL, CLSCTX_INPROC_SERVER,
-                GUID_IID_IDirectPlay4::instance, (LPVOID*)&directPlay))) {
-            if (FAILED(CoCreateInstance(GUID_CLSID_DirectPlayLobby::instance, NULL, CLSCTX_INPROC_SERVER,
-                    GUID_IID_IDirectPlayLobby3::instance, (LPVOID*)&lobby))) {
+        DAT_GameSynchronyState.scrollBarItemCount = 3;
+        if (SUCCEEDED(CoCreateInstance(
+                GUID_CLSID_DirectPlay, NULL, CLSCTX_INPROC_SERVER, GUID_IID_IDirectPlay4, (LPVOID*)&directPlay))) {
+            if (FAILED(CoCreateInstance(GUID_CLSID_DirectPlayLobby, NULL, CLSCTX_INPROC_SERVER,
+                    GUID_IID_IDirectPlayLobby3, (LPVOID*)&lobby))) {
                 directPlay->Release();
                 return;
             }
-            directPlay->EnumConnections(NULL, MACRO_CALL(Synchrony_Func::EnumConnectionsCallback), NULL, 0);
+            directPlay->EnumConnections(NULL, Synchrony::EnumConnectionsCallback, NULL, 0);
             // A reserved provider that is not installed leaves its slot; written per slot: a loop does not match.
             if (this->guids[2] == NULL) {
                 for (int provider = 2; provider < this->scrollBarItemCount; ++provider) {
@@ -51,7 +51,7 @@ namespace Synchrony {
                 }
                 --this->scrollBarItemCount;
             }
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::setMenuTypeBasedOnDirectPlayGUID, this)();
+            this->setMenuTypeBasedOnDirectPlayGUID();
             this->DPLAYX_LOBBY = lobby;
             directPlay->Release();
         }

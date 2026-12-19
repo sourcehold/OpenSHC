@@ -11,10 +11,7 @@ namespace UI {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00466E00
-        void BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrueUnk()
-        {
-            DAT_EnoughGoldForRequestedUnit::instance = TRUE;
-        }
+        void BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrueUnk() { DAT_EnoughGoldForRequestedUnit = TRUE; }
 
     }
 }

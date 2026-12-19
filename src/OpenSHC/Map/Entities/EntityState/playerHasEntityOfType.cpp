@@ -13,11 +13,10 @@ namespace Map {
         BOOLEnum EntityState::playerHasEntityOfType(int playerID, EntityType entityType)
         {
             if (entityType == ET_GOLD_POPUP) {
-                if (DAT_GameState::instance.playerDataArray[playerID].someCount32 != 0) {
+                if (DAT_GameState.playerDataArray[playerID].someCount32 != 0) {
                     return TRUE;
                 }
-            } else if (entityType == ET_POPULARITY_POPUP
-                && DAT_GameState::instance.playerDataArray[playerID].someCount33 != 0) {
+            } else if (entityType == ET_POPULARITY_POPUP && DAT_GameState.playerDataArray[playerID].someCount33 != 0) {
                 return TRUE;
             }
             for (int i = 1; i < OpenSHC::Map::Entities::Enums::EC_POPUP_RESERVED; i++) {

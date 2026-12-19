@@ -18,7 +18,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CED90
     BOOLEnum AICState::percentageNonMovingTribesGTEAICSpecified(int playerID)
     {
-        AITypeInt const aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
+        AITypeInt const aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (aiType == OpenSHC::AI::AIT_NULL) {
             return FALSE;
         }
@@ -28,21 +28,21 @@ namespace AI {
         int notReallyMoving = 0;
 
         for (int i = 0; i < 11; i++) {
-            int const tribeIndex = DAT_SkirmishDefinedData::instance.MaxAttackTribes1[i].tribeType;
-            int const tribeCount = DAT_SkirmishDefinedData::instance.MaxAttackTribes1[i].tribeCount;
+            int const tribeIndex = DAT_SkirmishDefinedData.MaxAttackTribes1[i].tribeType;
+            int const tribeCount = DAT_SkirmishDefinedData.MaxAttackTribes1[i].tribeCount;
 
             for (int j = 0; j < tribeCount; j++) {
-                int const tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[tribeIndex + j];
+                int const tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[tribeIndex + j];
                 if (tribeID == 0) {
                     continue;
                 }
-                if (DAT_TribesState::instance.tribes[tribeID].uid
-                    != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[tribeIndex + j]) {
+                if (DAT_TribesState.tribes[tribeID].uid
+                    != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[tribeIndex + j]) {
                     continue;
                 }
 
                 tribeTotal++;
-                if (DAT_TribesState::instance.tribes[tribeID].percentageMovingUnk < 20) {
+                if (DAT_TribesState.tribes[tribeID].percentageMovingUnk < 20) {
                     notReallyMoving++;
                 }
             }

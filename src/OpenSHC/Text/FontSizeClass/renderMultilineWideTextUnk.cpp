@@ -12,10 +12,8 @@ namespace Text {
         LPWSTR _wideText, int xPos, int yPos, int maxWidth, uint color, int blendStrength, int modeUnk)
     {
         CHAR _convertedText[3000];
-        MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-            DAT_WideCharMultiByteState::ptr)(_convertedText, _wideText, wcslen(_wideText));
-        return MACRO_CALL_MEMBER(OpenSHC::Text::FontSizeClass_Func::renderMultilineTextUnk, this)(
-            _convertedText, xPos, yPos, maxWidth, color, blendStrength, modeUnk);
+        DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(_convertedText, _wideText, wcslen(_wideText));
+        return this->renderMultilineTextUnk(_convertedText, xPos, yPos, maxWidth, color, blendStrength, modeUnk);
     }
 
 }

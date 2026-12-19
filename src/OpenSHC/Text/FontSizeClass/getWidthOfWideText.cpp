@@ -11,9 +11,8 @@ namespace Text {
     int FontSizeClass::getWidthOfWideText(LPWSTR wideText, int numberOfChars)
     {
         CHAR _charStringBuffer[3000];
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-            DAT_WideCharMultiByteState::ptr)(_charStringBuffer, wideText, numberOfChars);
-        return MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfText, this)(_charStringBuffer, numberOfChars);
+        DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(_charStringBuffer, wideText, numberOfChars);
+        return this->getWidthOfText(_charStringBuffer, numberOfChars);
     }
 
 }

@@ -12,10 +12,9 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004015D0
         void EntityState::processFireDamageToUnitsAtTile(int tile, int playerID, int fireLowIntensity)
         {
-            for (int unitID = DAT_TileMapState::instance.UnitLayer[tile]; unitID != 0;
-                unitID = DAT_UnitsState::instance.units[unitID].nextUnitOnTheSameTile) {
-                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::processFireDamageToUnit, DAT_UnitsState::ptr)(
-                    unitID, playerID, fireLowIntensity);
+            for (int unitID = DAT_TileMapState.UnitLayer[tile]; unitID != 0;
+                unitID = DAT_UnitsState.units[unitID].nextUnitOnTheSameTile) {
+                DAT_UnitsState.processFireDamageToUnit(unitID, playerID, fireLowIntensity);
             }
         }
 

@@ -17,20 +17,20 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045B3E0
     void GameStateStructures::initializeGameStateAfterMapLoad()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == GM_SOLITARY) {
-            MACRO_CALL_MEMBER(GameStateStructures_Func::resetTeams, DAT_GameState::ptr)();
+        if (DAT_GameSynchronyState.currentGameMode == GM_SOLITARY) {
+            DAT_GameState.resetTeams();
         }
-        DAT_BuildingsState::instance.unknownCountdown01 = 2000;
+        DAT_BuildingsState.unknownCountdown01 = 2000;
         this->gameTicksLoadBalancer = 0;
-        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::setSignpostDataForBuildings, DAT_BuildingsState::ptr)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::clearDataAndSignpostDataIfNecessary, this)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::computeSignPostEntryData, this)();
+        DAT_BuildingsState.setSignpostDataForBuildings();
+        this->clearDataAndSignpostDataIfNecessary();
+        this->computeSignPostEntryData();
         this->mapAndTime.multiplayerUnitSameTileLinkageTimeWindow = 0;
-        if (DAT_GameCore::instance.gameMode_2 != GM_SKIRMISH_AND_MULTIPLAYER) {
-            MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::importTradingCosts, DAT_MapPropertiesState::ptr)();
+        if (DAT_GameCore.gameMode_2 != GM_SKIRMISH_AND_MULTIPLAYER) {
+            DAT_MapPropertiesState.importTradingCosts();
         }
-        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::commitBuildingAvailability, DAT_MapPropertiesState::ptr)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::updateCrowding, this)();
+        DAT_MapPropertiesState.commitBuildingAvailability();
+        this->updateCrowding();
     }
 
 }

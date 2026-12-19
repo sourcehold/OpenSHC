@@ -11,13 +11,11 @@
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x02427474
-// StructResolver::Instance<int,37909620>::instance
+// OpenSHC::DAT_RenderMiniMapOrBinkFlag
 
 namespace OpenSHC {
 
 using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-MACRO_STRUCT_RESOLVER(BOOLEnum, false, Address::SHC_3BB0A8C1_0x02427474) DAT_RenderMiniMapOrBinkFlag;
+extern BOOLEnum DAT_RenderMiniMapOrBinkFlag;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x02427474);

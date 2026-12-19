@@ -12,8 +12,8 @@ namespace Map {
         {
             for (int tileIndex = 0; tileIndex < 36; ++tileIndex) {
                 int const tile = this->buildings[buildingID].tileRefs[tileIndex];
-                int const damage = (char)DAT_TileMapState::instance.DamageLayer[tile];
-                DAT_BuildingsState::instance.farmerDestinationTile = tile;
+                int const damage = (char)DAT_TileMapState.DamageLayer[tile];
+                DAT_BuildingsState.farmerDestinationTile = tile;
                 if (this->buildings[buildingID].farmGrowState == 6) {
                     if (damage >= 11 && damage < 101) {
                         return TRUE;

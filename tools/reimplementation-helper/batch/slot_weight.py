@@ -64,10 +64,10 @@ def compile_fa(path):
     ours = [
         e
         for e in cc
-        if "OpenSHC.dll.dir" in e["command"] and "/src/OpenSHC/" in e["file"].replace("\\", "/")
+        if "OpenSHC.exe.dir" in e["command"] and "/src/OpenSHC/" in e["file"].replace("\\", "/")
     ]
     if not ours:
-        sys.exit("no OpenSHC.dll compile command in compile_commands.json - configure the build first")
+        sys.exit("no OpenSHC.exe compile command in compile_commands.json - configure the build first")
     cmd = ours[0]["command"]
     out = str(OUT).replace("\\", "/")
     # lambda replacements: a Windows path in the replacement string would be read as escapes

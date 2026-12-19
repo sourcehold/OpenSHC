@@ -11,13 +11,11 @@
 #include "OpenSHC/Global/UnusedClass1.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x0234DBE0
-// StructResolver::Instance<OpenSHC::Global::UnusedClass1,37018592>::instance
+// OpenSHC::UNK_UnusedClass1Location
 
 namespace OpenSHC {
 
 using OpenSHC::Global::UnusedClass1;
 
-MACRO_STRUCT_RESOLVER(UnusedClass1, false, Address::SHC_3BB0A8C1_0x0234DBE0) UNK_UnusedClass1Location;
+extern UnusedClass1 UNK_UnusedClass1Location;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x0234DBE0);

@@ -14,8 +14,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00522150
         void TribesState::playTunnelerCommandSpeech()
         {
-            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(
-                OpenSHC::Map::Units::UT_TUNNELER, 39);
+            DAT_SFXState.playUnitSpeech(OpenSHC::Map::Units::UT_TUNNELER, 39);
         }
 
     }

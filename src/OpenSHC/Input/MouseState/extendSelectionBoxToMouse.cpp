@@ -13,28 +13,27 @@ namespace Input {
     void MouseState::extendSelectionBoxToMouse()
     {
         this->previousSelectionBox.right
-            = this->screenSpaceX + DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX;
+            = this->screenSpaceX + DAT_ViewportRenderState.viewportState.currentCameraOffsetX;
         this->previousSelectionBox.bottom
-            = this->screenSpaceY + DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetY;
+            = this->screenSpaceY + DAT_ViewportRenderState.viewportState.currentCameraOffsetY;
 
-        if (DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk) {
+        if (DAT_ViewportRenderState.viewportState.isZoomedOutUnk) {
             this->selectionBox.right
-                = (DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX + this->screenSpaceX) * 2 + 2;
+                = (DAT_ViewportRenderState.viewportState.currentCameraOffsetX + this->screenSpaceX) * 2 + 2;
             this->selectionBox.bottom
-                = (DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetY + this->screenSpaceY) * 2 + 2;
+                = (DAT_ViewportRenderState.viewportState.currentCameraOffsetY + this->screenSpaceY) * 2 + 2;
         } else {
             this->selectionBox.right = this->previousSelectionBox.right;
             this->selectionBox.bottom = this->previousSelectionBox.bottom;
         }
 
-        DAT_MouseState::instance.selectionBoxMode = 2;
+        DAT_MouseState.selectionBoxMode = 2;
 
-        MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-            DAT_DirectionAlgorithmState::ptr)(
+        DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
             this->selectionBox.left, this->selectionBox.top, this->selectionBox.right, this->selectionBox.bottom);
 
-        if (16 < DAT_DirectionAlgorithmState::instance.distanceHigh) {
-            DAT_MouseState::instance.selectionBoxState = 1;
+        if (16 < DAT_DirectionAlgorithmState.distanceHigh) {
+            DAT_MouseState.selectionBoxState = 1;
         }
     }
 

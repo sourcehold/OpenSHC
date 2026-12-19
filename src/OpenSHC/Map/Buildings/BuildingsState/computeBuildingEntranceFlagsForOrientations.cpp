@@ -15,7 +15,7 @@ namespace Map {
         {
             // Marks the sides of a keep-like building that have an entrance (field_0x280 holds one flag per side).
             uint const size = this->buildings[buildingID].widthOrHeight;
-            int const tileCount = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[size];
+            int const tileCount = DAT_BuildingDefinedData.BuildingAccessibleTilesCount[size];
             int sideLength;
             if (size == 4) {
                 sideLength = size;
@@ -36,15 +36,14 @@ namespace Map {
                 this->buildings[buildingID].field_0x280[side] = false;
             }
             for (int i = 0; i < tileCount; ++i) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingEntrancesOffset, this)(
-                    size, 1, tryIndex, 0);
+                this->setupBuildingEntrancesOffset(size, 1, tryIndex, 0);
                 ++tryIndex;
                 if (tryIndex >= tileCount) {
                     tryIndex = 0;
                 }
                 uint const logic
-                    = DAT_TileMapState::instance
-                          .LogicLayer[DAT_ViewportRenderState::instance
+                    = DAT_TileMapState
+                          .LogicLayer[DAT_ViewportRenderState
                                           .translationMatrix[this->buildings[buildingID].y + this->DAT_TempYOffset]
                                           .addXgetTile
                               + this->buildings[buildingID].x + this->DAT_TempXOffset];

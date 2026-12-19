@@ -31,14 +31,6 @@ namespace UI {
             int field_0x14; // 0x00000014 length: 4
             int stateTransitionTimeBaseUnk_0x18; // 0x00000018 length: 4
 
-        private:
-            ButtonGmData(ButtonGmData const&);
-            void operator=(ButtonGmData const&);
-
-        public:
-            ButtonGmData() {};
-            ~ButtonGmData() {};
-
             int getPictureNumberInGm(BOOLEnum buttonIsInteracting);
         };
 

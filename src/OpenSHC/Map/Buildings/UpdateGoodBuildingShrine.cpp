@@ -14,16 +14,14 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00419670
     void Buildings::UpdateGoodBuildingShrine()
     {
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 0;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].someX
-            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingEntryX;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].someY
-            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingEntryY;
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someX
+            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingEntryX;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someY
+            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingEntryY;
     }
 
 }

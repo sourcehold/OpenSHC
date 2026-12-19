@@ -9,22 +9,22 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004BA560
         void UnusedCreateMessageEvent::MenuItemActionHandler_UnusedCreateMessageEvent_Unknown(int index, ...)
         {
-            if (DAT_MapPropertiesState::instance.offset + index >= (int)DAT_MapPropertiesState::instance.total) {
+            if (DAT_MapPropertiesState.offset + index >= (int)DAT_MapPropertiesState.total) {
                 return;
             }
-            DAT_MapPropertiesState::instance.indexStored = index;
+            DAT_MapPropertiesState.indexStored = index;
             if (index == -1) {
                 return;
             }
-            DAT_MapPropertiesState::instance.value
-                = DAT_MapPropertiesState::instance.unknownArray_01[DAT_MapPropertiesState::instance.offset + index];
-            if (!DAT_MapPropertiesState::instance.flag) {
-                DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                    .data.scenario.actionData = DAT_MapPropertiesState::instance.value;
+            DAT_MapPropertiesState.value
+                = DAT_MapPropertiesState.unknownArray_01[DAT_MapPropertiesState.offset + index];
+            if (!DAT_MapPropertiesState.flag) {
+                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].data.scenario.actionData
+                    = DAT_MapPropertiesState.value;
                 return;
             }
-            DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                .data.message.messageID = DAT_MapPropertiesState::instance.value;
+            DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].data.message.messageID
+                = DAT_MapPropertiesState.value;
         }
 
     }

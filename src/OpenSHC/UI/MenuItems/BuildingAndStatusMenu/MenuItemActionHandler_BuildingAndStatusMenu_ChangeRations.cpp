@@ -20,20 +20,18 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00465820
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_ChangeRations(int rations, ...)
         {
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                if (!MACRO_CALL(OpenSHC::UI::Tutorial_Func::Tutorial_IsActionAllowed)(3, rations)) {
-                    MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialHintActiveWithTimestamp)();
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
+                if (!OpenSHC::UI::Tutorial::Tutorial_IsActionAllowed(3, rations)) {
+                    OpenSHC::UI::Tutorial::SetTutorialHintActiveWithTimestamp();
                     return;
                 }
-                MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(12, (BuildingType)rations);
+                OpenSHC::UI::Tutorial::SetTutorialBuildingActionState(12, (BuildingType)rations);
             }
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = rations;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_CHANGE_RATIONS);
-            DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .rationsSetting3 = rations;
-            DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .timeTaxesOrRationsChange = timeGetTime();
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = rations;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_RATIONS);
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting3 = rations;
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].timeTaxesOrRationsChange
+                = timeGetTime();
         }
 
     }

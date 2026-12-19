@@ -21,41 +21,35 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1D30
         void RenderPlayerPingUnkDisplayElement22(int posX, int posY, DWORD elementState)
         {
-            if ((DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY)
-                || (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER)) {
-                MACRO_CALL(OpenSHC::UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
+            if ((DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY)
+                || (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER)) {
+                OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                     OpenSHC::UI::Enums::DEID_PLAYER_PING_Unk_19, 0);
                 return;
             }
             // the original calls timeGetTime here and drops the result
             timeGetTime();
-            DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
-                DAT_PencilRenderCore::ptr)(posX, posY, 120, 192);
-            DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            DAT_PencilRenderCore.drawBorderedBoxWithBlendedBackground(posX, posY, 120, 192);
+            DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             int playerID = 1;
             // an int* over the lag entries, set before yPosition and compared as int (jl), as the original does
-            int* average = &DAT_GameSynchronyState::instance.connectionLagInfoArray[1].average2;
+            int* average = &DAT_GameSynchronyState.connectionLagInfoArray[1].average2;
             int yPosition = posY + 18;
-            for (; (int)average < (int)&DAT_GameSynchronyState::instance.connectionLagInfoArray[9].average2;
-                average += 9) {
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                        playerID, posX + 24, yPosition, OpenSHC::Text::TTA_LEFT,
-                        DAT_RenderingDefinedData::instance
-                            .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[playerID]],
-                        0, 18, FALSE, 0);
-                    if (playerID != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                            *average * 2, posX + 76, yPosition, OpenSHC::Text::TTA_RIGHT,
-                            DAT_RenderingDefinedData::instance
-                                .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[playerID]],
+            for (; (int)average < (int)&DAT_GameSynchronyState.connectionLagInfoArray[9].average2; average += 9) {
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
+                    DAT_TextManagerObject.renderNumber2(playerID, posX + 24, yPosition, OpenSHC::Text::TTA_LEFT,
+                        DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[playerID]], 0,
+                        18, FALSE, 0);
+                    if (playerID != DAT_GameSynchronyState.currentPlayerSlotID) {
+                        DAT_TextManagerObject.renderNumber2(*average * 2, posX + 76, yPosition,
+                            OpenSHC::Text::TTA_RIGHT,
+                            DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[playerID]],
                             0, 18, FALSE, 0);
                         // "ms"
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow,
-                            DAT_TextManagerObject::ptr)(s_ms_005a77d4, posX + 76, yPosition, OpenSHC::Text::TTA_LEFT,
-                            DAT_RenderingDefinedData::instance
-                                .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[playerID]],
+                        DAT_TextManagerObject.renderInGameTextWithShadow(s_ms_005a77d4, posX + 76, yPosition,
+                            OpenSHC::Text::TTA_LEFT,
+                            DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[playerID]],
                             0, 18, FALSE, 0);
                     }
                 }

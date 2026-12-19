@@ -13,12 +13,11 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00530760
     void Units::DetachLadderman(int unitID)
     {
-        int const tile = DAT_UnitsState::instance.units[unitID].tile;
-        DAT_TileMapState::instance.LogicLayer[tile] &= ~OpenSHC::Map::LogicHelpers::L_CLIMBABLE;
-        DAT_UnitsState::instance.units[unitID].wallDataID = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-            DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[unitID].y, tile);
-        DAT_UnitsState::instance.units[unitID].laddermanIsInPosition = 0;
+        int const tile = DAT_UnitsState.units[unitID].tile;
+        DAT_TileMapState.LogicLayer[tile] &= ~OpenSHC::Map::LogicHelpers::L_CLIMBABLE;
+        DAT_UnitsState.units[unitID].wallDataID = 0;
+        DAT_PathFindingState.updatePathLinkagesInAllEightDirections(DAT_UnitsState.units[unitID].y, tile);
+        DAT_UnitsState.units[unitID].laddermanIsInPosition = 0;
     }
 
 }

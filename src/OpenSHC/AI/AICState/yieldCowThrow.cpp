@@ -10,16 +10,14 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CFF60
     BOOLEnum AICState::yieldCowThrow(int playerID)
     {
-        int const aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
+        int const aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (aiType != AITA_NULL) {
             int const aicIndex = aiType - 1;
-            if (DAT_GameState::instance.mapAndTime.skirmishNoCowThrowing == 0
-                && this->aics[aicIndex].CowThrowInterval != 0
-                && DAT_GameState::instance.playerDataArray[playerID].availableCows > 0) {
-                DAT_GameState::instance.playerDataArray[playerID].aiCowThrowCounter++;
-                if (DAT_GameState::instance.playerDataArray[playerID].aiCowThrowCounter
-                    > this->aics[aicIndex].CowThrowInterval) {
-                    DAT_GameState::instance.playerDataArray[playerID].aiCowThrowCounter = 0;
+            if (DAT_GameState.mapAndTime.skirmishNoCowThrowing == 0 && this->aics[aicIndex].CowThrowInterval != 0
+                && DAT_GameState.playerDataArray[playerID].availableCows > 0) {
+                DAT_GameState.playerDataArray[playerID].aiCowThrowCounter++;
+                if (DAT_GameState.playerDataArray[playerID].aiCowThrowCounter > this->aics[aicIndex].CowThrowInterval) {
+                    DAT_GameState.playerDataArray[playerID].aiCowThrowCounter = 0;
                     return TRUE;
                 }
             }

@@ -15,13 +15,13 @@ namespace Map {
         int TribesState::getAvailableTribeID(int playerID)
         {
             int tribeID;
-            if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
                 tribeID = 0;
-                for (DAT_CurrentTribeID::instance = countof(this->tribes) - 1; DAT_CurrentTribeID::instance > 0;
-                    --DAT_CurrentTribeID::instance) {
-                    if (this->tribes[DAT_CurrentTribeID::instance].tribeState == Map::Enums::TS_UNUSED
-                        && this->tribes[DAT_CurrentTribeID::instance].time == 0) {
-                        tribeID = DAT_CurrentTribeID::instance;
+                for (OpenSHC::DAT_CurrentTribeID = countof(this->tribes) - 1; OpenSHC::DAT_CurrentTribeID > 0;
+                    --OpenSHC::DAT_CurrentTribeID) {
+                    if (this->tribes[OpenSHC::DAT_CurrentTribeID].tribeState == Map::Enums::TS_UNUSED
+                        && this->tribes[OpenSHC::DAT_CurrentTribeID].time == 0) {
+                        tribeID = OpenSHC::DAT_CurrentTribeID;
                         break;
                     }
                 }
@@ -31,17 +31,17 @@ namespace Map {
                 this->tribes[tribeID].time = 1;
                 return tribeID;
             }
-            for (tribeID = countof(this->tribes) - playerID, DAT_CurrentTribeID::instance = tribeID; tribeID > 0;
-                tribeID -= 8, DAT_CurrentTribeID::instance = tribeID) {
-                if (this->tribes[DAT_CurrentTribeID::instance].tribeState == Map::Enums::TS_UNUSED
-                    && this->tribes[DAT_CurrentTribeID::instance].time == 0) {
+            for (tribeID = countof(this->tribes) - playerID, OpenSHC::DAT_CurrentTribeID = tribeID; tribeID > 0;
+                tribeID -= 8, OpenSHC::DAT_CurrentTribeID = tribeID) {
+                if (this->tribes[OpenSHC::DAT_CurrentTribeID].tribeState == Map::Enums::TS_UNUSED
+                    && this->tribes[OpenSHC::DAT_CurrentTribeID].time == 0) {
                     break;
                 }
             }
             if (tribeID <= 0) {
                 return 0;
             }
-            this->tribes[tribeID].time = DAT_GameCore::instance.mapTimeInTicks + 400;
+            this->tribes[tribeID].time = DAT_GameCore.mapTimeInTicks + 400;
             return tribeID;
         }
 

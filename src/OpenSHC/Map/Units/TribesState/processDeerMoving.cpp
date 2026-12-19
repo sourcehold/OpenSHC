@@ -25,27 +25,26 @@ namespace Map {
         void TribesState::processDeerMoving(int tribeID)
         {
             int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
-            int const marshTiles = DAT_WildlifeState::instance
-                                       .grid[DAT_UnitsState::instance.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
-                                            [DAT_UnitsState::instance.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
+            int const marshTiles = DAT_WildlifeState
+                                       .grid[DAT_UnitsState.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
+                                            [DAT_UnitsState.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
                                        .marshTiles;
-            int const rockyTiles = DAT_WildlifeState::instance
-                                       .grid[DAT_UnitsState::instance.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
-                                            [DAT_UnitsState::instance.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
+            int const rockyTiles = DAT_WildlifeState
+                                       .grid[DAT_UnitsState.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
+                                            [DAT_UnitsState.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
                                        .rockyTiles;
-            int const predatorCount
-                = DAT_WildlifeState::instance
-                      .grid[DAT_UnitsState::instance.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
-                           [DAT_UnitsState::instance.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
-                      .field_0x48
-                + DAT_WildlifeState::instance
-                      .grid[DAT_UnitsState::instance.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
-                           [DAT_UnitsState::instance.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
+            int const predatorCount = DAT_WildlifeState
+                                          .grid[DAT_UnitsState.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
+                                               [DAT_UnitsState.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
+                                          .field_0x48
+                + DAT_WildlifeState
+                      .grid[DAT_UnitsState.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
+                           [DAT_UnitsState.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
                       .lionCount;
             short const size = this->tribes[tribeID].size;
             this->tribes[tribeID].unkIsAnimalTribe = TRUE;
             if (size > 30) {
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::trimTribeToSize, this)(tribeID, 30);
+                this->trimTribeToSize(tribeID, 30);
                 this->tribes[tribeID].herdMinSize = 15;
                 this->tribes[tribeID].herdMaxSize = 60;
             } else {
@@ -55,12 +54,10 @@ namespace Map {
             if (predatorCount != 0 && this->tribes[tribeID].predatorNearby == 0) {
                 this->tribes[tribeID].predatorNearby = 1;
             }
-            if (MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnDeerLionOrRabbit, this)(
-                    tribeID, 100, Map::Units::UT_ANTELOPESHDEER)) {
-                MACRO_CALL_MEMBER(Map::WildlifeState_Func::findAndSetNewRallyPointForDeerAndLions,
-                    DAT_WildlifeState::ptr)(tribeID, 2, 0);
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::standUpAllTribeUnits, this)(tribeID);
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(tribeID,
+            if (this->spawnDeerLionOrRabbit(tribeID, 100, Map::Units::UT_ANTELOPESHDEER)) {
+                DAT_WildlifeState.findAndSetNewRallyPointForDeerAndLions(tribeID, 2, 0);
+                this->standUpAllTribeUnits(tribeID);
+                this->giveTribeMoveInstruction(tribeID,
                     this->tribes[tribeID].rallyPointArray[this->tribes[tribeID].currentRallyPointIndex][0],
                     this->tribes[tribeID].rallyPointArray[this->tribes[tribeID].currentRallyPointIndex][1], 0, 0,
                     Map::Units::Instructions::UMSE_0);
@@ -74,36 +71,31 @@ namespace Map {
             if (this->tribes[tribeID].initialMoveOrderGiven == Map::Units::Enums::TIMS_NOT_GIVEN) {
                 int const unitID = this->tribes[tribeID].selectionTargetUnitID;
                 this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_GIVEN;
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(tribeID,
-                    DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 0, 0,
-                    Map::Units::Instructions::UMSE_0);
+                this->giveTribeMoveInstruction(tribeID, DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
+                    0, 0, Map::Units::Instructions::UMSE_0);
                 this->tribes[tribeID].tribeBehaviorType = Map::Units::STBT_1;
                 return;
             }
-            if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
+            if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
                 this->tribes[tribeID].unknownCounter01 = 0;
                 return;
             }
             short const predatorNearby = this->tribes[tribeID].predatorNearby;
             if (predatorNearby != 0) {
                 if (predatorNearby == 1) {
-                    MACRO_CALL_MEMBER(Map::WildlifeState_Func::findAndSetNewRallyPointForDeerAndLions,
-                        DAT_WildlifeState::ptr)(tribeID, 5, 0);
+                    DAT_WildlifeState.findAndSetNewRallyPointForDeerAndLions(tribeID, 5, 0);
                     if (this->tribes[tribeID].rallyPointCount <= 0) {
-                        MACRO_CALL_MEMBER(Map::WildlifeState_Func::findAndSetNewRallyPointForDeerAndLions,
-                            DAT_WildlifeState::ptr)(tribeID, 5, 1);
+                        DAT_WildlifeState.findAndSetNewRallyPointForDeerAndLions(tribeID, 5, 1);
                     }
                     if (this->tribes[tribeID].rallyPointCount > 0) {
                         int const unitID = this->tribes[tribeID].selectionTargetUnitID;
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                            DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
-                            DE::SHCDE::FX_DEER_RUN);
-                        MACRO_CALL_MEMBER(
-                            Map::Units::TribesState_Func::giveUnitSelectionMoveInstructionNoMatchedSpeed, this)(tribeID,
+                        DAT_SFXState.playSFXAtLocation(
+                            DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, DE::SHCDE::FX_DEER_RUN);
+                        this->giveUnitSelectionMoveInstructionNoMatchedSpeed(tribeID,
                             this->tribes[tribeID].rallyPointArray[this->tribes[tribeID].rallyPointCount - 1][0],
                             this->tribes[tribeID].rallyPointArray[this->tribes[tribeID].rallyPointCount - 1][1], 0, 0);
                     } else {
-                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::scatterTribeUnitsRandomly, this)(tribeID);
+                        this->scatterTribeUnitsRandomly(tribeID);
                     }
                 }
                 ++this->tribes[tribeID].predatorNearby;
@@ -123,15 +115,13 @@ namespace Map {
                 if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter
                     >= this->tribes[tribeID].wanderIntervalTicks) {
                     this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    this->tribes[tribeID].wanderIntervalTicks = (4 - (SEC_RNG::instance.currentNumber2 & 3)) * 200;
+                    this->tribes[tribeID].wanderIntervalTicks = (4 - (SEC_RNG.currentNumber2 & 3)) * 200;
                     if (this->tribes[tribeID].rallyPointCount <= 0) {
-                        MACRO_CALL_MEMBER(Map::WildlifeState_Func::findAndSetNewRallyPointForDeerAndLions,
-                            DAT_WildlifeState::ptr)(tribeID, 5, 0);
+                        DAT_WildlifeState.findAndSetNewRallyPointForDeerAndLions(tribeID, 5, 0);
                         return;
                     }
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::standUpAllTribeUnits, this)(tribeID);
-                    MACRO_CALL_MEMBER(
-                        Map::Units::TribesState_Func::giveUnitSelectionMoveInstructionNoMatchedSpeed, this)(tribeID,
+                    this->standUpAllTribeUnits(tribeID);
+                    this->giveUnitSelectionMoveInstructionNoMatchedSpeed(tribeID,
                         this->tribes[tribeID].rallyPointArray[this->tribes[tribeID].currentRallyPointIndex][0],
                         this->tribes[tribeID].rallyPointArray[this->tribes[tribeID].currentRallyPointIndex][1], 0, 0);
                     ++this->tribes[tribeID].currentRallyPointIndex;

@@ -7,10 +7,7 @@ namespace OpenSHC {
 namespace Global {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0059CCFC
-    void Init::Constructor_CreateLocaleMemoryRelated()
-    {
-        MACRO_CALL(OS_Func::_atexit)(Meta_Func::Destructor_0059d7d4::get());
-    }
+    void Init::Constructor_CreateLocaleMemoryRelated() { OS::_atexit(&Meta::Destructor_0059d7d4); }
 
 }
 }

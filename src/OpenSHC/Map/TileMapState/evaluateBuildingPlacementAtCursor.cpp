@@ -39,8 +39,7 @@ namespace Map {
     void TileMapState::evaluateBuildingPlacementAtCursor(int playerID, uint x, uint y)
     {
         int moatTile = 0;
-        bool const valid = x <= MC_MAP_XY_LIMIT_INCLUSIVE && y <= MC_MAP_XY_LIMIT_INCLUSIVE
-            && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+        bool const valid = DAT_ViewportRenderState.xyAreValid(x, y);
         if (!valid) {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
@@ -48,46 +47,41 @@ namespace Map {
         uint anchorX = x;
         uint anchorY = y;
         this->buildingPlacementFail = BPFS_NONE;
-        int wallTile = DAT_ViewportRenderState::instance.viewportState.cursorWallTile;
-        if (DAT_ViewportRenderState::instance.viewportState.field_0x3c != 0) {
-            moatTile = DAT_ViewportRenderState::instance.viewportState.cursorTile;
-            this->savedCursorTile = DAT_ViewportRenderState::instance.viewportState.cursorTile;
+        int wallTile = DAT_ViewportRenderState.viewportState.cursorWallTile;
+        if (DAT_ViewportRenderState.viewportState.field_0x3c != 0) {
+            moatTile = DAT_ViewportRenderState.viewportState.cursorTile;
+            this->savedCursorTile = DAT_ViewportRenderState.viewportState.cursorTile;
         }
 
         int buildingID;
         if (this->flatViewToggleValue1 != 0) {
-            buildingID = this->BuildingLayer[DAT_ViewportRenderState::instance.viewportState.mouseFlatTile];
+            buildingID = this->BuildingLayer[DAT_ViewportRenderState.viewportState.mouseFlatTile];
             wallTile = 0;
-            if ((DAT_TileMapState::instance.LogicLayer[DAT_ViewportRenderState::instance.viewportState.mouseFlatTile]
-                    & L_WALL_OR_GATEHOUSE)
+            if ((DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseFlatTile] & L_WALL_OR_GATEHOUSE)
                     != 0
-                && ((DAT_TileMapState::instance
-                            .LogicLayer[DAT_ViewportRenderState::instance.viewportState.mouseFlatTile]
-                        & L_STOCKPILEUnk)
+                && ((DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseFlatTile] & L_STOCKPILEUnk)
                         == 0
                     || buildingID == 0)) {
-                wallTile = DAT_ViewportRenderState::instance.viewportState.mouseFlatTile;
-                DAT_ViewportRenderState::instance.viewportState.cursorWallTile = wallTile;
+                wallTile = DAT_ViewportRenderState.viewportState.mouseFlatTile;
+                DAT_ViewportRenderState.viewportState.cursorWallTile = wallTile;
             }
         } else {
-            buildingID = DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID;
+            buildingID = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
         }
         if (buildingID != 0) {
-            anchorX = DAT_BuildingsState::instance.buildings[buildingID].x;
-            anchorY = DAT_BuildingsState::instance.buildings[buildingID].y;
+            anchorX = DAT_BuildingsState.buildings[buildingID].x;
+            anchorY = DAT_BuildingsState.buildings[buildingID].y;
         }
 
-        int const enemyDistance
-            = DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY ? 15 : 30;
-        if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
-            && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-            && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isEnemyTooCloseUnk,
-                DAT_PathFindingState::ptr)(playerID, anchorX, anchorY, enemyDistance)) {
+        int const enemyDistance = DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY ? 15 : 30;
+        if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
+            && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
+            && DAT_PathFindingState.isEnemyTooCloseUnk(playerID, anchorX, anchorY, enemyDistance)) {
             this->demolishBlocked = 1;
             this->buildingPlacementFail = BPFS_BLOCKED;
             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_20;
             if (buildingID != 0) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].owner == playerID || playerID == 0) {
+                if (DAT_BuildingsState.buildings[buildingID].owner == playerID || playerID == 0) {
                     return;
                 }
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE;
@@ -102,13 +96,12 @@ namespace Map {
                 return;
             }
             if (moatTile > 0 && (this->LogicLayer[moatTile] & L_MOAT) != 0) {
-                int const moatID
-                    = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::returnOwnedMoatAtTile, this)(moatTile);
+                int const moatID = this->returnOwnedMoatAtTile(moatTile);
                 if (moatID == 0) {
                     return;
                 }
-                if (DAT_GameState::instance.mapAndTime.playerTeams[this->moats[moatID].owner]
-                    == DAT_GameState::instance.mapAndTime.playerTeams[playerID]) {
+                if (DAT_GameState.mapAndTime.playerTeams[this->moats[moatID].owner]
+                    == DAT_GameState.mapAndTime.playerTeams[playerID]) {
                     return;
                 }
             }
@@ -116,18 +109,17 @@ namespace Map {
             return;
         }
 
-        if (DAT_ViewportRenderState::instance.viewportState.somePitchDitchID != 0) {
-            if (this->pitchDitches[DAT_ViewportRenderState::instance.viewportState.somePitchDitchID].owner
-                == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                this->cursorTargetID = -DAT_ViewportRenderState::instance.viewportState.somePitchDitchID;
+        if (DAT_ViewportRenderState.viewportState.somePitchDitchID != 0) {
+            if (this->pitchDitches[DAT_ViewportRenderState.viewportState.somePitchDitchID].owner
+                == DAT_GameSynchronyState.currentPlayerSlotID) {
+                this->cursorTargetID = -DAT_ViewportRenderState.viewportState.somePitchDitchID;
                 return;
             }
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
 
-        if (buildingID <= 0
-            || (DAT_BuildingsState::instance.buildings[buildingID].owner != playerID && playerID != 0)) {
+        if (buildingID <= 0 || (DAT_BuildingsState.buildings[buildingID].owner != playerID && playerID != 0)) {
             this->buildingPlacementFail = BPFS_BLOCKED;
         }
 
@@ -156,13 +148,12 @@ namespace Map {
                 if (this->placementOnWall) {
                     this->buildingPlacementFail = BPFS_BLOCKED;
                 } else {
-                    int const moatID
-                        = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::returnOwnedMoatAtTile, this)(moatTile);
+                    int const moatID = this->returnOwnedMoatAtTile(moatTile);
                     if (moatID == 0) {
                         return;
                     }
-                    if (DAT_GameState::instance.mapAndTime.playerTeams[this->moats[moatID].owner]
-                        != DAT_GameState::instance.mapAndTime.playerTeams[playerID]) {
+                    if (DAT_GameState.mapAndTime.playerTeams[this->moats[moatID].owner]
+                        != DAT_GameState.mapAndTime.playerTeams[playerID]) {
                         return;
                     }
                     this->buildingPlacementFail = BPFS_NONE;
@@ -181,10 +172,10 @@ namespace Map {
             this->buildingPlacementFail = BPFS_BLOCKED;
         }
         if (buildingID != 0) {
-            bool const isRegularGame = DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
-                && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT;
+            bool const isRegularGame = DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
+                && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT;
             if (isRegularGame) {
-                switch (DAT_BuildingsState::instance.buildings[buildingID].buildingType) {
+                switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
                 case OpenSHC::Map::Buildings::BT_UNKNOWN1:
                 case OpenSHC::Map::Buildings::BT_MANORHOUSE:
                 case OpenSHC::Map::Buildings::BT_STONEKEEP:
@@ -197,9 +188,8 @@ namespace Map {
                 case OpenSHC::Map::Buildings::BT_POND:
                     this->buildingPlacementFail = BPFS_BLOCKED;
                 }
-            } else if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                    == OpenSHC::Map::Buildings::BT_SIGNPOST) {
+            } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
+                if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_SIGNPOST) {
                     this->buildingPlacementFail = BPFS_BLOCKED;
                 }
             }
@@ -209,18 +199,16 @@ namespace Map {
             }
         }
 
-        if ((this->LogicLayer[DAT_BuildingsState::instance.buildings[buildingID].currentTilePositionAdjusted]
+        if ((this->LogicLayer[DAT_BuildingsState.buildings[buildingID].currentTilePositionAdjusted]
                 & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE))
                 == 0
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                != OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                != OpenSHC::Map::Buildings::BT_GATEHOUSESMALL
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_WOODGATE1
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_WOODGATE2
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_KEEPDOOR
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_DRAWBRIDGE
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_KILLINGPIT
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSESMALL
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_WOODGATE1
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_WOODGATE2
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_KEEPDOOR
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_DRAWBRIDGE
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_KILLINGPIT
             && !this->placementOnWall && !this->placementOnMoat) {
             this->buildingPlacementFail = BPFS_BLOCKED;
         }

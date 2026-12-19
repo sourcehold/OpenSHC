@@ -33,132 +33,116 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041F3B0
     void Buildings::UpdateCatapultBuilding()
     {
-        int const owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
+        int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
         // nof_tribes is declared byte, but the original reads it signed
-        if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].attackWave > 0
-            && DAT_GameSynchronyState::instance.currentGameMode == 0
-            && (char)DAT_TroopValueState::instance.attackInfo
-                    .nof_tribes[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].attackWave]
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].attackWave > 0
+            && DAT_GameSynchronyState.currentGameMode == 0
+            && (char)DAT_TroopValueState.attackInfo
+                    .nof_tribes[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].attackWave]
                 <= 0) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].logicalState
-                = OpenSHC::Map::Buildings::BLS_REMOVE;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].logicalState = OpenSHC::Map::Buildings::BLS_REMOVE;
         }
-        if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].oldVisualActiveState == -1) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingIsVisuallyActive = 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].playerColorUnk
-                = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 0;
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[owner] != -1) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = 1;
-            } else if (MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::getLordTypeForPlayer,
-                           DAT_GameSynchronyState::ptr)(owner)
-                == 0) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = 3;
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState == -1) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].playerColorUnk
+                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[owner] != -1) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 1;
+            } else if (DAT_GameSynchronyState.getLordTypeForPlayer(owner) == 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 3;
             } else {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = 2;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 2;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].oldVisualActiveState = 0;
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState = 0;
         }
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingProgress
-            += DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].currentEmployeeCount;
-        if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingProgress <= 320) {
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress
+            += DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount;
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress <= 320) {
             return;
         }
-        int const unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner,
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner,
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x * 8,
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y * 8,
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].terrainHeightUnk,
-            OpenSHC::Map::Units::UT_S_CATAPULT);
+        int const unitID = DAT_UnitsState.spawnUnit(DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner,
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner,
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x * 8,
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y * 8,
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].terrainHeightUnk, OpenSHC::Map::Units::UT_S_CATAPULT);
         if (unitID == 0) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingProgress
-                -= DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].currentEmployeeCount;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress
+                -= DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount;
             return;
         }
-        if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].currentEmployeeCount != 2) {
-            for (int i = 0;
-                i < DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].currentEmployeeCount; ++i) {
-                int const workerID
-                    = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerID[i];
-                DAT_UnitsState::instance.units[workerID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
-                DAT_UnitsState::instance.units[workerID].disappearFadeAlphaCountdown = 32;
-                DAT_UnitsState::instance.units[workerID].engineerManningSiegeStateRef_checkType = 254;
-                DAT_UnitsState::instance.units[workerID].cachedState = 0;
-                DAT_UnitsState::instance.units[workerID].totalSizeOfPathPlan = 0;
-                DAT_UnitsState::instance.units[workerID].movementCooldown = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::resetUnitMovementState, DAT_UnitsState::ptr)(
-                    workerID);
-                DAT_UnitsState::instance.units[workerID].targetingType = OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT;
-                DAT_UnitsState::instance.units[workerID].targetedUnitID__OR__engineerMannedSiegeEngineRef = unitID;
-                if (DAT_UnitsState::instance.units[workerID].aiUnitBehaviourType == OpenSHC::AI::AIUBT_HARASS_SIEGE) {
-                    DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType = OpenSHC::AI::AIUBT_SIEGE_01;
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != 2) {
+            for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
+                int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
+                DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                DAT_UnitsState.units[workerID].disappearFadeAlphaCountdown = 32;
+                DAT_UnitsState.units[workerID].engineerManningSiegeStateRef_checkType = 254;
+                DAT_UnitsState.units[workerID].cachedState = 0;
+                DAT_UnitsState.units[workerID].totalSizeOfPathPlan = 0;
+                DAT_UnitsState.units[workerID].movementCooldown = 0;
+                DAT_UnitsState.resetUnitMovementState(workerID);
+                DAT_UnitsState.units[workerID].targetingType = OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT;
+                DAT_UnitsState.units[workerID].targetedUnitID__OR__engineerMannedSiegeEngineRef = unitID;
+                if (DAT_UnitsState.units[workerID].aiUnitBehaviourType == OpenSHC::AI::AIUBT_HARASS_SIEGE) {
+                    DAT_UnitsState.units[unitID].aiUnitBehaviourType = OpenSHC::AI::AIUBT_SIEGE_01;
                 }
             }
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].currentEmployeeCount = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount = 0;
         } else {
-            if (DAT_UnitsState::instance
-                    .units[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerID[0]]
+            if (DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[0]]
                     .aiUnitBehaviourType
                 == OpenSHC::AI::AIUBT_HARASS_SIEGE) {
-                DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType = OpenSHC::AI::AIUBT_SIEGE_01;
+                DAT_UnitsState.units[unitID].aiUnitBehaviourType = OpenSHC::AI::AIUBT_SIEGE_01;
             }
             for (int i = 0; i != 2; ++i) {
-                DAT_UnitsState::instance
-                    .units[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerID[i]]
-                    .state.generic = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i]].state.generic
+                    = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
             }
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::calculatePreferredRelativeOrientation,
-            DAT_DirectionAlgorithmState::ptr)(DAT_UnitsState::instance.units[unitID].x,
-            DAT_UnitsState::instance.units[unitID].y,
-            DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+        DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(DAT_UnitsState.units[unitID].x,
+            DAT_UnitsState.units[unitID].y,
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                 .buildingEntryInfos[BEIE_CAMPGROUND]
                 .xEntry,
-            DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                 .buildingEntryInfos[BEIE_CAMPGROUND]
                 .yEntry);
-        if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[owner] == -1
-            && DAT_GameSynchronyState::instance.currentAIArray[owner] == 0) {
-            DAT_UnitsState::instance.units[unitID].facingDirection = DAT_DirectionAlgorithmState::instance.orientation;
+        if (DAT_GameSynchronyState.currentPlayerFullIDArray[owner] == -1
+            && DAT_GameSynchronyState.currentAIArray[owner] == 0) {
+            DAT_UnitsState.units[unitID].facingDirection = DAT_DirectionAlgorithmState.orientation;
         } else {
-            DAT_UnitsState::instance.units[unitID].facingDirection = 0;
-            if (DAT_GameState::instance.playerDataArray[owner].buildingEntryInfos[BEIE_KEEP].id == 0) {
-                DAT_GameState::instance.playerDataArray[owner].availableCows += 2;
+            DAT_UnitsState.units[unitID].facingDirection = 0;
+            if (DAT_GameState.playerDataArray[owner].buildingEntryInfos[BEIE_KEEP].id == 0) {
+                DAT_GameState.playerDataArray[owner].availableCows += 2;
             }
         }
         // AI tribe type 22 and unit logic state 5 have no constants.
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::addUnitToNewTribe, DAT_TroopValueState::ptr)(
-            unitID, DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].attackWave,
+        DAT_TroopValueState.addUnitToNewTribe(unitID, DAT_BuildingsState.buildings[DAT_CurrentBuildingID].attackWave,
             (OpenSHC::AI::Tribes::AITribeType)22, owner);
-        DAT_UnitsState::instance.units[unitID].logicalState = 5;
-        DAT_UnitsState::instance.units[unitID].unknownSiegeTentRelated02
-            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].unknownSiegeTentRelated01 + 1;
-        if (DAT_GameSynchronyState::instance.currentGameMode == 99) {
-            DAT_UnitsState::instance.units[unitID].siegeTargetPlayerID
-                = DAT_GameState::instance.playerDataArray[owner].attackedPlayerID;
+        DAT_UnitsState.units[unitID].logicalState = 5;
+        DAT_UnitsState.units[unitID].unknownSiegeTentRelated02
+            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unknownSiegeTentRelated01 + 1;
+        if (DAT_GameSynchronyState.currentGameMode == 99) {
+            DAT_UnitsState.units[unitID].siegeTargetPlayerID = DAT_GameState.playerDataArray[owner].attackedPlayerID;
         }
-        short const employeeCount
-            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].currentEmployeeCount;
+        short const employeeCount = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount;
         for (int i = 0; i < employeeCount; ++i) {
-            DAT_UnitsState::instance.units[unitID].manningEngineerRef[i]
-                = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerID[i];
-            DAT_UnitsState::instance.units[unitID].manningEngineerUIDRef[i]
-                = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerUID[i];
+            DAT_UnitsState.units[unitID].manningEngineerRef[i]
+                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
+            DAT_UnitsState.units[unitID].manningEngineerUIDRef[i]
+                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerUID[i];
         }
-        DAT_UnitsState::instance.units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+        DAT_UnitsState.units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
             = employeeCount;
-        if (DAT_GameCore::instance.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU
-            && DAT_CurrentBuildingID::instance == DAT_BuildingsState::instance.menuSelectedBuildingID) {
-            DAT_BuildingsState::instance.siegeEngineCreationRelated01 = 2;
-            DAT_BuildingsState::instance.unitID = unitID;
+        if (DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU
+            && DAT_CurrentBuildingID == DAT_BuildingsState.menuSelectedBuildingID) {
+            DAT_BuildingsState.siegeEngineCreationRelated01 = 2;
+            DAT_BuildingsState.unitID = unitID;
         }
-        DAT_TileMapState::instance.showNoRubbleWhenDestroyingBuilding = 1;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding, DAT_BuildingsState::ptr)(
-            DAT_CurrentBuildingID::instance);
+        DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;
+        DAT_BuildingsState.destroyBuilding(DAT_CurrentBuildingID);
     }
 
 }

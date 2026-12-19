@@ -13,7 +13,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AF630
         DisplayElement* FindDisplayElementWithID(int elementID)
         {
-            for (DisplayElement* element = DAT_PointerToDisplayElementStackTop::instance; element != NULL;
+            for (DisplayElement* element = DAT_PointerToDisplayElementStackTop; element != NULL;
                 element = element->nextDisplayElement_0x20) {
                 if (element->elementID_0x8 == elementID) {
                     return element;

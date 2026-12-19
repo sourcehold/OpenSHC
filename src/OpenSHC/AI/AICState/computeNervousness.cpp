@@ -14,9 +14,8 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D3780
     void AICState::computeNervousness(int playerID)
     {
-        int const troopValueNearKeep
-            = DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueOfTroopsNearKeep[playerID];
-        int const enemyTroopValue = DAT_GameState::instance.playerDataArray[playerID].totalEnemyTroopValue;
+        int const troopValueNearKeep = DAT_TroopValueState.attackInfo.playerTotalTroopValueOfTroopsNearKeep[playerID];
+        int const enemyTroopValue = DAT_GameState.playerDataArray[playerID].totalEnemyTroopValue;
 
         BOOLEnum isNotNervous = TRUE;
         int margin;
@@ -37,14 +36,14 @@ namespace AI {
 
         if (troopValueNearKeep > enemyTroopValue + margin) {
             isNotNervous = FALSE;
-        } else if (!DAT_GameState::instance.playerDataArray[playerID].isNotNervousByEnemyTroopValue) {
-            if (DAT_GameState::instance.playerDataArray[playerID]
-                    .totalEnemyTroopValueByPlayerID[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+        } else if (!DAT_GameState.playerDataArray[playerID].isNotNervousByEnemyTroopValue) {
+            if (DAT_GameState.playerDataArray[playerID]
+                    .totalEnemyTroopValueByPlayerID[DAT_GameSynchronyState.currentPlayerSlotID]
                 > troopValueNearKeep)
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::playNervous1BikFromPlayer, this)(playerID);
-            MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::playRequestHelpBikFromPlayer, this)(playerID);
+                this->playNervous1BikFromPlayer(playerID);
+            this->playRequestHelpBikFromPlayer(playerID);
         }
-        DAT_GameState::instance.playerDataArray[playerID].isNotNervousByEnemyTroopValue = isNotNervous;
+        DAT_GameState.playerDataArray[playerID].isNotNervousByEnemyTroopValue = isNotNervous;
     }
 
 }

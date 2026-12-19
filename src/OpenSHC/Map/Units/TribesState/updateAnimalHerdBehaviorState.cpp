@@ -16,20 +16,18 @@ namespace Map {
                 return;
             }
             for (int unitSelectionIndex = 0; unitSelectionIndex < this->tribes[tribeID].size;) {
-                int const unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
-                    tribeID, unitSelectionIndex);
+                int const unitID = this->getUnitIDForIndexInTribe(tribeID, unitSelectionIndex);
                 // Stepped here, right after the call (in the loop's header, the match is lost).
                 ++unitSelectionIndex;
-                if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                    && !DAT_UnitsState::instance.units[unitID].dying
-                    && DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue == 2) {
-                    int rngBucket = DAT_UnitsState::instance.units[unitID].fixedRng & 7;
+                if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
+                    && !DAT_UnitsState.units[unitID].dying && DAT_UnitsState.units[unitID].antelopeBasedRngValue == 2) {
+                    int rngBucket = DAT_UnitsState.units[unitID].fixedRng & 7;
                     if (rngBucket <= 1) {
-                        DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = 0;
+                        DAT_UnitsState.units[unitID].antelopeBasedRngValue = 0;
                     } else if (rngBucket <= 5) {
-                        DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = 1;
+                        DAT_UnitsState.units[unitID].antelopeBasedRngValue = 1;
                     } else {
-                        DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = 2;
+                        DAT_UnitsState.units[unitID].antelopeBasedRngValue = 2;
                     }
                 }
             }

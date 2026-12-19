@@ -13,32 +13,27 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004591F0
     void GameStateStructures::despawnPeasantOrWorker(int playerID)
     {
-        for (int unitID = 1; unitID < (int)DAT_UnitsState::instance.maxUnitCount; ++unitID) {
-            if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                && DAT_UnitsState::instance.units[unitID].dying == 0
-                && DAT_UnitsState::instance.units[unitID].owner == playerID
-                && DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_PEASANT) {
-                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::clearHiddenFlagAndUpdatePosition, DAT_UnitsState::ptr)(
-                    unitID);
-                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::makeUnitStopWalkingByClearingPathProgressState,
-                    DAT_UnitsState::ptr)(unitID);
-                DAT_UnitsState::instance.units[unitID].state.generic = Map::Units::States::US_DISAPPEAR;
-                DAT_UnitsState::instance.units[unitID].buildingID = 0;
-                DAT_UnitsState::instance.units[unitID].updateTickTracker = 0;
+        for (int unitID = 1; unitID < (int)DAT_UnitsState.maxUnitCount; ++unitID) {
+            if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
+                && DAT_UnitsState.units[unitID].dying == 0 && DAT_UnitsState.units[unitID].owner == playerID
+                && DAT_UnitsState.units[unitID].unitType == Map::Units::UT_PEASANT) {
+                DAT_UnitsState.clearHiddenFlagAndUpdatePosition(unitID);
+                DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(unitID);
+                DAT_UnitsState.units[unitID].state.generic = Map::Units::States::US_DISAPPEAR;
+                DAT_UnitsState.units[unitID].buildingID = 0;
+                DAT_UnitsState.units[unitID].updateTickTracker = 0;
                 return;
             }
         }
         int despawnUnitID = 0;
         int highestPriority = 0;
-        for (int unitID = 1; unitID < (int)DAT_UnitsState::instance.maxUnitCount; ++unitID) {
-            if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                && DAT_UnitsState::instance.units[unitID].dying == 0
-                && DAT_UnitsState::instance.units[unitID].owner == playerID
-                && DAT_UnitsState::instance.units[unitID].isSelectable_OR_matchTime == 0
-                && DAT_UnitsState::instance.units[unitID].field_0x90 == 0
-                && DAT_UnitsState::instance.units[unitID].isStalked == 0) {
+        for (int unitID = 1; unitID < (int)DAT_UnitsState.maxUnitCount; ++unitID) {
+            if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
+                && DAT_UnitsState.units[unitID].dying == 0 && DAT_UnitsState.units[unitID].owner == playerID
+                && DAT_UnitsState.units[unitID].isSelectable_OR_matchTime == 0
+                && DAT_UnitsState.units[unitID].field_0x90 == 0 && DAT_UnitsState.units[unitID].isStalked == 0) {
                 int despawnPriority;
-                switch (DAT_UnitsState::instance.units[unitID].unitType) {
+                switch (DAT_UnitsState.units[unitID].unitType) {
                 case Map::Units::UT_WHEATFARMER:
                     despawnPriority = 4;
                     break;
@@ -115,13 +110,11 @@ namespace Game {
             }
         }
         if (despawnUnitID != 0) {
-            MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::clearHiddenFlagAndUpdatePosition, DAT_UnitsState::ptr)(
-                despawnUnitID);
-            MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::makeUnitStopWalkingByClearingPathProgressState,
-                DAT_UnitsState::ptr)(despawnUnitID);
-            DAT_UnitsState::instance.units[despawnUnitID].state.generic = Map::Units::States::US_DISAPPEAR;
-            DAT_UnitsState::instance.units[despawnUnitID].buildingID = 0;
-            DAT_UnitsState::instance.units[despawnUnitID].updateTickTracker = 0;
+            DAT_UnitsState.clearHiddenFlagAndUpdatePosition(despawnUnitID);
+            DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(despawnUnitID);
+            DAT_UnitsState.units[despawnUnitID].state.generic = Map::Units::States::US_DISAPPEAR;
+            DAT_UnitsState.units[despawnUnitID].buildingID = 0;
+            DAT_UnitsState.units[despawnUnitID].updateTickTracker = 0;
         }
     }
 

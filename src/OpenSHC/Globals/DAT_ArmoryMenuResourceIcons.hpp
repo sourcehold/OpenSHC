@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00617F70
-// StructResolver::Instance<int [8],6389616>::instance
+// OpenSHC::DAT_ArmoryMenuResourceIcons
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(int[8], false, Address::SHC_3BB0A8C1_0x00617F70) DAT_ArmoryMenuResourceIcons;
+extern int DAT_ArmoryMenuResourceIcons[8];
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00617F70);

@@ -14,17 +14,16 @@ namespace UI {
             int* rowIndents;
             switch (roundingLevel) {
             case OpenSHC::UI::Enums::RBERL_SLIGHT:
-                rowIndents = DAT_TextInputDefinedData::instance.field_0x0;
+                rowIndents = DAT_TextInputDefinedData.field_0x0;
                 break;
             case OpenSHC::UI::Enums::RBERL_STRONG:
-                rowIndents = DAT_TextInputDefinedData::instance.field_0x2c;
+                rowIndents = DAT_TextInputDefinedData.field_0x2c;
                 break;
             default:
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::setupPencilSurface, this)();
-            if (!MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::setupPencil, this)(
-                    left, top, right, bottom, color)) {
+            this->setupPencilSurface();
+            if (!this->setupPencil(left, top, right, bottom, color)) {
                 return;
             }
             // Too low for both rounded ends
@@ -36,19 +35,19 @@ namespace UI {
             for (int row = 0; row < roundingLevel && this->currentHeight_0x2c >= 0; ++row) {
                 this->drawStartX = rowIndents[row] + startX;
                 this->drawEndX = endX - rowIndents[row];
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHorizontalLine, this)();
+                this->drawHorizontalLine();
                 --this->currentHeight_0x2c;
                 ++this->drawStartY;
             }
             this->drawStartX = startX;
             this->drawEndX = endX;
             for (; this->currentHeight_0x2c >= roundingLevel; --this->currentHeight_0x2c, ++this->drawStartY) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHorizontalLine, this)();
+                this->drawHorizontalLine();
             }
             for (int row = roundingLevel - 1; row >= 0 && this->currentHeight_0x2c >= 0; --row) {
                 this->drawStartX = rowIndents[row] + startX;
                 this->drawEndX = endX - rowIndents[row];
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHorizontalLine, this)();
+                this->drawHorizontalLine();
                 --this->currentHeight_0x2c;
                 ++this->drawStartY;
             }

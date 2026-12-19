@@ -17,12 +17,10 @@ namespace UI {
         this->ucPtrStruct.ucArrayPointer = ucPtr;
         this->pointerToMenuIDMenuElementAddressMap = menuIDMenuElementAddressPair;
         for (MenuIDMenuElementAddressPair* pair = menuIDMenuElementAddressPair; pair->menuID != -1; ++pair) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Menu_Func::loadMenuElements, pair->menuAddress)(0);
+            pair->menuAddress->loadMenuElements(0);
         }
-        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::prepareButtonAndAlphaSurface,
-            AlphaAndButtonSurfaceObj::ptr)();
-        MACRO_CALL_MEMBER(
-            OpenSHC::UI::MenuModalComposition_Func::loadAllMenuElementsOfMenuModals, DAT_MenuModalComposition1::ptr)();
+        AlphaAndButtonSurfaceObj.prepareButtonAndAlphaSurface();
+        DAT_MenuModalComposition1.loadAllMenuElementsOfMenuModals();
     }
 
 }

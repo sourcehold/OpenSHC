@@ -9,16 +9,3 @@
 #pragma once
 
 #include "OpenSHC/UI/MenuItems/NetworkSessions.hpp"
-namespace OpenSHC {
-namespace UI {
-    namespace MenuItems {
-        namespace NetworkSessions_Func {
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x0047C670,
-                &OpenSHC::UI::MenuItems::NetworkSessions::MenuItemRenderFunction_NetworkSessions_Buttons)
-            MenuItemRenderFunction_NetworkSessions_Buttons;
-
-        } // namespace NetworkSessions_Func
-    } // namespace MenuItems
-} // namespace UI
-} // namespace OpenSHC

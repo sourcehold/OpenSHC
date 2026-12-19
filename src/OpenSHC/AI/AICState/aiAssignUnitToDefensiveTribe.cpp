@@ -13,14 +13,14 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D2790
     void AICState::aiAssignUnitToDefensiveTribe(int unitID)
     {
-        int owner = DAT_UnitsState::instance.units[unitID].owner;
-        if (DAT_GameState::instance.playerDataArray[owner].aiType == AITA_NULL)
+        int owner = DAT_UnitsState.units[unitID].owner;
+        if (DAT_GameState.playerDataArray[owner].aiType == AITA_NULL)
             return;
 
-        DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType = 2;
-        int tribeID = MACRO_CALL_MEMBER(AICState_Func::getDefensiveTribeForUnit, this)(owner, unitID);
+        DAT_UnitsState.units[unitID].aiUnitBehaviourType = 2;
+        int tribeID = this->getDefensiveTribeForUnit(owner, unitID);
         if (tribeID != 0)
-            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(unitID, tribeID);
+            DAT_TribesState.addUnitToTribe(unitID, tribeID);
     }
 }
 }

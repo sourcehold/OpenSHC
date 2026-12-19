@@ -19,14 +19,12 @@ namespace UI {
         void IdentityOptions::MenuItemActionHandler_IdentityOptions_Confirm(int button, ...)
         {
             if (button == 17) {
-                DAT_UserTextHandlerState::instance.allowUserTextInput = 0;
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
-                    Text::TAIT_NINE__FILTER_B);
-                DAT_UserTextHandlerState::instance.allowUserTextInput = 1;
-                MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::popModalDialog, DAT_MenuTextInputState::ptr)();
-                if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Synchrony::GCT_UNKNOWN_96);
+                DAT_UserTextHandlerState.allowUserTextInput = 0;
+                DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_NINE__FILTER_B);
+                DAT_UserTextHandlerState.allowUserTextInput = 1;
+                DAT_MenuTextInputState.popModalDialog();
+                if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_UNKNOWN_96);
                 }
             }
         }

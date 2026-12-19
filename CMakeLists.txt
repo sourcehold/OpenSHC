@@ -49,23 +49,29 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 set(CMAKE_CXX_FLAGS "/W3 /EHsc /D \"WIN32\" /D \"_WINDOWS\"")
 set(CMAKE_CXX_FLAGS_DEBUG "/Gm /Zi /Od /D \"_DEBUG\"")
-set(CMAKE_CXX_FLAGS_RELEASE "/O2 /D \"NDEBUG\"")
-set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "/Zi /O2 /D \"NDEBUG\"")
+# /Ob1: inline only what is declared inline or defined in a class. The original does not inline one game function into
+# another, even where the two share a translation unit; /O2's default /Ob2 would.
+set(CMAKE_CXX_FLAGS_RELEASE "/O2 /Ob1 /D \"NDEBUG\"")
+set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "/Zi /O2 /Ob1 /D \"NDEBUG\"")
 set(CMAKE_CXX_FLAGS_MINSIZEREL "/Os /D \"NDEBUG\"")
 
+# Without /debug the linker defaults to /OPT:REF and /OPT:ICF, which break the import tables of the dlltool-made
+# binkw32.lib and Mss32.lib (dependencies/recreated): their .idata pieces are not COMDATs, so the address tables are
+# dropped or folded while the descriptors stay, and the exe imports comdlg32's functions from binkw32.dll. Release and
+# MinSizeRel therefore spell out what /debug implies for the other two.
 set(CMAKE_EXE_LINKER_FLAGS "/machine:I386")
 set(CMAKE_EXE_LINKER_FLAGS_DEBUG "/incremental:yes /debug")
-set(CMAKE_EXE_LINKER_FLAGS_RELEASE "/incremental:no")
+set(CMAKE_EXE_LINKER_FLAGS_RELEASE "/incremental:no /OPT:NOREF /OPT:NOICF")
 set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug")
-set(CMAKE_EXE_LINKER_FLAGS_MINSIZEREL "/incremental:no")
+set(CMAKE_EXE_LINKER_FLAGS_MINSIZEREL "/incremental:no /OPT:NOREF /OPT:NOICF")
 
 set(CMAKE_STATIC_LINKER_FLAGS "/machine:I386")
 
 set(CMAKE_SHARED_LINKER_FLAGS "/machine:I386")
 set(CMAKE_SHARED_LINKER_FLAGS_DEBUG "/incremental:yes /debug")
-set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "/incremental:no")
+set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "/incremental:no /OPT:NOREF /OPT:NOICF")
 set(CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug")
-set(CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL "/incremental:no")
+set(CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL "/incremental:no /OPT:NOREF /OPT:NOICF")
 
 message(STATUS "CMAKE_C_FLAGS is ${CMAKE_C_FLAGS}")
 message(STATUS "CMAKE_C_FLAGS_RELWITHDEBINFO is ${CMAKE_C_FLAGS_RELWITHDEBINFO}")
@@ -94,32 +100,18 @@ add_library(pklib ${PKLIB_SOURCES})
 include_directories(${CMAKE_SOURCE_DIR}/dependencies/pklib)
 link_libraries(pklib)
 
-# Handle lua and ucp3 dynamic libs for DLL target
-# TODO?: Would it make any sense at this stage to only add them to the dll?
-include_directories(
-    ${CMAKE_SOURCE_DIR}/dependencies/ucp3/include
-    ${CMAKE_SOURCE_DIR}/dependencies/lua/include
-)
-link_directories(
-    ${CMAKE_SOURCE_DIR}/dependencies/ucp3/lib
-    ${CMAKE_SOURCE_DIR}/dependencies/lua/lib
-)
-link_libraries(
-    ucp3
-    lua
-)
-
-
 # Make src/ a valid include directory
 include_directories(
     ${CMAKE_SOURCE_DIR}/src
 )
 
-# Include core source and precomp header
+# Include precomp header
 set(PCH_FILE ${CMAKE_SOURCE_DIR}/src/precomp/pch.h)
-file_dependent_read_list("${CMAKE_SOURCE_DIR}/cmake/core-sources.txt" CORE_SOURCES)
 
 # Include openshc source files or local alternative
+# cmake/openshc-sources.txt lists every source file in link order, which is the original's address order: the functions
+# are laid out as in the original, and the dynamic initializers of the globals run in the original's order, which they
+# depend on (docs/wiki/initialization-order.md). cmake/generate-openshc-sources.py writes the list.
 set(OPENSHC_SOURCES_FILE "${CMAKE_SOURCE_DIR}/cmake/openshc-sources.txt")
 set(OPENSHC_SOURCES_FILE_LOCAL "${CMAKE_SOURCE_DIR}/cmake/openshc-sources.txt.local")
 if(EXISTS "${OPENSHC_SOURCES_FILE_LOCAL}")
@@ -128,6 +120,17 @@ if(EXISTS "${OPENSHC_SOURCES_FILE_LOCAL}")
 else()
     file_dependent_read_list("${OPENSHC_SOURCES_FILE}" OPENSHC_SOURCES)
     file_add_depends("${OPENSHC_SOURCES_FILE_LOCAL}") # Add to notice if it comes into existence
+    # Warn about source files the list misses or no longer has; the build itself only uses the list
+    find_package(Python3 COMPONENTS Interpreter)
+    if(Python3_FOUND)
+        execute_process(
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/generate-openshc-sources.py" --check
+            RESULT_VARIABLE OPENSHC_SOURCES_CHECK
+        )
+        if(NOT OPENSHC_SOURCES_CHECK EQUAL 0)
+            message(WARNING "cmake/openshc-sources.txt is out of date; run python cmake/generate-openshc-sources.py")
+        endif()
+    endif()
 endif()
 
 # Set per file compiler flags, such as /GL
@@ -143,7 +146,9 @@ file_dependent_read_list("${CMAKE_SOURCE_DIR}/cmake/compiler-flags-gl.txt" COMPI
 # On by default in release builds: compile each caller of cmake/function-visibility.txt in one translation unit
 # with the callees whose bodies it must see, instead of relying on /GL. cmake/function-visibility-units.py groups
 # the listed functions and writes one wrapper .cpp per group that #includes its members. The wrappers replace their
-# members in the build, and the members leave the /GL list; the wrappers themselves are built without /GL.
+# members in the build, each in the place of its first member, and the members leave the /GL list; the wrappers
+# themselves are built without /GL.
+# cmake/data-visibility.txt does the same for globals: a global's .cpp joins the unit of the functions listed under it.
 # Debug builds keep one file per function, so breakpoints and edits stay on the members' own files.
 option(OPENSHC_FUNCTION_VISIBILITY_UNITS "Build the function-visibility.txt groups as wrapper units, not /GL" ON)
 if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|RelWithDebInfo|MinSizeRel)$")
@@ -154,21 +159,23 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|Rel
     file(WRITE "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_SOURCES_TEXT}\n")
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt")
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py")
+    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt")
     execute_process(
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py"
             "${CMAKE_SOURCE_DIR}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt"
-            "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_DIR}"
+            "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_DIR}" "${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt"
         RESULT_VARIABLE VISIBILITY_RESULT
     )
     if(NOT VISIBILITY_RESULT EQUAL 0)
         message(FATAL_ERROR "cmake/function-visibility-units.py failed")
     endif()
     include("${VISIBILITY_DIR}/units.cmake")
+    # HEADER_INLINE (src/precomp/CompileMacros.h) is `inline` only when the units are built.
+    add_compile_definitions(OPENSHC_FUNCTION_VISIBILITY_UNITS)
     if(OPENSHC_VISIBILITY_MEMBER_FILES)
-        list(REMOVE_ITEM OPENSHC_SOURCES ${OPENSHC_VISIBILITY_MEMBER_FILES})
         list(REMOVE_ITEM COMPILER_FLAG_GL_FILES ${OPENSHC_VISIBILITY_MEMBER_FILES})
     endif()
-    list(APPEND OPENSHC_SOURCES ${OPENSHC_VISIBILITY_UNIT_FILES})
+    set(OPENSHC_SOURCES ${OPENSHC_VISIBILITY_SOURCES_IN_ORDER})
     # A wrapper of a large unit can exceed the 65,279 sections of a COFF object (C1128); /bigobj only changes the
     # object file format, not the code.
     if(OPENSHC_VISIBILITY_UNIT_FILES)
@@ -180,45 +187,98 @@ if(COMPILER_FLAG_GL_FILES)
     set_source_files_properties(${COMPILER_FLAG_GL_FILES} PROPERTIES COMPILE_OPTIONS /GL)
 endif()
 
+# Changes that are not in the original but let the game run on current Windows, such as the 32-bit display on
+# Windows 8 and later in initializeDirectDraw. The code keeps the original in the #else branch of each
+# #ifdef OPENSHC_COMPATIBILITY, so builds compared with the original leave the option off. It is off by default only in
+# RelWithDebInfo builds, which are what reccmp measures; Debug and Release builds are for running the game.
+if(CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
+    set(OPENSHC_COMPATIBILITY_DEFAULT OFF)
+else()
+    set(OPENSHC_COMPATIBILITY_DEFAULT ON)
+endif()
+option(OPENSHC_COMPATIBILITY "Build the changes that let the game run on current Windows" ${OPENSHC_COMPATIBILITY_DEFAULT})
+if(OPENSHC_COMPATIBILITY)
+    add_compile_definitions(OPENSHC_COMPATIBILITY)
+endif()
+
 
 
 # Create the OpenSHC.exe target, should not require the game
-add_executable(OpenSHC.exe WIN32 src/entry.cpp ${CORE_SOURCES} ${OPENSHC_SOURCES})
+add_executable(OpenSHC.exe WIN32 src/entry.cpp ${OPENSHC_SOURCES})
 set_target_properties(OpenSHC.exe PROPERTIES OUTPUT_NAME ${OPEN_SHC_NAME})
 set_target_properties(OpenSHC.exe PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/EXE")
 target_compile_definitions(OpenSHC.exe PRIVATE OPEN_SHC_EXE)
 target_precompile_headers(OpenSHC.exe PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${PCH_FILE}>)
 
+# The dynamic initializers of the globals must run in the original's order, which only the link order gives
+# (docs/wiki/initialization-order.md). The map file names the functions in the exe's initializer table, and
+# cmake/check-init-order.py fails the build, and deletes the exe, when two of them run in the wrong order.
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(EXE_MAP "${CMAKE_BINARY_DIR}/EXE/OpenSHC.map")
+target_link_options(OpenSHC.exe PRIVATE "/MAP:${EXE_MAP}")
+add_custom_command(TARGET OpenSHC.exe POST_BUILD
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-init-order.py"
+        "${CMAKE_SOURCE_DIR}" "${EXE_MAP}" "$<TARGET_FILE:OpenSHC.exe>"
+    VERBATIM)
+
+# The exe's resources. cmake/make-exe-resources.py writes src/resources/OpenSHC.ico as the icon group 101, which
+# Explorer shows for the exe and WinMain gives the game window, into a .res file the linker takes as an object. The
+# exe also needs the original's other resources: MouseState::loadAndSetCursor loads the static cursors 104, 105 and 114
+# from its own module, and without them the game shows no cursor. So when the original executable is there, the script
+# copies every resource of it but the icons and the manifest (cursors, dialogs, version info), and no game data is
+# committed.
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(EXE_ICON "${CMAKE_SOURCE_DIR}/src/resources/OpenSHC.ico")
+set(EXE_RESOURCES "${CMAKE_BINARY_DIR}/exe-resources.res")
+set(ORIGINAL_EXE "${CRUSADER_DIR}/Stronghold Crusader.exe")
+if(EXISTS "${ORIGINAL_EXE}")
+    set(ORIGINAL_EXE_ARGUMENT "${ORIGINAL_EXE}")
+else()
+    set(ORIGINAL_EXE_ARGUMENT)
+    message(WARNING "${ORIGINAL_EXE} not found: OpenSHC.exe is built without the original's resources (no cursor)")
+endif()
+add_custom_command(OUTPUT "${EXE_RESOURCES}"
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/make-exe-resources.py"
+        "${EXE_RESOURCES}" "${EXE_ICON}" ${ORIGINAL_EXE_ARGUMENT}
+    DEPENDS "${CMAKE_SOURCE_DIR}/cmake/make-exe-resources.py" "${EXE_ICON}" ${ORIGINAL_EXE_ARGUMENT}
+    COMMENT "Writing the resources of OpenSHC.exe"
+    VERBATIM)
+set_source_files_properties("${EXE_RESOURCES}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
+target_sources(OpenSHC.exe PRIVATE "${EXE_RESOURCES}")
 
 
-# Create custom target that pulls in the required dependencies to run the exe
-# NOTE: There seems to be an issue with our naming here, causing the depends to look for "OpenSHC.exe.exe" instead
-add_custom_target(OpenSHC.exe.runnable DEPENDS OpenSHC.exe.exe)
 
-# Checks if a binkw32_real is present and uses this instead
+# Create custom target that prepares the exe for running from its build folder with the game folder as working
+# directory (see .vscode/launch.json). The game reads its data relative to the working directory, and Windows finds
+# binkw32.dll and Mss32.dll there too, so the exe is not copied into the game folder. It must not be: with UCP3
+# installed, the game folder's binkw32.dll is UCP's loader and the original is binkw32_real.dll, so the exe would load
+# UCP. The exe's own folder is searched first, so the original binkw32 is copied next to it in that case.
+add_custom_target(OpenSHC.exe.debug)
+add_dependencies(OpenSHC.exe.debug OpenSHC.exe)
 file_add_depends("${CRUSADER_DIR}/binkw32_real.dll")
 if(EXISTS "${CRUSADER_DIR}/binkw32_real.dll")
-   target_file_copy_if_different(OpenSHC.exe.runnable "${CRUSADER_DIR}/binkw32_real.dll" "$<TARGET_FILE_DIR:OpenSHC.exe>/binkw32.dll")
-else()
-   target_file_copy_if_different(OpenSHC.exe.runnable "${CRUSADER_DIR}/binkw32.dll" "$<TARGET_FILE_DIR:OpenSHC.exe>/binkw32.dll")
+   target_file_copy_if_different(OpenSHC.exe.debug "${CRUSADER_DIR}/binkw32_real.dll" "$<TARGET_FILE_DIR:OpenSHC.exe>/binkw32.dll")
 endif()
-target_file_copy_if_different(OpenSHC.exe.runnable "${CRUSADER_DIR}/Mss32.dll" "$<TARGET_FILE_DIR:OpenSHC.exe>/Mss32.dll")
-
-# shfolder is a normal windows lib, however, the game needs to work with the games version, so we still copy it
-# it should be checked later if the compiler emits a shfolder.dll on its own or if it statically links, which we do not want
-target_file_copy_if_different(OpenSHC.exe.runnable "${CRUSADER_DIR}/shfolder.dll" "$<TARGET_FILE_DIR:OpenSHC.exe>/shfolder.dll")
 
 
-
-# Add the asm file containing the game globals symbols as reference
-set(GAME_SYMBOLS_FILE ${CMAKE_SOURCE_DIR}/src/symbols/data.asm)
 
 # Create the OpenSHC.dll target, should not require the game
-add_library(OpenSHC.dll SHARED src/entry.cpp ${CORE_SOURCES} ${OPENSHC_SOURCES} ${GAME_SYMBOLS_FILE})
+add_library(OpenSHC.dll SHARED src/entry.cpp ${OPENSHC_SOURCES})
 set_target_properties(OpenSHC.dll PROPERTIES OUTPUT_NAME ${OPEN_SHC_NAME})
 set_target_properties(OpenSHC.dll PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/DLL")
-target_compile_definitions(OpenSHC.dll PRIVATE OPEN_SHC_DLL REIMPLEMENTED_CRT=0)
+target_compile_definitions(OpenSHC.dll PRIVATE OPEN_SHC_DLL)
 target_precompile_headers(OpenSHC.dll PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${PCH_FILE}>)
+
+# The DLL is a UCP module, so it alone uses the ucp3 and lua libraries
+target_include_directories(OpenSHC.dll PRIVATE
+    ${CMAKE_SOURCE_DIR}/dependencies/ucp3/include
+    ${CMAKE_SOURCE_DIR}/dependencies/lua/include
+)
+target_link_directories(OpenSHC.dll PRIVATE
+    ${CMAKE_SOURCE_DIR}/dependencies/ucp3/lib
+    ${CMAKE_SOURCE_DIR}/dependencies/lua/lib
+)
+target_link_libraries(OpenSHC.dll PRIVATE ucp3 lua)
 
 # Create custom target that deploys the DLL and the required UCP files to the modules folder
 add_custom_target(OpenSHC.dll.deploy DEPENDS OpenSHC.dll)

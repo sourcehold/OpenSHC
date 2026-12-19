@@ -23,49 +23,38 @@ namespace UI {
         {
             switch (button) {
             case 25:
-                DAT_MenuTextInputState::instance.pendingGameSpeedLevel = DAT_GameCore::instance.gameSpeedLevel;
-                DAT_MenuTextInputState::instance.pendingSettingBubbleHelp = DAT_GameCore::instance.settingBubbleHelp;
-                DAT_MenuTextInputState::instance.pendingUnusedOption1 = DAT_GameCore::instance.unusedOption1;
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
-                    DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_GAMEPLAY_OPTIONS);
+                DAT_MenuTextInputState.pendingGameSpeedLevel = DAT_GameCore.gameSpeedLevel;
+                DAT_MenuTextInputState.pendingSettingBubbleHelp = DAT_GameCore.settingBubbleHelp;
+                DAT_MenuTextInputState.pendingUnusedOption1 = DAT_GameCore.unusedOption1;
+                DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_GAMEPLAY_OPTIONS);
                 return;
             case 4:
-                DAT_MenuTextInputState::instance.menuCurrentlySelectedResolution
-                    = DAT_WindowAndDirectDraw::instance.currentGameResolution;
-                DAT_MenuTextInputState::instance.unknownZoomRelatedFlag01
-                    = DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk;
-                DAT_MenuTextInputState::instance.menuScrollSpeedSetting
-                    = DAT_ScrollingHandler::instance.scrollSpeedSetting_0x38;
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
-                    DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_VIDEO_OPTIONS);
-                DAT_MenuTextInputState::instance.menuCursorType = DAT_MouseState::instance.cursorType;
+                DAT_MenuTextInputState.menuCurrentlySelectedResolution = DAT_WindowAndDirectDraw.currentGameResolution;
+                DAT_MenuTextInputState.unknownZoomRelatedFlag01 = DAT_ViewportRenderState.viewportState.isZoomedOutUnk;
+                DAT_MenuTextInputState.menuScrollSpeedSetting = DAT_ScrollingHandler.scrollSpeedSetting_0x38;
+                DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_VIDEO_OPTIONS);
+                DAT_MenuTextInputState.menuCursorType = DAT_MouseState.cursorType;
                 return;
             case 5:
-                DAT_MenuTextInputState::instance.DAT_GenieVoiceActiveMenuVar = DAT_GameCore::instance.genieVoiceActive;
-                DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar
-                    = (BOOLEnum)DAT_SoundSystemState::instance.soundActiveUnk_0x0;
-                DAT_MenuTextInputState::instance.pendingStreamVolume0 = DAT_SoundSystemState::instance.streamVolume[0];
-                DAT_MenuTextInputState::instance.pendingStreamVolume1 = DAT_SoundSystemState::instance.streamVolume[1];
-                DAT_MenuTextInputState::instance.pendingStreamVolume3 = DAT_SoundSystemState::instance.streamVolume[3];
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
-                    DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_SOUND_OPTIONS);
+                DAT_MenuTextInputState.DAT_GenieVoiceActiveMenuVar = DAT_GameCore.genieVoiceActive;
+                DAT_MenuTextInputState.DAT_SoundActiveMenuVar = (BOOLEnum)DAT_SoundSystemState.soundActiveUnk_0x0;
+                DAT_MenuTextInputState.pendingStreamVolume0 = DAT_SoundSystemState.streamVolume[0];
+                DAT_MenuTextInputState.pendingStreamVolume1 = DAT_SoundSystemState.streamVolume[1];
+                DAT_MenuTextInputState.pendingStreamVolume3 = DAT_SoundSystemState.streamVolume[3];
+                DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_SOUND_OPTIONS);
                 return;
             case 45:
-                DAT_UserTextHandlerState::instance.allowUserTextInput = FALSE;
-                MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
-                    OpenSHC::Text::TAIT_ZERO);
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Text::UserTextHandler_Func::moveCursorToEnd, DAT_UserTextHandlerState::ptr)();
-                DAT_UserTextHandlerState::instance.allowUserTextInput = TRUE;
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
-                    DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_IDENTITY_OPTIONS);
+                DAT_UserTextHandlerState.allowUserTextInput = FALSE;
+                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_ZERO);
+                DAT_UserTextHandlerState.moveCursorToEnd();
+                DAT_UserTextHandlerState.allowUserTextInput = TRUE;
+                DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_IDENTITY_OPTIONS);
                 return;
             case 6:
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
-                    DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_NETWORK_OPTIONS);
+                DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_NETWORK_OPTIONS);
                 return;
             case 17:
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::popModalDialog, DAT_MenuTextInputState::ptr)();
+                DAT_MenuTextInputState.popModalDialog();
                 return;
             }
         }

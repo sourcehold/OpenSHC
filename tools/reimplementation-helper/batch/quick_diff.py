@@ -56,7 +56,7 @@ os.chdir(ROOT)
 ENV = common.build_env()
 ENV['PATH'] = os.path.join(ROOT, 'MSVC1400-SP1', 'Common7', 'IDE') + os.pathsep + ENV['PATH']
 cc = json.load(open('build-RelWithDebInfo/compile_commands.json'))
-cands = [e for e in cc if 'OpenSHC.dll.dir' in e['command'] and '/src/OpenSHC/' in e['file'].replace(chr(92), '/')]
+cands = [e for e in cc if 'OpenSHC.exe.dir' in e['command'] and '/src/OpenSHC/' in e['file'].replace(chr(92), '/')]
 # a /GL object writes no /FA listing, so take the command of a file outside cmake/compiler-flags-gl.txt
 base = ([e for e in cands if ' /GL' not in e['command']] or cands)[0]
 base = dict(base, command=base['command'].replace(' /GL', ''))

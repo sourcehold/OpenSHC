@@ -27,25 +27,24 @@ namespace Map {
                 this->maxEntityCount = entityID + 1;
             }
             this->everyTenTicks = entityID;
-            this->entityArray[entityID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
-            DAT_GameCore::instance.uniqueGameObjectTracker++;
-            this->entityArray[entityID].field_0x34 = DAT_GameCore::instance.mapTimeInTicks;
+            this->entityArray[entityID].uid = DAT_GameCore.uniqueGameObjectTracker;
+            DAT_GameCore.uniqueGameObjectTracker++;
+            this->entityArray[entityID].field_0x34 = DAT_GameCore.mapTimeInTicks;
             this->entityArray[entityID].microX = microX;
             this->entityArray[entityID].microY = microY;
             this->entityArray[entityID].height = height;
             this->entityArray[entityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_SPAWNED_NO_MOVE;
             this->entityArray[entityID].colorUnk = 0;
-            MACRO_CALL_MEMBER(EntityState_Func::drawEntityEffect, this)(
-                entityID, entityType, graphicType1, graphicType2);
+            this->drawEntityEffect(entityID, entityType, graphicType1, graphicType2);
             this->entityArray[entityID].field_0x12 = 0;
             this->entityArray[entityID].unknownAnimationFrameRelated = 0;
             this->entityArray[entityID].blendStrength = 0;
-            MACRO_CALL_MEMBER(EntityState_Func::processEntityHitBuildingOrUnit, this)(entityID);
-            MACRO_CALL_MEMBER(EntityState_Func::calculateEntityDrawOffset, this)(entityID);
-            uint const savedCurrentEntityID = DAT_CurrentEntityID::instance;
-            DAT_CurrentEntityID::instance = entityID;
-            DAT_EntityDefinedData::instance.EntityCallbacks[this->entityArray[entityID].entityType]();
-            DAT_CurrentEntityID::instance = savedCurrentEntityID;
+            this->processEntityHitBuildingOrUnit(entityID);
+            this->calculateEntityDrawOffset(entityID);
+            uint const savedCurrentEntityID = DAT_CurrentEntityID;
+            DAT_CurrentEntityID = entityID;
+            DAT_EntityDefinedData.EntityCallbacks[this->entityArray[entityID].entityType]();
+            DAT_CurrentEntityID = savedCurrentEntityID;
             return entityID;
         }
 

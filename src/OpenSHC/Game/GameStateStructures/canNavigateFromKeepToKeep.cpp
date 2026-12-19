@@ -25,19 +25,17 @@ namespace Game {
             = this->playerDataArray[playerID2].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].tileEntry;
         int const keepTile1
             = this->playerDataArray[playerID1].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].tileEntry;
-        if (DAT_TileMapState::instance.PathConnectionLayer[keepTile2] == 0) {
+        if (DAT_TileMapState.PathConnectionLayer[keepTile2] == 0) {
             return FALSE;
         }
-        if (DAT_TileMapState::instance.PathConnectionLayer[keepTile1] == 0) {
+        if (DAT_TileMapState.PathConnectionLayer[keepTile1] == 0) {
             return FALSE;
         }
-        if (DAT_TileMapState::instance.PathConnectionLayer[keepTile1]
-            == DAT_TileMapState::instance.PathConnectionLayer[keepTile2]) {
+        if (DAT_TileMapState.PathConnectionLayer[keepTile1] == DAT_TileMapState.PathConnectionLayer[keepTile2]) {
             return TRUE;
         }
-        return MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                   DAT_PathFindingState::ptr)(playerID1, DAT_TileMapState::instance.PathConnectionLayer[keepTile2],
-                   DAT_TileMapState::instance.PathConnectionLayer[keepTile1], 0)
+        return DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(playerID1,
+                   DAT_TileMapState.PathConnectionLayer[keepTile2], DAT_TileMapState.PathConnectionLayer[keepTile1], 0)
             != 0;
     }
 

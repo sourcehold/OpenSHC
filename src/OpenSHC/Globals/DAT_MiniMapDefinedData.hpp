@@ -11,13 +11,11 @@
 #include "OpenSHC/UI/MiniMap/MiniMapDefinedData.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B39364
-// StructResolver::Instance<OpenSHC::UI::MiniMap::MiniMapDefinedData,11768676>::instance
+// OpenSHC::DAT_MiniMapDefinedData
 
 namespace OpenSHC {
 
 using OpenSHC::UI::MiniMap::MiniMapDefinedData;
 
-MACRO_STRUCT_RESOLVER(MiniMapDefinedData, false, Address::SHC_3BB0A8C1_0x00B39364) DAT_MiniMapDefinedData;
+extern MiniMapDefinedData DAT_MiniMapDefinedData;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B39364);

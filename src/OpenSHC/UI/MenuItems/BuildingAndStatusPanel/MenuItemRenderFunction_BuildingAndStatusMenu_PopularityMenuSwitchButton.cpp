@@ -14,14 +14,14 @@ namespace UI {
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_PopularityMenuSwitchButton(
             int param_1, ...)
         {
-            if (DAT_GameCore::instance.popularityMessagePageCount == 1) {
+            if (DAT_GameCore.popularityMessagePageCount == 1) {
                 return;
             }
-            if (DAT_GameCore::instance.popularityMessagePage == 1) {
-                DAT_CurrentButtonGmDataIndex::instance = 115;
+            if (DAT_GameCore.popularityMessagePage == 1) {
+                DAT_CurrentButtonGmDataIndex = 115;
             }
-            MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
-                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+            OpenSHC::UI::MenuItems::ButtonRenderers::
+                MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
         }
 
     }

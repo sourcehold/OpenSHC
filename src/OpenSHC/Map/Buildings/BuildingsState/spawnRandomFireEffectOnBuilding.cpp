@@ -41,21 +41,19 @@ namespace Map {
                     return;
                 }
             }
-            int const height
-                = DAT_TileMapState::instance.HeightLayer[this->buildings[buildingID].currentTilePositionAdjusted];
-            int const x = (SEC_RNG::instance.currentNumber2 % (int)this->buildings[buildingID].widthOrHeight
+            int const height = DAT_TileMapState.HeightLayer[this->buildings[buildingID].currentTilePositionAdjusted];
+            int const x = (SEC_RNG.currentNumber2 % (int)this->buildings[buildingID].widthOrHeight
                               + this->buildings[buildingID].x)
                 * 8;
-            int const y = ((SEC_RNG::instance.currentNumber2 >> 8) % (int)this->buildings[buildingID].widthOrHeight
+            int const y = ((SEC_RNG.currentNumber2 >> 8) % (int)this->buildings[buildingID].widthOrHeight
                               + this->buildings[buildingID].y)
                 * 8;
             // EntityType has no constant for 32.
-            MACRO_CALL_MEMBER(Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(
+            DAT_EntityState.spawnProjectileEntity(
                 5, playerID, 0, x, y, height, x, y, height, (Entities::EntityType)32, 0);
-            MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
-            if ((SEC_RNG::instance.currentNumber1 & 1) != 0) {
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                    x / 8, y / 8, DE::SHCDE::FX_FIRE_POP);
+            SEC_RNG.nextRandomNumber1();
+            if ((SEC_RNG.currentNumber1 & 1) != 0) {
+                DAT_SFXState.playSFXAtLocation(x / 8, y / 8, DE::SHCDE::FX_FIRE_POP);
             }
         }
 

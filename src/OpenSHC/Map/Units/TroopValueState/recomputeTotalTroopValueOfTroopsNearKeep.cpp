@@ -18,13 +18,12 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051FA70
         void TroopValueState::recomputeTotalTroopValueOfTroopsNearKeep()
         {
-            for (int player = 0;
-                player < countof(DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueOfTroopsNearKeep);
+            for (int player = 0; player < countof(DAT_TroopValueState.attackInfo.playerTotalTroopValueOfTroopsNearKeep);
                 ++player) {
-                DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueOfTroopsNearKeep[player] = 0;
+                DAT_TroopValueState.attackInfo.playerTotalTroopValueOfTroopsNearKeep[player] = 0;
             }
-            for (int unitID = 1; unitID < DAT_UnitsState::instance.maxUnitCount; ++unitID) {
-                Unit* const unit = &DAT_UnitsState::instance.units[unitID];
+            for (int unitID = 1; unitID < DAT_UnitsState.maxUnitCount; ++unitID) {
+                Unit* const unit = &DAT_UnitsState.units[unitID];
                 if (unit->logicalState == Map::Units::ULS_INVISIBLE || unit->dying
                     || !unit->isSelectable_OR_matchTime) {
                     continue;
@@ -35,19 +34,17 @@ namespace Map {
                     continue;
                 }
                 int const playerID = unit->owner;
-                MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                    DAT_DirectionAlgorithmState::ptr)(DAT_GameState::instance.playerDataArray[playerID]
-                                                          .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
-                                                          .xEntry,
-                    DAT_GameState::instance.playerDataArray[playerID]
+                DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
+                    DAT_GameState.playerDataArray[playerID]
+                        .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
+                        .xEntry,
+                    DAT_GameState.playerDataArray[playerID]
                         .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                         .yEntry,
                     unit->x, unit->y);
-                if (DAT_DirectionAlgorithmState::instance.distanceHigh <= 40) {
-                    int const troopValue = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
-                        this)((Map::Units::UnitType)unit->unitType);
-                    DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueOfTroopsNearKeep[playerID]
-                        += troopValue;
+                if (DAT_DirectionAlgorithmState.distanceHigh <= 40) {
+                    int const troopValue = this->getValueOfTroopType((Map::Units::UnitType)unit->unitType);
+                    DAT_TroopValueState.attackInfo.playerTotalTroopValueOfTroopsNearKeep[playerID] += troopValue;
                 }
             }
         }

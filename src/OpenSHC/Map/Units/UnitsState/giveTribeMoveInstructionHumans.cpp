@@ -12,14 +12,13 @@ namespace Map {
         void UnitsState::giveTribeMoveInstructionHumans(
             int tribeID, uint x, uint y, int rallyBool, MatchSpeedInstructionEnum speedMatching)
         {
-            DAT_TribesState::instance.tribes[tribeID].freeUnitSpeeds = 0;
+            DAT_TribesState.tribes[tribeID].freeUnitSpeeds = 0;
             if ((speedMatching & Instructions::MSIE_FREE_SPEEDS_FLAG) != 0) {
                 speedMatching
                     = (Instructions::MatchSpeedInstructionEnum)(speedMatching & ~Instructions::MSIE_FREE_SPEEDS_FLAG);
-                DAT_TribesState::instance.tribes[tribeID].freeUnitSpeeds = 1;
+                DAT_TribesState.tribes[tribeID].freeUnitSpeeds = 1;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
-                tribeID, x, y, rallyBool, 1, (UnitMatchSpeedEnum)speedMatching);
+            DAT_TribesState.giveTribeMoveInstruction(tribeID, x, y, rallyBool, 1, (UnitMatchSpeedEnum)speedMatching);
         }
 
     }

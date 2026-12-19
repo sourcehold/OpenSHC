@@ -1,4 +1,7 @@
-"""Build OpenSHC.dll and print only compiler and cmake errors (full log: build-RelWithDebInfo/batch/build.log).
+"""Build OpenSHC.exe (or $OPENSHC_TARGET) and print only compiler and cmake errors (full log: build-RelWithDebInfo/batch/build.log).
+
+The RelWithDebInfo preset is built unless $OPENSHC_PRESET names another (Debug, Release); its log is then
+build-$OPENSHC_PRESET/batch/build.log.
 
 usage: build_quiet.py [--keep-going] [--max N]
 
@@ -35,7 +38,7 @@ import re
 import subprocess
 import sys
 
-from common import PDB_ERROR_RE, TMP, build_env, fresh_pdb_endpoint, kill_pdb_server, win_cmd
+from common import PDB_ERROR_RE, PRESET, TARGET, TMP, build_env, fresh_pdb_endpoint, kill_pdb_server, win_cmd
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--keep-going", action="store_true")
@@ -51,11 +54,11 @@ CONFIGURE_FAILED_RE = re.compile(r"\[ERROR\] CMake configure failed")
 
 def run_build(endpoint=None):
     with open(log, "w") as out:
-        subprocess.run(win_cmd(r".\build.bat RelWithDebInfo OpenSHC.dll"),
+        subprocess.run(win_cmd(r".\build.bat " + PRESET + " " + TARGET),
                        stdout=out, stderr=subprocess.STDOUT, env=build_env(endpoint))
     if args.keep_going and not CONFIGURE_FAILED_RE.search(log.read_text(errors="replace")):
         with open(log, "w") as out:
-            subprocess.run(win_cmd(r".\cmakew --build --preset RelWithDebInfo --target OpenSHC.dll -- /K"),
+            subprocess.run(win_cmd(r".\cmakew --build --preset " + PRESET + " --target " + TARGET + " -- /K"),
                            stdout=out, stderr=subprocess.STDOUT, env=build_env(endpoint))
     return log.read_text(errors="replace")
 
@@ -75,8 +78,9 @@ if PDB_ERROR_RE.search(text):
     text = run_build(endpoint)
 
 def compile_errors(text):
+    # cmake/check-init-order.py runs after the link and reports initializers that run in the wrong order
     return [line for line in text.splitlines()
-            if re.search(r" error |warning C4700|warning C4715", line) and "U1077" not in line]
+            if re.search(r" error |warning C4700|warning C4715|^check-init-order: error", line) and "U1077" not in line]
 
 
 CMAKE_ERROR_RE = re.compile(r"^CMake Error")
@@ -120,5 +124,5 @@ if CONFIGURE_FAILED_RE.search(text):
 failed = failing(text)
 print("BUILD_FAIL" if failed else "BUILD_OK")
 # exit non-zero so `build_quiet.py && reccmp_report.py ...` stops here: a failed build
-# leaves the previous DLL in place and reccmp would happily report on the old code
+# leaves the previous exe in place and reccmp would happily report on the old code
 raise SystemExit(1 if failed else 0)

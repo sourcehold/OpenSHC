@@ -13,12 +13,11 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CD250
     BOOLEnum AICState::canNavigateUnitsFromTileToTargetTile(int tribeID, int tile)
     {
-        int owner = DAT_TribesState::instance.tribes[tribeID].owner;
-        int fromArea = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance
-                .units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID]
-                .tile];
-        return MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                   DAT_PathFindingState::ptr)(owner, fromArea, DAT_TileMapState::instance.PathConnectionLayer[tile], 0)
+        int owner = DAT_TribesState.tribes[tribeID].owner;
+        int fromArea = DAT_TileMapState.PathConnectionLayer
+                           [DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID].tile];
+        return DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                   owner, fromArea, DAT_TileMapState.PathConnectionLayer[tile], 0)
             != 0;
     }
 }

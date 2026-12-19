@@ -16,8 +16,7 @@ namespace Map {
         int BuildingsState::getResourceSpace(int param_1, ResourceType resource)
         {
             int space = -1;
-            BuildingType storageType = MACRO_CALL_MEMBER(
-                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingStorageTypeForResourceType, this)(resource);
+            BuildingType storageType = this->getBuildingStorageTypeForResourceType(resource);
             if (storageType == BT_MANORHOUSE) {
                 return 1000000;
             }
@@ -32,21 +31,17 @@ namespace Map {
                     space = 0;
                 }
                 if (this->buildings[i].buildingType == BT_ARMORY) {
-                    space += MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Buildings::BuildingsState_Func::computeArmoryRemainingCapacity, this)(
-                        i, resource);
+                    space += this->computeArmoryRemainingCapacity(i, resource);
                 } else if (this->buildings[i].buildingType == BT_GRANARY) {
-                    space += MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Buildings::BuildingsState_Func::getResourceCountThatCanBeDeposited, this)(
-                        i, resource, 250);
+                    space += this->getResourceCountThatCanBeDeposited(i, resource, 250);
                 } else if (this->buildings[i].currentNumberOfResource == 0
                     || this->buildings[i].resources[resource] != 0) {
                     // A stockpile only stores a single resource type at a time
                     if (this->buildings[i].currentNumberOfResource == 0) {
-                        space += DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resource];
+                        space += DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resource];
                     } else if (this->buildings[i].resources[resource]
-                        < DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resource]) {
-                        space += DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resource]
+                        < DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resource]) {
+                        space += DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resource]
                             - this->buildings[i].resources[resource];
                     }
                 }

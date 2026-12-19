@@ -19,25 +19,23 @@ namespace Map {
             if (MC_MAP_XY_LIMIT_MIN_1 < x || MC_MAP_XY_LIMIT_MIN_1 < y) {
                 return FALSE;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
                 return FALSE;
             }
             int const requiredDistanceSquared = requiredDistance * requiredDistance;
-            int* const enemyUIDs = DAT_GameState::instance.mapAndTime.playerEnemenyUnitUIDShortList[playerID];
-            int const enemies = DAT_GameState::instance.playerDataArray[playerID].enemies;
+            int* const enemyUIDs = DAT_GameState.mapAndTime.playerEnemenyUnitUIDShortList[playerID];
+            int const enemies = DAT_GameState.playerDataArray[playerID].enemies;
             for (int i = 0; i < enemies; ++i) {
-                int const enemyID = DAT_GameState::instance.playerDataArray[playerID].enemyIDArray[i];
-                if (DAT_UnitsState::instance.units[enemyID].dying != 0
-                    || DAT_UnitsState::instance.units[enemyID].uid != enemyUIDs[i]) {
+                int const enemyID = DAT_GameState.playerDataArray[playerID].enemyIDArray[i];
+                if (DAT_UnitsState.units[enemyID].dying != 0 || DAT_UnitsState.units[enemyID].uid != enemyUIDs[i]) {
                     continue;
                 }
-                int const dx = x - DAT_UnitsState::instance.units[enemyID].x;
-                int const dy = y - DAT_UnitsState::instance.units[enemyID].y;
+                int const dx = x - DAT_UnitsState.units[enemyID].x;
+                int const dy = y - DAT_UnitsState.units[enemyID].y;
                 if (dy * dy + dx * dx < requiredDistanceSquared
-                    && DAT_UnitsState::instance.units[enemyID].unknownTestAgainst0_2 == 0
-                    && DAT_UnitsState::instance.units[enemyID].moveRelatedFlag != 1
-                    && DAT_UnitsState::instance.units[enemyID].isStalked == 0
-                    && DAT_UnitsState::instance.units[enemyID].owner != 0) {
+                    && DAT_UnitsState.units[enemyID].unknownTestAgainst0_2 == 0
+                    && DAT_UnitsState.units[enemyID].moveRelatedFlag != 1
+                    && DAT_UnitsState.units[enemyID].isStalked == 0 && DAT_UnitsState.units[enemyID].owner != 0) {
                     return TRUE;
                 }
             }

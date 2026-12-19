@@ -13,20 +13,20 @@ namespace AI {
     {
         int count = 0;
         for (int unitID = 1; unitID < 2500; unitID++) {
-            if (DAT_UnitsState::instance.units[unitID].logicalState == OpenSHC::Map::Units::ULS_INVISIBLE)
+            if (DAT_UnitsState.units[unitID].logicalState == OpenSHC::Map::Units::ULS_INVISIBLE)
                 continue;
-            if (DAT_UnitsState::instance.units[unitID].owner != playerID)
+            if (DAT_UnitsState.units[unitID].owner != playerID)
                 continue;
-            if (DAT_UnitsState::instance.units[unitID].unknownSiegeTentRelated02 != 3)
+            if (DAT_UnitsState.units[unitID].unknownSiegeTentRelated02 != 3)
                 continue;
-            if (DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType == 21)
+            if (DAT_UnitsState.units[unitID].aiUnitBehaviourType == 21)
                 continue;
 
-            if (DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_S_CATAPULT
-                || DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET
-                || DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TOWER
-                || DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM
-                || DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_S_FBALLISTA)
+            if (DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_CATAPULT
+                || DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET
+                || DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TOWER
+                || DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM
+                || DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_FBALLISTA)
                 count++;
         }
         return count;

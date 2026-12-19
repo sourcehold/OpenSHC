@@ -13,11 +13,11 @@ namespace Audio {
                 return;
             }
 
-            DAT_SoundEffectsHelperData1::ptr->DAT_NumberOfUsedSoundSamplePlaces = 0;
+            DAT_SoundEffectsHelperData1.DAT_NumberOfUsedSoundSamplePlaces = 0;
 
             for (int i = 1; i < 32; ++i) {
                 if (this->sampleSoundIndex_0x20c[i]) {
-                    ++DAT_SoundEffectsHelperData1::ptr->DAT_NumberOfUsedSoundSamplePlaces;
+                    ++DAT_SoundEffectsHelperData1.DAT_NumberOfUsedSoundSamplePlaces;
                 }
             }
 

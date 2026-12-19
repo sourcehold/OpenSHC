@@ -24,8 +24,7 @@ namespace Map {
             uint _tile;
             bool _isAdjacent = false;
             for (int direction = 0; direction < 8; ++direction) {
-                _tile = DAT_TileMapState::instance.directionTranslationMatrix[this->units[unitID].y][direction]
-                    + _unitTile;
+                _tile = DAT_TileMapState.directionTranslationMatrix[this->units[unitID].y][direction] + _unitTile;
                 if (_tile == _targetTile) {
                     _isAdjacent = true;
                     break;
@@ -38,12 +37,10 @@ namespace Map {
                 /* The original does not leave this loop once it has found the target two tiles away, so the tile
                    tested below is always the one in the last direction. */
                 for (int direction = 0; direction < 8; ++direction) {
-                    _tile = DAT_TileMapState::instance.directionTranslationMatrix[_y][direction] + _unitTile;
+                    _tile = DAT_TileMapState.directionTranslationMatrix[_y][direction] + _unitTile;
                     for (int secondDirection = 0; secondDirection < 8; ++secondDirection) {
-                        if (DAT_TileMapState::instance
-                                    .directionTranslationMatrix[DAT_TerrainDefinedData::instance
-                                                                    .clockwiseCardinalTranslationMatrix[direction]
-                                                                    .int_.yOffset
+                        if (DAT_TileMapState.directionTranslationMatrix
+                                    [DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset
                                         + _y][secondDirection]
                                 + _tile
                             == _targetTile) {
@@ -56,13 +53,12 @@ namespace Map {
                     return 0;
                 }
             }
-            if ((DAT_TileMapState::instance.LogicLayer[_tile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
-            } else if (DAT_TileMapState::instance.BuildingLayer[_tile] != 0) {
+            if ((DAT_TileMapState.LogicLayer[_tile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
+            } else if (DAT_TileMapState.BuildingLayer[_tile] != 0) {
             } else {
                 return -1;
             }
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Units::UnitsState_Func::makeUnitStopWalkingByClearingPathProgressState, this)(unitID);
+            this->makeUnitStopWalkingByClearingPathProgressState(unitID);
             return this->units[unitID].movementRelated >= 8;
         }
 

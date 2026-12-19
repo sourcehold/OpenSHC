@@ -14,13 +14,11 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00521EF0
         void TribesState::playUnitMoveSpeech(int tribeID)
         {
-            int const unitID
-                = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
+            int const unitID = DAT_UnitsState.selectionContainsCombatUnit(1);
             UnitType unitType;
             {
                 int selectedCount;
-                unitType = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getMajoritySelectedUnitType, this)(
-                    tribeID, &selectedCount);
+                unitType = this->getMajoritySelectedUnitType(tribeID, &selectedCount);
             }
             switch (unitType) {
             case Map::Units::UT_E_ARCHER:
@@ -29,52 +27,45 @@ namespace Map {
             case Map::Units::UT_A_SLINGER:
             case Map::Units::UT_A_HARCHER:
             case Map::Units::UT_A_FIRETHROWER:
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 29);
+                DAT_SFXState.playUnitSpeech(unitType, 29);
                 return;
             case Map::Units::UT_S_CATAPULT:
-                if (DAT_UnitsState::instance.units[unitID]
-                        .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+                if (DAT_UnitsState.units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     != 0) {
-                    if (DAT_UnitsState::instance.units[unitID].stoneAmmunition < 1) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
-                            Audio::SFX::SEID_RESOURCE_NEED25);
+                    if (DAT_UnitsState.units[unitID].stoneAmmunition < 1) {
+                        DAT_SFXState.playSpeechSFX(Audio::SFX::SEID_RESOURCE_NEED25);
                         return;
                     }
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 16);
+                    DAT_SFXState.playUnitSpeech(unitType, 16);
                 }
                 break;
             case Map::Units::UT_S_TREBUCHET:
-                if (DAT_UnitsState::instance.units[unitID]
-                        .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+                if (DAT_UnitsState.units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     != 0) {
-                    if (DAT_UnitsState::instance.units[unitID].stoneAmmunition < 1) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
-                            Audio::SFX::SEID_RESOURCE_NEED25);
+                    if (DAT_UnitsState.units[unitID].stoneAmmunition < 1) {
+                        DAT_SFXState.playSpeechSFX(Audio::SFX::SEID_RESOURCE_NEED25);
                         return;
                     }
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 17);
+                    DAT_SFXState.playUnitSpeech(unitType, 17);
                 }
                 break;
             case Map::Units::UT_S_MANGONEL:
-                if (DAT_UnitsState::instance.units[unitID]
-                        .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+                if (DAT_UnitsState.units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     != 0) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 15);
+                    DAT_SFXState.playUnitSpeech(unitType, 15);
                 }
                 break;
             case Map::Units::UT_S_BALLISTA:
             case Map::Units::UT_S_FBALLISTA:
-                if (DAT_UnitsState::instance.units[unitID]
-                        .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+                if (DAT_UnitsState.units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     != 0) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 18);
+                    DAT_SFXState.playUnitSpeech(unitType, 18);
                 }
                 break;
             case Map::Units::UT_S_BATTERINGRAM:
-                if (DAT_UnitsState::instance.units[unitID]
-                        .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+                if (DAT_UnitsState.units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     != 0) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 19);
+                    DAT_SFXState.playUnitSpeech(unitType, 19);
                 }
             }
         }

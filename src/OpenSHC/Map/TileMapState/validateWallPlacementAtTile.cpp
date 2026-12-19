@@ -26,7 +26,7 @@ namespace Map {
     void TileMapState::validateWallPlacementAtTile(int playerID, uint x, uint y, short mapperCommand)
     {
         this->illegalBuild = TRUE;
-        int tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+        int tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
         uint logic = this->LogicLayer[tile];
         int const building = this->BuildingLayer[tile];
         if ((logic & L_WALL_OR_GATEHOUSE) != 0 && this->DamageLayer[tile] < 12) {
@@ -44,19 +44,17 @@ namespace Map {
         if ((logic & (L_SEA | L_ROCKY | L_RIVER | L_FORD | L_MARSH | L_MOAT)) != 0) {
             return;
         }
-        if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isEnemyTooCloseUnk,
-                DAT_PathFindingState::ptr)(playerID, x, y, 5)) {
+        if (DAT_PathFindingState.isEnemyTooCloseUnk(playerID, x, y, 5)) {
             return;
         }
-        if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSomeSuitableLocationUnk,
-                DAT_PathFindingState::ptr)(playerID, x, y, 2)) {
+        if (DAT_PathFindingState.findSomeSuitableLocationUnk(playerID, x, y, 2)) {
             return;
         }
 
         if (this->UnitLayer[tile] != 0 && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
             int const unitID = this->UnitLayer[tile];
             if (mapperCommand == OpenSHC::Map::M_MAPPER_CRENAL || mapperCommand == OpenSHC::Map::M_MAPPER_CRENAL2) {
-                DAT_UnitsState::instance.units[unitID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
+                DAT_UnitsState.units[unitID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             }
         }
         this->illegalBuild = FALSE;

@@ -11,13 +11,11 @@
 #include "OpenSHC/Map/WildlifeState.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE23D8
-// StructResolver::Instance<OpenSHC::Map::WildlifeState,15606744>::instance
+// OpenSHC::DAT_WildlifeState
 
 namespace OpenSHC {
 
 using OpenSHC::Map::WildlifeState;
 
-MACRO_STRUCT_RESOLVER(WildlifeState, false, Address::SHC_3BB0A8C1_0x00EE23D8) DAT_WildlifeState;
+extern WildlifeState DAT_WildlifeState;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00EE23D8);

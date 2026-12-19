@@ -59,122 +59,100 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004E1B30
         void MissionFinishedTransition::MenuView_MissionFinishedTransition_Prepare()
         {
-            DAT_GameCore::instance.gameDuration = timeGetTime() - DAT_GameCore::instance.timeSum_2;
-            BOOLEnum_00ed279c::instance = FALSE;
-            DAT_FinalResultsOrderByColumn::instance = 0;
-            DAT_00eb9af8::instance = 0;
-            DAT_GameCore::instance.currentlyInGameUnk_0xa4 = FALSE;
-            if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
-                DAT_GameCore::instance.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
-                INT_00ec082c::instance = 0;
+            DAT_GameCore.gameDuration = timeGetTime() - DAT_GameCore.timeSum_2;
+            BOOLEnum_00ed279c = FALSE;
+            DAT_FinalResultsOrderByColumn = 0;
+            DAT_00eb9af8 = 0;
+            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
+                DAT_GameCore.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
+                INT_00ec082c = 0;
             } else {
-                DAT_GameCore::instance.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_KEEP_OR_MPMENU_IPX;
-                INT_00ec082c::instance = 2;
+                DAT_GameCore.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_KEEP_OR_MPMENU_IPX;
+                INT_00ec082c = 2;
             }
-            DAT_VideoBikQueue::instance.storedMessages_0x924 = 0;
-            DWORD_00ed27b4::instance = 0;
-            MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-            MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                DAT_MenuModalComposition2::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-            MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                DAT_MenuModalComposition3::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-            CHAR_00eb0e44::instance = 0;
-            MACRO_CALL(OpenSHC::Game::Skirmish_Func::StoreLocalTime)();
-            int const menuY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-            int const menuX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-            Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+            DAT_VideoBikQueue.storedMessages_0x924 = 0;
+            DWORD_00ed27b4 = 0;
+            DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+            DAT_MenuModalComposition2.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+            DAT_MenuModalComposition3.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+            CHAR_00eb0e44 = 0;
+            OpenSHC::Game::Skirmish::StoreLocalTime();
+            int const menuY = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const menuX = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            Menu* const menu = DAT_MenuHandlerState.currentMenu;
             menu->xPosition = menuX;
             menu->yPosition = menuY;
-            DAT_MenuHandlerState::instance.y = menuY;
-            DAT_MenuHandlerState::instance.x = menuX;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0,
-                0, DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
-                COL_BLACK::instance.shortValue);
+            DAT_MenuHandlerState.y = menuY;
+            DAT_MenuHandlerState.x = menuX;
+            DAT_PencilRenderCore.drawColorBox(
+                0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
             // the victory video unless at the skirmish end screen: Arabian for missions 7 to 11 or an Arabian lord
             // four calls (one call after picking the file: quick_diff 0.9845 -> 0.8421)
-            if (DAT_GameSynchronyState::instance.currentGameMode
-                != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
-                if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
-                    if (DAT_GameCore::instance.missionNumber1to20 >= 7
-                        && DAT_GameCore::instance.missionNumber1to20 <= 11) {
+            if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
+                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
+                    if (DAT_GameCore.missionNumber1to20 >= 7 && DAT_GameCore.missionNumber1to20 <= 11) {
                         // "arabian_win.bik"
-                        MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::playBINK,
-                            DAT_BinkControlState::ptr)(0, (char*)s_arabian_win_bik_005ab800, 0, 0,
-                            DAT_MenuHandlerState::instance.x + 80, DAT_MenuHandlerState::instance.y + 60, 2);
+                        DAT_BinkControlState.playBINK(0, (char*)s_arabian_win_bik_005ab800, 0, 0,
+                            DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 2);
                     } else {
                         // "crusader_win.bik"
-                        MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::playBINK,
-                            DAT_BinkControlState::ptr)(0, (char*)s_crusader_win_bik_005ab7ec, 0, 0,
-                            DAT_MenuHandlerState::instance.x + 80, DAT_MenuHandlerState::instance.y + 60, 2);
+                        DAT_BinkControlState.playBINK(0, (char*)s_crusader_win_bik_005ab7ec, 0, 0,
+                            DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 2);
                     }
-                } else if (MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::getLordTypeForPlayer,
-                               DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID)
+                } else if (DAT_GameSynchronyState.getLordTypeForPlayer(DAT_GameSynchronyState.currentPlayerSlotID)
                     == 1) {
                     // "arabian_win.bik"
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::playBINK,
-                        DAT_BinkControlState::ptr)(0, (char*)s_arabian_win_bik_005ab800, 0, 0,
-                        DAT_MenuHandlerState::instance.x + 80, DAT_MenuHandlerState::instance.y + 60, 2);
+                    DAT_BinkControlState.playBINK(0, (char*)s_arabian_win_bik_005ab800, 0, 0,
+                        DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 2);
                 } else {
                     // "crusader_win.bik"
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::playBINK,
-                        DAT_BinkControlState::ptr)(0, (char*)s_crusader_win_bik_005ab7ec, 0, 0,
-                        DAT_MenuHandlerState::instance.x + 80, DAT_MenuHandlerState::instance.y + 60, 2);
+                    DAT_BinkControlState.playBINK(0, (char*)s_crusader_win_bik_005ab7ec, 0, 0,
+                        DAT_MenuHandlerState.x + 80, DAT_MenuHandlerState.y + 60, 2);
                 }
             }
             // a skirmish's end shows its stored end-screen picture
-            if (DAT_GameSynchronyState::instance.currentGameMode
-                == OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
-                DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                    DAT_TextureRenderCoreObject::ptr)(CHAR_ARRAY_00eb9ac8::instance);
+            if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
+                DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
+                DAT_TextureRenderCoreObject.loadGfxFile(CHAR_ARRAY_00eb9ac8);
             }
-            if (DAT_GameSynchronyState::instance.currentGameMode
-                != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
+            if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
                 // the victory speech in a skirmish game or while any player is alive
                 int alivePlayers = 0;
-                for (int player = 1; player < countof(DAT_GameState::instance.mapAndTime.playerIsAlive); ++player) {
-                    if (DAT_GameState::instance.mapAndTime.playerIsAlive[player]) {
+                for (int player = 1; player < countof(DAT_GameState.mapAndTime.playerIsAlive); ++player) {
+                    if (DAT_GameState.mapAndTime.playerIsAlive[player]) {
                         ++alivePlayers;
                     }
                 }
-                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
+                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
                     || alivePlayers != 0) {
-                    if (SEC_RNG::instance.currentNumber1 % 3 != 0) {
+                    if (SEC_RNG.currentNumber1 % 3 != 0) {
                         // "Victory!" ("general_victory1.wav")
-                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                            s_general_victory1_wav_005ab7d4);
+                        DAT_SFXState.playWAVSFX(s_general_victory1_wav_005ab7d4);
                     } else {
                         // "We are victorious sire!" ("general_victory2.wav")
-                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                            s_general_victory2_wav_005ab7bc);
+                        DAT_SFXState.playWAVSFX(s_general_victory2_wav_005ab7bc);
                     }
                 }
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Audio::MSS::SoundSystem_Func::playWinMusicVariation, DAT_SoundSystemState::ptr)();
+                DAT_SoundSystemState.playWinMusicVariation();
             }
-            DAT_MenuTextInputState::instance.DAT_SomeTextArrayIndex = OpenSHC::Text::TAIT_NINE__FILTER_B;
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
+            DAT_MenuTextInputState.DAT_SomeTextArrayIndex = OpenSHC::Text::TAIT_NINE__FILTER_B;
+            DAT_MenuTextInputState.clearAnyOtherModalDialogs();
             // outside skirmish and multiplayer, the mission's score goes into its .sco file
-            if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
-                INT_00ec0828::instance = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Map::MapPropertiesState_Func::computeMissionCompletionScore,
-                    DAT_MapPropertiesState::ptr)();
+            if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
+                INT_00ec0828 = 0;
+                DAT_MapPropertiesState.computeMissionCompletionScore();
                 char fileName[256];
                 // "sco"
-                MACRO_CALL_MEMBER(
-                    OpenSHC::IO::LowLevelMemory_Func::putFileNameAndAppendFileExtension, DAT_LowLevelMemory::ptr)(
-                    (char*)DAT_MapPropertiesState::instance.SEC_Section1089, fileName, (char*)s_sco_005ab7b8);
-                MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
-                    OpenSHC::IO::FRT_SCORES, fileName);
+                DAT_LowLevelMemory.putFileNameAndAppendFileExtension(
+                    (char*)DAT_MapPropertiesState.SEC_Section1089, fileName, (char*)s_sco_005ab7b8);
+                DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SCORES, fileName);
                 // the file name first, then the call (the name inside the call: quick_diff 0.9845 -> 0.9741)
-                char* const scoresFile = MACRO_CALL_MEMBER(
-                    OpenSHC::IO::ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
-                MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::WriteMissionToScoresFile)(
-                    scoresFile, DAT_MapPropertiesState::instance.missionScore);
+                char* const scoresFile = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
+                OpenSHC::UI::MenuItems::Campaign::WriteMissionToScoresFile(
+                    scoresFile, DAT_MapPropertiesState.missionScore);
             }
-            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
         }
 
     }

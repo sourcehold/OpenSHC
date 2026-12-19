@@ -30,27 +30,25 @@ namespace UI {
             // the picture of the mission's campaign, five missions each: missions 1 to 5 show m1pic.tgx
             char fileName[16];
             // "m%dpic.tgx"
-            MACRO_CALL(OpenSHC::OS_Func::_sprintf)(
-                fileName, s_m_dpic_tgx_005ab0a0, (DAT_GameCore::instance.missionNumber1to20 - 1) / 5 + 1);
-            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::PrepareHistoryBook)();
-            DAT_00eb0b20::instance = MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(fileName);
+            OpenSHC::OS::_sprintf(fileName, s_m_dpic_tgx_005ab0a0, (DAT_GameCore.missionNumber1to20 - 1) / 5 + 1);
+            OpenSHC::UI::MenuItems::Campaign::PrepareHistoryBook();
+            DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(fileName);
             // the mission's story group: "Mission N" and its title
-            DAT_NumberOfStoredMenuStrings::instance = 0;
-            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::StoreStringInMenuStringArray)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)((eTextSections)((DAT_GameCore::instance.missionNumber1to20 - 1) * 4
-                                                    + OpenSHC::DE::SHCDE::TEXT_MISSION1_STORY),
+            DAT_NumberOfStoredMenuStrings = 0;
+            OpenSHC::UI::MenuItems::Campaign::StoreStringInMenuStringArray(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                    (eTextSections)((DAT_GameCore.missionNumber1to20 - 1) * 4
+                        + OpenSHC::DE::SHCDE::TEXT_MISSION1_STORY),
                     0));
-            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::StoreStringInMenuStringArray)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)((eTextSections)((DAT_GameCore::instance.missionNumber1to20 - 1) * 4
-                                                    + OpenSHC::DE::SHCDE::TEXT_MISSION1_STORY),
+            OpenSHC::UI::MenuItems::Campaign::StoreStringInMenuStringArray(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                    (eTextSections)((DAT_GameCore.missionNumber1to20 - 1) * 4
+                        + OpenSHC::DE::SHCDE::TEXT_MISSION1_STORY),
                     1));
-            FLOAT_00ec0834::instance = 0.0;
-            DAT_00ed2780::instance = 1;
-            MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
-            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
+            FLOAT_00ec0834 = 0.0;
+            DAT_00ed2780 = 1;
+            OpenSHC::Util::Timing::TicksStartCounter();
+            OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
         }
 
     }

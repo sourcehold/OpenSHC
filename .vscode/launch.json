@@ -2,14 +2,14 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug OpenSHC.dll",
+      "name": "Debug OpenSHC.exe",
       "type": "cppvsdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/_original/Stronghold Crusader.exe",
-      "args": ["--ucp-verbosity", "2", "--ucp-console-verbosity", "2"],
+      "program": "${workspaceFolder}/build-Debug/EXE/OpenSHC.exe",
+      "args": [],
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}/_original",
-      "preLaunchTask": "CMake: Prepare OpenSHC.dll Debug"
+      "preLaunchTask": "CMake: Prepare OpenSHC.exe Debug"
     },
     {
       "name": "Debug ghidra export",

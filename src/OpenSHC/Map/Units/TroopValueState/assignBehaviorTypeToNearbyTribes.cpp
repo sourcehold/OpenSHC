@@ -17,30 +17,27 @@ namespace Map {
         void TroopValueState::assignBehaviorTypeToNearbyTribes(
             SomeTribeBehaviorType tribeBehaviorType, undefined4 param_2, int upperLimitBase, int upperLimitStep)
         {
-            DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated = 0;
-            for (int index = 0; index < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize; ++index) {
-                int const tribeID = DAT_TroopValueState::instance.attackInfo.tribeIDArray[index];
-                int const area = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance
-                        .units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID]
-                        .tile];
-                if (DAT_TroopValueState::instance.attackInfo.tribeRelatedArrayValue0UpTo12[index] < 11
-                    && MACRO_CALL_MEMBER(
-                        Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                        DAT_PathFindingState::ptr)(DAT_TribesState::instance.tribes[tribeID].owner, area,
-                        DAT_TroopValueState::instance.attackInfo.someArea, 1)) {
-                    DAT_TribesState::instance.tribes[tribeID].someUpdateUpperLimit
+            DAT_TroopValueState.attackInfo.unknownTribeCounterRelated = 0;
+            for (int index = 0; index < DAT_TroopValueState.attackInfo.tribeIDArraySize; ++index) {
+                int const tribeID = DAT_TroopValueState.attackInfo.tribeIDArray[index];
+                int const area = DAT_TileMapState.PathConnectionLayer
+                                     [DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID].tile];
+                if (DAT_TroopValueState.attackInfo.tribeRelatedArrayValue0UpTo12[index] < 11
+                    && DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                        DAT_TribesState.tribes[tribeID].owner, area, DAT_TroopValueState.attackInfo.someArea, 1)) {
+                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
                         = (index + 1) * upperLimitStep + upperLimitBase;
-                    DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = tribeBehaviorType;
-                    DAT_TribesState::instance.tribes[tribeID].attackInfo_someCounter1
-                        = DAT_TroopValueState::instance.attackInfo.someCounter1;
-                    DAT_TribesState::instance.tribes[tribeID].someCounter1
-                        = DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated;
-                    DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated++;
-                    if (DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated >= 5) {
+                    DAT_TribesState.tribes[tribeID].tribeBehaviorType = tribeBehaviorType;
+                    DAT_TribesState.tribes[tribeID].attackInfo_someCounter1
+                        = DAT_TroopValueState.attackInfo.someCounter1;
+                    DAT_TribesState.tribes[tribeID].someCounter1
+                        = DAT_TroopValueState.attackInfo.unknownTribeCounterRelated;
+                    DAT_TroopValueState.attackInfo.unknownTribeCounterRelated++;
+                    if (DAT_TroopValueState.attackInfo.unknownTribeCounterRelated >= 5) {
                         return;
                     }
                 }
-                DAT_TribesState::instance.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
             }
         }
 

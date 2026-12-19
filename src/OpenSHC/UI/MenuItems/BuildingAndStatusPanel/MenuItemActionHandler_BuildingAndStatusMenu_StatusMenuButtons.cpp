@@ -20,16 +20,14 @@ namespace UI {
         void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons(int tabType, ...)
         {
             if (tabType == UI::Enums::BASMTT_STATUS_OVERVIEW
-                && DAT_GameCore::instance.buildingandstatusmenuMenuTabToSwitchTo == UI::Enums::BASMTT_STATUS_FOOD
-                && INT_00b96120::instance == UI::Enums::BASMTT_GRANARY_OR_MPMENU_TCPIP) {
+                && DAT_GameCore.buildingandstatusmenuMenuTabToSwitchTo == UI::Enums::BASMTT_STATUS_FOOD
+                && INT_00b96120 == UI::Enums::BASMTT_GRANARY_OR_MPMENU_TCPIP) {
                 tabType = UI::Enums::BASMTT_GRANARY_OR_MPMENU_TCPIP;
             }
-            DAT_GameCore::instance.buildingandstatusmenuMenuTabToSwitchTo = tabType;
-            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
-            if (DAT_GameCore::instance.gameMode_2 == Game::GM_CRUSADER_TUTORIAL
-                && tabType != UI::Enums::BASMTT_STATUS_OVERVIEW) {
-                MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(15, (BuildingType)tabType);
+            DAT_GameCore.buildingandstatusmenuMenuTabToSwitchTo = tabType;
+            DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
+            if (DAT_GameCore.gameMode_2 == Game::GM_CRUSADER_TUTORIAL && tabType != UI::Enums::BASMTT_STATUS_OVERVIEW) {
+                OpenSHC::UI::Tutorial::SetTutorialBuildingActionState(15, (BuildingType)tabType);
             }
         }
 

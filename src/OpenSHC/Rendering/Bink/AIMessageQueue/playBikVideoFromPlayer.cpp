@@ -21,13 +21,12 @@ namespace Rendering {
             // zero-based from here on (the original decrements the parameter itself)
             --messageType;
             // "" (both text arguments)
-            MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::prepareSFXandVFX, this)((char*)s__005a5339,
-                (char*)s__005a5339, DAT_MissionAestheticsDefinedData::instance.field_0x12c[aiType], playerIndex);
-            MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::prepareSFXandVFX, this)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                    DE::SHCDE::TEXT_HOT_KEYS, aiType * 34 + messageType - 33),
-                DAT_MissionAestheticsDefinedData::instance.field_0xa64[messageType][aiType],
-                DAT_MissionAestheticsDefinedData::instance.field_0x184[messageType][aiType], -playerIndex);
+            this->prepareSFXandVFX((char*)s__005a5339, (char*)s__005a5339,
+                DAT_MissionAestheticsDefinedData.field_0x12c[aiType], playerIndex);
+            this->prepareSFXandVFX(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                       DE::SHCDE::TEXT_HOT_KEYS, aiType * 34 + messageType - 33),
+                DAT_MissionAestheticsDefinedData.field_0xa64[messageType][aiType],
+                DAT_MissionAestheticsDefinedData.field_0x184[messageType][aiType], -playerIndex);
         }
 
     }

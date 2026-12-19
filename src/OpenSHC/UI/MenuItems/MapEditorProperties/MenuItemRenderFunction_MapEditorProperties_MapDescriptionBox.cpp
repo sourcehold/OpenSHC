@@ -27,65 +27,49 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042EBC0
         void MapEditorProperties::MenuItemRenderFunction_MapEditorProperties_MapDescriptionBox(int unused, ...)
         {
-            if (DAT_GameCore::instance.U2_mapType_singleOrMulti == 0
-                || DAT_MenuTextInputState::instance.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
-                || DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
+            if (DAT_GameCore.U2_mapType_singleOrMulti == 0
+                || DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
+                || DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                 return;
             }
-            int const x = DAT_ButtonX::instance;
+            int const x = DAT_ButtonX;
             // top before right, as the original computes them
-            int const top = DAT_ButtonY::instance + 4;
-            int const right = DAT_ButtonW::instance + 24 + x;
-            int const bottom = DAT_ButtonH::instance - 6 + DAT_ButtonY::instance;
+            int const top = DAT_ButtonY + 4;
+            int const right = DAT_ButtonW + 24 + x;
+            int const bottom = DAT_ButtonH - 6 + DAT_ButtonY;
             int const divider = right - 20;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
-                x, top, divider, bottom);
+            DAT_PencilRenderCore.dimBox(x, top, divider, bottom);
             int const sideTop = bottom - 35;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
-                right - 19, sideTop, right, bottom);
+            DAT_PencilRenderCore.dimBox(right - 19, sideTop, right, bottom);
             // the lines work from top, as the original does, not from the button's y
             int const lineTop = top - 1;
             // x - 1 at each use, as the original computes it each time
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x - 1, lineTop, right + 1, lineTop, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x - 1, bottom + 1, right + 1, bottom + 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x - 1, top, x - 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                right + 1, top, right + 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                divider, top, divider, sideTop, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                divider, top + 20, right, top + 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                divider, bottom - 55, right, bottom - 55, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                divider, sideTop, right, sideTop, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            if (!DAT_GameCore::instance.mapLoadedForEditor) {
+            DAT_PencilRenderCore.drawLine(x - 1, lineTop, right + 1, lineTop, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(x - 1, bottom + 1, right + 1, bottom + 1, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(x - 1, top, x - 1, bottom, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(right + 1, top, right + 1, bottom, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(divider, top, divider, sideTop, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(divider, top + 20, right, top + 20, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(divider, bottom - 55, right, bottom - 55, COL_VERY_SOFT_YELLOW.shortValue);
+            DAT_PencilRenderCore.drawLine(divider, sideTop, right, sideTop, COL_VERY_SOFT_YELLOW.shortValue);
+            if (!DAT_GameCore.mapLoadedForEditor) {
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRange,
-                DAT_TextureRenderCoreObject::ptr)(
-                DAT_ButtonY::instance + 7, DAT_ButtonH::instance - 42 + DAT_ButtonY::instance);
-            if (!DAT_GameCore::instance.descriptionUseStringTable) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                    DAT_GameCore::instance.temporaryTextBufferOfSize1000, DAT_ButtonX::instance + 5,
-                    DAT_ButtonY::instance - DAT_00b960f4::instance + 11, 360, OpenSHC::Rendering::Colors::COL_C2F0EB,
-                    19, 0);
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
-                    DAT_TextureRenderCoreObject::ptr)();
+            DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRange(
+                DAT_ButtonY + 7, DAT_ButtonH - 42 + DAT_ButtonY);
+            if (!DAT_GameCore.descriptionUseStringTable) {
+                DAT_TextManagerObject.renderMultilineText5Unk(DAT_GameCore.temporaryTextBufferOfSize1000,
+                    DAT_ButtonX + 5, DAT_ButtonY - DAT_00b960f4 + 11, 360, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
+                    0);
+                DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
                 return;
             }
-            if (DAT_GameCore::instance.descriptionStringTableIndex != 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText2Unk, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_MAP_NAMES, DAT_GameCore::instance.descriptionStringTableIndex,
-                    DAT_ButtonX::instance + 5, DAT_ButtonY::instance - DAT_00b960f4::instance + 11, 360,
+            if (DAT_GameCore.descriptionStringTableIndex != 0) {
+                DAT_TextManagerObject.renderMultilineText2Unk(OpenSHC::DE::SHCDE::TEXT_MAP_NAMES,
+                    DAT_GameCore.descriptionStringTableIndex, DAT_ButtonX + 5, DAT_ButtonY - DAT_00b960f4 + 11, 360,
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 19);
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
-                DAT_TextureRenderCoreObject::ptr)();
+            DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
         }
 
     }

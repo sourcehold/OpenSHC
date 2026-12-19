@@ -16,102 +16,82 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00515A20
     void TileMapState::clearBuildingFromTerrain(int buildingID)
     {
-        uint x = DAT_BuildingsState::instance.buildings[buildingID].x;
-        uint y = DAT_BuildingsState::instance.buildings[buildingID].y;
-        uint size = DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight;
-        if (DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_KILLINGPIT) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::validateBuildingPlacementAtTile, this)(
-                DAT_BuildingsState::instance.buildings[buildingID].owner, x, y);
+        uint x = DAT_BuildingsState.buildings[buildingID].x;
+        uint y = DAT_BuildingsState.buildings[buildingID].y;
+        uint size = DAT_BuildingsState.buildings[buildingID].widthOrHeight;
+        if (DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_KILLINGPIT) {
+            this->validateBuildingPlacementAtTile(DAT_BuildingsState.buildings[buildingID].owner, x, y);
             if (this->buildingPlacementFail != FALSE) {
                 return;
             }
         }
 
-        if (DAT_BuildingsState::instance.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_STOCKPILE) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].field_0x190 == 1) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearStockpileFootprintTiles, this)(x, y);
+        if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_STOCKPILE) {
+            if (DAT_BuildingsState.buildings[buildingID].field_0x190 == 1) {
+                this->clearStockpileFootprintTiles(x, y);
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearFixedSizeTwoBuildingFootprint, this)(x, y);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateAreaBasedOnSurrounding, this)(x, y, size);
-        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-            == OpenSHC::Map::Buildings::BT_WHEATFARM) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFootprintAndResetUnits, this)(x, y, size);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingDisplayFlagsAndEntities, this)(
-                buildingID, 1);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingTilesAndTrees, this)(buildingID, 36);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::unmarkBuildingFootprintFlag, this)(x, y, 9);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateAreaBasedOnSurrounding, this)(x, y, 9);
+            this->clearFixedSizeTwoBuildingFootprint(x, y);
+            this->updateAreaBasedOnSurrounding(x, y, size);
+        } else if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_WHEATFARM) {
+            this->clearBuildingFootprintAndResetUnits(x, y, size);
+            this->clearBuildingDisplayFlagsAndEntities(buildingID, 1);
+            this->clearBuildingTilesAndTrees(buildingID, 36);
+            this->unmarkBuildingFootprintFlag(x, y, 9);
+            this->updateAreaBasedOnSurrounding(x, y, 9);
             size = 6;
-        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-            == OpenSHC::Map::Buildings::BT_HOPFARM) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFootprintAndResetUnits, this)(x, y, size);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingDisplayFlagsAndEntities, this)(
-                buildingID, 1);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingTilesAndTrees, this)(buildingID, 24);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::unmarkBuildingFootprintFlag, this)(x, y, 9);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateAreaBasedOnSurrounding, this)(x, y, 9);
+        } else if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_HOPFARM) {
+            this->clearBuildingFootprintAndResetUnits(x, y, size);
+            this->clearBuildingDisplayFlagsAndEntities(buildingID, 1);
+            this->clearBuildingTilesAndTrees(buildingID, 24);
+            this->unmarkBuildingFootprintFlag(x, y, 9);
+            this->updateAreaBasedOnSurrounding(x, y, 9);
             size = 6;
-        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-            == OpenSHC::Map::Buildings::BT_DAIRYFARM) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFootprintAndResetUnits, this)(x, y, size);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingDisplayFlagsAndEntities, this)(
-                buildingID, 1);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingTilesAndTrees, this)(buildingID, 27);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::unmarkBuildingFootprintFlag, this)(x, y, 10);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateAreaBasedOnSurrounding, this)(x, y, 10);
+        } else if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_DAIRYFARM) {
+            this->clearBuildingFootprintAndResetUnits(x, y, size);
+            this->clearBuildingDisplayFlagsAndEntities(buildingID, 1);
+            this->clearBuildingTilesAndTrees(buildingID, 27);
+            this->unmarkBuildingFootprintFlag(x, y, 10);
+            this->updateAreaBasedOnSurrounding(x, y, 10);
             size = 6;
-        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-            == OpenSHC::Map::Buildings::BT_APPLEFARM) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFootprintAndResetUnits, this)(x, y, size);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingDisplayFlagsAndEntities, this)(
-                buildingID, 1);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingTilesAndTrees, this)(buildingID, 8);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::unmarkBuildingFootprintFlag, this)(x, y, 11);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateAreaBasedOnSurrounding, this)(x, y, 11);
+        } else if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_APPLEFARM) {
+            this->clearBuildingFootprintAndResetUnits(x, y, size);
+            this->clearBuildingDisplayFlagsAndEntities(buildingID, 1);
+            this->clearBuildingTilesAndTrees(buildingID, 8);
+            this->unmarkBuildingFootprintFlag(x, y, 11);
+            this->updateAreaBasedOnSurrounding(x, y, 11);
             size = 6;
-        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-            == OpenSHC::Map::Buildings::BT_DRAWBRIDGE) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearSizeFiveBuildingFootprintAndMoats, this)(x, y);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingDisplayFlagsAndEntities, this)(
-                buildingID, 1);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateAreaBasedOnSurrounding, this)(x, y, size);
-        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                == OpenSHC::Map::Buildings::BT_CATAPULT
-            || DAT_BuildingsState::instance.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_TREBUCHET
-            || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                == OpenSHC::Map::Buildings::BT_BATTERINGRAM
-            || DAT_BuildingsState::instance.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_SIEGETOWER
-            || DAT_BuildingsState::instance.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_SHIELD
-            || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                == OpenSHC::Map::Buildings::BT_FIREBALLISTA) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFootprintWithEdgeRubble, this)(x, y, size);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingDisplayFlagsAndEntities, this)(
-                buildingID, 1);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateAreaBasedOnSurrounding, this)(x, y, size);
-        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+        } else if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_DRAWBRIDGE) {
+            this->clearSizeFiveBuildingFootprintAndMoats(x, y);
+            this->clearBuildingDisplayFlagsAndEntities(buildingID, 1);
+            this->updateAreaBasedOnSurrounding(x, y, size);
+        } else if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_CATAPULT
+            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_TREBUCHET
+            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_BATTERINGRAM
+            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_SIEGETOWER
+            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_SHIELD
+            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_FIREBALLISTA) {
+            this->clearBuildingFootprintWithEdgeRubble(x, y, size);
+            this->clearBuildingDisplayFlagsAndEntities(buildingID, 1);
+            this->updateAreaBasedOnSurrounding(x, y, size);
+        } else if (DAT_BuildingsState.buildings[buildingID].buildingType
             == OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFootprintAndRemoveSiegeTower, this)(
-                x, y, size);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFootprintAndResetUnits, this)(x, y, size);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingDisplayFlagsAndEntities, this)(
-                buildingID, 1);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateAreaBasedOnSurrounding, this)(x, y, size);
+            this->clearBuildingFootprintAndRemoveSiegeTower(x, y, size);
+            this->clearBuildingFootprintAndResetUnits(x, y, size);
+            this->clearBuildingDisplayFlagsAndEntities(buildingID, 1);
+            this->updateAreaBasedOnSurrounding(x, y, size);
         } else {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFootprintAndResetUnits, this)(x, y, size);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingDisplayFlagsAndEntities, this)(
-                buildingID, 1);
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateAreaBasedOnSurrounding, this)(x, y, size);
+            this->clearBuildingFootprintAndResetUnits(x, y, size);
+            this->clearBuildingDisplayFlagsAndEntities(buildingID, 1);
+            this->updateAreaBasedOnSurrounding(x, y, size);
         }
 
-        if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-            != OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
+        if (DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED) {
+            this->updatePathLinkagesForBuilding(buildingID);
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-            DAT_PathFindingState::ptr)(size + 6, x, y);
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-        DAT_TileMapState::instance.field_0x554a30 = 1;
-        MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, DAT_MinimapViewState::ptr)(1);
+        DAT_PathFindingState.updateWalkAndPathLayer(size + 6, x, y);
+        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+        DAT_TileMapState.field_0x554a30 = 1;
+        DAT_MinimapViewState.triggerMinimapRedraw(1);
     }
 
 }

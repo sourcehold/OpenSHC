@@ -33,194 +33,177 @@ namespace IO {
         RenderLoadAndSaveBar* _loadAndSaveBarFunc = this->loadAndSaveBarFunc;
         this->loadAndSaveBarFunc = NULL;
 
-        this->tempMem = MACRO_CALL(OS_Func::_malloc)(6000000);
+        this->tempMem = OS::_malloc(6000000);
         if (!this->tempMem) {
             return;
         }
 
-        void* _previewOrDescriptionUnk = MACRO_CALL(OS_Func::_malloc)(100000);
+        void* _previewOrDescriptionUnk = OS::_malloc(100000);
         if (!_previewOrDescriptionUnk) {
             return;
         }
 
-        char* _mapName
-            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
-        int const _fileDescriptor = MACRO_CALL(OS_Func::_ucrt_open)(_mapName, _O_BINARY, 0);
+        char* _mapName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
+        int const _fileDescriptor = OS::_ucrt_open(_mapName, _O_BINARY, 0);
         if (_fileDescriptor == -1) {
-            MACRO_CALL(OS_Func::_free_base)(_previewOrDescriptionUnk);
-            MACRO_CALL(OS_Func::_free_base)(this->tempMem);
+            OS::_free_base(_previewOrDescriptionUnk);
+            OS::_free_base(this->tempMem);
             this->tempMem = NULL;
             return;
         }
 
-        if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.musicState == 5) {
-            DAT_SoundEffectsHelperData1::instance.SEC_Section1079.musicState = 1;
-            MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setSomeSoundTime, DAT_SoundSystemState::ptr)();
+        if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
+            DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
+            DAT_SoundSystemState.setSomeSoundTime();
         }
 
-        MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::mapLoadingAndLaunchGameRelated1, DAT_SoundSystemState::ptr)();
+        DAT_SoundSystemState.mapLoadingAndLaunchGameRelated1();
 
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_IntegerValue, DAT_LowLevelMemory::ptr)(
-            sizeof(DAT_GameState::instance.mapAndTime), 0, &DAT_GameState::instance.mapAndTime);
+        DAT_LowLevelMemory.fillMemory_IntegerValue(sizeof(DAT_GameState.mapAndTime), 0, &DAT_GameState.mapAndTime);
 
-        DAT_GameCore::instance.temporaryTextBufferOfSize1000[0] = '\0';
-        DAT_GameCore::instance.mapU4Int0 = 0;
-        DAT_GameCore::instance.mapU4Int1 = 0;
+        DAT_GameCore.temporaryTextBufferOfSize1000[0] = '\0';
+        DAT_GameCore.mapU4Int0 = 0;
+        DAT_GameCore.mapU4Int1 = 0;
 
         for (int i = 0; i < 9; ++i) {
-            DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[i]
-                = DAT_BlendingDefinedData::instance.DefaultPlayerSlotUnitColor[i];
+            DAT_BlendingDefinedData.PlayerSlotUnitColor[i] = DAT_BlendingDefinedData.DefaultPlayerSlotUnitColor[i];
         }
 
-        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::fillWith0xFF, DAT_GameState::ptr)();
+        DAT_GameState.fillWith0xFF();
 
-        DAT_GameCore::instance.mapU4Int3_balanced = 0;
-        DAT_GameState::instance.mapAndTime.skirmishExtremeMode = 0;
-        DAT_GameState::instance.mapAndTime.skirmishExtremeMode2 = 0;
-        DAT_GameCore::instance.isVictoryOrDefeatUnk = 0;
-        DAT_GameCore::instance.altRToggleMinimapHideWildlife = 0;
+        DAT_GameCore.mapU4Int3_balanced = 0;
+        DAT_GameState.mapAndTime.skirmishExtremeMode = 0;
+        DAT_GameState.mapAndTime.skirmishExtremeMode2 = 0;
+        DAT_GameCore.isVictoryOrDefeatUnk = 0;
+        DAT_GameCore.altRToggleMinimapHideWildlife = 0;
 
         for (int i = 0; i < 8; ++i) {
-            DAT_MinimapViewState::instance.DAT_MapU4B64.keepPositions[i].x = -1;
-            DAT_MinimapViewState::instance.DAT_MapU4B64.keepPositions[i].y = -1;
+            DAT_MinimapViewState.DAT_MapU4B64.keepPositions[i].x = -1;
+            DAT_MinimapViewState.DAT_MapU4B64.keepPositions[i].y = -1;
         }
         for (int i = 0; i < 9; ++i) {
-            DAT_GameState::instance.mapAndTime.playerGroupArray[i] = 0;
+            DAT_GameState.mapAndTime.playerGroupArray[i] = 0;
         }
         for (int i = 0; i < 1000; ++i) {
-            DAT_AICState::instance.tribeIDArray[i] = 0;
-            DAT_AICState::instance.tribeUIDArray[i] = 0;
+            DAT_AICState.tribeIDArray[i] = 0;
+            DAT_AICState.tribeUIDArray[i] = 0;
         }
 
-        MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &this->directorySize, sizeof(this->directorySize));
+        OS::_ucrt_read(_fileDescriptor, &this->directorySize, sizeof(this->directorySize));
         if (this->directorySize < 0) {
             int _size;
 
             // preview size
-            MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &_size, sizeof(_size));
+            OS::_ucrt_read(_fileDescriptor, &_size, sizeof(_size));
             if (_size) {
-                MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, _previewOrDescriptionUnk, _size);
+                OS::_ucrt_read(_fileDescriptor, _previewOrDescriptionUnk, _size);
 
                 // description size
-                MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &_size, sizeof(_size));
+                OS::_ucrt_read(_fileDescriptor, &_size, sizeof(_size));
                 if (_size) {
-                    MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &DAT_GameCore::instance.descriptionUseStringTable,
-                        sizeof(DAT_GameCore::instance.descriptionUseStringTable));
-                    MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                        &DAT_GameCore::instance.descriptionStringTableIndex,
-                        sizeof(DAT_GameCore::instance.descriptionStringTableIndex));
-                    MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, _previewOrDescriptionUnk, _size - 8);
-                    MACRO_CALL_MEMBER(DecoderState_Func::decodeData, DAT_DecoderState::ptr)(
-                        _previewOrDescriptionUnk, DAT_GameCore::instance.temporaryTextBufferOfSize1000);
+                    OS::_ucrt_read(_fileDescriptor, &DAT_GameCore.descriptionUseStringTable,
+                        sizeof(DAT_GameCore.descriptionUseStringTable));
+                    OS::_ucrt_read(_fileDescriptor, &DAT_GameCore.descriptionStringTableIndex,
+                        sizeof(DAT_GameCore.descriptionStringTableIndex));
+                    OS::_ucrt_read(_fileDescriptor, _previewOrDescriptionUnk, _size - 8);
+                    DAT_DecoderState.decodeData(_previewOrDescriptionUnk, DAT_GameCore.temporaryTextBufferOfSize1000);
 
                     // Map.u1 size
-                    MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &_size, sizeof(_size));
+                    OS::_ucrt_read(_fileDescriptor, &_size, sizeof(_size));
                     if (_size) {
-                        MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                            &DAT_GameSynchronyState::instance.savedMapTimeInTicks,
-                            sizeof(DAT_GameSynchronyState::instance.savedMapTimeInTicks));
-                        MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                            &DAT_GameSynchronyState::instance.savedUnitsCRC32Hash,
-                            sizeof(DAT_GameSynchronyState::instance.savedUnitsCRC32Hash));
+                        OS::_ucrt_read(_fileDescriptor, &DAT_GameSynchronyState.savedMapTimeInTicks,
+                            sizeof(DAT_GameSynchronyState.savedMapTimeInTicks));
+                        OS::_ucrt_read(_fileDescriptor, &DAT_GameSynchronyState.savedUnitsCRC32Hash,
+                            sizeof(DAT_GameSynchronyState.savedUnitsCRC32Hash));
 
                         // Map.u2 size
-                        MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &_size, sizeof(_size));
+                        OS::_ucrt_read(_fileDescriptor, &_size, sizeof(_size));
                         if (_size != 0) {
-                            MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                                &DAT_GameCore::instance.U2_mapType_singleOrMulti,
-                                sizeof(DAT_GameCore::instance.U2_mapType_singleOrMulti));
-                            MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &DAT_GameCore::instance.mapU2MiddleBytes,
-                                sizeof(DAT_GameCore::instance.mapU2MiddleBytes));
-                            MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &DAT_GameCore::instance.mapU2PlayersCount,
-                                sizeof(DAT_GameCore::instance.mapU2PlayersCount));
+                            OS::_ucrt_read(_fileDescriptor, &DAT_GameCore.U2_mapType_singleOrMulti,
+                                sizeof(DAT_GameCore.U2_mapType_singleOrMulti));
+                            OS::_ucrt_read(
+                                _fileDescriptor, &DAT_GameCore.mapU2MiddleBytes, sizeof(DAT_GameCore.mapU2MiddleBytes));
+                            OS::_ucrt_read(_fileDescriptor, &DAT_GameCore.mapU2PlayersCount,
+                                sizeof(DAT_GameCore.mapU2PlayersCount));
 
                             // Map.u3 size
-                            MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &_size, sizeof(_size));
+                            OS::_ucrt_read(_fileDescriptor, &_size, sizeof(_size));
                             if (_size) {
-                                MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                                    &DAT_MapPropertiesState::instance.scenarionMissionType,
-                                    sizeof(DAT_MapPropertiesState::instance.scenarionMissionType));
+                                OS::_ucrt_read(_fileDescriptor, &DAT_MapPropertiesState.scenarionMissionType,
+                                    sizeof(DAT_MapPropertiesState.scenarionMissionType));
 
                                 if (_size > 4) {
-                                    MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                                        &DAT_MapPropertiesState::instance.SEC_U3_MapType2_1,
-                                        sizeof(DAT_MapPropertiesState::instance.SEC_U3_MapType2_1));
+                                    OS::_ucrt_read(_fileDescriptor, &DAT_MapPropertiesState.SEC_U3_MapType2_1,
+                                        sizeof(DAT_MapPropertiesState.SEC_U3_MapType2_1));
 
                                     if (_size > 8) {
-                                        MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                                            &DAT_GameCore::instance.U3_mapLockedState,
-                                            sizeof(DAT_GameCore::instance.U3_mapLockedState));
+                                        OS::_ucrt_read(_fileDescriptor, &DAT_GameCore.U3_mapLockedState,
+                                            sizeof(DAT_GameCore.U3_mapLockedState));
 
                                         if (_size > 12) {
-                                            MACRO_CALL(OS_Func::_ucrt_read)(
-                                                _fileDescriptor, DAT_GameCore::instance.standaloneFilename, _size - 16);
+                                            OS::_ucrt_read(
+                                                _fileDescriptor, DAT_GameCore.standaloneFilename, _size - 16);
 
                                             if (_size >= 93) {
-                                                MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                                                    &DAT_GameCore::instance.mapU3EndInt,
-                                                    sizeof(DAT_GameCore::instance.mapU3EndInt));
+                                                OS::_ucrt_read(_fileDescriptor, &DAT_GameCore.mapU3EndInt,
+                                                    sizeof(DAT_GameCore.mapU3EndInt));
                                             }
                                         }
                                     }
                                 }
 
-                                MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &_size, sizeof(_size));
+                                OS::_ucrt_read(_fileDescriptor, &_size, sizeof(_size));
                                 if (_size) {
-                                    MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &DAT_GameCore::instance.mapU4Int0,
-                                        sizeof(DAT_GameCore::instance.mapU4Int0));
+                                    OS::_ucrt_read(
+                                        _fileDescriptor, &DAT_GameCore.mapU4Int0, sizeof(DAT_GameCore.mapU4Int0));
 
                                     if (_size > 4) {
-                                        MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                                            &DAT_GameCore::instance.mapU4Int1,
-                                            sizeof(DAT_GameCore::instance.mapU4Int1));
+                                        OS::_ucrt_read(
+                                            _fileDescriptor, &DAT_GameCore.mapU4Int1, sizeof(DAT_GameCore.mapU4Int1));
 
                                         if (_size > 8) {
-                                            MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                                                &DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes,
-                                                sizeof(DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes));
+                                            OS::_ucrt_read(_fileDescriptor,
+                                                &DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes,
+                                                sizeof(DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes));
 
                                             if (_size > 12) {
-                                                MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                                                    &DAT_GameCore::instance.mapU4Int3_balanced,
-                                                    sizeof(DAT_GameCore::instance.mapU4Int3_balanced));
-                                                MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor,
-                                                    &DAT_MinimapViewState::instance.DAT_MapU4B64,
-                                                    sizeof(DAT_MinimapViewState::instance.DAT_MapU4B64));
+                                                OS::_ucrt_read(_fileDescriptor, &DAT_GameCore.mapU4Int3_balanced,
+                                                    sizeof(DAT_GameCore.mapU4Int3_balanced));
+                                                OS::_ucrt_read(_fileDescriptor, &DAT_MinimapViewState.DAT_MapU4B64,
+                                                    sizeof(DAT_MinimapViewState.DAT_MapU4B64));
                                             }
                                         }
                                     }
-                                    MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &_size, sizeof(_size));
+                                    OS::_ucrt_read(_fileDescriptor, &_size, sizeof(_size));
                                 }
                             }
                         }
                     }
                 }
             }
-            MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &this->directorySize, sizeof(this->directorySize));
+            OS::_ucrt_read(_fileDescriptor, &this->directorySize, sizeof(this->directorySize));
         }
 
         if (this->directorySize == sizeof(this->directorySize) + sizeof(this->oldDirectory)) {
-            MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &this->oldDirectory, sizeof(this->oldDirectory));
-            MACRO_CALL_MEMBER(FilePackager_Func::copyFromOldToNewMapDirectory, this)();
+            OS::_ucrt_read(_fileDescriptor, &this->oldDirectory, sizeof(this->oldDirectory));
+            this->copyFromOldToNewMapDirectory();
         } else {
-            MACRO_CALL(OS_Func::_ucrt_read)(
-                _fileDescriptor, &this->directory, this->directorySize - sizeof(this->directorySize));
+            OS::_ucrt_read(_fileDescriptor, &this->directory, this->directorySize - sizeof(this->directorySize));
         }
 
-        MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, this->tempMem, this->directory.filePayloadSize);
-        MACRO_CALL(OS_Func::_ucrt_close)(_fileDescriptor);
+        OS::_ucrt_read(_fileDescriptor, this->tempMem, this->directory.filePayloadSize);
+        OS::_ucrt_close(_fileDescriptor);
 
-        DAT_GameCore::instance.descriptionUseStringTable = 0;
+        DAT_GameCore.descriptionUseStringTable = 0;
 
         // Block needed to remove referenced variable from global stack. Otherwise it would contribute to stack size.
         {
             int _hardcodedMapTextAddressUnk;
-            MACRO_CALL(Global_Func::GetStringBasedOnHardcodedMaps)(
-                MACRO_CALL_MEMBER(IO::ResourceManager_Func::getCurrentResourceCoreNameUnk, DAT_ResourceManager::ptr)(),
-                &_hardcodedMapTextAddressUnk);
+            Global::GetStringBasedOnHardcodedMaps(
+                DAT_ResourceManager.getCurrentResourceCoreNameUnk(), &_hardcodedMapTextAddressUnk);
             if (_hardcodedMapTextAddressUnk) {
-                DAT_GameCore::instance.descriptionUseStringTable = 1;
-                DAT_GameCore::instance.descriptionStringTableIndex = _hardcodedMapTextAddressUnk;
+                DAT_GameCore.descriptionUseStringTable = 1;
+                DAT_GameCore.descriptionStringTableIndex = _hardcodedMapTextAddressUnk;
             }
         }
 
@@ -258,20 +241,19 @@ namespace IO {
                     if (mapSectionAddrArray->sectionId == 1124
                         && this->directory.uncompressedSize[this->currentlyReadFileSectionIndex]
                             == sizeof(SkirmishLobbySetupStructureLongName)) {
-                        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-                            sizeof(SkirmishLobbySetupStructureLongName),
+                        DAT_LowLevelMemory.copyData(sizeof(SkirmishLobbySetupStructureLongName),
                             (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
-                            DAT_SkirmishLobbySetupStructureLongMapName::ptr);
-                        MACRO_CALL(OpenSHC::Synchrony_Func::VersionUpgradeOldSection1124)();
+                            &DAT_SkirmishLobbySetupStructureLongMapName);
+                        OpenSHC::Synchrony::VersionUpgradeOldSection1124();
                     } else {
-                        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+                        DAT_LowLevelMemory.copyData(
                             this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
                             (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                             this->currentlyReadFileSectionMemory);
                     }
 
                 } else {
-                    MACRO_CALL_MEMBER(DecoderState_Func::decodeData, DAT_DecoderState::ptr)(
+                    DAT_DecoderState.decodeData(
                         (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                         this->currentlyReadFileSectionMemory);
                 }
@@ -284,32 +266,32 @@ namespace IO {
             ++this->currentlyReadFileSectionIndex;
         }
 
-        MACRO_CALL(OS_Func::_free_base)(this->tempMem);
-        MACRO_CALL(OS_Func::_free_base)(_previewOrDescriptionUnk);
+        OS::_free_base(this->tempMem);
+        OS::_free_base(_previewOrDescriptionUnk);
 
         this->tempMem = NULL;
-        DAT_SoundEffectsHelperData1::instance.DAT_NegativeCountdownMin1ToMin4Becomes0 = 0;
-        DAT_SoundEffectsHelperData1::instance.field_0x50 = 0;
-        DAT_SoundSystemState::instance.currentSoundID_0x3278 = -1;
-        DAT_GameCore::instance.field_0xa0 = DAT_GameCore::instance.mapTimeInTicks;
-        if (DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
-            DAT_GameCore::instance.historicCampaignNumber = 4;
+        DAT_SoundEffectsHelperData1.DAT_NegativeCountdownMin1ToMin4Becomes0 = 0;
+        DAT_SoundEffectsHelperData1.field_0x50 = 0;
+        DAT_SoundSystemState.currentSoundID_0x3278 = -1;
+        DAT_GameCore.field_0xa0 = DAT_GameCore.mapTimeInTicks;
+        if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
+            DAT_GameCore.historicCampaignNumber = 4;
 
-            if (DAT_GameCore::instance.missionNumber1to20 <= 15) {
-                DAT_GameCore::instance.historicCampaignNumber = 3;
+            if (DAT_GameCore.missionNumber1to20 <= 15) {
+                DAT_GameCore.historicCampaignNumber = 3;
             }
 
-            if (DAT_GameCore::instance.missionNumber1to20 <= 10) {
-                DAT_GameCore::instance.historicCampaignNumber = 2;
+            if (DAT_GameCore.missionNumber1to20 <= 10) {
+                DAT_GameCore.historicCampaignNumber = 2;
             }
 
-            if (DAT_GameCore::instance.missionNumber1to20 <= 5) {
-                DAT_GameCore::instance.historicCampaignNumber = 1;
+            if (DAT_GameCore.missionNumber1to20 <= 5) {
+                DAT_GameCore.historicCampaignNumber = 1;
             }
         }
 
-        DAT_GameCore::instance.timeSum_2 = timeGetTime() - DAT_GameCore::instance.gameDuration;
-        TIME_ReceivedMessage_2::instance = 0;
+        DAT_GameCore.timeSum_2 = timeGetTime() - DAT_GameCore.gameDuration;
+        TIME_ReceivedMessage_2 = 0;
     }
 
 } // namespace IO

@@ -13,19 +13,19 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051A8A0
         int TroopValueState::findNearestDiggableMoatPoint(int unitID)
         {
-            int const moatTile = MACRO_CALL_MEMBER(Map::TileMapState_Func::findNearestFriendlyMoatTileForDigging,
-                DAT_TileMapState::ptr)(DAT_UnitsState::instance.units[unitID].owner, unitID, 2);
+            int const moatTile
+                = DAT_TileMapState.findNearestFriendlyMoatTileForDigging(DAT_UnitsState.units[unitID].owner, unitID, 2);
             if (moatTile <= -1) {
                 return 0;
             }
-            int const result = MACRO_CALL_MEMBER(Map::TileMapState_Func::setXYBasedOnMoatID, DAT_TileMapState::ptr)(
-                moatTile, 2, DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y);
+            int const result = DAT_TileMapState.setXYBasedOnMoatID(
+                moatTile, 2, DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y);
             if (result <= 0) {
                 return 0;
             }
-            this->x = DAT_TileMapState::instance.ALG_MoatXResult;
-            this->y = DAT_TileMapState::instance.ALG_MoatYResult;
-            this->tile = DAT_TileMapState::instance.someMoatTile;
+            this->x = DAT_TileMapState.ALG_MoatXResult;
+            this->y = DAT_TileMapState.ALG_MoatYResult;
+            this->tile = DAT_TileMapState.someMoatTile;
             return result;
         }
 

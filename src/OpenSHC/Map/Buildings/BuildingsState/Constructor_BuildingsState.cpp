@@ -11,7 +11,7 @@ namespace Map {
             this->field_0x18e024 = 1;
             this->pathLinkageKeepWasUpdatedUnk = 0;
             this->counter = 0;
-            MACRO_CALL_MEMBER(BuildingsState_Func::clearBuildings, this)();
+            this->clearBuildings();
             this->maxBuildingsCount = 2000;
         }
 

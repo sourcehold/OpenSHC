@@ -13,15 +13,13 @@ namespace Map {
     {
         this->DAT_TotalOrganisms = 0;
         this->field_0xc = 0;
-        DAT_GameState::instance.mapAndTime.newOrganismsValue2 = 0;
-        DAT_GameState::instance.mapAndTime.newOrganisms = 0;
+        DAT_GameState.mapAndTime.newOrganismsValue2 = 0;
+        DAT_GameState.mapAndTime.newOrganisms = 0;
         for (int treeID = 0; treeID < countof(this->trees); ++treeID) {
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(this->trees[treeID]), 0, &this->trees[treeID]);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->trees[treeID]), 0, &this->trees[treeID]);
         }
         for (int rockID = 0; rockID < countof(this->rocks); ++rockID) {
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(this->rocks[rockID]), 0, &this->rocks[rockID]);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->rocks[rockID]), 0, &this->rocks[rockID]);
         }
         this->maxTreeCount = 2000;
     }

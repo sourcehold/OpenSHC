@@ -22,14 +22,14 @@ namespace UI {
         {
             char path[1000];
             // NOTE: Requires direct, non-resolved call due to copy elision.
-            strcpy(path, DAT_ResourceManager::ptr->paths_getDocumentsFolderString(true).c_str());
+            strcpy(path, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
             if (screenshotNumber == -1) {
                 // "screen_capture.bmp"
                 strcat(path, S_SCREEN_CAPTURE_BMP_005A6538);
             } else {
                 char fileName[1000];
                 // "screen_capture_%03d.bmp"
-                MACRO_CALL(OpenSHC::OS_Func::_sprintf)(fileName, s_screen_capture__03d_bmp_005a6520, screenshotNumber);
+                OpenSHC::OS::_sprintf(fileName, s_screen_capture__03d_bmp_005a6520, screenshotNumber);
                 strcat(path, fileName);
             }
 
@@ -40,14 +40,11 @@ namespace UI {
                 return;
             }
 
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::bltMapGameSurfaceToScreenMenuSurfaceComplete, this)();
+            this->bltMapGameSurfaceToScreenMenuSurfaceComplete();
 
             BITMAPFILEHEADER fileHeader;
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(fileHeader), 0, &fileHeader);
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-                sizeof(fileHeader.bfType), (void*)DAT_BMP_MAGICVALUE, &fileHeader);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(fileHeader), 0, &fileHeader);
+            DAT_LowLevelMemory.copyData(sizeof(fileHeader.bfType), (void*)DAT_BMP_MAGICVALUE, &fileHeader);
             fileHeader.bfSize
                 = this->numPixel_GameX_x_3_x_GameY_0x4c + sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER);
             fileHeader.bfOffBits = sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER);
@@ -56,8 +53,7 @@ namespace UI {
             }
 
             BITMAPINFOHEADER infoHeader;
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(infoHeader), 0, &infoHeader);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(infoHeader), 0, &infoHeader);
             infoHeader.biSize = sizeof(infoHeader);
             infoHeader.biPlanes = 1;
             infoHeader.biBitCount = 24;

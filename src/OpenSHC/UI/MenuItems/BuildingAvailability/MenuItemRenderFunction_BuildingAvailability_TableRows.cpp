@@ -24,46 +24,41 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004BB3E0
             void MenuItemRenderFunction_BuildingAvailability_TableRows(int row, ...)
             {
-                int const buildingIndex
-                    = DAT_MissionAestheticsDefinedData::instance.BuildingAvailabilityStructIndexForNameArray
-                          [DAT_MapPropertiesState::instance.DAT_BuildingAvailabilityScrollbarOffset + row];
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawTableCellBackground,
-                    DAT_PencilRenderCore::ptr)(FALSE, row, 0);
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                int const buildingIndex = DAT_MissionAestheticsDefinedData.BuildingAvailabilityStructIndexForNameArray
+                                              [DAT_MapPropertiesState.DAT_BuildingAvailabilityScrollbarOffset + row];
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_PencilRenderCore.drawTableCellBackground(FALSE, row, 0);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // The building's name: highlighted while hovered, grey when the building is not available.
                 // One call per colour (one call with a colour local: quick_diff 0.9048 -> 0.5882)
-                if (DAT_ButtonCurrentlyInteracting::instance) {
+                if (DAT_ButtonCurrentlyInteracting) {
                     // y then x in each branch (once, before the test: quick_diff 0.9048 -> 0.7857; x first: 0.8095)
-                    int const textY = DAT_ButtonY::instance + 6;
-                    int const textX = DAT_ButtonX::instance + 20;
+                    int const textY = DAT_ButtonY + 6;
+                    int const textX = DAT_ButtonX + 20;
                     // The name last (before the test: quick_diff 0.9048 -> 0.7381; first: 0.7045; in the call: 0.5208)
                     int const nameNumber
-                        = DAT_MissionAestheticsDefinedData::instance.BuildingNameRelatedStructArray[buildingIndex]
+                        = DAT_MissionAestheticsDefinedData.BuildingNameRelatedStructArray[buildingIndex]
                               .nameNumberInTextGroup;
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, nameNumber),
+                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                 DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, nameNumber),
                         textX, textY, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
-                } else if (!DAT_MapPropertiesState::instance.buildingAvailability[buildingIndex]) {
-                    int const textY = DAT_ButtonY::instance + 6;
-                    int const textX = DAT_ButtonX::instance + 20;
+                } else if (!DAT_MapPropertiesState.buildingAvailability[buildingIndex]) {
+                    int const textY = DAT_ButtonY + 6;
+                    int const textX = DAT_ButtonX + 20;
                     int const nameNumber
-                        = DAT_MissionAestheticsDefinedData::instance.BuildingNameRelatedStructArray[buildingIndex]
+                        = DAT_MissionAestheticsDefinedData.BuildingNameRelatedStructArray[buildingIndex]
                               .nameNumberInTextGroup;
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, nameNumber),
+                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                 DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, nameNumber),
                         textX, textY, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_7F7F7F, 19, FALSE, 0);
                 } else {
-                    int const textY = DAT_ButtonY::instance + 6;
-                    int const textX = DAT_ButtonX::instance + 20;
+                    int const textY = DAT_ButtonY + 6;
+                    int const textX = DAT_ButtonX + 20;
                     int const nameNumber
-                        = DAT_MissionAestheticsDefinedData::instance.BuildingNameRelatedStructArray[buildingIndex]
+                        = DAT_MissionAestheticsDefinedData.BuildingNameRelatedStructArray[buildingIndex]
                               .nameNumberInTextGroup;
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, nameNumber),
+                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                 DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, nameNumber),
                         textX, textY, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
                 }
             }

@@ -15,50 +15,41 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00406FD0
     void Entities::UpdateEntityType8()
     {
-        short const travelledDistance
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].travelledDistance;
+        short const travelledDistance = DAT_EntityState.entityArray[DAT_CurrentEntityID].travelledDistance;
         if (travelledDistance < 14) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = 8;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = 8;
         } else if (travelledDistance < 16) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = 9;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = 9;
         } else if (travelledDistance < 18) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = 10;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = 10;
         } else if (travelledDistance < 20) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = 11;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = 11;
         } else if (travelledDistance < 22) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = 12;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = 12;
         } else if (travelledDistance < 24) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = 13;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = 13;
         } else if (travelledDistance < 26) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = 14;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = 14;
         } else if (travelledDistance < 28) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = 15;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = 15;
         } else {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = 16;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = 16;
         }
-        if ((DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_1 & 3) == 0) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 += 16;
+        if ((DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_1 & 3) == 0) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 += 16;
         }
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround != 0) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
-                = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
-            MACRO_CALL(OpenSHC::Map::Entities_Func::SomeFireSpreadFunction)(
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].owner,
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].microX,
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].microY,
-                DAT_TileMapState::instance
-                        .HeightLayer[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].tile]
-                    + 8,
-                5);
-            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].xPosition,
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].yPosition,
-                OpenSHC::DE::SHCDE::FX_FIRE_START);
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround != 0) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
+            OpenSHC::Map::Entities::SomeFireSpreadFunction(DAT_EntityState.entityArray[DAT_CurrentEntityID].owner,
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].microX,
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].microY,
+                DAT_TileMapState.HeightLayer[DAT_EntityState.entityArray[DAT_CurrentEntityID].tile] + 8, 5);
+            DAT_SFXState.playSFXAtLocation(DAT_EntityState.entityArray[DAT_CurrentEntityID].xPosition,
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].yPosition, OpenSHC::DE::SHCDE::FX_FIRE_START);
         }
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].orientation == 76) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].orientation = 60;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
-                = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].orientation == 76) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].orientation = 60;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
         }
     }
 

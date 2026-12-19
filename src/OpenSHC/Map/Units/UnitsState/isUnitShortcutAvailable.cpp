@@ -17,9 +17,9 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x005360A0
         BOOLEnum UnitsState::isUnitShortcutAvailable(int unitHotKeyNumber)
         {
-            if (DAT_GameCore::instance.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILD_MENU
-                && (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
-                    || DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_SIEGETENT_SHIELD)) {
+            if (DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILD_MENU
+                && (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
+                    || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_SIEGETENT_SHIELD)) {
                 for (int unitID = 1; unitID < this->maxUnitCount; ++unitID) {
                     if (this->units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                         continue;
@@ -28,18 +28,17 @@ namespace Map {
                         continue;
                     }
                     if (!this->units[unitID].isSelected) {
-                        for (int i = 0; i < countof(DAT_GameState::instance.hotkeyTribes[unitHotKeyNumber].units);
-                            ++i) {
+                        for (int i = 0; i < countof(DAT_GameState.hotkeyTribes[unitHotKeyNumber].units); ++i) {
                             /* unitID is listed in this hotkey unit list and not selected */
-                            if (DAT_GameState::instance.hotkeyTribes[unitHotKeyNumber].units[i].id == unitID) {
+                            if (DAT_GameState.hotkeyTribes[unitHotKeyNumber].units[i].id == unitID) {
                                 return FALSE;
                             }
                         }
                         continue;
                     }
                     BOOLEnum _isListed = FALSE;
-                    for (int i = 0; i < countof(DAT_GameState::instance.hotkeyTribes[unitHotKeyNumber].units); ++i) {
-                        if (DAT_GameState::instance.hotkeyTribes[unitHotKeyNumber].units[i].id == unitID) {
+                    for (int i = 0; i < countof(DAT_GameState.hotkeyTribes[unitHotKeyNumber].units); ++i) {
+                        if (DAT_GameState.hotkeyTribes[unitHotKeyNumber].units[i].id == unitID) {
                             _isListed = TRUE;
                         }
                     }

@@ -13,9 +13,9 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x0045F120
             void MenuItemRenderFunction_DisplayScenarioHelpText_AnotherButtonUnk(int param_1, ...)
             {
-                if (DAT_TextEditorState::instance.helpSectionHistoryStack[0] != -1) {
-                    MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
-                            MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                if (DAT_TextEditorState.helpSectionHistoryStack[0] != -1) {
+                    OpenSHC::UI::MenuItems::ButtonRenderers::
+                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 }
             }
 

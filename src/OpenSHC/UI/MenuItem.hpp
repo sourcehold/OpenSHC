@@ -61,14 +61,6 @@ namespace UI {
         MenuItemSecondItemTypeData secondItemTypeData; // 0x0000003C length: 16
         Menu* menuPointer; // 0x0000004C length: 4
 
-    private:
-        MenuItem(MenuItem const&);
-        void operator=(MenuItem const&);
-
-    public:
-        MenuItem() {};
-        ~MenuItem() {};
-
         int handleMenuElementsCallbacks();
 
         void prepareAndRenderMenuItems();

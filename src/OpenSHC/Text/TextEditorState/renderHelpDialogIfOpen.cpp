@@ -7,8 +7,8 @@ namespace Text {
     void TextEditorState::renderHelpDialogIfOpen()
     {
         if (this->isDialogStateInitialized) {
-            MACRO_CALL_MEMBER(TextEditorState_Func::drawHelpWindowBackground, this)();
-            MACRO_CALL_MEMBER(TextEditorState_Func::setTextRenderingLogic, this)();
+            this->drawHelpWindowBackground();
+            this->setTextRenderingLogic();
         }
     }
 

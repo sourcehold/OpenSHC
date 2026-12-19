@@ -9,7 +9,7 @@ namespace Audio {
     void SFX::ProcessUnitLossData(int lossValue, int playerID)
     {
         if (lossValue < 0) {
-            DAT_UnitValueLossesPerEnemyPlayer::instance[playerID] -= lossValue;
+            DAT_UnitValueLossesPerEnemyPlayer[playerID] -= lossValue;
         }
     }
 

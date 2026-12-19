@@ -38,12 +38,11 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00502390
     void TileMapState::setLand(int tile, int y, uint brushType)
     {
-        int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brushType];
+        int const brushSize = DAT_TerrainDefinedData.BrushSizeArray[brushType];
         int const baseTile = tile;
         int const baseY = y;
         for (int index = 0; index < brushSize; index++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                TRUE, index, &tile, &y, baseTile, baseY);
+            this->getTileForBrush(TRUE, index, &tile, &y, baseTile, baseY);
             int const brushTile = tile;
             if ((this->LogicLayer[brushTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 continue;
@@ -66,12 +65,11 @@ namespace Map {
             this->HeightLayer[brushTile] = this->DefaultHeightLayer[brushTile];
             this->MiscDisplayLayer[brushTile] &= ~MD_GATEHOUSE_RAISED;
             if ((this->LogicLayer[brushTile] & (L_MOAT | L_MOAT_DUG_OR_PLANNED)) != 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoatDataAtTile, this)(brushTile
-                        - DAT_ViewportRenderState::instance
-                            .translationMatrix[DAT_ViewportRenderState::instance
-                                    .tileTranslationMatrix_YComponent[brushTile]]
+                this->clearMoatDataAtTile(brushTile
+                        - DAT_ViewportRenderState
+                            .translationMatrix[DAT_ViewportRenderState.tileTranslationMatrix_YComponent[brushTile]]
                             .addXgetTile,
-                    DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[brushTile]);
+                    DAT_ViewportRenderState.tileTranslationMatrix_YComponent[brushTile]);
                 this->LogicLayer[brushTile] &= ~(L_MOAT | L_MOAT_DUG_OR_PLANNED);
             }
             this->LogicLayer[brushTile]
@@ -80,14 +78,13 @@ namespace Map {
                     | L_FARM_FIELD_HOP | L_FARM_FIELD_APPLE | L_FARM_FIELD_DAIRY | L_KEEP_NON_MANOR_HOUSE | L_MOAT);
             this->MiscDisplayLayer[brushTile] &= ~(MD_SEA_EDGES | MD_DESTROY_PENDING);
             this->Logic2Layer[brushTile] = 0;
-            if (DAT_TileMapState::instance.HeightLayer[brushTile] == 80) {
+            if (DAT_TileMapState.HeightLayer[brushTile] == 80) {
                 this->Logic2Layer[brushTile] = L2_PLATEAU_MEDIUM;
-            } else if (DAT_TileMapState::instance.HeightLayer[brushTile] == 130) {
+            } else if (DAT_TileMapState.HeightLayer[brushTile] == 130) {
                 this->Logic2Layer[brushTile] = L2_PLATEAU_HIGH;
             }
             this->WallOwnerLayer[brushTile] = 0;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(y, brushTile);
+            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, brushTile);
         }
     }
 

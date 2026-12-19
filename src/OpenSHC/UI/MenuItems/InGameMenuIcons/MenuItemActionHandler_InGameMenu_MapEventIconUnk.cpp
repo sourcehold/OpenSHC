@@ -12,18 +12,14 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004B6530
         void InGameMenuIcons::MenuItemActionHandler_InGameMenu_MapEventIconUnk(int unused, ...)
         {
-            MACRO_CALL_MEMBER(
-                OpenSHC::Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
-                DAT_MinimapViewState::instance.spawnMomentX[0], DAT_MinimapViewState::instance.spawnMomentY[0]);
-            for (int eventIndex = 1; eventIndex < DAT_MinimapViewState::instance.spawnMomentCount; ++eventIndex) {
-                DAT_MinimapViewState::instance.spawnMomentX[eventIndex - 1]
-                    = DAT_MinimapViewState::instance.spawnMomentX[eventIndex];
-                DAT_MinimapViewState::instance.spawnMomentY[eventIndex - 1]
-                    = DAT_MinimapViewState::instance.spawnMomentY[eventIndex];
-                DAT_MinimapViewState::instance.spawnMoment[eventIndex - 1]
-                    = DAT_MinimapViewState::instance.spawnMoment[eventIndex];
+            DAT_ViewportRenderState.focusOnCoordinate(
+                DAT_MinimapViewState.spawnMomentX[0], DAT_MinimapViewState.spawnMomentY[0]);
+            for (int eventIndex = 1; eventIndex < DAT_MinimapViewState.spawnMomentCount; ++eventIndex) {
+                DAT_MinimapViewState.spawnMomentX[eventIndex - 1] = DAT_MinimapViewState.spawnMomentX[eventIndex];
+                DAT_MinimapViewState.spawnMomentY[eventIndex - 1] = DAT_MinimapViewState.spawnMomentY[eventIndex];
+                DAT_MinimapViewState.spawnMoment[eventIndex - 1] = DAT_MinimapViewState.spawnMoment[eventIndex];
             }
-            --DAT_MinimapViewState::instance.spawnMomentCount;
+            --DAT_MinimapViewState.spawnMomentCount;
         }
 
     }

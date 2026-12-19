@@ -15,14 +15,13 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00434300
         void BuildMenu::MenuItemRenderFunction_BuildMenu_MiniMapInteraction(int unused, ...)
         {
-            if (DAT_ButtonCurrentlyInteracting::instance
-                && DAT_GameCore::instance.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILD_MENU
-                && (DAT_GameCore::instance.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS
-                    || DAT_TileMapState::instance.shiftRelated0or3 == 1)) {
-                DAT_MinimapViewState::instance.minimapClickEnabled = TRUE;
+            if (DAT_ButtonCurrentlyInteracting && DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILD_MENU
+                && (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS
+                    || DAT_TileMapState.shiftRelated0or3 == 1)) {
+                DAT_MinimapViewState.minimapClickEnabled = TRUE;
                 return;
             }
-            DAT_MinimapViewState::instance.minimapClickEnabled = FALSE;
+            DAT_MinimapViewState.minimapClickEnabled = FALSE;
         }
 
     }

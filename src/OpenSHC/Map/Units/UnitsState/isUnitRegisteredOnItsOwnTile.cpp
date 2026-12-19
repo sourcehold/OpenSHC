@@ -15,7 +15,7 @@ namespace Map {
         BOOLEnum UnitsState::isUnitRegisteredOnItsOwnTile(int unitID)
         {
             int _tile = this->units[unitID].tile;
-            int _otherUnitID = DAT_TileMapState::instance.UnitLayer[_tile];
+            int _otherUnitID = DAT_TileMapState.UnitLayer[_tile];
             if (this->units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                 return TRUE;
             }

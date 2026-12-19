@@ -11,10 +11,10 @@ namespace Map {
             int unitID)
         {
             this->units[unitID].orientationRelatedPositionX
-                += DAT_UnitPropertiesDefinedData::instance
+                += DAT_UnitPropertiesDefinedData
                        .UnitOrientationRelatedOffset[this->units[unitID].facingDirectionMapOrientationCorrected][0];
             this->units[unitID].orientationRelatedPositionY
-                += DAT_UnitPropertiesDefinedData::instance
+                += DAT_UnitPropertiesDefinedData
                        .UnitOrientationRelatedOffset[this->units[unitID].facingDirectionMapOrientationCorrected][1];
         }
 

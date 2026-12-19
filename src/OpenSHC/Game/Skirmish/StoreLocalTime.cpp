@@ -12,11 +12,11 @@ namespace Game {
         {
             SYSTEMTIME localTime;
             GetLocalTime(&localTime);
-            DAT_SkMasterDataEntry::instance.localTimeDay = localTime.wDay;
-            DAT_SkMasterDataEntry::instance.localTimeMonth = localTime.wMonth;
-            DAT_SkMasterDataEntry::instance.localTimeYear = localTime.wYear;
-            DAT_SkMasterDataEntry::instance.gameDurationInMinutes = (int)DAT_GameCore::instance.gameDuration / 60000;
-            DAT_SkMasterDataEntry::instance.mapTimeInTicks = DAT_GameCore::instance.mapTimeInTicks;
+            DAT_SkMasterDataEntry.localTimeDay = localTime.wDay;
+            DAT_SkMasterDataEntry.localTimeMonth = localTime.wMonth;
+            DAT_SkMasterDataEntry.localTimeYear = localTime.wYear;
+            DAT_SkMasterDataEntry.gameDurationInMinutes = (int)DAT_GameCore.gameDuration / 60000;
+            DAT_SkMasterDataEntry.mapTimeInTicks = DAT_GameCore.mapTimeInTicks;
         }
 
     }

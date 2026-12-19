@@ -33,8 +33,8 @@ namespace Map {
                 _distance = _distanceX;
             }
 
-            int _rng = SEC_RNG::instance.currentNumber2;
-            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+            int _rng = SEC_RNG.currentNumber2;
+            SEC_RNG.nextRandomNumber2();
             int _spreadAlong;
             int _spreadAcross;
             if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {

@@ -28,36 +28,34 @@ namespace UI {
         for (MenuItem* item = this->menuItemArray; item->menuItemType != MIT_LAST_ENTRY; ++item) {
             MenuItemTypeInt const type = item->menuItemType;
             if (type == MIT_TAB_CONSIDER_ITEM_SKIP_BECAUSE_OTHER_MENU_TAB) {
-                if (item->callbackParameter.activeMenuTab.tabType != DAT_GameCore::instance.activeMenuTab.tabType
+                if (item->callbackParameter.activeMenuTab.tabType != DAT_GameCore.activeMenuTab.tabType
                     && funcIndex != MIHS_RESET_MENU_ITEM_STATEUnk) {
                     item += item->firstItemTypeData.itemsToSkip;
                 }
             } else if (type == MIT_TAB_CONSIDER_STOP_BECAUSE_IS_CURRENT_MENU_TAB) {
-                if (item->callbackParameter.activeMenuTab.tabType == DAT_GameCore::instance.activeMenuTab.tabType
+                if (item->callbackParameter.activeMenuTab.tabType == DAT_GameCore.activeMenuTab.tabType
                     && funcIndex != MIHS_RESET_MENU_ITEM_STATEUnk) {
                     return;
                 }
             } else if (type == MIT_STOP_HANDLING) {
                 return;
             } else if (type == MIT_ENABLE_OR_WRAP_BUILD_MENU_TRANSITION_OFFSET) {
-                if (DAT_MenuHandlerState::instance.isBuildMenuTransitioning_0x18
-                    && funcIndex == MIHS_HANDLE_INPUT_CALLBACKSUnk) {
+                if (DAT_MenuHandlerState.isBuildMenuTransitioning_0x18 && funcIndex == MIHS_HANDLE_INPUT_CALLBACKSUnk) {
                     return;
                 }
                 if (this->currentBuildMenuButtonShiftUnk_0x14 != 0) {
                     this->currentBuildMenuButtonShiftUnk_0x14 = 0;
                 } else {
-                    this->currentBuildMenuButtonShiftUnk_0x14
-                        = DAT_MenuHandlerState::instance.buildMenuItemsLeftShift_0x28;
+                    this->currentBuildMenuButtonShiftUnk_0x14 = DAT_MenuHandlerState.buildMenuItemsLeftShift_0x28;
                 }
             } else if (type == MIT_MENU_MODALUnk) {
-                if (DAT_MenuModalComposition1::instance.activeModalDialogID != MMT_NONE) {
+                if (DAT_MenuModalComposition1.activeModalDialogID != MMT_NONE) {
                     return;
                 }
             } else if (type == optionGroupType) {
                 for (MenuItem* option = item + item->firstItemTypeData.itemsToSkip + 1;
                     option->menuItemType == optionType; option += option->firstItemTypeData.itemsToSkip + 1) {
-                    if (option->testNotEqualZero == DAT_GameCore::instance.unknownAlwaysZero01) {
+                    if (option->testNotEqualZero == DAT_GameCore.unknownAlwaysZero01) {
                         item = option;
                         break;
                     }
@@ -65,11 +63,11 @@ namespace UI {
             } else if (type == optionType) {
                 item += item->firstItemTypeData.itemsToSkip;
             } else if (type == clickHandlerType) {
-                DAT_GameCore::instance.menuType7_MenuItemClickHandlerUnk = item->menuItemActionHandler.simple;
+                DAT_GameCore.menuType7_MenuItemClickHandlerUnk = item->menuItemActionHandler.simple;
             } else if (type != MIT_START_OF_INTERACTION_GROUPUnk && (type & alternativeFlag) == 0) {
                 if (type & alternativesFlag) {
                     for (MenuItem* alternative = item + 1; alternative->menuItemType & alternativeFlag; ++alternative) {
-                        if (alternative->testNotEqualZero == DAT_GameCore::instance.unknownAlwaysZero01) {
+                        if (alternative->testNotEqualZero == DAT_GameCore.unknownAlwaysZero01) {
                             item = alternative;
                             break;
                         }
@@ -87,16 +85,16 @@ namespace UI {
                 }
                 switch (funcIndex) {
                 case MIHS_HANDLE_INPUT_CALLBACKSUnk:
-                    if (MACRO_CALL_MEMBER(OpenSHC::UI::MenuItem_Func::handleMenuElementsCallbacks, item)()) {
+                    if (item->handleMenuElementsCallbacks()) {
                         return;
                     }
                     break;
                 case MIHS_PREPARE_AND_RENDER:
                 case MIHS_PREPARE_AND_RENDER_FOR_FLAG_0X800000:
-                    MACRO_CALL_MEMBER(OpenSHC::UI::MenuItem_Func::prepareAndRenderMenuItems, item)();
+                    item->prepareAndRenderMenuItems();
                     break;
                 case MIHS_RESET_MENU_ITEM_STATEUnk:
-                    MACRO_CALL_MEMBER(OpenSHC::UI::MenuItem_Func::resetMenuItemStateUnk, item)();
+                    item->resetMenuItemStateUnk();
                     break;
                 }
             }

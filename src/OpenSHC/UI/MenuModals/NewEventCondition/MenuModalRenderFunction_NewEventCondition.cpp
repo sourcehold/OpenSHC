@@ -19,14 +19,12 @@ namespace UI {
         void NewEventCondition::MenuModalRenderFunction_NewEventCondition(int x, int y, int width, int height)
         {
             // "Event Conditions"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 102, x, y, width, height);
-            if (DAT_MissionAestheticsDefinedData::instance
-                    .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
+            DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 102, x, y, width, height);
+            if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                 == 0) {
                 return;
             }
-            int numInGroup = DAT_MapPropertiesState::instance.invasionTroopIndex + 106;
+            int numInGroup = DAT_MapPropertiesState.invasionTroopIndex + 106;
             if (numInGroup > 125) {
                 numInGroup += 64;
             }
@@ -34,9 +32,8 @@ namespace UI {
             if (numInGroup == 111 || numInGroup == 112 || numInGroup == 113 || numInGroup == 123) {
                 numInGroup = 113;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, numInGroup),
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, numInGroup),
                 x + 30, y + 463, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
         }
 

@@ -16,21 +16,20 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051B190
         int TroopValueState::assignTribeToSupportPoint(int x, int y, int tribeID)
         {
-            int const pointIndex = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findSupportPointIndex,
-                DAT_PathFindingState::ptr)(200, x, y, tribeID);
+            int const pointIndex = DAT_PathFindingState.findSupportPointIndex(200, x, y, tribeID);
             if (pointIndex) {
-                short const oldPointIndex = DAT_TribesState::instance.tribes[tribeID].supportPointIndex;
-                DAT_TribesState::instance.tribes[tribeID].oldSupportPointIndex = oldPointIndex;
-                DAT_TroopValueState::instance.attackInfo.supportPointsArray[oldPointIndex].tribeID = 0;
-                DAT_TroopValueState::instance.attackInfo.supportPointsArray[oldPointIndex].tribeUID = 0;
-                DAT_TribesState::instance.tribes[tribeID].supportPointIndex = pointIndex;
-                int const pointY = DAT_TroopValueState::instance.attackInfo.supportPointsArray[pointIndex].y;
-                DAT_TroopValueState::instance.attackInfo.supportPointsArray[pointIndex].tribeUID
-                    = DAT_TribesState::instance.tribes[tribeID].uid;
-                DAT_TroopValueState::instance.attackInfo.supportPointsArray[pointIndex].tribeID = tribeID;
-                DAT_TroopValueState::instance.attackInfo.supportPointsArray[pointIndex].three = 3;
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(tribeID,
-                    DAT_TroopValueState::instance.attackInfo.supportPointsArray[pointIndex].x, pointY, 0, 0,
+                short const oldPointIndex = DAT_TribesState.tribes[tribeID].supportPointIndex;
+                DAT_TribesState.tribes[tribeID].oldSupportPointIndex = oldPointIndex;
+                DAT_TroopValueState.attackInfo.supportPointsArray[oldPointIndex].tribeID = 0;
+                DAT_TroopValueState.attackInfo.supportPointsArray[oldPointIndex].tribeUID = 0;
+                DAT_TribesState.tribes[tribeID].supportPointIndex = pointIndex;
+                int const pointY = DAT_TroopValueState.attackInfo.supportPointsArray[pointIndex].y;
+                DAT_TroopValueState.attackInfo.supportPointsArray[pointIndex].tribeUID
+                    = DAT_TribesState.tribes[tribeID].uid;
+                DAT_TroopValueState.attackInfo.supportPointsArray[pointIndex].tribeID = tribeID;
+                DAT_TroopValueState.attackInfo.supportPointsArray[pointIndex].three = 3;
+                DAT_TribesState.giveTribeMoveInstruction(tribeID,
+                    DAT_TroopValueState.attackInfo.supportPointsArray[pointIndex].x, pointY, 0, 0,
                     Map::Units::Instructions::UMSE_0);
                 return pointIndex;
             }

@@ -13,23 +13,23 @@ namespace UI {
     void Tutorial::RecordTutorialPlayerAction(int action)
     {
         if (action == 1) {
-            INT_00df5574::instance = 1;
+            INT_00df5574 = 1;
         }
         if (action == 2) {
-            ++TUT_RotateMapHappened::instance;
+            ++TUT_RotateMapHappened;
         }
         if (action == 3) {
-            ++INT_00df557c::instance;
+            ++INT_00df557c;
         }
         if (action == 4) {
-            INT_00df5580::instance = 1;
+            INT_00df5580 = 1;
         }
         if (action == 5) {
-            if (INT_00df5580::instance == 1) {
-                INT_00df5580::instance = 2;
+            if (INT_00df5580 == 1) {
+                INT_00df5580 = 2;
             }
         } else if (action == 17) {
-            ++INT_00df5584::instance;
+            ++INT_00df5584;
         }
     }
 

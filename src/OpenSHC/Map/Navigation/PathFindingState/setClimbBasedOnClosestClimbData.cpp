@@ -36,9 +36,8 @@ namespace Map {
             for (int _climbDataID1 = 1; _climbDataID1 < this->maxClimbDataCount; _climbDataID1++) {
                 if (this->climbData[_climbDataID1].canBeUsed == TRUE
                     && this->climbData[_climbDataID1].isRecognizedByPathfinding != FALSE) {
-                    _usable
-                        = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::checkUnitHasPropertyBasedOnUnitType,
-                            DAT_UnitsState::ptr)(unitID, this->climbData[_climbDataID1].type);
+                    _usable = DAT_UnitsState.checkUnitHasPropertyBasedOnUnitType(
+                        unitID, this->climbData[_climbDataID1].type);
                     if (_usable != 0 && this->climbData[_climbDataID1].type == CDT_LADDER) {
                         // a ladder from the wall group down to the ladder area, or the reverse
                         BOOLEnum candidate = FALSE;
@@ -58,11 +57,9 @@ namespace Map {
                             }
                         }
                         if (candidate) {
-                            MACRO_CALL_MEMBER(
-                                OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                                DAT_DirectionAlgorithmState::ptr)(DAT_UnitsState::instance.units[unitID].x,
-                                DAT_UnitsState::instance.units[unitID].y, _fromX, _fromY);
-                            int const _distance = DAT_DirectionAlgorithmState::instance.distanceHigh
+                            DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
+                                DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, _fromX, _fromY);
+                            int const _distance = DAT_DirectionAlgorithmState.distanceHigh
                                 + this->climbData[_climbDataID1].numberOfUnitsUsing * 8;
                             if (_distance < _minDistance) {
                                 _minDistance = _distance;
@@ -80,14 +77,13 @@ namespace Map {
                     }
                 }
             }
-            DAT_UnitsState::instance.units[unitID].climbDirection = _bestDirection;
+            DAT_UnitsState.units[unitID].climbDirection = _bestDirection;
             if (_bestClimbDataID == 0) {
                 for (_climbDataID = 1; _climbDataID < countof(this->climbData); _climbDataID++) {
                     if (this->climbData[_climbDataID].canBeUsed == TRUE
                         && this->climbData[_climbDataID].isRecognizedByPathfinding != 0) {
-                        _usable = MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Units::UnitsState_Func::checkUnitHasPropertyBasedOnUnitType,
-                            DAT_UnitsState::ptr)(unitID, this->climbData[_climbDataID].type);
+                        _usable = DAT_UnitsState.checkUnitHasPropertyBasedOnUnitType(
+                            unitID, this->climbData[_climbDataID].type);
                         if (_usable != 0 && this->climbData[_climbDataID].buildingArea > 0) {
                             if (this->climbData[_climbDataID].area == ladderArea) {
                                 this->climbX = this->climbData[_climbDataID].bottomXPosition;

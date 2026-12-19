@@ -61,33 +61,28 @@ namespace Map {
                 this->entityArray[entityID].travelledDistance++;
                 this->entityArray[entityID].clearanceStepsRemaining--;
                 if (entityID != 0) {
-                    MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::doSomethingWithOtherEntitiesOnTile, this)(
-                        entityID);
+                    this->doSomethingWithOtherEntitiesOnTile(entityID);
                 }
-                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateEntityMicroMovement, this)(entityID);
-                if (DAT_EntityDefinedData::instance
-                            .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
+                this->updateEntityMicroMovement(entityID);
+                if (DAT_EntityDefinedData.EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                         != 9
-                    && DAT_EntityDefinedData::instance
+                    && DAT_EntityDefinedData
                             .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                         != 10) {
                     height += heightStep;
-                    MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateProjectileHeightAndCollision, this)(
-                        entityID, height, (long)angle, 1);
+                    this->updateProjectileHeightAndCollision(entityID, height, (long)angle, 1);
                 }
-                if (!MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processEntityHitBuildingOrUnit, this)(
-                        entityID)) {
-                    MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::calculateEntityDrawOffset, this)(entityID);
+                if (!this->processEntityHitBuildingOrUnit(entityID)) {
+                    this->calculateEntityDrawOffset(entityID);
                     return TRUE;
                 }
-                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::calculateEntityDrawOffset, this)(entityID);
+                this->calculateEntityDrawOffset(entityID);
                 if (this->entityArray[entityID].someCounter_OR_hitGround != 0) {
                     break;
                 }
             }
             this->entityArray[entityID].travelledDistance = dx;
-            if (DAT_EntityDefinedData::instance
-                    .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
+            if (DAT_EntityDefinedData.EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                 == 9) {
                 if (this->entityArray[entityID].height < this->entityArray[entityID].targetZ) {
                     this->entityArray[entityID].height++;
@@ -99,20 +94,17 @@ namespace Map {
                         this->entityArray[entityID].someMicroY = 0;
                         this->entityArray[entityID].someMicroX = 0;
                         this->entityArray[entityID].height = 0;
-                        MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(
-                            0, 0, 0, microX, microY, 0, microX, microY, 0, ET_UNKNOWN_31, 0);
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                            this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
-                            DE::SHCDE::FX_GULL_DIVE);
+                        this->spawnProjectileEntity(0, 0, 0, microX, microY, 0, microX, microY, 0, ET_UNKNOWN_31, 0);
+                        DAT_SFXState.playSFXAtLocation(this->entityArray[entityID].xPosition,
+                            this->entityArray[entityID].yPosition, DE::SHCDE::FX_GULL_DIVE);
                     }
                 }
-            } else if (DAT_EntityDefinedData::instance
+            } else if (DAT_EntityDefinedData
                            .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                 == 10) {
                 this->entityArray[entityID].height++;
             } else {
-                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateProjectileHeightAndCollision, this)(
-                    entityID, targetHeight, (long)angle, 0);
+                this->updateProjectileHeightAndCollision(entityID, targetHeight, (long)angle, 0);
             }
             return TRUE;
         }

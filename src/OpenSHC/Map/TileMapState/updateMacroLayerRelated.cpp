@@ -57,24 +57,21 @@ namespace Map {
         int tableY;
         int tileColumn;
 
-        rotation = DAT_PathFindingState::instance.mappingYRelated % MC_MAP_SECTOR_SIZE;
+        rotation = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
         for (sectorRow = this->someIndex; sectorRow <= this->someLimit; sectorRow++) {
             for (sectorColumn = this->someYLike; sectorColumn <= this->someYLikeLimit; sectorColumn++) {
-                if (DAT_TileMapState::instance.mapping40x40[sectorRow][sectorColumn] != 0) {
+                if (DAT_TileMapState.mapping40x40[sectorRow][sectorColumn] != 0) {
                     tileRow = rotation;
                     rotation = 0;
                     for (; tileRow < MC_MAP_SECTOR_SIZE; tileRow++) {
                         for (tileColumn = 0, this->DAT_SomeY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
                             this->DAT_SomeX = sectorColumn * MC_MAP_SECTOR_SIZE;
                             tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->DAT_SomeX++) {
-                            if (MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
-                                    &DAT_ViewportRenderState::instance)(this->DAT_SomeX, this->DAT_SomeY)
-                                == FALSE) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
                                 continue;
                             }
                             this->DAT_SomeTile
-                                = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
-                                    &DAT_ViewportRenderState::instance)(this->DAT_SomeX, this->DAT_SomeY);
+                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
                             if (this->ChangedLayer[this->DAT_SomeTile] == 0) {
                                 continue;
                             }
@@ -126,62 +123,52 @@ namespace Map {
                                 this->MacroLayer[this->DAT_SomeTile] = MLT_MACRO_CANDIDATE;
                             }
                             if (oldMacro != this->MacroLayer[this->DAT_SomeTile]) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-                                    &DAT_PathFindingState::instance)(1, this->DAT_SomeX, this->DAT_SomeY);
+                                DAT_PathFindingState.updateWalkAndPathLayer(1, this->DAT_SomeX, this->DAT_SomeY);
                             }
                         }
                     }
                 }
             }
         }
-        rotation = DAT_PathFindingState::instance.mappingYRelated % MC_MAP_SECTOR_SIZE;
+        rotation = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
         for (sectorRow = this->someIndex; sectorRow <= this->someLimit; sectorRow++) {
             for (sectorColumn = this->someYLike; sectorColumn <= this->someYLikeLimit; sectorColumn++) {
-                if (DAT_TileMapState::instance.mapping40x40[sectorRow][sectorColumn] != 0) {
+                if (DAT_TileMapState.mapping40x40[sectorRow][sectorColumn] != 0) {
                     tileRow = rotation;
                     rotation = 0;
                     for (; tileRow < MC_MAP_SECTOR_SIZE; tileRow++) {
                         for (tileColumn = 0, this->DAT_SomeY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
                             this->DAT_SomeX = sectorColumn * MC_MAP_SECTOR_SIZE;
                             tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->DAT_SomeX++) {
-                            if (MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
-                                    &DAT_ViewportRenderState::instance)(this->DAT_SomeX, this->DAT_SomeY)
-                                == FALSE) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
                                 continue;
                             }
                             this->DAT_SomeTile
-                                = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
-                                    &DAT_ViewportRenderState::instance)(this->DAT_SomeX, this->DAT_SomeY);
+                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
                             if (this->MacroLayer[this->DAT_SomeTile] != MLT_MACRO_CANDIDATE) {
                                 continue;
                             }
-                            tileX = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::computeTileXOffset,
-                                &DAT_ViewportRenderState::instance)(this->DAT_SomeTile, this->DAT_SomeY);
+                            tileX = DAT_ViewportRenderState.computeTileXOffset(this->DAT_SomeTile, this->DAT_SomeY);
                             randomVal = this->RandomLayer[this->DAT_SomeTile] & 0xf;
-                            for (scanIndex = 0;
-                                scanIndex < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4);
+                            for (scanIndex = 0; scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets4x4);
                                 scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[scanIndex].y;
-                                offsetTile
-                                    = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
-                                        &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);
+                                offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[scanIndex].y;
+                                offsetTile = DAT_ViewportRenderState.translateXYToTile(
+                                    tileX + offsetX, this->DAT_SomeY + tableY);
                                 if (this->MacroLayer[offsetTile] != MLT_MACRO_CANDIDATE) {
                                     break;
                                 }
                             }
-                            if (scanIndex < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4)) {
+                            if (scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets4x4)) {
                                 continue;
                             }
-                            for (scanIndex = 0;
-                                scanIndex < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4);
+                            for (scanIndex = 0; scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets4x4);
                                 scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[scanIndex].y;
-                                offsetTile
-                                    = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
-                                        &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);
+                                offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[scanIndex].y;
+                                offsetTile = DAT_ViewportRenderState.translateXYToTile(
+                                    tileX + offsetX, this->DAT_SomeY + tableY);
                                 this->MacroLayer[offsetTile] = MLT_MACRO_4X4;
                                 this->MacroLayer[offsetTile] += scanIndex * MLT_PART_STEP;
                                 this->MacroLayer[offsetTile] += randomVal * MLT_VARIANT_STEP;
@@ -191,53 +178,45 @@ namespace Map {
                 }
             }
         }
-        rotation = DAT_PathFindingState::instance.mappingYRelated % MC_MAP_SECTOR_SIZE;
+        rotation = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
         for (sectorRow = this->someIndex; sectorRow <= this->someLimit; sectorRow++) {
             for (sectorColumn = this->someYLike; sectorColumn <= this->someYLikeLimit; sectorColumn++) {
-                if (DAT_TileMapState::instance.mapping40x40[sectorRow][sectorColumn] != 0) {
+                if (DAT_TileMapState.mapping40x40[sectorRow][sectorColumn] != 0) {
                     tileRow = rotation;
                     rotation = 0;
                     for (; tileRow < MC_MAP_SECTOR_SIZE; tileRow++) {
                         for (tileColumn = 0, this->DAT_SomeY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
                             this->DAT_SomeX = sectorColumn * MC_MAP_SECTOR_SIZE;
                             tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->DAT_SomeX++) {
-                            if (MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
-                                    &DAT_ViewportRenderState::instance)(this->DAT_SomeX, this->DAT_SomeY)
-                                == FALSE) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
                                 continue;
                             }
                             this->DAT_SomeTile
-                                = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
-                                    &DAT_ViewportRenderState::instance)(this->DAT_SomeX, this->DAT_SomeY);
+                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
                             if (this->MacroLayer[this->DAT_SomeTile] != MLT_MACRO_CANDIDATE) {
                                 continue;
                             }
-                            tileX = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::computeTileXOffset,
-                                &DAT_ViewportRenderState::instance)(this->DAT_SomeTile, this->DAT_SomeY);
+                            tileX = DAT_ViewportRenderState.computeTileXOffset(this->DAT_SomeTile, this->DAT_SomeY);
                             randomVal = this->RandomLayer[this->DAT_SomeTile] & 0xf;
-                            for (scanIndex = 0;
-                                scanIndex < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets3x3);
+                            for (scanIndex = 0; scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets3x3);
                                 scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets3x3[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets3x3[scanIndex].y;
-                                offsetTile
-                                    = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
-                                        &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);
+                                offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets3x3[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets3x3[scanIndex].y;
+                                offsetTile = DAT_ViewportRenderState.translateXYToTile(
+                                    tileX + offsetX, this->DAT_SomeY + tableY);
                                 if (this->MacroLayer[offsetTile] != MLT_MACRO_CANDIDATE) {
                                     break;
                                 }
                             }
-                            if (scanIndex < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets3x3)) {
+                            if (scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets3x3)) {
                                 continue;
                             }
-                            for (scanIndex = 0;
-                                scanIndex < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets3x3);
+                            for (scanIndex = 0; scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets3x3);
                                 scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets3x3[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets3x3[scanIndex].y;
-                                offsetTile
-                                    = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
-                                        &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);
+                                offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets3x3[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets3x3[scanIndex].y;
+                                offsetTile = DAT_ViewportRenderState.translateXYToTile(
+                                    tileX + offsetX, this->DAT_SomeY + tableY);
                                 this->MacroLayer[offsetTile] = MLT_MACRO_3X3;
                                 this->MacroLayer[offsetTile] += scanIndex * MLT_PART_STEP;
                                 this->MacroLayer[offsetTile] += randomVal * MLT_VARIANT_STEP;
@@ -247,53 +226,45 @@ namespace Map {
                 }
             }
         }
-        rotation = DAT_PathFindingState::instance.mappingYRelated % MC_MAP_SECTOR_SIZE;
+        rotation = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
         for (sectorRow = this->someIndex; sectorRow <= this->someLimit; sectorRow++) {
             for (sectorColumn = this->someYLike; sectorColumn <= this->someYLikeLimit; sectorColumn++) {
-                if (DAT_TileMapState::instance.mapping40x40[sectorRow][sectorColumn] != 0) {
+                if (DAT_TileMapState.mapping40x40[sectorRow][sectorColumn] != 0) {
                     tileRow = rotation;
                     rotation = 0;
                     for (; tileRow < MC_MAP_SECTOR_SIZE; tileRow++) {
                         for (tileColumn = 0, this->DAT_SomeY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
                             this->DAT_SomeX = sectorColumn * MC_MAP_SECTOR_SIZE;
                             tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->DAT_SomeX++) {
-                            if (MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
-                                    &DAT_ViewportRenderState::instance)(this->DAT_SomeX, this->DAT_SomeY)
-                                == FALSE) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
                                 continue;
                             }
                             this->DAT_SomeTile
-                                = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
-                                    &DAT_ViewportRenderState::instance)(this->DAT_SomeX, this->DAT_SomeY);
+                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
                             if (this->MacroLayer[this->DAT_SomeTile] != MLT_MACRO_CANDIDATE) {
                                 continue;
                             }
-                            tileX = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::computeTileXOffset,
-                                &DAT_ViewportRenderState::instance)(this->DAT_SomeTile, this->DAT_SomeY);
+                            tileX = DAT_ViewportRenderState.computeTileXOffset(this->DAT_SomeTile, this->DAT_SomeY);
                             randomVal = this->RandomLayer[this->DAT_SomeTile] & 0xf;
-                            for (scanIndex = 0;
-                                scanIndex < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets2x2);
+                            for (scanIndex = 0; scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets2x2);
                                 scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets2x2[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets2x2[scanIndex].y;
-                                offsetTile
-                                    = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
-                                        &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);
+                                offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets2x2[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets2x2[scanIndex].y;
+                                offsetTile = DAT_ViewportRenderState.translateXYToTile(
+                                    tileX + offsetX, this->DAT_SomeY + tableY);
                                 if (this->MacroLayer[offsetTile] != MLT_MACRO_CANDIDATE) {
                                     break;
                                 }
                             }
-                            if (scanIndex < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets2x2)) {
+                            if (scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets2x2)) {
                                 continue;
                             }
-                            for (scanIndex = 0;
-                                scanIndex < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets2x2);
+                            for (scanIndex = 0; scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets2x2);
                                 scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets2x2[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets2x2[scanIndex].y;
-                                offsetTile
-                                    = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
-                                        &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);
+                                offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets2x2[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets2x2[scanIndex].y;
+                                offsetTile = DAT_ViewportRenderState.translateXYToTile(
+                                    tileX + offsetX, this->DAT_SomeY + tableY);
                                 this->MacroLayer[offsetTile] = MLT_MACRO_2X2;
                                 this->MacroLayer[offsetTile] += scanIndex * MLT_PART_STEP;
                                 this->MacroLayer[offsetTile] += randomVal * MLT_VARIANT_STEP;
@@ -303,24 +274,21 @@ namespace Map {
                 }
             }
         }
-        rotation = DAT_PathFindingState::instance.mappingYRelated % MC_MAP_SECTOR_SIZE;
+        rotation = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
         for (sectorRow = this->someIndex; sectorRow <= this->someLimit; sectorRow++) {
             for (sectorColumn = this->someYLike; sectorColumn <= this->someYLikeLimit; sectorColumn++) {
-                if (DAT_TileMapState::instance.mapping40x40[sectorRow][sectorColumn] != 0) {
+                if (DAT_TileMapState.mapping40x40[sectorRow][sectorColumn] != 0) {
                     tileRow = rotation;
                     rotation = 0;
                     for (; tileRow < MC_MAP_SECTOR_SIZE; tileRow++) {
                         for (tileColumn = 0, this->DAT_SomeY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
                             this->DAT_SomeX = sectorColumn * MC_MAP_SECTOR_SIZE;
                             tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->DAT_SomeX++) {
-                            if (MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
-                                    &DAT_ViewportRenderState::instance)(this->DAT_SomeX, this->DAT_SomeY)
-                                == FALSE) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
                                 continue;
                             }
                             this->DAT_SomeTile
-                                = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
-                                    &DAT_ViewportRenderState::instance)(this->DAT_SomeX, this->DAT_SomeY);
+                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
                             if (this->MacroLayer[this->DAT_SomeTile] != MLT_MACRO_CANDIDATE) {
                                 continue;
                             }

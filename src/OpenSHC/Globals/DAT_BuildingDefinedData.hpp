@@ -11,13 +11,11 @@
 #include "OpenSHC/Map/Buildings/BuildingDefinedData.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x005B7974
-// StructResolver::Instance<OpenSHC::Map::Buildings::BuildingDefinedData,5994868>::instance
+// OpenSHC::DAT_BuildingDefinedData
 
 namespace OpenSHC {
 
 using OpenSHC::Map::Buildings::BuildingDefinedData;
 
-MACRO_STRUCT_RESOLVER(BuildingDefinedData, false, Address::SHC_3BB0A8C1_0x005B7974) DAT_BuildingDefinedData;
+extern BuildingDefinedData DAT_BuildingDefinedData;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x005B7974);

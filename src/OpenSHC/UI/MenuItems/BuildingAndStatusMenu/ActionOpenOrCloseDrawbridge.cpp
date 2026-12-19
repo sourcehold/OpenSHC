@@ -12,14 +12,12 @@ namespace UI {
         void BuildingAndStatusMenu::ActionOpenOrCloseDrawbridge(
             undefined4 param_1, int buildingID, int value, int buildingUID)
         {
-            if (DAT_BuildingsState::instance.buildings[buildingID].uid == buildingUID) {
-                DAT_BuildingsState::instance.buildings[buildingID].drawbridgeState2 = (byte)value;
+            if (DAT_BuildingsState.buildings[buildingID].uid == buildingUID) {
+                DAT_BuildingsState.buildings[buildingID].drawbridgeState2 = (byte)value;
                 if (value == 10) {
-                    MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::applyGateOrDrawbridgeOpenCloseChange,
-                        DAT_BuildingsState::ptr)(buildingID, FALSE, TRUE);
+                    DAT_BuildingsState.applyGateOrDrawbridgeOpenCloseChange(buildingID, FALSE, TRUE);
                 } else {
-                    MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::applyGateOrDrawbridgeOpenCloseChange,
-                        DAT_BuildingsState::ptr)(buildingID, TRUE, TRUE);
+                    DAT_BuildingsState.applyGateOrDrawbridgeOpenCloseChange(buildingID, TRUE, TRUE);
                 }
             }
         }

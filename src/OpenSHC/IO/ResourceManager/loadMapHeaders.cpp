@@ -20,36 +20,33 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00478AE0
     void ResourceManager::loadMapHeaders(BOOLEnum drawLoadingBar)
     {
-        MACRO_CALL_MEMBER(ResourceManager_Func::discoverMapFiles, this)(s_maps_map_005a64b0);
+        this->discoverMapFiles(s_maps_map_005a64b0);
         this->loadedMapsCount = this->mapFileCounter;
 
         for (int mapIndex = 0; mapIndex < this->mapFileCounter; ++mapIndex) {
-            char* mapName = MACRO_CALL_MEMBER(ResourceManager_Func::mapNames_getLoadedMapNameForIndex, this)(mapIndex);
+            char* mapName = this->mapNames_getLoadedMapNameForIndex(mapIndex);
             strcpy(this->mapNames[mapIndex], mapName);
 
             char resourceFileName[1008];
             strcpy(resourceFileName, mapName);
             strcat(resourceFileName, s__map_005a2294);
-            MACRO_CALL_MEMBER(ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
-                FRT_MAPS, resourceFileName);
-            MACRO_CALL_MEMBER(FilePackager_Func::readMapHeader, FilePackagerObj::ptr)(FALSE);
+            DAT_ResourceManager.resolveResourceFileName(FRT_MAPS, resourceFileName);
+            FilePackagerObj.readMapHeader(FALSE);
 
-            this->mapMetaInfoArray[mapIndex].loadedMapsChecksumArray
-                = MACRO_CALL_MEMBER(ResourceManager_Func::fileHashFunctionByteByByte, DAT_ResourceManager::ptr)();
-            this->mapMetaInfoArray[mapIndex].mapType = DAT_GameCore::instance.mapType;
-            this->mapMetaInfoArray[mapIndex].mapLocked = DAT_GameCore::instance.savedMapLocked;
-            this->mapMetaInfoArray[mapIndex].mapBalance = DAT_GameCore::instance.savedMapBalance;
-            this->mapMetaInfoArray[mapIndex].mapEndInt2 = DAT_GameCore::instance.savedMapEndInt2;
-            this->mapMetaInfoArray[mapIndex].mapPlayerCount = DAT_GameCore::instance.mapPlayerCount;
-            this->mapMetaInfoArray[mapIndex].int0 = DAT_MapPropertiesState::instance.scenarionMissionType;
-            this->mapMetaInfoArray[mapIndex].mapType2 = DAT_MapPropertiesState::instance.scenarioMissionSiegeOrInvasion;
+            this->mapMetaInfoArray[mapIndex].loadedMapsChecksumArray = DAT_ResourceManager.fileHashFunctionByteByByte();
+            this->mapMetaInfoArray[mapIndex].mapType = DAT_GameCore.mapType;
+            this->mapMetaInfoArray[mapIndex].mapLocked = DAT_GameCore.savedMapLocked;
+            this->mapMetaInfoArray[mapIndex].mapBalance = DAT_GameCore.savedMapBalance;
+            this->mapMetaInfoArray[mapIndex].mapEndInt2 = DAT_GameCore.savedMapEndInt2;
+            this->mapMetaInfoArray[mapIndex].mapPlayerCount = DAT_GameCore.mapPlayerCount;
+            this->mapMetaInfoArray[mapIndex].int0 = DAT_MapPropertiesState.scenarionMissionType;
+            this->mapMetaInfoArray[mapIndex].mapType2 = DAT_MapPropertiesState.scenarioMissionSiegeOrInvasion;
 
             int _progress = mapIndex * 100;
             if (drawLoadingBar == TRUE) {
-                MACRO_CALL_MEMBER(
-                    UI::Drawing::TextureRenderCore_Func::drawLoadingBarUnk, DAT_TextureRenderCoreObject::ptr)(
-                    (Graphics::GmID)((_progress / this->mapFileCounter) + 80 + DAT_LoadingBarProgress::instance),
-                    DAT_LoadingBarProgress::instance + 180);
+                DAT_TextureRenderCoreObject.drawLoadingBarUnk(
+                    (Graphics::GmID)((_progress / this->mapFileCounter) + 80 + DAT_LoadingBarProgress),
+                    DAT_LoadingBarProgress + 180);
             }
         }
     }

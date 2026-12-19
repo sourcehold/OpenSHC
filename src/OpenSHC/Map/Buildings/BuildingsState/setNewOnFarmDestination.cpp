@@ -19,40 +19,33 @@ namespace Map {
             uint const entryX = this->buildings[buildingID].buildingEntryX;
             uint const entryY = this->buildings[buildingID].buildingEntryY;
             bool const onMap = entryX <= 399 && entryY <= 399
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[entryY * 400 + entryX] != 0;
+                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[entryY * 400 + entryX] != 0;
             if (!onMap) {
                 return FALSE;
             }
             int const entryArea
-                = (short)DAT_TileMapState::instance
-                      .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[entryY].addXgetTile
-                          + entryX];
+                = (short)DAT_TileMapState
+                      .PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[entryY].addXgetTile + entryX];
             // The header has no field for the short at 0x26e.
             int direction = this->buildings[buildingID].someFarmRelatedState == 81 ? 4 : 2;
             for (int i = 0; i < 24; ++i) {
                 int const tile = this->buildings[buildingID].tileRefs[i];
-                int const row = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                int const damage = (char)DAT_TileMapState::instance.DamageLayer[tile];
-                DAT_BuildingsState::instance.farmerDestinationTile = tile;
-                int const height
-                    = MACRO_CALL_MEMBER(TileMapState_Func::getTotalHeightAtTile, DAT_TileMapState::ptr)(tile);
+                int const row = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+                int const damage = (char)DAT_TileMapState.DamageLayer[tile];
+                DAT_BuildingsState.farmerDestinationTile = tile;
+                int const height = DAT_TileMapState.getTotalHeightAtTile(tile);
                 if (this->buildings[buildingID].farmGrowState == 5) {
                     if (damage < 14 || damage > 27) {
                         continue;
                     }
                     for (int k = 0; k < 4; ++k) {
-                        int const target = DAT_TileMapState::instance.directionTranslationMatrix[row][direction] + tile;
-                        DAT_BuildingsState::instance.hopFarmerDestinationOffsetX
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction]
-                                  .int_.xOffset;
-                        DAT_BuildingsState::instance.hopFarmerDestinationOffsetY
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction]
-                                  .int_.yOffset;
-                        if (DAT_TileMapState::instance.PathConnectionLayer[target] == entryArea
-                            && abs(MACRO_CALL_MEMBER(TileMapState_Func::getTotalHeightAtTile, DAT_TileMapState::ptr)(
-                                       target)
-                                   - height)
-                                < 16) {
+                        int const target = DAT_TileMapState.directionTranslationMatrix[row][direction] + tile;
+                        DAT_BuildingsState.hopFarmerDestinationOffsetX
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset;
+                        DAT_BuildingsState.hopFarmerDestinationOffsetY
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset;
+                        if (DAT_TileMapState.PathConnectionLayer[target] == entryArea
+                            && abs(DAT_TileMapState.getTotalHeightAtTile(target) - height) < 16) {
                             return TRUE;
                         }
                         direction += 2;
@@ -65,18 +58,13 @@ namespace Map {
                         continue;
                     }
                     for (int k = 0; k < 4; ++k) {
-                        int const target = DAT_TileMapState::instance.directionTranslationMatrix[row][direction] + tile;
-                        DAT_BuildingsState::instance.hopFarmerDestinationOffsetX
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction]
-                                  .int_.xOffset;
-                        DAT_BuildingsState::instance.hopFarmerDestinationOffsetY
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction]
-                                  .int_.yOffset;
-                        if (DAT_TileMapState::instance.PathConnectionLayer[target] == entryArea
-                            && abs(MACRO_CALL_MEMBER(TileMapState_Func::getTotalHeightAtTile, DAT_TileMapState::ptr)(
-                                       target)
-                                   - height)
-                                < 16) {
+                        int const target = DAT_TileMapState.directionTranslationMatrix[row][direction] + tile;
+                        DAT_BuildingsState.hopFarmerDestinationOffsetX
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset;
+                        DAT_BuildingsState.hopFarmerDestinationOffsetY
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset;
+                        if (DAT_TileMapState.PathConnectionLayer[target] == entryArea
+                            && abs(DAT_TileMapState.getTotalHeightAtTile(target) - height) < 16) {
                             return TRUE;
                         }
                         direction += 2;

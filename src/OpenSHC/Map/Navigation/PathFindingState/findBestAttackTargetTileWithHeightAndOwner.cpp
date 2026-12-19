@@ -46,26 +46,25 @@ namespace Map {
             this->ALG_TargetTile = 0;
             this->ALG_TargetY = 0;
             this->ALG_TargetX = 0;
-            if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 return;
             }
             this->searchGeneration++;
             if (this->searchGeneration > PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
+                DAT_LowLevelMemory.fillMemory_ByteValue(
+                    sizeof(DAT_TileMapState.WalkLayer), 0, DAT_TileMapState.WalkLayer);
             }
             this->searchQueue.currentDistance = 1;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.readIndex = 0;
             this->searchQueue.yQueue[0] = (short)y;
             this->searchQueue.xQueue[0] = (short)x;
-            uint tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            uint tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             this->searchQueue.tilesQueue[0] = tile;
-            DAT_TileMapState::instance.CertainPathLayer[tile] = (short)this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            int const startHeight = DAT_TileMapState::instance.HeightLayer[tile];
+            DAT_TileMapState.CertainPathLayer[tile] = (short)this->searchQueue.currentDistance;
+            DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+            int const startHeight = DAT_TileMapState.HeightLayer[tile];
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (tile > MC_MAP_TILES_COUNT_MIN_1) {
@@ -73,9 +72,9 @@ namespace Map {
                 }
                 int const tileX = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int const tileY = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                uint const logic = DAT_TileMapState::instance.LogicLayer[tile];
-                int zoneDistance = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[targetPlayerID][tile];
-                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[tile];
+                uint const logic = DAT_TileMapState.LogicLayer[tile];
+                int zoneDistance = DAT_TileMapState.SEC_PathfindingCostTileMap1105[targetPlayerID][tile];
+                this->searchQueue.currentDistance = DAT_TileMapState.CertainPathLayer[tile];
                 if (this->searchQueue.currentDistance > maxDistance) {
                     this->searchQueue.readIndex++;
                     if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
@@ -83,7 +82,7 @@ namespace Map {
                     }
                     continue;
                 }
-                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY
+                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                     && attackFacingDirection >= 8) {
                     zoneDistance = 1;
                 }
@@ -92,10 +91,10 @@ namespace Map {
                     if ((logic & (L_WALL_OR_GATEHOUSE | L_UNKNOWN_WALL_RELATED)) != 0 && zoneDistance != 0
                         && zoneDistance < maxZoneDistance) {
                         // enemy wall: scored by its height above the default terrain
-                        if ((DAT_TileMapState::instance.WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 == targetPlayerID
+                        if ((DAT_TileMapState.WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 == targetPlayerID
                             && !isFireBallista) {
-                            int const heightAboveTerrain = DAT_TileMapState::instance.HeightLayer[tile]
-                                - DAT_TileMapState::instance.DefaultHeightLayer[tile];
+                            int const heightAboveTerrain
+                                = DAT_TileMapState.HeightLayer[tile] - DAT_TileMapState.DefaultHeightLayer[tile];
                             int score;
                             if (this->searchQueue.currentDistance <= 0) {
                                 score = 100000;
@@ -107,8 +106,7 @@ namespace Map {
                             // the original writes this test out in both arms (merged after the stack slots are laid
                             // out, which is what orders bestScore's slot)
                             if (score < bestScore
-                                && MACRO_CALL(OpenSHC::Map::Navigation_Func::CalcApproxEuclideanDistance)(
-                                       x, tileX, y, tileY)
+                                && OpenSHC::Map::Navigation::CalcApproxEuclideanDistance(x, tileX, y, tileY)
                                     <= maxDistance) {
                                 bestScore = score;
                                 bestX = tileX;
@@ -118,16 +116,13 @@ namespace Map {
                         }
                     } else if ((logic & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0 && zoneDistance != 0
                         && zoneDistance < maxZoneDistance
-                        && (buildingID = DAT_TileMapState::instance.BuildingLayer[tile], buildingID != 0)
-                        && DAT_BuildingDefinedData::instance
-                            .BuildingTypeHasHealth[DAT_BuildingsState::instance.buildings[buildingID].buildingType]
-                        && DAT_BuildingsState::instance.buildings[buildingID].owner == targetPlayerID
+                        && (buildingID = DAT_TileMapState.BuildingLayer[tile], buildingID != 0)
+                        && DAT_BuildingDefinedData
+                            .BuildingTypeHasHealth[DAT_BuildingsState.buildings[buildingID].buildingType]
+                        && DAT_BuildingsState.buildings[buildingID].owner == targetPlayerID
                         && (!isFireBallista
-                            || (MACRO_CALL_MEMBER(
-                                    OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlammabilityFactor,
-                                    DAT_BuildingsState::ptr)(buildingID)
-                                    != 0
-                                && DAT_BuildingsState::instance.buildings[buildingID].fireDuration == 0))) {
+                            || (DAT_BuildingsState.getBuildingFlammabilityFactor(buildingID) != 0
+                                && DAT_BuildingsState.buildings[buildingID].fireDuration == 0))) {
                         // enemy building: L_BUILDING scores higher than the keep
                         int distanceFactor = 150;
                         if ((logic & L_BUILDING) == 0) {
@@ -142,8 +137,7 @@ namespace Map {
                             score = this->searchQueue.currentDistance * distanceFactor;
                         }
                         if (score < bestScore
-                            && MACRO_CALL(OpenSHC::Map::Navigation_Func::CalcApproxEuclideanDistance)(
-                                   x, tileX, y, tileY)
+                            && OpenSHC::Map::Navigation::CalcApproxEuclideanDistance(x, tileX, y, tileY)
                                 <= maxDistance) {
                             bestScore = score;
                             bestX = tileX;
@@ -155,33 +149,29 @@ namespace Map {
                 // expand along the arc: 1 direction on even distances, 3 on odd ones
                 // the byte cast is the original's byte read (movzx) of currentDistance
                 int arcCount = ((signed char)this->searchQueue.currentDistance & 1) * 2 | 1;
-                int* pArcDirection = DAT_ClimbLogicDefinedData::instance.field_0x13c[direction];
+                int* pArcDirection = DAT_ClimbLogicDefinedData.field_0x13c[direction];
                 // do-while with the step in the condition: a for-loop tests arcCount once more before the first pass,
                 // an index loop or a step at the top of the body changes the loop as well
                 do {
                     int const arcDirection = *pArcDirection;
-                    int const neighbour
-                        = DAT_TileMapState::instance.directionTranslationMatrix[tileY][arcDirection] + tile;
-                    uint const neighbourLogic = DAT_TileMapState::instance.LogicLayer[neighbour];
-                    if (DAT_TileMapState::instance.WalkLayer[neighbour] != this->searchGeneration
+                    int const neighbour = DAT_TileMapState.directionTranslationMatrix[tileY][arcDirection] + tile;
+                    uint const neighbourLogic = DAT_TileMapState.LogicLayer[neighbour];
+                    if (DAT_TileMapState.WalkLayer[neighbour] != this->searchGeneration
                         && (neighbourLogic & (L_BORDER | L_BORDER_EDGE)) == 0) {
                         int height;
                         if ((neighbourLogic & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
-                            int const neighbourBuildingID = DAT_TileMapState::instance.BuildingLayer[neighbour];
+                            int const neighbourBuildingID = DAT_TileMapState.BuildingLayer[neighbour];
                             if (neighbourBuildingID == 0
-                                || DAT_BuildingsState::instance.buildings[neighbourBuildingID].owner != targetPlayerID)
+                                || DAT_BuildingsState.buildings[neighbourBuildingID].owner != targetPlayerID)
                                 continue;
-                            height = MACRO_CALL_MEMBER(
-                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                DAT_BuildingsState::ptr)(neighbourBuildingID);
+                            height = DAT_BuildingsState.getBuildingHeightForBuildingID(neighbourBuildingID);
                         } else if ((neighbourLogic & L_WALL_OR_GATEHOUSE) != 0) {
-                            if ((DAT_TileMapState::instance.WallOwnerLayer[neighbour] & WO_OWNER_MASK) + 1
-                                != targetPlayerID) {
+                            if ((DAT_TileMapState.WallOwnerLayer[neighbour] & WO_OWNER_MASK) + 1 != targetPlayerID) {
                                 continue;
                             }
-                            height = DAT_TileMapState::instance.HeightLayer[neighbour];
+                            height = DAT_TileMapState.HeightLayer[neighbour];
                         } else {
-                            height = DAT_TileMapState::instance.HeightLayer[neighbour];
+                            height = DAT_TileMapState.HeightLayer[neighbour];
                             if (height > startHeight + heightMargin) {
                                 continue;
                             }
@@ -196,16 +186,14 @@ namespace Map {
                                 stepCost = 1;
                             }
                         }
-                        DAT_TileMapState::instance.CertainPathLayer[neighbour]
+                        DAT_TileMapState.CertainPathLayer[neighbour]
                             = (short)this->searchQueue.currentDistance + stepCost;
-                        DAT_TileMapState::instance.WalkLayer[neighbour] = (short)this->searchGeneration;
+                        DAT_TileMapState.WalkLayer[neighbour] = (short)this->searchGeneration;
                         this->searchQueue.xQueue[this->searchQueue.writeIndex]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[arcDirection]
-                                  .short_.xOffset
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[arcDirection].short_.xOffset
                             + (short)tileX;
                         this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[arcDirection]
-                                  .short_.yOffset
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[arcDirection].short_.yOffset
                             + (short)tileY;
                         this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = neighbour;
                         this->searchQueue.writeIndex++;

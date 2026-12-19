@@ -34,7 +34,7 @@ An exception worth knowing: where a condition reads two arrays of the *same* str
 second off a pointer to the first does move the base, and took `showPopAndGoldPopup` and
 `createStatsPopUpEntities` from 87-89% to 100%. See the cheat sheet.
 
---run re-runs reccmp first (otherwise reccmp/dll/diff.json from the last run is used).
+--run re-runs reccmp first (otherwise reccmp/exe/diff.json from the last run is used).
 """
 
 import re

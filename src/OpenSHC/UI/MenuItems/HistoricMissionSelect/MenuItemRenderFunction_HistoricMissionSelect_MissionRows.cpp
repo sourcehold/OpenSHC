@@ -28,59 +28,48 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004269E0
         void HistoricMissionSelect::MenuItemRenderFunction_HistoricMissionSelect_MissionRows(int row, ...)
         {
-            if (DAT_MenuTextInputState::instance.currentModalDialog == OpenSHC::UI::Enums::MMT_NO_MENU
-                && DAT_MenuModalComposition1::instance.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
+            if (DAT_MenuTextInputState.currentModalDialog == OpenSHC::UI::Enums::MMT_NO_MENU
+                && DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
                 // a mission not reached yet is drawn greyed, with no text
-                if (!DAT_GameCore::instance.unlockAllHistoricalCampaigns
-                    && INT_00b96100::instance - row - 1
-                        > (&DAT_GameCore::instance.scenarioProgress.progressCallToArms)[INT_00b95b2c::instance]) {
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawTableCellBackground,
-                        DAT_PencilRenderCore::ptr)(FALSE, row, 0);
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                    DAT_ButtonUnknownZero::instance = TRUE;
+                if (!DAT_GameCore.unlockAllHistoricalCampaigns
+                    && INT_00b96100 - row - 1 > (&DAT_GameCore.scenarioProgress.progressCallToArms)[INT_00b95b2c]) {
+                    DAT_ButtonCurrentlyInteracting = FALSE;
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                    DAT_PencilRenderCore.drawTableCellBackground(FALSE, row, 0);
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                    DAT_ButtonUnknownZero = TRUE;
                     return;
                 }
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::PencilRenderCore_Func::drawTableCellBackground, DAT_PencilRenderCore::ptr)(
-                    INT_00b96100::instance - row - 1 == DAT_GameCore::instance.missionNumber1to20, row, 0);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_PencilRenderCore.drawTableCellBackground(
+                    INT_00b96100 - row - 1 == DAT_GameCore.missionNumber1to20, row, 0);
                 int const number = -row;
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // written in each arm: MSVC then hoists the calls' common pushes, as the original has them
-                if (number == DAT_GameCore::instance.missionNumber1to20) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
-                        DAT_TextManagerObject::ptr)(number, DAT_ButtonX::instance + 8, DAT_ButtonY::instance + 5,
+                if (number == DAT_GameCore.missionNumber1to20) {
+                    DAT_TextManagerObject.renderNumberToScreen2(number, DAT_ButtonX + 8, DAT_ButtonY + 5,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
                     // read before the nested call, in the order the original loads them
-                    int const nameY = DAT_ButtonY::instance + 5;
-                    int const nameX = DAT_ButtonX::instance + 30;
-                    int const mission = INT_00b96100::instance - row - 1;
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MISSION_NAMES, mission),
+                    int const nameY = DAT_ButtonY + 5;
+                    int const nameX = DAT_ButtonX + 30;
+                    int const mission = INT_00b96100 - row - 1;
+                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                 OpenSHC::DE::SHCDE::TEXT_MISSION_NAMES, mission),
                         nameX, nameY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
-                } else if (DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
-                        DAT_TextManagerObject::ptr)(number, DAT_ButtonX::instance + 8, DAT_ButtonY::instance + 5,
+                } else if (DAT_ButtonCurrentlyInteracting) {
+                    DAT_TextManagerObject.renderNumberToScreen2(number, DAT_ButtonX + 8, DAT_ButtonY + 5,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_MISSION_NAMES, INT_00b96100::instance - row - 1,
-                        DAT_ButtonX::instance + 30, DAT_ButtonY::instance + 5, OpenSHC::Text::TTA_LEFT,
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MISSION_NAMES, INT_00b96100 - row - 1,
+                        DAT_ButtonX + 30, DAT_ButtonY + 5, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
-                        DAT_TextManagerObject::ptr)(number, DAT_ButtonX::instance + 8, DAT_ButtonY::instance + 5,
+                    DAT_TextManagerObject.renderNumberToScreen2(number, DAT_ButtonX + 8, DAT_ButtonY + 5,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_MISSION_NAMES, INT_00b96100::instance - row - 1,
-                        DAT_ButtonX::instance + 30, DAT_ButtonY::instance + 5, OpenSHC::Text::TTA_LEFT,
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MISSION_NAMES, INT_00b96100 - row - 1,
+                        DAT_ButtonX + 30, DAT_ButtonY + 5, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE);
                 }
-                DAT_ButtonUnknownZero::instance = FALSE;
+                DAT_ButtonUnknownZero = FALSE;
             }
         }
 

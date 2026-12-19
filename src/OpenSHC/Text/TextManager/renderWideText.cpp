@@ -15,8 +15,7 @@ namespace Text {
         if (wideText == NULL) {
             return;
         }
-        int const textWidth = MACRO_CALL_MEMBER(
-            FontSizeClass_Func::getWidthOfWideText, &this->fontSizeClassArray[fontSize])(wideText, wcslen(wideText));
+        int const textWidth = this->fontSizeClassArray[fontSize].getWidthOfWideText(wideText, wcslen(wideText));
         if (alignment > 0) {
             xPos += (alignment - textWidth) / 2;
         } else if (alignment < 0) {
@@ -25,8 +24,7 @@ namespace Text {
             xPos += this->currentXOffset_0x0;
         }
         this->currentXOffset_0x0 += textWidth;
-        MACRO_CALL_MEMBER(FontSizeClass_Func::renderWideText, &this->fontSizeClassArray[fontSize])(
-            wideText, wcslen(wideText), xPos, yPos, color, blendStrength);
+        this->fontSizeClassArray[fontSize].renderWideText(wideText, wcslen(wideText), xPos, yPos, color, blendStrength);
     }
 
 }

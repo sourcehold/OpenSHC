@@ -15,11 +15,10 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x0042EFE0
             void MenuView_NewMapMaptype_Prepare()
             {
-                DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                    DAT_TextureRenderCoreObject::ptr)(s_frontend_builder_tgx_005a2084);
-                MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
-                DAT_GameCore::instance.mapU3EndInt = 0;
+                DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
+                DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_builder_tgx_005a2084);
+                OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
+                DAT_GameCore.mapU3EndInt = 0;
             }
 
         }

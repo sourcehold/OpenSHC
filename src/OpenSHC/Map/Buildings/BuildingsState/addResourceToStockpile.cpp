@@ -36,14 +36,14 @@ namespace Map {
             this->buildings[buildingID].resources[resourceType] = newAmount;
             int const buildingType = this->buildings[buildingID].buildingType;
             if (buildingType >= BT_STOCKPILE && (buildingType <= BT_ARMORY || buildingType == BT_GRANARY)) {
-                DAT_GameState::instance.playerDataArray[owner].currentResources[resourceType] += amount;
+                DAT_GameState.playerDataArray[owner].currentResources[resourceType] += amount;
             }
-            MACRO_CALL_MEMBER(BuildingsState_Func::extendResourceCountdownForPlayerBuildingsOfType, this)(
+            this->extendResourceCountdownForPlayerBuildingsOfType(
                 (BuildingType)this->buildings[buildingID].buildingType, 600,
-                DAT_GameSynchronyState::instance.currentPlayerSlotID);
-            MACRO_CALL_MEMBER(BuildingsState_Func::computeResourceSumForBuilding, this)(buildingID);
-            MACRO_CALL_MEMBER(BuildingsState_Func::countPlayerResources, this)(owner);
-            MACRO_CALL_MEMBER(TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(buildingID);
+                DAT_GameSynchronyState.currentPlayerSlotID);
+            this->computeResourceSumForBuilding(buildingID);
+            this->countPlayerResources(owner);
+            DAT_TileMapState.updateBuildingGraphicsLayer(buildingID);
             return TRUE;
         }
 

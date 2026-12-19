@@ -14,17 +14,16 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B1F0
     void Units::UpgradeMapUnitsTo_117()
     {
-        for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < 2500;
-            ++DAT_CurrentUnitSlotID::instance) {
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].logicalState == Units::ULS_NORMAL) {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].movementSpeed
-                    = (short)DAT_UnitPropertiesDefinedData::instance.UNIT_MOVEMENT_SPEED_ARRAY
-                          [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].unitType];
-                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].facingDirection == 15) {
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].facingDirection = 4;
+        for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < 2500; ++DAT_CurrentUnitSlotID) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState == Units::ULS_NORMAL) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed
+                    = (short)DAT_UnitPropertiesDefinedData
+                          .UNIT_MOVEMENT_SPEED_ARRAY[DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType];
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection == 15) {
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 4;
                 }
-                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].unitType != Units::UT_A_ASSASSIN) {
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x418 = 0;
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType != Units::UT_A_ASSASSIN) {
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x418 = 0;
                 }
             }
         }

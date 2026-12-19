@@ -10,14 +10,14 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x0046BD20
     BOOLEnum GameCore::isGameHaltingMenuOpen()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY
-            && DAT_GameSynchronyState::instance.currentGameMode != GM_SKIRMISH_SINGLE_PLAYER) {
+        if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY
+            && DAT_GameSynchronyState.currentGameMode != GM_SKIRMISH_SINGLE_PLAYER) {
             return FALSE;
         }
-        if (DAT_MenuTextInputState::instance.currentModalDialog != UI::Enums::MMT_NO_MENU) {
+        if (DAT_MenuTextInputState.currentModalDialog != UI::Enums::MMT_NO_MENU) {
             return TRUE;
         }
-        return DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_IN_GAME_HELP_TEXT;
+        return DAT_MenuModalComposition1.activeModalDialogID == UI::Enums::MMT_IN_GAME_HELP_TEXT;
     }
 
 }

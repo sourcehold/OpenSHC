@@ -17,14 +17,12 @@ namespace UI {
         void IntroVideo::MenuView_IntroVideo_DoEveryFrame()
         {
             DWORD const now = timeGetTime();
-            if (now - TIME_IntroVideo_Prepare::instance >= 400) {
-                if (DAT_MouseState::instance.draggingStopped) {
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback,
-                        DAT_BinkControlState::ptr)(0);
+            if (now - TIME_IntroVideo_Prepare >= 400) {
+                if (DAT_MouseState.draggingStopped) {
+                    DAT_BinkControlState.stopBinkPlayback(0);
                 }
-                if (DAT_BinkControlState::instance.binkObjPtrArray[0] == NULL) {
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        OpenSHC::UI::Enums::MVT_GAME_START_ENTER_NAME, 0);
+                if (DAT_BinkControlState.binkObjPtrArray[0] == NULL) {
+                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_GAME_START_ENTER_NAME, 0);
                 }
             }
         }

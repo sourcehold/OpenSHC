@@ -19,52 +19,48 @@ namespace Map {
         void TroopValueState::scanForArcherPoints()
         {
             int _searchRadius;
-            DAT_TroopValueState::instance.attackInfo.archerPoints = 0;
-            if ((int)DAT_TroopValueState::instance.attackInfo.archerPointCountPrev < 0) {
+            DAT_TroopValueState.attackInfo.archerPoints = 0;
+            if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < 0) {
                 _searchRadius = 8;
-            } else if ((int)DAT_TroopValueState::instance.attackInfo.archerPointCountPrev < 2) {
+            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < 2) {
                 _searchRadius = 5;
-            } else if ((int)DAT_TroopValueState::instance.attackInfo.archerPointCountPrev < 4) {
+            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < 4) {
                 _searchRadius = 6;
-            } else if ((int)DAT_TroopValueState::instance.attackInfo.archerPointCountPrev < 8) {
+            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < 8) {
                 _searchRadius = 7;
-            } else if ((int)DAT_TroopValueState::instance.attackInfo.archerPointCountPrev < 20) {
+            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < 20) {
                 _searchRadius = 8;
             } else {
                 _searchRadius = 10;
             }
             for (int tile = 0; tile < 80400; ++tile) {
-                if (DAT_TileMapState::instance.AIInfoLayer[tile] == '') {
-                    uint const y = (uint)DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
+                if (DAT_TileMapState.AIInfoLayer[tile] == '') {
+                    uint const y = (uint)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
                     for (int _direction = 0; _direction < 4; ++_direction) {
-                        int const neighbour
-                            = DAT_TileMapState::instance.directionTranslationMatrix[y][_direction * 2] + tile;
-                        if ((DAT_TileMapState::instance.AIInfoLayer[neighbour] & 0xf) == 4
-                            && !(DAT_TileMapState::instance.RandomLayer[neighbour] & 3)) {
-                            uint const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
+                        int const neighbour = DAT_TileMapState.directionTranslationMatrix[y][_direction * 2] + tile;
+                        if ((DAT_TileMapState.AIInfoLayer[neighbour] & 0xf) == 4
+                            && !(DAT_TileMapState.RandomLayer[neighbour] & 3)) {
+                            uint const x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
                             BOOLEnum hasArcherZoneFlag
-                                = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findAIZoneWithFlags,
-                                    DAT_PathFindingState::ptr)(_searchRadius, x, y, 16);
+                                = DAT_PathFindingState.findAIZoneWithFlags(_searchRadius, x, y, 16);
                             if (!hasArcherZoneFlag) {
-                                DAT_TileMapState::instance.AIInfoLayer[tile] |= 0x10;
-                                int _existingPointIndex = MACRO_CALL_MEMBER(
-                                    Map::Units::TroopValueState_Func::findOrReserveArcherPointSlot, this)(tile);
-                                int const _nextPointIndex = DAT_TroopValueState::instance.attackInfo.archerPointsNext;
+                                DAT_TileMapState.AIInfoLayer[tile] |= 0x10;
+                                int _existingPointIndex = this->findOrReserveArcherPointSlot(tile);
+                                int const _nextPointIndex = DAT_TroopValueState.attackInfo.archerPointsNext;
                                 if (_existingPointIndex) {
-                                    DAT_TroopValueState::instance.attackInfo.archerPointArray[_existingPointIndex]
-                                        .lastSeenCounter = DAT_TroopValueState::instance.attackInfo.someCounter1;
+                                    DAT_TroopValueState.attackInfo.archerPointArray[_existingPointIndex].lastSeenCounter
+                                        = DAT_TroopValueState.attackInfo.someCounter1;
                                 } else {
-                                    DAT_TroopValueState::instance.attackInfo
-                                        .archerPointArray[DAT_TroopValueState::instance.attackInfo.archerPointsNext]
+                                    DAT_TroopValueState.attackInfo
+                                        .archerPointArray[DAT_TroopValueState.attackInfo.archerPointsNext]
                                         .x = x;
-                                    DAT_TroopValueState::instance.attackInfo.archerPointArray[_nextPointIndex].y = y;
-                                    DAT_TroopValueState::instance.attackInfo.archerPointArray[_nextPointIndex].tile
-                                        = tile;
-                                    DAT_TroopValueState::instance.attackInfo.archerPointArray[_nextPointIndex]
-                                        .lastSeenCounter = DAT_TroopValueState::instance.attackInfo.someCounter1;
+                                    DAT_TroopValueState.attackInfo.archerPointArray[_nextPointIndex].y = y;
+                                    DAT_TroopValueState.attackInfo.archerPointArray[_nextPointIndex].tile = tile;
+                                    DAT_TroopValueState.attackInfo.archerPointArray[_nextPointIndex].lastSeenCounter
+                                        = DAT_TroopValueState.attackInfo.someCounter1;
                                 }
-                                DAT_TroopValueState::instance.attackInfo.archerPoints++;
-                                if (200 <= DAT_TroopValueState::instance.attackInfo.archerPoints) {
+                                DAT_TroopValueState.attackInfo.archerPoints++;
+                                if (200 <= DAT_TroopValueState.attackInfo.archerPoints) {
                                     return;
                                 }
                                 break;
@@ -73,8 +69,7 @@ namespace Map {
                     }
                 }
             }
-            DAT_TroopValueState::instance.attackInfo.archerPointCountPrev
-                = DAT_TroopValueState::instance.attackInfo.archerPoints;
+            DAT_TroopValueState.attackInfo.archerPointCountPrev = DAT_TroopValueState.attackInfo.archerPoints;
         }
 
     }

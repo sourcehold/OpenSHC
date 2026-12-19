@@ -37,123 +37,111 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00448E90
             void MenuView_SingleplayerMapChoice_DoEveryFrame()
             {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                    DAT_TextureRenderCoreObject::ptr)(0,
-                    (DAT_WindowAndDirectDraw::instance.resolutionX
-                        - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
-                        / 2,
-                    (DAT_WindowAndDirectDraw::instance.resolutionY
-                        - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
-                        / 2);
+                DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(0,
+                    (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2,
+                    (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height) / 2);
 
                 // the map table's background fades in (negative, set on entry) or out (positive, before a menu switch)
-                if (DAT_00b960dc::instance != 0) {
-                    DAT_GameCore::instance.hasMenuRenderedUnk = 1;
-                    if ((int)DAT_00b960dc::instance < 0) {
-                        DAT_ButtonBackgroundBlendStrength::instance -= (timeGetTime() - DWORD_00b95b1c::instance) / 40;
-                        if (DAT_ButtonBackgroundBlendStrength::instance <= 0) {
-                            DAT_ButtonBackgroundBlendStrength::instance = 0;
-                            DAT_00b960dc::instance = 0;
+                if (DAT_00b960dc != 0) {
+                    DAT_GameCore.hasMenuRenderedUnk = 1;
+                    if ((int)DAT_00b960dc < 0) {
+                        DAT_ButtonBackgroundBlendStrength -= (timeGetTime() - DWORD_00b95b1c) / 40;
+                        if (DAT_ButtonBackgroundBlendStrength <= 0) {
+                            DAT_ButtonBackgroundBlendStrength = 0;
+                            DAT_00b960dc = 0;
                         }
                     } else {
-                        DAT_ButtonBackgroundBlendStrength::instance += (timeGetTime() - DWORD_00b95b1c::instance) / 40;
-                        if (DAT_ButtonBackgroundBlendStrength::instance >= 32) {
-                            DAT_ButtonBackgroundBlendStrength::instance = 32;
-                            DAT_GameCore::instance.menuSwitchDelay = 0;
+                        DAT_ButtonBackgroundBlendStrength += (timeGetTime() - DWORD_00b95b1c) / 40;
+                        if (DAT_ButtonBackgroundBlendStrength >= 32) {
+                            DAT_ButtonBackgroundBlendStrength = 32;
+                            DAT_GameCore.menuSwitchDelay = 0;
                         }
                     }
                 }
 
                 // list the maps of the chosen mission type, and select the one named in
                 // standaloneFilename
-                if (DAT_GameSynchronyState::instance.reparseMaps) {
-                    DAT_GameSynchronyState::instance.reparseMaps = FALSE;
-                    DAT_MouseState::instance.waitCursorToggle = 1;
-                    MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::SetCursorDependingOnProgramState)();
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::IO::ResourceManager_Func::mapNames_syncLoadedMapNames, DAT_ResourceManager::ptr)();
+                if (DAT_GameSynchronyState.reparseMaps) {
+                    DAT_GameSynchronyState.reparseMaps = FALSE;
+                    DAT_MouseState.waitCursorToggle = 1;
+                    OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState();
+                    DAT_ResourceManager.mapNames_syncLoadedMapNames();
                     int count = 0;
                     int selected = -1;
-                    for (int id = 0; id < DAT_ResourceManager::instance.mapFileCounter; ++id) {
+                    for (int id = 0; id < DAT_ResourceManager.mapFileCounter; ++id) {
                         char fileName[1008]; // the size of the original's buffer
-                        strcpy(fileName,
-                            MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                                DAT_ResourceManager::ptr)(id));
+                        strcpy(fileName, DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(id));
                         // ".map"
                         strcat(fileName, S__MAP_005A2294);
-                        MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName,
-                            DAT_ResourceManager::ptr)(OpenSHC::IO::FRT_MAPS, fileName);
-                        MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::loadMapMetaByID, DAT_ResourceManager::ptr)(
-                            id);
-                        switch (DAT_MapPropertiesState::instance.scenarioMissionSiegeOrInvasion) {
+                        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
+                        DAT_ResourceManager.loadMapMetaByID(id);
+                        switch (DAT_MapPropertiesState.scenarioMissionSiegeOrInvasion) {
                         case OpenSHC::Map::MT_SIEGE:
-                            DAT_MapPropertiesState::instance.scenarionMissionType = 2;
+                            DAT_MapPropertiesState.scenarionMissionType = 2;
                             break;
                         case OpenSHC::Map::MT_INVASION:
-                            DAT_MapPropertiesState::instance.scenarionMissionType = 3;
+                            DAT_MapPropertiesState.scenarionMissionType = 3;
                             break;
                         case OpenSHC::Map::MT_ECONOMIC:
-                            DAT_MapPropertiesState::instance.scenarionMissionType = 1;
+                            DAT_MapPropertiesState.scenarionMissionType = 1;
                             break;
                         case OpenSHC::Map::MT_JUST_BUILD:
-                            DAT_MapPropertiesState::instance.scenarionMissionType = 0;
+                            DAT_MapPropertiesState.scenarionMissionType = 0;
                             break;
                         }
-                        if (DAT_GameCore::instance.mapType != 0
-                            || DAT_MapPropertiesState::instance.scenarionMissionType != DAT_MapMissionType::instance
-                            || DAT_GameCore::instance.savedMapLocked >= OpenSHC::Map::MLS_MISSION) {
+                        if (DAT_GameCore.mapType != 0
+                            || DAT_MapPropertiesState.scenarionMissionType != DAT_MapMissionType
+                            || DAT_GameCore.savedMapLocked >= OpenSHC::Map::MLS_MISSION) {
                             continue;
                         }
-                        DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[count] = id;
+                        DAT_MenuTextInputState.DAT_ArrayOfMapIndices[count] = id;
                         // through a pointer (written as the field, the push of standaloneFilename for the
                         // compare below is scheduled in front of both stores; the original pushes it between them)
-                        int* const mapIndices2 = DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices2;
+                        int* const mapIndices2 = DAT_MenuTextInputState.DAT_ArrayOfMapIndices2;
                         mapIndices2[count - 1] = id;
-                        DAT_MenuTextInputState::instance.arrayOfMapEndInt2[id] = DAT_GameCore::instance.savedMapEndInt2;
-                        if (MACRO_CALL(OpenSHC::OS_Func::__stricmp)(
-                                MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                                    DAT_ResourceManager::ptr)(id),
-                                DAT_GameCore::instance.standaloneFilename)
+                        DAT_MenuTextInputState.arrayOfMapEndInt2[id] = DAT_GameCore.savedMapEndInt2;
+                        if (OpenSHC::OS::__stricmp(DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(id),
+                                DAT_GameCore.standaloneFilename)
                             == 0) {
                             selected = count;
                         }
                         ++count;
                     }
-                    DAT_MouseState::instance.waitCursorToggle = 0;
-                    DAT_GameSynchronyState::instance.DAT_MapSelectionTotalNumber = count;
-                    DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset = 0;
-                    DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected = -1;
-                    DAT_GameSynchronyState::instance.skirmishRelated1 = 0;
+                    DAT_MouseState.waitCursorToggle = 0;
+                    DAT_GameSynchronyState.DAT_MapSelectionTotalNumber = count;
+                    DAT_GameSynchronyState.DAT_MapSelectionScrollOffset = 0;
+                    DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected = -1;
+                    DAT_GameSynchronyState.skirmishRelated1 = 0;
                     if (count != 0) {
-                        DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected = 0;
-                        if (strlen(DAT_GameCore::instance.standaloneFilename) != 0 && selected >= 0) {
-                            DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected = selected;
+                        DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected = 0;
+                        if (strlen(DAT_GameCore.standaloneFilename) != 0 && selected >= 0) {
+                            DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected = selected;
                             // scrolled so that the selected map is in the table's 13 rows; the globals count, and
                             // each arm calls the table (a local counter, one shared call or a for loop measures lower)
-                            while (DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected >= 13) {
-                                --DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected;
-                                ++DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
+                            while (DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected >= 13) {
+                                --DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected;
+                                ++DAT_GameSynchronyState.DAT_MapSelectionScrollOffset;
                             }
-                            MACRO_CALL(OpenSHC::UI::MenuItems::SinglePlayerMapChoice_Func::
-                                    MenuItemActionHandler_SingleplayerMapChoice_MapTable)(
-                                DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected);
+                            OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
+                                MenuItemActionHandler_SingleplayerMapChoice_MapTable(
+                                    DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected);
                         } else {
-                            MACRO_CALL(OpenSHC::UI::MenuItems::SinglePlayerMapChoice_Func::
-                                    MenuItemActionHandler_SingleplayerMapChoice_MapTable)(
-                                DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected);
+                            OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
+                                MenuItemActionHandler_SingleplayerMapChoice_MapTable(
+                                    DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected);
                         }
-                        DAT_GameSynchronyState::instance.skirmishRelated1 = 1;
-                        DAT_GameCore::instance.standaloneFilename[0] = '\0';
+                        DAT_GameSynchronyState.skirmishRelated1 = 1;
+                        DAT_GameCore.standaloneFilename[0] = '\0';
                     }
-                    DWORD_00b95b1c::instance = timeGetTime();
+                    DWORD_00b95b1c = timeGetTime();
                 }
 
                 // the map table's box, narrower for sieges
-                int const x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-                int const y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
+                int const x = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+                int const y = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
                 // set in each arm (a default that an if overwrites measures lower)
                 int left;
-                if (DAT_MapMissionType::instance == 2) {
+                if (DAT_MapMissionType == 2) {
                     left = x + 280;
                 } else {
                     left = x + 140;
@@ -161,29 +149,24 @@ namespace UI {
                 int const top = y + 253;
                 int const right = x + 660;
                 int const bottom = y + 534;
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
-                    left, top, right - 20, bottom, (DAT_ButtonBackgroundBlendStrength::instance - 32) * 16 / 32 + 32);
-                if (DAT_00b960dc::instance != 0) {
+                DAT_PencilRenderCore.drawBlendedBlackBox(
+                    left, top, right - 20, bottom, (DAT_ButtonBackgroundBlendStrength - 32) * 16 / 32 + 32);
+                if (DAT_00b960dc != 0) {
                     return;
                 }
                 // its frame, the header line and the scroll bar's; right before left (the other order measures lower)
                 int const frameRight = right + 1;
                 int const frameLeft = left - 1;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    frameLeft, top - 1, frameRight, top - 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    frameLeft, bottom + 1, frameRight, bottom + 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    frameLeft, top + 20, frameRight, top + 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    frameLeft, top, frameLeft, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    frameRight, top, frameRight, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    right - 20, top, right - 20, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    right - 19, bottom - 20, right, bottom - 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
+                DAT_PencilRenderCore.drawLine(frameLeft, top - 1, frameRight, top - 1, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(
+                    frameLeft, bottom + 1, frameRight, bottom + 1, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(
+                    frameLeft, top + 20, frameRight, top + 20, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(frameLeft, top, frameLeft, bottom, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(frameRight, top, frameRight, bottom, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(right - 20, top, right - 20, bottom, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(
+                    right - 19, bottom - 20, right, bottom - 20, COL_VERY_SOFT_YELLOW.shortValue);
             }
 
         }

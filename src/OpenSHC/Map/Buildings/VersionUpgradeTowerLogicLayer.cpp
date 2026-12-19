@@ -17,12 +17,12 @@ namespace Map {
     void Buildings::VersionUpgradeTowerLogicLayer()
     {
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0
-                && (DAT_BuildingsState::instance.buildings[buildingID].buildingType == Buildings::BT_TOWER2
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType == Buildings::BT_TOWER3
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType == Buildings::BT_TOWER4
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType == Buildings::BT_TOWER5)) {
-                MACRO_CALL_MEMBER(TileMapState_Func::upgradeTowerLogicLayer, DAT_TileMapState::ptr)(buildingID);
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
+                && (DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_TOWER2
+                    || DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_TOWER3
+                    || DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_TOWER4
+                    || DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_TOWER5)) {
+                DAT_TileMapState.upgradeTowerLogicLayer(buildingID);
             }
         }
     }

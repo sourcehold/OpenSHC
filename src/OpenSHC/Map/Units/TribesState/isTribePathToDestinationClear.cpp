@@ -21,55 +21,50 @@ namespace Map {
         BOOLEnum TribesState::isTribePathToDestinationClear(int tribeID, uint fromX, uint fromY, uint destX, uint destY)
         {
             int unitSelectionIndex = 0;
-            if (fromX > 399 || fromY > 399
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[fromY * 400 + fromX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(fromX, fromY)) {
                 return 0;
             }
-            if (destX > 399 || destY > 399
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[destY * 400 + destX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(destX, destY)) {
                 return 0;
             }
-            int const destTile = DAT_ViewportRenderState::instance.translationMatrix[destY].addXgetTile + destX;
-            if (DAT_TileMapState::instance
-                    .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[fromY].addXgetTile + fromX]
-                != DAT_TileMapState::instance.PathConnectionLayer[destTile]) {
+            int const destTile = DAT_ViewportRenderState.translationMatrix[destY].addXgetTile + destX;
+            if (DAT_TileMapState
+                    .PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[fromY].addXgetTile + fromX]
+                != DAT_TileMapState.PathConnectionLayer[destTile]) {
                 return 0;
             }
             this->ALG_ResultTileIndex = 0;
             int const closestTileMode
-                = (DAT_TileMapState::instance.LogicLayer[destTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0 ? 1 : 2;
-            MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::findLinkageBasedPathOrWalkRadius,
-                DAT_PathFindingState::ptr)(destX, destY, -1, -1, 500, FALSE);
+                = (DAT_TileMapState.LogicLayer[destTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0 ? 1 : 2;
+            DAT_PathFindingState.findLinkageBasedPathOrWalkRadius(destX, destY, -1, -1, 500, FALSE);
             for (;;) {
                 if (unitSelectionIndex >= this->tribes[tribeID].size) {
                     return 1;
                 }
-                int const unitID = MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, unitSelectionIndex);
+                int const unitID = this->getUnitIDForIndexInTribe(tribeID, unitSelectionIndex);
                 ++unitSelectionIndex;
-                if (DAT_UnitsState::instance.units[unitID].logicalState != ULS_NORMAL) {
+                if (DAT_UnitsState.units[unitID].logicalState != ULS_NORMAL) {
                     continue;
                 }
-                if (DAT_UnitsState::instance.units[unitID].dying != 0) {
+                if (DAT_UnitsState.units[unitID].dying != 0) {
                     continue;
                 }
-                int const tileUnk = MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::findClosestTileToStartingTile,
-                    DAT_PathFindingState::ptr)(closestTileMode);
+                int const tileUnk = DAT_PathFindingState.findClosestTileToStartingTile(closestTileMode);
                 ++this->ALG_ResultTileIndex;
                 if ((int)this->ALG_ResultTileIndex >= 500) {
                     return 0;
                 }
-                int const occupantUnitID = (short)DAT_TileMapState::instance.UnitLayer[tileUnk];
+                int const occupantUnitID = (short)DAT_TileMapState.UnitLayer[tileUnk];
                 if (occupantUnitID == 0) {
                     continue;
                 }
                 if (unitID == occupantUnitID) {
                     continue;
                 }
-                if (DAT_UnitsState::instance.units[occupantUnitID].tribeID == tribeID) {
+                if (DAT_UnitsState.units[occupantUnitID].tribeID == tribeID) {
                     continue;
                 }
-                if (DAT_UnitsState::instance.units[occupantUnitID].tunnelerFinishedDigging == 2) {
+                if (DAT_UnitsState.units[occupantUnitID].tunnelerFinishedDigging == 2) {
                     continue;
                 }
                 return 0;

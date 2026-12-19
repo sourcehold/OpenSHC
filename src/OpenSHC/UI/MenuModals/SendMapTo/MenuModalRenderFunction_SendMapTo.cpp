@@ -21,31 +21,26 @@ namespace UI {
         void SendMapTo::MenuModalRenderFunction_SendMapTo(int x, int y, int width, int height)
         {
             // "Send Map To"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 106, x, y, width, height);
+            DAT_PencilRenderCore.drawHeaderTextBanner(
+                OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 106, x, y, width, height);
             int rowOffsetY = 0;
-            for (int playerID = 1; playerID < countof(DAT_GameSynchronyState::instance.mapTransferStatePerPlayer);
-                ++playerID) {
-                if (DAT_GameSynchronyState::instance.mapTransferStatePerPlayer[playerID] != 1) {
+            for (int playerID = 1; playerID < countof(DAT_GameSynchronyState.mapTransferStatePerPlayer); ++playerID) {
+                if (DAT_GameSynchronyState.mapTransferStatePerPlayer[playerID] != 1) {
                     continue;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.DAT_PlayerNames[playerID], x + 20, rowOffsetY + 80 + y,
-                    OpenSHC::Text::TTA_LEFT,
-                    DAT_RenderingDefinedData::instance
-                        .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[playerID]],
-                    17, FALSE, 0);
-                if (DAT_GameSynchronyState::instance.DAT_MapFileReceivingState != 0) {
+                DAT_TextManagerObject.renderTextToScreen(DAT_GameSynchronyState.DAT_PlayerNames[playerID], x + 20,
+                    rowOffsetY + 80 + y, OpenSHC::Text::TTA_LEFT,
+                    DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[playerID]], 17,
+                    FALSE, 0);
+                if (DAT_GameSynchronyState.DAT_MapFileReceivingState != 0) {
                     int barX = width / 2 + x;
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(barX - 1,
-                        rowOffsetY + 82 + y, width - 19 + x, rowOffsetY + 99 + y, COL_BLACK::instance.shortValue);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
-                        DAT_PencilRenderCore::ptr)(barX, rowOffsetY + 83 + y,
-                        ((width / 2 - 20) * DAT_GameSynchronyState::instance.mapSendingByteBufferAddress[playerID])
-                                / DAT_GameSynchronyState::instance.mapSendingFileSize
+                    DAT_PencilRenderCore.drawBorderBox(
+                        barX - 1, rowOffsetY + 82 + y, width - 19 + x, rowOffsetY + 99 + y, COL_BLACK.shortValue);
+                    DAT_PencilRenderCore.drawColorBox(barX, rowOffsetY + 83 + y,
+                        ((width / 2 - 20) * DAT_GameSynchronyState.mapSendingByteBufferAddress[playerID])
+                                / DAT_GameSynchronyState.mapSendingFileSize
                             + width / 2 + x,
-                        rowOffsetY + 98 + y, COL_DARK_LIME::instance.shortValue);
+                        rowOffsetY + 98 + y, COL_DARK_LIME.shortValue);
                 }
                 rowOffsetY += 30;
             }

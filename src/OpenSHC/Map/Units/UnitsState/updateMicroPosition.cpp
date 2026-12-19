@@ -12,7 +12,7 @@ namespace Map {
         {
             uint _microPartX = this->units[unitID].microXPosition & 7;
             uint _microPartY = this->units[unitID].microYPosition & 7;
-            switch (DAT_TileMapState::instance.mapOrientation) {
+            switch (DAT_TileMapState.mapOrientation) {
             case 4:
                 _microPartX = (7 - _microPartX) * 2;
                 _microPartY = (7 - _microPartY) * 16;
@@ -31,9 +31,9 @@ namespace Map {
                 break;
             }
             this->units[unitID].orientationRelatedPositionX
-                = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[0][_microPartX + _microPartY];
+                = DAT_UnitPropertiesDefinedData.field_0x10f4c[0][_microPartX + _microPartY];
             this->units[unitID].orientationRelatedPositionY
-                = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[0][_microPartX + _microPartY + 1];
+                = DAT_UnitPropertiesDefinedData.field_0x10f4c[0][_microPartX + _microPartY + 1];
         }
 
     }

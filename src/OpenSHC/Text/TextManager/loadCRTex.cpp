@@ -23,63 +23,45 @@ namespace Text {
         this->helpTextLinkActive = FALSE;
         this->textSurfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
         this->field_0x1348 = 0;
-        int file = MACRO_CALL(OS_Func::_ucrt_open)(s_cr_tex_005a6334, _O_BINARY, 0);
+        int file = OS::_ucrt_open(s_cr_tex_005a6334, _O_BINARY, 0);
         if (file == -1) {
             return;
         }
-        MACRO_CALL(OS_Func::_ucrt_read)(file, this->textOffsets, sizeof(this->textOffsets));
-        LPWSTR wideText = (LPWSTR)MACRO_CALL(OS_Func::_malloc)(702000);
-        MACRO_CALL(OS_Func::_ucrt_read)(file, wideText, 702000);
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-            DAT_WideCharMultiByteState::ptr)(this->textStart, wideText, 351000);
+        OS::_ucrt_read(file, this->textOffsets, sizeof(this->textOffsets));
+        LPWSTR wideText = (LPWSTR)OS::_malloc(702000);
+        OS::_ucrt_read(file, wideText, 702000);
+        DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(this->textStart, wideText, 351000);
         this->alternativeCodePageUsedUnk = FALSE;
         this->gameLanguage = GL_ENGLISH;
-        if (MACRO_CALL(OS_Func::__stricmp)(s_polish_005a632c,
-                MACRO_CALL_MEMBER(TextManager_Func::getTextStringInGroupAtOffset, this)(DE::SHCDE::TEXT_LANGUAGE, 0))
-            == 0) {
+        if (OS::__stricmp(s_polish_005a632c, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0)) == 0) {
             this->codePage = WindowsHelper::Enums::CP_WINDOWS_1250;
             this->alternativeCodePageUsedUnk = TRUE;
-            MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                DAT_WideCharMultiByteState::ptr)(this->textStart, wideText, 351000);
+            DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(this->textStart, wideText, 351000);
             this->gameLanguage = GL_POLISH;
-        } else if (MACRO_CALL(OS_Func::__stricmp)(s_english_005a6324,
-                       MACRO_CALL_MEMBER(TextManager_Func::getTextStringInGroupAtOffset, this)(
-                           DE::SHCDE::TEXT_LANGUAGE, 0))
+        } else if (OS::__stricmp(s_english_005a6324, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
             == 0) {
             this->gameLanguage = GL_ENGLISH;
-        } else if (MACRO_CALL(OS_Func::__stricmp)(s_american_005a6318,
-                       MACRO_CALL_MEMBER(TextManager_Func::getTextStringInGroupAtOffset, this)(
-                           DE::SHCDE::TEXT_LANGUAGE, 0))
+        } else if (OS::__stricmp(s_american_005a6318, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
             == 0) {
             this->gameLanguage = GL_AMERICAN;
-        } else if (MACRO_CALL(OS_Func::__stricmp)(s_german_005a6310,
-                       MACRO_CALL_MEMBER(TextManager_Func::getTextStringInGroupAtOffset, this)(
-                           DE::SHCDE::TEXT_LANGUAGE, 0))
+        } else if (OS::__stricmp(s_german_005a6310, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
             == 0) {
             this->gameLanguage = GL_GERMAN;
-        } else if (MACRO_CALL(OS_Func::__stricmp)(s_french_005a6308,
-                       MACRO_CALL_MEMBER(TextManager_Func::getTextStringInGroupAtOffset, this)(
-                           DE::SHCDE::TEXT_LANGUAGE, 0))
+        } else if (OS::__stricmp(s_french_005a6308, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
             == 0) {
             this->gameLanguage = GL_FRENCH;
-        } else if (MACRO_CALL(OS_Func::__stricmp)(s_italian_005a6300,
-                       MACRO_CALL_MEMBER(TextManager_Func::getTextStringInGroupAtOffset, this)(
-                           DE::SHCDE::TEXT_LANGUAGE, 0))
+        } else if (OS::__stricmp(s_italian_005a6300, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
             == 0) {
             this->gameLanguage = GL_ITALIAN;
-        } else if (MACRO_CALL(OS_Func::__stricmp)("SPANISH",
-                       MACRO_CALL_MEMBER(TextManager_Func::getTextStringInGroupAtOffset, this)(
-                           DE::SHCDE::TEXT_LANGUAGE, 0))
-            == 0) {
+        } else if (OS::__stricmp("SPANISH", this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0)) == 0) {
             this->gameLanguage = GL_SPANISH;
         }
-        MACRO_CALL(OS_Func::_ucrt_close)(file);
+        OS::_ucrt_close(file);
         this->field_0x1348 = 1;
         this->field_0x24 = 0;
         this->field_0x28 = 0;
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->field_0x1334), 0, this->field_0x1334);
-        MACRO_CALL_MEMBER(TextManager_Func::resetTextClipRange, this)();
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->field_0x1334), 0, this->field_0x1334);
+        this->resetTextClipRange();
         this->field_0x34 = 0;
     }
 

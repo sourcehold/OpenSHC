@@ -22,38 +22,36 @@ namespace Text {
             this->helpDialogSubMode = 0;
             this->useAlternateHelpTab = FALSE;
             this->isCustomTextMode = FALSE;
-            DAT_UserTextHandlerState::instance.inputBufferIndex = 0;
+            DAT_UserTextHandlerState.inputBufferIndex = 0;
         }
         this->activeHelpHotspotIndex = 0;
         if (sectionId == -1) {
-            MACRO_CALL_MEMBER(TextEditorState_Func::closeHelpDialogAndReturnToMenu, this)();
+            this->closeHelpDialogAndReturnToMenu();
             return;
         }
 
         this->isTextHelpDialogMode = TRUE;
-        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
-            UI::Enums::MMT_CREDITS_SCROLL, FALSE);
+        DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_CREDITS_SCROLL, FALSE);
 
         int modalX;
         int modalY;
         int modalWidth;
         int modalHeight;
-        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::fillWithMenuModalDimensions, DAT_MenuModalComposition1::ptr)(
-            &modalX, &modalY, &modalWidth, &modalHeight);
+        DAT_MenuModalComposition1.fillWithMenuModalDimensions(&modalX, &modalY, &modalWidth, &modalHeight);
 
-        DAT_00df2964::instance = 0;
-        DAT_00df296c::instance = 0;
-        INT_00df2968::instance = 0;
-        INT_00df2970::instance = 0;
+        DAT_00df2964 = 0;
+        DAT_00df296c = 0;
+        INT_00df2968 = 0;
+        INT_00df2970 = 0;
         this->dialogX = modalX;
         this->dialogY = modalY;
         this->dialogWidth = modalWidth;
         this->dialogHeight = modalHeight;
 
-        int const dialogContentX = this->dialogX + DAT_00df2964::instance;
-        int const dialogContentY = this->dialogY + DAT_00df296c::instance;
-        int const dialogContentHeight = this->dialogHeight - INT_00df2970::instance;
-        int const dialogContentWidth = this->dialogWidth - INT_00df2968::instance;
+        int const dialogContentX = this->dialogX + DAT_00df2964;
+        int const dialogContentY = this->dialogY + DAT_00df296c;
+        int const dialogContentHeight = this->dialogHeight - INT_00df2970;
+        int const dialogContentWidth = this->dialogWidth - INT_00df2968;
         this->dialogContentX = dialogContentX;
         this->dialogContentY = dialogContentY;
         this->dialogContentWidth = dialogContentWidth;
@@ -66,7 +64,7 @@ namespace Text {
 
         this->currentHelpSectionID = sectionId;
         this->helpContentScrollOffsetY = 0;
-        MACRO_CALL_MEMBER(TextEditorState_Func::loadAndLayoutHelpContent, this)();
+        this->loadAndLayoutHelpContent();
     }
 
 }

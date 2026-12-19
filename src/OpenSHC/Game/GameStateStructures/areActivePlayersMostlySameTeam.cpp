@@ -12,9 +12,9 @@ namespace Game {
         int soloCount = 0;
         int soloTeam = -1;
         for (int playerID = 1; playerID < 9; ++playerID) {
-            if ((DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0
-                    || DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1)
-                && DAT_GameState::instance.playerDataArray[playerID].lordKilledByPlayerID == 0) {
+            if ((DAT_GameSynchronyState.currentAIArray[playerID] != 0
+                    || DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1)
+                && DAT_GameState.playerDataArray[playerID].lordKilledByPlayerID == 0) {
                 if (soloTeam == -1) {
                     soloTeam = this->mapAndTime.playerTeams[playerID];
                     ++soloCount;

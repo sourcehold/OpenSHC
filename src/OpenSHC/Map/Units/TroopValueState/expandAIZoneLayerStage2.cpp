@@ -15,24 +15,21 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051AE00
         void TroopValueState::expandAIZoneLayerStage2()
         {
-            for (int tile = 0; tile < countof(DAT_TileMapState::instance.AIInfoLayer); ++tile) {
-                if (DAT_TileMapState::instance.AIInfoLayer[tile] != Map::Enums::AIF_RING_2) {
+            for (int tile = 0; tile < countof(DAT_TileMapState.AIInfoLayer); ++tile) {
+                if (DAT_TileMapState.AIInfoLayer[tile] != Map::Enums::AIF_RING_2) {
                     continue;
                 }
-                int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
+                int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+                int const x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
                 for (int direction = 0; direction < 4; ++direction) {
-                    if (DAT_TileMapState::instance
-                            .AIInfoLayer[tile + DAT_TileMapState::instance.directionTranslationMatrix[y][direction * 2]]
+                    if (DAT_TileMapState
+                            .AIInfoLayer[tile + DAT_TileMapState.directionTranslationMatrix[y][direction * 2]]
                         & Map::Enums::AIF_ANY_RING) {
                         continue;
                     }
-                    MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::recomputeALGPathFindingTileMapUnk,
-                        DAT_PathFindingState::ptr)(15,
-                        DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction * 2].int_.xOffset
-                            + x,
-                        DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction * 2].int_.yOffset
-                            + y,
+                    DAT_PathFindingState.recomputeALGPathFindingTileMapUnk(15,
+                        DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction * 2].int_.xOffset + x,
+                        DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction * 2].int_.yOffset + y,
                         Map::Enums::AIF_RING_3);
                     break;
                 }

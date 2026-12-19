@@ -13,7 +13,7 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00457F20
     void GameStateStructures::showPopAndGoldPopup()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode == GM_SOLITARY) {
             return;
         }
         for (int playerID = 1; playerID < 9; ++playerID) {
@@ -31,10 +31,9 @@ namespace Game {
             // `currentAIArray[playerID] == 0` form was re-measured and costs 11 points (reccmp 100.0 -> 88.9,
             // normalized 100.0 -> 87.2). The distance between the two arrays is constant-folded, so spelling it
             // out this way is free and cannot go stale if the layout changes.
-            int const* const playerSlot = &DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID];
+            int const* const playerSlot = &DAT_GameSynchronyState.currentPlayerFullIDArray[playerID];
             int const* const playerIsAISlot = playerSlot
-                + (DAT_GameSynchronyState::instance.currentAIArray
-                    - DAT_GameSynchronyState::instance.currentPlayerFullIDArray);
+                + (DAT_GameSynchronyState.currentAIArray - DAT_GameSynchronyState.currentPlayerFullIDArray);
             if (*playerSlot == -1 && *playerIsAISlot == 0) {
                 continue;
             }
@@ -49,8 +48,7 @@ namespace Game {
             this->playerDataArray[playerID].popularityAtWeekTick100 = this->playerDataArray[playerID].popularity / 100;
             this->playerDataArray[playerID].counterTrackingPopGoldPopup = 0;
             if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id != 0) {
-                MACRO_CALL_MEMBER(
-                    Map::Buildings::BuildingsState_Func::displayPopularityAndGoldPopups, DAT_BuildingsState::ptr)(
+                DAT_BuildingsState.displayPopularityAndGoldPopups(
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id, 0, 0, 0);
             }
         }

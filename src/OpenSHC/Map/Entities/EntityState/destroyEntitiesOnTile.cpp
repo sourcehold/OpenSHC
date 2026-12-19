@@ -13,8 +13,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004019D0
         void EntityState::destroyEntitiesOnTile(int tile)
         {
-            if ((DAT_TileMapState::instance.MiscDisplayLayer[tile] & OpenSHC::Map::LogicHelpers::MD_DECORATION_ENTITY)
-                == 0) {
+            if ((DAT_TileMapState.MiscDisplayLayer[tile] & OpenSHC::Map::LogicHelpers::MD_DECORATION_ENTITY) == 0) {
                 return;
             }
             for (int entityID = 1; entityID < this->maxEntityCount; entityID++) {
@@ -27,8 +26,7 @@ namespace Map {
                         || this->entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_HEADS_ON_SPIKES)
                     && this->entityArray[entityID].tile == tile) {
                     this->entityArray[entityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
-                    DAT_TileMapState::instance.MiscDisplayLayer[tile]
-                        &= ~OpenSHC::Map::LogicHelpers::MD_DECORATION_ENTITY;
+                    DAT_TileMapState.MiscDisplayLayer[tile] &= ~OpenSHC::Map::LogicHelpers::MD_DECORATION_ENTITY;
                 }
             }
         }

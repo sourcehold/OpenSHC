@@ -123,7 +123,7 @@ namespace Map {
         case OpenSHC::Map::M_MAPPER_DUGMOAT:
         case OpenSHC::Map::M_MAPPER_MOAT:
         case OpenSHC::Map::M_MAPPER_ANTIMOAT:
-            DAT_TileMapState::instance.field_0x5549b8 = 1;
+            DAT_TileMapState.field_0x5549b8 = 1;
             return 2;
         case OpenSHC::Map::M_MAPPER_OXENBASE:
         case OpenSHC::Map::M_MAPPER_SIGNPOST:

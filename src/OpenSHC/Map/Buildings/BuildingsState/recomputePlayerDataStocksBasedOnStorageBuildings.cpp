@@ -15,10 +15,9 @@ namespace Map {
         {
             int gold[10];
             for (int playerID = 1; playerID < 9; ++playerID) {
-                gold[playerID]
-                    = DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD];
+                gold[playerID] = DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD];
                 for (int resourceType = 0; resourceType < 25; ++resourceType) {
-                    DAT_GameState::instance.playerDataArray[playerID].currentResources[resourceType] = 0;
+                    DAT_GameState.playerDataArray[playerID].currentResources[resourceType] = 0;
                 }
             }
             for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
@@ -28,14 +27,13 @@ namespace Map {
                         || this->buildings[buildingID].buildingType == BT_ARMORY)) {
                     int const owner = this->buildings[buildingID].owner;
                     for (int resourceType = 0; resourceType < 25; ++resourceType) {
-                        DAT_GameState::instance.playerDataArray[owner].currentResources[resourceType]
+                        DAT_GameState.playerDataArray[owner].currentResources[resourceType]
                             += this->buildings[buildingID].resources[resourceType];
                     }
                 }
             }
             for (int playerID = 1; playerID < 9; ++playerID) {
-                DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
-                    = gold[playerID];
+                DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] = gold[playerID];
             }
         }
 

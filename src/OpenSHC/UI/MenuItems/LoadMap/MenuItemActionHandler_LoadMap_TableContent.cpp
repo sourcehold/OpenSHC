@@ -12,18 +12,17 @@ namespace UI {
         void LoadMap::MenuItemActionHandler_LoadMap_TableContent(int row, ...)
         {
             DWORD const clickTime = timeGetTime();
-            if (DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset + row
-                < DAT_MenuTextInputState::instance.fileListEntryCount) {
-                DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionIndex = row;
-                if (DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset + row
-                        == DAT_MenuTextInputState::instance.lastClickedListIndex
-                    && (int)(clickTime - DAT_MenuTextInputState::instance.lastListClickTime) < 500) {
-                    MACRO_CALL(OpenSHC::UI::MenuItems::SaveLoadMap_Func::MenuItemActionHandler_SaveLoadMap_Buttons)(2);
+            if (DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset + row
+                < DAT_MenuTextInputState.fileListEntryCount) {
+                DAT_MenuTextInputState.menuLoadGameRelativeSelectionIndex = row;
+                if (DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset + row
+                        == DAT_MenuTextInputState.lastClickedListIndex
+                    && (int)(clickTime - DAT_MenuTextInputState.lastListClickTime) < 500) {
+                    OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemActionHandler_SaveLoadMap_Buttons(2);
                 }
-                DAT_MenuTextInputState::instance.lastClickedListIndex
-                    = DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionIndex
-                    + DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset;
-                DAT_MenuTextInputState::instance.lastListClickTime = clickTime;
+                DAT_MenuTextInputState.lastClickedListIndex = DAT_MenuTextInputState.menuLoadGameRelativeSelectionIndex
+                    + DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset;
+                DAT_MenuTextInputState.lastListClickTime = clickTime;
             }
         }
 

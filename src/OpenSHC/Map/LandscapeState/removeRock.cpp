@@ -14,12 +14,10 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2220
     void LandscapeState::removeRock(int rockID)
     {
-        MACRO_CALL_MEMBER(TileMapState_Func::clearRockFootprintFlags, DAT_TileMapState::ptr)(rockID);
-        MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-            DAT_PathFindingState::ptr)(this->rocks[rockID].y, this->rocks[rockID].tile);
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->rocks[rockID]), 0, &this->rocks[rockID]);
+        DAT_TileMapState.clearRockFootprintFlags(rockID);
+        DAT_PathFindingState.updatePathLinkagesInAllEightDirections(this->rocks[rockID].y, this->rocks[rockID].tile);
+        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->rocks[rockID]), 0, &this->rocks[rockID]);
     }
 
 }

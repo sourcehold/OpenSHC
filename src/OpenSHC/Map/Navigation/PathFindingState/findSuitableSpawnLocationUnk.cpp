@@ -19,16 +19,14 @@ namespace Map {
         BOOLEnum PathFindingState::findSuitableSpawnLocationUnk(
             int x, int y, int x2, int y2, int maxIterations, BOOLEnum continuePreviousSearch)
         {
-            // An else-if chain with empty arms keeps the single early return inline behind the three
-            // tests like the original; guards with their own returns place it at the end of the function.
-            if ((uint)x > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if ((uint)y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            // An empty arm keeps the single early return inline behind the test like the original; a guard
+            // with its own return places it at the end of the function.
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             } else {
                 // an unreachable target caps the search
                 if (x2 != -1
                     && ((uint)x2 > MC_MAP_XY_LIMIT_INCLUSIVE || (uint)y2 > MC_MAP_XY_LIMIT_INCLUSIVE
-                        || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0)
+                        || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0)
                     && maxIterations > 500) {
                     maxIterations = 500;
                 }
@@ -36,9 +34,8 @@ namespace Map {
                     this->searchGeneration++;
                     if (this->searchGeneration > PFC_SEARCH_GENERATION_LIMIT) {
                         this->searchGeneration = 1;
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                            sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
+                        DAT_LowLevelMemory.fillMemory_ByteValue(
+                            sizeof(DAT_TileMapState.WalkLayer), 0, DAT_TileMapState.WalkLayer);
                     }
                     this->searchQueue.writeIndex = 1;
                     this->searchQueue.readIndex = 0;
@@ -55,11 +52,11 @@ namespace Map {
                  */
                 short* _yQueue = this->searchQueue.yQueue;
                 int* _tilesQueue = this->searchQueue.tilesQueue;
-                short* _certainPath = DAT_TileMapState::instance.CertainPathLayer;
-                uchar* _occupancy = DAT_TileMapState::instance.OccupancyLayer;
-                short* _walkLayer = DAT_TileMapState::instance.WalkLayer;
-                uchar* _linkage = DAT_TileMapState::instance.PathLinkageLayer;
-                int* _dirMatrix = &DAT_TileMapState::instance.directionTranslationMatrix[0][0];
+                short* _certainPath = DAT_TileMapState.CertainPathLayer;
+                uchar* _occupancy = DAT_TileMapState.OccupancyLayer;
+                short* _walkLayer = DAT_TileMapState.WalkLayer;
+                uchar* _linkage = DAT_TileMapState.PathLinkageLayer;
+                int* _dirMatrix = &DAT_TileMapState.directionTranslationMatrix[0][0];
                 int _cY;
                 int _tile;
                 // both are set after the queue set-up below; initialising them here moves the stores and costs the
@@ -73,15 +70,14 @@ namespace Map {
                 int _target;
                 _cCardinalDistance = 0;
                 this->searchQueue.yQueue[0] = (short)y;
-                this->searchQueue.tilesQueue[0]
-                    = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-                DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]] = 1;
+                this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+                DAT_TileMapState.CertainPathLayer[this->searchQueue.tilesQueue[0]] = 1;
                 _result = FALSE;
-                DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+                DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
                 if (x2 == -1) {
                     _target = 0;
                 } else {
-                    _target = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
+                    _target = DAT_ViewportRenderState.translationMatrix[y2].addXgetTile + x2;
                 }
                 // clang-format off
             __asm {

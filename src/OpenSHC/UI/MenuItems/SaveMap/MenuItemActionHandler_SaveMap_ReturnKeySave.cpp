@@ -12,10 +12,10 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00494920
             void MenuItemActionHandler_SaveMap_ReturnKeySave(int param_1, ...)
             {
-                int const returnPressed = DAT_UserTextHandlerState::instance.returnPressed;
-                DAT_UserTextHandlerState::instance.returnPressed = 0;
+                int const returnPressed = DAT_UserTextHandlerState.returnPressed;
+                DAT_UserTextHandlerState.returnPressed = 0;
                 if (returnPressed != 0) {
-                    MACRO_CALL(OpenSHC::UI::MenuItems::SaveLoadMap_Func::MenuItemActionHandler_SaveLoadMap_Buttons)(3);
+                    OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemActionHandler_SaveLoadMap_Buttons(3);
                 }
             }
 

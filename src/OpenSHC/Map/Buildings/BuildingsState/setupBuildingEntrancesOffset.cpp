@@ -11,56 +11,56 @@ namespace Map {
         {
             switch (buildingSize) {
             case 1:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x8da8[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x8da8[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x8da8[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x8da8[try_].y;
                 break;
             case 2:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x8dcc[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x8dcc[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x8dcc[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x8dcc[try_].y;
                 break;
             case 3:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x8e0c[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x8e0c[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x8e0c[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x8e0c[try_].y;
                 break;
             case 4:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x8e6c[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x8e6c[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x8e6c[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x8e6c[try_].y;
                 break;
             case 5:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x8eec[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x8eec[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x8eec[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x8eec[try_].y;
                 break;
             case 6:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x8f8c[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x8f8c[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x8f8c[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x8f8c[try_].y;
                 break;
             case 7:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x904c[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x904c[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x904c[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x904c[try_].y;
                 break;
             case 8:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x912c[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x912c[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x912c[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x912c[try_].y;
                 break;
             case 9:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x922c[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x922c[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x922c[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x922c[try_].y;
                 break;
             case 10:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x934c[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x934c[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x934c[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x934c[try_].y;
                 break;
             case 11:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x948c[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x948c[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x948c[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x948c[try_].y;
                 break;
             case 12:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x95ec[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x95ec[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x95ec[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x95ec[try_].y;
                 break;
             case 13:
-                this->DAT_TempXOffset = DAT_BuildingDefinedData::instance.field_0x976c[try_].x;
-                this->DAT_TempYOffset = DAT_BuildingDefinedData::instance.field_0x976c[try_].y;
+                this->DAT_TempXOffset = DAT_BuildingDefinedData.field_0x976c[try_].x;
+                this->DAT_TempYOffset = DAT_BuildingDefinedData.field_0x976c[try_].y;
                 break;
             default:
                 this->DAT_TempXOffset = 0;

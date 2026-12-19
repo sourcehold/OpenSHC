@@ -11,13 +11,11 @@
 #include "OpenSHC/UI/Position.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00618070
-// StructResolver::Instance<OpenSHC::UI::Position [25],6389872>::instance
+// OpenSHC::DAT_ARRAY_00618070
 
 namespace OpenSHC {
 
 using OpenSHC::UI::Position;
 
-MACRO_STRUCT_RESOLVER(Position[25], false, Address::SHC_3BB0A8C1_0x00618070) DAT_ARRAY_00618070;
+extern Position DAT_ARRAY_00618070[25];
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00618070);

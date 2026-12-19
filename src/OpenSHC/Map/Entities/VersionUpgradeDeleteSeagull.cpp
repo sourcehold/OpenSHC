@@ -15,18 +15,15 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00404A70
     void Entities::VersionUpgradeDeleteSeagull()
     {
-        for (DAT_CurrentEntityID::instance = 1; (int)DAT_CurrentEntityID::instance < 3000;
-            ++DAT_CurrentEntityID::instance) {
-            if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState == 2
-                && DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].entityType
-                    == Entities::ET_SEAGULLUnk) {
-                MACRO_CALL_MEMBER(Entities::EntityState_Func::deleteEntity, DAT_EntityState::ptr)(
-                    DAT_CurrentEntityID::instance);
+        for (DAT_CurrentEntityID = 1; (int)DAT_CurrentEntityID < 3000; ++DAT_CurrentEntityID) {
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState == 2
+                && DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_SEAGULLUnk) {
+                DAT_EntityState.deleteEntity(DAT_CurrentEntityID);
             }
         }
         for (int i = 0; i < 100; ++i) {
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_EntityState::instance.seagullArray[i]), 0, &DAT_EntityState::instance.seagullArray[i]);
+            DAT_LowLevelMemory.fillMemory_ByteValue(
+                sizeof(DAT_EntityState.seagullArray[i]), 0, &DAT_EntityState.seagullArray[i]);
         }
     }
 

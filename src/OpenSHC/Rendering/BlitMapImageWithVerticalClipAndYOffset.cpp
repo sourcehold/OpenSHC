@@ -28,36 +28,29 @@ enum { MAP_IMAGE_ROW_BYTES = 15 * 4 };
 // FUNCTION: STRONGHOLDCRUSADER 0x00454080
 void Rendering::BlitMapImageWithVerticalClipAndYOffset()
 {
-    // The asm below names these globals, which inline asm can only do once C++ code has instantiated them;
-    // sizeof does that without generating any code.
-    (void)sizeof(DAT_WindowAndDirectDraw::instance);
-    (void)sizeof(DAT_RenderMap_DrawSomeX::instance);
-    (void)sizeof(DAT_RenderMap_WhatToDraw::instance);
-    char* image = (char*)DAT_TextureRenderCoreObject::instance.gmProcessedImageData;
-    char* nextImage = (char*)DAT_TextureRenderCoreObject::instance.gmProcessedImageData;
-    int drawY = DAT_RenderMap_DrawSomeY::instance + (INT_00ed3154::instance - DAT_RenderMap_YOffset::instance) + 9;
-    int height = DAT_GMImageHeaders::instance.imh[DAT_GmImageAddressToBeRendered::instance].height - 7;
+    char* image = (char*)DAT_TextureRenderCoreObject.gmProcessedImageData;
+    char* nextImage = (char*)DAT_TextureRenderCoreObject.gmProcessedImageData;
+    int drawY = DAT_RenderMap_DrawSomeY + (INT_00ed3154 - DAT_RenderMap_YOffset) + 9;
+    int height = DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].height - 7;
     int skip = 0;
-    int nextSkip = 160 - DAT_RenderMap_YOffset::instance;
-    int rowsLeft = DAT_RenderMap_RowsLeft::instance;
+    int nextSkip = 160 - DAT_RenderMap_YOffset;
+    int rowsLeft = DAT_RenderMap_RowsLeft;
     if (rowsLeft <= 0) {
         return;
     }
-    if (drawY < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start) {
-        int const clippedRows = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start - drawY;
+    if (drawY < DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start) {
+        int const clippedRows = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start - drawY;
         rowsLeft -= clippedRows;
-        drawY = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start;
+        drawY = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start;
         nextSkip += clippedRows;
-        DAT_RenderMap_RowsLeft::instance = rowsLeft;
+        DAT_RenderMap_RowsLeft = rowsLeft;
         height -= clippedRows;
         skip = clippedRows;
     }
-    if (DAT_RenderMap_RowsLeft::instance + drawY
-        >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end) {
-        DAT_RenderMap_RowsLeft::instance = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end - drawY;
+    if (DAT_RenderMap_RowsLeft + drawY >= DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end) {
+        DAT_RenderMap_RowsLeft = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end - drawY;
         // fixme: always adds 0, the original subtracts the already shortened row count
-        height += DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end - DAT_RenderMap_RowsLeft::instance
-            - drawY;
+        height += DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end - DAT_RenderMap_RowsLeft - drawY;
     }
     // rows to bytes
     skip *= MAP_IMAGE_ROW_BYTES;
@@ -65,29 +58,29 @@ void Rendering::BlitMapImageWithVerticalClipAndYOffset()
     int firstRows;
     if (height <= 0) {
         firstRows = 0;
-    } else if (height < DAT_RenderMap_RowsLeft::instance) {
-        DAT_RenderMap_RowsLeft::instance -= height;
+    } else if (height < DAT_RenderMap_RowsLeft) {
+        DAT_RenderMap_RowsLeft -= height;
         firstRows = height;
         nextSkip += height * MAP_IMAGE_ROW_BYTES;
     } else {
-        firstRows = DAT_RenderMap_RowsLeft::instance;
-        DAT_RenderMap_RowsLeft::instance = 0;
+        firstRows = DAT_RenderMap_RowsLeft;
+        DAT_RenderMap_RowsLeft = 0;
         skip = nextSkip;
     }
-    if (DAT_RenderMap_WhatToDraw::instance == Enums::MICP_MIDDLE) {
+    if (DAT_RenderMap_WhatToDraw == Enums::MICP_MIDDLE) {
         // the middle column starts eight rows earlier in the image
         skip -= 8 * MAP_IMAGE_ROW_BYTES;
     }
-    image += DAT_GMImageOffsets::instance[DAT_GmImageAddressToBeRendered::instance];
-    nextImage += DAT_GMImageOffsets::instance[DAT_RenderMap_SecondBlitImageIndex::instance];
-    if (!DAT_TextureRenderCoreObject::instance.isZoom2) {
+    image += DAT_GMImageOffsets[DAT_GmImageAddressToBeRendered];
+    nextImage += DAT_GMImageOffsets[DAT_RenderMap_SecondBlitImageIndex];
+    if (!DAT_TextureRenderCoreObject.isZoom2) {
         // clang-format off
         __asm {
         mov esi, image
         mov eax, skip
         add esi, eax
-        mov edi, DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame
-        mov eax, DAT_RenderMap_DrawSomeX::instance
+        mov edi, DAT_WindowAndDirectDraw.surfacePointer_mapGame
+        mov eax, DAT_RenderMap_DrawSomeX
         add eax, eax
         add edi, eax
         mov eax, drawY
@@ -98,7 +91,7 @@ void Rendering::BlitMapImageWithVerticalClipAndYOffset()
         cmp edx, 0
         jle next_image
 row_start:
-        mov eax, DAT_RenderMap_WhatToDraw::instance
+        mov eax, DAT_RenderMap_WhatToDraw
         cmp eax, 1
         je copy_right_half
         cmp eax, 2
@@ -198,10 +191,10 @@ copy_middle:
         jle next_image
         jmp copy_middle
 next_image:
-        cmp DAT_RenderMap_RowsLeft::instance, 0
+        cmp DAT_RenderMap_RowsLeft, 0
         jle done
-        mov edx, DAT_RenderMap_RowsLeft::instance
-        mov DAT_RenderMap_RowsLeft::instance, 0
+        mov edx, DAT_RenderMap_RowsLeft
+        mov DAT_RenderMap_RowsLeft, 0
         mov esi, dword ptr nextImage
         mov eax, dword ptr nextSkip
         add esi, eax
@@ -216,8 +209,8 @@ done:
         mov esi, image
         mov eax, skip
         add esi, eax
-        mov edi, DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame
-        mov eax, DAT_RenderMap_DrawSomeX::instance
+        mov edi, DAT_WindowAndDirectDraw.surfacePointer_mapGame
+        mov eax, DAT_RenderMap_DrawSomeX
         and eax, 0xfffffffe
         add edi, eax
         mov eax, drawY
@@ -230,7 +223,7 @@ done:
         cmp edx, 0
         jle zoom_next_image
 zoom_row_start:
-        mov eax, DAT_RenderMap_WhatToDraw::instance
+        mov eax, DAT_RenderMap_WhatToDraw
         cmp eax, 1
         je zoom_right_half
         cmp eax, 2
@@ -375,10 +368,10 @@ zoom_middle_odd:
         jle zoom_next_image
         jmp zoom_middle
 zoom_next_image:
-        cmp DAT_RenderMap_RowsLeft::instance, 0
+        cmp DAT_RenderMap_RowsLeft, 0
         jle zoom_done
-        mov edx, DAT_RenderMap_RowsLeft::instance
-        mov DAT_RenderMap_RowsLeft::instance, 0
+        mov edx, DAT_RenderMap_RowsLeft
+        mov DAT_RenderMap_RowsLeft, 0
         mov esi, dword ptr nextImage
         mov eax, dword ptr nextSkip
         add esi, eax

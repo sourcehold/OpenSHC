@@ -11,13 +11,11 @@
 #include "OpenSHC/IO/ResourceManager.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x011BF130
-// StructResolver::Instance<OpenSHC::IO::ResourceManager,18608432>::instance
+// OpenSHC::DAT_ResourceManager
 
 namespace OpenSHC {
 
 using OpenSHC::IO::ResourceManager;
 
-MACRO_STRUCT_RESOLVER(ResourceManager, false, Address::SHC_3BB0A8C1_0x011BF130) DAT_ResourceManager;
+extern ResourceManager DAT_ResourceManager;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x011BF130);

@@ -39,16 +39,14 @@ namespace Map {
             this->searchGeneration++;
             if (32000 < this->searchGeneration) {
                 this->searchGeneration = 1;
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    160800, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                DAT_LowLevelMemory.fillMemory_ByteValue(160800, '\0', (void*)((int)(DAT_TileMapState.WalkLayer)));
             }
             this->resultTile = 0;
             this->resultY = 0;
             this->resultX = 0;
-            if (ySpace <= 399 && y <= 399
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + ySpace] != '\0') {
+            if (DAT_ViewportRenderState.xyAreValid(ySpace, y)) {
                 _yArray[0] = y;
-                _tileArray[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
+                _tileArray[0] = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + ySpace;
                 if (brushTileIndex <= 0) {
                     this->resultY = y;
                     this->resultTile = _tileArray[0];
@@ -60,26 +58,23 @@ namespace Map {
                         break;
                     }
                     _y = _yArray[_tracker_3];
-                    if ((DAT_TileMapState::instance.LogicLayer[_tile_2]
-                            & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
+                    if ((DAT_TileMapState.LogicLayer[_tile_2] & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
                         == 0) {
                         for (int _direction = 0; _direction < 8; _direction = _direction + 2) {
-                            int _currentTile
-                                = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile_2;
-                            if (DAT_TileMapState::instance.WalkLayer[_currentTile] != this->searchGeneration) {
+                            int _currentTile = DAT_TileMapState.directionTranslationMatrix[_y][_direction] + _tile_2;
+                            if (DAT_TileMapState.WalkLayer[_currentTile] != this->searchGeneration) {
                                 _tracker++;
                                 if (_tracker >= brushTileIndex) {
-                                    this->resultY = DAT_TerrainDefinedData::instance
-                                                        .clockwiseCardinalTranslationMatrix[_direction]
-                                                        .int_.yOffset
+                                    this->resultY
+                                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction]
+                                              .int_.yOffset
                                         + _y;
                                     this->resultTile = _currentTile;
                                     return;
                                 }
-                                DAT_TileMapState::instance.WalkLayer[_currentTile] = (short)this->searchGeneration;
+                                DAT_TileMapState.WalkLayer[_currentTile] = (short)this->searchGeneration;
                                 _yArray[_index_3]
-                                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                          .int_.yOffset
+                                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset
                                     + _y;
                                 _tileArray[_index_3] = _currentTile;
                                 _index_3++;

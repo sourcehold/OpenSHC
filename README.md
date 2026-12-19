@@ -110,13 +110,8 @@ After the link is created, a folder named `_original` will appear in the reposit
 To set up the binary comparison tools, run:
 
 ```bash
-reccmp\dll\setup.bat
+reccmp\exe\setup.bat
 ```
-
-> In the future, if you want to setup comparison of the reimplemented executable instead of the DLL, use:
-> ```bash
-> reccmp\exe\setup.bat
-> ```
 
 ---
 
@@ -129,7 +124,7 @@ If **both** commands complete successfully, your development environment is read
 From the `OpenSHC` directory, run:
 
 ```bash
-build.bat RelWithDebInfo OpenSHC.dll
+build.bat RelWithDebInfo OpenSHC.exe
 ```
 
 ---
@@ -139,10 +134,10 @@ build.bat RelWithDebInfo OpenSHC.dll
 This verifies byte-level accuracy between the reimplementation and the original binary:
 
 ```bash
-reccmp/dll/run reccmp-reccmp --target STRONGHOLDCRUSADER
+reccmp/exe/run reccmp-reccmp --target STRONGHOLDCRUSADER
 ```
 
-> Tip: use `reccmp/dll/run reccmp-reccmp --target STRONGHOLDCRUSADER --verbose <hex address of function>` to investigate code byte mismatches.
+> Tip: use `reccmp/exe/run reccmp-reccmp --target STRONGHOLDCRUSADER --verbose <hex address of function>` to investigate code byte mismatches.
 
 ---
 

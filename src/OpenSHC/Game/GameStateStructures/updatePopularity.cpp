@@ -27,16 +27,15 @@ namespace Game {
         if (this->mapAndTime.weekChanged == 0) {
             return;
         }
-        MACRO_CALL_MEMBER(GameStateStructures_Func::recomputeReligionBonuses, this)();
+        this->recomputeReligionBonuses();
         for (int playerID = 1; playerID < 9; ++playerID) {
             if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id <= 0
                 || this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id <= 0) {
                 continue;
             }
-            if (DAT_GameCore::instance.gameMode_2 == GM_BUILDERUnk
-                && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
+            if (DAT_GameCore.gameMode_2 == GM_BUILDERUnk && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                 this->playerDataArray[playerID].popularity
-                    = DAT_GameSynchronyState::instance.currentPlayerSlotID != 2 ? 10000 : 0;
+                    = DAT_GameSynchronyState.currentPlayerSlotID != 2 ? 10000 : 0;
                 continue;
             }
             if (this->playerDataArray[playerID].currentPopulation <= 3
@@ -159,10 +158,10 @@ namespace Game {
             } else {
                 popularityChange = 200;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].ownsChurchUnk != 0) {
+            if (DAT_GameState.playerDataArray[playerID].ownsChurchUnk != 0) {
                 popularityChange += 25;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].ownsCathedralUnk != 0) {
+            if (DAT_GameState.playerDataArray[playerID].ownsCathedralUnk != 0) {
                 popularityChange += 50;
             }
             if (popularityChange < 0) {
@@ -175,8 +174,7 @@ namespace Game {
                 worstChange = popularityChange;
                 worstChangeReason = 6;
             }
-            this->playerDataArray[playerID].beerPercentage
-                = MACRO_CALL_MEMBER(GameStateStructures_Func::computeAleCoverage, this)(playerID);
+            this->playerDataArray[playerID].beerPercentage = this->computeAleCoverage(playerID);
             if (this->playerDataArray[playerID].beerPercentage < 25) {
                 popularityChange = 0;
             } else if (this->playerDataArray[playerID].beerPercentage < 50) {
@@ -281,12 +279,9 @@ namespace Game {
                     && this->playerDataArray[playerID].field_0x40 == 0) {
                     this->playerDataArray[playerID].field_0x40 = 1;
                     this->playerDataArray[playerID].someCount44 = this->playerDataArray[playerID].popularity;
-                    if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
-                        && MACRO_CALL_MEMBER(
-                               Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
-                            == 0) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
-                            Audio::SFX::SEID_POP_FALLING);
+                    if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
+                        && DAT_SoundSystemState.shouldSoundXNotBePlaying() == 0) {
+                        DAT_SFXState.playSpeechSFX(Audio::SFX::SEID_POP_FALLING);
                     }
                 }
             } else if (this->playerDataArray[playerID].storedPopularityPercent
@@ -296,12 +291,9 @@ namespace Game {
                 && this->playerDataArray[playerID].field_0x40 == 1) {
                 this->playerDataArray[playerID].field_0x40 = 0;
                 this->playerDataArray[playerID].someCount44 = this->playerDataArray[playerID].popularity;
-                if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
-                    && MACRO_CALL_MEMBER(
-                           Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
-                        == 0) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
-                        Audio::SFX::SEID_POP_RISING);
+                if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
+                    && DAT_SoundSystemState.shouldSoundXNotBePlaying() == 0) {
+                    DAT_SFXState.playSpeechSFX(Audio::SFX::SEID_POP_RISING);
                 }
             }
         }

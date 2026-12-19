@@ -43,11 +43,11 @@ namespace Map {
             if (this->buildings[buildingID].fireDuration != 0) {
                 return TRUE;
             }
-            if (MACRO_CALL_MEMBER(BuildingsState_Func::getBuildingFlammabilityFactor, this)(buildingID) == 0) {
+            if (this->getBuildingFlammabilityFactor(buildingID) == 0) {
                 return FALSE;
             }
             if (this->buildings[buildingID].owner == burnerPlayerID
-                && MACRO_CALL_MEMBER(BuildingsState_Func::getBuildingFlammabilityFactor, this)(buildingID) != 4) {
+                && this->getBuildingFlammabilityFactor(buildingID) != 4) {
                 return FALSE;
             }
             if (spareGrounds != 0) {
@@ -64,37 +64,32 @@ namespace Map {
             }
             this->buildings[buildingID].fireDuration = 1;
             this->buildings[buildingID].ifFireThenResponsiblePlayer = burnerPlayerID;
-            if (this->buildings[buildingID].owner == DAT_GameSynchronyState::instance.currentPlayerSlotID
-                && (int)DAT_GameCore::instance.mapTimeInTicks
-                        - DAT_GameState::instance.playerDataArray[this->buildings[buildingID].owner].ignitionTime
+            if (this->buildings[buildingID].owner == DAT_GameSynchronyState.currentPlayerSlotID
+                && (int)DAT_GameCore.mapTimeInTicks
+                        - DAT_GameState.playerDataArray[this->buildings[buildingID].owner].ignitionTime
                     > 800) {
-                DAT_GameState::instance.playerDataArray[this->buildings[buildingID].owner].ignitionTime
-                    = DAT_GameCore::instance.mapTimeInTicks;
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(SFX_BuildingsAreOnFireSire);
+                DAT_GameState.playerDataArray[this->buildings[buildingID].owner].ignitionTime
+                    = DAT_GameCore.mapTimeInTicks;
+                DAT_SFXState.playWAVSFX(SFX_BuildingsAreOnFireSire);
             }
             int const x = this->buildings[buildingID].x;
             int const y = this->buildings[buildingID].y;
             int i = 0;
             do {
-                MACRO_CALL_MEMBER(TileMapState_Func::getBuildingSizeIndexMappingData, DAT_TileMapState::ptr)(
-                    i, this->buildings[buildingID].widthOrHeight);
-                int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[DAT_TileMapState::instance.buildingY + y]
-                          .addXgetTile
-                    + DAT_TileMapState::instance.buildingX + x;
-                if (MACRO_CALL_MEMBER(Entities::EntityState_Func::getFireEntityIDAtTile, DAT_EntityState::ptr)(tile)
-                    == 0) {
-                    int const entityID = MACRO_CALL(Entities_Func::IgniteFireAtMiniTile_Convenience)(burnerPlayerID,
-                        (DAT_TileMapState::instance.buildingX + x) * 8, (DAT_TileMapState::instance.buildingY + y) * 8,
-                        DAT_TileMapState::instance.HeightLayer[tile] - 8, 2);
+                DAT_TileMapState.getBuildingSizeIndexMappingData(i, this->buildings[buildingID].widthOrHeight);
+                int const tile = DAT_ViewportRenderState.translationMatrix[DAT_TileMapState.buildingY + y].addXgetTile
+                    + DAT_TileMapState.buildingX + x;
+                if (DAT_EntityState.getFireEntityIDAtTile(tile) == 0) {
+                    int const entityID = Entities::IgniteFireAtMiniTile_Convenience(burnerPlayerID,
+                        (DAT_TileMapState.buildingX + x) * 8, (DAT_TileMapState.buildingY + y) * 8,
+                        DAT_TileMapState.HeightLayer[tile] - 8, 2);
                     if (entityID != 0) {
-                        DAT_EntityState::instance.entityArray[entityID].someTracker
-                            = -(SEC_RNG::instance.currentNumber2 % 120);
-                        MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+                        DAT_EntityState.entityArray[entityID].someTracker = -(SEC_RNG.currentNumber2 % 120);
+                        SEC_RNG.nextRandomNumber2();
                     }
                 }
                 ++i;
-            } while (i < DAT_TileMapState::instance.constructionTileCount);
+            } while (i < DAT_TileMapState.constructionTileCount);
             return TRUE;
         }
 

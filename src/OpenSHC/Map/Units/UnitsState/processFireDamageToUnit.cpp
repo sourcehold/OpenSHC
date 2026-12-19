@@ -100,18 +100,18 @@ namespace Map {
             if (unitTypeID != OpenSHC::Map::Units::UT_BREWER && unitTypeID != OpenSHC::Map::Units::UT_TANNER
                 && unitTypeID != OpenSHC::Map::Units::UT_LADY && unitTypeID != OpenSHC::Map::Units::UT_MOTHER
                 && (unitTypeID != OpenSHC::Map::Units::UT_CHILD || this->units[unitID].spriteID != 129)) {
-                MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
-                if ((SEC_RNG::instance.currentNumber1 & 1) != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                SEC_RNG.nextRandomNumber1();
+                if ((SEC_RNG.currentNumber1 & 1) != 0) {
+                    DAT_SFXState.playSFXAtLocation(
                         this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_MAN_BURN);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                    DAT_SFXState.playSFXAtLocation(
                         this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_MAN_BURN2);
                 }
                 return TRUE;
             }
             /* if female */
-            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+            DAT_SFXState.playSFXAtLocation(
                 this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_GIRL_SCREAM);
             return TRUE;
         }

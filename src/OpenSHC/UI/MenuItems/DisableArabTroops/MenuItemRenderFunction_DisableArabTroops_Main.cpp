@@ -28,41 +28,37 @@ namespace UI {
         void DisableArabTroops::MenuItemRenderFunction_DisableArabTroops_Main(int troopIndex, ...)
         {
             if (troopIndex >= 0 && troopIndex <= 7) {
-                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
-                if (DAT_MapPropertiesState::instance.SEC_MercRecruitable[troopIndex]) {
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                if (DAT_MapPropertiesState.SEC_MercRecruitable[troopIndex]) {
                     return;
                 }
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 45,
-                    DAT_ButtonX::instance + 9, DAT_ButtonY::instance + 3, 12);
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_TextureRenderCoreObject.renderGMWithBlending(
+                    OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 45, DAT_ButtonX + 9, DAT_ButtonY + 3, 12);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 return;
             }
             if (troopIndex != -3) {
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+            AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             // the position in each path, which MSVC hoists the way the original does (above the if: 100.0% -> 98.2%)
-            if (!DAT_ButtonCurrentlyInteracting::instance) {
-                int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                int const textY = DAT_ButtonY::instance + 6;
+            if (!DAT_ButtonCurrentlyInteracting) {
+                int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                int const textY = DAT_ButtonY + 6;
                 // "Exit"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 3),
-                    textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 3), textX,
+                    textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                 return;
             }
-            int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-            int const textY = DAT_ButtonY::instance + 6;
+            int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+            int const textY = DAT_ButtonY + 6;
             // "Exit"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 3),
-                textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 3), textX, textY,
+                OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
         }
 
     }

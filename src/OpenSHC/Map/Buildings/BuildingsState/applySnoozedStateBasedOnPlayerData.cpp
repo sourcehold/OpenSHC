@@ -27,11 +27,10 @@ namespace Map {
                     continue;
                 }
                 int const owner = this->buildings[i].owner;
-                if (this->buildings[i].sleeping
-                    == DAT_GameState::instance.playerDataArray[owner].snoozedBuildings[type]) {
+                if (this->buildings[i].sleeping == DAT_GameState.playerDataArray[owner].snoozedBuildings[type]) {
                     continue;
                 }
-                this->buildings[i].sleeping = DAT_GameState::instance.playerDataArray[owner].snoozedBuildings[type];
+                this->buildings[i].sleeping = DAT_GameState.playerDataArray[owner].snoozedBuildings[type];
                 this->buildings[i].currentEmployeeCount = 0;
                 this->buildings[i].animationIndex = 0;
                 this->buildings[i].renderAnimation = 0;

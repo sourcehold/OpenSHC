@@ -20,13 +20,13 @@ namespace Map {
             for (int resourceType = 1; resourceType < 25; ++resourceType) {
                 int const amount = this->buildings[buildingID].resources[resourceType];
                 if (amount != 0) {
-                    DAT_GameState::instance.playerDataArray[owner].currentResources[resourceType] -= amount;
-                    if (DAT_GameState::instance.playerDataArray[owner].currentResources[resourceType] < 0) {
-                        DAT_GameState::instance.playerDataArray[owner].currentResources[resourceType] = 0;
+                    DAT_GameState.playerDataArray[owner].currentResources[resourceType] -= amount;
+                    if (DAT_GameState.playerDataArray[owner].currentResources[resourceType] < 0) {
+                        DAT_GameState.playerDataArray[owner].currentResources[resourceType] = 0;
                     }
                 }
             }
-            MACRO_CALL_MEMBER(BuildingsState_Func::countPlayerResources, this)(owner);
+            this->countPlayerResources(owner);
         }
 
     }

@@ -8,9 +8,9 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00471D30
     char* ResourceManager::getCurrentResourceCoreNameUnk()
     {
-        char const* _resourceName = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, this)();
+        char const* _resourceName = this->getFileNameOfCurrentActiveResource();
         int basenameEnd = strlen(_resourceName);
-        DAT_CurrentResourceCoreName::instance[0] = '\0';
+        DAT_CurrentResourceCoreName[0] = '\0';
 
         for (int basenameStart = basenameEnd - 1; basenameStart >= 0; --basenameStart) {
             if (_resourceName[basenameStart] == '.') {
@@ -21,13 +21,13 @@ namespace IO {
             }
             int basenameLength = 0;
             for (int i = basenameStart + 1; i < basenameEnd; ++i) {
-                DAT_CurrentResourceCoreName::instance[basenameLength] = _resourceName[i];
+                DAT_CurrentResourceCoreName[basenameLength] = _resourceName[i];
                 ++basenameLength;
             }
-            DAT_CurrentResourceCoreName::instance[basenameLength] = '\0';
+            DAT_CurrentResourceCoreName[basenameLength] = '\0';
             break;
         }
-        return DAT_CurrentResourceCoreName::instance;
+        return DAT_CurrentResourceCoreName;
     }
 
 } // namespace IO

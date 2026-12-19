@@ -15,41 +15,40 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D4940
     void AICState::updateTribeLocations(int playerID)
     {
-        AITypeInt const aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
+        AITypeInt const aiType = DAT_GameState.playerDataArray[playerID].aiType;
 
         if (aiType == OpenSHC::AI::AIT_NULL) {
             return;
         }
 
-        DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeWaitCounter++;
+        DAT_GameState.playerDataArray[playerID].defWallPatrolRallyTimeWaitCounter++;
 
-        if (DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeWaitCounter
+        if (DAT_GameState.playerDataArray[playerID].defWallPatrolRallyTimeWaitCounter
             >= this->aics[aiType - 1].defWallPatrolRallyTime) {
 
-            DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeHits++;
+            DAT_GameState.playerDataArray[playerID].defWallPatrolRallyTimeHits++;
 
-            DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeWaitCounter = 0;
+            DAT_GameState.playerDataArray[playerID].defWallPatrolRallyTimeWaitCounter = 0;
         }
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::ifHasTribe0SendUnitsToKeep, this)(playerID);
+        this->ifHasTribe0SendUnitsToKeep(playerID);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendTribeAtOffset1ToCampfire, this)(playerID);
+        this->sendTribeAtOffset1ToCampfire(playerID);
 
-        if (DAT_GameState::instance.mapAndTime.monthTicks == playerID) {
+        if (DAT_GameState.mapAndTime.monthTicks == playerID) {
 
-            MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::digNearestMoat, this)(playerID);
+            this->digNearestMoat(playerID);
         }
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendRangedUnitTribesToAIVSlotsOrKeepIfNervous, this)(playerID);
+        this->sendRangedUnitTribesToAIVSlotsOrKeepIfNervous(playerID);
 
-        MACRO_CALL_MEMBER(
-            OpenSHC::AI::AICState_Func::sendCertainUnitTribesToAIVSlotsOrKeepIfNervousAndNotEnclosed, this)(playerID);
+        this->sendCertainUnitTribesToAIVSlotsOrKeepIfNervousAndNotEnclosed(playerID);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendWallPatrolUnitTribesToAIVLocations, this)(playerID);
+        this->sendWallPatrolUnitTribesToAIVLocations(playerID);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendOilMenForOilPickupOrToAIVLocations, this)(playerID);
+        this->sendOilMenForOilPickupOrToAIVLocations(playerID);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiGiveOuterPatrolCommand, this)(playerID);
+        this->aiGiveOuterPatrolCommand(playerID);
     }
 
 }

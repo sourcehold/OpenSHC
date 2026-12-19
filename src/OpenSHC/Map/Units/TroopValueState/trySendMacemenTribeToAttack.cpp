@@ -23,24 +23,20 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051CF90
         void TroopValueState::trySendMacemenTribeToAttack()
         {
-            int const playerID = DAT_TroopValueState::instance.attackInfo.playerID_0x2c850;
-            if (DAT_TroopValueState::instance.attackInfo.macemenTribeCount <= 0
-                || DAT_TroopValueState::instance.attackInfo.attackInfoTickWrapCount < 4
-                || (SEC_RNG::instance.currentNumber2 & 7)) {
+            int const playerID = DAT_TroopValueState.attackInfo.playerID_0x2c850;
+            if (DAT_TroopValueState.attackInfo.macemenTribeCount <= 0
+                || DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < 4 || (SEC_RNG.currentNumber2 & 7)) {
                 return;
             }
-            BOOLEnum const isNotCampaignMission = DAT_GameCore::instance.gameMode_2 != Game::GM_CAMPAIGN_MISSION;
-            --DAT_TroopValueState::instance.attackInfo.macemenTribeCount;
+            BOOLEnum const isNotCampaignMission = DAT_GameCore.gameMode_2 != Game::GM_CAMPAIGN_MISSION;
+            --DAT_TroopValueState.attackInfo.macemenTribeCount;
             int const macemenTribeID
-                = DAT_TroopValueState::instance.attackInfo
-                      .macemenTribeArray[DAT_TroopValueState::instance.attackInfo.macemenTribeCount];
-            DAT_TribesState::instance.tribes[macemenTribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
-            if (isNotCampaignMission || 15 <= DAT_GameCore::instance.missionNumber1to20) {
-                int const unitID = MACRO_CALL_MEMBER(
-                    Map::Units::UnitsState_Func::getLivingSelectableUnit, DAT_UnitsState::ptr)(playerID);
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
-                    macemenTribeID, DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
-                    0, 0, Map::Units::Instructions::UMSE_0);
+                = DAT_TroopValueState.attackInfo.macemenTribeArray[DAT_TroopValueState.attackInfo.macemenTribeCount];
+            DAT_TribesState.tribes[macemenTribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
+            if (isNotCampaignMission || 15 <= DAT_GameCore.missionNumber1to20) {
+                int const unitID = DAT_UnitsState.getLivingSelectableUnit(playerID);
+                DAT_TribesState.giveTribeMoveInstruction(macemenTribeID, DAT_UnitsState.units[unitID].x,
+                    DAT_UnitsState.units[unitID].y, 0, 0, Map::Units::Instructions::UMSE_0);
             }
         }
 

@@ -9,14 +9,13 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F29C0
     void Trees::UpdatePricklyPear()
     {
-        int const treeID = DAT_CurrentTreeID::instance;
-        int const frame = (DAT_LandscapeState::instance.trees[treeID].rng1 & 3) + 7;
-        DAT_LandscapeState::instance.trees[treeID].animationFrameUnk = frame;
+        int const treeID = DAT_CurrentTreeID;
+        int const frame = (DAT_LandscapeState.trees[treeID].rng1 & 3) + 7;
+        DAT_LandscapeState.trees[treeID].animationFrameUnk = frame;
         if (frame == 10) {
-            DAT_LandscapeState::instance.trees[treeID].animationFrameUnk = 9;
+            DAT_LandscapeState.trees[treeID].animationFrameUnk = 9;
         }
-        DAT_LandscapeState::instance.trees[treeID].animationFrame2Unk
-            = DAT_LandscapeState::instance.trees[treeID].animationFrameUnk;
+        DAT_LandscapeState.trees[treeID].animationFrame2Unk = DAT_LandscapeState.trees[treeID].animationFrameUnk;
     }
 
 }

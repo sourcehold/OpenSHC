@@ -12,21 +12,21 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x0047E240
     void GameSynchronyState::disconnectDPlay()
     {
-        DAT_MouseState::instance.waitCursorToggle = 1;
-        MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::SetCursorDependingOnProgramState)();
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::clearSessionsList, this)();
+        DAT_MouseState.waitCursorToggle = 1;
+        OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState();
+        this->clearSessionsList();
         // The original reads the provider and modem lists through the global instance, not this.
         for (int provider = 0; provider < this->scrollBarItemCount; ++provider) {
-            MACRO_CALL(OS_Func::_free_base)((void*)DAT_GameSynchronyState::instance.providerNames[provider]);
-            GlobalUnlock(GlobalHandle(DAT_GameSynchronyState::instance.guids[provider]));
-            GlobalFree(GlobalHandle(DAT_GameSynchronyState::instance.guids[provider]));
-            DAT_GameSynchronyState::instance.providerNames[provider] = NULL;
-            DAT_GameSynchronyState::instance.guids[provider] = NULL;
+            OS::_free_base((void*)DAT_GameSynchronyState.providerNames[provider]);
+            GlobalUnlock(GlobalHandle(DAT_GameSynchronyState.guids[provider]));
+            GlobalFree(GlobalHandle(DAT_GameSynchronyState.guids[provider]));
+            DAT_GameSynchronyState.providerNames[provider] = NULL;
+            DAT_GameSynchronyState.guids[provider] = NULL;
         }
         // Reset here and again at the end, as the original does.
         this->scrollBarItemCount = 0;
         for (int modem = 0; modem < this->modemScrollbarCount; ++modem) {
-            MACRO_CALL(OS_Func::_free_base)(DAT_GameSynchronyState::instance.stringPointerArray[modem]);
+            OS::_free_base(DAT_GameSynchronyState.stringPointerArray[modem]);
         }
         this->modemScrollbarCount = 0;
         if (this->DPLAYX_4A != NULL) {
@@ -53,7 +53,7 @@ namespace Synchrony {
         this->useTCPIP = FALSE;
         this->quitGameVoteRelated = 0;
         this->saveRelated = 0;
-        DAT_MouseState::instance.waitCursorToggle = 0;
+        DAT_MouseState.waitCursorToggle = 0;
     }
 
 }

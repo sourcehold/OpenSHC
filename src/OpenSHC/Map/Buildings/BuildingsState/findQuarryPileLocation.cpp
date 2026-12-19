@@ -13,15 +13,14 @@ namespace Map {
         void BuildingsState::findQuarryPileLocation(undefined4 playerID, int x, int y, int buildingSize, int pileSize,
             int tryUnk, MappersEnum commandBuildingType)
         {
-            int const tileCount = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[buildingSize];
+            int const tileCount = DAT_BuildingDefinedData.BuildingAccessibleTilesCount[buildingSize];
             int try_ = tileCount / 4;
             for (int i = 0; i < tileCount; ++i) {
-                MACRO_CALL_MEMBER(BuildingsState_Func::setupBuildingEntrancesOffset, this)(
-                    buildingSize, pileSize, try_, tryUnk);
-                DAT_TileMapState::instance.DAT_TempBuildingRotation = 0;
-                MACRO_CALL_MEMBER(TileMapState_Func::checkBuildingCanBePlacedHere, DAT_TileMapState::ptr)(
+                this->setupBuildingEntrancesOffset(buildingSize, pileSize, try_, tryUnk);
+                DAT_TileMapState.DAT_TempBuildingRotation = 0;
+                DAT_TileMapState.checkBuildingCanBePlacedHere(
                     playerID, this->DAT_TempXOffset + x, this->DAT_TempYOffset + y, commandBuildingType, pileSize);
-                if (DAT_TileMapState::instance.buildingPlacementFail == 0) {
+                if (DAT_TileMapState.buildingPlacementFail == 0) {
                     return;
                 }
                 ++try_;

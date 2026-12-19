@@ -17,7 +17,7 @@ namespace Map {
                 if (this->buildings[buildingID].resources[resourceType] != 0
                     && this->buildings[buildingID].currentLimitOfResource == 0) {
                     this->buildings[buildingID].currentLimitOfResource
-                        = DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resourceType];
+                        = DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resourceType];
                     this->buildings[buildingID].currentStoredResourceType = resourceType;
                 }
             }

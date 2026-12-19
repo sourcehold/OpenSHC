@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE1068
-// StructResolver::Instance<unsigned int,15601768>::instance
+// OpenSHC::TIME_Sum_1
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(uint, false, Address::SHC_3BB0A8C1_0x00EE1068) TIME_Sum_1;
+extern uint TIME_Sum_1;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00EE1068);

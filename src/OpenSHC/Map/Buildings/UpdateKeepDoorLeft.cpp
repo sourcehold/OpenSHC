@@ -13,28 +13,25 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004189A0
     void Buildings::UpdateKeepDoorLeft()
     {
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
-        int const keepID = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].quarryStockpileID;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].orientation
-            = DAT_BuildingsState::instance.buildings[keepID].orientation;
-        if (DAT_BuildingsState::instance.buildings[keepID].buildingType == BT_MANORHOUSE) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gfxOffset = 1329;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID = 1316;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].unknownManorHouseOrStoneKeepRelated
-                = 0;
-        } else if (DAT_BuildingsState::instance.buildings[keepID].buildingType == BT_STONEKEEP
-            || DAT_BuildingsState::instance.buildings[keepID].buildingType == BT_STRONGHOLD) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gfxOffset = 1324;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID = 1314;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].unknownManorHouseOrStoneKeepRelated
-                = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
+        int const keepID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].quarryStockpileID;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].orientation
+            = DAT_BuildingsState.buildings[keepID].orientation;
+        if (DAT_BuildingsState.buildings[keepID].buildingType == BT_MANORHOUSE) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gfxOffset = 1329;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID = 1316;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unknownManorHouseOrStoneKeepRelated = 0;
+        } else if (DAT_BuildingsState.buildings[keepID].buildingType == BT_STONEKEEP
+            || DAT_BuildingsState.buildings[keepID].buildingType == BT_STRONGHOLD) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gfxOffset = 1324;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID = 1314;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unknownManorHouseOrStoneKeepRelated = 0;
         }
-        if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID
-            != DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].oldVisualActiveState) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].oldVisualActiveState
-                = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID;
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID
+            != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState) {
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState
+                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID;
         }
     }
 

@@ -14,8 +14,7 @@ namespace UI {
             void MenuModalRenderFunction_StartGoods(int x, int y, int width, int height)
             {
                 // "Start Goods"
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                    DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 41, x, y, width, height);
+                DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 41, x, y, width, height);
             }
 
         }

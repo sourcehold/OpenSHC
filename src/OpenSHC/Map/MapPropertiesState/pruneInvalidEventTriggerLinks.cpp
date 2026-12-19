@@ -10,11 +10,10 @@ namespace Map {
     {
         for (int i = 0; i < this->eventsCount; ++i) {
             if (this->scenarioEvents[i].header.tl_type == 3
-                && DAT_MapPropertiesState::instance.scenarioEvents[i].data.scenario.conditions[0].enabled != 0) {
+                && DAT_MapPropertiesState.scenarioEvents[i].data.scenario.conditions[0].enabled != 0) {
                 for (int condition = 1; condition < 40; ++condition) {
-                    if (DAT_MapPropertiesState::instance.scenarioEvents[i].data.scenario.conditions[condition].enabled
-                        != 0) {
-                        DAT_MapPropertiesState::instance.scenarioEvents[i].data.scenario.conditions[0].enabled = 0;
+                    if (DAT_MapPropertiesState.scenarioEvents[i].data.scenario.conditions[condition].enabled != 0) {
+                        DAT_MapPropertiesState.scenarioEvents[i].data.scenario.conditions[0].enabled = 0;
                         break;
                     }
                 }

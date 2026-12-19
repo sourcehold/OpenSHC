@@ -29,7 +29,7 @@
   operator, so an enum OR expression cannot be used as an asm operand.
 
   The original reaches the fields through the global instance's absolute address; we go through "this"
-  because MSVC inline asm cannot name DAT_TileMapState::instance ("::" is not parseable in an asm
+  because MSVC inline asm cannot name DAT_TileMapState ("::" is not parseable in an asm
   operand). That costs the "mov eax, this" instructions and nothing else.
 */
 

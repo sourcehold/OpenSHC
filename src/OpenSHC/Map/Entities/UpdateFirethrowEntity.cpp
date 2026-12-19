@@ -10,21 +10,18 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00405B70
     void Entities::UpdateFirethrowEntity()
     {
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2RelatedOffset;
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround != 0) {
-            MACRO_CALL(Entities_Func::AFireSpreadFunction)(
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].owner,
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].microX,
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].microY,
-                DAT_TileMapState::instance
-                    .HeightLayer[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].tile],
-                2, 1);
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 7;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround != 0) {
+            Entities::AFireSpreadFunction(DAT_EntityState.entityArray[DAT_CurrentEntityID].owner,
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].microX,
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].microY,
+                DAT_TileMapState.HeightLayer[DAT_EntityState.entityArray[DAT_CurrentEntityID].tile], 2, 1);
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = 7;
         }
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].orientation == 76) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].orientation = 60;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 7;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].orientation == 76) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].orientation = 60;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = 7;
         }
     }
 

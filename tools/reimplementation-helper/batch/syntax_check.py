@@ -50,9 +50,9 @@ args = parser.parse_args()
 commands = json.loads((BUILD_DIR / "compile_commands.json").read_text())
 # A source file's command, not the first for the target: that one is the PCH's own /Yc line.
 template = next((c["command"] for c in commands
-                 if "OpenSHC.dll.dir" in c["command"] and "/Yu" in c["command"]), None)
+                 if "OpenSHC.exe.dir" in c["command"] and "/Yu" in c["command"]), None)
 if template is None:
-    sys.exit("no /Yu compile command for OpenSHC.dll in compile_commands.json; reconfigure")
+    sys.exit("no /Yu compile command for OpenSHC.exe in compile_commands.json; reconfigure")
 template_source = template.split(" -c ")[-1].strip()
 # The command names its source as the compiler sees it, e.g. Z:\...\src\OpenSHC\x.cpp. Take
 # the part before \src\ as the root to build the other file names on, rather than

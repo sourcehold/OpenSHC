@@ -14,17 +14,16 @@ namespace Map {
             int _unitSelectionIndex = 0;
             this->tribes[tribeID].selectionTargetUnitID = 0;
             while (_unitSelectionIndex < this->tribes[tribeID].size) {
-                int const _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
-                    tribeID, _unitSelectionIndex);
+                int const _unitID = this->getUnitIDForIndexInTribe(tribeID, _unitSelectionIndex);
                 _unitSelectionIndex++;
-                if (DAT_UnitsState::instance.units[_unitID].logicalState == Map::Units::ULS_NORMAL
-                    && !DAT_UnitsState::instance.units[_unitID].dying) {
+                if (DAT_UnitsState.units[_unitID].logicalState == Map::Units::ULS_NORMAL
+                    && !DAT_UnitsState.units[_unitID].dying) {
                     short _tribeTargetUnitID = this->tribes[tribeID].selectionTargetUnitID;
                     if (!_tribeTargetUnitID) {
                         this->tribes[tribeID].selectionTargetUnitID = _unitID;
-                        DAT_UnitsState::instance.units[_unitID].selectionTargetUnitID = _unitID;
+                        DAT_UnitsState.units[_unitID].selectionTargetUnitID = _unitID;
                     } else {
-                        DAT_UnitsState::instance.units[_unitID].selectionTargetUnitID = _tribeTargetUnitID;
+                        DAT_UnitsState.units[_unitID].selectionTargetUnitID = _tribeTargetUnitID;
                     }
                 }
             }

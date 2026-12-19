@@ -17,11 +17,11 @@ namespace Map {
         void BuildingsState::setupTunnelersGuildCampgroundPositions(int playerID)
         {
             int paradeGroundID = 0;
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_GameState::instance.playerDataArray[playerID].tunnelersGuildParadegroundLocations), 0,
-                DAT_GameState::instance.playerDataArray[playerID].tunnelersGuildParadegroundLocations);
-            DAT_GameState::instance.playerDataArray[playerID].tunnelersGuildParadegroundLocationsTotal = 0;
-            if (DAT_GameState::instance.playerDataArray[playerID]
+            DAT_LowLevelMemory.fillMemory_ByteValue(
+                sizeof(DAT_GameState.playerDataArray[playerID].tunnelersGuildParadegroundLocations), 0,
+                DAT_GameState.playerDataArray[playerID].tunnelersGuildParadegroundLocations);
+            DAT_GameState.playerDataArray[playerID].tunnelersGuildParadegroundLocationsTotal = 0;
+            if (DAT_GameState.playerDataArray[playerID]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                     .id
                 <= 0) {
@@ -38,14 +38,14 @@ namespace Map {
             if (paradeGroundID == 0) {
                 return;
             }
-            DAT_GameState::instance.playerDataArray[playerID].tunnelersGuildParadegroundLocationsTotal = 25;
+            DAT_GameState.playerDataArray[playerID].tunnelersGuildParadegroundLocationsTotal = 25;
             int const x = this->buildings[paradeGroundID].x;
             int const y = this->buildings[paradeGroundID].y;
             for (int i = 0; i < 25; ++i) {
-                DAT_GameState::instance.playerDataArray[playerID].tunnelersGuildParadegroundLocations[i].x
-                    = DAT_BuildingDefinedData::instance.TunnelersGuildParadegroundLocationOffsets[i].x + x;
-                DAT_GameState::instance.playerDataArray[playerID].tunnelersGuildParadegroundLocations[i].y
-                    = DAT_BuildingDefinedData::instance.TunnelersGuildParadegroundLocationOffsets[i].y + y;
+                DAT_GameState.playerDataArray[playerID].tunnelersGuildParadegroundLocations[i].x
+                    = DAT_BuildingDefinedData.TunnelersGuildParadegroundLocationOffsets[i].x + x;
+                DAT_GameState.playerDataArray[playerID].tunnelersGuildParadegroundLocations[i].y
+                    = DAT_BuildingDefinedData.TunnelersGuildParadegroundLocationOffsets[i].y + y;
             }
         }
 

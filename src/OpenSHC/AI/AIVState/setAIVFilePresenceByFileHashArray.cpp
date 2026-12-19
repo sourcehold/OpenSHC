@@ -9,7 +9,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECDB0
     void AIVState::setAIVFilePresenceByFileHashArray()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER) {
+        if (DAT_GameSynchronyState.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER) {
             for (int aiIndex = 0; aiIndex < 16; ++aiIndex) {
                 for (int castleID = 0; castleID < 8; ++castleID) {
                     this->aivFilePresent[aiIndex][castleID] = 1;
@@ -22,7 +22,7 @@ namespace AI {
                 int hash = -1;
                 this->aivFilePresent[aiIndex][castleID] = 1;
                 for (int player = 1; player < 9; ++player) {
-                    if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[player] == -1) {
+                    if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] == -1) {
                         continue;
                     }
                     if (hash == -1) {

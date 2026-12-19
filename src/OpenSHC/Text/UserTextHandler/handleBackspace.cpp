@@ -10,8 +10,7 @@ namespace Text {
             return;
         }
         --this->textCursorIndexArray[this->textArrayIndex];
-        MACRO_CALL_MEMBER(UserTextHandler_Func::shiftTextLeftAtCursor, this)(
-            this->textCursorIndexArray[this->textArrayIndex],
+        this->shiftTextLeftAtCursor(this->textCursorIndexArray[this->textArrayIndex],
             this->textContentLengthArray[this->textArrayIndex] - this->textCursorIndexArray[this->textArrayIndex]);
         this->textContentLengthArray[this->textArrayIndex] = strlen(this->textArray[this->textArrayIndex]);
     }

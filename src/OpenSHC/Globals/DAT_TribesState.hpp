@@ -11,13 +11,11 @@
 #include "OpenSHC/Map/Units/TribesState.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x01667F78
-// StructResolver::Instance<OpenSHC::Map::Units::TribesState,23494520>::instance
+// OpenSHC::DAT_TribesState
 
 namespace OpenSHC {
 
 using OpenSHC::Map::Units::TribesState;
 
-MACRO_STRUCT_RESOLVER(TribesState, false, Address::SHC_3BB0A8C1_0x01667F78) DAT_TribesState;
+extern TribesState DAT_TribesState;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x01667F78);

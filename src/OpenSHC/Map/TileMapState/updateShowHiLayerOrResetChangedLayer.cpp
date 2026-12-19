@@ -82,12 +82,12 @@ namespace Map {
             }
             this->refreshCertainTileMap = LVT_NONE;
             this->forceUpdateLogicalAndMiscDisplayLayers = TRUE;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setChangedLayerToThreeAndMapping0x40x40, this)();
+            this->setChangedLayerToThreeAndMapping0x40x40();
             this->counter1 = 0;
-            DAT_RotateMapOrPullDownTerrain::instance = 1;
+            DAT_RotateMapOrPullDownTerrain = 1;
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::rebuildShowHiLayerFromHeights, this)();
+        this->rebuildShowHiLayerFromHeights();
     }
 
 }

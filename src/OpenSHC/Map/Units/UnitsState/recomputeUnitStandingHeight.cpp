@@ -18,10 +18,10 @@ namespace Map {
         void UnitsState::recomputeUnitStandingHeight(int unitID)
         {
             int _tile = this->units[unitID].tile;
-            uint _logicFlags = DAT_TileMapState::instance.LogicLayer[_tile]
+            uint _logicFlags = DAT_TileMapState.LogicLayer[_tile]
                 & (LogicHelpers::L_STAIRS | LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_BUILDING
                     | LogicHelpers::L_KEEP_NON_MANOR_HOUSE | LogicHelpers::L_UNKNOWN_WALL_RELATED);
-            int _buildingID = DAT_TileMapState::instance.BuildingLayer[_tile];
+            int _buildingID = DAT_TileMapState.BuildingLayer[_tile];
             this->units[unitID].buildingHeight = 0;
             this->units[unitID].field_0x84 = 0;
             if (_logicFlags != 0) {
@@ -46,28 +46,23 @@ namespace Map {
                 } else if ((_logicFlags & LogicHelpers::L_KEEP_NON_MANOR_HOUSE) != 0) {
                     if (this->units[unitID].unknownCountdown_0x402 == 0
                         && this->units[unitID].unitType != OpenSHC::Map::Units::UT_S_TOWER) {
-                        this->units[unitID].buildingHeight = MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                            DAT_BuildingsState::ptr)(_buildingID);
+                        this->units[unitID].buildingHeight
+                            = DAT_BuildingsState.getBuildingHeightForBuildingID(_buildingID);
                     }
-                    this->units[unitID].field_0x84 = MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID2,
-                        DAT_BuildingsState::ptr)(_buildingID);
+                    this->units[unitID].field_0x84 = DAT_BuildingsState.getBuildingHeightForBuildingID2(_buildingID);
                     this->units[unitID].terrainOrClimbHeight
-                        = DAT_BuildingsState::instance.buildings[_buildingID].terrainHeightUnk;
+                        = DAT_BuildingsState.buildings[_buildingID].terrainHeightUnk;
                 }
             } else if (_buildingID != 0) {
-                if (DAT_BuildingsState::instance.buildings[_buildingID].buildingType
-                    == OpenSHC::Map::Buildings::BT_DRAWBRIDGE) {
+                if (DAT_BuildingsState.buildings[_buildingID].buildingType == OpenSHC::Map::Buildings::BT_DRAWBRIDGE) {
                     this->units[unitID].buildingHeight = 8 - this->units[unitID].terrainOrClimbHeight;
                 }
             } else if (this->units[unitID].wasOnStoneGate != 0) {
-                this->units[unitID].terrainOrClimbHeight = DAT_TileMapState::instance.HeightLayer[_tile];
+                this->units[unitID].terrainOrClimbHeight = DAT_TileMapState.HeightLayer[_tile];
                 this->units[unitID].wasOnStoneGate = 0;
             }
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x418 != 0) {
-                this->units[unitID].buildingHeight
-                    += DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x418;
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x418 != 0) {
+                this->units[unitID].buildingHeight += DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x418;
             }
         }
 

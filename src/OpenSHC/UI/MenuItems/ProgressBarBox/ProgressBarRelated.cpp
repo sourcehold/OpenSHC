@@ -15,11 +15,9 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00495840
         void ProgressBarBox::ProgressBarRelated()
         {
-            DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 31;
-            MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog2,
-                DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_PROGRESS_BAR_BOX);
-            MACRO_CALL(OpenSHC::UI::MenuItems::ProgressBarBox_Func::
-                    MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic)(0);
+            DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 31;
+            DAT_MenuModalComposition1.activateModalDialog2(OpenSHC::UI::Enums::MMT_PROGRESS_BAR_BOX);
+            OpenSHC::UI::MenuItems::ProgressBarBox::MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic(0);
         }
 
     }

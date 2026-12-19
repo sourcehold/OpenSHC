@@ -29,108 +29,98 @@ namespace Game {
     {
         if (this->gameTicksLoadBalancer != 0) {
             if (this->gameTicksLoadBalancer >= 10 && this->gameTicksLoadBalancer < 19) {
-                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::recomputeTroopValuesForPlayer, DAT_UnitsState::ptr)(
-                    this->gameTicksLoadBalancer - 10);
+                DAT_UnitsState.recomputeTroopValuesForPlayer(this->gameTicksLoadBalancer - 10);
             } else if (this->gameTicksLoadBalancer == 20) {
                 // no work scheduled for this tick
             } else if (this->gameTicksLoadBalancer == 25) {
-                MACRO_CALL_MEMBER(Map::LandscapeState_Func::setTreeSpreadInterval, DAT_LandscapeState::ptr)();
+                DAT_LandscapeState.setTreeSpreadInterval();
             } else if (this->gameTicksLoadBalancer == 30) {
                 // no work scheduled for this tick
             } else if (this->gameTicksLoadBalancer == 31) {
-                MACRO_CALL_MEMBER(GameStateStructures_Func::createStatsPopUpEntities, this)();
+                this->createStatsPopUpEntities();
             } else if (this->gameTicksLoadBalancer == 34) {
-                MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recountTotalTroopValue, DAT_TroopValueState::ptr)();
+                DAT_TroopValueState.recountTotalTroopValue();
             } else if (this->gameTicksLoadBalancer == 40) {
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::updateMoatCountdownTimers, DAT_TileMapState::ptr)();
+                DAT_TileMapState.updateMoatCountdownTimers();
             } else if (this->gameTicksLoadBalancer == 50) {
                 // no work scheduled for this tick
             } else if (this->gameTicksLoadBalancer >= 60 && this->gameTicksLoadBalancer < 69) {
-                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::recomputeTroopValuesForPlayer, DAT_UnitsState::ptr)(
-                    this->gameTicksLoadBalancer - 60);
+                DAT_UnitsState.recomputeTroopValuesForPlayer(this->gameTicksLoadBalancer - 60);
             } else if (this->gameTicksLoadBalancer >= 71 && this->gameTicksLoadBalancer < 79) {
-                MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::updateEnemyBuildings, DAT_BuildingsState::ptr)(
-                    this->gameTicksLoadBalancer - 70);
+                DAT_BuildingsState.updateEnemyBuildings(this->gameTicksLoadBalancer - 70);
             } else if (this->gameTicksLoadBalancer == 80) {
-                MACRO_CALL_MEMBER(GameStateStructures_Func::spawnMotherOrChild, this)();
+                this->spawnMotherOrChild();
             } else if (this->gameTicksLoadBalancer == 90) {
                 // no work scheduled for this tick
             } else if (this->gameTicksLoadBalancer == 93) {
-                MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recomputeTotalTroopValueOfTroopsNearKeep,
-                    DAT_TroopValueState::ptr)();
+                DAT_TroopValueState.recomputeTotalTroopValueOfTroopsNearKeep();
             } else if (this->gameTicksLoadBalancer == 95) {
-                MACRO_CALL_MEMBER(GameStateStructures_Func::processPeasantsForBuildings, this)();
+                this->processPeasantsForBuildings();
             } else if (this->gameTicksLoadBalancer == 99) {
-                MACRO_CALL_MEMBER(GameStateStructures_Func::showPopAndGoldPopup, this)();
+                this->showPopAndGoldPopup();
             } else if (this->gameTicksLoadBalancer == 100) {
                 // no work scheduled for this tick
             } else if (this->gameTicksLoadBalancer >= 100 && this->gameTicksLoadBalancer < 109) {
-                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::recomputeTroopValuesForPlayer, DAT_UnitsState::ptr)(
-                    this->gameTicksLoadBalancer - 100);
+                DAT_UnitsState.recomputeTroopValuesForPlayer(this->gameTicksLoadBalancer - 100);
             } else if (this->gameTicksLoadBalancer >= 110 && this->gameTicksLoadBalancer < 150) {
-                MACRO_CALL_MEMBER(Map::WildlifeState_Func::updateWildlifeGrid, DAT_WildlifeState::ptr)(
-                    this->gameTicksLoadBalancer - 110);
+                DAT_WildlifeState.updateWildlifeGrid(this->gameTicksLoadBalancer - 110);
             } else if (this->gameTicksLoadBalancer == 150) {
-                MACRO_CALL_MEMBER(Map::WildlifeState_Func::updateWildlife, DAT_WildlifeState::ptr)();
+                DAT_WildlifeState.updateWildlife();
             } else if (this->gameTicksLoadBalancer == 151) {
-                MACRO_CALL_MEMBER(Map::WildlifeState_Func::updateSection1034Info, DAT_WildlifeState::ptr)();
+                DAT_WildlifeState.updateSection1034Info();
             } else if (this->gameTicksLoadBalancer == 152) {
-                MACRO_CALL_MEMBER(Map::WildlifeState_Func::updateNofFpoints, DAT_WildlifeState::ptr)();
+                DAT_WildlifeState.updateNofFpoints();
             } else if (this->gameTicksLoadBalancer >= 160 && this->gameTicksLoadBalancer < 169) {
-                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::recomputeTroopValuesForPlayer, DAT_UnitsState::ptr)(
-                    this->gameTicksLoadBalancer - 160);
+                DAT_UnitsState.recomputeTroopValuesForPlayer(this->gameTicksLoadBalancer - 160);
             } else if (this->gameTicksLoadBalancer == 170) {
                 // no work scheduled for this tick
             } else if (this->gameTicksLoadBalancer == 180) {
-                MACRO_CALL_MEMBER(GameStateStructures_Func::spawnChicken, this)();
+                this->spawnChicken();
             } else if (this->gameTicksLoadBalancer == 190) {
-                MACRO_CALL_MEMBER(GameStateStructures_Func::recountStablesAndHorses, this)();
+                this->recountStablesAndHorses();
             }
         }
-        if (DAT_GameState::instance.mapAndTime.skirmishNoRushTicks != 0) {
-            DAT_GameState::instance.mapAndTime.skirmishNoRushTicks -= 1;
+        if (DAT_GameState.mapAndTime.skirmishNoRushTicks != 0) {
+            DAT_GameState.mapAndTime.skirmishNoRushTicks -= 1;
         }
-        if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY
-            && DAT_GameSynchronyState::instance.currentGameMode != GM_SKIRMISH_SINGLE_PLAYER) {
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::checkGameSync, DAT_GameSynchronyState::ptr)();
+        if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY
+            && DAT_GameSynchronyState.currentGameMode != GM_SKIRMISH_SINGLE_PLAYER) {
+            DAT_GameSynchronyState.checkGameSync();
         }
         ++this->gameTicksLoadBalancer;
         if (this->gameTicksLoadBalancer >= 200) {
             this->gameTicksLoadBalancer = 0;
-            MACRO_CALL(Audio::SFX_Func::UpdateUnitLossSpeechFeedback)();
+            Audio::SFX::UpdateUnitLossSpeechFeedback();
         }
-        if ((int)DAT_GameCore::instance.mapTimeInTicks % 200 == 0
-            && DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY
-            && DAT_GameSynchronyState::instance.currentGameMode != GM_SKIRMISH_SINGLE_PLAYER) {
+        if ((int)DAT_GameCore.mapTimeInTicks % 200 == 0 && DAT_GameSynchronyState.currentGameMode != GM_SOLITARY
+            && DAT_GameSynchronyState.currentGameMode != GM_SKIRMISH_SINGLE_PLAYER) {
             // check game sync
-            MACRO_CALL_MEMBER(
-                Synchrony::GameSynchronyState_Func::recomputeHashesAndSendResync, DAT_GameSynchronyState::ptr)(0);
+            DAT_GameSynchronyState.recomputeHashesAndSendResync(0);
         }
         ++this->mapAndTime.totalGameTicksUnk;
-        if (DAT_GameCore::instance.gameMode_2 == GM_EDITOR) {
+        if (DAT_GameCore.gameMode_2 == GM_EDITOR) {
             return;
         }
-        if (DAT_GameCore::instance.gameMode_2 == GM_SIEGE_THAT) {
+        if (DAT_GameCore.gameMode_2 == GM_SIEGE_THAT) {
             return;
         }
         if (this->gameTicksLoadBalancer == 0) {
-            MACRO_CALL_MEMBER(GameStateStructures_Func::updateDateAndTime, this)(TRUE, this->gameTicksLoadBalancer);
+            this->updateDateAndTime(TRUE, this->gameTicksLoadBalancer);
         } else {
-            MACRO_CALL_MEMBER(GameStateStructures_Func::updateDateAndTime, this)(FALSE, this->gameTicksLoadBalancer);
+            this->updateDateAndTime(FALSE, this->gameTicksLoadBalancer);
         }
         if (this->mapAndTime.weekChanged != 0) {
-            DAT_GameSynchronyState::instance.finalResults.tail.tail1.yearEnd = DAT_GameState::instance.mapAndTime.year;
-            DAT_GameSynchronyState::instance.finalResults.tail.tail1.monthEnd
-                = DAT_GameState::instance.mapAndTime.month;
-            MACRO_CALL_MEMBER(GameStateStructures_Func::updateCrowding, this)();
-            MACRO_CALL_MEMBER(GameStateStructures_Func::updateTrader, this)();
-            MACRO_CALL_MEMBER(GameStateStructures_Func::updateTaxing, this)();
-            MACRO_CALL_MEMBER(GameStateStructures_Func::updateAleRate, this)();
-            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::recomputeAllFearFactors, DAT_BuildingsState::ptr)();
-            MACRO_CALL_MEMBER(GameStateStructures_Func::updateFearFactorProductivity, this)();
+            DAT_GameSynchronyState.finalResults.tail.tail1.yearEnd = DAT_GameState.mapAndTime.year;
+            DAT_GameSynchronyState.finalResults.tail.tail1.monthEnd = DAT_GameState.mapAndTime.month;
+            this->updateCrowding();
+            this->updateTrader();
+            this->updateTaxing();
+            this->updateAleRate();
+            DAT_BuildingsState.recomputeAllFearFactors();
+            this->updateFearFactorProductivity();
         }
-        MACRO_CALL_MEMBER(GameStateStructures_Func::updatePopularity, this)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::processPeasantSpawnAndDespawnCycle, this)();
+        this->updatePopularity();
+        this->processPeasantSpawnAndDespawnCycle();
     }
 
 }

@@ -15,16 +15,14 @@ namespace Map {
             if (targetUnitID <= 0) {
                 return;
             }
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::calculatePreferredRelativeOrientation,
-                DAT_DirectionAlgorithmState::ptr)(this->units[unitID].microXPosition,
+            DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(this->units[unitID].microXPosition,
                 this->units[unitID].microYPosition, this->units[targetUnitID].microXPosition,
                 this->units[targetUnitID].microYPosition);
-            if (DAT_DirectionAlgorithmState::instance.orientation == 15) {
+            if (DAT_DirectionAlgorithmState.orientation == 15) {
                 return;
             }
             UnitTypeShort _unitType = this->units[unitID].unitType;
-            this->units[unitID].orientation = DAT_DirectionAlgorithmState::instance.orientation;
+            this->units[unitID].orientation = DAT_DirectionAlgorithmState.orientation;
             if (_unitType != OpenSHC::Map::Units::UT_E_KNIGHT) {
                 return;
             }

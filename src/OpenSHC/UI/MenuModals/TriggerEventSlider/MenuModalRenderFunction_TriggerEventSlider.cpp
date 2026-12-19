@@ -17,7 +17,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AC280
         void TriggerEventSlider::MenuModalRenderFunction_TriggerEventSlider(int x, int y, int width, int height)
         {
-            int textNumInGroup = DAT_MapPropertiesState::instance.invasionEventContent.field_0xa0;
+            int textNumInGroup = DAT_MapPropertiesState.invasionEventContent.field_0xa0;
             int iconIndex = -1;
             // 148 shows 146's text, and both show the icon
             if (textNumInGroup == 148) {
@@ -26,12 +26,11 @@ namespace UI {
             if (textNumInGroup == 146) {
                 iconIndex = 2;
             }
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner, DAT_PencilRenderCore::ptr)(
+            DAT_PencilRenderCore.drawHeaderTextBanner(
                 OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup, x, y, width, height);
             if (iconIndex != -1) {
-                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                    DE::SHCDE::GM_INTERFACE_ICONS2, iconIndex + 128,
-                    width / 2 + 8 + DAT_TextManagerObject::instance.currentXOffset_0x0 / 2 + x, y + 26);
+                DAT_TextureRenderCoreObject.renderGM(DE::SHCDE::GM_INTERFACE_ICONS2, iconIndex + 128,
+                    width / 2 + 8 + DAT_TextManagerObject.currentXOffset_0x0 / 2 + x, y + 26);
             }
         }
 

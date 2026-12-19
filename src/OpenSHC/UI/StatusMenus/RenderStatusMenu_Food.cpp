@@ -20,33 +20,30 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x0043FAC0
     void StatusMenus::RenderStatusMenu_Food()
     {
-        int const left = DAT_MenuHandlerState::instance.x + 178;
-        int const top = DAT_MenuHandlerState::instance.y + 512;
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+        int const left = DAT_MenuHandlerState.x + 178;
+        int const top = DAT_MenuHandlerState.y + 512;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         // "Food"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 4),
-            DAT_MenuHandlerState::instance.x + 25, DAT_MenuHandlerState::instance.y + 467, OpenSHC::Text::TTA_LEFT, 0,
-            17, FALSE, 0);
-        if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 4),
+            DAT_MenuHandlerState.x + 25, DAT_MenuHandlerState.y + 467, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+        if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
             // "Clicking on a food toggles consumption"; its x is a local to keep the original's register order
-            int const hintX = DAT_MenuHandlerState::instance.x + 316;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 23),
-                hintX, top + 70, OpenSHC::Text::TTA_CENTER, 0, 18, FALSE, 0);
+            int const hintX = DAT_MenuHandlerState.x + 316;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 23), hintX,
+                top + 70, OpenSHC::Text::TTA_CENTER, 0, 18, FALSE, 0);
         }
         // the stock of the four foods
         int x = left + 12;
         for (int food = 0; food < 4; ++food) {
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentResources[DAT_ARRAY_0061818c::instance[food]],
-                x, DAT_MenuHandlerState::instance.y + 549, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+            DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                    .currentResources[DAT_ARRAY_0061818c[food]],
+                x, DAT_MenuHandlerState.y + 549, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
             x += 80;
         }
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }
 
 }

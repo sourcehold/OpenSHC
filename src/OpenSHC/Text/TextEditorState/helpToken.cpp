@@ -27,7 +27,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045F0D0
     void TextEditorState::helpToken_insertSpaceForHelpTextToken(HelpTextToken token)
     {
-        int tokenLength = MACRO_CALL_MEMBER(TextEditorState_Func::helpToken_getHelpTokenAdvanceLength, this)(token);
+        int tokenLength = this->helpToken_getHelpTokenAdvanceLength(token);
         for (int textIndex = this->customHelpTextLength; textIndex >= this->activeHelpHotspotIndex; --textIndex) {
             this->DAT_PointerToTemporaryTextMemory[textIndex + tokenLength]
                 = this->DAT_PointerToTemporaryTextMemory[textIndex];

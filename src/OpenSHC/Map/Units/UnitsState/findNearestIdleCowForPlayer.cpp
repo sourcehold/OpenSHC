@@ -32,10 +32,10 @@ namespace Map {
                 if (this->units[unitID].state.generic != OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
                     continue;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                    DAT_DirectionAlgorithmState::ptr)(x, y, this->units[unitID].x, this->units[unitID].y);
-                if (DAT_DirectionAlgorithmState::instance.distanceHigh < _bestDistance) {
-                    _bestDistance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
+                    x, y, this->units[unitID].x, this->units[unitID].y);
+                if (DAT_DirectionAlgorithmState.distanceHigh < _bestDistance) {
+                    _bestDistance = DAT_DirectionAlgorithmState.distanceHigh;
                     _bestUnitID = unitID;
                 }
             }

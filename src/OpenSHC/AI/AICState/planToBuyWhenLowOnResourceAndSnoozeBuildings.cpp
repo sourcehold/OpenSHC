@@ -19,7 +19,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CBA50
     void AICState::planToBuyWhenLowOnResourceAndSnoozeBuildings(int playerID)
     {
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL) {
+        if (DAT_GameState.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL) {
             return;
         }
 
@@ -38,127 +38,116 @@ namespace AI {
         BOOLEnum allowInns = TRUE;
         BOOLEnum allowWells = TRUE;
 
-        int buildingBurning = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::playerHasBurningBuilding, DAT_BuildingsState::ptr)(playerID);
-        int wood = DAT_GameState::instance.playerDataArray[playerID].currentResources[RT_WOOD];
+        int buildingBurning = DAT_BuildingsState.playerHasBurningBuilding(playerID);
+        int wood = DAT_GameState.playerDataArray[playerID].currentResources[RT_WOOD];
 
         if (wood <= 0) {
-            DAT_GameState::instance.playerDataArray[playerID].noWoodTracker++;
+            DAT_GameState.playerDataArray[playerID].noWoodTracker++;
         } else {
-            DAT_GameState::instance.playerDataArray[playerID].noWoodTracker = 0;
+            DAT_GameState.playerDataArray[playerID].noWoodTracker = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].currentResources[RT_IRON] <= 0) {
-            DAT_GameState::instance.playerDataArray[playerID].noIronTracker++;
+        if (DAT_GameState.playerDataArray[playerID].currentResources[RT_IRON] <= 0) {
+            DAT_GameState.playerDataArray[playerID].noIronTracker++;
         } else {
-            DAT_GameState::instance.playerDataArray[playerID].noIronTracker = 0;
+            DAT_GameState.playerDataArray[playerID].noIronTracker = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].currentResources[RT_FLOUR] <= 0) {
-            DAT_GameState::instance.playerDataArray[playerID].noFlourTracker++;
+        if (DAT_GameState.playerDataArray[playerID].currentResources[RT_FLOUR] <= 0) {
+            DAT_GameState.playerDataArray[playerID].noFlourTracker++;
         } else {
-            DAT_GameState::instance.playerDataArray[playerID].noFlourTracker = 0;
+            DAT_GameState.playerDataArray[playerID].noFlourTracker = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].currentResources[RT_HOPS] <= 0) {
-            DAT_GameState::instance.playerDataArray[playerID].noHopsTracker++;
+        if (DAT_GameState.playerDataArray[playerID].currentResources[RT_HOPS] <= 0) {
+            DAT_GameState.playerDataArray[playerID].noHopsTracker++;
         } else {
-            DAT_GameState::instance.playerDataArray[playerID].noHopsTracker = 0;
+            DAT_GameState.playerDataArray[playerID].noHopsTracker = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].currentResources[RT_ALE] <= 0) {
-            DAT_GameState::instance.playerDataArray[playerID].noBeerCounterUnk++;
+        if (DAT_GameState.playerDataArray[playerID].currentResources[RT_ALE] <= 0) {
+            DAT_GameState.playerDataArray[playerID].noBeerCounterUnk++;
         } else {
-            DAT_GameState::instance.playerDataArray[playerID].noBeerCounterUnk = 0;
+            DAT_GameState.playerDataArray[playerID].noBeerCounterUnk = 0;
         }
-        DAT_GameState::instance.playerDataArray[playerID].someResourceCounter++;
+        DAT_GameState.playerDataArray[playerID].someResourceCounter++;
 
-        if (DAT_GameState::instance.playerDataArray[playerID].countFletchersPoleturners <= 0) {
-            DAT_GameState::instance.playerDataArray[playerID].noWoodTracker = 0;
+        if (DAT_GameState.playerDataArray[playerID].countFletchersPoleturners <= 0) {
+            DAT_GameState.playerDataArray[playerID].noWoodTracker = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].countArmorersAndBlacksmiths <= 0) {
-            DAT_GameState::instance.playerDataArray[playerID].noIronTracker = 0;
+        if (DAT_GameState.playerDataArray[playerID].countArmorersAndBlacksmiths <= 0) {
+            DAT_GameState.playerDataArray[playerID].noIronTracker = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].countBakers <= 0) {
-            DAT_GameState::instance.playerDataArray[playerID].noFlourTracker = 0;
+        if (DAT_GameState.playerDataArray[playerID].countBakers <= 0) {
+            DAT_GameState.playerDataArray[playerID].noFlourTracker = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].countBrewers <= 0) {
-            DAT_GameState::instance.playerDataArray[playerID].noHopsTracker = 0;
+        if (DAT_GameState.playerDataArray[playerID].countBrewers <= 0) {
+            DAT_GameState.playerDataArray[playerID].noHopsTracker = 0;
         }
 
-        int population = DAT_GameState::instance.playerDataArray[playerID].currentPopulation;
+        int population = DAT_GameState.playerDataArray[playerID].currentPopulation;
         if (population < 10) {
-            if (DAT_GameState::instance.playerDataArray[playerID].farmsWithoutWorkers != 0) {
+            if (DAT_GameState.playerDataArray[playerID].farmsWithoutWorkers != 0) {
                 allowQuarries = FALSE;
-            } else if (DAT_GameState::instance.playerDataArray[playerID].countWoodcutters > 2) {
+            } else if (DAT_GameState.playerDataArray[playerID].countWoodcutters > 2) {
                 allowQuarries = FALSE;
             }
         }
 
-        if (wood >= 20 && population < 10 && DAT_GameState::instance.playerDataArray[playerID].farmsWithoutWorkers != 0
-            && DAT_GameState::instance.playerDataArray[playerID].totalFood < 8) {
+        if (wood >= 20 && population < 10 && DAT_GameState.playerDataArray[playerID].farmsWithoutWorkers != 0
+            && DAT_GameState.playerDataArray[playerID].totalFood < 8) {
             allowWoodcutters = FALSE;
         }
 
         if (buildingBurning == 0
-            && DAT_GameState::instance.playerDataArray[playerID].farmsWithoutWorkers
-                >= DAT_GameState::instance.playerDataArray[playerID].countFarms
-            && DAT_GameState::instance.playerDataArray[playerID].currentResources[RT_GOLD] < 500) {
+            && DAT_GameState.playerDataArray[playerID].farmsWithoutWorkers
+                >= DAT_GameState.playerDataArray[playerID].countFarms
+            && DAT_GameState.playerDataArray[playerID].currentResources[RT_GOLD] < 500) {
             allowWells = FALSE;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID]
-                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                .id
+        if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY].id
             == 0) {
             allowFletchers = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].noWoodTracker > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noWoodTracker > 36) {
             allowFletchers = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID]
-                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                .id
+        if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY].id
             == 0) {
             allowPoleturners = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].noWoodTracker > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noWoodTracker > 36) {
             allowPoleturners = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID]
-                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                .id
+        if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY].id
             == 0) {
             allowBlacksmiths = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].noIronTracker > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noIronTracker > 36) {
             allowBlacksmiths = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID]
-                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                .id
+        if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY].id
             == 0) {
             allowArmourers = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].noIronTracker > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noIronTracker > 36) {
             allowArmourers = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID]
-                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                .id
+        if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY].id
             == 0) {
             allowTanners = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].someResourceCounter > 36) {
+        if (DAT_GameState.playerDataArray[playerID].someResourceCounter > 36) {
             allowTanners = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].noFlourTracker > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noFlourTracker > 36) {
             allowBakeries = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].noHopsTracker > 72) {
+        if (DAT_GameState.playerDataArray[playerID].noHopsTracker > 72) {
             allowBreweries = FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].noBeerCounterUnk > 72) {
+        if (DAT_GameState.playerDataArray[playerID].noBeerCounterUnk > 72) {
             allowInns = FALSE;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].aiNervousActionsTracker > 0) {
+        if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
             allowFletchers = TRUE;
             allowFarms = FALSE;
             allowQuarries = FALSE;
@@ -175,68 +164,68 @@ namespace AI {
         }
 
         if (allowWells) {
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_WELL] = false;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_WATERPOT] = false;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_WELL] = false;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_WATERPOT] = false;
         } else {
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_WELL] = true;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_WATERPOT] = true;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_WELL] = true;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_WATERPOT] = true;
         }
 
         if (allowQuarries) {
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_QUARRY] = false;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_OXTETHER] = false;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_QUARRY] = false;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_OXTETHER] = false;
         } else {
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_QUARRY] = true;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_OXTETHER] = true;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_QUARRY] = true;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_OXTETHER] = true;
         }
 
-        DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_WOODCUTTERSHUT] = !allowWoodcutters;
-        DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_IRONMINE] = !allowIronMines;
-        DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_PITCHRIG] = !allowPitchRigs;
-        DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_FLETCHER] = !allowFletchers;
-        DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_POLETURNER] = !allowPoleturners;
-        DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_BLACKSMITH] = !allowBlacksmiths;
-        DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_ARMOURER] = !allowArmourers;
-        DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_TANNER] = !allowTanners;
-        DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_BAKERY] = !allowBakeries;
-        DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_BREWERY] = !allowBreweries;
-        DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_INN] = !allowInns;
+        DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_WOODCUTTERSHUT] = !allowWoodcutters;
+        DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_IRONMINE] = !allowIronMines;
+        DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_PITCHRIG] = !allowPitchRigs;
+        DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_FLETCHER] = !allowFletchers;
+        DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_POLETURNER] = !allowPoleturners;
+        DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_BLACKSMITH] = !allowBlacksmiths;
+        DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_ARMOURER] = !allowArmourers;
+        DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_TANNER] = !allowTanners;
+        DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_BAKERY] = !allowBakeries;
+        DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_BREWERY] = !allowBreweries;
+        DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_INN] = !allowInns;
 
         if (allowFarms) {
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_WHEATFARM] = false;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_HOPFARM] = false;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_APPLEFARM] = false;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_DAIRYFARM] = false;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_HUNTERSHUT] = false;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_MILL] = false;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_WHEATFARM] = false;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_HOPFARM] = false;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_APPLEFARM] = false;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_DAIRYFARM] = false;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_HUNTERSHUT] = false;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_MILL] = false;
         } else {
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_WHEATFARM] = true;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_HOPFARM] = true;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_APPLEFARM] = true;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_DAIRYFARM] = true;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_HUNTERSHUT] = true;
-            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_MILL] = true;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_WHEATFARM] = true;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_HOPFARM] = true;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_APPLEFARM] = true;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_DAIRYFARM] = true;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_HUNTERSHUT] = true;
+            DAT_GameState.playerDataArray[playerID].snoozedBuildings[BT_MILL] = true;
         }
 
-        if (!DAT_GameState::instance.playerDataArray[playerID].canStartSpending) {
+        if (!DAT_GameState.playerDataArray[playerID].canStartSpending) {
             return;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].noWoodTracker > 36
-            && DAT_GameState::instance.playerDataArray[playerID].resourcesToAcquireArray[RT_WOOD] == 0) {
-            DAT_GameState::instance.playerDataArray[playerID].resourcesToAcquireArray[RT_WOOD] = 5;
+        if (DAT_GameState.playerDataArray[playerID].noWoodTracker > 36
+            && DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_WOOD] == 0) {
+            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_WOOD] = 5;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].noIronTracker > 36
-            && DAT_GameState::instance.playerDataArray[playerID].resourcesToAcquireArray[RT_IRON] == 0) {
-            DAT_GameState::instance.playerDataArray[playerID].resourcesToAcquireArray[RT_IRON] = 2;
+        if (DAT_GameState.playerDataArray[playerID].noIronTracker > 36
+            && DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_IRON] == 0) {
+            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_IRON] = 2;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].noFlourTracker > 36
-            && DAT_GameState::instance.playerDataArray[playerID].resourcesToAcquireArray[RT_FLOUR] == 0) {
-            DAT_GameState::instance.playerDataArray[playerID].resourcesToAcquireArray[RT_FLOUR] = 2;
+        if (DAT_GameState.playerDataArray[playerID].noFlourTracker > 36
+            && DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_FLOUR] == 0) {
+            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_FLOUR] = 2;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].noHopsTracker > 72
-            && DAT_GameState::instance.playerDataArray[playerID].resourcesToAcquireArray[RT_HOPS] == 0) {
-            DAT_GameState::instance.playerDataArray[playerID].resourcesToAcquireArray[RT_HOPS] = 2;
+        if (DAT_GameState.playerDataArray[playerID].noHopsTracker > 72
+            && DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_HOPS] == 0) {
+            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_HOPS] = 2;
         }
     }
 

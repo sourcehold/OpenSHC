@@ -1,0 +1,18 @@
+# Globals whose definition a function must see when it is compiled, read by cmake/function-visibility-units.py
+# (see its docstring). An unindented global starts an entry; the indented functions below it see its definition.
+#
+# MSVC reads a 16-bit global it sees only `extern` with `mov ax, word ptr [g]` and extends the value later, and one
+# whose definition is in the translation unit with a single `movzx`. The resolvers made every definition visible, so
+# the functions below matched in the DLL build and lost that form in the exe build until they were listed here.
+# Each global is defined in src/OpenSHC/Globals/NAME.cpp, which joins one unit with all the functions listed under it.
+
+OpenSHC::COL_DARK_LIME
+    OpenSHC::UI::MenuItems::GameplayOptions::MenuItemRenderFunction_GameplayOptions_SpeedSlider
+    OpenSHC::UI::MenuItems::NewInvasion::MenuItemRenderFunction_NewInvasion_RepeatSlider
+    OpenSHC::UI::MenuItems::SoundOptions::MenuItemRenderFunction_SoundOptions_VolumeSlider
+OpenSHC::COL_GREYISH_YELLOW
+    OpenSHC::UI::MenuItems::GameplayOptions::MenuItemRenderFunction_GameplayOptions_SpeedSlider
+    OpenSHC::UI::MenuItems::NewInvasion::MenuItemRenderFunction_NewInvasion_RepeatSlider
+    OpenSHC::UI::MenuItems::SoundOptions::MenuItemRenderFunction_SoundOptions_VolumeSlider
+OpenSHC::COL_MAGENTA
+    OpenSHC::IO::BitMapState::blitBitmap24BitToSurface565

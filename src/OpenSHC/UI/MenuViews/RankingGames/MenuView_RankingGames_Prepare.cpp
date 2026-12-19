@@ -19,14 +19,13 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004D9700
             void MenuView_RankingGames_Prepare()
             {
-                MACRO_CALL(OpenSHC::UI::MenuItems::RankingGames_Func::Skirmish_PrepareLeaderboardView)();
-                DAT_00ed27a0::instance = 0;
-                DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+                OpenSHC::UI::MenuItems::RankingGames::Skirmish_PrepareLeaderboardView();
+                DAT_00ed27a0 = 0;
+                DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "frontend_combat3.tgx"
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                    DAT_TextureRenderCoreObject::ptr)(s_frontend_combat3_tgx_005a2134);
-                MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
-                DAT_StoredGameMode::instance = DAT_GameSynchronyState::instance.currentGameMode;
+                DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat3_tgx_005a2134);
+                OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
+                DAT_StoredGameMode = DAT_GameSynchronyState.currentGameMode;
             }
 
         }

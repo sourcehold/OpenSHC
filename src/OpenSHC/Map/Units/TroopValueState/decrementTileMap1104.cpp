@@ -17,19 +17,17 @@ namespace Map {
             for (int offset = 0; offset < 200; offset += 5) {
                 for (int i = 0; i < 5; ++i) {
                     uchar const value
-                        = DAT_TileMapState::instance
-                              .SEC_TileMap1104[DAT_TroopValueState::instance.attackInfo.tilemapOffset + offset + i];
+                        = DAT_TileMapState.SEC_TileMap1104[DAT_TroopValueState.attackInfo.tilemapOffset + offset + i];
                     if (0 < value) {
-                        DAT_TileMapState::instance
-                            .SEC_TileMap1104[DAT_TroopValueState::instance.attackInfo.tilemapOffset + offset + i]
+                        DAT_TileMapState.SEC_TileMap1104[DAT_TroopValueState.attackInfo.tilemapOffset + offset + i]
                             = value - 1;
                     }
                 }
             }
-            if (DAT_TroopValueState::instance.attackInfo.tilemapOffset < MC_MAP_TILES_COUNT - 200) {
-                DAT_TroopValueState::instance.attackInfo.tilemapOffset += 200;
+            if (DAT_TroopValueState.attackInfo.tilemapOffset < MC_MAP_TILES_COUNT - 200) {
+                DAT_TroopValueState.attackInfo.tilemapOffset += 200;
             } else {
-                DAT_TroopValueState::instance.attackInfo.tilemapOffset = 0;
+                DAT_TroopValueState.attackInfo.tilemapOffset = 0;
             }
         }
 

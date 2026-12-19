@@ -15,7 +15,7 @@ namespace UI {
             }
             int index = -1;
             for (int i = 0; i < 24; i++) {
-                if (DAT_ARRAY_00ec0348::instance[i].type == 0) {
+                if (DAT_ARRAY_00ec0348[i].type == 0) {
                     index = i;
                     break;
                 }
@@ -23,20 +23,20 @@ namespace UI {
             if (index == -1) {
                 return;
             }
-            DAT_ARRAY_00ec0348::instance[index].type = state;
-            DAT_ARRAY_00ec0348::instance[index].blendStrength = 0.0f;
-            DAT_ARRAY_00ec0348::instance[index].xSpace = xSpace;
-            DAT_ARRAY_00ec0348::instance[index].field_0x2c = field11;
-            DAT_ARRAY_00ec0348::instance[index].x = x;
-            DAT_ARRAY_00ec0348::instance[index].y = y;
-            DAT_ARRAY_00ec0348::instance[index].width = width;
-            DAT_ARRAY_00ec0348::instance[index].height = height;
-            DAT_ARRAY_00ec0348::instance[index].fadeMode = fadeMode;
-            DAT_ARRAY_00ec0348::instance[index].field_0x1c = field7;
+            DAT_ARRAY_00ec0348[index].type = state;
+            DAT_ARRAY_00ec0348[index].blendStrength = 0.0f;
+            DAT_ARRAY_00ec0348[index].xSpace = xSpace;
+            DAT_ARRAY_00ec0348[index].field_0x2c = field11;
+            DAT_ARRAY_00ec0348[index].x = x;
+            DAT_ARRAY_00ec0348[index].y = y;
+            DAT_ARRAY_00ec0348[index].width = width;
+            DAT_ARRAY_00ec0348[index].height = height;
+            DAT_ARRAY_00ec0348[index].fadeMode = fadeMode;
+            DAT_ARRAY_00ec0348[index].field_0x1c = field7;
             if (fadeMode == 1) {
-                DAT_ARRAY_00ec0348::instance[index].blendStrength = 31.0f;
+                DAT_ARRAY_00ec0348[index].blendStrength = 31.0f;
             } else if (fadeMode == 2) {
-                DAT_ARRAY_00ec0348::instance[index].blendStrength = 1.0f;
+                DAT_ARRAY_00ec0348[index].blendStrength = 1.0f;
             }
         }
 

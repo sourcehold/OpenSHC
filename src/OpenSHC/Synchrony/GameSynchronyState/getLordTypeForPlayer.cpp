@@ -12,8 +12,8 @@ namespace Synchrony {
     {
         // For an AI slot the lord's look (Crusader or Saracen) is not taken from the AIC that
         // defines the rest of the character: it is hardcoded here, per AI type.
-        if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1) {
-            switch (DAT_GameState::instance.playerDataArray[playerID].aiType) {
+        if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1) {
+            switch (DAT_GameState.playerDataArray[playerID].aiType) {
             case AI::AIT_RAT:
             case AI::AIT_SNAKE:
             case AI::AIT_PIG:
@@ -29,7 +29,7 @@ namespace Synchrony {
                 return 1;
             }
         }
-        return DAT_GameCore::instance.selectedLordTypes[playerID];
+        return DAT_GameCore.selectedLordTypes[playerID];
     }
 
 }

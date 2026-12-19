@@ -18,16 +18,16 @@ namespace Map {
             int _closestDistance = 10000;
             int _unitMicroX = this->units[unitID].microXPosition;
             int _unitMicroY = this->units[unitID].microYPosition;
-            if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 return 10000;
             }
             if (this->unitCount > 100) {
                 return 10000;
             }
-            for (int i = 0; i < DAT_GameState::instance.playerDataArray[_owner].enemies; ++i) {
-                int _enemyUnitID = DAT_GameState::instance.playerDataArray[_owner].enemyIDArray[i];
+            for (int i = 0; i < DAT_GameState.playerDataArray[_owner].enemies; ++i) {
+                int _enemyUnitID = DAT_GameState.playerDataArray[_owner].enemyIDArray[i];
                 if (this->units[_enemyUnitID].uid
-                    != DAT_GameState::instance.mapAndTime.playerEnemenyUnitUIDShortList[_owner][i]) {
+                    != DAT_GameState.mapAndTime.playerEnemenyUnitUIDShortList[_owner][i]) {
                     continue;
                 }
                 int _enemyMicroX = this->units[_enemyUnitID].microXPosition;

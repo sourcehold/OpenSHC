@@ -11,17 +11,16 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00401D20
     void Entities::UpdateFirethrowSecondaryEntity()
     {
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
-            >= DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkThree_1) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
-                = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated
+            >= DAT_EntityState.entityArray[DAT_CurrentEntityID].unkThree_1) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
         } else {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-                = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2RelatedOffset
-                + DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+                = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset
+                + DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
         }
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].gmLookupValue == 1) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 16;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].gmLookupValue == 1) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = 16;
         }
     }
 

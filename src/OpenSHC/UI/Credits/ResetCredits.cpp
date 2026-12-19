@@ -20,18 +20,18 @@ namespace UI {
         void ResetCredits()
         {
             for (int i = 0; i < 24; i++) {
-                DAT_ARRAY_00ec0348::instance[i].type = 0;
+                DAT_ARRAY_00ec0348[i].type = 0;
             }
-            DAT_UnknownBinkCount::instance = 0;
-            FLOAT_00ec083c::instance = 0.0f;
-            DAT_UnknownBinkIndex::instance = 0;
-            DAT_NumberOfStoredMenuStrings::instance = 0;
-            INT_00ed27a4::instance = 0;
-            DAT_00eb0e40::instance = 0;
-            DWORD_00eb9ac4::instance = 0;
-            DAT_00ed2bd8::instance = 0;
-            INT_00eb1230::instance = 0;
-            INT_00eb9ac0::instance = 0;
+            DAT_UnknownBinkCount = 0;
+            FLOAT_00ec083c = 0.0f;
+            DAT_UnknownBinkIndex = 0;
+            DAT_NumberOfStoredMenuStrings = 0;
+            INT_00ed27a4 = 0;
+            DAT_00eb0e40 = 0;
+            DWORD_00eb9ac4 = 0;
+            DAT_00ed2bd8 = 0;
+            INT_00eb1230 = 0;
+            INT_00eb9ac0 = 0;
         }
 
     }

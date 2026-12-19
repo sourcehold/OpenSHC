@@ -11,13 +11,11 @@
 #include "OpenSHC/AI/AIV/AIVDefinedData.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B46124
-// StructResolver::Instance<OpenSHC::AI::AIV::AIVDefinedData,11821348>::instance
+// OpenSHC::DAT_AIVDefinedData
 
 namespace OpenSHC {
 
 using OpenSHC::AI::AIV::AIVDefinedData;
 
-MACRO_STRUCT_RESOLVER(AIVDefinedData, false, Address::SHC_3BB0A8C1_0x00B46124) DAT_AIVDefinedData;
+extern AIVDefinedData DAT_AIVDefinedData;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B46124);

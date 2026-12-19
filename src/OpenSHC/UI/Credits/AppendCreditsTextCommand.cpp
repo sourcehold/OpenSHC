@@ -12,23 +12,23 @@ namespace UI {
         void AppendCreditsTextCommand(
             int command, int textIndex, int field6, int field13, int x, int y, int width, int field12)
         {
-            if (DAT_UnknownBinkCount::instance < countof(DAT_ARRAY_00eb9b68::instance) && textIndex >= 0
-                && textIndex < DAT_NumberOfStoredMenuStrings::instance) {
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].commandType = command;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].soundStream = textIndex;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].field_0x18 = field6;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].x = x;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].y = y;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].width = width;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].field_0x30 = field12;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].field_0x1c = 0;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].field_0x34 = field13;
+            if (DAT_UnknownBinkCount < countof(DAT_ARRAY_00eb9b68) && textIndex >= 0
+                && textIndex < DAT_NumberOfStoredMenuStrings) {
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].commandType = command;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].soundStream = textIndex;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x18 = field6;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].x = x;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].y = y;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].width = width;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x30 = field12;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x1c = 0;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x34 = field13;
                 if (command == 15) {
-                    DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].field_0x1c = 1;
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x1c = 1;
                 } else if (command == 16) {
-                    DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].field_0x1c = 2;
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x1c = 2;
                 }
-                DAT_UnknownBinkCount::instance += 1;
+                DAT_UnknownBinkCount += 1;
             }
         }
 

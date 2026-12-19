@@ -15,30 +15,27 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0A80
     void AICState::playThanksBikFromPlayerToPlayer(int playerID, int targetPlayerID)
     {
-        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(playerID) == 0) {
+        if (DAT_UnitsState.getAliveLordForPlayer(playerID) == 0) {
             return;
         }
 
-        int const aicIndex = DAT_GameState::instance.playerDataArray[playerID].aiType - 1;
-        DAT_GameState::instance.playerDataArray[playerID].aiRequestDelay = this->aics[aicIndex].aiRequestDelay;
+        int const aicIndex = DAT_GameState.playerDataArray[playerID].aiType - 1;
+        DAT_GameState.playerDataArray[playerID].aiRequestDelay = this->aics[aicIndex].aiRequestDelay;
 
-        if (targetPlayerID != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+        if (targetPlayerID != DAT_GameSynchronyState.currentPlayerSlotID) {
             return;
         }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .lordKilledByPlayerID
-            != 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID != 0) {
             return;
         }
 
         DWORD now = timeGetTime();
-        if (TIME_LastThanksBikPlaybackTime::instance != 0 && now - TIME_LastThanksBikPlaybackTime::instance < 1200000) {
+        if (TIME_LastThanksBikPlaybackTime != 0 && now - TIME_LastThanksBikPlaybackTime < 1200000) {
             return;
         }
 
-        TIME_LastThanksBikPlaybackTime::instance = now;
-        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, DAT_VideoBikQueue::ptr)(
-            playerID, aicIndex, 15);
+        TIME_LastThanksBikPlaybackTime = now;
+        DAT_VideoBikQueue.playBikVideoFromPlayer(playerID, aicIndex, 15);
     }
 }
 }

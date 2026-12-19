@@ -10,7 +10,7 @@ namespace UI {
         void TextureRenderCore::setScreenMenuSurfaceHeightRangeToResolution()
         {
             this->screenMenuSurfaceHeightRange.start = 0;
-            this->screenMenuSurfaceHeightRange.end = DAT_WindowAndDirectDraw::ptr->resolutionY;
+            this->screenMenuSurfaceHeightRange.end = DAT_WindowAndDirectDraw.resolutionY;
         }
 
     } // namespace Drawing

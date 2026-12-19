@@ -20,17 +20,14 @@ namespace UI {
         void RankingGames::MenuItemRenderFunction_RankingGames_Scrollbar(
             int unused, int thumbYPos, int sliderValue, int thumbHeight, BOOLEnum isDragged)
         {
-            DAT_ButtonUnknownZero::instance = FALSE;
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonX::instance + 19,
-                DAT_ButtonY::instance + DAT_ButtonH::instance - 1, COL_BLACK::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawScrollbar, DAT_PencilRenderCore::ptr)(
-                DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonH::instance, thumbYPos, isDragged, thumbHeight,
-                0);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-                DAT_ButtonX::instance - 1, DAT_ButtonY::instance - 1, DAT_ButtonX::instance + 20,
-                DAT_ButtonY::instance + DAT_ButtonH::instance, COL_VERY_SOFT_YELLOW::instance.shortValue);
+            DAT_ButtonUnknownZero = FALSE;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_PencilRenderCore.drawColorBox(
+                DAT_ButtonX, DAT_ButtonY, DAT_ButtonX + 19, DAT_ButtonY + DAT_ButtonH - 1, COL_BLACK.shortValue);
+            DAT_PencilRenderCore.drawScrollbar(
+                DAT_ButtonX, DAT_ButtonY, DAT_ButtonH, thumbYPos, isDragged, thumbHeight, 0);
+            DAT_PencilRenderCore.drawBorderBox(DAT_ButtonX - 1, DAT_ButtonY - 1, DAT_ButtonX + 20,
+                DAT_ButtonY + DAT_ButtonH, COL_VERY_SOFT_YELLOW.shortValue);
         }
 
     }

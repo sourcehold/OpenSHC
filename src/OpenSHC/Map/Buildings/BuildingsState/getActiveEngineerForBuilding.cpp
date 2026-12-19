@@ -13,24 +13,23 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0040E990
         uint BuildingsState::getActiveEngineerForBuilding(int buildingID)
         {
-            int const unitID = DAT_BuildingsState::instance.buildings[buildingID].workerID[0];
-            if (DAT_BuildingsState::instance.buildings[buildingID].workerUID[0]
-                != DAT_UnitsState::instance.units[unitID].uid) {
+            int const unitID = DAT_BuildingsState.buildings[buildingID].workerID[0];
+            if (DAT_BuildingsState.buildings[buildingID].workerUID[0] != DAT_UnitsState.units[unitID].uid) {
                 return 0;
             }
-            if (DAT_UnitsState::instance.units[unitID].logicalState != Units::ULS_NORMAL) {
+            if (DAT_UnitsState.units[unitID].logicalState != Units::ULS_NORMAL) {
                 return 0;
             }
-            if (DAT_UnitsState::instance.units[unitID].unitType != Units::UT_E_ENGINEER) {
+            if (DAT_UnitsState.units[unitID].unitType != Units::UT_E_ENGINEER) {
                 return 0;
             }
-            if (DAT_UnitsState::instance.units[unitID].dying != 0) {
+            if (DAT_UnitsState.units[unitID].dying != 0) {
                 return 0;
             }
-            if (DAT_UnitsState::instance.units[unitID].workplaceBuildingID_1 != buildingID) {
+            if (DAT_UnitsState.units[unitID].workplaceBuildingID_1 != buildingID) {
                 return 0;
             }
-            return DAT_UnitsState::instance.units[unitID].field_0x3c4 != 0 ? unitID : 0;
+            return DAT_UnitsState.units[unitID].field_0x3c4 != 0 ? unitID : 0;
         }
 
     }

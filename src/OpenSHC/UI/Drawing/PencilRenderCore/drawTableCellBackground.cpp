@@ -29,64 +29,55 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004692E0
         void PencilRenderCore::drawTableCellBackground(BOOLEnum isSelected, int indexToGetStripes, int blendStrength)
         {
-            int x = DAT_ButtonX::instance;
+            int x = DAT_ButtonX;
             int const stripePicture = (indexToGetStripes & 1) * 2 | TABLE_CELL_STRIPE_PICTURES;
             if (isSelected) {
-                if (DAT_ButtonW::instance > TABLE_CELL_PIECE_WIDTH) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
-                        TABLE_CELL_LEFT_PICTURE, x, DAT_ButtonY::instance, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                if (DAT_ButtonW > TABLE_CELL_PIECE_WIDTH) {
+                    DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                        TABLE_CELL_LEFT_PICTURE, x, DAT_ButtonY, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
                         TABLE_CELL_LEFT_MASK, blendStrength);
                     x += TABLE_CELL_PIECE_WIDTH;
                 } else {
-                    ++DAT_ButtonW::instance;
+                    ++DAT_ButtonW;
                 }
-                for (; x < DAT_ButtonW::instance + DAT_ButtonX::instance - TABLE_CELL_PIECE_WIDTH;
-                    x += TABLE_CELL_PIECE_WIDTH) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
-                        TABLE_CELL_MIDDLE_PICTURE, x, DAT_ButtonY::instance,
-                        OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, TABLE_CELL_MIDDLE_MASK, blendStrength);
+                for (; x < DAT_ButtonW + DAT_ButtonX - TABLE_CELL_PIECE_WIDTH; x += TABLE_CELL_PIECE_WIDTH) {
+                    DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                        TABLE_CELL_MIDDLE_PICTURE, x, DAT_ButtonY, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                        TABLE_CELL_MIDDLE_MASK, blendStrength);
                 }
                 // the right piece is written in this arm and once more behind the other one (written once behind both,
                 // the second arm's three scratch registers come out rotated)
-                if (DAT_ButtonW::instance > TABLE_CELL_PIECE_WIDTH + 1) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
-                        TABLE_CELL_RIGHT_PICTURE, x, DAT_ButtonY::instance,
-                        OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, TABLE_CELL_MIDDLE_MASK, blendStrength);
+                if (DAT_ButtonW > TABLE_CELL_PIECE_WIDTH + 1) {
+                    DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                        TABLE_CELL_RIGHT_PICTURE, x, DAT_ButtonY, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                        TABLE_CELL_MIDDLE_MASK, blendStrength);
                 }
                 return;
-            } else if (DAT_ButtonCurrentlyInteracting::instance) {
-                if (DAT_ButtonW::instance > TABLE_CELL_PIECE_WIDTH) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
-                        TABLE_CELL_LEFT_PICTURE, x, DAT_ButtonY::instance, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+            } else if (DAT_ButtonCurrentlyInteracting) {
+                if (DAT_ButtonW > TABLE_CELL_PIECE_WIDTH) {
+                    DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                        TABLE_CELL_LEFT_PICTURE, x, DAT_ButtonY, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
                         TABLE_CELL_LEFT_MASK, blendStrength);
                     x += TABLE_CELL_PIECE_WIDTH;
                 } else {
-                    ++DAT_ButtonW::instance;
+                    ++DAT_ButtonW;
                 }
-                for (; x < DAT_ButtonW::instance + DAT_ButtonX::instance - TABLE_CELL_PIECE_WIDTH;
-                    x += TABLE_CELL_PIECE_WIDTH) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
-                        TABLE_CELL_MIDDLE_PICTURE, x, DAT_ButtonY::instance,
-                        OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, TABLE_CELL_MIDDLE_MASK, blendStrength);
+                for (; x < DAT_ButtonW + DAT_ButtonX - TABLE_CELL_PIECE_WIDTH; x += TABLE_CELL_PIECE_WIDTH) {
+                    DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                        TABLE_CELL_MIDDLE_PICTURE, x, DAT_ButtonY, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                        TABLE_CELL_MIDDLE_MASK, blendStrength);
                 }
             } else {
-                for (; x < DAT_ButtonW::instance + DAT_ButtonX::instance; x += TABLE_CELL_PIECE_WIDTH) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, stripePicture,
-                        x, DAT_ButtonY::instance, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, stripePicture + 1,
+                for (; x < DAT_ButtonW + DAT_ButtonX; x += TABLE_CELL_PIECE_WIDTH) {
+                    DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                        stripePicture, x, DAT_ButtonY, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, stripePicture + 1,
                         blendStrength);
                 }
                 return;
             }
-            if (DAT_ButtonW::instance > TABLE_CELL_PIECE_WIDTH + 1) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
-                    TABLE_CELL_RIGHT_PICTURE, x, DAT_ButtonY::instance, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+            if (DAT_ButtonW > TABLE_CELL_PIECE_WIDTH + 1) {
+                DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                    TABLE_CELL_RIGHT_PICTURE, x, DAT_ButtonY, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
                     TABLE_CELL_MIDDLE_MASK, blendStrength);
             }
         }

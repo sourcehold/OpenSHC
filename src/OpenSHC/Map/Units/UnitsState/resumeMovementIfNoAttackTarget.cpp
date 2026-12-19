@@ -10,7 +10,7 @@ namespace Map {
             if (this->units[unitID].attackedUnitID != 0) {
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::resumeMovementAfterInterruption, this)(unitID);
+            this->resumeMovementAfterInterruption(unitID);
             this->units[unitID].attackedUnitID = 0;
             this->units[unitID].field_0x340 = 0;
         }

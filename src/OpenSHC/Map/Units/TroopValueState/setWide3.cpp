@@ -12,13 +12,13 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051A550
         void TroopValueState::setWide3(BOOLEnum includeAll, int playerID)
         {
-            DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wide3 = 0;
-            for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wide2; ++i) {
-                if (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wideValuesArray[i].score
+            DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wide3 = 0;
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wide2; ++i) {
+                if (DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wideValuesArray[i].score
                         < Map::Enums::SSS_UNUSABLE_THRESHOLD
-                    && (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wideValuesArray[i].unitID == 0
+                    && (DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wideValuesArray[i].unitID == 0
                         || includeAll)) {
-                    ++DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wide3;
+                    ++DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wide3;
                 }
             }
         }

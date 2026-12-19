@@ -34,12 +34,12 @@ namespace IO {
 
         // FIXME?: This one can leak memory, but it could also mean that the game is broken in this case anyway.
 
-        this->tempMem = MACRO_CALL(OS_Func::_malloc)(6000000); // 0x5B8D80
+        this->tempMem = OS::_malloc(6000000); // 0x5B8D80
         if (!this->tempMem) {
             return;
         }
 
-        void* _tempMem2 = MACRO_CALL(OS_Func::_malloc)(100000); // 0x186A0
+        void* _tempMem2 = OS::_malloc(100000); // 0x186A0
         if (!_tempMem2) {
             return;
         }
@@ -51,7 +51,7 @@ namespace IO {
         }
         this->currentlyReadFileSectionIndex = 0;
 
-        DAT_GameCore::instance.gameDuration = timeGetTime() - DAT_GameCore::instance.timeSum_2;
+        DAT_GameCore.gameDuration = timeGetTime() - DAT_GameCore.timeSum_2;
 
         mapSectionAddressArray = tempSectionAddress;
         for (; this->currentlyReadFileSectionIndex < 150 && mapSectionAddressArray->address > 0;
@@ -70,15 +70,13 @@ namespace IO {
 
             if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex]
                 || this->CRASHES_saveUncompressedUnk) {
-                MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-                    this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
+                DAT_LowLevelMemory.copyData(this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
                     mapSectionAddressArray->address, (void*)((int)this->tempMem + this->directory.filePayloadSize));
                 this->directory.filePayloadSize
                     += this->directory.uncompressedSize[this->currentlyReadFileSectionIndex];
             } else {
                 this->directory.compressedSize[this->currentlyReadFileSectionIndex]
-                    = MACRO_CALL_MEMBER(DecoderState_Func::encodeData, DAT_DecoderState::ptr)(
-                        this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
+                    = DAT_DecoderState.encodeData(this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
                         (unsigned char*)mapSectionAddressArray->address,
                         (unsigned char*)((int)this->tempMem + this->directory.filePayloadSize));
                 this->directory.filePayloadSize += this->directory.compressedSize[this->currentlyReadFileSectionIndex];
@@ -88,21 +86,19 @@ namespace IO {
                 (*loadAndSaveBarFunc)((int)(((long long)_secSizeSumUnk * 1000) / _rawSize));
             }
 
-            if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
-                && DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
+            if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
+                && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
                 && this->currentlyReadFileSectionIndex % 10 == 0) {
-                MACRO_CALL_MEMBER(
-                    Synchrony::GameSynchronyState_Func::sendPeriodicSyncMessages, DAT_GameSynchronyState::ptr)();
+                DAT_GameSynchronyState.sendPeriodicSyncMessages();
             }
             ++this->directory.sectionCount;
             ++this->currentlyReadFileSectionIndex;
         }
 
-        char* _filename
-            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
+        char* _filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
 
-        int _fileDescriptor = MACRO_CALL(OS_Func::_ucrt_open)(
-            _filename, _O_BINARY | _O_TRUNC | _O_CREAT | _O_WRONLY, _S_IREAD | _S_IWRITE);
+        int _fileDescriptor
+            = OS::_ucrt_open(_filename, _O_BINARY | _O_TRUNC | _O_CREAT | _O_WRONLY, _S_IREAD | _S_IWRITE);
         if (_fileDescriptor == -1) {
             return;
         }
@@ -111,125 +107,106 @@ namespace IO {
         // Size variable names not binding: Only guesses based on usage here
         {
             int magicByteHolder = -1;
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &magicByteHolder, sizeof(magicByteHolder));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &magicByteHolder, sizeof(magicByteHolder));
 
-            switch (DAT_TileMapState::instance.mapSize) {
+            switch (DAT_TileMapState.mapSize) {
             case 100:
-                MACRO_CALL_MEMBER(UI::MinimapViewState_Func::renderMiniMapForSaving, DAT_MinimapViewState::ptr)(
-                    50, 50, DAT_TileMapState::instance.mapSize, DAT_TileMapState::instance.mapSize);
+                DAT_MinimapViewState.renderMiniMapForSaving(50, 50, DAT_TileMapState.mapSize, DAT_TileMapState.mapSize);
                 break;
             case 160:
-                MACRO_CALL_MEMBER(UI::MinimapViewState_Func::renderMiniMapForSaving, DAT_MinimapViewState::ptr)(
-                    20, 20, DAT_TileMapState::instance.mapSize, DAT_TileMapState::instance.mapSize);
+                DAT_MinimapViewState.renderMiniMapForSaving(20, 20, DAT_TileMapState.mapSize, DAT_TileMapState.mapSize);
                 break;
             case 200:
-                MACRO_CALL_MEMBER(UI::MinimapViewState_Func::renderMiniMapForSaving, DAT_MinimapViewState::ptr)(
-                    0, 0, DAT_TileMapState::instance.mapSize, DAT_TileMapState::instance.mapSize);
+                DAT_MinimapViewState.renderMiniMapForSaving(0, 0, DAT_TileMapState.mapSize, DAT_TileMapState.mapSize);
                 break;
             case 300:
-                MACRO_CALL_MEMBER(UI::MinimapViewState_Func::renderMiniMapForSaving, DAT_MinimapViewState::ptr)(
-                    25, 25, 150, 150);
+                DAT_MinimapViewState.renderMiniMapForSaving(25, 25, 150, 150);
                 break;
             default:
-                MACRO_CALL_MEMBER(UI::MinimapViewState_Func::renderMiniMapForSaving, DAT_MinimapViewState::ptr)(
-                    0, 0, 200, 200);
+                DAT_MinimapViewState.renderMiniMapForSaving(0, 0, 200, 200);
                 break;
             }
-            int mapWriteSize
-                = MACRO_CALL_MEMBER(UI::MinimapViewState_Func::generateMinimapImage, DAT_MinimapViewState::ptr)();
-            mapWriteSize = MACRO_CALL_MEMBER(DecoderState_Func::encodeData, DAT_DecoderState::ptr)(
-                mapWriteSize, (unsigned char*)DAT_MinimapViewState::instance.loadedMiniMap, (unsigned char*)_tempMem2);
-            MACRO_CALL(OS_Func::_ucrt_write)(_fileDescriptor, &mapWriteSize, sizeof(mapWriteSize));
-            MACRO_CALL(OS_Func::_ucrt_write)(_fileDescriptor, _tempMem2, mapWriteSize);
+            int mapWriteSize = DAT_MinimapViewState.generateMinimapImage();
+            mapWriteSize = DAT_DecoderState.encodeData(
+                mapWriteSize, (unsigned char*)DAT_MinimapViewState.loadedMiniMap, (unsigned char*)_tempMem2);
+            OS::_ucrt_write(_fileDescriptor, &mapWriteSize, sizeof(mapWriteSize));
+            OS::_ucrt_write(_fileDescriptor, _tempMem2, mapWriteSize);
         }
         {
-            int textSize = MACRO_CALL_MEMBER(OpenSHC::IO::DecoderState_Func::encodeData, DAT_DecoderState::ptr)(
-                sizeof(DAT_GameCore::instance.temporaryTextBufferOfSize1000),
-                (unsigned char*)DAT_GameCore::instance.temporaryTextBufferOfSize1000, (unsigned char*)_tempMem2);
-            textSize += sizeof(DAT_GameCore::instance.descriptionUseStringTable)
-                + sizeof(DAT_GameCore::instance.descriptionStringTableIndex);
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &textSize, sizeof(textSize));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor,
-                &DAT_GameCore::instance.descriptionUseStringTable,
-                sizeof(DAT_GameCore::instance.descriptionUseStringTable));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor,
-                &DAT_GameCore::instance.descriptionStringTableIndex,
-                sizeof(DAT_GameCore::instance.descriptionStringTableIndex));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, _tempMem2, textSize - sizeof(int) * 2);
+            int textSize = DAT_DecoderState.encodeData(sizeof(DAT_GameCore.temporaryTextBufferOfSize1000),
+                (unsigned char*)DAT_GameCore.temporaryTextBufferOfSize1000, (unsigned char*)_tempMem2);
+            textSize
+                += sizeof(DAT_GameCore.descriptionUseStringTable) + sizeof(DAT_GameCore.descriptionStringTableIndex);
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &textSize, sizeof(textSize));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_GameCore.descriptionUseStringTable,
+                sizeof(DAT_GameCore.descriptionUseStringTable));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_GameCore.descriptionStringTableIndex,
+                sizeof(DAT_GameCore.descriptionStringTableIndex));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, _tempMem2, textSize - sizeof(int) * 2);
         }
         {
-            int ticksAndHashSize = sizeof(DAT_GameSynchronyState::instance.savedMapTimeInTicks)
-                + sizeof(DAT_GameSynchronyState::instance.savedUnitsCRC32Hash);
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &ticksAndHashSize, sizeof(ticksAndHashSize));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor,
-                &DAT_GameSynchronyState::instance.savedMapTimeInTicks,
-                sizeof(DAT_GameSynchronyState::instance.savedMapTimeInTicks));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor,
-                &DAT_GameSynchronyState::instance.savedUnitsCRC32Hash,
-                sizeof(DAT_GameSynchronyState::instance.savedUnitsCRC32Hash));
+            int ticksAndHashSize = sizeof(DAT_GameSynchronyState.savedMapTimeInTicks)
+                + sizeof(DAT_GameSynchronyState.savedUnitsCRC32Hash);
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &ticksAndHashSize, sizeof(ticksAndHashSize));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_GameSynchronyState.savedMapTimeInTicks,
+                sizeof(DAT_GameSynchronyState.savedMapTimeInTicks));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_GameSynchronyState.savedUnitsCRC32Hash,
+                sizeof(DAT_GameSynchronyState.savedUnitsCRC32Hash));
         }
         {
-            int playerDataSize = sizeof(DAT_GameCore::instance.U2_mapType_singleOrMulti)
-                + sizeof(DAT_GameCore::instance.mapU2MiddleBytes) + sizeof(DAT_GameCore::instance.mapU2PlayersCount);
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &playerDataSize, sizeof(playerDataSize));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &DAT_GameCore::instance.U2_mapType_singleOrMulti,
-                sizeof(DAT_GameCore::instance.U2_mapType_singleOrMulti));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &DAT_GameCore::instance.mapU2MiddleBytes,
-                sizeof(DAT_GameCore::instance.mapU2MiddleBytes));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &DAT_GameCore::instance.mapU2PlayersCount,
-                sizeof(DAT_GameCore::instance.mapU2PlayersCount));
+            int playerDataSize = sizeof(DAT_GameCore.U2_mapType_singleOrMulti) + sizeof(DAT_GameCore.mapU2MiddleBytes)
+                + sizeof(DAT_GameCore.mapU2PlayersCount);
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &playerDataSize, sizeof(playerDataSize));
+            OpenSHC::OS::_ucrt_write(
+                _fileDescriptor, &DAT_GameCore.U2_mapType_singleOrMulti, sizeof(DAT_GameCore.U2_mapType_singleOrMulti));
+            OpenSHC::OS::_ucrt_write(
+                _fileDescriptor, &DAT_GameCore.mapU2MiddleBytes, sizeof(DAT_GameCore.mapU2MiddleBytes));
+            OpenSHC::OS::_ucrt_write(
+                _fileDescriptor, &DAT_GameCore.mapU2PlayersCount, sizeof(DAT_GameCore.mapU2PlayersCount));
         }
         {
-            int scenarioDataSize = sizeof(DAT_MapPropertiesState::instance.scenarionMissionType)
-                + sizeof(DAT_MapPropertiesState::instance.SEC_U3_MapType2_1)
-                + sizeof(DAT_GameCore::instance.U3_mapLockedState) + sizeof(DAT_GameCore::instance.standaloneFilename)
-                + sizeof(DAT_GameCore::instance.mapU3EndInt);
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &scenarioDataSize, sizeof(scenarioDataSize));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor,
-                &DAT_MapPropertiesState::instance.scenarionMissionType,
-                sizeof(DAT_MapPropertiesState::instance.scenarionMissionType));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor,
-                &DAT_MapPropertiesState::instance.SEC_U3_MapType2_1,
-                sizeof(DAT_MapPropertiesState::instance.SEC_U3_MapType2_1));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &DAT_GameCore::instance.U3_mapLockedState,
-                sizeof(DAT_GameCore::instance.U3_mapLockedState));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, DAT_GameCore::instance.standaloneFilename,
-                sizeof(DAT_GameCore::instance.standaloneFilename));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(
-                _fileDescriptor, &DAT_GameCore::instance.mapU3EndInt, sizeof(DAT_GameCore::instance.mapU3EndInt));
+            int scenarioDataSize = sizeof(DAT_MapPropertiesState.scenarionMissionType)
+                + sizeof(DAT_MapPropertiesState.SEC_U3_MapType2_1) + sizeof(DAT_GameCore.U3_mapLockedState)
+                + sizeof(DAT_GameCore.standaloneFilename) + sizeof(DAT_GameCore.mapU3EndInt);
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &scenarioDataSize, sizeof(scenarioDataSize));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_MapPropertiesState.scenarionMissionType,
+                sizeof(DAT_MapPropertiesState.scenarionMissionType));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_MapPropertiesState.SEC_U3_MapType2_1,
+                sizeof(DAT_MapPropertiesState.SEC_U3_MapType2_1));
+            OpenSHC::OS::_ucrt_write(
+                _fileDescriptor, &DAT_GameCore.U3_mapLockedState, sizeof(DAT_GameCore.U3_mapLockedState));
+            OpenSHC::OS::_ucrt_write(
+                _fileDescriptor, DAT_GameCore.standaloneFilename, sizeof(DAT_GameCore.standaloneFilename));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_GameCore.mapU3EndInt, sizeof(DAT_GameCore.mapU3EndInt));
         }
         {
-            int skirmishDataSize = sizeof(DAT_GameCore::instance.mapU4Int0) + sizeof(DAT_GameCore::instance.mapU4Int1)
-                + sizeof(DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes)
-                + sizeof(DAT_GameCore::instance.mapU4Int3_balanced)
-                + sizeof(DAT_MinimapViewState::instance.DAT_MapU4B64);
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &skirmishDataSize, sizeof(skirmishDataSize));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(
-                _fileDescriptor, &DAT_GameCore::instance.mapU4Int0, sizeof(DAT_GameCore::instance.mapU4Int0));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(
-                _fileDescriptor, &DAT_GameCore::instance.mapU4Int1, sizeof(DAT_GameCore::instance.mapU4Int1));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor,
-                &DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes,
-                sizeof(DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &DAT_GameCore::instance.mapU4Int3_balanced,
-                sizeof(DAT_GameCore::instance.mapU4Int3_balanced));
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &DAT_MinimapViewState::instance.DAT_MapU4B64,
-                sizeof(DAT_MinimapViewState::instance.DAT_MapU4B64));
+            int skirmishDataSize = sizeof(DAT_GameCore.mapU4Int0) + sizeof(DAT_GameCore.mapU4Int1)
+                + sizeof(DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes) + sizeof(DAT_GameCore.mapU4Int3_balanced)
+                + sizeof(DAT_MinimapViewState.DAT_MapU4B64);
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &skirmishDataSize, sizeof(skirmishDataSize));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_GameCore.mapU4Int0, sizeof(DAT_GameCore.mapU4Int0));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_GameCore.mapU4Int1, sizeof(DAT_GameCore.mapU4Int1));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes,
+                sizeof(DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes));
+            OpenSHC::OS::_ucrt_write(
+                _fileDescriptor, &DAT_GameCore.mapU4Int3_balanced, sizeof(DAT_GameCore.mapU4Int3_balanced));
+            OpenSHC::OS::_ucrt_write(
+                _fileDescriptor, &DAT_MinimapViewState.DAT_MapU4B64, sizeof(DAT_MinimapViewState.DAT_MapU4B64));
         }
         {
             int unknownSize = 0;
-            MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &unknownSize, sizeof(unknownSize));
+            OpenSHC::OS::_ucrt_write(_fileDescriptor, &unknownSize, sizeof(unknownSize));
         }
 
         this->directorySize = sizeof(this->directorySize) + sizeof(this->directory);
         this->directory.magicNumOfFileType = 172;
-        MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &this->directorySize, sizeof(this->directorySize));
-        MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, &this->directory, sizeof(this->directory));
+        OpenSHC::OS::_ucrt_write(_fileDescriptor, &this->directorySize, sizeof(this->directorySize));
+        OpenSHC::OS::_ucrt_write(_fileDescriptor, &this->directory, sizeof(this->directory));
 
-        MACRO_CALL(OpenSHC::OS_Func::_ucrt_write)(_fileDescriptor, this->tempMem, this->directory.filePayloadSize);
-        MACRO_CALL(OpenSHC::OS_Func::_ucrt_close)(_fileDescriptor);
-        MACRO_CALL(OpenSHC::OS_Func::_free_base)(this->tempMem);
-        MACRO_CALL(OpenSHC::OS_Func::_free_base)(_tempMem2);
+        OpenSHC::OS::_ucrt_write(_fileDescriptor, this->tempMem, this->directory.filePayloadSize);
+        OpenSHC::OS::_ucrt_close(_fileDescriptor);
+        OpenSHC::OS::_free_base(this->tempMem);
+        OpenSHC::OS::_free_base(_tempMem2);
         this->tempMem = NULL;
     }
 

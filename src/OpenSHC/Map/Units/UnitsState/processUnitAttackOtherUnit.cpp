@@ -27,7 +27,7 @@ namespace Map {
         {
             int _tribeID = this->units[unit2ID].tribeID;
             /* get the damage from the array based: row is unit1ID type, column is unit2ID type */
-            int _damage = DAT_UnitPropertiesDefinedData::instance
+            int _damage = DAT_UnitPropertiesDefinedData
                               .MELEE_DAMAGE[this->units[unitID].unitType][this->units[unit2ID].unitType];
             // for the match: _unit2Type is an int declared behind the damage, and the flag is declared up here
             int const _unit2Type = this->units[unit2ID].unitType;
@@ -35,8 +35,7 @@ namespace Map {
             /* if unit 1 is not a lord */
             if (this->units[unitID].unitType != OpenSHC::Map::Units::UT_LORD) {
                 // the owner through the global, as the original reads it: this-> loses the match
-                _damage = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::computeDamageFearFactorBonus, this)(
-                    _damage, DAT_UnitsState::instance.units[unitID].owner);
+                _damage = this->computeDamageFearFactorBonus(_damage, DAT_UnitsState.units[unitID].owner);
             }
             if (this->units[unitID].owner != 0 && this->units[unit2ID].owner != this->units[unitID].owner) {
                 /* let unit 2 know we attacked them? */
@@ -61,7 +60,7 @@ namespace Map {
                 switch (this->units[unitID].unitType) {
                 case OpenSHC::Map::Units::UT_WOODCUTTER:
                 case OpenSHC::Map::Units::UT_LORD:
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                    DAT_SFXState.playSFXAtLocation(
                         this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_LORD_HIT);
                     break;
                 case OpenSHC::Map::Units::UT_E_SPEAR:
@@ -69,22 +68,22 @@ namespace Map {
                 case OpenSHC::Map::Units::UT_A_SLINGER:
                 case OpenSHC::Map::Units::UT_A_HARCHER:
                 case OpenSHC::Map::Units::UT_A_FIRETHROWER:
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                    DAT_SFXState.playSFXAtLocation(
                         this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_SPEAR_HIT);
                     break;
                 case OpenSHC::Map::Units::UT_E_PIKE:
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                    DAT_SFXState.playSFXAtLocation(
                         this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_PIKE_HIT);
                     break;
                 case OpenSHC::Map::Units::UT_E_MACE:
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                    DAT_SFXState.playSFXAtLocation(
                         this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_MACE_HIT);
                     break;
                 case OpenSHC::Map::Units::UT_E_SWORD:
                 case OpenSHC::Map::Units::UT_E_KNIGHT:
                 case OpenSHC::Map::Units::UT_A_ASSASSIN:
                 case OpenSHC::Map::Units::UT_A_SWORDSMAN:
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                    DAT_SFXState.playSFXAtLocation(
                         this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_SWORD_HIT);
                     break;
                 }
@@ -93,7 +92,7 @@ namespace Map {
             if (this->units[unit2ID].health <= 0) {
                 this->units[unit2ID].dying = 1;
                 if (_tribeID > 0) {
-                    DAT_TribesState::instance.tribes[_tribeID].predatorNearby = 1;
+                    DAT_TribesState.tribes[_tribeID].predatorNearby = 1;
                 }
                 this->units[unit2ID].animationCycleNumber = 0;
                 // one arm per attacker type: a single test over the eleven types loses the match
@@ -131,10 +130,10 @@ namespace Map {
                     case OpenSHC::Map::Units::UT_S_SHIELD:
                         if (this->units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                             > 0) {
-                            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            DAT_SFXState.playSFXAtLocation(
                                 this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT);
                         } else {
-                            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            DAT_SFXState.playSFXAtLocation(
                                 this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_SIEGE_DIE);
                         }
                         break;
@@ -144,11 +143,11 @@ namespace Map {
                     case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
                     case OpenSHC::Map::Units::UT_S_BALLISTA:
                     case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                        DAT_SFXState.playSFXAtLocation(
                             this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_SIEGE_DIE);
                         break;
                     case OpenSHC::Map::Units::UT_S_TREBUCHET:
-                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                        DAT_SFXState.playSFXAtLocation(
                             this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_TR_DIE);
                         break;
                     default:
@@ -157,51 +156,43 @@ namespace Map {
                             || _unit2Type == OpenSHC::Map::Units::UT_MOTHER
                             || (_unit2Type == OpenSHC::Map::Units::UT_CHILD && this->units[unitID].spriteID == 129)) {
                             _hasSpecialDeathSound = TRUE;
-                            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            DAT_SFXState.playSFXAtLocation(
                                 this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_GIRL_DIE);
                         }
                         if (_unit2Type == OpenSHC::Map::Units::UT_LORD) {
-                            if (this->units[unit2ID].owner == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk,
-                                    DAT_SFXState::ptr)(OpenSHC::Audio::SFX::SEID_PLAYER_LORD_DEATH);
-                                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-                                    MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::setSomeSoundTime,
-                                        DAT_SoundSystemState::ptr)();
+                            if (this->units[unit2ID].owner == DAT_GameSynchronyState.currentPlayerSlotID) {
+                                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_PLAYER_LORD_DEATH);
+                                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+                                    DAT_SoundSystemState.setSomeSoundTime();
                                 }
                             } else {
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk,
-                                    DAT_SFXState::ptr)(OpenSHC::Audio::SFX::SEID_AI_LORD_DEATH);
+                                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_AI_LORD_DEATH);
                             }
                             _hasSpecialDeathSound = TRUE;
                         } else if (_unit2Type == OpenSHC::Map::Units::UT_JESTER) {
-                            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            DAT_SFXState.playSFXAtLocation(
                                 this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_JESTER_DIE);
                             _hasSpecialDeathSound = TRUE;
                         }
                         switch (this->units[unitID].unitType) {
                         case OpenSHC::Map::Units::UT_WOODCUTTER:
                             if (_hasSpecialDeathSound) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_LORD_HIT);
                             } else {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_LORD_KILL);
                             }
                             break;
                         case OpenSHC::Map::Units::UT_LORD:
                             if (_hasSpecialDeathSound) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_LORD_HIT);
                             } else if (this->units[unitID].unknownLordTypeBasedMissionSpecificValue_01 == 0) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_LORD_KILL);
                             } else {
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
-                                    DAT_SFXState::ptr)(this->units[unit2ID].x, this->units[unit2ID].y,
+                                DAT_SFXState.playSFXAtLocation(this->units[unit2ID].x, this->units[unit2ID].y,
                                     OpenSHC::DE::SHCDE::FX_ARAB_LORD_KILL);
                             }
                             break;
@@ -211,39 +202,32 @@ namespace Map {
                         case OpenSHC::Map::Units::UT_A_HARCHER:
                         case OpenSHC::Map::Units::UT_A_FIRETHROWER:
                             if (_hasSpecialDeathSound) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_SPEAR_HIT);
                                 break;
                             }
                             // falls through: the death sounds are the pike's
                         case OpenSHC::Map::Units::UT_E_PIKE:
                             if (_hasSpecialDeathSound) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_PIKE_HIT);
                             } else if (_deathVariant == 0) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_DEATH_SPEAR);
                             } else if (_deathVariant == 1) {
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
-                                    DAT_SFXState::ptr)(this->units[unit2ID].x, this->units[unit2ID].y,
+                                DAT_SFXState.playSFXAtLocation(this->units[unit2ID].x, this->units[unit2ID].y,
                                     OpenSHC::DE::SHCDE::FX_DEATH_SPEAR2);
                             }
                             break;
                         case OpenSHC::Map::Units::UT_E_MACE:
                             if (_hasSpecialDeathSound) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_MACE_HIT);
                             } else if (_deathVariant == 0) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_DEATH_CLUB);
                             } else if (_deathVariant == 1) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_DEATH_CLUB2);
                             }
                             break;
@@ -252,16 +236,13 @@ namespace Map {
                         case OpenSHC::Map::Units::UT_A_ASSASSIN:
                         case OpenSHC::Map::Units::UT_A_SWORDSMAN:
                             if (_hasSpecialDeathSound) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_SWORD_HIT);
                             } else if (_deathVariant == 0) {
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_DEATH_SWORD);
                             } else if (_deathVariant == 1) {
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
-                                    DAT_SFXState::ptr)(this->units[unit2ID].x, this->units[unit2ID].y,
+                                DAT_SFXState.playSFXAtLocation(this->units[unit2ID].x, this->units[unit2ID].y,
                                     OpenSHC::DE::SHCDE::FX_DEATH_SWORD2);
                             }
                             break;
@@ -270,36 +251,28 @@ namespace Map {
                                 // one of eight body-hit sounds, fixed per unit
                                 uint const _hitSound = this->units[unit2ID].fixedRng & 7;
                                 if (_hitSound == 0) {
-                                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
-                                        DAT_SFXState::ptr)(this->units[unit2ID].x, this->units[unit2ID].y,
+                                    DAT_SFXState.playSFXAtLocation(this->units[unit2ID].x, this->units[unit2ID].y,
                                         OpenSHC::DE::SHCDE::FX_BODY_HIT);
                                 } else if (_hitSound == 1) {
-                                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
-                                        DAT_SFXState::ptr)(this->units[unit2ID].x, this->units[unit2ID].y,
+                                    DAT_SFXState.playSFXAtLocation(this->units[unit2ID].x, this->units[unit2ID].y,
                                         OpenSHC::DE::SHCDE::FX_BODY_HIT2);
                                 } else if (_hitSound == 2) {
-                                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
-                                        DAT_SFXState::ptr)(this->units[unit2ID].x, this->units[unit2ID].y,
+                                    DAT_SFXState.playSFXAtLocation(this->units[unit2ID].x, this->units[unit2ID].y,
                                         OpenSHC::DE::SHCDE::FX_BODY_HIT3);
                                 } else if (_hitSound == 3) {
-                                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
-                                        DAT_SFXState::ptr)(this->units[unit2ID].x, this->units[unit2ID].y,
+                                    DAT_SFXState.playSFXAtLocation(this->units[unit2ID].x, this->units[unit2ID].y,
                                         OpenSHC::DE::SHCDE::FX_BODY_HIT4);
                                 } else if (_hitSound == 4) {
-                                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
-                                        DAT_SFXState::ptr)(this->units[unit2ID].x, this->units[unit2ID].y,
+                                    DAT_SFXState.playSFXAtLocation(this->units[unit2ID].x, this->units[unit2ID].y,
                                         OpenSHC::DE::SHCDE::FX_BODY_HIT5);
                                 } else if (_hitSound == 5) {
-                                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
-                                        DAT_SFXState::ptr)(this->units[unit2ID].x, this->units[unit2ID].y,
+                                    DAT_SFXState.playSFXAtLocation(this->units[unit2ID].x, this->units[unit2ID].y,
                                         OpenSHC::DE::SHCDE::FX_BODY_HIT6);
                                 } else if (_hitSound == 6) {
-                                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
-                                        DAT_SFXState::ptr)(this->units[unit2ID].x, this->units[unit2ID].y,
+                                    DAT_SFXState.playSFXAtLocation(this->units[unit2ID].x, this->units[unit2ID].y,
                                         OpenSHC::DE::SHCDE::FX_BODY_HIT7);
                                 } else if (_hitSound == 7) {
-                                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
-                                        DAT_SFXState::ptr)(this->units[unit2ID].x, this->units[unit2ID].y,
+                                    DAT_SFXState.playSFXAtLocation(this->units[unit2ID].x, this->units[unit2ID].y,
                                         OpenSHC::DE::SHCDE::FX_BODY_HIT8);
                                 }
                             }
@@ -310,10 +283,9 @@ namespace Map {
                 return TRUE;
             }
             // the owner through the global, as the original reads it: this-> loses the match
-            if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
-                && DAT_UnitsState::instance.units[unit2ID].owner
-                    == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXWeAreUnderAttack, DAT_SFXState::ptr)();
+            if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
+                && DAT_UnitsState.units[unit2ID].owner == DAT_GameSynchronyState.currentPlayerSlotID) {
+                DAT_SFXState.playSFXWeAreUnderAttack();
             }
             return FALSE;
         }

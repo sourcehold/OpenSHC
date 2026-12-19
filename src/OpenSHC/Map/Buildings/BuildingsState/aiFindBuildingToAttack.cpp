@@ -13,18 +13,16 @@ namespace Map {
             // Finds the closest flammable enemy building of player playerID within radius around (x, y).
             int closest = 0;
             int closestDistance = 1000000;
-            int const* const enemyIDs = DAT_GameState::instance.mapAndTime.playerEnemyBuildingIDs[playerID];
-            int const* const enemyUIDs = DAT_GameState::instance.mapAndTime.playerEnemyBuildingUID[playerID];
+            int const* const enemyIDs = DAT_GameState.mapAndTime.playerEnemyBuildingIDs[playerID];
+            int const* const enemyUIDs = DAT_GameState.mapAndTime.playerEnemyBuildingUID[playerID];
             int const radiusSquared = radius * radius;
-            int const count = DAT_GameState::instance.mapAndTime.playerBuildingInfoIndex[playerID];
+            int const count = DAT_GameState.mapAndTime.playerBuildingInfoIndex[playerID];
             for (int i = 0; i < count; ++i) {
                 int const buildingID = enemyIDs[i];
                 if (this->buildings[buildingID].uid != enemyUIDs[i] || this->buildings[buildingID].fireDuration != 0) {
                     continue;
                 }
-                int const flammability
-                    = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlammabilityFactor,
-                        DAT_BuildingsState::ptr)(buildingID);
+                int const flammability = DAT_BuildingsState.getBuildingFlammabilityFactor(buildingID);
                 if (flammability == 0 || flammability == 4) {
                     continue;
                 }

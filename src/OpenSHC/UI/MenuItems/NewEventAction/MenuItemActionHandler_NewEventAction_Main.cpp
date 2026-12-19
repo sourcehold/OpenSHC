@@ -20,11 +20,10 @@ namespace UI {
         void NewEventAction::MenuItemActionHandler_NewEventAction_Main(int button, ...)
         {
             int const pressed = button;
-            DAT_StopHandlingMenuItems::instance = 0;
+            DAT_StopHandlingMenuItems = 0;
             switch (button) {
             case 37:
-                MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
-                    UI::Enums::MMT_NEW_EVENT, FALSE);
+                DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NEW_EVENT, FALSE);
                 return;
             case 177:
             case 178:
@@ -68,24 +67,22 @@ namespace UI {
             case 154:
             case 155: {
                 // the original takes the field's address once and reads and writes through it
-                int* const eventType
-                    = &DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                           .data.scenario.scenarioEventType;
+                int* const eventType = &DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                                            .data.scenario.scenarioEventType;
                 if (*eventType != button - 128) {
                     *eventType = button - 128;
-                    DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.actionData = 0;
-                    DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.repeat = 0;
-                    DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].data.scenario.repeat
+                        = 0;
+                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.repeatMonths = 10;
-                    int const newType = DAT_MapPropertiesState::instance
-                                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    int const newType = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                             .data.scenario.scenarioEventType;
                     if (newType == OpenSHC::Game::ScenarioEvents::Enums::SET_MESSAGE
                         || newType == OpenSHC::Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE
                         || newType == OpenSHC::Game::ScenarioEvents::Enums::SET_LOSE_AND_MESSAGE) {
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                             .data.scenario.actionData = -1;
                     }
                 }
@@ -107,23 +104,21 @@ namespace UI {
                 default:
                     return;
                 }
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.actionData
                     == 0) {
-                    DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.actionData = 1;
                 }
-                MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::setSliderParameters, DAT_MenuModalComposition2::ptr)(1,
-                    maximum,
-                    DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                DAT_MenuModalComposition2.setSliderParameters(1, maximum,
+                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.actionData,
-                    (undefined*)&DAT_MapPropertiesState::instance
-                        .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    (undefined*)&DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.actionData,
-                    MACRO_CALL(OpenSHC::UI::MenuItems::EditScenario_Func::CaptureCurrentTimeToUnknownTime01));
-                DAT_MapPropertiesState::instance.sliderPopupDelay = 2;
-                DAT_MapPropertiesState::instance.sliderPopupX = DAT_ButtonX::instance + 58;
-                DAT_MapPropertiesState::instance.sliderPopupY = DAT_ButtonY::instance + 28;
+                    OpenSHC::UI::MenuItems::EditScenario::CaptureCurrentTimeToUnknownTime01);
+                DAT_MapPropertiesState.sliderPopupDelay = 2;
+                DAT_MapPropertiesState.sliderPopupX = DAT_ButtonX + 58;
+                DAT_MapPropertiesState.sliderPopupY = DAT_ButtonY + 28;
             }
             }
         }

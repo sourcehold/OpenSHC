@@ -18,14 +18,14 @@ namespace Map {
             }
             this->units[unitID].field_0x5a = 0;
             /* if current tile position is not occupied */
-            if (DAT_TileMapState::instance.UnitLayer[unitIDCurrentTilePosition] == 0) {
-                DAT_TileMapState::instance.UnitLayer[unitIDCurrentTilePosition] = unitID;
+            if (DAT_TileMapState.UnitLayer[unitIDCurrentTilePosition] == 0) {
+                DAT_TileMapState.UnitLayer[unitIDCurrentTilePosition] = unitID;
                 this->units[unitID].nextUnitOnTheSameTile = 0;
                 return;
             }
             /* if current tile position is occupied */
             BOOLEnum _isInserted = FALSE;
-            int _unitIDOfAUnitOnSameTile = DAT_TileMapState::instance.UnitLayer[unitIDCurrentTilePosition];
+            int _unitIDOfAUnitOnSameTile = DAT_TileMapState.UnitLayer[unitIDCurrentTilePosition];
             int _index;
             for (_index = 0; _index < 2000; ++_index) {
                 if (unitID < _unitIDOfAUnitOnSameTile && !_isInserted) {
@@ -46,7 +46,7 @@ namespace Map {
             }
             _unitIDArray[_index] = 0;
             int _previousUnitID = _unitIDArray[0];
-            DAT_TileMapState::instance.UnitLayer[unitIDCurrentTilePosition] = _previousUnitID;
+            DAT_TileMapState.UnitLayer[unitIDCurrentTilePosition] = _previousUnitID;
             this->units[_previousUnitID].unitOrderWhenOnSameTile = 0;
             for (int _order = 1; _order < 2001; ++_order) {
                 int _nextUnitID = _unitIDArray[_order];

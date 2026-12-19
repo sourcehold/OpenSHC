@@ -18,11 +18,10 @@ namespace Audio {
                 return;
             }
             strcpy(this->currIdSoundFilenameUnk_0x84, filename);
-            int const _volume
-                = MACRO_CALL_MEMBER(SFX::SFXState_Func::getSoundVolumeForFilename, DAT_SFXState::ptr)(filename);
+            int const _volume = DAT_SFXState.getSoundVolumeForFilename(filename);
             this->currIdSoundFileVolumeUnk_0x150 = _volume;
             this->streamFileVolumeNextUnk_0x48[0] = (this->musicVolumePercent * _volume) / 100;
-            MACRO_CALL_MEMBER(SoundSystem_Func::playSoundStreamUnk, this)(enums::SND_STR_MUSIC, filename, flagsAndLoop);
+            this->playSoundStreamUnk(enums::SND_STR_MUSIC, filename, flagsAndLoop);
         }
     }
 

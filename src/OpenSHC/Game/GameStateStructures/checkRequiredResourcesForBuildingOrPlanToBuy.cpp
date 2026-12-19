@@ -29,17 +29,16 @@ namespace Game {
         BOOLEnum result = TRUE;
         BOOLEnum isAI = FALSE;
         BuildingType const buildingType
-            = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType,
-                DAT_BuildingsState::ptr)(commandBuildingType);
-        int const requiredIron = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredIron_0x8;
-        int const requiredPitch = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredPitch_0xc;
-        int const requiredWood = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredWood;
-        int requiredStone = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredStone_0x4;
-        int const requiredGold = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredGold;
-        if (DAT_GameCore::instance.solitaryAllBuildingsAreFree || DAT_GameCore::instance.gameMode_2 == GM_EDITOR) {
+            = DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(commandBuildingType);
+        int const requiredIron = DAT_BuildingsState.buildingCosts[buildingType].requiredIron_0x8;
+        int const requiredPitch = DAT_BuildingsState.buildingCosts[buildingType].requiredPitch_0xc;
+        int const requiredWood = DAT_BuildingsState.buildingCosts[buildingType].requiredWood;
+        int requiredStone = DAT_BuildingsState.buildingCosts[buildingType].requiredStone_0x4;
+        int const requiredGold = DAT_BuildingsState.buildingCosts[buildingType].requiredGold;
+        if (DAT_GameCore.solitaryAllBuildingsAreFree || DAT_GameCore.gameMode_2 == GM_EDITOR) {
             return TRUE;
         }
-        if (DAT_GameSynchronyState::instance.currentGameMode == GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode == GM_SOLITARY) {
             if (commandBuildingType == Map::M_MAPPER_KEEP1) {
                 return TRUE;
             }
@@ -49,21 +48,17 @@ namespace Game {
             if (commandBuildingType == Map::M_MAPPER_KEEP3) {
                 return TRUE;
             }
-        } else if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1
-            && DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0) {
+        } else if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
+            && DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
             isAI = TRUE;
         }
-        if (MACRO_CALL_MEMBER(
-                Map::Buildings::BuildingsState_Func::hasLessWoodThanTheCostOfAWoodcuttersHutAndNoWoodcutters,
-                DAT_BuildingsState::ptr)(playerID, buildingType)
-            != 0) {
+        if (DAT_BuildingsState.hasLessWoodThanTheCostOfAWoodcuttersHutAndNoWoodcutters(playerID, buildingType) != 0) {
             return TRUE;
         }
         if (requiredIron > this->playerDataArray[playerID].currentResources[Resources::RT_IRON]) {
             result = FALSE;
             if (playResourceLackMsgUnk) {
-                MACRO_CALL_MEMBER(Audio::MissingResourceState_Func::playResourceLackSFX, DAT_MissingResourceState::ptr)(
-                    1, Audio::SFX::RLSFX_IRON);
+                DAT_MissingResourceState.playResourceLackSFX(1, Audio::SFX::RLSFX_IRON);
             }
             if (isAI) {
                 int const ironToBuy
@@ -77,8 +72,7 @@ namespace Game {
                 || this->playerDataArray[playerID].pitchDitchCounterTo4 == 0) {
                 result = FALSE;
                 if (playResourceLackMsgUnk) {
-                    MACRO_CALL_MEMBER(Audio::MissingResourceState_Func::playResourceLackSFX,
-                        DAT_MissingResourceState::ptr)(1, Audio::SFX::RLSFX_PITCH);
+                    DAT_MissingResourceState.playResourceLackSFX(1, Audio::SFX::RLSFX_PITCH);
                 }
                 if (isAI) {
                     int const pitchToBuy
@@ -91,15 +85,13 @@ namespace Game {
         } else if (requiredGold > this->playerDataArray[playerID].currentResources[Resources::RT_GOLD]) {
             result = FALSE;
             if (playResourceLackMsgUnk) {
-                MACRO_CALL_MEMBER(Audio::MissingResourceState_Func::playResourceLackSFX, DAT_MissingResourceState::ptr)(
-                    1, Audio::SFX::RLSFX_GOLD);
+                DAT_MissingResourceState.playResourceLackSFX(1, Audio::SFX::RLSFX_GOLD);
             }
         } else if (requiredWood > this->playerDataArray[playerID].currentResources[Resources::RT_WOOD]
             && requiredStone > this->playerDataArray[playerID].currentResources[Resources::RT_STONE]) {
             result = FALSE;
             if (playResourceLackMsgUnk) {
-                MACRO_CALL_MEMBER(Audio::MissingResourceState_Func::playResourceLackSFX, DAT_MissingResourceState::ptr)(
-                    1, Audio::SFX::RLSFX_PARTIAL_STONEUnk);
+                DAT_MissingResourceState.playResourceLackSFX(1, Audio::SFX::RLSFX_PARTIAL_STONEUnk);
             }
             if (isAI) {
                 int woodToBuy = requiredWood - this->playerDataArray[playerID].currentResources[Resources::RT_WOOD];
@@ -118,8 +110,7 @@ namespace Game {
         } else if (requiredWood > this->playerDataArray[playerID].currentResources[Resources::RT_WOOD]) {
             result = FALSE;
             if (playResourceLackMsgUnk) {
-                MACRO_CALL_MEMBER(Audio::MissingResourceState_Func::playResourceLackSFX, DAT_MissingResourceState::ptr)(
-                    1, Audio::SFX::RLSFX_WOOD);
+                DAT_MissingResourceState.playResourceLackSFX(1, Audio::SFX::RLSFX_WOOD);
             }
             if (isAI) {
                 int woodShortage = requiredWood - this->playerDataArray[playerID].currentResources[Resources::RT_WOOD];
@@ -131,8 +122,7 @@ namespace Game {
         } else if (requiredStone > this->playerDataArray[playerID].currentResources[Resources::RT_STONE]) {
             result = FALSE;
             if (playResourceLackMsgUnk) {
-                MACRO_CALL_MEMBER(Audio::MissingResourceState_Func::playResourceLackSFX, DAT_MissingResourceState::ptr)(
-                    1, Audio::SFX::RLSFX_STONE);
+                DAT_MissingResourceState.playResourceLackSFX(1, Audio::SFX::RLSFX_STONE);
             }
             if (isAI) {
                 int stoneToBuy = requiredStone - this->playerDataArray[playerID].currentResources[Resources::RT_STONE];

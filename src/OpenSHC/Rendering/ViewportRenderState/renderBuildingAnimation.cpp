@@ -16,50 +16,41 @@ namespace Rendering {
     void ViewportRenderState::renderBuildingAnimation(
         int buildingID, int screenX, int screenY, int tile, BOOLEnum clipToBuilding)
     {
-        if (DAT_BuildingsState::instance.buildings[buildingID].renderAnimation == 0) {
+        if (DAT_BuildingsState.buildings[buildingID].renderAnimation == 0) {
             return;
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].animationFrame == 0) {
+        if (DAT_BuildingsState.buildings[buildingID].animationFrame == 0) {
             return;
         }
-        if (DAT_TileMapState::instance.disableElevationRendering) {
+        if (DAT_TileMapState.disableElevationRendering) {
             return;
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].drawBridgeState1 != 0) {
+        if (DAT_BuildingsState.buildings[buildingID].drawBridgeState1 != 0) {
             return;
         }
 
         if (clipToBuilding) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::temporarySaveMapSurfaceHeightRangeUnk,
-                DAT_TextureRenderCoreObject::ptr)
-            ();
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setMapSurfaceHeightRange,
-                DAT_TextureRenderCoreObject::ptr)
-            (screenY - 39 < 0 ? 0 : screenY - 39, Enums::VC_MAP_SURFACE_HEIGHT);
+            DAT_TextureRenderCoreObject.temporarySaveMapSurfaceHeightRangeUnk();
+            DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
+                screenY - 39 < 0 ? 0 : screenY - 39, Enums::VC_MAP_SURFACE_HEIGHT);
         }
 
-        DAT_RenderedUnitOwner::instance = DAT_BuildingsState::instance.buildings[buildingID].playerColorUnk;
-        DAT_CurrentlyRenderedSpriteID::instance = DAT_BuildingsState::instance.buildings[buildingID].spriteID2;
-        if (DAT_BuildingsState::instance.buildings[buildingID].renderBlendStrength != 0) {
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending, DAT_TextureRenderCoreObject::ptr)
-            ((OpenSHC::IO::Graphics::GmID)DAT_CurrentlyRenderedSpriteID::instance,
-                DAT_BuildingsState::instance.buildings[buildingID].animationFrame,
-                DAT_BuildingsState::instance.buildings[buildingID].spriteOffetX + screenX,
-                DAT_BuildingsState::instance.buildings[buildingID].spriteOffetY + screenY,
-                DAT_BuildingsState::instance.buildings[buildingID].renderBlendStrength);
+        DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[buildingID].playerColorUnk;
+        DAT_CurrentlyRenderedSpriteID = DAT_BuildingsState.buildings[buildingID].spriteID2;
+        if (DAT_BuildingsState.buildings[buildingID].renderBlendStrength != 0) {
+            DAT_TextureRenderCoreObject.renderGMWithBlending((OpenSHC::IO::Graphics::GmID)DAT_CurrentlyRenderedSpriteID,
+                DAT_BuildingsState.buildings[buildingID].animationFrame,
+                DAT_BuildingsState.buildings[buildingID].spriteOffetX + screenX,
+                DAT_BuildingsState.buildings[buildingID].spriteOffetY + screenY,
+                DAT_BuildingsState.buildings[buildingID].renderBlendStrength);
         } else {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)
-            ((OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID::instance,
-                DAT_BuildingsState::instance.buildings[buildingID].animationFrame,
-                DAT_BuildingsState::instance.buildings[buildingID].spriteOffetX + screenX,
-                DAT_BuildingsState::instance.buildings[buildingID].spriteOffetY + screenY);
+            DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID,
+                DAT_BuildingsState.buildings[buildingID].animationFrame,
+                DAT_BuildingsState.buildings[buildingID].spriteOffetX + screenX,
+                DAT_BuildingsState.buildings[buildingID].spriteOffetY + screenY);
         }
         if (clipToBuilding) {
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::TextureRenderCore_Func::restoreMapSurfaceHeightRangeFromTemporaryUnk,
-                DAT_TextureRenderCoreObject::ptr)
-            ();
+            DAT_TextureRenderCoreObject.restoreMapSurfaceHeightRangeFromTemporaryUnk();
         }
     }
 

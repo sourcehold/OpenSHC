@@ -9,7 +9,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00465890
         void BuildingAndStatusMenu::ActionChangeRations(int playerID, int rationsSetting)
         {
-            DAT_GameState::instance.playerDataArray[playerID].rationsSetting = rationsSetting;
+            DAT_GameState.playerDataArray[playerID].rationsSetting = rationsSetting;
         }
 
     }

@@ -17,15 +17,14 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004E1F50
         void CrusadeEndscreen::MenuView_CrusadeEndscreen_DoEveryFrame()
         {
-            if (MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)()) {
-                MACRO_CALL(OpenSHC::UI::Credits_Func::ProcessCreditsScriptCommands)();
-                if (DAT_UnknownBinkIndex::instance >= 59 && !INT_00ed27b8::instance) {
-                    MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setSomeSoundTime, DAT_SoundSystemState::ptr)();
-                    MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setupVolumeAndSoundID, DAT_SoundSystemState::ptr)(
-                        DE::SHCDE::MUSIC_GERMAN_EGG);
-                    INT_00ed27b8::instance = TRUE;
+            if (OpenSHC::Util::Timing::TicksSinceCounterStart()) {
+                OpenSHC::UI::Credits::ProcessCreditsScriptCommands();
+                if (DAT_UnknownBinkIndex >= 59 && !INT_00ed27b8) {
+                    DAT_SoundSystemState.setSomeSoundTime();
+                    DAT_SoundSystemState.setupVolumeAndSoundID(DE::SHCDE::MUSIC_GERMAN_EGG);
+                    INT_00ed27b8 = TRUE;
                 }
-                MACRO_CALL(OpenSHC::UI::Credits_Func::RenderActiveCreditsElements)();
+                OpenSHC::UI::Credits::RenderActiveCreditsElements();
             }
         }
 

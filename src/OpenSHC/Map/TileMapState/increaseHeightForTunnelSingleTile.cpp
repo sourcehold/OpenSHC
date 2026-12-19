@@ -38,10 +38,8 @@ namespace Map {
             && this->HeightLayer[tile] + increment >= 0) {
             this->HeightLayer[tile] += increment;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-            DAT_PathFindingState::ptr)(4, x, y);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-            DAT_PathFindingState::ptr)(y, tile);
+        DAT_PathFindingState.updateWalkAndPathLayer(4, x, y);
+        DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, tile);
     }
 
 }

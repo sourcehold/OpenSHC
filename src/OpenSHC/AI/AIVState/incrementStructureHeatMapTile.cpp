@@ -9,7 +9,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004ED3B0
     void AIVState::incrementStructureHeatMapTile(int x, int y)
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
             return;
         }
         ++this->heatMaps[x / 5][y / 5].structureCount;

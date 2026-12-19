@@ -34,25 +34,22 @@ namespace Map {
         int const height = this->HeightLayer[tile];
         int lowest = height;
         int highest = height;
-        if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_MULTIPLAYER) {
+        if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_MULTIPLAYER) {
             return;
         }
 
         int heights[CD_UPPER_LIMIT];
-        for (int i = 0; i < countof(DAT_TerrainDefinedData::instance.field_0x372c); i++) {
+        for (int i = 0; i < countof(DAT_TerrainDefinedData.field_0x372c); i++) {
             XYPair offset;
-            offset.x = DAT_TerrainDefinedData::instance.field_0x372c[i].x;
-            offset.y = DAT_TerrainDefinedData::instance.field_0x372c[i].y;
+            offset.x = DAT_TerrainDefinedData.field_0x372c[i].x;
+            offset.y = DAT_TerrainDefinedData.field_0x372c[i].y;
             uint const neighbourY = offset.y + y;
             uint const neighbourX = offset.x + x;
             heights[i] = height;
-            if (neighbourX > MC_MAP_XY_LIMIT_INCLUSIVE || neighbourY > MC_MAP_XY_LIMIT_INCLUSIVE
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[neighbourY * MC_MAP_XY_LIMIT + neighbourX]
-                    == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(neighbourX, neighbourY)) {
                 continue;
             }
-            int const neighbour
-                = DAT_ViewportRenderState::instance.translationMatrix[neighbourY].addXgetTile + offset.x + x;
+            int const neighbour = DAT_ViewportRenderState.translationMatrix[neighbourY].addXgetTile + offset.x + x;
             if ((this->LogicLayer[neighbour] & L_RIVER) == 0) {
                 continue;
             }

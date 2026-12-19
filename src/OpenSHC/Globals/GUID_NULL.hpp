@@ -11,11 +11,9 @@
 #include "guiddef.h"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x005AC12C
-// StructResolver::Instance<_GUID,5947692>::instance
+// OpenSHC::GUID_NULL
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(_GUID, false, Address::SHC_3BB0A8C1_0x005AC12C) GUID_NULL;
+extern _GUID GUID_NULL;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x005AC12C);

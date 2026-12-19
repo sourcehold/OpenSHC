@@ -13,7 +13,7 @@ namespace AI {
         if (commandBuildingType != Map::M_MAPPER_ARMOURY) {
             return FALSE;
         }
-        return DAT_GameState::instance.playerDataArray[playerID].isArmouryAlmostFilledUp == 0;
+        return DAT_GameState.playerDataArray[playerID].isArmouryAlmostFilledUp == 0;
     }
 }
 }

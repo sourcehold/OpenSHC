@@ -42,8 +42,7 @@ namespace UI {
         if (this->mbr_0x6c != 0) {
             this->disappearAfter -= (timeGetTime() - this->timeItIsSet) / 75;
             if (this->disappearAfter <= 0) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog, this)(
-                    OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                this->activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 this->disappearAfter = 0;
                 this->mbr_0x6c = 0;
                 return;
@@ -51,54 +50,54 @@ namespace UI {
         }
         int left;
         int top;
-        if (MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
-            left = this->modalMenu.x + DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX;
-            top = this->modalMenu.y + DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetY;
-            DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        if (DAT_GameCore.getAreWeInAInGameMenu()) {
+            left = this->modalMenu.x + DAT_ViewportRenderState.viewportState.currentCameraOffsetX;
+            top = this->modalMenu.y + DAT_ViewportRenderState.viewportState.currentCameraOffsetY;
+            DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         } else {
             left = this->modalMenu.x;
             top = this->modalMenu.y;
         }
         int width = this->modalMenu.width;
-        if (this->modalMenu.x + width > DAT_WindowAndDirectDraw::instance.resolutionX) {
-            width = DAT_WindowAndDirectDraw::instance.resolutionX - this->modalMenu.x;
+        if (this->modalMenu.x + width > DAT_WindowAndDirectDraw.resolutionX) {
+            width = DAT_WindowAndDirectDraw.resolutionX - this->modalMenu.x;
         }
         int height = this->modalMenu.height;
         int color = this->modalMenu.backgroundColourIndex;
         switch (color) {
         case 1:
-            color = COL_RED::instance.shortValue;
+            color = COL_RED.shortValue;
             break;
         case 2:
-            color = COL_LIME::instance.shortValue;
+            color = COL_LIME.shortValue;
             break;
         case 3:
-            color = COL_BLUE::instance.shortValue;
+            color = COL_BLUE.shortValue;
             break;
         case 4:
-            color = COL_WHITE::instance.shortValue;
+            color = COL_WHITE.shortValue;
             break;
         case 5:
-            color = COL_BLACK::instance.shortValue;
+            color = COL_BLACK.shortValue;
             break;
         case 6:
-            color = COL_DARK_CYAN_GREY::instance.shortValue;
+            color = COL_DARK_CYAN_GREY.shortValue;
             break;
         case 7:
-            color = COL_VERY_DARK_GREY::instance.shortValue;
+            color = COL_VERY_DARK_GREY.shortValue;
             break;
         case 8:
-            color = COL_MAGENTA::instance.shortValue;
+            color = COL_MAGENTA.shortValue;
             break;
         case 9:
-            color = COL_VIVID_BLUE::instance.shortValue;
+            color = COL_VIVID_BLUE.shortValue;
             break;
         }
-        if (MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
-            DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        if (DAT_GameCore.getAreWeInAInGameMenu()) {
+            DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         } else {
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_FADES_OUT) != 0 && this->disappearAfter < 32
             && this->mbr_0x6c == 0) {
@@ -108,38 +107,32 @@ namespace UI {
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TITLE_BAR) != 0) {
             // title bar
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                left, top, left + width, top + 12, COL_DARK_CYAN_GREY::instance.shortValue);
+            DAT_PencilRenderCore.drawColorBox(left, top, left + width, top + 12, COL_DARK_CYAN_GREY.shortValue);
             top += 12;
             height -= 12;
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_BACKGROUND) != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+            DAT_PencilRenderCore.drawColorBox(
                 left, top, left + width, top + height, (ushort)this->modalMenu.backgroundColourIndex);
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_DIMMED) != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
-                left, top, left + width, top + height);
+            DAT_PencilRenderCore.dimBox(left, top, left + width, top + height);
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_ROUNDED_BORDER) != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
-                DAT_PencilRenderCore::ptr)(left, top, left + width, top + height, OpenSHC::UI::Enums::RBERL_STRONG);
+            DAT_PencilRenderCore.drawBoxWithRoundedEdges(
+                left, top, left + width, top + height, OpenSHC::UI::Enums::RBERL_STRONG);
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAMEUnk) != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::drawBorderStyle0x20, DAT_TextEditorState::ptr)(
-                left, top, width, height);
+            DAT_TextEditorState.drawBorderStyle0x20(left, top, width, height);
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_ROUNDED_BORDER_COLORED) != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
-                DAT_PencilRenderCore::ptr)(
+            DAT_PencilRenderCore.drawBoxWithRoundedEdgesAndColor(
                 left, top, left + width, top + height, (ushort)color, OpenSHC::UI::Enums::RBERL_STRONG);
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_DOUBLE_ROUNDED_BORDER) != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
-                DAT_PencilRenderCore::ptr)(left, top, left + width, top + height, COL_BLACK::instance.shortValue,
-                OpenSHC::UI::Enums::RBERL_STRONG);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
-                DAT_PencilRenderCore::ptr)(
+            DAT_PencilRenderCore.drawBoxWithRoundedEdgesAndColor(
+                left, top, left + width, top + height, COL_BLACK.shortValue, OpenSHC::UI::Enums::RBERL_STRONG);
+            DAT_PencilRenderCore.drawBoxWithRoundedEdgesAndColor(
                 left + 3, top + 3, left + width - 3, top + height - 3, (ushort)color, OpenSHC::UI::Enums::RBERL_STRONG);
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TILED_FRAME) != 0
@@ -166,26 +159,24 @@ namespace UI {
                             imageID = rowImage + 1;
                         }
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, imageID,
-                        x + left, y + top, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, imageID + 3,
+                    DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                        imageID, x + left, y + top, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, imageID + 3,
                         32 - this->disappearAfter);
                 }
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
-                DAT_PencilRenderCore::ptr)(left + 24, top + 24, left + this->modalMenu.width - 25,
+            DAT_PencilRenderCore.drawBlendedBlackBox(left + 24, top + 24, left + this->modalMenu.width - 25,
                 top + this->modalMenu.height - 25, 32 - this->disappearAfter * 16 / 32);
         }
-        if (MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
-            DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        if (DAT_GameCore.getAreWeInAInGameMenu()) {
+            DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         }
         this->modalMenu.menuModalRenderFunction(left, top, this->modalMenu.width, this->modalMenu.height);
-        if (MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
-            DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        if (DAT_GameCore.getAreWeInAInGameMenu()) {
+            DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         } else {
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         }
         Menu* menu = this->modalMenu.pointerToMenu;
         if (menu != NULL) {
@@ -193,13 +184,12 @@ namespace UI {
             menu->yPosition = top;
             // read again after the two stores, as the original does
             menu = this->modalMenu.pointerToMenu;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Menu_Func::handleMenuItems, menu)(
-                OpenSHC::UI::Enums::MIHS_PREPARE_AND_RENDER);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Menu_Func::renderConstructionMenu, menu)();
+            menu->handleMenuItems(OpenSHC::UI::Enums::MIHS_PREPARE_AND_RENDER);
+            menu->renderConstructionMenu();
         }
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-        DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-        DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+        DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
     }
 
 }

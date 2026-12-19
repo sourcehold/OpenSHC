@@ -14,74 +14,72 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D53E0
     void AICState::updateAIBehaviour()
     {
-        if (DAT_GameState::instance.mapAndTime.dayTicks == 10)
-            MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::makeOutpostTribesAttack, this)();
+        if (DAT_GameState.mapAndTime.dayTicks == 10)
+            this->makeOutpostTribesAttack();
 
         // every AI gets its own tick of the day, week and month, so the work is spread out
-        for (int playerID = 1; playerID < countof(DAT_GameState::instance.playerDataArray); playerID++) {
-            if (DAT_GameState::instance.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
+        for (int playerID = 1; playerID < countof(DAT_GameState.playerDataArray); playerID++) {
+            if (DAT_GameState.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
                 continue;
-            if (DAT_GameState::instance.playerDataArray[playerID].playerDeathRelated != 0)
+            if (DAT_GameState.playerDataArray[playerID].playerDeathRelated != 0)
                 continue;
-            if (DAT_GameState::instance.playerDataArray[playerID].lordKilledByPlayerID != 0)
+            if (DAT_GameState.playerDataArray[playerID].lordKilledByPlayerID != 0)
                 continue;
-            int const aicIndex = DAT_GameState::instance.playerDataArray[playerID].aiType - 1;
+            int const aicIndex = DAT_GameState.playerDataArray[playerID].aiType - 1;
 
-            if (DAT_GameState::instance.mapAndTime.dayTicks == playerID) {
-                if (DAT_GameState::instance.mapAndTime.skirmishNoRushTicks == 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiRecruitSortieRangedUnits, this)(playerID);
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiRecruitSortieMeleeUnits, this)(playerID);
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiRecruitUnits, this)(playerID);
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::recruitHarrassingSiegeEngines, this)(playerID);
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiAssignMoatDiggers, this)(playerID);
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiCreateSiegeUnits, this)(playerID);
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiRecruitEngineers, this)(playerID);
+            if (DAT_GameState.mapAndTime.dayTicks == playerID) {
+                if (DAT_GameState.mapAndTime.skirmishNoRushTicks == 0) {
+                    this->aiRecruitSortieRangedUnits(playerID);
+                    this->aiRecruitSortieMeleeUnits(playerID);
+                    this->aiRecruitUnits(playerID);
+                    this->recruitHarrassingSiegeEngines(playerID);
+                    this->aiAssignMoatDiggers(playerID);
+                    this->aiCreateSiegeUnits(playerID);
+                    this->aiRecruitEngineers(playerID);
                 }
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiBuyAndSellGoods, this)(playerID);
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiGiveRaidInstructions, this)(playerID);
+                this->aiBuyAndSellGoods(playerID);
+                this->aiGiveRaidInstructions(playerID);
             }
 
-            if (DAT_GameState::instance.mapAndTime.weekTicks == playerID) {
-                if (DAT_GameState::instance.mapAndTime.skirmishNoRushTicks == 0)
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiRecruitEngineerForOilDuty, this)(playerID);
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::updateTribeLocations, this)(playerID);
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::updateAIPlayerState, this)(playerID);
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiUpdateTaxesAndRations, this)(playerID);
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setFoodBuyPlan, this)(playerID);
+            if (DAT_GameState.mapAndTime.weekTicks == playerID) {
+                if (DAT_GameState.mapAndTime.skirmishNoRushTicks == 0)
+                    this->aiRecruitEngineerForOilDuty(playerID);
+                this->updateTribeLocations(playerID);
+                this->updateAIPlayerState(playerID);
+                this->aiUpdateTaxesAndRations(playerID);
+                this->setFoodBuyPlan(playerID);
 
                 // on the month tick the strength update happens below, with the nervousness handling enabled
-                if (DAT_GameState::instance.mapAndTime.monthTicks != playerID)
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::updateAIStrengthState, this)(playerID, 0);
+                if (DAT_GameState.mapAndTime.monthTicks != playerID)
+                    this->updateAIStrengthState(playerID, 0);
 
-                if (DAT_GameState::instance.playerDataArray[playerID].aiRequestDelay != 0)
-                    DAT_GameState::instance.playerDataArray[playerID].aiRequestDelay--;
-                if (DAT_GameState::instance.playerDataArray[playerID].nervousBikCountdown != 0)
-                    DAT_GameState::instance.playerDataArray[playerID].nervousBikCountdown--;
-                if (DAT_GameState::instance.playerDataArray[playerID].someAiCountdown3 != 0)
-                    DAT_GameState::instance.playerDataArray[playerID].someAiCountdown3--;
-                if (DAT_GameState::instance.playerDataArray[playerID].someAiCountdown4 != 0)
-                    DAT_GameState::instance.playerDataArray[playerID].someAiCountdown4--;
-                if (DAT_GameState::instance.playerDataArray[playerID].someAiCountdown5 != 0)
-                    DAT_GameState::instance.playerDataArray[playerID].someAiCountdown5--;
-                if (DAT_GameState::instance.playerDataArray[playerID].someAiCountdown6 != 0)
-                    DAT_GameState::instance.playerDataArray[playerID].someAiCountdown6--;
+                if (DAT_GameState.playerDataArray[playerID].aiRequestDelay != 0)
+                    DAT_GameState.playerDataArray[playerID].aiRequestDelay--;
+                if (DAT_GameState.playerDataArray[playerID].nervousBikCountdown != 0)
+                    DAT_GameState.playerDataArray[playerID].nervousBikCountdown--;
+                if (DAT_GameState.playerDataArray[playerID].someAiCountdown3 != 0)
+                    DAT_GameState.playerDataArray[playerID].someAiCountdown3--;
+                if (DAT_GameState.playerDataArray[playerID].someAiCountdown4 != 0)
+                    DAT_GameState.playerDataArray[playerID].someAiCountdown4--;
+                if (DAT_GameState.playerDataArray[playerID].someAiCountdown5 != 0)
+                    DAT_GameState.playerDataArray[playerID].someAiCountdown5--;
+                if (DAT_GameState.playerDataArray[playerID].someAiCountdown6 != 0)
+                    DAT_GameState.playerDataArray[playerID].someAiCountdown6--;
             }
 
-            if (DAT_GameState::instance.mapAndTime.monthTicks == playerID) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::TileMapState_Func::countMoatsOwnedByEachPlayer, DAT_TileMapState::ptr)();
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::instructTribe166ToMove, this)(playerID);
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::giveMoveCommandToSortieUnits, this)(playerID);
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::updateAIStrengthState, this)(playerID, 1);
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::selectAttackTarget, this)(playerID);
+            if (DAT_GameState.mapAndTime.monthTicks == playerID) {
+                DAT_TileMapState.countMoatsOwnedByEachPlayer();
+                this->instructTribe166ToMove(playerID);
+                this->giveMoveCommandToSortieUnits(playerID);
+                this->updateAIStrengthState(playerID, 1);
+                this->selectAttackTarget(playerID);
 
-                if (DAT_GameState::instance.playerDataArray[playerID].aiRecruitUnitChoiceState
-                    == OpenSHC::AI::AIRUC_RAIDING) {
-                    DAT_GameState::instance.playerDataArray[playerID].canStartSpending = TRUE;
+                if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_RAIDING) {
+                    DAT_GameState.playerDataArray[playerID].canStartSpending = TRUE;
                 } else {
                     // only spend on recruiting while gold is above the AIC's threshold
-                    DAT_GameState::instance.playerDataArray[playerID].canStartSpending
-                        = DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
+                    DAT_GameState.playerDataArray[playerID].canStartSpending
+                        = DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
                         > this->aics[aicIndex].recruitGoldThreshold;
                 }
             }

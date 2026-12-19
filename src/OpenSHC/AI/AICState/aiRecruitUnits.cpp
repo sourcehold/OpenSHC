@@ -31,7 +31,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D3AE0
     void AICState::aiRecruitUnits(int playerID)
     {
-        int aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
+        int aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (aiType == OpenSHC::AI::AIT_NULL) {
             return;
         }
@@ -41,15 +41,14 @@ namespace AI {
         BOOLEnum recruitDiggingUnit = FALSE;
         // a bool on purpose: the original keeps this flag in cl (xor cl, cl / mov cl, 1)
         bool isExtremeTrail = false;
-        if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER
-            && DAT_GameCore::instance.isSkirmishTrail == TRUE
-            && DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_EXTREME) {
+        if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER
+            && DAT_GameCore.isSkirmishTrail == TRUE && DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
             isExtremeTrail = true;
         }
 
         // the three RecruitInterval fields are laid out as Default, Weak, Strong, matching AIStrengthType
-        int recruitInterval = (&this->aics[aicIndex]
-                .RecruitInterval)[DAT_GameState::instance.playerDataArray[playerID].aiStrengthFeeling];
+        int recruitInterval
+            = (&this->aics[aicIndex].RecruitInterval)[DAT_GameState.playerDataArray[playerID].aiStrengthFeeling];
         int recruitCount;
         if (recruitInterval != 0) {
             recruitCount = 1;
@@ -64,74 +63,69 @@ namespace AI {
             }
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].aiNervousActionsTracker > 0) {
+        if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
             recruitCount = 4;
         } else {
-            DAT_GameState::instance.playerDataArray[playerID].aiRecruitIntervalTracker++;
-            if (DAT_GameState::instance.playerDataArray[playerID].aiRecruitIntervalTracker < recruitInterval) {
+            DAT_GameState.playerDataArray[playerID].aiRecruitIntervalTracker++;
+            if (DAT_GameState.playerDataArray[playerID].aiRecruitIntervalTracker < recruitInterval) {
                 return;
             }
         }
 
-        DAT_GameState::instance.playerDataArray[playerID].aiRecruitIntervalTracker = 0;
-        if (DAT_GameState::instance.playerDataArray[playerID].idlePeasantsCount <= 0) {
+        DAT_GameState.playerDataArray[playerID].aiRecruitIntervalTracker = 0;
+        if (DAT_GameState.playerDataArray[playerID].idlePeasantsCount <= 0) {
             return;
         }
-        if (!DAT_GameState::instance.playerDataArray[playerID].canStartSpending) {
+        if (!DAT_GameState.playerDataArray[playerID].canStartSpending) {
             return;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].aiRecruitUnitChoiceState
-            == OpenSHC::AI::AIRUC_DEFENSIVE) {
+        if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_DEFENSIVE) {
             int defTotal = this->aics[aicIndex].DefTotal;
             if (isExtremeTrail) {
                 defTotal = defTotal * 4 / 3;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].aiNervousActionsTracker > 0) {
+            if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
                 defTotal *= 4;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].totalDefensiveTroopsUnk >= defTotal) {
+            if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroopsUnk >= defTotal) {
                 return;
             }
-        } else if (DAT_GameState::instance.playerDataArray[playerID].aiRecruitUnitChoiceState
-            == OpenSHC::AI::AIRUC_RAIDING) {
-            if (DAT_GameState::instance.playerDataArray[playerID].totalRaidingTroopsUnk >= MACRO_CALL_MEMBER(
-                    OpenSHC::AI::AICState_Func::getCurrentDesiredAttackRaidUnitCount, this)(aicIndex, playerID)) {
+        } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_RAIDING) {
+            if (DAT_GameState.playerDataArray[playerID].totalRaidingTroopsUnk
+                >= this->getCurrentDesiredAttackRaidUnitCount(aicIndex, playerID)) {
                 return;
             }
-        } else if (DAT_GameState::instance.playerDataArray[playerID].aiRecruitUnitChoiceState
-                == OpenSHC::AI::AIRUC_ATTACKING
-            && DAT_GameState::instance.playerDataArray[playerID].aiPlayerState != 0) {
+        } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_ATTACKING
+            && DAT_GameState.playerDataArray[playerID].aiPlayerState != 0) {
             return;
         }
 
         if (this->aics[aicIndex].DefDiggingUnitMax != 0
-            && MACRO_CALL_MEMBER(
-                   OpenSHC::Map::TileMapState_Func::countUnfinishedMoatTilesForPlayer, DAT_TileMapState::ptr)(playerID)
-                != 0) {
+            && DAT_TileMapState.countUnfinishedMoatTilesForPlayer(playerID) != 0) {
             int diggerTribeID
-                = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS];
+                = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS];
             if (diggerTribeID == 0
-                || DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS]
-                    != DAT_TribesState::instance.tribes[diggerTribeID].uid
-                || DAT_TribesState::instance.tribes[diggerTribeID].size < this->aics[aicIndex].DefDiggingUnitMax) {
+                || DAT_GameState.playerDataArray[playerID].aiTribeUIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS]
+                    != DAT_TribesState.tribes[diggerTribeID].uid
+                || DAT_TribesState.tribes[diggerTribeID].size < this->aics[aicIndex].DefDiggingUnitMax) {
                 recruitDiggingUnit = TRUE;
             }
         }
 
         UnitType unitType = OpenSHC::Map::Units::UT_NONE;
         for (int i = 0; i < recruitCount; i++) {
-            if (recruitDiggingUnit && (SEC_RNG::instance.currentNumber2 & 1) != 0) {
+            if (recruitDiggingUnit && (SEC_RNG.currentNumber2 & 1) != 0) {
                 recruitDiggingUnit = FALSE;
             }
 
             if (recruitDiggingUnit) {
-                if (DAT_GameState::instance.playerDataArray[playerID]
+                if (DAT_GameState.playerDataArray[playerID]
                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                         .id
                     != 0) {
                     unitType = (UnitType)this->aics[aicIndex].DefDiggingUnit;
-                } else if (DAT_GameState::instance.playerDataArray[playerID]
+                } else if (DAT_GameState.playerDataArray[playerID]
                                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                                .id
                     != 0) {
@@ -139,40 +133,35 @@ namespace AI {
                 } else {
                     return;
                 }
-            } else if (DAT_GameState::instance.playerDataArray[playerID].aiRecruitUnitChoiceState
+            } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState
                 == OpenSHC::AI::AIRUC_DEFENSIVE) {
                 // the AIC lists eight defensive units, DefUnit1 to DefUnit8
-                if (DAT_GameState::instance.playerDataArray[playerID].aiDefUnitChoiceIndex >= 8) {
-                    DAT_GameState::instance.playerDataArray[playerID].aiDefUnitChoiceIndex = 0;
+                if (DAT_GameState.playerDataArray[playerID].aiDefUnitChoiceIndex >= 8) {
+                    DAT_GameState.playerDataArray[playerID].aiDefUnitChoiceIndex = 0;
                 }
-                if ((&this->aics[aicIndex]
-                            .DefUnit1)[DAT_GameState::instance.playerDataArray[playerID].aiDefUnitChoiceIndex]
+                if ((&this->aics[aicIndex].DefUnit1)[DAT_GameState.playerDataArray[playerID].aiDefUnitChoiceIndex]
                     == 0) {
-                    DAT_GameState::instance.playerDataArray[playerID].aiDefUnitChoiceIndex = 0;
+                    DAT_GameState.playerDataArray[playerID].aiDefUnitChoiceIndex = 0;
                 }
                 unitType = (UnitType)(&this->aics[aicIndex]
-                        .DefUnit1)[DAT_GameState::instance.playerDataArray[playerID].aiDefUnitChoiceIndex];
-                ++DAT_GameState::instance.playerDataArray[playerID].aiDefUnitChoiceIndex;
-            } else if (DAT_GameState::instance.playerDataArray[playerID].aiRecruitUnitChoiceState
-                == OpenSHC::AI::AIRUC_RAIDING) {
+                        .DefUnit1)[DAT_GameState.playerDataArray[playerID].aiDefUnitChoiceIndex];
+                ++DAT_GameState.playerDataArray[playerID].aiDefUnitChoiceIndex;
+            } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_RAIDING) {
                 // the AIC lists eight raiding units, RaidUnit1 to RaidUnit8
-                if (DAT_GameState::instance.playerDataArray[playerID].aiRaidUnitChoiceIndex >= 8) {
-                    DAT_GameState::instance.playerDataArray[playerID].aiRaidUnitChoiceIndex = 0;
+                if (DAT_GameState.playerDataArray[playerID].aiRaidUnitChoiceIndex >= 8) {
+                    DAT_GameState.playerDataArray[playerID].aiRaidUnitChoiceIndex = 0;
                 }
-                if ((&this->aics[aicIndex]
-                            .RaidUnit1)[DAT_GameState::instance.playerDataArray[playerID].aiRaidUnitChoiceIndex]
+                if ((&this->aics[aicIndex].RaidUnit1)[DAT_GameState.playerDataArray[playerID].aiRaidUnitChoiceIndex]
                     == 0) {
-                    DAT_GameState::instance.playerDataArray[playerID].aiRaidUnitChoiceIndex = 0;
+                    DAT_GameState.playerDataArray[playerID].aiRaidUnitChoiceIndex = 0;
                 }
                 unitType = (UnitType)(&this->aics[aicIndex]
-                        .RaidUnit1)[DAT_GameState::instance.playerDataArray[playerID].aiRaidUnitChoiceIndex];
-                ++DAT_GameState::instance.playerDataArray[playerID].aiRaidUnitChoiceIndex;
-            } else if (DAT_GameState::instance.playerDataArray[playerID].aiRecruitUnitChoiceState
+                        .RaidUnit1)[DAT_GameState.playerDataArray[playerID].aiRaidUnitChoiceIndex];
+                ++DAT_GameState.playerDataArray[playerID].aiRaidUnitChoiceIndex;
+            } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState
                 == OpenSHC::AI::AIRUC_ATTACKING) {
-                behaviourType = MACRO_CALL_MEMBER(
-                    OpenSHC::AI::AICState_Func::randomlySelectAttackUnitTypeToRecruit, this)(playerID);
-                unitType = MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::getUnitTypeForUnitBehaviourType, this)(
-                    playerID, (AIUnitBehaviourType)behaviourType);
+                behaviourType = this->randomlySelectAttackUnitTypeToRecruit(playerID);
+                unitType = this->getUnitTypeForUnitBehaviourType(playerID, (AIUnitBehaviourType)behaviourType);
             }
             if (unitType == OpenSHC::Map::Units::UT_NONE) {
                 return;
@@ -180,27 +169,26 @@ namespace AI {
 
             int buildingID;
             if (unitType == OpenSHC::Map::Units::UT_E_ENGINEER) {
-                buildingID = DAT_GameState::instance.playerDataArray[playerID]
+                buildingID = DAT_GameState.playerDataArray[playerID]
                                  .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                                  .id;
             } else if (unitType == OpenSHC::Map::Units::UT_E_LADDER) {
-                buildingID = DAT_GameState::instance.playerDataArray[playerID]
+                buildingID = DAT_GameState.playerDataArray[playerID]
                                  .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                                  .id;
             } else if (unitType == OpenSHC::Map::Units::UT_TUNNELER) {
-                buildingID = DAT_GameState::instance.playerDataArray[playerID]
+                buildingID = DAT_GameState.playerDataArray[playerID]
                                  .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                                  .id;
             } else if (unitType == OpenSHC::Map::Units::UT_E_MONK) {
-                buildingID = MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Buildings::BuildingsState_Func::findFirstBuildingIDForPlayerAndType,
-                    DAT_BuildingsState::ptr)(playerID, OpenSHC::Map::Buildings::BT_CATHEDRAL);
+                buildingID = DAT_BuildingsState.findFirstBuildingIDForPlayerAndType(
+                    playerID, OpenSHC::Map::Buildings::BT_CATHEDRAL);
             } else if (unitType < OpenSHC::Map::Units::UT_A_ARCHER) {
-                buildingID = DAT_GameState::instance.playerDataArray[playerID]
+                buildingID = DAT_GameState.playerDataArray[playerID]
                                  .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                                  .id;
             } else {
-                buildingID = DAT_GameState::instance.playerDataArray[playerID]
+                buildingID = DAT_GameState.playerDataArray[playerID]
                                  .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                                  .id;
             }
@@ -210,23 +198,17 @@ namespace AI {
 
             int unitID;
             if (unitType == OpenSHC::Map::Units::UT_E_ENGINEER) {
-                unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::nonEuroRecruit, DAT_UnitsState::ptr)(
-                    unitType, buildingID, playerID, 0);
+                unitID = DAT_UnitsState.nonEuroRecruit(unitType, buildingID, playerID, 0);
             } else if (unitType == OpenSHC::Map::Units::UT_E_LADDER) {
-                unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::nonEuroRecruit, DAT_UnitsState::ptr)(
-                    unitType, buildingID, playerID, 0);
+                unitID = DAT_UnitsState.nonEuroRecruit(unitType, buildingID, playerID, 0);
             } else if (unitType == OpenSHC::Map::Units::UT_TUNNELER) {
-                unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::nonEuroRecruit, DAT_UnitsState::ptr)(
-                    unitType, buildingID, playerID, 0);
+                unitID = DAT_UnitsState.nonEuroRecruit(unitType, buildingID, playerID, 0);
             } else if (unitType == OpenSHC::Map::Units::UT_E_MONK) {
-                unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::nonEuroRecruit, DAT_UnitsState::ptr)(
-                    unitType, buildingID, playerID, 0);
+                unitID = DAT_UnitsState.nonEuroRecruit(unitType, buildingID, playerID, 0);
             } else if (unitType < OpenSHC::Map::Units::UT_A_ARCHER) {
-                unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::euroRecruit, DAT_UnitsState::ptr)(
-                    unitType, buildingID, playerID, 0);
+                unitID = DAT_UnitsState.euroRecruit(unitType, buildingID, playerID, 0);
             } else {
-                unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::nonEuroRecruit, DAT_UnitsState::ptr)(
-                    unitType, buildingID, playerID, 0);
+                unitID = DAT_UnitsState.nonEuroRecruit(unitType, buildingID, playerID, 0);
             }
 
             if (unitID == 0) {
@@ -234,37 +216,34 @@ namespace AI {
                 if (this->aics[aicIndex].tradeAmountEquipment <= 0) {
                     return;
                 }
-                if (DAT_UnitsState::instance.euroUnitAcquisitionFailReason
-                    != OpenSHC::Map::Units::Enums::UAFR_MISSING_RESOURCE) {
+                if (DAT_UnitsState.euroUnitAcquisitionFailReason != OpenSHC::Map::Units::Enums::UAFR_MISSING_RESOURCE) {
                     return;
                 }
-                if (DAT_GameState::instance.playerDataArray[playerID].aiNervousActionsTracker > 0) {
-                    DAT_GameState::instance.playerDataArray[playerID]
-                        .resourcesToAcquireArray[DAT_UnitsState::instance.euroUnitRequiredResource] = 5;
+                if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
+                    DAT_GameState.playerDataArray[playerID]
+                        .resourcesToAcquireArray[DAT_UnitsState.euroUnitRequiredResource] = 5;
                 } else {
-                    DAT_GameState::instance.playerDataArray[playerID]
-                        .resourcesToAcquireArray[DAT_UnitsState::instance.euroUnitRequiredResource]
+                    DAT_GameState.playerDataArray[playerID]
+                        .resourcesToAcquireArray[DAT_UnitsState.euroUnitRequiredResource]
                         = this->aics[aicIndex].tradeAmountEquipment;
                 }
                 return;
             }
 
             if (recruitDiggingUnit) {
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiAddUnitToMoatDiggerTribe, this)(unitID);
-            } else if (DAT_GameState::instance.playerDataArray[playerID].aiRecruitUnitChoiceState
+                this->aiAddUnitToMoatDiggerTribe(unitID);
+            } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState
                 == OpenSHC::AI::AIRUC_DEFENSIVE) {
-                if (DAT_GameState::instance.playerDataArray[playerID].totalDefensiveTroopsUnk
-                    >= this->aics[aicIndex].DefWalls) {
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addUnitToSmallestPatrolTribe, this)(unitID);
+                if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroopsUnk >= this->aics[aicIndex].DefWalls) {
+                    this->addUnitToSmallestPatrolTribe(unitID);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::assignUnitToATribe, this)(unitID);
+                    this->assignUnitToATribe(unitID);
                 }
-            } else if (DAT_GameState::instance.playerDataArray[playerID].aiRecruitUnitChoiceState
-                == OpenSHC::AI::AIRUC_RAIDING) {
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiAssignUnitToDefensiveTribe, this)(unitID);
-            } else if (DAT_GameState::instance.playerDataArray[playerID].aiRecruitUnitChoiceState
+            } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_RAIDING) {
+                this->aiAssignUnitToDefensiveTribe(unitID);
+            } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState
                 == OpenSHC::AI::AIRUC_ATTACKING) {
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addUnitToItsTribe, this)(unitID, behaviourType);
+                this->addUnitToItsTribe(unitID, behaviourType);
             }
         }
     }

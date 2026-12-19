@@ -8,11 +8,11 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x004716D0
     int TextManager::computeNumberTextWidth(int numberInt, int fontSize)
     {
-        MACRO_CALL_MEMBER(TextManager_Func::fillIntegerTextBuffer, this)(numberInt);
+        this->fillIntegerTextBuffer(numberInt);
         if (!this->integerTextBuffer) {
             return 0;
         }
-        return MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfText, &this->fontSizeClassArray[fontSize])(
+        return this->fontSizeClassArray[fontSize].getWidthOfText(
             this->integerTextBuffer, strlen(this->integerTextBuffer));
     }
 

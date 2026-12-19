@@ -12,10 +12,9 @@ namespace UI {
             {
                 if (receiver < 0) {
                     unsigned int const playerID = -receiver;
-                    DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[playerID] ^= 1;
+                    DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[playerID] ^= 1;
                 }
-                DAT_GameSynchronyState::instance
-                    .DAT_ChatMessageReceiverArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 1;
+                DAT_GameSynchronyState.DAT_ChatMessageReceiverArray[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
             }
 
         }

@@ -29,36 +29,31 @@ namespace UI {
         int fontSize = 16;
         BGR24 color = 0;
         TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-        int yOrHealerCount = DAT_MenuHandlerState::instance.y + 467;
-        int x = DAT_MenuHandlerState::instance.x + 25;
+        int yOrHealerCount = DAT_MenuHandlerState.y + 467;
+        int x = DAT_MenuHandlerState.x + 25;
         // "Apothecary"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_HEALERS, 0),
-            x, yOrHealerCount, alignment, color, fontSize, keepOffsetX, blendStrength);
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_HEALERS, 0), x,
+            yOrHealerCount, alignment, color, fontSize, keepOffsetX, blendStrength);
         blendStrength = 0;
         keepOffsetX = FALSE;
         fontSize = 18;
         color = 0;
         alignment = OpenSHC::Text::TTA_LEFT;
-        yOrHealerCount = DAT_MenuHandlerState::instance.y + 515;
-        x = DAT_MenuHandlerState::instance.x + 177;
+        yOrHealerCount = DAT_MenuHandlerState.y + 515;
+        x = DAT_MenuHandlerState.x + 177;
         // "Immunity From Disease"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_HEALERS, 3),
-            x, yOrHealerCount, alignment, color, fontSize, keepOffsetX, blendStrength);
-        yOrHealerCount
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID].healerCount;
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_HEALERS, 3), x,
+            yOrHealerCount, alignment, color, fontSize, keepOffsetX, blendStrength);
+        yOrHealerCount = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].healerCount;
         if (yOrHealerCount >= 3) {
             yOrHealerCount = 3;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-            yOrHealerCount * 20, DAT_MenuHandlerState::instance.x + 183, DAT_MenuHandlerState::instance.y + 515,
-            OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)("%",
-            DAT_MenuHandlerState::instance.x + 183, DAT_MenuHandlerState::instance.y + 515, OpenSHC::Text::TTA_LEFT, 0,
-            18, TRUE, 0);
+        DAT_TextManagerObject.renderNumberToScreen2(yOrHealerCount * 20, DAT_MenuHandlerState.x + 183,
+            DAT_MenuHandlerState.y + 515, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+        DAT_TextManagerObject.renderTextToScreen(
+            "%", DAT_MenuHandlerState.x + 183, DAT_MenuHandlerState.y + 515, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
     }
 
 }

@@ -15,14 +15,14 @@ namespace Map {
     void Buildings::VersionUpgradeBuildingFlag1()
     {
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
-                DAT_BuildingsState::instance.buildings[buildingID].flag1
-                    = DAT_BuildingDefinedData::instance
-                          .BuildingFlag1Defaults[DAT_BuildingsState::instance.buildings[buildingID].buildingType]
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
+                DAT_BuildingsState.buildings[buildingID].flag1
+                    = DAT_BuildingDefinedData
+                          .BuildingFlag1Defaults[DAT_BuildingsState.buildings[buildingID].buildingType]
                           .shortValue;
-                DAT_BuildingsState::instance.buildings[buildingID].flag2
-                    = DAT_BuildingDefinedData::instance
-                          .BuildingFlag2Defaults[DAT_BuildingsState::instance.buildings[buildingID].buildingType]
+                DAT_BuildingsState.buildings[buildingID].flag2
+                    = DAT_BuildingDefinedData
+                          .BuildingFlag2Defaults[DAT_BuildingsState.buildings[buildingID].buildingType]
                           .shortValue;
             }
         }

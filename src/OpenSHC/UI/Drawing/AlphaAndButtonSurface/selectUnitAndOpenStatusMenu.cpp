@@ -26,30 +26,27 @@ namespace UI {
             if (unitIndex <= 0) {
                 return FALSE;
             }
-            if (DAT_UnitsState::instance.units[unitIndex].owner
-                != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+            if (DAT_UnitsState.units[unitIndex].owner != DAT_GameSynchronyState.currentPlayerSlotID) {
                 return FALSE;
             }
-            if (DAT_UnitsState::instance.units[unitIndex].isSelectable_OR_matchTime != 0) {
+            if (DAT_UnitsState.units[unitIndex].isSelectable_OR_matchTime != 0) {
                 return FALSE;
             }
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR
-                || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
+                || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                 return FALSE;
             }
-            if (DAT_GameCore::instance.gamePausedLogical) {
+            if (DAT_GameCore.gamePausedLogical) {
                 return FALSE;
             }
-            if (DAT_UnitsState::instance.units[unitIndex].unitType == OpenSHC::Map::Units::UT_S_TOWER) {
+            if (DAT_UnitsState.units[unitIndex].unitType == OpenSHC::Map::Units::UT_S_TOWER) {
                 return FALSE;
             }
-            MACRO_CALL_MEMBER(
-                OpenSHC::Text::TextEditorState_Func::closeHelpDialogAndReturnToMenu, DAT_TextEditorState::ptr)();
-            DAT_GameCore::instance.buildingandstatusmenuMenuTabToSwitchTo = OpenSHC::UI::Enums::BASMTT_PEASANT;
-            MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
-            DAT_BuildingsState::instance.newSelectedUnitID = unitIndex;
-            DAT_BuildingsState::instance.newSelectedBuildingID = 0;
+            DAT_TextEditorState.closeHelpDialogAndReturnToMenu();
+            DAT_GameCore.buildingandstatusmenuMenuTabToSwitchTo = OpenSHC::UI::Enums::BASMTT_PEASANT;
+            DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
+            DAT_BuildingsState.newSelectedUnitID = unitIndex;
+            DAT_BuildingsState.newSelectedBuildingID = 0;
             return TRUE;
         }
 

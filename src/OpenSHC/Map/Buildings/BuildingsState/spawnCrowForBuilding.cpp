@@ -43,40 +43,33 @@ namespace Map {
                 int const halfSize = this->buildings[buildingID].widthOrHeight / 2;
                 int const microX = (this->buildings[buildingID].x + halfSize) * 8;
                 int const microY = (this->buildings[buildingID].y + halfSize) * 8;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity,
-                    DAT_EntityState::ptr)(0, 0, 0, microX, microY,
-                    DAT_TileMapState::instance
-                        .DefaultHeightLayer[this->buildings[buildingID].currentTilePositionAdjusted],
+                DAT_EntityState.spawnProjectileEntity(0, 0, 0, microX, microY,
+                    DAT_TileMapState.DefaultHeightLayer[this->buildings[buildingID].currentTilePositionAdjusted],
                     microX + 1, microY + 1,
-                    DAT_TileMapState::instance
-                        .DefaultHeightLayer[this->buildings[buildingID].currentTilePositionAdjusted],
+                    DAT_TileMapState.DefaultHeightLayer[this->buildings[buildingID].currentTilePositionAdjusted],
                     OpenSHC::Map::Entities::ET_UNKNOWN_30, 0);
 
                 int t = 0;
                 do {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData,
-                        DAT_TileMapState::ptr)(t, this->buildings[buildingID].widthOrHeight);
-                    int const tile
-                        = DAT_ViewportRenderState::instance
-                              .translationMatrix[this->buildings[buildingID].y + DAT_TileMapState::instance.buildingY]
-                              .addXgetTile
-                        + this->buildings[buildingID].x + DAT_TileMapState::instance.buildingX;
-                    if (DAT_TileMapState::instance.RandomLayer[tile] % 5 == 0) {
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0, 0,
-                            0, (this->buildings[buildingID].x + DAT_TileMapState::instance.buildingX) * 8,
-                            (this->buildings[buildingID].y + DAT_TileMapState::instance.buildingY) * 8,
-                            DAT_TileMapState::instance
+                    DAT_TileMapState.getBuildingSizeIndexMappingData(t, this->buildings[buildingID].widthOrHeight);
+                    int const tile = DAT_ViewportRenderState
+                                         .translationMatrix[this->buildings[buildingID].y + DAT_TileMapState.buildingY]
+                                         .addXgetTile
+                        + this->buildings[buildingID].x + DAT_TileMapState.buildingX;
+                    if (DAT_TileMapState.RandomLayer[tile] % 5 == 0) {
+                        DAT_EntityState.spawnProjectileEntity(0, 0, 0,
+                            (this->buildings[buildingID].x + DAT_TileMapState.buildingX) * 8,
+                            (this->buildings[buildingID].y + DAT_TileMapState.buildingY) * 8,
+                            DAT_TileMapState
                                 .DefaultHeightLayer[this->buildings[buildingID].currentTilePositionAdjusted],
-                            (this->buildings[buildingID].x + DAT_TileMapState::instance.buildingX) * 8 + 1,
-                            (this->buildings[buildingID].y + DAT_TileMapState::instance.buildingY) * 8 + 1,
-                            DAT_TileMapState::instance
+                            (this->buildings[buildingID].x + DAT_TileMapState.buildingX) * 8 + 1,
+                            (this->buildings[buildingID].y + DAT_TileMapState.buildingY) * 8 + 1,
+                            DAT_TileMapState
                                 .DefaultHeightLayer[this->buildings[buildingID].currentTilePositionAdjusted],
-                            OpenSHC::Map::Entities::ET_UNKNOWN_30,
-                            -((DAT_TileMapState::instance.RandomLayer[tile] >> 4) % 20));
+                            OpenSHC::Map::Entities::ET_UNKNOWN_30, -((DAT_TileMapState.RandomLayer[tile] >> 4) % 20));
                     }
                     ++t;
-                } while (t < DAT_TileMapState::instance.constructionTileCount);
+                } while (t < DAT_TileMapState.constructionTileCount);
                 break;
             }
             }

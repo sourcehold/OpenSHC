@@ -17,182 +17,143 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00519990
         void TroopValueState::computeSiegeSpotScores(int attackedPlayerID, int attackingPlayerID)
         {
-            if (DAT_GameState::instance.playerDataArray[attackedPlayerID]
+            if (DAT_GameState.playerDataArray[attackedPlayerID]
                     .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                     .id
                 == 0) {
                 return;
             }
-            DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].someMinimumDistance = 10000;
-            for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].hack2; ++i) {
+            DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].someMinimumDistance = 10000;
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hack2; ++i) {
                 int const cost
-                    = DAT_TileMapState::instance
-                          .SEC_PathfindingCostTileMap1105[attackedPlayerID][DAT_TroopValueState::instance.attackInfo
-                                  .playerInfo[attackingPlayerID - 1]
-                                  .hackValuesArray[i]
-                                  .tile];
-                if (cost
-                    < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].someMinimumDistance) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].someMinimumDistance
-                        = cost;
+                    = DAT_TileMapState.SEC_PathfindingCostTileMap1105
+                          [attackedPlayerID]
+                          [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].tile];
+                if (cost < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].someMinimumDistance) {
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].someMinimumDistance = cost;
                 }
             }
-            DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].hack3 = 0;
-            for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].hack2; ++i) {
-                int const tile = DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
-                                     .hackValuesArray[i]
-                                     .tile;
-                int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                int const cost = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][tile];
-                if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::ifAnyUnitOnSameTileIsLadderInRightDirection,
-                        DAT_UnitsState::ptr)(tile, y)) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score
-                        = 9999;
+            DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hack3 = 0;
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hack2; ++i) {
+                int const tile
+                    = DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].tile;
+                int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+                int const cost = DAT_TileMapState.SEC_PathfindingCostTileMap1105[attackedPlayerID][tile];
+                if (DAT_UnitsState.ifAnyUnitOnSameTileIsLadderInRightDirection(tile, y)) {
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score = 9999;
                 } else if (cost <= 0) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score
-                        = 9999;
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score = 9999;
                 } else {
                     int const minimumDistance
-                        = DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
-                              .someMinimumDistance;
+                        = DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].someMinimumDistance;
                     if (minimumDistance >= 50) {
-                        DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
-                            .hackValuesArray[i]
-                            .score = 9999;
+                        DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score
+                            = 9999;
                     } else if (cost >= minimumDistance + 15) {
-                        DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
-                            .hackValuesArray[i]
-                            .score = 9999;
+                        DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score
+                            = 9999;
                     } else {
-                        DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].hack3++;
-                        DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
-                            .hackValuesArray[i]
-                            .score = cost;
+                        DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hack3++;
+                        DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score
+                            = cost;
                     }
                 }
             }
-            for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].scale2;
-                ++i) {
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].scale2; ++i) {
                 // a local and an if as in the town loop: with the test inside the store, the later loops index the
                 // cost map the other way round
                 int const cost
-                    = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance.attackInfo
-                            .playerInfo[attackingPlayerID - 1]
-                            .currentPlayerID_OR_attackedPlayerID_OR_one][DAT_TroopValueState::instance.attackInfo
-                            .playerInfo[attackingPlayerID - 1]
-                            .scaleValuesArray[i]
-                            .tile];
+                    = DAT_TileMapState.SEC_PathfindingCostTileMap1105
+                          [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1]
+                                  .currentPlayerID_OR_attackedPlayerID_OR_one]
+                          [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].scaleValuesArray[i].tile];
                 if (cost > 5) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].scaleValuesArray[i].score
-                        = 9999;
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].scaleValuesArray[i].score = 9999;
                 } else {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].scaleValuesArray[i].score
-                        = 0;
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].scaleValuesArray[i].score = 0;
                 }
             }
-            for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].town2; ++i) {
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].town2; ++i) {
                 int const cost
-                    = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance.attackInfo
-                            .playerInfo[attackingPlayerID - 1]
-                            .currentPlayerID_OR_attackedPlayerID_OR_one][DAT_TroopValueState::instance.attackInfo
-                            .playerInfo[attackingPlayerID - 1]
-                            .townValuesArray[i]
-                            .tile];
+                    = DAT_TileMapState.SEC_PathfindingCostTileMap1105
+                          [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1]
+                                  .currentPlayerID_OR_attackedPlayerID_OR_one]
+                          [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].townValuesArray[i].tile];
                 if (cost <= 0) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].townValuesArray[i].score
-                        = 100;
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].townValuesArray[i].score = 100;
                 } else {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].townValuesArray[i].score
-                        = cost;
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].townValuesArray[i].score = cost;
                 }
             }
-            DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4 = 10000;
-            for (int i = 0;
-                i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].some1000ArrayIndex_2;
+            DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4 = 10000;
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].some1000ArrayIndex_2;
                 ++i) {
                 int const cost
-                    = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance.attackInfo
-                            .playerInfo[attackingPlayerID - 1]
-                            .currentPlayerID_OR_attackedPlayerID_OR_one][DAT_TroopValueState::instance.attackInfo
-                            .playerInfo[attackingPlayerID - 1]
-                            .gateValuesArray[i]
-                            .tile];
-                if (cost < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4 = cost;
+                    = DAT_TileMapState.SEC_PathfindingCostTileMap1105
+                          [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1]
+                                  .currentPlayerID_OR_attackedPlayerID_OR_one]
+                          [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].tile];
+                if (cost < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4) {
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4 = cost;
                 }
             }
-            for (int i = 0;
-                i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].some1000ArrayIndex_2;
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].some1000ArrayIndex_2;
                 ++i) {
                 int const cost
-                    = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance.attackInfo
-                            .playerInfo[attackingPlayerID - 1]
-                            .currentPlayerID_OR_attackedPlayerID_OR_one][DAT_TroopValueState::instance.attackInfo
-                            .playerInfo[attackingPlayerID - 1]
-                            .gateValuesArray[i]
-                            .tile];
-                if (DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4 > 10) {
+                    = DAT_TileMapState.SEC_PathfindingCostTileMap1105
+                          [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1]
+                                  .currentPlayerID_OR_attackedPlayerID_OR_one]
+                          [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].tile];
+                if (DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4 > 10) {
                     if (cost > 20) {
-                        DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
-                            .gateValuesArray[i]
-                            .score = 9999;
+                        DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score
+                            = 9999;
                     } else {
-                        DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
-                            .gateValuesArray[i]
-                            .score = 0;
+                        DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score = 0;
                     }
                 } else if (cost > 10) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score
-                        = 9999;
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score = 9999;
                 } else {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score
-                        = 0;
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score = 0;
                 }
             }
-            for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].wide2; ++i) {
-                DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].wideValuesArray[i].score
-                    = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance.attackInfo
-                              .playerInfo[attackingPlayerID - 1]
-                              .currentPlayerID_OR_attackedPlayerID_OR_one][DAT_TroopValueState::instance.attackInfo
-                              .playerInfo[attackingPlayerID - 1]
-                              .wideValuesArray[i]
-                              .tile]
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].wide2; ++i) {
+                DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].wideValuesArray[i].score
+                    = DAT_TileMapState.SEC_PathfindingCostTileMap1105
+                            [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1]
+                                    .currentPlayerID_OR_attackedPlayerID_OR_one]
+                            [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].wideValuesArray[i].tile]
                         > 5
                     ? 9999
                     : 0;
             }
-            for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moat2; ++i) {
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moat2; ++i) {
                 int const cost
-                    = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance.attackInfo
-                            .playerInfo[attackingPlayerID - 1]
-                            .currentPlayerID_OR_attackedPlayerID_OR_one][DAT_TroopValueState::instance.attackInfo
-                            .playerInfo[attackingPlayerID - 1]
-                            .moatValuesArray[i]
-                            .tile];
+                    = DAT_TileMapState.SEC_PathfindingCostTileMap1105
+                          [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1]
+                                  .currentPlayerID_OR_attackedPlayerID_OR_one]
+                          [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].tile];
                 if (cost <= 0) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
-                        = 9999;
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score = 9999;
                 } else if (cost <= 10) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
-                        = cost;
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score = cost;
                 } else if (cost <= 15) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
                         = cost * 2;
                 } else if (cost <= 20) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
                         = cost * 3;
                 } else if (cost <= 25) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
                         = cost * 4;
                 } else if (cost <= 50) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
                         = cost * 5;
                 } else if (cost <= 70) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
                         = cost * 6;
                 } else {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
-                        = 9999;
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score = 9999;
                 }
             }
         }

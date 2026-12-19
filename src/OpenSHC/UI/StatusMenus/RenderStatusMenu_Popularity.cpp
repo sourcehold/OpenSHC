@@ -34,100 +34,86 @@ namespace UI {
         int nextRow = 0;
         // the gold and the title's place are read before the draw-buffer store, as the original does (read where
         // they are used, they lose the match)
-        int const gold = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+        int const gold = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                              .currentResources[OpenSHC::Game::Resources::RT_GOLD];
-        int const titleY = DAT_MenuHandlerState::instance.y + 467;
-        int const titleX = DAT_MenuHandlerState::instance.x + 25;
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+        int const titleY = DAT_MenuHandlerState.y + 467;
+        int const titleX = DAT_MenuHandlerState.x + 25;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         // "Popularity"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORTS, 1),
-            titleX, titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 1), titleX, titleY,
+            OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         BOOLEnum const carnival
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                  .areCarnivalUnitsPresent;
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].areCarnivalUnitsPresent;
         if (carnival) {
             ++activeEvents;
             eventRows[0] = nextRow++;
         }
         short const marriage
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                  .currentMarriageBoost;
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentMarriageBoost;
         if (marriage != 0) {
             ++activeEvents;
             eventRows[1] = nextRow++;
         }
         short const jester
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                  .currentJesterBoost;
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentJesterBoost;
         if (jester != 0) {
             ++activeEvents;
             eventRows[2] = nextRow++;
         }
         short const plague
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                  .currentPlaguePenalty;
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentPlaguePenalty;
         if (plague != 0) {
             ++activeEvents;
             eventRows[3] = nextRow++;
         }
         short const lions
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                  .currentLionsPenalty;
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentLionsPenalty;
         if (lions != 0) {
             ++activeEvents;
             eventRows[4] = nextRow++;
         }
         short const bandits
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                  .currentBanditsPenalty;
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentBanditsPenalty;
         if (bandits != 0) {
             ++activeEvents;
             eventRows[5] = nextRow++;
         }
-        short const fire = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                               .currentFirePenalty;
+        short const fire = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentFirePenalty;
         if (fire != 0) {
             ++activeEvents;
             eventRows[6] = nextRow++;
         }
         if (activeEvents > 2) {
-            DAT_GameCore::instance.popularityMessagePageCount = 2;
+            DAT_GameCore.popularityMessagePageCount = 2;
         } else {
-            DAT_GameCore::instance.popularityMessagePageCount = 1;
+            DAT_GameCore.popularityMessagePageCount = 1;
         }
-        if (DAT_GameCore::instance.popularityMessagePage >= DAT_GameCore::instance.popularityMessagePageCount) {
-            DAT_GameCore::instance.popularityMessagePage = 0;
+        if (DAT_GameCore.popularityMessagePage >= DAT_GameCore.popularityMessagePageCount) {
+            DAT_GameCore.popularityMessagePage = 0;
         }
         int total = fire + bandits + lions + plague + jester + marriage;
         if (carnival) {
             total += 400;
         }
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
+        if (DAT_GameCore.popularityMessagePage == 0) {
             // "Food"
             // the text's y and x go through locals, y first, as the original reads them (inline loses the match)
-            int const textY = DAT_MenuHandlerState::instance.y + 475;
-            int const textX = DAT_MenuHandlerState::instance.x + 193;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORTS, 5),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            int const textY = DAT_MenuHandlerState.y + 475;
+            int const textX = DAT_MenuHandlerState.x + 193;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 5), textX, textY,
+                OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         }
         // the food: none for an empty castle, -200 with nothing in stock, else by the rations, plus the variety
         int foodValue;
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .currentPopulation
-            == 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentPopulation == 0) {
             foodValue = 0;
-        } else if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                       .foodTypesInStock
-            == 0) {
+        } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].foodTypesInStock == 0) {
             foodValue = -200;
         } else {
             int const rations
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .rationsSetting;
+                = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting;
             // one compare per value, as the original (`(rations - 2) * 100` loses the match)
             if (rations == 4) {
                 foodValue = 200;
@@ -146,8 +132,7 @@ namespace UI {
             }
         }
         int const foodTypesEaten
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                  .foodTypesCurrentlyEaten;
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].foodTypesCurrentlyEaten;
         // 0 and 1 are tested on their own first, as in the original (without the test, it loses the match)
         if (foodTypesEaten != 0 && foodTypesEaten != 1) {
             if (foodTypesEaten == 2) {
@@ -158,35 +143,28 @@ namespace UI {
                 foodValue += 75;
             }
         }
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_MenuHandlerState::instance.x + 171, DAT_MenuHandlerState::instance.y + 474, foodValue, FALSE);
+        if (DAT_GameCore.popularityMessagePage == 0) {
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_MenuHandlerState.x + 171, DAT_MenuHandlerState.y + 474, foodValue, FALSE);
         }
         total += foodValue;
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
+        if (DAT_GameCore.popularityMessagePage == 0) {
             // "Tax"
-            int const textY = DAT_MenuHandlerState::instance.y + 499;
-            int const textX = DAT_MenuHandlerState::instance.x + 193;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORTS, 6),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            int const textY = DAT_MenuHandlerState.y + 499;
+            int const textX = DAT_MenuHandlerState.x + 193;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 6), textX, textY,
+                OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         }
         // the taxes: a bribe the empty treasury cannot pay counts as no taxes (+25), else by the tax rate
         int taxValue;
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .currentPopulation
-            == 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentPopulation == 0) {
             taxValue = 0;
-        } else if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                       .taxesSliderUI
-                < 3
+        } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSliderUI < 3
             && gold <= 0) {
             taxValue = 25;
         } else {
-            int const taxes
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .taxesSetting;
+            int const taxes = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSetting;
             // one compare per value, as the original (a switch loses the match)
             if (taxes == 0) {
                 taxValue = 175;
@@ -215,30 +193,25 @@ namespace UI {
                 taxValue = -600;
             }
         }
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_MenuHandlerState::instance.x + 171, DAT_MenuHandlerState::instance.y + 498, taxValue, FALSE);
+        if (DAT_GameCore.popularityMessagePage == 0) {
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_MenuHandlerState.x + 171, DAT_MenuHandlerState.y + 498, taxValue, FALSE);
         }
         total += taxValue;
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
+        if (DAT_GameCore.popularityMessagePage == 0) {
             // "Crowding"
-            int const textY = DAT_MenuHandlerState::instance.y + 523;
-            int const textX = DAT_MenuHandlerState::instance.x + 193;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORTS, 7),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            int const textY = DAT_MenuHandlerState.y + 523;
+            int const textX = DAT_MenuHandlerState.x + 193;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 7), textX, textY,
+                OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         }
         // crowding: from 101% of the housing on, down in steps of 50
         int crowdingValue;
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .currentPopulation
-            == 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentPopulation == 0) {
             crowdingValue = 0;
         } else {
-            int const crowding
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .crowding;
+            int const crowding = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].crowding;
             if (crowding <= 100) {
                 crowdingValue = 0;
             } else if (crowding <= 120) {
@@ -253,25 +226,23 @@ namespace UI {
                 crowdingValue = -250;
             }
         }
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_MenuHandlerState::instance.x + 171, DAT_MenuHandlerState::instance.y + 522, crowdingValue, FALSE);
+        if (DAT_GameCore.popularityMessagePage == 0) {
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_MenuHandlerState.x + 171, DAT_MenuHandlerState.y + 522, crowdingValue, FALSE);
         }
         total += crowdingValue;
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
+        if (DAT_GameCore.popularityMessagePage == 0) {
             // "Fear Factor"
-            int const textY = DAT_MenuHandlerState::instance.y + 547;
-            int const textX = DAT_MenuHandlerState::instance.x + 193;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORTS, 12),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            int const textY = DAT_MenuHandlerState.y + 547;
+            int const textX = DAT_MenuHandlerState.x + 193;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 12), textX, textY,
+                OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         }
         // the fear factor: 25 per level, either way; both signs compute the effect in their own branch, as the
         // original does
         int fearValue;
-        int const fear = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                             .fearFactorLevel;
+        int const fear = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel;
         if (fear >= 1) {
             fearValue = fear * 25;
         } else if (fear <= -1) {
@@ -279,25 +250,23 @@ namespace UI {
         } else {
             fearValue = 0;
         }
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_MenuHandlerState::instance.x + 171, DAT_MenuHandlerState::instance.y + 546, fearValue, FALSE);
+        if (DAT_GameCore.popularityMessagePage == 0) {
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_MenuHandlerState.x + 171, DAT_MenuHandlerState.y + 546, fearValue, FALSE);
         }
         total += fearValue;
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
+        if (DAT_GameCore.popularityMessagePage == 0) {
             // "Religion"
-            int const textY = DAT_MenuHandlerState::instance.y + 475;
-            int const textX = DAT_MenuHandlerState::instance.x + 355;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORTS, 10),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            int const textY = DAT_MenuHandlerState.y + 475;
+            int const textX = DAT_MenuHandlerState.x + 355;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 10), textX, textY,
+                OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         }
         // religion: by the share of blessed people, plus a church and a cathedral
         int religionValue;
         int const blessedPercentage
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                  .blessedPeoplePercentage;
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].blessedPeoplePercentage;
         if (blessedPercentage <= 24) {
             religionValue = 0;
         } else if (blessedPercentage <= 49) {
@@ -309,33 +278,28 @@ namespace UI {
         } else {
             religionValue = 200;
         }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID].ownsChurchUnk
-            != 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ownsChurchUnk != 0) {
             religionValue += 25;
         }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .ownsCathedralUnk
-            != 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ownsCathedralUnk != 0) {
             religionValue += 50;
         }
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_MenuHandlerState::instance.x + 333, DAT_MenuHandlerState::instance.y + 474, religionValue, FALSE);
+        if (DAT_GameCore.popularityMessagePage == 0) {
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_MenuHandlerState.x + 333, DAT_MenuHandlerState.y + 474, religionValue, FALSE);
         }
         total += religionValue;
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
+        if (DAT_GameCore.popularityMessagePage == 0) {
             // "Ale coverage"
-            int const textY = DAT_MenuHandlerState::instance.y + 499;
-            int const textX = DAT_MenuHandlerState::instance.x + 355;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORTS, 11),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            int const textY = DAT_MenuHandlerState.y + 499;
+            int const textX = DAT_MenuHandlerState.x + 355;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 11), textX, textY,
+                OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         }
         // ale: by the share of the people the inns reach
         int aleValue;
-        int const aleCoverage = MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::computeAleCoverage,
-            DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID);
+        int const aleCoverage = DAT_GameState.computeAleCoverage(DAT_GameSynchronyState.currentPlayerSlotID);
         // a ladder, as the original (`aleCoverage / 25 * 50` loses the match)
         if (aleCoverage < 25) {
             aleValue = 0;
@@ -348,149 +312,115 @@ namespace UI {
         } else {
             aleValue = 200;
         }
-        if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_MenuHandlerState::instance.x + 333, DAT_MenuHandlerState::instance.y + 498, aleValue, FALSE);
+        if (DAT_GameCore.popularityMessagePage == 0) {
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_MenuHandlerState.x + 333, DAT_MenuHandlerState.y + 498, aleValue, FALSE);
         }
         total += aleValue;
         // the event fields are read again here, as the original does (the counting section's locals lose the match)
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .areCarnivalUnitsPresent
-            && DAT_PopularityMessageLayout::instance[eventRows[0]][0] == DAT_GameCore::instance.popularityMessagePage) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].areCarnivalUnitsPresent
+            && DAT_PopularityMessageLayout[eventRows[0]][0] == DAT_GameCore.popularityMessagePage) {
             // "Fair"
             // y and x through locals, as in the titles (inline loses the match)
-            int const textY = DAT_PopularityMessageLayout::instance[eventRows[0]][2] + DAT_MenuHandlerState::instance.y;
-            int const textX = DAT_PopularityMessageLayout::instance[eventRows[0]][1] + DAT_MenuHandlerState::instance.x;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORTS, 9),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_PopularityMessageLayout::instance[eventRows[0]][1] - 22 + DAT_MenuHandlerState::instance.x,
-                DAT_PopularityMessageLayout::instance[eventRows[0]][2] - 1 + DAT_MenuHandlerState::instance.y, 400,
-                FALSE);
+            int const textY = DAT_PopularityMessageLayout[eventRows[0]][2] + DAT_MenuHandlerState.y;
+            int const textX = DAT_PopularityMessageLayout[eventRows[0]][1] + DAT_MenuHandlerState.x;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 9), textX, textY,
+                OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_PopularityMessageLayout[eventRows[0]][1] - 22 + DAT_MenuHandlerState.x,
+                DAT_PopularityMessageLayout[eventRows[0]][2] - 1 + DAT_MenuHandlerState.y, 400, FALSE);
         }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentMarriageBoost
-                != 0
-            && DAT_PopularityMessageLayout::instance[eventRows[1]][0] == DAT_GameCore::instance.popularityMessagePage) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentMarriageBoost != 0
+            && DAT_PopularityMessageLayout[eventRows[1]][0] == DAT_GameCore.popularityMessagePage) {
             // "Marriage"
             // the row in a local here only, to steer the compiler (no local, or one per block, loses the match)
             int const row = eventRows[1];
-            int const textY = DAT_PopularityMessageLayout::instance[row][2] + DAT_MenuHandlerState::instance.y;
-            int const textX = DAT_PopularityMessageLayout::instance[row][1] + DAT_MenuHandlerState::instance.x;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 149),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_PopularityMessageLayout::instance[row][1] - 22 + DAT_MenuHandlerState::instance.x,
-                DAT_PopularityMessageLayout::instance[row][2] - 1 + DAT_MenuHandlerState::instance.y,
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentMarriageBoost,
-                FALSE);
+            int const textY = DAT_PopularityMessageLayout[row][2] + DAT_MenuHandlerState.y;
+            int const textX = DAT_PopularityMessageLayout[row][1] + DAT_MenuHandlerState.x;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 149), textX,
+                textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_PopularityMessageLayout[row][1] - 22 + DAT_MenuHandlerState.x,
+                DAT_PopularityMessageLayout[row][2] - 1 + DAT_MenuHandlerState.y,
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentMarriageBoost, FALSE);
         }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentJesterBoost
-                != 0
-            && DAT_PopularityMessageLayout::instance[eventRows[2]][0] == DAT_GameCore::instance.popularityMessagePage) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentJesterBoost != 0
+            && DAT_PopularityMessageLayout[eventRows[2]][0] == DAT_GameCore.popularityMessagePage) {
             // "Jester"
-            int const textY = DAT_PopularityMessageLayout::instance[eventRows[2]][2] + DAT_MenuHandlerState::instance.y;
-            int const textX = DAT_PopularityMessageLayout::instance[eventRows[2]][1] + DAT_MenuHandlerState::instance.x;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 150),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_PopularityMessageLayout::instance[eventRows[2]][1] - 22 + DAT_MenuHandlerState::instance.x,
-                DAT_PopularityMessageLayout::instance[eventRows[2]][2] - 1 + DAT_MenuHandlerState::instance.y,
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentJesterBoost,
-                FALSE);
+            int const textY = DAT_PopularityMessageLayout[eventRows[2]][2] + DAT_MenuHandlerState.y;
+            int const textX = DAT_PopularityMessageLayout[eventRows[2]][1] + DAT_MenuHandlerState.x;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 150), textX,
+                textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_PopularityMessageLayout[eventRows[2]][1] - 22 + DAT_MenuHandlerState.x,
+                DAT_PopularityMessageLayout[eventRows[2]][2] - 1 + DAT_MenuHandlerState.y,
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentJesterBoost, FALSE);
         }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentPlaguePenalty
-                != 0
-            && DAT_PopularityMessageLayout::instance[eventRows[3]][0] == DAT_GameCore::instance.popularityMessagePage) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentPlaguePenalty != 0
+            && DAT_PopularityMessageLayout[eventRows[3]][0] == DAT_GameCore.popularityMessagePage) {
             // "Plague"
-            int const textY = DAT_PopularityMessageLayout::instance[eventRows[3]][2] + DAT_MenuHandlerState::instance.y;
-            int const textX = DAT_PopularityMessageLayout::instance[eventRows[3]][1] + DAT_MenuHandlerState::instance.x;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 139),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_PopularityMessageLayout::instance[eventRows[3]][1] - 22 + DAT_MenuHandlerState::instance.x,
-                DAT_PopularityMessageLayout::instance[eventRows[3]][2] - 1 + DAT_MenuHandlerState::instance.y,
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentPlaguePenalty,
-                FALSE);
+            int const textY = DAT_PopularityMessageLayout[eventRows[3]][2] + DAT_MenuHandlerState.y;
+            int const textX = DAT_PopularityMessageLayout[eventRows[3]][1] + DAT_MenuHandlerState.x;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 139), textX,
+                textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_PopularityMessageLayout[eventRows[3]][1] - 22 + DAT_MenuHandlerState.x,
+                DAT_PopularityMessageLayout[eventRows[3]][2] - 1 + DAT_MenuHandlerState.y,
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentPlaguePenalty, FALSE);
         }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentLionsPenalty
-                != 0
-            && DAT_PopularityMessageLayout::instance[eventRows[4]][0] == DAT_GameCore::instance.popularityMessagePage) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentLionsPenalty != 0
+            && DAT_PopularityMessageLayout[eventRows[4]][0] == DAT_GameCore.popularityMessagePage) {
             // "Lion Attack"
-            int const textY = DAT_PopularityMessageLayout::instance[eventRows[4]][2] + DAT_MenuHandlerState::instance.y;
-            int const textX = DAT_PopularityMessageLayout::instance[eventRows[4]][1] + DAT_MenuHandlerState::instance.x;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 145),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_PopularityMessageLayout::instance[eventRows[4]][1] - 22 + DAT_MenuHandlerState::instance.x,
-                DAT_PopularityMessageLayout::instance[eventRows[4]][2] - 1 + DAT_MenuHandlerState::instance.y,
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentLionsPenalty,
-                FALSE);
+            int const textY = DAT_PopularityMessageLayout[eventRows[4]][2] + DAT_MenuHandlerState.y;
+            int const textX = DAT_PopularityMessageLayout[eventRows[4]][1] + DAT_MenuHandlerState.x;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 145), textX,
+                textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_PopularityMessageLayout[eventRows[4]][1] - 22 + DAT_MenuHandlerState.x,
+                DAT_PopularityMessageLayout[eventRows[4]][2] - 1 + DAT_MenuHandlerState.y,
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentLionsPenalty, FALSE);
         }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentBanditsPenalty
-                != 0
-            && DAT_PopularityMessageLayout::instance[eventRows[5]][0] == DAT_GameCore::instance.popularityMessagePage) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentBanditsPenalty != 0
+            && DAT_PopularityMessageLayout[eventRows[5]][0] == DAT_GameCore.popularityMessagePage) {
             // "Bandits"
-            int const textY = DAT_PopularityMessageLayout::instance[eventRows[5]][2] + DAT_MenuHandlerState::instance.y;
-            int const textX = DAT_PopularityMessageLayout::instance[eventRows[5]][1] + DAT_MenuHandlerState::instance.x;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 146),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_PopularityMessageLayout::instance[eventRows[5]][1] - 22 + DAT_MenuHandlerState::instance.x,
-                DAT_PopularityMessageLayout::instance[eventRows[5]][2] - 1 + DAT_MenuHandlerState::instance.y,
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentBanditsPenalty,
-                FALSE);
+            int const textY = DAT_PopularityMessageLayout[eventRows[5]][2] + DAT_MenuHandlerState.y;
+            int const textX = DAT_PopularityMessageLayout[eventRows[5]][1] + DAT_MenuHandlerState.x;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 146), textX,
+                textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_PopularityMessageLayout[eventRows[5]][1] - 22 + DAT_MenuHandlerState.x,
+                DAT_PopularityMessageLayout[eventRows[5]][2] - 1 + DAT_MenuHandlerState.y,
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentBanditsPenalty, FALSE);
         }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentFirePenalty
-                != 0
-            && DAT_PopularityMessageLayout::instance[eventRows[6]][0] == DAT_GameCore::instance.popularityMessagePage) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentFirePenalty != 0
+            && DAT_PopularityMessageLayout[eventRows[6]][0] == DAT_GameCore.popularityMessagePage) {
             // "Fire!"
-            int const textY = DAT_PopularityMessageLayout::instance[eventRows[6]][2] + DAT_MenuHandlerState::instance.y;
-            int const textX = DAT_PopularityMessageLayout::instance[eventRows[6]][1] + DAT_MenuHandlerState::instance.x;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 179),
-                textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-                DAT_PopularityMessageLayout::instance[eventRows[6]][1] - 22 + DAT_MenuHandlerState::instance.x,
-                DAT_PopularityMessageLayout::instance[eventRows[6]][2] - 1 + DAT_MenuHandlerState::instance.y,
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    .currentFirePenalty,
-                FALSE);
+            int const textY = DAT_PopularityMessageLayout[eventRows[6]][2] + DAT_MenuHandlerState.y;
+            int const textX = DAT_PopularityMessageLayout[eventRows[6]][1] + DAT_MenuHandlerState.x;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 179), textX,
+                textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+                DAT_PopularityMessageLayout[eventRows[6]][1] - 22 + DAT_MenuHandlerState.x,
+                DAT_PopularityMessageLayout[eventRows[6]][2] - 1 + DAT_MenuHandlerState.y,
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentFirePenalty, FALSE);
         }
         // "In the coming month"
-        int const monthY = DAT_MenuHandlerState::instance.y + 577;
-        int const monthX = DAT_MenuHandlerState::instance.x + 220;
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORTS, 4),
-            monthX, monthY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-        MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
-            DAT_TextManagerObject::instance.currentXOffset_0x0 + 250 + DAT_MenuHandlerState::instance.x,
-            DAT_MenuHandlerState::instance.y + 577, total, TRUE);
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        int const monthY = DAT_MenuHandlerState.y + 577;
+        int const monthX = DAT_MenuHandlerState.x + 220;
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 4), monthX, monthY,
+            OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+        OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
+            DAT_TextManagerObject.currentXOffset_0x0 + 250 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 577,
+            total, TRUE);
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }
 
 }

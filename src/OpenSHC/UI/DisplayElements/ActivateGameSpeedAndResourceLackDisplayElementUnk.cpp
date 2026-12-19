@@ -14,8 +14,7 @@ namespace UI {
         void ActivateGameSpeedAndResourceLackDisplayElementUnk(
             DisplayElementID elementId, dword elementState, int displayDuration)
         {
-            DisplayElement* const displayElement
-                = MACRO_CALL(OpenSHC::UI::DisplayElements_Func::FindDisplayElementWithID)(elementId);
+            DisplayElement* const displayElement = OpenSHC::UI::DisplayElements::FindDisplayElementWithID(elementId);
             if (displayElement != NULL) {
                 displayElement->elementStateUnk_0xc = elementState;
                 displayElement->displayDuration_0x14 = displayDuration;

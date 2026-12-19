@@ -3437,4 +3437,4 @@ Reusing a parameter for a later coordinate moves that value's spills into the pa
 - `QD_OUT` is a folder name under `build-RelWithDebInfo/batch/`, not a path.
 - Editing a header under `src/precomp/` does **not** rebuild the PCH: `cmake_pch.cxx.obj.d` is empty, so the
   build reports `BUILD_OK`, recompiles nothing that matters and reccmp shows the old code. Delete
-  `build-RelWithDebInfo/CMakeFiles/OpenSHC.dll.dir/cmake_pch.cxx.obj` and `cmake_pch.cxx.pch` first.
+  `build-RelWithDebInfo/CMakeFiles/OpenSHC.exe.dir/cmake_pch.cxx.obj` and `cmake_pch.cxx.pch` first.

@@ -13,7 +13,7 @@ wrote `>= 32`); fix_off_by_one.py rewrites those. A lone `-x` means the original
 something we do not test at all; a run of lines moving together means our blocks are in a
 different order than the original's.
 
-Needs a reccmp run first (reccmp_report.py --run ...) so reccmp/dll/diff.json is current.
+Needs a reccmp run first (reccmp_report.py --run ...) so reccmp/exe/diff.json is current.
 """
 
 import difflib

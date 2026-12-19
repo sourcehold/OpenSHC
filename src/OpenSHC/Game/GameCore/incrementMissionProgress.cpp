@@ -15,7 +15,7 @@ namespace Game {
     void GameCore::incrementMissionProgress()
     {
         ++this->missionNumber1to20;
-        if (!this->unlockAllHistoricalCampaigns && !DAT_GameCore::instance.field_0x74) {
+        if (!this->unlockAllHistoricalCampaigns && !DAT_GameCore.field_0x74) {
             if (this->missionNumber1to20 <= 6) {
                 if (this->missionNumber1to20 > this->scenarioProgress.progressCallToArms) {
                     this->scenarioProgress.progressCallToArms = this->missionNumber1to20;
@@ -34,38 +34,33 @@ namespace Game {
                 }
             }
         }
-        MACRO_CALL_MEMBER(IO::SettingsFileState_Func::writeUserConfig, DAT_SettingsFileState::ptr)();
+        DAT_SettingsFileState.writeUserConfig();
 
-        if (!MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::isValueInRangeOneToTwenty, DAT_MapPropertiesState::ptr)(
-                this->missionNumber1to20)) {
-            MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
-            DAT_GameCore::instance.field_0x74 = 0;
-            DAT_GameCore::instance.unknownAlwaysZero = 0;
+        if (!DAT_MapPropertiesState.isValueInRangeOneToTwenty(this->missionNumber1to20)) {
+            DAT_GameCore.switchToMenuView(UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
+            DAT_GameCore.field_0x74 = 0;
+            DAT_GameCore.unknownAlwaysZero = 0;
             return;
         }
 
-        MACRO_CALL_MEMBER(GameCore_Func::removeJesterAndLadyUnitsInCertainMissions, this)();
-        DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
+        this->removeJesterAndLadyUnitsInCertainMissions();
+        DAT_GameSynchronyState.currentPlayerSlotID = 1;
         int const firstMissionOfCampaign = this->historicCampaignNumber * 5 - 4;
-        if (this->missionNumber1to20 != firstMissionOfCampaign && !DAT_GameCore::instance.field_0x74) {
-            MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
-            DAT_GameCore::instance.field_0x74 = 0;
-            DAT_GameCore::instance.unknownAlwaysZero = 0;
+        if (this->missionNumber1to20 != firstMissionOfCampaign && !DAT_GameCore.field_0x74) {
+            DAT_GameCore.switchToMenuView(UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
+            DAT_GameCore.field_0x74 = 0;
+            DAT_GameCore.unknownAlwaysZero = 0;
             return;
         }
 
-        if (DAT_GameCore::instance.field_0x74 && this->missionNumber1to20 != firstMissionOfCampaign) {
-            MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                UI::Enums::MVT_HISTORIC_MISSION_PICTURE, 0);
+        if (DAT_GameCore.field_0x74 && this->missionNumber1to20 != firstMissionOfCampaign) {
+            DAT_GameCore.switchToMenuView(UI::Enums::MVT_HISTORIC_MISSION_PICTURE, 0);
         } else {
-            MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                UI::Enums::MVT_HISTORIC_CAMPAIGN_INTRO, 0);
+            DAT_GameCore.switchToMenuView(UI::Enums::MVT_HISTORIC_CAMPAIGN_INTRO, 0);
         }
-        DAT_GameCore::instance.gameSuspended = 0;
-        DAT_GameCore::instance.field_0x74 = 0;
-        DAT_GameCore::instance.unknownAlwaysZero = 0;
+        DAT_GameCore.gameSuspended = 0;
+        DAT_GameCore.field_0x74 = 0;
+        DAT_GameCore.unknownAlwaysZero = 0;
     }
 
 }

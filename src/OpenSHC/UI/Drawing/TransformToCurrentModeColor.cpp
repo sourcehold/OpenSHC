@@ -14,7 +14,7 @@ namespace UI {
     {
         char _redShift;
         char _greenShift;
-        if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_555) {
+        if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_555) {
             _greenShift = 3;
             _redShift = 10;
         } else {

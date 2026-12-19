@@ -21,41 +21,36 @@ namespace Map {
         {
             /* clear selected units */
             int _selectedCount = 0;
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+            DAT_LowLevelMemory.fillMemory_ByteValue(
                 sizeof(this->selectedUnitsBitFlags), 0, this->selectedUnitsBitFlags);
-            for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                ++DAT_CurrentUnitSlotID::instance) {
-                if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
+            for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
+                if (this->units[DAT_CurrentUnitSlotID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].dying) {
+                if (this->units[DAT_CurrentUnitSlotID].dying) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].owner
-                    != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                if (this->units[DAT_CurrentUnitSlotID].owner != DAT_GameSynchronyState.currentPlayerSlotID) {
                     continue;
                 }
-                if (!this->units[DAT_CurrentUnitSlotID::instance].isSelected) {
+                if (!this->units[DAT_CurrentUnitSlotID].isSelected) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].ifSelectedThenPlayerID
-                        == DAT_GameSynchronyState::instance.currentPlayerSlotID
-                    && DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+                if (this->units[DAT_CurrentUnitSlotID].ifSelectedThenPlayerID
+                        == DAT_GameSynchronyState.currentPlayerSlotID
+                    && DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                     continue;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToSelected, DAT_TribesState::ptr)(
-                    DAT_CurrentUnitSlotID::instance);
+                DAT_TribesState.addUnitToSelected(DAT_CurrentUnitSlotID);
                 ++_selectedCount;
             }
             if (_selectedCount == 0) {
                 return 0;
             }
-            int const tribeID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::getAvailableTribeID,
-                DAT_TribesState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID);
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = tribeID;
-            DAT_TribesState::instance.DAT_CurrentTribeID = tribeID;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_UNITS_SELECT);
+            int const tribeID = DAT_TribesState.getAvailableTribeID(DAT_GameSynchronyState.currentPlayerSlotID);
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = tribeID;
+            DAT_TribesState.DAT_CurrentTribeID = tribeID;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNITS_SELECT);
             return _selectedCount;
         }
 

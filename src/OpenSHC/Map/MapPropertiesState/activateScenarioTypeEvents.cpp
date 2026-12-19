@@ -15,13 +15,12 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7930
     void MapPropertiesState::activateScenarioTypeEvents()
     {
-        for (int i = 0; i < DAT_MapPropertiesState::instance.eventsCount; ++i) {
-            if (DAT_MapPropertiesState::instance.scenarioEvents[i].header.tl_type == 3) {
-                int const eventType
-                    = DAT_MapPropertiesState::instance.scenarioEvents[i].data.scenario.scenarioEventType;
+        for (int i = 0; i < DAT_MapPropertiesState.eventsCount; ++i) {
+            if (DAT_MapPropertiesState.scenarioEvents[i].header.tl_type == 3) {
+                int const eventType = DAT_MapPropertiesState.scenarioEvents[i].data.scenario.scenarioEventType;
                 if (eventType == SET_LOSE || eventType == SET_LOSE_AND_MESSAGE || eventType == SET_WIN
                     || eventType == SET_WIN_AND_MESSAGE) {
-                    DAT_MapPropertiesState::instance.scenarioEvents[i].header.done = 1;
+                    DAT_MapPropertiesState.scenarioEvents[i].header.done = 1;
                 }
             }
         }

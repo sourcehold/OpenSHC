@@ -23,14 +23,12 @@ namespace Map {
         BOOLEnum PathFindingState::findPathUsingClimbingWithHeightMargin16(
             uint x, uint y, uint x2, uint y2, int budget, BOOLEnum continueSearch)
         {
-            bool const onMap = x <= MC_MAP_XY_LIMIT_MIN_1 && y <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            bool const onMap = DAT_ViewportRenderState.xyAreValid(x, y);
             if (!onMap) {
                 return FALSE;
             }
             if (x2 != -1) {
-                bool const targetOnMap = x2 <= MC_MAP_XY_LIMIT_MIN_1 && y2 <= MC_MAP_XY_LIMIT_MIN_1
-                    && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] != 0;
+                bool const targetOnMap = DAT_ViewportRenderState.xyAreValid(x2, y2);
                 if (!targetOnMap) {
                     return FALSE;
                 }
@@ -39,8 +37,8 @@ namespace Map {
                 ++this->searchGeneration;
                 if (Enums::PFC_SEARCH_GENERATION_LIMIT < this->searchGeneration) {
                     this->searchGeneration = 1;
-                    MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                        sizeof(DAT_TileMapState::instance.WalkLayer), 0, &DAT_TileMapState::instance.WalkLayer[0]);
+                    DAT_LowLevelMemory.fillMemory_ByteValue(
+                        sizeof(DAT_TileMapState.WalkLayer), 0, &DAT_TileMapState.WalkLayer[0]);
                 }
                 this->searchQueue.writeIndex = 1;
                 this->searchQueue.readIndex = 0;
@@ -48,23 +46,22 @@ namespace Map {
             }
             this->searchQueue.yQueue[0] = y;
             this->searchQueue.xQueue[0] = x;
-            this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
-                = this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
+            this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+            DAT_TileMapState.CertainPathLayer[this->searchQueue.tilesQueue[0]] = this->searchQueue.currentDistance;
+            DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             // assigned in each arm: a default of 0 and one if reads lower
             uint targetTile;
             if (x2 == -1) {
                 targetTile = 0;
             } else {
-                targetTile = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
+                targetTile = DAT_ViewportRenderState.translationMatrix[y2].addXgetTile + x2;
             }
             // a while: the read index steps and wraps at the end of the body
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile == targetTile) {
                     // both counters through the global, as the original addresses them
-                    ++DAT_PathFindingState::instance.searchMatchCounter;
+                    ++DAT_PathFindingState.searchMatchCounter;
                     return TRUE;
                 }
                 if (this->searchQueue.readIndex >= budget) {
@@ -76,26 +73,25 @@ namespace Map {
                 }
                 int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                this->searchQueue.currentDistance = DAT_TileMapState.CertainPathLayer[_tile];
                 if (this->searchQueue.currentDistance > 120) {
                     break;
                 }
-                int const _height = DAT_TileMapState::instance.HeightLayer[_tile];
-                uint const _logic = DAT_TileMapState::instance.LogicLayer[_tile];
+                int const _height = DAT_TileMapState.HeightLayer[_tile];
+                uint const _logic = DAT_TileMapState.LogicLayer[_tile];
                 for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
-                    int const _candidate
-                        = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
-                    if (DAT_TileMapState::instance.WalkLayer[_candidate] == this->searchGeneration) {
+                    int const _candidate = DAT_TileMapState.directionTranslationMatrix[_y][_direction] + _tile;
+                    if (DAT_TileMapState.WalkLayer[_candidate] == this->searchGeneration) {
                         continue;
                     }
-                    if ((DAT_TileMapState::instance.PathLinkageLayer[_tile]
-                            & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction])
+                    if ((DAT_TileMapState.PathLinkageLayer[_tile]
+                            & DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[_direction])
                         == 0) {
                         // without a linkage bit: a climb between heights at most 16 apart, never from a wall
                         if ((_logic & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                             continue;
                         }
-                        uint const _candidateLogic = DAT_TileMapState::instance.LogicLayer[_candidate];
+                        uint const _candidateLogic = DAT_TileMapState.LogicLayer[_candidate];
                         if ((_logic & LogicHelpers::L_MOAT) != 0) {
                             if ((_candidateLogic & (LogicHelpers::L_STAIRS | LogicHelpers::L_MOAT)) == 0
                                 && (_candidateLogic
@@ -110,28 +106,25 @@ namespace Map {
                         } else if ((_candidateLogic & LogicHelpers::L_MOAT) == 0) {
                             continue;
                         }
-                        int _candidateHeight = DAT_TileMapState::instance.HeightLayer[_candidate];
+                        int _candidateHeight = DAT_TileMapState.HeightLayer[_candidate];
                         if ((_candidateLogic & LogicHelpers::L_KEEP_NON_MANOR_HOUSE) != 0) {
                             // a local: read in the call, its push comes from another register
-                            int const _keepID = DAT_TileMapState::instance.BuildingLayer[_candidate];
-                            _candidateHeight
-                                += MACRO_CALL_MEMBER(Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                    DAT_BuildingsState::ptr)(_keepID);
+                            int const _keepID = DAT_TileMapState.BuildingLayer[_candidate];
+                            _candidateHeight += DAT_BuildingsState.getBuildingHeightForBuildingID(_keepID);
                         }
                         if (_height > _candidateHeight + 16 || _height < _candidateHeight - 16) {
                             // both tiles' buildings first: a gatehouse on either side counts 90 lower
-                            int const _candidateBuilding = DAT_TileMapState::instance.BuildingLayer[_candidate];
-                            int const _building = DAT_TileMapState::instance.BuildingLayer[_tile];
+                            int const _candidateBuilding = DAT_TileMapState.BuildingLayer[_candidate];
+                            int const _building = DAT_TileMapState.BuildingLayer[_tile];
                             int _heightOffset = 0;
-                            if (DAT_BuildingsState::instance.buildings[_candidateBuilding].buildingType
+                            if (DAT_BuildingsState.buildings[_candidateBuilding].buildingType
                                     == Buildings::BT_GATEHOUSELARGE
-                                || DAT_BuildingsState::instance.buildings[_candidateBuilding].buildingType
+                                || DAT_BuildingsState.buildings[_candidateBuilding].buildingType
                                     == Buildings::BT_GATEHOUSESMALL) {
                                 _candidateHeight -= 90;
                             } else {
-                                if (DAT_BuildingsState::instance.buildings[_building].buildingType
-                                        != Buildings::BT_GATEHOUSELARGE
-                                    && DAT_BuildingsState::instance.buildings[_building].buildingType
+                                if (DAT_BuildingsState.buildings[_building].buildingType != Buildings::BT_GATEHOUSELARGE
+                                    && DAT_BuildingsState.buildings[_building].buildingType
                                         != Buildings::BT_GATEHOUSESMALL) {
                                     continue;
                                 }
@@ -143,14 +136,12 @@ namespace Map {
                             }
                         }
                     }
-                    DAT_TileMapState::instance.CertainPathLayer[_candidate] = this->searchQueue.currentDistance + 1;
-                    DAT_TileMapState::instance.WalkLayer[_candidate] = this->searchGeneration;
+                    DAT_TileMapState.CertainPathLayer[_candidate] = this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState.WalkLayer[_candidate] = this->searchGeneration;
                     this->searchQueue.xQueue[this->searchQueue.writeIndex]
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.xOffset
-                        + _x;
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].short_.xOffset + _x;
                     this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
-                        + _y;
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset + _y;
                     this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _candidate;
                     ++this->searchQueue.writeIndex;
                     if (MC_MAP_TILES_COUNT <= this->searchQueue.writeIndex) {
@@ -162,7 +153,7 @@ namespace Map {
                     this->searchQueue.readIndex = 0;
                 }
             }
-            ++DAT_PathFindingState::instance.searchNonmatchCount;
+            ++DAT_PathFindingState.searchNonmatchCount;
             return FALSE;
         }
 

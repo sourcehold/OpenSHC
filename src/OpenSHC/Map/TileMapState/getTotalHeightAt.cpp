@@ -40,23 +40,22 @@ namespace Map {
         uint const logic = this->LogicLayer[tile];
         if ((logic & L_KEEP_NON_MANOR_HOUSE) != 0) {
             int const buildingID = this->BuildingLayer[tile];
-            extra = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                DAT_BuildingsState::ptr)(buildingID);
+            extra = DAT_BuildingsState.getBuildingHeightForBuildingID(buildingID);
             for (int i = 0; i < CD_UPPER_LIMIT; i++) {
-                if (this->BuildingLayer[DAT_TileMapState::instance.directionTranslationMatrix[DAT_ViewportRenderState::
-                                                instance.tileTranslationMatrix_YComponent[tile]][i]
+                if (this->BuildingLayer[DAT_TileMapState.directionTranslationMatrix[DAT_ViewportRenderState
+                                                .tileTranslationMatrix_YComponent[tile]][i]
                         + tile]
                     != buildingID) {
                     exposed = TRUE;
                     break;
                 }
             }
-            if (playerID != 0 && DAT_BuildingsState::instance.buildings[buildingID].owner != playerID) {
+            if (playerID != 0 && DAT_BuildingsState.buildings[buildingID].owner != playerID) {
                 exposed = FALSE;
             }
         } else if ((logic & L_BUILDING) != 0) {
             int const buildingID = this->BuildingLayer[tile];
-            int const type = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
+            int const type = DAT_BuildingsState.buildings[buildingID].buildingType;
             switch (type) {
             case OpenSHC::Map::Buildings::BT_TOWER:
             case OpenSHC::Map::Buildings::BT_TOWER1:
@@ -64,9 +63,7 @@ namespace Map {
             case OpenSHC::Map::Buildings::BT_TOWER3:
             case OpenSHC::Map::Buildings::BT_TOWER4:
             case OpenSHC::Map::Buildings::BT_TOWER5:
-                extra = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                            DAT_BuildingsState::ptr)(buildingID)
-                    + 20;
+                extra = DAT_BuildingsState.getBuildingHeightForBuildingID(buildingID) + 20;
                 exposed = TRUE;
                 break;
             case OpenSHC::Map::Buildings::BT_MANORHOUSE:
@@ -74,14 +71,11 @@ namespace Map {
             case OpenSHC::Map::Buildings::BT_STRONGHOLD:
             case OpenSHC::Map::Buildings::BT_KEEPFOUR:
             case OpenSHC::Map::Buildings::BT_KEEPFIVE:
-                extra = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                    DAT_BuildingsState::ptr)(buildingID);
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                    != OpenSHC::Map::Buildings::BT_MANORHOUSE) {
+                extra = DAT_BuildingsState.getBuildingHeightForBuildingID(buildingID);
+                if (DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_MANORHOUSE) {
                     for (int i = 0; i < CD_UPPER_LIMIT; i++) {
-                        if (this->BuildingLayer[DAT_TileMapState::instance
-                                                    .directionTranslationMatrix[DAT_ViewportRenderState::instance
-                                                            .tileTranslationMatrix_YComponent[tile]][i]
+                        if (this->BuildingLayer[DAT_TileMapState.directionTranslationMatrix[DAT_ViewportRenderState
+                                                        .tileTranslationMatrix_YComponent[tile]][i]
                                 + tile]
                             != buildingID) {
                             exposed = TRUE;
@@ -92,24 +86,23 @@ namespace Map {
                 break;
             case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
             case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
-                extra = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                    DAT_BuildingsState::ptr)(buildingID);
+                extra = DAT_BuildingsState.getBuildingHeightForBuildingID(buildingID);
                 exposed = TRUE;
                 break;
             default:
-                extra = DAT_BuildingDefinedData::instance.BuildingHeights[type];
+                extra = DAT_BuildingDefinedData.BuildingHeights[type];
                 break;
             }
-            if (playerID != 0 && DAT_BuildingsState::instance.buildings[buildingID].owner != playerID) {
+            if (playerID != 0 && DAT_BuildingsState.buildings[buildingID].owner != playerID) {
                 exposed = FALSE;
             }
         } else if ((logic & L_ROCKY) != 0 && (logic & L_WALL_OR_GATEHOUSE) == 0) {
             int organism = this->OrganismLayer[tile];
             if (organism >= OLC_ROCK_ID_OFFSET) {
                 organism -= OLC_ROCK_ID_OFFSET;
-                if (DAT_LandscapeState::instance.rocks[organism].type >= RT_4X4_A) {
+                if (DAT_LandscapeState.rocks[organism].type >= RT_4X4_A) {
                     extra = 70;
-                } else if (DAT_LandscapeState::instance.rocks[organism].type >= RT_3X3_A) {
+                } else if (DAT_LandscapeState.rocks[organism].type >= RT_3X3_A) {
                     extra = 50;
                 }
             }
@@ -131,30 +124,29 @@ namespace Map {
         } else if (this->BuildingLayer[tile] != 0) {
             int const buildingID = this->BuildingLayer[tile];
             extra = 30;
-            if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                    == OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
-                || DAT_BuildingsState::instance.buildings[buildingID].buildingType
+            if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
+                || DAT_BuildingsState.buildings[buildingID].buildingType
                     == OpenSHC::Map::Buildings::BT_GATEHOUSESMALL) {
                 int first;
                 int second;
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingVariation == 80) {
+                if (DAT_BuildingsState.buildings[buildingID].buildingVariation == 80) {
                     first = CD_EAST;
                     second = CD_WEST;
                 } else {
                     first = CD_NORTH;
                     second = CD_SOUTH;
                 }
-                int const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                if (this->BuildingLayer[DAT_TileMapState::instance.directionTranslationMatrix[tileY][first] + tile]
+                int const tileY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+                if (this->BuildingLayer[DAT_TileMapState.directionTranslationMatrix[tileY][first] + tile]
                     != buildingID) {
                     exposed = TRUE;
                 }
-                if (this->BuildingLayer[DAT_TileMapState::instance.directionTranslationMatrix[tileY][second] + tile]
+                if (this->BuildingLayer[DAT_TileMapState.directionTranslationMatrix[tileY][second] + tile]
                     != buildingID) {
                     exposed = TRUE;
                 }
             }
-            if (playerID != 0 && DAT_BuildingsState::instance.buildings[buildingID].owner != playerID) {
+            if (playerID != 0 && DAT_BuildingsState.buildings[buildingID].owner != playerID) {
                 exposed = FALSE;
             }
         }

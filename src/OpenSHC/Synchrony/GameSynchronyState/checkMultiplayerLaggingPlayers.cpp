@@ -24,16 +24,16 @@ namespace Synchrony {
             return;
         }
         if (this->shouldSendAnnouncementUnk) {
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, this)(Synchrony::GCT_UNKNOWN_93);
+            this->queueCommand(Synchrony::GCT_UNKNOWN_93);
             this->shouldSendAnnouncementUnk = FALSE;
         }
         if ((!this->syncStatus) && (!this->saveRelated)) {
-            if (MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+            if (DAT_GameCore.getAreWeInAInGameMenu()) {
                 // Only when every other player in the game has reported in.
                 BOOLEnum allReported = TRUE;
                 for (int player = 0; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && player != DAT_GameSynchronyState::instance.currentPlayerSlotID
+                        && player != DAT_GameSynchronyState.currentPlayerSlotID
                         && this->connectionLagInfoArray[player].checkFor0 == 0) {
                         allReported = FALSE;
                     }
@@ -42,19 +42,17 @@ namespace Synchrony {
                     DWORD const now = timeGetTime();
                     for (int player = 0; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
-                            && player != DAT_GameSynchronyState::instance.currentPlayerSlotID
+                            && player != DAT_GameSynchronyState.currentPlayerSlotID
                             && this->connectionLagInfoArray[player].time != 0) {
                             if (15000 < (int)(now - this->connectionLagInfoArray[player].time) && this->isHost
                                 && this->laggingPlayerIDUnk == 0) {
                                 this->DAT_GameCommandParam0 = player;
                                 this->laggingPlayerIDUnk = player;
-                                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, this)(
-                                    Synchrony::GCT_UNKNOWN_98);
+                                this->queueCommand(Synchrony::GCT_UNKNOWN_98);
                             }
                             if (60000 < (int)(now - this->connectionLagInfoArray[player].time)) {
                                 this->kickDueToLagStatusUnk = 62;
-                                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::removePlayerFromLobby, this)(
-                                    player);
+                                this->removePlayerFromLobby(player);
                             }
                         }
                     }
@@ -63,11 +61,11 @@ namespace Synchrony {
             DWORD const currentTime = timeGetTime();
             if (1800 < (int)(currentTime - this->otherTime1)) {
                 this->otherTime1 = currentTime;
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendSyncPacket126, this)();
+                this->sendSyncPacket126();
             }
             if (180 <= (int)(currentTime - this->now2)) {
                 this->now2 = currentTime;
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendSomeMultiplayerSyncMessageWithType, this)(0);
+                this->sendSomeMultiplayerSyncMessageWithType(0);
                 if (0 < this->syncRelatedCountdown) {
                     --this->syncRelatedCountdown;
                 }

@@ -13,35 +13,34 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00536690
         uint UnitsState::getFirstSelectedSiegeEngineID()
         {
-            int _currentPlayer = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-            for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                ++DAT_CurrentUnitSlotID::instance) {
-                if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
+            int _currentPlayer = DAT_GameSynchronyState.currentPlayerSlotID;
+            for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
+                if (this->units[DAT_CurrentUnitSlotID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].dying) {
+                if (this->units[DAT_CurrentUnitSlotID].dying) {
                     continue;
                 }
-                if (!this->units[DAT_CurrentUnitSlotID::instance].isSelected) {
+                if (!this->units[DAT_CurrentUnitSlotID].isSelected) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].owner != _currentPlayer) {
+                if (this->units[DAT_CurrentUnitSlotID].owner != _currentPlayer) {
                     return 0;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].unitType == OpenSHC::Map::Units::UT_S_CATAPULT) {
-                    return DAT_CurrentUnitSlotID::instance;
+                if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_S_CATAPULT) {
+                    return DAT_CurrentUnitSlotID;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
-                    return DAT_CurrentUnitSlotID::instance;
+                if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
+                    return DAT_CurrentUnitSlotID;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].unitType == OpenSHC::Map::Units::UT_S_MANGONEL) {
-                    return DAT_CurrentUnitSlotID::instance;
+                if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_S_MANGONEL) {
+                    return DAT_CurrentUnitSlotID;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].unitType == OpenSHC::Map::Units::UT_S_BALLISTA) {
-                    return DAT_CurrentUnitSlotID::instance;
+                if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_S_BALLISTA) {
+                    return DAT_CurrentUnitSlotID;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].unitType == OpenSHC::Map::Units::UT_S_FBALLISTA) {
-                    return DAT_CurrentUnitSlotID::instance;
+                if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_S_FBALLISTA) {
+                    return DAT_CurrentUnitSlotID;
                 }
             }
             return 0;

@@ -3,10 +3,10 @@
 	"tasks": [
 		{
 			"type": "cmake",
-			"label": "CMake: Prepare OpenSHC.dll Debug",
+			"label": "CMake: Prepare OpenSHC.exe Debug",
 			"command": "build",
 			"targets": [
-				"OpenSHC.dll.deploy"
+				"OpenSHC.exe.debug"
 			],
 			"preset": "Debug",
 			"group": "build"

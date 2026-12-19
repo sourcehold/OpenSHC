@@ -14,7 +14,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004A9EB0
     MenuModal* MenuModalComposition::findModalMenu(MenuModalType menuModalID)
     {
-        for (MenuModal* modal = DAT_ModalMenuArrayPointerToStackTop::instance; modal != NULL;
+        for (MenuModal* modal = DAT_ModalMenuArrayPointerToStackTop; modal != NULL;
             modal = modal->pointerToNextModalMenu) {
             if (modal->menuModalID == menuModalID) {
                 return modal;

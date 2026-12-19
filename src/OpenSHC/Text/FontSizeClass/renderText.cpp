@@ -19,33 +19,31 @@ namespace Text {
         int _xPos = xPos;
         int _yPos = yPos;
 
-        Rendering::Colors::RGB15 const fillColor = MACRO_CALL_MEMBER(
-            UI::Drawing::TextureRenderCore_Func::transformBGR24ToScreenColor, DAT_TextureRenderCoreObject::ptr)(color);
+        Rendering::Colors::RGB15 const fillColor = DAT_TextureRenderCoreObject.transformBGR24ToScreenColor(color);
         Rendering::Enums::RenderTarget const _drawBufferTempUnk
-            = (Rendering::Enums::RenderTarget)DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue;
+            = (Rendering::Enums::RenderTarget)DAT_TextureRenderCoreObject.drawBufferChoiceValue;
 
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = DAT_TextManagerObject::instance.textSurfaceTarget;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = DAT_TextManagerObject.textSurfaceTarget;
 
         if (this->fontStartImageId_0x8 == -1) {
-            this->fontStartImageId_0x8
-                = GMFirstPictureIndex::instance[this->fontGmID_0x0] + this->numberOfFontStartInGm_0x4 - 1;
+            this->fontStartImageId_0x8 = GMFirstPictureIndex[this->fontGmID_0x0] + this->numberOfFontStartInGm_0x4 - 1;
         }
 
         for (int i = 0; i < textLength; ++i) {
             byte const currentChar = text[i];
 
             int imageSeqId
-                = DAT_TextInputDefinedData::instance
-                      .CharToImageSeqIDMapping[DAT_TextManagerObject::instance.alternativeCodePageUsedUnk][currentChar];
+                = DAT_TextInputDefinedData
+                      .CharToImageSeqIDMapping[DAT_TextManagerObject.alternativeCodePageUsedUnk][currentChar];
 
-            if (_xPos + this->whiteSpaceWidth_0x1c * 5 > DAT_TextManagerObject::instance.textClipMin
-                && _xPos < DAT_TextManagerObject::instance.textClipMax) {
+            if (_xPos + this->whiteSpaceWidth_0x1c * 5 > DAT_TextManagerObject.textClipMin
+                && _xPos < DAT_TextManagerObject.textClipMax) {
 
                 if (imageSeqId == -1) {
                     if (currentChar >= ' ') {
-                        if (DAT_TextManagerObject::instance.helpTextLinkActive) {
+                        if (DAT_TextManagerObject.helpTextLinkActive) {
                             int const lineY = this->baselineOffset_0x10 + _yPos + 2;
-                            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                            DAT_PencilRenderCore.drawLine(
                                 _xPos, lineY, _xPos + this->whiteSpaceWidth_0x1c, lineY, fillColor);
                         }
                         _xPos += this->whiteSpaceWidth_0x1c;
@@ -56,11 +54,10 @@ namespace Text {
 
                 } else {
                     imageSeqId += this->fontStartImageId_0x8;
-                    MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderTextChar,
-                        DAT_TextureRenderCoreObject::ptr)(_xPos, this->baselineOffset_0x10 + _yPos, imageSeqId,
+                    DAT_TextureRenderCoreObject.renderTextChar(_xPos, this->baselineOffset_0x10 + _yPos, imageSeqId,
                         (FontRenderType)this->renderType_0xc, this->lineHeight_0x14, fillColor, blendStrength);
-                    _xPos += DAT_GMImageHeaders::instance.imh[imageSeqId].width + this->letterSpacing_0x18
-                        + DAT_TextureRenderCoreObject::instance.mbr_0x6c;
+                    _xPos += DAT_GMImageHeaders.imh[imageSeqId].width + this->letterSpacing_0x18
+                        + DAT_TextureRenderCoreObject.mbr_0x6c;
                 }
             } else if (imageSeqId == -1) {
                 if (currentChar >= ' ') {
@@ -70,12 +67,12 @@ namespace Text {
                     _xPos = xPos;
                 }
             } else {
-                _xPos += DAT_GMImageHeaders::instance.imh[this->fontStartImageId_0x8 + imageSeqId].width
-                    + this->letterSpacing_0x18;
+                _xPos
+                    += DAT_GMImageHeaders.imh[this->fontStartImageId_0x8 + imageSeqId].width + this->letterSpacing_0x18;
             }
         }
 
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = _drawBufferTempUnk;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = _drawBufferTempUnk;
         return _xPos;
     }
 

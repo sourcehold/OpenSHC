@@ -22,7 +22,7 @@ namespace Map {
                 if (this->units[unitID].dying) {
                     continue;
                 }
-                if (this->units[unitID].owner != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                if (this->units[unitID].owner != DAT_GameSynchronyState.currentPlayerSlotID) {
                     continue;
                 }
                 if (!this->units[unitID].isSelected) {

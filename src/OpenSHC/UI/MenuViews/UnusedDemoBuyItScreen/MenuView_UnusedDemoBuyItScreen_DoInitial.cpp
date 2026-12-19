@@ -18,42 +18,36 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00426600
         void UnusedDemoBuyItScreen::MenuView_UnusedDemoBuyItScreen_DoInitial()
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0,
-                0, DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
-                COL_BLACK::instance.shortValue);
+            DAT_PencilRenderCore.drawColorBox(
+                0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
             // the picture and the menu sit 24 pixels further right at 800x600
             int offset = 0;
-            INT_00b960e0::instance = 0;
-            if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
+            INT_00b960e0 = 0;
+            if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                 offset = 24;
-                INT_00b960e0::instance = 24;
+                INT_00b960e0 = 24;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                DAT_TextureRenderCoreObject::ptr)(0,
-                (DAT_WindowAndDirectDraw::instance.resolutionX
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
-                        / 2
+            DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(0,
+                (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2
                     + offset,
-                (DAT_WindowAndDirectDraw::instance.resolutionY
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
-                    / 2);
+                (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height) / 2);
             // each arm sets the menu position itself, as in the original (and MenuView_BuildingAndStatusMenu_DoInitial)
-            if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
-                int const y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-                int const x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 24;
-                Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+            if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
+                int const y = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+                int const x = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 24;
+                Menu* const menu = DAT_MenuHandlerState.currentMenu;
                 menu->yPosition = y;
                 menu->xPosition = x;
-                DAT_MenuHandlerState::instance.x = x;
-                DAT_MenuHandlerState::instance.y = y;
+                DAT_MenuHandlerState.x = x;
+                DAT_MenuHandlerState.y = y;
             } else {
-                int const y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-                int const x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-                Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+                int const y = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+                int const x = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+                Menu* const menu = DAT_MenuHandlerState.currentMenu;
                 menu->yPosition = y;
                 menu->xPosition = x;
-                DAT_MenuHandlerState::instance.x = x;
-                DAT_MenuHandlerState::instance.y = y;
+                DAT_MenuHandlerState.x = x;
+                DAT_MenuHandlerState.y = y;
             }
         }
 

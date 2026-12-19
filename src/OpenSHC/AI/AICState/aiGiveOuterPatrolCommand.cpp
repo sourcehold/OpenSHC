@@ -15,7 +15,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D28B0
     void AICState::aiGiveOuterPatrolCommand(int playerID)
     {
-        int aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
+        int aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (aiType == 0)
             return;
         int aicIndex = aiType - 1;
@@ -24,66 +24,61 @@ namespace AI {
         if (groupsCount <= 0)
             return;
 
-        DAT_GameState::instance.playerDataArray[playerID].outerPatrolRallyDelayTracker++;
-        if (DAT_GameState::instance.playerDataArray[playerID].outerPatrolRallyDelayTracker
+        DAT_GameState.playerDataArray[playerID].outerPatrolRallyDelayTracker++;
+        if (DAT_GameState.playerDataArray[playerID].outerPatrolRallyDelayTracker
             < this->aics[aicIndex].OuterPatrolRallyDelay)
             return;
-        DAT_GameState::instance.playerDataArray[playerID].outerPatrolRallyDelayTracker = 0;
+        DAT_GameState.playerDataArray[playerID].outerPatrolRallyDelayTracker = 0;
 
         for (; i < groupsCount; i++) {
-            int tribeID
-                = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_PAT_Unk + i];
-            DAT_TribesState::instance.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
+            int tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_PAT_Unk + i];
+            DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
             if (tribeID == 0)
                 continue;
-            if (DAT_TribesState::instance.tribes[tribeID].uid
-                != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_PAT_Unk])
+            if (DAT_TribesState.tribes[tribeID].uid
+                != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_PAT_Unk])
                 continue;
-            if (DAT_TribesState::instance.tribes[tribeID].percentageMovingUnk > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageMovingUnk > 10)
                 continue;
-            if (DAT_TribesState::instance.tribes[tribeID].percentageShootingUnk > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageShootingUnk > 10)
                 continue;
-            if (DAT_TribesState::instance.tribes[tribeID].percentageAttackingUnk > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageAttackingUnk > 10)
                 continue;
 
             int tile;
             if (this->aics[aicIndex].OuterPatrolGroupsMove == 0) {
-                int buildingID
-                    = MACRO_CALL_MEMBER(AICState_Func::selectBuildingFromAListOfBuildingTypes, this)(playerID);
+                int buildingID = this->selectBuildingFromAListOfBuildingTypes(playerID);
                 if (buildingID == 0)
                     continue;
-                tile = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX
-                    + DAT_ViewportRenderState::instance
-                          .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY]
+                tile = DAT_BuildingsState.buildings[buildingID].buildingEntryX
+                    + DAT_ViewportRenderState.translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
                           .addXgetTile;
             } else {
-                int buildingID = MACRO_CALL_MEMBER(AICState_Func::getTargetableBuildingForPlayerID, this)(playerID, i);
+                int buildingID = this->getTargetableBuildingForPlayerID(playerID, i);
                 if (buildingID != 0) {
-                    tile = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX
-                        + DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY]
+                    tile = DAT_BuildingsState.buildings[buildingID].buildingEntryX
+                        + DAT_ViewportRenderState
+                              .translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
                               .addXgetTile;
                 } else {
-                    buildingID
-                        = MACRO_CALL_MEMBER(AICState_Func::selectBuildingFromAListOfBuildingTypes, this)(playerID);
+                    buildingID = this->selectBuildingFromAListOfBuildingTypes(playerID);
                     if (buildingID == 0)
                         continue;
-                    tile = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX
-                        + DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY]
+                    tile = DAT_BuildingsState.buildings[buildingID].buildingEntryX
+                        + DAT_ViewportRenderState
+                              .translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
                               .addXgetTile;
                 }
             }
             if (tile == 0)
                 continue;
 
-            int y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-            int x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-            if (MACRO_CALL_MEMBER(AICState_Func::canNavigateUnitsFromTileToTargetTile, this)(tribeID, tile))
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::commandUnitsToLocation, DAT_TribesState::ptr)(
-                    tribeID, x, y, 0);
+            int y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+            int x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
+            if (this->canNavigateUnitsFromTileToTargetTile(tribeID, tile))
+                DAT_TribesState.commandUnitsToLocation(tribeID, x, y, 0);
             else
-                MACRO_CALL_MEMBER(AICState_Func::sendUnitsToCampfire, this)(tribeID, playerID);
+                this->sendUnitsToCampfire(tribeID, playerID);
         }
     }
 }

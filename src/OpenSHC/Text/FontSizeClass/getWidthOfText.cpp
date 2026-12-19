@@ -14,23 +14,21 @@ namespace Text {
         int _currentLineWidthUnk = 0;
         int _maxSingleLineWidth = -1;
 
-        int pendingFirstGlyphAdjustUnk = DAT_TextManagerObject::instance.field_0x24;
-        if (DAT_TextManagerObject::instance.field_0x24 <= DAT_TextManagerObject::instance.field_0x28) {
-            pendingFirstGlyphAdjustUnk = DAT_TextManagerObject::instance.field_0x28;
+        int pendingFirstGlyphAdjustUnk = DAT_TextManagerObject.field_0x24;
+        if (DAT_TextManagerObject.field_0x24 <= DAT_TextManagerObject.field_0x28) {
+            pendingFirstGlyphAdjustUnk = DAT_TextManagerObject.field_0x28;
         }
 
         int firstGlyphAdjustImageIdUnk = 0;
         if (this->fontStartImageId_0x8 == -1) {
-            this->fontStartImageId_0x8
-                = GMFirstPictureIndex::instance[this->fontGmID_0x0] - 1 + this->numberOfFontStartInGm_0x4;
+            this->fontStartImageId_0x8 = GMFirstPictureIndex[this->fontGmID_0x0] - 1 + this->numberOfFontStartInGm_0x4;
         }
 
         for (int _textIndex = 0; _textIndex < length; ++_textIndex) {
             byte _char = text[_textIndex];
 
-            int imageID
-                = DAT_TextInputDefinedData::instance
-                      .CharToImageSeqIDMapping[DAT_TextManagerObject::instance.alternativeCodePageUsedUnk][_char];
+            int imageID = DAT_TextInputDefinedData
+                              .CharToImageSeqIDMapping[DAT_TextManagerObject.alternativeCodePageUsedUnk][_char];
             if (imageID == -1) {
                 if (_char >= ' ') {
                     _currentLineWidthUnk += this->whiteSpaceWidth_0x1c;
@@ -53,13 +51,11 @@ namespace Text {
 
                     if (firstGlyphAdjustImageIdUnk != 0) {
                         _currentLineWidthUnk += 3
-                            + DAT_GMImageHeaders::instance
-                                  .imh[GMFirstPictureIndex::instance[156] + firstGlyphAdjustImageIdUnk - 1]
-                                  .width
-                            - DAT_GMImageHeaders::instance.imh[imageID].width - this->letterSpacing_0x18;
+                            + DAT_GMImageHeaders.imh[GMFirstPictureIndex[156] + firstGlyphAdjustImageIdUnk - 1].width
+                            - DAT_GMImageHeaders.imh[imageID].width - this->letterSpacing_0x18;
                     }
                 }
-                _currentLineWidthUnk += DAT_GMImageHeaders::instance.imh[imageID].width + this->letterSpacing_0x18;
+                _currentLineWidthUnk += DAT_GMImageHeaders.imh[imageID].width + this->letterSpacing_0x18;
             }
         }
         if (_currentLineWidthUnk <= _maxSingleLineWidth) {

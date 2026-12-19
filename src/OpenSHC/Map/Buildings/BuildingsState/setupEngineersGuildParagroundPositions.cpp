@@ -17,11 +17,11 @@ namespace Map {
         void BuildingsState::setupEngineersGuildParagroundPositions(int playerID)
         {
             int paradeGroundID = 0;
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations), 0,
-                DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations);
-            DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocationsTotal = 0;
-            if (DAT_GameState::instance.playerDataArray[playerID]
+            DAT_LowLevelMemory.fillMemory_ByteValue(
+                sizeof(DAT_GameState.playerDataArray[playerID].engineersParadegroundLocations), 0,
+                DAT_GameState.playerDataArray[playerID].engineersParadegroundLocations);
+            DAT_GameState.playerDataArray[playerID].engineersParadegroundLocationsTotal = 0;
+            if (DAT_GameState.playerDataArray[playerID]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                     .id
                 <= 0) {
@@ -38,14 +38,14 @@ namespace Map {
             if (paradeGroundID == 0) {
                 return;
             }
-            DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocationsTotal = 25;
+            DAT_GameState.playerDataArray[playerID].engineersParadegroundLocationsTotal = 25;
             int const x = this->buildings[paradeGroundID].x;
             int const y = this->buildings[paradeGroundID].y;
             for (int i = 0; i < 25; ++i) {
-                DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations[i].x
-                    = DAT_BuildingDefinedData::instance.EngineersParagroundOffsets[i].x + x;
-                DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations[i].y
-                    = DAT_BuildingDefinedData::instance.EngineersParagroundOffsets[i].y + y;
+                DAT_GameState.playerDataArray[playerID].engineersParadegroundLocations[i].x
+                    = DAT_BuildingDefinedData.EngineersParagroundOffsets[i].x + x;
+                DAT_GameState.playerDataArray[playerID].engineersParadegroundLocations[i].y
+                    = DAT_BuildingDefinedData.EngineersParagroundOffsets[i].y + y;
             }
         }
 

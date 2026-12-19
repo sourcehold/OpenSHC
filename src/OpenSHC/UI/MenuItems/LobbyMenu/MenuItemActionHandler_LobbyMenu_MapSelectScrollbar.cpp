@@ -14,62 +14,58 @@ namespace UI {
         void LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectScrollbar(
             int unused, int scrollbarEvent, int* minValue, int* maxValue, int* currentValue)
         {
-            if (DAT_00b960dc::instance != 0 && scrollbarEvent != 1) {
+            if (DAT_00b960dc != 0 && scrollbarEvent != 1) {
                 return;
             }
             switch (scrollbarEvent) {
             case 1:
                 // the list shows 8 rows
                 *minValue = 0;
-                *maxValue = DAT_GameSynchronyState::instance.DAT_MapSelectionTotalNumber - 8;
-                *currentValue = DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
+                *maxValue = DAT_GameSynchronyState.DAT_MapSelectionTotalNumber - 8;
+                *currentValue = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset;
                 return;
             case 2:
             case 3:
-                if (*currentValue == DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset) {
+                if (*currentValue == DAT_GameSynchronyState.DAT_MapSelectionScrollOffset) {
                     return;
                 }
-                DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset = *currentValue;
-                if (DAT_GameSynchronyState::instance.isHost) {
-                    MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
+                DAT_GameSynchronyState.DAT_MapSelectionScrollOffset = *currentValue;
+                if (DAT_GameSynchronyState.isHost) {
+                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
                 }
                 return;
             case 4:
                 *minValue = 0;
-                *maxValue = DAT_GameSynchronyState::instance.DAT_MapSelectionTotalNumber - 8;
-                if (*currentValue == DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset) {
+                *maxValue = DAT_GameSynchronyState.DAT_MapSelectionTotalNumber - 8;
+                if (*currentValue == DAT_GameSynchronyState.DAT_MapSelectionScrollOffset) {
                     return;
                 }
-                *currentValue = DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
-                if (DAT_GameSynchronyState::instance.isHost) {
-                    MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
+                *currentValue = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset;
+                if (DAT_GameSynchronyState.isHost) {
+                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
                 }
                 return;
             case 7:
                 *currentValue = 6;
                 return;
             case 5:
-                if (DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset > 0) {
-                    --DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
-                    if (DAT_GameSynchronyState::instance.isHost) {
-                        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
+                if (DAT_GameSynchronyState.DAT_MapSelectionScrollOffset > 0) {
+                    --DAT_GameSynchronyState.DAT_MapSelectionScrollOffset;
+                    if (DAT_GameSynchronyState.isHost) {
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
                     }
                 }
-                *currentValue = DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
+                *currentValue = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset;
                 return;
             case 6:
-                if (DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset
-                    < DAT_GameSynchronyState::instance.DAT_MapSelectionTotalNumber - 8) {
-                    ++DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
-                    if (DAT_GameSynchronyState::instance.isHost) {
-                        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
+                if (DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
+                    < DAT_GameSynchronyState.DAT_MapSelectionTotalNumber - 8) {
+                    ++DAT_GameSynchronyState.DAT_MapSelectionScrollOffset;
+                    if (DAT_GameSynchronyState.isHost) {
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
                     }
                 }
-                *currentValue = DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
+                *currentValue = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset;
                 return;
             }
         }

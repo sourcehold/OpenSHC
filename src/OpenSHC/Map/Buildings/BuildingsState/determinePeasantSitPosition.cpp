@@ -16,17 +16,15 @@ namespace Map {
             if (availablePeasants >= 24) {
                 availablePeasants = 23;
             }
-            int const centerX = DAT_BuildingsState::instance.buildings[campfireID].x + 3;
-            int const centerY = DAT_BuildingsState::instance.buildings[campfireID].y + 3;
-            int const tile = DAT_BuildingsState::instance.buildings[campfireID].tileRefs[availablePeasants];
-            int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-            int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
+            int const centerX = DAT_BuildingsState.buildings[campfireID].x + 3;
+            int const centerY = DAT_BuildingsState.buildings[campfireID].y + 3;
+            int const tile = DAT_BuildingsState.buildings[campfireID].tileRefs[availablePeasants];
+            int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+            int const x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
             this->campfireSpotY = y;
             this->campfireSpotX = x;
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::calculatePreferredRelativeOrientation,
-                DAT_DirectionAlgorithmState::ptr)(x, y, centerX, centerY);
-            this->campfireSpotOrientation = DAT_DirectionAlgorithmState::instance.orientation;
+            DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(x, y, centerX, centerY);
+            this->campfireSpotOrientation = DAT_DirectionAlgorithmState.orientation;
             return TRUE;
         }
 

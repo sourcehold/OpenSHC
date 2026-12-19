@@ -8,7 +8,7 @@ namespace OpenSHC {
 namespace Random {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0046A740
-    void RNG::setTimeBasedSeed() { this->seed = MACRO_CALL(OpenSHC::OS_Func::__time64)((__time64_t*)0); }
+    void RNG::setTimeBasedSeed() { this->seed = OpenSHC::OS::__time64((__time64_t*)0); }
 
 }
 }

@@ -24,80 +24,61 @@ namespace Map {
         void UnitsState::playerMakeUnitSelection(int playerID, int tribeID)
         {
             this->unitCountOfSelection[playerID] = 0;
-            for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                ++DAT_CurrentUnitSlotID::instance) {
-                if (this->units[DAT_CurrentUnitSlotID::instance].logicalState == OpenSHC::Map::Units::ULS_NORMAL
-                    && !this->units[DAT_CurrentUnitSlotID::instance].dying
-                    && this->units[DAT_CurrentUnitSlotID::instance].owner == playerID
-                    && MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::unitIsSelectedByPlayer,
-                        DAT_TribesState::ptr)(DAT_CurrentUnitSlotID::instance)) {
-                    this->units[DAT_CurrentUnitSlotID::instance].ifSelectedThenPlayerID = playerID;
-                    this->units[DAT_CurrentUnitSlotID::instance].selectionRelatedFlag = 1;
+            for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
+                if (this->units[DAT_CurrentUnitSlotID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
+                    && !this->units[DAT_CurrentUnitSlotID].dying && this->units[DAT_CurrentUnitSlotID].owner == playerID
+                    && DAT_TribesState.unitIsSelectedByPlayer(DAT_CurrentUnitSlotID)) {
+                    this->units[DAT_CurrentUnitSlotID].ifSelectedThenPlayerID = playerID;
+                    this->units[DAT_CurrentUnitSlotID].selectionRelatedFlag = 1;
                     ++this->unitCountOfSelection[playerID];
                 }
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::snapshotSelectionTribeAndComputeStance,
-                DAT_TribesState::ptr)(playerID);
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::removeSelectedUnitsFromTheirCurrentTribes,
-                DAT_TribesState::ptr)(playerID);
-            int _newTribeID = MACRO_CALL_MEMBER(
-                OpenSHC::Map::Units::TribesState_Func::createPlayerTribe, DAT_TribesState::ptr)(playerID, 1, tribeID);
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitsToTribeAndComputeMovementSpeed,
-                DAT_TribesState::ptr)(playerID, _newTribeID);
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::importStoredInfoFromSlot0, DAT_TribesState::ptr)(
-                playerID, _newTribeID);
-            if (DAT_TribesState::instance.tribes[_newTribeID].owner
-                != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
+            DAT_TribesState.snapshotSelectionTribeAndComputeStance(playerID);
+            DAT_TribesState.removeSelectedUnitsFromTheirCurrentTribes(playerID);
+            int _newTribeID = DAT_TribesState.createPlayerTribe(playerID, 1, tribeID);
+            DAT_TribesState.addUnitsToTribeAndComputeMovementSpeed(playerID, _newTribeID);
+            DAT_TribesState.importStoredInfoFromSlot0(playerID, _newTribeID);
+            if (DAT_TribesState.tribes[_newTribeID].owner != DAT_GameSynchronyState.currentPlayerSlotID) {
+                DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
                 return;
             }
-            UnitType _unitType = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::getMajoritySelectedUnitType,
-                DAT_TribesState::ptr)(_newTribeID, NULL);
+            UnitType _unitType = DAT_TribesState.getMajoritySelectedUnitType(_newTribeID, NULL);
             if (_unitType == OpenSHC::Map::Units::UT_S_CATAPULT || _unitType == OpenSHC::Map::Units::UT_S_TOWER
                 || _unitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM || _unitType == OpenSHC::Map::Units::UT_S_SHIELD
                 || _unitType == OpenSHC::Map::Units::UT_S_BALLISTA || _unitType == OpenSHC::Map::Units::UT_S_FBALLISTA
                 || _unitType == OpenSHC::Map::Units::UT_S_TREBUCHET
                 || _unitType == OpenSHC::Map::Units::UT_S_MANGONEL) {
-                int _siegeEngineUnitID = DAT_TribesState::instance.tribes[_newTribeID].selectionTargetUnitID;
-                int _remainingEngineers
-                    = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getRemainingRequiredEngineers,
-                        DAT_UnitsState::ptr)(_siegeEngineUnitID);
+                int _siegeEngineUnitID = DAT_TribesState.tribes[_newTribeID].selectionTargetUnitID;
+                int _remainingEngineers = DAT_UnitsState.getRemainingRequiredEngineers(_siegeEngineUnitID);
                 if (_remainingEngineers > 0) {
-                    if (DAT_UnitsState::instance.units[_siegeEngineUnitID]
+                    if (DAT_UnitsState.units[_siegeEngineUnitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                             == 0
                         || _remainingEngineers > 3) {
-                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(
-                            14);
+                        DAT_SFXState.playUnitSpeechEffect(14);
                     } else if (_remainingEngineers == 1) {
-                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(
-                            11);
+                        DAT_SFXState.playUnitSpeechEffect(11);
                     } else if (_remainingEngineers == 2) {
-                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(
-                            12);
+                        DAT_SFXState.playUnitSpeechEffect(12);
                     } else if (_remainingEngineers == 3) {
-                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(
-                            13);
+                        DAT_SFXState.playUnitSpeechEffect(13);
                     }
-                    DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
+                    DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
                     return;
                 }
                 if (_unitType == OpenSHC::Map::Units::UT_S_CATAPULT
                     || _unitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
-                    if ((DAT_UnitsState::instance.units[_siegeEngineUnitID].unitType
-                                == OpenSHC::Map::Units::UT_S_CATAPULT
-                            || DAT_UnitsState::instance.units[_siegeEngineUnitID].unitType
-                                == OpenSHC::Map::Units::UT_S_TREBUCHET)
-                        && DAT_UnitsState::instance.units[_siegeEngineUnitID].stoneAmmunition < 1) {
-                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
-                            OpenSHC::Audio::SFX::SEID_RESOURCE_NEED25);
-                        DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
+                    if ((DAT_UnitsState.units[_siegeEngineUnitID].unitType == OpenSHC::Map::Units::UT_S_CATAPULT
+                            || DAT_UnitsState.units[_siegeEngineUnitID].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET)
+                        && DAT_UnitsState.units[_siegeEngineUnitID].stoneAmmunition < 1) {
+                        DAT_SFXState.playSpeechSFX(OpenSHC::Audio::SFX::SEID_RESOURCE_NEED25);
+                        DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
                         return;
                     }
                 }
             }
-            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(_unitType, 0);
-            DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
+            DAT_SFXState.playUnitSpeech(_unitType, 0);
+            DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
         }
 
     }

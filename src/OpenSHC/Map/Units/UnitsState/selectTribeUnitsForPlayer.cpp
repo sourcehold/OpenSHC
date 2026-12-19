@@ -11,9 +11,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00536190
         void UnitsState::selectTribeUnitsForPlayer(int playerID, int tribeID)
         {
-            for (int indexInTribe = 0; indexInTribe < DAT_TribesState::instance.tribes[tribeID].size;) {
-                int unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe,
-                    DAT_TribesState::ptr)(tribeID, indexInTribe++);
+            for (int indexInTribe = 0; indexInTribe < DAT_TribesState.tribes[tribeID].size;) {
+                int unitID = DAT_TribesState.getUnitIDForIndexInTribe(tribeID, indexInTribe++);
                 this->units[unitID].ifSelectedThenPlayerID = playerID;
                 ++this->unitCountOfSelection[playerID];
             }

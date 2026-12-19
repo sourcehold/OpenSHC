@@ -20,16 +20,16 @@ namespace Map {
             // continue the search results where the last call stopped, while they belong to the same search;
             // without a hit the first queued tile is the result
             int _result = 0;
-            int const _generation = DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]];
-            int _index = DAT_TribesState::instance.ALG_ResultTileIndex;
+            int const _generation = DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]];
+            int _index = DAT_TribesState.ALG_ResultTileIndex;
             int* _pTile = &this->searchQueue.tilesQueue[_index];
             int _tile;
             do {
                 _tile = *_pTile;
-                int const _distance = DAT_TileMapState::instance.CertainPathLayer[_tile];
-                int const _tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_tile];
+                int const _distance = DAT_TileMapState.CertainPathLayer[_tile];
+                int const _tileY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_tile];
                 if (_distance > 0
-                    && (abs(_tile - DAT_ViewportRenderState::instance.translationMatrix[_tileY].addXgetTile - x)
+                    && (abs(_tile - DAT_ViewportRenderState.translationMatrix[_tileY].addXgetTile - x)
                            + abs(_tileY - y))
                             % modulo
                         == 0
@@ -42,13 +42,12 @@ namespace Map {
                 if (_index > 4000) {
                     break;
                 }
-            } while (DAT_TileMapState::instance.WalkLayer[_tile] == _generation);
+            } while (DAT_TileMapState.WalkLayer[_tile] == _generation);
             int const _resultTile = this->searchQueue.tilesQueue[_result];
-            DAT_TribesState::instance.ALG_ResultY = this->searchQueue.yQueue[_result];
-            DAT_TribesState::instance.ALG_ResultX = _resultTile
-                - DAT_ViewportRenderState::instance.translationMatrix[DAT_TribesState::instance.ALG_ResultY]
-                      .addXgetTile;
-            DAT_TribesState::instance.ALG_ResultTileIndex = _result;
+            DAT_TribesState.ALG_ResultY = this->searchQueue.yQueue[_result];
+            DAT_TribesState.ALG_ResultX
+                = _resultTile - DAT_ViewportRenderState.translationMatrix[DAT_TribesState.ALG_ResultY].addXgetTile;
+            DAT_TribesState.ALG_ResultTileIndex = _result;
             return _resultTile;
         }
 

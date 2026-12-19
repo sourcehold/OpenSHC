@@ -30,7 +30,7 @@ namespace UI {
         }
         this->destination2 = (short*)destination;
         this->destination = NULL;
-        Menu_OverlaySlider::instance.one = 1;
+        Menu_OverlaySlider.one = 1;
         this->textGroup = -1;
         this->textIndex = -1;
         this->sliderCallbackFunction = callbackFunction;

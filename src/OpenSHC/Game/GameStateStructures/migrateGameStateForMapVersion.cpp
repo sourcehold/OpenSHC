@@ -27,169 +27,153 @@ namespace Game {
     void GameStateStructures::migrateGameStateForMapVersion(
         PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
     {
-        if (DAT_GameCore::instance.gameMode_2 == GM_SKIRMISH_AND_MULTIPLAYER
-            && DAT_GameCore::instance.isSkirmishTrail == TRUE
-            && DAT_GameCore::instance.currentTrailType == TT_EXTREME) {
-            DAT_GameCore::instance.isSkirmishTrail = FALSE;
-            DAT_GameCore::instance.currentTrailType = TT_FIRST_EDITION;
+        if (DAT_GameCore.gameMode_2 == GM_SKIRMISH_AND_MULTIPLAYER && DAT_GameCore.isSkirmishTrail == TRUE
+            && DAT_GameCore.currentTrailType == TT_EXTREME) {
+            DAT_GameCore.isSkirmishTrail = FALSE;
+            DAT_GameCore.currentTrailType = TT_FIRST_EDITION;
         }
-        MACRO_CALL(OpenSHC::Game_Func::VersionUpgradeValidateLadyAndJesterUnitRefs)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::recountStablesAndHorses, this)();
+        OpenSHC::Game::VersionUpgradeValidateLadyAndJesterUnitRefs();
+        this->recountStablesAndHorses();
         if (receivedMapVersion >= 154) {
-            MACRO_CALL_MEMBER(
-                Map::MapPropertiesState_Func::pruneInvalidEventTriggerLinks, DAT_MapPropertiesState::ptr)();
+            DAT_MapPropertiesState.pruneInvalidEventTriggerLinks();
         }
         if (receivedMapVersion != packagerMapVersion) {
             if (receivedMapVersion < 144) {
-                MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::clearActiveClimbDataOfType6And7,
-                    DAT_PathFindingState::ptr)();
+                DAT_PathFindingState.clearActiveClimbDataOfType6And7();
             }
             if (receivedMapVersion < 122) {
-                MACRO_CALL(OpenSHC::Game_Func::VersionUpgradeInitPopularityAndRecruitableDefaults)();
+                OpenSHC::Game::VersionUpgradeInitPopularityAndRecruitableDefaults();
             }
             if (receivedMapVersion < 123) {
-                MACRO_CALL(OpenSHC::Game_Func::VersionUpgradeResetTeams)();
+                OpenSHC::Game::VersionUpgradeResetTeams();
             }
             if (receivedMapVersion < 127) {
                 for (int buildingType = 0; buildingType < 100; ++buildingType) {
-                    DAT_MapPropertiesState::instance.buildingAvailability[buildingType] = 1;
+                    DAT_MapPropertiesState.buildingAvailability[buildingType] = 1;
                 }
             }
             if (receivedMapVersion < 130) {
-                DAT_GameState::instance.mapAndTime.populationIndex = 0;
-                memset(DAT_GameState::instance.mapAndTime.lionLocationsXY, 0,
-                    sizeof(DAT_GameState::instance.mapAndTime.lionLocationsXY));
-                DAT_GameState::instance.mapAndTime.animalSpawnSlotCursor = 0;
-                DAT_GameState::instance.mapAndTime.unitLadyRelated = 0;
-                DAT_GameState::instance.mapAndTime.unitJesterRelated = 0;
+                DAT_GameState.mapAndTime.populationIndex = 0;
+                memset(DAT_GameState.mapAndTime.lionLocationsXY, 0, sizeof(DAT_GameState.mapAndTime.lionLocationsXY));
+                DAT_GameState.mapAndTime.animalSpawnSlotCursor = 0;
+                DAT_GameState.mapAndTime.unitLadyRelated = 0;
+                DAT_GameState.mapAndTime.unitJesterRelated = 0;
             }
             if (receivedMapVersion < 133) {
                 for (int unitID = 1; unitID < 2500; ++unitID) {
-                    if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
-                        && DAT_UnitsState::instance.units[unitID].unitType != (UnitType)0) {
-                        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::assignNameToUnit, DAT_UnitsState::ptr)(unitID);
+                    if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
+                        && DAT_UnitsState.units[unitID].unitType != (UnitType)0) {
+                        DAT_UnitsState.assignNameToUnit(unitID);
                     }
                 }
                 for (int index = 0; index < 32; ++index) {
-                    DAT_GameState::instance.mapAndTime.scenarioEventTimers[index] = 0;
+                    DAT_GameState.mapAndTime.scenarioEventTimers[index] = 0;
                 }
             }
             if (receivedMapVersion < 135) {
                 // the four ten-entry arrays are reset together, exactly as the original binary does
                 for (int index = 0; index < 10; ++index) {
-                    DAT_GameState::instance.mapAndTime.field_0x8[index] = 0;
-                    DAT_GameState::instance.mapAndTime.field_0x30[index] = 0;
-                    DAT_GameState::instance.mapAndTime.playerKeepTile[index] = -1;
-                    DAT_GameState::instance.mapAndTime.field_0x80[index] = -1;
+                    DAT_GameState.mapAndTime.field_0x8[index] = 0;
+                    DAT_GameState.mapAndTime.field_0x30[index] = 0;
+                    DAT_GameState.mapAndTime.playerKeepTile[index] = -1;
+                    DAT_GameState.mapAndTime.field_0x80[index] = -1;
                 }
             }
             if (receivedMapVersion < 136) {
-                DAT_GameState::instance.mapAndTime.gameEventRelatedCountdown = 0;
-                DAT_GameState::instance.mapAndTime.unk_signpostDistance = 30;
+                DAT_GameState.mapAndTime.gameEventRelatedCountdown = 0;
+                DAT_GameState.mapAndTime.unk_signpostDistance = 30;
             }
             if (receivedMapVersion < 138) {
                 for (int playerID = 1; playerID < 9; ++playerID) {
-                    DAT_GameState::instance.playerDataArray[playerID].aiHoldBackTicks = -1000;
+                    DAT_GameState.playerDataArray[playerID].aiHoldBackTicks = -1000;
                 }
             }
             if (receivedMapVersion < 139) {
                 for (int playerID = 1; playerID < 9; ++playerID) {
                     int cowCount = 0;
-                    DAT_GameState::instance.playerDataArray[playerID].availableCows = 0;
+                    DAT_GameState.playerDataArray[playerID].availableCows = 0;
                     int siegeEngineCount = 0;
                     for (int unitID = 1; unitID < 2500; ++unitID) {
-                        if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
-                            && DAT_UnitsState::instance.units[unitID].unitType != (UnitType)0
-                            && DAT_UnitsState::instance.units[unitID].owner == playerID) {
-                            if (DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_COW) {
+                        if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
+                            && DAT_UnitsState.units[unitID].unitType != (UnitType)0
+                            && DAT_UnitsState.units[unitID].owner == playerID) {
+                            if (DAT_UnitsState.units[unitID].unitType == Map::Units::UT_COW) {
                                 ++cowCount;
                             }
-                            if (DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_S_CATAPULT
-                                || DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_S_TREBUCHET) {
+                            if (DAT_UnitsState.units[unitID].unitType == Map::Units::UT_S_CATAPULT
+                                || DAT_UnitsState.units[unitID].unitType == Map::Units::UT_S_TREBUCHET) {
                                 ++siegeEngineCount;
                             }
                         }
                     }
-                    if (DAT_GameState::instance.playerDataArray[playerID]
-                            .buildingEntryInfos[Player::Enums::BEIE_KEEP]
-                            .id
-                        != 0) {
-                        DAT_GameState::instance.playerDataArray[playerID].availableCows = cowCount;
+                    if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id != 0) {
+                        DAT_GameState.playerDataArray[playerID].availableCows = cowCount;
                     } else {
-                        DAT_GameState::instance.playerDataArray[playerID].availableCows = siegeEngineCount;
+                        DAT_GameState.playerDataArray[playerID].availableCows = siegeEngineCount;
                     }
                 }
             }
             if (receivedMapVersion < 141) {
                 for (int index = 0; index < 10; ++index) {
-                    DAT_GameState::instance.mapAndTime.field_0x8[index]
-                        = DAT_GameState::instance.mapAndTime.field3124_0x26d4[index];
-                    DAT_GameState::instance.mapAndTime.field_0x30[index]
-                        = DAT_GameState::instance.mapAndTime.field3134_0x26fc[index];
-                    DAT_GameState::instance.mapAndTime.playerKeepTile[index]
-                        = DAT_GameState::instance.mapAndTime.field3144_0x2724[index];
-                    DAT_GameState::instance.mapAndTime.field_0x80[index]
-                        = DAT_GameState::instance.mapAndTime.field3154_0x274c[index];
+                    DAT_GameState.mapAndTime.field_0x8[index] = DAT_GameState.mapAndTime.field3124_0x26d4[index];
+                    DAT_GameState.mapAndTime.field_0x30[index] = DAT_GameState.mapAndTime.field3134_0x26fc[index];
+                    DAT_GameState.mapAndTime.playerKeepTile[index] = DAT_GameState.mapAndTime.field3144_0x2724[index];
+                    DAT_GameState.mapAndTime.field_0x80[index] = DAT_GameState.mapAndTime.field3154_0x274c[index];
                 }
             }
-            if (receivedMapVersion < 143 && DAT_GameCore::instance.gameMode_2 == GM_CAMPAIGN_MISSION) {
+            if (receivedMapVersion < 143 && DAT_GameCore.gameMode_2 == GM_CAMPAIGN_MISSION) {
                 for (int unitID = 1; unitID < 2500; ++unitID) {
-                    if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
-                        && ((DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_JESTER
-                                && DAT_GameState::instance.mapAndTime.unitJesterRelated == 0)
-                            || (DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_LADY
-                                && DAT_GameState::instance.mapAndTime.unitLadyRelated == 0))) {
-                        DAT_UnitsState::instance.units[unitID].logicalState = Map::Units::ULS_REMOVE;
+                    if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
+                        && ((DAT_UnitsState.units[unitID].unitType == Map::Units::UT_JESTER
+                                && DAT_GameState.mapAndTime.unitJesterRelated == 0)
+                            || (DAT_UnitsState.units[unitID].unitType == Map::Units::UT_LADY
+                                && DAT_GameState.mapAndTime.unitLadyRelated == 0))) {
+                        DAT_UnitsState.units[unitID].logicalState = Map::Units::ULS_REMOVE;
                     }
                 }
             }
             if (receivedMapVersion < 148) {
                 for (int playerID = 1; playerID < 9; ++playerID) {
                     for (int foodType = 0; foodType < 4; ++foodType) {
-                        DAT_GameState::instance.playerDataArray[playerID].isFoodTypeBanned[foodType] = 0;
+                        DAT_GameState.playerDataArray[playerID].isFoodTypeBanned[foodType] = 0;
                     }
                 }
             }
             if (receivedMapVersion < 153) {
-                MACRO_CALL_MEMBER(
-                    Map::MapPropertiesState_Func::resetEuroUnitRestrictions, DAT_MapPropertiesState::ptr)();
+                DAT_MapPropertiesState.resetEuroUnitRestrictions();
             }
             if (receivedMapVersion < 154) {
-                MACRO_CALL_MEMBER(
-                    Map::MapPropertiesState_Func::removeProcessedInvasionEvents, DAT_MapPropertiesState::ptr)();
+                DAT_MapPropertiesState.removeProcessedInvasionEvents();
             }
             if (receivedMapVersion < 156) {
                 for (int playerID = 0; playerID < 9; ++playerID) {
-                    DAT_GameState::instance.playerDataArray[playerID].sumOfTotalEnemyUnitsCount
-                        = DAT_GameState::instance.playerDataArray[playerID].enemies;
+                    DAT_GameState.playerDataArray[playerID].sumOfTotalEnemyUnitsCount
+                        = DAT_GameState.playerDataArray[playerID].enemies;
                 }
-                DAT_GameState::instance.mapAndTime.skirmishStrongWalls = 0;
-                DAT_GameState::instance.mapAndTime.skirmishAlliances = 0;
+                DAT_GameState.mapAndTime.skirmishStrongWalls = 0;
+                DAT_GameState.mapAndTime.skirmishAlliances = 0;
             }
             if (receivedMapVersion < 158) {
                 for (int playerID = 0; playerID < 9; ++playerID) {
                     for (int assemblyPoint = 0; assemblyPoint < 7; ++assemblyPoint) {
-                        DAT_GameState::instance.playerDataArray[playerID].barracksAssemblyPoints[assemblyPoint].x = 0;
-                        DAT_GameState::instance.playerDataArray[playerID].barracksAssemblyPoints[assemblyPoint].y = 0;
+                        DAT_GameState.playerDataArray[playerID].barracksAssemblyPoints[assemblyPoint].x = 0;
+                        DAT_GameState.playerDataArray[playerID].barracksAssemblyPoints[assemblyPoint].y = 0;
                     }
                 }
             }
             if (receivedMapVersion < 162) {
                 for (int playerID = 1; playerID < 9; ++playerID) {
-                    DAT_GameState::instance.mapAndTime.playerBuildingInfoIndex[playerID] = 0;
+                    DAT_GameState.mapAndTime.playerBuildingInfoIndex[playerID] = 0;
                     for (int buildingSlot = 0; buildingSlot < 2000; ++buildingSlot) {
-                        DAT_GameState::instance.mapAndTime.playerEnemyBuildingIDs[playerID][buildingSlot] = 0;
+                        DAT_GameState.mapAndTime.playerEnemyBuildingIDs[playerID][buildingSlot] = 0;
                     }
                 }
             }
             if (receivedMapVersion < 163) {
                 for (int playerID = 1; playerID < 9; ++playerID) {
-                    for (int enemySlot = 0; enemySlot < DAT_GameState::instance.playerDataArray[playerID].enemies;
-                        ++enemySlot) {
-                        DAT_GameState::instance.mapAndTime.playerEnemenyUnitUIDShortList[playerID][enemySlot]
-                            = DAT_UnitsState::instance
-                                  .units[DAT_GameState::instance.playerDataArray[playerID].enemyIDArray[enemySlot]]
-                                  .uid;
+                    for (int enemySlot = 0; enemySlot < DAT_GameState.playerDataArray[playerID].enemies; ++enemySlot) {
+                        DAT_GameState.mapAndTime.playerEnemenyUnitUIDShortList[playerID][enemySlot]
+                            = DAT_UnitsState.units[DAT_GameState.playerDataArray[playerID].enemyIDArray[enemySlot]].uid;
                     }
                 }
             }
@@ -207,14 +191,12 @@ namespace Game {
             if (receivedMapVersion < 168) {
                 for (int playerID = 0; playerID < 9; ++playerID) {
                     for (int assemblyPoint = 0; assemblyPoint < 7; ++assemblyPoint) {
-                        DAT_GameState::instance.playerDataArray[playerID].mercenaryAssemblyPoints[assemblyPoint][0] = 0;
-                        DAT_GameState::instance.playerDataArray[playerID].mercenaryAssemblyPoints[assemblyPoint][1] = 0;
+                        DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[assemblyPoint][0] = 0;
+                        DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[assemblyPoint][1] = 0;
                     }
                     for (int assemblyPoint = 0; assemblyPoint < 5; ++assemblyPoint) {
-                        DAT_GameState::instance.playerDataArray[playerID].specialBuildingAssemblyPoints[assemblyPoint].x
-                            = 0;
-                        DAT_GameState::instance.playerDataArray[playerID].specialBuildingAssemblyPoints[assemblyPoint].y
-                            = 0;
+                        DAT_GameState.playerDataArray[playerID].specialBuildingAssemblyPoints[assemblyPoint].x = 0;
+                        DAT_GameState.playerDataArray[playerID].specialBuildingAssemblyPoints[assemblyPoint].y = 0;
                     }
                 }
             }

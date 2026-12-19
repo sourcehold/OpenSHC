@@ -23,25 +23,23 @@ namespace Map {
             dword _candidate = 1000;
             int _bestScore = 1000;
             dword _bestTile = 0;
-            if (x > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 return _candidate;
             }
             this->calculations += 1;
             this->searchGeneration += 1;
             if (Enums::PFC_SEARCH_GENERATION_LIMIT < this->searchGeneration) {
                 this->searchGeneration = 1;
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, &DAT_TileMapState::instance.WalkLayer[0]);
+                DAT_LowLevelMemory.fillMemory_ByteValue(
+                    sizeof(DAT_TileMapState.WalkLayer), 0, &DAT_TileMapState.WalkLayer[0]);
             }
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
             this->searchQueue.yQueue[0] = y;
-            this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
-                = this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
+            this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+            DAT_TileMapState.CertainPathLayer[this->searchQueue.tilesQueue[0]] = this->searchQueue.currentDistance;
+            DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int _queuedTile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_queuedTile < 0) {
@@ -51,25 +49,23 @@ namespace Map {
                     return _bestTile;
                 }
                 int _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_queuedTile];
+                this->searchQueue.currentDistance = DAT_TileMapState.CertainPathLayer[_queuedTile];
                 if (MC_MAP_TILES_COUNT < this->searchQueue.currentDistance) {
                     return _bestTile;
                 }
                 for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
-                    if ((DAT_TileMapState::instance.PathLinkageLayer[_queuedTile]
-                            & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction])
+                    if ((DAT_TileMapState.PathLinkageLayer[_queuedTile]
+                            & DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[_direction])
                         != 0) {
-                        _candidate
-                            = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _queuedTile;
-                        if (DAT_TileMapState::instance.WalkLayer[_candidate] != this->searchGeneration) {
-                            int _plane = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
+                        _candidate = DAT_TileMapState.directionTranslationMatrix[_y][_direction] + _queuedTile;
+                        if (DAT_TileMapState.WalkLayer[_candidate] != this->searchGeneration) {
+                            int _plane = DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                                              .currentPlayerID_OR_attackedPlayerID_OR_one;
-                            uint _hackValue
-                                = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[_plane][_candidate];
-                            int _cost = DAT_TileMapState::instance.SEC_TileMap1104[_candidate];
-                            int _entity = DAT_TileMapState::instance.EntityLayer[_candidate];
+                            uint _hackValue = DAT_TileMapState.SEC_PathfindingCostTileMap1105[_plane][_candidate];
+                            int _cost = DAT_TileMapState.SEC_TileMap1104[_candidate];
+                            int _entity = DAT_TileMapState.EntityLayer[_candidate];
                             if (((_entity == 0)
-                                    || (DAT_EntityState::instance.entityArray[_entity].entityType
+                                    || (DAT_EntityState.entityArray[_entity].entityType
                                         != OpenSHC::Map::Entities::ET_FIRE))
                                 && _hackValue == cost) {
                                 if ((10 < this->searchQueue.currentDistance) && (_bestTile != 0)) {
@@ -83,12 +79,10 @@ namespace Map {
                                     }
                                 }
                             }
-                            DAT_TileMapState::instance.CertainPathLayer[_candidate]
-                                = this->searchQueue.currentDistance + 1;
-                            DAT_TileMapState::instance.WalkLayer[_candidate] = this->searchGeneration;
+                            DAT_TileMapState.CertainPathLayer[_candidate] = this->searchQueue.currentDistance + 1;
+                            DAT_TileMapState.WalkLayer[_candidate] = this->searchGeneration;
                             this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                                = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                      .short_.yOffset
+                                = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
                                 + _y;
                             this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _candidate;
                             this->searchQueue.writeIndex += 1;

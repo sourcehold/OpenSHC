@@ -20,26 +20,26 @@ namespace UI {
             int lineByteWidth;
             switch (this->drawBufferChoiceValue) {
             case OpenSHC::Rendering::Enums::RT_MAP_GAME:
-                surface = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                surface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                 lineByteWidth = 4056 * 2;
                 break;
             case OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA:
-                surface = AlphaAndButtonSurfaceObj::instance.surfacePtr;
-                lineByteWidth = AlphaAndButtonSurfaceObj::instance.currentImageWidth * 2;
+                surface = AlphaAndButtonSurfaceObj.surfacePtr;
+                lineByteWidth = AlphaAndButtonSurfaceObj.currentImageWidth * 2;
                 break;
             default:
-                surface = DAT_WindowAndDirectDraw::instance.surfacePointer_screenMenu;
-                lineByteWidth = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine;
+                surface = DAT_WindowAndDirectDraw.surfacePointer_screenMenu;
+                lineByteWidth = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine;
                 break;
             }
             // Stored through the global (this->: quick_diff 0.9903 -> 0.8155)
-            DAT_TextureRenderCoreObject::instance.currentRenderSurface = surface;
+            DAT_TextureRenderCoreObject.currentRenderSurface = surface;
             ushort* pixel = (ushort*)((byte*)surface + lineByteWidth * drawY + drawX * 2);
             for (int row = 0; row < 33; ++row) {
                 ushort* const rowStart = pixel;
                 // != keeps the column loop rolled (column < 32: quick_diff 0.9903 -> 0.8348)
                 for (int column = 0; column != 32; ++column) {
-                    if (*face != (ushort)COL_MAGENTA::instance.shortValue) {
+                    if (*face != (ushort)COL_MAGENTA.shortValue) {
                         *pixel = *face;
                     }
                     ++pixel;

@@ -8,39 +8,39 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D18B0
     void AICState::setInitialAIC()
     {
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::wipeAICMemory, this)();
+        this->wipeAICMemory();
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_01, this)(OpenSHC::AI::AITA_RAT);
+        this->setAICParameters_01(OpenSHC::AI::AITA_RAT);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_02, this)(OpenSHC::AI::AITA_SNAKE);
+        this->setAICParameters_02(OpenSHC::AI::AITA_SNAKE);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_03, this)(OpenSHC::AI::AITA_PIG);
+        this->setAICParameters_03(OpenSHC::AI::AITA_PIG);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_04, this)(OpenSHC::AI::AITA_WOLF);
+        this->setAICParameters_04(OpenSHC::AI::AITA_WOLF);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_05, this)(OpenSHC::AI::AITA_SALADIN);
+        this->setAICParameters_05(OpenSHC::AI::AITA_SALADIN);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_06, this)(OpenSHC::AI::AITA_CALIPH);
+        this->setAICParameters_06(OpenSHC::AI::AITA_CALIPH);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_07, this)(OpenSHC::AI::AITA_SULTAN);
+        this->setAICParameters_07(OpenSHC::AI::AITA_SULTAN);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_08, this)(OpenSHC::AI::AITA_RICHARD);
+        this->setAICParameters_08(OpenSHC::AI::AITA_RICHARD);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_09, this)(OpenSHC::AI::AITA_FREDERICK);
+        this->setAICParameters_09(OpenSHC::AI::AITA_FREDERICK);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_10, this)(OpenSHC::AI::AITA_PHILIPP);
+        this->setAICParameters_10(OpenSHC::AI::AITA_PHILIPP);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_11, this)(OpenSHC::AI::AITA_WAZIR);
+        this->setAICParameters_11(OpenSHC::AI::AITA_WAZIR);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_12, this)(OpenSHC::AI::AITA_EMIR);
+        this->setAICParameters_12(OpenSHC::AI::AITA_EMIR);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_13, this)(OpenSHC::AI::AITA_NIZAR);
+        this->setAICParameters_13(OpenSHC::AI::AITA_NIZAR);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_14, this)(OpenSHC::AI::AITA_SHERIFF);
+        this->setAICParameters_14(OpenSHC::AI::AITA_SHERIFF);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_15, this)(OpenSHC::AI::AITA_MARSHAL);
+        this->setAICParameters_15(OpenSHC::AI::AITA_MARSHAL);
 
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAICParameters_16, this)(OpenSHC::AI::AITA_ABBOT);
+        this->setAICParameters_16(OpenSHC::AI::AITA_ABBOT);
     }
 
 }

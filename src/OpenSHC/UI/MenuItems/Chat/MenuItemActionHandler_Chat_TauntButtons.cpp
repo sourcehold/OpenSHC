@@ -15,9 +15,8 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x0048F850
             void MenuItemActionHandler_Chat_TauntButtons(int tauntOrMessage, ...)
             {
-                DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = tauntOrMessage;
-                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_TAUNT_OR_CHAT);
+                DAT_GameSynchronyState.DAT_ChatTauntOrMessage = tauntOrMessage;
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_TAUNT_OR_CHAT);
             }
 
         }

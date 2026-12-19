@@ -63,10 +63,9 @@ namespace Map {
                     = this->scenarioEvents[i].data.scenario.conditions[6].subType;
                 int const index = this->objectiveGoodsCount;
                 this->objectiveGoodsSurplus[index]
-                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                           .currentResources[this->objectiveGoodsType[index]]
-                    - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        this->scenarioEvents[i].data.scenario.conditions[6].value);
+                    - this->getDifficultyMultipliedValue(this->scenarioEvents[i].data.scenario.conditions[6].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
                 case 2:
                 case 10:
@@ -105,10 +104,9 @@ namespace Map {
                     = this->scenarioEvents[i].data.scenario.conditions[17].subType;
                 int const index = this->objectiveGoodsCount;
                 this->objectiveGoodsSurplus[index]
-                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                           .currentResources[this->objectiveGoodsType[index]]
-                    - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        this->scenarioEvents[i].data.scenario.conditions[17].value);
+                    - this->getDifficultyMultipliedValue(this->scenarioEvents[i].data.scenario.conditions[17].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
                 case 2:
                 case 10:
@@ -147,10 +145,9 @@ namespace Map {
                     = this->scenarioEvents[i].data.scenario.conditions[5].subType;
                 int const index = this->objectiveGoodsCount;
                 this->objectiveGoodsSurplus[index]
-                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                           .currentResources[this->objectiveGoodsType[index]]
-                    - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        this->scenarioEvents[i].data.scenario.conditions[5].value);
+                    - this->getDifficultyMultipliedValue(this->scenarioEvents[i].data.scenario.conditions[5].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
                 case 2:
                 case 10:
@@ -189,10 +186,9 @@ namespace Map {
                     = this->scenarioEvents[i].data.scenario.conditions[7].subType;
                 int const index = this->objectiveGoodsCount;
                 this->objectiveGoodsSurplus[index]
-                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                           .currentResources[this->objectiveGoodsType[index]]
-                    - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        this->scenarioEvents[i].data.scenario.conditions[7].value);
+                    - this->getDifficultyMultipliedValue(this->scenarioEvents[i].data.scenario.conditions[7].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
                 case 2:
                 case 10:
@@ -229,10 +225,8 @@ namespace Map {
             if (this->scenarioEvents[i].data.scenario.conditions[4].enabled) {
                 this->objectiveGoodsType[this->objectiveGoodsCount] = 15;
                 this->objectiveGoodsSurplus[this->objectiveGoodsCount]
-                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                          .currentResources[15]
-                    - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        this->scenarioEvents[i].data.scenario.conditions[4].value);
+                    = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentResources[15]
+                    - this->getDifficultyMultipliedValue(this->scenarioEvents[i].data.scenario.conditions[4].value);
                 this->objectiveGoodsScore[this->objectiveGoodsCount]
                     = this->objectiveGoodsSurplus[this->objectiveGoodsCount];
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
@@ -242,10 +236,8 @@ namespace Map {
             if (this->scenarioEvents[i].data.scenario.conditions[1].enabled) {
                 this->objectiveGoodsType[this->objectiveGoodsCount] = -1;
                 this->objectiveGoodsSurplus[this->objectiveGoodsCount]
-                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                          .currentPopulation
-                    - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        this->scenarioEvents[i].data.scenario.conditions[1].value);
+                    = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentPopulation
+                    - this->getDifficultyMultipliedValue(this->scenarioEvents[i].data.scenario.conditions[1].value);
                 this->objectiveGoodsScore[this->objectiveGoodsCount]
                     = this->objectiveGoodsSurplus[this->objectiveGoodsCount];
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
@@ -256,34 +248,31 @@ namespace Map {
         this->monthsRemaining = 0;
         this->timeBonusScore = 0;
         if (deadlineYear != 0) {
-            int const months = (deadlineYear - DAT_GameState::instance.mapAndTime.year) * 12
-                - DAT_GameState::instance.mapAndTime.month + deadlineMonth;
+            int const months
+                = (deadlineYear - DAT_GameState.mapAndTime.year) * 12 - DAT_GameState.mapAndTime.month + deadlineMonth;
             this->monthsRemaining = months > 0 ? months : 0;
             this->timeBonusScore = this->monthsRemaining * 100;
         }
         this->missionScore = this->timeBonusScore;
-        this->missionScore += DAT_MissionAestheticsDefinedData::instance
-                                  .MissionScoreByDifficulty[DAT_GameState::instance.mapAndTime.difficulty];
+        this->missionScore
+            += DAT_MissionAestheticsDefinedData.MissionScoreByDifficulty[DAT_GameState.mapAndTime.difficulty];
         for (int i = 0; i < this->objectiveGoodsCount; i++) {
             this->missionScore += this->objectiveGoodsScore[i];
         }
         this->troopSurvivalScore = 0;
         // the original reads the global instance here rather than this
-        if (DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION
-            || (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk
-                && (int)DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 < 2)) {
+        if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION
+            || (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk && (int)DAT_MapPropertiesState.SEC_U3_MapType2_1 < 2)) {
             int surviving = 0;
             for (int i = 1; i < 2500; i++) {
-                if (DAT_UnitsState::instance.units[i].logicalState != Map::Units::ULS_INVISIBLE
-                    && DAT_UnitsState::instance.units[i].owner == DAT_GameSynchronyState::instance.currentPlayerSlotID
-                    && DAT_UnitsState::instance.units[i].isSelectable_OR_matchTime != 0) {
-                    surviving += MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
-                        DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[i].unitType);
+                if (DAT_UnitsState.units[i].logicalState != Map::Units::ULS_INVISIBLE
+                    && DAT_UnitsState.units[i].owner == DAT_GameSynchronyState.currentPlayerSlotID
+                    && DAT_UnitsState.units[i].isSelectable_OR_matchTime != 0) {
+                    surviving += DAT_TroopValueState.getValueOfTroopType(
+                        (Map::Units::UnitType)DAT_UnitsState.units[i].unitType);
                 }
             }
-            int const lost
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .weightedLosses;
+            int const lost = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].weightedLosses;
             int const total = lost + surviving;
             if (total != 0) {
                 this->troopLossPercent = lost * 100 / total;
@@ -291,18 +280,17 @@ namespace Map {
                 this->missionScore += this->troopSurvivalScore;
             }
         }
-        if (DAT_GameCore::instance.mapU4Int1) {
+        if (DAT_GameCore.mapU4Int1) {
             int surviving = 0;
             for (int i = 1; i < 2500; i++) {
-                if (DAT_UnitsState::instance.units[i].logicalState != Map::Units::ULS_INVISIBLE
-                    && DAT_UnitsState::instance.units[i].owner == 1
-                    && DAT_UnitsState::instance.units[i].isSelectable_OR_matchTime != 0) {
-                    surviving += MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
-                        DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[i].unitType);
+                if (DAT_UnitsState.units[i].logicalState != Map::Units::ULS_INVISIBLE
+                    && DAT_UnitsState.units[i].owner == 1 && DAT_UnitsState.units[i].isSelectable_OR_matchTime != 0) {
+                    surviving += DAT_TroopValueState.getValueOfTroopType(
+                        (Map::Units::UnitType)DAT_UnitsState.units[i].unitType);
                 }
             }
             this->enemyTroopValueSurviving = surviving;
-            int const lost = DAT_GameState::instance.playerDataArray[2].weightedLosses;
+            int const lost = DAT_GameState.playerDataArray[2].weightedLosses;
             this->enemyTroopValueLost = lost;
             this->enemyTroopValueTotal = lost + surviving;
         }

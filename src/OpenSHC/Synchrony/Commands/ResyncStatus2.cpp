@@ -10,19 +10,17 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x004843F0
     void Commands::ResyncStatus2()
     {
-        DAT_GameSynchronyState::instance.DAT_CommandSize = 0;
-        DAT_GameSynchronyState::instance.DAT_GameCommandArray[DAT_GameSynchronyState::instance.DAT_CurrentGameCommandID]
-            .time = 0;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
-            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
+        DAT_GameSynchronyState.DAT_CommandSize = 0;
+        DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
         }
-        if ((DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_EXECUTE)
-            && (DAT_GameSynchronyState::instance.isHost)) {
-            DAT_GameSynchronyState::instance
-                .receivedSyncStatusByPlayerUnk[DAT_GameSynchronyState::instance.protocolInvokerPlayerID] = 2;
-            DAT_GameSynchronyState::instance.announcementReceiveTime = timeGetTime();
-            DAT_GameSynchronyState::instance.announcementReceivedBool = TRUE;
+        if ((DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_EXECUTE)
+            && (DAT_GameSynchronyState.isHost)) {
+            DAT_GameSynchronyState.receivedSyncStatusByPlayerUnk[DAT_GameSynchronyState.protocolInvokerPlayerID] = 2;
+            DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();
+            DAT_GameSynchronyState.announcementReceivedBool = TRUE;
         }
     }
 

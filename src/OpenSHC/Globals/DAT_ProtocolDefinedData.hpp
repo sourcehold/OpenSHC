@@ -11,13 +11,11 @@
 #include "OpenSHC/Synchrony/ProtocolDefinedData.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B38B7C
-// StructResolver::Instance<OpenSHC::Synchrony::ProtocolDefinedData,11766652>::instance
+// OpenSHC::DAT_ProtocolDefinedData
 
 namespace OpenSHC {
 
 using OpenSHC::Synchrony::ProtocolDefinedData;
 
-MACRO_STRUCT_RESOLVER(ProtocolDefinedData, false, Address::SHC_3BB0A8C1_0x00B38B7C) DAT_ProtocolDefinedData;
+extern ProtocolDefinedData DAT_ProtocolDefinedData;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B38B7C);

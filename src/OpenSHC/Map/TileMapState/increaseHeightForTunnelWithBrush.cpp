@@ -25,8 +25,7 @@ namespace Map {
         int baseTile = tile;
         int baseY = y;
         for (int index = 0; index < 9; index++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                FALSE, index, &tile, &y, baseTile, baseY);
+            this->getTileForBrush(FALSE, index, &tile, &y, baseTile, baseY);
             int const brushTile = tile;
             if ((this->LogicLayer[tile] & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                 continue;
@@ -45,11 +44,9 @@ namespace Map {
                 && this->HeightLayer[tile] + increment >= 0) {
                 this->HeightLayer[tile] += increment;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(y, brushTile);
+            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, brushTile);
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-            DAT_PathFindingState::ptr)(5, x, y);
+        DAT_PathFindingState.updateWalkAndPathLayer(5, x, y);
     }
 
 }

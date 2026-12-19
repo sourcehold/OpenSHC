@@ -18,12 +18,11 @@ namespace Map {
             counts[1] = 0;
             counts[0] = 0;
             for (int unitSelectionIndex = 0; unitSelectionIndex < tribeSize;) {
-                int const unitID = MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, unitSelectionIndex);
+                int const unitID = this->getUnitIDForIndexInTribe(tribeID, unitSelectionIndex);
                 ++unitSelectionIndex;
-                if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
-                    && DAT_UnitsState::instance.units[unitID].dying == 0) {
-                    if (DAT_UnitsState::instance.units[unitID].tunnelerFinishedDigging == 2) {
+                if (DAT_UnitsState.units[unitID].logicalState == ULS_NORMAL
+                    && DAT_UnitsState.units[unitID].dying == 0) {
+                    if (DAT_UnitsState.units[unitID].tunnelerFinishedDigging == 2) {
                         ++counts[0];
                     } else {
                         ++counts[1];

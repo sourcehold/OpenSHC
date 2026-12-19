@@ -27,7 +27,7 @@ namespace Synchrony {
                 break;
             }
         }
-        if (!DAT_GameSynchronyState::instance.isHost) {
+        if (!DAT_GameSynchronyState.isHost) {
             return;
         }
         if (this->flag_0xbec) {
@@ -55,8 +55,7 @@ namespace Synchrony {
                         this->syncRelatedCountdown = 0;
                         this->commandDelay = 30;
                     }
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Synchrony::GCT_GAME_DESYNCUnk);
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_GAME_DESYNCUnk);
                     this->flag_0xbec = 1;
                     for (int _slot = 1; _slot < 9; ++_slot) {
                         this->receivedSyncStatusByPlayerUnk[_slot] = 0;

@@ -11,18 +11,11 @@
 #include "OpenSHC/UI/DisplayElement.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4B3C
-// StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement,14633788>::instance
+// OpenSHC::NoTreeGrowthTextDisplayElement
 
 namespace OpenSHC {
 
 using OpenSHC::UI::DisplayElement;
 
-MACRO_STRUCT_RESOLVER(DisplayElement, false, Address::SHC_3BB0A8C1_0x00DF4B3C) NoTreeGrowthTextDisplayElement;
+extern DisplayElement NoTreeGrowthTextDisplayElement;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF4B3C);
-
-// Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance.
-template <>
-struct StructResolver::Instance<OpenSHC::UI::DisplayElement, Address::SHC_3BB0A8C1_0x00DF4B3C>
-    : StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement, Address::SHC_3BB0A8C1_0x00DF4B3C> {};

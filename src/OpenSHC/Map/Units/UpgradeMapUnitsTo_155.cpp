@@ -15,11 +15,11 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B5E0
     void Units::UpgradeMapUnitsTo_155()
     {
-        DAT_CurrentUnitSlotID::instance = 1;
+        DAT_CurrentUnitSlotID = 1;
         for (int unitID = 1; unitID < 2500; ++unitID) {
-            DAT_CurrentUnitSlotID::instance += 1;
-            if (DAT_UnitsState::instance.units[unitID].logicalState != Units::ULS_INVISIBLE) {
-                DAT_UnitsState::instance.units[unitID].killedFlagUnk = 0;
+            DAT_CurrentUnitSlotID += 1;
+            if (DAT_UnitsState.units[unitID].logicalState != Units::ULS_INVISIBLE) {
+                DAT_UnitsState.units[unitID].killedFlagUnk = 0;
             }
         }
     }

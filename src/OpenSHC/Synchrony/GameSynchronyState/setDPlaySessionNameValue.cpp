@@ -18,15 +18,13 @@ namespace Synchrony {
     {
         if (this->useTCPIP) {
             // L"Crusader"
-            MACRO_CALL(Global_Func::PrintToDestination)(this->DPLAYX_SessionName, u_Crusader_005a6f40);
+            Global::PrintToDestination(this->DPLAYX_SessionName, u_Crusader_005a6f40);
             return;
         }
         char sessionName[250];
         // "Stronghold-%s"
-        MACRO_CALL(OS_Func::_sprintf)(sessionName, s_Stronghold_s_005a6f30,
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0));
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharacter, DAT_WideCharMultiByteState::ptr)(
-            this->DPLAYX_SessionName, sessionName);
+        OS::_sprintf(sessionName, s_Stronghold_s_005a6f30, DAT_UserTextHandlerState.getTextArrayPointer(0));
+        DAT_WideCharMultiByteState.multiByteToWideCharacter(this->DPLAYX_SessionName, sessionName);
     }
 
 }

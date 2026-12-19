@@ -14,11 +14,11 @@ namespace Map {
             return;
         }
 
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoatDataAtTile, this)(tile
-                - DAT_ViewportRenderState::instance
-                    .translationMatrix[DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile]]
+        this->clearMoatDataAtTile(tile
+                - DAT_ViewportRenderState
+                    .translationMatrix[DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile]]
                     .addXgetTile,
-            DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile]);
+            DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile]);
         this->LogicLayer[tile] &= ~L_MOAT_DUG_OR_PLANNED;
     }
 

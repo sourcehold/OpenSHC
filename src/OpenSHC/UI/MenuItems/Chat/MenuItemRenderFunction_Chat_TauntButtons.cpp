@@ -20,19 +20,16 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047FFE0
         void Chat::MenuItemRenderFunction_Chat_TauntButtons(int taunt, ...)
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+            AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             if (taunt < 10) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    taunt, DAT_ButtonX::instance + 12, DAT_ButtonY::instance + 9, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
+                DAT_TextManagerObject.renderNumberToScreen2(taunt, DAT_ButtonX + 12, DAT_ButtonY + 9,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    taunt, DAT_ButtonX::instance + 9, DAT_ButtonY::instance + 9, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
+                DAT_TextManagerObject.renderNumberToScreen2(taunt, DAT_ButtonX + 9, DAT_ButtonY + 9,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
             }
-            if (DAT_ButtonCurrentlyInteracting::instance) {
-                DAT_GameSynchronyState::instance.DAT_InsultTextIndex = taunt;
+            if (DAT_ButtonCurrentlyInteracting) {
+                DAT_GameSynchronyState.DAT_InsultTextIndex = taunt;
             }
         }
 

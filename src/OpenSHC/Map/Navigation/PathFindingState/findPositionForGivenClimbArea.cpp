@@ -14,23 +14,19 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00497690
         void PathFindingState::findPositionForGivenClimbArea(int area, uint ySpace, uint y)
         {
-            if (ySpace > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(ySpace, y)) {
                 return;
             }
-            int _baseTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
+            int _baseTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + ySpace;
             for (int _directionIndex = 0; _directionIndex < 8; _directionIndex++) {
-                int _direction = DAT_ClimbLogicDefinedData::instance.DirectionArray[_directionIndex];
-                if (DAT_TileMapState::instance
-                        .PathConnectionLayer[DAT_TileMapState::instance.directionTranslationMatrix[y][_direction]
-                            + _baseTile]
+                int _direction = DAT_ClimbLogicDefinedData.DirectionArray[_directionIndex];
+                if (DAT_TileMapState
+                        .PathConnectionLayer[DAT_TileMapState.directionTranslationMatrix[y][_direction] + _baseTile]
                     == area) {
                     this->climbX
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset
-                        + ySpace;
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset + ySpace;
                     this->climbY
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset
-                        + y;
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + y;
                     return;
                 }
             }

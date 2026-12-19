@@ -7,7 +7,7 @@ namespace Input {
     MouseState::MouseState()
     {
         this->time0 = timeGetTime();
-        MACRO_CALL_MEMBER(MouseState_Func::storeXYAndResetMouseState, this)();
+        this->storeXYAndResetMouseState();
         this->previewEnabled = 0;
         this->flag = 0;
         this->resetPending = 0;

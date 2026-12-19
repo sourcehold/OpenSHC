@@ -28,23 +28,19 @@ namespace Map {
         }
         this->buildingPlacementFail = BPFS_BLOCKED;
 
-        for (int rotation = 0; rotation < countof(DAT_TerrainDefinedData::instance.drawBridgeOffsets); rotation++) {
-            int buildings[countof(DAT_TerrainDefinedData::instance.drawBridgeOffsets[0])];
+        for (int rotation = 0; rotation < countof(DAT_TerrainDefinedData.drawBridgeOffsets); rotation++) {
+            int buildings[countof(DAT_TerrainDefinedData.drawBridgeOffsets[0])];
             for (int count = 0; count < countof(buildings); count++) {
                 buildings[count] = 0;
-                int const offsetY = DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].y + y;
-                int const offsetX = DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].x + x;
-                if (offsetX < 0 || offsetX > MC_MAP_XY_LIMIT_INCLUSIVE || offsetY < 0
-                    || offsetY > MC_MAP_XY_LIMIT_INCLUSIVE
-                    || !DAT_ViewportRenderState::instance
-                        .DAT_BinaryTileMap400x400[offsetY * MC_MAP_XY_LIMIT + offsetX]) {
+                int const offsetY = DAT_TerrainDefinedData.drawBridgeOffsets[rotation][count].y + y;
+                int const offsetX = DAT_TerrainDefinedData.drawBridgeOffsets[rotation][count].x + x;
+                if (!DAT_ViewportRenderState.xyAreValid(offsetX, offsetY)) {
                     break;
                 }
-                int const tile
-                    = DAT_ViewportRenderState::instance
-                          .translationMatrix[DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].y + y]
-                          .addXgetTile
-                    + DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].x + x;
+                int const tile = DAT_ViewportRenderState
+                                     .translationMatrix[DAT_TerrainDefinedData.drawBridgeOffsets[rotation][count].y + y]
+                                     .addXgetTile
+                    + DAT_TerrainDefinedData.drawBridgeOffsets[rotation][count].x + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                     break;
                 }
@@ -54,25 +50,23 @@ namespace Map {
             if (buildings[0] == 0) {
                 continue;
             }
-            if (DAT_BuildingsState::instance.buildings[buildings[0]].logicalState
-                != OpenSHC::Map::Buildings::BLS_NORMAL) {
+            if (DAT_BuildingsState.buildings[buildings[0]].logicalState != OpenSHC::Map::Buildings::BLS_NORMAL) {
                 continue;
             }
             int span;
-            if (DAT_BuildingsState::instance.buildings[buildings[0]].buildingType
-                == OpenSHC::Map::Buildings::BT_GATEHOUSELARGE) {
+            if (DAT_BuildingsState.buildings[buildings[0]].buildingType == OpenSHC::Map::Buildings::BT_GATEHOUSELARGE) {
                 span = 7;
-            } else if (DAT_BuildingsState::instance.buildings[buildings[0]].buildingType
+            } else if (DAT_BuildingsState.buildings[buildings[0]].buildingType
                 == OpenSHC::Map::Buildings::BT_GATEHOUSESMALL) {
                 span = 5;
             } else {
                 continue;
             }
-            if (DAT_BuildingsState::instance.buildings[buildings[0]].buildingVariation == 81) {
+            if (DAT_BuildingsState.buildings[buildings[0]].buildingVariation == 81) {
                 if (rotation == 1 || rotation == 3) {
                     continue;
                 }
-            } else if (DAT_BuildingsState::instance.buildings[buildings[0]].buildingVariation == 80) {
+            } else if (DAT_BuildingsState.buildings[buildings[0]].buildingVariation == 80) {
                 if (rotation == 0 || rotation == 2) {
                     continue;
                 }

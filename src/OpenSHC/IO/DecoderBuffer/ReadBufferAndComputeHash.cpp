@@ -28,7 +28,7 @@ namespace IO {
                 if (_count < bytesToLoad) {
                     bytesToLoad = _count;
                 }
-                MACRO_CALL(OS_Func::_memcpy)(buf, _buffer->data + _buffer->offset, bytesToLoad);
+                OS::_memcpy(buf, _buffer->data + _buffer->offset, bytesToLoad);
                 _buffer->offset += bytesToLoad;
                 result = bytesToLoad;
             } else {

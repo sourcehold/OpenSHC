@@ -41,16 +41,16 @@ namespace Synchrony {
         this->shouldSendAnnouncementUnk = 0;
         this->connectionNoticeShown = 0;
         this->unknownIncrementBy40_01 = 1;
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::clearChatEvents, this)();
-        DAT_GameCore::instance.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
-        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::resetTeams, DAT_GameState::ptr)();
+        this->clearChatEvents();
+        DAT_GameCore.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
+        DAT_GameState.resetTeams();
         this->counter = -1;
         this->limit = 5;
         this->laggingPlayerIDUnk = 0;
         this->DAT_SomeTime = 0;
         this->flag_0x7aad8 = FALSE;
         // isHost through the global instance: the original reads its absolute address.
-        if (DAT_GameSynchronyState::instance.isHost) {
+        if (DAT_GameSynchronyState.isHost) {
             this->DAT_TwoIfNotHost = 2;
         }
         for (int player = 0; player < countof(this->unknownPlayerInfo_03); ++player) {
@@ -131,9 +131,9 @@ namespace Synchrony {
         this->saveRelated = 0;
         this->lastAutoSaveTime = 0;
         this->commandDelay = 35;
-        DAT_GameState::instance.mapAndTime.gameOver = FALSE;
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::resetGameCommands, this)();
-        DAT_GameCore::instance.mapTimeInTicks = 0;
+        DAT_GameState.mapAndTime.gameOver = FALSE;
+        this->resetGameCommands();
+        DAT_GameCore.mapTimeInTicks = 0;
         this->syncStatus = 0;
         this->flag_0xbec = 0;
         this->skirmishStrongWalls = 0;
@@ -144,32 +144,27 @@ namespace Synchrony {
         this->skirmishExtremeMode = 1;
         this->skirmishExtremeMode2 = 0;
         this->DAT_MapFileReceivingState = 0;
-        DAT_GameState::instance.mapAndTime.skirmishFogOfWar = 0;
-        MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
-            UI::Enums::DEID_WIN_DEFEAT_WINDOW, 0);
-        MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
-        DAT_VideoBikQueue::instance.storedMessages_0x924 = 0;
-        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
-            UI::Enums::MMT_NONE, FALSE);
-        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition2::ptr)(
-            UI::Enums::MMT_NONE, FALSE);
-        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition3::ptr)(
-            UI::Enums::MMT_NONE, FALSE);
-        MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::stopAllActiveSounds, DAT_SoundSystemState::ptr)();
-        DAT_GameCore::instance.currentlyInGameUnk_0xa4 = FALSE;
+        DAT_GameState.mapAndTime.skirmishFogOfWar = 0;
+        UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(UI::Enums::DEID_WIN_DEFEAT_WINDOW, 0);
+        DAT_MouseState.resetMouseState2();
+        DAT_VideoBikQueue.storedMessages_0x924 = 0;
+        DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
+        DAT_MenuModalComposition2.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
+        DAT_MenuModalComposition3.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
+        DAT_SoundSystemState.stopAllActiveSounds();
+        DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
         // The players' colours go back to the defaults.
-        for (int slot = 0; slot < countof(DAT_BlendingDefinedData::instance.PlayerSlotUnitColor); ++slot) {
-            DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[slot]
-                = DAT_BlendingDefinedData::instance.DefaultPlayerSlotUnitColor[slot];
+        for (int slot = 0; slot < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor); ++slot) {
+            DAT_BlendingDefinedData.PlayerSlotUnitColor[slot]
+                = DAT_BlendingDefinedData.DefaultPlayerSlotUnitColor[slot];
         }
         // The field and the slot request through the global instance: the original uses its absolute address.
-        DAT_GameSynchronyState::instance.field_0x106ee4 = 1;
-        MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::InitSkirmishLobbyData)();
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::setDirectPlaySessionDescription, this)();
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-            Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
-        DAT_GameCore::instance.menuTabToSwitchTo.tabType = UI::Enums::BASMTT_NONE;
-        MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(UI::Enums::MVT_LOBBY_MENU, 0);
+        DAT_GameSynchronyState.field_0x106ee4 = 1;
+        OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData();
+        this->setDirectPlaySessionDescription();
+        DAT_GameSynchronyState.queueCommand(Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
+        DAT_GameCore.menuTabToSwitchTo.tabType = UI::Enums::BASMTT_NONE;
+        DAT_GameCore.switchToMenuView(UI::Enums::MVT_LOBBY_MENU, 0);
     }
 
 }

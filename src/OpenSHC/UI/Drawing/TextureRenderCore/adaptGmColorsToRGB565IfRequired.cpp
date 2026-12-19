@@ -15,27 +15,21 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00455930
         void TextureRenderCore::adaptGmColorsToRGB565IfRequired(int gmID, int imageIndex)
         {
-            if (DAT_WindowAndDirectDraw::instance.colorBitMode != OpenSHC::Rendering::RGB_565) {
+            if (DAT_WindowAndDirectDraw.colorBitMode != OpenSHC::Rendering::RGB_565) {
                 return;
             }
             GmImageTypeInt const imageType = this->gmFileHeaderColorpaletteArray[gmID].ImageType;
             if (imageType == OpenSHC::IO::Graphics::GIT_InterfaceElement
                 || imageType == OpenSHC::IO::Graphics::GIT_Font) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::transformTgxCompressedImageToRGB565,
-                    this)(imageIndex);
+                this->transformTgxCompressedImageToRGB565(imageIndex);
             } else if (imageType == OpenSHC::IO::Graphics::GIT_UncompressedImageUnk) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::TextureRenderCore_Func::transformUncompressedImageWithMarkerUnkToRGB565,
-                    this)(imageIndex);
+                this->transformUncompressedImageWithMarkerUnkToRGB565(imageIndex);
             } else if (imageType == OpenSHC::IO::Graphics::GIT_CompressedImage) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::transformTgxCompressedImageToRGB565,
-                    this)(imageIndex);
+                this->transformTgxCompressedImageToRGB565(imageIndex);
             } else if (imageType == OpenSHC::IO::Graphics::GIT_Tileset) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::transformTilesetToRGB565, this)(
-                    imageIndex);
+                this->transformTilesetToRGB565(imageIndex);
             } else if (imageType == OpenSHC::IO::Graphics::GIT_UncompressedImage) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::TextureRenderCore_Func::transformUncompressedImageToRGB565, this)(imageIndex);
+                this->transformUncompressedImageToRGB565(imageIndex);
             }
         }
 

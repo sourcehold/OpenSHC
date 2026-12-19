@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4248
-// StructResolver::Instance<unsigned int,14631496>::instance
+// OpenSHC::DAT_LobbyAddAICurrentlyHoveredAI
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(undefined4, false, Address::SHC_3BB0A8C1_0x00DF4248) DAT_LobbyAddAICurrentlyHoveredAI;
+extern undefined4 DAT_LobbyAddAICurrentlyHoveredAI;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF4248);

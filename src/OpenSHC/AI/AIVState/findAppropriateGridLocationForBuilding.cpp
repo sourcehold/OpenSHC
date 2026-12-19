@@ -33,9 +33,9 @@ namespace AI {
             this->visitCount = (char)this->heatMaps[x][y].algorithmVisitCountUnk;
             for (int direction = 0; direction < 8; ++direction) {
                 uint const candidateX
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
                 uint const candidateY
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
                 if (this->heatMaps[x][y].isNotNearEdgeUnk && (candidateX > 79 || candidateY > 79)) {
                     continue;
                 }
@@ -68,10 +68,8 @@ namespace AI {
             }
             if (freeCount == 9) {
                 // the result is the last visited neighbour (direction 7)
-                int const resultY
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[7].int_.yOffset + y;
-                int const resultX
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[7].int_.xOffset + x;
+                int const resultY = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[7].int_.yOffset + y;
+                int const resultX = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[7].int_.xOffset + x;
                 this->buildingApproriateGridXPosition = resultX;
                 this->buildingAppropriateGridYPosition = resultY;
                 return;

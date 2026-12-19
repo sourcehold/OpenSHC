@@ -27,30 +27,27 @@ namespace UI {
         void NewInvasion::MenuItemRenderFunction_NewInvasion_RepeatSlider(
             int unused, int thumbXPos, int sliderValue, int thumbWidth, BOOLEnum isDragged)
         {
-            DAT_ButtonCurrentlyInteracting::instance = FALSE;
+            DAT_ButtonCurrentlyInteracting = FALSE;
             // -1: the plain tiled button (the slider's track)
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                AlphaAndButtonSurfaceObj::ptr)(-1, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+            AlphaAndButtonSurfaceObj.renderBasicButton(-1, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             // the thumb, in another colour while dragged: x and y before the colour; in the call they lose the match
-            int const thumbX = thumbXPos + DAT_ButtonX::instance;
-            int const buttonY = DAT_ButtonY::instance;
-            ushort color = COL_GREYISH_YELLOW::instance.shortValue;
+            int const thumbX = thumbXPos + DAT_ButtonX;
+            int const buttonY = DAT_ButtonY;
+            ushort color = COL_GREYISH_YELLOW.shortValue;
             if (isDragged) {
-                color = COL_DARK_LIME::instance.shortValue;
+                color = COL_DARK_LIME.shortValue;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                thumbX + 1, buttonY + 2, thumbX + thumbWidth - 2, buttonY + DAT_ButtonH::instance - 4, color);
-            MACRO_CALL_MEMBER(Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(sliderValue,
-                DAT_ButtonW::instance + DAT_ButtonX::instance + 20, DAT_ButtonY::instance + 6, Text::TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+            DAT_PencilRenderCore.drawColorBox(
+                thumbX + 1, buttonY + 2, thumbX + thumbWidth - 2, buttonY + DAT_ButtonH - 4, color);
+            DAT_TextManagerObject.renderNumberToScreen2(sliderValue, DAT_ButtonW + DAT_ButtonX + 20, DAT_ButtonY + 6,
+                Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
             // y before x: x first, or both written in the call, loses the match
-            int const labelY = DAT_ButtonY::instance + 6;
-            int const labelX = DAT_ButtonX::instance - 150;
+            int const labelY = DAT_ButtonY + 6;
+            int const labelX = DAT_ButtonX - 150;
             // "Repeat"
-            MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                    DE::SHCDE::TEXT_SCENARIO, 163),
-                labelX, labelY, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SCENARIO, 163), labelX, labelY,
+                Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
         }
 
     }

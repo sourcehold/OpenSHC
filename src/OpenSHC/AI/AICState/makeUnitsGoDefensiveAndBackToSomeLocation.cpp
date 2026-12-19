@@ -15,30 +15,29 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CEA50
     void AICState::makeUnitsGoDefensiveAndBackToSomeLocation(int playerID)
     {
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
+        if (DAT_GameState.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
             return;
-        if (DAT_GameState::instance.playerDataArray[playerID].someTile == 0)
+        if (DAT_GameState.playerDataArray[playerID].someTile == 0)
             return;
 
         for (int i = 0; i < 11; i++) {
-            int const tribeType = DAT_SkirmishDefinedData::instance.MaxAttackTribes1[i].tribeType;
-            int const tribeCount = DAT_SkirmishDefinedData::instance.MaxAttackTribes1[i].tribeCount;
+            int const tribeType = DAT_SkirmishDefinedData.MaxAttackTribes1[i].tribeType;
+            int const tribeCount = DAT_SkirmishDefinedData.MaxAttackTribes1[i].tribeCount;
             for (int j = 0; j < tribeCount; j++) {
-                int const tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[tribeType + j];
+                int const tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[tribeType + j];
                 if (tribeID == 0)
                     continue;
-                if (DAT_TribesState::instance.tribes[tribeID].uid
-                    != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[j + tribeType])
+                if (DAT_TribesState.tribes[tribeID].uid
+                    != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[j + tribeType])
                     continue;
 
-                int const x = DAT_GameState::instance.playerDataArray[playerID].someX;
-                DAT_TribesState::instance.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_DEFENSIVE;
-                int const y = DAT_GameState::instance.playerDataArray[playerID].someY;
-                uint const result = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction,
-                    DAT_TribesState::ptr)(tribeID, x, y, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
+                int const x = DAT_GameState.playerDataArray[playerID].someX;
+                DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_DEFENSIVE;
+                int const y = DAT_GameState.playerDataArray[playerID].someY;
+                uint const result = DAT_TribesState.giveTribeMoveInstruction(
+                    tribeID, x, y, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
                 if (result == 0)
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::removeAllTribeUnits, DAT_TribesState::ptr)(
-                        tribeID);
+                    DAT_TribesState.removeAllTribeUnits(tribeID);
             }
         }
     }

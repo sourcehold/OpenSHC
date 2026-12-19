@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B9861C
-// StructResolver::Instance<int [5],12158492>::instance
+// OpenSHC::DAT_DestroyedBuildingsCountHistory
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(int[5], false, Address::SHC_3BB0A8C1_0x00B9861C) DAT_DestroyedBuildingsCountHistory;
+extern int DAT_DestroyedBuildingsCountHistory[5];
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B9861C);

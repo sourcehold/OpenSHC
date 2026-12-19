@@ -14,7 +14,7 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0057E160
         int RegisterMilesAILShutdown()
         {
-            MACRO_CALL(OS_Func::_atexit)(AIL_shutdown_proxy);
+            OS::_atexit(AIL_shutdown_proxy);
             return 0;
         }
 

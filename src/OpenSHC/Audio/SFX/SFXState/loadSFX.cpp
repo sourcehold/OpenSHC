@@ -10,14 +10,12 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044BCA0
         void SFXState::loadSFX(int param_1)
         {
-            if (!DAT_TextureRenderCoreObject::instance.unknownSfxAndGmRelatedFlag) {
-                MACRO_CALL_MEMBER(SFXState_Func::loadWavSounds, this)(
-                    (char*)DAT_SpeechDefinedData::instance.WavFileGroups[0]);
-                MACRO_CALL_MEMBER(SFXState_Func::readVolumeFileAndSetupSoundVolumes, this)();
+            if (!DAT_TextureRenderCoreObject.unknownSfxAndGmRelatedFlag) {
+                this->loadWavSounds((char*)DAT_SpeechDefinedData.WavFileGroups[0]);
+                this->readVolumeFileAndSetupSoundVolumes();
             } else {
-                MACRO_CALL_MEMBER(SFXState_Func::loadWavSounds, this)(
-                    (char*)(DAT_SpeechDefinedData::instance.WavFileGroups[1]));
-                MACRO_CALL_MEMBER(SFXState_Func::readVolumeFileAndSetupSoundVolumes, this)();
+                this->loadWavSounds((char*)(DAT_SpeechDefinedData.WavFileGroups[1]));
+                this->readVolumeFileAndSetupSoundVolumes();
             }
         }
 

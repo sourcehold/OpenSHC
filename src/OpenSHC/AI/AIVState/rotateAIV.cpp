@@ -36,10 +36,9 @@ namespace AI {
                 }
             }
         }
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+        DAT_LowLevelMemory.copyData(
             sizeof(this->rotatedConstructions), this->rotatedConstructions, this->constructions);
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-            sizeof(this->rotatedSteps), this->rotatedSteps, this->steps);
+        DAT_LowLevelMemory.copyData(sizeof(this->rotatedSteps), this->rotatedSteps, this->steps);
     }
 
 }

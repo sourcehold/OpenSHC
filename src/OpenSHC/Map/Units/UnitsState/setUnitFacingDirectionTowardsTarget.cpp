@@ -19,23 +19,19 @@ namespace Map {
             if (targetUnitID <= 0) {
                 return FALSE;
             }
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::calculatePreferredRelativeOrientation,
-                DAT_DirectionAlgorithmState::ptr)(
+            DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(
                 this->units[unitID].x, this->units[unitID].y, this->units[targetUnitID].x, this->units[targetUnitID].y);
-            if (DAT_DirectionAlgorithmState::instance.orientation == OpenSHC::Map::Enums::CD_UNSPECIFIED) {
+            if (DAT_DirectionAlgorithmState.orientation == OpenSHC::Map::Enums::CD_UNSPECIFIED) {
                 return FALSE;
             }
-            if (this->units[unitID].facingDirection == DAT_DirectionAlgorithmState::instance.orientation) {
+            if (this->units[unitID].facingDirection == DAT_DirectionAlgorithmState.orientation) {
                 return FALSE;
             }
-            int _clockwiseSteps
-                = DAT_DirectionAlgorithmState::instance.orientation - this->units[unitID].facingDirection;
+            int _clockwiseSteps = DAT_DirectionAlgorithmState.orientation - this->units[unitID].facingDirection;
             if (_clockwiseSteps < 0) {
                 _clockwiseSteps += 8;
             }
-            int _counterClockwiseSteps
-                = this->units[unitID].facingDirection - DAT_DirectionAlgorithmState::instance.orientation;
+            int _counterClockwiseSteps = this->units[unitID].facingDirection - DAT_DirectionAlgorithmState.orientation;
             if (_counterClockwiseSteps < 0) {
                 _counterClockwiseSteps += 8;
             }
@@ -51,7 +47,7 @@ namespace Map {
                 this->units[unitID].facingDirection -= 8;
             }
             this->units[unitID].facingDirectionMapOrientationCorrected = this->units[unitID].facingDirection;
-            this->units[unitID].facingDirectionMapOrientationCorrected -= DAT_TileMapState::instance.mapOrientation;
+            this->units[unitID].facingDirectionMapOrientationCorrected -= DAT_TileMapState.mapOrientation;
             if (this->units[unitID].facingDirectionMapOrientationCorrected < 0) {
                 this->units[unitID].facingDirectionMapOrientationCorrected += 8;
             }

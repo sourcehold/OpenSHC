@@ -24,23 +24,17 @@ namespace UI {
         void ButtonRenderers::MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main(int enemyCount, ...)
         {
             // A newly hovered button plays its own variation of the sound, once.
-            if (DAT_ButtonCurrentlyInteracting::instance && enemyCount != INT_00df3360::instance) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::scheduleSFXVariation, DAT_SFXState::ptr)(
-                    OpenSHC::Audio::SFX::SEID_UNKNOWN_0x79, enemyCount);
-                INT_00df3360::instance = enemyCount;
+            if (DAT_ButtonCurrentlyInteracting && enemyCount != INT_00df3360) {
+                DAT_SFXState.scheduleSFXVariation(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x79, enemyCount);
+                INT_00df3360 = enemyCount;
             }
-            ButtonGmData* const buttonGmData
-                = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                (OpenSHC::DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                    DAT_ButtonCurrentlyInteracting::instance),
-                DAT_ButtonX::instance, DAT_ButtonY::instance);
-            DAT_CurrentButtonPictureInGm::instance
-                = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                      .pictureInGm_0x4;
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            ButtonGmData* const buttonGmData = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX, DAT_ButtonY);
+            DAT_CurrentButtonPictureInGm
+                = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         }
 
     }

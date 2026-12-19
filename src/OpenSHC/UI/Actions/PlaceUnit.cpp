@@ -37,12 +37,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004381D0
     void Actions::PlaceUnit()
     {
-        if (DAT_TileMapState::instance.DAT_ClickedTileX > OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-            || DAT_TileMapState::instance.DAT_ClickedTileY > OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[DAT_TileMapState::instance.DAT_ClickedTileY
-                       * OpenSHC::Map::MC_MAP_XY_LIMIT
-                   + DAT_TileMapState::instance.DAT_ClickedTileX]
-                == 0) {
+        if (!DAT_ViewportRenderState.xyAreValid(DAT_TileMapState.DAT_ClickedTileX, DAT_TileMapState.DAT_ClickedTileY)) {
             return;
         }
         int secondImageID = -1;
@@ -50,10 +45,8 @@ namespace UI {
         UnitType unitType = OpenSHC::Map::Units::UT_INVALID;
         int imageID = 1;
         // declared between the two that start at 1: with both on one side of this line the match is lost
-        int const tile
-            = DAT_ViewportRenderState::instance.translationMatrix[DAT_TileMapState::instance.DAT_ClickedTileY]
-                  .addXgetTile
-            + DAT_TileMapState::instance.DAT_ClickedTileX;
+        int const tile = DAT_ViewportRenderState.translationMatrix[DAT_TileMapState.DAT_ClickedTileY].addXgetTile
+            + DAT_TileMapState.DAT_ClickedTileX;
         BOOLEnum canAfford = TRUE;
         uint blockingLogicMask = OpenSHC::Map::LogicHelpers::L_SEA | OpenSHC::Map::LogicHelpers::L_ROCKY
             | OpenSHC::Map::LogicHelpers::L_BUILDING | OpenSHC::Map::LogicHelpers::L_TREE
@@ -64,7 +57,7 @@ namespace UI {
         GmID gmID;
         GmID secondGmID;
         // the cases in the order of the original's code: the Arab units stand between 280 and 281
-        switch (DAT_TileMapState::instance.currentMapperCommand) {
+        switch (DAT_TileMapState.currentMapperCommand) {
         case OpenSHC::Map::M_MAPPER_PEOPLE_ARCHERS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_ARCHER;
             tribeType = OpenSHC::AI::Tribes::AITT_ARCHERS;
@@ -216,43 +209,39 @@ namespace UI {
             break;
         }
         // in a siege the units cost gold
-        if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
+        if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
             // declared in both cost blocks: the unset gmID then shares gold's stack slot, as in the original
             int stone;
             int gold;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingCost, DAT_BuildingsState::ptr)(
-                DAT_TileMapState::instance.currentMapperCommand, &stone, &gold);
-            if (gold > DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            DAT_BuildingsState.getBuildingCost(DAT_TileMapState.currentMapperCommand, &stone, &gold);
+            if (gold > DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                     .startResources[OpenSHC::Game::Resources::RT_GOLD]) {
                 canAfford = FALSE;
             }
         }
         // while the drag goes on: only the pictures on the floating layer
-        if (!DAT_MouseState::instance.draggingStopped) {
-            if ((DAT_TileMapState::instance.LogicLayer[tile] & blockingLogicMask) == 0 && canAfford) {
+        if (!DAT_MouseState.draggingStopped) {
+            if ((DAT_TileMapState.LogicLayer[tile] & blockingLogicMask) == 0 && canAfford) {
                 if (gmID == OpenSHC::IO::Graphics::GID_BODY_SIEGE_TOWER) {
                     if (secondImageID > 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                            DAT_ViewportRenderState::ptr)(secondGmID, secondImageID, 0, 71, tile,
+                        DAT_ViewportRenderState.createFloatingLayerElement(secondGmID, secondImageID, 0, 71, tile,
                             OpenSHC::Map::Floaters::FVF_SECOND_PASS | OpenSHC::Map::Floaters::FVF_SET_RENDERED_OWNER
                                 | OpenSHC::Map::Floaters::FVF_USE_TOTAL_HEIGHT
                                 | OpenSHC::Map::Floaters::FVF_RENDERED_OWNER_0);
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_BODY_SIEGE_TOWER, imageID, 0, 0, tile,
+                    DAT_ViewportRenderState.createFloatingLayerElement(OpenSHC::IO::Graphics::GID_BODY_SIEGE_TOWER,
+                        imageID, 0, 0, tile,
                         OpenSHC::Map::Floaters::FVF_SECOND_PASS | OpenSHC::Map::Floaters::FVF_SET_RENDERED_OWNER
                             | OpenSHC::Map::Floaters::FVF_USE_TOTAL_HEIGHT
                             | OpenSHC::Map::Floaters::FVF_RENDERED_OWNER_0);
                     return;
                 }
                 if (secondImageID > 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(secondGmID, secondImageID, 0, 0, tile,
+                    DAT_ViewportRenderState.createFloatingLayerElement(secondGmID, secondImageID, 0, 0, tile,
                         OpenSHC::Map::Floaters::FVF_SECOND_PASS | OpenSHC::Map::Floaters::FVF_SET_RENDERED_OWNER
                             | OpenSHC::Map::Floaters::FVF_USE_TOTAL_HEIGHT);
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(gmID, imageID, 0, 0, tile,
+                DAT_ViewportRenderState.createFloatingLayerElement(gmID, imageID, 0, 0, tile,
                     OpenSHC::Map::Floaters::FVF_SECOND_PASS | OpenSHC::Map::Floaters::FVF_SET_RENDERED_OWNER
                         | OpenSHC::Map::Floaters::FVF_USE_TOTAL_HEIGHT);
                 return;
@@ -260,65 +249,55 @@ namespace UI {
             // not allowed here: the same pictures drawn blended (the high half of the variation is a blend strength)
             if (gmID == OpenSHC::IO::Graphics::GID_BODY_SIEGE_TOWER) {
                 if (secondImageID > 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(secondGmID, secondImageID, 0, 71, tile,
+                    DAT_ViewportRenderState.createFloatingLayerElement(secondGmID, secondImageID, 0, 71, tile,
                         OpenSHC::Map::Floaters::FVF_SECOND_PASS | OpenSHC::Map::Floaters::FVF_SET_RENDERED_OWNER
                             | OpenSHC::Map::Floaters::FVF_USE_TOTAL_HEIGHT
                             | OpenSHC::Map::Floaters::FVF_RENDERED_OWNER_0 | (24 << 16));
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_BODY_SIEGE_TOWER, imageID, 0, 0, tile,
+                DAT_ViewportRenderState.createFloatingLayerElement(OpenSHC::IO::Graphics::GID_BODY_SIEGE_TOWER, imageID,
+                    0, 0, tile,
                     OpenSHC::Map::Floaters::FVF_SECOND_PASS | OpenSHC::Map::Floaters::FVF_SET_RENDERED_OWNER
                         | OpenSHC::Map::Floaters::FVF_USE_TOTAL_HEIGHT | OpenSHC::Map::Floaters::FVF_RENDERED_OWNER_0
                         | (24 << 16));
                 return;
             }
             if (secondImageID > 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(secondGmID, secondImageID, 0, 0, tile,
+                DAT_ViewportRenderState.createFloatingLayerElement(secondGmID, secondImageID, 0, 0, tile,
                     OpenSHC::Map::Floaters::FVF_SECOND_PASS | OpenSHC::Map::Floaters::FVF_SET_RENDERED_OWNER
                         | OpenSHC::Map::Floaters::FVF_USE_TOTAL_HEIGHT | (24 << 16));
             }
-            MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                DAT_ViewportRenderState::ptr)(gmID, imageID, 0, 0, tile,
+            DAT_ViewportRenderState.createFloatingLayerElement(gmID, imageID, 0, 0, tile,
                 OpenSHC::Map::Floaters::FVF_SECOND_PASS | OpenSHC::Map::Floaters::FVF_SET_RENDERED_OWNER
                     | OpenSHC::Map::Floaters::FVF_USE_TOTAL_HEIGHT | (24 << 16));
             return;
         }
         // the drag has stopped: pay and place
-        if ((DAT_TileMapState::instance.LogicLayer[tile] & blockingLogicMask) == 0 && canAfford) {
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
+        if ((DAT_TileMapState.LogicLayer[tile] & blockingLogicMask) == 0 && canAfford) {
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                 int stone;
                 int gold;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingCost,
-                    DAT_BuildingsState::ptr)(DAT_TileMapState::instance.currentMapperCommand, &stone, &gold);
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Buildings::BuildingsState_Func::processResourceLoss, DAT_BuildingsState::ptr)(
-                    DAT_GameSynchronyState::instance.currentPlayerSlotID, OpenSHC::Game::Resources::RT_GOLD, gold, 0);
+                DAT_BuildingsState.getBuildingCost(DAT_TileMapState.currentMapperCommand, &stone, &gold);
+                DAT_BuildingsState.processResourceLoss(
+                    DAT_GameSynchronyState.currentPlayerSlotID, OpenSHC::Game::Resources::RT_GOLD, gold, 0);
             }
             if (tribeType >= 0) {
-                int const tribeID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::spawnUnitsIntoNewTribe,
-                    DAT_TribesState::ptr)(-1, tribeType, DAT_TileMapState::instance.DAT_ClickedTileX,
-                    DAT_TileMapState::instance.DAT_ClickedTileY, DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                    unitType, OpenSHC::Map::Units::UT_NONE, DAT_TileMapState::instance.unitPlacementCount, 0);
-                DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = OpenSHC::Map::Units::STBT_1;
-                DAT_TribesState::instance.tribes[tribeID].initialMoveOrderGiven
-                    = OpenSHC::Map::Units::Enums::TIMS_GIVEN;
-                if (DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_PEOPLE_ENGINEERS_POTS) {
+                int const tribeID
+                    = DAT_TribesState.spawnUnitsIntoNewTribe(-1, tribeType, DAT_TileMapState.DAT_ClickedTileX,
+                        DAT_TileMapState.DAT_ClickedTileY, DAT_GameSynchronyState.currentPlayerSlotID, unitType,
+                        OpenSHC::Map::Units::UT_NONE, DAT_TileMapState.unitPlacementCount, 0);
+                DAT_TribesState.tribes[tribeID].tribeBehaviorType = OpenSHC::Map::Units::STBT_1;
+                DAT_TribesState.tribes[tribeID].initialMoveOrderGiven = OpenSHC::Map::Units::Enums::TIMS_GIVEN;
+                if (DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_PEOPLE_ENGINEERS_POTS) {
                     // the engineers with pots start with oil in them
-                    for (int i = 0; i < DAT_TileMapState::instance.unitPlacementCount; ++i) {
-                        DAT_UnitsState::instance
-                            .units[MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe,
-                                DAT_TribesState::ptr)(tribeID, i)]
-                            .resourceToDeposit = 1;
+                    for (int i = 0; i < DAT_TileMapState.unitPlacementCount; ++i) {
+                        DAT_UnitsState.units[DAT_TribesState.getUnitIDForIndexInTribe(tribeID, i)].resourceToDeposit
+                            = 1;
                     }
                 }
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
-                    DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                    DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                    DAT_TileMapState::instance.DAT_ClickedTileX * 8, DAT_TileMapState::instance.DAT_ClickedTileY * 8,
-                    DAT_TileMapState::instance.HeightLayer[tile], unitType);
+                DAT_UnitsState.spawnUnit(DAT_GameSynchronyState.currentPlayerSlotID,
+                    DAT_GameSynchronyState.currentPlayerSlotID, DAT_TileMapState.DAT_ClickedTileX * 8,
+                    DAT_TileMapState.DAT_ClickedTileY * 8, DAT_TileMapState.HeightLayer[tile], unitType);
             }
         }
     }

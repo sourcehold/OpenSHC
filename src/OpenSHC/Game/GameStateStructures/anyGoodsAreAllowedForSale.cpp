@@ -17,8 +17,8 @@ namespace Game {
         // follow declaration order and swap against the original. Both locals stay here.
         int index = 0;
         int allowedCount = 0;
-        for (; DAT_TroopDefinedData::instance.MarketResourceCycleArray[index] != -1; ++index) {
-            if (this->mapAndTime.isResourceTradeable[DAT_TroopDefinedData::instance.MarketResourceCycleArray[index]]) {
+        for (; DAT_TroopDefinedData.MarketResourceCycleArray[index] != -1; ++index) {
+            if (this->mapAndTime.isResourceTradeable[DAT_TroopDefinedData.MarketResourceCycleArray[index]]) {
                 ++allowedCount;
             }
         }

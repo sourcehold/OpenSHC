@@ -9,14 +9,3 @@
 #pragma once
 
 #include "OpenSHC/Rendering/Bink.hpp"
-namespace OpenSHC {
-namespace Rendering {
-    namespace Bink_Func {
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(uint aiType, int param_2), false, Address::SHC_3BB0A8C1_0x004B7F60,
-            &OpenSHC::Rendering::Bink::PlayAMessageFromAI)
-        PlayAMessageFromAI;
-
-    } // namespace Bink_Func
-} // namespace Rendering
-} // namespace OpenSHC

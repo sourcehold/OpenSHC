@@ -16,12 +16,9 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00521EB0
         void TribesState::playUnitSelectSpeech(undefined4 selectionID)
         {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(
-                1);
-            UnitType const unitType
-                = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::getMajoritySelectedUnitType, this)(
-                    selectionID, (int*)&selectionID);
-            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 11);
+            DAT_UnitsState.selectionContainsCombatUnit(1);
+            UnitType const unitType = this->getMajoritySelectedUnitType(selectionID, (int*)&selectionID);
+            DAT_SFXState.playUnitSpeech(unitType, 11);
         }
 
     }

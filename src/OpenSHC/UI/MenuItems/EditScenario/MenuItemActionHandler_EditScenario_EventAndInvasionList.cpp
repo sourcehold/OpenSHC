@@ -17,43 +17,37 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8B10
         void EditScenario::MenuItemActionHandler_EditScenario_EventAndInvasionList(int row, ...)
         {
-            if (DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
+            if (DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                 return;
             }
-            int const eventID = DAT_MapPropertiesState::instance.eventListScrollOffset + row;
-            if (eventID >= DAT_MapPropertiesState::instance.eventsCount) {
+            int const eventID = DAT_MapPropertiesState.eventListScrollOffset + row;
+            if (eventID >= DAT_MapPropertiesState.eventsCount) {
                 return;
             }
-            DAT_MapPropertiesState::instance.eventListSelection = row;
-            DAT_MapPropertiesState::instance.currentEventID = eventID;
-            DAT_MapPropertiesState::instance.editedEventType
-                = DAT_MapPropertiesState::instance.scenarioEvents[eventID].header.tl_type;
+            DAT_MapPropertiesState.eventListSelection = row;
+            DAT_MapPropertiesState.currentEventID = eventID;
+            DAT_MapPropertiesState.editedEventType = DAT_MapPropertiesState.scenarioEvents[eventID].header.tl_type;
             // text slot 11 is the year box: it gets the event's year
-            MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(11);
+            DAT_UserTextHandlerState.resetToTextIndex(11);
             char yearText[12];
             // the game reads the year through currentEventID, not eventID
             // "%d"
-            MACRO_CALL(OpenSHC::OS_Func::_sprintf)(yearText, s__d_005aa7f0,
-                DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                    .header.year);
-            MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                yearText);
-            switch (DAT_MapPropertiesState::instance.editedEventType) {
+            OpenSHC::OS::_sprintf(yearText, s__d_005aa7f0,
+                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
+            DAT_UserTextHandlerState.copyIntoTextArray(yearText);
+            switch (DAT_MapPropertiesState.editedEventType) {
             case 1:
                 // an invasion
                 // the year box
-                MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
-                    11);
-                DAT_MapPropertiesState::instance.field_0x1356c = 0;
-                DAT_MapPropertiesState::instance.offset = 0;
-                DAT_MapPropertiesState::instance.indexStored = 0;
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NEW_INVASION, FALSE);
+                DAT_UserTextHandlerState.resetToTextIndex(11);
+                DAT_MapPropertiesState.field_0x1356c = 0;
+                DAT_MapPropertiesState.offset = 0;
+                DAT_MapPropertiesState.indexStored = 0;
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NEW_INVASION, FALSE);
                 break;
             case 3:
                 // an event
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NEW_EVENT, FALSE);
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NEW_EVENT, FALSE);
                 break;
             }
         }

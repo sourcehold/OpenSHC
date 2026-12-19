@@ -15,9 +15,9 @@ namespace Map {
     void Buildings::VersionUpgradeBuildingField1()
     {
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
-                DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced
-                    = DAT_BuildingsState::instance.buildings[buildingID].uidPlaced;
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
+                DAT_BuildingsState.buildings[buildingID].uidWhenPlaced
+                    = DAT_BuildingsState.buildings[buildingID].uidPlaced;
             }
         }
     }

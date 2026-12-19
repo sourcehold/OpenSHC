@@ -17,13 +17,13 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D5370
     void Skirmish::SkirmishLeaderboard_DeleteEntry(int index)
     {
-        if (index >= 0 && index < DAT_SkMasters2Data::instance.count) {
+        if (index >= 0 && index < DAT_SkMasters2Data.count) {
             // close the gap by moving every later entry up one
-            for (int i = index; i < DAT_SkMasters2Data::instance.count - 1; i++) {
-                DAT_SkMasters2Data::instance.entries[i] = DAT_SkMasters2Data::instance.entries[i + 1];
+            for (int i = index; i < DAT_SkMasters2Data.count - 1; i++) {
+                DAT_SkMasters2Data.entries[i] = DAT_SkMasters2Data.entries[i + 1];
             }
-            DAT_SkMasters2Data::instance.count--;
-            MACRO_CALL(OpenSHC::Game::Skirmish_Func::WriteSkMasters2)();
+            DAT_SkMasters2Data.count--;
+            OpenSHC::Game::Skirmish::WriteSkMasters2();
         }
     }
 

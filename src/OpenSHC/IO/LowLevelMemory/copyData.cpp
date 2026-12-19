@@ -13,9 +13,9 @@ namespace IO {
         this->size = size;
         this->src = src;
         this->destination = destination;
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData_0x100, this)();
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData_0x010, this)();
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData_0x001, this)();
+        this->copyData_0x100();
+        this->copyData_0x010();
+        this->copyData_0x001();
     }
 
     // NOTE: Heavy use of assembly.

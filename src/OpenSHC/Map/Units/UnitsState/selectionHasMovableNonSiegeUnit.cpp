@@ -13,22 +13,21 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00536260
         BOOLEnum UnitsState::selectionHasMovableNonSiegeUnit()
         {
-            int _currentPlayerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-            for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                ++DAT_CurrentUnitSlotID::instance) {
-                if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
+            int _currentPlayerSlotID = DAT_GameSynchronyState.currentPlayerSlotID;
+            for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
+                if (this->units[DAT_CurrentUnitSlotID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].dying) {
+                if (this->units[DAT_CurrentUnitSlotID].dying) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].isSelected == 0) {
+                if (this->units[DAT_CurrentUnitSlotID].isSelected == 0) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].owner != _currentPlayerSlotID) {
+                if (this->units[DAT_CurrentUnitSlotID].owner != _currentPlayerSlotID) {
                     return FALSE;
                 }
-                int _unitType = this->units[DAT_CurrentUnitSlotID::instance].unitType;
+                int _unitType = this->units[DAT_CurrentUnitSlotID].unitType;
                 if (_unitType < UT_S_TREBUCHET) {
                     return TRUE;
                 }

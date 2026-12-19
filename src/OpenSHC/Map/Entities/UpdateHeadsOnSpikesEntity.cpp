@@ -14,23 +14,21 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00405C00
     void Entities::UpdateHeadsOnSpikesEntity()
     {
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_1 + 1;
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_2--;
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_2 == 0) {
-            short const randomValue = SEC_RNG::instance.currentNumber2;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_2 = randomValue % 500 + 300;
-            int const targetTileX = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].xPosition
-                + randomValue % 100 - 50;
-            int const targetTileY = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].yPosition
-                + (randomValue >> 8) % 100 - 50;
-            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-            MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0,
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].owner, 0,
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].microX,
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].microY,
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].height + 50, targetTileX * 8,
-                targetTileY * 8, 250, OpenSHC::Map::Entities::EntityTypeInt__ET_CROW, 0);
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_1 + 1;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2--;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2 == 0) {
+            short const randomValue = SEC_RNG.currentNumber2;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2 = randomValue % 500 + 300;
+            int const targetTileX = DAT_EntityState.entityArray[DAT_CurrentEntityID].xPosition + randomValue % 100 - 50;
+            int const targetTileY
+                = DAT_EntityState.entityArray[DAT_CurrentEntityID].yPosition + (randomValue >> 8) % 100 - 50;
+            SEC_RNG.nextRandomNumber2();
+            DAT_EntityState.spawnProjectileEntity(0, DAT_EntityState.entityArray[DAT_CurrentEntityID].owner, 0,
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].microX,
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].microY,
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].height + 50, targetTileX * 8, targetTileY * 8, 250,
+                OpenSHC::Map::Entities::EntityTypeInt__ET_CROW, 0);
         }
     }
 

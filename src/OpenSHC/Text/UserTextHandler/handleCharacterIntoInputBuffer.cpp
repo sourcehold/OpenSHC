@@ -8,7 +8,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x00469980
     void UserTextHandler::handleCharacterIntoInputBuffer(int characterCode)
     {
-        if (DAT_TextInputDefinedData::instance.UserTextHandler_CharacterFilter_B_1_8_9[characterCode] == 0
+        if (DAT_TextInputDefinedData.UserTextHandler_CharacterFilter_B_1_8_9[characterCode] == 0
             && characterCode < 240) {
             return;
         }

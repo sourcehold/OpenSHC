@@ -10,11 +10,9 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x0047F7E0
     void GameSynchronyState::clearChatEvents()
     {
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->receivedChatMessage), '\0', this->receivedChatMessage);
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->DAT_ChatMessageArray), '\0', this->DAT_ChatMessageArray);
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->receivedChatMessage), '\0', this->receivedChatMessage);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->DAT_ChatMessageArray), '\0', this->DAT_ChatMessageArray);
+        DAT_LowLevelMemory.fillMemory_ByteValue(
             sizeof(this->DAT_ChatMessageSubjectPlayerNameArray), '\0', this->DAT_ChatMessageSubjectPlayerNameArray);
         this->DAT_ChatMessageArrayIndex = 0;
         // The original walks one pointer over &DAT_ChatEventArray[0].time and clears the three

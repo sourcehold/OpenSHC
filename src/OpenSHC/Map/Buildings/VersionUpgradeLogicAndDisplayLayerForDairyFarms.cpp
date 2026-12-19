@@ -17,11 +17,10 @@ namespace Map {
     void Buildings::VersionUpgradeLogicAndDisplayLayerForDairyFarms()
     {
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0
-                && DAT_BuildingsState::instance.buildings[buildingID].buildingType == Buildings::BT_DAIRYFARM) {
-                MACRO_CALL_MEMBER(TileMapState_Func::markBuildingFootprintFlag, DAT_TileMapState::ptr)(
-                    DAT_BuildingsState::instance.buildings[buildingID].x,
-                    DAT_BuildingsState::instance.buildings[buildingID].y, 10);
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
+                && DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_DAIRYFARM) {
+                DAT_TileMapState.markBuildingFootprintFlag(
+                    DAT_BuildingsState.buildings[buildingID].x, DAT_BuildingsState.buildings[buildingID].y, 10);
             }
         }
     }

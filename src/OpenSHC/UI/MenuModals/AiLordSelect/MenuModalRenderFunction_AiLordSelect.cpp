@@ -23,39 +23,34 @@ namespace UI {
         void AiLordSelect::MenuModalRenderFunction_AiLordSelect(int x, int y, int width, int height)
         {
             int yPos = y + 110;
-            if (DAT_GameCore::instance.numOfAIsWithCastleUnk <= 8) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx,
-                    DAT_TextureRenderCoreObject::ptr)(19, x, y);
+            if (DAT_GameCore.numOfAIsWithCastleUnk <= 8) {
+                DAT_TextureRenderCoreObject.renderLoadedGfx(19, x, y);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx,
-                    DAT_TextureRenderCoreObject::ptr)(20, x, y);
+                DAT_TextureRenderCoreObject.renderLoadedGfx(20, x, y);
             }
             // tested again, as the original does
-            if (DAT_GameCore::instance.numOfAIsWithCastleUnk > 8) {
+            if (DAT_GameCore.numOfAIsWithCastleUnk > 8) {
                 yPos += 76;
             }
-            if (DAT_MouseState::instance.rightClickStart) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+            if (DAT_MouseState.rightClickStart) {
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
             }
             int textX = x + 24;
-            if (DAT_LobbyAddAICurrentlyHoveredAI::instance == 0) {
+            if (DAT_LobbyAddAICurrentlyHoveredAI == 0) {
                 // "Highlight character for information. Click to use."
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 401),
+                DAT_TextManagerObject.renderMultilineText5Unk(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                  OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 401),
                     textX, yPos, 450, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
-                        DAT_LobbyAddAICurrentlyHoveredAI::instance * 9 + 230),
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                        OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, DAT_LobbyAddAICurrentlyHoveredAI * 9 + 230),
                     textX, yPos, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 yPos += 30;
-                int const descOffset = DAT_LobbyAddAICurrentlyHoveredAI::instance + 384;
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, descOffset),
+                int const descOffset = DAT_LobbyAddAICurrentlyHoveredAI + 384;
+                DAT_TextManagerObject.renderMultilineText5Unk(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                        OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, descOffset),
                     textX, yPos, 566, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
             }
         }

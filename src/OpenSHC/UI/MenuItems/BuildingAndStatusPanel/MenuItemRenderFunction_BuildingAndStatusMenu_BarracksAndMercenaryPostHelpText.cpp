@@ -13,9 +13,9 @@ namespace UI {
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BarracksAndMercenaryPostHelpText(
             int param_1, ...)
         {
-            if (DAT_BuildingsState::instance.field_0x18e04c != 0) {
-                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+            if (DAT_BuildingsState.field_0x18e04c != 0) {
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             }
         }
 

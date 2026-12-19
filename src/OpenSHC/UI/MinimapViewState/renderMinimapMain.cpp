@@ -17,19 +17,17 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7300
     void MinimapViewState::renderMinimapMain()
     {
-        int const xOffset = (DAT_ViewportRenderState::instance.viewportState.viewportHeight - 5) / 2
-            + DAT_ViewportRenderState::instance.viewportState.viewportX / 32;
-        int const yOffset = DAT_ViewportRenderState::instance.viewportState.viewportY / 8
-            + DAT_ViewportRenderState::instance.viewportState.viewportWidth / 2;
+        int const xOffset = (DAT_ViewportRenderState.viewportState.viewportHeight - 5) / 2
+            + DAT_ViewportRenderState.viewportState.viewportX / 32;
+        int const yOffset = DAT_ViewportRenderState.viewportState.viewportY / 8
+            + DAT_ViewportRenderState.viewportState.viewportWidth / 2;
         if (this->needsRedraw || xOffset != this->lastRenderedXOffset || yOffset != this->lastRenderedYOffset) {
-            if (DAT_TileMapState::instance.mapSize > OpenSHC::Map::MC_MAP_SIZE_200) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::drawMinimap, this)(
-                    DAT_MenuHandlerState::instance.x + 571, DAT_MenuHandlerState::instance.y + 465, 126, 126, 7,
-                    xOffset, yOffset, 2, 1, 0);
+            if (DAT_TileMapState.mapSize > OpenSHC::Map::MC_MAP_SIZE_200) {
+                this->drawMinimap(
+                    DAT_MenuHandlerState.x + 571, DAT_MenuHandlerState.y + 465, 126, 126, 7, xOffset, yOffset, 2, 1, 0);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::drawMinimap, this)(
-                    DAT_MenuHandlerState::instance.x + 571, DAT_MenuHandlerState::instance.y + 465, 126, 126, 7,
-                    xOffset, yOffset, 4, 2, 0);
+                this->drawMinimap(
+                    DAT_MenuHandlerState.x + 571, DAT_MenuHandlerState.y + 465, 126, 126, 7, xOffset, yOffset, 4, 2, 0);
             }
         }
         this->lastRenderedXOffset = xOffset;
@@ -37,23 +35,21 @@ namespace UI {
         this->needsRedraw = FALSE;
         this->field_0xc = 0;
         this->someMiniMapCounterTill4 = (this->someMiniMapCounterTill4 + 1) % 4;
-        if (DAT_TileMapState::instance.DAT_SelectionIconType != 0 && this->minimapClickEnabled
-            && DAT_MouseState::instance.screenSpaceX >= DAT_MenuHandlerState::instance.x + 571
-            && DAT_MouseState::instance.screenSpaceX < DAT_MenuHandlerState::instance.x + 697
-            && DAT_MouseState::instance.screenSpaceY >= DAT_MenuHandlerState::instance.y + 465
-            && DAT_MouseState::instance.screenSpaceY < DAT_MenuHandlerState::instance.y + 591) {
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                OpenSHC::DE::SHCDE::GM_MINI_CURSORS, DAT_TileMapState::instance.DAT_SelectionIconType,
-                DAT_MouseState::instance.screenSpaceX
-                    - DAT_TextureRenderCoreObject::instance
-                        .gmFileHeaderColorpaletteArray[OpenSHC::DE::SHCDE::GM_MINI_CURSORS]
+        if (DAT_TileMapState.DAT_SelectionIconType != 0 && this->minimapClickEnabled
+            && DAT_MouseState.screenSpaceX >= DAT_MenuHandlerState.x + 571
+            && DAT_MouseState.screenSpaceX < DAT_MenuHandlerState.x + 697
+            && DAT_MouseState.screenSpaceY >= DAT_MenuHandlerState.y + 465
+            && DAT_MouseState.screenSpaceY < DAT_MenuHandlerState.y + 591) {
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_MINI_CURSORS,
+                DAT_TileMapState.DAT_SelectionIconType,
+                DAT_MouseState.screenSpaceX
+                    - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[OpenSHC::DE::SHCDE::GM_MINI_CURSORS]
                         .originX,
-                DAT_MouseState::instance.screenSpaceY
-                    - DAT_TextureRenderCoreObject::instance
-                        .gmFileHeaderColorpaletteArray[OpenSHC::DE::SHCDE::GM_MINI_CURSORS]
+                DAT_MouseState.screenSpaceY
+                    - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[OpenSHC::DE::SHCDE::GM_MINI_CURSORS]
                         .originY);
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         }
     }
 

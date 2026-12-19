@@ -11,8 +11,7 @@ namespace Text {
         if (text == NULL) {
             return 0;
         }
-        return MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfText, &this->fontSizeClassArray[fontSize])(
-            text, cursorIndex);
+        return this->fontSizeClassArray[fontSize].getWidthOfText(text, cursorIndex);
     }
 
 }

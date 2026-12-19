@@ -27,39 +27,32 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00430BF0
         void UnusedCreateSiege::MenuItemRenderFunction_UnusedCreateSiege_SiegeThat(int button, ...)
         {
-            if (button == -1 || DAT_MenuTextInputState::instance.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
-                || DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
+            if (button == -1 || DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
+                || DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                 return;
             }
             if (button == 5) {
-                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                OpenSHC::UI::MenuItems::ButtonRenderers::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 return;
             }
-            if ((button == 35 || button == 36) && !INT_00b960ec::instance) {
+            if ((button == 35 || button == 36) && !INT_00b960ec) {
                 // "Save Map" and "Lock Map", greyed out while INT_00b960ec is 0
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderNonInteractingButtonBackground,
-                    AlphaAndButtonSurfaceObj::ptr)(0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button, DAT_ButtonW::instance / 2 + DAT_ButtonX::instance,
-                    DAT_ButtonY::instance + 10, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_7F7F7F, 17,
-                    FALSE);
+                AlphaAndButtonSurfaceObj.renderNonInteractingButtonBackground(0);
+                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
+                    DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER,
+                    OpenSHC::Rendering::Colors::COL_7F7F7F, 17, FALSE);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-            if (DAT_ButtonCurrentlyInteracting::instance) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button, DAT_ButtonW::instance / 2 + DAT_ButtonX::instance,
-                    DAT_ButtonY::instance + 10, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 17,
-                    FALSE);
+            AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+            if (DAT_ButtonCurrentlyInteracting) {
+                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
+                    DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER,
+                    OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button, DAT_ButtonW::instance / 2 + DAT_ButtonX::instance,
-                DAT_ButtonY::instance + 10, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17,
-                FALSE);
+            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button, DAT_ButtonW / 2 + DAT_ButtonX,
+                DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE);
         }
 
     }

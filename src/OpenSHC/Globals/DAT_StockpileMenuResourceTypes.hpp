@@ -11,13 +11,11 @@
 #include "OpenSHC/Game/Resources/ResourceTypeInt.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00617ED0
-// StructResolver::Instance<int,6389456>::instance
+// OpenSHC::DAT_StockpileMenuResourceTypes
 
 namespace OpenSHC {
 
 using OpenSHC::Game::Resources::ResourceTypeInt;
 
-MACRO_STRUCT_RESOLVER(ResourceTypeInt[8], false, Address::SHC_3BB0A8C1_0x00617ED0) DAT_StockpileMenuResourceTypes;
+extern ResourceTypeInt DAT_StockpileMenuResourceTypes[8];
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00617ED0);

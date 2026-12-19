@@ -16,13 +16,13 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004EDDF0
     BOOLEnum AIVState::findSuitableFarmLocationAndPlaceFarm(int playerID, MappersEnum farmType)
     {
-        if (DAT_BuildingsState::instance.unknownCountdown01 < 20
-            || DAT_GameState::instance.playerDataArray[playerID].countFarms
-                >= DAT_GameState::instance.playerDataArray[playerID].availableOasisGridTiles) {
+        if (DAT_BuildingsState.unknownCountdown01 < 20
+            || DAT_GameState.playerDataArray[playerID].countFarms
+                >= DAT_GameState.playerDataArray[playerID].availableOasisGridTiles) {
             return FALSE;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].algoOasisCooldownUnk > 0) {
-            --DAT_GameState::instance.playerDataArray[playerID].algoOasisCooldownUnk;
+        if (DAT_GameState.playerDataArray[playerID].algoOasisCooldownUnk > 0) {
+            --DAT_GameState.playerDataArray[playerID].algoOasisCooldownUnk;
             return FALSE;
         }
 
@@ -41,12 +41,12 @@ namespace AI {
         } else if (farmType == Map::Buildings::BT_DAIRYFARM) {
             mapper = Map::M_MAPPER_CATTLEFARM;
         }
-        int const campX = DAT_GameState::instance.playerDataArray[playerID]
+        int const campX = DAT_GameState.playerDataArray[playerID]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                               .xEntry
             / 5;
         this->heatMapXArray[0] = campX;
-        int const campY = DAT_GameState::instance.playerDataArray[playerID]
+        int const campY = DAT_GameState.playerDataArray[playerID]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                               .yEntry
             / 5;
@@ -65,9 +65,9 @@ namespace AI {
             // only the four cardinal directions
             for (int direction = 0; direction < 8; direction += 2) {
                 uint const gridX
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
                 uint const gridY
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
                 if (this->heatMaps[x][y].isNotNearEdgeUnk && (gridX > 79 || gridY > 79)) {
                     continue;
                 }
@@ -95,20 +95,16 @@ namespace AI {
                     continue;
                 }
                 int const xOffset
-                    = DAT_AIVDefinedData::instance.TilesSelfAndRightThree[this->mapExtraInfo.algBuildingPlacementNudge]
-                          .x;
+                    = DAT_AIVDefinedData.TilesSelfAndRightThree[this->mapExtraInfo.algBuildingPlacementNudge].x;
                 int const yOffset
-                    = DAT_AIVDefinedData::instance.TilesSelfAndRightThree[this->mapExtraInfo.algBuildingPlacementNudge]
-                          .y;
+                    = DAT_AIVDefinedData.TilesSelfAndRightThree[this->mapExtraInfo.algBuildingPlacementNudge].y;
                 ++this->counter;
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID,
-                    xOffset + gridX * 5, yOffset + gridY * 5, mapper,
-                    MACRO_CALL_MEMBER(
-                        Map::TileMapState_Func::getBuildingSizeForCommandBuildingType, DAT_TileMapState::ptr)(mapper),
+                DAT_TileMapState.placeBuilding(playerID, xOffset + gridX * 5, yOffset + gridY * 5, mapper,
+                    DAT_TileMapState.getBuildingSizeForCommandBuildingType(mapper),
                     // rotation 15 is a magic value: the building ends up with rotation 0
                     // unless DAT_TileMapState::skipPlacementCheck is set
                     15);
-                if (!DAT_TileMapState::instance.buildingPlacementFail) {
+                if (!DAT_TileMapState.buildingPlacementFail) {
                     this->heatMaps[gridX][gridY].structureCount = 1;
                     return TRUE;
                 }
@@ -118,7 +114,7 @@ namespace AI {
                 this->algAIndex = 0;
             }
         }
-        DAT_GameState::instance.playerDataArray[playerID].algoOasisCooldownUnk = 5;
+        DAT_GameState.playerDataArray[playerID].algoOasisCooldownUnk = 5;
         return FALSE;
     }
 

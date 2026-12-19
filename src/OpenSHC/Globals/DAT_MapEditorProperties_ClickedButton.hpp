@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B95AC4
-// StructResolver::Instance<int,12147396>::instance
+// OpenSHC::DAT_MapEditorProperties_ClickedButton
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(int, false, Address::SHC_3BB0A8C1_0x00B95AC4) DAT_MapEditorProperties_ClickedButton;
+extern int DAT_MapEditorProperties_ClickedButton;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B95AC4);

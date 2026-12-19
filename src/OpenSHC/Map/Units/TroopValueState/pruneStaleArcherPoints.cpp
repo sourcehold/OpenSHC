@@ -18,26 +18,25 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051AF70
         void TroopValueState::pruneStaleArcherPoints()
         {
-            for (int slot = 1; slot < countof(DAT_TroopValueState::instance.attackInfo.archerPointArray) - 1; ++slot) {
-                if (DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].lastSeenCounter
-                    != DAT_TroopValueState::instance.attackInfo.someCounter1) {
-                    MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                        sizeof(DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]), 0,
-                        &DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]);
+            for (int slot = 1; slot < countof(DAT_TroopValueState.attackInfo.archerPointArray) - 1; ++slot) {
+                if (DAT_TroopValueState.attackInfo.archerPointArray[slot].lastSeenCounter
+                    != DAT_TroopValueState.attackInfo.someCounter1) {
+                    DAT_LowLevelMemory.fillMemory_ByteValue(
+                        sizeof(DAT_TroopValueState.attackInfo.archerPointArray[slot]), 0,
+                        &DAT_TroopValueState.attackInfo.archerPointArray[slot]);
                 } else {
-                    if (DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeID != 0) {
-                        int const tribeUID = DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeUID;
-                        if (MACRO_CALL_MEMBER(
-                                Map::Units::TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
-                                DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeID, tribeUID)
+                    if (DAT_TroopValueState.attackInfo.archerPointArray[slot].tribeID != 0) {
+                        int const tribeUID = DAT_TroopValueState.attackInfo.archerPointArray[slot].tribeUID;
+                        if (DAT_TribesState.tribeCorrespondsWithUID(
+                                DAT_TroopValueState.attackInfo.archerPointArray[slot].tribeID, tribeUID)
                             == FALSE) {
-                            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                                sizeof(DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]), 0,
-                                &DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]);
+                            DAT_LowLevelMemory.fillMemory_ByteValue(
+                                sizeof(DAT_TroopValueState.attackInfo.archerPointArray[slot]), 0,
+                                &DAT_TroopValueState.attackInfo.archerPointArray[slot]);
                         }
                     }
-                    if (DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].claimCooldown > 0) {
-                        DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].claimCooldown--;
+                    if (DAT_TroopValueState.attackInfo.archerPointArray[slot].claimCooldown > 0) {
+                        DAT_TroopValueState.attackInfo.archerPointArray[slot].claimCooldown--;
                     }
                 }
             }

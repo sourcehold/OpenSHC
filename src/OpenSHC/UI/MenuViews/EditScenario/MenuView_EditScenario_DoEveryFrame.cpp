@@ -21,47 +21,36 @@ namespace UI {
         void EditScenario::MenuView_EditScenario_DoEveryFrame()
         {
             // the background, centred
-            DAT_TextureRenderCoreObject::instance.currentRenderSurfaceIdentifierUnk_0x8
+            DAT_TextureRenderCoreObject.currentRenderSurfaceIdentifierUnk_0x8
                 = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                DAT_TextureRenderCoreObject::ptr)(0,
-                (DAT_WindowAndDirectDraw::instance.resolutionX
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
-                    / 2,
-                (DAT_WindowAndDirectDraw::instance.resolutionY
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
-                    / 2);
-            if (DAT_MenuModalComposition1::instance.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(0,
+                (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2,
+                (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height) / 2);
+            if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 // "Scenario Editor"
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                    DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 2, DAT_MenuHandlerState::instance.x,
-                    DAT_MenuHandlerState::instance.y, 800, 60);
+                DAT_PencilRenderCore.drawHeaderTextBanner(
+                    OpenSHC::DE::SHCDE::TEXT_SCENARIO, 2, DAT_MenuHandlerState.x, DAT_MenuHandlerState.y, 800, 60);
                 // the map surface, set before the corners are worked out (after them: quick_diff 0.9920 -> 0.9840)
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // the list box: dimmed and framed in yellow, with a 20 pixel strip on its right for the scroll buttons
-                int const left = DAT_MenuHandlerState::instance.x + 270;
-                int const top = DAT_MenuHandlerState::instance.y + 90;
-                int const right = DAT_MenuHandlerState::instance.x + 770;
-                int const bottom = DAT_MenuHandlerState::instance.y + 489;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
-                    left, top, right - 20, bottom);
+                int const left = DAT_MenuHandlerState.x + 270;
+                int const top = DAT_MenuHandlerState.y + 90;
+                int const right = DAT_MenuHandlerState.x + 770;
+                int const bottom = DAT_MenuHandlerState.y + 489;
+                DAT_PencilRenderCore.dimBox(left, top, right - 20, bottom);
                 int const frameRight = right + 1;
                 int const frameLeft = left - 1;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    frameLeft, top - 1, frameRight, top - 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    frameLeft, bottom + 1, frameRight, bottom + 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    right - 20, top + 20, frameRight, top + 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    frameLeft, top, frameLeft, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    frameRight, top, frameRight, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    right - 20, top, right - 20, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                    right - 19, bottom - 20, right, bottom - 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
+                DAT_PencilRenderCore.drawLine(frameLeft, top - 1, frameRight, top - 1, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(
+                    frameLeft, bottom + 1, frameRight, bottom + 1, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(
+                    right - 20, top + 20, frameRight, top + 20, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(frameLeft, top, frameLeft, bottom, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(frameRight, top, frameRight, bottom, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(right - 20, top, right - 20, bottom, COL_VERY_SOFT_YELLOW.shortValue);
+                DAT_PencilRenderCore.drawLine(
+                    right - 19, bottom - 20, right, bottom - 20, COL_VERY_SOFT_YELLOW.shortValue);
             }
         }
 

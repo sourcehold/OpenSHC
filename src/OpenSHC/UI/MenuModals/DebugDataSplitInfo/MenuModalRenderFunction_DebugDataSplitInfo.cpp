@@ -12,8 +12,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004AAB00
             void MenuModalRenderFunction_DebugDataSplitInfo(int x, int y, int width, int height)
             {
-                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::renderDebugDataSplitInfo,
-                    DAT_GameSynchronyState::ptr)(x, y, width, height);
+                DAT_GameSynchronyState.renderDebugDataSplitInfo(x, y, width, height);
             }
 
         }

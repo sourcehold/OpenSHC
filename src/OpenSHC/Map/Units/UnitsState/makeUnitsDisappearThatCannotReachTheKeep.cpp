@@ -16,10 +16,9 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00530650
         void UnitsState::makeUnitsDisappearThatCannotReachTheKeep(int playerID)
         {
-            dword _areaOfKeep
-                = DAT_TileMapState::instance.PathConnectionLayer[DAT_GameState::instance.playerDataArray[playerID]
-                        .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
-                        .tileEntry];
+            dword _areaOfKeep = DAT_TileMapState.PathConnectionLayer[DAT_GameState.playerDataArray[playerID]
+                    .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
+                    .tileEntry];
             for (int unitID = 1; unitID < this->maxUnitCount; ++unitID) {
                 if (this->units[unitID].owner != playerID) {
                     continue;
@@ -36,10 +35,8 @@ namespace Map {
                 if (this->units[unitID].isStalked != 0) {
                     continue;
                 }
-                if (MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                        DAT_PathFindingState::ptr)(playerID, _areaOfKeep,
-                        DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile], 0)
+                if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                        playerID, _areaOfKeep, DAT_TileMapState.PathConnectionLayer[this->units[unitID].tile], 0)
                     != 0) {
                     continue;
                 }

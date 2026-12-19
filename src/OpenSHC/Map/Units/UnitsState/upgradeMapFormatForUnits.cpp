@@ -13,44 +13,44 @@ namespace Map {
         void UnitsState::upgradeMapFormatForUnits(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
-            MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_UnknownVersion1)();
-            MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_117)();
-            MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_UnknownVersion2)();
+            OpenSHC::Map::Units::UpgradeMapUnitsTo_UnknownVersion1();
+            OpenSHC::Map::Units::UpgradeMapUnitsTo_117();
+            OpenSHC::Map::Units::UpgradeMapUnitsTo_UnknownVersion2();
             if (receivedMapVersion == packagerMapVersion) {
                 return;
             }
             if (receivedMapVersion == 100) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_100)();
+                OpenSHC::Map::Units::UpgradeMapUnitsTo_100();
             }
             if (receivedMapVersion == 100 || receivedMapVersion < 113) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_112)();
+                OpenSHC::Map::Units::UpgradeMapUnitsTo_112();
             }
             if (receivedMapVersion < 114) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_114)();
+                OpenSHC::Map::Units::UpgradeMapUnitsTo_114();
             }
             if (receivedMapVersion < 117) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_117)();
+                OpenSHC::Map::Units::UpgradeMapUnitsTo_117();
             }
             if (receivedMapVersion < 122) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsAttackTileLogicTo_122)();
+                OpenSHC::Map::Units::UpgradeMapUnitsAttackTileLogicTo_122();
             }
             if (receivedMapVersion < 130) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_130)();
+                OpenSHC::Map::Units::UpgradeMapUnitsTo_130();
             }
             if (receivedMapVersion < 149) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_149)();
+                OpenSHC::Map::Units::UpgradeMapUnitsTo_149();
             }
             if (receivedMapVersion < 154) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_154)();
+                OpenSHC::Map::Units::UpgradeMapUnitsTo_154();
             }
             if (receivedMapVersion < 155) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_155)();
+                OpenSHC::Map::Units::UpgradeMapUnitsTo_155();
             }
             if (receivedMapVersion < 169) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::VersionUpgradeMapUnitsLordHealthTo_169)();
+                OpenSHC::Map::Units::VersionUpgradeMapUnitsLordHealthTo_169();
             }
             if (receivedMapVersion < 170) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapUnitsTo_170)();
+                OpenSHC::Map::Units::UpgradeMapUnitsTo_170();
             }
         }
 

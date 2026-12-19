@@ -11,13 +11,12 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00402620
     void Entities::UpdateEntity_32()
     {
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-            = (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_1 & 7)
-            + DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2RelatedOffset;
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 0;
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround != 0) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
-                = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+            = (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_1 & 7)
+            + DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = 0;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround != 0) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
         }
     }
 

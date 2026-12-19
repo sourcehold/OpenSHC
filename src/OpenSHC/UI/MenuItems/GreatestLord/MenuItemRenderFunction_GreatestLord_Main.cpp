@@ -22,27 +22,24 @@ namespace UI {
         void GreatestLord::MenuItemRenderFunction_GreatestLord_Main(int button, ...)
         {
             // the header of the column the table is sorted by (11 for 1, 12 for 0, 10 for -1) gets its own picture
-            if ((button == 11 && DAT_GreatestLordDefinedData::instance.tableSortBy == 1)
-                || (button == 12 && DAT_GreatestLordDefinedData::instance.tableSortBy == 0)
-                || (button == 10 && DAT_GreatestLordDefinedData::instance.tableSortBy == -1)) {
+            if ((button == 11 && DAT_GreatestLordDefinedData.tableSortBy == 1)
+                || (button == 12 && DAT_GreatestLordDefinedData.tableSortBy == 0)
+                || (button == 10 && DAT_GreatestLordDefinedData.tableSortBy == -1)) {
                 // 14 pictures on from the hovered one, 1 for header 12
                 int pictureOffset = 14;
                 if (button == 12) {
                     pictureOffset = 1;
                 }
-                DAT_ButtonCurrentlyInteracting::instance = TRUE;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
-                                                          .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                                          .gmId_0x0,
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
-                        &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(
-                        TRUE)
+                DAT_ButtonCurrentlyInteracting = TRUE;
+                DAT_TextureRenderCoreObject.renderGM(
+                    (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
+                        .gmId_0x0,
+                    DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].getPictureNumberInGm(TRUE)
                         + pictureOffset,
-                    DAT_ButtonX::instance, DAT_ButtonY::instance);
+                    DAT_ButtonX, DAT_ButtonY);
                 return;
             }
-            MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderButtonImageWithBlending)();
+            OpenSHC::UI::MenuItems::ButtonRenderers::RenderButtonImageWithBlending();
         }
 
     }

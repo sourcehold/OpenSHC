@@ -19,23 +19,22 @@ namespace Synchrony {
                     DPSEND_GUARANTEED | DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG, &this->syncPacketType,
                     sizeof(this->syncPacketType) + sizeof(this->syncRelatedCounter), 65000, 0, NULL, NULL);
             if (this->DPLAYX_SendAndReceiveREsult != DP_OK && this->DPLAYX_SendAndReceiveREsult != DPERR_PENDING) {
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::handleUnexpectedDPlayXResult, this)();
+                this->handleUnexpectedDPlayXResult();
             }
             return;
         }
         // The answer to this player's ping: half the round trip in map ticks and in milliseconds.
-        uint const player = MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::translateMultiplayerIDsIntoPlayerIDs,
-            this)(this->DPLAYX_ReceivedPlayerID);
+        uint const player = this->translateMultiplayerIDsIntoPlayerIDs(this->DPLAYX_ReceivedPlayerID);
         this->connectionLagInfoArray[player].time = timeGetTime();
         if (this->connectionLagInfoArray[player].counter
             != this->DPLAY_ReceiveData.prefixedPacket.packet.commandProtocol) {
             return;
         }
         this->connectionLagInfoArray[player].subtractedMapTicks
-            = (int)(DAT_GameCore::instance.mapTimeInTicks - this->connectionLagInfoArray[player].mapTimeInTicks) / 2;
+            = (int)(DAT_GameCore.mapTimeInTicks - this->connectionLagInfoArray[player].mapTimeInTicks) / 2;
         this->connectionLagInfoArray[player].subtractedTime
             = (timeGetTime() - this->connectionLagInfoArray[player].now) / 2;
-        if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+        if (!DAT_GameCore.getAreWeInAInGameMenu()) {
             return;
         }
         this->connectionLagInfoArray[player].checkFor0 = 1;

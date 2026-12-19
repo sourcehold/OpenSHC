@@ -22,13 +22,11 @@ namespace Map {
         {
             int _bestScore = 10000;
             int _bestUnitID = 0;
-            if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             } else {
                 dword _areaOfOrigin
-                    = DAT_TileMapState::instance
-                          .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
+                    = DAT_TileMapState
+                          .PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x];
                 this->unusedUnitIDArrayIndex = 0;
                 for (int unitID = 1; unitID < this->maxUnitCount; ++unitID) {
                     if (this->units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
@@ -52,14 +50,13 @@ namespace Map {
                     } else if (this->units[unitID].isStalked != 0) {
                         continue;
                     }
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                        DAT_DirectionAlgorithmState::ptr)(x, y, this->units[unitID].x, this->units[unitID].y);
-                    int _distance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                    DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
+                        x, y, this->units[unitID].x, this->units[unitID].y);
+                    int _distance = DAT_DirectionAlgorithmState.distanceHigh;
                     if (_distance > maxDistance) {
                         continue;
                     }
-                    if (DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile] != _areaOfOrigin) {
+                    if (DAT_TileMapState.PathConnectionLayer[this->units[unitID].tile] != _areaOfOrigin) {
                         continue;
                     }
                     this->unusedUnitIDArray[this->unusedUnitIDArrayIndex] = unitID;

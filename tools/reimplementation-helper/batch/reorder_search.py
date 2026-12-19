@@ -51,7 +51,7 @@ def build_and_score():
         return None
     subprocess.run([sys.executable, "tools/reimplementation-helper/batch/reccmp_report.py", "--run", "pct"],
                    capture_output=True, text=True)
-    for e in json.loads(Path("reccmp/dll/diff.json").read_text())["data"]:
+    for e in json.loads(Path("reccmp/exe/diff.json").read_text())["data"]:
         if e["name"].endswith(FUNC):
             return float(e["matching"])
     return None

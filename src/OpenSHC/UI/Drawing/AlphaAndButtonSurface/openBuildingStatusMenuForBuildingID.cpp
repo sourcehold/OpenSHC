@@ -29,25 +29,25 @@ namespace UI {
             if (buildingID <= 0) {
                 return FALSE;
             }
-            if (DAT_GameCore::instance.gamePausedLogical != 0) {
+            if (DAT_GameCore.gamePausedLogical != 0) {
                 return FALSE;
             }
-            short const owner = DAT_BuildingsState::instance.buildings[buildingID].owner;
+            short const owner = DAT_BuildingsState.buildings[buildingID].owner;
             // No initial value: every path to the menu sets it, the barracks' arm too (an initial 1 loses the match).
             int menuTab;
             // Runs once: the unowned statue's break skips the countdown call and the second switch,
             // the other paths to the menu break at its end (a flag loses the match).
             for (;;) {
-                if (owner != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                if (owner != DAT_GameSynchronyState.currentPlayerSlotID) {
                     // Someone else's building: most types are only selected, allied gates and towers open their menu.
                     if (owner == 0
-                        && DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                        && DAT_BuildingsState.buildings[buildingID].buildingType
                             == OpenSHC::Map::Buildings::BT_STATUE) {
                         menuTab = OpenSHC::UI::Enums::BASMTT_STATUE;
                         // Straight to the menu, past the countdown call (an if around the call loses the match).
                         break;
                     }
-                    switch (DAT_BuildingsState::instance.buildings[buildingID].buildingType) {
+                    switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
                     case OpenSHC::Map::Buildings::BT_HOVEL:
                     case OpenSHC::Map::Buildings::BT_HOUSE:
                     case OpenSHC::Map::Buildings::BT_WOODCUTTERSHUT:
@@ -108,9 +108,8 @@ namespace UI {
                     case OpenSHC::Map::Buildings::BT_BEEHIVE:
                     case OpenSHC::Map::Buildings::BT_DANCINGBEAR:
                     case OpenSHC::Map::Buildings::BT_BEARCAVE:
-                        DAT_BuildingsState::instance.selectedBuildingID = buildingID;
-                        DAT_BuildingsState::instance.selectedBuildingUID
-                            = DAT_BuildingsState::instance.buildings[buildingID].uid;
+                        DAT_BuildingsState.selectedBuildingID = buildingID;
+                        DAT_BuildingsState.selectedBuildingUID = DAT_BuildingsState.buildings[buildingID].uid;
                         return FALSE;
                     case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
                     case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
@@ -121,21 +120,18 @@ namespace UI {
                     case OpenSHC::Map::Buildings::BT_TOWER3:
                     case OpenSHC::Map::Buildings::BT_TOWER4:
                     case OpenSHC::Map::Buildings::BT_TOWER5:
-                        if (DAT_GameState::instance.mapAndTime.playerTeams[owner]
-                            != DAT_GameState::instance.mapAndTime
-                                .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]) {
-                            DAT_BuildingsState::instance.selectedBuildingID = buildingID;
-                            DAT_BuildingsState::instance.selectedBuildingUID
-                                = DAT_BuildingsState::instance.buildings[buildingID].uid;
+                        if (DAT_GameState.mapAndTime.playerTeams[owner]
+                            != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {
+                            DAT_BuildingsState.selectedBuildingID = buildingID;
+                            DAT_BuildingsState.selectedBuildingUID = DAT_BuildingsState.buildings[buildingID].uid;
                             return FALSE;
                         }
                         break;
                     case OpenSHC::Map::Buildings::BT_OUTPOST_EUROPEAN:
                     case OpenSHC::Map::Buildings::BT_OUTPOST_ARABIAN:
-                        if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR) {
-                            DAT_BuildingsState::instance.selectedBuildingID = buildingID;
-                            DAT_BuildingsState::instance.selectedBuildingUID
-                                = DAT_BuildingsState::instance.buildings[buildingID].uid;
+                        if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR) {
+                            DAT_BuildingsState.selectedBuildingID = buildingID;
+                            DAT_BuildingsState.selectedBuildingUID = DAT_BuildingsState.buildings[buildingID].uid;
                             return FALSE;
                         }
                         break;
@@ -143,27 +139,22 @@ namespace UI {
                         return FALSE;
                     }
                 }
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Buildings::BuildingsState_Func::extendResourceCountdownForPlayerBuildingsOfType,
-                    DAT_BuildingsState::ptr)(
-                    (OpenSHC::Map::Buildings::BuildingType)(DAT_BuildingsState::instance.buildings[buildingID]
-                            .buildingType),
-                    1, DAT_GameSynchronyState::instance.currentPlayerSlotID);
-                switch (DAT_BuildingsState::instance.buildings[buildingID].buildingType) {
+                DAT_BuildingsState.extendResourceCountdownForPlayerBuildingsOfType(
+                    (OpenSHC::Map::Buildings::BuildingType)(DAT_BuildingsState.buildings[buildingID].buildingType), 1,
+                    DAT_GameSynchronyState.currentPlayerSlotID);
+                switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
                 case OpenSHC::Map::Buildings::BT_MERCENARYPOST:
                     menuTab = OpenSHC::UI::Enums::BASMTT_MERCENARYPOST;
                     break;
                 case OpenSHC::Map::Buildings::BT_OUTPOST_EUROPEAN:
                 case OpenSHC::Map::Buildings::BT_OUTPOST_ARABIAN:
-                    if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
+                    if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
                         menuTab = OpenSHC::UI::Enums::BASMTT_OUTPOST;
                         break;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::closeHelpDialogAndReturnToMenu,
-                        DAT_TextEditorState::ptr)();
-                    DAT_BuildingsState::instance.selectedBuildingID = buildingID;
-                    DAT_BuildingsState::instance.selectedBuildingUID
-                        = DAT_BuildingsState::instance.buildings[buildingID].uid;
+                    DAT_TextEditorState.closeHelpDialogAndReturnToMenu();
+                    DAT_BuildingsState.selectedBuildingID = buildingID;
+                    DAT_BuildingsState.selectedBuildingUID = DAT_BuildingsState.buildings[buildingID].uid;
                     return FALSE;
                 case OpenSHC::Map::Buildings::BT_MANORHOUSE:
                 case OpenSHC::Map::Buildings::BT_STONEKEEP:
@@ -174,13 +165,10 @@ namespace UI {
                 case OpenSHC::Map::Buildings::BT_KEEPDOOR_RIGHT:
                 case OpenSHC::Map::Buildings::BT_KEEPDOOR: {
                     int const taxes
-                        = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .taxesSetting;
-                    DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .taxesSetting2 = taxes;
+                        = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSetting;
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSetting2 = taxes;
                     menuTab = OpenSHC::UI::Enums::BASMTT_KEEP_OR_MPMENU_IPX;
-                    DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .taxesSliderUI = taxes;
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSliderUI = taxes;
                     break;
                 }
                 case OpenSHC::Map::Buildings::BT_INN:
@@ -234,13 +222,10 @@ namespace UI {
                     break;
                 case OpenSHC::Map::Buildings::BT_GRANARY: {
                     int const rations
-                        = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .rationsSetting;
-                    DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .rationsSetting2 = rations;
+                        = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting;
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting2 = rations;
                     menuTab = OpenSHC::UI::Enums::BASMTT_GRANARY_OR_MPMENU_TCPIP;
-                    DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .rationsSetting3 = rations;
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting3 = rations;
                     break;
                 }
                 case OpenSHC::Map::Buildings::BT_QUARRY:
@@ -301,7 +286,7 @@ namespace UI {
                 case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
                 case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
                 case OpenSHC::Map::Buildings::BT_WOODGATE1:
-                    if (DAT_BuildingsState::instance.buildings[buildingID].field_0x2c6 != 0) {
+                    if (DAT_BuildingsState.buildings[buildingID].field_0x2c6 != 0) {
                         return FALSE;
                     }
                     menuTab = OpenSHC::UI::Enums::BASMTT_GATEHOUSE;
@@ -309,22 +294,18 @@ namespace UI {
                 case OpenSHC::Map::Buildings::BT_DRAWBRIDGE: {
                     // The drawbridge belongs to the large or the small gatehouse next to it.
                     int gatehouse
-                        = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findParticularBuilding,
-                            DAT_BuildingsState::ptr)(DAT_BuildingsState::instance.buildings[buildingID].owner,
-                            DAT_BuildingsState::instance.buildings[buildingID].x,
-                            DAT_BuildingsState::instance.buildings[buildingID].y,
-                            DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight,
+                        = DAT_BuildingsState.findParticularBuilding(DAT_BuildingsState.buildings[buildingID].owner,
+                            DAT_BuildingsState.buildings[buildingID].x, DAT_BuildingsState.buildings[buildingID].y,
+                            DAT_BuildingsState.buildings[buildingID].widthOrHeight,
                             OpenSHC::Map::Buildings::BT_GATEHOUSELARGE, 0);
                     if (gatehouse == 0) {
                         gatehouse
-                            = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findParticularBuilding,
-                                DAT_BuildingsState::ptr)(DAT_BuildingsState::instance.buildings[buildingID].owner,
-                                DAT_BuildingsState::instance.buildings[buildingID].x,
-                                DAT_BuildingsState::instance.buildings[buildingID].y,
-                                DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight,
+                            = DAT_BuildingsState.findParticularBuilding(DAT_BuildingsState.buildings[buildingID].owner,
+                                DAT_BuildingsState.buildings[buildingID].x, DAT_BuildingsState.buildings[buildingID].y,
+                                DAT_BuildingsState.buildings[buildingID].widthOrHeight,
                                 OpenSHC::Map::Buildings::BT_GATEHOUSESMALL, 0);
                     }
-                    if (gatehouse != 0 && DAT_BuildingsState::instance.buildings[gatehouse].field_0x2c6 != 0) {
+                    if (gatehouse != 0 && DAT_BuildingsState.buildings[gatehouse].field_0x2c6 != 0) {
                         return FALSE;
                     }
                     menuTab = OpenSHC::UI::Enums::BASMTT_DRAWBRIDGE;
@@ -419,9 +400,8 @@ namespace UI {
                     break;
                 case OpenSHC::Map::Buildings::BT_DOGCAGE:
                     menuTab = OpenSHC::UI::Enums::BASMTT_DOGCAGE;
-                    DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .releaseDogsFlag
-                        = DAT_BuildingsState::instance.buildings[buildingID].flagonsOfAleOrCheeseOrReleaseDogs;
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].releaseDogsFlag
+                        = DAT_BuildingsState.buildings[buildingID].flagonsOfAleOrCheeseOrReleaseDogs;
                     break;
                 case OpenSHC::Map::Buildings::BT_STATUE:
                     menuTab = OpenSHC::UI::Enums::BASMTT_STATUE;
@@ -439,9 +419,8 @@ namespace UI {
                     menuTab = OpenSHC::UI::Enums::BASMTT_UNUSED_BEARCAVE;
                     break;
                 case OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED:
-                    DAT_BuildingsState::instance.selectedBuildingID = buildingID;
-                    DAT_BuildingsState::instance.selectedBuildingUID
-                        = DAT_BuildingsState::instance.buildings[buildingID].uid;
+                    DAT_BuildingsState.selectedBuildingID = buildingID;
+                    DAT_BuildingsState.selectedBuildingUID = DAT_BuildingsState.buildings[buildingID].uid;
                     return FALSE;
                 case OpenSHC::Map::Buildings::BT_BARRACKS:
                     menuTab = OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM;
@@ -451,19 +430,17 @@ namespace UI {
                 }
                 break;
             }
-            MACRO_CALL_MEMBER(
-                OpenSHC::Text::TextEditorState_Func::closeHelpDialogAndReturnToMenu, DAT_TextEditorState::ptr)();
-            DAT_GameCore::instance.buildingandstatusmenuMenuTabToSwitchTo = menuTab;
-            MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
-            DAT_BuildingsState::instance.newSelectedBuildingID = buildingID;
-            DAT_BuildingsState::instance.newSelectedUnitID = 0;
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(
-                    8, (BuildingType)DAT_BuildingsState::instance.buildings[buildingID].buildingType);
+            DAT_TextEditorState.closeHelpDialogAndReturnToMenu();
+            DAT_GameCore.buildingandstatusmenuMenuTabToSwitchTo = menuTab;
+            DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
+            DAT_BuildingsState.newSelectedBuildingID = buildingID;
+            DAT_BuildingsState.newSelectedUnitID = 0;
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
+                OpenSHC::UI::Tutorial::SetTutorialBuildingActionState(
+                    8, (BuildingType)DAT_BuildingsState.buildings[buildingID].buildingType);
             }
-            DAT_BuildingsState::instance.selectedBuildingID = 0;
-            DAT_BuildingsState::instance.selectedBuildingUID = 0;
+            DAT_BuildingsState.selectedBuildingID = 0;
+            DAT_BuildingsState.selectedBuildingUID = 0;
             return TRUE;
         }
 

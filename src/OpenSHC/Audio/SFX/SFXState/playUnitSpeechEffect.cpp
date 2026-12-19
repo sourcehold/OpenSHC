@@ -26,39 +26,34 @@ namespace Audio {
                 return;
             }
 
-            int soundVariantCount = DAT_SpeechDefinedData::instance.SpeechEffectPathArray[speechEffectID].field_0x0;
+            int soundVariantCount = DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].field_0x0;
             if (!soundVariantCount) {
                 return;
             }
             if (1 < soundVariantCount) {
-                soundVariantIndex = DAT_SpeechDefinedData::instance.SpeechEffectPathArray[speechEffectID].field_0xc++;
-                if (DAT_SpeechDefinedData::instance.SpeechEffectPathArray[speechEffectID].field_0xc
-                    >= soundVariantCount) {
-                    DAT_SpeechDefinedData::instance.SpeechEffectPathArray[speechEffectID].field_0xc = 0;
+                soundVariantIndex = DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].field_0xc++;
+                if (DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].field_0xc >= soundVariantCount) {
+                    DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].field_0xc = 0;
                 }
             }
 
             char fullSoundPath[64];
-            if (DAT_GameCore::instance.historicCampaignNumber == 2) {
-                MACRO_CALL(OS_Func::_sprintf)(fullSoundPath, s_fx_speech_s_005a4d68,
-                    DAT_SpeechDefinedData::instance.SpeechEffectPathArray[soundVariantIndex + speechEffectID]
-                        .arabianSound);
+            if (DAT_GameCore.historicCampaignNumber == 2) {
+                OS::_sprintf(fullSoundPath, s_fx_speech_s_005a4d68,
+                    DAT_SpeechDefinedData.SpeechEffectPathArray[soundVariantIndex + speechEffectID].arabianSound);
             } else {
-                MACRO_CALL(OS_Func::_sprintf)(fullSoundPath, s_fx_speech_s_005a4d68,
-                    DAT_SpeechDefinedData::instance.SpeechEffectPathArray[soundVariantIndex + speechEffectID]
-                        .europeanSound);
+                OS::_sprintf(fullSoundPath, s_fx_speech_s_005a4d68,
+                    DAT_SpeechDefinedData.SpeechEffectPathArray[soundVariantIndex + speechEffectID].europeanSound);
             }
 
-            if (!MACRO_CALL(OS_Func::__stricmp)(fullSoundPath, DAT_LastSpeechSFXFilename::instance)) {
-                if (MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
-                        MSS::enums::SND_STR_SPEECH_1)
-                    || MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
-                        MSS::enums::SND_STR_SPEECH_2)) {
+            if (!OS::__stricmp(fullSoundPath, DAT_LastSpeechSFXFilename)) {
+                if (DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SPEECH_1)
+                    || DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SPEECH_2)) {
                     return;
                 }
             }
-            strcpy(DAT_LastSpeechSFXFilename::instance, fullSoundPath);
-            MACRO_CALL_MEMBER(MSS::SoundSystem_Func::playSoundOnSpeechStream, DAT_SoundSystemState::ptr)(fullSoundPath);
+            strcpy(DAT_LastSpeechSFXFilename, fullSoundPath);
+            DAT_SoundSystemState.playSoundOnSpeechStream(fullSoundPath);
         }
 
     }

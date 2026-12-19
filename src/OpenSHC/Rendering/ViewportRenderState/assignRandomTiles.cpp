@@ -17,11 +17,10 @@ namespace Rendering {
     {
         for (int i = 0; i < countof(this->landscapeAnimationRandomTileArray); ++i) {
             if (this->landscapeAnimationRandomTileArray[i] == 0) {
-                int randomTile = (MACRO_CALL(OpenSHC::OS_Func::_rand)() << 15 | MACRO_CALL(OpenSHC::OS_Func::_rand)())
-                    % Map::MC_MAP_TILES_COUNT;
-                if ((DAT_TileMapState::instance.LogicLayer[randomTile] & Map::LogicHelpers::L_SEA)
-                    && !(DAT_TileMapState::instance.MiscDisplayLayer[randomTile] & Map::LogicHelpers::MD_SEA_EDGES)
-                    && !(DAT_TileMapState::instance.Logic2Layer[randomTile] & Map::LogicHelpers::L2_PLATEAU_HIGH)) {
+                int randomTile = (OpenSHC::OS::_rand() << 15 | OpenSHC::OS::_rand()) % Map::MC_MAP_TILES_COUNT;
+                if ((DAT_TileMapState.LogicLayer[randomTile] & Map::LogicHelpers::L_SEA)
+                    && !(DAT_TileMapState.MiscDisplayLayer[randomTile] & Map::LogicHelpers::MD_SEA_EDGES)
+                    && !(DAT_TileMapState.Logic2Layer[randomTile] & Map::LogicHelpers::L2_PLATEAU_HIGH)) {
                     this->landscapeAnimationRandomTileArray[i] = randomTile;
                     this->landscapeSeaWhiteCapsAnimationFrames[i] = 0;
                 }

@@ -34,8 +34,7 @@ namespace Game {
             this->playerDataArray[playerID].taxesSetting = 3;
             this->playerDataArray[playerID].rationsSetting = 2;
             int const currentPlayerRations
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .rationsSetting;
+                = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting;
             this->playerDataArray[playerID].rationsSetting2 = currentPlayerRations;
             this->playerDataArray[playerID].rationsSetting3 = currentPlayerRations;
             this->playerDataArray[playerID].someCount45 = 1;
@@ -66,7 +65,7 @@ namespace Game {
                 this->playerDataArray[playerID].startResources[resourceType]
                     = this->mapAndTime.startGoods[resourceType];
             }
-            MACRO_CALL(OS_Func::_memset)(this->playerDataArray[playerID].snoozedBuildings, 0,
+            OS::_memset(this->playerDataArray[playerID].snoozedBuildings, 0,
                 sizeof(this->playerDataArray[playerID].snoozedBuildings));
             this->playerDataArray[playerID].troopsKilled = 0;
             this->playerDataArray[playerID].troopsLost = 0;
@@ -79,32 +78,31 @@ namespace Game {
                     = this->playerDataArray[playerID].rationsSetting2 = this->mapAndTime.scenarioRationsSetting;
                 this->playerDataArray[playerID].currentResources[Resources::RT_GOLD] = this->mapAndTime.scenarioGold;
             }
-            if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY) {
                 int gameTypeMultiplier = 1;
-                if (DAT_GameCore::instance.gameMode_2 == GM_SKIRMISH_AND_MULTIPLAYER
-                    && DAT_GameCore::instance.isSkirmishTrail == TRUE
-                    && DAT_GameCore::instance.currentTrailType == TT_EXTREME) {
+                if (DAT_GameCore.gameMode_2 == GM_SKIRMISH_AND_MULTIPLAYER && DAT_GameCore.isSkirmishTrail == TRUE
+                    && DAT_GameCore.currentTrailType == TT_EXTREME) {
                     gameTypeMultiplier = 3;
                 }
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                     this->playerDataArray[playerID].startResources[Resources::RT_GOLD]
-                        = DAT_RenderingDefinedData::instance
-                              .field_0x53bb4[(DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance
-                                                 + DAT_GameSynchronyState::instance.skirmishGameIntensityType * 5)
+                        = DAT_RenderingDefinedData
+                              .field_0x53bb4[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
+                                                 + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
                                       * 2
                                   + 12]
                         * gameTypeMultiplier;
-                } else if (DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0) {
+                } else if (DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
                     this->playerDataArray[playerID].startResources[Resources::RT_GOLD]
-                        = DAT_RenderingDefinedData::instance
-                              .field_0x53bb4[(DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance
-                                                 + DAT_GameSynchronyState::instance.skirmishGameIntensityType * 5)
+                        = DAT_RenderingDefinedData
+                              .field_0x53bb4[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
+                                                 + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
                                       * 2
                                   + 13]
                         * gameTypeMultiplier;
                 }
             }
-            DAT_GameState::instance.mapAndTime.populationIndex = 0;
+            DAT_GameState.mapAndTime.populationIndex = 0;
             this->playerDataArray[playerID].beforeLastMonthsGold
                 = (short)this->playerDataArray[playerID].currentResources[Resources::RT_GOLD];
             this->playerDataArray[playerID].lastMonthsGold
@@ -113,9 +111,9 @@ namespace Game {
             for (int foodType = 0; foodType < countof(this->playerDataArray[playerID].isFoodTypeBanned); ++foodType) {
                 this->playerDataArray[playerID].isFoodTypeBanned[foodType] = 0;
             }
-            MACRO_CALL_MEMBER(AI::AICState_Func::setCurrentAttackStrength, DAT_AICState::ptr)(playerID);
-            MACRO_CALL_MEMBER(AI::AICState_Func::setCurrentAttackRaidParameter, DAT_AICState::ptr)(playerID);
-            DAT_GameState::instance.playerDataArray[playerID].nervousBikCountdown = 48;
+            DAT_AICState.setCurrentAttackStrength(playerID);
+            DAT_AICState.setCurrentAttackRaidParameter(playerID);
+            DAT_GameState.playerDataArray[playerID].nervousBikCountdown = 48;
             this->playerDataArray[playerID].tacticalPowersBarLevel = 0;
             this->playerDataArray[playerID].goldDonation = 0;
         }

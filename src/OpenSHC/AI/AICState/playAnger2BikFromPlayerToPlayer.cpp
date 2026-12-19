@@ -15,23 +15,22 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0C00
     void AICState::playAnger2BikFromPlayerToPlayer(int playerID, int targetPlayerID)
     {
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == AITA_NULL) {
+        if (DAT_GameState.playerDataArray[playerID].aiType == AITA_NULL) {
             return;
         }
-        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(playerID) == 0) {
+        if (DAT_UnitsState.getAliveLordForPlayer(playerID) == 0) {
             return;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].someAiCountdown3 != 0) {
-            return;
-        }
-
-        DAT_GameState::instance.playerDataArray[playerID].someAiCountdown3 = 96;
-        if (targetPlayerID != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+        if (DAT_GameState.playerDataArray[playerID].someAiCountdown3 != 0) {
             return;
         }
 
-        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, DAT_VideoBikQueue::ptr)(
-            playerID, DAT_GameState::instance.playerDataArray[playerID].aiType - 1, 6);
+        DAT_GameState.playerDataArray[playerID].someAiCountdown3 = 96;
+        if (targetPlayerID != DAT_GameSynchronyState.currentPlayerSlotID) {
+            return;
+        }
+
+        DAT_VideoBikQueue.playBikVideoFromPlayer(playerID, DAT_GameState.playerDataArray[playerID].aiType - 1, 6);
     }
 }
 }

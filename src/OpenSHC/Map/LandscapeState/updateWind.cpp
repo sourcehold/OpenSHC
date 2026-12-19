@@ -16,7 +16,7 @@ namespace Map {
             this->wind.valueIs1 = 0;
             if (this->wind.countdown < 0) {
                 this->wind.countdown = 32;
-                this->wind.value = DAT_OrganismDefinedData::instance.WindRelatedArray[this->wind.index];
+                this->wind.value = DAT_OrganismDefinedData.WindRelatedArray[this->wind.index];
                 if (this->wind.value == 2) {
                     this->wind.valueIs2 = 1;
                 } else if (this->wind.value == 1) {

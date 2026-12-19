@@ -9,17 +9,3 @@
 #pragma once
 
 #include "OpenSHC/UI/MenuModals/DisableTroops.hpp"
-namespace OpenSHC {
-namespace UI {
-    namespace MenuModals {
-        namespace DisableTroops_Func {
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int x, int y, int width, int height), false,
-                Address::SHC_3BB0A8C1_0x004ABCB0,
-                &OpenSHC::UI::MenuModals::DisableTroops::MenuModalRenderFunction_DisableTroops)
-            MenuModalRenderFunction_DisableTroops;
-
-        } // namespace DisableTroops_Func
-    } // namespace MenuModals
-} // namespace UI
-} // namespace OpenSHC

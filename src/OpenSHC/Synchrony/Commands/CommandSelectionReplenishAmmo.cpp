@@ -14,39 +14,33 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00485020
     void Commands::CommandSelectionReplenishAmmo()
     {
-        DAT_GameSynchronyState::instance.DAT_CommandSize = 3;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam0, 2,
-                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+        DAT_GameSynchronyState.DAT_CommandSize = 3;
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
+                2, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam1, 1,
-                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam1,
+                1, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
         int readBuffer;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&readBuffer, 2, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = (short)readBuffer;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&readBuffer, 1, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = (char)readBuffer;
-        if (DAT_GameSynchronyState::instance.DAT_GameCommandParam1 == 0) {
-            MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::ActionAcquireAmmunitionOrPlanToBuyStone)(
-                DAT_GameSynchronyState::instance.protocolInvokerPlayerID,
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam0);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&readBuffer, 2,
+            OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.DAT_GameCommandParam0 = (short)readBuffer;
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&readBuffer, 1,
+            OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.DAT_GameCommandParam1 = (char)readBuffer;
+        if (DAT_GameSynchronyState.DAT_GameCommandParam1 == 0) {
+            OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionAcquireAmmunitionOrPlanToBuyStone(
+                DAT_GameSynchronyState.protocolInvokerPlayerID, DAT_GameSynchronyState.DAT_GameCommandParam0);
             return;
         }
-        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::ActionSelectionReplenishAmmo)(
-            DAT_GameSynchronyState::instance.protocolInvokerPlayerID,
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0);
+        OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionSelectionReplenishAmmo(
+            DAT_GameSynchronyState.protocolInvokerPlayerID, DAT_GameSynchronyState.DAT_GameCommandParam0);
     }
 
 }

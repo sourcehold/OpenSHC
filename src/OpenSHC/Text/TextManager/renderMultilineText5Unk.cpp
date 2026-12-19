@@ -10,7 +10,7 @@ namespace Text {
         char* text, int xPos, int yPos, int maxWidth, uint color, int fontSize, int blendStrength)
     {
         if (text != NULL) {
-            MACRO_CALL_MEMBER(FontSizeClass_Func::renderMultilineTextUnk, &this->fontSizeClassArray[fontSize])(
+            this->fontSizeClassArray[fontSize].renderMultilineTextUnk(
                 text, xPos, yPos, maxWidth, color, blendStrength, 0);
         }
         this->field_0x30 = FALSE;

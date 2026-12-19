@@ -25,10 +25,10 @@ namespace UI {
             // both set before the dialog tests, for the match: set after them, the two swap registers
             int textNumInGroup = -1;
             int xOffset = 0;
-            if (MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::AModalDialogIsActiveButIsNotQuitting)()) {
+            if (OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                 return;
             }
-            if (DAT_MenuModalComposition1::instance.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE) {
+            if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE) {
                 return;
             }
             // the cases in the original's block order
@@ -49,24 +49,23 @@ namespace UI {
                 xOffset = 8;
                 break;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawTableCellBackground,
-                DAT_PencilRenderCore::ptr)(FALSE, 1, DAT_ButtonBackgroundBlendStrength::instance);
+            DAT_PencilRenderCore.drawTableCellBackground(FALSE, 1, DAT_ButtonBackgroundBlendStrength);
             // the fade written the long way round, for the match; it comes back to the blend strength itself
-            int const blendStrength = (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32;
-            int const textY = DAT_ButtonY::instance + 5;
+            int const blendStrength = (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32;
+            int const textY = DAT_ButtonY + 5;
             // x read in each branch: one read before the branch swaps two registers
-            if (!DAT_ButtonCurrentlyInteracting::instance) {
-                int const textX = DAT_ButtonX::instance + xOffset;
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, textNumInGroup),
+            if (!DAT_ButtonCurrentlyInteracting) {
+                int const textX = DAT_ButtonX + xOffset;
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                        OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, textNumInGroup),
                     textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE,
                     blendStrength);
             } else {
-                int const textX = DAT_ButtonX::instance + xOffset;
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, textNumInGroup),
+                int const textX = DAT_ButtonX + xOffset;
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                        OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, textNumInGroup),
                     textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE,
                     blendStrength);
             }

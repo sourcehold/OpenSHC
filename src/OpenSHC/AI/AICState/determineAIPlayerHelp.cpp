@@ -10,24 +10,22 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D3850
     BOOLEnum AICState::determineAIPlayerHelp(int playerID, int requestedByPlayerID)
     {
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
+        if (DAT_GameState.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
             return FALSE;
-        int const aicIndex = DAT_GameState::instance.playerDataArray[playerID].aiType - 1;
+        int const aicIndex = DAT_GameState.playerDataArray[playerID].aiType - 1;
 
-        if (DAT_GameState::instance.playerDataArray[playerID].isNotNervousByEnemyTroopValue) {
-            MACRO_CALL_MEMBER(AICState_Func::playWillNotHelp1BikFromPlayerToPlayer, this)(
-                playerID, requestedByPlayerID);
+        if (DAT_GameState.playerDataArray[playerID].isNotNervousByEnemyTroopValue) {
+            this->playWillNotHelp1BikFromPlayerToPlayer(playerID, requestedByPlayerID);
             return FALSE;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].totalAttackTroops
+        if (DAT_GameState.playerDataArray[playerID].totalAttackTroops
             < this->aics[aicIndex].AttForceSupportAllyThreshold) {
-            MACRO_CALL_MEMBER(AICState_Func::playWillNotHelp2BikFromPlayerToPlayer, this)(
-                playerID, requestedByPlayerID);
+            this->playWillNotHelp2BikFromPlayerToPlayer(playerID, requestedByPlayerID);
             return FALSE;
         }
 
-        MACRO_CALL_MEMBER(AICState_Func::playWillHelpBikFromPlayerToPlayer, this)(playerID, requestedByPlayerID);
+        this->playWillHelpBikFromPlayerToPlayer(playerID, requestedByPlayerID);
         return TRUE;
     }
 

@@ -15,37 +15,31 @@ namespace Map {
         {
             if (commandBuildingType >= OpenSHC::Map::M_MAPPER_GARDEN1
                 && commandBuildingType <= OpenSHC::Map::M_MAPPER_GARDEN12) {
-                return DAT_BuildingDefinedData::instance
-                           .GardenVariations[commandBuildingType - OpenSHC::Map::M_MAPPER_GARDEN1]
-                    + DAT_BuildingDefinedData::instance.Building_Sprite_ID_Array_1[BT_GARDEN];
+                return DAT_BuildingDefinedData.GardenVariations[commandBuildingType - OpenSHC::Map::M_MAPPER_GARDEN1]
+                    + DAT_BuildingDefinedData.Building_Sprite_ID_Array_1[BT_GARDEN];
             }
             if (commandBuildingType >= OpenSHC::Map::M_MAPPER_CESS_PIT1
                 && commandBuildingType <= OpenSHC::Map::M_MAPPER_CESS_PIT4) {
-                return DAT_BuildingDefinedData::instance
-                           .CesspitVariations[commandBuildingType - OpenSHC::Map::M_MAPPER_CESS_PIT1]
-                    + DAT_BuildingDefinedData::instance.Building_Sprite_ID_Array_1[BT_CESSPIT];
+                return DAT_BuildingDefinedData.CesspitVariations[commandBuildingType - OpenSHC::Map::M_MAPPER_CESS_PIT1]
+                    + DAT_BuildingDefinedData.Building_Sprite_ID_Array_1[BT_CESSPIT];
             }
             if (commandBuildingType >= OpenSHC::Map::M_MAPPER_STATUE1
                 && commandBuildingType <= OpenSHC::Map::M_MAPPER_STATUE5) {
-                return DAT_BuildingDefinedData::instance
-                           .StatueVariations[commandBuildingType - OpenSHC::Map::M_MAPPER_STATUE1]
-                    + DAT_BuildingDefinedData::instance.Building_Sprite_ID_Array_1[BT_STATUE];
+                return DAT_BuildingDefinedData.StatueVariations[commandBuildingType - OpenSHC::Map::M_MAPPER_STATUE1]
+                    + DAT_BuildingDefinedData.Building_Sprite_ID_Array_1[BT_STATUE];
             }
             if (commandBuildingType >= OpenSHC::Map::M_MAPPER_SHRINE1
                 && commandBuildingType <= OpenSHC::Map::M_MAPPER_SHRINE5) {
-                return DAT_BuildingDefinedData::instance
-                           .ShrineVariations[commandBuildingType - OpenSHC::Map::M_MAPPER_SHRINE1]
-                    + DAT_BuildingDefinedData::instance.Building_Sprite_ID_Array_1[BT_SHRINE];
+                return DAT_BuildingDefinedData.ShrineVariations[commandBuildingType - OpenSHC::Map::M_MAPPER_SHRINE1]
+                    + DAT_BuildingDefinedData.Building_Sprite_ID_Array_1[BT_SHRINE];
             }
             if (commandBuildingType >= OpenSHC::Map::M_MAPPER_POND1
                 && commandBuildingType <= OpenSHC::Map::M_MAPPER_POND4_LARGE2) {
-                return DAT_BuildingDefinedData::instance
-                           .PondVariations[commandBuildingType - OpenSHC::Map::M_MAPPER_POND1]
-                    + DAT_BuildingDefinedData::instance.Building_Sprite_ID_Array_1[BT_POND];
+                return DAT_BuildingDefinedData.PondVariations[commandBuildingType - OpenSHC::Map::M_MAPPER_POND1]
+                    + DAT_BuildingDefinedData.Building_Sprite_ID_Array_1[BT_POND];
             }
-            return DAT_BuildingDefinedData::instance.Building_Sprite_ID_Array_1[MACRO_CALL_MEMBER(
-                OpenSHC::Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType, this)(
-                commandBuildingType)];
+            return DAT_BuildingDefinedData
+                .Building_Sprite_ID_Array_1[this->convertCommandBuildingTypeToBuildingType(commandBuildingType)];
         }
 
     }

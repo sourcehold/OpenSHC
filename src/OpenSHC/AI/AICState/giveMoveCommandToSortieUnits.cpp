@@ -18,54 +18,45 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CD8F0
     void AICState::giveMoveCommandToSortieUnits(int playerID)
     {
-        int const aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
+        int const aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (aiType == OpenSHC::AI::AIT_NULL)
             return;
 
-        int const tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[167];
+        int const tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[167];
         int const aicIndex = aiType - 1;
         if (tribeID == 0)
             return;
-        if (DAT_TribesState::instance.tribes[tribeID].uid
-            != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[167])
+        if (DAT_TribesState.tribes[tribeID].uid != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[167])
             return;
 
-        if (DAT_TribesState::instance.tribes[tribeID].size
-            < DAT_GameState::instance.playerDataArray[playerID].totalTroopsType7 - 1)
-            MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::syncBehaviourType7UnitTribes, this)(playerID);
+        if (DAT_TribesState.tribes[tribeID].size < DAT_GameState.playerDataArray[playerID].totalTroopsType7 - 1)
+            this->syncBehaviourType7UnitTribes(playerID);
 
-        int const targetUnitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
+        int const targetUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
         bool sendToKeep = true;
-        if (DAT_GameState::instance.playerDataArray[playerID].aiNervousActionsTracker <= 0) {
-            if (DAT_TribesState::instance.tribes[tribeID].size < this->aics[aicIndex].SortieUnitMeleeMin) {
+        if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker <= 0) {
+            if (DAT_TribesState.tribes[tribeID].size < this->aics[aicIndex].SortieUnitMeleeMin) {
                 sendToKeep = false;
             } else {
-                int const unitID = DAT_GameState::instance.playerDataArray[playerID].lastEncounteredTroopUnitID;
+                int const unitID = DAT_GameState.playerDataArray[playerID].lastEncounteredTroopUnitID;
                 if (unitID != 0
-                    && DAT_GameState::instance.playerDataArray[playerID].lastEncounteredTroopUnitUID
-                        == DAT_UnitsState::instance.units[unitID].uid
-                    && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
-                                             calculateCanPlayerUnitsNavigateToAreaFromArea,
-                           DAT_PathFindingState::ptr)(playerID,
-                           (short)DAT_TileMapState::instance
-                               .PathConnectionLayer[DAT_UnitsState::instance.units[targetUnitID].tile],
-                           (short)DAT_TileMapState::instance
-                               .PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile],
-                           0)
+                    && DAT_GameState.playerDataArray[playerID].lastEncounteredTroopUnitUID
+                        == DAT_UnitsState.units[unitID].uid
+                    && DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(playerID,
+                           (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile],
+                           (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[unitID].tile], 0)
                         != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::unsetRallyRelatedFlagOnUnits,
-                        DAT_TribesState::ptr)(tribeID);
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction,
-                        DAT_TribesState::ptr)(tribeID, DAT_UnitsState::instance.units[unitID].x,
-                        DAT_UnitsState::instance.units[unitID].y, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
+                    DAT_TribesState.unsetRallyRelatedFlagOnUnits(tribeID);
+                    DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_UnitsState.units[unitID].x,
+                        DAT_UnitsState.units[unitID].y, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
                     sendToKeep = false;
                 }
             }
         }
         if (sendToKeep) {
-            MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendUnitsToKeep, this)(tribeID, playerID);
+            this->sendUnitsToKeep(tribeID, playerID);
         }
-        DAT_TribesState::instance.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
+        DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
     }
 }
 }

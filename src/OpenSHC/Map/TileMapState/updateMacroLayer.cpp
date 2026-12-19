@@ -22,16 +22,14 @@ namespace Map {
         }
 
         this->forceUpdateMacroLayerFlag = FALSE;
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(
-            L_DEFAULT_EARTH_OR_TEXTURE, L2_SCRUB, 0);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(L_MARSH, L2_NONE, 0);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(
-            L_NONE, L2_EARTH_AND_STONES, 0);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(L_NONE, L2_OASIS_GRASS, 0);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(L_NONE, L2_BEACH, 0);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(L_NONE, L2_PLATEAU_MEDIUM, 0);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(L_NONE, L2_PLATEAU_HIGH, 0);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated2, this)();
+        this->updateMacroLayerRelated(L_DEFAULT_EARTH_OR_TEXTURE, L2_SCRUB, 0);
+        this->updateMacroLayerRelated(L_MARSH, L2_NONE, 0);
+        this->updateMacroLayerRelated(L_NONE, L2_EARTH_AND_STONES, 0);
+        this->updateMacroLayerRelated(L_NONE, L2_OASIS_GRASS, 0);
+        this->updateMacroLayerRelated(L_NONE, L2_BEACH, 0);
+        this->updateMacroLayerRelated(L_NONE, L2_PLATEAU_MEDIUM, 0);
+        this->updateMacroLayerRelated(L_NONE, L2_PLATEAU_HIGH, 0);
+        this->updateMacroLayerRelated2();
         this->forceUpdateTextureTilemap = TRUE;
     }
 
