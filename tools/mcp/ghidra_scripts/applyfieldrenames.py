@@ -10,6 +10,8 @@
 
 import csv
 
+import java.util
+
 from ghidra.program.model.data import CategoryPath, Structure
 
 ROOT = "/_HoldStrong"
@@ -18,9 +20,16 @@ ROOT = "/_HoldStrong"
 def find_structure(dtm, header):
     path = header[:-len(".hpp")] if header.endswith(".hpp") else header
     parts = path.split("/")
-    dt = dtm.getDataType(CategoryPath(ROOT + "/" + "/".join(parts[:-1])), parts[-1])
+    category = ROOT + "/" + "/".join(parts[:-1])
+    dt = dtm.getDataType(CategoryPath(category), parts[-1])
     if isinstance(dt, Structure):
         return dt
+    # header folders and Ghidra categories can differ in case (Audio/mss vs Audio/MSS)
+    found = java.util.ArrayList()
+    dtm.findDataTypes(parts[-1], found)
+    for candidate in found:
+        if isinstance(candidate, Structure) and candidate.getCategoryPath().getPath().lower() == category.lower():
+            return candidate
     return None
 
 
