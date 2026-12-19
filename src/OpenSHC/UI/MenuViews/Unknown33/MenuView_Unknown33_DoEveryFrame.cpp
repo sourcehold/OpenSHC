@@ -34,7 +34,7 @@ namespace UI {
             }
             for (int playerID = 1; playerID < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++playerID) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
-                    && (DAT_GameCore.mapU4Int0 == 0 || playerID != DAT_GameState.mapAndTime.somePlayerID)
+                    && (DAT_GameCore.mapU4Int0 == 0 || playerID != DAT_GameState.mapAndTime.neutralKeepPlayerID)
                     && DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
                     DAT_GameState.destroyPlayerCompletely(playerID);
                 }
@@ -44,13 +44,13 @@ namespace UI {
             DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_HUNTERSHUT;
             DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
             DAT_GameSynchronyState.DAT_TwoIfNotHost = 0;
-            for (int i = 0; i < countof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue); ++i) {
-                DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[i] = 0;
+            for (int i = 0; i < countof(DAT_GameSynchronyState.isPlayerReady); ++i) {
+                DAT_GameSynchronyState.isPlayerReady[i] = 0;
             }
             DAT_00b960f8 = 0;
             INT_00b960f0 = 0;
             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
-            DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
+            DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
         }
 
     }

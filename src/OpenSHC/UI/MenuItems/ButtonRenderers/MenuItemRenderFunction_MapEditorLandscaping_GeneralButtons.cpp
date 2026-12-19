@@ -75,7 +75,7 @@ namespace UI {
                 }
             }
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            if (DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].alphaGmIdUnk_0xc != 0) {
+            if (DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].alphaGmId_0xc != 0) {
                 ButtonGmData* const buttonGmData
                     = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                 // the call in each arm: one call shared by both arms measures 82.5

@@ -50,8 +50,8 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x58 = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
@@ -114,7 +114,7 @@ namespace Map {
                 }
             }
             // an unmanned shield is captured by the first player with an engineer next to it
-            if (((DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng ^ DAT_GameState.mapAndTime.totalGameTicksUnk ^ 8)
+            if (((DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng ^ DAT_GameState.mapAndTime.totalGameTicks ^ 8)
                     & 15)
                     != 0
                 || DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
@@ -231,12 +231,12 @@ namespace Map {
         }
         if (state == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
             || state == OpenSHC::Map::Units::States::US_IDLEUnk) {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 9;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
                 }
@@ -249,7 +249,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc = 0;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = 0;
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
                     == -1) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection
@@ -260,14 +260,14 @@ namespace Map {
         }
         if (state == OpenSHC::Map::Units::States::US_UNKNOWN_108) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             return;
         }
         if (state == OpenSHC::Map::Units::States::US_DEATH_01 || state == OpenSHC::Map::Units::States::US_DEATH_03
             || state == OpenSHC::Map::Units::States::US_STONE_DEATH_01) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 10000;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 137;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber == 1) {
@@ -276,7 +276,7 @@ namespace Map {
             }
             // the engineers pushing a destroyed shield die with it
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber == 0
-                && DAT_UnitsState.units[DAT_CurrentUnitSlotID].killedFlagUnk == 0) {
+                && DAT_UnitsState.units[DAT_CurrentUnitSlotID].skipLossStatistic == 0) {
                 for (int i = 0; i < DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
                     ++i) {
@@ -312,7 +312,7 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].killedFlagUnk != 0) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].skipLossStatistic != 0) {
                 return;
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID]

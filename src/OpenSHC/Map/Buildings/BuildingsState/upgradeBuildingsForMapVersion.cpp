@@ -18,7 +18,7 @@ namespace Map {
             OpenSHC::Map::Buildings::VersionUpgradeKillingPitField();
             this->rebuildTileLogicLayerForGatesAndWalls();
             this->rebuildTileLogicLayerForKeeps();
-            this->pathLinkageKeepWasUpdatedUnk = 1;
+            this->gatePathLinkageUpdatePending = 1;
             this->updatePathLinkageForGatesKeepsSiegeTowers();
             if (receivedMapVersion == packagerMapVersion) {
                 return;

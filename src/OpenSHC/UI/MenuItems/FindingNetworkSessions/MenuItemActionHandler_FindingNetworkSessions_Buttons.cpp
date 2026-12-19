@@ -75,7 +75,7 @@ namespace UI {
                         DAT_GameCore.menuTabToSwitchTo.tabType = 0;
                         DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_LOBBY_MENU, 0);
                         OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData();
-                        Menu_LobbyMenu.thousand = 0;
+                        Menu_LobbyMenu.clickHighlightDuration = 0;
                         DAT_GameSynchronyState.waitForMultiplayerHost();
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
                         DAT_MouseState.resetMouseState2();

@@ -73,8 +73,8 @@ namespace AI {
         }
 
         int _totalTroopCount = DAT_GameState.playerDataArray[playerID].totalAttackTroops
-            + DAT_GameState.playerDataArray[playerID].totalRaidingTroopsUnk
-            + DAT_GameState.playerDataArray[playerID].totalDefensiveTroopsUnk;
+            + DAT_GameState.playerDataArray[playerID].totalRaidingTroops
+            + DAT_GameState.playerDataArray[playerID].totalDefensiveTroops;
         if (_totalTroopCount >= 8) {
             if (_totalTroopCount < 40) {
                 DAT_GameState.playerDataArray[playerID].aiStrengthState += 2;
@@ -128,12 +128,12 @@ namespace AI {
         }
 
         if (_aiRecruitUnitChoice == OpenSHC::AI::AIRUC_RAIDING) {
-            if (DAT_GameState.playerDataArray[playerID].totalRaidingTroopsUnk
+            if (DAT_GameState.playerDataArray[playerID].totalRaidingTroops
                 >= this->getCurrentDesiredAttackRaidUnitCount(_aicIndex, playerID)) {
                 _aiRecruitUnitChoice = OpenSHC::AI::AIRUC_ATTACKING;
             }
         } else if (_aiRecruitUnitChoice == OpenSHC::AI::AIRUC_DEFENSIVE) {
-            if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroopsUnk >= this->aics[_aicIndex].DefTotal) {
+            if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops >= this->aics[_aicIndex].DefTotal) {
                 _aiRecruitUnitChoice = OpenSHC::AI::AIRUC_ATTACKING;
             }
         }

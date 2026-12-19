@@ -26,7 +26,7 @@ namespace Synchrony {
             DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             for (int player = 0; player < countof(DAT_GameSynchronyState.syncRelatedStatusArray); ++player) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] == -1
-                    || DAT_GameSynchronyState.unknownPlayerInfo_03[player] != 0) {
+                    || DAT_GameSynchronyState.isLeavingGame[player] != 0) {
                     DAT_GameSynchronyState.syncRelatedStatusArray[player] = 1;
                 } else {
                     DAT_GameSynchronyState.syncRelatedStatusArray[player] = 0;

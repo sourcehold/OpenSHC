@@ -24,7 +24,7 @@ namespace UI {
         int const alternativesFlag = 1 << 27;
         int const renderSeparatelyFlag = 1 << 23;
         int const hiddenFlag = 1 << 31;
-        this->currentBuildMenuButtonShiftUnk_0x14 = 0;
+        this->itemsLeftShift_0x14 = 0;
         for (MenuItem* item = this->menuItemArray; item->menuItemType != MIT_LAST_ENTRY; ++item) {
             MenuItemTypeInt const type = item->menuItemType;
             if (type == MIT_TAB_CONSIDER_ITEM_SKIP_BECAUSE_OTHER_MENU_TAB) {
@@ -43,10 +43,10 @@ namespace UI {
                 if (DAT_MenuHandlerState.isBuildMenuTransitioning_0x18 && funcIndex == MIHS_HANDLE_INPUT_CALLBACKSUnk) {
                     return;
                 }
-                if (this->currentBuildMenuButtonShiftUnk_0x14 != 0) {
-                    this->currentBuildMenuButtonShiftUnk_0x14 = 0;
+                if (this->itemsLeftShift_0x14 != 0) {
+                    this->itemsLeftShift_0x14 = 0;
                 } else {
-                    this->currentBuildMenuButtonShiftUnk_0x14 = DAT_MenuHandlerState.buildMenuItemsLeftShift_0x28;
+                    this->itemsLeftShift_0x14 = DAT_MenuHandlerState.buildMenuItemsLeftShift_0x28;
                 }
             } else if (type == MIT_MENU_MODALUnk) {
                 if (DAT_MenuModalComposition1.activeModalDialogID != MMT_NONE) {
@@ -55,7 +55,7 @@ namespace UI {
             } else if (type == optionGroupType) {
                 for (MenuItem* option = item + item->firstItemTypeData.itemsToSkip + 1;
                     option->menuItemType == optionType; option += option->firstItemTypeData.itemsToSkip + 1) {
-                    if (option->testNotEqualZero == DAT_GameCore.unknownAlwaysZero01) {
+                    if (option->testNotEqualZero == DAT_GameCore.activeMenuOptionValue) {
                         item = option;
                         break;
                     }
@@ -63,11 +63,11 @@ namespace UI {
             } else if (type == optionType) {
                 item += item->firstItemTypeData.itemsToSkip;
             } else if (type == clickHandlerType) {
-                DAT_GameCore.menuType7_MenuItemClickHandlerUnk = item->menuItemActionHandler.simple;
+                DAT_GameCore.menuSwitchHandler = item->menuItemActionHandler.simple;
             } else if (type != MIT_START_OF_INTERACTION_GROUPUnk && (type & alternativeFlag) == 0) {
                 if (type & alternativesFlag) {
                     for (MenuItem* alternative = item + 1; alternative->menuItemType & alternativeFlag; ++alternative) {
-                        if (alternative->testNotEqualZero == DAT_GameCore.unknownAlwaysZero01) {
+                        if (alternative->testNotEqualZero == DAT_GameCore.activeMenuOptionValue) {
                             item = alternative;
                             break;
                         }

@@ -111,7 +111,7 @@ namespace Map {
         this->field_0x55487c = 500;
         DAT_MinimapViewState.setTileColorsDependingOnMapSize(0, 100);
         DAT_MinimapViewState.setMapPropertyDependingOnMapSize(0, 100);
-        DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+        DAT_GameCore.isInGame = FALSE;
         OpenSHC::UI::MenuItems::General::ResetSomeValuesFunctionUnk();
     }
 

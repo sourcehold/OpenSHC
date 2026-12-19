@@ -32,14 +32,14 @@ namespace Text {
         OS::_fwprintf(_File, u__HEADER__005a54c4);
         OS::_fwprintf(_File, u__BODY__005a54b4);
 
-        for (int i = 0; this->DAT_PointerToTemporaryTextMemory[i];) {
-            HelpTextToken const switchValue = (HelpTextToken)this->DAT_PointerToTemporaryTextMemory[i];
+        for (int i = 0; this->helpTextBuffer[i];) {
+            HelpTextToken const switchValue = (HelpTextToken)this->helpTextBuffer[i];
             i += 1;
             switch (switchValue) {
             case Enums::HTT_PIC:
-                OS::_fwprintf(_File, u__PIC__d__005a54a0, this->DAT_PointerToTemporaryTextMemory[i]);
+                OS::_fwprintf(_File, u__PIC__d__005a54a0, this->helpTextBuffer[i]);
                 i += 1;
-                switch ((Enums::HelpTextPicturePositionToken)this->DAT_PointerToTemporaryTextMemory[i]) {
+                switch ((Enums::HelpTextPicturePositionToken)this->helpTextBuffer[i]) {
                 case Enums::HTPPT_LEFT:
                     OS::_fwprintf(_File, u_LEFT__005a5494);
                     i += 2;
@@ -60,25 +60,25 @@ namespace Text {
                 }
                 break;
             case Enums::HTT_FONT:
-                OS::_fwprintf(_File, u__FONT__d__005a5454, this->DAT_PointerToTemporaryTextMemory[i]);
+                OS::_fwprintf(_File, u__FONT__d__005a5454, this->helpTextBuffer[i]);
                 i += 2;
                 break;
             case Enums::HTT_COLOUR:
-                OS::_fwprintf(_File, u__COLOUR_d__005a543c, this->DAT_PointerToTemporaryTextMemory[i]);
+                OS::_fwprintf(_File, u__COLOUR_d__005a543c, this->helpTextBuffer[i]);
                 i += 2;
                 break;
             case Enums::HTT_LINKCOLOUR:
-                OS::_fwprintf(_File, u__LINKCOLOUR_d__005a541c, this->DAT_PointerToTemporaryTextMemory[i]);
+                OS::_fwprintf(_File, u__LINKCOLOUR_d__005a541c, this->helpTextBuffer[i]);
                 i += 2;
                 break;
             case Enums::HTT_LINK:
-                OS::_fwprintf(_File, u__LINK__S__005a5404,
-                    DAT_UserHelpDefinedData.HelpSections[this->DAT_PointerToTemporaryTextMemory[i]]);
+                OS::_fwprintf(
+                    _File, u__LINK__S__005a5404, DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[i]]);
                 i += 2;
                 break;
             case Enums::HTT_INCLUDE:
-                OS::_fwprintf(_File, u__INCLUDE__S__005a53e4,
-                    DAT_UserHelpDefinedData.HelpSections[this->DAT_PointerToTemporaryTextMemory[i]]);
+                OS::_fwprintf(
+                    _File, u__INCLUDE__S__005a53e4, DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[i]]);
                 i += 2;
                 break;
             case Enums::HTT_ENDLINK:
@@ -94,11 +94,11 @@ namespace Text {
                 OS::_fwprintf(_File, u__CENTRE__005a5388);
                 break;
             case Enums::HTT_SOUND:
-                OS::_fwprintf(_File, u__SOUND__d__005a5370, this->DAT_PointerToTemporaryTextMemory[i]);
+                OS::_fwprintf(_File, u__SOUND__d__005a5370, this->helpTextBuffer[i]);
                 i += 2;
                 break;
             case Enums::HTT_STRING:
-                OS::_fwprintf(_File, u__STRING__d__005a5358, this->DAT_PointerToTemporaryTextMemory[i]);
+                OS::_fwprintf(_File, u__STRING__d__005a5358, this->helpTextBuffer[i]);
                 i += 2;
                 break;
             default:

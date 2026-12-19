@@ -69,8 +69,8 @@ namespace UI {
             }
             DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             if (DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes != 0) {
-                if (DAT_GameSynchronyState.lastAutoSaveTime == 0 || DAT_GameSynchronyState.field_0xbe8 == 0
-                    || DAT_GameSynchronyState.field_0xbe8 <= DAT_GameSynchronyState.lastAutoSaveTime) {
+                if (DAT_GameSynchronyState.lastAutoSaveTime == 0 || DAT_GameSynchronyState.syncCheckStartTime == 0
+                    || DAT_GameSynchronyState.syncCheckStartTime <= DAT_GameSynchronyState.lastAutoSaveTime) {
                     // "Auto save is on"
                     DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                                  OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 54),
@@ -85,7 +85,7 @@ namespace UI {
                     DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 55, posX + 3,
                         autoSaveY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                     uint minutes
-                        = (DAT_GameSynchronyState.field_0xbe8 - DAT_GameSynchronyState.lastAutoSaveTime) / 60000;
+                        = (DAT_GameSynchronyState.syncCheckStartTime - DAT_GameSynchronyState.lastAutoSaveTime) / 60000;
                     if (minutes < 1) {
                         minutes = 1;
                     }

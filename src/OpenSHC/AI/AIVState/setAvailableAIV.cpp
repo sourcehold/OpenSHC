@@ -29,11 +29,11 @@ namespace AI {
             }
             if (availableAIVs != 0) {
                 this->aivFileAvailabilityPerAIArray[aiIndex] = availableAIVs;
-                DAT_GameCore.arrayOfLordIdsWithAIVsUnk[this->numberOfAIsWithAIV] = aiIndex + 1;
+                DAT_GameCore.aiIDsWithAIV[this->numberOfAIsWithAIV] = aiIndex + 1;
                 ++this->numberOfAIsWithAIV;
             }
         }
-        DAT_GameCore.numOfAIsWithCastleUnk = this->numberOfAIsWithAIV;
+        DAT_GameCore.numberOfAIsWithAIV = this->numberOfAIsWithAIV;
     }
 
 }

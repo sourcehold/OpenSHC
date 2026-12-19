@@ -54,7 +54,8 @@ namespace UI {
                     // the unit's own voice line, unless the same unit was clicked less than 8 seconds ago; near the
                     // army limit the genie speaks instead, at most every 30 seconds
                     if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].armySize
-                                + DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].count_2
+                                + DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                    .pendingRecruitCount
                             >= DAT_GameState.mapAndTime.armySizeLimit * 9 / 10
                         && now - TIME_MercPostAudio > 30000) {
                         if (DAT_GameCore.genieVoiceActive) {

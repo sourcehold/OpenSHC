@@ -25,7 +25,7 @@ namespace UI {
             switch (button) {
             case 1:
                 DAT_MenuTextInputState.dialogResult = 0;
-                DAT_MenuTextInputState.field_0x9c = 1;
+                DAT_MenuTextInputState.redrawMenuOnDialogClose = 1;
                 DAT_MenuTextInputState.activateLoadOrSaveMapUI(UI::Enums::MMT_LOAD_MAP);
                 return;
             case 2:

@@ -131,7 +131,7 @@ namespace UI {
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, iconOffset + 128,
-                            DAT_TextManagerObject.currentXOffset_0x0 + DAT_ButtonX + 23, DAT_ButtonY + 3);
+                            DAT_TextManagerObject.currentXOffset + DAT_ButtonX + 23, DAT_ButtonY + 3);
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     }
                     if (DAT_MapPropertiesState.sliderPopupDelay != 0) {
@@ -184,7 +184,7 @@ namespace UI {
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, iconOffset + 128,
-                        DAT_TextManagerObject.currentXOffset_0x0 + DAT_ButtonX + 23, DAT_ButtonY + 3);
+                        DAT_TextManagerObject.currentXOffset + DAT_ButtonX + 23, DAT_ButtonY + 3);
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 }
                 return;

@@ -20,7 +20,7 @@ namespace AI {
         int randomPercent = SEC_RNG.currentNumber2 % 100;
         SEC_RNG.nextRandomNumber2();
 
-        int attackedPlayerID = DAT_GameState.playerDataArray[playerID].attackedPlayerID_2Unk;
+        int attackedPlayerID = DAT_GameState.playerDataArray[playerID].raidTargetPlayerID;
         int raidUnits = this->aics[aicIndex].RaidUnitsRandom;
         if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] < 1000) {
             raidUnits = 0;

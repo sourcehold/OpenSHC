@@ -94,8 +94,8 @@ namespace UI {
                     DAT_MenuModalComposition2.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
                     DAT_MenuModalComposition3.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
                     DAT_SoundSystemState.stopAllActiveSounds();
-                    DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
-                    if (DAT_GameCore.field_0x6c) {
+                    DAT_GameCore.isInGame = FALSE;
+                    if (DAT_GameCore.isTestingEditorMap) {
                         DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 31;
                         DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_PROGRESS_BAR_BOX, FALSE);
                         DAT_MenuModalComposition1.renderMenuModal();
@@ -109,7 +109,7 @@ namespace UI {
                         DAT_TileMapState.prepareMap();
                         DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                         DAT_GameCore.switchToMenuView(UI::Enums::MVT_MAP_EDITOR_PROPERTIES, 0);
-                        DAT_GameCore.field_0x6c = FALSE;
+                        DAT_GameCore.isTestingEditorMap = FALSE;
                     } else if (UI_MissionModeIntent) {
                         if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
                             DAT_GameCore.switchToMenuView(UI::Enums::MVT_HISTORIC_MISSION_SELECT, 0);
@@ -165,7 +165,7 @@ namespace UI {
                 case 9:
                     DAT_GameSynchronyState.disconnectDPlay();
                     DAT_WindowAndDirectDraw.postWindowCloseMessage = 1;
-                    DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+                    DAT_GameCore.isInGame = FALSE;
                     break;
                 // one if / else, one break (with an early break the currentModalDialog test shares this call, not 43's)
                 case 30:
@@ -251,8 +251,8 @@ namespace UI {
                     break;
                 case 2000:
                     // ".map"
-                    strcat(DAT_GameSynchronyState.unknownMapName_01, S__MAP_005A2294);
-                    DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, DAT_GameSynchronyState.unknownMapName_01);
+                    strcat(DAT_GameSynchronyState.mapNameToReceive, S__MAP_005A2294);
+                    DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, DAT_GameSynchronyState.mapNameToReceive);
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
                     DAT_GameSynchronyState.queueCommand(Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
                     DAT_MenuTextInputState.popModalDialog();
@@ -268,7 +268,7 @@ namespace UI {
                     DAT_GameSynchronyState.queueCommand(Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
                 }
                 if (DAT_MenuTextInputState.DAT_MenuOptionsActionParameter == 47) {
-                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated = 0;
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState = 0;
                     DAT_MapPropertiesState.activateScenarioTypeEvents();
                     DAT_MapPropertiesState.createScenarioEventForNextMonth();
                     DAT_GameCore.section1095 = 2;

@@ -51,7 +51,7 @@ namespace UI {
                     this->drawingReady_0x0 = this->initializeDirectDraw();
                 } while (this->drawingReady_0x0 == FALSE);
             }
-            this->unk_resetViewportRelated = 2;
+            this->menuOverlayBltMode = 2;
             DAT_WindowAndDirectDraw.pendingMenuRedraw = 1;
             DAT_BinkControlState.stopBinkPlayback(0);
             DAT_BinkControlState.stopBinkPlayback(1);

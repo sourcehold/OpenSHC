@@ -25,8 +25,8 @@ namespace UI {
         void EndCreditsSegmentAndAdvanceToNext()
         {
             DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SFX_1Unk);
-            DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[4] = 0;
-            DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[3] = 0;
+            DAT_SoundSystemState.streamFlagsAndLoopCount[4] = 0;
+            DAT_SoundSystemState.streamFlagsAndLoopCount[3] = 0;
             DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);
             DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2);
             if (INT_00ed27a4 != 2) {

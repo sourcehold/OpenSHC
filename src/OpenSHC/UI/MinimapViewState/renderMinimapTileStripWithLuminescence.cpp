@@ -44,7 +44,7 @@ namespace UI {
         int scale = 1;
         int columnDivisor = 2;
         // The assembly below takes the buffer's address from this local.
-        ushort* const buffer = this->field_0x44;
+        ushort* const buffer = this->pixelBuffer;
         // the strip covers rows stripStart% .. stripStart + stripLength% of the 400 screen tile rows
         // (int): the original divides signed (stripStart is a uint in the header).
         int const firstStripRow = (int)(stripStart * Map::MC_MAP_XY_LIMIT) / 100;
@@ -119,9 +119,9 @@ namespace UI {
                 // 16 bits wide (as a uint, the mix below extends each channel on its own).
                 ushort color;
                 if (logic & L_MOAT) {
-                    color = DAT_MiniMapDefinedData.field_0x74[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.MoatMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if (logic & (L_TREE | L_TREE_VARIATION)) {
-                    color = DAT_MiniMapDefinedData.field_0x144[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.TreesMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if (logic & L_PLAIN2_AND_PITCH) {
                     if (DAT_TileMapState.MiscDisplayLayer[tile] & MD_RUBBLE_EDGEUnk) {
                         color = DAT_MiniMapDefinedData.field_0x20[isRGB565];

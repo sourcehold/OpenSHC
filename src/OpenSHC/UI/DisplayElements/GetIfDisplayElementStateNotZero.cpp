@@ -18,7 +18,7 @@ namespace UI {
             DisplayElement* const displayElement
                 = OpenSHC::UI::DisplayElements::FindDisplayElementWithID(displayElementID);
             if (displayElement != NULL) {
-                return displayElement->elementStateUnk_0xc != 0;
+                return displayElement->elementState_0xc != 0;
             }
             return FALSE;
         }

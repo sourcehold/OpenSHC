@@ -172,7 +172,7 @@ namespace UI {
                     }
                 }
                 // the zoom flag's cases, 1 first, as the original tests them
-                switch (DAT_MenuTextInputState.unknownZoomRelatedFlag01) {
+                switch (DAT_MenuTextInputState.pendingZoomedOut) {
                 case 1:
                     // "On"
                     textID = 13;

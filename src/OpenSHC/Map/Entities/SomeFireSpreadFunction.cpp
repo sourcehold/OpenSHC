@@ -50,11 +50,11 @@ namespace Map {
         }
         int const fireID = DAT_EntityState.getFireEntityIDAtTile(tile);
         if (fireID != 0) {
-            DAT_EntityState.entityArray[fireID].someTracker = 0;
-            if (fireStrength > DAT_EntityState.entityArray[fireID].fireParameter_0xb6) {
-                DAT_EntityState.entityArray[fireID].fireParameter_0xb6 = fireStrength;
+            DAT_EntityState.entityArray[fireID].firePhase_OR_flagState = 0;
+            if (fireStrength > DAT_EntityState.entityArray[fireID].fireStrength) {
+                DAT_EntityState.entityArray[fireID].fireStrength = fireStrength;
             }
-            DAT_EntityState.entityArray[fireID].unknownAnimationFrameRelated = 0;
+            DAT_EntityState.entityArray[fireID].animationFrame = 0;
             return 0;
         }
         if (logic & LogicHelpers::L_TREE) {
@@ -67,7 +67,7 @@ namespace Map {
                 0, playerID, 0, x, y, height, 0, 0, 0, Entities::EntityTypeInt__ET_EXPLOSION, 0);
         }
         if (newFireID != 0) {
-            DAT_EntityState.entityArray[newFireID].fireParameter_0xb6 = fireStrength;
+            DAT_EntityState.entityArray[newFireID].fireStrength = fireStrength;
         }
         return newFireID;
     }

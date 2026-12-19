@@ -20,17 +20,17 @@ namespace Synchrony {
             && this->DPLAYX_4A != (IDirectPlay4A*)0) {
             BOOLEnum _inGameMenu = DAT_GameCore.getAreWeInAInGameMenu();
             if (_inGameMenu) {
-                ++this->syncRelated2;
+                ++this->pingCounter;
                 for (int _player = 0; _player < 9; ++_player) {
                     this->connectionLagInfoArray[_player].mapTimeInTicks = DAT_GameCore.mapTimeInTicks;
-                    this->connectionLagInfoArray[_player].counter = (char)this->syncRelated2;
+                    this->connectionLagInfoArray[_player].counter = (char)this->pingCounter;
                     this->connectionLagInfoArray[_player].now = _now;
                 }
                 this->syncPacketType = 126;
-                this->syncRelatedCounter = this->syncRelated2;
+                this->syncPacketPingCounter = this->pingCounter;
                 // dwDataSize covers the two adjacent fields set just above. The 65000 is
                 // dwPriority, a plain number below dplay.h's DPSEND_MAX_PRIORITY (0xFFFF).
-                size_t const _packetSize = sizeof(this->syncPacketType) + sizeof(this->syncRelatedCounter);
+                size_t const _packetSize = sizeof(this->syncPacketType) + sizeof(this->syncPacketPingCounter);
                 this->DPLAYX_SendAndReceiveREsult = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, 0,
                     DPSEND_GUARANTEED | DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG, &this->syncPacketType, _packetSize,
                     65000, 0, (void*)0, (DWORD_PTR*)0);

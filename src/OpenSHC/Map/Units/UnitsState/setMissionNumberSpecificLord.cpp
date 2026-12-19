@@ -19,7 +19,7 @@ namespace Map {
                         && !this->units[unitID].dying
                         && this->units[unitID].owner != DAT_GameSynchronyState.currentPlayerSlotID
                         && this->units[unitID].unitType == OpenSHC::Map::Units::UT_LORD) {
-                        this->units[unitID].unknownLordTypeBasedMissionSpecificValue_01 = 1;
+                        this->units[unitID].isArabLord = 1;
                     }
                 }
                 return;
@@ -41,7 +41,7 @@ namespace Map {
                     continue;
                 }
                 if (DAT_GameSynchronyState.getLordTypeForPlayer(this->units[unitID].owner) == 1) {
-                    this->units[unitID].unknownLordTypeBasedMissionSpecificValue_01 = 1;
+                    this->units[unitID].isArabLord = 1;
                 }
             }
         }

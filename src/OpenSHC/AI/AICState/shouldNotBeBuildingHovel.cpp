@@ -27,7 +27,7 @@ namespace AI {
             return TRUE;
         }
 
-        if (DAT_GameState.playerDataArray[playerID].averagePopulationGrowthUnk >= 5) {
+        if (DAT_GameState.playerDataArray[playerID].averageAvailablePeasants >= 5) {
             return TRUE;
         }
 

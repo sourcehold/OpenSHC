@@ -51,7 +51,7 @@ namespace Map {
                         || DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                unitOwner, unitArea, (short)DAT_TileMapState.PathConnectionLayer[accessTile], 0)
                             != 0)
-                    && abs(building->terrainHeightUnk - height) < 16) {
+                    && abs(building->terrainHeight - height) < 16) {
                     accessPoints[validCount][0] = accessTile;
                     accessPoints[validCount][1] = 0;
                     for (int i = 0; i < 4; ++i) {

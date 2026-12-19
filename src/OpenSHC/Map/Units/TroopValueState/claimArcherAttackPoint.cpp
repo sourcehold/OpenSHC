@@ -25,15 +25,15 @@ namespace Map {
                 if (!pointIndex) {
                     return 0;
                 }
-                short const oldPointIndex = DAT_TribesState.tribes[tribeID].archerRelated;
+                short const oldPointIndex = DAT_TribesState.tribes[tribeID].archerPointIndex;
                 int const tribeUID = DAT_TribesState.tribes[tribeID].uid;
-                DAT_TribesState.tribes[tribeID].archerRelated2 = oldPointIndex;
+                DAT_TribesState.tribes[tribeID].oldArcherPointIndex = oldPointIndex;
                 DAT_TroopValueState.attackInfo.archerPointArray[oldPointIndex].tribeID = 0;
                 DAT_TroopValueState.attackInfo.archerPointArray[oldPointIndex].tribeUID = 0;
                 int const pointY = DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].y;
                 DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].tribeUID = tribeUID;
                 int const pointX = DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].x;
-                DAT_TribesState.tribes[tribeID].archerRelated = pointIndex;
+                DAT_TribesState.tribes[tribeID].archerPointIndex = pointIndex;
                 DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].tribeID = tribeID;
                 DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].claimCooldown = 3;
                 DAT_TribesState.giveTribeMoveInstruction(

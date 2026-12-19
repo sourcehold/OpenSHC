@@ -32,7 +32,7 @@ namespace UI {
             if (DAT_ButtonCurrentlyInteracting) {
                 ++imageID;
             }
-            if (DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].alphaGmIdUnk_0xc != 0) {
+            if (DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].alphaGmId_0xc != 0) {
                 if (DAT_ButtonBlendStrength != 32) {
                     DAT_TextureRenderCoreObject.renderGMWithBlending((GmID)buttonGmData->gmId_0x0,
                         imageID + stateOffset, DAT_ButtonX, DAT_ButtonY, DAT_ButtonBlendStrength);

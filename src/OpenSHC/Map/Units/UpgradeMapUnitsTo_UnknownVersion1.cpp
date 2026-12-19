@@ -28,28 +28,28 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].someUnitStat4
                     = (short)DAT_UnitPropertiesDefinedData
                           .SomeUnitStatMatrix4[DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType];
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x2a
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteOriginX
                     = (short)DAT_TextureRenderCoreObject
                           .gmFileHeaderColorpaletteArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteID]
                           .originX;
                 // Only the lower half of unknownV is written
-                *(short*)&DAT_UnitsState.units[DAT_CurrentUnitSlotID].unknownV
+                *(short*)&DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteOriginY
                     = (short)DAT_TextureRenderCoreObject
                           .gmFileHeaderColorpaletteArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteID]
                           .originY;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].drawXOffset
-                    = DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x2a
-                    - DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteWidthUnk / 2;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].someDrawYOffset
-                    = *(short*)&DAT_UnitsState.units[DAT_CurrentUnitSlotID].unknownV
-                    - DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteHeightUnk + 3;
+                    = DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteOriginX
+                    - DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteWidth / 2;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].hitboxYOffset
+                    = *(short*)&DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteOriginY
+                    - DAT_UnitsState.units[DAT_CurrentUnitSlotID].spriteHeight + 3;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].graphicSize
                     = (short)DAT_UnitPropertiesDefinedData
                           .GRAPHIC_SIZE[DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType];
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].enemyNoticeFrequencyUnk
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].enemyNoticeFrequencyMask
                     = DAT_UnitPropertiesDefinedData
                           .UNIT_ENEMY_NOTICE_RANGE[DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType];
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveableUnk
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].isMovable
                     = (short)DAT_UnitPropertiesDefinedData
                           .UNIT_MOVABLE[DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType];
             }

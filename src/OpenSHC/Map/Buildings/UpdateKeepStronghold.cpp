@@ -21,9 +21,9 @@ namespace Map {
             = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].maxHealth;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 27;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someX
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].defensePointX
             = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + 5;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someY
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].defensePointY
             = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y + 4;
         if (((byte)DAT_GameCore.mapTimeInTicks & 3) == 0 && DAT_GameCore.gameMode_2 != Game::GM_EDITOR
             && DAT_GameCore.gameMode_2 != Game::GM_SIEGE_THAT) {

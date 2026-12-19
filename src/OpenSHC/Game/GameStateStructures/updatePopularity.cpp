@@ -158,10 +158,10 @@ namespace Game {
             } else {
                 popularityChange = 200;
             }
-            if (DAT_GameState.playerDataArray[playerID].ownsChurchUnk != 0) {
+            if (DAT_GameState.playerDataArray[playerID].churchCount != 0) {
                 popularityChange += 25;
             }
-            if (DAT_GameState.playerDataArray[playerID].ownsCathedralUnk != 0) {
+            if (DAT_GameState.playerDataArray[playerID].cathedralCount != 0) {
                 popularityChange += 50;
             }
             if (popularityChange < 0) {
@@ -274,11 +274,12 @@ namespace Game {
                 this->playerDataArray[playerID].popularity = 10000;
             }
             if (this->playerDataArray[playerID].storedPopularityPercent > this->playerDataArray[playerID].popularity) {
-                if ((int)this->playerDataArray[playerID].someCount44 > this->playerDataArray[playerID].popularity + 500
+                if ((int)this->playerDataArray[playerID].popularityAtLastSpeech
+                        > this->playerDataArray[playerID].popularity + 500
                     && this->playerDataArray[playerID].currentPopulation >= 4
-                    && this->playerDataArray[playerID].field_0x40 == 0) {
-                    this->playerDataArray[playerID].field_0x40 = 1;
-                    this->playerDataArray[playerID].someCount44 = this->playerDataArray[playerID].popularity;
+                    && this->playerDataArray[playerID].isPopularityFallingAnnounced == 0) {
+                    this->playerDataArray[playerID].isPopularityFallingAnnounced = 1;
+                    this->playerDataArray[playerID].popularityAtLastSpeech = this->playerDataArray[playerID].popularity;
                     if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
                         && DAT_SoundSystemState.shouldSoundXNotBePlaying() == 0) {
                         DAT_SFXState.playSpeechSFX(Audio::SFX::SEID_POP_FALLING);
@@ -286,11 +287,12 @@ namespace Game {
                 }
             } else if (this->playerDataArray[playerID].storedPopularityPercent
                     < this->playerDataArray[playerID].popularity
-                && (int)this->playerDataArray[playerID].someCount44 < this->playerDataArray[playerID].popularity - 500
+                && (int)this->playerDataArray[playerID].popularityAtLastSpeech
+                    < this->playerDataArray[playerID].popularity - 500
                 && this->playerDataArray[playerID].currentPopulation >= 4
-                && this->playerDataArray[playerID].field_0x40 == 1) {
-                this->playerDataArray[playerID].field_0x40 = 0;
-                this->playerDataArray[playerID].someCount44 = this->playerDataArray[playerID].popularity;
+                && this->playerDataArray[playerID].isPopularityFallingAnnounced == 1) {
+                this->playerDataArray[playerID].isPopularityFallingAnnounced = 0;
+                this->playerDataArray[playerID].popularityAtLastSpeech = this->playerDataArray[playerID].popularity;
                 if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
                     && DAT_SoundSystemState.shouldSoundXNotBePlaying() == 0) {
                     DAT_SFXState.playSpeechSFX(Audio::SFX::SEID_POP_RISING);

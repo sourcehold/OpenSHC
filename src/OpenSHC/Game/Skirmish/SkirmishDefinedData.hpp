@@ -65,7 +65,7 @@ namespace Game {
             ResourceTypeInt ResourceAcquisitionPreferenceOrder[25]; // 0x000039F4 length: 100
             int field_0x3a58; // 0x00003A58 length: 4
             AIUnitBehaviourRequiredMapEntry attackUnitRequired[11]; // 0x00003A5C length: 88
-            UnitTypeInt SomeAIUnitTypeArray[20]; // 0x00003AB4 length: 80
+            UnitTypeInt aivUnitTypeUnitTypes[20]; // 0x00003AB4 length: 80
             int AITribeIDOffsetForAIVUnitType[20]; // 0x00003B04 length: 80
             EngineerSiegeEngineMapping SiegeEngineMetaInfoArray[4]; // 0x00003B54 length: 64
             UnitTypeInt DefenseTribesUnitTypeArray[20]; // 0x00003B94 length: 80

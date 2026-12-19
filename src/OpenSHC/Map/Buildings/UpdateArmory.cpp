@@ -30,13 +30,13 @@ namespace Map {
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         if (DAT_TileMapState.currentMapperCommand == 0) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someResourceNumber = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].previewResourceLoss = 0;
         }
 
         // Hand out one unit of each starting weapon while the armory has room
         if ((DAT_GameCore.mapTimeInTicks & 3) == 0 && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
             && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-            && DAT_GameState.playerDataArray[owner].someCountdown01 == 0) {
+            && DAT_GameState.playerDataArray[owner].goodsDeliveryDelay == 0) {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BOW] > 0
                 && DAT_BuildingsState.getArmoryIDIfSpaceLeft(
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_BOW, owner, 1)) {

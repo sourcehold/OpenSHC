@@ -31,7 +31,7 @@ namespace UI {
             void MenuView_MapEditorProperties_Prepare()
             {
                 DAT_MenuModalComposition3.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-                DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+                DAT_GameCore.isInGame = FALSE;
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
                 DAT_MapEditorProperties_ClickedButton = 0;
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;

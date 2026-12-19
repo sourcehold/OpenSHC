@@ -16,10 +16,10 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004B65F0
         void InGameMenuIcons::MenuItemRenderFunction_InGameMenu_BikMessagePlayerShield(int unused, ...)
         {
-            if (DAT_VideoBikQueue.mbr_0x928) {
-                dword shieldIndex = DAT_VideoBikQueue.mbr_0x928;
-                if ((int)DAT_VideoBikQueue.mbr_0x928 < 0) {
-                    shieldIndex = -DAT_VideoBikQueue.mbr_0x928;
+            if (DAT_VideoBikQueue.shieldPlayerID_0x928) {
+                dword shieldIndex = DAT_VideoBikQueue.shieldPlayerID_0x928;
+                if ((int)DAT_VideoBikQueue.shieldPlayerID_0x928 < 0) {
+                    shieldIndex = -DAT_VideoBikQueue.shieldPlayerID_0x928;
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 DAT_TextureRenderCoreObject.renderGM(

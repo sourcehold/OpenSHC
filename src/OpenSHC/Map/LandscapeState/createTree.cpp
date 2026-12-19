@@ -70,23 +70,21 @@ namespace Map {
         this->trees[_treeID].rng1 = DAT_TileMapState.RandomLayer[_tile] & 0x7ff;
         this->trees[_treeID].param_6 = param_6;
         this->trees[_treeID].appleTreeColorVariation = stageRelatedValue;
-        this->trees[_treeID].treeTypeBasedValue1 = DAT_OrganismDefinedData.TreeTypeBasedValueMapping[treeType];
+        this->trees[_treeID].treeGmID = DAT_OrganismDefinedData.TreeTypeBasedValueMapping[treeType];
         short const stageVisual = DAT_OrganismDefinedData.TreeRelated1[treeType][stage];
         this->trees[_treeID].stageRelated4 = stageVisual;
-        this->trees[_treeID].treeAdultHoodStageRelatedVisual3 = stageVisual;
-        short const stageValue = DAT_OrganismDefinedData.TreeRelated2[treeType][stage];
-        this->trees[_treeID].stageRelated2 = stageValue;
-        this->trees[_treeID].stageRelated1 = stageValue;
+        this->trees[_treeID].woodChunksLeft = stageVisual;
+        short const stageValue = DAT_OrganismDefinedData.TreeStageHealth[treeType][stage];
+        this->trees[_treeID].maxHealth = stageValue;
+        this->trees[_treeID].health = stageValue;
         this->trees[_treeID].gmOriginX
-            = DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[this->trees[_treeID].treeTypeBasedValue1]
-                  .originX;
+            = DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[this->trees[_treeID].treeGmID].originX;
         this->trees[_treeID].gmOriginY
-            = DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[this->trees[_treeID].treeTypeBasedValue1]
-                  .originY;
-        this->trees[_treeID].treeTypeRelated2 = DAT_OrganismDefinedData.field_0x854[treeType];
+            = DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[this->trees[_treeID].treeGmID].originY;
+        this->trees[_treeID].animationFrameInterval = DAT_OrganismDefinedData.field_0x854[treeType];
         this->trees[_treeID].zero = 0;
         this->trees[_treeID].animationFrameIndex = DAT_TileMapState.RandomLayer[_tile] & 0x1f;
-        this->trees[_treeID].one = 1;
+        this->trees[_treeID].windLevel = 1;
         this->trees[_treeID].stage = stage;
         this->trees[_treeID].stageTracker = DAT_OrganismDefinedData.TreeStageLevels[treeType][stage];
         DAT_CurrentTreeID = _treeID;
@@ -164,13 +162,13 @@ namespace Map {
             this->trees[_treeID].appleTreeColorVariation = 0;
             break;
         }
-        undefined4 const savedField0 = this->field_0x0;
-        this->field_0x0 = 0;
+        undefined4 const savedField0 = this->hideTrees;
+        this->hideTrees = 0;
         /*
          ***   Update the tree state   ***
          */
         (*DAT_OrganismDefinedData.UpdateTree[this->trees[_treeID].treeType])();
-        this->field_0x0 = savedField0;
+        this->hideTrees = savedField0;
         return _treeID;
     }
 

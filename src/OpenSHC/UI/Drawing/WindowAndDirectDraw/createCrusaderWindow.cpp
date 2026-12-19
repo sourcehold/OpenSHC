@@ -7,7 +7,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0046FF50
         void WindowAndDirectDraw::createCrusaderWindow(HINSTANCE hInstance, LPCSTR windowName, uint cursorResource)
         {
-            this->hInstanceUnk_0xa8 = hInstance;
+            this->hInstance_0xa8 = hInstance;
             if (!this->createWindow(windowName, cursorResource)) {
                 return;
             }
@@ -17,7 +17,7 @@ namespace UI {
                 this->setupPreferredScreenResolution();
             }
             this->setWindowStyleRectAndPosition();
-            this->windowRenderTimeUnk_0x1e0 = timeGetTime();
+            this->lastBltTime_0x1e0 = timeGetTime();
         }
 
     }

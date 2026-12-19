@@ -26,7 +26,7 @@ namespace Map {
             if (DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave] == 0) {
                 DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave] = 1;
                 DAT_TroopValueState.attackInfo.pendingAttackWaveCount++;
-                DAT_TroopValueState.attackInfo.someCounter1 = 1;
+                DAT_TroopValueState.attackInfo.attackStageCounter = 1;
                 DAT_TroopValueState.attackInfo.attackAlarmPlayed = FALSE;
                 DAT_TroopValueState.attackInfo.attackWaveRetargetCount = 0;
                 this->recountAttackTroopValue(TRUE);
@@ -39,7 +39,7 @@ namespace Map {
                     = DAT_WildlifeState.getDistanceFromAttackSignpostToZoneProximity();
                 DAT_TribesState.applyTribeBehaviorType(attackWave, Map::Units::STBT_3);
             }
-            if (DAT_TroopValueState.attackInfo.unknownByteArray02[attackWave]
+            if (DAT_TroopValueState.attackInfo.idleTribeCounts[attackWave]
                 >= DAT_TroopValueState.attackInfo.nof_tribes[attackWave] - 5) {
                 DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave]++;
                 if (DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave]
@@ -47,10 +47,10 @@ namespace Map {
                     if (DAT_TroopValueState.attackInfo.attacker == 8) {
                         this->playAttackAlarmSound();
                         DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave] = 10000;
-                        DAT_TroopValueState.attackInfo.value3Array01[attackWave] = Map::Enums::AWS_ASSIGNING_TARGETS;
+                        DAT_TroopValueState.attackInfo.attackWaveStates[attackWave] = Map::Enums::AWS_ASSIGNING_TARGETS;
                         DAT_TroopValueState.attackInfo.value10 = 0;
                     } else {
-                        DAT_TroopValueState.attackInfo.value3Array01[attackWave] = Map::Enums::AWS_ADVANCING;
+                        DAT_TroopValueState.attackInfo.attackWaveStates[attackWave] = Map::Enums::AWS_ADVANCING;
                         DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave] = 0;
                     }
                 }

@@ -12,18 +12,18 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00500BB0
     void TileMapState::setSignpostDistanceForCampaignMission()
     {
-        DAT_GameState.mapAndTime.unk_signpostDistance = 30;
+        DAT_GameState.mapAndTime.signpostNoBuildDistance = 30;
         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
             if (DAT_GameCore.missionNumber1to20 <= 2) {
-                DAT_GameState.mapAndTime.unk_signpostDistance = 0;
+                DAT_GameState.mapAndTime.signpostNoBuildDistance = 0;
                 return;
             }
             if (DAT_GameCore.missionNumber1to20 <= 4) {
-                DAT_GameState.mapAndTime.unk_signpostDistance = 15;
+                DAT_GameState.mapAndTime.signpostNoBuildDistance = 15;
                 return;
             }
             if (DAT_GameCore.missionNumber1to20 == 6) {
-                DAT_GameState.mapAndTime.unk_signpostDistance = 37;
+                DAT_GameState.mapAndTime.signpostNoBuildDistance = 37;
             }
             return;
         }
@@ -31,7 +31,7 @@ namespace Map {
         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
             || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
                 && DAT_MapPropertiesState.SEC_U3_MapType2_1 >= OpenSHC::Map::MT_ECONOMIC)) {
-            DAT_GameState.mapAndTime.unk_signpostDistance = 7;
+            DAT_GameState.mapAndTime.signpostNoBuildDistance = 7;
         }
     }
 

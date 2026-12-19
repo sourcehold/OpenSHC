@@ -23,7 +23,7 @@ namespace AI {
             return;
         if (DAT_TribesState.tribes[tribeID].size <= 0)
             return;
-        if (DAT_TribesState.tribes[tribeID].percentageSomething > 80)
+        if (DAT_TribesState.tribes[tribeID].percentageDiggingMoat > 80)
             return;
 
         if (DAT_TileMapState.countUnfinishedMoatTilesForPlayer(playerID) <= 0) {

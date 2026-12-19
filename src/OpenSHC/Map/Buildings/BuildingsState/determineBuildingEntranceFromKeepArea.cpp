@@ -55,7 +55,7 @@ namespace Map {
             }
             this->buildings[buildingID].buildingEntryX = 0;
             this->buildings[buildingID].buildingEntryY = 0;
-            int const height = this->buildings[buildingID].terrainHeightUnk;
+            int const height = this->buildings[buildingID].terrainHeight;
 
             // Tiles next to the building.
             int tries;
@@ -76,7 +76,8 @@ namespace Map {
                         || DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                playerID, areaFrom, DAT_TileMapState.PathConnectionLayer[tile], 0)
                             != 0
-                        || DAT_BuildingDefinedData.ABuildingTypeValueArray[this->buildings[buildingID].buildingType])
+                        || DAT_BuildingDefinedData
+                            .BuildingExemptFromReachabilityCheck[this->buildings[buildingID].buildingType])
                     && ++found >= workerIndexPlus1) {
                     this->buildings[buildingID].buildingEntryX
                         = this->buildings[buildingID].x - flag + this->DAT_TempXOffset;
@@ -109,7 +110,8 @@ namespace Map {
                         || DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                playerID, areaFrom, DAT_TileMapState.PathConnectionLayer[tile], 0)
                             != 0
-                        || DAT_BuildingDefinedData.ABuildingTypeValueArray[this->buildings[buildingID].buildingType])
+                        || DAT_BuildingDefinedData
+                            .BuildingExemptFromReachabilityCheck[this->buildings[buildingID].buildingType])
                     && ++found >= workerIndexPlus1) {
                     this->buildings[buildingID].buildingEntryX
                         = this->buildings[buildingID].x - flag + this->DAT_TempXOffset;

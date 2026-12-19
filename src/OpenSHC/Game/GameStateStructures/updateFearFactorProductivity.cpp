@@ -10,27 +10,27 @@ namespace Game {
     {
         for (int playerID = 1; playerID < 9; ++playerID) {
             if (DAT_GameState.playerDataArray[playerID].fearFactorLevel <= -5) {
-                DAT_GameState.playerDataArray[playerID].fearFactorProductivityUnk = 150;
+                DAT_GameState.playerDataArray[playerID].fearFactorProductivity = 150;
             } else if (DAT_GameState.playerDataArray[playerID].fearFactorLevel <= -4) {
-                DAT_GameState.playerDataArray[playerID].fearFactorProductivityUnk = 140;
+                DAT_GameState.playerDataArray[playerID].fearFactorProductivity = 140;
             } else if (DAT_GameState.playerDataArray[playerID].fearFactorLevel <= -3) {
-                DAT_GameState.playerDataArray[playerID].fearFactorProductivityUnk = 130;
+                DAT_GameState.playerDataArray[playerID].fearFactorProductivity = 130;
             } else if (DAT_GameState.playerDataArray[playerID].fearFactorLevel <= -2) {
-                DAT_GameState.playerDataArray[playerID].fearFactorProductivityUnk = 120;
+                DAT_GameState.playerDataArray[playerID].fearFactorProductivity = 120;
             } else if (DAT_GameState.playerDataArray[playerID].fearFactorLevel <= -1) {
-                DAT_GameState.playerDataArray[playerID].fearFactorProductivityUnk = 110;
+                DAT_GameState.playerDataArray[playerID].fearFactorProductivity = 110;
             } else if (DAT_GameState.playerDataArray[playerID].fearFactorLevel == 0) {
-                DAT_GameState.playerDataArray[playerID].fearFactorProductivityUnk = 100;
+                DAT_GameState.playerDataArray[playerID].fearFactorProductivity = 100;
             } else if (DAT_GameState.playerDataArray[playerID].fearFactorLevel <= 1) {
-                DAT_GameState.playerDataArray[playerID].fearFactorProductivityUnk = 90;
+                DAT_GameState.playerDataArray[playerID].fearFactorProductivity = 90;
             } else if (DAT_GameState.playerDataArray[playerID].fearFactorLevel <= 2) {
-                DAT_GameState.playerDataArray[playerID].fearFactorProductivityUnk = 80;
+                DAT_GameState.playerDataArray[playerID].fearFactorProductivity = 80;
             } else if (DAT_GameState.playerDataArray[playerID].fearFactorLevel <= 3) {
-                DAT_GameState.playerDataArray[playerID].fearFactorProductivityUnk = 70;
+                DAT_GameState.playerDataArray[playerID].fearFactorProductivity = 70;
             } else if (DAT_GameState.playerDataArray[playerID].fearFactorLevel <= 4) {
-                DAT_GameState.playerDataArray[playerID].fearFactorProductivityUnk = 60;
+                DAT_GameState.playerDataArray[playerID].fearFactorProductivity = 60;
             } else {
-                DAT_GameState.playerDataArray[playerID].fearFactorProductivityUnk = 50;
+                DAT_GameState.playerDataArray[playerID].fearFactorProductivity = 50;
             }
         }
     }

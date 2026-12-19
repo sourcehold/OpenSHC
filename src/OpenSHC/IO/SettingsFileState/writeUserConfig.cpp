@@ -58,13 +58,12 @@ namespace IO {
 
         OS::_fwrite(&DAT_WindowAndDirectDraw.currentGameResolution,
             sizeof(DAT_WindowAndDirectDraw.currentGameResolution), 1, _File);
-        OS::_fwrite(&DAT_ViewportRenderState.viewportState.isZoomedOutUnk,
-            sizeof(DAT_ViewportRenderState.viewportState.isZoomedOutUnk), 1, _File);
+        OS::_fwrite(&DAT_ViewportRenderState.viewportState.isZoomedOut,
+            sizeof(DAT_ViewportRenderState.viewportState.isZoomedOut), 1, _File);
         OS::_fwrite(&DAT_ScrollingHandler.scrollSpeedSetting_0x38, sizeof(DAT_ScrollingHandler.scrollSpeedSetting_0x38),
             1, _File);
 
-        OS::_fwrite(
-            &DAT_SoundSystemState.soundActiveUnk_0x0, sizeof(DAT_SoundSystemState.soundActiveUnk_0x0), 1, _File);
+        OS::_fwrite(&DAT_SoundSystemState.isSoundEnabled, sizeof(DAT_SoundSystemState.isSoundEnabled), 1, _File);
 
         OS::_fwrite(&DAT_SoundSystemState.streamVolume[0], sizeof(DAT_SoundSystemState.streamVolume[0]), 1, _File);
         OS::_fwrite(&DAT_SoundSystemState.streamVolume[1], sizeof(DAT_SoundSystemState.streamVolume[1]), 1, _File);
@@ -86,29 +85,29 @@ namespace IO {
         OS::_fwrite(&DAT_MouseState.cursorType, sizeof(DAT_MouseState.cursorType), 1, _File);
 
         DAT_WideCharMultiByteState.multiByteToWideCharWithSize(_wideCharBuffer,
-            DAT_GameSynchronyState.ipRelatedArray[0], sizeof(DAT_GameSynchronyState.ipRelatedArray[0]));
-        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.ipRelatedArray[0]), _File);
+            DAT_GameSynchronyState.recentIPAddresses[0], sizeof(DAT_GameSynchronyState.recentIPAddresses[0]));
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.recentIPAddresses[0]), _File);
 
         DAT_WideCharMultiByteState.multiByteToWideCharWithSize(_wideCharBuffer,
-            DAT_GameSynchronyState.ipRelatedArray[1], sizeof(DAT_GameSynchronyState.ipRelatedArray[1]));
-        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.ipRelatedArray[1]), _File);
+            DAT_GameSynchronyState.recentIPAddresses[1], sizeof(DAT_GameSynchronyState.recentIPAddresses[1]));
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.recentIPAddresses[1]), _File);
 
         DAT_WideCharMultiByteState.multiByteToWideCharWithSize(_wideCharBuffer,
-            DAT_GameSynchronyState.ipRelatedArray[2], sizeof(DAT_GameSynchronyState.ipRelatedArray[2]));
-        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.ipRelatedArray[2]), _File);
+            DAT_GameSynchronyState.recentIPAddresses[2], sizeof(DAT_GameSynchronyState.recentIPAddresses[2]));
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.recentIPAddresses[2]), _File);
 
         DAT_WideCharMultiByteState.multiByteToWideCharWithSize(_wideCharBuffer,
-            DAT_GameSynchronyState.ipRelatedArray[3], sizeof(DAT_GameSynchronyState.ipRelatedArray[3]));
-        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.ipRelatedArray[3]), _File);
+            DAT_GameSynchronyState.recentIPAddresses[3], sizeof(DAT_GameSynchronyState.recentIPAddresses[3]));
+        OS::_fwrite(_wideCharBuffer, sizeof(WCHAR), sizeof(DAT_GameSynchronyState.recentIPAddresses[3]), _File);
 
         OS::_fwrite(
             &DAT_GameCore.furthestSkirmishTrailMission, sizeof(DAT_GameCore.furthestSkirmishTrailMission), 1, _File);
 
-        OS::_fwrite(&DAT_GameCore.lordIconUnk, sizeof(DAT_GameCore.lordIconUnk), 1, _File);
+        OS::_fwrite(&DAT_GameCore.lordIcon, sizeof(DAT_GameCore.lordIcon), 1, _File);
 
         OS::_fwrite(&DAT_GameCore.skirmishTrailProgress, sizeof(DAT_GameCore.skirmishTrailProgress), 1, _File);
 
-        OS::_fwrite(&DAT_GameCore.selectedLordTypeUnk, sizeof(DAT_GameCore.selectedLordTypeUnk), 1, _File);
+        OS::_fwrite(&DAT_GameCore.selectedLordType, sizeof(DAT_GameCore.selectedLordType), 1, _File);
 
         OS::_fwrite(&DAT_GameCore.skirmishTrailYearReached, sizeof(DAT_GameCore.skirmishTrailYearReached), 1, _File);
 

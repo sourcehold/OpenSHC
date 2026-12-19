@@ -25,7 +25,7 @@ namespace Map {
         UnitStateShort const state = DAT_UnitsState.units[unitID].state.generic;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
             DAT_UnitsState.units[unitID].gfxNumber = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             int const marketplace = DAT_GameState.playerDataArray[DAT_GameState.mapAndTime.traderVisitsPlayer]
                                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                                         .id;
@@ -42,7 +42,7 @@ namespace Map {
         if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = DAT_TroopValueState.attackInfo.aiTroops > 1;
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.clearHiddenFlagAndUpdatePosition(DAT_CurrentUnitSlotID);
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_GameState.activateTraderState();
@@ -58,8 +58,8 @@ namespace Map {
         }
         if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
             DAT_UnitsState.units[unitID].gfxNumber = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
-            if (DAT_GameState.mapAndTime.traderRelated2 == 1) {
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
+            if (DAT_GameState.mapAndTime.traderState == 1) {
                 DAT_UnitsState.units[unitID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 DAT_UnitsState.units[unitID].animationCycleNumber = 0;
@@ -85,7 +85,7 @@ namespace Map {
             // through a pointer, so these two stores come after the stateBasedSpeed store as in the original
             Unit* const unit = &DAT_UnitsState.units[DAT_CurrentUnitSlotID];
             unit->gfxNumber = 1;
-            unit->field_0x30_animRelated = 16;
+            unit->loopAnimationType = 16;
             DAT_UnitsState.clearHiddenFlagAndUpdatePosition(DAT_CurrentUnitSlotID);
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
@@ -94,7 +94,7 @@ namespace Map {
         }
         if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.clearHiddenFlagAndUpdatePosition(DAT_CurrentUnitSlotID);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;

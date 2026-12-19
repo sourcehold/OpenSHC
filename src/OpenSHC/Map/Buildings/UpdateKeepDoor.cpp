@@ -21,7 +21,7 @@ namespace Map {
         if (DAT_BuildingsState.buildings[keepID].buildingType == BT_MANORHOUSE) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gfxOffset = 1331;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID = 1327;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unknownManorHouseOrStoneKeepRelated = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].keepSpriteVariantOffset = 0;
             if (DAT_TileMapState.mapOrientation != 0 && DAT_TileMapState.mapOrientation != 4) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteOffetX = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteOffetY = -42;
@@ -35,7 +35,7 @@ namespace Map {
             || DAT_BuildingsState.buildings[keepID].buildingType == BT_STRONGHOLD) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gfxOffset = 1326;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID = 1322;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unknownManorHouseOrStoneKeepRelated = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].keepSpriteVariantOffset = 0;
             if (DAT_TileMapState.mapOrientation != 0 && DAT_TileMapState.mapOrientation != 4) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteOffetY = -64;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteOffetX = 14;

@@ -23,10 +23,10 @@ namespace Map {
         DAT_BuildingsState.validateBuildingTetheredUnits(DAT_CurrentBuildingID);
         // A new horse every 550 ticks, up to four
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals < 4) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 += 1;
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 > 550) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer += 1;
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 550) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals += 1;
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = 0;
                 DAT_GameState.recountStablesAndHorses();
             }
         }
@@ -39,24 +39,24 @@ namespace Map {
             return;
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals > 0) {
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomOutpostField > 0) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].garrisonTarget_OR_tetheredUnitCount > 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 42;
             } else {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
                 if (DAT_BuildingDefinedData
-                        .StablesAnimationFrames[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock]
+                        .StablesAnimationFrames[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame]
                     <= 0) {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
                 }
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
-                    = DAT_BuildingDefinedData
-                          .StablesAnimationFrames[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock];
+                    = DAT_BuildingDefinedData.StablesAnimationFrames[DAT_BuildingsState.buildings[DAT_CurrentBuildingID]
+                            .stateAnimationFrame];
             }
         } else {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals > 1) {
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomOutpostField > 1) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].garrisonTarget_OR_tetheredUnitCount > 1) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2 = 41;
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 += 1;
@@ -73,7 +73,7 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2 = 0;
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals > 2) {
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomOutpostField > 2) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].garrisonTarget_OR_tetheredUnitCount > 2) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 = 40;
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 += 1;
@@ -90,7 +90,7 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 = 0;
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals > 3) {
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomOutpostField > 3) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].garrisonTarget_OR_tetheredUnitCount > 3) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4 = 39;
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 += 1;

@@ -9,24 +9,24 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x00479F30
         void SoundSystem::deactivateSoundFromMenuFuncUnk()
         {
-            if (!this->waveOutOpenUnk_0x8) {
+            if (!this->isWaveOutOpen) {
                 return;
             }
 
             for (int i = 0; i < 5; ++i) {
-                this->streamFlagsUnkAndLoopCount_0x34[i] &= ~FLAG_SOUND_UNINTERRUPTABLE;
+                this->streamFlagsAndLoopCount[i] &= ~FLAG_SOUND_UNINTERRUPTABLE;
                 this->endSoundStream((SHC_SoundStream)i);
             }
 
             for (int i = 1; i < 32; ++i) {
                 AIL_end_sample(this->sample[i]);
-                this->sampleSoundIndex_0x20c[i] = 0;
+                this->sampleSoundIndex[i] = 0;
             }
 
-            for (int i = 1; i < this->loadedSoundsCountAndIndex_0x316c; ++i) {
-                this->soundFileCurrSampleNum_0x28c[i] = -1;
+            for (int i = 1; i < this->nextSoundIndex; ++i) {
+                this->soundSampleSlot[i] = -1;
             }
-            this->soundActiveUnk_0x0 = 0;
+            this->isSoundEnabled = 0;
         }
 
     }

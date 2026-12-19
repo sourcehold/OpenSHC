@@ -14,13 +14,13 @@ namespace Map {
             if (x < 0 || x > MC_MAP_XY_LIMIT_INCLUSIVE || y < 0 || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return;
             }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (DAT_ViewportRenderState.validTiles[y * MC_MAP_XY_LIMIT + x] == 0) {
                 return;
             }
             this->units[unitID].currentIndexInPathPlan = 0;
             this->units[unitID].tunnelerFinishedDigging = 0;
-            this->units[unitID].field_0xe8 = FALSE;
-            this->units[unitID].movementRelated = 8;
+            this->units[unitID].enteredNextTile = FALSE;
+            this->units[unitID].stepProgress = 8;
             this->setupUnitSharingCurrentTilePosition(unitID);
             this->units[unitID].microXPosition = x * 8 + 4;
             this->units[unitID].microYPosition = y * 8 + 4;

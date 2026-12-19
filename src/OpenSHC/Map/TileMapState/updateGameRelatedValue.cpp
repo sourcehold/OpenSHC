@@ -16,18 +16,18 @@ namespace Map {
         }
 
         if (DAT_GameState.mapAndTime.gameEventRelatedCountdown == 40) {
-            this->field_0x554a10 = -1;
+            this->lastSignpostDistance = -1;
         }
         DAT_GameState.mapAndTime.gameEventRelatedCountdown -= 1;
         this->setSignpostDistanceForCampaignMission();
         int signpostDistance = ((40 - DAT_GameState.mapAndTime.gameEventRelatedCountdown)
-                                   * DAT_GameState.mapAndTime.unk_signpostDistance)
+                                   * DAT_GameState.mapAndTime.signpostNoBuildDistance)
             / 40;
-        if (signpostDistance == this->field_0x554a10) {
+        if (signpostDistance == this->lastSignpostDistance) {
             return;
         }
 
-        this->field_0x554a10 = signpostDistance;
+        this->lastSignpostDistance = signpostDistance;
         DAT_PathFindingState.pathfindingUpdate_0x4a8ab0(signpostDistance);
     }
 

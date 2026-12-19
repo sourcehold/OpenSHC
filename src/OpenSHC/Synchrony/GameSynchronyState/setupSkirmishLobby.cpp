@@ -20,13 +20,13 @@ namespace Synchrony {
     void GameSynchronyState::setupSkirmishLobby()
     {
         this->currentGameMode = Game::GM_SOLITARY;
-        this->transmissionCounterUnk = 0;
+        this->packetsTransmitted = 0;
         this->DAT_GameHalted = 0;
         this->lateCommandPenalty = 0;
         this->field_0xbf0 = 0;
         this->DAT_HashCountdown = 0;
-        this->quitGameVoteRelated = 0;
-        this->shouldSendAnnouncementUnk = 0;
+        this->quitGameVoteState = 0;
+        this->isAnnouncementPending = 0;
         this->connectionNoticeShown = 0;
         this->DAT_HostPlayerSlotID = 0;
         this->DPLAYX_ReceivedPlayerID = 0;
@@ -38,15 +38,15 @@ namespace Synchrony {
         for (int i = 0; i < 4; ++i) {
             this->field_0x79c[i] = 0;
         }
-        this->unknownIncrementBy40_01 = 1;
+        this->farAheadGameSpeed = 1;
         this->clearChatEvents();
         DAT_GameCore.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
         DAT_GameState.resetTeams();
-        this->counter = -1;
-        this->limit = 5;
-        this->laggingPlayerIDUnk = 0;
-        this->DAT_SomeTime = 0;
-        this->flag_0x7aad8 = FALSE;
+        this->latencyHistoryIndex = -1;
+        this->latencyHistoryLength = 5;
+        this->laggingPlayerID = 0;
+        this->lagNotificationTime = 0;
+        this->gameVersionsMatch = FALSE;
         this->DAT_TwoIfNotHost = 2;
         DAT_BitMapState.setBMPFacesToMagenta();
         for (int player = 0; player < countof(this->currentPlayerFullIDArray); ++player) {
@@ -54,17 +54,17 @@ namespace Synchrony {
             this->currentAIArray[player] = 0;
             this->matchTimes[player] = -1;
             this->aiVariationArray[player] = 0;
-            this->unknownPlayerInfo_03[player] = 0;
+            this->isLeavingGame[player] = 0;
             this->field_0x109e80[player] = 0;
             this->field_0x75c[player] = 0;
-            this->unknownPlayerInfoArray_01[player] = 0;
-            this->somePlayerRelatedArray[player] = 0;
+            this->allianceRequestTime[player] = 0;
+            this->isSlotClaimed[player] = 0;
             this->DAT_ReceivedAIVFileAvailabilityPerAIArray[player][0] = -1;
             this->HASH_HashTotal[player] = 0;
             this->DAT_PlayerMatchTimes[player] = 0;
             OS::_memset(this->DAT_PlayerNames[player], 0, sizeof(this->DAT_PlayerNames[player]));
-            this->DAT_PlayerSlotArraySomeValue[player] = 0;
-            this->unknownPlayerInfo_01[player] = 0;
+            this->isPlayerReady[player] = 0;
+            this->isSnapshotSlotClaimed[player] = 0;
             this->DAT_PlayerGroupArray[player] = 0;
             this->isIncludedPlayer[player] = FALSE;
             this->DAT_MultiplayerGameVersions[player] = 0;
@@ -130,14 +130,14 @@ namespace Synchrony {
             && this->skirmishAutoSaveEveryMinutes != 10 && this->skirmishAutoSaveEveryMinutes != 20) {
             this->skirmishAutoSaveEveryMinutes = 10;
         }
-        this->saveRelated = 0;
+        this->isSaveInProgress = 0;
         this->lastAutoSaveTime = 0;
         this->commandDelay = 35;
         DAT_GameState.mapAndTime.gameOver = FALSE;
         this->resetGameCommands();
         DAT_GameCore.mapTimeInTicks = 0;
         this->syncStatus = 0;
-        this->flag_0xbec = 0;
+        this->isDesyncDetected = 0;
         this->skirmishStrongWalls = 0;
         this->skirmishAlliances = 0;
         this->skirmishNoCowThrowing = 0;

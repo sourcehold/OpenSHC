@@ -35,7 +35,7 @@ namespace UI {
                 rightColumnX - 19, y2 - 20, rightColumnX, y2 - 20, COL_VERY_SOFT_YELLOW.shortValue);
             OpenSHC::UI::MenuModals::LoadMap::SetupPreviewMinimapDataUnk();
             DAT_MinimapViewState.renderMinimapPreview(x + 55, y + 95);
-            DAT_MenuHandlerState.currentMenu->zero = 0;
+            DAT_MenuHandlerState.currentMenu->tooltipState = 0;
             if (DAT_MenuTextInputState.fileListContext == 1) {
                 DAT_MenuTextInputState.savedListSelection1 = DAT_MenuTextInputState.menuLoadGameRelativeSelectionIndex;
                 DAT_MenuTextInputState.savedListOffset1 = DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset;

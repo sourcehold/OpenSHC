@@ -31,14 +31,14 @@ namespace Rendering {
         // SIZE: 0x00000060
         class BinkControlClass {
         public:
-            dword unknownParam04[2]; // 0x00000000 length: 8
+            dword drawToMapSurface[2]; // 0x00000000 length: 8
             int xPos[2]; // 0x00000008 length: 8
             int yPos[2]; // 0x00000010 length: 8
             BOOLEnum frameReadyToDisplay[2]; // 0x00000018 length: 8
-            dword unknownParam03[2]; // 0x00000020 length: 8
+            dword isLooping[2]; // 0x00000020 length: 8
             dword unknownParam07[2]; // 0x00000028 length: 8
-            dword unknown01_zero[2]; // 0x00000030 length: 8
-            dword unknown02_zero[2]; // 0x00000038 length: 8
+            dword playbackFinished[2]; // 0x00000030 length: 8
+            dword holdingLastFrame[2]; // 0x00000038 length: 8
             SHC_SoundStreamInt soundStreamIndex[2]; // 0x00000040 length: 8
             dword startTime[2]; // 0x00000048 length: 8
             HBINK binkObjPtrArray[2]; // 0x00000050 length: 8

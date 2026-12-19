@@ -32,7 +32,7 @@ namespace UI {
         if (menuModalID != OpenSHC::UI::Enums::MMT_NONE) {
             memcpy(&this->modalMenu, this->findModalMenu(menuModalID), sizeof(MenuModal));
         }
-        this->modalDragDropUnk = 0;
+        this->isDragging = 0;
         this->modalMenu.x = dialogX;
         this->modalMenu.y = dialogY;
         if ((this->modalMenu.borderStyle
@@ -64,9 +64,9 @@ namespace UI {
         Menu* const menu = this->modalMenu.pointerToMenu;
         if (menu != NULL) {
             menu->handleMenuItems(OpenSHC::UI::Enums::MIHS_RESET_MENU_ITEM_STATEUnk);
-            menu->zero = 0;
+            menu->tooltipState = 0;
             // pointerToMenu is read again for these two stores, as the original does
-            this->modalMenu.pointerToMenu->thousand = 0;
+            this->modalMenu.pointerToMenu->clickHighlightDuration = 0;
             this->modalMenu.pointerToMenu->one = 1;
         }
     }

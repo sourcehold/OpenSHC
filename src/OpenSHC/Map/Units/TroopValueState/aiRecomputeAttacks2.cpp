@@ -37,13 +37,12 @@ namespace Map {
             this->recountAttackTroopValue(TRUE);
             this->computeAttackWaveTroopComposition();
             int const _defaultSignpostTile = DAT_GameState.mapAndTime.signpostEntryData[0].tile;
-            DAT_TroopValueState.attackInfo.field127625_0x42744 = 0;
-            int _signpostTile
-                = DAT_GameState.mapAndTime
-                      .signpostEntryData[DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[attackID]]
-                      .tile;
+            DAT_TroopValueState.attackInfo.moatAttackTribeID = 0;
+            int _signpostTile = DAT_GameState.mapAndTime
+                                    .signpostEntryData[DAT_TroopValueState.attackInfo.attackWaveSignposts[attackID]]
+                                    .tile;
             if (_signpostTile <= 0) {
-                DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[attackID] = 0;
+                DAT_TroopValueState.attackInfo.attackWaveSignposts[attackID] = 0;
                 _signpostTile = _defaultSignpostTile;
             }
             int const zone = DAT_TileMapState.PathConnectionLayer[_signpostTile];

@@ -6,9 +6,9 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x0046D070
     FilePackager::FilePackager()
     {
-        this->packagerMapVersionNumUnk = 172;
+        this->currentFileVersion = 172;
         this->tempMem = NULL;
-        this->CRASHES_saveUncompressedUnk = FALSE;
+        this->isCompressionDisabled = FALSE;
         this->loadAndSaveBarFunc = NULL;
     }
 

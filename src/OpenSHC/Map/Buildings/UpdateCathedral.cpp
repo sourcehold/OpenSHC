@@ -42,14 +42,14 @@ namespace Map {
         }
         if (DAT_BuildingsState.buildings[buildingID].currentHealth
             <= DAT_BuildingsState.buildings[buildingID].maxHealth * 3 / 10) {
-            if (DAT_BuildingsState.buildings[buildingID].field_0x2da == 0
+            if (DAT_BuildingsState.buildings[buildingID].damagedSpriteShown == 0
                 || DAT_BuildingsState.buildings[buildingID].spriteID != 287) {
-                DAT_BuildingsState.buildings[buildingID].field_0x2da = 1;
+                DAT_BuildingsState.buildings[buildingID].damagedSpriteShown = 1;
                 DAT_BuildingsState.buildings[buildingID].spriteID = 287;
                 DAT_TileMapState.updateBuildingGraphicsLayer(buildingID);
             }
         } else {
-            DAT_BuildingsState.buildings[buildingID].field_0x2da = 0;
+            DAT_BuildingsState.buildings[buildingID].damagedSpriteShown = 0;
         }
     }
 

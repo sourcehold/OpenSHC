@@ -18,7 +18,7 @@ namespace Map {
     void TileMapState::setMiscDisplayLayer(int buildingID)
     {
         int const rotation = this->mapOrientation / 2;
-        if (DAT_BuildingsState.buildings[buildingID].unknownStockpileOrSignpostRelated == 0) {
+        if (DAT_BuildingsState.buildings[buildingID].hasMiscDisplayAndAnimation == 0) {
             return;
         }
 
@@ -104,7 +104,7 @@ namespace Map {
                 this->MiscDisplayLayer[tile] |= MD_BUILDING_SECOND_TILEUnk;
             } else if (index == workerTile) {
                 this->MiscDisplayLayer[tile] |= MD_BUILDING_SECOND_TILEUnk;
-                DAT_BuildingsState.buildings[buildingID].secondTileUnk = tile;
+                DAT_BuildingsState.buildings[buildingID].gmOverlayTile = tile;
             }
             if (index == displayTile) {
                 this->MiscDisplayLayer[tile] |= MD_BUILDING_MAIN_TILE;

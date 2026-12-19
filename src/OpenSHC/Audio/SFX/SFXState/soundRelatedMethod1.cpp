@@ -23,8 +23,8 @@ namespace Audio {
                 return;
             }
 
-            for (int _loadedSoundIndex = 0;
-                _loadedSoundIndex < DAT_SoundSystemState.loadedSoundsCountAndIndex_0x316c + 1; ++_loadedSoundIndex) {
+            for (int _loadedSoundIndex = 0; _loadedSoundIndex < DAT_SoundSystemState.nextSoundIndex + 1;
+                ++_loadedSoundIndex) {
                 if (DAT_SoundSystemState.getAndUpdateSampleStatus(_loadedSoundIndex)
                     || this->DAT_SoundStructures[_loadedSoundIndex].scheduledPlayCounter <= 0) {
                     continue;

@@ -17,10 +17,9 @@ namespace Map {
         void TroopValueState::initializeAttackZoneSearch(int attackID)
         {
             DAT_TroopValueState.attackInfo.biggestZone = 0;
-            int const tile
-                = DAT_GameState.mapAndTime
-                      .signpostEntryData[DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[attackID]]
-                      .tile;
+            int const tile = DAT_GameState.mapAndTime
+                                 .signpostEntryData[DAT_TroopValueState.attackInfo.attackWaveSignposts[attackID]]
+                                 .tile;
             DAT_TroopValueState.attackInfo.startZone = DAT_TileMapState.AIZoneLayer[tile];
             DAT_TroopValueState.attackInfo.startCon = DAT_TileMapState.PathConnectionLayer[tile];
             DAT_TroopValueState.attackInfo.zoneSize

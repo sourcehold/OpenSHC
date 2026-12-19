@@ -18,7 +18,7 @@ namespace Synchrony {
         }
         if ((DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_EXECUTE)
             && (DAT_GameSynchronyState.isHost)) {
-            DAT_GameSynchronyState.receivedSyncStatusByPlayerUnk[DAT_GameSynchronyState.protocolInvokerPlayerID] = 2;
+            DAT_GameSynchronyState.resyncStagePerPlayer[DAT_GameSynchronyState.protocolInvokerPlayerID] = 2;
             DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();
             DAT_GameSynchronyState.announcementReceivedBool = TRUE;
         }

@@ -13,11 +13,11 @@ namespace Synchrony {
         if (this->DPLAY_ReceiveData.packet.commandProtocol == 126) {
             // A ping: answer it with 127 and the ping's counter.
             this->syncPacketType = 127;
-            this->syncRelatedCounter = this->DPLAY_ReceiveData.prefixedPacket.packet.commandProtocol;
+            this->syncPacketPingCounter = this->DPLAY_ReceiveData.prefixedPacket.packet.commandProtocol;
             this->DPLAYX_SendAndReceiveREsult
                 = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, this->DPLAYX_ReceivedPlayerID,
                     DPSEND_GUARANTEED | DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG, &this->syncPacketType,
-                    sizeof(this->syncPacketType) + sizeof(this->syncRelatedCounter), 65000, 0, NULL, NULL);
+                    sizeof(this->syncPacketType) + sizeof(this->syncPacketPingCounter), 65000, 0, NULL, NULL);
             if (this->DPLAYX_SendAndReceiveREsult != DP_OK && this->DPLAYX_SendAndReceiveREsult != DPERR_PENDING) {
                 this->handleUnexpectedDPlayXResult();
             }
@@ -41,31 +41,31 @@ namespace Synchrony {
         int mapTicksSum = 0;
         int timeSum = 0;
         // The first answer fills the whole history; later ones go in turn.
-        if (this->counter == -1) {
-            for (int entry = 0; entry < this->limit; ++entry) {
+        if (this->latencyHistoryIndex == -1) {
+            for (int entry = 0; entry < this->latencyHistoryLength; ++entry) {
                 this->historicalLagInfoPerPlayer[player][entry][0]
                     = this->connectionLagInfoArray[player].subtractedMapTicks;
                 this->historicalLagInfoPerPlayer[player][entry][1]
                     = this->connectionLagInfoArray[player].subtractedTime;
             }
-            this->counter = 0;
+            this->latencyHistoryIndex = 0;
         } else {
-            this->historicalLagInfoPerPlayer[player][this->counter][1]
+            this->historicalLagInfoPerPlayer[player][this->latencyHistoryIndex][1]
                 = this->connectionLagInfoArray[player].subtractedTime;
-            this->historicalLagInfoPerPlayer[player][this->counter][0]
+            this->historicalLagInfoPerPlayer[player][this->latencyHistoryIndex][0]
                 = this->connectionLagInfoArray[player].subtractedMapTicks;
-            ++this->counter;
-            if (this->counter >= this->limit) {
-                this->counter = 0;
+            ++this->latencyHistoryIndex;
+            if (this->latencyHistoryIndex >= this->latencyHistoryLength) {
+                this->latencyHistoryIndex = 0;
             }
         }
-        int const historyLength = this->limit;
+        int const historyLength = this->latencyHistoryLength;
         if (historyLength == 0) {
             return;
         }
         // fixme: the time is read two entries ahead of the map ticks; with limit > 98 this reads past the player's
         // history.
-        for (int entry = 0; entry < this->limit; ++entry) {
+        for (int entry = 0; entry < this->latencyHistoryLength; ++entry) {
             mapTicksSum += this->historicalLagInfoPerPlayer[player][entry][0];
             timeSum += this->historicalLagInfoPerPlayer[player][entry + 2][1];
         }

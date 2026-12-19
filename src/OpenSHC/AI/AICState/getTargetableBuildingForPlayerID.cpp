@@ -20,11 +20,11 @@ namespace AI {
 
         int const step = DAT_GameState.playerDataArray[playerID].top100TargetableBuildingsTracker
             / this->aics[aicIndex].OuterPatrolGroupsCount;
-        DAT_GameState.playerDataArray[playerID].someCounter2++;
-        if (DAT_GameState.playerDataArray[playerID].someCounter2
+        DAT_GameState.playerDataArray[playerID].targetableBuildingsRotation++;
+        if (DAT_GameState.playerDataArray[playerID].targetableBuildingsRotation
             >= DAT_GameState.playerDataArray[playerID].top100TargetableBuildingsTracker)
-            DAT_GameState.playerDataArray[playerID].someCounter2 = 0;
-        int index = (step * patrolGroupIndex + DAT_GameState.playerDataArray[playerID].someCounter2)
+            DAT_GameState.playerDataArray[playerID].targetableBuildingsRotation = 0;
+        int index = (step * patrolGroupIndex + DAT_GameState.playerDataArray[playerID].targetableBuildingsRotation)
             % DAT_GameState.playerDataArray[playerID].top100TargetableBuildingsTracker;
         for (int i = 0; i < DAT_GameState.playerDataArray[playerID].top100TargetableBuildingsTracker; i++) {
             int const buildingID = DAT_GameState.playerDataArray[playerID].top100TargetableBuildings[index];

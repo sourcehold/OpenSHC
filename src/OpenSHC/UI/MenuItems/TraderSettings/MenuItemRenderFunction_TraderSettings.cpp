@@ -42,10 +42,10 @@ namespace UI {
                 int const row = -1 - button;
                 DAT_ButtonCurrentlyInteracting
                     = DAT_MapPropertiesState.SEC_Section1065
-                          .tradeabilityArray[DAT_MissionAestheticsDefinedData.field_0x345c[row]]
+                          .tradeabilityArray[DAT_MissionAestheticsDefinedData.editorResourceRowTypes[row]]
                     != FALSE;
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                int const resource = DAT_MissionAestheticsDefinedData.field_0x345c[row];
+                int const resource = DAT_MissionAestheticsDefinedData.editorResourceRowTypes[row];
                 // Two pictures per good from 141; partial pitch (157) shows the pitch picture (155)
                 int icon = resource * 2 + 141;
                 if (icon == 157) {

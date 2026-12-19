@@ -34,7 +34,7 @@ namespace IO {
         DAT_GameCore.missionDifficulty_1 = 1;
         DAT_GameCore.missionDifficulty_0 = 1;
 
-        OS::_memset(DAT_GameSynchronyState.ipRelatedArray, 0, sizeof(DAT_GameSynchronyState.ipRelatedArray));
+        OS::_memset(DAT_GameSynchronyState.recentIPAddresses, 0, sizeof(DAT_GameSynchronyState.recentIPAddresses));
 
         DAT_GameCore.furthestSkirmishTrailMission = 0;
         DAT_GameCore.furthestWarchestTrailMission = 0;
@@ -44,8 +44,8 @@ namespace IO {
         DAT_GameCore.warchestTrailProgress = 0;
         DAT_GameCore.extremeTrailProgress = 0;
 
-        DAT_GameCore.lordIconUnk = 2;
-        DAT_GameCore.selectedLordTypeUnk = 0;
+        DAT_GameCore.lordIcon = 2;
+        DAT_GameCore.selectedLordType = 0;
 
         DAT_GameCore.genieVoiceActive = TRUE;
         DAT_GameCore.tacticalPowersDisplayFlag = 0;
@@ -141,13 +141,12 @@ namespace IO {
 
             OS::_fread(&DAT_GameCore.settingBubbleHelp, sizeof(DAT_GameCore.settingBubbleHelp), 1, _File);
             OS::_fread(&configVersionUnk, sizeof(configVersionUnk), 1, _File);
-            OS::_fread(&DAT_ViewportRenderState.viewportState.isZoomedOutUnk,
-                sizeof(DAT_ViewportRenderState.viewportState.isZoomedOutUnk), 1, _File);
+            OS::_fread(&DAT_ViewportRenderState.viewportState.isZoomedOut,
+                sizeof(DAT_ViewportRenderState.viewportState.isZoomedOut), 1, _File);
             OS::_fread(&DAT_ScrollingHandler.scrollSpeedSetting_0x38,
                 sizeof(DAT_ScrollingHandler.scrollSpeedSetting_0x38), 1, _File);
 
-            OS::_fread(
-                &DAT_SoundSystemState.soundActiveUnk_0x0, sizeof(DAT_SoundSystemState.soundActiveUnk_0x0), 1, _File);
+            OS::_fread(&DAT_SoundSystemState.isSoundEnabled, sizeof(DAT_SoundSystemState.isSoundEnabled), 1, _File);
             OS::_fread(&DAT_SoundSystemState.streamVolume[0], sizeof(DAT_SoundSystemState.streamVolume[0]), 1, _File);
             OS::_fread(&DAT_SoundSystemState.streamVolume[1], sizeof(DAT_SoundSystemState.streamVolume[1]), 1, _File);
             OS::_fread(&DAT_SoundSystemState.streamVolume[3], sizeof(DAT_SoundSystemState.streamVolume[3]), 1, _File);
@@ -173,33 +172,33 @@ namespace IO {
             OS::_fread(&DAT_MouseState.cursorType, sizeof(DAT_MouseState.cursorType), 1, _File);
 
             if (_fileLength < 1000) {
-                OS::_fread(
-                    DAT_GameSynchronyState.ipRelatedArray, 1, sizeof(DAT_GameSynchronyState.ipRelatedArray), _File);
+                OS::_fread(DAT_GameSynchronyState.recentIPAddresses, 1,
+                    sizeof(DAT_GameSynchronyState.recentIPAddresses), _File);
             } else {
                 WCHAR ipRelatedArrayWideChar[4][20];
 
                 OS::_fread(
                     ipRelatedArrayWideChar, sizeof(WCHAR), sizeof(ipRelatedArrayWideChar) / sizeof(WCHAR), _File);
-                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.ipRelatedArray[0],
-                    ipRelatedArrayWideChar[0], sizeof(DAT_GameSynchronyState.ipRelatedArray[0]));
-                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.ipRelatedArray[1],
-                    ipRelatedArrayWideChar[1], sizeof(DAT_GameSynchronyState.ipRelatedArray[1]));
-                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.ipRelatedArray[2],
-                    ipRelatedArrayWideChar[2], sizeof(DAT_GameSynchronyState.ipRelatedArray[2]));
-                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.ipRelatedArray[3],
-                    ipRelatedArrayWideChar[3], sizeof(DAT_GameSynchronyState.ipRelatedArray[3]));
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.recentIPAddresses[0],
+                    ipRelatedArrayWideChar[0], sizeof(DAT_GameSynchronyState.recentIPAddresses[0]));
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.recentIPAddresses[1],
+                    ipRelatedArrayWideChar[1], sizeof(DAT_GameSynchronyState.recentIPAddresses[1]));
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.recentIPAddresses[2],
+                    ipRelatedArrayWideChar[2], sizeof(DAT_GameSynchronyState.recentIPAddresses[2]));
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.recentIPAddresses[3],
+                    ipRelatedArrayWideChar[3], sizeof(DAT_GameSynchronyState.recentIPAddresses[3]));
             }
 
             OS::_fread(&DAT_GameCore.furthestSkirmishTrailMission, sizeof(DAT_GameCore.furthestSkirmishTrailMission), 1,
                 _File);
 
-            OS::_fread(&DAT_GameCore.lordIconUnk, sizeof(DAT_GameCore.lordIconUnk), 1, _File);
-            if (DAT_GameCore.lordIconUnk < 2) {
-                DAT_GameCore.lordIconUnk = 2;
+            OS::_fread(&DAT_GameCore.lordIcon, sizeof(DAT_GameCore.lordIcon), 1, _File);
+            if (DAT_GameCore.lordIcon < 2) {
+                DAT_GameCore.lordIcon = 2;
             }
 
             OS::_fread(&DAT_GameCore.skirmishTrailProgress, sizeof(DAT_GameCore.skirmishTrailProgress), 1, _File);
-            OS::_fread(&DAT_GameCore.selectedLordTypeUnk, sizeof(DAT_GameCore.selectedLordTypeUnk), 1, _File);
+            OS::_fread(&DAT_GameCore.selectedLordType, sizeof(DAT_GameCore.selectedLordType), 1, _File);
             OS::_fread(&DAT_GameCore.skirmishTrailYearReached, sizeof(DAT_GameCore.skirmishTrailYearReached), 1, _File);
 
             OS::_fread(DAT_GameCore.skirmishTrailMonthsTakenOrChicken,
@@ -254,11 +253,11 @@ namespace IO {
 
             DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes = 10;
             DAT_MouseState.cursorType = 0;
-            DAT_SoundSystemState.soundActiveUnk_0x0 = 1;
+            DAT_SoundSystemState.isSoundEnabled = 1;
         }
         DAT_GameCore.unusedOption1 = 0;
         DAT_UserTextHandlerState.resetToTextIndex(9);
-        DAT_ViewportRenderState.viewportState.isZoomedOutUnk = 0;
+        DAT_ViewportRenderState.viewportState.isZoomedOut = 0;
         DAT_GameCore.setStartDateUnk(0);
     }
 

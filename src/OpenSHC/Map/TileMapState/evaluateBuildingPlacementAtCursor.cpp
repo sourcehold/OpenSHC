@@ -48,7 +48,7 @@ namespace Map {
         uint anchorY = y;
         this->buildingPlacementFail = BPFS_NONE;
         int wallTile = DAT_ViewportRenderState.viewportState.cursorWallTile;
-        if (DAT_ViewportRenderState.viewportState.field_0x3c != 0) {
+        if (DAT_ViewportRenderState.viewportState.ownMoatAtCursor != 0) {
             moatTile = DAT_ViewportRenderState.viewportState.cursorTile;
             this->savedCursorTile = DAT_ViewportRenderState.viewportState.cursorTile;
         }
@@ -109,10 +109,10 @@ namespace Map {
             return;
         }
 
-        if (DAT_ViewportRenderState.viewportState.somePitchDitchID != 0) {
-            if (this->pitchDitches[DAT_ViewportRenderState.viewportState.somePitchDitchID].owner
+        if (DAT_ViewportRenderState.viewportState.cursorPitchDitchID != 0) {
+            if (this->pitchDitches[DAT_ViewportRenderState.viewportState.cursorPitchDitchID].owner
                 == DAT_GameSynchronyState.currentPlayerSlotID) {
-                this->cursorTargetID = -DAT_ViewportRenderState.viewportState.somePitchDitchID;
+                this->cursorTargetID = -DAT_ViewportRenderState.viewportState.cursorPitchDitchID;
                 return;
             }
             this->buildingPlacementFail = BPFS_BLOCKED;

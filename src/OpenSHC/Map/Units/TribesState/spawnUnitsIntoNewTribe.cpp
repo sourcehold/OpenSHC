@@ -21,7 +21,7 @@ namespace Map {
                 return 0;
             }
             this->tribes[tribeID].tribeType = (AITribeTypeShort)tribeType;
-            this->tribes[tribeID].someIndex = (short)counter;
+            this->tribes[tribeID].destinationIndex = (short)counter;
             this->tribes[tribeID].attackWave = (short)DAT_TroopValueState.attackInfo.inv_count;
             for (int i = 0; i < unitType1Count; ++i) {
                 int const unitID = DAT_UnitsState.spawnUnit(playerID, playerID, x * 8, y * 8, 8, unitType);

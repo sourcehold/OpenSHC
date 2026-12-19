@@ -18,7 +18,9 @@ namespace Map {
                 if (this->buildings[buildingID].logicalState != 0
                     && this->buildings[buildingID].logicalState != BLS_REMOVE
                     && this->buildings[buildingID].owner == playerID
-                    && DAT_BuildingDefinedData.ABuildingTypeValueArray[this->buildings[buildingID].buildingType] == 0) {
+                    && DAT_BuildingDefinedData
+                            .BuildingExemptFromReachabilityCheck[this->buildings[buildingID].buildingType]
+                        == 0) {
                     int const accessible = DAT_BuildingsState.buildingIsAccessible(buildingID, 0);
                     if (accessible == 0) {
                         this->buildings[buildingID].logicalState = BLS_REMOVE;

@@ -87,7 +87,7 @@ namespace UI {
                 char speechFileName[32];
                 // "%s%s", "fx\\speech\\"
                 OpenSHC::OS::_sprintf(speechFileName, s__s_s_005aa800, s_fx_speech__005a64cc,
-                    DAT_MissionAestheticsDefinedData.field_0x41e4[INT_00df5644 + 34][0]);
+                    DAT_MissionAestheticsDefinedData.tutorialSpeechFileNames[INT_00df5644 + 34][0]);
                 DAT_SoundSystemState.playAmbientStreamWithLoop(speechFileName);
             }
         }
@@ -104,7 +104,7 @@ namespace UI {
             DAT_TextManagerObject.renderMultilineText5Unk(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_TUTORIAL, bodyTextOffset),
                 textX, bodyY, textWidth, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, blendStrength);
-            bodyY += DAT_TextManagerObject.field_0x4;
+            bodyY += DAT_TextManagerObject.lastMultilineTextHeight;
         }
         // A second test, not an else (else: quick_diff 0.9764 -> 0.9261)
         if (INT_00df5564) {

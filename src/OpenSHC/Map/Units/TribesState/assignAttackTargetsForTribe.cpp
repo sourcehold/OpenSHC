@@ -46,7 +46,8 @@ namespace Map {
                 index++;
                 if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_NORMAL
                     || DAT_UnitsState.units[unitID].dying != 0 || DAT_UnitsState.units[unitID].usingTeleport != 0
-                    || DAT_UnitsState.units[unitID].field_0x413 != 0 || DAT_UnitsState.units[unitID].moveableUnk == 0) {
+                    || DAT_UnitsState.units[unitID].isRopeClimbing != 0
+                    || DAT_UnitsState.units[unitID].isMovable == 0) {
                     continue;
                 }
                 if (targetType != Map::Units::STBT_0x3fd) {
@@ -181,10 +182,10 @@ namespace Map {
                 DAT_UnitsState.units[unitID].targetedBuildingTile = tile;
                 DAT_UnitsState.units[unitID].attackAtTileX
                     = (short)tile - (short)DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile;
-                DAT_UnitsState.units[unitID].unknownDigMoatOrWallAttackFlag1015 = (undefined2)targetType;
+                DAT_UnitsState.units[unitID].behaviorTargetType = (undefined2)targetType;
                 if (!DAT_UnitsState.stopUnitIfNextToTarget(unitID)) {
                     if (allAssassins != FALSE) {
-                        DAT_PathFindingState.allAssassinsUnk = 1;
+                        DAT_PathFindingState.isAssassinMove = 1;
                     }
                     if (!DAT_UnitsState.setDestinationForUnit(unitID, x, y, 0)) {
                         DAT_UnitsState.units[unitID].logicalState = Map::Units::ULS_REMOVE;

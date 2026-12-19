@@ -23,7 +23,7 @@ namespace Text {
         int imageOffset = 0;
         Rendering::Colors::RGB15 const fillColor = DAT_TextureRenderCoreObject.transformBGR24ToScreenColor(bgr24);
         if (useCurrentXOffsetUnk == FALSE) {
-            this->currentXOffset_0x0 = 0;
+            this->currentXOffset = 0;
         }
         switch (integerPartToRenderUnk) {
         case 0:
@@ -65,7 +65,7 @@ namespace Text {
             imageOffset %= 10;
             break;
         case -1:
-            this->currentXOffset_0x0 -= 2;
+            this->currentXOffset -= 2;
             xPosUnk += 2;
             imageOffset = 10;
         }
@@ -82,10 +82,10 @@ namespace Text {
         RenderTargetInt const previousDrawBuffer = DAT_TextureRenderCoreObject.drawBufferChoiceValue;
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = DAT_TextManagerObject.textSurfaceTarget;
         int const imageID = imageOffset + GMFirstPictureIndex[IO::Graphics::GID_FONT_SLANTED];
-        DAT_TextureRenderCoreObject.renderTextChar(this->currentXOffset_0x0 + xPosUnk, glyphHeight + yPosUnk, imageID,
+        DAT_TextureRenderCoreObject.renderTextChar(this->currentXOffset + xPosUnk, glyphHeight + yPosUnk, imageID,
             FRT_BLENDED_COLOR, glyphHeight, fillColor, 0);
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = previousDrawBuffer;
-        this->currentXOffset_0x0 += DAT_GMImageHeaders.imh[imageID].width - 2;
+        this->currentXOffset += DAT_GMImageHeaders.imh[imageID].width - 2;
     }
 
 }

@@ -167,22 +167,22 @@ namespace Map {
             int remaining = count;
             // siege engines are only counted
             if (troopType == 22) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][0]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][0]
                     += count;
             } else if (troopType == 23) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][1]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][1]
                     += count;
             } else if (troopType == 19) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][2]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][2]
                     += count;
             } else if (troopType == 20) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][3]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][3]
                     += count;
             } else if (troopType == 21) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][4]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][4]
                     += count;
             } else if (troopType == 24) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][8]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][8]
                     += count;
             } else {
                 // split the troops into groups of about a tenth, one per map edge signpost in turn
@@ -191,8 +191,8 @@ namespace Map {
                     if (perTribe > remaining) {
                         perTribe = remaining;
                     }
-                    int const signpost = DAT_TroopValueState.attackInfo
-                                             .unknownSignpostRelatedArray[DAT_TroopValueState.attackInfo.inv_count];
+                    int const signpost
+                        = DAT_TroopValueState.attackInfo.attackWaveSignposts[DAT_TroopValueState.attackInfo.inv_count];
                     DAT_TribesState.spawnUnitsIntoNewTribe(tribe, troopType,
                         DAT_GameState.mapAndTime.signpostsMapEdge[signpost][edge].x,
                         DAT_GameState.mapAndTime.signpostsMapEdge[signpost][edge].y,

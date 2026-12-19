@@ -112,13 +112,13 @@ namespace UI {
                                                                  OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup),
                         textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 }
-                int const nameWidth = DAT_TextManagerObject.currentXOffset_0x0;
+                int const nameWidth = DAT_TextManagerObject.currentXOffset;
                 // " - "
                 DAT_TextManagerObject.renderTextToScreen(s___005a2304,
                     nameWidth / 2 - 15 + DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, iconOffset + 128,
-                    DAT_ButtonW / 2 - 9 + (DAT_TextManagerObject.currentXOffset_0x0 + nameWidth) / 2 + DAT_ButtonX,
+                    DAT_ButtonW / 2 - 9 + (DAT_TextManagerObject.currentXOffset + nameWidth) / 2 + DAT_ButtonX,
                     DAT_ButtonY + 3);
                 return;
             }

@@ -15,7 +15,7 @@ namespace Game {
     void GameCore::incrementMissionProgress()
     {
         ++this->missionNumber1to20;
-        if (!this->unlockAllHistoricalCampaigns && !DAT_GameCore.field_0x74) {
+        if (!this->unlockAllHistoricalCampaigns && !DAT_GameCore.isMissionSelectedFromMenu) {
             if (this->missionNumber1to20 <= 6) {
                 if (this->missionNumber1to20 > this->scenarioProgress.progressCallToArms) {
                     this->scenarioProgress.progressCallToArms = this->missionNumber1to20;
@@ -38,29 +38,29 @@ namespace Game {
 
         if (!DAT_MapPropertiesState.isValueInRangeOneToTwenty(this->missionNumber1to20)) {
             DAT_GameCore.switchToMenuView(UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
-            DAT_GameCore.field_0x74 = 0;
-            DAT_GameCore.unknownAlwaysZero = 0;
+            DAT_GameCore.isMissionSelectedFromMenu = 0;
+            DAT_GameCore.forceCurrentPlayerWin = 0;
             return;
         }
 
         this->removeJesterAndLadyUnitsInCertainMissions();
         DAT_GameSynchronyState.currentPlayerSlotID = 1;
         int const firstMissionOfCampaign = this->historicCampaignNumber * 5 - 4;
-        if (this->missionNumber1to20 != firstMissionOfCampaign && !DAT_GameCore.field_0x74) {
+        if (this->missionNumber1to20 != firstMissionOfCampaign && !DAT_GameCore.isMissionSelectedFromMenu) {
             DAT_GameCore.switchToMenuView(UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
-            DAT_GameCore.field_0x74 = 0;
-            DAT_GameCore.unknownAlwaysZero = 0;
+            DAT_GameCore.isMissionSelectedFromMenu = 0;
+            DAT_GameCore.forceCurrentPlayerWin = 0;
             return;
         }
 
-        if (DAT_GameCore.field_0x74 && this->missionNumber1to20 != firstMissionOfCampaign) {
+        if (DAT_GameCore.isMissionSelectedFromMenu && this->missionNumber1to20 != firstMissionOfCampaign) {
             DAT_GameCore.switchToMenuView(UI::Enums::MVT_HISTORIC_MISSION_PICTURE, 0);
         } else {
             DAT_GameCore.switchToMenuView(UI::Enums::MVT_HISTORIC_CAMPAIGN_INTRO, 0);
         }
         DAT_GameCore.gameSuspended = 0;
-        DAT_GameCore.field_0x74 = 0;
-        DAT_GameCore.unknownAlwaysZero = 0;
+        DAT_GameCore.isMissionSelectedFromMenu = 0;
+        DAT_GameCore.forceCurrentPlayerWin = 0;
     }
 
 }

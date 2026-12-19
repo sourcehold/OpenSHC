@@ -26,11 +26,11 @@ namespace Map {
         switch (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state) {
         case -2:
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID
-                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) + 1;
+                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed & 7) + 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             {
-                int const frame = DAT_BuildingDefinedData
-                                      .field_0xa53c[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                int const frame = DAT_BuildingDefinedData.KillingPitAnimationFrames1
+                                      [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 if (frame == -1) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state = 0;
                     DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
@@ -39,57 +39,57 @@ namespace Map {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
                 if (frame != 0) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame
-                        = frame + (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) * 4;
+                        = frame + (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed & 7) * 4;
                 }
             }
             DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             return;
         case -1:
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID
-                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) + 1;
+                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed & 7) + 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state = -2;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame
-                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) * 4 + 4;
+                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed & 7) * 4 + 4;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             return;
         case 0:
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID
-                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) + 9;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a = 0;
+                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed & 7) + 9;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField == 0) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 == 0) {
                 DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField = 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 = 1;
             }
             return;
         case 1:
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID
-                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) + 1;
+                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed & 7) + 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             {
-                int const frame = DAT_BuildingDefinedData
-                                      .field_0xa5a4[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                int const frame = DAT_BuildingDefinedData.KillingPitAnimationFrames2
+                                      [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 if (frame == -1) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state = 2;
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1 = 0;
                     DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
                     return;
                 }
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
                 if (frame != 0) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame
-                        = frame + (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) * 4;
+                        = frame + (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed & 7) * 4;
                 }
             }
             DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             return;
         case 2:
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a += 1;
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a < 2000) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1 += 1;
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1 < 2000) {
                 DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
                 return;
             }

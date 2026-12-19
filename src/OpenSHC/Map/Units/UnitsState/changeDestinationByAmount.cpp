@@ -32,8 +32,8 @@ namespace Map {
                 }
                 this->units[unitID].destinationXPosition = _destinationX;
                 this->units[unitID].destinationYPosition = _destinationY;
-                this->units[unitID].destinationX_2Unk = _destinationX;
-                this->units[unitID].destinationY_2Unk = _destinationY;
+                this->units[unitID].requestedDestinationX = _destinationX;
+                this->units[unitID].requestedDestinationY = _destinationY;
                 this->units[unitID].destinationTilePosition = this->units[unitID].destinationXPosition
                     + DAT_ViewportRenderState.translationMatrix[this->units[unitID].destinationYPosition].addXgetTile;
             } else {
@@ -41,8 +41,8 @@ namespace Map {
                 this->units[unitID].destinationXPosition = this->units[unitID].ladderExitXPosition;
                 this->units[unitID].destinationYPosition = this->units[unitID].ladderExitYPosition;
                 this->units[unitID].destinationTilePosition = this->units[unitID].previousTilePosition;
-                this->units[unitID].destinationX_2Unk = this->units[unitID].ladderExitXPosition;
-                this->units[unitID].destinationY_2Unk = this->units[unitID].ladderExitYPosition;
+                this->units[unitID].requestedDestinationX = this->units[unitID].ladderExitXPosition;
+                this->units[unitID].requestedDestinationY = this->units[unitID].ladderExitYPosition;
             }
         }
 

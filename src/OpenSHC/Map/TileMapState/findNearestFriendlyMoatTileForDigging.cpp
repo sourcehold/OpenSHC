@@ -51,7 +51,7 @@ namespace Map {
             if ((this->LogicLayer[tile] & (L_MOAT_DUG_OR_PLANNED | L_MOAT)) == 0) {
                 continue;
             }
-            if (this->moats[moatID].someCountDown >= 100) {
+            if (this->moats[moatID].diggerCrowding >= 100) {
                 continue;
             }
             if (this->UnitLayer[tile] != 0 && DAT_UnitsState.units[this->UnitLayer[tile]].someUnitStat4 == 0) {
@@ -77,7 +77,7 @@ namespace Map {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1) {
                 score += pathCost * 10;
             }
-            score += fromTarget / 2 + this->moats[moatID].someCountDown;
+            score += fromTarget / 2 + this->moats[moatID].diggerCrowding;
             if (score < best) {
                 best = score;
                 bestMoatID = moatID;
@@ -85,7 +85,7 @@ namespace Map {
         }
 
         if (bestMoatID != 0) {
-            this->moats[bestMoatID].someCountDown += 20;
+            this->moats[bestMoatID].diggerCrowding += 20;
         }
         return bestMoatID;
     }

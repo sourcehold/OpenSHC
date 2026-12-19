@@ -11,10 +11,10 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00533960
         BOOLEnum UnitsState::isAtSecondaryDestination(int unitID)
         {
-            if (this->units[unitID].destinationX_2Unk != this->units[unitID].x) {
+            if (this->units[unitID].requestedDestinationX != this->units[unitID].x) {
                 return FALSE;
             }
-            return this->units[unitID].destinationY_2Unk == this->units[unitID].y;
+            return this->units[unitID].requestedDestinationY == this->units[unitID].y;
         }
 
     }

@@ -20,7 +20,7 @@ namespace Game {
             if (this->playerDataArray[playerID].lordKilledByPlayerID != 0) {
                 continue;
             }
-            if (this->playerDataArray[playerID].playerDeathRelated != 0) {
+            if (this->playerDataArray[playerID].gameEndState != 0) {
                 continue;
             }
             // This function is at 100%, and this is what keeps it there. currentPlayerFullIDArray and

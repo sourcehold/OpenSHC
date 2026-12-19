@@ -32,9 +32,9 @@ namespace IO {
     // SIZE: 0x000013EC
     class FilePackager {
     public:
-        PackagedFileMagicNumInt packagerMapVersionNumUnk; // 0x00000000 length: 4
-        PackagedFileMagicNumInt versionNumOfCurrentFileTypeUnk; // 0x00000004 length: 4
-        BOOLEnum CRASHES_saveUncompressedUnk; // 0x00000008 length: 4
+        PackagedFileMagicNumInt currentFileVersion; // 0x00000000 length: 4
+        PackagedFileMagicNumInt loadedFileVersion; // 0x00000004 length: 4
+        BOOLEnum isCompressionDisabled; // 0x00000008 length: 4
         int currentlyReadFileSectionIndex; // 0x0000000C length: 4
         void* tempMem; // 0x00000010 length: 4
         int directorySize; // 0x00000014 length: 4

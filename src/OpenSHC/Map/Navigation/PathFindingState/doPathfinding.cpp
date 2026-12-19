@@ -21,7 +21,7 @@ namespace Map {
             int const destinationTile
                 = DAT_ViewportRenderState.translationMatrix[this->destinationY].addXgetTile + this->destinationX;
             if (DAT_TileMapState.PathConnectionLayer[unitTile] != DAT_TileMapState.PathConnectionLayer[destinationTile]
-                && this->climbIsIllegal == 0 && this->allAssassinsUnk == 0) {
+                && this->climbIsIllegal == 0 && this->isAssassinMove == 0) {
                 if (DAT_TileMapState.PathConnectionLayer[destinationTile] == 0) {
                     return 0;
                 }
@@ -33,8 +33,8 @@ namespace Map {
                 }
             }
             this->searchQueue.pathPlanIndex = 0;
-            this->field_0x7c = 1;
-            if (this->climbIsIllegal == 0 && this->allAssassinsUnk == 0
+            this->isDirectPath = 1;
+            if (this->climbIsIllegal == 0 && this->isAssassinMove == 0
                 && this->tracePathPlanToDestinationViaUnoccupiedTiles(
                        this->unitX, this->unitY, this->destinationX, this->destinationY)
                     != FALSE) {
@@ -42,18 +42,18 @@ namespace Map {
                 return this->searchQueue.pathPlanIndex;
             }
             this->DAT_Hard++;
-            this->field_0x7c = 0;
+            this->isDirectPath = 0;
             DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                 this->unitX, this->unitY, this->destinationX, this->destinationY);
             int const _budget
                 = (DAT_DirectionAlgorithmState.distanceHigh + 4) * (DAT_DirectionAlgorithmState.distanceHigh + 4) * 10;
             this->searchQueue.pathPlanIndex = 0;
             BOOLEnum _found;
-            if (this->notAllAssassinsUnk != 0) {
+            if (this->forceLinkagePathfinding != 0) {
                 _found = this->findLinkageBasedPathOrWalkRadius(
                     this->unitX, this->unitY, this->destinationX, this->destinationY, 100000, FALSE);
             } else {
-                if (this->allAssassinsUnk != 0) {
+                if (this->isAssassinMove != 0) {
                     _found = this->findLinkageBasedPathOrWalkRadius(
                         this->unitX, this->unitY, this->destinationX, this->destinationY, _budget, FALSE);
                 } else {
@@ -61,7 +61,7 @@ namespace Map {
                         this->unitX, this->unitY, this->destinationX, this->destinationY, _budget, 0);
                 }
                 if (_found == FALSE) {
-                    if (this->allAssassinsUnk != 0) {
+                    if (this->isAssassinMove != 0) {
                         _found = this->pathFindingWithBuildingsIncluded(
                             this->unitX, this->unitY, this->destinationX, this->destinationY, 100000, 0);
                     } else if (this->climbIsIllegal != 0) {
@@ -76,14 +76,14 @@ namespace Map {
             if (_found == FALSE) {
                 return 0;
             }
-            if (this->allAssassinsUnk != 0) {
+            if (this->isAssassinMove != 0) {
                 this->traceAndCommitPathPlan(this->unitX, this->unitY, this->destinationX, this->destinationY, 3);
             } else if (this->climbIsIllegal != 0) {
                 this->traceAndCommitPathPlan(this->unitX, this->unitY, this->destinationX, this->destinationY, 2);
             } else {
                 this->traceAndCommitPathPlan(this->unitX, this->unitY, this->destinationX, this->destinationY, 1);
             }
-            if (param_2 == 0 && this->field_0x94 != 0) {
+            if (param_2 == 0 && this->pathWallTileCount != 0) {
                 this->searchQueue.pathPlanIndex = 0;
                 if (this->calculatePathKeepAndWallsGatesNotAllowed(
                         this->unitX, this->unitY, this->destinationX, this->destinationY, 100000)

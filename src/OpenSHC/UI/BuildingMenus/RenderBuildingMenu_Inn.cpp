@@ -117,8 +117,8 @@ namespace UI {
             yOrBonus = 200;
         }
         OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
-            DAT_TextManagerObject.currentXOffset_0x0 + 214 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 507,
-            yOrBonus, TRUE);
+            DAT_TextManagerObject.currentXOffset + 214 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 507, yOrBonus,
+            TRUE);
         if (buildingIDOrAleCoverage < 25) {
             buildingIDOrAleCoverage = 25;
         } else if (buildingIDOrAleCoverage < 50) {

@@ -83,7 +83,7 @@ namespace Input {
         }
         this->midClickStart = 0;
         this->midClickStop = 0;
-        if (this->midClickState != this->previousMidClickStateUnk) {
+        if (this->midClickState != this->previousMidClickState) {
             this->anyActivity = TRUE;
 
             if (this->midClickState) {
@@ -128,9 +128,9 @@ namespace Input {
         }
 
         if (!this->anyActivity) {
-            this->inactiveTime = _now - this->time0;
+            this->inactiveTime = _now - this->lastActivityTime;
         } else {
-            this->time0 = _now;
+            this->lastActivityTime = _now;
             this->inactiveTime = 0;
         }
 

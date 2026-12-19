@@ -37,7 +37,7 @@ namespace Map {
                 }
                 return;
             }
-            ++DAT_TroopValueState.attackInfo.someCounter1;
+            ++DAT_TroopValueState.attackInfo.attackStageCounter;
             DAT_BuildingsState.removeSiegeBuildings(attackWave, playerID);
             this->exitSiegeEquipmentForWave(attackWave);
             this->sortAttackInfoTribeIDArrayBasedOn(attackWave, 1000, 10000, Map::Units::STBT_0x3ff);

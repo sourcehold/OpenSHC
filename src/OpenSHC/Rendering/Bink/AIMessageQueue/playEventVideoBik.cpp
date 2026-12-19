@@ -17,16 +17,16 @@ namespace Rendering {
                 if (this->storedMessages_0x924 == 10) {
                     return;
                 }
-                this->savedMessageUnknownValue_0x104[this->storedMessages_0x924] = 1;
+                this->savedIsNarrowText_0x104[this->storedMessages_0x924] = 1;
                 this->savedMessageTextPtr_0xdc[this->storedMessages_0x924] = eventText;
                 strcpy(this->savedMessageVfxFile_0x12c[this->storedMessages_0x924], eventVideoBik);
                 strcpy(this->savedMessageSfxFile_0x514[this->storedMessages_0x924], eventWavFile);
-                this->savedMessageUnknownValue2_0x8fc[this->storedMessages_0x924] = 0;
+                this->savedSenderPlayerID_0x8fc[this->storedMessages_0x924] = 0;
                 ++this->storedMessages_0x924;
             } else {
                 this->currentMessageText_0x8 = eventText;
-                this->currentMessageUnknownValue_0x4 = 1;
-                this->currentMessageUnknownValue2_0xd4 = 0;
+                this->isNarrowText_0x4 = 1;
+                this->senderPlayerID_0xd4 = 0;
                 this->playVideoOverMap(eventVideoBik, eventWavFile);
             }
         }

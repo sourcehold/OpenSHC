@@ -15,19 +15,19 @@ namespace UI {
                 && (command == 5 || command == 6 || command == 7)) {
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].commandType = command;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].soundStream = gfxIndex;
-                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x38 = -1;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].hoverGfxIndex = -1;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].x = x;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].y = y;
-                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x28 = field10;
-                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x1c = 0;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].layer = field10;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].fadeMode = 0;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].width
                     = DAT_TextureRenderCoreObject.loadedGfxArray[gfxIndex].width;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].height
                     = DAT_TextureRenderCoreObject.loadedGfxArray[gfxIndex].height;
                 if (command == 6) {
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x1c = 1;
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].fadeMode = 1;
                 } else if (command == 7) {
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x1c = 2;
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].fadeMode = 2;
                 }
                 DAT_UnknownBinkCount += 1;
             }

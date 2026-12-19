@@ -83,7 +83,7 @@ namespace UI {
             strcpy(mapName, DAT_GameCore.standaloneFilename);
         }
         DAT_MapPropertiesState.loadMap(mapFileName);
-        DAT_GameCore.selectedLordType_2Unk = DAT_GameCore.selectedLordTypeUnk;
+        DAT_GameCore.missionLordType = DAT_GameCore.selectedLordType;
         // set again behind the loaded map's settings, with the game's own copies: every weapon can be made
         DAT_MapPropertiesState.SEC_XbowProducible_save = TRUE;
         DAT_GameCore.xbowProducible_logic = TRUE;
@@ -167,8 +167,8 @@ namespace UI {
         } else {
             strcpy(DAT_GameCore.standaloneFilename, mapName);
         }
-        DAT_GameState.mapAndTime.unitJesterRelated = 0;
-        DAT_GameState.mapAndTime.unitLadyRelated = 0;
+        DAT_GameState.mapAndTime.isJesterEnabled = 0;
+        DAT_GameState.mapAndTime.isLadyEnabled = 0;
         if (DAT_MapMissionType == 2) {
             DAT_UnitsState.triggerDeathAnimationForAllWildlife();
             // slots 1 and 2 swap colours when the player takes slot 2
@@ -201,17 +201,17 @@ namespace UI {
                 }
                 DAT_TroopValueState.initializeAttackWaveSlot(DAT_TroopValueState.attackInfo.inv_count, 1);
                 DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[DAT_TroopValueState.attackInfo.inv_count] = 4;
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][0]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][0]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[0] * percentage / 100;
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][1]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][1]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[1] * percentage / 100;
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][2]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][2]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[3] * percentage / 100;
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][3]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][3]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[2] * percentage / 100;
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][4]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][4]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[4] * percentage / 100;
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][8]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][8]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[5] * percentage / 100;
             }
         }
@@ -318,23 +318,23 @@ namespace UI {
         }
         if (DAT_MapMissionType == 0) {
             // no jester and no lady: each is removed if its unit still has the uid the player's record holds
-            DAT_GameState.mapAndTime.unitJesterRelated = 0;
-            int const jester = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].jesterIDUnk;
+            DAT_GameState.mapAndTime.isJesterEnabled = 0;
+            int const jester = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].jesterID;
             if (jester != 0
                 && DAT_UnitsState.units[jester].uid
-                    == DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].someUnitIDSelfRef_2) {
-                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].jesterIDUnk = 0;
+                    == DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].jesterUID) {
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].jesterID = 0;
                 DAT_UnitsState.units[jester].logicalState = Map::Units::ULS_REMOVE;
-                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].someUnitIDSelfRef_2 = 0;
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].jesterUID = 0;
             }
-            DAT_GameState.mapAndTime.unitLadyRelated = 0;
-            int const lady = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ladyIDUnk;
+            DAT_GameState.mapAndTime.isLadyEnabled = 0;
+            int const lady = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ladyID;
             if (lady != 0
                 && DAT_UnitsState.units[lady].uid
-                    == DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].someUnitIDSelfRef) {
-                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ladyIDUnk = 0;
+                    == DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ladyUID) {
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ladyID = 0;
                 DAT_UnitsState.units[lady].logicalState = Map::Units::ULS_REMOVE;
-                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].someUnitIDSelfRef = 0;
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ladyUID = 0;
             }
         }
         if (DAT_GameSynchronyState.currentPlayerSlotID == 2) {
@@ -385,7 +385,7 @@ namespace UI {
             }
         }
         DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
-        DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
+        DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
         DWORD_00b95b1c = timeGetTime();
         DAT_00b960dc = 1;
     }

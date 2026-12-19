@@ -20,12 +20,12 @@ namespace Map {
         if (DAT_BuildingsState.buildings[keepID].buildingType == BT_MANORHOUSE) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gfxOffset = 1329;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID = 1320;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unknownManorHouseOrStoneKeepRelated = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].keepSpriteVariantOffset = 0;
         } else if (DAT_BuildingsState.buildings[keepID].buildingType == BT_STONEKEEP
             || DAT_BuildingsState.buildings[keepID].buildingType == BT_STRONGHOLD) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gfxOffset = 1324;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID = 1318;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unknownManorHouseOrStoneKeepRelated = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].keepSpriteVariantOffset = 0;
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID
             != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState) {

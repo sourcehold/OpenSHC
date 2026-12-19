@@ -165,7 +165,7 @@ namespace Map {
             this->MiscDisplayLayer[tile] &= ~MD_SEA_EDGES;
             index++;
             DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-            DAT_TileMapState.field_0x554a30 = 1;
+            DAT_TileMapState.mapLayoutChanged = 1;
         } while (index < this->constructionTileCount);
 
         int highest = 0;
@@ -313,7 +313,7 @@ namespace Map {
         }
         DAT_PathFindingState.updateWalkAndPathLayer(radius, x, y);
         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-        DAT_TileMapState.field_0x554a30 = 1;
+        DAT_TileMapState.mapLayoutChanged = 1;
         if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
             this->forceUpdateMacroLayerFlag = 1;
             this->field_0x55487c = 200;

@@ -30,7 +30,7 @@ namespace AI {
                 continue;
             if (DAT_UnitsState.units[unitID].aiUnitBehaviourType == OpenSHC::AI::AIUBT_ENGINEERING)
                 continue;
-            if (DAT_UnitsState.units[unitID].engineerRelatedUnk != 0)
+            if (DAT_UnitsState.units[unitID].isOilDutyEngineer != 0)
                 continue;
             if (DAT_UnitsState.units[unitID].state.generic != 105 && DAT_UnitsState.units[unitID].state.generic != 2
                 && DAT_UnitsState.units[unitID].state.generic != Map::Units::States::US_IDLEUnk)

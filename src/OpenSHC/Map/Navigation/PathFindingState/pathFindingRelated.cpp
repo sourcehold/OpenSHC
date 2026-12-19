@@ -106,7 +106,7 @@ namespace Map {
                     this->searchQueue.readIndex = 0;
                 }
             }
-            this->field_0x9c = _startCost - _bestCost;
+            this->bestCostGain = _startCost - _bestCost;
             return _bestTile;
         }
 

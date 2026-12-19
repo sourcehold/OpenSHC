@@ -11,12 +11,12 @@ namespace Game {
         this->mapAndTime.field193_0x198 = 0;
         this->mapAndTime.deerCount = 0;
         this->mapAndTime.wildlifeCount = 0;
-        this->mapAndTime.field3168_0x2790 = 0;
-        this->mapAndTime.field3170_0x27a4 = 0;
-        this->mapAndTime.field3172_0x27ac = 0;
+        this->mapAndTime.camelCount = 0;
+        this->mapAndTime.lionCount = 0;
+        this->mapAndTime.cageDogCount = 0;
         for (int playerID = 1; playerID < 9; ++playerID) {
-            if (this->playerDataArray[playerID].someCountdown01 > 0) {
-                --this->playerDataArray[playerID].someCountdown01;
+            if (this->playerDataArray[playerID].goodsDeliveryDelay > 0) {
+                --this->playerDataArray[playerID].goodsDeliveryDelay;
             }
             this->playerDataArray[playerID].previousAvailablePeasants
                 = this->playerDataArray[playerID].availablePeasantsOrHousedPeasants;
@@ -30,22 +30,22 @@ namespace Game {
             this->playerDataArray[playerID].countEntities = 0;
             this->playerDataArray[playerID].availablePeasantsAtFire = 0;
             this->playerDataArray[playerID].availablePeasantsOrHousedPeasants = 0;
-            this->playerDataArray[playerID].count = 0;
+            this->playerDataArray[playerID].unrecruitablePeasantCount = 0;
             this->playerDataArray[playerID].currentPopulation_2 = 0;
-            this->playerDataArray[playerID].nonInteractiveCitizenCountUnk = 0;
+            this->playerDataArray[playerID].nonInteractiveCitizenCount = 0;
             this->playerDataArray[playerID].chickenCount2 = 0;
-            this->playerDataArray[playerID].someCount02 = 0;
-            this->playerDataArray[playerID].someCount03 = 0;
+            this->playerDataArray[playerID].motherCount = 0;
+            this->playerDataArray[playerID].childCount = 0;
             this->playerDataArray[playerID].someCount04 = 0;
             this->playerDataArray[playerID].armySize = 0;
-            this->playerDataArray[playerID].count_2 = 0;
+            this->playerDataArray[playerID].pendingRecruitCount = 0;
             this->playerDataArray[playerID].currentSiegeWeaponCount = 0;
             this->playerDataArray[playerID].workingInnsCount = 0;
             this->playerDataArray[playerID].countInns = 0;
-            this->playerDataArray[playerID].field_0x2174 = 0;
-            this->playerDataArray[playerID].blessedPeopleCountUnk = 0;
-            this->playerDataArray[playerID].unblessedPeopleCountUnk = 0;
-            this->playerDataArray[playerID].priestCountUnk = 0;
+            this->playerDataArray[playerID].drunkardCount = 0;
+            this->playerDataArray[playerID].blessedPeopleCount = 0;
+            this->playerDataArray[playerID].unblessedPeopleCount = 0;
+            this->playerDataArray[playerID].priestCount = 0;
             this->playerDataArray[playerID].breadCount = 0;
             this->playerDataArray[playerID].cheeseCount = 0;
             this->playerDataArray[playerID].meatCount = 0;
@@ -61,8 +61,8 @@ namespace Game {
             this->playerDataArray[playerID].countFarms = 0;
             this->playerDataArray[playerID].countWoodcutters = 0;
             this->playerDataArray[playerID].noLabourerBuildingCount = 0;
-            this->playerDataArray[playerID].someCount10 = 0;
-            this->playerDataArray[playerID].someCount11 = 0;
+            this->playerDataArray[playerID].longestWoodcutterPathLength = 0;
+            this->playerDataArray[playerID].longestWoodcutterPathBuildingID = 0;
             this->playerDataArray[playerID].countIronMines = 0;
             this->playerDataArray[playerID].countPitchRigs = 0;
             this->playerDataArray[playerID].countStoneQuarries = 0;
@@ -79,26 +79,26 @@ namespace Game {
             // fixme: clears the 20 counters from rallySearchOffsetsUnk up to and including someCount26 as one array,
             // exactly as the original binary does
             for (int counterIndex = 0; counterIndex < 20; ++counterIndex) {
-                this->playerDataArray[playerID].rallySearchOffsetsUnk[counterIndex] = 0;
+                this->playerDataArray[playerID].rallyingUnitCounts[counterIndex] = 0;
             }
             // clears the 10 troop counters from currentArchers up to and including currentTunnelers as one array
             for (int troopIndex = 0; troopIndex < 10; ++troopIndex) {
                 (&this->playerDataArray[playerID].currentArchers)[troopIndex] = 0;
             }
-            this->playerDataArray[playerID].someCount27 = 0;
-            this->playerDataArray[playerID].someCount28 = 0;
-            this->playerDataArray[playerID].someCount29 = 0;
-            this->playerDataArray[playerID].someCount30 = 0;
-            this->playerDataArray[playerID].someCount31 = 0;
+            this->playerDataArray[playerID].engineersGuildRallyCount = 0;
+            this->playerDataArray[playerID].laddermenRallyCount = 0;
+            this->playerDataArray[playerID].tunnelersGuildRallyCount = 0;
+            this->playerDataArray[playerID].monksRallyCount = 0;
+            this->playerDataArray[playerID].raisedDrawbridgeCount = 0;
             this->playerDataArray[playerID].currentResources[0] = 1;
             if (this->playerDataArray[playerID].aleRate <= 0) {
                 this->playerDataArray[playerID].aleRate = 30;
             }
-            if (this->playerDataArray[playerID].someCount32 != 0) {
-                --this->playerDataArray[playerID].someCount32;
+            if (this->playerDataArray[playerID].goldPopupCooldown != 0) {
+                --this->playerDataArray[playerID].goldPopupCooldown;
             }
-            if (this->playerDataArray[playerID].someCount33 != 0) {
-                --this->playerDataArray[playerID].someCount33;
+            if (this->playerDataArray[playerID].popularityPopupCooldown != 0) {
+                --this->playerDataArray[playerID].popularityPopupCooldown;
             }
         }
     }

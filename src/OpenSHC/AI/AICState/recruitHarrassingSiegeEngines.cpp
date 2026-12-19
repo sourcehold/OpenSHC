@@ -59,10 +59,10 @@ namespace AI {
             return;
         }
 
-        if (DAT_GameState.playerDataArray[playerID].harassingSiegeEnginesCountUnk >= harrassingSiegeEnginesMax) {
+        if (DAT_GameState.playerDataArray[playerID].harassingSiegeEnginesCount >= harrassingSiegeEnginesMax) {
             return;
         }
-        if (DAT_GameState.playerDataArray[playerID].unknownHarrassingSiegeRelated >= 20) {
+        if (DAT_GameState.playerDataArray[playerID].harassingSiegeEngineerCount >= 20) {
             return;
         }
 

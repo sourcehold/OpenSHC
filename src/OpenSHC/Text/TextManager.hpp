@@ -38,27 +38,27 @@ namespace Text {
     // SIZE: 0x00057274
     class TextManager {
     public:
-        int currentXOffset_0x0; // 0x00000000 length: 4
-        dword field_0x4; // 0x00000004 length: 4
+        int currentXOffset; // 0x00000000 length: 4
+        dword lastMultilineTextHeight; // 0x00000004 length: 4
         int textClipMin; // 0x00000008 length: 4
         int textClipMax; // 0x0000000C length: 4
         CodePageInt codePage; // 0x00000010 length: 4
-        dword field_0x14; // 0x00000014 length: 4
+        dword isGlyphBoxHidden; // 0x00000014 length: 4
         BOOLEnum helpTextLinkActive; // 0x00000018 length: 4
         RenderTargetInt textSurfaceTarget; // 0x0000001C length: 4
         BOOLEnum renderPlusSignForNumbers; // 0x00000020 length: 4
-        int field_0x24; // 0x00000024 length: 4
-        int field_0x28; // 0x00000028 length: 4
+        int firstCharIconEnabled; // 0x00000024 length: 4
+        int firstCharIconSpacingEnabled; // 0x00000028 length: 4
         BOOLEnum drawingTextShadow; // 0x0000002C length: 4
-        BOOLEnum field_0x30; // 0x00000030 length: 4
-        dword field_0x34; // 0x00000034 length: 4
+        BOOLEnum isSingleLineMode; // 0x00000030 length: 4
+        dword lineHeightOverride; // 0x00000034 length: 4
         dword textColor; // 0x00000038 length: 4
-        int sizeOfOneFontSet_0x3c; // 0x0000003C length: 4
-        BOOLEnum alternativeCodePageUsedUnk; // 0x00000040 length: 4
+        int imagesPerFontSet; // 0x0000003C length: 4
+        BOOLEnum isAlternativeCodePage; // 0x00000040 length: 4
         GameLanguageInt gameLanguage; // 0x00000044 length: 4
         FontSizeClass fontSizeClassArray[20]; // 0x00000048 length: 720
-        char stringArray1[32][128]; // 0x00000318 length: 4096
-        int count1; // 0x00001318 length: 4
+        char wrappedLines[32][128]; // 0x00000318 length: 4096
+        int wrappedLineCount; // 0x00001318 length: 4
         undefined1 padding_0x131c[4]; // 0x0000131C length: 4
         char integerTextBuffer[20]; // 0x00001320 length: 20
         char field_0x1334[20]; // 0x00001334 length: 20

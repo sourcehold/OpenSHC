@@ -42,9 +42,9 @@ namespace Map {
         // assignment via a local stack pointer is required for a closer match
         int* extraOverlayImage10Ptr = &DAT_BuildingsState.buildings[buildingID].extraOverlayImage10;
         *extraOverlayImage10Ptr = 0;
-        short* someXPtr = &DAT_BuildingsState.buildings[buildingID].someX;
+        short* someXPtr = &DAT_BuildingsState.buildings[buildingID].defensePointX;
         *someXPtr = DAT_BuildingsState.buildings[buildingID].x + 2;
-        DAT_BuildingsState.buildings[buildingID].someY = DAT_BuildingsState.buildings[buildingID].y + 2;
+        DAT_BuildingsState.buildings[buildingID].defensePointY = DAT_BuildingsState.buildings[buildingID].y + 2;
         // assignment via a local stack pointer is required for a closer match
         int* buildingProgressPtr = &DAT_BuildingsState.buildings[buildingID].buildingProgress;
         *buildingProgressPtr += 1;
@@ -68,7 +68,7 @@ namespace Map {
             cracks = 8;
         }
         if (cracks != 0) {
-            int seed = DAT_BuildingsState.buildings[buildingID].fireRelatedRNG1;
+            int seed = DAT_BuildingsState.buildings[buildingID].randomSeed;
             if (cracks > 0) {
                 int slot = seed >> 8;
                 for (int i = cracks; i != 0; --i) {
@@ -87,7 +87,7 @@ namespace Map {
             DAT_BuildingsState.buildings[buildingID].extraOverlayImage10 = damage[7];
         }
         int i = 0;
-        if (DAT_BuildingsState.field_0x18e074 != 0) {
+        if (DAT_BuildingsState.miscDisplayLayersRebuilt != 0) {
             // Mark the tiles listed for the current map orientation, clear the rest
             do {
                 DAT_TileMapState.getBuildingSizeIndexMappingData(i, 6);
@@ -100,7 +100,9 @@ namespace Map {
                 // of this unit: 100% -> 99.6%
                 DAT_TileMapState.MiscDisplayLayer[tile] &= ~0x10;
                 for (int j = 0; j < 8; ++j) {
-                    if (DAT_BuildingDefinedData.field_0xa7dc[DAT_TileMapState.mapOrientation / 2 * 8 + j] == i) {
+                    if (DAT_BuildingDefinedData
+                            .Tower4And5BatchedSpriteTiles[DAT_TileMapState.mapOrientation / 2 * 8 + j]
+                        == i) {
                         // 0x10 is MD_BATCHED_SPRITES; MiscDisplay.hpp for its name moves UpdateCatapultBuilding, a
                         // later member of this unit: 100% -> 99.6%
                         DAT_TileMapState.MiscDisplayLayer[tile] |= 0x10;

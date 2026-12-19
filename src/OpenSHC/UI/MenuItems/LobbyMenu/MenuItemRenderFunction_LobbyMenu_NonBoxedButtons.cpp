@@ -102,7 +102,7 @@ namespace UI {
                 }
                 for (int i = 1; i < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++i) {
                     if (DAT_GameSynchronyState.currentPlayerFullIDArray[i] != -1
-                        && DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[i] == 0) {
+                        && DAT_GameSynchronyState.isPlayerReady[i] == 0) {
                         allReady = FALSE;
                         break;
                     }
@@ -157,8 +157,7 @@ namespace UI {
                     DAT_ButtonCurrentlyInteracting = FALSE;
                 }
                 // a player who is not ready yet gets the next picture
-                if (DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID]
-                    == 0) {
+                if (DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.currentPlayerSlotID] == 0) {
                     ++DAT_CurrentButtonGmDataIndex;
                 }
                 OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
@@ -173,7 +172,7 @@ namespace UI {
                 }
                 for (int i = 1; i < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++i) {
                     if (DAT_GameSynchronyState.currentPlayerFullIDArray[i] != -1
-                        && DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[i] == 0) {
+                        && DAT_GameSynchronyState.isPlayerReady[i] == 0) {
                         allReady = FALSE;
                         break;
                     }
@@ -186,7 +185,7 @@ namespace UI {
                     || DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
                             + DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                         < 0
-                    || DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[DAT_MenuTextInputState
+                    || DAT_GameSynchronyState.mapAvailabilityArray[DAT_MenuTextInputState
                                .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                                    + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]]
                         <= 0) {
@@ -221,7 +220,7 @@ namespace UI {
                     break;
                 }
                 if (!DAT_GameSynchronyState.isHost || DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected < 0
-                    || DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[DAT_MenuTextInputState
+                    || DAT_GameSynchronyState.mapAvailabilityArray[DAT_MenuTextInputState
                                .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                                    + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]]
                         != 0

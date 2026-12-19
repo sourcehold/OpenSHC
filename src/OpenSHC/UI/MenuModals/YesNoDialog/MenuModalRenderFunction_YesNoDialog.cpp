@@ -48,13 +48,13 @@ namespace UI {
                                                              OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 107),
                     width / 2 + x, y + 15, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE,
                     0);
-                DAT_TextManagerObject.renderTextToScreen(DAT_GameSynchronyState.unknownMapName_01, width / 2 + x,
-                    y + 42, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE, 0);
+                DAT_TextManagerObject.renderTextToScreen(DAT_GameSynchronyState.mapNameToReceive, width / 2 + x, y + 42,
+                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE, 0);
             } else if (bannerTextIndex != -1) {
                 DAT_PencilRenderCore.drawHeaderTextBanner(
                     OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, bannerTextIndex, x, y, width, height);
             }
-            DAT_MenuHandlerState.currentMenu->zero = 0;
+            DAT_MenuHandlerState.currentMenu->tooltipState = 0;
         }
 
     }

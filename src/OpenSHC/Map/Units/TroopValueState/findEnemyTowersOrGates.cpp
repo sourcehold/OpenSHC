@@ -20,7 +20,7 @@ namespace Map {
             int minDistance = 1000;
             int bestIndex = -1;
             int i;
-            for (i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[owner - 1].some1000ArrayIndex_2; ++i) {
+            for (i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[owner - 1].gateValuesCount; ++i) {
                 if (Map::Enums::SSS_UNUSABLE_THRESHOLD
                         <= DAT_TroopValueState.attackInfo.playerInfo[owner - 1].gateValuesArray[i].score
                     || DAT_TroopValueState.attackInfo.playerInfo[owner - 1].gateValuesArray[i].unitID) {
@@ -47,11 +47,11 @@ namespace Map {
                 DAT_TroopValueState.attackInfo.playerInfo[owner - 1].gateValuesArray[bestIndex].unitID = unitID;
                 return bestTile;
             }
-            for (i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[owner - 1].some1000ArrayIndex_2; ++i) {
+            for (i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[owner - 1].gateValuesCount; ++i) {
                 DAT_TroopValueState.attackInfo.playerInfo[owner - 1].gateValuesArray[i].unitID = 0;
             }
             minDistance = 1000;
-            for (i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[owner - 1].some1000ArrayIndex_2; ++i) {
+            for (i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[owner - 1].gateValuesCount; ++i) {
                 if (Map::Enums::SSS_UNUSABLE_THRESHOLD
                         <= DAT_TroopValueState.attackInfo.playerInfo[owner - 1].gateValuesArray[i].score
                     || DAT_TroopValueState.attackInfo.playerInfo[owner - 1].gateValuesArray[i].unitID) {

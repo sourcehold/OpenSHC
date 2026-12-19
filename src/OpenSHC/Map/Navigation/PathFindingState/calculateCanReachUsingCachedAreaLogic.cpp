@@ -26,8 +26,8 @@ namespace Map {
             if (_area2 == 0) {
                 return FALSE;
             }
-            if (this->field_0x90 == 0) {
-                this->field_0x90 = 1;
+            if (this->isAreaPairCacheValid == 0) {
+                this->isAreaPairCacheValid = 1;
                 for (int _index = 0; _index < countof(this->searchQueue.acceptAreaPairArray1); ++_index) {
                     this->searchQueue.acceptAreaPairArray1[_index].area1 = -1;
                     this->searchQueue.acceptAreaPairArray1[_index].area2 = -1;

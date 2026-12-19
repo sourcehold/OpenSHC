@@ -57,39 +57,40 @@ namespace Map {
         int tableY;
         int tileColumn;
 
-        rotation = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
-        for (sectorRow = this->someIndex; sectorRow <= this->someLimit; sectorRow++) {
-            for (sectorColumn = this->someYLike; sectorColumn <= this->someYLikeLimit; sectorColumn++) {
+        rotation = DAT_PathFindingState.dirtyMinY % MC_MAP_SECTOR_SIZE;
+        for (sectorRow = this->dirtySectionMinRow; sectorRow <= this->dirtySectionMaxRow; sectorRow++) {
+            for (sectorColumn = this->dirtySectionMinColumn; sectorColumn <= this->dirtySectionMaxColumn;
+                sectorColumn++) {
                 if (DAT_TileMapState.mapping40x40[sectorRow][sectorColumn] != 0) {
                     tileRow = rotation;
                     rotation = 0;
                     for (; tileRow < MC_MAP_SECTOR_SIZE; tileRow++) {
-                        for (tileColumn = 0, this->DAT_SomeY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
-                            this->DAT_SomeX = sectorColumn * MC_MAP_SECTOR_SIZE;
-                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->DAT_SomeX++) {
-                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
+                        for (tileColumn = 0, this->scanTileY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
+                            this->scanTileX = sectorColumn * MC_MAP_SECTOR_SIZE;
+                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->scanTileX++) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->scanTileX, this->scanTileY) == FALSE) {
                                 continue;
                             }
-                            this->DAT_SomeTile
-                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
-                            if (this->ChangedLayer[this->DAT_SomeTile] == 0) {
+                            this->scanTile
+                                = DAT_ViewportRenderState.translateXYToTile(this->scanTileX, this->scanTileY);
+                            if (this->ChangedLayer[this->scanTile] == 0) {
                                 continue;
                             }
-                            oldMacro = this->MacroLayer[this->DAT_SomeTile];
+                            oldMacro = this->MacroLayer[this->scanTile];
                             if (clearMacroFirst != 0) {
-                                this->MacroLayer[this->DAT_SomeTile] = 0;
+                                this->MacroLayer[this->scanTile] = 0;
                             }
-                            if ((this->LogicLayer[this->DAT_SomeTile] & logic1) != 0) {
-                            } else if ((this->Logic2Layer[this->DAT_SomeTile] & logic2) != 0) {
+                            if ((this->LogicLayer[this->scanTile] & logic1) != 0) {
+                            } else if ((this->Logic2Layer[this->scanTile] & logic2) != 0) {
                             } else {
                                 continue;
                             }
-                            if ((this->LogicLayer[this->DAT_SomeTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
+                            if ((this->LogicLayer[this->scanTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                                 this->bitFlag = 0;
                             } else if (logic1 == L_DEFAULT_EARTH_OR_TEXTURE) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(1, L_DEFAULT_EARTH_OR_TEXTURE)
                             } else if (logic1 == L_MARSH) {
-                                if ((this->LogicLayer[this->DAT_SomeTile] & L_OIL) != 0) {
+                                if ((this->LogicLayer[this->scanTile] & L_OIL) != 0) {
                                     continue;
                                 }
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(2, L_MARSH)
@@ -116,46 +117,47 @@ namespace Map {
                                 this->bitFlag = 0;
                             }
                             if (this->bitFlag != NM_ALL) {
-                                this->MacroLayer[this->DAT_SomeTile] = MLT_EDGE;
-                            } else if ((this->RandomLayer[this->DAT_SomeTile] & 0xf) == 0) {
-                                this->MacroLayer[this->DAT_SomeTile] = MLT_PLAIN;
+                                this->MacroLayer[this->scanTile] = MLT_EDGE;
+                            } else if ((this->RandomLayer[this->scanTile] & 0xf) == 0) {
+                                this->MacroLayer[this->scanTile] = MLT_PLAIN;
                             } else {
-                                this->MacroLayer[this->DAT_SomeTile] = MLT_MACRO_CANDIDATE;
+                                this->MacroLayer[this->scanTile] = MLT_MACRO_CANDIDATE;
                             }
-                            if (oldMacro != this->MacroLayer[this->DAT_SomeTile]) {
-                                DAT_PathFindingState.updateWalkAndPathLayer(1, this->DAT_SomeX, this->DAT_SomeY);
+                            if (oldMacro != this->MacroLayer[this->scanTile]) {
+                                DAT_PathFindingState.updateWalkAndPathLayer(1, this->scanTileX, this->scanTileY);
                             }
                         }
                     }
                 }
             }
         }
-        rotation = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
-        for (sectorRow = this->someIndex; sectorRow <= this->someLimit; sectorRow++) {
-            for (sectorColumn = this->someYLike; sectorColumn <= this->someYLikeLimit; sectorColumn++) {
+        rotation = DAT_PathFindingState.dirtyMinY % MC_MAP_SECTOR_SIZE;
+        for (sectorRow = this->dirtySectionMinRow; sectorRow <= this->dirtySectionMaxRow; sectorRow++) {
+            for (sectorColumn = this->dirtySectionMinColumn; sectorColumn <= this->dirtySectionMaxColumn;
+                sectorColumn++) {
                 if (DAT_TileMapState.mapping40x40[sectorRow][sectorColumn] != 0) {
                     tileRow = rotation;
                     rotation = 0;
                     for (; tileRow < MC_MAP_SECTOR_SIZE; tileRow++) {
-                        for (tileColumn = 0, this->DAT_SomeY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
-                            this->DAT_SomeX = sectorColumn * MC_MAP_SECTOR_SIZE;
-                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->DAT_SomeX++) {
-                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
+                        for (tileColumn = 0, this->scanTileY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
+                            this->scanTileX = sectorColumn * MC_MAP_SECTOR_SIZE;
+                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->scanTileX++) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->scanTileX, this->scanTileY) == FALSE) {
                                 continue;
                             }
-                            this->DAT_SomeTile
-                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
-                            if (this->MacroLayer[this->DAT_SomeTile] != MLT_MACRO_CANDIDATE) {
+                            this->scanTile
+                                = DAT_ViewportRenderState.translateXYToTile(this->scanTileX, this->scanTileY);
+                            if (this->MacroLayer[this->scanTile] != MLT_MACRO_CANDIDATE) {
                                 continue;
                             }
-                            tileX = DAT_ViewportRenderState.computeTileXOffset(this->DAT_SomeTile, this->DAT_SomeY);
-                            randomVal = this->RandomLayer[this->DAT_SomeTile] & 0xf;
+                            tileX = DAT_ViewportRenderState.computeTileXOffset(this->scanTile, this->scanTileY);
+                            randomVal = this->RandomLayer[this->scanTile] & 0xf;
                             for (scanIndex = 0; scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets4x4);
                                 scanIndex++) {
                                 offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[scanIndex].x;
                                 tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[scanIndex].y;
                                 offsetTile = DAT_ViewportRenderState.translateXYToTile(
-                                    tileX + offsetX, this->DAT_SomeY + tableY);
+                                    tileX + offsetX, this->scanTileY + tableY);
                                 if (this->MacroLayer[offsetTile] != MLT_MACRO_CANDIDATE) {
                                     break;
                                 }
@@ -168,7 +170,7 @@ namespace Map {
                                 offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[scanIndex].x;
                                 tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[scanIndex].y;
                                 offsetTile = DAT_ViewportRenderState.translateXYToTile(
-                                    tileX + offsetX, this->DAT_SomeY + tableY);
+                                    tileX + offsetX, this->scanTileY + tableY);
                                 this->MacroLayer[offsetTile] = MLT_MACRO_4X4;
                                 this->MacroLayer[offsetTile] += scanIndex * MLT_PART_STEP;
                                 this->MacroLayer[offsetTile] += randomVal * MLT_VARIANT_STEP;
@@ -178,32 +180,33 @@ namespace Map {
                 }
             }
         }
-        rotation = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
-        for (sectorRow = this->someIndex; sectorRow <= this->someLimit; sectorRow++) {
-            for (sectorColumn = this->someYLike; sectorColumn <= this->someYLikeLimit; sectorColumn++) {
+        rotation = DAT_PathFindingState.dirtyMinY % MC_MAP_SECTOR_SIZE;
+        for (sectorRow = this->dirtySectionMinRow; sectorRow <= this->dirtySectionMaxRow; sectorRow++) {
+            for (sectorColumn = this->dirtySectionMinColumn; sectorColumn <= this->dirtySectionMaxColumn;
+                sectorColumn++) {
                 if (DAT_TileMapState.mapping40x40[sectorRow][sectorColumn] != 0) {
                     tileRow = rotation;
                     rotation = 0;
                     for (; tileRow < MC_MAP_SECTOR_SIZE; tileRow++) {
-                        for (tileColumn = 0, this->DAT_SomeY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
-                            this->DAT_SomeX = sectorColumn * MC_MAP_SECTOR_SIZE;
-                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->DAT_SomeX++) {
-                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
+                        for (tileColumn = 0, this->scanTileY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
+                            this->scanTileX = sectorColumn * MC_MAP_SECTOR_SIZE;
+                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->scanTileX++) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->scanTileX, this->scanTileY) == FALSE) {
                                 continue;
                             }
-                            this->DAT_SomeTile
-                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
-                            if (this->MacroLayer[this->DAT_SomeTile] != MLT_MACRO_CANDIDATE) {
+                            this->scanTile
+                                = DAT_ViewportRenderState.translateXYToTile(this->scanTileX, this->scanTileY);
+                            if (this->MacroLayer[this->scanTile] != MLT_MACRO_CANDIDATE) {
                                 continue;
                             }
-                            tileX = DAT_ViewportRenderState.computeTileXOffset(this->DAT_SomeTile, this->DAT_SomeY);
-                            randomVal = this->RandomLayer[this->DAT_SomeTile] & 0xf;
+                            tileX = DAT_ViewportRenderState.computeTileXOffset(this->scanTile, this->scanTileY);
+                            randomVal = this->RandomLayer[this->scanTile] & 0xf;
                             for (scanIndex = 0; scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets3x3);
                                 scanIndex++) {
                                 offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets3x3[scanIndex].x;
                                 tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets3x3[scanIndex].y;
                                 offsetTile = DAT_ViewportRenderState.translateXYToTile(
-                                    tileX + offsetX, this->DAT_SomeY + tableY);
+                                    tileX + offsetX, this->scanTileY + tableY);
                                 if (this->MacroLayer[offsetTile] != MLT_MACRO_CANDIDATE) {
                                     break;
                                 }
@@ -216,7 +219,7 @@ namespace Map {
                                 offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets3x3[scanIndex].x;
                                 tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets3x3[scanIndex].y;
                                 offsetTile = DAT_ViewportRenderState.translateXYToTile(
-                                    tileX + offsetX, this->DAT_SomeY + tableY);
+                                    tileX + offsetX, this->scanTileY + tableY);
                                 this->MacroLayer[offsetTile] = MLT_MACRO_3X3;
                                 this->MacroLayer[offsetTile] += scanIndex * MLT_PART_STEP;
                                 this->MacroLayer[offsetTile] += randomVal * MLT_VARIANT_STEP;
@@ -226,32 +229,33 @@ namespace Map {
                 }
             }
         }
-        rotation = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
-        for (sectorRow = this->someIndex; sectorRow <= this->someLimit; sectorRow++) {
-            for (sectorColumn = this->someYLike; sectorColumn <= this->someYLikeLimit; sectorColumn++) {
+        rotation = DAT_PathFindingState.dirtyMinY % MC_MAP_SECTOR_SIZE;
+        for (sectorRow = this->dirtySectionMinRow; sectorRow <= this->dirtySectionMaxRow; sectorRow++) {
+            for (sectorColumn = this->dirtySectionMinColumn; sectorColumn <= this->dirtySectionMaxColumn;
+                sectorColumn++) {
                 if (DAT_TileMapState.mapping40x40[sectorRow][sectorColumn] != 0) {
                     tileRow = rotation;
                     rotation = 0;
                     for (; tileRow < MC_MAP_SECTOR_SIZE; tileRow++) {
-                        for (tileColumn = 0, this->DAT_SomeY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
-                            this->DAT_SomeX = sectorColumn * MC_MAP_SECTOR_SIZE;
-                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->DAT_SomeX++) {
-                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
+                        for (tileColumn = 0, this->scanTileY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
+                            this->scanTileX = sectorColumn * MC_MAP_SECTOR_SIZE;
+                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->scanTileX++) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->scanTileX, this->scanTileY) == FALSE) {
                                 continue;
                             }
-                            this->DAT_SomeTile
-                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
-                            if (this->MacroLayer[this->DAT_SomeTile] != MLT_MACRO_CANDIDATE) {
+                            this->scanTile
+                                = DAT_ViewportRenderState.translateXYToTile(this->scanTileX, this->scanTileY);
+                            if (this->MacroLayer[this->scanTile] != MLT_MACRO_CANDIDATE) {
                                 continue;
                             }
-                            tileX = DAT_ViewportRenderState.computeTileXOffset(this->DAT_SomeTile, this->DAT_SomeY);
-                            randomVal = this->RandomLayer[this->DAT_SomeTile] & 0xf;
+                            tileX = DAT_ViewportRenderState.computeTileXOffset(this->scanTile, this->scanTileY);
+                            randomVal = this->RandomLayer[this->scanTile] & 0xf;
                             for (scanIndex = 0; scanIndex < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets2x2);
                                 scanIndex++) {
                                 offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets2x2[scanIndex].x;
                                 tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets2x2[scanIndex].y;
                                 offsetTile = DAT_ViewportRenderState.translateXYToTile(
-                                    tileX + offsetX, this->DAT_SomeY + tableY);
+                                    tileX + offsetX, this->scanTileY + tableY);
                                 if (this->MacroLayer[offsetTile] != MLT_MACRO_CANDIDATE) {
                                     break;
                                 }
@@ -264,7 +268,7 @@ namespace Map {
                                 offsetX = DAT_TerrainDefinedData.MacroLayerScanOffsets2x2[scanIndex].x;
                                 tableY = DAT_TerrainDefinedData.MacroLayerScanOffsets2x2[scanIndex].y;
                                 offsetTile = DAT_ViewportRenderState.translateXYToTile(
-                                    tileX + offsetX, this->DAT_SomeY + tableY);
+                                    tileX + offsetX, this->scanTileY + tableY);
                                 this->MacroLayer[offsetTile] = MLT_MACRO_2X2;
                                 this->MacroLayer[offsetTile] += scanIndex * MLT_PART_STEP;
                                 this->MacroLayer[offsetTile] += randomVal * MLT_VARIANT_STEP;
@@ -274,25 +278,26 @@ namespace Map {
                 }
             }
         }
-        rotation = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
-        for (sectorRow = this->someIndex; sectorRow <= this->someLimit; sectorRow++) {
-            for (sectorColumn = this->someYLike; sectorColumn <= this->someYLikeLimit; sectorColumn++) {
+        rotation = DAT_PathFindingState.dirtyMinY % MC_MAP_SECTOR_SIZE;
+        for (sectorRow = this->dirtySectionMinRow; sectorRow <= this->dirtySectionMaxRow; sectorRow++) {
+            for (sectorColumn = this->dirtySectionMinColumn; sectorColumn <= this->dirtySectionMaxColumn;
+                sectorColumn++) {
                 if (DAT_TileMapState.mapping40x40[sectorRow][sectorColumn] != 0) {
                     tileRow = rotation;
                     rotation = 0;
                     for (; tileRow < MC_MAP_SECTOR_SIZE; tileRow++) {
-                        for (tileColumn = 0, this->DAT_SomeY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
-                            this->DAT_SomeX = sectorColumn * MC_MAP_SECTOR_SIZE;
-                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->DAT_SomeX++) {
-                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
+                        for (tileColumn = 0, this->scanTileY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
+                            this->scanTileX = sectorColumn * MC_MAP_SECTOR_SIZE;
+                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->scanTileX++) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->scanTileX, this->scanTileY) == FALSE) {
                                 continue;
                             }
-                            this->DAT_SomeTile
-                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
-                            if (this->MacroLayer[this->DAT_SomeTile] != MLT_MACRO_CANDIDATE) {
+                            this->scanTile
+                                = DAT_ViewportRenderState.translateXYToTile(this->scanTileX, this->scanTileY);
+                            if (this->MacroLayer[this->scanTile] != MLT_MACRO_CANDIDATE) {
                                 continue;
                             }
-                            this->MacroLayer[this->DAT_SomeTile] = MLT_PLAIN;
+                            this->MacroLayer[this->scanTile] = MLT_PLAIN;
                         }
                     }
                 }

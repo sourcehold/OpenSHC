@@ -30,7 +30,7 @@ namespace AI {
             for (int y = 0; y < countof(this->heatMaps[0]); ++y) {
                 for (int x = 0; x < countof(this->heatMaps); ++x) {
                     this->heatMaps[x][y].lowestTerrainHeight = 250;
-                    this->heatMaps[x][y].isNotNearEdgeUnk = 1;
+                    this->heatMaps[x][y].isOutsideMap = 1;
                 }
             }
             this->mapExtraInfo.largestSeparateArea = this->computeLargestSeparateArea();
@@ -65,7 +65,7 @@ namespace AI {
                 gridX /= 5;
                 if (gridX >= 1 && gridX <= countof(this->heatMaps) - 2 && gridY >= 1
                     && gridY <= countof(this->heatMaps[0]) - 2) {
-                    this->heatMaps[gridX][gridY].isNotNearEdgeUnk = 0;
+                    this->heatMaps[gridX][gridY].isOutsideMap = 0;
                 }
                 if (DAT_TileMapState.PathConnectionLayer[tile] != this->mapExtraInfo.largestSeparateArea) {
                     ++this->heatMaps[gridX][gridY].tilesNotPartOfLargestAreaCount;

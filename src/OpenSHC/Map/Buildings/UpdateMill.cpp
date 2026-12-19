@@ -60,7 +60,7 @@ namespace Map {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unitID = 0;
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unitID == 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 = 0;
             }
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unitID != 0) {
@@ -85,19 +85,19 @@ namespace Map {
         if (workerCount <= 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4 = 1;
-        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 > 0) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 -= 1;
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 > 50) {
+        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 0) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer -= 1;
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 50) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 += 1;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 > 30) {
-                if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 & 1) == 0) {
+            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 30) {
+                if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer & 1) == 0) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 += 1;
                 }
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 > 20) {
-                if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 & 3) == 0) {
+            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 20) {
+                if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer & 3) == 0) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 += 1;
                 }
-            } else if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 & 7) == 0) {
+            } else if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer & 7) == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 += 1;
             }
             if (DAT_BuildingDefinedData
@@ -115,36 +115,36 @@ namespace Map {
 
         BOOLEnum cycleDone = FALSE;
         if (workerCount > 0 && visuallyActive == 0
-            && DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 != 0) {
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 > 50) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 > 30) {
-                if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 & 1) == 0) {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
+            && DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer != 0) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 50) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
+            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 30) {
+                if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer & 1) == 0) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
                 }
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 > 20) {
-                if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 & 3) == 0) {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
+            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 20) {
+                if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer & 3) == 0) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
                 }
-            } else if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 & 7) == 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
+            } else if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer & 7) == 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
             }
             if ((char)DAT_BuildingDefinedData
-                    .MillAnimationFrames2[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock]
+                    .MillAnimationFrames2[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame]
                 <= 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
                 cycleDone = TRUE;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
                 = (char)DAT_BuildingDefinedData
-                      .MillAnimationFrames2[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock]
+                      .MillAnimationFrames2[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame]
                 + 15;
         } else {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
         }
         if (cycleDone) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 = 0;
         }
         if (workerCount > 0 && visuallyActive != 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 += 1;
@@ -169,11 +169,11 @@ namespace Map {
 
         BOOLEnum stageDone = FALSE;
         if (workerCount > 0 && DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unitID != 0) {
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField == 0) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 = 46;
                 stageDone = TRUE;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField == 1) {
+            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 == 1) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 += 1;
                 if ((char)DAT_BuildingDefinedData
                         .MillAnimationFrames4[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2]
@@ -185,7 +185,7 @@ namespace Map {
                     = (char)DAT_BuildingDefinedData.MillAnimationFrames4
                           [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2]
                     + 45;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField == 2) {
+            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 == 2) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 += 1;
                 if ((char)DAT_BuildingDefinedData
                         .MillAnimationFrames5[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2]
@@ -197,7 +197,7 @@ namespace Map {
                     = (char)DAT_BuildingDefinedData.MillAnimationFrames5
                           [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2]
                     + 61;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField == 3) {
+            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 == 3) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 = 46;
                 stageDone = TRUE;
@@ -205,17 +205,17 @@ namespace Map {
         } else {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 = 0;
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 == 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField = 0;
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer == 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 = 0;
             }
         }
         if (stageDone) {
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField == 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField = 1;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField == 1
-                || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField == 2
-                || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField == 3) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField = 3;
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 == 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 = 1;
+            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 == 1
+                || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 == 2
+                || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 == 3) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState2 = 3;
             }
         }
         if (DAT_GameSynchronyState.currentGameMode != 0) {

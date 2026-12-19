@@ -42,7 +42,7 @@ namespace Map {
             }
             if (playerID != 0 && playerID != this->units[unitID].owner) {
                 this->units[unitID].lastEncounteredEnemyPlayerID = playerID;
-                this->units[unitID].lastEncounteredEnemyUnitIDUnk = 0;
+                this->units[unitID].lastAttackerUnitID = 0;
             }
             this->units[unitID].health -= damage;
             if (this->units[unitID].health <= 0) {
@@ -56,7 +56,7 @@ namespace Map {
                 return TRUE;
             }
             this->units[unitID].animationCycleNumber = 0;
-            this->units[unitID].field_0x442 = 1;
+            this->units[unitID].killedByFire = 1;
             if (unitType == OpenSHC::Map::Units::UT_LORD) {
                 this->units[unitID].dying = 1;
                 this->units[unitID].tunnelerFinishedDigging = 1;

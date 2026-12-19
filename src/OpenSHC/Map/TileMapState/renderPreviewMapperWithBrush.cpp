@@ -128,7 +128,7 @@ namespace Map {
                     gfx = 62;
                 }
                 if (DAT_PathFindingState.isSignPostWithinDistance(
-                        x, y, DAT_GameState.mapAndTime.unk_signpostDistance + 5)
+                        x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + 5)
                     != FALSE) {
                     gfx = 62;
                 }

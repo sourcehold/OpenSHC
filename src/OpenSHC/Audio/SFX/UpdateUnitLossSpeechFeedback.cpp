@@ -27,7 +27,7 @@ namespace Audio {
             if (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_BUILD_MENU) {
                 return;
             }
-            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated) {
+            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState) {
                 return;
             }
             if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID) {

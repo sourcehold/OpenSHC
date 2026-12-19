@@ -498,7 +498,7 @@ namespace AI {
                 continue;
             }
             if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(mapper, playerID, FALSE)
-                || DAT_BuildingsState.unknownCountdown01 < 20) {
+                || DAT_BuildingsState.freeBuildingSlots < 20) {
                 continue;
             }
             if (mapper == Map::M_MAPPER_WOODSMAN) {
@@ -635,16 +635,16 @@ namespace AI {
                     buildingSize);
             } else if (mapper == Map::M_MAPPER_OIL_SMELTER) {
                 DAT_TileMapState.prepareAreaForBuildingPlacement(playerID,
-                    DAT_TerrainDefinedData.field_0x19c[this->aivs[aivID].keepOrientation / 2].x + x,
-                    DAT_TerrainDefinedData.field_0x19c[this->aivs[aivID].keepOrientation / 2].y + y, mapper,
-                    buildingSize);
+                    DAT_TerrainDefinedData.OilSmelter_BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2].x + x,
+                    DAT_TerrainDefinedData.OilSmelter_BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2].y + y,
+                    mapper, buildingSize);
             }
 
             DAT_TileMapState.placeBuilding(
                 playerID, x, y, mapper, DAT_TileMapState.getBuildingSizeForCommandBuildingType(mapper), orientation);
             int const placedID = DAT_TileMapState.placedBuildingID;
             if (!DAT_TileMapState.buildingPlacementFail) {
-                DAT_BuildingsState.buildings[placedID].field_0x2c8 = 1;
+                DAT_BuildingsState.buildings[placedID].isAIVPlaced = 1;
                 DAT_AICState.setupWorkshopProductionType(playerID, placedID);
                 buildingStep.location.tile.tile = tile;
                 if (!DAT_TileMapState.buildingPlacementFail) {

@@ -22,9 +22,9 @@ namespace Map {
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 0;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someX
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].defensePointX
             = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + 1;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someY
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].defensePointY
             = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y + 1;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 125;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage2 = 124;
@@ -49,8 +49,8 @@ namespace Map {
         }
         if (cracks != 0) {
             for (int i = 0; i < cracks; ++i) {
-                damage[((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 >> 8) + i) & 7]
-                    = ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 + i) & 0xf) + 1;
+                damage[((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed >> 8) + i) & 7]
+                    = ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed + i) & 0xf) + 1;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage5 = damage[0];
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage6 = damage[1];

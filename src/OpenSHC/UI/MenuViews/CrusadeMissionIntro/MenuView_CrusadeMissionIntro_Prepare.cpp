@@ -21,7 +21,7 @@ namespace UI {
                 DAT_TextureRenderCoreObject.loadGfxFile(s_skirmish_background_tgx_005aaf8c);
                 OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
                 INT_00eb9ae8 = 0;
-                DAT_MissionDefinedData.field_0xaf8 = true;
+                DAT_MissionDefinedData.isCrusadeMissionIntroPrepared = true;
             }
 
         }

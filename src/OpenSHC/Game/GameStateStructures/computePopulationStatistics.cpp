@@ -19,37 +19,36 @@ namespace Game {
         for (int playerID = 1; playerID < countof(this->playerDataArray); ++playerID) {
             this->playerDataArray[playerID].currentPopulation
                 = ((this->playerDataArray[playerID].countEntities
-                       - this->playerDataArray[playerID].nonInteractiveCitizenCountUnk)
-                      - this->playerDataArray[playerID].field_0x2174)
+                       - this->playerDataArray[playerID].nonInteractiveCitizenCount)
+                      - this->playerDataArray[playerID].drunkardCount)
                 - this->playerDataArray[playerID].armySize;
             if (this->playerDataArray[playerID].lordID != 0
                 && DAT_UnitsState.units[this->playerDataArray[playerID].lordID].uid
                     == this->playerDataArray[playerID].lordUID) {
                 --this->playerDataArray[playerID].currentPopulation;
             }
-            if (this->playerDataArray[playerID].ladyIDUnk != 0
-                && DAT_UnitsState.units[this->playerDataArray[playerID].ladyIDUnk].uid
-                    == this->playerDataArray[playerID].someUnitIDSelfRef) {
+            if (this->playerDataArray[playerID].ladyID != 0
+                && DAT_UnitsState.units[this->playerDataArray[playerID].ladyID].uid
+                    == this->playerDataArray[playerID].ladyUID) {
                 --this->playerDataArray[playerID].currentPopulation;
             }
-            if (this->playerDataArray[playerID].jesterIDUnk != 0
-                && DAT_UnitsState.units[this->playerDataArray[playerID].jesterIDUnk].uid
-                    == this->playerDataArray[playerID].someUnitIDSelfRef_2) {
+            if (this->playerDataArray[playerID].jesterID != 0
+                && DAT_UnitsState.units[this->playerDataArray[playerID].jesterID].uid
+                    == this->playerDataArray[playerID].jesterUID) {
                 --this->playerDataArray[playerID].currentPopulation;
             }
-            this->playerDataArray[playerID].populationRelatedCrowdingCountUnk
-                = this->playerDataArray[playerID].currentPopulation_2
+            this->playerDataArray[playerID].workingPopulation = this->playerDataArray[playerID].currentPopulation_2
                 - this->playerDataArray[playerID].availablePeasantsOrHousedPeasants;
-            if (this->playerDataArray[playerID].blessedPeopleCountUnk <= 0) {
+            if (this->playerDataArray[playerID].blessedPeopleCount <= 0) {
                 this->playerDataArray[playerID].blessedPeoplePercentage = 0;
             } else {
-                int const total = this->playerDataArray[playerID].unblessedPeopleCountUnk
-                    + this->playerDataArray[playerID].blessedPeopleCountUnk;
+                int const total = this->playerDataArray[playerID].unblessedPeopleCount
+                    + this->playerDataArray[playerID].blessedPeopleCount;
                 int blessedPercentage;
                 if (total == 0) {
                     blessedPercentage = 100;
                 } else {
-                    blessedPercentage = (this->playerDataArray[playerID].blessedPeopleCountUnk * 100) / total;
+                    blessedPercentage = (this->playerDataArray[playerID].blessedPeopleCount * 100) / total;
                 }
                 this->playerDataArray[playerID].blessedPeoplePercentage = blessedPercentage;
             }
@@ -66,7 +65,7 @@ namespace Game {
                 for (int sample = 0; sample < countof(this->playerDataArray[playerID].populationGrowth); ++sample) {
                     growthSum += this->playerDataArray[playerID].populationGrowth[sample];
                 }
-                this->playerDataArray[playerID].averagePopulationGrowthUnk
+                this->playerDataArray[playerID].averageAvailablePeasants
                     = growthSum / countof(this->playerDataArray[playerID].populationGrowth);
             }
             if (this->mapAndTime.monthChanged != 0) {
@@ -104,7 +103,7 @@ namespace Game {
                     this->playerDataArray[playerID].goldDonation -= goldIncrement;
                     if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
                         DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
-                        DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
+                        DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
                     }
                 }
             }

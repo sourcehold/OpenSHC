@@ -19,12 +19,14 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052E120
     void WildlifeState::updateNofFpoints()
     {
-        uint const signX = DAT_GameState.mapAndTime.signpostEntryData[DAT_TroopValueState.attackInfo.field_0x469d4].x;
-        uint const signY = DAT_GameState.mapAndTime.signpostEntryData[DAT_TroopValueState.attackInfo.field_0x469d4].y;
+        uint const signX
+            = DAT_GameState.mapAndTime.signpostEntryData[DAT_TroopValueState.attackInfo.currentSignpostIndex].x;
+        uint const signY
+            = DAT_GameState.mapAndTime.signpostEntryData[DAT_TroopValueState.attackInfo.currentSignpostIndex].y;
         if (signX > MC_MAP_XY_LIMIT_MIN_1 || signY > MC_MAP_XY_LIMIT_MIN_1) {
             return;
         }
-        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[signY * MC_MAP_XY_LIMIT + signX] == '\0') {
+        if (DAT_ViewportRenderState.validTiles[signY * MC_MAP_XY_LIMIT + signX] == '\0') {
             return;
         }
         int const separateAreaID
@@ -47,14 +49,14 @@ namespace Map {
             int const rowIndex = y * MC_MAP_XY_LIMIT;
             for (int gridX = 0; gridX < countof(this->grid); gridX++) {
                 int const x = gridX * MC_MAP_SECTOR_SIZE + MC_MAP_SECTOR_SIZE / 2;
-                if (!this->grid[gridX][gridY].field_0x6c || this->grid[gridX][gridY].firstMember <= 0) {
+                if (!this->grid[gridX][gridY].isAttackStagingCandidate || this->grid[gridX][gridY].firstMember <= 0) {
                     continue;
                 }
                 int const areaID
                     = (short)DAT_TileMapState
                           .PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x];
                 if (separateAreaID != areaID || x < 0 || x > MC_MAP_XY_LIMIT_MIN_1 || y < 0 || y > MC_MAP_XY_LIMIT_MIN_1
-                    || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[rowIndex + x] == 0) {
+                    || DAT_ViewportRenderState.validTiles[rowIndex + x] == 0) {
                     continue;
                 }
                 DAT_TroopValueState.attackInfo.nof_fpointsArray[DAT_TroopValueState.attackInfo.nof_fpoints][0]
@@ -65,9 +67,9 @@ namespace Map {
                 DAT_TroopValueState.attackInfo.nof_fpointsArray[DAT_TroopValueState.attackInfo.nof_fpoints][3]
                     = (short)areaID;
                 DAT_TroopValueState.attackInfo.nof_fpointsArray[DAT_TroopValueState.attackInfo.nof_fpoints][4]
-                    = (short)this->grid[gridX][gridY].field_0x70;
+                    = (short)this->grid[gridX][gridY].averageHeight;
                 DAT_TroopValueState.attackInfo.nof_fpointsArray[DAT_TroopValueState.attackInfo.nof_fpoints][5]
-                    = (short)this->grid[gridX][gridY].casDisRelated2;
+                    = (short)this->grid[gridX][gridY].floodLevel;
                 DAT_TroopValueState.attackInfo.nof_fpointsArray[DAT_TroopValueState.attackInfo.nof_fpoints][6]
                     = (DAT_TroopValueState.attackInfo.nof_fpointsArray[DAT_TroopValueState.attackInfo.nof_fpoints][5]
                           + 4)

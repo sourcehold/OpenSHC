@@ -82,7 +82,7 @@ namespace UI {
                 // "%d"
                 OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
                     DAT_MapPropertiesState.SEC_StartingResources[DAT_MissionAestheticsDefinedData
-                            .field_0x345c[DAT_MapPropertiesState.indexStored]]);
+                            .editorResourceRowTypes[DAT_MapPropertiesState.indexStored]]);
                 DAT_UserTextHandlerState.copyIntoTextArray(text);
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_START_GOODS, FALSE);

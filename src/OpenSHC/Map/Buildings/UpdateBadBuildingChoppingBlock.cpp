@@ -17,7 +17,7 @@ namespace Map {
     void Buildings::UpdateBadBuildingChoppingBlock()
     {
         int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].playerColorUnk = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderColorPlayerID = 0;
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
@@ -27,12 +27,12 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationTickCounter = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag
                 = DAT_GameState.playerDataArray[owner].fearFactorLevel <= -4;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
                 = (char)DAT_BuildingDefinedData.BadBuildingChoppingBlockAnimationFrames
-                      [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock];
+                      [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame];
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 <= 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 1;
             }
         }

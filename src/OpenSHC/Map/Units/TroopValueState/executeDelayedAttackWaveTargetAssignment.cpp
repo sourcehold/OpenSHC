@@ -35,14 +35,14 @@ namespace Map {
             BOOLEnum _canReachSignpostZone = DAT_GameState.canKeepReachSignpostZone(
                 DAT_GameSynchronyState.currentPlayerSlotID, _playerID, attackID);
             if (!_canReachSignpostZone) {
-                DAT_TroopValueState.attackInfo.value3Array01[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
+                DAT_TroopValueState.attackInfo.attackWaveStates[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
                 DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] = 0;
                 return;
             }
             DAT_TroopValueState.attackInfo.attackWaveTicker[attackID]++;
             if (400 <= DAT_TroopValueState.attackInfo.attackWaveTicker[attackID]) {
                 DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] = 0;
-                DAT_TroopValueState.attackInfo.someCounter1++;
+                DAT_TroopValueState.attackInfo.attackStageCounter++;
                 this->aiRecomputeAttacks(DAT_TroopValueState.attackInfo.attackWaveSignpostShorts[attackID]++, attackID);
                 this->sortAttackInfoTribeIDArrayBasedOn(attackID, 1000, 10000, Map::Units::STBT_0x41b);
                 this->applyTribeBehaviorTypes(Map::Units::STBT_0x41b, Map::Units::STBT_1, 50, 50);

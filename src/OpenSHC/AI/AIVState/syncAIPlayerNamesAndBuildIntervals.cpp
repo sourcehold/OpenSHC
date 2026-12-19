@@ -25,7 +25,7 @@ namespace AI {
                 DAT_GameSynchronyState.DAT_PlayerNames[playerID], DAT_GameSynchronyState.finalResults.names[playerID]);
             int const aivID = DAT_GameState.playerDataArray[playerID].aivID;
             if (aivID != 0) {
-                this->aivs[aivID].aivPoorLimit_OR_AIC_buildInterval = DAT_AICState.getAIBuildInterval(playerID);
+                this->aivs[aivID].buildInterval = DAT_AICState.getAIBuildInterval(playerID);
             }
         }
     }

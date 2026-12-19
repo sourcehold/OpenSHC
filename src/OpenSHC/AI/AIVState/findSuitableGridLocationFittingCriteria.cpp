@@ -16,23 +16,23 @@ namespace AI {
         this->heatMapYArray[0] = gridY;
         this->buildingApproriateGridXPosition = -1;
         this->buildingAppropriateGridYPosition = -1;
-        if (gridX > 79 || gridY > 79 || this->heatMaps[gridX][gridY].isNotNearEdgeUnk) {
+        if (gridX > 79 || gridY > 79 || this->heatMaps[gridX][gridY].isOutsideMap) {
             return;
         }
         ++this->mapExtraInfo.algorithmIterationNumber;
         this->heatMaps[gridX][gridY].algorithmIterationNumber = this->mapExtraInfo.algorithmIterationNumber;
-        this->heatMaps[gridX][gridY].algorithmVisitCountUnk = this->visitCount;
+        this->heatMaps[gridX][gridY].searchDistance = this->visitCount;
 
         while (this->algAIndex != this->algBIndex) {
             int const x = this->heatMapXArray[this->algAIndex];
             int const y = this->heatMapYArray[this->algAIndex];
-            this->visitCount = this->heatMaps[x][y].algorithmVisitCountUnk;
+            this->visitCount = this->heatMaps[x][y].searchDistance;
             for (int direction = 0; direction < 8; ++direction) {
                 uint const candidateX
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
                 uint const candidateY
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
-                if (this->heatMaps[x][y].isNotNearEdgeUnk && (candidateX > 79 || candidateY > 79)) {
+                if (this->heatMaps[x][y].isOutsideMap && (candidateX > 79 || candidateY > 79)) {
                     continue;
                 }
                 int const notInLargestArea = this->heatMaps[candidateX][candidateY].tilesNotPartOfLargestAreaCount;
@@ -47,7 +47,7 @@ namespace AI {
                 }
                 if (!this->heatMaps[candidateX][candidateY].terrainDiffHigherThan12
                     && !this->heatMaps[candidateX][candidateY].structureCount
-                    && !this->heatMaps[candidateX][candidateY].isNotNearEdgeUnk
+                    && !this->heatMaps[candidateX][candidateY].isOutsideMap
                     && !this->heatMaps[candidateX][candidateY].destructionBasedPlacementCooldown
                     && !this->heatMaps[candidateX][candidateY].treeCount
                     && this->heatMaps[candidateX][candidateY].bouldersCount <= 0 && !notInLargestArea) {
@@ -55,7 +55,7 @@ namespace AI {
                     this->buildingAppropriateGridYPosition = candidateY;
                     return;
                 }
-                this->heatMaps[candidateX][candidateY].algorithmVisitCountUnk = this->visitCount + 1;
+                this->heatMaps[candidateX][candidateY].searchDistance = this->visitCount + 1;
                 this->heatMapXArray[this->algBIndex] = candidateX;
                 this->heatMapYArray[this->algBIndex] = candidateY;
                 ++this->algBIndex;

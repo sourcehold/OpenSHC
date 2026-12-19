@@ -50,52 +50,52 @@ namespace Audio {
                     }
                 }
             }
-            if (200 < DAT_GameCore.mapTimeInTicks - DAT_GameCore.someSoundMatchTime_1) {
-                DAT_GameCore.battleLevel = DAT_GameCore.cowPoisonTrackerUnk;
-                DAT_GameCore.someSoundMatchTime_1 = DAT_GameCore.mapTimeInTicks;
-                DAT_GameCore.cowPoisonTrackerUnk = 0;
+            if (200 < DAT_GameCore.mapTimeInTicks - DAT_GameCore.lastBattleLevelUpdateTick) {
+                DAT_GameCore.battleLevel = DAT_GameCore.battleIntensityAccumulator;
+                DAT_GameCore.lastBattleLevelUpdateTick = DAT_GameCore.mapTimeInTicks;
+                DAT_GameCore.battleIntensityAccumulator = 0;
             }
-            if (0 < this->sec_Section1055_0x3274 && this->musicFadeState != 0) {
+            if (0 < this->playingMusicID && this->musicFadeState != 0) {
                 if (this->musicFadeState == 2) {
-                    unsigned int const transitionPercent = (timeGetTime() - this->someSoundTime_0x158) / 10;
+                    unsigned int const transitionPercent = (timeGetTime() - this->musicFadeStartTime) / 10;
                     if (transitionPercent >= 100) {
                         this->stopMusicPlayback();
-                        this->sec_Section1055_0x3274 = 0;
+                        this->playingMusicID = 0;
                         this->musicFadeState = 0;
                     } else {
-                        this->setStreamAndSampleVolumeUnk(enums::SND_STR_MUSIC,
-                            ((100 - transitionPercent) * this->streamFileVolumeNextUnk_0x48[0]) / 100);
+                        this->setStreamAndSampleVolumeUnk(
+                            enums::SND_STR_MUSIC, ((100 - transitionPercent) * this->streamTargetVolume[0]) / 100);
                         return;
                     }
                 }
                 if (this->musicFadeState == 1) {
-                    unsigned int const transitionPercent = (timeGetTime() - this->someSoundTime_0x158) / 200;
+                    unsigned int const transitionPercent = (timeGetTime() - this->musicFadeStartTime) / 200;
                     if (transitionPercent >= 100) {
                         this->setStreamAndSampleVolumeUnk(
-                            enums::SND_STR_MUSIC, (100 * this->streamFileVolumeNextUnk_0x48[0]) / 100);
+                            enums::SND_STR_MUSIC, (100 * this->streamTargetVolume[0]) / 100);
                         this->musicFadeState = 0;
                     } else {
                         this->setStreamAndSampleVolumeUnk(
-                            enums::SND_STR_MUSIC, (transitionPercent * this->streamFileVolumeNextUnk_0x48[0]) / 100);
+                            enums::SND_STR_MUSIC, (transitionPercent * this->streamTargetVolume[0]) / 100);
                         return;
                     }
                 }
             }
-            if (this->currentSoundID_0x3278 != this->sec_Section1055_0x3274 && 0 < this->currentSoundID_0x3278) {
-                if (this->mbr_0x3280 == 1) {
+            if (this->pendingMusicID != this->playingMusicID && 0 < this->pendingMusicID) {
+                if (this->fadeInPendingMusic == 1) {
                     this->musicFadeState = 1;
-                    this->someSoundTime_0x158 = timeGetTime();
-                    this->mbr_0x3280 = 0;
+                    this->musicFadeStartTime = timeGetTime();
+                    this->fadeInPendingMusic = 0;
                 }
-                if (DAT_SFXDefinedData.Pointers[this->currentSoundID_0x3278].unknownFlag_0x4) {
-                    this->playOrSetupMusicUnk(DAT_SFXDefinedData.Pointers[this->currentSoundID_0x3278].musicFile,
-                        this->currentSoundIDVolumeUnk_0x327c);
-                    this->sec_Section1055_0x3274 = this->currentSoundID_0x3278;
+                if (DAT_SFXDefinedData.Pointers[this->pendingMusicID].isLooping) {
+                    this->playOrSetupMusicUnk(
+                        DAT_SFXDefinedData.Pointers[this->pendingMusicID].musicFile, this->pendingMusicVolume);
+                    this->playingMusicID = this->pendingMusicID;
                 } else {
-                    this->playOrEndMusicUnk(DAT_SFXDefinedData.Pointers[this->currentSoundID_0x3278].musicFile,
-                        this->currentSoundIDVolumeUnk_0x327c);
-                    this->sec_Section1055_0x3274 = this->currentSoundID_0x3278;
-                    this->currentSoundID_0x3278 = 0;
+                    this->playOrEndMusicUnk(
+                        DAT_SFXDefinedData.Pointers[this->pendingMusicID].musicFile, this->pendingMusicVolume);
+                    this->playingMusicID = this->pendingMusicID;
+                    this->pendingMusicID = 0;
                 }
             }
 
@@ -122,8 +122,8 @@ namespace Audio {
                     }
                     if (DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel != 0
                         && DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel == 2
-                        && 30000 < timeGetTime() - DAT_SoundEffectsHelperData1.DAT_SomeSoundTime2) {
-                        DAT_SoundEffectsHelperData1.DAT_SomeSoundTime2 = timeGetTime();
+                        && 30000 < timeGetTime() - DAT_SoundEffectsHelperData1.lastTroopValueCheckTime) {
+                        DAT_SoundEffectsHelperData1.lastTroopValueCheckTime = timeGetTime();
                         DAT_TroopValueState.recountTotalTroopValue();
 
                         int const currentPlayerTotalTroopValue
@@ -175,7 +175,7 @@ namespace Audio {
                     this->playRandomMusic02(2);
                 } else if (0
                         < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].totalEnemyUnitsCount
-                    && !DAT_TroopValueState.attackInfo.lowTroopValueRelated) {
+                    && !DAT_TroopValueState.attackInfo.attackForceTooWeak) {
                     this->playRandomMusic02(1);
                     this->playBattleGloryMusicIfConditionsMet();
                 }
@@ -184,22 +184,22 @@ namespace Audio {
                     return;
                 }
 
-                if (this->sec_Section1055_0x3274 != 0) {
+                if (this->playingMusicID != 0) {
                     if (!this->isSampleOrStreamPlaying(enums::SND_STR_MUSIC)) {
-                        if (9 < this->sec_Section1055_0x3274) {
+                        if (9 < this->playingMusicID) {
                             this->lastMusicChangeTime = timeGetTime();
                         }
-                        this->sec_Section1055_0x3274 = 0;
-                        this->currentSoundID_0x3278 = 0;
+                        this->playingMusicID = 0;
+                        this->pendingMusicID = 0;
                     }
-                    if (this->sec_Section1055_0x3274 != 0) {
+                    if (this->playingMusicID != 0) {
                         return;
                     }
                 }
                 if (this->lastMusicChangeTime == 0) {
                     this->lastMusicChangeTime = timeGetTime();
                 }
-                if (this->sec_Section1055_0x3274 != 0) {
+                if (this->playingMusicID != 0) {
                     return;
                 }
 
@@ -242,7 +242,7 @@ namespace Audio {
                     }
                     if (DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel != 0
                         && DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel == 2
-                        && 30000 < timeGetTime() - DAT_SoundEffectsHelperData1.DAT_SomeSoundTime2) {
+                        && 30000 < timeGetTime() - DAT_SoundEffectsHelperData1.lastTroopValueCheckTime) {
                         SEC_RNG.nextRandomNumber1();
                         int const randomNumber = SEC_RNG.currentNumber1 % 3;
                         if (randomNumber == 0) {
@@ -259,22 +259,22 @@ namespace Audio {
                     return;
                 }
 
-                if (this->sec_Section1055_0x3274 != 0) {
+                if (this->playingMusicID != 0) {
                     if (!this->isSampleOrStreamPlaying(enums::SND_STR_MUSIC)) {
-                        if (9 < this->sec_Section1055_0x3274) {
+                        if (9 < this->playingMusicID) {
                             this->lastMusicChangeTime = timeGetTime();
                         }
-                        this->sec_Section1055_0x3274 = 0;
-                        this->currentSoundID_0x3278 = 0;
+                        this->playingMusicID = 0;
+                        this->pendingMusicID = 0;
                     }
-                    if (this->sec_Section1055_0x3274 != 0) {
+                    if (this->playingMusicID != 0) {
                         return;
                     }
                 }
                 if (this->lastMusicChangeTime == 0) {
                     this->lastMusicChangeTime = timeGetTime();
                 }
-                if (this->sec_Section1055_0x3274 != 0) {
+                if (this->playingMusicID != 0) {
                     return;
                 }
 

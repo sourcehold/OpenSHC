@@ -18,7 +18,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00427180
         void General::MainMenu_Unknown21_Prepare()
         {
-            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_GameCore.isInGame = FALSE;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_combat3.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat3_tgx_005a2134);

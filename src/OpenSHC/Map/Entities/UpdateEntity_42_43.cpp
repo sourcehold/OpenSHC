@@ -15,8 +15,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00402820
     void Entities::UpdateEntity_42_43()
     {
-        DAT_EntityState.entityArray[DAT_CurrentEntityID].unkOne_1 = 2;
-        int const animTick = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].ticksPerAnimationFrame = 2;
+        int const animTick = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame;
         if (DAT_EntityDefinedData.SharedEntityAnimationFrames[animTick] <= 0) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
         } else {
@@ -26,7 +26,7 @@ namespace Map {
         }
         DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayGmID = OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2;
         DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayOffsetX = 22;
-        short tick = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+        short tick = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame;
         if (tick > 16) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayOffsetX = 38 - tick;
         }
@@ -37,7 +37,7 @@ namespace Map {
                     .height
                 / 2;
         DAT_EntityState.entityArray[DAT_CurrentEntityID].displayValueOffsetX = 50;
-        tick = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+        tick = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame;
         if (tick > 16) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].displayValueOffsetX = tick + 34;
         }

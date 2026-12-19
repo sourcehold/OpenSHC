@@ -32,7 +32,7 @@ namespace Map {
                 int generation = DAT_TileMapState.WalkLayer[tileUnk];
                 int distance = DAT_TileMapState.CertainPathLayer[tileUnk];
                 int start = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + ySpace;
-                DAT_PathFindingState.field_0x94 = 0;
+                DAT_PathFindingState.pathWallTileCount = 0;
                 if (tileUnk != start) {
                     do {
                         uint logic = DAT_TileMapState.LogicLayer[tileUnk];
@@ -124,7 +124,7 @@ namespace Map {
                                 || DAT_BuildingDefinedData.BuildingIsGateHouseArray
                                         [(short)DAT_BuildingsState.buildings[building].buildingType]
                                     == 0)) {
-                            DAT_PathFindingState.field_0x94++;
+                            DAT_PathFindingState.pathWallTileCount++;
                         }
                         best += 4;
                         if (best > 7) {

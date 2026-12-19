@@ -19,13 +19,13 @@ namespace Map {
             if (DAT_GameState.playerDataArray[playerID].specialBuildingAssemblyPoints[3].x != 0) {
                 int const assemblyX = DAT_GameState.playerDataArray[playerID].specialBuildingAssemblyPoints[3].x;
                 int const assemblyY = DAT_GameState.playerDataArray[playerID].specialBuildingAssemblyPoints[3].y;
-                for (int i = (short)DAT_GameState.playerDataArray[playerID].someCount30; i < 49; ++i) {
+                for (int i = (short)DAT_GameState.playerDataArray[playerID].monksRallyCount; i < 49; ++i) {
                     // The original reads the fixed offset [3] on every iteration instead of offset [i].
-                    int const x = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[3].x + assemblyX;
-                    int const y = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[3].y + assemblyY;
+                    int const x = DAT_BuildingDefinedData.NearbyTileSearchOffsets[3].x + assemblyX;
+                    int const y = DAT_BuildingDefinedData.NearbyTileSearchOffsets[3].y + assemblyY;
                     int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
                     int const occupantID = DAT_TileMapState.UnitLayer[tile];
-                    if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].movementRelated == 8) {
+                    if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].stepProgress == 8) {
                         continue;
                     }
                     if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(playerID,

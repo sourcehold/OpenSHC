@@ -49,7 +49,7 @@ namespace Synchrony {
                      && DAT_GameSynchronyState.DAT_GameCommandParam0 <= Map::MC_MAP_XY_LIMIT_INCLUSIVE)
                     && (DAT_GameSynchronyState.DAT_GameCommandParam1 <= Map::MC_MAP_XY_LIMIT_INCLUSIVE))
                 && (DAT_ViewportRenderState
-                        .DAT_BinaryTileMap400x400[DAT_GameSynchronyState.DAT_GameCommandParam1 * Map::MC_MAP_XY_LIMIT
+                        .validTiles[DAT_GameSynchronyState.DAT_GameCommandParam1 * Map::MC_MAP_XY_LIMIT
                             + DAT_GameSynchronyState.DAT_GameCommandParam0]
                     != 0)) {
                 DAT_TribesState.createAnimal((OpenSHC::Map::MappersEnum)DAT_GameSynchronyState.DAT_GameCommandParam2,

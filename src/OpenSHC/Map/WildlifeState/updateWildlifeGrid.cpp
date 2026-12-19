@@ -66,9 +66,9 @@ namespace Map {
             this->grid[gridX][gridY].rockyTiles = 0;
             this->grid[gridX][gridY].field_0x48 = 0;
             this->grid[gridX][gridY].farmFieldTiles = 0;
-            this->grid[gridX][gridY].chimps = 0;
+            this->grid[gridX][gridY].campgroundAreaTiles = 0;
             this->grid[gridX][gridY].castlebuildings = 0;
-            this->grid[gridX][gridY].field_0x70 = 0;
+            this->grid[gridX][gridY].averageHeight = 0;
             int areaCounts[100][2];
             for (int k = 0; k < countof(areaCounts); k++) {
                 areaCounts[k][0] = -1;
@@ -101,11 +101,11 @@ namespace Map {
                     if (areaID != 0) {
                         for (int playerID = 1; playerID < countof(campgroundAreaIDs); playerID++) {
                             if (areaID == campgroundAreaIDs[playerID]) {
-                                this->grid[gridX][gridY].chimps++;
+                                this->grid[gridX][gridY].campgroundAreaTiles++;
                             }
                         }
                     }
-                    this->grid[gridX][gridY].field_0x70 += DAT_TileMapState.HeightLayer[tile];
+                    this->grid[gridX][gridY].averageHeight += DAT_TileMapState.HeightLayer[tile];
                     uint const logic = DAT_TileMapState.LogicLayer[tile];
                     if (logic & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) {
                         this->grid[gridX][gridY].wallTiles++;

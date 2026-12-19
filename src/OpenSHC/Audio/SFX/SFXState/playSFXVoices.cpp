@@ -31,7 +31,7 @@ namespace Audio {
         void SFXState::playSFXVoices()
         {
             if (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_BUILD_MENU
-                || DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
+                || DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                 || DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID
                 || DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
 

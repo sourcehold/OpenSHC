@@ -45,7 +45,7 @@ namespace UI {
             // is set, dimmed otherwise. RenderLoadAndSaveBar draws the progress at the place kept here.
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                 && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
-                && DAT_GameSynchronyState.saveRelated != 0) {
+                && DAT_GameSynchronyState.isSaveInProgress != 0) {
                 int barInset = (width - 300) / 2;
                 int barY = top + 65;
                 // the bar's x: the original keeps it in y's place on the stack, so it is assigned to y

@@ -15,11 +15,11 @@ namespace UI {
     void Menu::updateMenuButtons()
     {
         if (this->hoveredItem == NULL) {
-            this->someMenuItemPtr_0x3c = NULL;
+            this->lastHoveredItem_0x3c = NULL;
         }
         this->hoveredItem = NULL;
-        this->field_0x40 = 0;
-        DAT_MenuHandlerState.field_0x3c = 0;
+        this->hoverSoundPlayed = 0;
+        DAT_MenuHandlerState.isMouseOverMenuItem_0x3c = 0;
         this->handleMenuItems(OpenSHC::UI::Enums::MIHS_HANDLE_INPUT_CALLBACKSUnk);
         this->one = 0;
     }

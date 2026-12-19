@@ -49,7 +49,7 @@ namespace UI {
             DAT_GameSynchronyState.DAT_GameCommandParam2
                 = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].uid;
             DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_33);
-            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].weaponRelated = weapon;
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].workshopSelectedWeapon = weapon;
         }
 
     }

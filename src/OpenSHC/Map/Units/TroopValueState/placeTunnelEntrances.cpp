@@ -24,18 +24,18 @@ namespace Map {
             int const tentPointIndex = DAT_PathFindingState.algFindAttackAngle(
                 200, DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, tribeID);
             if (tentPointIndex) {
-                short const previousSiegeIndex = DAT_TribesState.tribes[tribeID].siegeIndexValue1;
+                short const previousSiegeIndex = DAT_TribesState.tribes[tribeID].tentPointIndex;
                 int const tribeUID = DAT_TribesState.tribes[tribeID].uid;
-                DAT_TribesState.tribes[tribeID].siegeIndexValue2 = previousSiegeIndex;
+                DAT_TribesState.tribes[tribeID].oldTentPointIndex = previousSiegeIndex;
                 DAT_TroopValueState.attackInfo.tentPointsValues[previousSiegeIndex].tribeID = 0;
                 DAT_TroopValueState.attackInfo.tentPointsValues[previousSiegeIndex].tribeUID = 0;
                 int const tentPointY = DAT_TroopValueState.attackInfo.tentPointsValues[tentPointIndex].y;
                 DAT_TroopValueState.attackInfo.tentPointsValues[tentPointIndex].tribeUID = tribeUID;
                 int const playerID = DAT_TribesState.tribes[tribeID].owner;
                 DAT_TroopValueState.attackInfo.tentPointsValues[tentPointIndex].tribeID = tribeID;
-                DAT_TroopValueState.attackInfo.tentPointsValues[tentPointIndex].three = 3;
+                DAT_TroopValueState.attackInfo.tentPointsValues[tentPointIndex].claimCooldown = 3;
                 int const tentPointX = DAT_TroopValueState.attackInfo.tentPointsValues[tentPointIndex].x;
-                DAT_TribesState.tribes[tribeID].siegeIndexValue1 = tentPointIndex;
+                DAT_TribesState.tribes[tribeID].tentPointIndex = tentPointIndex;
                 DAT_TileMapState.placeBuilding(
                     playerID, tentPointX - 1, tentPointY - 1, Map::M_MAPPER_TUNNEL_CONSTRUCTION, 3, 15);
                 int const buildingID = DAT_TileMapState.placedBuildingID;

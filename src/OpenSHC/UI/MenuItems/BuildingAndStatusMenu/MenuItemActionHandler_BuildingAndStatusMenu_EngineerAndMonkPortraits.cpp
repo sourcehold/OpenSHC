@@ -31,7 +31,7 @@ namespace UI {
                 }
                 // armySize first: the other order swaps the two loads.
                 if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].armySize
-                        + DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].count_2
+                        + DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].pendingRecruitCount
                     >= DAT_GameState.mapAndTime.armySizeLimit) {
                     return;
                 }

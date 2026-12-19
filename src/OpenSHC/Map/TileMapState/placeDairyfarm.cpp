@@ -34,23 +34,25 @@ namespace Map {
         this->placedBuildingID = buildingID;
         this->markBuildingFootprintFlag(x, y, 10);
 
-        for (int i = 0; i < countof(DAT_TerrainDefinedData.field_0xf5c[0]); i++) {
+        for (int i = 0; i < countof(DAT_TerrainDefinedData.DairyFarmLayouts[0]); i++) {
             int& tileRef = DAT_BuildingsState.buildings[buildingID].tileRefs[i];
-            tileRef = DAT_ViewportRenderState
-                          .translationMatrix
-                              [DAT_TerrainDefinedData
-                                      .field_0xf5c[DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4][i]
-                                      .offset.y
-                                  + y]
-                          .addXgetTile
-                + DAT_TerrainDefinedData.field_0xf5c[DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4][i]
+            tileRef
+                = DAT_ViewportRenderState
+                      .translationMatrix
+                          [DAT_TerrainDefinedData
+                                  .DairyFarmLayouts[DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4][i]
+                                  .offset.y
+                              + y]
+                      .addXgetTile
+                + DAT_TerrainDefinedData
+                      .DairyFarmLayouts[DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4][i]
                       .offset.x
                 + x;
             this->resetTileAndClearMoat(tileRef);
             if (i >= 4) {
                 this->DamageLayer[tileRef]
                     = DAT_TerrainDefinedData
-                          .field_0xf5c[DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4][i]
+                          .DairyFarmLayouts[DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4][i]
                           .property;
             }
         }
@@ -71,7 +73,7 @@ namespace Map {
             index++;
         } while (index < this->constructionTileCount);
 
-        for (int i = 4; i < countof(DAT_TerrainDefinedData.field_0xf5c[0]); i++) {
+        for (int i = 4; i < countof(DAT_TerrainDefinedData.DairyFarmLayouts[0]); i++) {
             int tile = DAT_BuildingsState.buildings[buildingID].tileRefs[i];
             this->LogicLayer[tile] |= L_FARM_FIELD_DAIRY;
             this->BuildingLayer[tile] = buildingID;

@@ -27,13 +27,13 @@ namespace UI {
         {
             if (DAT_ButtonCurrentlyInteracting) {
                 DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
-                DAT_PencilRenderCore.otherColorUnk_0x0 = COL_BLACK.shortValue;
+                DAT_PencilRenderCore.boxColor_0x0 = COL_BLACK.shortValue;
             } else {
                 DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_000000;
-                DAT_PencilRenderCore.otherColorUnk_0x0 = COL_WHITE.shortValue;
+                DAT_PencilRenderCore.boxColor_0x0 = COL_WHITE.shortValue;
             }
             DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
-                DAT_ButtonY + DAT_ButtonH, DAT_PencilRenderCore.otherColorUnk_0x0);
+                DAT_ButtonY + DAT_ButtonH, DAT_PencilRenderCore.boxColor_0x0);
             // "Continue"
             DAT_TextManagerObject.renderTextToScreen(s_Continue_005a22d8, DAT_ButtonX, DAT_ButtonY + 6,
                 (TextAlignment)DAT_ButtonW, DAT_TextManagerObject.textColor, 17, FALSE, 0);

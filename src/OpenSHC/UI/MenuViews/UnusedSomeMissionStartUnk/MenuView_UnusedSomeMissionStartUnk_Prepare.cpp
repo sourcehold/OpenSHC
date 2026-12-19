@@ -18,7 +18,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00426F80
             void MenuView_UnusedSomeMissionStartUnk_Prepare()
             {
-                DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+                DAT_GameCore.isInGame = FALSE;
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 DAT_TextureRenderCoreObject.loadGfxFile(s_multi_background_tgx_005a211c);
                 DAT_TextureRenderCoreObject.loadGfxFile(s_gm_fly_tgx_005a2110);

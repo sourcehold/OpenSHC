@@ -37,11 +37,11 @@ namespace Map {
                 - DAT_ViewportRenderState.translationMatrix[_destinationY].addXgetTile;
             DAT_UnitsState.units[unitID].plannedDestinationX = _destinationX;
             DAT_UnitsState.units[unitID].targetingType = OpenSHC::Map::Units::UIT_NONE;
-            DAT_PathFindingState.notAllAssassinsUnk = 1;
+            DAT_PathFindingState.forceLinkagePathfinding = 1;
             DAT_UnitsState.units[unitID].plannedDestinationY = _destinationY;
             DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
             DAT_UnitsState.setDestinationForUnit(unitID, _destinationX, _destinationY, 0);
-            if (DAT_UnitsState.units[unitID].field_0x90 != 0) {
+            if (DAT_UnitsState.units[unitID].isLargeUnit != 0) {
                 DAT_UnitsState.changeDestinationByAmount(unitID, 2);
             }
             DAT_UnitsState.units[unitID].attackAtTileY

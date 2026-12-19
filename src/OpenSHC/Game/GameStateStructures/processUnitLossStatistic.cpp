@@ -65,7 +65,7 @@ namespace Game {
             int const enemyPlayerID = DAT_UnitsState.units[unitID].lastEncounteredEnemyPlayerID;
             DAT_GameSynchronyState.finalResults.finalKillMatrix[enemyPlayerID][playerID]++;
             if (DAT_GameState.mapAndTime.playerTeams[enemyPlayerID] != DAT_GameState.mapAndTime.playerTeams[playerID]) {
-                if (DAT_UnitsState.units[unitID].field_0x442 != 0) {
+                if (DAT_UnitsState.units[unitID].killedByFire != 0) {
                     DAT_GameSynchronyState.finalResults.finalTroopsKilledWeighted[enemyPlayerID] += lossValue / 4;
                 } else {
                     DAT_GameSynchronyState.finalResults.finalTroopsKilledWeighted[enemyPlayerID] += lossValue;

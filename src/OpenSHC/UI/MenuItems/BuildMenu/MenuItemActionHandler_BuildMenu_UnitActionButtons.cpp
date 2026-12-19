@@ -29,7 +29,7 @@ namespace UI {
                 if (DAT_GameSynchronyState.syncStatus != 0) {
                     return;
                 }
-                if (DAT_GameSynchronyState.saveRelated != 0) {
+                if (DAT_GameSynchronyState.isSaveInProgress != 0) {
                     return;
                 }
                 // The player in a local: it keeps the player's data offset in a register for button 22.
@@ -37,7 +37,7 @@ namespace UI {
                 if (DAT_GameState.playerDataArray[player].lordKilledByPlayerID != 0) {
                     return;
                 }
-                if (DAT_GameState.playerDataArray[player].playerDeathRelated != 0) {
+                if (DAT_GameState.playerDataArray[player].gameEndState != 0) {
                     if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
                         return;
                     }
@@ -51,30 +51,30 @@ namespace UI {
                 switch (button) {
                 case 1:
                     DAT_UnitsState.pendingUnitControlMode = 1;
-                    DAT_UnitsState.unitControlsRelated = 1;
+                    DAT_UnitsState.unitControlMode = 1;
                     DAT_TileMapState.cursorOverlayImageBase = 0;
                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                     return;
                 case 3:
-                    DAT_UnitsState.unitControlsRelated = 1;
+                    DAT_UnitsState.unitControlMode = 1;
                     DAT_UnitsState.pendingUnitControlMode = 1;
                     DAT_UnitsState.queueDisbandAndAttackCommand2Params(DAT_TribesState.DAT_CurrentTribeID, 3);
                     DAT_TileMapState.cursorOverlayImageBase = 0;
                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                     return;
                 case 4:
-                    DAT_TileMapState.uiSelectedUnitIDUnk = 0;
+                    DAT_TileMapState.attackTargetUnitID = 0;
                     DAT_UnitsState.pendingUnitControlMode = 4;
-                    DAT_UnitsState.unitControlsRelated = 4;
+                    DAT_UnitsState.unitControlMode = 4;
                     DAT_TileMapState.cursorOverlayImageBase = 32;
                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                     return;
                 case 20:
                     // Only with an engineer selected.
                     if (DAT_UnitsState.returnFirstSelectedEngineer()) {
-                        DAT_TileMapState.uiSelectedUnitIDUnk = 0;
+                        DAT_TileMapState.attackTargetUnitID = 0;
                         DAT_UnitsState.pendingUnitControlMode = 20;
-                        DAT_UnitsState.unitControlsRelated = 20;
+                        DAT_UnitsState.unitControlMode = 20;
                         DAT_TileMapState.cursorOverlayImageBase = 32;
                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                         return;
@@ -84,9 +84,9 @@ namespace UI {
                 case 5: {
                     // An engineer carrying a resource takes mode 20, as button 20 does; tunnelers dig a tunnel.
                     if (DAT_UnitsState.getSelectedEngineerCarryingResource()) {
-                        DAT_TileMapState.uiSelectedUnitIDUnk = 0;
+                        DAT_TileMapState.attackTargetUnitID = 0;
                         DAT_UnitsState.pendingUnitControlMode = 20;
-                        DAT_UnitsState.unitControlsRelated = 20;
+                        DAT_UnitsState.unitControlMode = 20;
                         DAT_TileMapState.cursorOverlayImageBase = 32;
                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                         return;
@@ -104,7 +104,7 @@ namespace UI {
                         return;
                     }
                     DAT_UnitsState.pendingUnitControlMode = 5;
-                    DAT_UnitsState.unitControlsRelated = 5;
+                    DAT_UnitsState.unitControlMode = 5;
                     DAT_TileMapState.field_0x554a08 = 15;
                     DAT_TileMapState.cursorOverlayImageBase = 32;
                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
@@ -124,7 +124,7 @@ namespace UI {
                         return;
                     }
                     DAT_UnitsState.pendingUnitControlMode = 22;
-                    DAT_UnitsState.unitControlsRelated = 22;
+                    DAT_UnitsState.unitControlMode = 22;
                     DAT_TileMapState.field_0x554a08 = 15;
                     DAT_TileMapState.cursorOverlayImageBase = 32;
                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
@@ -132,7 +132,7 @@ namespace UI {
                 }
                 case 8:
                     DAT_UnitsState.pendingUnitControlMode = 8;
-                    DAT_UnitsState.unitControlsRelated = 8;
+                    DAT_UnitsState.unitControlMode = 8;
                     DAT_UnitsState.queueDisbandAndAttackCommand2Params(DAT_TribesState.DAT_CurrentTribeID, 8);
                     DAT_TileMapState.cursorOverlayImageBase = 0;
                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;

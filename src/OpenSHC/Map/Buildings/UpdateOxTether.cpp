@@ -50,8 +50,8 @@ namespace Map {
         } else {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].overlayImageID = 0;
         }
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 > 0) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 -= 1;
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 0) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer -= 1;
             return;
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oxTetherRelatedUnitID <= 0) {
@@ -70,7 +70,7 @@ namespace Map {
                 int const unitID = DAT_UnitsState.spawnUnit(DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner,
                     0, DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingEntryX * 8,
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingEntryY * 8,
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].terrainHeightUnk,
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].terrainHeight,
                     OpenSHC::Map::Units::UT_QUARRYOX);
                 if (unitID != 0) {
                     DAT_UnitsState.units[unitID].workplaceBuildingID_1 = DAT_CurrentBuildingID;
@@ -97,7 +97,7 @@ namespace Map {
         }
         if (DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oxTetherRelatedUnitID].unitType
             == OpenSHC::Map::Units::UT_BURNING_ANIMAL_BIG) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 = 300;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = 300;
         }
     }
 

@@ -9,24 +9,24 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x00479C80
         void SoundSystem::findSamplePlaceForSoundUnk(int soundIndex)
         {
-            if (this->soundFileCurrSampleNum_0x28c[soundIndex] >= 0) {
+            if (this->soundSampleSlot[soundIndex] >= 0) {
                 return;
             }
 
-            DAT_SoundEffectsHelperData1.DAT_NumberOfUsedSoundSamplePlaces = 0;
+            DAT_SoundEffectsHelperData1.usedSampleCount = 0;
 
             for (int i = 1; i < 32; ++i) {
-                if (this->sampleSoundIndex_0x20c[i]) {
-                    ++DAT_SoundEffectsHelperData1.DAT_NumberOfUsedSoundSamplePlaces;
+                if (this->sampleSoundIndex[i]) {
+                    ++DAT_SoundEffectsHelperData1.usedSampleCount;
                 }
             }
 
             for (int i = 1; i < 32; ++i) {
-                if (this->sampleSoundIndex_0x20c[i]) {
+                if (this->sampleSoundIndex[i]) {
                     continue;
                 }
-                this->sampleSoundIndex_0x20c[i] = soundIndex;
-                this->soundFileCurrSampleNum_0x28c[soundIndex] = i;
+                this->sampleSoundIndex[i] = soundIndex;
+                this->soundSampleSlot[soundIndex] = i;
                 return;
             }
         }

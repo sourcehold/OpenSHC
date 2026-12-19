@@ -23,13 +23,12 @@ namespace Map {
                0x972(0x35E): climbingDirection */
             int _climbDataID = this->units[unitID].climbDataID;
             if (DAT_PathFindingState.climbData[_climbDataID].canBeUsed != 0
-                && DAT_PathFindingState.climbData[_climbDataID].climbDataRelated
-                    == this->units[unitID].climbDataRelated) {
+                && DAT_PathFindingState.climbData[_climbDataID].uid == this->units[unitID].climbDataUID) {
                 if (DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_LADDER) {
-                    ++this->units[unitID].field_0x35c;
-                    if (this->units[unitID].field_0x35c >= 96) {
+                    ++this->units[unitID].ladderStepProgress;
+                    if (this->units[unitID].ladderStepProgress >= 96) {
                         this->units[unitID].climbingState += 1;
-                        this->units[unitID].field_0x35c = 0;
+                        this->units[unitID].ladderStepProgress = 0;
                         if (this->units[unitID].climbingDirection == 1) {
                             /* Climbing up */
                             this->units[unitID].terrainOrClimbHeight -= 15;
@@ -48,36 +47,36 @@ namespace Map {
                     if (this->units[unitID].climbingDirection == 1) {
                         /* Climbing up */
                         if (this->units[unitID].facingDirectionMapOrientationCorrected == 0) {
-                            this->units[unitID].field_0x5c = (-4 - this->units[unitID].climbingState) * 2;
+                            this->units[unitID].climbDrawXOffset = (-4 - this->units[unitID].climbingState) * 2;
                         } else if (this->units[unitID].facingDirectionMapOrientationCorrected == 2) {
-                            this->units[unitID].field_0x5c = this->units[unitID].climbingState * -2;
+                            this->units[unitID].climbDrawXOffset = this->units[unitID].climbingState * -2;
                         } else if (this->units[unitID].facingDirectionMapOrientationCorrected == 4) {
-                            this->units[unitID].field_0x5c = this->units[unitID].climbingState * 2;
+                            this->units[unitID].climbDrawXOffset = this->units[unitID].climbingState * 2;
                         } else if (this->units[unitID].facingDirectionMapOrientationCorrected == 6) {
-                            this->units[unitID].field_0x5c = this->units[unitID].climbingState * 2 + 8;
+                            this->units[unitID].climbDrawXOffset = this->units[unitID].climbingState * 2 + 8;
                         }
                     } else {
                         /* Climbing down */
                         if (this->units[unitID].facingDirectionMapOrientationCorrected == 0) {
-                            this->units[unitID].field_0x5c = this->units[unitID].climbingState * 2 - 3;
+                            this->units[unitID].climbDrawXOffset = this->units[unitID].climbingState * 2 - 3;
                         } else if (this->units[unitID].facingDirectionMapOrientationCorrected == 2) {
-                            this->units[unitID].field_0x5c = this->units[unitID].climbingState * 2 - 8;
+                            this->units[unitID].climbDrawXOffset = this->units[unitID].climbingState * 2 - 8;
                         } else if (this->units[unitID].facingDirectionMapOrientationCorrected == 4) {
-                            this->units[unitID].field_0x5c = (-4 - this->units[unitID].climbingState) * 2;
+                            this->units[unitID].climbDrawXOffset = (-4 - this->units[unitID].climbingState) * 2;
                         } else if (this->units[unitID].facingDirectionMapOrientationCorrected == 6) {
-                            this->units[unitID].field_0x5c = (2 - this->units[unitID].climbingState) * 2;
+                            this->units[unitID].climbDrawXOffset = (2 - this->units[unitID].climbingState) * 2;
                         }
                     }
                     if (this->units[unitID].climbingDirection == 1) {
                         /* Climbing up */
                         this->units[unitID].animationFrame
-                            = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                                  .ANIM_Frames_Shared_UnitClimbingUp[this->units[unitID].field_0x35c / 8];
+                            = DAT_UnitPropertiesDefinedData.animationFrames
+                                  .unitClimbingUp[this->units[unitID].ladderStepProgress / 8];
                     } else {
                         /* Climbing down */
                         this->units[unitID].animationFrame
                             = DAT_UnitPropertiesDefinedData
-                                  .Frames_Shared_UnitClimbingDown[this->units[unitID].field_0x35c / 8];
+                                  .unitClimbingDown[this->units[unitID].ladderStepProgress / 8];
                     }
                     this->units[unitID].gfxNumber = this->units[unitID].animationSheetFrameOffset
                         + this->units[unitID].animationFrame * 8 - 8
@@ -85,7 +84,7 @@ namespace Map {
                     this->units[unitID].vanish = 0;
                     if (this->units[unitID].facingDirectionMapOrientationCorrected == 0
                         || this->units[unitID].facingDirectionMapOrientationCorrected == 6) {
-                        this->units[unitID].field_0x64 = 2;
+                        this->units[unitID].renderBatchMode = 2;
                     } else {
                         this->units[unitID].vanish = 1;
                     }
@@ -94,9 +93,9 @@ namespace Map {
                         return;
                     }
                     this->exitLadder(unitID);
-                    this->units[unitID].state.generic = this->units[unitID].unknownStateCopyClimbRelated;
-                    this->setDestinationForUnit(
-                        unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
+                    this->units[unitID].state.generic = this->units[unitID].stateBeforeClimbing;
+                    this->setDestinationForUnit(unitID, this->units[unitID].requestedDestinationX,
+                        this->units[unitID].requestedDestinationY, 0);
                     this->changeDestinationByLeftover(unitID);
                     return;
                 }
@@ -115,7 +114,7 @@ namespace Map {
                 }
                 this->exitLadder(unitID);
                 this->setDestinationForUnit(
-                    unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
+                    unitID, this->units[unitID].requestedDestinationX, this->units[unitID].requestedDestinationY, 0);
                 this->changeDestinationByLeftover(unitID);
                 return;
             }
@@ -134,7 +133,7 @@ namespace Map {
             }
             this->exitLadder(unitID);
             this->setDestinationForUnit(
-                unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
+                unitID, this->units[unitID].requestedDestinationX, this->units[unitID].requestedDestinationY, 0);
             this->changeDestinationByLeftover(unitID);
         }
 

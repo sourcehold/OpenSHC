@@ -43,7 +43,7 @@ namespace UI {
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 22), x + 220,
             y + 38, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         DAT_TextManagerObject.renderNumberToScreen2(
-            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].priestCountUnk, x + 226, y + 38,
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].priestCount, x + 226, y + 38,
             OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         // "Blessed People %"
         DAT_TextManagerObject.renderTextToScreen(
@@ -71,7 +71,7 @@ namespace UI {
             effect = 200;
         }
         OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
-            DAT_TextManagerObject.currentXOffset_0x0 + 240 + x, y + 82, effect, TRUE);
+            DAT_TextManagerObject.currentXOffset + 240 + x, y + 82, effect, TRUE);
         int const blessedNow
             = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].blessedPeoplePercentage;
         int nextLevel;
@@ -104,30 +104,30 @@ namespace UI {
                 x + 220, y + 104, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         }
         // church and cathedral bonus
-        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ownsCathedralUnk != 0
-            && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ownsChurchUnk != 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].cathedralCount != 0
+            && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].churchCount != 0) {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 32),
                 x + 220, y + 140, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-        } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ownsCathedralUnk != 0) {
+        } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].cathedralCount != 0) {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 20),
                 x + 220, y + 140, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-        } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ownsChurchUnk != 0) {
+        } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].churchCount != 0) {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 21),
                 x + 220, y + 140, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         }
         int bonus = 0;
-        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ownsChurchUnk != 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].churchCount != 0) {
             bonus = 25;
         }
-        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ownsCathedralUnk != 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].cathedralCount != 0) {
             bonus += 50;
         }
         if (bonus != 0) {
             OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
-                DAT_TextManagerObject.currentXOffset_0x0 + 250 + x, y + 140, bonus, TRUE);
+                DAT_TextManagerObject.currentXOffset + 250 + x, y + 140, bonus, TRUE);
         }
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }

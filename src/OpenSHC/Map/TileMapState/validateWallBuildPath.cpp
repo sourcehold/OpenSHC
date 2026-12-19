@@ -58,7 +58,7 @@ namespace Map {
         }
         this->buildingPlacementFail = BPFS_NONE;
         this->illegalBuild = TRUE;
-        this->field_0x554920 = 0;
+        this->wallPathStartValid = 0;
         if (!DAT_ViewportRenderState.xyAreValid(x1, y1)) {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
@@ -68,13 +68,13 @@ namespace Map {
             return;
         }
 
-        this->DAT_SomeTile = DAT_ViewportRenderState.translationMatrix[y1].addXgetTile + x1;
-        this->DAT_SomeY = y1;
+        this->scanTile = DAT_ViewportRenderState.translationMatrix[y1].addXgetTile + x1;
+        this->scanTileY = y1;
         if (command == OpenSHC::Map::M_MAPPER_STAIR) {
-            if (this->isTileEnclosedByWallsOrGates(this->DAT_SomeTile, y1) == FALSE) {
+            if (this->isTileEnclosedByWallsOrGates(this->scanTile, y1) == FALSE) {
                 return;
             }
-            int const height = this->getMaxWallHeightInBrushArea(this->DAT_SomeTile, y1);
+            int const height = this->getMaxWallHeightInBrushArea(this->scanTile, y1);
             this->maxWallHeightInPath = height;
             if (height <= 16) {
                 return;
@@ -82,12 +82,12 @@ namespace Map {
             budget = height;
             overshoot = 2;
         } else if (command == OpenSHC::Map::M_MAPPER_CRENAL
-            && this->isTileEnclosedByWalls(this->DAT_SomeTile, y1) == FALSE) {
+            && this->isTileEnclosedByWalls(this->scanTile, y1) == FALSE) {
             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_19;
             return;
         }
 
-        this->field_0x554920 = 1;
+        this->wallPathStartValid = 1;
         int upY = y1 - y2;
         int leftX = x1 - x2;
         int downY = y2 - y1;
@@ -174,7 +174,8 @@ namespace Map {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                 return;
             }
-            if (DAT_PathFindingState.isSignPostWithinDistance(x, y, DAT_GameState.mapAndTime.unk_signpostDistance + 5)
+            if (DAT_PathFindingState.isSignPostWithinDistance(
+                    x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + 5)
                 != FALSE) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_21;
                 return;

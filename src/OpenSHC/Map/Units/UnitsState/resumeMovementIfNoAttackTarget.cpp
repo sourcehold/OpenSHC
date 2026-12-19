@@ -12,7 +12,7 @@ namespace Map {
             }
             this->resumeMovementAfterInterruption(unitID);
             this->units[unitID].attackedUnitID = 0;
-            this->units[unitID].field_0x340 = 0;
+            this->units[unitID].attackedUnitUID = 0;
         }
 
     }

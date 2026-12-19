@@ -110,7 +110,7 @@ namespace Map {
                 + y,
             averageHeight, OpenSHC::Map::Buildings::BT_KEEPDOOR_LEFT, 1, playerID, 15);
         DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uid;
-        DAT_BuildingsState.buildings[buildingID].unknownManorHouseOrStoneKeepRelated = keepKind;
+        DAT_BuildingsState.buildings[buildingID].keepSpriteVariantOffset = keepKind;
         DAT_BuildingsState.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
         DAT_BuildingsState.buildings[buildingID].orientation = keepOrientation;
         this->LogicLayer[tile] |= L_BUILDING;
@@ -140,7 +140,7 @@ namespace Map {
                 + y,
             averageHeight, OpenSHC::Map::Buildings::BT_KEEPDOOR, 1, playerID, 15);
         DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uid;
-        DAT_BuildingsState.buildings[buildingID].unknownManorHouseOrStoneKeepRelated = keepKind / 2;
+        DAT_BuildingsState.buildings[buildingID].keepSpriteVariantOffset = keepKind / 2;
         DAT_BuildingsState.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
         DAT_BuildingsState.buildings[buildingID].orientation = keepOrientation;
         this->MiscDisplayLayer[tile] |= MD_BUILDING_MAIN_TILE;
@@ -170,7 +170,7 @@ namespace Map {
                 + y,
             averageHeight, OpenSHC::Map::Buildings::BT_KEEPDOOR_RIGHT, 1, playerID, 15);
         DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uid;
-        DAT_BuildingsState.buildings[buildingID].unknownManorHouseOrStoneKeepRelated = keepKind;
+        DAT_BuildingsState.buildings[buildingID].keepSpriteVariantOffset = keepKind;
         DAT_BuildingsState.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
         DAT_BuildingsState.buildings[buildingID].orientation = keepOrientation;
         this->LogicLayer[tile] |= L_BUILDING;
@@ -204,13 +204,13 @@ namespace Map {
         do {
             this->getBuildingSizeIndexMappingData(index, DAT_BuildingsState.buildings[buildingID].widthOrHeight);
             tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
-            if (index < countof(DAT_TerrainDefinedData.field_0x444)) {
+            if (index < countof(DAT_TerrainDefinedData.KeepTileRefOffsets)) {
                 DAT_BuildingsState.buildings[buildingID].tileRefs[index]
                     = DAT_ViewportRenderState
                           .translationMatrix[DAT_BuildingsState.buildings[buildingID].y
-                              + DAT_TerrainDefinedData.field_0x444[index].y]
+                              + DAT_TerrainDefinedData.KeepTileRefOffsets[index].y]
                           .addXgetTile
-                    + DAT_BuildingsState.buildings[buildingID].x + DAT_TerrainDefinedData.field_0x444[index].x;
+                    + DAT_BuildingsState.buildings[buildingID].x + DAT_TerrainDefinedData.KeepTileRefOffsets[index].x;
             }
             this->HeightLayer[tile] = averageHeight;
             if (this->buildingX == 3 && this->buildingY == 3) {

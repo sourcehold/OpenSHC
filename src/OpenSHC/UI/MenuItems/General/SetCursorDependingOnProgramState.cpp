@@ -27,7 +27,7 @@ namespace UI {
             if (DAT_MenuTextInputState.currentModalDialog == UI::Enums::MMT_NO_MENU
                 && DAT_TextEditorState.helpDialogVariant == 0 && !DAT_TextEditorState.isDialogStateInitialized) {
                 // Two ifs with the same body, as in the original: one condition with || orders the blocks differently.
-                if (DAT_MouseState.field_0x1dc >= 0 && DAT_MouseState.field_0x1dc <= 999) {
+                if (DAT_MouseState.commandCursorOverlay >= 0 && DAT_MouseState.commandCursorOverlay <= 999) {
                     return DAT_MouseState.setCursor(1);
                 }
                 if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_INTRO_LOGOS) {

@@ -102,14 +102,12 @@ namespace UI {
                 // the gotos enter in front of the length test, which their arms always pass (the original's layout)
                 insert:
                     if (!DAT_TextEditorState.isCustomTextMode || DAT_TextEditorState.customTextMaxLength < 0
-                        || (int)wcslen(DAT_TextEditorState.DAT_PointerToTemporaryTextMemory)
-                            < DAT_TextEditorState.customTextMaxLength) {
+                        || (int)wcslen(DAT_TextEditorState.helpTextBuffer) < DAT_TextEditorState.customTextMaxLength) {
                         for (int i = DAT_TextEditorState.customHelpTextLength;
                             i >= DAT_TextEditorState.activeHelpHotspotIndex; --i) {
-                            DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[i + 1]
-                                = DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[i];
+                            DAT_TextEditorState.helpTextBuffer[i + 1] = DAT_TextEditorState.helpTextBuffer[i];
                         }
-                        DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                             = DAT_WideCharMultiByteState.singleMultiByteToWideChar((char)character);
                         ++DAT_TextEditorState.customHelpTextLength;
                         ++DAT_TextEditorState.activeHelpHotspotIndex;
@@ -134,8 +132,7 @@ namespace UI {
                         // left; the cursor is re-read from the state, as in 243, 248, 249 (a local loses the match)
                         if (DAT_TextEditorState.activeHelpHotspotIndex > 0) {
                             int const token
-                                = DAT_TextEditorState
-                                      .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex - 1];
+                                = DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex - 1];
                             if (token >= 32) {
                                 --DAT_TextEditorState.activeHelpHotspotIndex;
                             } else {
@@ -149,8 +146,7 @@ namespace UI {
                         // right
                         if (DAT_TextEditorState.activeHelpHotspotIndex < DAT_TextEditorState.customHelpTextLength) {
                             int const token
-                                = DAT_TextEditorState
-                                      .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex];
+                                = DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex];
                             if (token >= 32) {
                                 ++DAT_TextEditorState.activeHelpHotspotIndex;
                             } else {
@@ -161,11 +157,11 @@ namespace UI {
                         break;
                     }
                     case 244:
-                        DAT_TextEditorState.field_0x2396c = -1;
+                        DAT_TextEditorState.cursorLineMove = -1;
                         DAT_TextEditorState.setTextRenderingLogic();
                         break;
                     case 245:
-                        DAT_TextEditorState.field_0x2396c = 1;
+                        DAT_TextEditorState.cursorLineMove = 1;
                         DAT_TextEditorState.setTextRenderingLogic();
                         break;
                     case 246:
@@ -177,14 +173,12 @@ namespace UI {
                     case 248: {
                         // removes what stands in front of the cursor: the rest moves down, the terminator included
                         if (DAT_TextEditorState.activeHelpHotspotIndex > 0) {
-                            int const advance = DAT_TextEditorState.helpToken_getHelpTokenAdvanceLength(
-                                (HelpTextToken)DAT_TextEditorState
-                                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex - 1]);
+                            int const advance = DAT_TextEditorState.helpToken_getHelpTokenAdvanceLength((HelpTextToken)
+                                    DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex - 1]);
                             for (int i = DAT_TextEditorState.activeHelpHotspotIndex;
                                 i < DAT_TextEditorState.customHelpTextLength + advance; ++i) {
-                                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[i - advance]
-                                    = DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[i];
-                                if (DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[i] == L'\0') {
+                                DAT_TextEditorState.helpTextBuffer[i - advance] = DAT_TextEditorState.helpTextBuffer[i];
+                                if (DAT_TextEditorState.helpTextBuffer[i] == L'\0') {
                                     break;
                                 }
                             }
@@ -195,15 +189,13 @@ namespace UI {
                     }
                     case 249: {
                         // removes what stands at the cursor
-                        int const advance
-                            = DAT_TextEditorState.helpToken_getHelpTokenAdvanceLength((HelpTextToken)DAT_TextEditorState
-                                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]);
+                        int const advance = DAT_TextEditorState.helpToken_getHelpTokenAdvanceLength((HelpTextToken)
+                                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]);
                         if (DAT_TextEditorState.activeHelpHotspotIndex < DAT_TextEditorState.customHelpTextLength) {
                             for (int i = DAT_TextEditorState.activeHelpHotspotIndex;
                                 i < DAT_TextEditorState.customHelpTextLength + advance; ++i) {
-                                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[i]
-                                    = DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[i + advance];
-                                if (DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[i] == L'\0') {
+                                DAT_TextEditorState.helpTextBuffer[i] = DAT_TextEditorState.helpTextBuffer[i + advance];
+                                if (DAT_TextEditorState.helpTextBuffer[i] == L'\0') {
                                     break;
                                 }
                             }
@@ -215,12 +207,12 @@ namespace UI {
                 }
                 DAT_TextEditorState.initializeAndLayoutHelpText();
             }
-            if (DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex] < 32) {
-                DAT_TextEditorState.field_0x23970
-                    = DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex];
+            if (DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex] < 32) {
+                DAT_TextEditorState.tokenAtCursor
+                    = DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex];
                 return;
             }
-            DAT_TextEditorState.field_0x23970 = 0;
+            DAT_TextEditorState.tokenAtCursor = 0;
         }
 
     }

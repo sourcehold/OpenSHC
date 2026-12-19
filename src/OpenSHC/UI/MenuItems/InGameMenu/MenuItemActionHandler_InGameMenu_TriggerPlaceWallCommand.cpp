@@ -29,7 +29,7 @@ namespace UI {
             if (DAT_GameSynchronyState.syncStatus != 0) {
                 return;
             }
-            if (DAT_GameSynchronyState.saveRelated != 0) {
+            if (DAT_GameSynchronyState.isSaveInProgress != 0) {
                 return;
             }
             // only for the wall, wooden wall, stairs and crenel tools
@@ -39,10 +39,10 @@ namespace UI {
                 && DAT_TileMapState.currentMapperCommand != OpenSHC::Map::M_MAPPER_CRENAL) {
                 return;
             }
-            if (!DAT_ViewportRenderState.viewportState.field_0x0) {
+            if (!DAT_ViewportRenderState.viewportState.isMouseInViewport) {
                 return;
             }
-            DAT_MouseState.field_0x1dc = 1000;
+            DAT_MouseState.commandCursorOverlay = 1000;
             // the tile under the mouse
             if (DAT_TileMapState.flatViewToggleValue1) {
                 DAT_ViewportRenderState.setupMouseTileXY2();

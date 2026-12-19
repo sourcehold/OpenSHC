@@ -65,13 +65,13 @@ namespace Synchrony {
                 DAT_UnitsState.units[lordID].lastEncounteredEnemyPlayerID = 0;
             }
             DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] = -1;
-            DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.DAT_GameCommandParam0] = 0;
+            DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.DAT_GameCommandParam0] = 0;
             // "has left the game"
             strcpy(DAT_GameSynchronyState.receivedChatMessage,
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 89));
             DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.DAT_GameCommandParam0, 0);
             DAT_GameSynchronyState.DAT_PlayerNames[DAT_GameSynchronyState.DAT_GameCommandParam0][0] = '\0';
-            DAT_GameSynchronyState.receivedSyncStatusByPlayerUnk[DAT_GameSynchronyState.DAT_GameCommandParam0] = 2;
+            DAT_GameSynchronyState.resyncStagePerPlayer[DAT_GameSynchronyState.DAT_GameCommandParam0] = 2;
             DAT_GameSynchronyState.syncRelatedStatusArray[DAT_GameSynchronyState.DAT_GameCommandParam0] = 1;
         }
     }

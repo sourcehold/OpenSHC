@@ -16,10 +16,11 @@ namespace Rendering {
     // FUNCTION: STRONGHOLDCRUSADER 0x004E7770
     void ViewportRenderState::resetupViewport(int zoomUnk)
     {
-        int savedViewportY
-            = this->viewportState.viewportY + this->viewportState.mbr_0xb0 * Enums::VC_TILE_ROW_PIXEL_HEIGHT;
-        int savedViewportX = this->viewportState.mbr_0xac * Enums::VC_TILE_PIXEL_WIDTH + this->viewportState.viewportX;
-        this->viewportState.isZoomedOutUnk = zoomUnk;
+        int savedViewportY = this->viewportState.viewportY
+            + this->viewportState.screenCenterRowOffset * Enums::VC_TILE_ROW_PIXEL_HEIGHT;
+        int savedViewportX
+            = this->viewportState.screenCenterColumnOffset * Enums::VC_TILE_PIXEL_WIDTH + this->viewportState.viewportX;
+        this->viewportState.isZoomedOut = zoomUnk;
 
         if ((DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILD_MENU
                 || DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_MAP_EDITOR_LANDSCAPING)
@@ -29,8 +30,10 @@ namespace Rendering {
         } else {
             this->setupViewport(0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY - 128);
         }
-        this->viewportState.viewportX = savedViewportX - this->viewportState.mbr_0xac * Enums::VC_TILE_PIXEL_WIDTH;
-        this->viewportState.viewportY = savedViewportY - this->viewportState.mbr_0xb0 * Enums::VC_TILE_ROW_PIXEL_HEIGHT;
+        this->viewportState.viewportX
+            = savedViewportX - this->viewportState.screenCenterColumnOffset * Enums::VC_TILE_PIXEL_WIDTH;
+        this->viewportState.viewportY
+            = savedViewportY - this->viewportState.screenCenterRowOffset * Enums::VC_TILE_ROW_PIXEL_HEIGHT;
         this->setViewportBasedOnMapSize();
     }
 

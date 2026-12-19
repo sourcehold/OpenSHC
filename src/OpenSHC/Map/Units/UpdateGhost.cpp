@@ -26,7 +26,7 @@ namespace Map {
         // read once, through the slot: the original keeps it in a register up to the first call
         int const owner = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
-        DAT_GameState.playerDataArray[owner].nonInteractiveCitizenCountUnk++;
+        DAT_GameState.playerDataArray[owner].nonInteractiveCitizenCount++;
         DAT_UnitsState.units[unitID].isSelectable_OR_matchTime = 0;
         DAT_UnitsState.units[unitID].calculatedOwnerPlayerIndex = 0;
         UnitStateShort const state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
@@ -42,7 +42,7 @@ namespace Map {
         }
         if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.units[unitID].movementSpeed = 2;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
@@ -51,7 +51,8 @@ namespace Map {
                     DAT_UnitsState.units[unitID].targetID_OR_targetBuildingID);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID = building;
                 DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
-                    DAT_BuildingsState.buildings[building].someX, DAT_BuildingsState.buildings[building].someY, 0);
+                    DAT_BuildingsState.buildings[building].defensePointX,
+                    DAT_BuildingsState.buildings[building].defensePointY, 0);
                 if (timeGetTime() - TIME_LastGhostSoundMoment > 30000) {
                     DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_GHOST);
@@ -81,13 +82,13 @@ namespace Map {
         }
         if (state == OpenSHC::Map::Units::States::US_UNKNOWN_108) {
             DAT_UnitsState.units[unitID].stateBasedSpeed = 0;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[unitID].loopAnimationType = 0;
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             return;
         }
         if (state == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
             return;
         }

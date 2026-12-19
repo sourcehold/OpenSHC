@@ -17,7 +17,7 @@ namespace AI {
     {
         if (DAT_GameState.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
             return;
-        if (DAT_GameState.playerDataArray[playerID].someTile == 0)
+        if (DAT_GameState.playerDataArray[playerID].defenseRetreatTile == 0)
             return;
 
         for (int i = 0; i < 11; i++) {
@@ -31,9 +31,9 @@ namespace AI {
                     != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[j + tribeType])
                     continue;
 
-                int const x = DAT_GameState.playerDataArray[playerID].someX;
+                int const x = DAT_GameState.playerDataArray[playerID].defenseRetreatX;
                 DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_DEFENSIVE;
-                int const y = DAT_GameState.playerDataArray[playerID].someY;
+                int const y = DAT_GameState.playerDataArray[playerID].defenseRetreatY;
                 uint const result = DAT_TribesState.giveTribeMoveInstruction(
                     tribeID, x, y, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
                 if (result == 0)

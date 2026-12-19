@@ -71,7 +71,7 @@ namespace Synchrony {
             // shown with more than two teams in the game, or when the team numbered like the sender's slot doesn't
             // hold exactly one player
             if (teamCount > 2 || teamCounts[DAT_GameSynchronyState.protocolInvokerPlayerID] != 1) {
-                DAT_GameSynchronyState.unknownPlayerInfoArray_01[DAT_GameSynchronyState.protocolInvokerPlayerID]
+                DAT_GameSynchronyState.allianceRequestTime[DAT_GameSynchronyState.protocolInvokerPlayerID]
                     = timeGetTime();
                 // "wishes to become an ally."
                 strcpy(DAT_GameSynchronyState.receivedChatMessage,

@@ -23,7 +23,7 @@ namespace Synchrony {
                 // _selected costs the match, so the pointer stays.
                 this->DAT_CurrentGameCommandID = (*_selected)[0];
                 this->protocolInvokerPlayerID = this->translateMultiplayerIDsIntoPlayerIDs(
-                    this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].playerUnk);
+                    this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].senderPlayerHandle);
                 this->DAT_GameCommandParam5 = 0;
                 this->DAT_GameCommandParam4 = 0;
                 this->DAT_GameCommandParam3 = 0;
@@ -35,7 +35,7 @@ namespace Synchrony {
                 DAT_ProtocolDefinedData
                     .commandFunctions[this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType]();
                 ++_gameCommandID;
-                this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].stateUnk = Synchrony::GCS_PROCESSED;
+                this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].processingState = Synchrony::GCS_PROCESSED;
                 ++_selected;
             }
         }

@@ -47,7 +47,7 @@ namespace UI {
             if (DAT_GameSynchronyState.syncStatus != 0) {
                 return;
             }
-            if (DAT_GameSynchronyState.saveRelated != 0) {
+            if (DAT_GameSynchronyState.isSaveInProgress != 0) {
                 return;
             }
             // in a multiplayer game, command 117 goes out every 1.5 seconds with a counter, until that reaches 66
@@ -117,52 +117,52 @@ namespace UI {
                 }
             }
             // the mouse's view events; each is recorded for the tutorial
-            if (DAT_MouseState.mouseBasedEvent == 1) {
+            if (DAT_MouseState.rightDragAction == 1) {
                 DAT_TileMapState.triggerLoweredView(3);
-                DAT_GameCore.field_0x15c = 1;
+                DAT_GameCore.isRightClickViewChanged = 1;
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
                     OpenSHC::UI::Tutorial::RecordTutorialPlayerAction(4);
                 }
-            } else if ((!DAT_MouseState.rightClickState || DAT_MouseState.mouseBasedEvent == 2)
+            } else if ((!DAT_MouseState.rightClickState || DAT_MouseState.rightDragAction == 2)
                 && (DAT_ModifierKeyState.ctrl == 0 || DAT_ModifierKeyState.downArrow == 0)
-                && DAT_ModifierKeyState.v == 0) {
+                && DAT_ModifierKeyState.isVKeyDown == 0) {
                 DAT_TileMapState.triggerLoweredView(4);
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
                     OpenSHC::UI::Tutorial::RecordTutorialPlayerAction(5);
                 }
-            } else if (DAT_MouseState.mouseBasedEvent == 3) {
-                DAT_TileMapState.setMapRotation(DAT_MouseState.mapOrientationCopy3);
-                DAT_GameCore.field_0x15c = 1;
+            } else if (DAT_MouseState.rightDragAction == 3) {
+                DAT_TileMapState.setMapRotation(DAT_MouseState.rightDragMapOrientation);
+                DAT_GameCore.isRightClickViewChanged = 1;
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
                     OpenSHC::UI::Tutorial::RecordTutorialPlayerAction(2);
                 }
-            } else if (DAT_MouseState.mouseBasedEvent == 4) {
-                DAT_MouseState.field_0x198 = 2;
+            } else if (DAT_MouseState.rightDragAction == 4) {
+                DAT_MouseState.zoomGestureState = 2;
                 // a call in each arm here too, each pushing its own argument as the original does
-                if (DAT_ViewportRenderState.viewportState.isZoomedOutUnk) {
+                if (DAT_ViewportRenderState.viewportState.isZoomedOut) {
                     DAT_ViewportRenderState.resetupViewport(0);
                 } else {
                     DAT_ViewportRenderState.resetupViewport(1);
                 }
-                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+                DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
                 DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
-                DAT_GameCore.field_0x15c = 1;
+                DAT_GameCore.isRightClickViewChanged = 1;
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
                     OpenSHC::UI::Tutorial::RecordTutorialPlayerAction(3);
                 }
-            } else if (DAT_MouseState.mouseBasedEvent == 5) {
-                DAT_MouseState.field_0x19c = 2;
+            } else if (DAT_MouseState.rightDragAction == 5) {
+                DAT_MouseState.flatViewGestureState = 2;
                 DAT_TileMapState.toggleFlatView(DAT_TileMapState.flatViewToggleValue1 ^ 1);
-                DAT_GameCore.field_0x15c = 1;
+                DAT_GameCore.isRightClickViewChanged = 1;
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
                     OpenSHC::UI::Tutorial::RecordTutorialPlayerAction(17);
                 }
             }
             // the mouse is not over the map
-            if (DAT_ViewportRenderState.viewportState.field_0x0 == 0) {
+            if (DAT_ViewportRenderState.viewportState.isMouseInViewport == 0) {
                 if (DAT_MouseState.rightClickStart) {
                     DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
-                    DAT_GameCore.field_0x15c = 0;
+                    DAT_GameCore.isRightClickViewChanged = 0;
                 }
                 DAT_MouseState.storeXYAndResetMouseState();
                 return;
@@ -171,11 +171,11 @@ namespace UI {
                 if (DAT_TileMapState.currentMapperCommand != OpenSHC::Map::M_MAPPER_MOAT) {
                     DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
                 }
-                DAT_GameCore.field_0x15c = 0;
+                DAT_GameCore.isRightClickViewChanged = 0;
                 return;
             }
             if (DAT_MouseState.rightClickStop && DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_MOAT
-                && DAT_GameCore.field_0x15c == 0) {
+                && DAT_GameCore.isRightClickViewChanged == 0) {
                 DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
             }
             DAT_TileMapState.noop1(DAT_ViewportRenderState.viewportState.mouseFlatTile);
@@ -229,7 +229,7 @@ namespace UI {
             // within 200 ms, the unit that was under the mouse before counts too (the result in a local: tested
             // on the call, the match is lost)
             BOOLEnum selectedLast = FALSE;
-            if ((int)(clickTime - DAT_ViewportRenderState.viewportState.field_0x34) < 200) {
+            if ((int)(clickTime - DAT_ViewportRenderState.viewportState.mouseRayLastUnitTime) < 200) {
                 selectedLast = AlphaAndButtonSurfaceObj.selectUnitAndOpenStatusMenu(
                     DAT_ViewportRenderState.viewportState.mouseRayLastUnitID);
             }

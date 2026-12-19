@@ -30,7 +30,7 @@ namespace Synchrony {
             return;
         }
         if (DAT_GameSynchronyState.protocolInvokerPlayerID != DAT_GameSynchronyState.currentPlayerSlotID) {
-            DAT_GameSynchronyState.quitGameVoteRelated = 1;
+            DAT_GameSynchronyState.quitGameVoteState = 1;
             DAT_GameSynchronyState.quitGameVoteRequestTime = timeGetTime();
             DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ONLINE_VOTE_QUIT_GAME, FALSE);
         }

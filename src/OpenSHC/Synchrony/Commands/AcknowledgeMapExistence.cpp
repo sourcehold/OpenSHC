@@ -35,7 +35,7 @@ namespace Synchrony {
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&mapIndex, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         if (parameter0 == 0 && DAT_GameSynchronyState.isHost) {
-            DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[mapIndex] = 0;
+            DAT_GameSynchronyState.mapAvailabilityArray[mapIndex] = 0;
             DAT_GameSynchronyState.mapExistenceAckCountdown = 50;
         }
     }

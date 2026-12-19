@@ -173,7 +173,7 @@ namespace Rendering {
 
         for (int y = 0; y < MC_MAP_XY_LIMIT; y++) {
             for (int x = 0; x < MC_MAP_XY_LIMIT; x++) {
-                this->DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] = tileGrid[y * MC_MAP_XY_LIMIT + x] > 0;
+                this->validTiles[y * MC_MAP_XY_LIMIT + x] = tileGrid[y * MC_MAP_XY_LIMIT + x] > 0;
             }
         }
     }

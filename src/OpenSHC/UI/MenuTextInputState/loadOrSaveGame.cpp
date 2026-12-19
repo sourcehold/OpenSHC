@@ -31,7 +31,7 @@ namespace UI {
     {
         if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
             && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
-            && DAT_GameSynchronyState.saveRelated == 1 && action == 10) {
+            && DAT_GameSynchronyState.isSaveInProgress == 1 && action == 10) {
             this->clearAnyOtherModalDialogs();
             return;
         }

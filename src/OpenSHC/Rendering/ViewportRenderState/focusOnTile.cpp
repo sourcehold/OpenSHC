@@ -40,8 +40,10 @@ namespace Rendering {
             }
         }
 
-        this->viewportState.viewportX = (tileX - this->viewportState.mbr_0xac) * Enums::VC_TILE_PIXEL_WIDTH;
-        this->viewportState.viewportY = (tileY - this->viewportState.mbr_0xb0) * Enums::VC_TILE_ROW_PIXEL_HEIGHT;
+        this->viewportState.viewportX
+            = (tileX - this->viewportState.screenCenterColumnOffset) * Enums::VC_TILE_PIXEL_WIDTH;
+        this->viewportState.viewportY
+            = (tileY - this->viewportState.screenCenterRowOffset) * Enums::VC_TILE_ROW_PIXEL_HEIGHT;
         this->setViewportBasedOnMapSize();
     }
 

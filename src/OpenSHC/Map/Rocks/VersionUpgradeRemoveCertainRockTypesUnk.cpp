@@ -13,7 +13,7 @@ namespace Map {
     void Rocks::VersionUpgradeRemoveCertainRockTypesUnk()
     {
         for (int rockID = 1; rockID < 4000; ++rockID) {
-            if (DAT_LandscapeState.rocks[rockID].one != 0) {
+            if (DAT_LandscapeState.rocks[rockID].isInUse != 0) {
                 uint tile = DAT_LandscapeState.rocks[rockID].tile;
                 if (DAT_TileMapState.OrganismLayer[tile] != rockID + 2000
                     || (DAT_TileMapState.LogicLayer[tile] & LogicHelpers::L_ROCKY) == 0) {

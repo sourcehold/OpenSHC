@@ -23,7 +23,7 @@ namespace Game {
                 DAT_BuildingsState.determinePeasantSitPosition(campfireID, availablePeasants - 1);
                 DAT_UnitsState.units[unitID].targetX_2 = DAT_BuildingsState.campfireSpotX;
                 DAT_UnitsState.units[unitID].targetY_2 = DAT_BuildingsState.campfireSpotY;
-                DAT_UnitsState.units[unitID].field_0x56 = DAT_BuildingsState.campfireSpotOrientation;
+                DAT_UnitsState.units[unitID].campfireFacingDirection = DAT_BuildingsState.campfireSpotOrientation;
                 if (DAT_UnitsState.units[unitID].x == DAT_UnitsState.units[unitID].targetX_2
                     && DAT_UnitsState.units[unitID].y == DAT_UnitsState.units[unitID].targetY_2) {
                     return 0;

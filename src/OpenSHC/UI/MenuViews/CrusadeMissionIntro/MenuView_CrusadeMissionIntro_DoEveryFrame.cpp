@@ -42,7 +42,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DD7B0
         void CrusadeMissionIntro::MenuView_CrusadeMissionIntro_DoEveryFrame()
         {
-            if (!DAT_MissionDefinedData.field_0xaf8) {
+            if (!DAT_MissionDefinedData.isCrusadeMissionIntroPrepared) {
                 return;
             }
             OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);

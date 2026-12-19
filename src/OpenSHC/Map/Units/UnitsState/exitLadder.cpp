@@ -12,9 +12,9 @@ namespace Map {
             int _previousTile = this->units[unitID].field_0x60;
             this->units[unitID].vanish = 0;
             this->units[unitID].usingTeleport = 0;
-            this->units[unitID].field_0x35c = 0;
-            this->units[unitID].field_0x64 = 0;
-            this->units[unitID].movementRelated = 8;
+            this->units[unitID].ladderStepProgress = 0;
+            this->units[unitID].renderBatchMode = 0;
+            this->units[unitID].stepProgress = 8;
             this->setupUnitSharingTileIDs(unitID, _previousTile);
             this->units[unitID].field_0x60 = 0;
             this->setupUnitSharingCurrentTilePosition(unitID);

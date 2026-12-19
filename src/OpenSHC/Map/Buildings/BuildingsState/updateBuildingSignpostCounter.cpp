@@ -19,7 +19,7 @@ namespace Map {
                 this->buildings[buildingID].animationIncrement = 1;
             }
             this->buildings[buildingID].renderAnimation = animation;
-            if (this->buildings[buildingID].unknownStockpileOrSignpostRelated == 0) {
+            if (this->buildings[buildingID].hasMiscDisplayAndAnimation == 0) {
                 this->buildings[buildingID].renderAnimation = 0;
             }
             if (this->buildings[buildingID].renderAnimation == 0) {

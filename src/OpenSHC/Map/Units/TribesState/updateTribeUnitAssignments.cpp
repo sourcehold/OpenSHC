@@ -19,7 +19,7 @@ namespace Map {
             // declared ahead of their first assignment: folding them in changes the code (each one measured)
             uint _unitID;
             this->clans = 0;
-            this->field_0x8 = 1;
+            this->highestActiveTribeID = 1;
             /*
               A `for`, not the original's do-while, because the two `continue`s have to run
               the increment: the label they replace sat in front of it. The first test is
@@ -81,12 +81,12 @@ namespace Map {
                                 } while (_tribeUnitIndex < _tribeSize);
                                 if (_keptUnitCount) {
                                     this->clans++;
-                                    this->field_0x8 = OpenSHC::DAT_CurrentTribeID;
+                                    this->highestActiveTribeID = OpenSHC::DAT_CurrentTribeID;
                                     continue;
                                 }
                             }
                         } else {
-                            short const _tribeTime = this->tribes[OpenSHC::DAT_CurrentTribeID].time;
+                            short const _tribeTime = this->tribes[OpenSHC::DAT_CurrentTribeID].reservedUntilTick;
                             if (_tribeTime) {
                                 int const _time = _tribeTime;
                                 if (_time >= (int)DAT_GameCore.mapTimeInTicks && (short)_time != 0)

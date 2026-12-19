@@ -15,8 +15,7 @@ namespace Map {
             this->totalUnitsInSelection = 0;
             for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
                 if (this->units[DAT_CurrentUnitSlotID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
-                    && !this->units[DAT_CurrentUnitSlotID].dying
-                    && !this->units[DAT_CurrentUnitSlotID].unknownTestAgainst0_2
+                    && !this->units[DAT_CurrentUnitSlotID].dying && !this->units[DAT_CurrentUnitSlotID].isHidden
                     && this->units[DAT_CurrentUnitSlotID].state.generic
                         != OpenSHC::Map::Units::States::US_JESTER_ROAM_TO
                     && this->units[DAT_CurrentUnitSlotID].unitType == unitType

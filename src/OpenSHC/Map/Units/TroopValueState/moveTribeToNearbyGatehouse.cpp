@@ -32,8 +32,8 @@ namespace Map {
                 }
             }
             DAT_TribesState.giveTribeAnInstruction(tribeID, Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk, 0, 0, 0);
-            DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_BuildingsState.buildings[gatehouseID].someX,
-                DAT_BuildingsState.buildings[gatehouseID].someY, 0, 0, Map::Units::Instructions::UMSE_0);
+            DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_BuildingsState.buildings[gatehouseID].defensePointX,
+                DAT_BuildingsState.buildings[gatehouseID].defensePointY, 0, 0, Map::Units::Instructions::UMSE_0);
             return TRUE;
         }
 

@@ -40,7 +40,7 @@ namespace UI {
             char providerName[1000];
             DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
                 providerName, DAT_GameSynchronyState.providerNames[DAT_GameSynchronyState.scrollBarItemOffset + row]);
-            DAT_TextManagerObject.field_0x30 = 1;
+            DAT_TextManagerObject.isSingleLineMode = 1;
             DAT_TextManagerObject.renderMultilineText5Unk(
                 providerName, DAT_ButtonX + 8, DAT_ButtonY + 4, 384, color, 18, 0);
         }

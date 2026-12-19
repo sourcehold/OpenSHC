@@ -7,12 +7,12 @@ namespace Game {
     GameCore::GameCore()
     {
         this->currentMenuViewType = UI::Enums::MVT_NO_VIEW;
-        this->unknownAlwaysZero01 = 0;
-        this->currentlyInGameUnk_0xa4 = FALSE;
+        this->activeMenuOptionValue = 0;
+        this->isInGame = FALSE;
         this->mapTimeInTicks = 0;
         this->jokeChickenSpam = 0;
-        this->field_0x74 = 0;
-        this->field_0x6c = 0;
+        this->isMissionSelectedFromMenu = 0;
+        this->isTestingEditorMap = 0;
         this->isTimeHalted2 = 0;
         this->unlockAllHistoricalCampaigns = 0;
         this->unused1 = 0;
@@ -22,19 +22,19 @@ namespace Game {
         this->specialMultiplayerState = 0;
         this->cheatModeFlag = FALSE;
         this->solitaryAllBuildingsAreFree = FALSE;
-        this->unknownAlwaysZero = 0;
+        this->forceCurrentPlayerWin = 0;
         this->newPlayerID = 0;
         this->activeMenuTab.buildMenuTab = UI::Enums::BMTT_CASTLE;
         this->gameSpeedMultiplicator = 1;
         this->forty = 40;
-        this->menuType7_MenuItemClickHandlerUnk = NULL;
+        this->menuSwitchHandler = NULL;
         this->countdown = 1;
         this->uniqueGameObjectTracker = 1;
         this->gameSpeedLevel = 40;
         this->settingBubbleHelp = 1;
         this->twohundred = 200;
         this->field_0x104 = 1;
-        this->field_0x108 = 1;
+        this->showMissingWorkerIcons = 1;
         this->field_0xdc = 1;
         this->scenarioProgress.progressCallToArms = 1;
         this->scenarioProgress.progressSaladinsConquest = 6;

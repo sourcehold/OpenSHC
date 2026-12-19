@@ -23,7 +23,7 @@ namespace UI {
             int const populationCap = DAT_GameState.playerDataArray[playerID].populationCap;
             int population = DAT_GameState.playerDataArray[playerID].currentPopulation;
             int gold = DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD];
-            DAT_TextManagerObject.currentXOffset_0x0
+            DAT_TextManagerObject.currentXOffset
                 = DAT_GMImageHeaders.imh[GMFirstPictureIndex[DE::SHCDE::GM_INTERFACE_ICONS2] + 123].width;
 
             int goldDigitSet = 0;

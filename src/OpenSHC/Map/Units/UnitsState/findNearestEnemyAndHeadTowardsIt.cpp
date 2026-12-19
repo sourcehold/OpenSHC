@@ -29,7 +29,7 @@ namespace Map {
             int _microX = this->units[unitID].microXPosition;
             int _playerID = this->units[unitID].owner;
             dword _area = DAT_TileMapState.PathConnectionLayer[this->units[unitID].tile];
-            this->unitDistanceComputationResultUnk = 100000;
+            this->assassinNearestEnemyDistance = 100000;
             int _minDistance = 100000;
             int _chosenRawDistance = 0;
             int _bestScore = 100000;
@@ -39,11 +39,11 @@ namespace Map {
             int _stanceBasedRange = 0;
             int _isRallying = 0;
             if (this->units[unitID].SA != 0
-                || (this->units[unitID].movementType_OR_targetUnitID != 0
+                || (this->units[unitID].chasedEnemyUnitID != 0
                     && this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION)) {
                 int const _tribeID = this->units[unitID].tribeID;
                 if (_tribeID != 0) {
-                    _isRallying = DAT_TribesState.tribes[_tribeID].isRallyingUnk;
+                    _isRallying = DAT_TribesState.tribes[_tribeID].rallyMode;
                     switch (DAT_TribesState.tribes[_tribeID].unitStance) {
                     case OpenSHC::Map::Units::Behavior::USE_DEFENSIVE:
                         _stanceBasedRange = 40;
@@ -71,9 +71,9 @@ namespace Map {
                     _skipStanceSearch = FALSE;
                     int const _unitTribeID = this->units[unitID].tribeID;
                     if (_unitTribeID != 0) {
-                        int _tribeUnitID = DAT_TribesState.tribes[_unitTribeID].someUnitID;
+                        int _tribeUnitID = DAT_TribesState.tribes[_unitTribeID].attackTargetUnitID;
                         if (_tribeUnitID != 0
-                            && this->units[_tribeUnitID].uid == DAT_TribesState.tribes[_unitTribeID].someUnitUID) {
+                            && this->units[_tribeUnitID].uid == DAT_TribesState.tribes[_unitTribeID].attackTargetUID) {
                             _skipStanceSearch = TRUE;
                             break;
                         }
@@ -149,15 +149,15 @@ namespace Map {
                 }
                 if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_A_ASSASSIN
                     && this->units[_enemyUnitID].isSelectable_OR_matchTime != 0
-                    && _score < this->unitDistanceComputationResultUnk) {
-                    this->unitDistanceComputationResultUnk = _score;
+                    && _score < this->assassinNearestEnemyDistance) {
+                    this->assassinNearestEnemyDistance = _score;
                 }
                 if (_skipStanceSearch || _stanceBasedRange == 0 || this->units[unitID].lookForEnemy < 0) {
                     continue;
                 }
-                if (this->units[unitID]._someX_2 != 0 && _isRallying == 0 && _stanceBasedRange == 40) {
-                    int const _savedX = this->units[unitID]._someX_2 * 8;
-                    int const _savedY = this->units[unitID]._someY_2 * 8;
+                if (this->units[unitID].savedDestinationX != 0 && _isRallying == 0 && _stanceBasedRange == 40) {
+                    int const _savedX = this->units[unitID].savedDestinationX * 8;
+                    int const _savedY = this->units[unitID].savedDestinationY * 8;
                     int _savedDistanceX;
                     if (this->units[_enemyUnitID].microXPosition > _savedX) {
                         _savedDistanceX = this->units[_enemyUnitID].microXPosition - _savedX;
@@ -196,7 +196,7 @@ namespace Map {
                 if (this->units[_enemyUnitID].huntedBy > 1) {
                     _score += this->units[_enemyUnitID].huntedBy * 50;
                     if (this->units[_enemyUnitID].huntedBy >= 3
-                        && this->units[unitID].movementType_OR_targetUnitID != _enemyUnitID) {
+                        && this->units[unitID].chasedEnemyUnitID != _enemyUnitID) {
                         continue;
                     }
                 }
@@ -246,7 +246,7 @@ namespace Map {
                     _score = _score * 4 + 200;
                     break;
                 }
-                if (this->units[unitID].movementType_OR_targetUnitID == _enemyUnitID) {
+                if (this->units[unitID].chasedEnemyUnitID == _enemyUnitID) {
                     _score /= 2;
                 }
                 if (_score >= _bestScore) {
@@ -313,9 +313,9 @@ namespace Map {
                                 != 0) {
                             this->units[unitID].animationCycleNumber = 0;
                             this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
-                            if (this->units[unitID]._someX_2 == 0) {
-                                this->units[unitID]._someX_2 = this->units[unitID].destinationX_2Unk;
-                                this->units[unitID]._someY_2 = this->units[unitID].destinationY_2Unk;
+                            if (this->units[unitID].savedDestinationX == 0) {
+                                this->units[unitID].savedDestinationX = this->units[unitID].requestedDestinationX;
+                                this->units[unitID].savedDestinationY = this->units[unitID].requestedDestinationY;
                             }
                             DAT_TileMapState.findNearestValidDigTileNearTarget(this->units[unitID].x,
                                 this->units[unitID].y, this->units[_foundEnemyID].x, this->units[_foundEnemyID].y);
@@ -327,33 +327,34 @@ namespace Map {
                                 _lookAhead = -50;
                             }
                             this->units[unitID].lookForEnemy = _lookAhead;
-                            if (this->units[unitID].movementType_OR_targetUnitID != _foundEnemyID) {
-                                this->units[unitID].movementType_OR_targetUnitID = _foundEnemyID;
+                            if (this->units[unitID].chasedEnemyUnitID != _foundEnemyID) {
+                                this->units[unitID].chasedEnemyUnitID = _foundEnemyID;
                                 ++DAT_UnitsState.units[_foundEnemyID].huntedBy;
                             }
                         } else {
                             this->units[unitID].lookForEnemy = -8;
-                            this->units[unitID].movementType_OR_targetUnitID = 0;
+                            this->units[unitID].chasedEnemyUnitID = 0;
                             _restoreSavedDestination = TRUE;
                         }
                     } else if (this->units[unitID].lookForEnemy == 0) {
-                        this->units[unitID].movementType_OR_targetUnitID = 0;
+                        this->units[unitID].chasedEnemyUnitID = 0;
                         if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
                             _restoreSavedDestination = TRUE;
                         }
                     }
                 }
             } else if (this->units[unitID].lookForEnemy == 0) {
-                this->units[unitID].movementType_OR_targetUnitID = 0;
+                this->units[unitID].chasedEnemyUnitID = 0;
                 if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
                     _restoreSavedDestination = TRUE;
                 }
             }
-            if (_restoreSavedDestination && this->units[unitID]._someX_2 != 0) {
-                this->setDestinationForUnit(unitID, this->units[unitID]._someX_2, this->units[unitID]._someY_2, 0);
+            if (_restoreSavedDestination && this->units[unitID].savedDestinationX != 0) {
+                this->setDestinationForUnit(
+                    unitID, this->units[unitID].savedDestinationX, this->units[unitID].savedDestinationY, 0);
                 this->units[unitID].moveDelay = 0;
-                this->units[unitID]._someY_2 = 0;
-                this->units[unitID]._someX_2 = 0;
+                this->units[unitID].savedDestinationY = 0;
+                this->units[unitID].savedDestinationX = 0;
                 this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
             }
             if (_minDistance > 32000) {

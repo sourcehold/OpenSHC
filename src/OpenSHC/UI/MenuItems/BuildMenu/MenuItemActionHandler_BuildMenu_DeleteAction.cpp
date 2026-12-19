@@ -40,12 +40,12 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004387D0
             void MenuItemActionHandler_BuildMenu_DeleteAction(int param_1, ...)
             {
-                if (DAT_GameSynchronyState.syncStatus != 0 || DAT_GameSynchronyState.saveRelated != 0
+                if (DAT_GameSynchronyState.syncStatus != 0 || DAT_GameSynchronyState.isSaveInProgress != 0
                     || DAT_TileMapState.currentMapperCommand != OpenSHC::Map::M_MAPPER_DELETE) {
                     return;
                 }
                 DAT_TileMapState.demolishBlocked = 0;
-                if (!DAT_ViewportRenderState.viewportState.field_0x0) {
+                if (!DAT_ViewportRenderState.viewportState.isMouseInViewport) {
                     return;
                 }
                 DAT_ViewportRenderState.setupMouseTileXY();

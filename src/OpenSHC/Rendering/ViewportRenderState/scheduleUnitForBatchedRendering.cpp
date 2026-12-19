@@ -29,68 +29,68 @@ namespace Rendering {
 
         switch (batch) {
         case 1:
-            if (this->unitRender1 < countof(this->unitBatch1)) {
-                this->unitBatch1[this->unitRender1].unitIDOrStatus = unitIDOrStatus;
-                this->unitBatch1[this->unitRender1].ownerColor = DAT_RenderedUnitOwner;
-                this->unitBatch1[this->unitRender1].spriteID = DAT_CurrentlyRenderedSpriteID;
-                this->unitBatch1[this->unitRender1].drawX = drawX;
-                this->unitBatch1[this->unitRender1].drawY = drawY;
-                this->unitBatch1[this->unitRender1].imageID = imageID;
-                this->unitBatch1[this->unitRender1].blendStrength = blendStrength;
-                this->unitBatch1[this->unitRender1].gmID = gmID;
-                this->unitRender1++;
+            if (this->unitBatch1Count < countof(this->unitBatch1)) {
+                this->unitBatch1[this->unitBatch1Count].unitIDOrStatus = unitIDOrStatus;
+                this->unitBatch1[this->unitBatch1Count].ownerColor = DAT_RenderedUnitOwner;
+                this->unitBatch1[this->unitBatch1Count].spriteID = DAT_CurrentlyRenderedSpriteID;
+                this->unitBatch1[this->unitBatch1Count].drawX = drawX;
+                this->unitBatch1[this->unitBatch1Count].drawY = drawY;
+                this->unitBatch1[this->unitBatch1Count].imageID = imageID;
+                this->unitBatch1[this->unitBatch1Count].blendStrength = blendStrength;
+                this->unitBatch1[this->unitBatch1Count].gmID = gmID;
+                this->unitBatch1Count++;
             }
             break;
         case 2:
-            if (this->unitRender2 < countof(this->unitBatch2)) {
-                this->unitBatch2[this->unitRender2].unitIDOrStatus = unitIDOrStatus;
-                this->unitBatch2[this->unitRender2].ownerColor = DAT_RenderedUnitOwner;
-                this->unitBatch2[this->unitRender2].spriteID = DAT_CurrentlyRenderedSpriteID;
-                this->unitBatch2[this->unitRender2].drawX = drawX;
-                this->unitBatch2[this->unitRender2].drawY = drawY;
-                this->unitBatch2[this->unitRender2].imageID = imageID;
-                this->unitBatch2[this->unitRender2].blendStrength = blendStrength;
-                this->unitBatch2[this->unitRender2].gmID = gmID;
-                this->unitRender2++;
+            if (this->unitBatch2Count < countof(this->unitBatch2)) {
+                this->unitBatch2[this->unitBatch2Count].unitIDOrStatus = unitIDOrStatus;
+                this->unitBatch2[this->unitBatch2Count].ownerColor = DAT_RenderedUnitOwner;
+                this->unitBatch2[this->unitBatch2Count].spriteID = DAT_CurrentlyRenderedSpriteID;
+                this->unitBatch2[this->unitBatch2Count].drawX = drawX;
+                this->unitBatch2[this->unitBatch2Count].drawY = drawY;
+                this->unitBatch2[this->unitBatch2Count].imageID = imageID;
+                this->unitBatch2[this->unitBatch2Count].blendStrength = blendStrength;
+                this->unitBatch2[this->unitBatch2Count].gmID = gmID;
+                this->unitBatch2Count++;
             }
             break;
         case 3:
-            if (this->unitRender3 < countof(this->unitBatch3)) {
-                this->unitBatch3[this->unitRender3].unitIDOrStatus = unitIDOrStatus;
-                this->unitBatch3[this->unitRender3].ownerColor = DAT_RenderedUnitOwner;
-                this->unitBatch3[this->unitRender3].spriteID = DAT_CurrentlyRenderedSpriteID;
-                this->unitBatch3[this->unitRender3].drawX = drawX;
-                this->unitBatch3[this->unitRender3].drawY = drawY;
-                this->unitBatch3[this->unitRender3].imageID = imageID;
-                this->unitBatch3[this->unitRender3].blendStrength = blendStrength;
-                this->unitBatch3[this->unitRender3].gmID = gmID;
-                this->unitRender3++;
+            if (this->unitBatch3Count < countof(this->unitBatch3)) {
+                this->unitBatch3[this->unitBatch3Count].unitIDOrStatus = unitIDOrStatus;
+                this->unitBatch3[this->unitBatch3Count].ownerColor = DAT_RenderedUnitOwner;
+                this->unitBatch3[this->unitBatch3Count].spriteID = DAT_CurrentlyRenderedSpriteID;
+                this->unitBatch3[this->unitBatch3Count].drawX = drawX;
+                this->unitBatch3[this->unitBatch3Count].drawY = drawY;
+                this->unitBatch3[this->unitBatch3Count].imageID = imageID;
+                this->unitBatch3[this->unitBatch3Count].blendStrength = blendStrength;
+                this->unitBatch3[this->unitBatch3Count].gmID = gmID;
+                this->unitBatch3Count++;
             }
             break;
         case 4:
-            if (this->unitRender4 < countof(this->unitBatch4)) {
-                this->unitBatch4[this->unitRender4].unitIDOrStatus = unitIDOrStatus;
-                this->unitBatch4[this->unitRender4].ownerColor = DAT_RenderedUnitOwner;
-                this->unitBatch4[this->unitRender4].spriteID = DAT_CurrentlyRenderedSpriteID;
-                this->unitBatch4[this->unitRender4].drawX = drawX;
-                this->unitBatch4[this->unitRender4].drawY = drawY;
-                this->unitBatch4[this->unitRender4].imageID = imageID;
-                this->unitBatch4[this->unitRender4].blendStrength = blendStrength;
-                this->unitBatch4[this->unitRender4].gmID = gmID;
-                this->unitRender4++;
+            if (this->unitBatch4Count < countof(this->unitBatch4)) {
+                this->unitBatch4[this->unitBatch4Count].unitIDOrStatus = unitIDOrStatus;
+                this->unitBatch4[this->unitBatch4Count].ownerColor = DAT_RenderedUnitOwner;
+                this->unitBatch4[this->unitBatch4Count].spriteID = DAT_CurrentlyRenderedSpriteID;
+                this->unitBatch4[this->unitBatch4Count].drawX = drawX;
+                this->unitBatch4[this->unitBatch4Count].drawY = drawY;
+                this->unitBatch4[this->unitBatch4Count].imageID = imageID;
+                this->unitBatch4[this->unitBatch4Count].blendStrength = blendStrength;
+                this->unitBatch4[this->unitBatch4Count].gmID = gmID;
+                this->unitBatch4Count++;
             }
             break;
         case 5:
-            if (this->unitRender5 < countof(this->unitBatch5)) {
-                this->unitBatch5[this->unitRender5].unitIDOrStatus = unitIDOrStatus;
-                this->unitBatch5[this->unitRender5].ownerColor = DAT_RenderedUnitOwner;
-                this->unitBatch5[this->unitRender5].spriteID = DAT_CurrentlyRenderedSpriteID;
-                this->unitBatch5[this->unitRender5].drawX = drawX;
-                this->unitBatch5[this->unitRender5].drawY = drawY;
-                this->unitBatch5[this->unitRender5].imageID = imageID;
-                this->unitBatch5[this->unitRender5].blendStrength = blendStrength;
-                this->unitBatch5[this->unitRender5].gmID = gmID;
-                this->unitRender5++;
+            if (this->unitBatch5Count < countof(this->unitBatch5)) {
+                this->unitBatch5[this->unitBatch5Count].unitIDOrStatus = unitIDOrStatus;
+                this->unitBatch5[this->unitBatch5Count].ownerColor = DAT_RenderedUnitOwner;
+                this->unitBatch5[this->unitBatch5Count].spriteID = DAT_CurrentlyRenderedSpriteID;
+                this->unitBatch5[this->unitBatch5Count].drawX = drawX;
+                this->unitBatch5[this->unitBatch5Count].drawY = drawY;
+                this->unitBatch5[this->unitBatch5Count].imageID = imageID;
+                this->unitBatch5[this->unitBatch5Count].blendStrength = blendStrength;
+                this->unitBatch5[this->unitBatch5Count].gmID = gmID;
+                this->unitBatch5Count++;
             }
             break;
         }

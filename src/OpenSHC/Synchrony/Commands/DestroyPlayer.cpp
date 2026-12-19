@@ -43,7 +43,7 @@ namespace Synchrony {
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&readBuffer, 2,
             OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.DAT_GameCommandParam1 = readBuffer;
-        DAT_GameSynchronyState.unknownIncrementBy40_01 -= 40;
+        DAT_GameSynchronyState.farAheadGameSpeed -= 40;
         if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_GameSynchronyState.DAT_GameCommandParam0] != -1
             && DAT_GameSynchronyState.DAT_GameCommandParam0 != DAT_GameSynchronyState.currentPlayerSlotID) {
             // another player leaves: out of the session, out of the game and out of the lobby's lists
@@ -60,7 +60,7 @@ namespace Synchrony {
             // these two read the slot from the parameter, the three after them from the local (the local or the
             // parameter in all five loses the match)
             DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_GameSynchronyState.DAT_GameCommandParam0] = -1;
-            DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.DAT_GameCommandParam0] = 0;
+            DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.DAT_GameCommandParam0] = 0;
             DAT_GameSynchronyState.isIncludedPlayer[playerID] = FALSE;
             DAT_GameSynchronyState.DAT_PlayerGroupArray[playerID] = 0;
             DAT_GameSynchronyState.DAT_MultiplayerGameVersions[playerID] = 0;

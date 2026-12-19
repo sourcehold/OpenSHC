@@ -18,7 +18,7 @@ namespace UI {
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 if (DAT_MenuModalComposition1.sliderCallbackFunction != NULL) {
                     DAT_MenuModalComposition1.sliderCallbackFunction();
-                    DAT_MenuModalComposition1.minus1 = -1;
+                    DAT_MenuModalComposition1.capturesInput = -1;
                 }
             }
             if (DAT_MouseState.leftClickStart) {
@@ -33,7 +33,7 @@ namespace UI {
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 if (DAT_MenuModalComposition1.sliderCallbackFunction != NULL) {
                     DAT_MenuModalComposition1.sliderCallbackFunction();
-                    DAT_MenuModalComposition1.minus1 = -1;
+                    DAT_MenuModalComposition1.capturesInput = -1;
                 }
             }
         }

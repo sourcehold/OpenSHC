@@ -66,13 +66,13 @@ namespace UI {
             }
         }
         if ((DAT_ViewportRenderState.viewportState.mouseRayBuildingID == 0)
-            || (DAT_ViewportRenderState.viewportState.field_0x0 == 0)) {
+            || (DAT_ViewportRenderState.viewportState.isMouseInViewport == 0)) {
             if (DAT_ViewportRenderState.viewportState.cursorWallTile != 0
-                && DAT_ViewportRenderState.viewportState.field_0x0 != 0
+                && DAT_ViewportRenderState.viewportState.isMouseInViewport != 0
                 && (hoveredOwner
                     = (DAT_TileMapState.WallOwnerLayer[DAT_ViewportRenderState.viewportState.cursorWallTile] & 7) + 1,
                     DAT_GameCore.mapU4Int0 != 0)
-                && hoveredOwner == DAT_GameState.mapAndTime.somePlayerID)
+                && hoveredOwner == DAT_GameState.mapAndTime.neutralKeepPlayerID)
                 return;
         } else {
             BuildingTypeShort _buildingType
@@ -85,7 +85,7 @@ namespace UI {
                 return;
             if ((DAT_GameCore.mapU4Int0 != 0)
                 && (DAT_BuildingsState.buildings[DAT_ViewportRenderState.viewportState.mouseRayBuildingID].owner
-                    == DAT_GameState.mapAndTime.somePlayerID))
+                    == DAT_GameState.mapAndTime.neutralKeepPlayerID))
                 return;
             hoveredOwner
                 = (int)DAT_BuildingsState.buildings[DAT_ViewportRenderState.viewportState.mouseRayBuildingID].owner;

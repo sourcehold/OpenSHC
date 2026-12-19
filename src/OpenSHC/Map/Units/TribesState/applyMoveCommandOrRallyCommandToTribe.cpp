@@ -21,10 +21,10 @@ namespace Map {
         {
             int _unitSelectionIndex = 0;
             BOOLEnum _allAssassins = this->isTribeAllAssassins(tribeID);
-            this->tribes[tribeID].someUnitID = 0;
+            this->tribes[tribeID].attackTargetUnitID = 0;
             if (storeAsRallyPoint) {
                 int _targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
-                this->tribes[tribeID].isRallyingUnk = isRallying;
+                this->tribes[tribeID].rallyMode = isRallying;
                 this->tribes[tribeID].rallyPointArray[0][0] = DAT_UnitsState.units[_targetUnitID].x;
                 this->tribes[tribeID].rallyPointArray[0][1] = DAT_UnitsState.units[_targetUnitID].y;
                 this->tribes[tribeID].rallyPointArray[1][0] = x1;
@@ -37,20 +37,20 @@ namespace Map {
                 _unitSelectionIndex++;
                 if (DAT_UnitsState.units[_unitID].logicalState == Map::Units::ULS_NORMAL
                     && !DAT_UnitsState.units[_unitID].dying && DAT_UnitsState.units[_unitID].usingTeleport == 0
-                    && DAT_UnitsState.units[_unitID].field_0x413 == 0
+                    && DAT_UnitsState.units[_unitID].isRopeClimbing == 0
                     && DAT_UnitsState.units[_unitID].state.generic != Map::Units::States::US_MELEE_ATTACK
-                    && DAT_UnitsState.units[_unitID].moveableUnk != 0
+                    && DAT_UnitsState.units[_unitID].isMovable != 0
                     && DAT_UnitsState.units[_unitID].moveRelatedFlag != 1) {
                     DAT_UnitsState.units[_unitID].plannedDestinationX = x1;
                     DAT_UnitsState.units[_unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
                     DAT_UnitsState.units[_unitID].targetingType = Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
-                    DAT_UnitsState.units[_unitID]._someX_2 = 0;
-                    DAT_UnitsState.units[_unitID]._someY_2 = 0;
+                    DAT_UnitsState.units[_unitID].savedDestinationX = 0;
+                    DAT_UnitsState.units[_unitID].savedDestinationY = 0;
                     DAT_UnitsState.units[_unitID].plannedDestinationY = y1;
                     DAT_UnitsState.units[_unitID].moveDelay = 0;
                     DAT_UnitsState.units[_unitID].moveInstructionSpeedDelayTracker = 0;
                     if (_allAssassins) {
-                        DAT_PathFindingState.allAssassinsUnk = 1;
+                        DAT_PathFindingState.isAssassinMove = 1;
                     }
                     DAT_UnitsState.setDestinationForUnit(_unitID, (short)x1, (short)y1, 0);
                 }

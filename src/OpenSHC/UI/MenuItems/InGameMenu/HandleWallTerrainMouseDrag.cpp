@@ -22,7 +22,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00437CC0
         void InGameMenu::HandleWallTerrainMouseDrag()
         {
-            if (!DAT_ViewportRenderState.viewportState.field_0x0) {
+            if (!DAT_ViewportRenderState.viewportState.isMouseInViewport) {
                 return;
             }
             if (DAT_TileMapState.flatViewToggleValue1) {

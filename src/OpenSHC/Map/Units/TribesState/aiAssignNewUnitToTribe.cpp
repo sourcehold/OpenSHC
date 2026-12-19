@@ -19,12 +19,12 @@ namespace Map {
             } else if (unitType == Map::Units::UT_E_LADDER) {
                 _index = 3;
             } else if (unitType == Map::Units::UT_E_MONK) {
-                int _monkTribe = DAT_GameState.playerDataArray[playerID].monkTribeIDUnk;
+                int _monkTribe = DAT_GameState.playerDataArray[playerID].monkTribeID;
                 if (!_monkTribe || this->tribes[_monkTribe].tribeState == 0
-                    || this->tribes[_monkTribe].uid != DAT_GameState.playerDataArray[playerID].monkTribeUIDUnk) {
+                    || this->tribes[_monkTribe].uid != DAT_GameState.playerDataArray[playerID].monkTribeUID) {
                     _monkTribe = this->createTribe(playerID, 0);
-                    DAT_GameState.playerDataArray[playerID].monkTribeIDUnk = _monkTribe;
-                    DAT_GameState.playerDataArray[playerID].monkTribeUIDUnk = this->tribes[_monkTribe].uid;
+                    DAT_GameState.playerDataArray[playerID].monkTribeID = _monkTribe;
+                    DAT_GameState.playerDataArray[playerID].monkTribeUID = this->tribes[_monkTribe].uid;
                 }
                 this->addUnitToTribe(unitID, _monkTribe);
                 return;

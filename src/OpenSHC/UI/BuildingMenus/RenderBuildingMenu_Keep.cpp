@@ -114,8 +114,8 @@ namespace UI {
             DAT_TextManagerObject.renderNumberToScreen2(DAT_GameState.playerDataArray[playerID].currentPopulation,
                 DAT_MenuHandlerState.x + 300, DAT_MenuHandlerState.y + 483, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 127,
-                DAT_TextManagerObject.currentXOffset_0x0 + 310 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 475);
-            DAT_TextManagerObject.currentXOffset_0x0
+                DAT_TextManagerObject.currentXOffset + 310 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 475);
+            DAT_TextManagerObject.currentXOffset
                 += DAT_GMImageHeaders.imh[GMFirstPictureIndex[OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2] + 126]
                        .width;
             DAT_TextManagerObject.renderTextToScreen(" = ", DAT_MenuHandlerState.x + 320, DAT_MenuHandlerState.y + 483,
@@ -128,7 +128,7 @@ namespace UI {
             DAT_TextManagerObject.renderNumberToScreen2(
                 income, incomeX, incomeY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 124,
-                DAT_TextManagerObject.currentXOffset_0x0 + 340 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 481);
+                DAT_TextManagerObject.currentXOffset + 340 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 481);
         } else {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, taxes + 7), rateX,
@@ -136,8 +136,8 @@ namespace UI {
             DAT_TextManagerObject.renderNumberToScreen2(DAT_GameState.playerDataArray[playerID].currentPopulation,
                 DAT_MenuHandlerState.x + 300, DAT_MenuHandlerState.y + 483, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 127,
-                DAT_TextManagerObject.currentXOffset_0x0 + 310 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 475);
-            DAT_TextManagerObject.currentXOffset_0x0
+                DAT_TextManagerObject.currentXOffset + 310 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 475);
+            DAT_TextManagerObject.currentXOffset
                 += DAT_GMImageHeaders.imh[GMFirstPictureIndex[OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2] + 126]
                        .width;
             DAT_TextManagerObject.renderTextToScreen(" = ", DAT_MenuHandlerState.x + 320, DAT_MenuHandlerState.y + 483,
@@ -150,7 +150,7 @@ namespace UI {
             DAT_TextManagerObject.renderNumberToScreen2(
                 -bribe, bribeX, bribeY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 124,
-                DAT_TextManagerObject.currentXOffset_0x0 + 340 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 481);
+                DAT_TextManagerObject.currentXOffset + 340 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 481);
         }
         // the popularity effect, moved right when the rate's name is wider than 190 pixels
         int textFontSize = 18;

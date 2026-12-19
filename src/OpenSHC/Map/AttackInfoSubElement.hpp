@@ -31,8 +31,8 @@ namespace Map {
         int minPathCostToKeep; // 0x00003E90 length: 4
         int minPathCostToGate; // 0x00003E94 length: 4
         undefined1 padding_0x3e98[8]; // 0x00003E98 length: 8
-        int someMinimumDistance; // 0x00003EA0 length: 4
-        int field22_0x3ea4; // 0x00003EA4 length: 4
+        int minHackPathCost; // 0x00003EA0 length: 4
+        int minGatePathCost; // 0x00003EA4 length: 4
         int field_0x3ea8; // 0x00003EA8 length: 4
         int stone1; // 0x00003EAC length: 4
         int scale1; // 0x00003EB0 length: 4
@@ -44,7 +44,7 @@ namespace Map {
         int town3; // 0x00007D54 length: 4
         AttackInfoSubArrayElement2 townValuesArray[1001]; // 0x00007D58 length: 16016
         int gate1; // 0x0000BBE8 length: 4
-        int some1000ArrayIndex_2; // 0x0000BBEC length: 4
+        int gateValuesCount; // 0x0000BBEC length: 4
         int gate2; // 0x0000BBF0 length: 4
         AttackInfoSubArrayElement2 gateValuesArray[1001]; // 0x0000BBF4 length: 16016
         int moat1; // 0x0000FA84 length: 4

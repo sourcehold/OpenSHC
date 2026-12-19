@@ -31,7 +31,7 @@ namespace Map {
                     && !unit->dying) {
                     BOOLEnum const isBrazierNearby = DAT_EntityState.isBrazierNearby(
                         unit->x, unit->y, unit->buildingHeight + unit->terrainOrClimbHeight);
-                    unit->field_0x40d = isBrazierNearby != 0;
+                    unit->isNearBrazier = isBrazierNearby != 0;
                 }
             }
         }

@@ -14,23 +14,23 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AD1E0
         void Allies::ProcessAllyDeniesRequest2(int receiverID, int requesterID)
         {
-            if (DAT_GameState.playerDataArray[requesterID].requestStateUnk == 2) {
+            if (DAT_GameState.playerDataArray[requesterID].allyRequestType == 2) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[receiverID] != -1
                     && receiverID == DAT_GameSynchronyState.currentPlayerSlotID) {
                     strcpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 6));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(requesterID, 0);
                 }
-            } else if (DAT_GameState.playerDataArray[requesterID].requestStateUnk == 1) {
+            } else if (DAT_GameState.playerDataArray[requesterID].allyRequestType == 1) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[receiverID] != -1
                     && receiverID == DAT_GameSynchronyState.currentPlayerSlotID) {
                     strcpy(DAT_GameSynchronyState.receivedChatMessage,
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 5));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(
-                        requesterID, DAT_GameState.playerDataArray[requesterID].requestedAttackTargetUnk);
+                        requesterID, DAT_GameState.playerDataArray[requesterID].allyRequestTargetPlayerID);
                 }
             }
-            DAT_GameState.playerDataArray[requesterID].requestStateUnk = 0;
+            DAT_GameState.playerDataArray[requesterID].allyRequestType = 0;
             DAT_GameState.playerDataArray[receiverID].isNotNervousByEnemyTroopValue = FALSE;
         }
 

@@ -17,16 +17,16 @@ namespace Audio {
             DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
             DAT_SoundEffectsHelperData1.SEC_Section1079.field_0x4 = SEC_RNG.currentNumber1 % 4;
             SEC_RNG.nextRandomNumber1();
-            DAT_SoundEffectsHelperData1.SEC_Section1079.incrementorUpTo4 = SEC_RNG.currentNumber1 % 4 + 1;
-            DAT_GameCore.cowPoisonTrackerUnk = 0;
-            DAT_GameCore.someSoundMatchTime_1 = DAT_GameCore.mapTimeInTicks;
+            DAT_SoundEffectsHelperData1.SEC_Section1079.battleMusicVariation = SEC_RNG.currentNumber1 % 4 + 1;
+            DAT_GameCore.battleIntensityAccumulator = 0;
+            DAT_GameCore.lastBattleLevelUpdateTick = DAT_GameCore.mapTimeInTicks;
             DAT_GameCore.battleLevel = 0;
             DAT_GameCore.battleLevel2 = 0;
-            DAT_GameCore.field_0x90 = 0;
+            DAT_GameCore.jesterSelectCount = 0;
             DAT_TroopValueState.attackInfo.delayedWaveAssignmentCount = 0;
             DAT_TroopValueState.attackInfo.buildingDamageEventCount = 0;
             DAT_TroopValueState.attackInfo.enemyUnitsInsideCastleCount = 0;
-            DAT_SoundEffectsHelperData1.field_0x3c = 0;
+            DAT_SoundEffectsHelperData1.moodTracksPlayed = 0;
         }
 
     }

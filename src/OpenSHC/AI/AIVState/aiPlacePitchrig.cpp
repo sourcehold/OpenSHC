@@ -14,7 +14,7 @@ namespace AI {
     void AIVState::aiPlacePitchrig(int playerID)
     {
         if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(Map::M_MAPPER_PITCH_WORKINGS, playerID, FALSE)
-            || DAT_BuildingsState.unknownCountdown01 < 20) {
+            || DAT_BuildingsState.freeBuildingSlots < 20) {
             return;
         }
         this->findAppropriateGridLocationForResourceTypeBuilding(playerID, AIGCRT_OIL);

@@ -65,17 +65,17 @@ namespace Map {
                                 return FALSE;
                             }
                             DAT_UnitsState.units[unitID].animationCycleNumber = 0;
-                            DAT_UnitsState.units[unitID].field_0x418 = 0;
+                            DAT_UnitsState.units[unitID].ropeClimbProgress = 0;
                             if ((DAT_TileMapState.LogicLayer[tileUnk] & L_WALL_OR_GATEHOUSE) != 0) {
                                 DAT_UnitsState.units[unitID].state.generic = US_ASSASSIN_START_CLIMBING_DOWN;
                                 DAT_UnitsState.units[unitID].assassinHeightDifference
                                     = DAT_TileMapState.HeightLayer[tileUnk] - DAT_TileMapState.HeightLayer[_targetTile];
-                                DAT_UnitsState.units[unitID].assassinClimbingUpUnk_OR_previousFacingDirection = 0;
+                                DAT_UnitsState.units[unitID].climbingUp_OR_shootFacingDirection = 0;
                             } else {
                                 DAT_UnitsState.units[unitID].state.generic = US_ASSASSIN_THROWING_HOOK;
                                 DAT_UnitsState.units[unitID].assassinHeightDifference
                                     = DAT_TileMapState.HeightLayer[_targetTile] - DAT_TileMapState.HeightLayer[tileUnk];
-                                DAT_UnitsState.units[unitID].assassinClimbingUpUnk_OR_previousFacingDirection = 1;
+                                DAT_UnitsState.units[unitID].climbingUp_OR_shootFacingDirection = 1;
                                 DAT_UnitsState.units[unitID].ownerOfAssassinScaledObject
                                     = (DAT_TileMapState.WallOwnerLayer[_targetTile] & WO_OWNER_MASK) + 1;
                             }
@@ -96,7 +96,7 @@ namespace Map {
                     return FALSE;
                 }
                 // a unit does not walk into a fire from a tile that is not burning, unless it already waited
-                if (DAT_EntityState.fireCount != 0 && DAT_UnitsState.units[unitID].field_0x40a == 0) {
+                if (DAT_EntityState.fireCount != 0 && DAT_UnitsState.units[unitID].hasWaitedForFire == 0) {
                     int _entity = DAT_TileMapState
                                       .EntityLayer[DAT_TileMapState.directionTranslationMatrix[y][direction] + tileUnk];
                     if (_entity == 0 || DAT_EntityState.entityArray[_entity].entityType != ET_FIRE) {
@@ -107,8 +107,8 @@ namespace Map {
                         return TRUE;
                     }
                     DAT_UnitsState.units[unitID].counter++;
-                    DAT_UnitsState.units[unitID].field_0x3f4 = 5;
-                    DAT_UnitsState.units[unitID].field_0x40a = 1;
+                    DAT_UnitsState.units[unitID].blockedWaitCountdown = 5;
+                    DAT_UnitsState.units[unitID].hasWaitedForFire = 1;
                     return FALSE;
                 }
                 DAT_UnitsState.units[unitID].counter = 0;

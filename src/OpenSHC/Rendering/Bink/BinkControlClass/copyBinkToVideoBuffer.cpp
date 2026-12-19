@@ -33,8 +33,8 @@ namespace Rendering {
                 }
 
                 if (this->unknownParam07[binkObjIndex] == param_1) {
-                    this->unknown01_zero[binkObjIndex] = 0;
-                    this->unknown02_zero[binkObjIndex] = 0;
+                    this->playbackFinished[binkObjIndex] = 0;
+                    this->holdingLastFrame[binkObjIndex] = 0;
                 }
 
                 if (this->binkObjPtrArray[binkObjIndex] == NULL || this->unknownParam07[binkObjIndex] != param_1)
@@ -44,15 +44,15 @@ namespace Rendering {
                     BinkDoFrame(this->binkObjPtrArray[binkObjIndex]);
 
                     if ((this->binkObjPtrArray[binkObjIndex]->FrameNum == this->binkObjPtrArray[binkObjIndex]->Frames)
-                        && (this->unknownParam03[binkObjIndex] == 0)) {
+                        && (this->isLooping[binkObjIndex] == 0)) {
                         if (this->soundStreamIndex[binkObjIndex] == OpenSHC::Audio::MSS::enums::SND_STR_MUSIC
                             && param_1 != 2) {
-                            this->unknown01_zero[binkObjIndex] = 1;
+                            this->playbackFinished[binkObjIndex] = 1;
                             this->stopBinkPlayback(binkObjIndex);
                             continue;
                         }
                         if (param_1 == 2) {
-                            this->unknown02_zero[binkObjIndex] = 1;
+                            this->holdingLastFrame[binkObjIndex] = 1;
                         }
                     } else {
                         BinkNextFrame(this->binkObjPtrArray[binkObjIndex]);
@@ -76,7 +76,7 @@ namespace Rendering {
                 if (!this->frameReadyToDisplay[binkObjIndex])
                     continue;
 
-                if (this->unknownParam04[binkObjIndex] != 0) {
+                if (this->drawToMapSurface[binkObjIndex] != 0) {
                     bool restored = true;
                     HRESULT result = DAT_WindowAndDirectDraw.directDrawOffscreenSurfacePointer_mapGame->Lock(
                         NULL, &DAT_WindowAndDirectDraw.surfDescBink_offSurfMapGame, DDLOCK_WAIT, NULL);

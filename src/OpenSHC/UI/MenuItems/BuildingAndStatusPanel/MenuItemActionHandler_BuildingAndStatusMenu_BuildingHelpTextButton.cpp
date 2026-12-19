@@ -12,8 +12,8 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0043A860
         void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_BuildingHelpTextButton()
         {
-            if (DAT_BuildingsState.field_0x18e04c != 0) {
-                DAT_TextEditorState.openBuildingHelpDialog(DAT_BuildingsState.field_0x18e050);
+            if (DAT_BuildingsState.menuBuildingHelpName != 0) {
+                DAT_TextEditorState.openBuildingHelpDialog(DAT_BuildingsState.menuBuildingHelpSectionID);
             }
         }
 

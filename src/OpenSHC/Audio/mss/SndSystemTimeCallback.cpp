@@ -12,19 +12,19 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047B510
         void __stdcall SndSystemTimeCallback(UINT uTimerID, UINT uMsg, DWORD_PTR dwUser, DWORD_PTR dw1, DWORD_PTR dw2)
         {
-            if (DAT_SoundEffectsHelperData1.field_0x54 || DAT_SoundEffectsHelperData1.field_0x58
-                || !DAT_SoundSystemState.waveOutOpenUnk_0x8) {
+            if (DAT_SoundEffectsHelperData1.isMusicFileLocked || DAT_SoundEffectsHelperData1.isTimerCallbackRunning
+                || !DAT_SoundSystemState.isWaveOutOpen) {
                 return;
             }
-            DAT_SoundEffectsHelperData1.field_0x58 = TRUE;
-            if (!DAT_SoundSystemState.streamPaused_0x15c[0] && DAT_SoundSystemState.streamActiveUnk_0x20[0]) {
-                if (AIL_sample_status(DAT_SoundSystemState.musicSampleUnk_0x170) != SMP_PLAYING) {
+            DAT_SoundEffectsHelperData1.isTimerCallbackRunning = TRUE;
+            if (!DAT_SoundSystemState.isStreamPaused[0] && DAT_SoundSystemState.isStreamActive[0]) {
+                if (AIL_sample_status(DAT_SoundSystemState.musicSample) != SMP_PLAYING) {
                     DAT_SoundSystemState.stopMusicPlayback();
                 } else {
                     DAT_SoundSystemState.playMusicUnk();
                 }
             }
-            DAT_SoundEffectsHelperData1.field_0x58 = FALSE;
+            DAT_SoundEffectsHelperData1.isTimerCallbackRunning = FALSE;
         }
 
     }

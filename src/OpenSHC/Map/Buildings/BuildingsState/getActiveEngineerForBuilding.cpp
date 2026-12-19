@@ -29,7 +29,7 @@ namespace Map {
             if (DAT_UnitsState.units[unitID].workplaceBuildingID_1 != buildingID) {
                 return 0;
             }
-            return DAT_UnitsState.units[unitID].field_0x3c4 != 0 ? unitID : 0;
+            return DAT_UnitsState.units[unitID].isHeatingOil != 0 ? unitID : 0;
         }
 
     }

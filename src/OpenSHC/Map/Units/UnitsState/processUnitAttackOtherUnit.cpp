@@ -40,7 +40,7 @@ namespace Map {
             if (this->units[unitID].owner != 0 && this->units[unit2ID].owner != this->units[unitID].owner) {
                 /* let unit 2 know we attacked them? */
                 this->units[unit2ID].lastEncounteredEnemyPlayerID = this->units[unitID].owner;
-                this->units[unit2ID].lastEncounteredEnemyUnitIDUnk = unitID;
+                this->units[unit2ID].lastAttackerUnitID = unitID;
             }
             /* decrement the health of unit 2 by damage */
             this->units[unit2ID].health -= _damage;
@@ -188,7 +188,7 @@ namespace Map {
                             if (_hasSpecialDeathSound) {
                                 DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_LORD_HIT);
-                            } else if (this->units[unitID].unknownLordTypeBasedMissionSpecificValue_01 == 0) {
+                            } else if (this->units[unitID].isArabLord == 0) {
                                 DAT_SFXState.playSFXAtLocation(
                                     this->units[unit2ID].x, this->units[unit2ID].y, OpenSHC::DE::SHCDE::FX_LORD_KILL);
                             } else {

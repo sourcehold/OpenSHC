@@ -35,8 +35,7 @@ namespace UI {
                 int const buttonIndex = DAT_CurrentButtonGmDataIndex;
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 int frame
-                    = ((timeGetTime()
-                           - DAT_UIButtonDefinedData.ButtonGmDataArray[buttonIndex].stateTransitionTimeBaseUnk_0x18)
+                    = ((timeGetTime() - DAT_UIButtonDefinedData.ButtonGmDataArray[buttonIndex].animationStartTime_0x18)
                           / 100)
                     & 63;
                 if (frame >= 16) {

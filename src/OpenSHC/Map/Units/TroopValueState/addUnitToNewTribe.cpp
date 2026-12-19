@@ -37,7 +37,7 @@ namespace Map {
             }
             DAT_TribesState.tribes[tribeID].tribeType = tribeType;
             DAT_TribesState.tribes[tribeID].attackWave = attackWave;
-            DAT_TribesState.tribes[tribeID].attackInfo_someCounter1 = 0;
+            DAT_TribesState.tribes[tribeID].assignedAttackStage = 0;
             DAT_TribesState.addUnitToTribe(unitID, tribeID);
         }
 

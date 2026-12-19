@@ -14,13 +14,13 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047B760
         void SoundSystem::playSomeMusicUnk(char* filename, SoundFlagsAndLoopCount flagsAndLoop)
         {
-            if (!this->waveOutOpenUnk_0x8) {
+            if (!this->isWaveOutOpen) {
                 return;
             }
-            strcpy(this->currIdSoundFilenameUnk_0x84, filename);
+            strcpy(this->currentMusicFilename, filename);
             int const _volume = DAT_SFXState.getSoundVolumeForFilename(filename);
-            this->currIdSoundFileVolumeUnk_0x150 = _volume;
-            this->streamFileVolumeNextUnk_0x48[0] = (this->musicVolumePercent * _volume) / 100;
+            this->currentMusicFileVolume = _volume;
+            this->streamTargetVolume[0] = (this->musicVolumePercent * _volume) / 100;
             this->playSoundStreamUnk(enums::SND_STR_MUSIC, filename, flagsAndLoop);
         }
     }

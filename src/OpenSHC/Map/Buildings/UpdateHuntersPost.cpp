@@ -62,7 +62,7 @@ namespace Map {
                 int const unitID = DAT_UnitsState.spawnUnit(DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner,
                     0, DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingEntryX * 8,
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingEntryY * 8,
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].terrainHeightUnk,
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].terrainHeight,
                     OpenSHC::Map::Units::UT_HUNTERDOG);
                 if (unitID != 0) {
                     DAT_UnitsState.units[unitID].targetX_2

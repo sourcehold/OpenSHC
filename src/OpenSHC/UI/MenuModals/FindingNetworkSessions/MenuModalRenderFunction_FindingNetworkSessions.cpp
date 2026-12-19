@@ -47,7 +47,8 @@ namespace UI {
             int const shadeTick = UI_NetworkSessionsShadeLogic + 1;
             UI_NetworkSessionsShadeLogic = shadeTick;
             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                DAT_ProtocolDefinedData.field_0x474[shadeTick / 2 % 32] + 398, width / 2 - 14 + x, y + 312);
+                DAT_ProtocolDefinedData.searchingAnimationFrames[shadeTick / 2 % 32] + 398, width / 2 - 14 + x,
+                y + 312);
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             if (DAT_GameSynchronyState.scrollBarIndex == -1 && DAT_GameSynchronyState.DPLAY_SessionsCount != 0) {
                 DAT_GameSynchronyState.scrollBarIndex = 0;

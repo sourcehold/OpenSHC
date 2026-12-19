@@ -17,8 +17,8 @@ namespace Audio {
         typedef struct AmbientSfx {
 
             int variationCount; // 0x00000000 length: 4
-            char* ambientWavs_0x8[8]; // 0x00000004 length: 32
-            int volumeUnk_0x28[8]; // 0x00000024 length: 32
+            char* ambientWavs[8]; // 0x00000004 length: 32
+            int wavVolumes[8]; // 0x00000024 length: 32
             int variationIndex; // 0x00000044 length: 4
 
         } AmbientSfx;

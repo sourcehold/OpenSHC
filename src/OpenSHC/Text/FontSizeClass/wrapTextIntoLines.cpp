@@ -23,14 +23,14 @@ namespace Text {
         int const whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
         int lineIndex = 0;
 
-        DAT_TextManagerObject.count1 = 0;
+        DAT_TextManagerObject.wrappedLineCount = 0;
         if (_textLength <= 0) {
             return;
         }
 
         if (_textWidth <= allowedWidth && _textLength <= 127) {
-            strcpy(DAT_TextManagerObject.stringArray1[0], text);
-            DAT_TextManagerObject.count1 = 1;
+            strcpy(DAT_TextManagerObject.wrappedLines[0], text);
+            DAT_TextManagerObject.wrappedLineCount = 1;
         } else if (_textWidth > allowedWidth) {
             do {
                 char _wordReceiver[64];
@@ -45,12 +45,12 @@ namespace Text {
                 int _wordWidth = this->getWidthOfText(_wordReceiver, _wordLengthWithoutNull);
 
                 if (_wordWidth > allowedWidth) {
-                    DAT_TextManagerObject.count1 = 0;
+                    DAT_TextManagerObject.wrappedLineCount = 0;
                     return;
                 }
 
                 if (_wordWidth + currentWidthOfLine > allowedWidth && wordsInLine) {
-                    DAT_TextManagerObject.stringArray1[lineIndex][currentIndexInLine] = '\0';
+                    DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine] = '\0';
                     ++lineIndex;
 
                     currentWidthOfLine = 0;
@@ -63,14 +63,14 @@ namespace Text {
                 }
 
                 OpenSHC::OS::_sprintf(
-                    &DAT_TextManagerObject.stringArray1[lineIndex][currentIndexInLine], s__s_005a5a08, _wordReceiver);
+                    &DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine], s__s_005a5a08, _wordReceiver);
 
                 ++wordsInLine;
                 currentWidthOfLine += _wordWidth + whiteSpaceWidth; // printf adds "%s "
                 currentIndexInLine += 1 + _wordLengthWithoutNull; // printf adds "%s "
             } while (wordCutIndex < _textLength);
-            DAT_TextManagerObject.stringArray1[lineIndex][currentIndexInLine] = '\0';
-            DAT_TextManagerObject.count1 = lineIndex + 1;
+            DAT_TextManagerObject.wrappedLines[lineIndex][currentIndexInLine] = '\0';
+            DAT_TextManagerObject.wrappedLineCount = lineIndex + 1;
         }
     }
 

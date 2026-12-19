@@ -27,8 +27,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A21B0
         void PathFindingState::placeCommemoratingStatueAtGoodLocation(int playerID)
         {
-            int _startX = DAT_GameState.playerDataArray[playerID].someKeepRelatedX2;
-            int _startY = DAT_GameState.playerDataArray[playerID].someKeepRelatedY2;
+            int _startX = DAT_GameState.playerDataArray[playerID].defeatedKeepEntryX;
+            int _startY = DAT_GameState.playerDataArray[playerID].defeatedKeepEntryY;
             if (!DAT_ViewportRenderState.xyAreValid(_startX, _startY)) {
                 return;
             }

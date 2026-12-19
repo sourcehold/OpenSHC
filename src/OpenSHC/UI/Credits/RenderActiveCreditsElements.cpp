@@ -49,7 +49,7 @@ namespace UI {
         for (int layer = 0; layer < 8; ++layer) {
             for (int i = 0; i < 24; ++i) {
                 CreditsRelatedStructure& element = DAT_ARRAY_00ec0348[i];
-                if (element.type == 0 || element.field_0x1c != layer) {
+                if (element.type == 0 || element.layer != layer) {
                     continue;
                 }
 
@@ -57,14 +57,14 @@ namespace UI {
                 // Images fade at twice the speed of the other types.
                 if (element.type == 1) {
                     int gfxIndex = element.xSpace;
-                    if (element.field_0x2c != -1
+                    if (element.hoverGfxIndex != -1
                         && DAT_MouseState.screenSpaceX - DAT_WindowAndDirectDraw.mainMenuBorderWidth >= element.x
                         && DAT_MouseState.screenSpaceX - DAT_WindowAndDirectDraw.mainMenuBorderWidth
                             < element.width + element.x
                         && DAT_MouseState.screenSpaceY - DAT_WindowAndDirectDraw.mainMenuBorderHeight >= element.y
                         && DAT_MouseState.screenSpaceY - DAT_WindowAndDirectDraw.mainMenuBorderHeight
                             < element.height + element.y) {
-                        gfxIndex = element.field_0x2c;
+                        gfxIndex = element.hoverGfxIndex;
                     }
                     if (element.fadeMode == 0) {
                         OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(gfxIndex, element.x, element.y);
@@ -111,7 +111,7 @@ namespace UI {
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 } else if (element.type == 2) {
                     uint color;
-                    switch (element.field_0x28) {
+                    switch (element.textColorType) {
                     case 1:
                         color = 0;
                         break;
@@ -121,10 +121,10 @@ namespace UI {
                     }
                     if (element.fadeMode == 0) {
                         OpenSHC::UI::Credits::DrawLoadedMenuStringHelper(element.xSpace, element.x, element.y,
-                            element.width, color, element.field_0x20, element.field_0x24);
+                            element.width, color, element.fontSize, element.isSingleLine);
                     } else {
                         OpenSHC::UI::MenuViews::Campaign::DrawLoadedMenuStringHelperWithBlending(element.xSpace,
-                            element.x, element.y, element.width, color, element.field_0x20, element.field_0x24,
+                            element.x, element.y, element.width, color, element.fontSize, element.isSingleLine,
                             (int)element.blendStrength);
                         if (element.fadeMode == 1) {
                             element.blendStrength -= FLOAT_Between1And5 * 0.5;

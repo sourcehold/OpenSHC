@@ -7,8 +7,8 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044CCF0
         void TextureRenderCore::restoreMapSurfaceHeightRangeFromTemporaryUnk()
         {
-            this->mapGameSurfaceHeightRange.start = this->mapSurfaceRangeTemporaryUnk_0x16c864.start;
-            this->mapGameSurfaceHeightRange.end = this->mapSurfaceRangeTemporaryUnk_0x16c864.end;
+            this->mapGameSurfaceHeightRange.start = this->savedMapSurfaceHeightRange_0x16c864.start;
+            this->mapGameSurfaceHeightRange.end = this->savedMapSurfaceHeightRange_0x16c864.end;
         }
 
     }

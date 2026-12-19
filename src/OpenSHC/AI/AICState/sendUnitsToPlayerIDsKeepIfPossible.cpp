@@ -35,7 +35,7 @@ namespace AI {
                 gatehouseY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[gatehouseTile];
                 gatehouseX = gatehouseTile - DAT_ViewportRenderState.translationMatrix[gatehouseY].addXgetTile;
             } else {
-                DAT_GameState.playerDataArray[playerID1].requestStateUnk = 0;
+                DAT_GameState.playerDataArray[playerID1].allyRequestType = 0;
                 return;
             }
         }

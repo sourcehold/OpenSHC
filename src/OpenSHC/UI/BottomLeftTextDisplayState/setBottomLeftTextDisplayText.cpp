@@ -17,23 +17,23 @@ namespace UI {
         int textNumInGroup, int associatedTypeUnk, int importanceUnk, int displayDurationUnk)
     {
         if (messageTypeUnk == 0) {
-            this->currentlyDisplayedTextIsDisplayedUnk = 0;
+            this->displayedMessageType = 0;
             return;
         }
-        if (this->currentlyDisplayedTextIsDisplayedUnk != 0) {
+        if (this->displayedMessageType != 0) {
             // a less important text doesn't replace the one shown
-            if (importanceUnk < this->currentlyDisplayedTextImportanceUnk) {
+            if (importanceUnk < this->displayedTextImportance) {
                 return;
             }
-            if (textGroupIndex != this->currentlyDisplayedUnkTextGroupIndex_0x4
-                || textNumInGroup != this->currentlyDisplayedUnkTextNumInGroup_0x8
-                || associatedTypeUnk != this->currentlyDisplayedUnktextExtraObject.buildingType) {
+            if (textGroupIndex != this->displayedTextGroupIndex_0x4
+                || textNumInGroup != this->displayedTextNumInGroup_0x8
+                || associatedTypeUnk != this->displayedTextSubject.buildingType) {
                 this->countdown = 0;
             }
         } else {
             this->countdown = 0;
         }
-        this->currentlyDisplayedTextIsDisplayedUnk = messageTypeUnk;
+        this->displayedMessageType = messageTypeUnk;
         if (textGroupIndex == -1) {
             // the text is looked up by the type of message and the object it is about
             // the index is declared before messageType: in the for it loses the match
@@ -46,16 +46,16 @@ namespace UI {
                 if (messageType == DAT_RenderingDefinedData.TextMessageLookupTable[i].messageType
                     && associatedTypeUnk
                         == DAT_RenderingDefinedData.TextMessageLookupTable[i].associatedType.buildingType) {
-                    this->currentlyDisplayedUnkTextGroupIndex_0x4
+                    this->displayedTextGroupIndex_0x4
                         = DAT_RenderingDefinedData.TextMessageLookupTable[i].textGroupIndex;
-                    this->currentlyDisplayedUnkTextNumInGroup_0x8
+                    this->displayedTextNumInGroup_0x8
                         = DAT_RenderingDefinedData.TextMessageLookupTable[i].textIndexInGroup;
                     break;
                 }
             }
         } else {
-            this->currentlyDisplayedUnkTextGroupIndex_0x4 = textGroupIndex;
-            this->currentlyDisplayedUnkTextNumInGroup_0x8 = textNumInGroup;
+            this->displayedTextGroupIndex_0x4 = textGroupIndex;
+            this->displayedTextNumInGroup_0x8 = textNumInGroup;
             // "Not enough workers available to run this building."
             if (messageTypeUnk == 1 && textGroupIndex == OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK
                 && textNumInGroup == OpenSHC::Map::Buildings::BFRE_NOT_ENOUGH_WORKERS) {
@@ -63,13 +63,13 @@ namespace UI {
                 DAT_SFXState.playWAVSFX(s_placement_warning1_wav_005ab8f4);
             }
         }
-        this->currentlyDisplayedUnktextExtraObject.buildingType = (MappersEnum)associatedTypeUnk;
-        this->currentlyDisplayedTextImportanceUnk = importanceUnk;
+        this->displayedTextSubject.buildingType = (MappersEnum)associatedTypeUnk;
+        this->displayedTextImportance = importanceUnk;
         if (displayDurationUnk != -1) {
-            this->textMessageDurationUnk = displayDurationUnk;
+            this->textMessageDuration = displayDurationUnk;
             this->textMessageTime = timeGetTime();
         } else {
-            this->textMessageDurationUnk = 0;
+            this->textMessageDuration = 0;
         }
     }
 

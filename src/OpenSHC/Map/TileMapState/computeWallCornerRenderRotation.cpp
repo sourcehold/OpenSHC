@@ -9,8 +9,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004FC650
     int TileMapState::computeWallCornerRenderRotation(uint x)
     {
-        int tileUnk = this->DAT_SomeTile;
-        int y = this->DAT_SomeY;
+        int tileUnk = this->scanTile;
+        int y = this->scanTileY;
         int result = 0;
         if (this->isWallConnectionHeightValid(tileUnk, y, OpenSHC::Map::Enums::CD_EAST)) {
             if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH) {

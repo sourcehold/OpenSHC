@@ -18,7 +18,7 @@ namespace Synchrony {
     {
         if (this->DAT_GameCommandArrayIndex < countof(this->DAT_GameCommandArray)) {
             if (commandCategory == 77) {
-                DAT_GameSynchronyState.unknownIncrementBy40_01 += 40;
+                DAT_GameSynchronyState.farAheadGameSpeed += 40;
                 uint const playerID = this->translateMultiplayerIDsIntoPlayerIDs(dxPlayerHandle);
                 if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
                     this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].time = DAT_GameCore.mapTimeInTicks + 1;
@@ -38,8 +38,8 @@ namespace Synchrony {
             this->DAT_CurrentGameCommandID = this->DAT_GameCommandArrayIndex;
             DAT_LowLevelMemory.fillMemory_ByteValue(
                 1260, 0, &this->DAT_GameCommandArray[this->DAT_GameCommandArrayIndex].parameters);
-            this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].stateUnk = Synchrony::GCS_UNPROCESSED;
-            this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].playerUnk = dxPlayerHandle;
+            this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].processingState = Synchrony::GCS_UNPROCESSED;
+            this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].senderPlayerHandle = dxPlayerHandle;
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType = commandCategory;
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].time = time;
             this->DAT_CommandParameterOffset = 0;
@@ -58,7 +58,7 @@ namespace Synchrony {
                     this->DAT_CommandSize, address, (void*)this->DAT_GameCommandFixedParameterLocation);
                 Synchrony::GameCommand* command = &this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID];
                 this->protocolInvokerPlayerID = this->translateMultiplayerIDsIntoPlayerIDs(
-                    this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].playerUnk);
+                    this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].senderPlayerHandle);
                 this->DAT_GameCommandParam5 = 0;
                 this->DAT_GameCommandParam4 = 0;
                 this->DAT_GameCommandParam3 = 0;

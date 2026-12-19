@@ -65,18 +65,18 @@ namespace Map {
                     continue;
                 }
                 this->maxUnitCount = DAT_CurrentUnitSlotID + 1;
-                this->units[DAT_CurrentUnitSlotID].field_0x39a = 0;
+                this->units[DAT_CurrentUnitSlotID].isShotTarget = 0;
                 this->units[DAT_CurrentUnitSlotID].attackedBy = 0;
                 this->units[DAT_CurrentUnitSlotID].huntedBy = 0;
-                this->units[DAT_CurrentUnitSlotID].field_0x3dc = 0;
-                this->units[DAT_CurrentUnitSlotID].field_0x64 = 0;
+                this->units[DAT_CurrentUnitSlotID].shooterCount = 0;
+                this->units[DAT_CurrentUnitSlotID].renderBatchMode = 0;
                 /*
                   This literally does nothing, this variable is not used elsewhere, what the
                    hell?
                  */
 
-                if (this->units[DAT_CurrentUnitSlotID].targetShootRelated != 0) {
-                    --this->units[DAT_CurrentUnitSlotID].targetShootRelated;
+                if (this->units[DAT_CurrentUnitSlotID].targetedCountdown != 0) {
+                    --this->units[DAT_CurrentUnitSlotID].targetedCountdown;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].state.generic
                         == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk
@@ -93,10 +93,10 @@ namespace Map {
                 }
                 if (this->units[DAT_CurrentUnitSlotID].blessedAmount != 0) {
                     --this->units[DAT_CurrentUnitSlotID].blessedAmount;
-                    ++DAT_GameState.playerDataArray[_owner].blessedPeopleCountUnk;
+                    ++DAT_GameState.playerDataArray[_owner].blessedPeopleCount;
                 } else if (DAT_UnitPropertiesDefinedData.NotBlessableUnits[this->units[DAT_CurrentUnitSlotID].unitType]
                     == 0) {
-                    ++DAT_GameState.playerDataArray[_owner].unblessedPeopleCountUnk;
+                    ++DAT_GameState.playerDataArray[_owner].unblessedPeopleCount;
                 }
                 // every 16th unit per tick is checked for being stuck somewhere it cannot be
                 if (DAT_CurrentUnitSlotID % 16 == _checkedSlotRemainder) {
@@ -167,34 +167,34 @@ namespace Map {
                         ++this->units[DAT_CurrentUnitSlotID].attackedBy;
                     }
                     if (this->units[_attackedUnitID].attackedBy == 1 && this->units[_attackedUnitID].isStalked == 0) {
-                        ++DAT_GameCore.cowPoisonTrackerUnk;
+                        ++DAT_GameCore.battleIntensityAccumulator;
                     }
                 }
-                short const _huntedUnitID = this->units[DAT_CurrentUnitSlotID].movementType_OR_targetUnitID;
+                short const _huntedUnitID = this->units[DAT_CurrentUnitSlotID].chasedEnemyUnitID;
                 if (_huntedUnitID != 0) {
                     ++this->units[_huntedUnitID].huntedBy;
                 }
-                short const _unknownUnitID = this->units[DAT_CurrentUnitSlotID].field_0x3de;
+                short const _unknownUnitID = this->units[DAT_CurrentUnitSlotID].aimedAtUnitID;
                 if (_unknownUnitID != 0) {
-                    ++this->units[_unknownUnitID].field_0x3dc;
+                    ++this->units[_unknownUnitID].shooterCount;
                 }
-                if (this->units[DAT_CurrentUnitSlotID].field_0xd0 > 0) {
-                    --this->units[DAT_CurrentUnitSlotID].field_0xd0;
+                if (this->units[DAT_CurrentUnitSlotID].underFireCounter > 0) {
+                    --this->units[DAT_CurrentUnitSlotID].underFireCounter;
                 }
             }
             uint _tick0To64 = DAT_GameCore.mapTimeInTicks & 0x3f;
             for (int _playerID = 1; _playerID < 9; ++_playerID) {
                 DAT_GameState.playerDataArray[_playerID].totalTroopsType0 = 0;
                 DAT_GameState.playerDataArray[_playerID].idlePeasantsCount = 0;
-                DAT_GameState.playerDataArray[_playerID].totalDefensiveTroopsUnk = 0;
-                DAT_GameState.playerDataArray[_playerID].totalRaidingTroopsUnk = 0;
+                DAT_GameState.playerDataArray[_playerID].totalDefensiveTroops = 0;
+                DAT_GameState.playerDataArray[_playerID].totalRaidingTroops = 0;
                 DAT_GameState.playerDataArray[_playerID].totalAttackTroops = 0;
-                DAT_GameState.playerDataArray[_playerID].totalTroopsType6 = 0;
-                DAT_GameState.playerDataArray[_playerID].totalTroopsType7 = 0;
-                DAT_GameState.playerDataArray[_playerID].field_0x2b58 = 0;
-                DAT_GameState.playerDataArray[_playerID].engineerCountRelated = 0;
+                DAT_GameState.playerDataArray[_playerID].totalSortieRangedTroops = 0;
+                DAT_GameState.playerDataArray[_playerID].totalSortieMeleeTroops = 0;
+                DAT_GameState.playerDataArray[_playerID].engineerCount = 0;
+                DAT_GameState.playerDataArray[_playerID].idleEngineerCount = 0;
                 DAT_GameState.playerDataArray[_playerID].totalAttackingEngineerTroops = 0;
-                DAT_GameState.playerDataArray[_playerID].unknownHarrassingSiegeRelated = 0;
+                DAT_GameState.playerDataArray[_playerID].harassingSiegeEngineerCount = 0;
                 DAT_GameState.playerDataArray[_playerID].totalDiggingUnitTroops = 0;
                 DAT_GameState.playerDataArray[_playerID].totalAssassinTroops = 0;
                 DAT_GameState.playerDataArray[_playerID].totalUnit2Troops = 0;
@@ -205,7 +205,7 @@ namespace Map {
                 DAT_GameState.playerDataArray[_playerID].totalUnitEngageTroops = 0;
                 DAT_GameState.playerDataArray[_playerID].totalUnitSiegeDefTroops = 0;
                 DAT_GameState.playerDataArray[_playerID].totalMaxDefaultTroops = 0;
-                DAT_GameState.playerDataArray[_playerID].harassingSiegeEnginesCountUnk = 0;
+                DAT_GameState.playerDataArray[_playerID].harassingSiegeEnginesCount = 0;
                 if (_tick0To64 == 0) {
                     DAT_GameState.playerDataArray[_playerID].totalTroopValue = 0;
                 }
@@ -215,7 +215,7 @@ namespace Map {
                     continue;
                 }
                 ++this->unitCount;
-                if (this->units[DAT_CurrentUnitSlotID].field_0x90 != 0) {
+                if (this->units[DAT_CurrentUnitSlotID].isLargeUnit != 0) {
                     this->stampOccupancyFlagOnSurroundingTiles(DAT_CurrentUnitSlotID);
                 }
                 DAT_TileMapState.OccupancyLayer[this->units[DAT_CurrentUnitSlotID].tile]
@@ -255,18 +255,18 @@ namespace Map {
                                 break;
                             case 1:
                             case 4:
-                                ++DAT_GameState.playerDataArray[_ownerID].totalDefensiveTroopsUnk;
+                                ++DAT_GameState.playerDataArray[_ownerID].totalDefensiveTroops;
                                 break;
                             case 2:
-                                ++DAT_GameState.playerDataArray[_ownerID].totalRaidingTroopsUnk;
+                                ++DAT_GameState.playerDataArray[_ownerID].totalRaidingTroops;
                                 break;
                             default:
                                 break;
                             case 6:
-                                ++DAT_GameState.playerDataArray[_ownerID].totalTroopsType6;
+                                ++DAT_GameState.playerDataArray[_ownerID].totalSortieRangedTroops;
                                 break;
                             case 7:
-                                ++DAT_GameState.playerDataArray[_ownerID].totalTroopsType7;
+                                ++DAT_GameState.playerDataArray[_ownerID].totalSortieMeleeTroops;
                                 break;
                             case 11:
                                 ++DAT_GameState.playerDataArray[_ownerID].totalDiggingUnitTroops;
@@ -309,7 +309,7 @@ namespace Map {
                                 ++DAT_GameState.playerDataArray[_ownerID].totalAttackTroops;
                                 break;
                             case 21:
-                                ++DAT_GameState.playerDataArray[_ownerID].harassingSiegeEnginesCountUnk;
+                                ++DAT_GameState.playerDataArray[_ownerID].harassingSiegeEnginesCount;
                             }
                         }
                     }
@@ -322,14 +322,14 @@ namespace Map {
                             == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk)) {
                     int const _targetID = this->units[DAT_CurrentUnitSlotID].shootTargetedUnit;
                     if (_targetID > 0 && this->units[_targetID].uid == this->units[DAT_CurrentUnitSlotID].targetUID) {
-                        this->units[_targetID].field_0x39a = 1;
+                        this->units[_targetID].isShotTarget = 1;
                     }
                 }
-                if (this->units[DAT_CurrentUnitSlotID].enemyNoticeFrequencyUnk != 0) {
+                if (this->units[DAT_CurrentUnitSlotID].enemyNoticeFrequencyMask != 0) {
                     // the mask and the random value through a pointer (read like the test above, they lose the match)
                     Unit* const _unit = &this->units[DAT_CurrentUnitSlotID];
-                    int const _noticeFrequency = _unit->enemyNoticeFrequencyUnk;
-                    if ((DAT_GameState.mapAndTime.totalGameTicksUnk & _noticeFrequency)
+                    int const _noticeFrequency = _unit->enemyNoticeFrequencyMask;
+                    if ((DAT_GameState.mapAndTime.totalGameTicks & _noticeFrequency)
                         == (_unit->fixedRng & _noticeFrequency)) {
                         if (this->units[DAT_CurrentUnitSlotID].owner == 0) {
                             this->units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
@@ -337,8 +337,8 @@ namespace Map {
                         } else {
                             dword _closestEnemyDistance = this->findNearestEnemyAndHeadTowardsIt(DAT_CurrentUnitSlotID);
                             this->units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance = _closestEnemyDistance;
-                            this->units[DAT_CurrentUnitSlotID].assassinsMicroDistanceToEnemyUnk
-                                = this->unitDistanceComputationResultUnk;
+                            this->units[DAT_CurrentUnitSlotID].assassinNearestEnemyMicroDistance
+                                = this->assassinNearestEnemyDistance;
                         }
                     }
                 }
@@ -353,17 +353,17 @@ namespace Map {
                     (*_movementCooldown)++;
                 }
                 this->units[DAT_CurrentUnitSlotID].SA = 0;
-                if (DAT_TileMapState.refreshRelatedOne != 0) {
+                if (DAT_TileMapState.isViewFullyRaised != 0) {
                     byte _heightDiv10 = this->units[DAT_CurrentUnitSlotID].heightDiv10;
                     if (_heightDiv10 != 0) {
-                        this->units[DAT_CurrentUnitSlotID].field_0x83
+                        this->units[DAT_CurrentUnitSlotID].loweredViewHeightOffset
                             -= DAT_UnitPropertiesDefinedData.field_0x11a24[DAT_UpdateUnitsTracker - _heightDiv10];
-                        if (this->units[DAT_CurrentUnitSlotID].field_0x83 > 100) {
-                            this->units[DAT_CurrentUnitSlotID].field_0x83 = 0;
+                        if (this->units[DAT_CurrentUnitSlotID].loweredViewHeightOffset > 100) {
+                            this->units[DAT_CurrentUnitSlotID].loweredViewHeightOffset = 0;
                         }
                         if ((int)DAT_UpdateUnitsTracker >= this->units[DAT_CurrentUnitSlotID].heightDiv10 + 13) {
                             this->units[DAT_CurrentUnitSlotID].heightDiv10 = 0;
-                            this->units[DAT_CurrentUnitSlotID].field_0x83 = 0;
+                            this->units[DAT_CurrentUnitSlotID].loweredViewHeightOffset = 0;
                         }
                     }
                 }
@@ -401,7 +401,7 @@ namespace Map {
                 } else {
                     this->units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented = FALSE;
                 }
-                if (this->units[DAT_CurrentUnitSlotID].field_0x58 != 0) {
+                if (this->units[DAT_CurrentUnitSlotID].faceViewer != 0) {
                     this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         = DAT_TileMapState.screenSouthEastDirection - DAT_TileMapState.mapOrientation;
                 } else if (this->units[DAT_CurrentUnitSlotID].state.generic
@@ -440,7 +440,7 @@ namespace Map {
                     if (DAT_BuildingsState.buildings[_workplaceID].uid
                         != this->units[DAT_CurrentUnitSlotID].workplaceBuildingUID) {
                         this->makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
-                        if (this->units[DAT_CurrentUnitSlotID].movementRelated >= 8) {
+                        if (this->units[DAT_CurrentUnitSlotID].stepProgress >= 8) {
                             this->units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_TRANSITIONING;
                             this->units[DAT_CurrentUnitSlotID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_PEASANT;
                             this->units[DAT_CurrentUnitSlotID].state_2 = 0;
@@ -449,7 +449,7 @@ namespace Map {
                         }
                     } else if (DAT_BuildingsState.buildings[_workplaceID].sleeping != false) {
                         this->makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
-                        if (this->units[DAT_CurrentUnitSlotID].movementRelated >= 8) {
+                        if (this->units[DAT_CurrentUnitSlotID].stepProgress >= 8) {
                             this->units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_TRANSITIONING;
                             this->units[DAT_CurrentUnitSlotID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_PEASANT;
                             this->units[DAT_CurrentUnitSlotID].state_2 = 0;
@@ -459,9 +459,9 @@ namespace Map {
                         this->units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
                     }
                 }
-                this->units[DAT_CurrentUnitSlotID].field_0x2ac = 0;
+                this->units[DAT_CurrentUnitSlotID].idleActivityType = 0;
                 this->processMeleeInitiation(DAT_CurrentUnitSlotID);
-                this->units[DAT_CurrentUnitSlotID].field_0x2c4 = this->units[DAT_CurrentUnitSlotID].state.generic;
+                this->units[DAT_CurrentUnitSlotID].stateBeforeUpdate = this->units[DAT_CurrentUnitSlotID].state.generic;
                 if (this->units[DAT_CurrentUnitSlotID].logicalState != OpenSHC::Map::Units::ULS_TRANSITIONING) {
                     /*
                       Update unit state
@@ -469,16 +469,16 @@ namespace Map {
 
                     (*DAT_UnitPropertiesDefinedData.UpdateUnitFunctions[this->units[DAT_CurrentUnitSlotID].unitType])();
                 }
-                UnitStateShort const _previousState = this->units[DAT_CurrentUnitSlotID].field_0x2c4;
+                UnitStateShort const _previousState = this->units[DAT_CurrentUnitSlotID].stateBeforeUpdate;
                 // a digger that just left one of its two digging states (0x7c has no name yet)
                 if (_previousState != this->units[DAT_CurrentUnitSlotID].state.generic
                     && (_previousState == (UnitState)124 || _previousState == OpenSHC::Map::Units::States::US_DIG)) {
                     int const _digTile = this->units[DAT_CurrentUnitSlotID].digTileTarget;
                     if (DAT_TileMapState.moats[_digTile].owner != 0) {
-                        DAT_TileMapState.moats[_digTile].someCountDown -= 20;
+                        DAT_TileMapState.moats[_digTile].diggerCrowding -= 20;
                     }
                 }
-                this->units[DAT_CurrentUnitSlotID].field_0x5c = 0;
+                this->units[DAT_CurrentUnitSlotID].climbDrawXOffset = 0;
                 if (this->units[DAT_CurrentUnitSlotID].usingTeleport != 0) {
                     /*
                       Climbing
@@ -486,18 +486,18 @@ namespace Map {
 
                     this->unitClimbing(DAT_CurrentUnitSlotID);
                 } else {
-                    int* const _moveTicker = &this->units[DAT_CurrentUnitSlotID].field_0x354;
+                    int* const _moveTicker = &this->units[DAT_CurrentUnitSlotID].moveTickCounter;
                     /*
                       Not climbing
                      */
 
                     (*_moveTicker)++;
-                    int const _moveTicks = this->units[DAT_CurrentUnitSlotID].field_0x354;
-                    if (_moveTicks - this->units[DAT_CurrentUnitSlotID].field_0x350
+                    int const _moveTicks = this->units[DAT_CurrentUnitSlotID].moveTickCounter;
+                    if (_moveTicks - this->units[DAT_CurrentUnitSlotID].lastMoveTick
                         > this->units[DAT_CurrentUnitSlotID].calculatedMovementSpeed
                             + this->units[DAT_CurrentUnitSlotID].stateBasedSpeed
                             + this->units[DAT_CurrentUnitSlotID].moveDelay) {
-                        this->units[DAT_CurrentUnitSlotID].field_0x350 = _moveTicks;
+                        this->units[DAT_CurrentUnitSlotID].lastMoveTick = _moveTicks;
                         short* const _movementRunUpTime = &this->units[DAT_CurrentUnitSlotID].movementRunUpTime;
                         if (this->units[DAT_CurrentUnitSlotID].movementRunUpTime > 0) {
                             (*_movementRunUpTime)--;
@@ -514,56 +514,58 @@ namespace Map {
                                 // the global here, not _slot (_slot here loses the match)
                                 this->units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
                             }
-                            ++this->units[_slot].field_0x37e;
-                            if (this->units[DAT_CurrentUnitSlotID].field_0x37e >= 16) {
-                                this->units[DAT_CurrentUnitSlotID].field_0x37e = 0;
+                            ++this->units[_slot].loopFrame16;
+                            if (this->units[DAT_CurrentUnitSlotID].loopFrame16 >= 16) {
+                                this->units[DAT_CurrentUnitSlotID].loopFrame16 = 0;
                             }
-                            this->units[DAT_CurrentUnitSlotID].field_0x37c += 2;
-                            if (this->units[DAT_CurrentUnitSlotID].field_0x37c >= 14) {
-                                this->units[DAT_CurrentUnitSlotID].field_0x37c = 0;
+                            this->units[DAT_CurrentUnitSlotID].loopFrame14Step2 += 2;
+                            if (this->units[DAT_CurrentUnitSlotID].loopFrame14Step2 >= 14) {
+                                this->units[DAT_CurrentUnitSlotID].loopFrame14Step2 = 0;
                             }
-                            this->units[DAT_CurrentUnitSlotID].field_0x378 += 2;
-                            if (this->units[DAT_CurrentUnitSlotID].field_0x378 >= 16) {
-                                this->units[DAT_CurrentUnitSlotID].field_0x378 = 0;
+                            this->units[DAT_CurrentUnitSlotID].loopFrame16Step2 += 2;
+                            if (this->units[DAT_CurrentUnitSlotID].loopFrame16Step2 >= 16) {
+                                this->units[DAT_CurrentUnitSlotID].loopFrame16Step2 = 0;
                             }
-                            ++this->units[DAT_CurrentUnitSlotID].field_0x3c6;
-                            if (this->units[DAT_CurrentUnitSlotID].field_0x3c6 >= 18) {
-                                this->units[DAT_CurrentUnitSlotID].field_0x3c6 = 0;
+                            ++this->units[DAT_CurrentUnitSlotID].loopFrame18;
+                            if (this->units[DAT_CurrentUnitSlotID].loopFrame18 >= 18) {
+                                this->units[DAT_CurrentUnitSlotID].loopFrame18 = 0;
                             }
-                            ++this->units[DAT_CurrentUnitSlotID].field_0x428;
-                            if (this->units[DAT_CurrentUnitSlotID].field_0x428 >= 24) {
-                                this->units[DAT_CurrentUnitSlotID].field_0x428 = 0;
+                            ++this->units[DAT_CurrentUnitSlotID].loopFrame24;
+                            if (this->units[DAT_CurrentUnitSlotID].loopFrame24 >= 24) {
+                                this->units[DAT_CurrentUnitSlotID].loopFrame24 = 0;
                             }
                         }
-                        ++this->units[DAT_CurrentUnitSlotID].field_0x37a;
-                        if (this->units[DAT_CurrentUnitSlotID].field_0x37a >= 12) {
-                            this->units[DAT_CurrentUnitSlotID].field_0x37a = 0;
+                        ++this->units[DAT_CurrentUnitSlotID].loopFrame12;
+                        if (this->units[DAT_CurrentUnitSlotID].loopFrame12 >= 12) {
+                            this->units[DAT_CurrentUnitSlotID].loopFrame12 = 0;
                         }
                         this->calculateUnitMovementSpeed(DAT_CurrentUnitSlotID);
                     }
                 }
                 this->recomputeUnitStandingHeight(DAT_CurrentUnitSlotID);
-                switch (this->units[DAT_CurrentUnitSlotID].field_0x30_animRelated) {
+                switch (this->units[DAT_CurrentUnitSlotID].loopAnimationType) {
                 case 16:
                     this->units[DAT_CurrentUnitSlotID].gfxNumber
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
-                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].field_0x37e * 8;
+                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].loopFrame16 * 8;
                     if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_A_HARCHER) {
-                        this->units[DAT_CurrentUnitSlotID].imageIDUnk = this->units[DAT_CurrentUnitSlotID].gfxNumber;
+                        this->units[DAT_CurrentUnitSlotID].overlayImageID
+                            = this->units[DAT_CurrentUnitSlotID].gfxNumber;
                     }
                     if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_E_KNIGHT) {
-                        this->units[DAT_CurrentUnitSlotID].imageIDUnk = this->units[DAT_CurrentUnitSlotID].gfxNumber;
+                        this->units[DAT_CurrentUnitSlotID].overlayImageID
+                            = this->units[DAT_CurrentUnitSlotID].gfxNumber;
                         if ((DAT_CurrentUnitSlotID & 1) != 0) {
-                            this->units[DAT_CurrentUnitSlotID].imageIDUnk += 624;
+                            this->units[DAT_CurrentUnitSlotID].overlayImageID += 624;
                         } else if (this->units[DAT_CurrentUnitSlotID].stateBasedSpeed != 0
-                            && (this->units[DAT_CurrentUnitSlotID].movementType_OR_targetUnitID != 0
+                            && (this->units[DAT_CurrentUnitSlotID].chasedEnemyUnitID != 0
                                 || this->units[DAT_CurrentUnitSlotID].targetingType
                                     == OpenSHC::Map::Units::UIT_UNIT_ATTACK_UNIT)
                             && this->units[DAT_CurrentUnitSlotID].currentIndexInPathPlan
                                 >= this->units[DAT_CurrentUnitSlotID].totalSizeOfPathPlan - 16) {
                             /* a charging knight */
-                            this->units[DAT_CurrentUnitSlotID].imageIDUnk += 128;
+                            this->units[DAT_CurrentUnitSlotID].overlayImageID += 128;
                         }
                     }
                     break;
@@ -571,30 +573,33 @@ namespace Map {
                     this->units[DAT_CurrentUnitSlotID].gfxNumber
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
-                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].field_0x37c * 8;
+                    this->units[DAT_CurrentUnitSlotID].gfxNumber
+                        += this->units[DAT_CurrentUnitSlotID].loopFrame14Step2 * 8;
                     break;
                 case 18:
                     this->units[DAT_CurrentUnitSlotID].gfxNumber
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
-                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].field_0x3c6 * 8;
+                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].loopFrame18 * 8;
                     break;
                 case 24:
                     this->units[DAT_CurrentUnitSlotID].gfxNumber
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
-                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].field_0x428 * 8;
+                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].loopFrame24 * 8;
                     break;
                 case 8:
                     this->units[DAT_CurrentUnitSlotID].gfxNumber
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
-                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].field_0x378 * 8;
+                    this->units[DAT_CurrentUnitSlotID].gfxNumber
+                        += this->units[DAT_CurrentUnitSlotID].loopFrame16Step2 * 8;
                     if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_A_HARCHER
                         && this->units[DAT_CurrentUnitSlotID].horseArcherShootingVariation != 4
                         && this->units[DAT_CurrentUnitSlotID].horseArcherShootingVariation != 5
                         && this->units[DAT_CurrentUnitSlotID].horseArcherShootingVariation != 6) {
-                        this->units[DAT_CurrentUnitSlotID].imageIDUnk = this->units[DAT_CurrentUnitSlotID].gfxNumber;
+                        this->units[DAT_CurrentUnitSlotID].overlayImageID
+                            = this->units[DAT_CurrentUnitSlotID].gfxNumber;
                     }
                     break;
                 case 9:
@@ -602,66 +607,68 @@ namespace Map {
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
                     this->units[DAT_CurrentUnitSlotID].gfxNumber
-                        += (this->units[DAT_CurrentUnitSlotID].field_0x378 * 8) / 2;
+                        += (this->units[DAT_CurrentUnitSlotID].loopFrame16Step2 * 8) / 2;
                     break;
                 case 17:
                     this->units[DAT_CurrentUnitSlotID].gfxNumber
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected * 16
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
-                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].field_0x37e;
+                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].loopFrame16;
                     break;
                 case 12:
                     this->units[DAT_CurrentUnitSlotID].gfxNumber
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
-                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].field_0x37a * 8;
+                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].loopFrame12 * 8;
                     break;
                 case 21:
                     this->units[DAT_CurrentUnitSlotID].gfxNumber
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
-                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].field_0x37e * 8;
-                    this->units[DAT_CurrentUnitSlotID].imageIDUnk
+                    this->units[DAT_CurrentUnitSlotID].gfxNumber += this->units[DAT_CurrentUnitSlotID].loopFrame16 * 8;
+                    this->units[DAT_CurrentUnitSlotID].overlayImageID
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 128
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
-                    this->units[DAT_CurrentUnitSlotID].imageIDUnk += this->units[DAT_CurrentUnitSlotID].field_0x37e * 8;
+                    this->units[DAT_CurrentUnitSlotID].overlayImageID
+                        += this->units[DAT_CurrentUnitSlotID].loopFrame16 * 8;
                     break;
                 case 22: {
                     uint _correctedDirection
                         = (this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 4) % 8;
                     this->units[DAT_CurrentUnitSlotID].gfxNumber = _correctedDirection + 337;
                     this->units[DAT_CurrentUnitSlotID].gfxNumber
-                        += (this->units[DAT_CurrentUnitSlotID].field_0x37e & 3) * 8;
+                        += (this->units[DAT_CurrentUnitSlotID].loopFrame16 & 3) * 8;
                     _correctedDirection
                         = (this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 4) % 8;
-                    this->units[DAT_CurrentUnitSlotID].imageIDUnk = _correctedDirection + 465;
-                    this->units[DAT_CurrentUnitSlotID].imageIDUnk += this->units[DAT_CurrentUnitSlotID].field_0x37e * 8;
+                    this->units[DAT_CurrentUnitSlotID].overlayImageID = _correctedDirection + 465;
+                    this->units[DAT_CurrentUnitSlotID].overlayImageID
+                        += this->units[DAT_CurrentUnitSlotID].loopFrame16 * 8;
                     break;
                 }
                 case 19:
-                    this->units[DAT_CurrentUnitSlotID].imageIDUnk
+                    this->units[DAT_CurrentUnitSlotID].overlayImageID
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
-                    this->units[DAT_CurrentUnitSlotID].imageIDUnk
-                        += (this->units[DAT_CurrentUnitSlotID].field_0x378 / 2) * 8;
+                    this->units[DAT_CurrentUnitSlotID].overlayImageID
+                        += (this->units[DAT_CurrentUnitSlotID].loopFrame16Step2 / 2) * 8;
                     break;
                 case 99:
                     this->units[DAT_CurrentUnitSlotID].imageID2
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
                     this->units[DAT_CurrentUnitSlotID].imageID2
-                        += (this->units[DAT_CurrentUnitSlotID].field_0x378 / 2) * 8;
+                        += (this->units[DAT_CurrentUnitSlotID].loopFrame16Step2 / 2) * 8;
                     break;
                 case 20:
-                    this->units[DAT_CurrentUnitSlotID].imageIDUnk
+                    this->units[DAT_CurrentUnitSlotID].overlayImageID
                         = this->units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected
                         + this->units[DAT_CurrentUnitSlotID].animationSheetFrameOffset;
-                    this->units[DAT_CurrentUnitSlotID].imageIDUnk
-                        += (this->units[DAT_CurrentUnitSlotID].field_0x378 / 2) * 8;
+                    this->units[DAT_CurrentUnitSlotID].overlayImageID
+                        += (this->units[DAT_CurrentUnitSlotID].loopFrame16Step2 / 2) * 8;
                     break;
                 }
-                short* const _speedMatching = &this->units[DAT_CurrentUnitSlotID].unitSpeedMatchingRelatedUnk;
-                if (this->units[DAT_CurrentUnitSlotID].unitSpeedMatchingRelatedUnk != 0) {
+                short* const _speedMatching = &this->units[DAT_CurrentUnitSlotID].destinationCursorCountdown;
+                if (this->units[DAT_CurrentUnitSlotID].destinationCursorCountdown != 0) {
                     (*_speedMatching)--;
                 }
                 byte const _fadeType = this->units[DAT_CurrentUnitSlotID].fadeType;
@@ -693,7 +700,7 @@ namespace Map {
                     }
                 }
             }
-            if (DAT_TileMapState.refreshRelatedOne == 0) {
+            if (DAT_TileMapState.isViewFullyRaised == 0) {
                 DAT_UpdateUnitsTracker = 0;
                 return;
             }

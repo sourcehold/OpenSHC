@@ -24,7 +24,7 @@ namespace Map {
                 return 0;
             }
             this->tribes[_tribeID].tribeType = tribeType;
-            this->tribes[_tribeID].someIndex = someIndex;
+            this->tribes[_tribeID].destinationIndex = someIndex;
             this->tribes[_tribeID].attackWave = DAT_TroopValueState.attackInfo.inv_count;
             DAT_PathFindingState.findSuitableSpawnLocationUnk(x, y, -1, -1, 2000, 0);
             DAT_PathFindingState.spawnUnitAndAddToTribe(playerID, playerID, count, unitType, _tribeID);

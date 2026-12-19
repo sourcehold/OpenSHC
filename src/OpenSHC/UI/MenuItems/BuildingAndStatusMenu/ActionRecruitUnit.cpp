@@ -17,7 +17,8 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00464EF0
         void BuildingAndStatusMenu::ActionRecruitUnit(int playerID, int unitType, undefined4 recruitmentBuildingID)
         {
-            if (DAT_GameState.playerDataArray[playerID].armySize + DAT_GameState.playerDataArray[playerID].count_2
+            if (DAT_GameState.playerDataArray[playerID].armySize
+                    + DAT_GameState.playerDataArray[playerID].pendingRecruitCount
                 >= DAT_GameState.mapAndTime.armySizeLimit) {
                 return;
             }

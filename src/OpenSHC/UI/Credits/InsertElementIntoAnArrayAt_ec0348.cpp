@@ -26,13 +26,13 @@ namespace UI {
             DAT_ARRAY_00ec0348[index].type = state;
             DAT_ARRAY_00ec0348[index].blendStrength = 0.0f;
             DAT_ARRAY_00ec0348[index].xSpace = xSpace;
-            DAT_ARRAY_00ec0348[index].field_0x2c = field11;
+            DAT_ARRAY_00ec0348[index].hoverGfxIndex = field11;
             DAT_ARRAY_00ec0348[index].x = x;
             DAT_ARRAY_00ec0348[index].y = y;
             DAT_ARRAY_00ec0348[index].width = width;
             DAT_ARRAY_00ec0348[index].height = height;
             DAT_ARRAY_00ec0348[index].fadeMode = fadeMode;
-            DAT_ARRAY_00ec0348[index].field_0x1c = field7;
+            DAT_ARRAY_00ec0348[index].layer = field7;
             if (fadeMode == 1) {
                 DAT_ARRAY_00ec0348[index].blendStrength = 31.0f;
             } else if (fadeMode == 2) {

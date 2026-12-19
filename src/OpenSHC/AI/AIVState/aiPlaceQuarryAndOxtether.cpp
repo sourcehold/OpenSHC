@@ -15,7 +15,7 @@ namespace AI {
     void AIVState::aiPlaceQuarryAndOxtether(int playerID)
     {
         if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(Map::M_MAPPER_QUARRY, playerID, FALSE)
-            || DAT_BuildingsState.unknownCountdown01 < 20) {
+            || DAT_BuildingsState.freeBuildingSlots < 20) {
             return;
         }
         this->findAppropriateGridLocationForResourceTypeBuilding(playerID, AIGCRT_BOULDER);

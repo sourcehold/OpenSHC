@@ -17,11 +17,13 @@ namespace Map {
                 = (short)DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[(short)graphicType1].originX;
             this->entityArray[entityID].originY
                 = (short)DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[(short)graphicType1].originY;
-            this->entityArray[entityID].unkOne_1 = (short)DAT_EntityDefinedData.field_0x8b0;
-            this->entityArray[entityID].unkThree_1 = (short)DAT_EntityDefinedData.field_0x7f8;
+            this->entityArray[entityID].ticksPerAnimationFrame
+                = (short)DAT_EntityDefinedData.ArrowTrailTicksPerAnimationFrame;
+            this->entityArray[entityID].animationFrameCount
+                = (short)DAT_EntityDefinedData.ArrowTrailAnimationFrameCount;
             if (graphicType1 == 135) {
-                this->entityArray[entityID].unkOne_1 = 1;
-                this->entityArray[entityID].unkThree_1 = 3;
+                this->entityArray[entityID].ticksPerAnimationFrame = 1;
+                this->entityArray[entityID].animationFrameCount = 3;
             }
         }
 

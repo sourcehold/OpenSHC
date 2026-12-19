@@ -36,7 +36,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00448D40
         void SingleplayerMapChoice::MenuView_SingleplayerMapChoice_Prepare()
         {
-            Menu_SingleplayerMapChoice.thousand = 0;
+            Menu_SingleplayerMapChoice.clickHighlightDuration = 0;
             DAT_MenuTextInputState.lastListClickTime = 0;
             DAT_MenuTextInputState.lastClickedListIndex = -1;
             DAT_GameSynchronyState.currentGameMode = Game::GM_SOLITARY;
@@ -45,7 +45,7 @@ namespace UI {
                 DAT_MenuTextInputState.fileListSortOrder = 0;
                 DAT_GameSynchronyState.isHost = TRUE;
                 DAT_GameSynchronyState.currentPlayerSlotID = 1;
-                DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+                DAT_GameCore.isInGame = FALSE;
                 DAT_GameSynchronyState.skirmishRelated1 = -1;
                 DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected = -1;
                 DAT_GameSynchronyState.mapName[0] = '\0';

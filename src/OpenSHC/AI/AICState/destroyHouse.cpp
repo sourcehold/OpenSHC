@@ -20,7 +20,7 @@ namespace AI {
             return FALSE;
         if (DAT_GameState.playerDataArray[playerID].currentPopulation <= 8)
             return FALSE;
-        if (DAT_GameState.playerDataArray[playerID].averagePopulationGrowthUnk <= 20)
+        if (DAT_GameState.playerDataArray[playerID].averageAvailablePeasants <= 20)
             return FALSE;
 
         int hovelID = DAT_BuildingsState.findFirstBuildingIDForPlayerAndType(playerID, Map::Buildings::BT_HOVEL);

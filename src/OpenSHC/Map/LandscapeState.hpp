@@ -36,8 +36,8 @@ namespace Map {
     // SIZE: 0x0006B700
     class LandscapeState {
     public:
-        undefined4 field_0x0; // 0x00000000 length: 4
-        undefined4 field_0x4; // 0x00000004 length: 4
+        undefined4 hideTrees; // 0x00000000 length: 4
+        undefined4 isTreeGrowthEnabled; // 0x00000004 length: 4
         undefined4 DAT_TotalOrganisms; // 0x00000008 length: 4
         int field_0xc; // 0x0000000C length: 4
         int maxTreeCount; // 0x00000010 length: 4

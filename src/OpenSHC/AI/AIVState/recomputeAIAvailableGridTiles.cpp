@@ -12,8 +12,8 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004EE830
     void AIVState::recomputeAIAvailableGridTiles(int playerID)
     {
-        DAT_GameState.playerDataArray[playerID].algoTreeCooldownUnk = -1;
-        DAT_GameState.playerDataArray[playerID].algoOasisCooldownUnk = -1;
+        DAT_GameState.playerDataArray[playerID].algoTreeCooldown = -1;
+        DAT_GameState.playerDataArray[playerID].algoOasisCooldown = -1;
         DAT_GameState.playerDataArray[playerID].algoBoulderCooldown = -1;
         DAT_GameState.playerDataArray[playerID].algoIronCooldown = -1;
         DAT_GameState.playerDataArray[playerID].algoOilCooldown = -1;
@@ -37,12 +37,12 @@ namespace AI {
         ++this->mapExtraInfo.algorithmIterationNumber;
         this->heatMapYArray[0] = campY;
         this->heatMaps[campX][campY].algorithmIterationNumber = this->mapExtraInfo.algorithmIterationNumber;
-        this->heatMaps[campX][campY].algorithmVisitCountUnk = this->visitCount;
+        this->heatMaps[campX][campY].searchDistance = this->visitCount;
 
         while (this->algAIndex != this->algBIndex) {
             int const x = this->heatMapXArray[this->algAIndex];
             int const y = this->heatMapYArray[this->algAIndex];
-            this->visitCount = this->heatMaps[x][y].algorithmVisitCountUnk;
+            this->visitCount = this->heatMaps[x][y].searchDistance;
             if (this->visitCount > 40) {
                 break;
             }
@@ -52,7 +52,7 @@ namespace AI {
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
                 uint const gridY
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
-                if (this->heatMaps[x][y].isNotNearEdgeUnk && (gridX > 79 || gridY > 79)) {
+                if (this->heatMaps[x][y].isOutsideMap && (gridX > 79 || gridY > 79)) {
                     continue;
                 }
                 if (this->heatMaps[gridX][gridY].algorithmIterationNumber
@@ -97,7 +97,7 @@ namespace AI {
                         < 12) {
                     ++DAT_GameState.playerDataArray[playerID].availableOasisGridTiles;
                 }
-                this->heatMaps[gridX][gridY].algorithmVisitCountUnk = this->visitCount + 1;
+                this->heatMaps[gridX][gridY].searchDistance = this->visitCount + 1;
                 this->heatMapXArray[this->algBIndex] = gridX;
                 this->heatMapYArray[this->algBIndex] = gridY;
                 ++this->algBIndex;
@@ -113,10 +113,10 @@ namespace AI {
 
         // allow searching right away if there is anything to find
         if (DAT_GameState.playerDataArray[playerID].availableTreeGridTiles > 0) {
-            DAT_GameState.playerDataArray[playerID].algoTreeCooldownUnk = 0;
+            DAT_GameState.playerDataArray[playerID].algoTreeCooldown = 0;
         }
         if (DAT_GameState.playerDataArray[playerID].availableOasisGridTiles > 0) {
-            DAT_GameState.playerDataArray[playerID].algoOasisCooldownUnk = 0;
+            DAT_GameState.playerDataArray[playerID].algoOasisCooldown = 0;
         }
         if (DAT_GameState.playerDataArray[playerID].availableBoulderGridTiles > 0) {
             DAT_GameState.playerDataArray[playerID].algoBoulderCooldown = 0;

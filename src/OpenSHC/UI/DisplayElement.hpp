@@ -31,7 +31,7 @@ namespace UI {
         int x_0x0; // 0x00000000 length: 4
         int y_0x4; // 0x00000004 length: 4
         DisplayElementIDInt elementID_0x8; // 0x00000008 length: 4
-        dword elementStateUnk_0xc; // 0x0000000C length: 4
+        dword elementState_0xc; // 0x0000000C length: 4
         dword activationTime_0x10; // 0x00000010 length: 4
         int displayDuration_0x14; // 0x00000014 length: 4
         DisplayElementRenderFunc* renderFunction_0x18; // 0x00000018 length: 4

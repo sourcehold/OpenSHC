@@ -17,8 +17,8 @@ namespace AI {
     int AIVState::computeAIVPlacementFit(int playerID)
     {
         int minSteps = 1000000;
-        DAT_TileMapState.buildingPlacementProperty_7 = 0;
-        DAT_TileMapState.buildingPlacementProperty_6 = 0;
+        DAT_TileMapState.allowedOnMoat = 0;
+        DAT_TileMapState.allowedOnMarsh = 0;
         DAT_TileMapState.buildingPlacementProperty_5 = 0;
         DAT_TileMapState.buildingPlacementProperty_3 = 0;
         for (int y = 0, index = 0; y < 100; ++y) {

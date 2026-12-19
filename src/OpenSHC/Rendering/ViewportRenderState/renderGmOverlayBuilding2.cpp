@@ -85,7 +85,7 @@ namespace Rendering {
                             - heightOffset - 42,
                         OpenSHC::IO::Graphics::GID_FLOAT_POP_CIRC, animationTick + 211, 0);
                 } else if (DAT_BuildingsState.buildings[buildingID].currentlyNeededEmployeeCount != 0
-                    && DAT_GameCore.field_0x108 != 0) {
+                    && DAT_GameCore.showMissingWorkerIcons != 0) {
                     DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                         DAT_TileMapState.cursorOverlayAnimationFrame + 280, screenX - 35,
                         screenY
@@ -453,7 +453,7 @@ namespace Rendering {
         }
         if (DAT_BuildingsState.buildings[buildingID].displayOwnerFlag
             && DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_OXTETHER) {
-            DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[buildingID].playerColorUnk;
+            DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[buildingID].renderColorPlayerID;
             frame = DAT_BuildingsState.buildings[buildingID].overlayImageID;
             DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
             if (frame != 0) {
@@ -540,7 +540,7 @@ namespace Rendering {
                 }
             }
         } else {
-            DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[buildingID].playerColorUnk;
+            DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[buildingID].renderColorPlayerID;
             short blendStrength = DAT_BuildingsState.buildings[buildingID].renderBlendStrength;
             DAT_CurrentlyRenderedSpriteID = (GmID)DAT_BuildingsState.buildings[buildingID].spriteID2;
             if (blendStrength != 0) {

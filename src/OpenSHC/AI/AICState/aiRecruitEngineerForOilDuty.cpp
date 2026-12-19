@@ -66,7 +66,7 @@ namespace AI {
         if (unitID == 0)
             return;
 
-        DAT_UnitsState.units[unitID].engineerRelatedUnk = 1;
+        DAT_UnitsState.units[unitID].isOilDutyEngineer = 1;
         DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_DEFENSIVE;
         DAT_TribesState.tribes[tribeID].tribeType = Tribes::AITT_ENGINEERS;
         DAT_TribesState.tribes[tribeID].tribeBehaviorType = Map::Units::STBT_0x41d;

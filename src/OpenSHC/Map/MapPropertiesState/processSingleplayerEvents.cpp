@@ -181,27 +181,27 @@ namespace Map {
                 OpenSHC::UI::Tutorial::UpdateTutorialStepAndProgress();
             }
             if (DAT_GameCore.section1095 != 1) {
-                if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated != 0) {
+                if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState != 0) {
                     if (DAT_BinkControlState.binkObjPtrArray[1] == (HBINK)0
                         && !DAT_VideoBikQueue.storedMessages_0x924) {
-                        DAT_GameState.mapAndTime.unknownCountdown01--;
+                        DAT_GameState.mapAndTime.gameEndCountdown--;
                     }
-                    if (DAT_GameState.mapAndTime.unknownCountdown01 != 0) {
+                    if (DAT_GameState.mapAndTime.gameEndCountdown != 0) {
                         return;
                     }
                     DAT_VideoBikQueue.storedMessages_0x924 = 0;
                     DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
                     DAT_MenuModalComposition2.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
                     DAT_MenuModalComposition3.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
-                    DAT_MenuTextInputState.DAT_SomeTextArrayIndex = 9;
+                    DAT_MenuTextInputState.savedTextArrayIndex = 9;
                     DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                     if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
-                        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
+                        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                             == 1) {
                             DAT_GameCore.incrementMissionProgress();
                             DAT_GameCore.section1066 = 2;
                         }
-                        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
+                        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                             == 2) {
                             DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOSTUnk, 0);
                             DAT_GameCore.section1066 = 0;
@@ -209,24 +209,23 @@ namespace Map {
                         UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                             UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
                     } else if (DAT_GameCore.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
-                        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
+                        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                             == 1) {
                             DAT_GameCore.incrementMission();
                         }
-                        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
+                        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                             == 2) {
                             DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOSTUnk, 0);
                         }
                         UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                             UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
                     } else if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk) {
-                        if (DAT_GameCore.field_0x6c) {
+                        if (DAT_GameCore.isTestingEditorMap) {
                             DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                             OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
                                 MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
                         } else {
-                            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                    .playerDeathRelated
+                            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                                 == 1) {
                                 if ((int)DAT_MapPropertiesState.SEC_U3_MapType2_1 < 2) {
                                     DAT_GameCore.switchToMenuView(UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
@@ -236,8 +235,7 @@ namespace Map {
                                     DAT_MenuTextInputState.activateModalDialogAndClearText(UI::Enums::MMT_QUIT_DIALOG);
                                 }
                             }
-                            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                    .playerDeathRelated
+                            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                                 == 2) {
                                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOSTUnk, 0);
                             }
@@ -252,11 +250,10 @@ namespace Map {
                         this->SEC_Section1080--;
                     }
                     if (DAT_GameState.mapAndTime.startOfDay) {
-                        if (DAT_GameCore.unknownAlwaysZero) {
-                            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
-                                = 1;
-                            DAT_GameCore.unknownAlwaysZero = 0;
-                            DAT_GameState.mapAndTime.unknownCountdown01 = 10;
+                        if (DAT_GameCore.forceCurrentPlayerWin) {
+                            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState = 1;
+                            DAT_GameCore.forceCurrentPlayerWin = 0;
+                            DAT_GameState.mapAndTime.gameEndCountdown = 10;
                             return;
                         }
                         _pConditionIsMet = DAT_GameState.mapAndTime.scenarioEventTimers;
@@ -411,7 +408,7 @@ namespace Map {
                                         break;
                                     case 3:
                                         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                .playerRelatedFlag
+                                                .isEnemyLordKilled
                                             != 0) {
                                             *_pConditionIsMet = 1;
                                             savedCounter++;
@@ -681,7 +678,7 @@ namespace Map {
                                                 && DAT_UnitsState.units[scratchUnk].owner
                                                     == DAT_GameSynchronyState.currentPlayerSlotID
                                                 && DAT_UnitsState.units[scratchUnk].isStalked == 0
-                                                && DAT_UnitsState.units[scratchUnk].unknownTestAgainst0_2 == 0) {
+                                                && DAT_UnitsState.units[scratchUnk].isHidden == 0) {
                                                 eventUnitType = DAT_UnitsState.units[scratchUnk].unitType;
                                                 if (eventUnitType != Map::Units::UT_E_LADDER
                                                     && (eventUnitType != Map::Units::UT_E_ENGINEER
@@ -859,7 +856,7 @@ namespace Map {
                                         }
                                         break;
                                     case 16:
-                                        if (DAT_GameState.mapAndTime.cathedralRelated1 == 1) {
+                                        if (DAT_GameState.mapAndTime.wasCathedralDestroyed == 1) {
                                             *_pConditionIsMet = 1;
                                             savedCounter++;
                                         }
@@ -925,7 +922,7 @@ namespace Map {
                                 switch (this->scenarioEvents[_eventIndex].data.scenario.scenarioEventType) {
                                 case SET_WIN_AND_MESSAGE:
                                     if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                            .playerDeathRelated
+                                            .gameEndState
                                         == 0) {
                                         for (valueUnk = _eventIndex + 1; valueUnk < this->eventsCount; valueUnk++) {
                                             if (this->scenarioEvents[valueUnk].header.tl_type == 3
@@ -956,7 +953,7 @@ namespace Map {
                                     goto sortEvents;
                                 case SET_WIN:
                                     if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                            .playerDeathRelated
+                                            .gameEndState
                                         == 0) {
                                         for (valueUnk = _eventIndex + 1; valueUnk < this->eventsCount; valueUnk++) {
                                             if (this->scenarioEvents[valueUnk].header.tl_type == 3
@@ -976,8 +973,8 @@ namespace Map {
                                                 || (DAT_GameCore.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1))
                                             || (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)) {
                                             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                .playerDeathRelated = 1;
-                                            DAT_GameState.mapAndTime.unknownCountdown01 = 240;
+                                                .gameEndState = 1;
+                                            DAT_GameState.mapAndTime.gameEndCountdown = 240;
                                             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                                                 UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 1);
                                             if ((DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType
@@ -1029,7 +1026,7 @@ namespace Map {
                                     goto sortEvents;
                                 case SET_LOSE_AND_MESSAGE:
                                     if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                            .playerDeathRelated
+                                            .gameEndState
                                         == 0) {
                                         this->scenarioEvents[_eventIndex].header.done = 0;
                                         this->scenarioEvents[_eventIndex].data.scenario.scenarioEventType = SET_LOSE;
@@ -1046,18 +1043,18 @@ namespace Map {
                                     goto sortEvents;
                                 case SET_LOSE:
                                     if ((DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                .playerDeathRelated
+                                                .gameEndState
                                             == 0)
                                         && (((DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION
                                                  || (DAT_GameCore.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1))
                                             || (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)))) {
                                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                            .playerDeathRelated = 2;
+                                            .gameEndState = 2;
                                         DAT_UnitsState.setAIControlStatusTo100000();
-                                        DAT_GameState.mapAndTime.unknownCountdown01 = 240;
+                                        DAT_GameState.mapAndTime.gameEndCountdown = 240;
                                         if ((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)
                                             && (DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE)) {
-                                            DAT_GameState.mapAndTime.unknownCountdown01 = 640;
+                                            DAT_GameState.mapAndTime.gameEndCountdown = 640;
                                         }
                                         UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                                             UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 2);
@@ -1457,7 +1454,7 @@ namespace Map {
                                         DAT_GameState.mapAndTime.eventCountdownRabbitInfestation = 1200;
                                         DAT_TribesState.spawnRabbitAtFirstFreeSpawnPoint();
                                         DAT_MinimapViewState.setSpawnMoment(
-                                            DAT_TribesState.unknownX_01, DAT_TribesState.unknownY_01);
+                                            DAT_TribesState.lastRabbitSpawnX, DAT_TribesState.lastRabbitSpawnY);
                                         /*
                                           added by script: "Rabbits are breeding at an alarming rate Liege.  Our
                                           crops   are threatened."
@@ -1521,7 +1518,7 @@ namespace Map {
                                                 DAT_MinimapViewState.setSpawnMoment(spawnX, (int)((int)(spawnY)));
                                                 valueUnk++;
                                                 DAT_TribesState.tribes[newTribeID].unknownBool02 = 0;
-                                                DAT_TribesState.tribes[newTribeID].unknownBool01 = 1;
+                                                DAT_TribesState.tribes[newTribeID].isEnraged = 1;
                                             } while (
                                                 valueUnk < this->scenarioEvents[_eventIndex].data.scenario.actionData);
                                         }
@@ -1777,7 +1774,7 @@ namespace Map {
                                     this->sortEventsByDate();
                                     break;
                                 case SET_MARRIAGE:
-                                    DAT_GameState.mapAndTime.unitLadyRelated = 1;
+                                    DAT_GameState.mapAndTime.isLadyEnabled = 1;
                                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                         .eventMarriageCountdown = 12;
                                     if (10000
@@ -1796,7 +1793,7 @@ namespace Map {
                                     this->sortEventsByDate();
                                     break;
                                 case SET_JESTER:
-                                    DAT_GameState.mapAndTime.unitJesterRelated = 1;
+                                    DAT_GameState.mapAndTime.isJesterEnabled = 1;
                                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                         .eventJesterCountdown = 48;
                                     if (10000
@@ -1974,7 +1971,7 @@ namespace Map {
                                 /*
                                   Invasion
                                  */
-                                DAT_GameState.mapAndTime.field3171_0x27a8 = 0;
+                                DAT_GameState.mapAndTime.isInvasionImminent = 0;
                                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .aiHoldBackTicks = -200;
                                 /*
@@ -2137,39 +2134,45 @@ namespace Map {
                                     conditionValueUnk = (char)_amplifiedUnitTotalForUnitType;
                                     if (_unitAIBehaviourTypeUnk == 22) {
                                         DAT_TroopValueState.attackInfo
-                                            .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][0]
+                                            .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][0]
                                             = DAT_TroopValueState.attackInfo
-                                                  .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][0]
+                                                  .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count]
+                                                                              [0]
                                             + conditionValueUnk;
                                     } else if (_unitAIBehaviourTypeUnk == 23) {
                                         DAT_TroopValueState.attackInfo
-                                            .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][1]
+                                            .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][1]
                                             = DAT_TroopValueState.attackInfo
-                                                  .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][1]
+                                                  .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count]
+                                                                              [1]
                                             + conditionValueUnk;
                                     } else if (_unitAIBehaviourTypeUnk == 19) {
                                         DAT_TroopValueState.attackInfo
-                                            .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][2]
+                                            .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][2]
                                             = DAT_TroopValueState.attackInfo
-                                                  .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][2]
+                                                  .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count]
+                                                                              [2]
                                             + conditionValueUnk;
                                     } else if (_unitAIBehaviourTypeUnk == 20) {
                                         DAT_TroopValueState.attackInfo
-                                            .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][3]
+                                            .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][3]
                                             = DAT_TroopValueState.attackInfo
-                                                  .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][3]
+                                                  .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count]
+                                                                              [3]
                                             + conditionValueUnk;
                                     } else if (_unitAIBehaviourTypeUnk == 21) {
                                         DAT_TroopValueState.attackInfo
-                                            .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][4]
+                                            .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][4]
                                             = DAT_TroopValueState.attackInfo
-                                                  .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][4]
+                                                  .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count]
+                                                                              [4]
                                             + conditionValueUnk;
                                     } else if (_unitAIBehaviourTypeUnk == 24) {
                                         DAT_TroopValueState.attackInfo
-                                            .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][8]
+                                            .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][8]
                                             = DAT_TroopValueState.attackInfo
-                                                  .someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][8]
+                                                  .attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count]
+                                                                              [8]
                                             + conditionValueUnk;
                                     } else {
                                         _spawnUnitCount = _amplifiedUnitTotalForUnitType
@@ -2181,8 +2184,9 @@ namespace Map {
                                             valueUnk = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
                                             scratchUnk = invasionTribeCount[valueUnk];
                                             invasionTribeCount[valueUnk] = scratchUnk + 1;
-                                            indexUnk = DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray
-                                                           [DAT_TroopValueState.attackInfo.inv_count];
+                                            indexUnk
+                                                = DAT_TroopValueState.attackInfo
+                                                      .attackWaveSignposts[DAT_TroopValueState.attackInfo.inv_count];
                                             DAT_TribesState.spawnUnitsIntoNewTribe(scratchUnk, _unitAIBehaviourTypeUnk,
                                                 DAT_GameState.mapAndTime.signpostsMapEdge[indexUnk][signpostIndexUnk].x,
                                                 DAT_GameState.mapAndTime.signpostsMapEdge[indexUnk][signpostIndexUnk].y,
@@ -2197,7 +2201,7 @@ namespace Map {
                                     }
                                 }
                                 valueUnk = DAT_TroopValueState.attackInfo
-                                               .unknownSignpostRelatedArray[DAT_TroopValueState.attackInfo.inv_count];
+                                               .attackWaveSignposts[DAT_TroopValueState.attackInfo.inv_count];
                                 DAT_MinimapViewState.setSpawnMoment(
                                     DAT_GameState.mapAndTime.signpostEntryData[valueUnk].x,
                                     DAT_GameState.mapAndTime.signpostEntryData[valueUnk].y);
@@ -2280,7 +2284,7 @@ namespace Map {
                             this->scenarioEvents[_eventIndex].header.pre_done = 1;
                             switch (this->scenarioEvents[_eventIndex].header.tl_type) {
                             case 1:
-                                DAT_GameState.mapAndTime.field3171_0x27a8 = 1;
+                                DAT_GameState.mapAndTime.isInvasionImminent = 1;
                                 if (DAT_GameCore.section1076 != 0) {
                                     continue;
                                 }

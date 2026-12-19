@@ -14,12 +14,12 @@ namespace Audio {
                 this->openSound(DAT_SFXDefinedData.Pointers[38].musicFile);
                 return;
             }
-            if (this->sec_Section1055_0x3274 != 15) {
+            if (this->playingMusicID != 15) {
                 this->setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_OFF);
                 return;
             }
             this->openSound(DAT_SFXDefinedData.Pointers[16].musicFile);
-            this->sec_Section1055_0x3274 = 0;
+            this->playingMusicID = 0;
         }
 
     }

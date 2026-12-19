@@ -45,27 +45,27 @@ namespace Map {
         }
 
         // The fire burns according to the owner's popularity clock
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame
             = DAT_GameState.playerDataArray[owner].vclock;
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock < 0) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
-        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock > 4000) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 4000;
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame < 0) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
+        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame > 4000) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 4000;
         }
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock
-            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock / 40 - 50;
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock < 0) {
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame
+            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame / 40 - 50;
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame < 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
-                = DAT_BuildingDefinedData
-                      .field_0xa46c[-DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock]
+                = DAT_BuildingDefinedData.CampfireSpritesLowVclock[-DAT_BuildingsState.buildings[DAT_CurrentBuildingID]
+                          .stateAnimationFrame]
                 + 51;
         } else {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
-                = DAT_BuildingDefinedData
-                      .field_0xa39c[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock];
+                = DAT_BuildingDefinedData.CampfireSpritesHighVclock[DAT_BuildingsState.buildings[DAT_CurrentBuildingID]
+                        .stateAnimationFrame];
         }
 
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x270 != 0) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].seatedPeasantCount != 0) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation == 0) {
                 if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage10 >= 40) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
@@ -78,7 +78,7 @@ namespace Map {
                 = (char)DAT_BuildingDefinedData
                       .CampGroundAnimationFrames[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex]
                 + 11;
-        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x272 != 0) {
+        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].arrivingPeasantCount != 0) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation == 0) {
                 if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage10 >= 40) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
@@ -104,10 +104,10 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage10 = 0;
         }
 
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x270 <= 1) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].seatedPeasantCount <= 1) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campStage = 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campStagePrevious = 1;
-        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x270 <= 4) {
+        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].seatedPeasantCount <= 4) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campStage = 3;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campStagePrevious = 3;
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campStage == 3) {
@@ -137,7 +137,7 @@ namespace Map {
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campStage == 5) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].timeAlive == 1) {
                 DAT_TribesState.updatePeasantSeatingAtBuilding(
-                    DAT_CurrentBuildingID, DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x270, 1);
+                    DAT_CurrentBuildingID, DAT_BuildingsState.buildings[DAT_CurrentBuildingID].seatedPeasantCount, 1);
             } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].timeAlive > 300) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].timeAlive = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress += 1;
@@ -155,7 +155,7 @@ namespace Map {
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campStage == 6) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].timeAlive == 1) {
                 DAT_TribesState.updatePeasantSeatingAtBuilding(
-                    DAT_CurrentBuildingID, DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x270, 100);
+                    DAT_CurrentBuildingID, DAT_BuildingsState.buildings[DAT_CurrentBuildingID].seatedPeasantCount, 100);
             } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].timeAlive > 80) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].timeAlive = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress += 1;
@@ -171,8 +171,8 @@ namespace Map {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campStage = nextStage;
             }
         }
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x270 = 0;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x272 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].seatedPeasantCount = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].arrivingPeasantCount = 0;
     }
 
 }

@@ -27,22 +27,22 @@ namespace Text {
         int yLineOffset = singleLineHeight;
         int whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
 
-        int alternateLineHeight = DAT_TextManagerObject.field_0x34;
+        int alternateLineHeight = DAT_TextManagerObject.lineHeightOverride;
         if (alternateLineHeight) {
             singleLineHeight = alternateLineHeight;
         }
 
-        if (DAT_TextManagerObject.field_0x30) {
+        if (DAT_TextManagerObject.isSingleLineMode) {
             whiteSpaceWidth = 0;
         }
 
-        DAT_TextManagerObject.field_0x4 = 0;
+        DAT_TextManagerObject.lastMultilineTextHeight = 0;
         if (_textLength <= 0) {
             return 0;
         }
 
         if (_widthOfWholeText <= maxWidth) {
-            DAT_TextManagerObject.field_0x4 += singleLineHeight;
+            DAT_TextManagerObject.lastMultilineTextHeight += singleLineHeight;
             if (modeUnk == 0) {
                 this->renderText(text, _textLength, _runXPos, _runYPos, color, blendStrength);
                 return _widthOfWholeText;
@@ -122,7 +122,7 @@ namespace Text {
                     yLineOffset += singleLineHeight;
                     writtenWords = 0;
 
-                    if (DAT_TextManagerObject.field_0x30) {
+                    if (DAT_TextManagerObject.isSingleLineMode) {
                         stopRenderingUnk = TRUE;
                     }
                 } while (renderedChars < wordLength && !stopRenderingUnk);
@@ -142,8 +142,8 @@ namespace Text {
                 yLineOffset += singleLineHeight;
                 writtenWords = 0;
 
-                DAT_TextManagerObject.field_0x4 += singleLineHeight;
-                if (DAT_TextManagerObject.field_0x30) {
+                DAT_TextManagerObject.lastMultilineTextHeight += singleLineHeight;
+                if (DAT_TextManagerObject.isSingleLineMode) {
                     break;
                 }
             }
@@ -162,7 +162,7 @@ namespace Text {
         }
 
         if (writtenWords != 0) {
-            DAT_TextManagerObject.field_0x4 += singleLineHeight;
+            DAT_TextManagerObject.lastMultilineTextHeight += singleLineHeight;
         }
 
         if (modeUnk == 1) {

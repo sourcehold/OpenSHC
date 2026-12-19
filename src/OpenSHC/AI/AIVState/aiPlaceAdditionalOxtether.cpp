@@ -15,11 +15,11 @@ namespace AI {
     void AIVState::aiPlaceAdditionalOxtether(int playerID)
     {
         if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(Map::M_MAPPER_OXENBASE, playerID, FALSE)
-            || DAT_BuildingsState.unknownCountdown01 < 20) {
+            || DAT_BuildingsState.freeBuildingSlots < 20) {
             return;
         }
 
-        int const quarryID = DAT_GameState.playerDataArray[playerID].highestLoadedQuarryUnk;
+        int const quarryID = DAT_GameState.playerDataArray[playerID].oxTetherTargetQuarryID;
         this->findSuitableGridLocationFittingCriteria((short)DAT_BuildingsState.buildings[quarryID].x / 5
                 + DAT_AIVDefinedData.OffsetsForFiveByFiveAreaSpotCheck[this->mapExtraInfo.algBuildingPlacementNudge % 9]
                     .x,

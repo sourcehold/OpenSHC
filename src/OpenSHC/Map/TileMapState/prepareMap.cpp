@@ -98,28 +98,24 @@ namespace Map {
         this->forceUpdateMacroLayerFlag = 1;
         this->field_0x55487c = 500;
 
-        DAT_TribesState.upgradeTribeArrayLayoutForMapVersion(
-            (PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_TroopValueState.uselessFunction((PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_UnitsState.upgradeMapFormatForUnits((PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_TileMapState.upgradeMapFormatLogicLayer(
-            (PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_BuildingsState.upgradeBuildingsForMapVersion(FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_LandscapeState.upgradeTreesAndRocksForMapVersion(
-            (PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_TribesState.upgradeMapTribesState((PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_GameState.migrateGameStateForMapVersion(
-            (PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_EntityState.handleMapVersionUpgrade((PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
+        DAT_TribesState.upgradeTribeArrayLayoutForMapVersion((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_TroopValueState.uselessFunction((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_UnitsState.upgradeMapFormatForUnits((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_TileMapState.upgradeMapFormatLogicLayer((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_BuildingsState.upgradeBuildingsForMapVersion(
+            FilePackagerObj.loadedFileVersion, (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_LandscapeState.upgradeTreesAndRocksForMapVersion((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_TribesState.upgradeMapTribesState((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_GameState.migrateGameStateForMapVersion((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_EntityState.handleMapVersionUpgrade((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
         this->recountTotalOwnedMoats();
         DAT_PathFindingState.updatePathLinkageLayerForEachBuildingAtEachTile();
         DAT_PathFindingState.updateSeparateAreaTileMap(1);
@@ -133,8 +129,8 @@ namespace Map {
         DAT_GameState.initializeGameStateAfterMapLoad();
         DAT_MapPropertiesState.sortEventsByDate();
         DAT_BuildingsState.applyVersionUpgradeAccessibilityRecompute(
-            (PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
+            (PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
         DAT_PathFindingState.updateSeparateAreaTileMap(1);
         DAT_BuildingsState.updatePathLinkageLayerForAllBuildings();
 

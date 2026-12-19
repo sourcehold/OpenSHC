@@ -19,7 +19,7 @@ namespace Map {
             if (MC_MAP_XY_LIMIT_MIN_1 < x || MC_MAP_XY_LIMIT_MIN_1 < y) {
                 return FALSE;
             }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (DAT_ViewportRenderState.validTiles[y * MC_MAP_XY_LIMIT + x] == 0) {
                 return FALSE;
             }
             int const requiredDistanceSquared = requiredDistance * requiredDistance;
@@ -32,8 +32,7 @@ namespace Map {
                 }
                 int const dx = x - DAT_UnitsState.units[enemyID].x;
                 int const dy = y - DAT_UnitsState.units[enemyID].y;
-                if (dy * dy + dx * dx < requiredDistanceSquared
-                    && DAT_UnitsState.units[enemyID].unknownTestAgainst0_2 == 0
+                if (dy * dy + dx * dx < requiredDistanceSquared && DAT_UnitsState.units[enemyID].isHidden == 0
                     && DAT_UnitsState.units[enemyID].moveRelatedFlag != 1
                     && DAT_UnitsState.units[enemyID].isStalked == 0 && DAT_UnitsState.units[enemyID].owner != 0) {
                     return TRUE;

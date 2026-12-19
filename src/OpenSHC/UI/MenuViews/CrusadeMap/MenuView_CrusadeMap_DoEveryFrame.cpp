@@ -72,7 +72,7 @@ namespace UI {
                     index = 0;
                     DWORD_00ed27a8 = timeGetTime();
                 }
-                lordFrame = DAT_MissionDefinedData.field37_0x1314[index];
+                lordFrame = DAT_MissionDefinedData.crusadeMapLordAnimationFrames[index];
             }
             if (INT_00eb9b48 > 0) {
                 lordFrame = (now - DWORD_00ed27a8) / 40;

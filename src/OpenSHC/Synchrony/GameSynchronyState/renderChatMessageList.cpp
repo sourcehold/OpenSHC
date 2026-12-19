@@ -26,7 +26,7 @@ namespace Synchrony {
         }
         int linesRendered = 0;
         DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRange(yPos - 72, yPos + 18);
-        DAT_TextManagerObject.field_0x34 = 17;
+        DAT_TextManagerObject.lineHeightOverride = 17;
         messagesBack = 0;
         do {
             if (this->DAT_ChatEventArray[this->chatMessageRenderIndex].flag == 1) {
@@ -39,7 +39,7 @@ namespace Synchrony {
                     0, 19, FALSE, value / 32 + 32);
                 char* message = this->DAT_ChatMessageArray[this->chatMessageRenderIndex];
                 value = DAT_TextManagerObject.fontSizeClassArray[19].renderMultilineTextUnk(
-                    message, 0, 0, 494 - DAT_TextManagerObject.currentXOffset_0x0, 0, 0, 1);
+                    message, 0, 0, 494 - DAT_TextManagerObject.currentXOffset, 0, 0, 1);
                 if (value > 24) {
                     value = (DAT_ButtonBackgroundBlendStrength - 32) * 32;
                     yPos -= 18;
@@ -53,9 +53,8 @@ namespace Synchrony {
                 }
                 value = (DAT_ButtonBackgroundBlendStrength - 32) * 32;
                 DAT_TextManagerObject.renderMultilineText6Unk(this->DAT_ChatMessageArray[this->chatMessageRenderIndex],
-                    DAT_TextManagerObject.currentXOffset_0x0 + 6 + xPos, yPos,
-                    494 - DAT_TextManagerObject.currentXOffset_0x0, Rendering::Colors::COL_00A2FF,
-                    Rendering::Colors::COL_003E66, 19, value / 32 + 32);
+                    DAT_TextManagerObject.currentXOffset + 6 + xPos, yPos, 494 - DAT_TextManagerObject.currentXOffset,
+                    Rendering::Colors::COL_00A2FF, Rendering::Colors::COL_003E66, 19, value / 32 + 32);
             }
             this->chatMessageRenderIndex--;
             if (this->chatMessageRenderIndex < 0) {
@@ -64,7 +63,7 @@ namespace Synchrony {
             linesRendered++;
             yPos -= 17;
         } while (linesRendered < 5 && ++messagesBack < 5);
-        DAT_TextManagerObject.field_0x34 = 0;
+        DAT_TextManagerObject.lineHeightOverride = 0;
         DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
     }
 

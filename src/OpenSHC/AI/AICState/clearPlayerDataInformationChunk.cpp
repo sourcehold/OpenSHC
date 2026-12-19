@@ -15,8 +15,7 @@ namespace AI {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[i] != -1
                 || DAT_GameSynchronyState.currentAIArray[i] == 0)
                 OpenSHC::OS::_memset(&DAT_GameState.playerDataArray[i].aiFarmIndex, 0,
-                    offsetof(Game::Player::PlayerData, monkTribeIDUnk)
-                        - offsetof(Game::Player::PlayerData, aiFarmIndex));
+                    offsetof(Game::Player::PlayerData, monkTribeID) - offsetof(Game::Player::PlayerData, aiFarmIndex));
         }
     }
 

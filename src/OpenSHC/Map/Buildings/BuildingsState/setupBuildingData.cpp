@@ -76,7 +76,7 @@ namespace Map {
             if (x > 399 || y > 399) {
                 return 0;
             }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+            if (DAT_ViewportRenderState.validTiles[y * 400 + x] == 0) {
                 return 0;
             }
 
@@ -100,7 +100,7 @@ namespace Map {
             if (sameTypeID != 0 && this->buildings[sameTypeID].sleeping) {
                 this->buildings[buildingID].sleeping = true;
             }
-            --this->unknownCountdown01;
+            --this->freeBuildingSlots;
             this->buildings[buildingID].uid = DAT_GameCore.uniqueGameObjectTracker;
             ++DAT_GameCore.uniqueGameObjectTracker;
             this->buildings[buildingID].owner = playerID;
@@ -114,7 +114,7 @@ namespace Map {
                 = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             this->buildings[buildingID].microX = x * 8;
             this->buildings[buildingID].microY = y * 8;
-            this->buildings[buildingID].terrainHeightUnk = averageHeight;
+            this->buildings[buildingID].terrainHeight = averageHeight;
 
             // Decorations use their own sprite variations
             int variation;
@@ -146,10 +146,10 @@ namespace Map {
                 variation = variationIndex;
                 this->buildings[buildingID].ffBuildingVariation = 0;
             }
-            this->buildings[buildingID].playerColorUnk = playerID_dup;
+            this->buildings[buildingID].renderColorPlayerID = playerID_dup;
             this->buildings[buildingID].buildingVariation = variation;
             this->buildings[buildingID].oldVisualActiveState = -1;
-            this->buildings[buildingID].fireRelatedRNG1 = SEC_RNG.currentNumber2;
+            this->buildings[buildingID].randomSeed = SEC_RNG.currentNumber2;
             SEC_RNG.nextRandomNumber2();
 
             // Rendering data. The store through a short pointer is load-bearing: the plain field store (the
@@ -168,7 +168,7 @@ namespace Map {
             this->buildings[buildingID].animAdvanceThrottle
                 = DAT_BuildingDefinedData.AnimAdvanceThrottles[buildingType];
             this->buildings[buildingID].animationFrame = 0;
-            this->buildings[buildingID].campgroundVclock = 0;
+            this->buildings[buildingID].stateAnimationFrame = 0;
             this->buildings[buildingID].extraAnimationFrame1 = 0;
             this->buildings[buildingID].extraAnimationFrame2 = 0;
             this->buildings[buildingID].extraAnimationFrame3 = 0;
@@ -186,15 +186,16 @@ namespace Map {
             }
             this->buildings[buildingID].currentlyNeededEmployeeCount = 0;
             this->buildings[buildingID].renderAnimation = 0;
-            this->buildings[buildingID].unknownStockpileOrSignpostRelated = 1;
+            this->buildings[buildingID].hasMiscDisplayAndAnimation = 1;
             this->buildings[buildingID].numberOfPopulationProvided
                 = DAT_BuildingDefinedData.BuildingNumberOfPopulationProvided[buildingType].shortValue;
             this->buildings[buildingID].buildingTypeBasedEmployeeCount
                 = DAT_BuildingDefinedData.EmployeeCountPerBuildingType[buildingType].shortValue;
-            this->buildings[buildingID].unknownFlag3 = DAT_BuildingDefinedData.field_0x1404[buildingType].shortValue;
+            this->buildings[buildingID].castsNoShadow
+                = DAT_BuildingDefinedData.BuildingCastsNoShadowDefaults[buildingType].shortValue;
             this->buildings[buildingID].flag1 = DAT_BuildingDefinedData.BuildingFlag1Defaults[buildingType].shortValue;
-            this->buildings[buildingID].unknownFlag4
-                = DAT_BuildingDefinedData.BuildingFlag4Defaults[buildingType].byteValue;
+            this->buildings[buildingID].isFortification
+                = DAT_BuildingDefinedData.BuildingIsFortificationDefaults[buildingType].byteValue;
             this->buildings[buildingID].flag2 = DAT_BuildingDefinedData.BuildingFlag2Defaults[buildingType].shortValue;
             this->buildings[buildingID].currentHealth = this->buildings[buildingID].maxHealth
                 = DAT_BuildingDefinedData.BuildingHP[buildingType].shortValue;
@@ -206,7 +207,7 @@ namespace Map {
             // Building type specific setup
             switch (buildingType) {
             case BT_DAIRYFARM:
-                this->field_0x10 = 3;
+                this->tileGraphicsRefreshCountdown = 3;
                 // fallthrough
             case BT_WHEATFARM:
             case BT_HOPFARM:
@@ -218,7 +219,7 @@ namespace Map {
                 this->buildings[buildingID].animationTickCounter = 50;
                 break;
             case BT_SIGNPOST:
-                this->buildings[buildingID].unknownStockpileOrSignpostRelated = 0;
+                this->buildings[buildingID].hasMiscDisplayAndAnimation = 0;
                 DAT_GameState.addSignpostToBuildingEntryData(buildingID);
                 break;
             case BT_MANORHOUSE:
@@ -240,7 +241,7 @@ namespace Map {
                     buildingID, playerID, OpenSHC::Game::Player::PDBCE_CAMPGROUND);
                 break;
             case BT_STOCKPILE:
-                this->buildings[buildingID].unknownStockpileOrSignpostRelated = 0;
+                this->buildings[buildingID].hasMiscDisplayAndAnimation = 0;
                 DAT_GameState.computeBuildingCategoryEntryPointAndDestroyEarlierBuilding(
                     buildingID, playerID, OpenSHC::Game::Player::PDBCE_STOCKPILE);
                 break;
@@ -300,7 +301,7 @@ namespace Map {
             case BT_BATTERINGRAM:
             case BT_SIEGETOWER:
             case BT_SHIELD:
-                this->buildings[buildingID].playerColorUnk = playerID;
+                this->buildings[buildingID].renderColorPlayerID = playerID;
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                     DAT_UnitsState.relayTribeInstruction(this->DAT_DraggedTileCountVerified,
                         OpenSHC::Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED, buildingID,
@@ -315,7 +316,7 @@ namespace Map {
                 break;
             case BT_HOVEL:
             case BT_HOUSE:
-                this->buildings[buildingID].maxOccupants = (this->buildings[buildingID].fireRelatedRNG1 >> 5) % 3 + 1;
+                this->buildings[buildingID].maxOccupants = (this->buildings[buildingID].randomSeed >> 5) % 3 + 1;
                 break;
             case BT_OILSMELTER:
                 DAT_GameState.computeBuildingCategoryEntryPointAndDestroyEarlierBuilding(
@@ -360,7 +361,7 @@ namespace Map {
                 {
                     int const dogID = DAT_UnitsState.spawnUnit(0, playerID,
                         this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
-                        this->buildings[buildingID].terrainHeightUnk, OpenSHC::Map::Units::UT_CAGEDOG);
+                        this->buildings[buildingID].terrainHeight, OpenSHC::Map::Units::UT_CAGEDOG);
                     if (dogID != 0) {
                         DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
                         DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
@@ -374,7 +375,7 @@ namespace Map {
                 {
                     int const dogID = DAT_UnitsState.spawnUnit(0, playerID,
                         this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
-                        this->buildings[buildingID].terrainHeightUnk, OpenSHC::Map::Units::UT_CAGEDOG);
+                        this->buildings[buildingID].terrainHeight, OpenSHC::Map::Units::UT_CAGEDOG);
                     if (dogID != 0) {
                         DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
                         DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
@@ -388,7 +389,7 @@ namespace Map {
                 {
                     int const dogID = DAT_UnitsState.spawnUnit(0, playerID,
                         this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
-                        DAT_BuildingsState.buildings[buildingID].terrainHeightUnk, OpenSHC::Map::Units::UT_CAGEDOG);
+                        DAT_BuildingsState.buildings[buildingID].terrainHeight, OpenSHC::Map::Units::UT_CAGEDOG);
                     if (dogID != 0) {
                         DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
                         DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
@@ -402,7 +403,7 @@ namespace Map {
                 {
                     int const dogID = DAT_UnitsState.spawnUnit(0, playerID,
                         this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
-                        DAT_BuildingsState.buildings[buildingID].terrainHeightUnk, OpenSHC::Map::Units::UT_CAGEDOG);
+                        DAT_BuildingsState.buildings[buildingID].terrainHeight, OpenSHC::Map::Units::UT_CAGEDOG);
                     if (dogID != 0) {
                         DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
                         DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
@@ -420,16 +421,16 @@ namespace Map {
                 break;
             case BT_OUTPOST_EUROPEAN:
             case BT_OUTPOST_ARABIAN:
-                this->buildings[buildingID].outpostRelatedUnk1 = 255;
-                this->buildings[buildingID].outpostRelatedUnk2 = 1;
-                this->buildings[buildingID].outpostRelatedUnk3 = 0;
-                this->buildings[buildingID].randomOutpostField = SEC_RNG.currentNumber2 % 2 + 6;
+                this->buildings[buildingID].enabledUnitGroupMask = 255;
+                this->buildings[buildingID].sizeSetting = 1;
+                this->buildings[buildingID].delaySetting = 0;
+                this->buildings[buildingID].garrisonTarget_OR_tetheredUnitCount = SEC_RNG.currentNumber2 % 2 + 6;
                 SEC_RNG.nextRandomNumber2();
-                this->buildings[buildingID].outpostRelatedUnk4 = 1200;
+                this->buildings[buildingID].actionTimer = 1200;
                 break;
             }
 
-            DAT_BuildingsState.field_0x18e074 = 1;
+            DAT_BuildingsState.miscDisplayLayersRebuilt = 1;
             if (this->isFearFactorBuilding(buildingID)) {
                 DAT_BuildingsState.recomputeAllFearFactors();
             }

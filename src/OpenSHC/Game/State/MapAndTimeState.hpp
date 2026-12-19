@@ -50,7 +50,7 @@ namespace Game {
             int syncedStateBase; // 0x00000194 length: 4
             int field193_0x198; // 0x00000198 length: 4
             undefined1 padding_0x19c[380]; // 0x0000019C length: 380
-            int cathedralRelated1; // 0x00000318 length: 4
+            int wasCathedralDestroyed; // 0x00000318 length: 4
             undefined1 padding_0x31c[8]; // 0x0000031C length: 8
             int week; // 0x00000324 length: 4
             int month; // 0x00000328 length: 4
@@ -62,7 +62,7 @@ namespace Game {
             int skirmishStrongWalls; // 0x00000344 length: 4
             int skirmishAlliances; // 0x00000348 length: 4
             int counterForUpdatingSeparateAreaTileMaps; // 0x0000034C length: 4
-            int totalGameTicksUnk; // 0x00000350 length: 4
+            int totalGameTicks; // 0x00000350 length: 4
             int treeSpreadCounter; // 0x00000354 length: 4
             int newOrganisms; // 0x00000358 length: 4
             int treeSpreadInterval; // 0x0000035C length: 4
@@ -70,17 +70,17 @@ namespace Game {
             BOOLEnum startOfDay; // 0x00000364 length: 4
             int skirmishFogOfWar; // 0x00000368 length: 4
             undefined1 padding_0x36c[436]; // 0x0000036C length: 436
-            XYPair somePairArray[40]; // 0x00000520 length: 320
+            XYPair spacedSearchLocations[40]; // 0x00000520 length: 320
             int startGoods[25]; // 0x00000660 length: 100
             SiegeUnitCounts siegeInformation; // 0x000006C4 length: 80
             int startingPopularity; // 0x00000714 length: 4
             undefined1 padding_0x718[4]; // 0x00000718 length: 4
             int field1363_0x71c; // 0x0000071C length: 4
             int field1364_0x720; // 0x00000720 length: 4
-            int traderRelated1; // 0x00000724 length: 4
-            int traderRelatedCounter2; // 0x00000728 length: 4
-            int traderRelatedCounter1; // 0x0000072C length: 4
-            int traderRelated2; // 0x00000730 length: 4
+            int traderStayDuration; // 0x00000724 length: 4
+            int traderSpawnInterval; // 0x00000728 length: 4
+            int traderTimer; // 0x0000072C length: 4
+            int traderState; // 0x00000730 length: 4
             int traderVisitsPlayer; // 0x00000734 length: 4
             undefined1 padding_0x738[72]; // 0x00000738 length: 72
             BuySellPair copyOfBuyAndSalesPrice[25]; // 0x00000780 length: 200
@@ -93,7 +93,7 @@ namespace Game {
             int countUpTo201; // 0x00000A50 length: 4
             undefined1 padding_0xa54[800]; // 0x00000A54 length: 800
             BOOLEnum gameOver; // 0x00000D74 length: 4
-            int unknownCountdown01; // 0x00000D78 length: 4
+            int gameEndCountdown; // 0x00000D78 length: 4
             int euroRecruitable[7]; // 0x00000D7C length: 28
             int euroRecruitableCopy_index_0; // 0x00000D98 length: 4
             int euroRecruitableCopy_index_1_b; // 0x00000D9C length: 4
@@ -113,8 +113,8 @@ namespace Game {
             short eventCountdownRabbitInfestation; // 0x00000DEC length: 2
             short animalSpawnSlotCursor; // 0x00000DEE length: 2
             Point4ShortXY lionLocationsXY[4]; // 0x00000DF0 length: 16
-            short unitLadyRelated; // 0x00000E00 length: 2
-            short unitJesterRelated; // 0x00000E02 length: 2
+            short isLadyEnabled; // 0x00000E00 length: 2
+            short isJesterEnabled; // 0x00000E02 length: 2
             short playerPopulationStatistics[9][300]; // 0x00000E04 length: 5400
             int populationIndex; // 0x0000231C length: 4
             undefined1 padding_0x2320[816]; // 0x00002320 length: 816
@@ -125,15 +125,15 @@ namespace Game {
             int field3144_0x2724[10]; // 0x00002724 length: 40
             int field3154_0x274c[10]; // 0x0000274C length: 40
             int gameEventRelatedCountdown; // 0x00002774 length: 4
-            int unk_signpostDistance; // 0x00002778 length: 4
+            int signpostNoBuildDistance; // 0x00002778 length: 4
             int wildlifeCount; // 0x0000277C length: 4
             short rabbitSpawnXY[4][2]; // 0x00002780 length: 16
-            int field3168_0x2790; // 0x00002790 length: 4
+            int camelCount; // 0x00002790 length: 4
             Point4ShortXY camelSpawnXY[4]; // 0x00002794 length: 16
-            int field3170_0x27a4; // 0x000027A4 length: 4
-            int field3171_0x27a8; // 0x000027A8 length: 4
-            int field3172_0x27ac; // 0x000027AC length: 4
-            int somePlayerID; // 0x000027B0 length: 4
+            int lionCount; // 0x000027A4 length: 4
+            int isInvasionImminent; // 0x000027A8 length: 4
+            int cageDogCount; // 0x000027AC length: 4
+            int neutralKeepPlayerID; // 0x000027B0 length: 4
             short playerIsAlive[9]; // 0x000027B4 length: 18
             short field3175_0x27c6; // 0x000027C6 length: 2
             int burningTreeCount; // 0x000027C8 length: 4
@@ -143,7 +143,7 @@ namespace Game {
             short militaryCampaignFlags; // 0x000027D6 length: 2
             short yearCopy; // 0x000027D8 length: 2
             short monthCopy; // 0x000027DA length: 2
-            short field3183_0x27dc; // 0x000027DC length: 2
+            short militaryCampaignAttackTauntPlayed; // 0x000027DC length: 2
             short field3184_0x27de; // 0x000027DE length: 2
             int skirmishNoDogs; // 0x000027E0 length: 4
             int skirmishExtremeMode; // 0x000027E4 length: 4

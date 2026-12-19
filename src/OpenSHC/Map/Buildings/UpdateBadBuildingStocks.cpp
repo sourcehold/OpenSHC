@@ -28,7 +28,7 @@ namespace Map {
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         int const buildingID = DAT_CurrentBuildingID;
         // assignment via a local stack pointer is required for a closer match
-        int* playerColorUnkPtr = &DAT_BuildingsState.buildings[buildingID].playerColorUnk;
+        int* playerColorUnkPtr = &DAT_BuildingsState.buildings[buildingID].renderColorPlayerID;
         *playerColorUnkPtr = 0;
         DAT_BuildingsState.buildings[buildingID].renderBlendStrength = 0;
         DAT_BuildingsState.updateBuildingSignpostCounter(buildingID, 1);

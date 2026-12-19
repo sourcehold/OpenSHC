@@ -14,7 +14,7 @@ namespace Map {
             this->constructorTime = timeGetTime();
             this->clans = 0;
             this->fcn_mtribe = 0;
-            this->field_0x8 = 1;
+            this->highestActiveTribeID = 1;
         }
 
         // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).

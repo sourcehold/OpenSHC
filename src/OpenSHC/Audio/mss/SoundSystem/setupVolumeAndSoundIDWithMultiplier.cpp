@@ -28,15 +28,15 @@ namespace Audio {
                 }
             }
 
-            if (soundIDInt == this->currentSoundID_0x3278) {
+            if (soundIDInt == this->pendingMusicID) {
                 return;
             }
-            this->currentSoundID_0x3278 = soundIDInt;
+            this->pendingMusicID = soundIDInt;
             int const fileVolume
                 = DAT_SFXState.getSoundVolumeForFilename(DAT_SFXDefinedData.Pointers[soundIDInt].musicFile);
             // 0x7f is the maximum volume of the MSS32 volume API.
-            this->currentSoundIDVolumeUnk_0x327c = (fileVolume * soundMultiplier) / 127;
-            this->mbr_0x3280 = 0;
+            this->pendingMusicVolume = (fileVolume * soundMultiplier) / 127;
+            this->fadeInPendingMusic = 0;
         }
 
     }

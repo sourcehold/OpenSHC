@@ -46,12 +46,12 @@ namespace Map {
                     continue;
                 }
                 if (param_4 == 0) {
-                    this->buildings[buildingID].someResourceNumber = 0;
+                    this->buildings[buildingID].previewResourceLoss = 0;
                 }
                 foundStorage = TRUE;
                 if (this->buildings[buildingID].resources[resourceType] >= amount) {
                     if (param_4 != 0) {
-                        this->buildings[buildingID].someResourceNumber = amount;
+                        this->buildings[buildingID].previewResourceLoss = amount;
                     } else {
                         this->buildings[buildingID].resources[resourceType] -= amount;
                         DAT_GameState.playerDataArray[playerID].currentResources[resourceType] -= amount;
@@ -60,7 +60,7 @@ namespace Map {
                 } else {
                     amount -= this->buildings[buildingID].resources[resourceType];
                     if (param_4 != 0) {
-                        this->buildings[buildingID].someResourceNumber
+                        this->buildings[buildingID].previewResourceLoss
                             = this->buildings[buildingID].resources[resourceType];
                     } else {
                         int const left = this->buildings[buildingID].resources[resourceType];

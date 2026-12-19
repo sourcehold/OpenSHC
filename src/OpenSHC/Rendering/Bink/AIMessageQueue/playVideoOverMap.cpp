@@ -34,7 +34,7 @@ namespace Rendering {
         {
             strcpy(this->currentMessageVfxFile_0xc, binkFileName);
             strcpy(this->currentMessageSfxFile_0x70, sfxFileName);
-            this->mbr_0x928 = this->currentMessageUnknownValue2_0xd4;
+            this->shieldPlayerID_0x928 = this->senderPlayerID_0xd4;
             DAT_MenuModalComposition2.setExtraActiveModalDialog(UI::Enums::MMT_DISPLAY_AI_LORD_MESSAGE,
                 DAT_MenuHandlerState.x + 725, DAT_WindowAndDirectDraw.resolutionY - 153);
             if (this->currentMessageVfxFile_0xc[0] != '\0') {
@@ -62,14 +62,14 @@ namespace Rendering {
                 DAT_SoundSystemState.playSoundOnStream3Unk(DAT_ResourceManager.getFileNameOfCurrentActiveResource(),
                     Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_2
                         | Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_1 | 1);
-                this->mbr_0x92c = 0;
+                this->speechFinished_0x92c = 0;
                 if (this->currentMessageVfxFile_0xc[0] != '\0'
                     && DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SPEECH_1)) {
                     DAT_BinkControlState.setBinkSndStreamAndStartTime(1, Audio::MSS::enums::SND_STR_SPEECH_1);
                 }
             }
             this->messagePlaying_0x0 = TRUE;
-            this->videoStartTimeUnk_0xd8 = timeGetTime();
+            this->videoStartTime_0xd8 = timeGetTime();
         }
 
     }

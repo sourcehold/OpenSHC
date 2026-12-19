@@ -24,18 +24,18 @@ namespace Map {
         // SIZE: 0x0000009C
         typedef struct Tree {
 
-            int animationFrameUnk; // 0x00000000 length: 4
-            short treeTypeBasedValue1; // 0x00000004 length: 2
+            int spriteFrame; // 0x00000000 length: 4
+            short treeGmID; // 0x00000004 length: 2
             undefined1 padding_0x6[2]; // 0x00000006 length: 2
             int appleTreeColorVariation; // 0x00000008 length: 4
             short gmOriginX; // 0x0000000C length: 2
             short gmOriginY; // 0x0000000E length: 2
-            int treeTypeRelated2; // 0x00000010 length: 4
-            dword field_0x14; // 0x00000014 length: 4
+            int animationFrameInterval; // 0x00000010 length: 4
+            dword lastAnimationAdvanceTime; // 0x00000014 length: 4
             int zero; // 0x00000018 length: 4
             short animationFrameIndex; // 0x0000001C length: 2
             undefined1 padding_0x1e[26]; // 0x0000001E length: 26
-            BOOLEnum flag; // 0x00000038 length: 4
+            BOOLEnum isStrongWindAnimation; // 0x00000038 length: 4
             int animationFrame2Unk; // 0x0000003C length: 4
             undefined1 padding_0x40[4]; // 0x00000040 length: 4
             TreeStateEnumShort state; // 0x00000044 length: 2
@@ -53,12 +53,12 @@ namespace Map {
             short size; // 0x0000006C length: 2
             short param_6; // 0x0000006E length: 2
             undefined1 padding_0x70[2]; // 0x00000070 length: 2
-            short stageRelated1; // 0x00000072 length: 2
-            short stageRelated2; // 0x00000074 length: 2
-            short zeroUpTo2; // 0x00000076 length: 2
-            short treeAdultHoodStageRelatedVisual3; // 0x00000078 length: 2
+            short health; // 0x00000072 length: 2
+            short maxHealth; // 0x00000074 length: 2
+            short fellState; // 0x00000076 length: 2
+            short woodChunksLeft; // 0x00000078 length: 2
             undefined2 stageRelated4; // 0x0000007A length: 2
-            short one; // 0x0000007C length: 2
+            short windLevel; // 0x0000007C length: 2
             undefined1 padding_0x7e[2]; // 0x0000007E length: 2
             int stage; // 0x00000080 length: 4
             int stageTracker; // 0x00000084 length: 4
@@ -67,8 +67,8 @@ namespace Map {
             undefined1 padding_0x8e[2]; // 0x0000008E length: 2
             int appleFarmUID; // 0x00000090 length: 4
             short hasCrow; // 0x00000094 length: 2
-            short rng200till300; // 0x00000096 length: 2
-            short field_0x98; // 0x00000098 length: 2
+            short crowCooldown; // 0x00000096 length: 2
+            short burningCountdown; // 0x00000098 length: 2
             short igniterPlayer; // 0x0000009A length: 2
 
         } Tree;

@@ -13,7 +13,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00530CF0
     BOOLEnum Units::SetStateToFreetimeWalking(int unitID, int shouldFindNewGoodThing, int substateCount)
     {
-        if (DAT_UnitsState.units[unitID].field_0x2fe != 1) {
+        if (DAT_UnitsState.units[unitID].isResting != 1) {
             return FALSE;
         }
         DAT_UnitsState.units[unitID].idle += 1;

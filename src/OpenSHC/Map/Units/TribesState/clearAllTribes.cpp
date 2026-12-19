@@ -13,7 +13,7 @@ namespace Map {
         void TribesState::clearAllTribes()
         {
             this->clans = 0;
-            this->field_0x8 = 1;
+            this->highestActiveTribeID = 1;
             this->field_0x24 = 0;
             for (OpenSHC::DAT_CurrentTribeID = 1; OpenSHC::DAT_CurrentTribeID < countof(this->tribes);
                 ++OpenSHC::DAT_CurrentTribeID) {

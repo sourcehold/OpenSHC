@@ -29,7 +29,7 @@ namespace Map {
             }
 
             if (_someLinkageResult) {
-                DAT_BuildingsState.pathLinkageKeepWasUpdatedUnk = 1;
+                DAT_BuildingsState.gatePathLinkageUpdatePending = 1;
             }
         }
 

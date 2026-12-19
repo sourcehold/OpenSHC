@@ -26,7 +26,7 @@ namespace Map {
                 // an unreachable target caps the search
                 if (x2 != -1
                     && ((uint)x2 > MC_MAP_XY_LIMIT_INCLUSIVE || (uint)y2 > MC_MAP_XY_LIMIT_INCLUSIVE
-                        || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0)
+                        || DAT_ViewportRenderState.validTiles[y2 * MC_MAP_XY_LIMIT + x2] == 0)
                     && maxIterations > 500) {
                     maxIterations = 500;
                 }

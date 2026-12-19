@@ -23,7 +23,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051CF90
         void TroopValueState::trySendMacemenTribeToAttack()
         {
-            int const playerID = DAT_TroopValueState.attackInfo.playerID_0x2c850;
+            int const playerID = DAT_TroopValueState.attackInfo.attackingPlayerID;
             if (DAT_TroopValueState.attackInfo.macemenTribeCount <= 0
                 || DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < 4 || (SEC_RNG.currentNumber2 & 7)) {
                 return;

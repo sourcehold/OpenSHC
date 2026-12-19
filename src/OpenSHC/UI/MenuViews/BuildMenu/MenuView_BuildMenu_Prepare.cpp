@@ -31,7 +31,7 @@ namespace UI {
                 && DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_SIEGETENT_SHIELD
                 && DAT_GameCore.menuTabToSwitchTo.tabType != OpenSHC::UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
                 && DAT_GameCore.menuTabToSwitchTo.tabType != OpenSHC::UI::Enums::BASMTT_SIEGETENT_SHIELD) {
-                DAT_TileMapState.shiftRelated0or3 = 0;
+                DAT_TileMapState.unitSelectionMode = 0;
                 DAT_UnitsState.unitCountOfSelection[DAT_GameSynchronyState.currentPlayerSlotID] = 0;
             }
             OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(

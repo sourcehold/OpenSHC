@@ -22,12 +22,12 @@ namespace Map {
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 8;
         if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic == OpenSHC::Map::Units::States::US_IDLEUnk) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
             return;
         }
-        DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+        DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
         int const animationCycle = DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber;
         if (animationCycle >= 17) {
             DAT_UnitHasBecomeIdle = 1;

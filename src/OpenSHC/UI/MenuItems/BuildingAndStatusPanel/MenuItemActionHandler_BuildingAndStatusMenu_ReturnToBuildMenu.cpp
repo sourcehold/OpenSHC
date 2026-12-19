@@ -28,7 +28,7 @@ namespace UI {
                 DAT_GameCore.switchToMenuView(Enums::MVT_BUILD_MENU, 0);
                 return;
             }
-            if (!DAT_ViewportRenderState.viewportState.field_0x0) {
+            if (!DAT_ViewportRenderState.viewportState.isMouseInViewport) {
                 return;
             }
             // The menu stays while the building's assembly point is being placed.

@@ -15,17 +15,17 @@ namespace Audio {
             if (DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SFX_2Unk)) {
                 return;
             }
-            DAT_SoundSystemState.streamFileVolumeNextUnk_0x48[2]
+            DAT_SoundSystemState.streamTargetVolume[2]
                 = DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk]
-                      .volumeUnk_0x28[DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk].variationIndex];
+                      .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk].variationIndex];
             if (ambientSoundIndexUnk == 5) {
                 DAT_SoundSystemState.playSoundOnSfxSoundStream2(
                     DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk]
-                        .ambientWavs_0x8[DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk].variationIndex],
+                        .ambientWavs[DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk].variationIndex],
                     50);
             } else {
                 DAT_SoundSystemState.playSoundOnSoundStream2(DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk]
-                        .ambientWavs_0x8[DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk].variationIndex]);
+                        .ambientWavs[DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk].variationIndex]);
             }
             DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk].variationIndex++;
             if (DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk].variationIndex

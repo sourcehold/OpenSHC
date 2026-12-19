@@ -56,23 +56,23 @@ namespace Map {
                     this->deleteEntity(DAT_CurrentEntityID);
                     continue;
                 }
-                if (this->entityArray[DAT_CurrentEntityID].field_0x12
-                    >= this->entityArray[DAT_CurrentEntityID].unkOne_1) {
-                    this->entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated++;
-                    this->entityArray[DAT_CurrentEntityID].field_0x12 = 0;
+                if (this->entityArray[DAT_CurrentEntityID].animationTickCounter
+                    >= this->entityArray[DAT_CurrentEntityID].ticksPerAnimationFrame) {
+                    this->entityArray[DAT_CurrentEntityID].animationFrame++;
+                    this->entityArray[DAT_CurrentEntityID].animationTickCounter = 0;
                 }
-                this->entityArray[DAT_CurrentEntityID].field_0x12++;
+                this->entityArray[DAT_CurrentEntityID].animationTickCounter++;
                 if (this->entityArray[DAT_CurrentEntityID].logicalState != Enums::ELS_ACTIVE_NO_MOVE) {
                     switch (this->entityArray[DAT_CurrentEntityID].entityType) {
                     case Map::Entities::ET_FIRE:
                         break;
                     case Map::Entities::ET_DUST_CLOUD:
                         if (this->entityArray[DAT_CurrentEntityID].unitID != 2) {
-                            if (this->entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated & 1) {
+                            if (this->entityArray[DAT_CurrentEntityID].animationFrame & 1) {
                                 this->doSomethingWithOtherEntitiesOnTile(DAT_CurrentEntityID);
                                 this->entityArray[DAT_CurrentEntityID].height++;
                                 short const stepX = this->entityArray[DAT_CurrentEntityID].startingAngle;
-                                int const frameX = this->entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+                                int const frameX = this->entityArray[DAT_CurrentEntityID].animationFrame;
                                 if (stepX < 0) {
                                     if (frameX % stepX == 0) {
                                         this->entityArray[DAT_CurrentEntityID].microX--;
@@ -80,8 +80,8 @@ namespace Map {
                                 } else if (frameX % stepX == 0) {
                                     this->entityArray[DAT_CurrentEntityID].microX++;
                                 }
-                                short const stepY = this->entityArray[DAT_CurrentEntityID].velocityUnk;
-                                int const frameY = this->entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+                                short const stepY = this->entityArray[DAT_CurrentEntityID].launchVelocity;
+                                int const frameY = this->entityArray[DAT_CurrentEntityID].animationFrame;
                                 if (stepY < 0) {
                                     if (frameY % stepY == 0) {
                                         this->entityArray[DAT_CurrentEntityID].microY--;
@@ -93,10 +93,10 @@ namespace Map {
                                 this->calculateEntityDrawOffset(DAT_CurrentEntityID);
                             }
                         } else {
-                            if (this->entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated & 1) {
+                            if (this->entityArray[DAT_CurrentEntityID].animationFrame & 1) {
                                 this->doSomethingWithOtherEntitiesOnTile(DAT_CurrentEntityID);
                                 this->entityArray[DAT_CurrentEntityID].height++;
-                                int const frameX = this->entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+                                int const frameX = this->entityArray[DAT_CurrentEntityID].animationFrame;
                                 short const stepX = this->entityArray[DAT_CurrentEntityID].startingAngle;
                                 if (stepX < 0) {
                                     if (frameX % stepX == 0) {
@@ -105,8 +105,8 @@ namespace Map {
                                 } else if (frameX % stepX == 0) {
                                     this->entityArray[DAT_CurrentEntityID].microX++;
                                 }
-                                short const stepY = this->entityArray[DAT_CurrentEntityID].velocityUnk;
-                                int const frameY = this->entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+                                short const stepY = this->entityArray[DAT_CurrentEntityID].launchVelocity;
+                                int const frameY = this->entityArray[DAT_CurrentEntityID].animationFrame;
                                 if (stepY < 0) {
                                     if (frameY % stepY == 0) {
                                         this->entityArray[DAT_CurrentEntityID].microY--;
@@ -127,20 +127,20 @@ namespace Map {
                         this->entityArray[DAT_CurrentEntityID].height++;
                         break;
                     case Map::Entities::ET_COW_POISON_CLOUD:
-                        this->entityArray[DAT_CurrentEntityID].velocityUnk++;
-                        if (this->entityArray[DAT_CurrentEntityID].velocityUnk > 30) {
+                        this->entityArray[DAT_CurrentEntityID].launchVelocity++;
+                        if (this->entityArray[DAT_CurrentEntityID].launchVelocity > 30) {
                             this->doSomethingWithOtherEntitiesOnTile(DAT_CurrentEntityID);
-                            if (this->entityArray[DAT_CurrentEntityID].velocityUnk != 1000) {
-                                this->entityArray[DAT_CurrentEntityID].graphicRotationUnk--;
-                                if ((short)this->entityArray[DAT_CurrentEntityID].graphicRotationUnk <= 0) {
-                                    this->entityArray[DAT_CurrentEntityID].graphicRotationUnk
+                            if (this->entityArray[DAT_CurrentEntityID].launchVelocity != 1000) {
+                                this->entityArray[DAT_CurrentEntityID].currentAngle--;
+                                if ((short)this->entityArray[DAT_CurrentEntityID].currentAngle <= 0) {
+                                    this->entityArray[DAT_CurrentEntityID].currentAngle
                                         = (short)(char)((*((char*)&SEC_RNG.currentNumber2 + 1)) & 0x3f);
                                     this->entityArray[DAT_CurrentEntityID].startingAngle
                                         = ((char)SEC_RNG.currentNumber2 >> 4) & 7U;
                                     SEC_RNG.nextRandomNumber2();
                                 }
                             }
-                            this->entityArray[DAT_CurrentEntityID].velocityUnk = 0;
+                            this->entityArray[DAT_CurrentEntityID].launchVelocity = 0;
                             switch (this->entityArray[DAT_CurrentEntityID].startingAngle) {
                             case 0:
                                 this->entityArray[DAT_CurrentEntityID].microY--;
@@ -194,9 +194,9 @@ namespace Map {
                         if (this->entityArray[DAT_CurrentEntityID].screenDirection < 0) {
                             this->entityArray[DAT_CurrentEntityID].screenDirection += 16;
                         }
-                        if (this->entityArray[DAT_CurrentEntityID].speedUnk != 0.0
+                        if (this->entityArray[DAT_CurrentEntityID].flightTime != 0.0
                             && this->entityArray[DAT_CurrentEntityID].gmLookupValue != 0
-                            && this->entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround == 0) {
+                            && this->entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter == 0) {
                             if (this->entityArray[DAT_CurrentEntityID].gmLookupValue != 3) {
                                 this->spawnEntityEffect2(this->entityArray[DAT_CurrentEntityID].microX,
                                     this->entityArray[DAT_CurrentEntityID].microY,
@@ -211,7 +211,7 @@ namespace Map {
                                     this->entityArray[DAT_CurrentEntityID].graphicType2);
                             }
                         }
-                        if (this->entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround == 0) {
+                        if (this->entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter == 0) {
                             this->moveProjectileEntity(DAT_CurrentEntityID);
                         }
                     }
@@ -219,7 +219,7 @@ namespace Map {
                 ((void (*)())
                         DAT_EntityDefinedData.EntityCallbacks[this->entityArray[DAT_CurrentEntityID].entityType])();
                 if (this->entityArray[DAT_CurrentEntityID].entityType == Map::Entities::ET_SEAGULLUnk) {
-                    this->processSeaGulls(this->entityArray[DAT_CurrentEntityID].unitID_OR_seaGullID);
+                    this->processSeaGulls(this->entityArray[DAT_CurrentEntityID].shooterUnitID_OR_seagullID);
                 }
             }
             this->maxEntityCount = newMaxEntityCount;

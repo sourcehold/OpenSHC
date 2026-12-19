@@ -79,7 +79,7 @@ namespace UI {
                     DAT_MissionDefinedData.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
             }
             if (INT_00ed27bc == 1) {
-                DAT_TextManagerObject.field_0x24 = 1;
+                DAT_TextManagerObject.firstCharIconEnabled = 1;
                 // "Briefing"
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MISSION_BUTTONS, 6),
@@ -102,23 +102,23 @@ namespace UI {
                     if (DAT_GameCore.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
                         hintSection = (eTextSections)(mission + DE::SHCDE::TEXT_MISSION15_HINTS);
                         // one entry per economic mission (33 .. 37)
-                        hintCount = DAT_MissionDefinedData.field_0xae4[mission - 33];
+                        hintCount = DAT_MissionDefinedData.economicMissionHintCounts[mission - 33];
                     } else {
                         hintCount = DAT_MissionDefinedData.MissionHintCounts[mission - 1];
                         hintSection
                             = (eTextSections)(mission * 4 + (DE::SHCDE::TEXT_TUTORIAL_BUTTONS | DE::SHCDE::TEXT_GOODS));
                     }
                     int y = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 50;
-                    DAT_TextManagerObject.field_0x24 = 1;
+                    DAT_TextManagerObject.firstCharIconEnabled = 1;
                     DAT_TextManagerObject.renderText2(DE::SHCDE::TEXT_HINTS, 1,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30, y, Text::TTA_LEFT,
                         Rendering::Colors::COL_CCFAFF, 17, FALSE);
                     y += 30;
                     DAT_TextManagerObject.renderMultilineText2Unk(hintSection, 1,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40, y, 720, Rendering::Colors::COL_C2F0EB, 18);
-                    y += DAT_TextManagerObject.field_0x4 + 30;
+                    y += DAT_TextManagerObject.lastMultilineTextHeight + 30;
                     if (hintCount > 0) {
-                        DAT_TextManagerObject.field_0x24 = 1;
+                        DAT_TextManagerObject.firstCharIconEnabled = 1;
                         // "Hints"
                         if (hintCount == 1) {
                             DAT_TextManagerObject.renderText2(DE::SHCDE::TEXT_HINTS, 3,
@@ -151,7 +151,7 @@ namespace UI {
                             }
                             DAT_TextManagerObject.renderMultilineText2Unk(
                                 hintSection, i + 2, textX, y, 695, Rendering::Colors::COL_C2F0EB, 18);
-                            y += DAT_TextManagerObject.field_0x4;
+                            y += DAT_TextManagerObject.lastMultilineTextHeight;
                         }
                     }
                 }

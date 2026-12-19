@@ -75,7 +75,7 @@ namespace UI {
             }
             int iconsWidth = 0;
             uint color;
-            if (DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[DAT_MenuTextInputState
+            if (DAT_GameSynchronyState.mapAvailabilityArray[DAT_MenuTextInputState
                         .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset + row]]
                 <= 0) {
                 color = OpenSHC::Rendering::Colors::COL_7F7F7F;
@@ -113,7 +113,7 @@ namespace UI {
                 char* const loadedName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
                         .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset + row]);
                 char* const mapName = OpenSHC::Global::GetStringBasedOnHardcodedMaps(loadedName, &descriptionGroup);
-                DAT_TextManagerObject.field_0x30 = 1;
+                DAT_TextManagerObject.isSingleLineMode = 1;
                 DAT_TextManagerObject.renderMultilineText5Unk(mapName, DAT_ButtonX + 44 + iconsWidth, DAT_ButtonY + 3,
                     150 - iconsWidth, color, 18, (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 return;
@@ -121,7 +121,7 @@ namespace UI {
             char* const loadedName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_MenuTextInputState
                     .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset + row]);
             char* const mapName = OpenSHC::Global::GetStringBasedOnHardcodedMaps(loadedName, &descriptionGroup);
-            DAT_TextManagerObject.field_0x30 = 1;
+            DAT_TextManagerObject.isSingleLineMode = 1;
             DAT_TextManagerObject.renderMultilineText5Unk(mapName, DAT_ButtonX + 24 + iconsWidth, DAT_ButtonY + 3,
                 170 - iconsWidth, color, 18, (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
         }

@@ -13,68 +13,64 @@ namespace Audio {
         void SoundSystem::playSoundStreamUnk(
             SHC_SoundStream sndStreamIndex, char* filename, SoundFlagsAndLoopCount flagsAndLoopCount)
         {
-            if (!this->waveOutOpenUnk_0x8) {
+            if (!this->isWaveOutOpen) {
                 return;
             }
 
             if (flagsAndLoopCount & FLAG_SOUND_UNKNOWN_FLAG_2) {
-                this->streamFlagsUnkAndLoopCount_0x34[sndStreamIndex] = 1;
+                this->streamFlagsAndLoopCount[sndStreamIndex] = 1;
             }
             this->endSoundStream(sndStreamIndex);
 
-            if (!this->soundActiveUnk_0x0 || DAT_WindowAndDirectDraw.isNotProcessingInputEvents
-                || !DAT_WindowAndDirectDraw.gameFocused || this->streamActiveUnk_0x20[sndStreamIndex]) {
+            if (!this->isSoundEnabled || DAT_WindowAndDirectDraw.isNotProcessingInputEvents
+                || !DAT_WindowAndDirectDraw.gameFocused || this->isStreamActive[sndStreamIndex]) {
                 return;
             }
 
             if (sndStreamIndex == enums::SND_STR_MUSIC) {
-                AIL_init_sample(this->musicSampleUnk_0x170);
-                AIL_set_sample_type(this->musicSampleUnk_0x170, DIG_F_STEREO_16, 0);
-                AIL_set_sample_playback_rate(this->musicSampleUnk_0x170, 22050);
-                AIL_set_sample_pan(this->musicSampleUnk_0x170, 64);
-                AIL_set_sample_volume(this->musicSampleUnk_0x170,
-                    (this->streamVolume[sndStreamIndex] * this->streamFileVolumeNextUnk_0x48[sndStreamIndex]) / 100);
-                this->streamFileVolumeCurrentUnk_0x5c[sndStreamIndex]
-                    = this->streamFileVolumeNextUnk_0x48[sndStreamIndex];
-                this->musicSampleFileHandleUnk_0x174 = OS::_ucrt_open(filename, _O_BINARY, 0);
-                this->streamFlagsUnkAndLoopCount_0x34[sndStreamIndex] = flagsAndLoopCount;
-                this->mbr_0x188 = 0;
-                if (this->musicSampleFileHandleUnk_0x174 == -1) {
+                AIL_init_sample(this->musicSample);
+                AIL_set_sample_type(this->musicSample, DIG_F_STEREO_16, 0);
+                AIL_set_sample_playback_rate(this->musicSample, 22050);
+                AIL_set_sample_pan(this->musicSample, 64);
+                AIL_set_sample_volume(this->musicSample,
+                    (this->streamVolume[sndStreamIndex] * this->streamTargetVolume[sndStreamIndex]) / 100);
+                this->streamAppliedVolume[sndStreamIndex] = this->streamTargetVolume[sndStreamIndex];
+                this->currentMusicFileHandle = OS::_ucrt_open(filename, _O_BINARY, 0);
+                this->streamFlagsAndLoopCount[sndStreamIndex] = flagsAndLoopCount;
+                this->isMusicStopped = 0;
+                if (this->currentMusicFileHandle == -1) {
                     return;
                 }
                 this->playMusicUnk();
                 this->playMusicUnk();
-                this->streamActiveUnk_0x20[sndStreamIndex] = true;
+                this->isStreamActive[sndStreamIndex] = true;
                 return;
             }
 
-            this->stream_0xc[sndStreamIndex] = AIL_open_stream(this->digSndDriver_0x4, filename, 0);
-            if (!this->stream_0xc[sndStreamIndex]) {
+            this->streams[sndStreamIndex] = AIL_open_stream(this->digitalDriver, filename, 0);
+            if (!this->streams[sndStreamIndex]) {
                 return;
             }
 
-            this->streamActiveUnk_0x20[sndStreamIndex] = true;
-            this->streamFlagsUnkAndLoopCount_0x34[sndStreamIndex] = flagsAndLoopCount;
+            this->isStreamActive[sndStreamIndex] = true;
+            this->streamFlagsAndLoopCount[sndStreamIndex] = flagsAndLoopCount;
             // "!sndStreamIndex" was required to get the full byte match. This might indicate that instead of using "0"
             // directly to refer to the first/music stream, the just negate the given stream index, which is always 0.
             // It might be a coincidence or the current re-implementation of this method lacks some other pattern, but
             // it works for now and could be something to consider should other behaviors like this show up.
-            if ((flagsAndLoopCount & FLAG_SOUND_UNKNOWN_FLAG_1) && this->streamActiveUnk_0x20[!sndStreamIndex]) {
-                AIL_set_sample_volume(this->musicSampleUnk_0x170,
-                    this->streamVolume[!sndStreamIndex] * (this->streamFileVolumeNextUnk_0x48[!sndStreamIndex] / 2)
-                        / 100);
-                this->streamFileVolumeCurrentUnk_0x5c[!sndStreamIndex]
-                    = this->streamFileVolumeNextUnk_0x48[!sndStreamIndex] / 2;
+            if ((flagsAndLoopCount & FLAG_SOUND_UNKNOWN_FLAG_1) && this->isStreamActive[!sndStreamIndex]) {
+                AIL_set_sample_volume(this->musicSample,
+                    this->streamVolume[!sndStreamIndex] * (this->streamTargetVolume[!sndStreamIndex] / 2) / 100);
+                this->streamAppliedVolume[!sndStreamIndex] = this->streamTargetVolume[!sndStreamIndex] / 2;
             }
             if (flagsAndLoopCount & (FLAG_SOUND_UNKNOWN_FLAG_2 | FLAG_SOUND_UNINTERRUPTABLE)) {
                 flagsAndLoopCount = 1;
             }
-            AIL_set_stream_volume(this->stream_0xc[sndStreamIndex],
-                (this->streamVolume[sndStreamIndex] * this->streamFileVolumeNextUnk_0x48[sndStreamIndex]) / 100);
-            this->streamFileVolumeCurrentUnk_0x5c[sndStreamIndex] = this->streamFileVolumeNextUnk_0x48[sndStreamIndex];
-            AIL_set_stream_loop_count(
-                this->stream_0xc[sndStreamIndex], flagsAndLoopCount & FLAG_SOUND_LOOP_COUNT_FIELD);
-            AIL_start_stream(this->stream_0xc[sndStreamIndex]);
+            AIL_set_stream_volume(this->streams[sndStreamIndex],
+                (this->streamVolume[sndStreamIndex] * this->streamTargetVolume[sndStreamIndex]) / 100);
+            this->streamAppliedVolume[sndStreamIndex] = this->streamTargetVolume[sndStreamIndex];
+            AIL_set_stream_loop_count(this->streams[sndStreamIndex], flagsAndLoopCount & FLAG_SOUND_LOOP_COUNT_FIELD);
+            AIL_start_stream(this->streams[sndStreamIndex]);
         }
 
     }

@@ -81,7 +81,7 @@ namespace UI {
                 char speechPath[32];
                 // "%s%s", "fx\\speech\\"
                 OpenSHC::OS::_sprintf(speechPath, s__s_s_005aa800, s_fx_speech__005a64cc,
-                    DAT_MissionAestheticsDefinedData.field_0x41e4[DAT_00df556c++][0]);
+                    DAT_MissionAestheticsDefinedData.tutorialSpeechFileNames[DAT_00df556c++][0]);
                 DAT_SoundSystemState.playAmbientStreamWithLoop(speechPath);
                 // after the last speech, 39, it plays 36 to 39 again
                 if (DAT_00df556c > 39) {

@@ -28,7 +28,8 @@ namespace UI {
             DAT_TextManagerObject.renderNumber2(
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .availablePeasantsOrHousedPeasants
-                    - DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].count,
+                    - DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                        .unrecruitablePeasantCount,
                 DAT_ButtonX, DAT_ButtonY, Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
         }
 

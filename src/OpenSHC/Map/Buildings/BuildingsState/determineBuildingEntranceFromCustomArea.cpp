@@ -60,7 +60,7 @@ namespace Map {
             }
             this->buildings[buildingID].buildingEntryX = 0;
             this->buildings[buildingID].buildingEntryY = 0;
-            int const height = this->buildings[buildingID].terrainHeightUnk;
+            int const height = this->buildings[buildingID].terrainHeight;
 
             // Tiles next to the building.
             // Matching note: the three searches share one counter; a counter per for loop changes the stack slots
@@ -112,7 +112,8 @@ namespace Map {
                         || DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                playerID, areaFrom, DAT_TileMapState.PathConnectionLayer[tile], 0)
                             != 0
-                        || DAT_BuildingDefinedData.ABuildingTypeValueArray[this->buildings[buildingID].buildingType])
+                        || DAT_BuildingDefinedData
+                            .BuildingExemptFromReachabilityCheck[this->buildings[buildingID].buildingType])
                     && ++found >= param_2) {
                     this->buildings[buildingID].buildingEntryX
                         = this->DAT_TempXOffset - param_3 + this->buildings[buildingID].x;

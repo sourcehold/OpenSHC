@@ -19,7 +19,7 @@ namespace Synchrony {
             DAT_GameCore.gameSpeedLevel = gameSpeed;
         }
         // compared with TRUE: the original compares with 1 (a truth test loses the match)
-        if (DAT_GameCore.currentlyInGameUnk_0xa4 != TRUE) {
+        if (DAT_GameCore.isInGame != TRUE) {
             return 0;
         }
         if (this->DAT_GameHalted) {
@@ -27,7 +27,7 @@ namespace Synchrony {
         }
         if ((this->currentGameMode == Game::GM_SOLITARY)
             || (this->currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER)) {
-            this->mapTimeInTicksSinglePlayer = DAT_GameCore.mapTimeInTicks;
+            this->maxPlayerMapTime = DAT_GameCore.mapTimeInTicks;
         } else {
             // Calculate multiplayer game speed.
             DAT_GameCore.gameSpeedMultiplicator = 1;
@@ -42,11 +42,11 @@ namespace Synchrony {
                 if (this->ticksAheadOfSlowestPlayer > 0) {
                     DAT_GameSynchronyState.relativeTickTime = this->ticksAheadOfSlowestPlayer;
                     if (this->ticksAheadOfSlowestPlayer > this->commandDelay + 75) {
-                        if ((int)this->unknownIncrementBy40_01 < 1) {
-                            this->unknownIncrementBy40_01 = 1;
+                        if ((int)this->farAheadGameSpeed < 1) {
+                            this->farAheadGameSpeed = 1;
                         }
-                        gameSpeed = (int)this->unknownIncrementBy40_01;
-                        if ((int)this->unknownIncrementBy40_01 > this->skirmishGameSpeedLevel) {
+                        gameSpeed = (int)this->farAheadGameSpeed;
+                        if ((int)this->farAheadGameSpeed > this->skirmishGameSpeedLevel) {
                             gameSpeed = this->skirmishGameSpeedLevel;
                         }
                     } else if (this->ticksAheadOfSlowestPlayer > 5) {

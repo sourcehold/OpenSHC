@@ -22,7 +22,7 @@ namespace Map {
             if (_tribeID <= 0) {
                 return 0;
             }
-            this->tribes[_tribeID].someIndex = 0;
+            this->tribes[_tribeID].destinationIndex = 0;
             this->tribes[_tribeID].attackWave = 0;
             this->tribes[_tribeID].tribeType = tribeType;
             DAT_PathFindingState.findSuitableSpawnLocationUnk(aroundX, aroundY, -1, -1, 2000, 0);

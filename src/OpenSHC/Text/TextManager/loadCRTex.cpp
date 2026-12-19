@@ -19,7 +19,7 @@ namespace Text {
     void TextManager::loadCRTex()
     {
         this->codePage = WindowsHelper::Enums::CP_WINDOWS_1252;
-        this->field_0x14 = 1;
+        this->isGlyphBoxHidden = 1;
         this->helpTextLinkActive = FALSE;
         this->textSurfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
         this->field_0x1348 = 0;
@@ -31,11 +31,11 @@ namespace Text {
         LPWSTR wideText = (LPWSTR)OS::_malloc(702000);
         OS::_ucrt_read(file, wideText, 702000);
         DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(this->textStart, wideText, 351000);
-        this->alternativeCodePageUsedUnk = FALSE;
+        this->isAlternativeCodePage = FALSE;
         this->gameLanguage = GL_ENGLISH;
         if (OS::__stricmp(s_polish_005a632c, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0)) == 0) {
             this->codePage = WindowsHelper::Enums::CP_WINDOWS_1250;
-            this->alternativeCodePageUsedUnk = TRUE;
+            this->isAlternativeCodePage = TRUE;
             DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(this->textStart, wideText, 351000);
             this->gameLanguage = GL_POLISH;
         } else if (OS::__stricmp(s_english_005a6324, this->getTextStringInGroupAtOffset(DE::SHCDE::TEXT_LANGUAGE, 0))
@@ -58,11 +58,11 @@ namespace Text {
         }
         OS::_ucrt_close(file);
         this->field_0x1348 = 1;
-        this->field_0x24 = 0;
-        this->field_0x28 = 0;
+        this->firstCharIconEnabled = 0;
+        this->firstCharIconSpacingEnabled = 0;
         DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->field_0x1334), 0, this->field_0x1334);
         this->resetTextClipRange();
-        this->field_0x34 = 0;
+        this->lineHeightOverride = 0;
     }
 
 }

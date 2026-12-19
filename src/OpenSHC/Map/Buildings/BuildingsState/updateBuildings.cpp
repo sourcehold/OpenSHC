@@ -84,12 +84,12 @@ namespace Map {
                 }
                 ++this->buildings[DAT_CurrentBuildingID].timeAlive;
                 int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
-                if (this->buildings[DAT_CurrentBuildingID].idleTimerUnk != 0) {
+                if (this->buildings[DAT_CurrentBuildingID].workerLossCountdown != 0) {
                     if (DAT_GameSynchronyState.currentPlayerFullIDArray[owner] == -1
                         && DAT_GameSynchronyState.currentAIArray[owner] != 0) {
-                        --this->buildings[DAT_CurrentBuildingID].idleTimerUnk;
+                        --this->buildings[DAT_CurrentBuildingID].workerLossCountdown;
                     } else {
-                        this->buildings[DAT_CurrentBuildingID].idleTimerUnk = 0;
+                        this->buildings[DAT_CurrentBuildingID].workerLossCountdown = 0;
                     }
                 }
                 this->updateNeededEmployeeCount(DAT_CurrentBuildingID);
@@ -105,7 +105,8 @@ namespace Map {
                     continue;
                 }
 
-                if (DAT_TileMapState.refreshRelatedTwo != 0 && this->buildings[DAT_CurrentBuildingID].gfxOffset != 0) {
+                if (DAT_TileMapState.viewHeightChangeState != 0
+                    && this->buildings[DAT_CurrentBuildingID].gfxOffset != 0) {
                     DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
                 }
 
@@ -162,11 +163,11 @@ namespace Map {
                 }
             }
 
-            this->field_0x18e024 = 0;
-            this->field_0x18e074 = 0;
-            this->unknownCountdown01 = countof(this->buildings) - this->structCount;
-            if (this->field_0x10 > 0) {
-                --this->field_0x10;
+            this->refreshAllFieldTiles = 0;
+            this->miscDisplayLayersRebuilt = 0;
+            this->freeBuildingSlots = countof(this->buildings) - this->structCount;
+            if (this->tileGraphicsRefreshCountdown > 0) {
+                --this->tileGraphicsRefreshCountdown;
             }
         }
 

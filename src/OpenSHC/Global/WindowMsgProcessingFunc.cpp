@@ -201,7 +201,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             DAT_MouseState.resetMouseState2();
             DAT_MouseState.storeXYAndResetMouseState();
         }
-        DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
+        DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
         break;
     case WM_DISPLAYCHANGE:
         DAT_WindowAndDirectDraw.depthBitsPerPixel = wParam;
@@ -239,10 +239,10 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         EndPaint(windowHandle, &_paintstruct);
         _paintInGameMenuCheck = DAT_GameCore.getAreWeInAInGameMenu();
         if (!_paintInGameMenuCheck) {
-            DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+            DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
             DAT_WindowAndDirectDraw.renderBltAndFlip(1);
         }
-        DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+        DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
         DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
         break;
     case WM_DESTROY:
@@ -366,12 +366,12 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 /*
                   zoom
                  */
-                if (DAT_ViewportRenderState.viewportState.isZoomedOutUnk) {
+                if (DAT_ViewportRenderState.viewportState.isZoomedOut) {
                     DAT_ViewportRenderState.resetupViewport(0);
                 } else {
                     DAT_ViewportRenderState.resetupViewport(1);
                 }
-                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+                DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
                 DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
             }
             if ((DAT_GameCore.gameMode_2 != Game::GM_SKIRMISH_AND_MULTIPLAYER)
@@ -472,8 +472,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
              */
             if (DAT_ModifierKeyState.shift) {
                 if (((((DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY)
-                          || (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                  .playerDeathRelated
+                          || (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                               == 0))
                          && (DAT_GameCore.gameMode_2 != Game::GM_EDITOR))
                         && ((
@@ -483,7 +482,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                                      || (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU))))
                                 && ((DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY
                                     || (DAT_GameSynchronyState.isHost))))
-                            && (!DAT_GameCore.field_0x6c))))
+                            && (!DAT_GameCore.isTestingEditorMap))))
                     && (DAT_GameCore.gameMode_2 != Game::GM_CRUSADER_TUTORIAL)) {
                     DAT_MenuTextInputState.loadOrSaveGame(10);
                 }
@@ -496,8 +495,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
              */
             if (DAT_ModifierKeyState.shift) {
                 if ((((DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY)
-                         || (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                 .playerDeathRelated
+                         || (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                              == 0))
                         && ((DAT_GameCore.gameMode_2 != Game::GM_EDITOR
                             && ((DAT_GameCore.gameMode_2 != Game::GM_SIEGE_THAT
@@ -505,7 +503,8 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     && ((DAT_GameCore.currentMenuViewType == UI::Enums::MVT_BUILD_MENU
                         || (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU)))) {
                     if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
-                        if ((!DAT_GameCore.field_0x6c) && (DAT_GameCore.gameMode_2 != Game::GM_CRUSADER_TUTORIAL)) {
+                        if ((!DAT_GameCore.isTestingEditorMap)
+                            && (DAT_GameCore.gameMode_2 != Game::GM_CRUSADER_TUTORIAL)) {
                             DAT_MenuTextInputState.loadOrSaveGame(9);
                         }
                     } else if (DAT_GameSynchronyState.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER) {
@@ -978,12 +977,12 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 || (DAT_MenuModalComposition1.activeModalDialogID != UI::Enums::MMT_NONE))
                 break;
             if (DAT_ModifierKeyState.shift) {
-                if (DAT_GameCore.field_0x2364 != -1) {
-                    DAT_ViewportRenderState.focusOnTile(DAT_GameCore.field_0x2364);
+                if (DAT_GameCore.viewportFocusBeforeTunnelersGuildHotkey != -1) {
+                    DAT_ViewportRenderState.focusOnTile(DAT_GameCore.viewportFocusBeforeTunnelersGuildHotkey);
                     if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
                         DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILD_MENU, 0);
                     }
-                    DAT_GameCore.field_0x2364 = -1;
+                    DAT_GameCore.viewportFocusBeforeTunnelersGuildHotkey = -1;
                 }
             } else if (DAT_ModifierKeyState.ctrl) {
                 int const buildingID = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -997,7 +996,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                                   .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                                   .id;
                 if (_buildingID) {
-                    DAT_GameCore.field_0x2364 = OpenSHC::Global::ViewportBasedTileNumber();
+                    DAT_GameCore.viewportFocusBeforeTunnelersGuildHotkey = OpenSHC::Global::ViewportBasedTileNumber();
                     _buildingY = DAT_BuildingsState.buildings[_buildingID].y;
                     _buildingX = DAT_BuildingsState.buildings[_buildingID].x;
                     DAT_ViewportRenderState.focusOnCoordinate((short)_buildingX + 2, (int)((short)_buildingY + 2));
@@ -1141,7 +1140,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (((inGameMenu) && (DAT_MenuModalComposition1.activeModalDialogID == UI::Enums::MMT_NONE))
                 && (!DAT_MouseState.rightClickState)) {
                 DAT_TileMapState.triggerLoweredView(3);
-                DAT_ModifierKeyState.v = 1;
+                DAT_ModifierKeyState.isVKeyDown = 1;
             }
             break;
         case 'Z':
@@ -1152,12 +1151,12 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     || (DAT_MenuModalComposition1.activeModalDialogID != UI::Enums::MMT_NONE))
                 || (DAT_MouseState.rightClickState))
                 break;
-            if (DAT_ViewportRenderState.viewportState.isZoomedOutUnk) {
+            if (DAT_ViewportRenderState.viewportState.isZoomedOut) {
                 DAT_ViewportRenderState.resetupViewport(0);
             } else {
                 DAT_ViewportRenderState.resetupViewport(1);
             }
-            DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+            DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
             break;
         case 'Q':
@@ -1227,7 +1226,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         goto numberKeys;
                     }
                     _currentSelectionID = DAT_TribesState.DAT_CurrentTribeID;
-                    if (((_currentSelectionID) && (DAT_TileMapState.shiftRelated0or3 == 1))
+                    if (((_currentSelectionID) && (DAT_TileMapState.unitSelectionMode == 1))
                         && (DAT_TribesState.DAT_CurrentTribeID)) {
                         DAT_GameState.clearTribeHotKey(wParam - '0');
                         DAT_GameState.assignSelectionToKey(wParam - '0', _currentSelectionID);
@@ -1331,9 +1330,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             }
                             DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM;
                             DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILD_MENU, 0);
-                            DAT_TileMapState.shiftRelated0or3 = 1;
+                            DAT_TileMapState.unitSelectionMode = 1;
                             DAT_UnitsState.pendingUnitControlMode = TRUE;
-                            DAT_UnitsState.unitControlsRelated = 1;
+                            DAT_UnitsState.unitControlMode = 1;
                             DAT_UnitsState.hasEngineerSelected = FALSE;
                             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
                         }
@@ -1595,9 +1594,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     = *(XYPairShort*)(DAT_ViewportRenderState.screenPointToTileNumber
                         + (DAT_ViewportRenderState.viewportState.viewportX / 32)
                         + (DAT_ViewportRenderState.viewportState.viewportY / 16
-                              + DAT_ViewportRenderState.viewportState.mbr_0xb0 / 2)
+                              + DAT_ViewportRenderState.viewportState.screenCenterRowOffset / 2)
                             * 401
-                        + DAT_ViewportRenderState.viewportState.mbr_0xac + _screenOffset);
+                        + DAT_ViewportRenderState.viewportState.screenCenterColumnOffset + _screenOffset);
             } else {
                 _tile = DAT_GameState.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6];
                 if (*(int*)&_tile >= 0) {

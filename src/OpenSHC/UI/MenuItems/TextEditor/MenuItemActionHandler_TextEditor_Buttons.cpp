@@ -50,8 +50,8 @@ namespace UI {
             }
             case -3:
                 if (DAT_TextEditorState.useAlternateHelpTab) {
-                    if (DAT_TextEditorState.field_0x23964 >= 0) {
-                        DAT_TextEditorState.activeHelpHotspotIndex = DAT_TextEditorState.field_0x23964;
+                    if (DAT_TextEditorState.hoveredTextIndex >= 0) {
+                        DAT_TextEditorState.activeHelpHotspotIndex = DAT_TextEditorState.hoveredTextIndex;
                     }
                 } else if (DAT_TextEditorState.currentLinkId >= 0) {
                     DAT_TextEditorState.openUnusedHelpTextEditorDialog(DAT_TextEditorState.currentLinkId);
@@ -74,7 +74,7 @@ namespace UI {
                 DAT_TextEditorState.graphicFileCount = 0;
                 DAT_TextEditorState.helpContentScrollOffsetY = 0;
                 DAT_TextEditorState.topVisibleLineIndex = -1;
-                *DAT_TextEditorState.DAT_PointerToTemporaryTextMemory = L'\0';
+                *DAT_TextEditorState.helpTextBuffer = L'\0';
                 DAT_TextEditorState.initializeAndLayoutHelpText();
                 break;
             case 3:
@@ -118,15 +118,12 @@ namespace UI {
                             = DAT_TextEditorState.findOrAddHelpGraphicName(DAT_ResourceManager.strFileTitle);
                         DAT_TextEditorState.loadHelpSectionGraphics();
                         DAT_TextEditorState.helpToken_insertSpaceForHelpTextToken(OpenSHC::Text::Enums::HTT_PIC);
-                        DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                             = (WCHAR)OpenSHC::Text::Enums::HTT_PIC;
-                        DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]
                             = (WCHAR)graphicID;
-                        DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2] = 0;
-                        DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 3]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2] = 0;
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 3]
                             = (WCHAR)OpenSHC::Text::Enums::HTT_PIC;
                         DAT_TextEditorState.activeHelpHotspotIndex
                             += DAT_TextEditorState.helpToken_getHelpTokenAdvanceLength(OpenSHC::Text::Enums::HTT_PIC);
@@ -149,13 +146,11 @@ namespace UI {
                         int const sectionID
                             = DAT_TextEditorState.findOrAddHelpSectionName(DAT_ResourceManager.strFileTitle);
                         DAT_TextEditorState.helpToken_insertSpaceForHelpTextToken(OpenSHC::Text::Enums::HTT_LINK);
-                        DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                             = (WCHAR)OpenSHC::Text::Enums::HTT_LINK;
-                        DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]
                             = (WCHAR)sectionID;
-                        DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2]
                             = (WCHAR)OpenSHC::Text::Enums::HTT_LINK;
                         DAT_TextEditorState.activeHelpHotspotIndex
                             += DAT_TextEditorState.helpToken_getHelpTokenAdvanceLength(OpenSHC::Text::Enums::HTT_LINK);
@@ -171,7 +166,7 @@ namespace UI {
                     DAT_TextEditorState.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_NONE;
                 }
                 DAT_TextEditorState.helpToken_insertSpaceForHelpTextToken(OpenSHC::Text::Enums::HTT_ENDLINK);
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_ENDLINK;
                 DAT_TextEditorState.activeHelpHotspotIndex
                     += DAT_TextEditorState.helpToken_getHelpTokenAdvanceLength(OpenSHC::Text::Enums::HTT_ENDLINK);
@@ -185,11 +180,10 @@ namespace UI {
                     DAT_TextEditorState.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_NONE;
                 }
                 DAT_TextEditorState.helpToken_insertSpaceForHelpTextToken(OpenSHC::Text::Enums::HTT_FONT);
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_FONT;
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
-                    = 17;
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1] = 17;
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_FONT;
                 DAT_TextEditorState.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_FONT;
                 DAT_TextEditorState.initializeAndLayoutHelpText();
@@ -202,7 +196,7 @@ namespace UI {
                     DAT_TextEditorState.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_NONE;
                 }
                 DAT_TextEditorState.helpToken_insertSpaceForHelpTextToken(OpenSHC::Text::Enums::HTT_CENTRE);
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_CENTRE;
                 DAT_TextEditorState.activeHelpHotspotIndex
                     += DAT_TextEditorState.helpToken_getHelpTokenAdvanceLength(OpenSHC::Text::Enums::HTT_CENTRE);
@@ -216,7 +210,7 @@ namespace UI {
                     DAT_TextEditorState.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_NONE;
                 }
                 DAT_TextEditorState.helpToken_insertSpaceForHelpTextToken(OpenSHC::Text::Enums::HTT_ENDCENTRE);
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_ENDCENTRE;
                 DAT_TextEditorState.activeHelpHotspotIndex
                     += DAT_TextEditorState.helpToken_getHelpTokenAdvanceLength(OpenSHC::Text::Enums::HTT_ENDCENTRE);
@@ -230,11 +224,10 @@ namespace UI {
                     DAT_TextEditorState.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_NONE;
                 }
                 DAT_TextEditorState.helpToken_insertSpaceForHelpTextToken(OpenSHC::Text::Enums::HTT_COLOUR);
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_COLOUR;
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
-                    = 1;
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1] = 1;
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_COLOUR;
                 DAT_TextEditorState.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_COLOUR;
                 DAT_TextEditorState.initializeAndLayoutHelpText();
@@ -247,11 +240,10 @@ namespace UI {
                     DAT_TextEditorState.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_NONE;
                 }
                 DAT_TextEditorState.helpToken_insertSpaceForHelpTextToken(OpenSHC::Text::Enums::HTT_LINKCOLOUR);
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_LINKCOLOUR;
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
-                    = 11;
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1] = 11;
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_LINKCOLOUR;
                 DAT_TextEditorState.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_LINKCOLOUR;
                 DAT_TextEditorState.initializeAndLayoutHelpText();
@@ -269,13 +261,11 @@ namespace UI {
                     if (strlen(DAT_ResourceManager.strFileTitle) != 0) {
                         int const soundID = DAT_TextEditorState.findOrAddSoundName(DAT_ResourceManager.strFileTitle);
                         DAT_TextEditorState.helpToken_insertSpaceForHelpTextToken(OpenSHC::Text::Enums::HTT_SOUND);
-                        DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                             = (WCHAR)OpenSHC::Text::Enums::HTT_SOUND;
-                        DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]
                             = (WCHAR)soundID;
-                        DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2]
                             = (WCHAR)OpenSHC::Text::Enums::HTT_SOUND;
                         DAT_TextEditorState.activeHelpHotspotIndex
                             += DAT_TextEditorState.helpToken_getHelpTokenAdvanceLength(OpenSHC::Text::Enums::HTT_SOUND);
@@ -291,11 +281,10 @@ namespace UI {
                     DAT_TextEditorState.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_NONE;
                 }
                 DAT_TextEditorState.helpToken_insertSpaceForHelpTextToken(OpenSHC::Text::Enums::HTT_STRING);
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_STRING;
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
-                    = 0;
-                DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1] = 0;
+                DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_STRING;
                 DAT_TextEditorState.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_STRING;
                 DAT_TextEditorState.initializeAndLayoutHelpText();
@@ -315,13 +304,11 @@ namespace UI {
                         int const sectionID
                             = DAT_TextEditorState.findOrAddHelpSectionName(DAT_ResourceManager.strFileTitle);
                         DAT_TextEditorState.helpToken_insertSpaceForHelpTextToken(OpenSHC::Text::Enums::HTT_INCLUDE);
-                        DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex]
                             = (WCHAR)OpenSHC::Text::Enums::HTT_INCLUDE;
-                        DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]
                             = (WCHAR)sectionID;
-                        DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2]
                             = (WCHAR)OpenSHC::Text::Enums::HTT_INCLUDE;
                         DAT_TextEditorState.activeHelpHotspotIndex
                             += DAT_TextEditorState.helpToken_getHelpTokenAdvanceLength(
@@ -346,15 +333,14 @@ namespace UI {
                 DAT_TextEditorState.initializeAndLayoutHelpText();
                 break;
             case 32:
-                switch (DAT_TextEditorState.field_0x23970) {
+                switch (DAT_TextEditorState.tokenAtCursor) {
                 case OpenSHC::Text::Enums::HTT_LINK:
                     DAT_ResourceManager.strFileTitle[0] = '\0';
                     DAT_ResourceManager.strFile[0] = '\0';
                     // "Select help file to link to"
                     if (DAT_ResourceManager.showOpenHelpFileDialog(s_Select_help_file_to_link_to_005a5878)) {
                         if (strlen(DAT_ResourceManager.strFileTitle) != 0) {
-                            DAT_TextEditorState
-                                .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
+                            DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]
                                 = (WCHAR)DAT_TextEditorState.findOrAddHelpSectionName(DAT_ResourceManager.strFileTitle);
                         }
                     }
@@ -365,8 +351,7 @@ namespace UI {
                     // "Select help file to include"
                     if (DAT_ResourceManager.showOpenHelpFileDialog(s_Select_help_file_to_include_005a585c)) {
                         if (strlen(DAT_ResourceManager.strFileTitle) != 0) {
-                            DAT_TextEditorState
-                                .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
+                            DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]
                                 = (WCHAR)DAT_TextEditorState.findOrAddHelpSectionName(DAT_ResourceManager.strFileTitle);
                         }
                     }
@@ -376,8 +361,7 @@ namespace UI {
                     DAT_ResourceManager.strFile[0] = '\0';
                     if (DAT_ResourceManager.showOpenGfxFileDialog()) {
                         if (strlen(DAT_ResourceManager.strFileTitle) != 0) {
-                            DAT_TextEditorState
-                                .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
+                            DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]
                                 = (WCHAR)DAT_TextEditorState.findOrAddHelpGraphicName(DAT_ResourceManager.strFileTitle);
                             DAT_TextEditorState.loadHelpSectionGraphics();
                             DAT_TextEditorState.initializeAndLayoutHelpText();
@@ -389,8 +373,7 @@ namespace UI {
                     DAT_ResourceManager.strFile[0] = '\0';
                     if (DAT_ResourceManager.showOpenSoundFileDialog()) {
                         if (strlen(DAT_ResourceManager.strFileTitle) != 0) {
-                            DAT_TextEditorState
-                                .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]
+                            DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]
                                 = (WCHAR)DAT_TextEditorState.findOrAddSoundName(DAT_ResourceManager.strFileTitle);
                             DAT_TextEditorState.initializeAndLayoutHelpText();
                         }
@@ -399,14 +382,13 @@ namespace UI {
                 }
                 break;
             case 33:
-                switch (DAT_TextEditorState.field_0x23970) {
+                switch (DAT_TextEditorState.tokenAtCursor) {
                 case OpenSHC::Text::Enums::HTT_PIC:
-                    DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
-                        = 0;
+                    DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2] = 0;
                     DAT_TextEditorState.initializeAndLayoutHelpText();
                     break;
                 case OpenSHC::Text::Enums::HTT_FONT: {
-                    WCHAR* const text = DAT_TextEditorState.DAT_PointerToTemporaryTextMemory;
+                    WCHAR* const text = DAT_TextEditorState.helpTextBuffer;
                     int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
                     text[hotspot + 1] = (WCHAR)DAT_TextEditorState.getPrevHelpSectionID(text[hotspot + 1]);
                     DAT_TextEditorState.initializeAndLayoutHelpText();
@@ -415,13 +397,13 @@ namespace UI {
                 case OpenSHC::Text::Enums::HTT_COLOUR:
                 case OpenSHC::Text::Enums::HTT_LINKCOLOUR: {
                     int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
-                    WCHAR* const text = DAT_TextEditorState.DAT_PointerToTemporaryTextMemory;
+                    WCHAR* const text = DAT_TextEditorState.helpTextBuffer;
                     text[hotspot + 1] = (WCHAR)DAT_TextEditorState.getPrevHelpColorEntryIndex(text[hotspot + 1]);
                     DAT_TextEditorState.initializeAndLayoutHelpText();
                     break;
                 }
                 case OpenSHC::Text::Enums::HTT_STRING: {
-                    WCHAR* const text = DAT_TextEditorState.DAT_PointerToTemporaryTextMemory;
+                    WCHAR* const text = DAT_TextEditorState.helpTextBuffer;
                     int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
                     // one string slot back, of 20
                     text[hotspot + 1] = (WCHAR)((text[hotspot + 1] + 19) % 20);
@@ -430,14 +412,13 @@ namespace UI {
                 }
                 break;
             case 34:
-                switch (DAT_TextEditorState.field_0x23970) {
+                switch (DAT_TextEditorState.tokenAtCursor) {
                 case OpenSHC::Text::Enums::HTT_PIC:
-                    DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
-                        = 1;
+                    DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2] = 1;
                     DAT_TextEditorState.initializeAndLayoutHelpText();
                     break;
                 case OpenSHC::Text::Enums::HTT_FONT: {
-                    WCHAR* const text = DAT_TextEditorState.DAT_PointerToTemporaryTextMemory;
+                    WCHAR* const text = DAT_TextEditorState.helpTextBuffer;
                     int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
                     text[hotspot + 1] = (WCHAR)DAT_TextEditorState.getNextHelpSectionID(text[hotspot + 1]);
                     DAT_TextEditorState.initializeAndLayoutHelpText();
@@ -446,13 +427,13 @@ namespace UI {
                 case OpenSHC::Text::Enums::HTT_COLOUR:
                 case OpenSHC::Text::Enums::HTT_LINKCOLOUR: {
                     int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
-                    WCHAR* const text = DAT_TextEditorState.DAT_PointerToTemporaryTextMemory;
+                    WCHAR* const text = DAT_TextEditorState.helpTextBuffer;
                     text[hotspot + 1] = (WCHAR)DAT_TextEditorState.getNextHelpColorEntryIndex(text[hotspot + 1]);
                     DAT_TextEditorState.initializeAndLayoutHelpText();
                     break;
                 }
                 case OpenSHC::Text::Enums::HTT_STRING: {
-                    WCHAR* const text = DAT_TextEditorState.DAT_PointerToTemporaryTextMemory;
+                    WCHAR* const text = DAT_TextEditorState.helpTextBuffer;
                     int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
                     // one string slot on, of 20
                     text[hotspot + 1] = (WCHAR)((text[hotspot + 1] + 1) % 20);
@@ -461,16 +442,14 @@ namespace UI {
                 }
                 break;
             case 35:
-                if (DAT_TextEditorState.field_0x23970 == OpenSHC::Text::Enums::HTT_PIC) {
-                    DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
-                        = 2;
+                if (DAT_TextEditorState.tokenAtCursor == OpenSHC::Text::Enums::HTT_PIC) {
+                    DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2] = 2;
                     DAT_TextEditorState.initializeAndLayoutHelpText();
                 }
                 break;
             case 36:
-                if (DAT_TextEditorState.field_0x23970 == OpenSHC::Text::Enums::HTT_PIC) {
-                    DAT_TextEditorState.DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
-                        = 3;
+                if (DAT_TextEditorState.tokenAtCursor == OpenSHC::Text::Enums::HTT_PIC) {
+                    DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2] = 3;
                     DAT_TextEditorState.initializeAndLayoutHelpText();
                 }
                 break;

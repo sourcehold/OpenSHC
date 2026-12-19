@@ -18,7 +18,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x005347E0
         void UnitsState::applyDragBoxSelectionByPriority()
         {
-            this->field_0x55c = 0;
+            this->selectedForeignUnitOwner = 0;
             int _otherOwnUnits = 0;
             int _catapults = 0;
             int _trebuchets = 0;
@@ -52,19 +52,19 @@ namespace Map {
                 if (this->units[DAT_CurrentUnitSlotID].logicalState != OpenSHC::Map::Units::ULS_NORMAL
                     || this->units[DAT_CurrentUnitSlotID].dying
                     || this->units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime == 0
-                    || this->units[DAT_CurrentUnitSlotID].unknownTestAgainst0_2
+                    || this->units[DAT_CurrentUnitSlotID].isHidden
                     || this->units[DAT_CurrentUnitSlotID].state.generic
                         == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO
                     || (this->units[DAT_CurrentUnitSlotID].drawX == 0 && this->units[DAT_CurrentUnitSlotID].drawY == 0)
                     || this->units[DAT_CurrentUnitSlotID].drawX + this->units[DAT_CurrentUnitSlotID].drawXOffset
                         >= _boxRight
-                    || this->units[DAT_CurrentUnitSlotID].drawY + this->units[DAT_CurrentUnitSlotID].someDrawYOffset
+                    || this->units[DAT_CurrentUnitSlotID].drawY + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                         >= _boxBottom
-                    || this->units[DAT_CurrentUnitSlotID].spriteWidthUnk + this->units[DAT_CurrentUnitSlotID].drawX
+                    || this->units[DAT_CurrentUnitSlotID].spriteWidth + this->units[DAT_CurrentUnitSlotID].drawX
                             + this->units[DAT_CurrentUnitSlotID].drawXOffset
                         < _boxLeft
-                    || this->units[DAT_CurrentUnitSlotID].spriteHeightUnk + this->units[DAT_CurrentUnitSlotID].drawY
-                            + this->units[DAT_CurrentUnitSlotID].someDrawYOffset
+                    || this->units[DAT_CurrentUnitSlotID].spriteHeight + this->units[DAT_CurrentUnitSlotID].drawY
+                            + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                         < _boxTop
                     || (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_TUNNELER
                         && (this->units[DAT_CurrentUnitSlotID].state.generic
@@ -101,7 +101,7 @@ namespace Map {
                         }
                     }
                 } else if (this->units[DAT_CurrentUnitSlotID].owner != 0) {
-                    this->field_0x55c = this->units[DAT_CurrentUnitSlotID].owner;
+                    this->selectedForeignUnitOwner = this->units[DAT_CurrentUnitSlotID].owner;
                 }
             }
             if (_lordUnitID != 0 && _nonLordOwnUnits != 0) {
@@ -121,19 +121,19 @@ namespace Map {
                 if (this->units[DAT_CurrentUnitSlotID].logicalState != OpenSHC::Map::Units::ULS_NORMAL
                     || this->units[DAT_CurrentUnitSlotID].dying
                     || this->units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime == 0
-                    || this->units[DAT_CurrentUnitSlotID].unknownTestAgainst0_2
+                    || this->units[DAT_CurrentUnitSlotID].isHidden
                     || this->units[DAT_CurrentUnitSlotID].state.generic
                         == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO
                     || (this->units[DAT_CurrentUnitSlotID].drawX == 0 && this->units[DAT_CurrentUnitSlotID].drawY == 0)
                     || this->units[DAT_CurrentUnitSlotID].drawX + this->units[DAT_CurrentUnitSlotID].drawXOffset
                         >= _boxRight
-                    || this->units[DAT_CurrentUnitSlotID].drawY + this->units[DAT_CurrentUnitSlotID].someDrawYOffset
+                    || this->units[DAT_CurrentUnitSlotID].drawY + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                         >= _boxBottom
-                    || this->units[DAT_CurrentUnitSlotID].spriteWidthUnk + this->units[DAT_CurrentUnitSlotID].drawX
+                    || this->units[DAT_CurrentUnitSlotID].spriteWidth + this->units[DAT_CurrentUnitSlotID].drawX
                             + this->units[DAT_CurrentUnitSlotID].drawXOffset
                         < _boxLeft
-                    || this->units[DAT_CurrentUnitSlotID].spriteHeightUnk + this->units[DAT_CurrentUnitSlotID].drawY
-                            + this->units[DAT_CurrentUnitSlotID].someDrawYOffset
+                    || this->units[DAT_CurrentUnitSlotID].spriteHeight + this->units[DAT_CurrentUnitSlotID].drawY
+                            + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                         < _boxTop
                     || (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_TUNNELER
                         && (this->units[DAT_CurrentUnitSlotID].state.generic

@@ -57,7 +57,7 @@ namespace Rendering {
             // both arms measure the message with the same arguments; the original loads the text once for that
             // shared first call and re-reads the member for the later ones
             char* const message = this->currentMessageText_0x8;
-            if (!this->currentMessageUnknownValue_0x4) {
+            if (!this->isNarrowText_0x4) {
                 textHeight = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineWideTextUnk(
                     (WCHAR*)message, 0, 0, 580, 0, 0, 1);
                 textWidth = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineWideTextUnk(
@@ -73,24 +73,24 @@ namespace Rendering {
                     this->currentMessageText_0x8, x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
             }
             // the sending player
-            if (this->currentMessageUnknownValue2_0xd4 > 0) {
+            if (this->senderPlayerID_0xd4 > 0) {
                 // The original reuses the width variable for the sender's name and puts the message's width back
                 // afterwards (one stack slot written here and read at the end of this block). A separate nameWidth
                 // local, and locals for the face position below, compile to other registers (74.5%).
                 int const savedTextWidth = textWidth;
                 int const nameHeight = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineTextUnk(
-                    DAT_GameSynchronyState.DAT_PlayerNames[this->currentMessageUnknownValue2_0xd4], 0, 0, 580, 0, 0, 1);
+                    DAT_GameSynchronyState.DAT_PlayerNames[this->senderPlayerID_0xd4], 0, 0, 580, 0, 0, 1);
                 textWidth = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineTextUnk(
-                    DAT_GameSynchronyState.DAT_PlayerNames[this->currentMessageUnknownValue2_0xd4], 0, 0, 580, 0, 0, 2);
+                    DAT_GameSynchronyState.DAT_PlayerNames[this->senderPlayerID_0xd4], 0, 0, 580, 0, 0, 2);
                 DAT_TextManagerObject.renderMultilineText6Unk(
-                    DAT_GameSynchronyState.DAT_PlayerNames[this->currentMessageUnknownValue2_0xd4], x - textWidth,
+                    DAT_GameSynchronyState.DAT_PlayerNames[this->senderPlayerID_0xd4], x - textWidth,
                     yOffset - nameHeight + y, 580, COL_CCFAFF, 0, 18, 0);
                 int aiCharacter = 0;
-                if (DAT_GameSynchronyState.currentPlayerFullIDArray[this->currentMessageUnknownValue2_0xd4] == -1) {
-                    aiCharacter = DAT_GameSynchronyState.currentAIArray[this->currentMessageUnknownValue2_0xd4];
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[this->senderPlayerID_0xd4] == -1) {
+                    aiCharacter = DAT_GameSynchronyState.currentAIArray[this->senderPlayerID_0xd4];
                 }
-                DAT_TextureRenderCoreObject.renderGM(DE::SHCDE::GM_INTERFACE_ICONS2,
-                    this->currentMessageUnknownValue2_0xd4 + 546, x - textWidth - 80, y - nameHeight - 48);
+                DAT_TextureRenderCoreObject.renderGM(DE::SHCDE::GM_INTERFACE_ICONS2, this->senderPlayerID_0xd4 + 546,
+                    x - textWidth - 80, y - nameHeight - 48);
                 if (!aiCharacter) {
                     DAT_TextureRenderCoreObject.renderGM(
                         DE::SHCDE::GM_INTERFACE_ICONS2, 539, x - textWidth - 80, y - nameHeight - 48);
@@ -101,23 +101,23 @@ namespace Rendering {
                 textWidth = savedTextWidth;
             }
             if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SPEECH_1)) {
-                this->mbr_0x92c = 1;
+                this->speechFinished_0x92c = 1;
             }
-            if ((int)(now - this->videoStartTimeUnk_0xd8) <= 10000 && textWidth != 0) {
+            if ((int)(now - this->videoStartTime_0xd8) <= 10000 && textWidth != 0) {
                 return;
             }
             if (this->currentMessageVfxFile_0xc[0] != '\0') {
                 if (DAT_BinkControlState.binkObjPtrArray[1] != NULL) {
                     return;
                 }
-            } else if (this->currentMessageSfxFile_0x70[0] != '\0' && DAT_SoundSystemState.waveOutOpenUnk_0x8
-                && DAT_SoundSystemState.soundActiveUnk_0x0 && !this->mbr_0x92c) {
+            } else if (this->currentMessageSfxFile_0x70[0] != '\0' && DAT_SoundSystemState.isWaveOutOpen
+                && DAT_SoundSystemState.isSoundEnabled && !this->speechFinished_0x92c) {
                 return;
             }
             if (DAT_GameCore.gamePausedLogical) {
                 return;
             }
-            this->mbr_0x928 = 0;
+            this->shieldPlayerID_0x928 = 0;
             DAT_GameCore.countdown = 2;
             DAT_MenuModalComposition2.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
         }

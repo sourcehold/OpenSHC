@@ -21,7 +21,7 @@ namespace Audio {
         typedef struct MusicSfx {
 
             char* musicFile; // 0x00000000 length: 4
-            BOOLEnum unknownFlag_0x4; // 0x00000004 length: 4
+            BOOLEnum isLooping; // 0x00000004 length: 4
 
         } MusicSfx;
 #pragma pack(pop)

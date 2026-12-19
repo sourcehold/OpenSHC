@@ -19,9 +19,9 @@ namespace UI {
     // SIZE: 0x00000734
     typedef struct TextInputDefinedData {
 
-        int field_0x0[5]; // 0x00000000 length: 20
+        int slightRoundingRowIndents[5]; // 0x00000000 length: 20
         int field_0x14[6]; // 0x00000014 length: 24
-        int field_0x2c[22]; // 0x0000002C length: 88
+        int strongRoundingRowIndents[22]; // 0x0000002C length: 88
         byte UserTextHandler_CharacterFilter_B_1_8_9[256]; // 0x00000084 length: 256
         byte UserTextHandler_CharacterFilter_A_2_3[256]; // 0x00000184 length: 256
         short CharToImageSeqIDMapping[2][256]; // 0x00000284 length: 1024
@@ -36,13 +36,13 @@ namespace UI {
         char field_0x704[4]; // 0x00000704 length: 4
         char field_0x708[6]; // 0x00000708 length: 6
         undefined1 padding_0x70e[2]; // 0x0000070E length: 2
-        char field_0x710[4]; // 0x00000710 length: 4
+        char tgxFileExtension[4]; // 0x00000710 length: 4
         char field_0x714[6]; // 0x00000714 length: 6
         undefined1 padding_0x71a[2]; // 0x0000071A length: 2
-        char field_0x71c[4]; // 0x0000071C length: 4
+        char hlpFileExtension[4]; // 0x0000071C length: 4
         char field_0x720[6]; // 0x00000720 length: 6
         undefined1 padding_0x726[2]; // 0x00000726 length: 2
-        char field_0x728[4]; // 0x00000728 length: 4
+        char wavFileExtension[4]; // 0x00000728 length: 4
         char field_0x72c[6]; // 0x0000072C length: 6
         undefined1 padding_0x732[2]; // 0x00000732 length: 2
 

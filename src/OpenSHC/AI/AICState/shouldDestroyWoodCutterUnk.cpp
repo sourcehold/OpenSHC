@@ -31,10 +31,10 @@ namespace AI {
             if (DAT_GameState.playerDataArray[playerID].noLabourerBuildingCount < 2) {
                 return FALSE;
             }
-            if (DAT_GameState.playerDataArray[playerID].someCount10 < 25) {
+            if (DAT_GameState.playerDataArray[playerID].longestWoodcutterPathLength < 25) {
                 return FALSE;
             }
-            buildingID = DAT_GameState.playerDataArray[playerID].someCount11;
+            buildingID = DAT_GameState.playerDataArray[playerID].longestWoodcutterPathBuildingID;
         }
 
         if (buildingID != 0) {

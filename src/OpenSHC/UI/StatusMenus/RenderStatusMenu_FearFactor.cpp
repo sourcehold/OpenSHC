@@ -61,7 +61,7 @@ namespace UI {
             effect = 0;
         }
         OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
-            DAT_TextManagerObject.currentXOffset_0x0 + languageOffset + x + 300, top + 25, effect, FALSE);
+            DAT_TextManagerObject.currentXOffset + languageOffset + x + 300, top + 25, effect, FALSE);
         // the original reads the level again here
         int const level = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel;
         if (level >= 5) {
@@ -119,7 +119,7 @@ namespace UI {
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 19),
             languageOffset + x + 280, top + 125, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         DAT_TextManagerObject.renderNumber2(
-            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorProductivityUnk,
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorProductivity,
             languageOffset + x + 285, top + 126, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18,
             TRUE, 0);
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;

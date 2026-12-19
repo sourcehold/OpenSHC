@@ -26,27 +26,27 @@ namespace Map {
         int const unitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
         int x = DAT_UnitsState.units[unitID].x / 10;
         int y = DAT_UnitsState.units[unitID].y / 10;
-        this->casDisRelated = always2or3or5;
+        this->currentFloodLevel = always2or3or5;
         this->candidateIndex = 0;
         this->candidateIndex2 = 1;
         for (int row = 0; row < 40; row++) {
             for (int column = 0; column < 40; column++) {
-                this->grid[column][row].casDisRelated2 = 0;
-                this->grid[column][row].field_0x3c = 0;
+                this->grid[column][row].floodLevel = 0;
+                this->grid[column][row].isOnRallyPath = 0;
             }
         }
         this->DAT_Y10_Array_Section1034[0] = (short)y;
         this->DAT_X10_Array_Section1034[0] = (short)x;
-        this->grid[x][y].casDisRelated2 = always2or3or5;
+        this->grid[x][y].floodLevel = always2or3or5;
         int const areaID = this->grid[x][y].separateAreaID;
         while (this->candidateIndex != this->candidateIndex2) {
             cellX = this->DAT_X10_Array_Section1034[this->candidateIndex];
             cellY = this->DAT_Y10_Array_Section1034[this->candidateIndex];
-            this->casDisRelated = this->grid[cellX][cellY].casDisRelated2;
-            if (this->casDisRelated <= 1) {
+            this->currentFloodLevel = this->grid[cellX][cellY].floodLevel;
+            if (this->currentFloodLevel <= 1) {
                 break;
             }
-            int const level = this->casDisRelated - 1;
+            int const level = this->currentFloodLevel - 1;
             for (int direction = 0; direction < 8; direction++) {
                 uint const neighbourX
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + cellX;
@@ -57,7 +57,7 @@ namespace Map {
                     continue;
                 }
                 if (!always0or1) {
-                    if (this->grid[neighbourX][neighbourY].field_0x34 != 0) {
+                    if (this->grid[neighbourX][neighbourY].dangerProximity != 0) {
                         continue;
                     }
                     // 13: the wildlife tribe
@@ -78,8 +78,8 @@ namespace Map {
                         continue;
                     }
                 }
-                if (this->grid[neighbourX][neighbourY].casDisRelated2 < level) {
-                    this->grid[neighbourX][neighbourY].casDisRelated2 = level;
+                if (this->grid[neighbourX][neighbourY].floodLevel < level) {
+                    this->grid[neighbourX][neighbourY].floodLevel = level;
                     this->DAT_X10_Array_Section1034[this->candidateIndex2] = (short)neighbourX;
                     this->DAT_Y10_Array_Section1034[this->candidateIndex2] = (short)neighbourY;
                     this->candidateIndex2++;
@@ -99,8 +99,8 @@ namespace Map {
         int threshold = always2or3or5;
         DAT_TribesState.tribes[tribeID].currentRallyPointIndex = 0;
         DAT_TribesState.tribes[tribeID].rallyPointCount = 0;
-        this->grid[cellX][cellY].field_0x3c = 1;
-        this->grid[cellX][cellY].casDisRelated2 = 0;
+        this->grid[cellX][cellY].isOnRallyPath = 1;
+        this->grid[cellX][cellY].floodLevel = 0;
         for (;;) {
             int bestDirection = -1;
             for (int k = 0; k < 8; k++) {
@@ -113,10 +113,10 @@ namespace Map {
                 uint const neighbourY
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + cellY;
                 if (neighbourX <= 39 && neighbourY <= 39 && this->grid[neighbourX][neighbourY].firstMember > 0
-                    && this->grid[neighbourX][neighbourY].casDisRelated2 != 0
-                    && this->grid[neighbourX][neighbourY].casDisRelated2 < threshold) {
-                    int const distance = this->grid[neighbourX][neighbourY].casDisRelated2;
-                    this->grid[neighbourX][neighbourY].casDisRelated2 = 0;
+                    && this->grid[neighbourX][neighbourY].floodLevel != 0
+                    && this->grid[neighbourX][neighbourY].floodLevel < threshold) {
+                    int const distance = this->grid[neighbourX][neighbourY].floodLevel;
+                    this->grid[neighbourX][neighbourY].floodLevel = 0;
                     threshold = distance;
                     bestDirection = direction;
                 }
@@ -126,7 +126,7 @@ namespace Map {
             }
             cellX += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
             cellY += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
-            this->grid[cellX][cellY].field_0x3c = 1;
+            this->grid[cellX][cellY].isOnRallyPath = 1;
             uint const tileX = cellX * 10 + 5;
             uint const tileY = cellY * 10 + 5;
             if (DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {

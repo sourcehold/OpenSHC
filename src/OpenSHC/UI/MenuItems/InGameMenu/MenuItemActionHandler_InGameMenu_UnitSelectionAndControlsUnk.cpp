@@ -117,10 +117,10 @@ namespace UI {
                 DAT_UnitsState.deselectAllUnitsOneByOne();
                 return;
             }
-            if (DAT_GameSynchronyState.saveRelated) {
+            if (DAT_GameSynchronyState.isSaveInProgress) {
                 return;
             }
-            DAT_MouseState.field_0x1dc = -1;
+            DAT_MouseState.commandCursorOverlay = -1;
             DAT_MouseState.savedSelectionBoxState = DAT_MouseState.selectionBoxState;
             DAT_TileMapState.DAT_SelectionIconType = 0;
             if ((int)(now - DAT_TileMapState.cursorAnimationTime) > 70) {
@@ -134,18 +134,18 @@ namespace UI {
             if (DAT_UnitsState.unitCountOfSelection[DAT_GameSynchronyState.currentPlayerSlotID] > 0) {
                 DAT_TribesState.drawFlagsAndUnitDestinations(DAT_TribesState.DAT_CurrentTribeID);
             }
-            if ((((!DAT_TileMapState.shiftRelated0or3) || (DAT_TileMapState.shiftRelated0or3 == 3))
-                    || (DAT_TileMapState.shiftRelated0or3 == 2))
+            if ((((!DAT_TileMapState.unitSelectionMode) || (DAT_TileMapState.unitSelectionMode == 3))
+                    || (DAT_TileMapState.unitSelectionMode == 2))
                 && DAT_MouseState.draggingStopped && DAT_MouseState.selectionBoxMode) {
                 DAT_TribesState.rallyCount = 1;
-                if (DAT_TileMapState.shiftRelated0or3 == 3) {
+                if (DAT_TileMapState.unitSelectionMode == 3) {
                     DAT_UnitsState.createTribeFromSelectedUnits();
                     DAT_UnitsState.pendingUnitControlMode = 1;
-                    DAT_UnitsState.unitControlsRelated = 1;
+                    DAT_UnitsState.unitControlMode = 1;
                     DAT_TileMapState.pendingUnitCommand = 0;
                     DAT_TileMapState.cursorOverlayImageBase = 0;
                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                    DAT_TileMapState.shiftRelated0or3 = 1;
+                    DAT_TileMapState.unitSelectionMode = 1;
                     DAT_MouseState.resetMouseCursorState();
                     DAT_MouseState.resetMouseState2();
                 } else {
@@ -163,7 +163,7 @@ namespace UI {
                             DAT_UnitsState.deselectAllUnitsOneByOne();
                             DAT_UnitsState.queueEscapeCommand();
                             DAT_MouseState.resetMouseCursorState();
-                            DAT_TileMapState.shiftRelated0or3 = 0;
+                            DAT_TileMapState.unitSelectionMode = 0;
                         }
                     }
                     DAT_MouseState.resetMouseCursorState();
@@ -172,8 +172,9 @@ namespace UI {
                         if (!id) {
                             return;
                         }
-                        if ((!DAT_UnitsState.someSelectedUnitID) && (DAT_UnitsState.totalUnitsInSelection == 1)) {
-                            DAT_UnitsState.someSelectedUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
+                        if ((!DAT_UnitsState.doubleClickCandidateUnitID)
+                            && (DAT_UnitsState.totalUnitsInSelection == 1)) {
+                            DAT_UnitsState.doubleClickCandidateUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
                             DAT_UnitsState.timePreviousDoubleClick = timeGetTime();
                         }
                         targetUnitID = DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer();
@@ -203,8 +204,8 @@ namespace UI {
                             DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILD_MENU, 0);
                         }
                         DAT_UnitsState.pendingUnitControlMode = 1;
-                        DAT_UnitsState.unitControlsRelated = 1;
-                        DAT_TileMapState.shiftRelated0or3 = 1;
+                        DAT_UnitsState.unitControlMode = 1;
+                        DAT_TileMapState.unitSelectionMode = 1;
                         DAT_TileMapState.pendingUnitCommand = 0;
                         DAT_TileMapState.cursorOverlayImageBase = 0;
                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
@@ -212,14 +213,14 @@ namespace UI {
                     }
                 }
             }
-            if (DAT_TileMapState.shiftRelated0or3 == 1) {
+            if (DAT_TileMapState.unitSelectionMode == 1) {
                 DAT_UnitsState.recountUnitsInSelection();
             }
             if ((DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID != 0)
                 && (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY)) {
                 return;
             }
-            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated != 0) {
+            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState != 0) {
                 if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
                     return;
                 }
@@ -227,7 +228,7 @@ namespace UI {
                     return;
                 }
             }
-            if (DAT_TileMapState.shiftRelated0or3 == 1
+            if (DAT_TileMapState.unitSelectionMode == 1
                 && DAT_UnitsState.unitCountOfSelection[DAT_GameSynchronyState.currentPlayerSlotID] < 1
                 && DAT_UnitsState.totalUnitsInSelection <= 0) {
                 if ((DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType == UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM)
@@ -239,23 +240,24 @@ namespace UI {
                 DAT_UnitsState.deselectAllUnitsOneByOne();
                 DAT_UnitsState.queueEscapeCommand();
                 DAT_MouseState.resetMouseCursorState();
-                DAT_TileMapState.shiftRelated0or3 = 0;
+                DAT_TileMapState.unitSelectionMode = 0;
                 return;
             }
-            if (DAT_BuildingsState.siegeEngineCreationRelated01 != 0
-                && --DAT_BuildingsState.siegeEngineCreationRelated01 == 0) {
-                int const siegeUnitID = DAT_BuildingsState.unitID;
+            if (DAT_BuildingsState.selectBuiltSiegeEngineCountdown != 0
+                && --DAT_BuildingsState.selectBuiltSiegeEngineCountdown == 0) {
+                int const siegeUnitID = DAT_BuildingsState.builtSiegeEngineUnitID;
                 DAT_GameCore.tabTypeSiegeSubset = UI::Enums::BMTT_CASTLE;
                 DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM;
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILD_MENU, 0);
                 DAT_UnitsState.units[siegeUnitID].isSelected = 1;
-                DAT_TileMapState.shiftRelated0or3 = 1;
+                DAT_TileMapState.unitSelectionMode = 1;
                 DAT_UnitsState.totalUnitsInSelection = 1;
                 DAT_UnitsState.hasEngineerSelected = FALSE;
                 DAT_UnitsState.createUnitSelection();
                 return;
             }
-            if ((!DAT_ViewportRenderState.viewportState.field_0x0) && (!DAT_MinimapViewState.minimapClickEnabled)) {
+            if ((!DAT_ViewportRenderState.viewportState.isMouseInViewport)
+                && (!DAT_MinimapViewState.minimapClickEnabled)) {
                 return;
             }
             if (DAT_TileMapState.currentMapperCommand != Map::M_MAPPER_NULL) {
@@ -269,7 +271,7 @@ namespace UI {
                     }
                     DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = DAT_GameCore.tabTypeSiegeSubset;
                     DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILD_MENU, 0);
-                } else if ((DAT_MinimapViewState.minimapClickEnabled) && (DAT_TileMapState.shiftRelated0or3 == 1)) {
+                } else if ((DAT_MinimapViewState.minimapClickEnabled) && (DAT_TileMapState.unitSelectionMode == 1)) {
                     return;
                 }
                 DAT_UnitsState.lastSelectedUnitID = 0;
@@ -278,17 +280,17 @@ namespace UI {
                     DAT_MouseState.resetMouseCursorState();
                 }
                 DAT_UnitsState.deselectAllUnitsOneByOne();
-                DAT_TileMapState.shiftRelated0or3 = 0;
+                DAT_TileMapState.unitSelectionMode = 0;
                 return;
             }
             if (!DAT_MinimapViewState.minimapClickEnabled) {
                 DAT_ViewportRenderState.setupMouseTileXY();
             }
-            if (DAT_TileMapState.shiftRelated0or3 == 5) {
+            if (DAT_TileMapState.unitSelectionMode == 5) {
                 if ((!DAT_MouseState.leftClickStart) && (!DAT_MouseState.leftClickState)) {
-                    DAT_TileMapState.shiftRelated0or3 = 4;
+                    DAT_TileMapState.unitSelectionMode = 4;
                 }
-            } else if (DAT_TileMapState.shiftRelated0or3 == 4) {
+            } else if (DAT_TileMapState.unitSelectionMode == 4) {
                 int const tileY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[DAT_ViewportRenderState
                         .viewportState.mouseAtomRefFloorTile];
                 DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
@@ -416,7 +418,7 @@ namespace UI {
                             = DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile;
                         DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_GameSynchronyState.currentPlayerSlotID;
                         DAT_GameSynchronyState.queueCommand(Synchrony::GCT_ACTIVATE_TACTICAL_POWERS);
-                        DAT_TileMapState.shiftRelated0or3 = 0;
+                        DAT_TileMapState.unitSelectionMode = 0;
                     } else {
                         switch (DAT_TileMapState.activeTacticalPower) {
                         case 2:
@@ -441,13 +443,13 @@ namespace UI {
                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                     cursorState = 4;
                 }
-            } else if (!DAT_TileMapState.shiftRelated0or3 || DAT_TileMapState.shiftRelated0or3 == 3
-                || DAT_TileMapState.shiftRelated0or3 == 2) {
+            } else if (!DAT_TileMapState.unitSelectionMode || DAT_TileMapState.unitSelectionMode == 3
+                || DAT_TileMapState.unitSelectionMode == 2) {
                 if (DAT_MouseState.leftClickStart) {
                     BOOLEnum_00b98414 = FALSE;
-                    DAT_UnitsState.someSelectedUnitID = -1;
+                    DAT_UnitsState.doubleClickCandidateUnitID = -1;
                     OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed(FALSE);
-                    if (DAT_TileMapState.shiftRelated0or3 == 2) {
+                    if (DAT_TileMapState.unitSelectionMode == 2) {
                         DAT_UnitsState.lastSelectedUnitID = 0;
                         DAT_UnitsState.deselectAllUnitsOneByOne();
                         DAT_UnitsState.queueEscapeCommand();
@@ -458,7 +460,7 @@ namespace UI {
                         DAT_UnitsState.lastSelectedUnitID
                             = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_ANY);
                         if (DAT_UnitsState.totalUnitsInSelection > 0) {
-                            DAT_UnitsState.someSelectedUnitID = 0;
+                            DAT_UnitsState.doubleClickCandidateUnitID = 0;
                             DAT_MouseState.selectionBoxState = 1;
                             DAT_MouseState.extendSelectionBoxToMouse();
                             BOOLEnum_00b98414 = TRUE;
@@ -471,7 +473,7 @@ namespace UI {
                             DAT_GameCore.menuSwitchDelay = -1;
                             if (DAT_UnitsState.totalUnitsInSelection <= 0 || DAT_MouseState.leftClickStartMoment == -1
                                 || (int)(now - DAT_MouseState.leftClickStartMoment) > 200) {
-                                if (DAT_TileMapState.shiftRelated0or3 != 3) {
+                                if (DAT_TileMapState.unitSelectionMode != 3) {
                                     DAT_UnitsState.applyDragBoxSelectionByPriority();
                                 } else {
                                     DAT_UnitsState.selectUnitsInDragBoxForCurrentPlayer();
@@ -487,7 +489,7 @@ namespace UI {
                         cursorState = 0;
                     }
                 }
-            } else if (DAT_TileMapState.shiftRelated0or3 == 1) {
+            } else if (DAT_TileMapState.unitSelectionMode == 1) {
                 uint clickedUnitID = 0;
                 if (DAT_ModifierKeyState.shift && !DAT_TribesState.patrolButtonPressed
                     && DAT_MouseState.leftClickStart) {
@@ -508,20 +510,20 @@ namespace UI {
                 }
                 // a shift-click on a unit only (de)selects it: the original goes straight to the cursor switch
                 if (!clickedUnitID) {
-                    DAT_TileMapState.field_0x5549b8 = 1;
+                    DAT_TileMapState.showMoatOverlay = 1;
                     // unit control 4 skips the attack checks: the original has the move-to-tile block once, after them
-                    if (DAT_UnitsState.unitControlsRelated == 4)
+                    if (DAT_UnitsState.unitControlMode == 4)
                         goto moveToTile;
-                    if (DAT_UnitsState.unitControlsRelated == 1) {
+                    if (DAT_UnitsState.unitControlMode == 1) {
                         lordMayAct = DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY;
                         DAT_TileMapState.pendingUnitCommand = 0;
                         DAT_TileMapState.cursorOverlayImageBase = 0;
                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                         DAT_TileMapState.DAT_SelectionIconType = 1;
                         DAT_UnitsState.getFirstSelectedSiegeEngineID();
-                        if (((DAT_ViewportRenderState.viewportState.field_0x38)
+                        if (((DAT_ViewportRenderState.viewportState.enemyMoatAtCursor)
                                 && (DAT_UnitsState.selectionHasFootSoldiers()))
-                            || (DAT_ViewportRenderState.viewportState.field_0x40
+                            || (DAT_ViewportRenderState.viewportState.diggableMoatAtCursor
                                 && (DAT_UnitsState.selectionHasFootSoldiers()))) {
                             moatCommand = TRUE;
                             cursorState = 1;
@@ -530,10 +532,10 @@ namespace UI {
                             DAT_TileMapState.cursorOverlayImageBase = 91;
                             DAT_TileMapState.pendingUnitCommand = -1;
                         }
-                        id = DAT_ViewportRenderState.viewportState.somePitchDitchID;
-                        if (DAT_ViewportRenderState.viewportState.somePitchDitchID
+                        id = DAT_ViewportRenderState.viewportState.cursorPitchDitchID;
+                        if (DAT_ViewportRenderState.viewportState.cursorPitchDitchID
                             && DAT_GameState.mapAndTime.playerTeams[DAT_TileMapState
-                                       .pitchDitches[DAT_ViewportRenderState.viewportState.somePitchDitchID]
+                                       .pitchDitches[DAT_ViewportRenderState.viewportState.cursorPitchDitchID]
                                        .owner]
                                 == DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
                             && (DAT_UnitsState.selectionHasArchers())) {
@@ -570,7 +572,7 @@ namespace UI {
                                         DAT_GameSynchronyState.currentPlayerSlotID, targetArea, selectionArea, 1)) {
                                     DAT_TileMapState.pendingUnitCommand = 3;
                                     DAT_TileMapState.cursorOverlayImageBase = -3;
-                                    DAT_UnitsState.units[targetUnitID].field_0x6c = 2;
+                                    DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
                                     DAT_TileMapState.instructionTargetUnitID = targetUnitID;
                                     cursorState = -1;
                                 }
@@ -627,8 +629,8 @@ namespace UI {
                                     }
                                     DAT_TileMapState.cursorOverlayImageBase = 32;
                                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                                    DAT_TileMapState.uiSelectedUnitIDUnk = targetUnitID;
-                                    DAT_TileMapState.DAT_SomeUNitUIDUIRelated = DAT_UnitsState.units[targetUnitID].uid;
+                                    DAT_TileMapState.attackTargetUnitID = targetUnitID;
+                                    DAT_TileMapState.attackTargetUnitUID = DAT_UnitsState.units[targetUnitID].uid;
                                     DAT_TileMapState.DAT_SelectionIconType = 9;
                                     cursorState = 2;
                                 }
@@ -649,7 +651,7 @@ namespace UI {
                                     if (id) {
                                         DAT_TileMapState.pendingUnitCommand = 3;
                                         DAT_TileMapState.cursorOverlayImageBase = -3;
-                                        DAT_UnitsState.units[targetUnitID].field_0x6c = 2;
+                                        DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
                                         cursorState = -1;
                                     }
                                 } else {
@@ -670,7 +672,7 @@ namespace UI {
                                         if (noneArriving) {
                                             DAT_TileMapState.pendingUnitCommand = 4;
                                             DAT_TileMapState.cursorOverlayImageBase = -4;
-                                            DAT_UnitsState.units[targetUnitID].field_0x6c = 3;
+                                            DAT_UnitsState.units[targetUnitID].cursorOverlayType = 3;
                                             cursorState = -1;
                                         }
                                     }
@@ -809,7 +811,7 @@ namespace UI {
                                                         case Map::Buildings::BT_TOWER4:
                                                         case Map::Buildings::BT_TOWER5:
                                                             attackRange = -1;
-                                                            if (DAT_UnitsState.unitControlsRelated == 5)
+                                                            if (DAT_UnitsState.unitControlMode == 5)
                                                                 goto buildingRangeDefault;
                                                         }
                                                         break;
@@ -880,7 +882,7 @@ namespace UI {
                                                         case Map::Buildings::BT_TOWER4:
                                                         case Map::Buildings::BT_TOWER5:
                                                             attackRange = -1;
-                                                            if (DAT_UnitsState.unitControlsRelated == 5)
+                                                            if (DAT_UnitsState.unitControlMode == 5)
                                                                 goto buildingRangeDefault;
                                                         }
                                                         break;
@@ -897,7 +899,7 @@ namespace UI {
                                                         case Map::Buildings::BT_TOWER4:
                                                         case Map::Buildings::BT_TOWER5:
                                                             attackRange = -1;
-                                                            if (DAT_UnitsState.unitControlsRelated == 5)
+                                                            if (DAT_UnitsState.unitControlMode == 5)
                                                                 goto buildingRangeDefault;
                                                         }
                                                         break;
@@ -963,7 +965,7 @@ namespace UI {
                                                 break;
                                             DAT_TileMapState.pendingUnitCommand = 3;
                                             DAT_TileMapState.cursorOverlayImageBase = -3;
-                                            DAT_UnitsState.units[targetUnitID].field_0x6c = 2;
+                                            DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
                                             DAT_TileMapState.instructionTargetUnitID = targetUnitID;
                                             cursorState = -1;
                                             // a break would run the moat test after the loop, which the original skips
@@ -1026,9 +1028,8 @@ namespace UI {
                                         DAT_TileMapState.cursorOverlayImageBase = 32;
                                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                         DAT_TileMapState.DAT_SelectionIconType = 9;
-                                        DAT_TileMapState.uiSelectedUnitIDUnk = targetUnitID;
-                                        DAT_TileMapState.DAT_SomeUNitUIDUIRelated
-                                            = DAT_UnitsState.units[targetUnitID].uid;
+                                        DAT_TileMapState.attackTargetUnitID = targetUnitID;
+                                        DAT_TileMapState.attackTargetUnitUID = DAT_UnitsState.units[targetUnitID].uid;
                                         cursorState = 2;
                                         break;
                                     }
@@ -1114,7 +1115,7 @@ namespace UI {
                                                     case Map::Units::UT_A_FIRETHROWER:
                                                         id = -1;
                                                         // unit control 5 goes on to the default's test
-                                                        if (DAT_UnitsState.unitControlsRelated != 5)
+                                                        if (DAT_UnitsState.unitControlMode != 5)
                                                             break;
                                                     default:
                                                         if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY
@@ -1215,7 +1216,7 @@ namespace UI {
                             targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_OWN_SELECTABLE);
                             if (targetUnitID && DAT_UnitsState.units[targetUnitID].isSelected == 0) {
                                 cursorState = 0;
-                            } else if (targetUnitID && targetUnitID == DAT_UnitsState.someSelectedUnitID
+                            } else if (targetUnitID && targetUnitID == DAT_UnitsState.doubleClickCandidateUnitID
                                 && (timeGetTime() - DAT_UnitsState.timePreviousDoubleClick < 500)
                                 && DAT_MouseState.leftClickStart) {
                                 DAT_00b98424 = 0;
@@ -1224,7 +1225,7 @@ namespace UI {
                                 DAT_UnitsState.selectAllUnitsOfTypeForPlayer(DAT_UnitsState.units[targetUnitID].owner,
                                     DAT_UnitsState.units[targetUnitID].unitType);
                                 DAT_UnitsState.createTribeFromSelectedUnits();
-                                DAT_UnitsState.someSelectedUnitID = 0;
+                                DAT_UnitsState.doubleClickCandidateUnitID = 0;
                                 return;
                             } else if (!DAT_ViewportRenderState.viewportState.cursorTile) {
                                 DAT_TileMapState.pendingUnitCommand = -1;
@@ -1320,7 +1321,7 @@ namespace UI {
                                     canReach = TRUE;
                                 }
                                 if (canReach) {
-                                    if (DAT_ViewportRenderState.viewportState.field_0x6c == 1) {
+                                    if (DAT_ViewportRenderState.viewportState.isCursorOnWallOrKeep == 1) {
                                         DAT_TileMapState.pendingUnitCommand = -1;
                                         DAT_TileMapState.cursorOverlayImageBase = 181;
                                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
@@ -1376,13 +1377,13 @@ namespace UI {
                                 }
                             }
                         }
-                    } else if (DAT_UnitsState.unitControlsRelated == 20) {
+                    } else if (DAT_UnitsState.unitControlMode == 20) {
                         targetUnitID = DAT_UnitsState.getSelectedEngineerCarryingResource();
                         DAT_TileMapState.pendingUnitCommand = 0;
                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                         DAT_TileMapState.cursorOverlayImageBase = 32;
-                        DAT_TileMapState.uiSelectedUnitIDUnk = 0;
-                        DAT_TileMapState.DAT_SomeUNitUIDUIRelated = 0;
+                        DAT_TileMapState.attackTargetUnitID = 0;
+                        DAT_TileMapState.attackTargetUnitUID = 0;
                         cursorState = -1;
                         DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(
                             DAT_UnitsState.units[targetUnitID].x, DAT_UnitsState.units[targetUnitID].y,
@@ -1400,10 +1401,10 @@ namespace UI {
                                 = (int)((DAT_DirectionAlgorithmState.orientation - DAT_TileMapState.mapOrientation)
                                       + 12)
                                 % 8;
-                            DAT_UnitsState.units[targetUnitID].field_0x6e = (short)direction + 1;
+                            DAT_UnitsState.units[targetUnitID].cursorDirectionOverlay = (short)direction + 1;
                         }
-                    } else if (DAT_UnitsState.unitControlsRelated != 5) {
-                        if (DAT_UnitsState.unitControlsRelated == 22) {
+                    } else if (DAT_UnitsState.unitControlMode != 5) {
+                        if (DAT_UnitsState.unitControlMode == 22) {
                             DAT_TileMapState.pendingUnitCommand = -1;
                             DAT_TileMapState.cursorOverlayImageBase = 65;
                             DAT_TileMapState.flagAnimationDivisor = 16;
@@ -1450,8 +1451,8 @@ namespace UI {
                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                         DAT_TileMapState.cursorOverlayImageBase = 32;
                         DAT_TileMapState.DAT_SelectionIconType = 9;
-                        DAT_TileMapState.uiSelectedUnitIDUnk = 0;
-                        DAT_TileMapState.DAT_SomeUNitUIDUIRelated = 0;
+                        DAT_TileMapState.attackTargetUnitID = 0;
+                        DAT_TileMapState.attackTargetUnitUID = 0;
                         cursorState = 2;
                     } else {
                         attackGround = TRUE;
@@ -1479,7 +1480,7 @@ namespace UI {
                                 case Map::Units::UT_A_HARCHER:
                                     id = -1;
                                     // unit control 5 goes on to the default's test
-                                    if (DAT_UnitsState.unitControlsRelated != 5)
+                                    if (DAT_UnitsState.unitControlMode != 5)
                                         break;
                                 default:
                                     if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY
@@ -1630,7 +1631,7 @@ namespace UI {
                         DAT_00b98424 = 1;
                         if (((!cursorState)
                                 || (((cursorState == 2 && (!DAT_TileMapState.cursorOverlayImageBase))
-                                    && (DAT_UnitsState.unitControlsRelated != 5))))
+                                    && (DAT_UnitsState.unitControlMode != 5))))
                             && DAT_TileMapState.pendingUnitCommand != 3 && DAT_TileMapState.pendingUnitCommand != 4) {
                             DAT_MouseState.beginPointSelectionBox();
                             targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_OWN_SELECTABLE);
@@ -1640,23 +1641,23 @@ namespace UI {
                                 DAT_UnitsState.queueEscapeCommand();
                                 DAT_MouseState.beginPointSelectionBox();
                                 DAT_UnitsState.selectFirstUnitInDragBoxAnyPlayer();
-                                DAT_UnitsState.someSelectedUnitID = -1;
+                                DAT_UnitsState.doubleClickCandidateUnitID = -1;
                                 if (DAT_UnitsState.totalUnitsInSelection > 0) {
-                                    DAT_UnitsState.someSelectedUnitID = 0;
+                                    DAT_UnitsState.doubleClickCandidateUnitID = 0;
                                 }
                                 DAT_MouseState.selectionBoxState = 1;
                                 DAT_MouseState.extendSelectionBoxToMouse();
                                 DAT_UnitsState.pendingUnitControlMode = 1;
-                                DAT_UnitsState.unitControlsRelated = 1;
+                                DAT_UnitsState.unitControlMode = 1;
                                 DAT_TileMapState.pendingUnitCommand = 0;
                                 DAT_TileMapState.cursorOverlayImageBase = 0;
                                 DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                                DAT_TileMapState.shiftRelated0or3 = 0;
+                                DAT_TileMapState.unitSelectionMode = 0;
                             }
                         }
-                        DAT_TileMapState.field_0x554a00 = DAT_ViewportRenderState.viewportState.mouseX;
+                        DAT_TileMapState.clickTileX = DAT_ViewportRenderState.viewportState.mouseX;
                         DAT_TileMapState.instructionTargetX = DAT_ViewportRenderState.viewportState.mouseX;
-                        DAT_TileMapState.field_0x554a04 = DAT_ViewportRenderState.viewportState.mouseY;
+                        DAT_TileMapState.clickTileY = DAT_ViewportRenderState.viewportState.mouseY;
                         DAT_TileMapState.instructionTargetY = DAT_ViewportRenderState.viewportState.mouseY;
                     } else if ((DAT_MouseState.leftClickState) && (DAT_00b98424)) {
                         DAT_UnitsState.getUnitTypeOfFirstSelectedUnit();
@@ -1668,9 +1669,9 @@ namespace UI {
                                     DAT_UnitsState.queueEscapeCommand();
                                 }
                                 // a conditional, as the match needs (an if / else reads lower)
-                                DAT_TileMapState.shiftRelated0or3 = DAT_ModifierKeyState.shift ? 3 : 0;
+                                DAT_TileMapState.unitSelectionMode = DAT_ModifierKeyState.shift ? 3 : 0;
                                 DAT_UnitsState.pendingUnitControlMode = 1;
-                                DAT_UnitsState.unitControlsRelated = 1;
+                                DAT_UnitsState.unitControlMode = 1;
                                 DAT_TileMapState.pendingUnitCommand = 0;
                                 DAT_TileMapState.cursorOverlayImageBase = 0;
                                 DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
@@ -1678,7 +1679,7 @@ namespace UI {
                                 if (DAT_UnitsState.totalUnitsInSelection <= 0
                                     || DAT_MouseState.leftClickStartMoment == -1
                                     || (int)(now - DAT_MouseState.leftClickStartMoment) > 200) {
-                                    if (DAT_TileMapState.shiftRelated0or3 != 3) {
+                                    if (DAT_TileMapState.unitSelectionMode != 3) {
                                         DAT_UnitsState.applyDragBoxSelectionByPriority();
                                     } else {
                                         DAT_UnitsState.selectUnitsInDragBoxForCurrentPlayer();
@@ -1697,7 +1698,7 @@ namespace UI {
                             issueCommand:
                                 BOOLEnum setRallying = FALSE;
                                 DAT_MouseState.resetMouseCursorState();
-                                switch (DAT_UnitsState.unitControlsRelated) {
+                                switch (DAT_UnitsState.unitControlMode) {
                                 case 1:
                                     if (DAT_TileMapState.pendingUnitCommand == -10) {
                                         if (siegeUnitSelectedUnk) {
@@ -1707,23 +1708,22 @@ namespace UI {
                                         }
                                     } else {
                                         if (DAT_TileMapState.pendingUnitCommand == 11) {
-                                            DAT_UnitsState.unitControlsRelated = DAT_UnitsState.pendingUnitControlMode;
+                                            DAT_UnitsState.unitControlMode = DAT_UnitsState.pendingUnitControlMode;
                                             // the original has this command once, for both unit controls
                                             goto engineerTileCommand;
                                         }
                                         if (DAT_TileMapState.pendingUnitCommand == 10) {
-                                            if ((DAT_TileMapState.uiSelectedUnitIDUnk)
-                                                && (DAT_TileMapState.DAT_SomeUNitUIDUIRelated
-                                                    == DAT_UnitsState.units[DAT_TileMapState.uiSelectedUnitIDUnk]
-                                                        .uid)) {
+                                            if ((DAT_TileMapState.attackTargetUnitID)
+                                                && (DAT_TileMapState.attackTargetUnitUID
+                                                    == DAT_UnitsState.units[DAT_TileMapState.attackTargetUnitID].uid)) {
                                                 DAT_UnitsState.queueDisbandAndAttackCommand5Params(
                                                     DAT_TribesState.DAT_CurrentTribeID,
                                                     Map::Units::UIT_UNIT_ATTACK_UNIT,
-                                                    DAT_TileMapState.uiSelectedUnitIDUnk,
-                                                    DAT_TileMapState.DAT_SomeUNitUIDUIRelated, 0);
+                                                    DAT_TileMapState.attackTargetUnitID,
+                                                    DAT_TileMapState.attackTargetUnitUID, 0);
                                                 DAT_TribesState.playUnitCombatSpeechForTarget(
                                                     DAT_TribesState.DAT_CurrentTribeID,
-                                                    DAT_TileMapState.uiSelectedUnitIDUnk);
+                                                    DAT_TileMapState.attackTargetUnitID);
                                             }
                                             DAT_TileMapState.cursorOverlayImageBase = 0;
                                             DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
@@ -1732,10 +1732,10 @@ namespace UI {
                                         if (DAT_TileMapState.pendingUnitCommand == 12) {
                                             DAT_UnitsState.queueDisbandAndAttackCommand4Params(
                                                 DAT_TribesState.DAT_CurrentTribeID, Map::Units::UIT_LIGHT_PITCH,
-                                                DAT_ViewportRenderState.viewportState.somePitchDitchID,
+                                                DAT_ViewportRenderState.viewportState.cursorPitchDitchID,
                                                 DAT_TileMapState
                                                     .pitchDitches[DAT_ViewportRenderState.viewportState
-                                                            .somePitchDitchID]
+                                                            .cursorPitchDitchID]
                                                     .uid);
                                             DAT_TribesState.playArcherCommandSpeech(DAT_TribesState.DAT_CurrentTribeID);
                                             break;
@@ -1788,7 +1788,7 @@ namespace UI {
                                                 // the original has this command once, for both pending commands
                                                 goto tileCommand;
                                             }
-                                            if ((DAT_ViewportRenderState.viewportState.field_0x38)
+                                            if ((DAT_ViewportRenderState.viewportState.enemyMoatAtCursor)
                                                 && (DAT_UnitsState.selectionHasFootSoldiers())) {
                                                 DAT_UnitsState.queueDisbandAndAttackCommand5Params(
                                                     DAT_TribesState.DAT_CurrentTribeID, Map::Units::UIT_FILL_MOAT,
@@ -1798,7 +1798,7 @@ namespace UI {
                                                     DAT_TribesState.DAT_CurrentTribeID);
                                                 break;
                                             }
-                                            if ((DAT_ViewportRenderState.viewportState.field_0x40)
+                                            if ((DAT_ViewportRenderState.viewportState.diggableMoatAtCursor)
                                                 && (DAT_UnitsState.selectionHasFootSoldiers())) {
                                                 DAT_UnitsState.queueDisbandAndAttackCommand5Params(
                                                     DAT_TribesState.DAT_CurrentTribeID, Map::Units::UIT_DIG_MOAT,
@@ -1864,16 +1864,16 @@ namespace UI {
                                     }
                                     break;
                                 case 4:
-                                    if (DAT_TileMapState.uiSelectedUnitIDUnk) {
+                                    if (DAT_TileMapState.attackTargetUnitID) {
                                         DAT_UnitsState.queueDisbandAndAttackCommand5Params(
                                             DAT_TribesState.DAT_CurrentTribeID, Map::Units::UIT_UNIT_ATTACK_UNIT,
-                                            DAT_TileMapState.uiSelectedUnitIDUnk,
-                                            DAT_TileMapState.DAT_SomeUNitUIDUIRelated, 0);
+                                            DAT_TileMapState.attackTargetUnitID, DAT_TileMapState.attackTargetUnitUID,
+                                            0);
                                         DAT_TribesState.playUnitCombatSpeechForTarget(
-                                            DAT_TribesState.DAT_CurrentTribeID, DAT_TileMapState.uiSelectedUnitIDUnk);
+                                            DAT_TribesState.DAT_CurrentTribeID, DAT_TileMapState.attackTargetUnitID);
                                     }
                                     DAT_UnitsState.pendingUnitControlMode = 1;
-                                    DAT_UnitsState.unitControlsRelated = 1;
+                                    DAT_UnitsState.unitControlMode = 1;
                                     DAT_TileMapState.cursorOverlayImageBase = 0;
                                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                     break;
@@ -1908,7 +1908,7 @@ namespace UI {
                                             break;
                                         }
                                         }
-                                        DAT_UnitsState.unitControlsRelated = DAT_UnitsState.pendingUnitControlMode;
+                                        DAT_UnitsState.unitControlMode = DAT_UnitsState.pendingUnitControlMode;
                                         DAT_UnitsState.giveMoveCommand(DAT_TribesState.DAT_CurrentTribeID,
                                             DAT_ViewportRenderState.viewportState.mouseX,
                                             DAT_ViewportRenderState.viewportState.mouseY, 0, 0);
@@ -1917,7 +1917,7 @@ namespace UI {
                                             DAT_TileMapState.instructionTargetX, DAT_TileMapState.instructionTargetY,
                                             DAT_TileMapState.field_0x554a08);
                                         DAT_UnitsState.pendingUnitControlMode = 1;
-                                        DAT_UnitsState.unitControlsRelated = 1;
+                                        DAT_UnitsState.unitControlMode = 1;
                                         DAT_TileMapState.cursorOverlayImageBase = 0;
                                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                         DAT_TribesState.playUnitMoveSpeech(DAT_TribesState.DAT_CurrentTribeID);
@@ -1926,13 +1926,13 @@ namespace UI {
                                     break;
                                 case 22:
                                     if (DAT_TileMapState.pendingUnitCommand != -1) {
-                                        DAT_UnitsState.unitControlsRelated = DAT_UnitsState.pendingUnitControlMode;
+                                        DAT_UnitsState.unitControlMode = DAT_UnitsState.pendingUnitControlMode;
                                         DAT_UnitsState.queueDisbandAndAttackCommand5Params(
                                             DAT_TribesState.DAT_CurrentTribeID, Map::Units::UIT_THROW_COW,
                                             DAT_TileMapState.instructionTargetX, DAT_TileMapState.instructionTargetY,
                                             DAT_TileMapState.field_0x554a08);
                                         DAT_UnitsState.pendingUnitControlMode = 1;
-                                        DAT_UnitsState.unitControlsRelated = 1;
+                                        DAT_UnitsState.unitControlMode = 1;
                                         DAT_TileMapState.cursorOverlayImageBase = 0;
                                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                         id = DAT_UnitsState.selectionContainsCombatUnit(1);
@@ -1948,7 +1948,7 @@ namespace UI {
                                 case 20:
                                     if (cursorState != 3) {
                                         DAT_UnitsState.pendingUnitControlMode = 20;
-                                        DAT_UnitsState.unitControlsRelated = DAT_UnitsState.pendingUnitControlMode;
+                                        DAT_UnitsState.unitControlMode = DAT_UnitsState.pendingUnitControlMode;
                                     engineerTileCommand:
                                         DAT_UnitsState.queueDisbandAndAttackCommand4Params(
                                             DAT_TribesState.DAT_CurrentTribeID, Map::Units::UIT_THROW_OIL,
@@ -1969,22 +1969,22 @@ namespace UI {
             }
             switch (cursorState) {
             case -1:
-                DAT_MouseState.field_0x1dc = 0;
+                DAT_MouseState.commandCursorOverlay = 0;
                 break;
             case 0:
-                DAT_MouseState.field_0x1dc = 1;
+                DAT_MouseState.commandCursorOverlay = 1;
                 break;
             case 1:
-                DAT_MouseState.field_0x1dc = 2;
+                DAT_MouseState.commandCursorOverlay = 2;
                 break;
             case 2:
-                DAT_MouseState.field_0x1dc = 3;
+                DAT_MouseState.commandCursorOverlay = 3;
                 break;
             case 3:
-                DAT_MouseState.field_0x1dc = 4;
+                DAT_MouseState.commandCursorOverlay = 4;
                 break;
             case 4:
-                DAT_MouseState.field_0x1dc = 5;
+                DAT_MouseState.commandCursorOverlay = 5;
                 break;
             }
         }

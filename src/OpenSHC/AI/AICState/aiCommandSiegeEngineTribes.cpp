@@ -73,7 +73,7 @@ namespace AI {
 
                 int const targetTribeID = shieldTargetTribeIDs[shieldCount];
                 DAT_TribesState.tribes[tribeID].supportTribeID = targetTribeID;
-                DAT_TribesState.tribes[tribeID].uid2 = DAT_TribesState.tribes[targetTribeID].uid;
+                DAT_TribesState.tribes[tribeID].supportTribeUID = DAT_TribesState.tribes[targetTribeID].uid;
                 DAT_TribesState.tribes[targetTribeID].tribeID = tribeID;
                 int const targetUnitID = DAT_TribesState.tribes[targetTribeID].selectionTargetUnitID;
                 int const tile = DAT_UnitsState.units[targetUnitID].tile;

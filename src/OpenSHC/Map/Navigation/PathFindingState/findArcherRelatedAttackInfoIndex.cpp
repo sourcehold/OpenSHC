@@ -70,8 +70,9 @@ namespace Map {
                     if (this->searchQueue.currentDistance > 4
                         && (DAT_TileMapState.AIInfoLayer[_candidate] & 0x10) != 0) {
                         int const _archerPointIndex = DAT_TroopValueState.findOrReserveArcherPointSlot(_candidate);
-                        if (_archerPointIndex != 0 && _archerPointIndex != DAT_TribesState.tribes[tribeID].archerRelated
-                            && _archerPointIndex != DAT_TribesState.tribes[tribeID].archerRelated2
+                        if (_archerPointIndex != 0
+                            && _archerPointIndex != DAT_TribesState.tribes[tribeID].archerPointIndex
+                            && _archerPointIndex != DAT_TribesState.tribes[tribeID].oldArcherPointIndex
                             && DAT_TroopValueState.attackInfo.archerPointArray[_archerPointIndex].claimCooldown == 0
                             && DAT_TroopValueState.attackInfo.archerPointArray[_archerPointIndex].tribeID == 0) {
                             return _archerPointIndex;

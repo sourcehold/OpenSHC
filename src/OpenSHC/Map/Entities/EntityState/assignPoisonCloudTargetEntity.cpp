@@ -17,14 +17,14 @@ namespace Map {
             for (int cloudEntityID = 1; cloudEntityID < this->maxEntityCount; cloudEntityID++) {
                 if (this->entityArray[cloudEntityID].logicalState == OpenSHC::Map::Entities::Enums::ELS_ACTIVE
                     && this->entityArray[cloudEntityID].entityType == OpenSHC::Map::Entities::ET_COW_POISON_CLOUD
-                    && this->entityArray[cloudEntityID].unknownAnimationFrameRelated <= 1000
+                    && this->entityArray[cloudEntityID].animationFrame <= 1000
                     && this->entityArray[cloudEntityID].unitID_healer == 0
-                    && this->entityArray[cloudEntityID].unknownDistanceRelatedValue == 0) {
+                    && this->entityArray[cloudEntityID].nearbyClaimedCloudID == 0) {
                     DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(this->entityArray[cloudEntityID].xPosition,
                         this->entityArray[cloudEntityID].yPosition, this->entityArray[claimedCloudID].xPosition,
                         this->entityArray[claimedCloudID].yPosition);
                     if (DAT_DirectionAlgorithmState.distanceHigh < 7) {
-                        this->entityArray[cloudEntityID].unknownDistanceRelatedValue = claimedCloudID;
+                        this->entityArray[cloudEntityID].nearbyClaimedCloudID = claimedCloudID;
                         this->entityArray[cloudEntityID].uidRef = DAT_EntityState.entityArray[claimedCloudID].uid;
                     }
                 }

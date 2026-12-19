@@ -126,7 +126,7 @@ namespace AI {
                     int x = location - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
                     if (siegeIndex < 2) {
                         int spawnedUnitID = DAT_UnitsState.spawnUnit(playerID, playerID, x * 8 + 4, y * 8 + 4,
-                            DAT_BuildingsState.buildings[building].terrainHeightUnk, (UnitType)siegeUnitType);
+                            DAT_BuildingsState.buildings[building].terrainHeight, (UnitType)siegeUnitType);
                         DAT_GameState.playerDataArray[playerID].aiSiegeCreationInformation[siegeIndex][index].unitID
                             = spawnedUnitID;
                         DAT_GameState.playerDataArray[playerID].aiSiegeCreationInformation[siegeIndex][index].uid
@@ -160,7 +160,7 @@ namespace AI {
                     int requiredEngineers = DAT_BuildingsState.getRequiredEngineerCountForSiegeBuilding(buildingID);
                     if (DAT_BuildingsState.buildings[buildingID].currentEmployeeCount == requiredEngineers)
                         continue;
-                    if (DAT_GameState.playerDataArray[playerID].engineerCountRelated >= requiredEngineers) {
+                    if (DAT_GameState.playerDataArray[playerID].idleEngineerCount >= requiredEngineers) {
                         int tribeID = this->assignRequiredIdleEngineersToNewTribe(playerID, requiredEngineers);
                         DAT_TribesState.tribes[tribeID].tribeType = OpenSHC::AI::Tribes::AITT_ENGINEERS;
                         DAT_TribesState.tribes[tribeID].tribeBehaviorType
@@ -177,7 +177,7 @@ namespace AI {
                 int remainingEngineers = DAT_UnitsState.getRemainingRequiredEngineers(unitID);
                 if (remainingEngineers <= 0)
                     continue;
-                if (DAT_GameState.playerDataArray[playerID].engineerCountRelated < remainingEngineers) {
+                if (DAT_GameState.playerDataArray[playerID].idleEngineerCount < remainingEngineers) {
                     DAT_GameState.playerDataArray[playerID].isEngineerRequired = TRUE;
                     continue;
                 }

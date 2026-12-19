@@ -29,12 +29,12 @@ namespace Map {
             if (recountNow) {
                 counter = 16;
             } else {
-                counter = DAT_TroopValueState.attackInfo.counter;
+                counter = DAT_TroopValueState.attackInfo.troopRecountCounter;
             }
-            DAT_TroopValueState.attackInfo.counter = counter + 1;
-            if (DAT_TroopValueState.attackInfo.counter >= 16) {
-                DAT_TroopValueState.attackInfo.counter = 0;
-                DAT_TroopValueState.attackInfo.lowTroopValueRelated = FALSE;
+            DAT_TroopValueState.attackInfo.troopRecountCounter = counter + 1;
+            if (DAT_TroopValueState.attackInfo.troopRecountCounter >= 16) {
+                DAT_TroopValueState.attackInfo.troopRecountCounter = 0;
+                DAT_TroopValueState.attackInfo.attackForceTooWeak = FALSE;
                 DAT_TroopValueState.attackInfo.size = 0;
                 DAT_TroopValueState.attackInfo.aiTroops = 0;
                 DAT_TroopValueState.attackInfo.attackTribeCount = 0;
@@ -129,7 +129,7 @@ namespace Map {
                 }
                 if (DAT_TroopValueState.attackInfo.aiTroops <= 0
                     || DAT_TroopValueState.attackInfo.attackTribeCount <= 0) {
-                    DAT_TroopValueState.attackInfo.lowTroopValueRelated = TRUE;
+                    DAT_TroopValueState.attackInfo.attackForceTooWeak = TRUE;
                 }
                 if (DAT_TroopValueState.attackInfo.size > DAT_TroopValueState.attackInfo.aiTroops * 3
                     && DAT_TroopValueState.attackInfo.aiTroops < aiTroopsLimit) {
@@ -139,7 +139,7 @@ namespace Map {
                             + DAT_TroopValueState.attackInfo.playerTotalTroopValueArray[4]
                             + DAT_TroopValueState.attackInfo.playerTotalTroopValueArray[5]
                         < 30) {
-                        DAT_TroopValueState.attackInfo.lowTroopValueRelated = TRUE;
+                        DAT_TroopValueState.attackInfo.attackForceTooWeak = TRUE;
                     }
                 }
             }

@@ -22,7 +22,7 @@ namespace Map {
             int paradeGround3 = 0;
             DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_GameState.playerDataArray[playerID].structure), 0,
                 &DAT_GameState.playerDataArray[playerID].structure);
-            DAT_GameState.playerDataArray[playerID].structureRelated1 = 0;
+            DAT_GameState.playerDataArray[playerID].mercenaryParadegroundLocationsTotal = 0;
             if (DAT_GameState.playerDataArray[playerID]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .id
@@ -58,11 +58,11 @@ namespace Map {
             if (paradeGround1 == 0 || paradeGround2 == 0 || paradeGround3 == 0) {
                 return;
             }
-            DAT_GameState.playerDataArray[playerID].structureRelated1 = 72;
+            DAT_GameState.playerDataArray[playerID].mercenaryParadegroundLocationsTotal = 72;
             for (int formation = 0; formation < 6; ++formation) {
-                int const shape = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_1[formation];
+                int const shape = DAT_BuildingDefinedData.ParadegroundGroupShapes[formation];
                 // The loop index above is reused, so an unknown selector keeps the previous building.
-                int const selector0 = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_2[formation][0];
+                int const selector0 = DAT_BuildingDefinedData.ParadegroundGroupSelectors[formation][0];
                 if (selector0 == 0) {
                     buildingID = paradeGround1;
                 } else if (selector0 == 1) {
@@ -75,12 +75,12 @@ namespace Map {
                 for (int i = 0; i < 24; ++i) {
                     DAT_GameState.playerDataArray[playerID]
                         .structure.mercenaryOutpostCampgroundLocations[formation][0][i]
-                        .x = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].x + x0;
+                        .x = DAT_BuildingDefinedData.ParadegroundShapeOffsets[shape][i].x + x0;
                     DAT_GameState.playerDataArray[playerID]
                         .structure.mercenaryOutpostCampgroundLocations[formation][0][i]
-                        .y = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].y + y0;
+                        .y = DAT_BuildingDefinedData.ParadegroundShapeOffsets[shape][i].y + y0;
                 }
-                int const selector1 = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_2[formation][1];
+                int const selector1 = DAT_BuildingDefinedData.ParadegroundGroupSelectors[formation][1];
                 if (selector1 == 0) {
                     buildingID = paradeGround1;
                 } else if (selector1 == 1) {
@@ -93,12 +93,12 @@ namespace Map {
                 for (int i = 0; i < 24; ++i) {
                     DAT_GameState.playerDataArray[playerID]
                         .structure.mercenaryOutpostCampgroundLocations[formation][1][i]
-                        .x = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].x + x1;
+                        .x = DAT_BuildingDefinedData.ParadegroundShapeOffsets[shape][i].x + x1;
                     DAT_GameState.playerDataArray[playerID]
                         .structure.mercenaryOutpostCampgroundLocations[formation][1][i]
-                        .y = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].y + y1;
+                        .y = DAT_BuildingDefinedData.ParadegroundShapeOffsets[shape][i].y + y1;
                 }
-                int const selector2 = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_2[formation][2];
+                int const selector2 = DAT_BuildingDefinedData.ParadegroundGroupSelectors[formation][2];
                 if (selector2 == 0) {
                     buildingID = paradeGround1;
                 } else if (selector2 == 1) {
@@ -111,10 +111,10 @@ namespace Map {
                 for (int i = 0; i < 24; ++i) {
                     DAT_GameState.playerDataArray[playerID]
                         .structure.mercenaryOutpostCampgroundLocations[formation][2][i]
-                        .x = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].x + x2;
+                        .x = DAT_BuildingDefinedData.ParadegroundShapeOffsets[shape][i].x + x2;
                     DAT_GameState.playerDataArray[playerID]
                         .structure.mercenaryOutpostCampgroundLocations[formation][2][i]
-                        .y = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].y + y2;
+                        .y = DAT_BuildingDefinedData.ParadegroundShapeOffsets[shape][i].y + y2;
                 }
             }
         }

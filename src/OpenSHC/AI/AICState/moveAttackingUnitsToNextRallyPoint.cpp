@@ -35,7 +35,7 @@ namespace AI {
             if (!DAT_TribesState.allUnitsReachedTheirDestination(tribeID))
                 continue;
 
-            DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+            DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
             this->addRallyPointForTribe(tribeID);
 
             short const rallyPointCount = DAT_TribesState.tribes[tribeID].rallyPointCount;

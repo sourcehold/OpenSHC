@@ -36,7 +36,7 @@ namespace Synchrony {
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             // the row comes from the chosen lord's face
             byte* const row = (byte*)(DAT_TextureRenderCoreObject.bitmapsFaces_0x94
-                + (DAT_GameSynchronyState.DAT_GameCommandParam0 + (DAT_GameCore.lordIconUnk - 2) * BC_FACE_HEIGHT)
+                + (DAT_GameSynchronyState.DAT_GameCommandParam0 + (DAT_GameCore.lordIcon - 2) * BC_FACE_HEIGHT)
                     * BC_FACE_WIDTH);
             for (int pixel = 0; pixel < BC_FACE_WIDTH; ++pixel) {
                 rowBytes[pixel] = row[pixel * 2];

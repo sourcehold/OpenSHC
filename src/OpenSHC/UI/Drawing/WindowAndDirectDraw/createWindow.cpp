@@ -17,8 +17,8 @@ namespace UI {
             wndClass.style = 0;
             wndClass.cbClsExtra = 0;
             wndClass.cbWndExtra = 0;
-            wndClass.hInstance = this->hInstanceUnk_0xa8;
-            wndClass.hIcon = LoadIconA(this->hInstanceUnk_0xa8, MAKEINTRESOURCEA(iconResource));
+            wndClass.hInstance = this->hInstance_0xa8;
+            wndClass.hIcon = LoadIconA(this->hInstance_0xa8, MAKEINTRESOURCEA(iconResource));
             wndClass.hCursor = NULL;
             wndClass.hbrBackground = NULL;
             wndClass.lpszMenuName = NULL;
@@ -29,8 +29,7 @@ namespace UI {
             }
             // "FFwinClass"
             this->windowHandle = CreateWindowExA(0, s_FFwinClass_005a59c8, windowName, WS_POPUP | WS_VISIBLE, 0, 0,
-                GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), NULL, NULL, this->hInstanceUnk_0xa8,
-                NULL);
+                GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), NULL, NULL, this->hInstance_0xa8, NULL);
             return this->windowHandle != NULL;
         }
 

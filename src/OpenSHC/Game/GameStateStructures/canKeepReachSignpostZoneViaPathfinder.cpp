@@ -19,9 +19,7 @@ namespace Game {
         int const keepTile
             = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].tileEntry;
         int const signpostTile
-            = this->mapAndTime
-                  .signpostEntryData[DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[signpostSlot]]
-                  .tile;
+            = this->mapAndTime.signpostEntryData[DAT_TroopValueState.attackInfo.attackWaveSignposts[signpostSlot]].tile;
         if (DAT_TileMapState.PathConnectionLayer[keepTile] == 0) {
             return FALSE;
         }

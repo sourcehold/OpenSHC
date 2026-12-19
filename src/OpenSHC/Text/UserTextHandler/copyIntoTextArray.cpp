@@ -13,7 +13,7 @@ namespace Text {
         strcpy(this->textArray[this->textArrayIndex], text);
         this->textContentLengthArray[this->textArrayIndex] = strlen(text);
         this->textCursorIndexArray[this->textArrayIndex] = strlen(text);
-        this->unknown01 = 1;
+        this->isTextEntryActive = 1;
         this->returnPressed = FALSE;
     }
 

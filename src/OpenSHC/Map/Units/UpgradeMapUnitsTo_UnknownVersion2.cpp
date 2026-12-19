@@ -15,7 +15,7 @@ namespace Map {
     {
         for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < 2500; ++DAT_CurrentUnitSlotID) {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState == Units::ULS_NORMAL) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].someUnitStat2_meleeDamageUnk
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].canMelee
                     = (short)DAT_UnitPropertiesDefinedData
                           .UNIT_CAN_MELEE[DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType];
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementCooldown > 1) {

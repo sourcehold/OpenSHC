@@ -32,12 +32,11 @@ namespace Map {
             this->recountAttackTroopValue(TRUE);
             this->computeAttackWaveTroopComposition();
             int const defaultSignpostTile = DAT_GameState.mapAndTime.signpostEntryData[0].tile;
-            int signpostTile
-                = DAT_GameState.mapAndTime
-                      .signpostEntryData[DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[attackID]]
-                      .tile;
+            int signpostTile = DAT_GameState.mapAndTime
+                                   .signpostEntryData[DAT_TroopValueState.attackInfo.attackWaveSignposts[attackID]]
+                                   .tile;
             if (signpostTile <= 0) {
-                DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[attackID] = 0;
+                DAT_TroopValueState.attackInfo.attackWaveSignposts[attackID] = 0;
                 signpostTile = defaultSignpostTile;
             }
             DAT_PathFindingState.computeAIZoneLayer(

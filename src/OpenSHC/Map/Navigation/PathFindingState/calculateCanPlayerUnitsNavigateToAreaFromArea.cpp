@@ -58,7 +58,7 @@ namespace Map {
                 if (playerID != 0
                     && DAT_GameState.mapAndTime.playerTeams[this->climbData[_index].owner]
                         != DAT_GameState.mapAndTime.playerTeams[playerID]
-                    && DAT_BuildingsState.buildings[this->climbData[_index].buildingID].field_0x2c6 == 0) {
+                    && DAT_BuildingsState.buildings[this->climbData[_index].buildingID].capturingPlayerID == 0) {
                     continue;
                 }
                 _candidates[_candidateCount].visited = 0;
@@ -66,7 +66,7 @@ namespace Map {
                 _candidateCount++;
             }
             // first without ladders
-            this->field_0xc0 = 0;
+            this->allowLadderClimbs = 0;
             for (_candidate = 0; _candidate < _candidateCount; _candidate++) {
                 _climbIndex = _candidates[_candidate].climbIndex;
                 if (this->climbData[_climbIndex].type == 1) {
@@ -179,8 +179,8 @@ namespace Map {
                 }
             }
             // then with them
-            this->field_0xc0 = 1;
-            DAT_PathFindingState.field_0x98 = 1;
+            this->allowLadderClimbs = 1;
+            DAT_PathFindingState.isReachedViaLadder = 1;
             for (_candidate = 0; _candidate < _candidateCount; _candidate++) {
                 _climbIndex = _candidates[_candidate].climbIndex;
                 _other = this->climbData[_climbIndex].area;
@@ -287,7 +287,7 @@ namespace Map {
                     }
                 }
             }
-            DAT_PathFindingState.field_0x98 = 0;
+            DAT_PathFindingState.isReachedViaLadder = 0;
             return 0;
         }
 

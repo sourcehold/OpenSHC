@@ -21,10 +21,10 @@ namespace AI {
             return;
         int const aicIndex = aiType - 1;
 
-        if (DAT_GameState.playerDataArray[playerID].unknownCounter_01 > 0)
-            DAT_GameState.playerDataArray[playerID].unknownCounter_01--;
-        if (DAT_GameState.playerDataArray[playerID].unknownCounter_01 > 50)
-            DAT_GameState.playerDataArray[playerID].unknownCounter_01 = 50;
+        if (DAT_GameState.playerDataArray[playerID].enemyEncounterCounter > 0)
+            DAT_GameState.playerDataArray[playerID].enemyEncounterCounter--;
+        if (DAT_GameState.playerDataArray[playerID].enemyEncounterCounter > 50)
+            DAT_GameState.playerDataArray[playerID].enemyEncounterCounter = 50;
 
         int const tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[166];
         BOOLEnum keepEnclosed = DAT_GameState.checkKeepEnclosed(playerID);
@@ -33,19 +33,20 @@ namespace AI {
         if (DAT_TribesState.tribes[tribeID].uid != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[166])
             return;
 
-        if (DAT_TribesState.tribes[tribeID].size < DAT_GameState.playerDataArray[playerID].totalTroopsType6 - 5)
+        if (DAT_TribesState.tribes[tribeID].size < DAT_GameState.playerDataArray[playerID].totalSortieRangedTroops - 5)
             this->addUnitsToTribe166(playerID);
 
         if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0 && !keepEnclosed) {
             this->sendUnitsToKeep(tribeID, playerID);
         } else if (DAT_TribesState.tribes[tribeID].size >= this->aics[aicIndex].SortieUnitRangedMin) {
-            if (DAT_GameState.playerDataArray[playerID].someXPosition <= 0
-                || DAT_GameState.playerDataArray[playerID].someYPosition <= 0) {
+            if (DAT_GameState.playerDataArray[playerID].lastEnemyEncounterX <= 0
+                || DAT_GameState.playerDataArray[playerID].lastEnemyEncounterY <= 0) {
                 this->sendUnitsToKeep(tribeID, playerID);
             } else {
                 DAT_TribesState.unsetRallyRelatedFlagOnUnits(tribeID);
-                DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_GameState.playerDataArray[playerID].someXPosition,
-                    DAT_GameState.playerDataArray[playerID].someYPosition, 0, 0,
+                DAT_TribesState.giveTribeMoveInstruction(tribeID,
+                    DAT_GameState.playerDataArray[playerID].lastEnemyEncounterX,
+                    DAT_GameState.playerDataArray[playerID].lastEnemyEncounterY, 0, 0,
                     OpenSHC::Map::Units::Instructions::UMSE_0);
             }
         }

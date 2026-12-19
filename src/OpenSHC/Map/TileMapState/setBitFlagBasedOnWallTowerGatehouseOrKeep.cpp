@@ -14,8 +14,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004FF870
     uint TileMapState::setBitFlagBasedOnWallTowerGatehouseOrKeep(int x, int y)
     {
-        this->DAT_SomeY = y;
-        this->DAT_SomeTile = DAT_ViewportRenderState.translateXYToTile(x, y);
+        this->scanTileY = y;
+        this->scanTile = DAT_ViewportRenderState.translateXYToTile(x, y);
 
         MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(1, L_WALL_OR_GATEHOUSE OR L_KEEP_NON_MANOR_HOUSE)
 

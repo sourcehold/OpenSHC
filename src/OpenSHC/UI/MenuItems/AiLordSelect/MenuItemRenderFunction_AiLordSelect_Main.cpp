@@ -29,11 +29,11 @@ namespace UI {
             if (buttonID == 1) {
                 DAT_LobbyAddAICurrentlyHoveredAI = 0;
             }
-            if (buttonID > DAT_GameCore.numOfAIsWithCastleUnk) {
+            if (buttonID > DAT_GameCore.numberOfAIsWithAIV) {
                 DAT_ButtonUnknownZero = 1;
                 return;
             }
-            int const lordID = DAT_GameCore.arrayOfLordIdsWithAIVsUnk[buttonID - 1];
+            int const lordID = DAT_GameCore.aiIDsWithAIV[buttonID - 1];
             DAT_TextureRenderCoreObject.renderGM(
                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 555, DAT_ButtonX, DAT_ButtonY);
             DAT_TextureRenderCoreObject.renderGM(

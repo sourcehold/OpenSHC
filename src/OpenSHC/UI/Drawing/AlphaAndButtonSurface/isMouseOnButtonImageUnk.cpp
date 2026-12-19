@@ -51,7 +51,7 @@ namespace UI {
             DAT_CurrentButtonPictureInGm = -DAT_CurrentButtonPictureInGm;
             int const imageIndex
                 = GMFirstPictureIndex[DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
-                          .alphaGmIdUnk_0xc]
+                          .alphaGmId_0xc]
                 + DAT_CurrentButtonPictureInGm - 1;
             int const width = DAT_GMImageHeaders.imh[imageIndex].width;
             this->currentImageWidth = width;
@@ -62,7 +62,7 @@ namespace UI {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA;
             DAT_TextureRenderCoreObject.renderGM(
                 (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
-                    .alphaGmIdUnk_0xc,
+                    .alphaGmId_0xc,
                 DAT_CurrentButtonPictureInGm, 0, 0);
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             POINT const mouseOnButton

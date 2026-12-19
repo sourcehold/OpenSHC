@@ -34,10 +34,10 @@ namespace Synchrony {
             }
             uint _playerID = this->translateMultiplayerIDsIntoPlayerIDs(this->DPLAYX_PlayerHandle);
             this->matchTimes[_playerID] = DAT_GameCore.mapTimeInTicks;
-            ++this->receivedMatchTimesTrackerUnk;
-            if (6 < this->receivedMatchTimesTrackerUnk) {
+            ++this->commandDelayDecayCounter;
+            if (6 < this->commandDelayDecayCounter) {
                 --this->commandDelay;
-                this->receivedMatchTimesTrackerUnk = 0;
+                this->commandDelayDecayCounter = 0;
                 if (!this->syncRelatedCountdown) {
                     int _maxLatency = 0;
                     for (int _player = 1; _player < 9; ++_player) {

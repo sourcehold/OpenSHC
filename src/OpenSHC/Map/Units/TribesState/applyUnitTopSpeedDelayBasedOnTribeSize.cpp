@@ -30,39 +30,39 @@ namespace Map {
                 }
                 return;
             }
-            this->someUnitIDArrayCount = 0;
+            this->unitsByMovementDistanceCount = 0;
             DAT_LowLevelMemory.fillMemory_ByteValue(
-                sizeof(this->someUnitIDMovementDistancePair), 0, this->someUnitIDMovementDistancePair);
+                sizeof(this->unitsByMovementDistance), 0, this->unitsByMovementDistance);
             for (i = 0; i < *tribeSize; ++i) {
                 int const unitID = this->getUnitIDForIndexInTribe(tribeID, i);
                 if (DAT_UnitsState.units[unitID].logicalState == ULS_NORMAL
                     && DAT_UnitsState.units[unitID].dying == 0) {
-                    ++this->someUnitIDArrayCount;
-                    this->someUnitIDMovementDistancePair[i].unitID = (short)unitID;
+                    ++this->unitsByMovementDistanceCount;
+                    this->unitsByMovementDistance[i].unitID = (short)unitID;
                     if (skipDistanceSort == FALSE) {
-                        this->someUnitIDMovementDistancePair[i].movementDistance
+                        this->unitsByMovementDistance[i].movementDistance
                             = DAT_UnitsState.units[unitID].movementDistance;
                     }
                 }
             }
             do {
                 swapped = FALSE;
-                for (j = 0; j < this->someUnitIDArrayCount - 1; ++j) {
-                    int const unitID = this->someUnitIDMovementDistancePair[j].unitID;
-                    int const nextUnitID = this->someUnitIDMovementDistancePair[j + 1].unitID;
-                    int const distance = this->someUnitIDMovementDistancePair[j].movementDistance;
-                    int const nextDistance = this->someUnitIDMovementDistancePair[j + 1].movementDistance;
+                for (j = 0; j < this->unitsByMovementDistanceCount - 1; ++j) {
+                    int const unitID = this->unitsByMovementDistance[j].unitID;
+                    int const nextUnitID = this->unitsByMovementDistance[j + 1].unitID;
+                    int const distance = this->unitsByMovementDistance[j].movementDistance;
+                    int const nextDistance = this->unitsByMovementDistance[j + 1].movementDistance;
                     if (skipDistanceSort == FALSE && nextDistance < distance) {
                         swapped = TRUE;
-                        this->someUnitIDMovementDistancePair[j].unitID = (short)nextUnitID;
-                        this->someUnitIDMovementDistancePair[j + 1].unitID = (short)unitID;
-                        this->someUnitIDMovementDistancePair[j].movementDistance = (short)nextDistance;
-                        this->someUnitIDMovementDistancePair[j + 1].movementDistance = (short)distance;
+                        this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
+                        this->unitsByMovementDistance[j + 1].unitID = (short)unitID;
+                        this->unitsByMovementDistance[j].movementDistance = (short)nextDistance;
+                        this->unitsByMovementDistance[j + 1].movementDistance = (short)distance;
                     }
                 }
             } while (swapped);
-            for (i = 0; i < this->someUnitIDArrayCount; ++i) {
-                DAT_UnitsState.units[this->someUnitIDMovementDistancePair[i].unitID].topSpeedDelayIndex = (short)i;
+            for (i = 0; i < this->unitsByMovementDistanceCount; ++i) {
+                DAT_UnitsState.units[this->unitsByMovementDistance[i].unitID].topSpeedDelayIndex = (short)i;
             }
         }
 

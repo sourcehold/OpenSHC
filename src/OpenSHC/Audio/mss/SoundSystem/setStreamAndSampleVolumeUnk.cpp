@@ -11,17 +11,17 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x00479AF0
         void SoundSystem::setStreamAndSampleVolumeUnk(SHC_SoundStream sndStreamIndex, int volumeParam)
         {
-            if (!(this->waveOutOpenUnk_0x8 && this->streamActiveUnk_0x20[sndStreamIndex])) {
+            if (!(this->isWaveOutOpen && this->isStreamActive[sndStreamIndex])) {
                 return;
             }
 
             if (sndStreamIndex == enums::SND_STR_MUSIC) {
-                AIL_set_sample_volume(this->musicSampleUnk_0x170, (this->streamVolume[0] * volumeParam) / 100);
+                AIL_set_sample_volume(this->musicSample, (this->streamVolume[0] * volumeParam) / 100);
             } else {
                 AIL_set_stream_volume(
-                    this->stream_0xc[sndStreamIndex], (this->streamVolume[sndStreamIndex] * volumeParam) / 100);
+                    this->streams[sndStreamIndex], (this->streamVolume[sndStreamIndex] * volumeParam) / 100);
             }
-            this->streamFileVolumeCurrentUnk_0x5c[sndStreamIndex] = volumeParam;
+            this->streamAppliedVolume[sndStreamIndex] = volumeParam;
         }
 
     }

@@ -82,7 +82,7 @@ namespace Map {
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 28
                 && DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a = 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1 = 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_PITCH] += 1;
             }
@@ -177,24 +177,22 @@ namespace Map {
 
         int smoke;
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_PITCH] >= 1) {
-            smoke
-                = (char)DAT_BuildingDefinedData
-                      .OilSmelterAnimationFrames8[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock];
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
+            smoke = (char)DAT_BuildingDefinedData.OilSmelterAnimationFrames8
+                        [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame];
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
         } else {
-            smoke
-                = (char)DAT_BuildingDefinedData
-                      .OilSmelterAnimationFrames7[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock];
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
+            smoke = (char)DAT_BuildingDefinedData.OilSmelterAnimationFrames7
+                        [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame];
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
         }
         if (smoke <= 0) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
         } else {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = smoke + 61;
         }
 
         // The pot shows one of nine fill levels, or the flare-up after a refill
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a == 1) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1 == 1) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 == 1) {
                 DAT_SFXState.playSFXAtLocation(DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x,
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y, OpenSHC::DE::SHCDE::FX_POT_FLARE_UP);
@@ -204,7 +202,7 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 += 1;
             if (frame <= 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 = 0;
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1 = 0;
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2 = frame + 122;
             }

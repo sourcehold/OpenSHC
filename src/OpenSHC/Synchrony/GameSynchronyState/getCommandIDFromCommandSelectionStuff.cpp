@@ -19,11 +19,11 @@ namespace Synchrony {
         DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->selectedGameCommands), 0, this->selectedGameCommands);
         for (int command = this->gameCommandID; command < countof(this->DAT_GameCommandArray); ++command) {
             // The command is not processed yet, is to be processed, and its time has come.
-            if (this->DAT_GameCommandArray[command].stateUnk != 0
-                && this->DAT_GameCommandArray[command].stateUnk < Synchrony::GCS_PROCESSED
+            if (this->DAT_GameCommandArray[command].processingState != 0
+                && this->DAT_GameCommandArray[command].processingState < Synchrony::GCS_PROCESSED
                 && (int)this->DAT_GameCommandArray[command].time <= (int)DAT_GameCore.mapTimeInTicks) {
-                this->protocolInvokerPlayerID
-                    = this->translateMultiplayerIDsIntoPlayerIDs(this->DAT_GameCommandArray[command].playerUnk);
+                this->protocolInvokerPlayerID = this->translateMultiplayerIDsIntoPlayerIDs(
+                    this->DAT_GameCommandArray[command].senderPlayerHandle);
                 this->selectedGameCommands[this->selectedCommandsCount][0] = command;
                 this->selectedGameCommands[this->selectedCommandsCount][1] = this->protocolInvokerPlayerID;
                 ++this->selectedCommandsCount;

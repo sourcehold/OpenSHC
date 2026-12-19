@@ -16,31 +16,31 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047A790
         void SoundSystem::playMusicUnk()
         {
-            if (!this->waveOutOpenUnk_0x8) {
+            if (!this->isWaveOutOpen) {
                 return;
             }
-            if (!this->digSndDriver_0x4) {
+            if (!this->digitalDriver) {
                 return;
             }
 
-            int const _buffNum = AIL_sample_buffer_ready(this->musicSampleUnk_0x170);
+            int const _buffNum = AIL_sample_buffer_ready(this->musicSample);
             if (_buffNum == -1) {
                 return;
             }
 
-            int readFileBytes = OS::_ucrt_read(this->musicSampleFileHandleUnk_0x174,
-                this->sampleBufferPtrUnk_0x17c[_buffNum], this->sampleBufferSizeUnk_0x184);
+            int readFileBytes
+                = OS::_ucrt_read(this->currentMusicFileHandle, this->musicBuffers[_buffNum], this->musicBufferSize);
 
             // if the buffer is not completely filled, it seems to go through potential options to fill it
-            if (this->sampleBufferSizeUnk_0x184 != readFileBytes) {
+            if (this->musicBufferSize != readFileBytes) {
                 this->playRandomBackgroundMusicUnk();
 
                 if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_HISTORIC_MISSION_PICTURE
                     || DAT_GameCore.currentMenuViewType == UI::Enums::MVT_HISTORIC_MISSION_INTRO
                     || DAT_GameCore.currentMenuViewType == UI::Enums::MVT_SCENARIO_DESCRIPTION) {
-                    if (this->sec_Section1055_0x3274 == 50) {
+                    if (this->playingMusicID == 50) {
                         this->openSound(DAT_SFXDefinedData.Pointers[72].musicFile);
-                    } else if (this->sec_Section1055_0x3274 == 72) {
+                    } else if (this->playingMusicID == 72) {
                         this->openSound(DAT_SFXDefinedData.Pointers[50].musicFile);
                     }
                 }
@@ -49,62 +49,61 @@ namespace Audio {
                     this->playDarMehqOrGlory();
                 }
 
-                if (this->sec_Section1055_0x3274 >= 73) {
-                    if (this->sec_Section1055_0x3274 >= 97) {
-                        if (0 < DAT_SoundEffectsHelperData1.field_0x50) {
+                if (this->playingMusicID >= 73) {
+                    if (this->playingMusicID >= 97) {
+                        if (0 < DAT_SoundEffectsHelperData1.fluteTracksRemaining) {
                             int _selection;
                             for (int i = 0; i < 16; ++i) {
                                 /* this call is in a different thread! */
                                 SEC_RNG.nextRandomNumber1();
                                 _selection = SEC_RNG.currentNumber1 % 19;
-                                if (_selection != DAT_SoundEffectsHelperData1.DAT_RandomVariationCurrentPlayingMusic_02)
+                                if (_selection != DAT_SoundEffectsHelperData1.currentFluteTrack)
                                     break;
                             }
-                            DAT_SoundEffectsHelperData1.DAT_RandomVariationCurrentPlayingMusic_02 = _selection;
+                            DAT_SoundEffectsHelperData1.currentFluteTrack = _selection;
                             this->openSound(DAT_SFXDefinedData.Pointers[_selection + 97].musicFile);
-                            --DAT_SoundEffectsHelperData1.field_0x50;
-                            if (DAT_SoundEffectsHelperData1.field_0x50 > 3) {
-                                DAT_SoundEffectsHelperData1.field_0x50 = 0;
+                            --DAT_SoundEffectsHelperData1.fluteTracksRemaining;
+                            if (DAT_SoundEffectsHelperData1.fluteTracksRemaining > 3) {
+                                DAT_SoundEffectsHelperData1.fluteTracksRemaining = 0;
                             }
                         }
                     } else {
-                        if (0 < DAT_SoundEffectsHelperData1.DAT_NegativeCountdownMin1ToMin4Becomes0) {
+                        if (0 < DAT_SoundEffectsHelperData1.oudTracksRemaining) {
                             int _selection;
                             for (int i = 0; i < 16; ++i) {
                                 SEC_RNG.nextRandomNumber1();
                                 _selection = SEC_RNG.currentNumber1 % 24;
-                                if (_selection != DAT_SoundEffectsHelperData1.DAT_RandomVariationCurrentPlayingMusic_01)
+                                if (_selection != DAT_SoundEffectsHelperData1.currentOudTrack)
                                     break;
                             }
-                            DAT_SoundEffectsHelperData1.DAT_RandomVariationCurrentPlayingMusic_01 = _selection;
+                            DAT_SoundEffectsHelperData1.currentOudTrack = _selection;
                             this->openSound(DAT_SFXDefinedData.Pointers[_selection + 73].musicFile);
-                            DAT_SoundEffectsHelperData1.DAT_NegativeCountdownMin1ToMin4Becomes0 += -1;
-                            if (DAT_SoundEffectsHelperData1.DAT_NegativeCountdownMin1ToMin4Becomes0 > 3) {
-                                DAT_SoundEffectsHelperData1.DAT_NegativeCountdownMin1ToMin4Becomes0 = 0;
+                            DAT_SoundEffectsHelperData1.oudTracksRemaining += -1;
+                            if (DAT_SoundEffectsHelperData1.oudTracksRemaining > 3) {
+                                DAT_SoundEffectsHelperData1.oudTracksRemaining = 0;
                             }
                         }
                     }
                 }
 
-                if (this->musicFileHandle_0x178 != -1) {
-                    OS::_ucrt_close(this->musicSampleFileHandleUnk_0x174);
-                    this->musicSampleFileHandleUnk_0x174 = this->musicFileHandle_0x178;
-                    this->musicFileHandle_0x178 = -1;
-                    readFileBytes += OS::_ucrt_read(this->musicSampleFileHandleUnk_0x174,
-                        (void*)((int)this->sampleBufferPtrUnk_0x17c[_buffNum] + readFileBytes),
-                        this->sampleBufferSizeUnk_0x184 - readFileBytes);
-                } else if ((this->streamFlagsUnkAndLoopCount_0x34[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 1) {
+                if (this->nextMusicFileHandle != -1) {
+                    OS::_ucrt_close(this->currentMusicFileHandle);
+                    this->currentMusicFileHandle = this->nextMusicFileHandle;
+                    this->nextMusicFileHandle = -1;
+                    readFileBytes += OS::_ucrt_read(this->currentMusicFileHandle,
+                        (void*)((int)this->musicBuffers[_buffNum] + readFileBytes),
+                        this->musicBufferSize - readFileBytes);
+                } else if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 1) {
                     this->stopMusicPlayback();
                     return;
-                } else if ((this->streamFlagsUnkAndLoopCount_0x34[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
-                    OS::_ucrt_lseek(this->musicSampleFileHandleUnk_0x174, 0, FILE_BEGIN);
-                    readFileBytes += OS::_ucrt_read(this->musicSampleFileHandleUnk_0x174,
-                        (void*)((int)this->sampleBufferPtrUnk_0x17c[_buffNum] + readFileBytes),
-                        this->sampleBufferSizeUnk_0x184 - readFileBytes);
+                } else if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
+                    OS::_ucrt_lseek(this->currentMusicFileHandle, 0, FILE_BEGIN);
+                    readFileBytes += OS::_ucrt_read(this->currentMusicFileHandle,
+                        (void*)((int)this->musicBuffers[_buffNum] + readFileBytes),
+                        this->musicBufferSize - readFileBytes);
                 }
             }
-            AIL_load_sample_buffer(
-                this->musicSampleUnk_0x170, _buffNum, this->sampleBufferPtrUnk_0x17c[_buffNum], readFileBytes);
+            AIL_load_sample_buffer(this->musicSample, _buffNum, this->musicBuffers[_buffNum], readFileBytes);
         }
 
     }

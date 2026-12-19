@@ -172,7 +172,7 @@ namespace UI {
                 return;
             }
             if (button == 101) {
-                memcpy(DAT_GameSynchronyState.DAT_PlayerGroupArray, DAT_GameSynchronyState.playerGroupArray2Unk,
+                memcpy(DAT_GameSynchronyState.DAT_PlayerGroupArray, DAT_GameSynchronyState.savedPlayerGroupArray,
                     sizeof(DAT_GameSynchronyState.DAT_PlayerGroupArray));
                 DAT_GameSynchronyState.reorderTeamsAndPositions();
                 DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;

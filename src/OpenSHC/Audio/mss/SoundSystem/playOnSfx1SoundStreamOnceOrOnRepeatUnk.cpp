@@ -12,7 +12,7 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047B590
         void SoundSystem::playOnSfx1SoundStreamOnceOrOnRepeatUnk(char* filename)
         {
-            this->streamFileVolumeNextUnk_0x48[1] = DAT_SFXState.getSoundVolumeForFilename(filename);
+            this->streamTargetVolume[1] = DAT_SFXState.getSoundVolumeForFilename(filename);
             this->playSoundStreamUnk(enums::SND_STR_SFX_1Unk, filename, FLAG_SOUND_UNINTERRUPTABLE | 1);
         }
 

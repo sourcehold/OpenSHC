@@ -21,11 +21,11 @@ namespace Map {
                 || DAT_LandscapeState.trees[treeID].treeType == Trees::TT_TREE_CHERRY) {
                 DAT_LandscapeState.trees[treeID].gmOriginX
                     = DAT_TextureRenderCoreObject
-                          .gmFileHeaderColorpaletteArray[DAT_LandscapeState.trees[treeID].treeTypeBasedValue1]
+                          .gmFileHeaderColorpaletteArray[DAT_LandscapeState.trees[treeID].treeGmID]
                           .originX;
                 DAT_LandscapeState.trees[treeID].gmOriginY
                     = DAT_TextureRenderCoreObject
-                          .gmFileHeaderColorpaletteArray[DAT_LandscapeState.trees[treeID].treeTypeBasedValue1]
+                          .gmFileHeaderColorpaletteArray[DAT_LandscapeState.trees[treeID].treeGmID]
                           .originY;
                 if (!DAT_PathFindingState.findNoTreeInRange(
                         2, DAT_LandscapeState.trees[treeID].xPosition, DAT_LandscapeState.trees[treeID].yPosition)) {

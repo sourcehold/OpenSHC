@@ -47,7 +47,7 @@ namespace Game {
     void GameStateStructures::processGameTick()
     {
         DAT_RotateMapOrPullDownTerrain = 0;
-        if (DAT_GameSynchronyState.saveRelated != 0) {
+        if (DAT_GameSynchronyState.isSaveInProgress != 0) {
             if (DAT_GameSynchronyState.isHost) {
                 DAT_GameSynchronyState.checkGameLagStatusAndKickAccordingly();
                 return;
@@ -91,7 +91,7 @@ namespace Game {
             }
             return;
         }
-        if (DAT_GameSynchronyState.quitGameVoteRelated != 0
+        if (DAT_GameSynchronyState.quitGameVoteState != 0
             && timeGetTime() - DAT_GameSynchronyState.quitGameVoteRequestTime > 11000) {
             DAT_GameSynchronyState.DAT_GameCommandParam0 = 2;
             DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SEND_QUIT_GAME_VOTE);
@@ -144,7 +144,7 @@ namespace Game {
         this->resetCountsAndStatistics();
         this->resetBuildingsCurrentIndexCounter();
         DAT_LandscapeState.updateWind();
-        DAT_PathFindingState.field_0x90 = 0;
+        DAT_PathFindingState.isAreaPairCacheValid = 0;
         DAT_PathFindingState.updateClimbData();
         DAT_BuildingsState.updateBuildings();
         DAT_TileMapState.updatePitchDitches();

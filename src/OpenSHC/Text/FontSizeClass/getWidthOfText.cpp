@@ -14,9 +14,9 @@ namespace Text {
         int _currentLineWidthUnk = 0;
         int _maxSingleLineWidth = -1;
 
-        int pendingFirstGlyphAdjustUnk = DAT_TextManagerObject.field_0x24;
-        if (DAT_TextManagerObject.field_0x24 <= DAT_TextManagerObject.field_0x28) {
-            pendingFirstGlyphAdjustUnk = DAT_TextManagerObject.field_0x28;
+        int pendingFirstGlyphAdjustUnk = DAT_TextManagerObject.firstCharIconEnabled;
+        if (DAT_TextManagerObject.firstCharIconEnabled <= DAT_TextManagerObject.firstCharIconSpacingEnabled) {
+            pendingFirstGlyphAdjustUnk = DAT_TextManagerObject.firstCharIconSpacingEnabled;
         }
 
         int firstGlyphAdjustImageIdUnk = 0;
@@ -27,8 +27,8 @@ namespace Text {
         for (int _textIndex = 0; _textIndex < length; ++_textIndex) {
             byte _char = text[_textIndex];
 
-            int imageID = DAT_TextInputDefinedData
-                              .CharToImageSeqIDMapping[DAT_TextManagerObject.alternativeCodePageUsedUnk][_char];
+            int imageID
+                = DAT_TextInputDefinedData.CharToImageSeqIDMapping[DAT_TextManagerObject.isAlternativeCodePage][_char];
             if (imageID == -1) {
                 if (_char >= ' ') {
                     _currentLineWidthUnk += this->whiteSpaceWidth_0x1c;

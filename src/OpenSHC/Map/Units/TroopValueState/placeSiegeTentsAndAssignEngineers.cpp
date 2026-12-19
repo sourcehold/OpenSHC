@@ -42,9 +42,9 @@ namespace Map {
             int engineerTotal = 0;
             DAT_TroopValueState.attackInfo.createTribeAmount = 0;
             for (int k = 0; k <= 4; k++) {
-                Map::MappersEnum const buildingType = DAT_AttackInfoDefinedData.field_0xc8[k];
+                Map::MappersEnum const buildingType = DAT_AttackInfoDefinedData.siegeEngineTentTypes[k];
                 int const engineers = INT_ARRAY_00b4d0f0[k];
-                int const count = (char)DAT_TroopValueState.attackInfo.someSinglePlayerScore[param_1][k];
+                int const count = (char)DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[param_1][k];
                 for (int n = 0; n < count; n++) {
                     DAT_TroopValueState.attackInfo.engineerBuildQueue[DAT_TroopValueState.attackInfo.createTribeAmount]
                         .engineerBuildingType = buildingType;
@@ -57,8 +57,8 @@ namespace Map {
                     }
                 }
             }
-            int const count = (char)DAT_TroopValueState.attackInfo.someSinglePlayerScore[param_1][8];
-            Map::MappersEnum const buildingType = DAT_AttackInfoDefinedData.field_0xc8[8];
+            int const count = (char)DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[param_1][8];
+            Map::MappersEnum const buildingType = DAT_AttackInfoDefinedData.siegeEngineTentTypes[8];
             int const engineers = INT_ARRAY_00b4d0f0[8];
             for (int n = 0; n < count; n++) {
                 if (DAT_TroopValueState.attackInfo.createTribeAmount >= 250) {
@@ -98,8 +98,8 @@ namespace Map {
                 DAT_TribesState.tribes[newTribeID].tribeType = AI::Tribes::AITT_ENGINEERS;
                 DAT_TribesState.tribes[newTribeID].tribeBehaviorType = 1040;
                 DAT_TribesState.tribes[newTribeID].attackWave = DAT_TribesState.tribes[tribeID].attackWave;
-                DAT_TribesState.tribes[newTribeID].attackInfo_someCounter1
-                    = DAT_TribesState.tribes[tribeID].attackInfo_someCounter1;
+                DAT_TribesState.tribes[newTribeID].assignedAttackStage
+                    = DAT_TribesState.tribes[tribeID].assignedAttackStage;
                 if (unitID >= DAT_UnitsState.maxUnitCount) {
                     return;
                 }

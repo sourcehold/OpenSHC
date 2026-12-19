@@ -320,7 +320,7 @@ namespace Map {
             } else if (DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(buildingCommand)
                 == OpenSHC::Map::Buildings::BT_HOVEL) {
                 sprite = DAT_BuildingDefinedData
-                             .SomeSpriteArray1[DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                             .HovelSpriteIDs[DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                      .hovelCountUpToEight];
             }
             if (this->uiBuildingRotation != CD_UNSPECIFIED) {
@@ -423,13 +423,13 @@ namespace Map {
                           .translationMatrix[DAT_TerrainDefinedData
                                                  .WheatFarmTiles[DAT_GameState
                                                          .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                         .unkWheatFarmOrientation][j]
+                                                         .wheatFarmVariation][j]
                                                  .y
                               + originY]
                           .addXgetTile
                     + DAT_TerrainDefinedData
                           .WheatFarmTiles[DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                  .unkWheatFarmOrientation][j]
+                                  .wheatFarmVariation][j]
                           .x
                     + originX;
                 this->ConstructionGFXLayer[tile] = (this->RandomLayer[tile] & 3) + GMFirstPictureIndex[14];
@@ -447,13 +447,13 @@ namespace Map {
                           .translationMatrix[DAT_TerrainDefinedData
                                                  .HopFarmProperty1[DAT_GameState
                                                          .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                         .unkHopFarmVariation][j]
+                                                         .hopFarmVariation][j]
                                                  .y
                               + originY]
                           .addXgetTile
                     + DAT_TerrainDefinedData
                           .HopFarmProperty1[DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                  .unkHopFarmVariation][j]
+                                  .hopFarmVariation][j]
                           .x
                     + originX;
                 this->ConstructionGFXLayer[tile] = (this->RandomLayer[tile] & 1) * 9 + 37 + GMFirstPictureIndex[14];
@@ -467,20 +467,21 @@ namespace Map {
                 int const tile
                     = DAT_ViewportRenderState
                           .translationMatrix[DAT_TerrainDefinedData
-                                                 .field_0xf5c[DAT_GameState
+                                                 .DairyFarmLayouts[DAT_GameState
                                                          .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                                          .dairyFarmVariationMod4][j + 4]
                                                  .offset.y
                               + originY]
                           .addXgetTile
                     + DAT_TerrainDefinedData
-                          .field_0xf5c[DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                          .DairyFarmLayouts[DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                   .dairyFarmVariationMod4][j + 4]
                           .offset.x
                     + originX;
                 this->ConstructionGFXLayer[tile]
                     = this->getRubbleGraphicStageForDamageLevel(DAT_TerrainDefinedData
-                              .field_0xf5c[DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                              .DairyFarmLayouts[DAT_GameState
+                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                       .dairyFarmVariationMod4][j + 4]
                               .property)
                     + 55 + GMFirstPictureIndex[14];

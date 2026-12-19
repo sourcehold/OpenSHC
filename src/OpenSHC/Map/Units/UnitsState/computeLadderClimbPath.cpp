@@ -21,8 +21,8 @@ namespace Map {
         {
             this->units[unitID].climbDataID = 0;
             DAT_PathFindingState.climbIsIllegal = 0;
-            DAT_PathFindingState.allAssassinsUnk = 0;
-            this->units[unitID].field_0x3f4 = 0;
+            DAT_PathFindingState.isAssassinMove = 0;
+            this->units[unitID].blockedWaitCountdown = 0;
             DAT_LowLevelMemory.copyData(sizeof(this->units[unitID]), &this->units[unitID], this->units);
             DAT_LowLevelMemory.fillMemory_ByteValue(
                 sizeof(DAT_UnitsState.units[unitID].pathPlanStart), 0, DAT_UnitsState.units[unitID].pathPlanStart);

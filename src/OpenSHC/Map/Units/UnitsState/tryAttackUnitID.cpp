@@ -34,7 +34,7 @@ namespace Map {
             if (DAT_UnitsState.units[unitID_1].state.generic == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
                 return FALSE;
             }
-            DAT_UnitsState.units[unitID_1].movementType_OR_targetUnitID = unitID_2;
+            DAT_UnitsState.units[unitID_1].chasedEnemyUnitID = unitID_2;
             DAT_UnitsState.units[unitID_1].targetedUnitID__OR__engineerMannedSiegeEngineRef = unitID_2;
             DAT_UnitsState.units[unitID_1]
                 .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID

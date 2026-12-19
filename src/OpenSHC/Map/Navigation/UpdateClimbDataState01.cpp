@@ -38,7 +38,7 @@ namespace Map {
                           .ladderDirection]
                   .int_.yOffset
             + DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].bottomYPosition;
-        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topTilePositionUnk
+        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topTilePosition
             = DAT_TileMapState.directionTranslationMatrix[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID]
                       .bottomYPosition][DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].ladderDirection]
             + DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].bottomTilePosition;
@@ -47,7 +47,7 @@ namespace Map {
                   .PathConnectionLayer[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].bottomTilePosition];
         DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].wallGroupAreaID
             = DAT_TileMapState
-                  .PathConnectionLayer[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topTilePositionUnk];
+                  .PathConnectionLayer[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topTilePosition];
         DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].buildingArea = -1;
     }
 

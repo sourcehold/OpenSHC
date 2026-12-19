@@ -358,7 +358,7 @@ namespace UI {
                         continue;
                     }
                     char* const name = DAT_GameSynchronyState.finalResults.names[player];
-                    DAT_TextManagerObject.field_0x30 = TRUE;
+                    DAT_TextManagerObject.isSingleLineMode = TRUE;
                     DAT_TextManagerObject.renderMultilineText6Unk(name, x, y, 260,
                         DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0, 18,
                         0);
@@ -552,7 +552,7 @@ namespace UI {
                 DAT_TextManagerObject.renderTextToScreen(saveText, DAT_MenuHandlerState.x + 50,
                     DAT_MenuHandlerState.y + 553, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                     TRUE, 0);
-                boxRight = DAT_TextManagerObject.currentXOffset_0x0 + 50 + DAT_MenuHandlerState.x;
+                boxRight = DAT_TextManagerObject.currentXOffset + 50 + DAT_MenuHandlerState.x;
                 // "To submit this score, visit"
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 29),
@@ -563,8 +563,8 @@ namespace UI {
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 30),
                     DAT_MenuHandlerState.x + 56, DAT_MenuHandlerState.y + 575, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
-                if (DAT_TextManagerObject.currentXOffset_0x0 + 56 + DAT_MenuHandlerState.x > boxRight) {
-                    boxRight = DAT_TextManagerObject.currentXOffset_0x0 + 56 + DAT_MenuHandlerState.x;
+                if (DAT_TextManagerObject.currentXOffset + 56 + DAT_MenuHandlerState.x > boxRight) {
+                    boxRight = DAT_TextManagerObject.currentXOffset + 56 + DAT_MenuHandlerState.x;
                 }
                 // one box call per branch, the corners written as arguments: the original loads the colour first, which
                 // corner locals shared by both branches do not give
@@ -587,7 +587,7 @@ namespace UI {
                 DAT_TextManagerObject.renderTextToScreen(saveText, DAT_MenuHandlerState.x - 42,
                     DAT_MenuHandlerState.y + 610, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                     TRUE, 0);
-                boxRight = DAT_TextManagerObject.currentXOffset_0x0 - 42 + DAT_MenuHandlerState.x;
+                boxRight = DAT_TextManagerObject.currentXOffset - 42 + DAT_MenuHandlerState.x;
                 // "To submit this score, visit"
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 29),
@@ -598,8 +598,8 @@ namespace UI {
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 30),
                     DAT_MenuHandlerState.x - 36, DAT_MenuHandlerState.y + 632, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
-                if (DAT_TextManagerObject.currentXOffset_0x0 - 36 + DAT_MenuHandlerState.x > boxRight) {
-                    boxRight = DAT_TextManagerObject.currentXOffset_0x0 - 36 + DAT_MenuHandlerState.x;
+                if (DAT_TextManagerObject.currentXOffset - 36 + DAT_MenuHandlerState.x > boxRight) {
+                    boxRight = DAT_TextManagerObject.currentXOffset - 36 + DAT_MenuHandlerState.x;
                 }
                 DAT_PencilRenderCore.drawBorderBox(DAT_MenuHandlerState.x - 62, DAT_MenuHandlerState.y + 603,
                     boxRight + 20, DAT_MenuHandlerState.y + 652, COL_WHITE.shortValue);

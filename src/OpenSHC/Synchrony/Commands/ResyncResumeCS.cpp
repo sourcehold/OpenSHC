@@ -98,7 +98,7 @@ namespace Synchrony {
         DAT_TileMapState.maxPitchDitchCount = 4000;
         DAT_GameState.processPeasantsForBuildings();
         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-        DAT_TileMapState.field_0x554a30 = 1;
+        DAT_TileMapState.mapLayoutChanged = 1;
         DAT_WildlifeState.updateWildlife();
         DAT_WildlifeState.updateSection1034Info();
         DAT_WildlifeState.updateNofFpoints();

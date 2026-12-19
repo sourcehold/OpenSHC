@@ -31,7 +31,7 @@ namespace UI {
         // eight seconds after the game is over, on to the next screen
         if (8000 < timeGetTime() - DAT_GameState.mapAndTime.gameOverTime) {
             if (DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] != 0) {
-                DAT_GameCore.isVictoryOrDefeatUnk = 0;
+                DAT_GameCore.isVictoryPending = 0;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
             } else {
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_GAME_LOSTUnk, 0);
@@ -74,7 +74,7 @@ namespace UI {
                     // the colour, then x, in locals in front of the call (in the call, or x first, loses the match)
                     uint const winsColor
                         = DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]];
-                    int const winsX = DAT_TextManagerObject.currentXOffset_0x0 / 2 - 22 + posX;
+                    int const winsX = DAT_TextManagerObject.currentXOffset / 2 - 22 + posX;
                     // "Wins"
                     DAT_TextManagerObject.renderInGameTextWithShadow(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
@@ -87,7 +87,7 @@ namespace UI {
                         FALSE, 0);
                     uint const winsColor
                         = DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]];
-                    int const winsX = DAT_TextManagerObject.currentXOffset_0x0 / 2 - 72 + posX;
+                    int const winsX = DAT_TextManagerObject.currentXOffset / 2 - 72 + posX;
                     // "Wins"
                     DAT_TextManagerObject.renderInGameTextWithShadow(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(

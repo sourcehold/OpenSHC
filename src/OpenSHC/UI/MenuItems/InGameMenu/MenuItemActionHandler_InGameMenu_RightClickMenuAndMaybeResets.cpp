@@ -18,8 +18,8 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00438B60
         void InGameMenu::MenuItemActionHandler_InGameMenu_RightClickMenuAndMaybeResets(int unused, ...)
         {
-            DAT_MouseState.mouseBasedEvent = 0;
-            if (!DAT_ViewportRenderState.viewportState.field_0x0) {
+            DAT_MouseState.rightDragAction = 0;
+            if (!DAT_ViewportRenderState.viewportState.isMouseInViewport) {
                 return;
             }
             if (!DAT_MouseState.rightClickStart

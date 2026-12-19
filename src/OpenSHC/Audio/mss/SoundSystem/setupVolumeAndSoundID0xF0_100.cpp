@@ -9,7 +9,7 @@ namespace Audio {
         {
             this->setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_HAPPY2, 100);
 
-            if (this->sec_Section1055_0x3274 != 0 && this->sec_Section1055_0x3274 != 0xf) {
+            if (this->playingMusicID != 0 && this->playingMusicID != 0xf) {
                 this->setSomeSoundTime();
             }
         }

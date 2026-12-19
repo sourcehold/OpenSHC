@@ -29,7 +29,7 @@ namespace UI {
             DAT_ArrayOfStoredMenuStrings[stringIndex], 15, 205, 525, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, 0);
         DAT_TextManagerObject.textSurfaceTarget = previousTextTarget;
         DAT_PencilRenderCore.surfaceTarget = previousPencilTarget;
-        INT_00eb0e28 = DAT_TextManagerObject.field_0x4 + 215;
+        INT_00eb0e28 = DAT_TextManagerObject.lastMultilineTextHeight + 215;
         if (INT_00eb0e28 < 220) {
             INT_00eb0e28 = 220;
         }

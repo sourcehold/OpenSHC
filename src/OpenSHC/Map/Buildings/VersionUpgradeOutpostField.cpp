@@ -22,7 +22,7 @@ namespace Map {
                         == OpenSHC::Map::Buildings::BT_OUTPOST_EUROPEAN
                     || DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_OUTPOST_ARABIAN)) {
-                DAT_BuildingsState.buildings[buildingID].randomOutpostField = 0;
+                DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount = 0;
             }
         }
     }

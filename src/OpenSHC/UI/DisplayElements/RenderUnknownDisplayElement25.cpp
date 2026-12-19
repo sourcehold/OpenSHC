@@ -71,7 +71,7 @@ namespace UI {
                 // the column's offset in a local of its own puts its sum in front of the loop's start value
                 int const columnX = column * 200;
                 for (int digitOffsetX = 77; digitOffsetX >= 0; digitOffsetX -= 11) {
-                    int const digitValue = (DAT_GameState.playerDataArray[player].field_0x229c / divisor) % 10;
+                    int const digitValue = (DAT_GameState.playerDataArray[player].skirmishPoints / divisor) % 10;
                     if (digitValue != 0 || numberStarted || digit == 0) {
                         DAT_TextManagerObject.renderNumber2(digitValue, posX + columnX + numberWidth / 2 - digitOffsetX,
                             posY + 25, OpenSHC::Text::TTA_RIGHT,

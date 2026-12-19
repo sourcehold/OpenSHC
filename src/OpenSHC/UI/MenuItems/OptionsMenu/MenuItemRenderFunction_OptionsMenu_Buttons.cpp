@@ -34,8 +34,7 @@ namespace UI {
                 // in one condition (as separate returns each case gets its own code, which loses the match)
                 if (((button == 2 || button == 3)
                         && DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
-                        && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
-                            != 0)
+                        && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState != 0)
                     // a ?: on the game mode (two tests, one for each mode, lose the match)
                     || (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                             ? (button == 39
@@ -48,7 +47,8 @@ namespace UI {
                                        != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER)
                                   || button == 39 || (button == 3 && !DAT_GameSynchronyState.isHost)))
                     || ((DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
-                            || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT || DAT_GameCore.field_0x6c != 0
+                            || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT
+                            || DAT_GameCore.isTestingEditorMap != 0
                             || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL)
                         && (button == 2 || button == 39 || button == 3))) {
                     DAT_ButtonCurrentlyInteracting = FALSE;
@@ -65,7 +65,8 @@ namespace UI {
                 if (button == 44
                     && !(DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
-                        || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk && DAT_GameCore.field_0x6c == 0)
+                        || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+                            && DAT_GameCore.isTestingEditorMap == 0)
                         || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER)) {
                     AlphaAndButtonSurfaceObj.renderNonInteractingButtonBackground(0);
                     DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 44,

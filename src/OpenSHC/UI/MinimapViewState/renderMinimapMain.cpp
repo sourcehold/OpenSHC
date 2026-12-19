@@ -34,7 +34,7 @@ namespace UI {
         this->lastRenderedYOffset = yOffset;
         this->needsRedraw = FALSE;
         this->field_0xc = 0;
-        this->someMiniMapCounterTill4 = (this->someMiniMapCounterTill4 + 1) % 4;
+        this->blinkFrame = (this->blinkFrame + 1) % 4;
         if (DAT_TileMapState.DAT_SelectionIconType != 0 && this->minimapClickEnabled
             && DAT_MouseState.screenSpaceX >= DAT_MenuHandlerState.x + 571
             && DAT_MouseState.screenSpaceX < DAT_MenuHandlerState.x + 697

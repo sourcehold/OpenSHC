@@ -33,15 +33,15 @@ namespace Map {
                 + this->buildingX;
             if ((this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                 if (!this->disableElevationRendering) {
-                    this->GfxLayer[tile] = GMFirstPictureIndex[DAT_LandscapeState.rocks[rockID].unknownGMID]
+                    this->GfxLayer[tile] = GMFirstPictureIndex[DAT_LandscapeState.rocks[rockID].rockGmID]
                         + DAT_LandscapeState.rocks[rockID].gfx + this->buildingOrientedPartIndex + surface - 1;
                 } else if (DAT_LandscapeState.rocks[rockID].size == 1) {
-                    this->GfxLayer[tile] = GMFirstPictureIndex[DAT_LandscapeState.rocks[rockID].unknownGMID]
+                    this->GfxLayer[tile] = GMFirstPictureIndex[DAT_LandscapeState.rocks[rockID].rockGmID]
                         + DAT_LandscapeState.rocks[rockID].gfx + this->buildingOrientedPartIndex + surface - 1;
                 } else {
                     this->GfxLayer[tile]
                         = DAT_LandscapeState.getRandomRockImageOffset((DAT_TileMapState.RandomLayer[tile] & 3) + 1)
-                        + GMFirstPictureIndex[DAT_LandscapeState.rocks[rockID].unknownGMID] + surface - 1;
+                        + GMFirstPictureIndex[DAT_LandscapeState.rocks[rockID].rockGmID] + surface - 1;
                 }
             }
             index++;

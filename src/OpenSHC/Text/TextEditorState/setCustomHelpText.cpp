@@ -13,7 +13,7 @@ namespace Text {
         this->customHelpTextPointer = helpText;
         this->isCustomHelpTextWide = 0;
         this->customHelpTextBufferSize = bufferSize;
-        DAT_WideCharMultiByteState.multiByteToWideCharacter(this->DAT_PointerToTemporaryTextMemory, helpText);
+        DAT_WideCharMultiByteState.multiByteToWideCharacter(this->helpTextBuffer, helpText);
         this->customHelpTextLength = strlen(helpText);
         this->isTextHelpDialogMode = TRUE;
         this->loadAndLayoutHelpContent();

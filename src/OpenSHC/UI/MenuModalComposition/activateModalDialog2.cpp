@@ -37,7 +37,7 @@ namespace UI {
         if (modalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
             memcpy(&this->modalMenu, this->findModalMenu(modalDialogID), sizeof(MenuModal));
         }
-        this->modalDragDropUnk = 0;
+        this->isDragging = 0;
         if ((this->modalMenu.borderStyle
                 & (OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAMEUnk | OpenSHC::UI::Enums::MMBS_TILED_FRAME))
             != 0) {

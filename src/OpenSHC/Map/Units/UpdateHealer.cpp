@@ -26,7 +26,7 @@ namespace Map {
         int owner = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
         DAT_GameState.playerDataArray[owner].healerCount++;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
-        if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f4 > 1) {
+        if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].blockedWaitCountdown > 1) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
         }
         UnitStateShort state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
@@ -61,7 +61,7 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                         = DAT_EntityState.entityArray[cloud].uid;
-                    DAT_EntityState.entityArray[cloud].velocityUnk = -10000;
+                    DAT_EntityState.entityArray[cloud].launchVelocity = -10000;
                 } else {
                     DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetX_2,
@@ -71,7 +71,7 @@ namespace Map {
                 }
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     == OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
@@ -86,7 +86,7 @@ namespace Map {
                         = DAT_EntityState.entityArray[cloud].uid;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-                    DAT_EntityState.entityArray[cloud].velocityUnk = -10000;
+                    DAT_EntityState.entityArray[cloud].launchVelocity = -10000;
                 } else {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
@@ -100,13 +100,13 @@ namespace Map {
                 return;
             }
             // stop walking every 8 ticks when a plague cloud is near
-            if (DAT_GameState.mapAndTime.totalGameTicksUnk % 8 == 0
+            if (DAT_GameState.mapAndTime.totalGameTicks % 8 == 0
                 && DAT_EntityState.findNearestDiseaseCloudForHealer(DAT_CurrentUnitSlotID) != 0) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
             }
         } else if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
             // inside the apothecary, choosing where to go
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker > 300) {
@@ -127,7 +127,7 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                         = DAT_EntityState.entityArray[cloud].uid;
-                    DAT_EntityState.entityArray[cloud].velocityUnk = -10000;
+                    DAT_EntityState.entityArray[cloud].launchVelocity = -10000;
                 } else if (random <= 3) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState
                         = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -164,12 +164,12 @@ namespace Map {
                 = DAT_EntityState.entityArray[cloud].uid;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-            DAT_EntityState.entityArray[cloud].velocityUnk = -10000;
+            DAT_EntityState.entityArray[cloud].launchVelocity = -10000;
             DAT_UnitsState.resetUnitMovementState(DAT_CurrentUnitSlotID);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
         } else if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
             // wandering around
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
@@ -192,7 +192,7 @@ namespace Map {
                         .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                         = DAT_EntityState.entityArray[cloud].uid;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-                    DAT_EntityState.entityArray[cloud].velocityUnk = -10000;
+                    DAT_EntityState.entityArray[cloud].launchVelocity = -10000;
                 } else {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit--;
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit <= 0) {
@@ -205,14 +205,14 @@ namespace Map {
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 return;
             }
-            if (DAT_GameState.mapAndTime.totalGameTicksUnk % 8 == 0
+            if (DAT_GameState.mapAndTime.totalGameTicks % 8 == 0
                 && DAT_EntityState.findNearestDiseaseCloudForHealer(DAT_CurrentUnitSlotID) != 0) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
             }
         } else if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
             // walking from garden to garden
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
@@ -242,7 +242,7 @@ namespace Map {
                         .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                         = DAT_EntityState.entityArray[cloud].uid;
                     DAT_EntityState.entityArray[cloud].unitUID = DAT_UnitsState.units[DAT_CurrentUnitSlotID].uid;
-                    DAT_EntityState.entityArray[cloud].velocityUnk = -10000;
+                    DAT_EntityState.entityArray[cloud].launchVelocity = -10000;
                     DAT_EntityState.entityArray[cloud].unitID_healer = (short)DAT_CurrentUnitSlotID;
                     DAT_EntityState.assignPoisonCloudTargetEntity(cloud);
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -268,14 +268,14 @@ namespace Map {
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 return;
             }
-            if (DAT_GameState.mapAndTime.totalGameTicksUnk % 8 == 0
+            if (DAT_GameState.mapAndTime.totalGameTicks % 8 == 0
                 && DAT_EntityState.findNearestDiseaseCloudForHealer(DAT_CurrentUnitSlotID) != 0) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
             }
         } else if (state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
             // walking to the plague cloud
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
@@ -301,11 +301,11 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
         } else if (state == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
             // waving away the plague
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 4;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x8208[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = DAT_UnitPropertiesDefinedData.animationFrames
+                      .healerWaveAwayPlague[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitHasBecomeIdle = 1;
             } else {
@@ -325,7 +325,7 @@ namespace Map {
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                     == DAT_EntityState.entityArray[cloud].uid) {
-                DAT_EntityState.entityArray[cloud].unknownAnimationFrameRelated = 1016;
+                DAT_EntityState.entityArray[cloud].animationFrame = 1016;
             }
             DAT_EntityState.refreshPoisonCloudNearUnit(DAT_CurrentUnitSlotID);
             DAT_GameState.playerDataArray[owner].eventPlagueHealerActivity += 2;
@@ -338,12 +338,12 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                 .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                 = DAT_EntityState.entityArray[cloud].uid;
-            DAT_EntityState.entityArray[cloud].velocityUnk = -10000;
+            DAT_EntityState.entityArray[cloud].launchVelocity = -10000;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
         } else if (state == OpenSHC::Map::Units::States::US_UNKNOWN_108) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
         } else if (state == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown
@@ -366,10 +366,10 @@ namespace Map {
             }
         } else if (state == OpenSHC::Map::Units::States::US_DEATH_01) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x816c[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = DAT_UnitPropertiesDefinedData.animationFrames
+                      .healerDeath[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 280;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
@@ -384,10 +384,10 @@ namespace Map {
         } else if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x81bc[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = DAT_UnitPropertiesDefinedData.animationFrames
+                      .healerDeath2[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 304;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;

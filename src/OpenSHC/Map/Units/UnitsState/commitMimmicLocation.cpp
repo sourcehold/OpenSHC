@@ -10,8 +10,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053E9F0
         void UnitsState::commitMimmicLocation(int unitID)
         {
-            this->units[unitID].movementRelated = 8;
-            this->units[unitID].field_0xe8 = 0;
+            this->units[unitID].stepProgress = 8;
+            this->units[unitID].enteredNextTile = 0;
             this->setupUnitSharingCurrentTilePosition(unitID);
             this->units[unitID].x = this->units[unitID].mimicCurrentXPosition;
             this->units[unitID].y = this->units[unitID].mimicCurrentYPosition;

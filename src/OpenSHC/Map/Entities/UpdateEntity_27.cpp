@@ -13,13 +13,13 @@ namespace Map {
     {
         DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
             = (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_1 & 7) + 1
-            + (DAT_EntityState.entityArray[DAT_CurrentEntityID].unitID_OR_seaGullID % 3) * 8;
+            + (DAT_EntityState.entityArray[DAT_CurrentEntityID].shooterUnitID_OR_seagullID % 3) * 8;
         DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2++;
         if (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2 > 10) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState
                 = OpenSHC::Map::Entities::Enums::ELS_FADING_OUT_UPDATING;
         }
-        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround != 0) {
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter != 0) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
         }
     }

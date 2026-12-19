@@ -38,10 +38,9 @@ namespace UI {
             if (buttonID > -10) {
                 if (DAT_GameSynchronyState.DAT_RoundTableOrderArray[-buttonID]
                         == DAT_GameSynchronyState.currentPlayerSlotID
-                    && DAT_GameSynchronyState.flag_0x7aad8
+                    && DAT_GameSynchronyState.gameVersionsMatch
                     && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                    DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID]
-                        ^= 1;
+                    DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.currentPlayerSlotID] ^= 1;
                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
                 }
                 return;
@@ -51,7 +50,7 @@ namespace UI {
                     return;
                 }
                 OpenSHC::UI::MenuItems::AiLordSelect::ClearLobbyHoveredAI();
-                if (DAT_GameCore.numOfAIsWithCastleUnk <= 8) {
+                if (DAT_GameCore.numberOfAIsWithAIV <= 8) {
                     DAT_MenuModalComposition1.setExtraActiveModalDialog(OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 4,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 205);
@@ -101,7 +100,7 @@ namespace UI {
                 DAT_MenuModalComposition1.activateModalDialog(
                     OpenSHC::UI::Enums::MMT_CHOOSE_RANDOM_NUMBER_OF_ENEMIES, FALSE);
                 DAT_MenuHandlerState.currentMenu->hoveredItem = NULL;
-                DAT_BottomLeftTextDisplayState.currentlyDisplayedTextIsDisplayedUnk = 0;
+                DAT_BottomLeftTextDisplayState.displayedMessageType = 0;
                 return;
             }
             // -201 down: the buttons beside each slot of the round table

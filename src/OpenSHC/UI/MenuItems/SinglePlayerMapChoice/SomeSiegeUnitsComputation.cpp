@@ -16,7 +16,7 @@ namespace UI {
             // 21 values from ARCHER (7 units by 3), then 4 slot percentages from field_0x548dc: the last value and the
             // first percentage are the same int, as in the original.
             int* const unitValues = &DAT_RenderingDefinedData.ARCHER;
-            int* const slotPercentages = &DAT_RenderingDefinedData.field_0x548dc;
+            int* const slotPercentages = &DAT_RenderingDefinedData.siegeSlotBudgetPercentages;
             // Slot 1's units: the total is summed from them, and the other slots are scaled from them below (the
             // pointer, read in both loops, gives the original's order of the products in each)
             int (*const baseUnits)[3] = DAT_SiegeInformationArray_2[1];

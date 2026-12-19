@@ -23,13 +23,13 @@ namespace UI {
         void AiLordSelect::MenuModalRenderFunction_AiLordSelect(int x, int y, int width, int height)
         {
             int yPos = y + 110;
-            if (DAT_GameCore.numOfAIsWithCastleUnk <= 8) {
+            if (DAT_GameCore.numberOfAIsWithAIV <= 8) {
                 DAT_TextureRenderCoreObject.renderLoadedGfx(19, x, y);
             } else {
                 DAT_TextureRenderCoreObject.renderLoadedGfx(20, x, y);
             }
             // tested again, as the original does
-            if (DAT_GameCore.numOfAIsWithCastleUnk > 8) {
+            if (DAT_GameCore.numberOfAIsWithAIV > 8) {
                 yPos += 76;
             }
             if (DAT_MouseState.rightClickStart) {

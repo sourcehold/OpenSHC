@@ -23,7 +23,7 @@ namespace Game {
                 && DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_STABLES
                 && DAT_BuildingsState.buildings[buildingID].owner == playerID
                 && DAT_BuildingsState.buildings[buildingID].numberOfAnimals
-                    > DAT_BuildingsState.buildings[buildingID].randomOutpostField) {
+                    > DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount) {
                 --this->playerDataArray[playerID].availableHorses;
                 DAT_BuildingsState.validateBuildingTetheredUnits(buildingID);
                 for (int tetherSlot = 0; tetherSlot < 4; ++tetherSlot) {
@@ -31,7 +31,7 @@ namespace Game {
                         DAT_BuildingsState.buildings[buildingID].insideUnitID[tetherSlot] = unitID;
                         DAT_BuildingsState.buildings[buildingID].insideUnitUID[tetherSlot]
                             = DAT_UnitsState.units[unitID].uid;
-                        DAT_BuildingsState.buildings[buildingID].randomOutpostField++;
+                        DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount++;
                         return buildingID;
                     }
                 }

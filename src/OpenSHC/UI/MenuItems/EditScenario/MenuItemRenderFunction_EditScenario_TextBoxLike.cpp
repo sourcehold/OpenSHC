@@ -88,7 +88,7 @@ namespace UI {
                     // the typed value goes to the starting good, unit or popularity being edited
                     if (DAT_MapPropertiesState.indexStored < 20) {
                         DAT_MapPropertiesState.SEC_StartingResources[DAT_MissionAestheticsDefinedData
-                                .field_0x345c[DAT_MapPropertiesState.indexStored]]
+                                .editorResourceRowTypes[DAT_MapPropertiesState.indexStored]]
                             = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_12));
                     } else if (DAT_MapPropertiesState.indexStored < 30) {
                         DAT_MapPropertiesState.SEC_SiegeInformation[DAT_MapPropertiesState.indexStored - 20]

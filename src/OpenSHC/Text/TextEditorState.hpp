@@ -31,7 +31,7 @@ namespace Text {
     // SIZE: 0x00023974
     class TextEditorState {
     public:
-        LPWSTR DAT_PointerToTemporaryTextMemory; // 0x00000000 length: 4
+        LPWSTR helpTextBuffer; // 0x00000000 length: 4
         int customHelpTextLength; // 0x00000004 length: 4
         undefined4 isDialogStateInitialized; // 0x00000008 length: 4
         undefined4 helpDialogVariant; // 0x0000000C length: 4
@@ -43,7 +43,7 @@ namespace Text {
         BOOLEnum helpSectionParseSucceeded; // 0x00000024 length: 4
         int currentHelpSectionID; // 0x00000028 length: 4
         int helpSectionHistoryStack[30]; // 0x0000002C length: 120
-        int counter; // 0x000000A4 length: 4
+        int helpSectionCount; // 0x000000A4 length: 4
         int helpContentScrollOffsetY; // 0x000000A8 length: 4
         int topVisibleLineIndex; // 0x000000AC length: 4
         int dialogX; // 0x000000B0 length: 4
@@ -77,11 +77,11 @@ namespace Text {
         int imageHotspotCount; // 0x0002377C length: 4
         ImageHotspot imageHotspotTable[50]; // 0x00023780 length: 400
         wchar_t* intArray1[20]; // 0x00023910 length: 80
-        int field_0x23960; // 0x00023960 length: 4
-        int field_0x23964; // 0x00023964 length: 4
+        int isMapBltPending; // 0x00023960 length: 4
+        int hoveredTextIndex; // 0x00023964 length: 4
         int currentLinkId; // 0x00023968 length: 4
-        int field_0x2396c; // 0x0002396C length: 4
-        int field_0x23970; // 0x00023970 length: 4
+        int cursorLineMove; // 0x0002396C length: 4
+        int tokenAtCursor; // 0x00023970 length: 4
 
     private:
         TextEditorState(TextEditorState const&);

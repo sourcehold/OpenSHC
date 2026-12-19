@@ -10,11 +10,11 @@ namespace Synchrony {
     {
         // Reading the player slot, and queuing the leave and kill commands, through the global instance is needed
         // for the match.
-        this->receivedSyncStatusByPlayerUnk[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
+        this->resyncStagePerPlayer[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
         // Wait for every player's sync status: 45 seconds after the announcement the missing players are dropped,
         // and without an announcement the game is ended after 60 seconds.
         for (int player = 1; player < 9; ++player) {
-            if (this->currentPlayerFullIDArray[player] == -1 || this->receivedSyncStatusByPlayerUnk[player] != 0) {
+            if (this->currentPlayerFullIDArray[player] == -1 || this->resyncStagePerPlayer[player] != 0) {
                 continue;
             }
             if (this->announcementReceivedBool) {
@@ -22,12 +22,11 @@ namespace Synchrony {
                     return;
                 }
                 for (int other = 1; other < 9; ++other) {
-                    if (this->currentPlayerFullIDArray[other] != -1
-                        && this->receivedSyncStatusByPlayerUnk[other] == 0) {
+                    if (this->currentPlayerFullIDArray[other] != -1 && this->resyncStagePerPlayer[other] == 0) {
                         DAT_GameSynchronyState.DAT_GameCommandParam0 = other;
                         DAT_GameSynchronyState.DAT_GameCommandParam1 = 63;
                         DAT_GameSynchronyState.queueCommand(Synchrony::GCT_LEAVE_GAME);
-                        this->receivedSyncStatusByPlayerUnk[other] = 2;
+                        this->resyncStagePerPlayer[other] = 2;
                     }
                 }
                 break;
@@ -278,7 +277,7 @@ namespace Synchrony {
         } else {
             this->resyncPacketBudget = 10000;
         }
-        this->somePacketSubTypeUnk = 0;
+        this->resyncResumeCategory = 0;
         this->resyncResumeOuterIndex = 0;
         this->resyncResumeInnerIndex = 0;
         for (int player = 0; player < 9; ++player) {

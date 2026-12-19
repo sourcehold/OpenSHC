@@ -16,7 +16,7 @@ namespace Map {
     typedef struct MapSectionAddress {
 
         pointer address; // 0x00000000 length: 4
-        undefined4 unknown; // 0x00000004 length: 4
+        undefined4 isSkipped; // 0x00000004 length: 4
         int size; // 0x00000008 length: 4
         short compressed; // 0x0000000C length: 2
         short sectionId; // 0x0000000E length: 2

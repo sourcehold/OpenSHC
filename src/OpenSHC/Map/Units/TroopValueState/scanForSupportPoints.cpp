@@ -45,16 +45,16 @@ namespace Map {
                     int const existingPointIndex = this->getSupportPointIndex(tile);
                     int const nextPointIndex = DAT_TroopValueState.attackInfo.supportPointsNext;
                     if (existingPointIndex) {
-                        DAT_TroopValueState.attackInfo.supportPointsArray[existingPointIndex].someCounter
-                            = DAT_TroopValueState.attackInfo.someCounter1;
+                        DAT_TroopValueState.attackInfo.supportPointsArray[existingPointIndex].lastSeenCounter
+                            = DAT_TroopValueState.attackInfo.attackStageCounter;
                     } else {
                         DAT_TroopValueState.attackInfo
                             .supportPointsArray[DAT_TroopValueState.attackInfo.supportPointsNext]
                             .x = x;
                         DAT_TroopValueState.attackInfo.supportPointsArray[nextPointIndex].y = y;
                         DAT_TroopValueState.attackInfo.supportPointsArray[nextPointIndex].tile = tile;
-                        DAT_TroopValueState.attackInfo.supportPointsArray[nextPointIndex].someCounter
-                            = DAT_TroopValueState.attackInfo.someCounter1;
+                        DAT_TroopValueState.attackInfo.supportPointsArray[nextPointIndex].lastSeenCounter
+                            = DAT_TroopValueState.attackInfo.attackStageCounter;
                     }
                     ++DAT_TroopValueState.attackInfo.supportPoints;
                     if (200 <= DAT_TroopValueState.attackInfo.supportPoints) {

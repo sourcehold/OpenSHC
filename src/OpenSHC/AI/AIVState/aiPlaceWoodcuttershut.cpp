@@ -15,7 +15,7 @@ namespace AI {
     void AIVState::aiPlaceWoodcuttershut(int playerID)
     {
         if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(Map::M_MAPPER_WOODSMAN, playerID, FALSE)
-            || DAT_BuildingsState.unknownCountdown01 < 20) {
+            || DAT_BuildingsState.freeBuildingSlots < 20) {
             return;
         }
         this->findAppropriateWoodCutterGridLocation(playerID);

@@ -18,7 +18,7 @@ namespace Map {
             int start = 0;
             int unchangedLeft = 3;
             int i;
-            if (DAT_BuildingsState.field_0x18e024 == 0) {
+            if (DAT_BuildingsState.refreshAllFieldTiles == 0) {
                 start = DAT_BuildingsState.buildings[buildingID].wheatFieldIndexToGrow;
                 i = 0;
             } else {
@@ -61,7 +61,7 @@ namespace Map {
                 } else {
                     DAT_TileMapState.GfxLayer[tile] = gfx;
                 }
-                if (DAT_BuildingsState.field_0x18e024 == 0) {
+                if (DAT_BuildingsState.refreshAllFieldTiles == 0) {
                     // Note: wraps at 36 instead of 24 like the tile index above
                     DAT_BuildingsState.buildings[buildingID].wheatFieldIndexToGrow = (i + 1 + start) % 36;
                     return;

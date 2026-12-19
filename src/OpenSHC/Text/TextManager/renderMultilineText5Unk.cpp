@@ -13,7 +13,7 @@ namespace Text {
             this->fontSizeClassArray[fontSize].renderMultilineTextUnk(
                 text, xPos, yPos, maxWidth, color, blendStrength, 0);
         }
-        this->field_0x30 = FALSE;
+        this->isSingleLineMode = FALSE;
     }
 
 }

@@ -16,8 +16,8 @@ namespace UI {
             this->windowMoveEventBlitCountdown = 0;
             this->gameFocused = FALSE;
             this->isNotProcessingInputEvents = FALSE;
-            this->unk_resetViewportRelated = 1;
-            this->mbr_0xcc = 0;
+            this->menuOverlayBltMode = 1;
+            this->menuBarBltCount_0xcc = 0;
             this->not_DDCAPS2_CANBOBHARDWARE_0xe0 = FALSE;
             this->screenWidthOnInit_0x10 = GetSystemMetrics(SM_CXSCREEN);
             this->screenHeightOnInit_0x14 = GetSystemMetrics(SM_CYSCREEN);

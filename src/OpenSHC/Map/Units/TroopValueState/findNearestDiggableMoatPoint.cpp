@@ -25,7 +25,7 @@ namespace Map {
             }
             this->x = DAT_TileMapState.ALG_MoatXResult;
             this->y = DAT_TileMapState.ALG_MoatYResult;
-            this->tile = DAT_TileMapState.someMoatTile;
+            this->tile = DAT_TileMapState.moatResultTile;
             return result;
         }
 

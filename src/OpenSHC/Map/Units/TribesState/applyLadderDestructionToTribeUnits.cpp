@@ -19,7 +19,8 @@ namespace Map {
                 ++i;
                 if (DAT_UnitsState.units[unitID].logicalState == ULS_NORMAL
                     && DAT_UnitsState.units[unitID].dying == 0) {
-                    if (DAT_UnitsState.units[unitID].usingTeleport != 0 || DAT_UnitsState.units[unitID].field_0x413 != 0
+                    if (DAT_UnitsState.units[unitID].usingTeleport != 0
+                        || DAT_UnitsState.units[unitID].isRopeClimbing != 0
                         || DAT_UnitsState.units[unitID].tunnelerFinishedDigging == 2
                         || DAT_UnitsState.units[unitID].state.generic == States::US_MELEE_ATTACK) {
                         return;

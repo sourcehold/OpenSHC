@@ -71,7 +71,8 @@ namespace UI {
                 }
             } else {
                 if (button == -5) {
-                    if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION && DAT_GameCore.field_0x6c != 0) {
+                    if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
+                        && DAT_GameCore.isTestingEditorMap != 0) {
                         DAT_ButtonUnknownZero = TRUE;
                         DAT_ButtonCurrentlyInteracting = FALSE;
                     } else if ((DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY

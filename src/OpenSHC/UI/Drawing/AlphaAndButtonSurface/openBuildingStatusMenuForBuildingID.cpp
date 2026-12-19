@@ -286,7 +286,7 @@ namespace UI {
                 case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
                 case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
                 case OpenSHC::Map::Buildings::BT_WOODGATE1:
-                    if (DAT_BuildingsState.buildings[buildingID].field_0x2c6 != 0) {
+                    if (DAT_BuildingsState.buildings[buildingID].capturingPlayerID != 0) {
                         return FALSE;
                     }
                     menuTab = OpenSHC::UI::Enums::BASMTT_GATEHOUSE;
@@ -305,7 +305,7 @@ namespace UI {
                                 DAT_BuildingsState.buildings[buildingID].widthOrHeight,
                                 OpenSHC::Map::Buildings::BT_GATEHOUSESMALL, 0);
                     }
-                    if (gatehouse != 0 && DAT_BuildingsState.buildings[gatehouse].field_0x2c6 != 0) {
+                    if (gatehouse != 0 && DAT_BuildingsState.buildings[gatehouse].capturingPlayerID != 0) {
                         return FALSE;
                     }
                     menuTab = OpenSHC::UI::Enums::BASMTT_DRAWBRIDGE;

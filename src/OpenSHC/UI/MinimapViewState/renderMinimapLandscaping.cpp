@@ -20,7 +20,7 @@ namespace UI {
                 this->drawMinimap(xPos, yPos, width, height, 7, xOffset, yOffset, 4, 2, 0);
             }
         }
-        this->someMiniMapCounterTill4 = (this->someMiniMapCounterTill4 + 1) % 4;
+        this->blinkFrame = (this->blinkFrame + 1) % 4;
         this->lastRenderedXOffset = xOffset;
         this->lastRenderedYOffset = yOffset;
         this->needsRedraw = 0;

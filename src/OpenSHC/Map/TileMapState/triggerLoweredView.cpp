@@ -21,7 +21,7 @@ namespace Map {
             return;
         }
         this->refreshCertainTileMap = view;
-        this->counter1 = 0;
+        this->viewHeightTransitionSteps = 0;
         if (view != OpenSHC::Map::Enums::LVT_LOWER) {
             return;
         }
@@ -51,7 +51,7 @@ namespace Map {
                 height = 14;
             }
             DAT_UnitsState.units[unitID].heightDiv10 = height;
-            DAT_UnitsState.units[unitID].field_0x83 = 0;
+            DAT_UnitsState.units[unitID].loweredViewHeightOffset = 0;
         }
     }
 

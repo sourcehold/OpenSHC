@@ -190,7 +190,7 @@ namespace UI {
                         DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                             DAT_GameState.mapAndTime.playerGroupArray[player] * 2 + 492, textX - 20, rowY - 2);
                     }
-                    DAT_TextManagerObject.field_0x30 = TRUE;
+                    DAT_TextManagerObject.isSingleLineMode = TRUE;
                     DAT_TextManagerObject.renderMultilineText6Unk(DAT_GameSynchronyState.finalResults.names[player],
                         textX, rowY + nameOffsetY, 260,
                         DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0, 18,
@@ -213,14 +213,14 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MP_RANK, 2), textX,
                         y + 360, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                     DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 730,
-                        DAT_TextManagerObject.currentXOffset_0x0 + textX + 10, y + 355);
+                        DAT_TextManagerObject.currentXOffset + textX + 10, y + 355);
                 }
                 if (DAT_GreatestLordDefinedData.tableSortBy == 0) {
                     DAT_TextManagerObject.renderTextToScreen(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MP_RANK, 3), textX,
                         y + 360, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                     DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 664,
-                        DAT_TextManagerObject.currentXOffset_0x0 + textX + 10, y + 350);
+                        DAT_TextManagerObject.currentXOffset + textX + 10, y + 350);
                 }
                 if (DAT_GreatestLordDefinedData.tableSortBy == -1) {
                     DAT_TextManagerObject.renderTextToScreen(

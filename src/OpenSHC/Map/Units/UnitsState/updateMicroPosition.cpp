@@ -31,9 +31,9 @@ namespace Map {
                 break;
             }
             this->units[unitID].orientationRelatedPositionX
-                = DAT_UnitPropertiesDefinedData.field_0x10f4c[0][_microPartX + _microPartY];
+                = DAT_UnitPropertiesDefinedData.microPositionOffsets[0][_microPartX + _microPartY];
             this->units[unitID].orientationRelatedPositionY
-                = DAT_UnitPropertiesDefinedData.field_0x10f4c[0][_microPartX + _microPartY + 1];
+                = DAT_UnitPropertiesDefinedData.microPositionOffsets[0][_microPartX + _microPartY + 1];
         }
 
     }

@@ -7,20 +7,20 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x00479D90
         BOOLEnum SoundSystem::getAndUpdateSampleStatus(int soundIndex)
         {
-            if (!this->waveOutOpenUnk_0x8) {
+            if (!this->isWaveOutOpen) {
                 return FALSE;
             }
-            if (this->soundFileCurrSampleNum_0x28c[soundIndex] < 0) {
+            if (this->soundSampleSlot[soundIndex] < 0) {
                 return FALSE;
             }
 
-            unsigned int const status = AIL_sample_status(this->sample[this->soundFileCurrSampleNum_0x28c[soundIndex]]);
+            unsigned int const status = AIL_sample_status(this->sample[this->soundSampleSlot[soundIndex]]);
             if (status == SMP_PLAYING) {
                 return TRUE;
             }
 
-            this->sampleSoundIndex_0x20c[this->soundFileCurrSampleNum_0x28c[soundIndex]] = 0;
-            this->soundFileCurrSampleNum_0x28c[soundIndex] = -1;
+            this->sampleSoundIndex[this->soundSampleSlot[soundIndex]] = 0;
+            this->soundSampleSlot[soundIndex] = -1;
             return FALSE;
         }
 

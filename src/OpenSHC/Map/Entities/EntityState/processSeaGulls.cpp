@@ -28,9 +28,9 @@ namespace Map {
         void EntityState::processSeaGulls(int seagullID)
         {
             int const entityID = this->seagullArray[seagullID].entityID;
-            if (this->seagullArray[seagullID].someCountDown != 0) {
-                this->seagullArray[seagullID].someCountDown--;
-                if (this->seagullArray[seagullID].someCountDown != 0) {
+            if (this->seagullArray[seagullID].diveCountdown != 0) {
+                this->seagullArray[seagullID].diveCountdown--;
+                if (this->seagullArray[seagullID].diveCountdown != 0) {
                     return;
                 }
                 this->entityArray[entityID].targetX = this->entityArray[entityID].microX;
@@ -44,8 +44,8 @@ namespace Map {
                         ^ SEC_RNG.currentNumber2)
                         % 500
                     == 123) {
-                    int const newMicroX = this->entityArray[entityID].someMicroX + this->entityArray[entityID].microX;
-                    int const newMicroY = this->entityArray[entityID].someMicroY + this->entityArray[entityID].microY;
+                    int const newMicroX = this->entityArray[entityID].microStepX + this->entityArray[entityID].microX;
+                    int const newMicroY = this->entityArray[entityID].microStepY + this->entityArray[entityID].microY;
                     if (DAT_ViewportRenderState.xyAreValid(newMicroX / 8, newMicroY / 8)) {
                         int const oldY = this->entityArray[entityID].microY / 8;
                         int const oldX = this->entityArray[entityID].microX / 8;
@@ -57,7 +57,7 @@ namespace Map {
                             && (DAT_TileMapState
                                     .LogicLayer[DAT_ViewportRenderState.translationMatrix[oldY].addXgetTile + oldX]
                                 & LogicHelpers::L_SEA)) {
-                            this->seagullArray[seagullID].someCountDown = 160;
+                            this->seagullArray[seagullID].diveCountdown = 160;
                             this->setProjectileTargetPosition(entityID, this->entityArray[entityID].microX,
                                 this->entityArray[entityID].microY, 250, newMicroX, newMicroY, 0);
                             DAT_SFXState.playSFXAtLocation(this->entityArray[entityID].xPosition,
@@ -68,7 +68,7 @@ namespace Map {
                 }
                 double radians = (this->seagullArray[seagullID].angle - 180) * 3.1415926535 / 180.0;
                 this->seagullArray[seagullID].angle
-                    = this->seagullArray[seagullID].someAngle * 20 + this->seagullArray[seagullID].angle;
+                    = this->seagullArray[seagullID].circleDirection * 20 + this->seagullArray[seagullID].angle;
                 if (this->seagullArray[seagullID].angle >= 360) {
                     SEC_RNG.nextRandomNumber1();
                     if (SEC_RNG.currentNumber1 % 5 == 1) {
@@ -76,41 +76,41 @@ namespace Map {
                             this->entityArray[entityID].yPosition, DE::SHCDE::FX_GULL);
                     }
                     this->seagullArray[seagullID].angle -= 360;
-                    if (this->seagullArray[seagullID].field_0x1a < 0) {
-                        this->seagullArray[seagullID].unknownCounter_0x16++;
-                    } else if (this->seagullArray[seagullID].field_0x1a > 0) {
-                        this->seagullArray[seagullID].unknownCounter_0x16--;
+                    if (this->seagullArray[seagullID].radiusCyclePhase < 0) {
+                        this->seagullArray[seagullID].circleRadius++;
+                    } else if (this->seagullArray[seagullID].radiusCyclePhase > 0) {
+                        this->seagullArray[seagullID].circleRadius--;
                     }
-                    if (this->seagullArray[seagullID].unknownCounter_0x16 < 24) {
-                        this->seagullArray[seagullID].unknownCounter_0x16 = 24;
+                    if (this->seagullArray[seagullID].circleRadius < 24) {
+                        this->seagullArray[seagullID].circleRadius = 24;
                     }
-                    if (this->seagullArray[seagullID].unknownCounter_0x16 > 80) {
-                        this->seagullArray[seagullID].unknownCounter_0x16 = 80;
+                    if (this->seagullArray[seagullID].circleRadius > 80) {
+                        this->seagullArray[seagullID].circleRadius = 80;
                     }
-                    this->seagullArray[seagullID].field_0x1a++;
-                    if (this->seagullArray[seagullID].field_0x1a >= 20) {
-                        this->seagullArray[seagullID].field_0x1a = -20;
+                    this->seagullArray[seagullID].radiusCyclePhase++;
+                    if (this->seagullArray[seagullID].radiusCyclePhase >= 20) {
+                        this->seagullArray[seagullID].radiusCyclePhase = -20;
                     }
                 }
                 if (this->seagullArray[seagullID].angle < 0) {
                     this->seagullArray[seagullID].angle += 360;
-                    if (this->seagullArray[seagullID].field_0x1a < 0) {
-                        this->seagullArray[seagullID].unknownCounter_0x16++;
-                    } else if (this->seagullArray[seagullID].field_0x1a > 0) {
-                        this->seagullArray[seagullID].unknownCounter_0x16--;
+                    if (this->seagullArray[seagullID].radiusCyclePhase < 0) {
+                        this->seagullArray[seagullID].circleRadius++;
+                    } else if (this->seagullArray[seagullID].radiusCyclePhase > 0) {
+                        this->seagullArray[seagullID].circleRadius--;
                     }
-                    if (this->seagullArray[seagullID].unknownCounter_0x16 < 24) {
-                        this->seagullArray[seagullID].unknownCounter_0x16 = 24;
+                    if (this->seagullArray[seagullID].circleRadius < 24) {
+                        this->seagullArray[seagullID].circleRadius = 24;
                     }
-                    if (this->seagullArray[seagullID].unknownCounter_0x16 > 80) {
-                        this->seagullArray[seagullID].unknownCounter_0x16 = 80;
+                    if (this->seagullArray[seagullID].circleRadius > 80) {
+                        this->seagullArray[seagullID].circleRadius = 80;
                     }
-                    this->seagullArray[seagullID].field_0x1a++;
-                    if (this->seagullArray[seagullID].field_0x1a >= 20) {
-                        this->seagullArray[seagullID].field_0x1a = -20;
+                    this->seagullArray[seagullID].radiusCyclePhase++;
+                    if (this->seagullArray[seagullID].radiusCyclePhase >= 20) {
+                        this->seagullArray[seagullID].radiusCyclePhase = -20;
                     }
                 }
-                double const radius = this->seagullArray[seagullID].unknownCounter_0x16;
+                double const radius = this->seagullArray[seagullID].circleRadius;
                 int const circleX = (long)(sin(radians) * radius);
                 int const circleY = (long)(cos(radians) * radius);
                 radians = (this->seagullArray[seagullID].angle_2 - 180) * 3.1415926535 / 180.0;
@@ -122,7 +122,7 @@ namespace Map {
                 if (this->seagullArray[seagullID].angle_2 < 0) {
                     this->seagullArray[seagullID].angle_2 += 360;
                 }
-                double const radius2 = this->seagullArray[seagullID].numberBetween60And100;
+                double const radius2 = this->seagullArray[seagullID].orbitRadius;
                 this->seagullArray[seagullID].x_2
                     = (short)(long)(sin(radians) * radius2) + this->seagullArray[seagullID].x;
                 this->seagullArray[seagullID].y_2
@@ -134,11 +134,11 @@ namespace Map {
             if ((abs(this->seagullArray[seagullID].x - this->seagullArray[seagullID].x_3) < 2
                     && abs(this->seagullArray[seagullID].y - this->seagullArray[seagullID].y_3) < 2)
                 || this->seagullArray[seagullID].pathMajorLength <= 0) {
-                if (this->seagullArray[seagullID].rngMax799_countdown > 0) {
-                    this->seagullArray[seagullID].rngMax799_countdown--;
+                if (this->seagullArray[seagullID].newDestinationCountdown > 0) {
+                    this->seagullArray[seagullID].newDestinationCountdown--;
                     return;
                 }
-                this->seagullArray[seagullID].rngMax799_countdown = SEC_RNG.currentNumber2 % 400 + 400;
+                this->seagullArray[seagullID].newDestinationCountdown = SEC_RNG.currentNumber2 % 400 + 400;
                 DAT_PathFindingState.findFurthestSeaTile((SEC_RNG.currentNumber2 >> 4) % 200 + 400,
                     this->seagullArray[seagullID].x / 8, this->seagullArray[seagullID].y / 8);
                 this->seagullArray[seagullID].x_3 = (short)DAT_PathFindingState.ALG_ResultX * 8;
@@ -178,7 +178,7 @@ namespace Map {
                     return;
                 }
                 this->seagullArray[seagullID].x
-                    = this->entityArray[entityID].someMicroX + this->seagullArray[seagullID].x;
+                    = this->entityArray[entityID].microStepX + this->seagullArray[seagullID].x;
                 this->seagullArray[seagullID].pathError
                     = this->seagullArray[seagullID].pathErrorStepStraight + this->seagullArray[seagullID].pathError;
                 return;

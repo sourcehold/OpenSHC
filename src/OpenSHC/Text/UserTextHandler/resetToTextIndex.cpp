@@ -11,7 +11,7 @@ namespace Text {
         }
         this->textArrayIndex = textIndex;
         this->textCursorIndexArray[textIndex] = 0;
-        this->unknown01 = 1;
+        this->isTextEntryActive = 1;
         this->returnPressed = FALSE;
     }
 

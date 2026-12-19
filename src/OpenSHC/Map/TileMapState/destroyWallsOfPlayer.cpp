@@ -37,7 +37,7 @@ namespace Map {
             this->DamageLayer[tile] = 0;
             int y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
             DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-            DAT_TileMapState.field_0x554a30 = 1;
+            DAT_TileMapState.mapLayoutChanged = 1;
             int x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
             DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, tile);
             DAT_PathFindingState.updateWalkAndPathLayer(7, x, y);

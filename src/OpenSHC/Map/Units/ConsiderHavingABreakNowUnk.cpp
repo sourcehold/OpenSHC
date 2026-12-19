@@ -22,9 +22,9 @@ namespace Map {
             != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED) {
             return FALSE;
         }
-        if (DAT_GameState.playerDataArray[owner].fearFactorProductivityUnk < 100
+        if (DAT_GameState.playerDataArray[owner].fearFactorProductivity < 100
             && DAT_UnitsState.units[unitID].av > 100) {
-            DAT_UnitsState.units[unitID].target = (100 - DAT_GameState.playerDataArray[owner].fearFactorProductivityUnk)
+            DAT_UnitsState.units[unitID].target = (100 - DAT_GameState.playerDataArray[owner].fearFactorProductivity)
                 * DAT_UnitsState.units[unitID].av / 100;
             if (DAT_UnitsState.units[unitID].banked >= DAT_UnitsState.units[unitID].target) {
                 DAT_UnitsState.units[unitID].banked -= DAT_UnitsState.units[unitID].target;
@@ -32,7 +32,7 @@ namespace Map {
             }
             DAT_UnitsState.units[unitID].cachedState = nextUnitState;
             DAT_UnitsState.units[unitID].idle = DAT_UnitsState.units[unitID].banked;
-            DAT_UnitsState.units[unitID].field_0x2fe = 0;
+            DAT_UnitsState.units[unitID].isResting = 0;
             DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_UNKNOWN_121;
             return TRUE;
         }

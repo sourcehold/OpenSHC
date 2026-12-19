@@ -38,8 +38,8 @@ namespace Map {
                 if (keepID == 0) {
                     return FALSE;
                 }
-                this->DAT_TempXOffset = DAT_BuildingsState.buildings[keepID].someX;
-                this->DAT_TempYOffset = DAT_BuildingsState.buildings[keepID].someY;
+                this->DAT_TempXOffset = DAT_BuildingsState.buildings[keepID].defensePointX;
+                this->DAT_TempYOffset = DAT_BuildingsState.buildings[keepID].defensePointY;
                 return TRUE;
             }
 
@@ -47,23 +47,23 @@ namespace Map {
                 group = 13;
             }
             // Note: indexes past the declared size of rallySearchOffsetsUnk
-            int searchOffset = DAT_GameState.playerDataArray[playerID].rallySearchOffsetsUnk[group];
+            int searchOffset = DAT_GameState.playerDataArray[playerID].rallyingUnitCounts[group];
             if (DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[mercenaryType - 10][0] != 0) {
                 // Search around the rally point
                 if (mercenaryType == 16) {
-                    searchOffset = DAT_GameState.playerDataArray[playerID].someCount23;
+                    searchOffset = DAT_GameState.playerDataArray[playerID].rallyingArabianSwordsmanCount;
                     group = mercenaryType;
                 } else if (mercenaryType == 13) {
-                    searchOffset -= DAT_GameState.playerDataArray[playerID].someCount23;
+                    searchOffset -= DAT_GameState.playerDataArray[playerID].rallyingArabianSwordsmanCount;
                 }
                 int const pointX = DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[group - 10][0];
                 int const pointY = DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[group - 10][1];
-                for (; searchOffset < countof(DAT_BuildingDefinedData.SearchRelatedXYOffsets_1); ++searchOffset) {
-                    int const x = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[searchOffset].x + pointX;
-                    int const y = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[searchOffset].y + pointY;
+                for (; searchOffset < countof(DAT_BuildingDefinedData.NearbyTileSearchOffsets); ++searchOffset) {
+                    int const x = DAT_BuildingDefinedData.NearbyTileSearchOffsets[searchOffset].x + pointX;
+                    int const y = DAT_BuildingDefinedData.NearbyTileSearchOffsets[searchOffset].y + pointY;
                     int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
                     int const unitOnTile = DAT_TileMapState.UnitLayer[tile];
-                    if (unitOnTile != 0 && unitOnTile != unitID && DAT_UnitsState.units[unitID].movementRelated == 8) {
+                    if (unitOnTile != 0 && unitOnTile != unitID && DAT_UnitsState.units[unitID].stepProgress == 8) {
                         continue;
                     }
                     if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(playerID,
@@ -91,12 +91,12 @@ namespace Map {
             }
             if (mercenaryType == 16) {
                 if (DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[3][0] != 0) {
-                    searchOffset = DAT_GameState.playerDataArray[playerID].someCount23;
+                    searchOffset = DAT_GameState.playerDataArray[playerID].rallyingArabianSwordsmanCount;
                 }
             } else if (mercenaryType == 13
                 // Note: the original reads index 16 instead of 16 - 10
                 && DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[16][0] != 0) {
-                searchOffset -= DAT_GameState.playerDataArray[playerID].someCount23;
+                searchOffset -= DAT_GameState.playerDataArray[playerID].rallyingArabianSwordsmanCount;
             }
             // The 3 x 24 locations of one group are read as one run of 72
             for (int i = searchOffset; i < 72; ++i) {
@@ -108,7 +108,7 @@ namespace Map {
                                   .y;
                 int const unitOnTile
                     = DAT_TileMapState.UnitLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x];
-                if (unitOnTile != 0 && unitOnTile != unitID && DAT_UnitsState.units[unitID].movementRelated == 8) {
+                if (unitOnTile != 0 && unitOnTile != unitID && DAT_UnitsState.units[unitID].stepProgress == 8) {
                     continue;
                 }
                 this->DAT_TempXOffset = x;

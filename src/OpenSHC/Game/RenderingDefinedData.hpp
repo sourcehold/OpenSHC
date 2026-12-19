@@ -145,7 +145,7 @@ namespace Game {
         MenuItem MenuItems_TriggerEventSlider[5]; // 0x0005081C length: 400
         MenuIDMenuElementAddressPair MenuViewIDMenuMapping[51]; // 0x000509AC length: 408
         TextMessageBLLookupStruct TextMessageLookupTable[422]; // 0x00050B44 length: 6752
-        int field_0x525a4[27]; // 0x000525A4 length: 108
+        int selectionSlotUnitTextOffsets[27]; // 0x000525A4 length: 108
         uint ColorTable1[9]; // 0x00052610 length: 36
         undefined1 padding_0x52634[100]; // 0x00052634 length: 100
         BGR24 ColorArray[9]; // 0x00052698 length: 36
@@ -186,7 +186,7 @@ namespace Game {
         int FIRETHROWER; // 0x000548D0 length: 4
         int S_FBALLISTA; // 0x000548D4 length: 4
         int CATAPULT; // 0x000548D8 length: 4
-        int field_0x548dc; // 0x000548DC length: 4
+        int siegeSlotBudgetPercentages; // 0x000548DC length: 4
         int field_0x548e0; // 0x000548E0 length: 4
         int field_0x548e4; // 0x000548E4 length: 4
         int field_0x548e8; // 0x000548E8 length: 4

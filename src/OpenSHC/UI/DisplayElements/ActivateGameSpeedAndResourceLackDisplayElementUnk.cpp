@@ -16,7 +16,7 @@ namespace UI {
         {
             DisplayElement* const displayElement = OpenSHC::UI::DisplayElements::FindDisplayElementWithID(elementId);
             if (displayElement != NULL) {
-                displayElement->elementStateUnk_0xc = elementState;
+                displayElement->elementState_0xc = elementState;
                 displayElement->displayDuration_0x14 = displayDuration;
                 displayElement->activationTime_0x10 = timeGetTime();
             }

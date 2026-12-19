@@ -45,8 +45,8 @@ namespace Map {
                                 | LogicHelpers::L_MOAT))
                         == 0) {
                         this->createAnimal(Map::M_MAPPER_RABBIT, x, y, DAT_TileMapState.HeightLayer[_tile]);
-                        this->unknownX_01 = x;
-                        this->unknownY_01 = y;
+                        this->lastRabbitSpawnX = x;
+                        this->lastRabbitSpawnY = y;
                         return;
                     }
                 }

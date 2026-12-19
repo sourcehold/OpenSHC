@@ -50,10 +50,10 @@ namespace Map {
             return;
         }
         this->forceUpdateLogicalAndMiscDisplayLayers = 0;
-        int tile = DAT_ViewportRenderState.translationMatrix[DAT_PathFindingState.mappingYRelated].firstTileOfRow;
-        DAT_BuildingsState.field_0x18e074 = 1;
-        for (int row = DAT_PathFindingState.mappingYRelated;
-            row < MC_MAP_XY_LIMIT && row <= DAT_PathFindingState.yLimit; row++) {
+        int tile = DAT_ViewportRenderState.translationMatrix[DAT_PathFindingState.dirtyMinY].firstTileOfRow;
+        DAT_BuildingsState.miscDisplayLayersRebuilt = 1;
+        for (int row = DAT_PathFindingState.dirtyMinY; row < MC_MAP_XY_LIMIT && row <= DAT_PathFindingState.yLimit;
+            row++) {
             int const columns = this->yArray1[row];
             for (int column = 0; column < columns; column++, tile++) {
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0 || this->ChangedLayer[tile] == 0) {

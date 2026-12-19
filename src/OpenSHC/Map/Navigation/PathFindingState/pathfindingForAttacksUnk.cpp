@@ -65,8 +65,7 @@ namespace Map {
                             && DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
                                    DAT_UnitsState.units[_targetUnitID].tile, _tile)
                                 != FALSE))
-                    && abs(DAT_BuildingsState.buildings[buildingID].terrainHeightUnk
-                           - DAT_TileMapState.HeightLayer[_tile])
+                    && abs(DAT_BuildingsState.buildings[buildingID].terrainHeight - DAT_TileMapState.HeightLayer[_tile])
                         < 16) {
                     this->searchQueue.destinationsArray[_destIndex].tile1 = _tile;
                     this->searchQueue.destinationsArray[_destIndex].tile2OrAHelper = 0;
@@ -123,7 +122,7 @@ namespace Map {
                                     && DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
                                            DAT_UnitsState.units[_targetUnitID].tile, _tile)
                                         != FALSE))
-                            && abs(DAT_BuildingsState.buildings[buildingID].terrainHeightUnk
+                            && abs(DAT_BuildingsState.buildings[buildingID].terrainHeight
                                    - DAT_TileMapState.HeightLayer[_tile])
                                 < _heightTolerance) {
                             this->searchQueue.destinationsArray[_destIndex].tile1 = _tile;

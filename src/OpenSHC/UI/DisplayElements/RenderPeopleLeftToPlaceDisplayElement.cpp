@@ -20,7 +20,7 @@ namespace UI {
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 44), posX, posY,
                 OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE, 0);
             DAT_TextManagerObject.renderNumber2(2499 - DAT_UnitsState.unitCount,
-                DAT_TextManagerObject.currentXOffset_0x0 / 2 + 6 + posX, posY, OpenSHC::Text::TTA_LEFT,
+                DAT_TextManagerObject.currentXOffset / 2 + 6 + posX, posY, OpenSHC::Text::TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE, 0);
         }
 

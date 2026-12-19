@@ -27,7 +27,7 @@ namespace Map {
                 if (fullIDIsMinus1 && DAT_TribesState.tribes[tribeID].tribeBehaviorType == Map::Units::STBT_0x3f7) {
                     this->x = DAT_TribesState.tribes[tribeID].targetX;
                     this->y = DAT_TribesState.tribes[tribeID].targetY;
-                    DAT_TroopValueState.attackInfo.field127625_0x42744 = tribeID;
+                    DAT_TroopValueState.attackInfo.moatAttackTribeID = tribeID;
                     return TRUE;
                 }
             }

@@ -19,20 +19,20 @@ namespace Map {
             short entityID; // 0x00000000 length: 2
             short randomNumber; // 0x00000002 length: 2
             int entityUID; // 0x00000004 length: 4
-            short field_0x8; // 0x00000008 length: 2
+            short slotState; // 0x00000008 length: 2
             short field_0xa; // 0x0000000A length: 2
             short x; // 0x0000000C length: 2
             short y; // 0x0000000E length: 2
             short x_2; // 0x00000010 length: 2
             short y_2; // 0x00000012 length: 2
             short angle; // 0x00000014 length: 2
-            short unknownCounter_0x16; // 0x00000016 length: 2
-            short someAngle; // 0x00000018 length: 2
-            short field_0x1a; // 0x0000001A length: 2
+            short circleRadius; // 0x00000016 length: 2
+            short circleDirection; // 0x00000018 length: 2
+            short radiusCyclePhase; // 0x0000001A length: 2
             short angle_2; // 0x0000001C length: 2
-            short numberBetween60And100; // 0x0000001E length: 2
+            short orbitRadius; // 0x0000001E length: 2
             short angleStep; // 0x00000020 length: 2
-            short rngMax799_countdown; // 0x00000022 length: 2
+            short newDestinationCountdown; // 0x00000022 length: 2
             short x_3; // 0x00000024 length: 2
             short y_3; // 0x00000026 length: 2
             short pathErrorStepStraight; // 0x00000028 length: 2
@@ -42,7 +42,7 @@ namespace Map {
             short pathStepX; // 0x00000030 length: 2
             short pathStepY; // 0x00000032 length: 2
             short pathStepDelay; // 0x00000034 length: 2
-            short someCountDown; // 0x00000036 length: 2
+            short diveCountdown; // 0x00000036 length: 2
             short pathMajorLength; // 0x00000038 length: 2
             short field_0x3a; // 0x0000003A length: 2
             short field_0x3c; // 0x0000003C length: 2

@@ -9,7 +9,7 @@ namespace Map {
     void MapPropertiesState::commitBuildingAvailability()
     {
         for (int i = 0; i < 380; ++i) {
-            this->buildingAvailabilityRelatedFlags[i] = 1;
+            this->mapperAvailability[i] = 1;
         }
         for (int i = 0; i < 10; ++i) {
             this->buildingAvailabilityArray2[i] = 1;
@@ -25,7 +25,7 @@ namespace Map {
             for (int i = 1; i < 10; ++i) {
                 int const id = ((int const*)&DAT_MissionAestheticsDefinedData.BuildingNameRelatedStructArray[row])[i];
                 if (id > 0) {
-                    this->buildingAvailabilityRelatedFlags[id] = available;
+                    this->mapperAvailability[id] = available;
                 } else if (id < 0) {
                     if (available) {
                         this->buildingAvailabilityArray2[-id] = available;

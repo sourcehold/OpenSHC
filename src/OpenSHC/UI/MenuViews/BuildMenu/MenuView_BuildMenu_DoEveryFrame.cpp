@@ -32,12 +32,12 @@ namespace UI {
             if (DAT_GameCore.activeMenuTab.buildMenuTab != OpenSHC::UI::Enums::BMTT_MENU_HIDDEN
                 && DAT_GameCore.activeMenuTab.buildMenuTab != OpenSHC::UI::Enums::BMTT_UNKNOWN_62) {
                 if (DAT_MinimapViewState.field_0xc == 0) {
-                    DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+                    DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
                 }
                 if (DAT_MenuHandlerState.isBuildMenuTransitioning_0x18) {
                     DAT_MenuHandlerState.computeBuildMenuTransitionShift();
                 }
-                if (DAT_WindowAndDirectDraw.unk_resetViewportRelated == 2) {
+                if (DAT_WindowAndDirectDraw.menuOverlayBltMode == 2) {
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_640x480) {
                         DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 2,
@@ -68,8 +68,8 @@ namespace UI {
                     DAT_MinimapViewState.renderMinimapMain();
                 }
             }
-            if (DAT_GameCore.isVictoryOrDefeatUnk != 0) {
-                DAT_GameCore.isVictoryOrDefeatUnk = 0;
+            if (DAT_GameCore.isVictoryPending != 0) {
+                DAT_GameCore.isVictoryPending = 0;
                 DAT_GameState.mapAndTime.gameOver = TRUE;
                 DAT_GameState.mapAndTime.gameOverTime = timeGetTime() - 6000;
                 DAT_GameState.mapAndTime.playerIsAlive[DAT_GameSynchronyState.currentPlayerSlotID] = 1;

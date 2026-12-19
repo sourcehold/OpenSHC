@@ -38,7 +38,7 @@ namespace Map {
         if ((DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_1 & 3) == 0) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 += 16;
         }
-        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround != 0) {
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter != 0) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
             OpenSHC::Map::Entities::SomeFireSpreadFunction(DAT_EntityState.entityArray[DAT_CurrentEntityID].owner,
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].microX,

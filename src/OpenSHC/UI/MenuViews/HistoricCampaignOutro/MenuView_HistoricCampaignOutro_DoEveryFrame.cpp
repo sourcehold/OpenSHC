@@ -73,8 +73,8 @@ namespace UI {
                         DAT_GameCore.switchToMenuView(UI::Enums::MVT_MAIN_MENU, 0);
                         FLOAT_00ec0834 = 31.0f;
                         DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SFX_1Unk);
-                        DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
-                        DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
+                        DAT_SoundSystemState.streamFlagsAndLoopCount[Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
+                        DAT_SoundSystemState.streamFlagsAndLoopCount[Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
                         DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SPEECH_1);
                         DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SPEECH_2);
                         return;

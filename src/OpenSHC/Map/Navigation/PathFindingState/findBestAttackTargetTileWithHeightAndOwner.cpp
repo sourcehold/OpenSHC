@@ -149,7 +149,7 @@ namespace Map {
                 // expand along the arc: 1 direction on even distances, 3 on odd ones
                 // the byte cast is the original's byte read (movzx) of currentDistance
                 int arcCount = ((signed char)this->searchQueue.currentDistance & 1) * 2 | 1;
-                int* pArcDirection = DAT_ClimbLogicDefinedData.field_0x13c[direction];
+                int* pArcDirection = DAT_ClimbLogicDefinedData.directionAndNeighbours[direction];
                 // do-while with the step in the condition: a for-loop tests arcCount once more before the first pass,
                 // an index loop or a step at the top of the body changes the loop as well
                 do {

@@ -39,20 +39,20 @@ namespace Map {
             BuildingTypeShort BuildingPrioritiesWhenNoFire[32]; // 0x000001EC length: 64
             BuildingTypeShort BuildingPrioritiesWhenFire[32]; // 0x0000022C length: 64
             UnitTypeInt WorkerTypeForBuildingType[110]; // 0x0000026C length: 440
-            BOOLEnum ABuildingTypeValueArray[110]; // 0x00000424 length: 440
+            BOOLEnum BuildingExemptFromReachabilityCheck[110]; // 0x00000424 length: 440
             int BuildingPlacement_HeightLimit[110]; // 0x000005DC length: 440
             int BuildingPlacement_MaxHeightDifference[110]; // 0x00000794 length: 440
             int BuildingPlacement_Property_3[110]; // 0x0000094C length: 440
-            int BuildingPlacement_Property_4[110]; // 0x00000B04 length: 440
+            int BuildingPlacement_AIAllowedOnRock[110]; // 0x00000B04 length: 440
             int BuildingPlacement_Property_5[110]; // 0x00000CBC length: 440
-            int BuildingPlacement_Property_6[110]; // 0x00000E74 length: 440
-            int BuildingPlacement_Property_7[110]; // 0x0000102C length: 440
+            int BuildingPlacement_AllowedOnMarsh[110]; // 0x00000E74 length: 440
+            int BuildingPlacement_AllowedOnMoat[110]; // 0x0000102C length: 440
             TruncatedInt EmployeeCountPerBuildingType[110]; // 0x000011E4 length: 440
             int StorageLimitResourceTypeArray[26]; // 0x0000139C length: 104
-            TruncatedInt field_0x1404[110]; // 0x00001404 length: 440
+            TruncatedInt BuildingCastsNoShadowDefaults[110]; // 0x00001404 length: 440
             TruncatedInt BuildingFlag1Defaults[110]; // 0x000015BC length: 440
-            BOOLEnum field_0x1774[110]; // 0x00001774 length: 440
-            TruncatedInt BuildingFlag4Defaults[110]; // 0x0000192C length: 440
+            BOOLEnum BuildingBlocksDiagonalPathing[110]; // 0x00001774 length: 440
+            TruncatedInt BuildingIsFortificationDefaults[110]; // 0x0000192C length: 440
             BOOLEnum BuildingTypeHasHealth[110]; // 0x00001AE4 length: 440
             int BuildingIsGateHouseArray[110]; // 0x00001C9C length: 440
             int BuildingIsKeepArray[110]; // 0x00001E54 length: 440
@@ -65,7 +65,7 @@ namespace Map {
             BuildingTypeInt StorageBuildingTypeArray[26]; // 0x00002A5C length: 104
             TruncatedInt BuildingNumberOfPopulationProvided[110]; // 0x00002AC4 length: 440
             int field_0x2c7c[88]; // 0x00002C7C length: 352
-            int WheatFieldTile_Unknown[36]; // 0x00002DDC length: 144
+            int WheatFieldTileGrowOrder[36]; // 0x00002DDC length: 144
             TruncatedInt Building_SpriteSheet_ID_Array_1[110]; // 0x00002E6C length: 440
             int Building_Sprite_ID_Array_1[110]; // 0x00003024 length: 440
             int Building_Sprite_ID_Array_2[110]; // 0x000031DC length: 440
@@ -77,10 +77,10 @@ namespace Map {
             int AnimAdvanceThrottles[110]; // 0x00003DE4 length: 440
             int BuildingHeights[110]; // 0x00003F9C length: 440
             int BuildingDestroyedScoreWeight[110]; // 0x00004154 length: 440
-            byte field_0x430c[312]; // 0x0000430C length: 312
+            byte FletcherBowAnimationFramesSolitary[312]; // 0x0000430C length: 312
             char FletcherWorkshopAnimationCycle[160]; // 0x00004444 length: 160
-            byte field_0x44e4[400]; // 0x000044E4 length: 400
-            byte field_0x4674[608]; // 0x00004674 length: 608
+            byte FletcherCrossbowAnimationFramesSolitary[400]; // 0x000044E4 length: 400
+            byte FletcherCrossbowAnimationFrames[608]; // 0x00004674 length: 608
             char FletchersWorkshopAnimationFrames2[56]; // 0x000048D4 length: 56
             char ArmorersWorkshopAnimationFrames1[448]; // 0x0000490C length: 448
             char ArmorersWorkshopAnimationFrames2[112]; // 0x00004ACC length: 112
@@ -109,10 +109,10 @@ namespace Map {
             char BlacksmithsWorkshopAnimationFrames11[36]; // 0x000052D0 length: 36
             char BlacksmithsWorkshopAnimationFrames12[112]; // 0x000052F4 length: 112
             char PoleturnersWorkshopAnimationFrames1[88]; // 0x00005364 length: 88
-            byte field_0x53bc[200]; // 0x000053BC length: 200
+            byte PoleturnersWorkshopAnimationFrames2Solitary[200]; // 0x000053BC length: 200
             char PoleturnersWorkshopAnimationFrames2[36]; // 0x00005484 length: 36
             char PoleturnersWorkshopAnimationFrames3[36]; // 0x000054A8 length: 36
-            byte field_0x54cc[144]; // 0x000054CC length: 144
+            byte PoleturnersWorkshopAnimationFrames4Solitary[144]; // 0x000054CC length: 144
             char PoleturnersWorkshopAnimationFrames4[72]; // 0x0000555C length: 72
             char PoleturnersWorkshopAnimationFrames5[28]; // 0x000055A4 length: 28
             char SecondaryOverlayAnimationFrames[20]; // 0x000055C0 length: 20
@@ -137,7 +137,7 @@ namespace Map {
             char QuarryAnimationFrames4[24]; // 0x00005AE0 length: 24
             char QuarryAnimationFrames5[28]; // 0x00005AF8 length: 28
             char QuarryAnimationFrames6[56]; // 0x00005B14 length: 56
-            char SomeAnimationNumbersUnk[24]; // 0x00005B4C length: 24
+            char QuarryOxState5AnimationFrames[24]; // 0x00005B4C length: 24
             char QuarryAnimationFrames7[32]; // 0x00005B64 length: 32
             char QuarryAnimationFrames8[16]; // 0x00005B84 length: 16
             char QuarryAnimationFrames9[64]; // 0x00005B94 length: 64
@@ -213,67 +213,67 @@ namespace Map {
             char InnAnimationFrames5[80]; // 0x00007DCC length: 80
             char SharedOverlayAnimationFrames[52]; // 0x00007E1C length: 52
             int BuildingAccessibleTilesCountForOneLarger[15]; // 0x00007E50 length: 60
-            XYPair field_0x7e8c[8]; // 0x00007E8C length: 64
-            XYPair field_0x7ecc[12]; // 0x00007ECC length: 96
-            XYPair field_0x7f2c[16]; // 0x00007F2C length: 128
-            XYPair field_0x7fac[20]; // 0x00007FAC length: 160
-            XYPair field_0x804c[24]; // 0x0000804C length: 192
-            XYPair field_0x810c[28]; // 0x0000810C length: 224
-            XYPair field_0x81ec[32]; // 0x000081EC length: 256
-            XYPair field_0x82ec[36]; // 0x000082EC length: 288
-            XYPair field_0x840c[40]; // 0x0000840C length: 320
-            XYPair field_0x854c[44]; // 0x0000854C length: 352
-            XYPair field_0x86ac[48]; // 0x000086AC length: 384
-            XYPair field_0x882c[52]; // 0x0000882C length: 416
-            XYPair field_0x89cc[116]; // 0x000089CC length: 928
+            XYPair SurroundingTileOffsetsSize1[8]; // 0x00007E8C length: 64
+            XYPair SurroundingTileOffsetsSize2[12]; // 0x00007ECC length: 96
+            XYPair SurroundingTileOffsetsSize3[16]; // 0x00007F2C length: 128
+            XYPair SurroundingTileOffsetsSize4[20]; // 0x00007FAC length: 160
+            XYPair SurroundingTileOffsetsSize5[24]; // 0x0000804C length: 192
+            XYPair SurroundingTileOffsetsSize6[28]; // 0x0000810C length: 224
+            XYPair SurroundingTileOffsetsSize7[32]; // 0x000081EC length: 256
+            XYPair SurroundingTileOffsetsSize8[36]; // 0x000082EC length: 288
+            XYPair SurroundingTileOffsetsSize9[40]; // 0x0000840C length: 320
+            XYPair SurroundingTileOffsetsSize10[44]; // 0x0000854C length: 352
+            XYPair SurroundingTileOffsetsSize11[48]; // 0x000086AC length: 384
+            XYPair SurroundingTileOffsetsSize12[52]; // 0x0000882C length: 416
+            XYPair SurroundingTileOffsetsSize13[116]; // 0x000089CC length: 928
             int BuildingAccessibleTilesCount[15]; // 0x00008D6C length: 60
-            XYPair field_0x8da8[4]; // 0x00008DA8 length: 32
+            XYPair EdgeTileOffsetsSize1[4]; // 0x00008DA8 length: 32
             undefined1 padding_0x8dc8[4]; // 0x00008DC8 length: 4
-            XYPair field_0x8dcc[8]; // 0x00008DCC length: 64
-            XYPair field_0x8e0c[12]; // 0x00008E0C length: 96
-            XYPair field_0x8e6c[16]; // 0x00008E6C length: 128
-            XYPair field_0x8eec[20]; // 0x00008EEC length: 160
-            XYPair field_0x8f8c[24]; // 0x00008F8C length: 192
-            XYPair field_0x904c[28]; // 0x0000904C length: 224
-            XYPair field_0x912c[32]; // 0x0000912C length: 256
-            XYPair field_0x922c[36]; // 0x0000922C length: 288
-            XYPair field_0x934c[40]; // 0x0000934C length: 320
-            XYPair field_0x948c[44]; // 0x0000948C length: 352
-            XYPair field_0x95ec[48]; // 0x000095EC length: 384
-            XYPair field_0x976c[52]; // 0x0000976C length: 416
+            XYPair EdgeTileOffsetsSize2[8]; // 0x00008DCC length: 64
+            XYPair EdgeTileOffsetsSize3[12]; // 0x00008E0C length: 96
+            XYPair EdgeTileOffsetsSize4[16]; // 0x00008E6C length: 128
+            XYPair EdgeTileOffsetsSize5[20]; // 0x00008EEC length: 160
+            XYPair EdgeTileOffsetsSize6[24]; // 0x00008F8C length: 192
+            XYPair EdgeTileOffsetsSize7[28]; // 0x0000904C length: 224
+            XYPair EdgeTileOffsetsSize8[32]; // 0x0000912C length: 256
+            XYPair EdgeTileOffsetsSize9[36]; // 0x0000922C length: 288
+            XYPair EdgeTileOffsetsSize10[40]; // 0x0000934C length: 320
+            XYPair EdgeTileOffsetsSize11[44]; // 0x0000948C length: 352
+            XYPair EdgeTileOffsetsSize12[48]; // 0x000095EC length: 384
+            XYPair EdgeTileOffsetsSize13[52]; // 0x0000976C length: 416
             XYPair field_0x990c[56]; // 0x0000990C length: 448
             undefined1 padding_0x9acc[156]; // 0x00009ACC length: 156
             int GardenVariations[12]; // 0x00009B68 length: 48
             int UnknownVariations[13]; // 0x00009B98 length: 52
-            int SomeSpriteArray1[7]; // 0x00009BCC length: 28
+            int HovelSpriteIDs[7]; // 0x00009BCC length: 28
             int CesspitVariations[4]; // 0x00009BE8 length: 16
             int StatueVariations[5]; // 0x00009BF8 length: 20
             int ShrineVariations[5]; // 0x00009C0C length: 20
             int PondVariations[5]; // 0x00009C20 length: 20
-            XYPairShort PlayerDataUnknownStructureRelatedArray_3[2][24]; // 0x00009C34 length: 192
-            int PlayerDataUnknownStructureRelatedArray_1[6]; // 0x00009CF4 length: 24
-            int PlayerDataUnknownStructureRelatedArray_2[6][3]; // 0x00009D0C length: 72
-            XYPairShort SearchRelatedXYOffsets_1[49]; // 0x00009D54 length: 196
+            XYPairShort ParadegroundShapeOffsets[2][24]; // 0x00009C34 length: 192
+            int ParadegroundGroupShapes[6]; // 0x00009CF4 length: 24
+            int ParadegroundGroupSelectors[6][3]; // 0x00009D0C length: 72
+            XYPairShort NearbyTileSearchOffsets[49]; // 0x00009D54 length: 196
             undefined1 padding_0x9e18[4]; // 0x00009E18 length: 4
-            int field_0x9e1c[7][4]; // 0x00009E1C length: 112
-            int field_0x9e8c[4]; // 0x00009E8C length: 16
-            int field_0x9e9c[7][4]; // 0x00009E9C length: 112
+            int BarracksAssemblyPointPreviewSprites[7][4]; // 0x00009E1C length: 112
+            int ExtraAssemblyPointPreviewSprite[4]; // 0x00009E8C length: 16
+            int MercenaryAssemblyPointPreviewSprites[7][4]; // 0x00009E9C length: 112
             undefined1 padding_0x9f0c[16]; // 0x00009F0C length: 16
-            int field_0x9f1c[2][4]; // 0x00009F1C length: 32
+            int EngineersGuildAssemblyPointPreviewSprites[2][4]; // 0x00009F1C length: 32
             XYPairShort TunnelersGuildParadegroundLocationOffsets[25]; // 0x00009F3C length: 100
             undefined1 padding_0x9fa0[4]; // 0x00009FA0 length: 4
             XYPairShort EngineersParagroundOffsets[25]; // 0x00009FA4 length: 100
             undefined1 padding_0xa008[4]; // 0x0000A008 length: 4
-            XYPairShort field_0xa00c[16]; // 0x0000A00C length: 64
+            XYPairShort OilSmelterTileOffsets[16]; // 0x0000A00C length: 64
             int SpawnUnitProperties[16][13]; // 0x0000A04C length: 832
             int DrawBridgeAnimationFrames[4]; // 0x0000A38C length: 16
-            int field_0xa39c[52]; // 0x0000A39C length: 208
-            int field_0xa46c[52]; // 0x0000A46C length: 208
-            int field_0xa53c[26]; // 0x0000A53C length: 104
-            int field_0xa5a4[102]; // 0x0000A5A4 length: 408
-            int field_0xa73c[16]; // 0x0000A73C length: 64
-            int field_0xa77c[24]; // 0x0000A77C length: 96
-            int field_0xa7dc[32]; // 0x0000A7DC length: 128
+            int CampfireSpritesHighVclock[52]; // 0x0000A39C length: 208
+            int CampfireSpritesLowVclock[52]; // 0x0000A46C length: 208
+            int KillingPitAnimationFrames1[26]; // 0x0000A53C length: 104
+            int KillingPitAnimationFrames2[102]; // 0x0000A5A4 length: 408
+            int Tower2BatchedSpriteTiles[16]; // 0x0000A73C length: 64
+            int Tower3BatchedSpriteTiles[24]; // 0x0000A77C length: 96
+            int Tower4And5BatchedSpriteTiles[32]; // 0x0000A7DC length: 128
             int BuildingCost[110][5]; // 0x0000A85C length: 2200
 
         } BuildingDefinedData;

@@ -44,7 +44,7 @@ namespace Map {
                 if (this->units[DAT_CurrentUnitSlotID].dying) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID].unknownTestAgainst0_2) {
+                if (this->units[DAT_CurrentUnitSlotID].isHidden) {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].state.generic
@@ -69,17 +69,17 @@ namespace Map {
                         >= _hitboxXEnd) {
                         continue;
                     }
-                    if (this->units[DAT_CurrentUnitSlotID].drawY + this->units[DAT_CurrentUnitSlotID].someDrawYOffset
+                    if (this->units[DAT_CurrentUnitSlotID].drawY + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                         >= _hitboxYEnd) {
                         continue;
                     }
-                    if (this->units[DAT_CurrentUnitSlotID].spriteWidthUnk + this->units[DAT_CurrentUnitSlotID].drawX
+                    if (this->units[DAT_CurrentUnitSlotID].spriteWidth + this->units[DAT_CurrentUnitSlotID].drawX
                             + this->units[DAT_CurrentUnitSlotID].drawXOffset
                         < _hitboxXStart) {
                         continue;
                     }
-                    if (this->units[DAT_CurrentUnitSlotID].spriteHeightUnk + this->units[DAT_CurrentUnitSlotID].drawY
-                            + this->units[DAT_CurrentUnitSlotID].someDrawYOffset
+                    if (this->units[DAT_CurrentUnitSlotID].spriteHeight + this->units[DAT_CurrentUnitSlotID].drawY
+                            + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                         < _hitboxYStart) {
                         continue;
                     }

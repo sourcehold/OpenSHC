@@ -24,8 +24,9 @@ namespace AI {
         int aicIndex = aiType - 1;
         if (this->aics[aicIndex].SortieUnitRangedMin < 0)
             return;
-        if (DAT_GameState.playerDataArray[playerID].totalTroopsType6
-            >= DAT_GameState.playerDataArray[playerID].unknownCounter_01 / 2 + this->aics[aicIndex].SortieUnitRangedMin)
+        if (DAT_GameState.playerDataArray[playerID].totalSortieRangedTroops
+            >= DAT_GameState.playerDataArray[playerID].enemyEncounterCounter / 2
+                + this->aics[aicIndex].SortieUnitRangedMin)
             return;
         if (DAT_GameState.playerDataArray[playerID].idlePeasantsCount <= 0)
             return;

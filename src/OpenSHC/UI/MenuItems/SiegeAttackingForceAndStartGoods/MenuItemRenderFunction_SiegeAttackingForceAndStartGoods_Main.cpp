@@ -50,17 +50,17 @@ namespace UI {
                     if (!DAT_ButtonCurrentlyInteracting) {
                         DAT_TextManagerObject.renderNumberToScreen2(
                             DAT_MapPropertiesState
-                                .SEC_StartingResources[DAT_MissionAestheticsDefinedData.field_0x345c[index]],
+                                .SEC_StartingResources[DAT_MissionAestheticsDefinedData.editorResourceRowTypes[index]],
                             DAT_ButtonX + DAT_ButtonW - 10, DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     } else {
                         DAT_TextManagerObject.renderNumberToScreen2(
                             DAT_MapPropertiesState
-                                .SEC_StartingResources[DAT_MissionAestheticsDefinedData.field_0x345c[index]],
+                                .SEC_StartingResources[DAT_MissionAestheticsDefinedData.editorResourceRowTypes[index]],
                             DAT_ButtonX + DAT_ButtonW - 10, DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                     }
-                    int icon = DAT_MissionAestheticsDefinedData.field_0x345c[index] * 2 + 141;
+                    int icon = DAT_MissionAestheticsDefinedData.editorResourceRowTypes[index] * 2 + 141;
                     if (icon == 157) {
                         icon = 155;
                     }

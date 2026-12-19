@@ -46,7 +46,7 @@ namespace Map {
             for (int unitID = this->UnitLayer[tile]; unitID != 0;
                 unitID = DAT_UnitsState.units[unitID].nextUnitOnTheSameTile) {
                 DAT_UnitsState.units[unitID].vanish = 0;
-                DAT_UnitsState.units[unitID].unknownCountdown_0x402 = 0;
+                DAT_UnitsState.units[unitID].gatePassageCountdown = 0;
             }
             buildingSizeTileIndex++;
             this->ChangedLayer[tile] = 2;

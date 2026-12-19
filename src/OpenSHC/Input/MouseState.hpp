@@ -29,7 +29,7 @@ namespace Input {
     class MouseState {
     public:
         dword inactiveTime; // 0x00000000 length: 4
-        undefined4 time0; // 0x00000004 length: 4
+        undefined4 lastActivityTime; // 0x00000004 length: 4
         BOOLEnum anyActivity; // 0x00000008 length: 4
         undefined4 flag; // 0x0000000C length: 4
         int screenSpaceX; // 0x00000010 length: 4
@@ -48,7 +48,7 @@ namespace Input {
         BOOLEnum midClickState; // 0x00000044 length: 4
         BOOLEnum rightClickState; // 0x00000048 length: 4
         BOOLEnum previousLeftClickState; // 0x0000004C length: 4
-        undefined4 previousMidClickStateUnk; // 0x00000050 length: 4
+        undefined4 previousMidClickState; // 0x00000050 length: 4
         uint previousRightClickState; // 0x00000054 length: 4
         undefined4 scrollEventData; // 0x00000058 length: 4
         int lastSetCursorType; // 0x0000005C length: 4
@@ -65,35 +65,35 @@ namespace Input {
         MouseXYUUStruct mouseXY[10]; // 0x000000A0 length: 160
         int mouseXY8[10]; // 0x00000140 length: 40
         int index; // 0x00000168 length: 4
-        undefined4 storedScreenSpaceX; // 0x0000016C length: 4
-        undefined4 storedScreenSpaceY; // 0x00000170 length: 4
+        undefined4 rightDragOriginX; // 0x0000016C length: 4
+        undefined4 rightDragOriginY; // 0x00000170 length: 4
         undefined4 field_0x174; // 0x00000174 length: 4
         undefined4 field_0x178; // 0x00000178 length: 4
         undefined4 field_0x17c; // 0x0000017C length: 4
-        undefined4 mouseBasedEvent; // 0x00000180 length: 4
+        undefined4 rightDragAction; // 0x00000180 length: 4
         undefined4 field_0x184; // 0x00000184 length: 4
         undefined4 field_0x188; // 0x00000188 length: 4
         undefined4 mapOrientationCopy1; // 0x0000018C length: 4
-        undefined4 mapOrientationCopy2; // 0x00000190 length: 4
-        undefined4 mapOrientationCopy3; // 0x00000194 length: 4
-        undefined4 field_0x198; // 0x00000198 length: 4
-        undefined4 field_0x19c; // 0x0000019C length: 4
+        undefined4 previousRightDragMapOrientation; // 0x00000190 length: 4
+        undefined4 rightDragMapOrientation; // 0x00000194 length: 4
+        undefined4 zoomGestureState; // 0x00000198 length: 4
+        undefined4 flatViewGestureState; // 0x0000019C length: 4
         undefined4 currentTime1; // 0x000001A0 length: 4
-        undefined4 currentTime2; // 0x000001A4 length: 4
+        undefined4 rightDragGestureTime; // 0x000001A4 length: 4
         undefined4 currentTime3; // 0x000001A8 length: 4
-        int field_0x1ac; // 0x000001AC length: 4
-        int field_0x1b0; // 0x000001B0 length: 4
-        undefined4 field_0x1b4; // 0x000001B4 length: 4
-        undefined4 field_0x1b8; // 0x000001B8 length: 4
-        undefined4 field_0x1bc; // 0x000001BC length: 4
-        undefined4 field_0x1c0; // 0x000001C0 length: 4
-        undefined4 field_0x1c4; // 0x000001C4 length: 4
-        undefined4 field_0x1c8; // 0x000001C8 length: 4
+        int rightDragGestureElapsed; // 0x000001AC length: 4
+        int rightDragRepeatDelay; // 0x000001B0 length: 4
+        undefined4 isRotateGestureDone; // 0x000001B4 length: 4
+        undefined4 activeRightDragGesture; // 0x000001B8 length: 4
+        undefined4 isRotateGestureDisabled; // 0x000001BC length: 4
+        undefined4 isLowerViewGestureDisabled; // 0x000001C0 length: 4
+        undefined4 isFlatViewGestureDisabled; // 0x000001C4 length: 4
+        undefined4 isZoomGestureDisabled; // 0x000001C8 length: 4
         int leftClickStartMoment; // 0x000001CC length: 4
         undefined4 dragReleaseX; // 0x000001D0 length: 4
         undefined4 dragReleaseY; // 0x000001D4 length: 4
         int resetPending; // 0x000001D8 length: 4
-        int field_0x1dc; // 0x000001DC length: 4
+        int commandCursorOverlay; // 0x000001DC length: 4
         int waitCursorToggle; // 0x000001E0 length: 4
         int field_0x1e4; // 0x000001E4 length: 4
         undefined1 padding_0x1e8[8]; // 0x000001E8 length: 8

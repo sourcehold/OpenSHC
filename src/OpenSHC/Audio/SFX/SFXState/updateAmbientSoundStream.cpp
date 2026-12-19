@@ -109,14 +109,14 @@ namespace Audio {
                     if (DAT_SpeechDefinedData.currentStreamID == 6) {
                         DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[4]
-                                          .volumeUnk_0x28[DAT_SpeechDefinedData.AmbientSounds[4].variationIndex]
+                                          .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[4].variationIndex]
                                       * FLOAT_00b986f8)
                                 / 100.0));
                     }
                     if (DAT_SpeechDefinedData.currentStreamID == 5) {
                         DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[3]
-                                          .volumeUnk_0x28[DAT_SpeechDefinedData.AmbientSounds[3].variationIndex]
+                                          .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[3].variationIndex]
                                       * FLOAT_00b986f8)
                                 / 100.0));
                     }
@@ -134,20 +134,20 @@ namespace Audio {
                     if (DAT_SpeechDefinedData.currentStreamID == 6) {
                         DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[4]
-                                          .volumeUnk_0x28[DAT_SpeechDefinedData.AmbientSounds[4].variationIndex]
+                                          .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[4].variationIndex]
                                       * FLOAT_00b986f8)
                                 / 100.0));
                     }
                     if (DAT_SpeechDefinedData.currentStreamID == 5) {
                         DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[3]
-                                          .volumeUnk_0x28[DAT_SpeechDefinedData.AmbientSounds[3].variationIndex]
+                                          .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[3].variationIndex]
                                       * FLOAT_00b986f8)
                                 / 100.0));
                     }
                     if (FLOAT_00b986f8 <= 1.0) {
                         DAT_SFXFadeState = SFXFS_IDLE;
-                        forcedAmbientEventUnk = DAT_SpeechDefinedData.field_0x49d4b8;
+                        forcedAmbientEventUnk = DAT_SpeechDefinedData.nextAmbientEventID;
                         DAT_SoundSystemState.endSoundStream(MSS::enums::SND_STR_SFX_1Unk);
                         DAT_SpeechDefinedData.currentStreamID = -1;
                     }
@@ -209,7 +209,7 @@ namespace Audio {
                 }
                 FLOAT_00b986f8 = 100.0;
                 DAT_SFXFadeState = SFXFS_FADE_OUT;
-                DAT_SpeechDefinedData.field_0x49d4b8 = 0xffffffff;
+                DAT_SpeechDefinedData.nextAmbientEventID = 0xffffffff;
                 return;
             }
             if (sortedCount == 0) {
@@ -276,14 +276,14 @@ namespace Audio {
                     DAT_SpeechDefinedData.currentStreamID = 5;
                     FLOAT_00b986f8 = 1.0;
                     DAT_SFXFadeState = SFXFS_FADE_IN;
-                    DAT_SoundSystemState.streamFileVolumeNextUnk_0x48[1] = 1;
+                    DAT_SoundSystemState.streamTargetVolume[1] = 1;
                     return;
                 case 6:
                     this->playAmbientSoundStreamUnk(ASFXT_BATTLE_OR_INTENSE);
                     DAT_SpeechDefinedData.currentStreamID = 6;
                     FLOAT_00b986f8 = 1.0;
                     DAT_SFXFadeState = SFXFS_FADE_IN;
-                    DAT_SoundSystemState.streamFileVolumeNextUnk_0x48[1] = 1;
+                    DAT_SoundSystemState.streamTargetVolume[1] = 1;
                     return;
                 default:
                     return;
@@ -293,7 +293,7 @@ namespace Audio {
                 return;
             }
             FLOAT_00b986f8 = 100.0;
-            DAT_SpeechDefinedData.field_0x49d4b8 = _pick;
+            DAT_SpeechDefinedData.nextAmbientEventID = _pick;
             DAT_SFXFadeState = SFXFS_FADE_OUT;
         }
 

@@ -43,20 +43,20 @@ namespace Map {
                     DAT_UnitsState.units[unitID].banked
                         = DAT_UnitsState.units[unitID].idle - DAT_UnitsState.units[unitID].target;
                 }
-                DAT_UnitsState.units[unitID].field_0x2fe = 0;
+                DAT_UnitsState.units[unitID].isResting = 0;
                 DAT_UnitsState.units[unitID].state.generic = DAT_UnitsState.units[unitID].cachedState;
                 DAT_UnitsState.units[unitID].destinationNeeded = OpenSHC::Map::Units::Pathfinding::DNE_UNKNOWN_2;
                 return TRUE;
             }
             if (DAT_UnitsState.units[unitID].unitTypeSpecificRestingState > 0
-                && DAT_UnitsState.units[unitID].field_0x2fe == 0) {
+                && DAT_UnitsState.units[unitID].isResting == 0) {
                 DAT_UnitsState.units[unitID].animationCycleNumber = 0;
                 DAT_UnitsState.units[unitID].state.generic = DAT_UnitsState.units[unitID].unitTypeSpecificRestingState;
-                DAT_UnitsState.units[unitID].field_0x2fe = 1;
+                DAT_UnitsState.units[unitID].isResting = 1;
                 return FALSE;
             }
             DAT_UnitsState.units[unitID].destinationNeeded = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-            DAT_UnitsState.units[unitID].field_0x2fe = 0;
+            DAT_UnitsState.units[unitID].isResting = 0;
         }
         return TRUE;
     }

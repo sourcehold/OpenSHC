@@ -31,7 +31,7 @@ namespace UI {
             DAT_ARRAY_00ec0348[index].width = width;
             DAT_ARRAY_00ec0348[index].height = height;
             DAT_ARRAY_00ec0348[index].fadeMode = fadeMode;
-            DAT_ARRAY_00ec0348[index].field_0x1c = field7;
+            DAT_ARRAY_00ec0348[index].layer = field7;
         }
 
     }

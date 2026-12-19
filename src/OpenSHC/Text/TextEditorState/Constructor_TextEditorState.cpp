@@ -12,7 +12,7 @@ namespace Text {
     {
         this->isDialogStateInitialized = 0;
         this->helpDialogVariant = 0;
-        this->field_0x23960 = 0;
+        this->isMapBltPending = 0;
         this->helpDialogSubMode = 0;
         this->useAlternateHelpTab = 0;
         this->customHelpTextLength = 0;
@@ -21,7 +21,7 @@ namespace Text {
 
         this->resetHelpStateFields();
 
-        this->DAT_PointerToTemporaryTextMemory = (LPWSTR)OS::_malloc(40000);
+        this->helpTextBuffer = (LPWSTR)OS::_malloc(40000);
         this->customTextMaxLength = -1;
 
         // FIXME:: Requires a finishing zero case, or it will not set the counter
@@ -29,7 +29,7 @@ namespace Text {
             if (strlen(DAT_UserHelpDefinedData.HelpSections[counter])) {
                 continue;
             }
-            this->counter = counter;
+            this->helpSectionCount = counter;
             break;
         }
 
@@ -43,8 +43,8 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045D0B0 FOLDED
     TextEditorState::~TextEditorState()
     {
-        if (this->DAT_PointerToTemporaryTextMemory != NULL) {
-            OpenSHC::OS::_free_base(this->DAT_PointerToTemporaryTextMemory);
+        if (this->helpTextBuffer != NULL) {
+            OpenSHC::OS::_free_base(this->helpTextBuffer);
         }
     }
 

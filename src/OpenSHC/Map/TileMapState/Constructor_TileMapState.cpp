@@ -19,15 +19,15 @@ namespace Map {
         this->setupTileMapSections();
         this->editorActiveBrush = 7;
         this->refreshCertainTileMap = OpenSHC::Map::Enums::LVT_SET_NORMAL;
-        this->counter1 = 0;
+        this->viewHeightTransitionSteps = 0;
         this->mapperMax = FALSE;
         this->editorSnapToMode = 0;
         this->editorAffectType = 0;
         this->unknownZero_0x554900 = 0;
         this->currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
-        this->refreshRelatedOne = 1;
+        this->isViewFullyRaised = 1;
         this->disableElevationRendering = 0;
-        this->refreshRelatedTwo = 0;
+        this->viewHeightChangeState = 0;
         this->forceUpdateLogicalAndMiscDisplayLayers = TRUE;
         this->forceUpdateTextureTilemap = TRUE;
         this->forceUpdateGFXLayers = TRUE;

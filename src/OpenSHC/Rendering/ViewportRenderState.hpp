@@ -34,7 +34,7 @@ namespace Rendering {
         undefined4 DAT_skipped_isos; // 0x000000B4 length: 4
         undefined1 padding_0xb8[4]; // 0x000000B8 length: 4
         undefined4 DAT_MapEditorDisplayLayer; // 0x000000BC length: 4
-        uchar DAT_BinaryTileMap400x400[160000]; // 0x000000C0 length: 160000
+        uchar validTiles[160000]; // 0x000000C0 length: 160000
         short tileTranslationMatrix_YComponent[80400]; // 0x000271C0 length: 160800
         int screenPointToTileNumber[321610]; // 0x0004E5E0 length: 1286440
         undefined1 padding_0x188708[8]; // 0x00188708 length: 8
@@ -53,7 +53,7 @@ namespace Rendering {
         int windowY; // 0x0018B72C length: 4
         int screenPixelWidth; // 0x0018B730 length: 4
         int screenPixelHeight; // 0x0018B734 length: 4
-        undefined4 field_0x18b738; // 0x0018B738 length: 4
+        undefined4 savedFocusTile; // 0x0018B738 length: 4
         int animationFrame36Interval; // 0x0018B73C length: 4
         undefined4 animationFrame36PreviousTime; // 0x0018B740 length: 4
         int slowAnimationInterval; // 0x0018B744 length: 4
@@ -73,11 +73,11 @@ namespace Rendering {
         UnitRenderHelpStructure unitBatch3[500]; // 0x00193474 length: 16000
         UnitRenderHelpStructure unitBatch4[500]; // 0x001972F4 length: 16000
         UnitRenderHelpStructure unitBatch5[500]; // 0x0019B174 length: 16000
-        int unitRender1; // 0x0019EFF4 length: 4
-        int unitRender2; // 0x0019EFF8 length: 4
-        int unitRender3; // 0x0019EFFC length: 4
-        int unitRender4; // 0x0019F000 length: 4
-        int unitRender5; // 0x0019F004 length: 4
+        int unitBatch1Count; // 0x0019EFF4 length: 4
+        int unitBatch2Count; // 0x0019EFF8 length: 4
+        int unitBatch3Count; // 0x0019EFFC length: 4
+        int unitBatch4Count; // 0x0019F000 length: 4
+        int unitBatch5Count; // 0x0019F004 length: 4
 
     private:
         ViewportRenderState(ViewportRenderState const&);

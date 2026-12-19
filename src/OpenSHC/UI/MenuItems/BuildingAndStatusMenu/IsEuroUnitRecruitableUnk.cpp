@@ -29,7 +29,8 @@ namespace UI {
                 return Map::Units::ERS_NOT_ALLOWED_TO_RECRUIT;
             }
             int const player = DAT_GameSynchronyState.currentPlayerSlotID;
-            if (DAT_GameState.playerDataArray[player].armySize + DAT_GameState.playerDataArray[player].count_2
+            if (DAT_GameState.playerDataArray[player].armySize
+                    + DAT_GameState.playerDataArray[player].pendingRecruitCount
                 >= DAT_GameState.mapAndTime.armySizeLimit) {
                 return Map::Units::ERS_UNABLE_BECAUSE_MAX_ARMY;
             }
@@ -50,7 +51,7 @@ namespace UI {
                 }
             }
             if (DAT_GameState.playerDataArray[player].availablePeasantsOrHousedPeasants
-                    - DAT_GameState.playerDataArray[player].count
+                    - DAT_GameState.playerDataArray[player].unrecruitablePeasantCount
                 <= 0) {
                 return Map::Units::ERS_UNABLE_MISSING_PEASANTS;
             }

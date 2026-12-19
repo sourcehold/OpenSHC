@@ -23,9 +23,9 @@ namespace Map {
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         int variation = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingVariation;
         DAT_BuildingsState.updateGateDrawBridgeOpenCloseLogic();
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someX
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].defensePointX
             = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + 4;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someY
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].defensePointY
             = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y + 2;
         if (DAT_TileMapState.mapOrientation == 2 || DAT_TileMapState.mapOrientation == 6) {
             variation += 1;
@@ -66,8 +66,8 @@ namespace Map {
         }
         if (cracks != 0) {
             for (int i = 0; i < cracks; ++i) {
-                damage[((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 >> 8) + i) & 3]
-                    = ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 + i) & 0xf) + 1;
+                damage[((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed >> 8) + i) & 3]
+                    = ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed + i) & 0xf) + 1;
             }
             if (variation == 80) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage5 = damage[0];

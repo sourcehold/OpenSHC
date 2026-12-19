@@ -44,8 +44,8 @@ namespace Map {
                 }
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
-                if (_y < this->mappingYRelated) {
-                    this->mappingYRelated = _y;
+                if (_y < this->dirtyMinY) {
+                    this->dirtyMinY = _y;
                 }
                 if (_y > this->yLimit) {
                     this->yLimit = _y;
@@ -53,17 +53,17 @@ namespace Map {
                 int const _column = _x / 10;
                 int const _row = _y / 10;
                 DAT_TileMapState.mapping40x40[_row][_column] = 2;
-                if (_column < DAT_TileMapState.someYLike) {
-                    DAT_TileMapState.someYLike = _column;
+                if (_column < DAT_TileMapState.dirtySectionMinColumn) {
+                    DAT_TileMapState.dirtySectionMinColumn = _column;
                 }
-                if (_column > DAT_TileMapState.someYLikeLimit) {
-                    DAT_TileMapState.someYLikeLimit = _column;
+                if (_column > DAT_TileMapState.dirtySectionMaxColumn) {
+                    DAT_TileMapState.dirtySectionMaxColumn = _column;
                 }
-                if (_row < DAT_TileMapState.someIndex) {
-                    DAT_TileMapState.someIndex = _row;
+                if (_row < DAT_TileMapState.dirtySectionMinRow) {
+                    DAT_TileMapState.dirtySectionMinRow = _row;
                 }
-                if (_row > DAT_TileMapState.someLimit) {
-                    DAT_TileMapState.someLimit = _row;
+                if (_row > DAT_TileMapState.dirtySectionMaxRow) {
+                    DAT_TileMapState.dirtySectionMaxRow = _row;
                 }
                 this->searchQueue.currentDistance = DAT_TileMapState.CertainPathLayer[_tile];
                 if (this->searchQueue.currentDistance > param_1) {

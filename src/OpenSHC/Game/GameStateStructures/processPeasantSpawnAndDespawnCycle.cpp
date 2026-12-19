@@ -37,7 +37,7 @@ namespace Game {
             if (this->playerDataArray[playerID].lordKilledByPlayerID != 0) {
                 continue;
             }
-            if (this->playerDataArray[playerID].playerDeathRelated != 0
+            if (this->playerDataArray[playerID].gameEndState != 0
                 && DAT_GameSynchronyState.currentGameMode == GM_SOLITARY) {
                 continue;
             }
@@ -80,7 +80,7 @@ namespace Game {
                     int y = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].yEntry;
                     this->playerDataArray[playerID].vclock = 2000;
                     int peasantUnitID = DAT_UnitsState.spawnUnit(playerID, playerID, x * 8, y * 8,
-                        DAT_BuildingsState.buildings[campgroundID].terrainHeightUnk, Map::Units::UT_PEASANT);
+                        DAT_BuildingsState.buildings[campgroundID].terrainHeight, Map::Units::UT_PEASANT);
                     if (peasantUnitID != 0) {
                         // Successfully spawned peasant.
                         DAT_UnitsState.units[peasantUnitID].animationCycleNumber
@@ -91,8 +91,8 @@ namespace Game {
                         }
                     }
                     // field_0x42 remembers that the last speech was about peasants leaving
-                    if (this->playerDataArray[playerID].field_0x42 == 1) {
-                        this->playerDataArray[playerID].field_0x42 = 0;
+                    if (this->playerDataArray[playerID].isEmigrationAnnounced == 1) {
+                        this->playerDataArray[playerID].isEmigrationAnnounced = 0;
                         if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
                             && !DAT_SoundSystemState.shouldSoundXNotBePlaying()) {
                             // people are coming to the castle
@@ -102,13 +102,13 @@ namespace Game {
                 }
             } else if (this->playerDataArray[playerID].vclock <= 0
                 && this->playerDataArray[playerID].availablePeasantsOrHousedPeasants
-                        + this->playerDataArray[playerID].populationRelatedCrowdingCountUnk
+                        + this->playerDataArray[playerID].workingPopulation
                     > 4) {
                 this->playerDataArray[playerID].vclock = 2000;
                 // let a peasant disappear?
                 this->despawnPeasantOrWorker(playerID);
-                if (this->playerDataArray[playerID].field_0x42 == 0) {
-                    this->playerDataArray[playerID].field_0x42 = 1;
+                if (this->playerDataArray[playerID].isEmigrationAnnounced == 0) {
+                    this->playerDataArray[playerID].isEmigrationAnnounced = 1;
                     if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
                         && !DAT_SoundSystemState.shouldSoundXNotBePlaying()) {
                         // sound is probably about peasants leaving the castle

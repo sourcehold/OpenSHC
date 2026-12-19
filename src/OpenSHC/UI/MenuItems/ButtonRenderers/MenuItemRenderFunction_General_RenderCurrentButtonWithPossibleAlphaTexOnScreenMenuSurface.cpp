@@ -24,7 +24,7 @@ namespace UI {
         ButtonRenderers::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface()
         {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            if (DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].alphaGmIdUnk_0xc != 0) {
+            if (DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].alphaGmId_0xc != 0) {
                 // a button with an alpha GM is drawn blended, and not at all at blend strength 32
                 if (DAT_ButtonBlendStrength != 32) {
                     DAT_TextureRenderCoreObject.renderGMWithBlending(

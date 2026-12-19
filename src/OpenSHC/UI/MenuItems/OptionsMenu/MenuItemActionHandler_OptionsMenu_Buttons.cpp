@@ -53,7 +53,7 @@ namespace UI {
                 // "Load": always from the main menu; in a game only when playing alone
                 if (DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_MAIN_MENU) {
                     if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-                        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
+                        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                             != 0) {
                             break;
                         }
@@ -61,7 +61,8 @@ namespace UI {
                         break;
                     }
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
-                        || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT || DAT_GameCore.field_0x6c != 0
+                        || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT
+                        || DAT_GameCore.isTestingEditorMap != 0
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
                         break;
                     }
@@ -71,15 +72,14 @@ namespace UI {
             case 3:
                 // "Save": alone, or online as the host
                 if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
-                        != 0) {
+                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState != 0) {
                         break;
                     }
                 } else if (!DAT_GameSynchronyState.isHost) {
                     break;
                 }
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
-                    || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT || DAT_GameCore.field_0x6c != 0
+                    || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT || DAT_GameCore.isTestingEditorMap != 0
                     || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
                     break;
                 }
@@ -115,7 +115,7 @@ namespace UI {
                 // "Restart Mission", for campaign missions, plain scenarios and skirmishes
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                     || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
-                    || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk && DAT_GameCore.field_0x6c == 0)
+                    || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk && DAT_GameCore.isTestingEditorMap == 0)
                     || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = button;
                     DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_YES_NO_DIALOG);

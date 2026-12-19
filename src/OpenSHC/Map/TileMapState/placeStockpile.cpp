@@ -34,7 +34,7 @@ namespace Map {
                 DAT_TerrainDefinedData.Stockpile_BuildingPartsOffsets[part].y + y, averageHeight + 10,
                 (BuildingType)buildingType, 2, playerID, variation);
             DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uid;
-            DAT_BuildingsState.buildings[buildingID].field_0x190 = part + 1;
+            DAT_BuildingsState.buildings[buildingID].stockpilePartIndex = part + 1;
             int index = 0;
             do {
                 this->getBuildingSizeIndexMappingData(index, 2);

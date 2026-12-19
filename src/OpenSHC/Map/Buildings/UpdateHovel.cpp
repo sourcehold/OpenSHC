@@ -20,7 +20,7 @@ namespace Map {
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID
             = DAT_BuildingDefinedData
-                  .SomeSpriteArray1[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].hovelVisualStyle];
+                  .HovelSpriteIDs[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].hovelVisualStyle];
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState == -1) {
             DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState = 0;

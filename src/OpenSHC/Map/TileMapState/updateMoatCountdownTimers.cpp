@@ -12,8 +12,8 @@ namespace Map {
     {
         this->recountTotalOwnedMoats();
         for (int i = 0; i < this->currentMoatCount; ++i) {
-            if (this->moats[i].owner != 0 && this->moats[i].someCountDown > 0) {
-                this->moats[i].someCountDown -= 1;
+            if (this->moats[i].owner != 0 && this->moats[i].diggerCrowding > 0) {
+                this->moats[i].diggerCrowding -= 1;
             }
         }
     }

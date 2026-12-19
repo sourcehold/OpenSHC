@@ -40,23 +40,24 @@ namespace AI {
         this->computeNervousness(playerID);
 
         // Drop a pending request if the asking player's lord is dead
-        if ((DAT_GameState.playerDataArray[playerID].requestStateUnk == 2
-                || DAT_GameState.playerDataArray[playerID].requestStateUnk == 1)
-            && DAT_UnitsState.getAliveLordForPlayer(DAT_GameState.playerDataArray[playerID].playerID_askerUnk) == 0) {
-            DAT_GameState.playerDataArray[playerID].requestStateUnk = 0;
+        if ((DAT_GameState.playerDataArray[playerID].allyRequestType == 2
+                || DAT_GameState.playerDataArray[playerID].allyRequestType == 1)
+            && DAT_UnitsState.getAliveLordForPlayer(DAT_GameState.playerDataArray[playerID].allyRequesterPlayerID)
+                == 0) {
+            DAT_GameState.playerDataArray[playerID].allyRequestType = 0;
         }
 
-        if (DAT_GameState.playerDataArray[playerID].requestStateUnk == 2) {
+        if (DAT_GameState.playerDataArray[playerID].allyRequestType == 2) {
             DAT_GameState.playerDataArray[playerID].attackedPlayerID = 0;
             return;
         }
-        if (DAT_GameState.playerDataArray[playerID].requestStateUnk == 1) {
-            if (DAT_UnitsState.getAliveLordForPlayer(DAT_GameState.playerDataArray[playerID].requestedAttackTargetUnk)
+        if (DAT_GameState.playerDataArray[playerID].allyRequestType == 1) {
+            if (DAT_UnitsState.getAliveLordForPlayer(DAT_GameState.playerDataArray[playerID].allyRequestTargetPlayerID)
                 == 0) {
-                DAT_GameState.playerDataArray[playerID].requestStateUnk = 0;
+                DAT_GameState.playerDataArray[playerID].allyRequestType = 0;
             } else {
                 DAT_GameState.playerDataArray[playerID].attackedPlayerID
-                    = DAT_GameState.playerDataArray[playerID].requestedAttackTargetUnk;
+                    = DAT_GameState.playerDataArray[playerID].allyRequestTargetPlayerID;
                 return;
             }
         }
@@ -138,7 +139,7 @@ namespace AI {
             }
         }
 
-        DAT_GameState.playerDataArray[playerID].attackedPlayerID_2Unk = selectedPlayerID;
+        DAT_GameState.playerDataArray[playerID].raidTargetPlayerID = selectedPlayerID;
         DAT_GameState.playerDataArray[playerID].attackedPlayerID = selectedPlayerID;
     }
 }

@@ -17,10 +17,10 @@ namespace Map {
         void TroopValueState::advanceAttackWaveStaging(int attackID)
         {
             DAT_TroopValueState.attackInfo.attackAlarmPlayed = FALSE;
-            DAT_TroopValueState.attackInfo.value3Array01[attackID] = Map::Enums::AWS_PREPARING_SIEGE;
+            DAT_TroopValueState.attackInfo.attackWaveStates[attackID] = Map::Enums::AWS_PREPARING_SIEGE;
             DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] = 0;
             DAT_GameState.nof_fpoints_locationFinder();
-            ++DAT_TroopValueState.attackInfo.someCounter1;
+            ++DAT_TroopValueState.attackInfo.attackStageCounter;
             this->sortAttackInfoTribeIDArrayBasedOn(attackID, 2, 100000, Map::Units::STBT_0x3fb);
             this->applyTribeBehaviorTypes(Map::Units::STBT_0x3fe, Map::Units::STBT_5, 0, 50);
             if (DAT_TroopValueState.attackInfo.casDis

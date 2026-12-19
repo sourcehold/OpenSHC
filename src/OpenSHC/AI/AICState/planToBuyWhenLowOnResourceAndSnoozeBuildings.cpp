@@ -62,11 +62,11 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].noHopsTracker = 0;
         }
         if (DAT_GameState.playerDataArray[playerID].currentResources[RT_ALE] <= 0) {
-            DAT_GameState.playerDataArray[playerID].noBeerCounterUnk++;
+            DAT_GameState.playerDataArray[playerID].noAleTracker++;
         } else {
-            DAT_GameState.playerDataArray[playerID].noBeerCounterUnk = 0;
+            DAT_GameState.playerDataArray[playerID].noAleTracker = 0;
         }
-        DAT_GameState.playerDataArray[playerID].someResourceCounter++;
+        DAT_GameState.playerDataArray[playerID].noCowsTracker++;
 
         if (DAT_GameState.playerDataArray[playerID].countFletchersPoleturners <= 0) {
             DAT_GameState.playerDataArray[playerID].noWoodTracker = 0;
@@ -134,7 +134,7 @@ namespace AI {
             == 0) {
             allowTanners = FALSE;
         }
-        if (DAT_GameState.playerDataArray[playerID].someResourceCounter > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noCowsTracker > 36) {
             allowTanners = FALSE;
         }
         if (DAT_GameState.playerDataArray[playerID].noFlourTracker > 36) {
@@ -143,7 +143,7 @@ namespace AI {
         if (DAT_GameState.playerDataArray[playerID].noHopsTracker > 72) {
             allowBreweries = FALSE;
         }
-        if (DAT_GameState.playerDataArray[playerID].noBeerCounterUnk > 72) {
+        if (DAT_GameState.playerDataArray[playerID].noAleTracker > 72) {
             allowInns = FALSE;
         }
 

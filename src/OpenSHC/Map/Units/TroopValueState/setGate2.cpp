@@ -13,7 +13,7 @@ namespace Map {
         void TroopValueState::setGate2(BOOLEnum includeAll, int playerID)
         {
             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gate2 = 0;
-            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].some1000ArrayIndex_2; ++i) {
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gateValuesCount; ++i) {
                 if (DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gateValuesArray[i].score
                         < Map::Enums::SSS_UNUSABLE_THRESHOLD
                     && (DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gateValuesArray[i].unitID == 0

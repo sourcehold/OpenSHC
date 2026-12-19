@@ -49,7 +49,7 @@ namespace Map {
                                 int const _nextPointIndex = DAT_TroopValueState.attackInfo.archerPointsNext;
                                 if (_existingPointIndex) {
                                     DAT_TroopValueState.attackInfo.archerPointArray[_existingPointIndex].lastSeenCounter
-                                        = DAT_TroopValueState.attackInfo.someCounter1;
+                                        = DAT_TroopValueState.attackInfo.attackStageCounter;
                                 } else {
                                     DAT_TroopValueState.attackInfo
                                         .archerPointArray[DAT_TroopValueState.attackInfo.archerPointsNext]
@@ -57,7 +57,7 @@ namespace Map {
                                     DAT_TroopValueState.attackInfo.archerPointArray[_nextPointIndex].y = y;
                                     DAT_TroopValueState.attackInfo.archerPointArray[_nextPointIndex].tile = tile;
                                     DAT_TroopValueState.attackInfo.archerPointArray[_nextPointIndex].lastSeenCounter
-                                        = DAT_TroopValueState.attackInfo.someCounter1;
+                                        = DAT_TroopValueState.attackInfo.attackStageCounter;
                                 }
                                 DAT_TroopValueState.attackInfo.archerPoints++;
                                 if (200 <= DAT_TroopValueState.attackInfo.archerPoints) {

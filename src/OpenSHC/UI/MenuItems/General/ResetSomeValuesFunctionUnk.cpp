@@ -56,7 +56,7 @@ namespace UI {
             DAT_GameCore.viewportFocusBeforeMarketHotkey = -1;
             DAT_GameCore.viewportFocusBeforeKeepHotkey = -1;
             DAT_GameCore.viewportFocusBeforeArmoryHotkey = -1;
-            DAT_BuildingsState.siegeEngineCreationRelated01 = 0;
+            DAT_BuildingsState.selectBuiltSiegeEngineCountdown = 0;
             DAT_MinimapViewState.spawnMomentCount = 0;
             DAT_GameCore.viewedKeepIndex = 0;
             DAT_GameCore.section1095 = 0;

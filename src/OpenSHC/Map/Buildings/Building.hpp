@@ -37,7 +37,7 @@ namespace Map {
             int spriteID; // 0x00000000 length: 4
             short spriteSheetID; // 0x00000004 length: 2
             undefined1 padding_0x6[2]; // 0x00000006 length: 2
-            int playerColorUnk; // 0x00000008 length: 4
+            int renderColorPlayerID; // 0x00000008 length: 4
             short spriteOffetX; // 0x0000000C length: 2
             short spriteOffetY; // 0x0000000E length: 2
             int animAdvanceThrottle; // 0x00000010 length: 4
@@ -46,7 +46,7 @@ namespace Map {
             int animationFrame; // 0x0000001C length: 4
             short animationIndex; // 0x00000020 length: 2
             short spriteID2; // 0x00000022 length: 2
-            short unknownStockpileOrSignpostRelated; // 0x00000024 length: 2
+            short hasMiscDisplayAndAnimation; // 0x00000024 length: 2
             short renderAnimation; // 0x00000026 length: 2
             int animationCycleCount; // 0x00000028 length: 4
             short animationCycleCompleted; // 0x0000002C length: 2
@@ -58,7 +58,7 @@ namespace Map {
             int extraAnimationSprite2; // 0x0000003C length: 4
             int extraAnimationSprite3; // 0x00000040 length: 4
             int extraAnimationSprite4; // 0x00000044 length: 4
-            int campgroundVclock; // 0x00000048 length: 4
+            int stateAnimationFrame; // 0x00000048 length: 4
             int extraAnimationFrame1; // 0x0000004C length: 4
             int extraAnimationFrame2; // 0x00000050 length: 4
             int extraAnimationFrame3; // 0x00000054 length: 4
@@ -75,17 +75,17 @@ namespace Map {
             BuildingFlagSlot flagSlot; // 0x00000080 length: 4
             int overlayImageID; // 0x00000084 length: 4
             int extraOverlayImage10; // 0x00000088 length: 4
-            int secondTileUnk; // 0x0000008C length: 4
-            short surfaceAreaUnk; // 0x00000090 length: 2
+            int gmOverlayTile; // 0x0000008C length: 4
+            short visibleTileCount; // 0x00000090 length: 2
             short orientation; // 0x00000092 length: 2
             undefined1 padding_0x94[6]; // 0x00000094 length: 6
-            short unknownFlag3; // 0x0000009A length: 2
-            short someResourceNumber; // 0x0000009C length: 2
+            short castsNoShadow; // 0x0000009A length: 2
+            short previewResourceLoss; // 0x0000009C length: 2
             short buildingIsVisuallyActive; // 0x0000009E length: 2
             int visuallyActiveSpriteID; // 0x000000A0 length: 4
             short resourceRelatedCountDown; // 0x000000A4 length: 2
             undefined1 padding_0xa6[2]; // 0x000000A6 length: 2
-            uint unknownManorHouseOrStoneKeepRelated; // 0x000000A8 length: 4
+            uint keepSpriteVariantOffset; // 0x000000A8 length: 4
             int gfxOffset; // 0x000000AC length: 4
             int useOffsetGraphics; // 0x000000B0 length: 4
             int gfxOffset2; // 0x000000B4 length: 4
@@ -97,7 +97,7 @@ namespace Map {
             short noRubble; // 0x000000C4 length: 2
             undefined1 padding_0xc6[2]; // 0x000000C6 length: 2
             int miscDisplayLayerTile; // 0x000000C8 length: 4
-            short pathLinkageRelated1; // 0x000000CC length: 2
+            short savedGatePhase; // 0x000000CC length: 2
             short oldVisualActiveState; // 0x000000CE length: 2
             BuildingLogicalStateShort logicalState; // 0x000000D0 length: 2
             BuildingTypeShort buildingType; // 0x000000D2 length: 2
@@ -107,7 +107,7 @@ namespace Map {
             undefined1 padding_0xdc[12]; // 0x000000DC length: 12
             ushort microX; // 0x000000E8 length: 2
             ushort microY; // 0x000000EA length: 2
-            short terrainHeightUnk; // 0x000000EC length: 2
+            short terrainHeight; // 0x000000EC length: 2
             short x; // 0x000000EE length: 2
             short y; // 0x000000F0 length: 2
             undefined1 padding_0xf2[2]; // 0x000000F2 length: 2
@@ -117,7 +117,7 @@ namespace Map {
             short buildingEntryX; // 0x000000FE length: 2
             short buildingEntryY; // 0x00000100 length: 2
             short buildingVariation; // 0x00000102 length: 2
-            int fireRelatedRNG1; // 0x00000104 length: 4
+            int randomSeed; // 0x00000104 length: 4
             short flag1; // 0x00000108 length: 2
             undefined1 padding_0x10a[2]; // 0x0000010A length: 2
             short currentHealth; // 0x0000010C length: 2
@@ -126,15 +126,15 @@ namespace Map {
             undefined1 padding_0x112[2]; // 0x00000112 length: 2
             int unitRefUID; // 0x00000114 length: 4
             short state; // 0x00000118 length: 2
-            short field_0x11a; // 0x0000011A length: 2
-            short killingPitField; // 0x0000011C length: 2
-            short field_0x11e; // 0x0000011E length: 2
+            short extraAnimationState1; // 0x0000011A length: 2
+            short extraAnimationState2; // 0x0000011C length: 2
+            short extraAnimationState3; // 0x0000011E length: 2
             int resources[25]; // 0x00000120 length: 100
             int currentNumberOfResource; // 0x00000184 length: 4
             uint currentLimitOfResource; // 0x00000188 length: 4
             short currentStoredResourceType; // 0x0000018C length: 2
             short uidPlaced; // 0x0000018E length: 2
-            short field_0x190; // 0x00000190 length: 2
+            short stockpilePartIndex; // 0x00000190 length: 2
             short quarryStockpileID; // 0x00000192 length: 2
             short field_0x194; // 0x00000194 length: 2
             short numberOfPopulationProvided; // 0x00000196 length: 2
@@ -153,28 +153,28 @@ namespace Map {
             short farmGrowState; // 0x00000258 length: 2
             undefined1 padding_0x25a[2]; // 0x0000025A length: 2
             int tunnelerCounter; // 0x0000025C length: 4
-            short someX; // 0x00000260 length: 2
-            short someY; // 0x00000262 length: 2
+            short defensePointX; // 0x00000260 length: 2
+            short defensePointY; // 0x00000262 length: 2
             short burningWorkerCountdown; // 0x00000264 length: 2
             undefined1 padding_0x266[2]; // 0x00000266 length: 2
             int oxTetherRelatedUnitUID; // 0x00000268 length: 4
             short oxTetherRelatedUnitID; // 0x0000026C length: 2
-            short someFarmRelatedState; // 0x0000026E length: 2
-            short field_0x270; // 0x00000270 length: 2
-            short field_0x272; // 0x00000272 length: 2
+            short hopFarmLayoutCode; // 0x0000026E length: 2
+            short seatedPeasantCount; // 0x00000270 length: 2
+            short arrivingPeasantCount; // 0x00000272 length: 2
             short campStage; // 0x00000274 length: 2
             short campStagePrevious; // 0x00000276 length: 2
             int buildingProgress; // 0x00000278 length: 4
             int timeAlive; // 0x0000027C length: 4
-            bool field_0x280[4]; // 0x00000280 length: 4
+            bool sideBordersWall[4]; // 0x00000280 length: 4
             short hovelVisualStyle; // 0x00000284 length: 2
             short field_0x286; // 0x00000286 length: 2
             short suppressDestroyRefund; // 0x00000288 length: 2
-            short field_0x28a; // 0x0000028A length: 2
+            short drunkardSpawnCountdown; // 0x0000028A length: 2
             short flag2; // 0x0000028C length: 2
             ResourceTypeShort producedItemTypeNext; // 0x0000028E length: 2
             ResourceTypeShort producedItemType; // 0x00000290 length: 2
-            byte field_0x292; // 0x00000292 length: 1
+            byte smelterBlendStrength; // 0x00000292 length: 1
             byte drawbridgeState2; // 0x00000293 length: 1
             byte drawBridgeState1; // 0x00000294 length: 1
             DefensiveTowerEngineTypeByte defensiveTowerEngineType; // 0x00000295 length: 1
@@ -182,20 +182,20 @@ namespace Map {
             char numberOfAnimals; // 0x00000297 length: 1
             char dairyProductionStage; // 0x00000298 length: 1
             byte workerRotationIndex; // 0x00000299 length: 1
-            short outpostRelatedUnk4; // 0x0000029A length: 2
+            short actionTimer; // 0x0000029A length: 2
             int ffBuildingVariation; // 0x0000029C length: 4
             short engineerUnitID; // 0x000002A0 length: 2
             GatePhaseByte gatePhase; // 0x000002A2 length: 1
             GateCommandByte gateCommand; // 0x000002A3 length: 1
-            undefined1 unknownFlag4; // 0x000002A4 length: 1
+            undefined1 isFortification; // 0x000002A4 length: 1
             char maxOccupants; // 0x000002A5 length: 1
             char childSpawnCountdown; // 0x000002A6 length: 1
-            char randomOutpostField; // 0x000002A7 length: 1
+            char garrisonTarget_OR_tetheredUnitCount; // 0x000002A7 length: 1
             int uidWhenPlaced; // 0x000002A8 length: 4
             int attackWave; // 0x000002AC length: 4
             short flagonsOfAleOrCheeseOrReleaseDogs; // 0x000002B0 length: 2
             short aleTracker; // 0x000002B2 length: 2
-            short unknownCounterTo10000_0x2b4; // 0x000002B4 length: 2
+            short adjacentSpecialArea; // 0x000002B4 length: 2
             short field_0x2b6; // 0x000002B6 length: 2
             short gateCloseOpenTimer; // 0x000002B8 length: 2
             short buildMonthOrBuildOrder; // 0x000002BA length: 2
@@ -204,16 +204,16 @@ namespace Map {
             short gateKeepClosedTimer; // 0x000002C0 length: 2
             short flagEntityID; // 0x000002C2 length: 2
             short cooldownTimer; // 0x000002C4 length: 2
-            short field_0x2c6; // 0x000002C6 length: 2
-            short field_0x2c8; // 0x000002C8 length: 2
+            short capturingPlayerID; // 0x000002C6 length: 2
+            short isAIVPlaced; // 0x000002C8 length: 2
             short quarryLinkedOxTethers[3]; // 0x000002CA length: 6
             short oxtetherLinkedQuarryID; // 0x000002D0 length: 2
             short laddermanDataID; // 0x000002D2 length: 2
-            short field_0x2d4; // 0x000002D4 length: 2
-            short idleTimerUnk; // 0x000002D6 length: 2
+            short treePathLength; // 0x000002D4 length: 2
+            short workerLossCountdown; // 0x000002D6 length: 2
             short unknownSiegeTentRelated01; // 0x000002D8 length: 2
-            short field_0x2da; // 0x000002DA length: 2
-            short unknownTickRelatedValue; // 0x000002DC length: 2
+            short damagedSpriteShown; // 0x000002DA length: 2
+            short lostWorkerPenalty; // 0x000002DC length: 2
             short ifFireThenResponsiblePlayer; // 0x000002DE length: 2
             short insideUnitID[4]; // 0x000002E0 length: 8
             int insideUnitUID[4]; // 0x000002E8 length: 16
@@ -221,19 +221,19 @@ namespace Map {
             short tileScanCountdown; // 0x000002FA length: 2
             short wheatFieldIndexToGrow; // 0x000002FC length: 2
             short statueCommemoratingPlayerID; // 0x000002FE length: 2
-            short outpostRelatedUnk1; // 0x00000300 length: 2
+            short enabledUnitGroupMask; // 0x00000300 length: 2
             short tribeID; // 0x00000302 length: 2
             int tribeUID; // 0x00000304 length: 4
-            short field_0x308; // 0x00000308 length: 2
-            short outpostRelatedUnk05; // 0x0000030A length: 2
+            short spawnTimer; // 0x00000308 length: 2
+            short targetTribeSize; // 0x0000030A length: 2
             short spawnUnitTypeIndex; // 0x0000030C length: 2
-            short outpostRelatedUnk2; // 0x0000030E length: 2
-            short outpostRelatedUnk3; // 0x00000310 length: 2
-            short field_0x312; // 0x00000312 length: 2
+            short sizeSetting; // 0x0000030E length: 2
+            short delaySetting; // 0x00000310 length: 2
+            short catapultPending; // 0x00000312 length: 2
             byte surroundingsRevealed; // 0x00000314 length: 1
             undefined1 padding_0x315[1]; // 0x00000315 length: 1
-            short outpostRelatedUnk06; // 0x00000316 length: 2
-            short incByFourUnk; // 0x00000318 length: 2
+            short waveDelayReduction; // 0x00000316 length: 2
+            short spawnIntervalReduction; // 0x00000318 length: 2
             undefined1 padding_0x31a[18]; // 0x0000031A length: 18
 
         } Building;

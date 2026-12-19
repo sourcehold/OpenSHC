@@ -149,7 +149,7 @@ namespace Map {
                         DAT_TileMapState.HeightLayer[_next] = DAT_TileMapState.DefaultHeightLayer[_next];
                         DAT_TileMapState.DamageLayer[_next] = 0;
                         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-                        DAT_TileMapState.field_0x554a30 = 1;
+                        DAT_TileMapState.mapLayoutChanged = 1;
                         this->searchQueue.xQueue[_changed]
                             = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset + _x;
                         this->searchQueue.yQueue[_changed]

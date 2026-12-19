@@ -179,7 +179,7 @@ namespace UI {
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[slot] != -1) {
-                    DAT_TextManagerObject.field_0x30 = 1;
+                    DAT_TextManagerObject.isSingleLineMode = 1;
                     // a call in each arm (with the colour in a local the match is lost)
                     if (slot == DAT_GameSynchronyState.currentPlayerSlotID) {
                         DAT_TextManagerObject.renderMultilineText5Unk(DAT_GameSynchronyState.DAT_PlayerNames[slot],
@@ -217,7 +217,7 @@ namespace UI {
                     if (slot != DAT_GameSynchronyState.currentPlayerSlotID) {
                         DAT_ButtonCurrentlyInteracting = FALSE;
                     }
-                    if (DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[slot] != 0) {
+                    if (DAT_GameSynchronyState.isPlayerReady[slot] != 0) {
                         DAT_CurrentButtonGmDataIndex = OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_206_PIC_260;
                     } else {
                         DAT_CurrentButtonGmDataIndex = OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_207_PIC_262;

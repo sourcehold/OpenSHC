@@ -30,13 +30,13 @@ namespace Map {
             }
             if (!owner) {
                 DAT_TroopValueState.attackInfo.nof_tribes[attackID] = 0;
-                DAT_TroopValueState.attackInfo.unknownByteArray02[attackID] = 0;
+                DAT_TroopValueState.attackInfo.idleTribeCounts[attackID] = 0;
                 return FALSE;
             }
             DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[attackID] = owner;
             DAT_TroopValueState.attackInfo.attacker = DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[attackID];
             DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] = 10000;
-            DAT_TroopValueState.attackInfo.value3Array01[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
+            DAT_TroopValueState.attackInfo.attackWaveStates[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
             DAT_TroopValueState.attackInfo.value10 = 10;
             return TRUE;
         }

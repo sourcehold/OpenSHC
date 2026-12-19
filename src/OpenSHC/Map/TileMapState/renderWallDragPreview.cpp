@@ -31,7 +31,7 @@ namespace Map {
         int overshoot = 2;
         if (command == OpenSHC::Map::M_MAPPER_STAIR) {
             budget = this->maxWallHeightInPath;
-            if (this->field_0x554920 == 0) {
+            if (this->wallPathStartValid == 0) {
                 this->ConstructionGFXLayer[DAT_ViewportRenderState.translationMatrix[y1].addXgetTile + x1]
                     = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
                 return;

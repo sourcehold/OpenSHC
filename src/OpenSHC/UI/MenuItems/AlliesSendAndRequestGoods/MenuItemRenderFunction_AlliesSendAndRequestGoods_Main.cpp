@@ -136,7 +136,7 @@ namespace UI {
                 DAT_TextManagerObject.renderNumber2(amount, goodsX, goodsY + 36, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, FALSE, 0);
                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, goods * 2 + 618,
-                    DAT_TextManagerObject.currentXOffset_0x0 + 46 + DAT_ButtonX, DAT_ButtonY + 24);
+                    DAT_TextManagerObject.currentXOffset + 46 + DAT_ButtonX, DAT_ButtonY + 24);
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         OpenSHC::DE::SHCDE::TEXT_GOODS, DAT_RequestedGoodsByWhoArray[0] + 1),

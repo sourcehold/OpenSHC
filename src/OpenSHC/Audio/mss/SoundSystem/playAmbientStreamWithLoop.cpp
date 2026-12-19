@@ -12,15 +12,15 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047B700
         void SoundSystem::playAmbientStreamWithLoop(char* param_1)
         {
-            if (!this->waveOutOpenUnk_0x8) {
+            if (!this->isWaveOutOpen) {
                 return;
             }
-            if (this->streamActiveUnk_0x20[DAT_SFXDefinedData.field_0x4e4]) {
-                this->endSoundStream((SHC_SoundStream)DAT_SFXDefinedData.field_0x4e4);
+            if (this->isStreamActive[DAT_SFXDefinedData.tutorialSpeechStream]) {
+                this->endSoundStream((SHC_SoundStream)DAT_SFXDefinedData.tutorialSpeechStream);
             }
-            SHC_SoundStream const soundStream = (SHC_SoundStream)DAT_SFXDefinedData.field_0x4e4;
-            this->streamFileVolumeNextUnk_0x48[3] = 100;
-            this->streamFileVolumeNextUnk_0x48[4] = 100;
+            SHC_SoundStream const soundStream = (SHC_SoundStream)DAT_SFXDefinedData.tutorialSpeechStream;
+            this->streamTargetVolume[3] = 100;
+            this->streamTargetVolume[4] = 100;
             if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_UNUSED_EXTREME_AD) {
                 this->playSoundStreamUnk(soundStream, param_1, 1);
             } else {

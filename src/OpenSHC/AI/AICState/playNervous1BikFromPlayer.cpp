@@ -16,11 +16,11 @@ namespace AI {
         if (DAT_UnitsState.getAliveLordForPlayer(playerID) == 0) {
             return;
         }
-        if (DAT_GameState.playerDataArray[playerID].someAiCountdown5 != 0) {
+        if (DAT_GameState.playerDataArray[playerID].nervous1BikCooldown != 0) {
             return;
         }
 
-        DAT_GameState.playerDataArray[playerID].someAiCountdown5 = 48;
+        DAT_GameState.playerDataArray[playerID].nervous1BikCooldown = 48;
         DAT_VideoBikQueue.playBikVideoFromPlayer(playerID, DAT_GameState.playerDataArray[playerID].aiType - 1, 8);
     }
 }

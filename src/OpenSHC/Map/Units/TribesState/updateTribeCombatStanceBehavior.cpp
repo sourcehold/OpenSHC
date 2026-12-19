@@ -31,7 +31,7 @@ namespace Map {
             int index;
             short shortValue;
             int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
-            shortValue = this->tribes[tribeID].someUnitID;
+            shortValue = this->tribes[tribeID].attackTargetUnitID;
             /*
               The non-zero arm comes first. The original tests the id sixteen bits wide
               and skips forward when it is zero - `test ax, ax; je 0x8d` - so the block
@@ -42,40 +42,40 @@ namespace Map {
              */
             if (shortValue) {
                 index = shortValue;
-                if (DAT_UnitsState.units[index].uid == this->tribes[tribeID].someUnitUID) {
+                if (DAT_UnitsState.units[index].uid == this->tribes[tribeID].attackTargetUID) {
                     BOOLEnum attack = TRUE;
-                    if (DAT_UnitsState.units[index].destinationX_2Unk
-                            + DAT_ViewportRenderState.translationMatrix[DAT_UnitsState.units[index].destinationY_2Unk]
+                    if (DAT_UnitsState.units[index].requestedDestinationX
+                            + DAT_ViewportRenderState
+                                .translationMatrix[DAT_UnitsState.units[index].requestedDestinationY]
                                 .addXgetTile
-                        == this->tribes[tribeID].someTile2) {
-                        shortValue = this->tribes[tribeID].field_0x2be;
+                        == this->tribes[tribeID].attackTargetDestinationTile) {
+                        shortValue = this->tribes[tribeID].attackRepathCountdown;
                         if (shortValue) {
-                            this->tribes[tribeID].field_0x2be = shortValue - 1;
+                            this->tribes[tribeID].attackRepathCountdown = shortValue - 1;
                             attack = FALSE;
-                        } else if (DAT_UnitsState.units[index].tile == this->tribes[tribeID].someTile) {
+                        } else if (DAT_UnitsState.units[index].tile == this->tribes[tribeID].attackTargetTile) {
                             attack = FALSE;
                         }
                     }
                     if (attack) {
                         this->giveTribeAnInstruction(
-                            tribeID, Map::Units::UIT_UNIT_ATTACK_UNIT, index, this->tribes[tribeID].someUnitUID, 1);
+                            tribeID, Map::Units::UIT_UNIT_ATTACK_UNIT, index, this->tribes[tribeID].attackTargetUID, 1);
                     }
                 } else {
-                    this->tribes[tribeID].someUnitID = 0;
+                    this->tribes[tribeID].attackTargetUnitID = 0;
                 }
             } else {
                 if (this->tribes[tribeID].unitStance == Map::Units::Behavior::USE_AGGRESSIVE) {
                     // the ten most recent enemies, newest first
-                    for (int i = 0; i < countof(this->tribes[tribeID].someUnitArray); i++) {
-                        index = (this->tribes[tribeID].someUnitArrayIndex - i
-                                    + countof(this->tribes[tribeID].someUnitArray))
-                            % countof(this->tribes[tribeID].someUnitArray);
-                        enemyUnitID = this->tribes[tribeID].someUnitArray[index];
+                    for (int i = 0; i < countof(this->tribes[tribeID].attackerUnitIDs); i++) {
+                        index = (this->tribes[tribeID].attackerRingIndex - i
+                                    + countof(this->tribes[tribeID].attackerUnitIDs))
+                            % countof(this->tribes[tribeID].attackerUnitIDs);
+                        enemyUnitID = this->tribes[tribeID].attackerUnitIDs[index];
                         if (enemyUnitID) {
                             if (DAT_UnitsState.units[enemyUnitID].logicalState == Map::Units::ULS_NORMAL
                                 && DAT_UnitsState.units[enemyUnitID].dying == 0
-                                && DAT_UnitsState.units[enemyUnitID].uid
-                                    == this->tribes[tribeID].someUnitUIDArray[index]
+                                && DAT_UnitsState.units[enemyUnitID].uid == this->tribes[tribeID].attackerUIDs[index]
                                 && DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[targetUnitID].owner]
                                     != DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[enemyUnitID].owner]
                                 && DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile]
@@ -88,7 +88,7 @@ namespace Map {
                                 // closer than 500 micro units
                                 if (index * index + unitID2 * unitID2 < 500 * 500) {
                                     // one tick before the aggressive stance counter below reaches 60
-                                    if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 0
+                                    if (this->tribes[tribeID].behaviorTickCounter == 0
                                         && this->tribes[tribeID].aggressiveStanceCounter == 59) {
                                         // the idle melee check sits out of line behind gotos: a flag with the check
                                         // after the loop costs 2.3 points (83.7 -> 81.4), inlined in the loop
@@ -102,7 +102,7 @@ namespace Map {
                                     break;
                                 }
                             } else {
-                                this->tribes[tribeID].someUnitArray[index] = 0;
+                                this->tribes[tribeID].attackerUnitIDs[index] = 0;
                             }
                         }
                     }
@@ -138,7 +138,7 @@ namespace Map {
             this->giveTribeAnInstruction(
                 tribeID, Map::Units::UIT_UNKNOWN_32, enemyUnitID, DAT_UnitsState.units[enemyUnitID].uid, 0);
         updateCounters:
-            counter = (short*)&this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
+            counter = (short*)&this->tribes[tribeID].behaviorTickCounter;
             (*counter)++;
             /*
               Both counters are tested through the `short*` that incremented them. The
@@ -153,7 +153,7 @@ namespace Map {
                   body is the fall-through and the aggressive-stance body goes in the far
                   block.
                  */
-                if (this->tribes[tribeID].isRallyingUnk) {
+                if (this->tribes[tribeID].rallyMode) {
                     BOOLEnum const arrived = this->allUnitsReachedTheirDestination(tribeID);
                     /*
                       The import had this guard with an empty body; nothing advances the
@@ -162,15 +162,15 @@ namespace Map {
                     if (arrived) {
                         short const rallyPointCount = this->tribes[tribeID].rallyPointCount;
                         index = this->tribes[tribeID].currentRallyPointIndex + 1;
-                        this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                        this->tribes[tribeID].behaviorTickCounter = 0;
                         if (index >= rallyPointCount) {
-                            if (this->tribes[tribeID].isRallyingUnk == -1) {
+                            if (this->tribes[tribeID].rallyMode == -1) {
                                 this->tribes[tribeID].currentRallyPointIndex = 0;
-                                this->tribes[tribeID].isRallyingUnk = 0;
+                                this->tribes[tribeID].rallyMode = 0;
                             }
                             index = 0;
                         }
-                        if (this->tribes[tribeID].isRallyingUnk != 0) {
+                        if (this->tribes[tribeID].rallyMode != 0) {
                             uint const x1 = this->tribes[tribeID].rallyPointArray[index][0];
                             uint const y1 = this->tribes[tribeID].rallyPointArray[index][1];
                             this->tribes[tribeID].currentRallyPointIndex = (short)index;

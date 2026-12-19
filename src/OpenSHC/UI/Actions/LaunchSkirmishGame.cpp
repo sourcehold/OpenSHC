@@ -156,7 +156,7 @@ namespace UI {
         DAT_GameCore.mapTimeInTicks = 1;
         DAT_GameCore.section1127 = 1;
         DAT_GameCore.currentTrailType = trailType;
-        DAT_GameCore.isVictoryOrDefeatUnk = 0;
+        DAT_GameCore.isVictoryPending = 0;
         DAT_GameSynchronyState.skirmishGameIntensityType = intensity;
         DAT_GameCore.isSkirmishTrail = isSkirmishTrail;
         if (trailType == Game::TT_EXTREME) {
@@ -193,8 +193,8 @@ namespace UI {
         DAT_GameCore.bowProducible_logic = TRUE;
         DAT_GameCore.spearProducible_logic = TRUE;
         DAT_GameCore.maceProducible_logic = TRUE;
-        DAT_GameState.mapAndTime.unitJesterRelated = 1;
-        DAT_GameState.mapAndTime.unitLadyRelated = 0;
+        DAT_GameState.mapAndTime.isJesterEnabled = 1;
+        DAT_GameState.mapAndTime.isLadyEnabled = 0;
         DAT_GameState.mapAndTime.difficulty = 1;
         DAT_GameSynchronyState.skirmishTroopsCostGold = 1;
         DAT_GameCore.missionNumber1to20 = DAT_GameSynchronyState.skirmishTechLevel + 22;
@@ -288,7 +288,7 @@ namespace UI {
                 DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
                 DAT_TileMapState.clearKeepFootprintOnPlace = 1;
                 DAT_TileMapState.skipPlacementCheck = 1;
-                DAT_GameState.playerDataArray[playerID].field_0x229c = DAT_GameSynchronyState.skirmishPoints;
+                DAT_GameState.playerDataArray[playerID].skirmishPoints = DAT_GameSynchronyState.skirmishPoints;
                 DAT_TileMapState.placeBuilding(playerID, x, y, Map::M_MAPPER_KEEP2, 7, 15);
                 int const height
                     = DAT_TileMapState.DefaultHeightLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x]
@@ -303,7 +303,7 @@ namespace UI {
                 }
             } else if (DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
                 int const position = OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition(playerID);
-                DAT_GameState.playerDataArray[playerID].field_0x229c = DAT_GameSynchronyState.skirmishPoints;
+                DAT_GameState.playerDataArray[playerID].skirmishPoints = DAT_GameSynchronyState.skirmishPoints;
                 DAT_TileMapState.clearKeepFootprintOnPlace = 1;
                 DAT_TileMapState.skipPlacementCheck = 1;
                 DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
@@ -349,7 +349,7 @@ namespace UI {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
                     && DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
                     DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
-                    DAT_GameState.mapAndTime.somePlayerID = playerID;
+                    DAT_GameState.mapAndTime.neutralKeepPlayerID = playerID;
                     DAT_TileMapState.placeBuilding(
                         playerID, keepPositions[5].x, keepPositions[5].y, Map::M_MAPPER_KEEP2, 7, 15);
                     int const tile = DAT_ViewportRenderState.translationMatrix[keepPositions[5].y].addXgetTile
@@ -408,18 +408,18 @@ namespace UI {
         DAT_GameState.mapAndTime.rawDeerCount = DAT_UnitsState.getRawDeerCount();
         DAT_GameState.clearEnemyRelatedStructures();
         DAT_GameState.mapAndTime.militaryCampaignStage = 0;
-        DAT_GameState.mapAndTime.field3183_0x27dc = 0;
+        DAT_GameState.mapAndTime.militaryCampaignAttackTauntPlayed = 0;
         DAT_GameState.mapAndTime.militaryCampaignFlags = 0;
         DAT_GameState.mapAndTime.yearCopy = 0;
         DAT_GameState.mapAndTime.monthCopy = 0;
         DAT_GameState.mapAndTime.field3184_0x27de = 0;
         DAT_GameState.setMonthAndYear(6, 1181);
-        DAT_GameState.mapAndTime.traderRelated1 = 4;
-        DAT_GameState.mapAndTime.traderRelatedCounter2 = 4;
+        DAT_GameState.mapAndTime.traderStayDuration = 4;
+        DAT_GameState.mapAndTime.traderSpawnInterval = 4;
         DAT_GameState.mapAndTime.field1363_0x71c = 1;
         DAT_GameState.mapAndTime.field1364_0x720 = 0;
-        DAT_GameState.mapAndTime.traderRelated2 = 0;
-        DAT_GameState.mapAndTime.traderRelatedCounter1 = 0;
+        DAT_GameState.mapAndTime.traderState = 0;
+        DAT_GameState.mapAndTime.traderTimer = 0;
 
         for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if ((DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
@@ -459,7 +459,7 @@ namespace UI {
         OpenSHC::UI::MenuItems::LobbyMenu::SetAIPlayerNickNames();
         if (DAT_GameSynchronyState.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER
             && DAT_GameSynchronyState.currentPlayerSlotID == 0) {
-            DAT_GameState.playerDataArray[0].playerDeathRelated = 1;
+            DAT_GameState.playerDataArray[0].gameEndState = 1;
         }
 
         for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
@@ -520,7 +520,7 @@ namespace UI {
         DAT_MenuTextInputState.clearModalDialog2to6();
         DAT_GameSynchronyState.timeSkirmishGameStart = timeGetTime();
         DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = UI::Enums::BASMTT_HUNTERSHUT;
-        DAT_MissionDefinedData.field_0xaf8 = false;
+        DAT_MissionDefinedData.isCrusadeMissionIntroPrepared = false;
         if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_SELECT_CRUSADE
             || DAT_GameCore.currentMenuViewType == UI::Enums::MVT_CRUSADE_MISSION_INTRO) {
             DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILD_MENU, 0);
@@ -528,13 +528,13 @@ namespace UI {
             DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILD_MENU, 10000);
         }
         DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
-        DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
+        DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
         DWORD_00b95b1c = timeGetTime();
         DAT_00b960dc = 1;
         DAT_GameSynchronyState.recomputeHashesAndSendResync(0);
         DAT_GameSynchronyState.DAT_TwoIfNotHost = 0;
-        for (int i = 0; i < countof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue); ++i) {
-            DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[i] = 0;
+        for (int i = 0; i < countof(DAT_GameSynchronyState.isPlayerReady); ++i) {
+            DAT_GameSynchronyState.isPlayerReady[i] = 0;
         }
         DAT_GameCore.timeSum_2 = timeGetTime();
         DAT_GameCore.gameDuration = 0;

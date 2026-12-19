@@ -30,13 +30,13 @@ namespace Map {
         int const owner = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
         // one counter for all the loops, as the original keeps one stack slot; state 17 reads it after its search
         int i;
-        DAT_GameState.playerDataArray[owner].someCount03++;
-        DAT_GameState.playerDataArray[owner].nonInteractiveCitizenCountUnk++;
-        if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f4 > 1) {
+        DAT_GameState.playerDataArray[owner].childCount++;
+        DAT_GameState.playerDataArray[owner].nonInteractiveCitizenCount++;
+        if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].blockedWaitCountdown > 1) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
         }
         // too many children
-        if (DAT_GameState.playerDataArray[owner].someCount02 + DAT_GameState.playerDataArray[owner].someCount03 > 75) {
+        if (DAT_GameState.playerDataArray[owner].motherCount + DAT_GameState.playerDataArray[owner].childCount > 75) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
         }
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
@@ -50,7 +50,7 @@ namespace Map {
         UnitStateShort state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
@@ -84,7 +84,7 @@ namespace Map {
                         = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
                     return;
                 }
-            } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+            } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
                 return;
@@ -142,7 +142,7 @@ namespace Map {
         } else if (state == OpenSHC::Map::Units::States::US_UNKNOWN_120) {
             // climbing around
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (!DAT_UnitsState.hasTunnelerNotFinishedDigging(DAT_CurrentUnitSlotID)) {
                 return;
             }
@@ -152,7 +152,7 @@ namespace Map {
         } else if (state == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
             // playing near the home
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
@@ -181,7 +181,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 int const home = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
@@ -208,7 +208,7 @@ namespace Map {
         } else if (state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
             // walking home
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 int const home = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
@@ -234,7 +234,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
         } else if (state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
             // looking for a child to play with
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 1;
@@ -280,7 +280,7 @@ namespace Map {
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     return;
                 }
-            } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+            } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -301,7 +301,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
         } else if (state == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk) {
             // walking to the child that wants to play
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 1;
@@ -313,8 +313,11 @@ namespace Map {
                 for (i = 0; i < 4; ++i) {
                     int const offset = (DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng & 3) + i;
                     if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
-                            DAT_UnitsState.units[other].x + DAT_UnitPropertiesDefinedData.field_0x11c74[offset].x,
-                            DAT_UnitsState.units[other].y + DAT_UnitPropertiesDefinedData.field_0x11c74[offset].y, 0)) {
+                            DAT_UnitsState.units[other].x
+                                + DAT_UnitPropertiesDefinedData.childPlayTileOffsets[offset].x,
+                            DAT_UnitsState.units[other].y
+                                + DAT_UnitPropertiesDefinedData.childPlayTileOffsets[offset].y,
+                            0)) {
                         break;
                     }
                     if (i == 3) {
@@ -336,7 +339,7 @@ namespace Map {
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     return;
                 }
-            } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+            } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -365,13 +368,13 @@ namespace Map {
             DAT_UnitsState.units[other].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
         } else if (state == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
             // playing together
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.setUnitFacingDirectionTowardsTarget(DAT_CurrentUnitSlotID,
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x7cf0[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = DAT_UnitPropertiesDefinedData.animationFrames
+                      .childPlay1A[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitHasBecomeIdle = 1;
             } else {
@@ -388,7 +391,7 @@ namespace Map {
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     return;
                 }
-            } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+            } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -407,13 +410,13 @@ namespace Map {
                 ? OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk
                 : OpenSHC::Map::Units::States::US_STATE_9Unk;
         } else if (state == OpenSHC::Map::Units::States::US_STATE_9Unk) {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.setUnitFacingDirectionTowardsTarget(DAT_CurrentUnitSlotID,
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x7d1c[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = DAT_UnitPropertiesDefinedData.animationFrames
+                      .childPlay1B[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitHasBecomeIdle = 1;
             } else {
@@ -430,7 +433,7 @@ namespace Map {
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     return;
                 }
-            } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+            } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -450,7 +453,7 @@ namespace Map {
                 : OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
         } else if (state == OpenSHC::Map::Units::States::US_STATE_12Unk) {
             // looking for a child to play with (second game)
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 1;
@@ -497,7 +500,7 @@ namespace Map {
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     return;
                 }
-            } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+            } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -518,7 +521,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_UNKNOWN_10;
         } else if (state == OpenSHC::Map::Units::States::US_SIT_DOWNUnk) {
             // walking to the child that wants to play (second game)
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 1;
@@ -530,8 +533,10 @@ namespace Map {
                 for (i = 0; i < 4; ++i) {
                     int const offset = (DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng & 3) + i;
                     if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
-                            DAT_UnitsState.units[other].x + DAT_UnitPropertiesDefinedData.field_0x11c74[offset + 4].x,
-                            DAT_UnitsState.units[other].y + DAT_UnitPropertiesDefinedData.field_0x11c74[offset + 4].y,
+                            DAT_UnitsState.units[other].x
+                                + DAT_UnitPropertiesDefinedData.childPlayTileOffsets[offset + 4].x,
+                            DAT_UnitsState.units[other].y
+                                + DAT_UnitPropertiesDefinedData.childPlayTileOffsets[offset + 4].y,
                             0)) {
                         break;
                     }
@@ -554,7 +559,7 @@ namespace Map {
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     return;
                 }
-            } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+            } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -582,13 +587,13 @@ namespace Map {
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
             DAT_UnitsState.units[other].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
         } else if (state == OpenSHC::Map::Units::States::US_UNKNOWN_10) {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.setUnitFacingDirectionTowardsTarget(DAT_CurrentUnitSlotID,
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x7d48[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = DAT_UnitPropertiesDefinedData.animationFrames
+                      .childPlay2A[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitHasBecomeIdle = 1;
             } else {
@@ -605,7 +610,7 @@ namespace Map {
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     return;
                 }
-            } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+            } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -624,13 +629,13 @@ namespace Map {
                 ? OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk
                 : OpenSHC::Map::Units::States::US_UNKNOWN_13;
         } else if (state == OpenSHC::Map::Units::States::US_UNKNOWN_13) {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
             DAT_UnitsState.setUnitFacingDirectionTowardsTarget(DAT_CurrentUnitSlotID,
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x7d70[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = DAT_UnitPropertiesDefinedData.animationFrames
+                      .childPlay2B[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitHasBecomeIdle = 1;
             } else {
@@ -647,7 +652,7 @@ namespace Map {
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     return;
                 }
-            } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+            } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                     = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -670,14 +675,14 @@ namespace Map {
             short random;
             if (state == OpenSHC::Map::Units::States::US_UNKNOWN_16) {
                 // gathering a group of children to lead
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                    = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                          .field_0x7cbc[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                    = DAT_UnitPropertiesDefinedData.animationFrames
+                          .childIdle[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                        = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp.field_0x7cbc[0];
+                        = DAT_UnitPropertiesDefinedData.animationFrames.childIdle[0];
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                         = DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame + 640;
                 } else {
@@ -689,9 +694,10 @@ namespace Map {
                 BOOLEnum found = FALSE;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
-                    int const leader = DAT_GameState.playerDataArray[owner].childTargetIDUnk;
+                    int const leader = DAT_GameState.playerDataArray[owner].childGroupLeaderID;
                     if (leader != 0
-                        && DAT_UnitsState.units[leader].uid == DAT_GameState.playerDataArray[owner].childUID) {
+                        && DAT_UnitsState.units[leader].uid
+                            == DAT_GameState.playerDataArray[owner].childGroupLeaderUID) {
                         // there is a leader already: follow it
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                             = OpenSHC::Map::Units::States::US_UNKNOWN_15;
@@ -700,8 +706,8 @@ namespace Map {
                         state = OpenSHC::Map::Units::States::US_UNKNOWN_15;
                     } else {
                         if (leader != 0) {
-                            DAT_GameState.playerDataArray[owner].childTargetIDUnk = 0;
-                            DAT_GameState.playerDataArray[owner].childUID = 0;
+                            DAT_GameState.playerDataArray[owner].childGroupLeaderID = 0;
+                            DAT_GameState.playerDataArray[owner].childGroupLeaderUID = 0;
                         }
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef
                             = 0;
@@ -733,8 +739,9 @@ namespace Map {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 300;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                             = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
-                        DAT_GameState.playerDataArray[owner].childTargetIDUnk = DAT_CurrentUnitSlotID;
-                        DAT_GameState.playerDataArray[owner].childUID = DAT_UnitsState.units[DAT_CurrentUnitSlotID].uid;
+                        DAT_GameState.playerDataArray[owner].childGroupLeaderID = DAT_CurrentUnitSlotID;
+                        DAT_GameState.playerDataArray[owner].childGroupLeaderUID
+                            = DAT_UnitsState.units[DAT_CurrentUnitSlotID].uid;
                     }
                 }
                 if (state == OpenSHC::Map::Units::States::US_UNKNOWN_16) {
@@ -745,18 +752,18 @@ namespace Map {
                                 = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-                            DAT_GameState.playerDataArray[owner].childTargetIDUnk = 0;
-                            DAT_GameState.playerDataArray[owner].childUID = 0;
+                            DAT_GameState.playerDataArray[owner].childGroupLeaderID = 0;
+                            DAT_GameState.playerDataArray[owner].childGroupLeaderUID = 0;
                             return;
                         }
-                    } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+                    } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                             = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                             = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-                        DAT_GameState.playerDataArray[owner].childTargetIDUnk = 0;
-                        DAT_GameState.playerDataArray[owner].childUID = 0;
+                        DAT_GameState.playerDataArray[owner].childGroupLeaderID = 0;
+                        DAT_GameState.playerDataArray[owner].childGroupLeaderUID = 0;
                         return;
                     }
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker--;
@@ -776,7 +783,7 @@ namespace Map {
                 // leading the group around
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                     DAT_UnitsState.computeLadderClimbPath(DAT_CurrentUnitSlotID, 2, 0, 1);
@@ -790,18 +797,18 @@ namespace Map {
                             = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                             = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-                        DAT_GameState.playerDataArray[owner].childTargetIDUnk = 0;
-                        DAT_GameState.playerDataArray[owner].childUID = 0;
+                        DAT_GameState.playerDataArray[owner].childGroupLeaderID = 0;
+                        DAT_GameState.playerDataArray[owner].childGroupLeaderUID = 0;
                         return;
                     }
-                } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+                } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-                    DAT_GameState.playerDataArray[owner].childTargetIDUnk = 0;
-                    DAT_GameState.playerDataArray[owner].childUID = 0;
+                    DAT_GameState.playerDataArray[owner].childGroupLeaderID = 0;
+                    DAT_GameState.playerDataArray[owner].childGroupLeaderUID = 0;
                     return;
                 }
                 if (!DAT_UnitsState.hasTunnelerNotFinishedDigging(DAT_CurrentUnitSlotID)) {
@@ -813,8 +820,8 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-                    DAT_GameState.playerDataArray[owner].childTargetIDUnk = 0;
-                    DAT_GameState.playerDataArray[owner].childUID = 0;
+                    DAT_GameState.playerDataArray[owner].childGroupLeaderID = 0;
+                    DAT_GameState.playerDataArray[owner].childGroupLeaderUID = 0;
                     return;
                 }
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -823,7 +830,7 @@ namespace Map {
                 // following the leading child
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
                 int const leader
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef;
                 if (DAT_UnitsState.units[leader].state.generic == OpenSHC::Map::Units::States::US_UNKNOWN_16) {
@@ -848,7 +855,7 @@ namespace Map {
                             = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                         return;
                     }
-                } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+                } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -870,7 +877,7 @@ namespace Map {
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             } else if (state == (UnitState)17) {
                 // running after a selectable unit
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
@@ -914,7 +921,7 @@ namespace Map {
                             = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                         return;
                     }
-                } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+                } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -935,7 +942,7 @@ namespace Map {
                 // following the lord
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
                 if (DAT_GameState.playerDataArray[owner].lordID == 0
                     || DAT_UnitsState.units[DAT_GameState.playerDataArray[owner].lordID].uid
                         != DAT_GameState.playerDataArray[owner].lordUID) {
@@ -962,7 +969,7 @@ namespace Map {
                             = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                         return;
                     }
-                } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+                } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
@@ -983,11 +990,11 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             } else if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                    = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                          .field_0x7cbc[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                    = DAT_UnitPropertiesDefinedData.animationFrames
+                          .childIdle[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                     DAT_UnitHasBecomeIdle = 1;
                 } else {
@@ -1003,7 +1010,7 @@ namespace Map {
                             = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                         return;
                     }
-                } else if (DAT_GameState.playerDataArray[owner].someCount46 == 0) {
+                } else if (DAT_GameState.playerDataArray[owner].isSafeFromEnemyTroops == 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;

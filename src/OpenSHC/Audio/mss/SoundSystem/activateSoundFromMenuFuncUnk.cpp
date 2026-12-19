@@ -7,11 +7,11 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047B870
         void SoundSystem::activateSoundFromMenuFuncUnk()
         {
-            if (!this->waveOutOpenUnk_0x8) {
+            if (!this->isWaveOutOpen) {
                 return;
             }
-            this->soundActiveUnk_0x0 = true;
-            this->playSomeMusicUnk(this->currIdSoundFilenameUnk_0x84, this->streamFlagsUnkAndLoopCount_0x34[0]);
+            this->isSoundEnabled = true;
+            this->playSomeMusicUnk(this->currentMusicFilename, this->streamFlagsAndLoopCount[0]);
         }
     }
 

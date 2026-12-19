@@ -55,7 +55,7 @@ namespace UI {
                 BOOLEnum timedOut = FALSE;
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                     && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER
-                    && DAT_BinkControlState.unknown02_zero[0] != 0) {
+                    && DAT_BinkControlState.holdingLastFrame[0] != 0) {
                     if (DWORD_00ed27b4 == 0) {
                         DWORD_00ed27b4 = timeGetTime();
                     } else if (timeGetTime() - DWORD_00ed27b4 > 5000) {
@@ -70,8 +70,8 @@ namespace UI {
                 }
 
                 // SoundSystem::endSpeechStreamsAndResetLoopFlags (0x00424700), inlined
-                DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
-                DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
+                DAT_SoundSystemState.streamFlagsAndLoopCount[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
+                DAT_SoundSystemState.streamFlagsAndLoopCount[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
                 DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);
                 DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2);
                 DAT_BinkControlState.stopAllBinkPlayback();

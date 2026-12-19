@@ -21,9 +21,9 @@ namespace Map {
         int index = 0;
         x -= radius;
         y -= radius;
-        for (int xOffset = DAT_TerrainDefinedData.field_0x2764[radius][index].x; xOffset != -1;
-            xOffset = DAT_TerrainDefinedData.field_0x2764[radius][index].x) {
-            int const yOffset = DAT_TerrainDefinedData.field_0x2764[radius][index].y;
+        for (int xOffset = DAT_TerrainDefinedData.OutlineOffsetsBySize[radius][index].x; xOffset != -1;
+            xOffset = DAT_TerrainDefinedData.OutlineOffsetsBySize[radius][index].x) {
+            int const yOffset = DAT_TerrainDefinedData.OutlineOffsetsBySize[radius][index].y;
             int const tile = DAT_ViewportRenderState.translationMatrix[yOffset + y].addXgetTile + xOffset + x;
             if ((this->LogicLayer[tile] & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) == 0
                 && (index & 1) == 0) {

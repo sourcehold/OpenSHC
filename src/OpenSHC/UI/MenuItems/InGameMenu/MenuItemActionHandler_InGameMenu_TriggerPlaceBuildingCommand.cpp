@@ -64,7 +64,7 @@ namespace UI {
             if (DAT_GameSynchronyState.syncStatus != 0) {
                 return;
             }
-            if (DAT_GameSynchronyState.saveRelated != 0) {
+            if (DAT_GameSynchronyState.isSaveInProgress != 0) {
                 return;
             }
             if (DAT_GameCore.gamePausedLogical != 0) {
@@ -78,7 +78,7 @@ namespace UI {
             }
             DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(
                 2, -1, 0, DAT_TileMapState.currentMapperCommand, 50, -1);
-            if (DAT_ViewportRenderState.viewportState.field_0x0 == 0) {
+            if (DAT_ViewportRenderState.viewportState.isMouseInViewport == 0) {
                 return;
             }
             DAT_TileMapState.buildingPlacementFailReason = Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE;
@@ -792,7 +792,7 @@ namespace UI {
                 }
                 if (DAT_PathFindingState.isSignPostWithinDistance(DAT_ViewportRenderState.viewportState.mouseTileX,
                         DAT_ViewportRenderState.viewportState.mouseTileY,
-                        DAT_GameState.mapAndTime.unk_signpostDistance + 5)) {
+                        DAT_GameState.mapAndTime.signpostNoBuildDistance + 5)) {
                     DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(
                         1, DE::SHCDE::TEXT_PANEL_FEEDBACK, 21, 0, 100, 6000);
                     return;
@@ -844,8 +844,8 @@ namespace UI {
                     DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(
                         1, DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, 333, 0, 100, 6000);
                 }
-            } else if (DAT_BuildingsState.unknownCountdown01 < 3
-                || (DAT_BuildingsState.unknownCountdown01 <= 10
+            } else if (DAT_BuildingsState.freeBuildingSlots < 3
+                || (DAT_BuildingsState.freeBuildingSlots <= 10
                        || DAT_TileMapState.currentMapperCommand != M_MAPPER_CATAPULT
                            && DAT_TileMapState.currentMapperCommand != M_MAPPER_TREBUCHET
                            && DAT_TileMapState.currentMapperCommand != M_MAPPER_SIEGE_TOWER
@@ -853,7 +853,7 @@ namespace UI {
                            && DAT_TileMapState.currentMapperCommand != M_MAPPER_PORTABLE_SHIELD
                            && DAT_TileMapState.currentMapperCommand != M_MAPPER_ARAB_BALLISTA)
                     && DAT_TileMapState.currentMapperCommand != M_MAPPER_TUNNEL_CONSTRUCTION
-                    && DAT_BuildingsState.unknownCountdown01 < 20) {
+                    && DAT_BuildingsState.freeBuildingSlots < 20) {
                 DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_BLOCKED;
                 DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(
                     1, DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, 333, 0, 100, 6000);

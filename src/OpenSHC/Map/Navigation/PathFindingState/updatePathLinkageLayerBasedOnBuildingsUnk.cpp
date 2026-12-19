@@ -121,9 +121,9 @@ namespace Map {
                             continue;
                         }
                     } else if ((_logic & L_BUILDING) != 0) {
-                        if (DAT_BuildingDefinedData
-                                .field_0x1774[(short)DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[_tile]]
-                                        .buildingType]
+                        if (DAT_BuildingDefinedData.BuildingBlocksDiagonalPathing[(
+                                short)DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[_tile]]
+                                    .buildingType]
                             != FALSE) {
                             _blocked += DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[_direction];
                         }

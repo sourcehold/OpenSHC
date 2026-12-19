@@ -16,7 +16,7 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045B1C0
     void GameStateStructures::clearEnemyRelatedStructures()
     {
-        DAT_BuildingsState.unknownCountdown01 = 2000;
+        DAT_BuildingsState.freeBuildingSlots = 2000;
         this->gameTicksLoadBalancer = 0;
         this->computeSignPostEntryData();
         DAT_AICState.clearPlayerDataInformationChunk();

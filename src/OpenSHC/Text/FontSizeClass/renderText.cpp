@@ -32,9 +32,8 @@ namespace Text {
         for (int i = 0; i < textLength; ++i) {
             byte const currentChar = text[i];
 
-            int imageSeqId
-                = DAT_TextInputDefinedData
-                      .CharToImageSeqIDMapping[DAT_TextManagerObject.alternativeCodePageUsedUnk][currentChar];
+            int imageSeqId = DAT_TextInputDefinedData
+                                 .CharToImageSeqIDMapping[DAT_TextManagerObject.isAlternativeCodePage][currentChar];
 
             if (_xPos + this->whiteSpaceWidth_0x1c * 5 > DAT_TextManagerObject.textClipMin
                 && _xPos < DAT_TextManagerObject.textClipMax) {
@@ -57,7 +56,7 @@ namespace Text {
                     DAT_TextureRenderCoreObject.renderTextChar(_xPos, this->baselineOffset_0x10 + _yPos, imageSeqId,
                         (FontRenderType)this->renderType_0xc, this->lineHeight_0x14, fillColor, blendStrength);
                     _xPos += DAT_GMImageHeaders.imh[imageSeqId].width + this->letterSpacing_0x18
-                        + DAT_TextureRenderCoreObject.mbr_0x6c;
+                        + DAT_TextureRenderCoreObject.charExtraAdvance;
                 }
             } else if (imageSeqId == -1) {
                 if (currentChar >= ' ') {

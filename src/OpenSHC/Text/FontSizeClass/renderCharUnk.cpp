@@ -29,8 +29,8 @@ namespace Text {
             this->fontStartImageId_0x8 = GMFirstPictureIndex[this->fontGmID_0x0] + this->numberOfFontStartInGm_0x4 - 1;
         }
 
-        int imageSeqID = DAT_TextInputDefinedData
-                             .CharToImageSeqIDMapping[DAT_TextManagerObject.alternativeCodePageUsedUnk][charId];
+        int imageSeqID
+            = DAT_TextInputDefinedData.CharToImageSeqIDMapping[DAT_TextManagerObject.isAlternativeCodePage][charId];
 
         if (_xPos + this->whiteSpaceWidth_0x1c * 5 > DAT_TextManagerObject.textClipMin
             && _xPos < DAT_TextManagerObject.textClipMax) {
@@ -48,7 +48,7 @@ namespace Text {
                 DAT_TextureRenderCoreObject.renderTextChar(_xPos, _yPos + this->baselineOffset_0x10, imageSeqID,
                     (FontRenderType)this->renderType_0xc, this->lineHeight_0x14, _fillColorUnk, blendStrengthUnk);
                 _xPos += DAT_GMImageHeaders.imh[imageSeqID].width + this->letterSpacing_0x18
-                    + DAT_TextureRenderCoreObject.mbr_0x6c;
+                    + DAT_TextureRenderCoreObject.charExtraAdvance;
             }
         } else {
             if (imageSeqID == -1) {

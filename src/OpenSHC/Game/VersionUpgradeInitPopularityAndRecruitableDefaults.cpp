@@ -8,7 +8,7 @@ namespace OpenSHC {
 void Game::VersionUpgradeInitPopularityAndRecruitableDefaults()
 {
     for (int playerID = 1; playerID < 9; ++playerID) {
-        DAT_GameState.playerDataArray[playerID].someCount44
+        DAT_GameState.playerDataArray[playerID].popularityAtLastSpeech
             = (short)DAT_GameState.playerDataArray[playerID].storedPopularityPercent;
     }
     for (int i = 0; i < 7; ++i) {

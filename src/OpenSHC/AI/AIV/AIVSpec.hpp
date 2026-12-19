@@ -27,7 +27,7 @@ namespace AI {
             int aivSubType; // 0x00000010 length: 4
             int currentStepGoal; // 0x00000014 length: 4
             int aivPoorCounter; // 0x00000018 length: 4
-            int aivPoorLimit_OR_AIC_buildInterval; // 0x0000001C length: 4
+            int buildInterval; // 0x0000001C length: 4
             int totalSteps; // 0x00000020 length: 4
             int keepXOffset; // 0x00000024 length: 4
             int keepYOffset; // 0x00000028 length: 4

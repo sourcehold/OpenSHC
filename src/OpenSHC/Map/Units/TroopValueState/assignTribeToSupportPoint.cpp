@@ -27,7 +27,7 @@ namespace Map {
                 DAT_TroopValueState.attackInfo.supportPointsArray[pointIndex].tribeUID
                     = DAT_TribesState.tribes[tribeID].uid;
                 DAT_TroopValueState.attackInfo.supportPointsArray[pointIndex].tribeID = tribeID;
-                DAT_TroopValueState.attackInfo.supportPointsArray[pointIndex].three = 3;
+                DAT_TroopValueState.attackInfo.supportPointsArray[pointIndex].claimCooldown = 3;
                 DAT_TribesState.giveTribeMoveInstruction(tribeID,
                     DAT_TroopValueState.attackInfo.supportPointsArray[pointIndex].x, pointY, 0, 0,
                     Map::Units::Instructions::UMSE_0);

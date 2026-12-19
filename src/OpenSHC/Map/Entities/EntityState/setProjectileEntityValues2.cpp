@@ -11,28 +11,30 @@ namespace Map {
         void EntityState::setProjectileEntityValues2(int entityID, EntityType entityType)
         {
             this->entityArray[entityID].entityType = (EntityTypeShort)entityType;
-            this->entityArray[entityID].gmID = (short)DAT_EntityDefinedData.EntityPropertyArray_1[entityType];
-            this->entityArray[entityID].graphicType2RelatedOffset
-                = (short)DAT_EntityDefinedData.EntityPropertyArray_2[entityType];
+            this->entityArray[entityID].gmID = (short)DAT_EntityDefinedData.ProjectileGmIDs[entityType];
+            this->entityArray[entityID].graphicType2Base
+                = (short)DAT_EntityDefinedData.ProjectileGraphicOffsets[entityType];
             this->entityArray[entityID].originX
                 = (short)DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[this->entityArray[entityID].gmID]
                       .originX;
             this->entityArray[entityID].originY
                 = (short)DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[this->entityArray[entityID].gmID]
                       .originY;
-            this->entityArray[entityID].unkOne_1 = (short)DAT_EntityDefinedData.EntityPropertyArray_3[entityType];
+            this->entityArray[entityID].ticksPerAnimationFrame
+                = (short)DAT_EntityDefinedData.ProjectileTicksPerAnimationFrame[entityType];
             int const curveType = DAT_EntityDefinedData.EntityArrayCurveTypeForProjectileType[entityType];
             if (curveType != 0 && curveType != 6 && curveType != 9) {
                 this->entityArray[entityID].startingAngle
                     = (short)DAT_EntityDefinedData.EntityArrayProjectileVelocityForProjectileType[entityType];
             } else {
-                this->entityArray[entityID].velocityUnk
+                this->entityArray[entityID].launchVelocity
                     = (short)DAT_EntityDefinedData.EntityArrayProjectileVelocityForProjectileType[entityType];
             }
-            this->entityArray[entityID]._elapsedTimeOrGravityAccumulator
+            this->entityArray[entityID].flightTimeStep
                 = DAT_EntityDefinedData.ProjectileGravityPerEntityType[entityType];
             this->entityArray[entityID].field_0x5a = (short)DAT_EntityDefinedData.field_0x2ac[entityType - 10];
-            this->entityArray[entityID].gmLookupValue = (short)DAT_EntityDefinedData.field_0x75c[entityType - 10];
+            this->entityArray[entityID].gmLookupValue
+                = (short)DAT_EntityDefinedData.ProjectileTrailEffectTypes[entityType - 10];
             switch (entityType) {
             case 11:
                 this->entityArray[entityID].originX += -1;

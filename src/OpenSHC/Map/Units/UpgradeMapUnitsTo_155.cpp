@@ -19,7 +19,7 @@ namespace Map {
         for (int unitID = 1; unitID < 2500; ++unitID) {
             DAT_CurrentUnitSlotID += 1;
             if (DAT_UnitsState.units[unitID].logicalState != Units::ULS_INVISIBLE) {
-                DAT_UnitsState.units[unitID].killedFlagUnk = 0;
+                DAT_UnitsState.units[unitID].skipLossStatistic = 0;
             }
         }
     }

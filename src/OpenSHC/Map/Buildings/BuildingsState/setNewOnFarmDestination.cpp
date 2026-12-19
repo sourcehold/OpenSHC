@@ -18,8 +18,8 @@ namespace Map {
         {
             uint const entryX = this->buildings[buildingID].buildingEntryX;
             uint const entryY = this->buildings[buildingID].buildingEntryY;
-            bool const onMap = entryX <= 399 && entryY <= 399
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[entryY * 400 + entryX] != 0;
+            bool const onMap
+                = entryX <= 399 && entryY <= 399 && DAT_ViewportRenderState.validTiles[entryY * 400 + entryX] != 0;
             if (!onMap) {
                 return FALSE;
             }
@@ -27,7 +27,7 @@ namespace Map {
                 = (short)DAT_TileMapState
                       .PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[entryY].addXgetTile + entryX];
             // The header has no field for the short at 0x26e.
-            int direction = this->buildings[buildingID].someFarmRelatedState == 81 ? 4 : 2;
+            int direction = this->buildings[buildingID].hopFarmLayoutCode == 81 ? 4 : 2;
             for (int i = 0; i < 24; ++i) {
                 int const tile = this->buildings[buildingID].tileRefs[i];
                 int const row = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];

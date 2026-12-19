@@ -37,7 +37,7 @@ namespace AI {
         } else {
             // poor
             ++this->aivs[aivID].aivPoorCounter;
-            if (this->aivs[aivID].aivPoorCounter < this->aivs[aivID].aivPoorLimit_OR_AIC_buildInterval) {
+            if (this->aivs[aivID].aivPoorCounter < this->aivs[aivID].buildInterval) {
                 return;
             }
         }

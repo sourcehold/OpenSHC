@@ -36,7 +36,7 @@ namespace UI {
                 return;
             }
             if (DAT_TacticalPowersHelpTextDisplayBool) {
-                DAT_MissionDefinedData.field39_0x1370 = 0;
+                DAT_MissionDefinedData.tacticalPowersHelpTextCountdown = 0;
                 DAT_TacticalPowersHelpTextDisplayBool = false;
             }
             if (tacticalPower == 5) {
@@ -48,7 +48,7 @@ namespace UI {
                 return;
             }
             DAT_TileMapState.activeTacticalPower = tacticalPower;
-            DAT_TileMapState.shiftRelated0or3 = 5;
+            DAT_TileMapState.unitSelectionMode = 5;
             switch (tacticalPower) {
             case 2:
             case 3:

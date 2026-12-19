@@ -31,7 +31,7 @@ namespace AI {
                     continue;
 
                 activeTribes++;
-                if (DAT_TribesState.tribes[tribeID].percentageMovingUnk < 20)
+                if (DAT_TribesState.tribes[tribeID].percentageMoving < 20)
                     rallyingTribes++;
             }
         }

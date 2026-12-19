@@ -24,14 +24,14 @@ namespace Synchrony {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.currentPlayerSlotID,
                 sizeof(DAT_GameSynchronyState.currentPlayerSlotID), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_SomePlayerID,
-                sizeof(DAT_GameSynchronyState.DAT_SomePlayerID), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.snapshotPlayerSlotID,
+                sizeof(DAT_GameSynchronyState.snapshotPlayerSlotID),
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.lordIcon,
+                sizeof(DAT_GameCore.lordIcon), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.lordIconUnk,
-                sizeof(DAT_GameCore.lordIconUnk), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.selectedLordTypeUnk,
-                sizeof(DAT_GameCore.selectedLordTypeUnk), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.selectedLordType,
+                sizeof(DAT_GameCore.selectedLordType), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
@@ -60,8 +60,8 @@ namespace Synchrony {
                 strcpy(DAT_GameSynchronyState.DAT_PlayerNames[playerSlotID],
                     DAT_GameSynchronyState.playerNames2[sourceSlotID]);
             }
-            DAT_GameSynchronyState.somePlayerRelatedArray[playerSlotID] = 1;
-            DAT_GameSynchronyState.unknownPlayerInfo_01[sourceSlotID] = 1;
+            DAT_GameSynchronyState.isSlotClaimed[playerSlotID] = 1;
+            DAT_GameSynchronyState.isSnapshotSlotClaimed[sourceSlotID] = 1;
         }
         OpenSHC::OS::_memcpy(DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + (playerSlotID + 19) * 66 * 64,
             DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + (sourceSlotID + 27) * 66 * 64, 66 * 64 * sizeof(ushort));

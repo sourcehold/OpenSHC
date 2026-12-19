@@ -35,7 +35,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DD100
         void ScenarioDescription::MenuView_ScenarioDescription_Prepare()
         {
-            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_GameCore.isInGame = FALSE;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "briefing_screen_background.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_screen_background_tgx_005ab5b4);

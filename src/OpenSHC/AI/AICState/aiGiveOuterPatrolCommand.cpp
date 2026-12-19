@@ -38,11 +38,11 @@ namespace AI {
             if (DAT_TribesState.tribes[tribeID].uid
                 != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_PAT_Unk])
                 continue;
-            if (DAT_TribesState.tribes[tribeID].percentageMovingUnk > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageMoving > 10)
                 continue;
-            if (DAT_TribesState.tribes[tribeID].percentageShootingUnk > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageShooting > 10)
                 continue;
-            if (DAT_TribesState.tribes[tribeID].percentageAttackingUnk > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageMeleeAttacking > 10)
                 continue;
 
             int tile;

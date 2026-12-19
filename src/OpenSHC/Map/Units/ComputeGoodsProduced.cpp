@@ -15,7 +15,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00530D70
     int Units::ComputeGoodsProduced(int unitID, int goodsCount, BOOLEnum boost)
     {
-        int productivity = DAT_GameState.playerDataArray[DAT_UnitsState.units[unitID].owner].fearFactorProductivityUnk;
+        int productivity = DAT_GameState.playerDataArray[DAT_UnitsState.units[unitID].owner].fearFactorProductivity;
         DAT_UnitsState.units[unitID].productivityDiv100 = 0;
         // Lowered productivity means more breaks, not fewer goods.
         if (productivity <= 100) {

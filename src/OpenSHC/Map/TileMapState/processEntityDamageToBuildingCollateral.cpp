@@ -84,12 +84,12 @@ namespace Map {
                 if (unitID != 0) {
                     if (DAT_GameState.mapAndTime.playerTeams[wallOwner]
                         == DAT_GameState.mapAndTime.playerTeams[playerID]) {
-                        DAT_UnitsState.units[unitID].friendlyFireCounterUnk += 1;
+                        DAT_UnitsState.units[unitID].friendlyFireCounter += 1;
                     } else {
-                        DAT_UnitsState.units[unitID].friendlyFireCounterUnk = 0;
+                        DAT_UnitsState.units[unitID].friendlyFireCounter = 0;
                     }
                 }
-                DAT_GameCore.cowPoisonTrackerUnk += damage * 10;
+                DAT_GameCore.battleIntensityAccumulator += damage * 10;
                 for (int hit = 0; hit < damage; hit++) {
                     if (*(byte volatile*)&this->HeightLayer[brushTile] <= this->DefaultHeightLayer[brushTile]) {
                         DAT_EntityState.destroyEntitiesOnTile(brushTile);
@@ -100,7 +100,7 @@ namespace Map {
                         this->DamageLayer[brushTile] = 0;
                         DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, brushTile);
                         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-                        DAT_TileMapState.field_0x554a30 = 1;
+                        DAT_TileMapState.mapLayoutChanged = 1;
                         break;
                     }
                     this->HeightLayer[brushTile] -= 1;
@@ -135,7 +135,7 @@ namespace Map {
             }
 
             DAT_BuildingsState.buildings[buildingID].currentHealth -= damage;
-            DAT_GameCore.cowPoisonTrackerUnk += damage * 10;
+            DAT_GameCore.battleIntensityAccumulator += damage * 10;
             switch (buildingType) {
             case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
             case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
@@ -150,9 +150,9 @@ namespace Map {
             if (unitID != 0) {
                 if (DAT_GameState.mapAndTime.playerTeams[DAT_BuildingsState.buildings[buildingID].owner]
                     == DAT_GameState.mapAndTime.playerTeams[playerID]) {
-                    DAT_UnitsState.units[unitID].friendlyFireCounterUnk += 1;
+                    DAT_UnitsState.units[unitID].friendlyFireCounter += 1;
                 } else {
-                    DAT_UnitsState.units[unitID].friendlyFireCounterUnk = 0;
+                    DAT_UnitsState.units[unitID].friendlyFireCounter = 0;
                 }
             }
             if (DAT_BuildingsState.buildings[buildingID].currentHealth > 0) {

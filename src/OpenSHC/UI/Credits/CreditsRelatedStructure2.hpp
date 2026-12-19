@@ -28,15 +28,15 @@ namespace UI {
             int y; // 0x0000000C length: 4
             int width; // 0x00000010 length: 4
             int height; // 0x00000014 length: 4
-            int field_0x18; // 0x00000018 length: 4
-            int field_0x1c; // 0x0000001C length: 4
+            int fontSize; // 0x00000018 length: 4
+            int fadeMode; // 0x0000001C length: 4
             SoundFlagsAndLoopCount flagLoopCount; // 0x00000020 length: 4
             int binkObjIndex; // 0x00000024 length: 4
-            int field_0x28; // 0x00000028 length: 4
+            int layer; // 0x00000028 length: 4
             int volume; // 0x0000002C length: 4
-            int field_0x30; // 0x00000030 length: 4
-            int field_0x34; // 0x00000034 length: 4
-            int field_0x38; // 0x00000038 length: 4
+            int isSingleLine; // 0x00000030 length: 4
+            int textColorType; // 0x00000034 length: 4
+            int hoverGfxIndex; // 0x00000038 length: 4
             char binkFileName[32]; // 0x0000003C length: 32
 
         } CreditsRelatedStructure2;

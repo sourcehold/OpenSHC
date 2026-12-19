@@ -56,7 +56,7 @@ namespace IO {
         mapSectionAddressArray = tempSectionAddress;
         for (; this->currentlyReadFileSectionIndex < 150 && mapSectionAddressArray->address > 0;
             ++mapSectionAddressArray) {
-            if (mapSectionAddressArray->unknown) {
+            if (mapSectionAddressArray->isSkipped) {
                 continue;
             }
 
@@ -68,8 +68,7 @@ namespace IO {
                 = this->directory.uncompressedSize[this->currentlyReadFileSectionIndex];
             this->directory.offset[this->currentlyReadFileSectionIndex] = this->directory.filePayloadSize;
 
-            if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex]
-                || this->CRASHES_saveUncompressedUnk) {
+            if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex] || this->isCompressionDisabled) {
                 DAT_LowLevelMemory.copyData(this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
                     mapSectionAddressArray->address, (void*)((int)this->tempMem + this->directory.filePayloadSize));
                 this->directory.filePayloadSize

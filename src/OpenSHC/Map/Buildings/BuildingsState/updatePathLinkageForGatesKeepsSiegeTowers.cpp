@@ -14,11 +14,11 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00419C70
         void BuildingsState::updatePathLinkageForGatesKeepsSiegeTowers()
         {
-            if (this->pathLinkageKeepWasUpdatedUnk < 1) {
+            if (this->gatePathLinkageUpdatePending < 1) {
                 return;
             }
             this->counter += 1;
-            this->pathLinkageKeepWasUpdatedUnk = 0;
+            this->gatePathLinkageUpdatePending = 0;
             for (int buildingID = 1; buildingID < 2000; ++buildingID) {
                 if (DAT_BuildingsState.buildings[buildingID].logicalState == 0
                     || DAT_BuildingsState.buildings[buildingID].logicalState == BLS_REMOVE) {

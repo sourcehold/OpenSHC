@@ -13,10 +13,10 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047B5F0
         void SoundSystem::playSoundOnSpeechStream(char* filename)
         {
-            if (!this->waveOutOpenUnk_0x8) {
+            if (!this->isWaveOutOpen) {
                 return;
             }
-            if ((this->streamFlagsUnkAndLoopCount_0x34[enums::SND_STR_SPEECH_1] & FLAG_SOUND_UNINTERRUPTABLE)
+            if ((this->streamFlagsAndLoopCount[enums::SND_STR_SPEECH_1] & FLAG_SOUND_UNINTERRUPTABLE)
                 && this->isSampleOrStreamPlaying(enums::SND_STR_SPEECH_1)) {
                 return;
             }
@@ -27,14 +27,14 @@ namespace Audio {
             if (DAT_SFXDefinedData.lastUsedSpeechStream > 4) {
                 DAT_SFXDefinedData.lastUsedSpeechStream = 3;
             }
-            if (this->streamActiveUnk_0x20[DAT_SFXDefinedData.lastUsedSpeechStream]) {
+            if (this->isStreamActive[DAT_SFXDefinedData.lastUsedSpeechStream]) {
                 this->endSoundStream((SHC_SoundStream)DAT_SFXDefinedData.lastUsedSpeechStream);
             }
             SHC_SoundStream const speechStream = (SHC_SoundStream)DAT_SFXDefinedData.lastUsedSpeechStream;
-            this->streamFileVolumeNextUnk_0x48[3] = 100;
-            this->streamFileVolumeNextUnk_0x48[4] = 100;
+            this->streamTargetVolume[3] = 100;
+            this->streamTargetVolume[4] = 100;
             this->playSoundStreamUnk(speechStream, filename, 1);
-            DAT_SoundSystemState.lastUsedSpeechStreamUnk_0x3284 = DAT_SFXDefinedData.lastUsedSpeechStream;
+            DAT_SoundSystemState.lastUsedSpeechStream = DAT_SFXDefinedData.lastUsedSpeechStream;
         }
 
     }

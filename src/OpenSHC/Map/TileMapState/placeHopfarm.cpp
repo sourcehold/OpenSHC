@@ -27,14 +27,14 @@ namespace Map {
             playerID, x, y, averageHeight, (BuildingType)buildingType, 3, playerID, variation);
         this->placedBuildingID = buildingID;
         this->markBuildingFootprintFlag(x, y, 9);
-        int const layout = DAT_GameState.playerDataArray[playerID].unkHopFarmVariation;
+        int const layout = DAT_GameState.playerDataArray[playerID].hopFarmVariation;
         for (int i = 0; i < countof(DAT_TerrainDefinedData.HopFarmProperty1[0]); i++) {
             DAT_BuildingsState.buildings[buildingID].tileRefs[i]
                 = DAT_ViewportRenderState.translationMatrix[DAT_TerrainDefinedData.HopFarmProperty1[layout][i].y + y]
                       .addXgetTile
                 + DAT_TerrainDefinedData.HopFarmProperty1[layout][i].x + x;
         }
-        DAT_BuildingsState.buildings[buildingID].someFarmRelatedState = layout != 0 ? 7 : 81;
+        DAT_BuildingsState.buildings[buildingID].hopFarmLayoutCode = layout != 0 ? 7 : 81;
         do {
             this->getBuildingSizeIndexMappingData(index, 3);
             int const tile
@@ -51,22 +51,19 @@ namespace Map {
         for (int i = 0; i < countof(DAT_TerrainDefinedData.HopFarmProperty1[0]); i++) {
             int const tile
                 = DAT_ViewportRenderState
-                      .translationMatrix
-                          [DAT_TerrainDefinedData
-                                  .HopFarmProperty1[DAT_GameState.playerDataArray[playerID].unkHopFarmVariation][i]
-                                  .y
-                              + y]
+                      .translationMatrix[DAT_TerrainDefinedData
+                                             .HopFarmProperty1[DAT_GameState.playerDataArray[playerID].hopFarmVariation]
+                                                              [i]
+                                             .y
+                          + y]
                       .addXgetTile
-                + DAT_TerrainDefinedData
-                      .HopFarmProperty1[DAT_GameState.playerDataArray[playerID].unkHopFarmVariation][i]
-                      .x
+                + DAT_TerrainDefinedData.HopFarmProperty1[DAT_GameState.playerDataArray[playerID].hopFarmVariation][i].x
                 + x;
             this->resetTileAndClearMoat(tile);
             this->LogicLayer[tile] |= OpenSHC::Map::LogicHelpers::L_FARM_FIELD_HOP;
             this->BuildingLayer[tile] = buildingID;
             DAT_PathFindingState.updatePathLinkagesInAllEightDirections(
-                DAT_TerrainDefinedData.HopFarmProperty1[DAT_GameState.playerDataArray[playerID].unkHopFarmVariation][i]
-                        .y
+                DAT_TerrainDefinedData.HopFarmProperty1[DAT_GameState.playerDataArray[playerID].hopFarmVariation][i].y
                     + y,
                 tile);
             this->BuildingWasLayer[tile] = buildingType;
@@ -74,9 +71,9 @@ namespace Map {
         }
         this->setMiscDisplayLayer(buildingID);
         this->updatePathLinkagesForBuilding(buildingID);
-        DAT_GameState.playerDataArray[playerID].unkHopFarmVariation += 1;
-        if (DAT_GameState.playerDataArray[playerID].unkHopFarmVariation > 1) {
-            DAT_GameState.playerDataArray[playerID].unkHopFarmVariation = 0;
+        DAT_GameState.playerDataArray[playerID].hopFarmVariation += 1;
+        if (DAT_GameState.playerDataArray[playerID].hopFarmVariation > 1) {
+            DAT_GameState.playerDataArray[playerID].hopFarmVariation = 0;
         }
         if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
             && DAT_BuildingsState.buildings[buildingID].buildingTypeBasedEmployeeCount

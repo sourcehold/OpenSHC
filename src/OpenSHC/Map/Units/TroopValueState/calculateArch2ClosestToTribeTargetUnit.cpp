@@ -24,7 +24,7 @@ namespace Map {
             if (0 < DAT_TroopValueState.attackInfo.arch2) {
                 for (; i < DAT_TroopValueState.attackInfo.arch2; ++i) {
                     if (DAT_BuildingsState.buildings[DAT_TroopValueState.attackInfo.arch2ValuesArray[i].buildingID]
-                                .unknownCounterTo10000_0x2b4
+                                .adjacentSpecialArea
                             >= 9999
                         || DAT_TroopValueState.attackInfo.arch2ValuesArray[i].unitID) {
                         continue;

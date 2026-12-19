@@ -30,7 +30,7 @@ namespace UI {
                 this->setWindowStyleRectAndPosition();
                 this->drawingReady_0x0 = this->initializeDirectDraw();
             }
-            this->unk_resetViewportRelated = 2;
+            this->menuOverlayBltMode = 2;
             // The original writes this field through the global instance, not through this.
             DAT_WindowAndDirectDraw.pendingMenuRedraw = 1;
             DAT_BinkControlState.stopBinkPlayback(0);

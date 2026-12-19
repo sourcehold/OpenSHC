@@ -106,18 +106,16 @@ namespace UI {
                 break;
             case 5:
                 UI::Credits::InsertElementIntoAnArrayAt_ec0348(1, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x38, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x,
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].hoverGfxIndex, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x,
                     DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].y, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].width,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].height, 0,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x28);
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].height, 0, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].layer);
                 DAT_UnknownBinkIndex++;
                 break;
             case 6:
                 UI::Credits::InsertElementIntoAnArrayAt_ec0348(1, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x38, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x,
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].hoverGfxIndex, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x,
                     DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].y, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].width,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].height, 1,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x28);
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].height, 1, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].layer);
                 DAT_UnknownBinkIndex++;
                 break;
             case 7:
@@ -163,11 +161,11 @@ namespace UI {
                     DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].flagLoopCount, 0,
                     DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x + DAT_WindowAndDirectDraw.mainMenuBorderWidth,
                     DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].y + DAT_WindowAndDirectDraw.mainMenuBorderHeight,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x28);
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].layer);
                 DAT_UnknownBinkIndex++;
                 break;
             case 13:
-                DAT_SoundSystemState.streamFileVolumeNextUnk_0x48[DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].binkObjIndex]
+                DAT_SoundSystemState.streamTargetVolume[DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].binkObjIndex]
                     = DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].volume;
                 DAT_SoundSystemState.playSoundStreamUnk(
                     (SHC_SoundStream)DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].binkObjIndex,
@@ -177,18 +175,18 @@ namespace UI {
                 break;
             case 14:
                 UI::Credits::InsertElementIntoArrayAt_ec0348_2(2, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x18,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x34, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x,
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].fontSize,
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].textColorType, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x,
                     DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].y, 0, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].width,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x30);
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].isSingleLine);
                 DAT_UnknownBinkIndex++;
                 break;
             case 15:
                 UI::Credits::InsertElementIntoArrayAt_ec0348_2(2, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x18,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x34, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x,
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].fontSize,
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].textColorType, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x,
                     DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].y, 1, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].width,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x30);
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].isSingleLine);
                 DAT_UnknownBinkIndex++;
                 break;
             case 16:
@@ -251,7 +249,7 @@ namespace UI {
                 UI::Credits::InsertElementIntoArrayAt_ec0348_3(3, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream,
                     DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].y,
                     DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].width, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].height, 0,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x28);
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].layer);
                 DAT_UnknownBinkIndex++;
                 break;
             case 23:
@@ -320,8 +318,7 @@ namespace UI {
                 DAT_UnknownBinkIndex++;
                 break;
             case 39:
-                if (DAT_SoundSystemState.sec_Section1055_0x3274
-                    != DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream) {
+                if (DAT_SoundSystemState.playingMusicID != DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream) {
                     DAT_SoundSystemState.setSomeSoundTime();
                     DAT_SoundSystemState.setupVolumeAndSoundID(
                         (DE::SHCDE::eMusicIDs)DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream);
@@ -342,7 +339,7 @@ namespace UI {
                 UI::Credits::InsertElementIntoAnArrayAt_ec0348(4, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream,
                     0, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].y,
                     DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].width, DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].height, 0,
-                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].field_0x28);
+                    DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].layer);
                 DAT_UnknownBinkIndex++;
                 break;
             case 42:

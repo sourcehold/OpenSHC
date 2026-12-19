@@ -21,7 +21,7 @@ namespace UI {
             DWORD const now = timeGetTime();
             for (DisplayElement* displayElement = DAT_PointerToDisplayElementStackTop; displayElement != NULL;
                 displayElement = displayElement->nextDisplayElement_0x20) {
-                if (displayElement->elementStateUnk_0xc == 0) {
+                if (displayElement->elementState_0xc == 0) {
                     continue;
                 }
                 int xPos = displayElement->x_0x0 + DAT_ViewportRenderState.viewportState.currentCameraOffsetX;
@@ -58,11 +58,11 @@ namespace UI {
                     xPos += DAT_WindowAndDirectDraw.mainMenuBorderWidth;
                 }
                 DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                displayElement->renderFunction_0x18(xPos, yPos, displayElement->elementStateUnk_0xc);
+                displayElement->renderFunction_0x18(xPos, yPos, displayElement->elementState_0xc);
                 DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 if (displayElement->displayDuration_0x14 >= 0
                     && (int)(now - displayElement->activationTime_0x10) > displayElement->displayDuration_0x14) {
-                    displayElement->elementStateUnk_0xc = 0;
+                    displayElement->elementState_0xc = 0;
                 }
             }
         }

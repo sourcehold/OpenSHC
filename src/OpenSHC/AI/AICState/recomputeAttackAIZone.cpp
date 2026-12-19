@@ -35,7 +35,7 @@ namespace AI {
                 sizeof(DAT_TileMapState.AIZoneLayer), 0, DAT_TileMapState.AIZoneLayer);
             DAT_PathFindingState.computeAIZoneLayer(playerID, 2, 1);
             DAT_PathFindingState.updateWalkLayerAndAIPathCostLayer(252, 0, 1, playerID);
-            DAT_GameState.playerDataArray[playerID].unknownPathBorderDistanceRelated = DAT_PathFindingState.distance;
+            DAT_GameState.playerDataArray[playerID].aiZonePathDistance = DAT_PathFindingState.distance;
             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one = 1;
         }
     }

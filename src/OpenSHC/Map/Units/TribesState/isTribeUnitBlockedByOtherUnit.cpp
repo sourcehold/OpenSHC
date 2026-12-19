@@ -29,7 +29,7 @@ namespace Map {
                 if (DAT_UnitsState.units[unitID].usingTeleport) {
                     return FALSE;
                 }
-                if (DAT_UnitsState.units[unitID].field_0x413) {
+                if (DAT_UnitsState.units[unitID].isRopeClimbing) {
                     return FALSE;
                 }
                 if (DAT_UnitsState.units[unitID].tunnelerFinishedDigging == 2) {

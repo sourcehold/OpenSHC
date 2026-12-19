@@ -8,12 +8,12 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4EF0
     void BottomLeftTextDisplayState::hasPassedCountdownOrDuration()
     {
-        if (this->currentlyDisplayedTextIsDisplayedUnk != 0) {
-            if (this->textMessageDurationUnk == 0) {
-                this->textMessageDurationUnk = -1;
-            } else if (this->textMessageDurationUnk == -1
-                || timeGetTime() - this->textMessageTime > (DWORD)this->textMessageDurationUnk) {
-                this->currentlyDisplayedTextIsDisplayedUnk = 0;
+        if (this->displayedMessageType != 0) {
+            if (this->textMessageDuration == 0) {
+                this->textMessageDuration = -1;
+            } else if (this->textMessageDuration == -1
+                || timeGetTime() - this->textMessageTime > (DWORD)this->textMessageDuration) {
+                this->displayedMessageType = 0;
                 this->unknownCountdown01 = 1;
             }
         } else if (this->unknownCountdown01 != 0) {

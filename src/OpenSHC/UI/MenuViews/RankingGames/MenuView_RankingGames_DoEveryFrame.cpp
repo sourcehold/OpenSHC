@@ -114,7 +114,7 @@ namespace UI {
                             = OpenSHC::Global::GetStringBasedOnHardcodedMaps(entry.mapName, &hardcodedMapGroup2);
                         // field_0x30: the next multiline text stays on one line, cut by character
                         // (renderMultilineTextUnk and getWordStartingFromPos read it)
-                        DAT_TextManagerObject.field_0x30 = TRUE;
+                        DAT_TextManagerObject.isSingleLineMode = TRUE;
                         DAT_TextManagerObject.renderMultilineText5Unk(
                             longName, x, nameY, 145, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
                         DAT_TextManagerObject.renderTextToScreen(s___005ab7a8, x + 145, nameY, OpenSHC::Text::TTA_LEFT,
@@ -122,7 +122,7 @@ namespace UI {
                     } else {
                         char* const shortName
                             = OpenSHC::Global::GetStringBasedOnHardcodedMaps(entry.mapName, &hardcodedMapGroup1);
-                        DAT_TextManagerObject.field_0x30 = TRUE;
+                        DAT_TextManagerObject.isSingleLineMode = TRUE;
                         DAT_TextManagerObject.renderMultilineText5Unk(
                             shortName, x, nameY, 160, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
                     }
@@ -132,7 +132,7 @@ namespace UI {
                         OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, entry.score);
                     OpenSHC::OS::_sprintf(trailName, s__s__005ab7a0, trail);
                     int const width = DAT_TextManagerObject.computeTextWidth(trailName, 18);
-                    DAT_TextManagerObject.field_0x30 = TRUE;
+                    DAT_TextManagerObject.isSingleLineMode = TRUE;
                     if (width > 160) {
                         DAT_TextManagerObject.renderMultilineText5Unk(
                             trailName, x, nameY, 145, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);

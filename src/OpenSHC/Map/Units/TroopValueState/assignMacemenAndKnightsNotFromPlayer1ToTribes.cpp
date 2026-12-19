@@ -23,7 +23,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051CCB0
         void TroopValueState::assignMacemenAndKnightsNotFromPlayer1ToTribes()
         {
-            int const playerID = DAT_TroopValueState.attackInfo.pitchRelatedPlayerID;
+            int const playerID = DAT_TroopValueState.attackInfo.defendingPlayerID;
             int macemenCount = 0;
             int knightCount = 0;
             for (int unitID = 1; unitID < DAT_UnitsState.maxUnitCount; unitID++) {

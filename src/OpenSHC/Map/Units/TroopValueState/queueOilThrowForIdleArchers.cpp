@@ -36,13 +36,12 @@ namespace Map {
                     radius = 5;
                 }
                 DAT_PathFindingState.computeTotalUnitsWithinDistance(
-                    DAT_TroopValueState.attackInfo.pitchRelatedPlayerID, 0, 0, DAT_UnitsState.units[unitID].tile,
-                    radius);
+                    DAT_TroopValueState.attackInfo.defendingPlayerID, 0, 0, DAT_UnitsState.units[unitID].tile, radius);
                 if (DAT_PathFindingState.ALGO_TotalTroopValue < 10 || DAT_PathFindingState.ALGO_TotalTroopCount < 2
-                    || !DAT_PathFindingState.field_0x64) {
+                    || !DAT_PathFindingState.firstFoundUnitID) {
                     continue;
                 }
-                int const targetUnitID = DAT_PathFindingState.field_0x64;
+                int const targetUnitID = DAT_PathFindingState.firstFoundUnitID;
                 DAT_UnitsState.units[unitID].targetingType = Map::Units::UIT_THROW_OIL;
                 DAT_UnitsState.units[unitID].attackAtTileX = DAT_UnitsState.units[targetUnitID].x;
                 DAT_UnitsState.units[unitID].attackAtTileY = DAT_UnitsState.units[targetUnitID].y;

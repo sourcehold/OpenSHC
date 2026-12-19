@@ -37,7 +37,7 @@ namespace Map {
                             // UpdateCatapultBuilding, a later member of this unit: 100% -> 99.6%
                             DAT_TileMapState.MiscDisplayLayer[tile] &= ~0x20;
                             DAT_TileMapState.HeightLayer[tile]
-                                = (byte)DAT_BuildingsState.buildings[buildingID].terrainHeightUnk;
+                                = (byte)DAT_BuildingsState.buildings[buildingID].terrainHeight;
                         } else {
                             DAT_TileMapState.LogicLayer[tile] |= LogicHelpers::L_WALL_OR_GATEHOUSE;
                             DAT_TileMapState.WallOwnerLayer[tile] = DAT_TileMapState.WallOwnerLayer[tile] & 0xf8

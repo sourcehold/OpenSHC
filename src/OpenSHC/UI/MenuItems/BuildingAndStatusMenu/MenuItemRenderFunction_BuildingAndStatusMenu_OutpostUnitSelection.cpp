@@ -36,7 +36,7 @@ namespace UI {
                     if (DAT_BuildingsState.menuSelectedBuildingID != 0
                         && (unitBit
                                & DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
-                                   .outpostRelatedUnk1)
+                                   .enabledUnitGroupMask)
                             != 0) {
                         DAT_ButtonCurrentlyInteracting = TRUE;
                     } else {
@@ -57,7 +57,8 @@ namespace UI {
                 }
                 if (DAT_BuildingsState.menuSelectedBuildingID != 0
                     && (unitBit
-                           & DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].outpostRelatedUnk1)
+                           & DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
+                               .enabledUnitGroupMask)
                         != 0) {
                     DAT_ButtonCurrentlyInteracting = TRUE;
                 } else {

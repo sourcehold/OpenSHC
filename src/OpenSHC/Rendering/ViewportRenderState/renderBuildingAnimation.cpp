@@ -35,7 +35,7 @@ namespace Rendering {
                 screenY - 39 < 0 ? 0 : screenY - 39, Enums::VC_MAP_SURFACE_HEIGHT);
         }
 
-        DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[buildingID].playerColorUnk;
+        DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[buildingID].renderColorPlayerID;
         DAT_CurrentlyRenderedSpriteID = DAT_BuildingsState.buildings[buildingID].spriteID2;
         if (DAT_BuildingsState.buildings[buildingID].renderBlendStrength != 0) {
             DAT_TextureRenderCoreObject.renderGMWithBlending((OpenSHC::IO::Graphics::GmID)DAT_CurrentlyRenderedSpriteID,

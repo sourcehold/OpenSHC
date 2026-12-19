@@ -20,7 +20,7 @@ namespace Game {
         if (this->playerDataArray[playerID].lordKilledByPlayerID != 0) {
             return;
         }
-        if (this->playerDataArray[playerID].playerDeathRelated != 0) {
+        if (this->playerDataArray[playerID].gameEndState != 0) {
             return;
         }
         if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_MARKETPLACE].id == 0) {

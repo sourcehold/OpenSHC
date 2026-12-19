@@ -116,8 +116,8 @@ namespace Map {
                 DAT_BuildingsState.processResourceLoss(playerID, (ResourceType)_unknownResource, 1, 0);
                 if (_horseResource == -1) {
                     int _stableBuildingID = DAT_GameState.linkageBetweenHorseUnitAndStableUnk(playerID, unitID);
-                    this->units[unitID].horseOriginStablesBuildingIndexUnk = _stableBuildingID;
-                    this->units[unitID].horseOriginStableIDUnk = DAT_BuildingsState.buildings[_stableBuildingID].uid;
+                    this->units[unitID].supplyBuildingID = _stableBuildingID;
+                    this->units[unitID].supplyBuildingUID = DAT_BuildingsState.buildings[_stableBuildingID].uid;
                 }
                 DAT_GameSynchronyState.finalResults.finalTroopsProduced[playerID] += 1;
                 DAT_TribesState.aiAssignNewUnitToTribe(playerID, unitType, unitID);

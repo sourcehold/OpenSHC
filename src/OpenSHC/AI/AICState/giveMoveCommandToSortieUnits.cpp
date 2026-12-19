@@ -29,7 +29,7 @@ namespace AI {
         if (DAT_TribesState.tribes[tribeID].uid != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[167])
             return;
 
-        if (DAT_TribesState.tribes[tribeID].size < DAT_GameState.playerDataArray[playerID].totalTroopsType7 - 1)
+        if (DAT_TribesState.tribes[tribeID].size < DAT_GameState.playerDataArray[playerID].totalSortieMeleeTroops - 1)
             this->syncBehaviourType7UnitTribes(playerID);
 
         int const targetUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;

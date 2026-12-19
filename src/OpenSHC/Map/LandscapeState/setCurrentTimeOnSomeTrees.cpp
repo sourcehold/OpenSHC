@@ -13,7 +13,7 @@ namespace Map {
         for (DAT_CurrentTreeID = 1; DAT_CurrentTreeID < countof(this->trees); DAT_CurrentTreeID++) {
             OpenSHC::Map::Trees::TreeStateEnumShort const state = this->trees[DAT_CurrentTreeID].state;
             if (state != OpenSHC::Map::Trees::TSE_UNUSED && state != OpenSHC::Map::Trees::TSE_TO_BE_REMOVED) {
-                this->trees[DAT_CurrentTreeID].field_0x14 = DAT_00ed31a0;
+                this->trees[DAT_CurrentTreeID].lastAnimationAdvanceTime = DAT_00ed31a0;
             }
         }
     }

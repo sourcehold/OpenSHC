@@ -23,7 +23,7 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 4;
                 }
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType != Units::UT_A_ASSASSIN) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x418 = 0;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].ropeClimbProgress = 0;
                 }
             }
         }

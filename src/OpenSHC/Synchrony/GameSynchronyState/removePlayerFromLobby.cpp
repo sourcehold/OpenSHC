@@ -23,20 +23,20 @@ namespace Synchrony {
         BOOLEnum _inGameMenu = DAT_GameCore.getAreWeInAInGameMenu();
         if ((_inGameMenu) && (playerID != DAT_GameSynchronyState.currentPlayerSlotID)) {
             DAT_GameSynchronyState.DAT_GameCommandParam0 = playerID;
-            DAT_GameSynchronyState.DAT_GameCommandParam1 = this->kickDueToLagStatusUnk;
-            if ((!this->syncStatus) && (!this->saveRelated)) {
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = this->leaveReason;
+            if ((!this->syncStatus) && (!this->isSaveInProgress)) {
                 DAT_GameSynchronyState.queueCommand((Synchrony::GameCommandType)(Synchrony::GCT_SEND_RESYNC_TILEMAPDATA2
                     | Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS));
             } else {
                 DAT_GameSynchronyState.queueCommand(Synchrony::GCT_LEAVE_GAME);
             }
-            this->unknownIncrementBy40_01 += 40;
-            this->unknownPlayerInfo_03[playerID] = 1;
+            this->farAheadGameSpeed += 40;
+            this->isLeavingGame[playerID] = 1;
             return;
         }
         this->DAT_PlayerNames[playerID][0] = '\0';
         this->currentPlayerFullIDArray[playerID] = -1;
-        this->DAT_PlayerSlotArraySomeValue[playerID] = 0;
+        this->isPlayerReady[playerID] = 0;
         DAT_GameSynchronyState.reparseMaps = TRUE;
         DAT_AIVState.hostChecksLobbyAIVAvailability();
         this->isIncludedPlayer[playerID] = FALSE;

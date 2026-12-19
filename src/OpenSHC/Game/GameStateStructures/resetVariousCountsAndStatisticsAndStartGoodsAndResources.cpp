@@ -30,19 +30,19 @@ namespace Game {
             this->playerDataArray[playerID].someCount43 = 0;
             this->playerDataArray[playerID].popularity = this->mapAndTime.startingPopularity * 10;
             this->playerDataArray[playerID].storedPopularityPercent = this->playerDataArray[playerID].popularity;
-            this->playerDataArray[playerID].someCount44 = (short)this->playerDataArray[playerID].popularity;
+            this->playerDataArray[playerID].popularityAtLastSpeech = (short)this->playerDataArray[playerID].popularity;
             this->playerDataArray[playerID].taxesSetting = 3;
             this->playerDataArray[playerID].rationsSetting = 2;
             int const currentPlayerRations
                 = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting;
             this->playerDataArray[playerID].rationsSetting2 = currentPlayerRations;
             this->playerDataArray[playerID].rationsSetting3 = currentPlayerRations;
-            this->playerDataArray[playerID].someCount45 = 1;
-            this->playerDataArray[playerID].someCount46 = 1;
-            this->playerDataArray[playerID].someCount47 = 0;
+            this->playerDataArray[playerID].goodsPopupType = 1;
+            this->playerDataArray[playerID].isSafeFromEnemyTroops = 1;
+            this->playerDataArray[playerID].goodsBannerScrollX = 0;
             this->playerDataArray[playerID].textYOffset = 60;
-            this->playerDataArray[playerID].someCountdown01 = 0;
-            this->playerDataArray[playerID].playerDeathRelated = 0;
+            this->playerDataArray[playerID].goodsDeliveryDelay = 0;
+            this->playerDataArray[playerID].gameEndState = 0;
             this->playerDataArray[playerID].previousBlessedPeoplePercentage = 0;
             this->playerDataArray[playerID].popularityReligionBasedDiv25 = 0;
             this->playerDataArray[playerID].eventPlagueCountdown = 0;
@@ -70,8 +70,8 @@ namespace Game {
             this->playerDataArray[playerID].troopsKilled = 0;
             this->playerDataArray[playerID].troopsLost = 0;
             this->playerDataArray[playerID].weightedLosses = 0;
-            this->playerDataArray[playerID].field_0x40 = 0;
-            this->playerDataArray[playerID].field_0x42 = 0;
+            this->playerDataArray[playerID].isPopularityFallingAnnounced = 0;
+            this->playerDataArray[playerID].isEmigrationAnnounced = 0;
             if (this->mapAndTime.editScenarioExtraOptions != 0) {
                 this->playerDataArray[playerID].taxesSetting = this->mapAndTime.scenarioTaxesSetting;
                 this->playerDataArray[playerID].rationsSetting = this->playerDataArray[playerID].rationsSetting3

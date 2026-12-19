@@ -63,8 +63,8 @@ namespace Map {
                     frame = (char)DAT_BuildingDefinedData.FletcherWorkshopAnimationCycle
                                 [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 } else {
-                    frame = (char)DAT_BuildingDefinedData
-                                .field_0x430c[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                    frame = (char)DAT_BuildingDefinedData.FletcherBowAnimationFramesSolitary
+                                [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 }
                 if (frame <= 0) {
                     animationDone = TRUE;
@@ -91,11 +91,11 @@ namespace Map {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 0) {
                 char frame;
                 if (DAT_GameSynchronyState.currentGameMode != 0) {
-                    frame = (char)DAT_BuildingDefinedData
-                                .field_0x4674[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                    frame = (char)DAT_BuildingDefinedData.FletcherCrossbowAnimationFrames
+                                [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 } else {
-                    frame = (char)DAT_BuildingDefinedData
-                                .field_0x44e4[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                    frame = (char)DAT_BuildingDefinedData.FletcherCrossbowAnimationFramesSolitary
+                                [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 }
                 if (frame <= 0) {
                     animationDone = TRUE;

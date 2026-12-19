@@ -103,14 +103,14 @@ namespace UI {
             this->currentX = left;
             this->currentY = top;
             if (left <= right) {
-                this->moveDirectionXUnk_0x20 = 1;
+                this->stepX_0x20 = 1;
             } else {
-                this->moveDirectionXUnk_0x20 = -1;
+                this->stepX_0x20 = -1;
             }
             if (top <= bottom) {
-                this->moveDirectionYUnk_0x24 = 1;
+                this->stepY_0x24 = 1;
             } else {
-                this->moveDirectionYUnk_0x24 = -1;
+                this->stepY_0x24 = -1;
             }
             if (left > right) {
                 this->drawStartX = right;

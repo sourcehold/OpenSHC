@@ -23,14 +23,14 @@ namespace Map {
                 == 0) {
                 return;
             }
-            DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].someMinimumDistance = 10000;
+            DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].minHackPathCost = 10000;
             for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hack2; ++i) {
                 int const cost
                     = DAT_TileMapState.SEC_PathfindingCostTileMap1105
                           [attackedPlayerID]
                           [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].tile];
-                if (cost < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].someMinimumDistance) {
-                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].someMinimumDistance = cost;
+                if (cost < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].minHackPathCost) {
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].minHackPathCost = cost;
                 }
             }
             DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hack3 = 0;
@@ -45,7 +45,7 @@ namespace Map {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score = 9999;
                 } else {
                     int const minimumDistance
-                        = DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].someMinimumDistance;
+                        = DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].minHackPathCost;
                     if (minimumDistance >= 50) {
                         DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score
                             = 9999;
@@ -85,26 +85,24 @@ namespace Map {
                     DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].townValuesArray[i].score = cost;
                 }
             }
-            DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4 = 10000;
-            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].some1000ArrayIndex_2;
-                ++i) {
+            DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].minGatePathCost = 10000;
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesCount; ++i) {
                 int const cost
                     = DAT_TileMapState.SEC_PathfindingCostTileMap1105
                           [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1]
                                   .currentPlayerID_OR_attackedPlayerID_OR_one]
                           [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].tile];
-                if (cost < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4) {
-                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4 = cost;
+                if (cost < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].minGatePathCost) {
+                    DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].minGatePathCost = cost;
                 }
             }
-            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].some1000ArrayIndex_2;
-                ++i) {
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesCount; ++i) {
                 int const cost
                     = DAT_TileMapState.SEC_PathfindingCostTileMap1105
                           [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1]
                                   .currentPlayerID_OR_attackedPlayerID_OR_one]
                           [DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].tile];
-                if (DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4 > 10) {
+                if (DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].minGatePathCost > 10) {
                     if (cost > 20) {
                         DAT_TroopValueState.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score
                             = 9999;

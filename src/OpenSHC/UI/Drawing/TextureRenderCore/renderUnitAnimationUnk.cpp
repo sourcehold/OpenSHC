@@ -45,7 +45,7 @@ namespace UI {
                 DAT_RenderedUnitOwner = 1;
             }
             // Row 0 plus 256 per colour: indexing the row directly scales by 512 in one shift, the original does not
-            if (this->mbr_0x10 != 0) {
+            if (this->ownerIsPaletteIndex != 0) {
                 playerPalette = this->gmFileHeaderColorpaletteArray[DAT_CurrentlyRenderedSpriteID].colorPalette[0]
                     + DAT_RenderedUnitOwner * 256;
             } else {

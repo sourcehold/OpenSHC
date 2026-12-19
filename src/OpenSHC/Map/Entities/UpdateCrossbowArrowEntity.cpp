@@ -11,11 +11,11 @@ namespace Map {
     {
         DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
             = DAT_EntityState.entityArray[DAT_CurrentEntityID].rotationFrameIndex * 16
-            + DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset
+            + DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2Base
             + DAT_EntityState.entityArray[DAT_CurrentEntityID].screenDirection;
-        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround != 0) {
-            DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround -= 1;
-            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround <= 0) {
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter != 0) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter -= 1;
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter <= 0) {
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = 7;
             }
         }

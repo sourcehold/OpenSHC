@@ -32,13 +32,13 @@ namespace Map {
                     this->buildings[i].owner = param_2;
                     swapped = TRUE;
                     if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-                        this->buildings[i].playerColorUnk = param_2;
+                        this->buildings[i].renderColorPlayerID = param_2;
                     }
                 } else if (this->buildings[i].owner == param_2) {
                     this->buildings[i].owner = param_1;
                     swapped = TRUE;
                     if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-                        this->buildings[i].playerColorUnk = param_1;
+                        this->buildings[i].renderColorPlayerID = param_1;
                     }
                 }
             }

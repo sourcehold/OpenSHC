@@ -123,7 +123,7 @@ namespace Map {
                             continue;
                         }
                         if (DAT_TileMapState.BuildingLayer[neighbour] != 0
-                            && DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[neighbour]].unknownFlag4
+                            && DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[neighbour]].isFortification
                                 != 0) {
                             continue;
                         }

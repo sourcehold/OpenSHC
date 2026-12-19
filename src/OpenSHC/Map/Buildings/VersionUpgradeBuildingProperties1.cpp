@@ -43,8 +43,8 @@ namespace Map {
                 DAT_BuildingsState.buildings[buildingID].gfxOffset2
                     = DAT_BuildingDefinedData.Building_Sprite_ID_Array_2[buildingType];
                 DAT_BuildingsState.buildings[buildingID].gfxOffset3 = DAT_BuildingDefinedData.GFXOffsets3[buildingType];
-                DAT_BuildingsState.buildings[buildingID].unknownFlag4
-                    = DAT_BuildingDefinedData.BuildingFlag4Defaults[buildingType].byteValue;
+                DAT_BuildingsState.buildings[buildingID].isFortification
+                    = DAT_BuildingDefinedData.BuildingIsFortificationDefaults[buildingType].byteValue;
                 DAT_BuildingsState.buildings[buildingID].spriteOffetX
                     = DAT_BuildingDefinedData.SpriteOffsets1[buildingType][0][0];
                 DAT_BuildingsState.buildings[buildingID].spriteOffetY

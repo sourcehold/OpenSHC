@@ -61,7 +61,7 @@ namespace UI {
             // the menu fades in or out over time
             if (DAT_00b960dc != 0 && !DAT_GameSynchronyState.reparseMaps) {
                 int const elapsed = now - DWORD_00b95b1c;
-                DAT_GameCore.hasMenuRenderedUnk = 1;
+                DAT_GameCore.isMenuFading = 1;
                 if ((int)DAT_00b960dc < 0) {
                     DAT_ButtonBackgroundBlendStrength += elapsed / -40;
                     if (DAT_ButtonBackgroundBlendStrength <= 0) {
@@ -218,9 +218,9 @@ namespace UI {
                             DAT_GameSynchronyState.mapBalanceArray[mapID] = DAT_GameCore.savedMapBalance;
                             DAT_GameSynchronyState.mapU4Int0_2Array[mapID] = DAT_GameCore.mapU4Int0_2;
                             if (DAT_GameCore.mapPlayerCount >= playerCount) {
-                                DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[mapID] = 1;
+                                DAT_GameSynchronyState.mapAvailabilityArray[mapID] = 1;
                             } else {
-                                DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[mapID] = -1;
+                                DAT_GameSynchronyState.mapAvailabilityArray[mapID] = -1;
                             }
                             DAT_GameSynchronyState.DAT_GameCommandParam0 = mapID;
                             if (DAT_GameSynchronyState.isHost) {

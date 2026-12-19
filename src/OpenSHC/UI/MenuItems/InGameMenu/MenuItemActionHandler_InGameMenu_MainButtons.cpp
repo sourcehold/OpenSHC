@@ -78,34 +78,32 @@ namespace UI {
                 return;
             }
             if (buttonID == -2) {
-                if (DAT_GameSynchronyState.syncStatus == 0 && DAT_GameSynchronyState.saveRelated == 0
+                if (DAT_GameSynchronyState.syncStatus == 0 && DAT_GameSynchronyState.isSaveInProgress == 0
                     && DAT_GameCore.gamePausedLogical == 0
                     && (DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU
                         || (DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                             && DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_MERCENARYPOST))
                     && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID
                         == 0
-                    && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
-                        == 0) {
+                    && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState == 0) {
                     DAT_WallAndPitchState.confirmAndQueueDestructionCommand();
                 }
             } else if (buttonID == -3) {
-                if (DAT_GameSynchronyState.syncStatus == 0 && DAT_GameSynchronyState.saveRelated == 0
+                if (DAT_GameSynchronyState.syncStatus == 0 && DAT_GameSynchronyState.isSaveInProgress == 0
                     && DAT_GameCore.gamePausedLogical == 0
                     && (DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU
                         || (DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
                             && DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_MERCENARYPOST))
                     && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID
                         == 0
-                    && (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
-                            == 0
+                    && (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState == 0
                         || (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                             && DAT_GameState.mapAndTime.gameOver == DAT_GameSynchronyState.currentPlayerSlotID))) {
                     OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_ToolbarButtonPressed(
                         OpenSHC::Map::M_MAPPER_DELETE);
                 }
             } else if (buttonID == -5) {
-                if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated == 0) {
+                if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState == 0) {
                     DAT_GameCore.gameSuspended = 1;
                     DAT_VideoBikQueue.storedMessages_0x924 = 0;
                     DAT_SoundSystemState.endSpeechStreamsAndResetLoopFlags();
@@ -209,7 +207,7 @@ namespace UI {
                         DAT_GameCore.buildingandstatusmenuMenuTabToSwitchTo = statusTab;
                         DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
                         DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
-                        DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
+                        DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
                         DAT_BuildingsState.newSelectedBuildingID = 0;
                         DAT_BuildingsState.newSelectedUnitID = 0;
                         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL
@@ -231,7 +229,7 @@ namespace UI {
                         DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = buttonID;
                         DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
                         DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
-                        DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
+                        DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
                         switch (buttonID) {
                         case OpenSHC::UI::Enums::BMTT_CASTLE:
                             DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7B);

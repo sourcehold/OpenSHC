@@ -120,7 +120,7 @@ namespace Map {
                 entityType = ET_ARROW_AND_DEFAULT;
             } else if (entityType == ET_FIREBALLISTA) {
                 isBurningUnk = TRUE;
-                this->entityArray[entityID].field_0xd0 = 1;
+                this->entityArray[entityID].isFireBallistaBolt = 1;
                 entityType = ET_BALLISTA;
             } else {
                 if (entityType == ET_FIRETHROWER || entityType == ET_FIRETHROWER_UNTARGETED) {
@@ -189,9 +189,9 @@ namespace Map {
             }
             dword const spawnTime = DAT_GameCore.mapTimeInTicks;
             this->entityArray[entityID].targetY = (short)targetY;
-            this->entityArray[entityID].unitID_OR_seaGullID = (short)unitID;
+            this->entityArray[entityID].shooterUnitID_OR_seagullID = (short)unitID;
             this->entityArray[entityID].targetZ = (short)targetZUnk;
-            this->entityArray[entityID].field_0x34 = spawnTime;
+            this->entityArray[entityID].spawnTick = spawnTime;
             this->entityArray[entityID].unitID = (short)variant;
             this->entityArray[entityID].owner = (short)ownerPlayerID;
             this->entityArray[entityID].microX = (short)microX;
@@ -212,23 +212,23 @@ namespace Map {
             this->entityArray[entityID].orientation = DAT_DirectionAlgorithmState.orientation;
             // fixme: both arms store 0, but the original tests the game mode; one plain store drops that test
             if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
-                this->entityArray[entityID].colorUnk = 0;
+                this->entityArray[entityID].renderColorPlayerID = 0;
             } else {
-                this->entityArray[entityID].colorUnk = 0;
+                this->entityArray[entityID].renderColorPlayerID = 0;
             }
             if (entityType == ET_FLAG_1 || entityType == ET_FLAG_4 || entityType == ET_FLAG_2
                 || entityType == ET_FLAG_3) {
-                this->entityArray[entityID].colorUnk = ownerColorUnk;
+                this->entityArray[entityID].renderColorPlayerID = ownerColorUnk;
             }
             this->setProjectileEntityValues2(entityID, entityType);
             if (this->entityArray[entityID].rng_2 != 0) {
                 this->entityArray[entityID].gmID = 145;
             }
-            this->entityArray[entityID].field_0x12 = 0;
-            this->entityArray[entityID].unknownAnimationFrameRelated = 0;
+            this->entityArray[entityID].animationTickCounter = 0;
+            this->entityArray[entityID].animationFrame = 0;
             if (entityType == ET_DUST_CLOUD) {
                 if (variant == 1) {
-                    this->entityArray[entityID].unknownAnimationFrameRelated = 200;
+                    this->entityArray[entityID].animationFrame = 200;
                 }
             }
             if (entityType == ET_UNKNOWN_8) {
@@ -242,7 +242,7 @@ namespace Map {
                     this->entityArray[entityID].rng_2 = SEC_RNG.currentNumber2 % 100 + 120;
                 } else if (entityType == ET_UNKNOWN_31) {
                     if (unitID != 0) {
-                        this->entityArray[entityID].unkOne_1 = 2;
+                        this->entityArray[entityID].ticksPerAnimationFrame = 2;
                     }
                 } else if (entityType == ET_HEADS_ON_SPIKES) {
                     this->entityArray[entityID].rng_2 = SEC_RNG.currentNumber2 % 500 + 300;

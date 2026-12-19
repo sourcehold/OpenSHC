@@ -24,7 +24,7 @@ namespace Map {
         int size = 0;
         int index = 0;
         if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE
-            || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            || DAT_ViewportRenderState.validTiles[y * MC_MAP_XY_LIMIT + x] == 0) {
             return;
         }
         this->buildingPlacementFail = FALSE;

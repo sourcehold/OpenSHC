@@ -202,16 +202,16 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
         } else {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
             }
             if (DAT_BuildingDefinedData
-                    .BreweryAnimationFrames6[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock]
+                    .BreweryAnimationFrames6[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame]
                 <= 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
                 = DAT_BuildingDefinedData
-                      .BreweryAnimationFrames6[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock]
+                      .BreweryAnimationFrames6[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame]
                 + 48;
         }
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationTickCounter += 1;

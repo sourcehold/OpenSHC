@@ -60,8 +60,8 @@ namespace Map {
                 }
                 char frame;
                 if (DAT_GameSynchronyState.currentGameMode == 0) {
-                    frame = (char)DAT_BuildingDefinedData
-                                .field_0x54cc[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                    frame = (char)DAT_BuildingDefinedData.PoleturnersWorkshopAnimationFrames4Solitary
+                                [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 } else {
                     frame = (char)DAT_BuildingDefinedData.PoleturnersWorkshopAnimationFrames4
                                 [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
@@ -130,8 +130,8 @@ namespace Map {
                 }
                 char frame;
                 if (DAT_GameSynchronyState.currentGameMode == 0) {
-                    frame = (char)DAT_BuildingDefinedData
-                                .field_0x53bc[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                    frame = (char)DAT_BuildingDefinedData.PoleturnersWorkshopAnimationFrames2Solitary
+                                [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 } else {
                     frame = (char)DAT_BuildingDefinedData.PoleturnersWorkshopAnimationFrames2
                                 [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];

@@ -27,8 +27,8 @@ namespace Map {
             for (int entityID = 1; entityID < this->maxEntityCount; entityID++) {
                 if (this->entityArray[entityID].logicalState != OpenSHC::Map::Entities::Enums::ELS_ACTIVE
                     || this->entityArray[entityID].entityType != OpenSHC::Map::Entities::ET_COW_POISON_CLOUD
-                    || this->entityArray[entityID].unknownAnimationFrameRelated > 1000
-                    || this->entityArray[entityID].unknownDistanceRelatedValue != 0) {
+                    || this->entityArray[entityID].animationFrame > 1000
+                    || this->entityArray[entityID].nearbyClaimedCloudID != 0) {
                     continue;
                 }
                 short claimingHealerID = this->entityArray[entityID].unitID_healer;

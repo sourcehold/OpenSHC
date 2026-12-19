@@ -27,15 +27,15 @@ namespace UI {
         }
         DAT_ARRAY_00ec0348[freeIndex].xSpace = xSpace;
         DAT_ARRAY_00ec0348[freeIndex].blendStrength = 0.0f;
-        DAT_ARRAY_00ec0348[freeIndex].field_0x20 = field20Unk;
+        DAT_ARRAY_00ec0348[freeIndex].fontSize = field20Unk;
         DAT_ARRAY_00ec0348[freeIndex].x = x;
         DAT_ARRAY_00ec0348[freeIndex].y = y;
         DAT_ARRAY_00ec0348[freeIndex].width = width;
-        DAT_ARRAY_00ec0348[freeIndex].field_0x24 = field24Unk;
+        DAT_ARRAY_00ec0348[freeIndex].isSingleLine = field24Unk;
         DAT_ARRAY_00ec0348[freeIndex].type = elementType;
         DAT_ARRAY_00ec0348[freeIndex].fadeMode = fadeMode;
-        DAT_ARRAY_00ec0348[freeIndex].field_0x28 = field28Unk;
-        DAT_ARRAY_00ec0348[freeIndex].field_0x1c = 7;
+        DAT_ARRAY_00ec0348[freeIndex].textColorType = field28Unk;
+        DAT_ARRAY_00ec0348[freeIndex].layer = 7;
         if (fadeMode == Enums::CFM_FADE_IN) {
             DAT_ARRAY_00ec0348[freeIndex].blendStrength = 31.0f;
         } else if (fadeMode == Enums::CFM_FADE_OUT) {

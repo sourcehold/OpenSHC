@@ -27,16 +27,16 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004084A0
         BOOLEnum EntityState::moveProjectileEntity(int entityID)
         {
-            double speed = this->entityArray[entityID].speedUnk;
+            double speed = this->entityArray[entityID].flightTime;
             double const vCos = this->entityArray[entityID].vCos;
             double const vSin = this->entityArray[entityID].vSin;
             int height = this->entityArray[entityID].height - this->entityArray[entityID].startingHeight;
             int heightStep = 0;
-            if (this->entityArray[entityID].someCounter_OR_hitGround != 0) {
+            if (this->entityArray[entityID].impactCountdown_OR_burnCounter != 0) {
                 return FALSE;
             }
             if (this->entityArray[entityID].pathAxisCase == 0) {
-                this->entityArray[entityID].someCounter_OR_hitGround = 40;
+                this->entityArray[entityID].impactCountdown_OR_burnCounter = 40;
             }
             double const distance = vCos * speed;
             double const rise = vSin * speed - speed * speed * 4.906;
@@ -44,15 +44,15 @@ namespace Map {
             int const targetHeight = (long)(rise * 2.0);
             double angle;
             if (speed != 0) {
-                speed -= this->entityArray[entityID]._elapsedTimeOrGravityAccumulator;
+                speed -= this->entityArray[entityID].flightTimeStep;
                 angle = atan((rise - (vSin * speed - speed * speed * 4.906)) / (distance - vCos * speed) * 3.0) * 180.0
                     / 3.1415926535;
             } else {
                 angle = this->entityArray[entityID].startingAngle;
             }
-            this->entityArray[entityID].graphicRotationUnk = (long)angle;
-            this->entityArray[entityID].speedUnk
-                = this->entityArray[entityID]._elapsedTimeOrGravityAccumulator + this->entityArray[entityID].speedUnk;
+            this->entityArray[entityID].currentAngle = (long)angle;
+            this->entityArray[entityID].flightTime
+                = this->entityArray[entityID].flightTimeStep + this->entityArray[entityID].flightTime;
             int const remaining = dx - this->entityArray[entityID].travelledDistance;
             if (remaining != 0) {
                 heightStep = (targetHeight - height) / remaining;
@@ -77,7 +77,7 @@ namespace Map {
                     return TRUE;
                 }
                 this->calculateEntityDrawOffset(entityID);
-                if (this->entityArray[entityID].someCounter_OR_hitGround != 0) {
+                if (this->entityArray[entityID].impactCountdown_OR_burnCounter != 0) {
                     break;
                 }
             }
@@ -91,8 +91,8 @@ namespace Map {
                     if (this->entityArray[entityID].height <= 0) {
                         int const microY = this->entityArray[entityID].microY;
                         int const microX = this->entityArray[entityID].microX;
-                        this->entityArray[entityID].someMicroY = 0;
-                        this->entityArray[entityID].someMicroX = 0;
+                        this->entityArray[entityID].microStepY = 0;
+                        this->entityArray[entityID].microStepX = 0;
                         this->entityArray[entityID].height = 0;
                         this->spawnProjectileEntity(0, 0, 0, microX, microY, 0, microX, microY, 0, ET_UNKNOWN_31, 0);
                         DAT_SFXState.playSFXAtLocation(this->entityArray[entityID].xPosition,

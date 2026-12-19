@@ -49,8 +49,8 @@ namespace Map {
         this->setMiscDisplayLayer(buildingID);
         this->updatePathLinkagesForBuilding(buildingID);
 
-        x += DAT_TerrainDefinedData.field_0x19c[partIndex].x;
-        y += DAT_TerrainDefinedData.field_0x19c[partIndex].y;
+        x += DAT_TerrainDefinedData.OilSmelter_BuildingPartsOffsets[partIndex].x;
+        y += DAT_TerrainDefinedData.OilSmelter_BuildingPartsOffsets[partIndex].y;
         tileBuildingID = DAT_BuildingsState.setupBuildingData(
             playerID, x, y, averageHeight, OpenSHC::Map::Buildings::BT_CAMPFIRE, 4, playerID, 15);
         buildingID = tileBuildingID;

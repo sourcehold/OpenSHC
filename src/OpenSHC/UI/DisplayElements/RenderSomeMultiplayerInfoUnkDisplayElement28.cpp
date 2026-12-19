@@ -37,27 +37,25 @@ namespace UI {
                 posY += 65;
             }
             // Nested, not early returns (early returns: quick_diff 0.9395 -> 0.6573)
-            if (DAT_GameSynchronyState.DAT_SomeTime == 0) {
+            if (DAT_GameSynchronyState.lagNotificationTime == 0) {
                 if (DAT_GameSynchronyState.isHost) {
-                    if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_GameSynchronyState.laggingPlayerIDUnk]
-                        == -1) {
-                        DAT_GameSynchronyState.DAT_SomeTime = currentTime;
+                    if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_GameSynchronyState.laggingPlayerID] == -1) {
+                        DAT_GameSynchronyState.lagNotificationTime = currentTime;
                         // "Timed Out"
                         DAT_GameSynchronyState.lagNotificationCode = 65;
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_99);
                     } else if (currentTime
-                            - DAT_GameSynchronyState.connectionLagInfoArray[DAT_GameSynchronyState.laggingPlayerIDUnk]
-                                .time
+                            - DAT_GameSynchronyState.connectionLagInfoArray[DAT_GameSynchronyState.laggingPlayerID].time
                         <= 10000) {
-                        DAT_GameSynchronyState.DAT_SomeTime = currentTime;
+                        DAT_GameSynchronyState.lagNotificationTime = currentTime;
                         // "Back in the Game!"
                         DAT_GameSynchronyState.lagNotificationCode = 67;
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_99);
                     }
                 }
-            } else if (currentTime - DAT_GameSynchronyState.DAT_SomeTime > 2000) {
-                DAT_GameSynchronyState.DAT_SomeTime = 0;
-                DAT_GameSynchronyState.laggingPlayerIDUnk = 0;
+            } else if (currentTime - DAT_GameSynchronyState.lagNotificationTime > 2000) {
+                DAT_GameSynchronyState.lagNotificationTime = 0;
+                DAT_GameSynchronyState.laggingPlayerID = 0;
                 OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                     OpenSHC::UI::Enums::DEID_SOME_MULTIPLAYER_INFO_Unk_28, 0);
                 return;
@@ -68,13 +66,13 @@ namespace UI {
             int const textY = posY + 20;
             int const textX = posX - 190;
             DAT_TextManagerObject.renderTextToScreen(
-                DAT_GameSynchronyState.finalResults.names[DAT_GameSynchronyState.laggingPlayerIDUnk], textX, textY,
+                DAT_GameSynchronyState.finalResults.names[DAT_GameSynchronyState.laggingPlayerID], textX, textY,
                 OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
             // ": Not Responding", after the name
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 64),
                 textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
-            if (DAT_GameSynchronyState.DAT_SomeTime == 0) {
+            if (DAT_GameSynchronyState.lagNotificationTime == 0) {
                 DAT_ButtonX = posX;
                 DAT_ButtonY = posY + 52;
                 DAT_ButtonW = 180;
@@ -83,7 +81,7 @@ namespace UI {
                     // Seconds until the player is dropped (60 s after their last message), shown as 50 at most
                     int secondsLeft = 60
                         - (currentTime
-                              - DAT_GameSynchronyState.connectionLagInfoArray[DAT_GameSynchronyState.laggingPlayerIDUnk]
+                              - DAT_GameSynchronyState.connectionLagInfoArray[DAT_GameSynchronyState.laggingPlayerID]
                                   .time)
                             / 1000;
                     if (secondsLeft > 50) {
@@ -107,7 +105,7 @@ namespace UI {
                         if (!DAT_MouseState.leftClickStart) {
                             return;
                         }
-                        DAT_GameSynchronyState.DAT_SomeTime = timeGetTime();
+                        DAT_GameSynchronyState.lagNotificationTime = timeGetTime();
                         // "Ejected"
                         DAT_GameSynchronyState.lagNotificationCode = 66;
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_99);

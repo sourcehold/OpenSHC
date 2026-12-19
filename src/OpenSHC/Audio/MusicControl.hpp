@@ -20,7 +20,7 @@ namespace Audio {
         int volumeLevel; // 0x00000008 length: 4
         int musicTracker; // 0x0000000C length: 4
         int troopValueLevel; // 0x00000010 length: 4
-        int incrementorUpTo4; // 0x00000014 length: 4
+        int battleMusicVariation; // 0x00000014 length: 4
         int battleEndHandled; // 0x00000018 length: 4
         int field_0x1c; // 0x0000001C length: 4
 

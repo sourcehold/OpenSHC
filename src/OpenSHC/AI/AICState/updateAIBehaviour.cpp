@@ -21,7 +21,7 @@ namespace AI {
         for (int playerID = 1; playerID < countof(DAT_GameState.playerDataArray); playerID++) {
             if (DAT_GameState.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
                 continue;
-            if (DAT_GameState.playerDataArray[playerID].playerDeathRelated != 0)
+            if (DAT_GameState.playerDataArray[playerID].gameEndState != 0)
                 continue;
             if (DAT_GameState.playerDataArray[playerID].lordKilledByPlayerID != 0)
                 continue;
@@ -57,14 +57,14 @@ namespace AI {
                     DAT_GameState.playerDataArray[playerID].aiRequestDelay--;
                 if (DAT_GameState.playerDataArray[playerID].nervousBikCountdown != 0)
                     DAT_GameState.playerDataArray[playerID].nervousBikCountdown--;
-                if (DAT_GameState.playerDataArray[playerID].someAiCountdown3 != 0)
-                    DAT_GameState.playerDataArray[playerID].someAiCountdown3--;
-                if (DAT_GameState.playerDataArray[playerID].someAiCountdown4 != 0)
-                    DAT_GameState.playerDataArray[playerID].someAiCountdown4--;
-                if (DAT_GameState.playerDataArray[playerID].someAiCountdown5 != 0)
-                    DAT_GameState.playerDataArray[playerID].someAiCountdown5--;
-                if (DAT_GameState.playerDataArray[playerID].someAiCountdown6 != 0)
-                    DAT_GameState.playerDataArray[playerID].someAiCountdown6--;
+                if (DAT_GameState.playerDataArray[playerID].anger2BikCooldown != 0)
+                    DAT_GameState.playerDataArray[playerID].anger2BikCooldown--;
+                if (DAT_GameState.playerDataArray[playerID].victory2BikCooldown != 0)
+                    DAT_GameState.playerDataArray[playerID].victory2BikCooldown--;
+                if (DAT_GameState.playerDataArray[playerID].nervous1BikCooldown != 0)
+                    DAT_GameState.playerDataArray[playerID].nervous1BikCooldown--;
+                if (DAT_GameState.playerDataArray[playerID].requestHelpBikCooldown != 0)
+                    DAT_GameState.playerDataArray[playerID].requestHelpBikCooldown--;
             }
 
             if (DAT_GameState.mapAndTime.monthTicks == playerID) {

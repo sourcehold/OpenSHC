@@ -49,14 +49,14 @@ namespace Game {
         dword menuRenderMoment; // 0x00000008 length: 4
         MenuViewTypeInt currentMenuViewType; // 0x0000000C length: 4
         ActiveMenuTab activeMenuTab; // 0x00000010 length: 4
-        dword unknownAlwaysZero01; // 0x00000014 length: 4
+        dword activeMenuOptionValue; // 0x00000014 length: 4
         MenuViewTypeInt menuViewToSwitchTo; // 0x00000018 length: 4
         ActiveMenuTab menuTabToSwitchTo; // 0x0000001C length: 4
         dword field_0x20; // 0x00000020 length: 4
         ActiveMenuTab buildmenuMenuTabToSwitchTo; // 0x00000024 length: 4
         dword buildingandstatusmenuMenuTabToSwitchTo; // 0x00000028 length: 4
         ActiveMenuTab landscapingmenuMenuTabToSwitchTo; // 0x0000002C length: 4
-        dword field_0x30; // 0x00000030 length: 4
+        dword buildMenuReturnTabType; // 0x00000030 length: 4
         ActiveMenuTab secondaryActiveMenuTabToSwitchTo; // 0x00000034 length: 4
         BuildMenuTabTypeInt tabTypeSiegeSubset; // 0x00000038 length: 4
         int historicCampaignNumber; // 0x0000003C length: 4
@@ -68,21 +68,21 @@ namespace Game {
         dword section1066; // 0x00000060 length: 4
         dword gameSuspended; // 0x00000064 length: 4
         GameMode2Int gameMode_2; // 0x00000068 length: 4
-        int field_0x6c; // 0x0000006C length: 4
+        int isTestingEditorMap; // 0x0000006C length: 4
         dword specialMultiplayerState; // 0x00000070 length: 4
-        dword field_0x74; // 0x00000074 length: 4
+        dword isMissionSelectedFromMenu; // 0x00000074 length: 4
         int mapU4Int1; // 0x00000078 length: 4
         int mapU4Int1_2; // 0x0000007C length: 4
         int viewedKeepIndex; // 0x00000080 length: 4
         int battleLevel; // 0x00000084 length: 4
-        dword cowPoisonTrackerUnk; // 0x00000088 length: 4
-        int someSoundMatchTime_1; // 0x0000008C length: 4
-        dword field_0x90; // 0x00000090 length: 4
+        dword battleIntensityAccumulator; // 0x00000088 length: 4
+        int lastBattleLevelUpdateTick; // 0x0000008C length: 4
+        dword jesterSelectCount; // 0x00000090 length: 4
         int battleLevel2; // 0x00000094 length: 4
         uint mapTimeInTicks; // 0x00000098 length: 4
         dword section1127; // 0x0000009C length: 4
-        dword field_0xa0; // 0x000000A0 length: 4
-        BOOLEnum currentlyInGameUnk_0xa4; // 0x000000A4 length: 4
+        dword mapTimeInTicksAtLoad; // 0x000000A0 length: 4
+        BOOLEnum isInGame; // 0x000000A4 length: 4
         int gameSpeedMultiplicator; // 0x000000A8 length: 4
         dword performedGameTicksThisLoop; // 0x000000AC length: 4
         dword gameTicksThisLoop; // 0x000000B0 length: 4
@@ -105,29 +105,29 @@ namespace Game {
         int missionDifficulty_0; // 0x000000F4 length: 4
         dword field_0xf8; // 0x000000F8 length: 4
         BOOLEnum solitaryAllBuildingsAreFree; // 0x000000FC length: 4
-        int field_0x100; // 0x00000100 length: 4
+        int lastMarketMenuTabType; // 0x00000100 length: 4
         dword field_0x104; // 0x00000104 length: 4
-        dword field_0x108; // 0x00000108 length: 4
-        dword unknownAlwaysZero; // 0x0000010C length: 4
+        dword showMissingWorkerIcons; // 0x00000108 length: 4
+        dword forceCurrentPlayerWin; // 0x0000010C length: 4
         dword jokeChickenSpam; // 0x00000110 length: 4
         int showTextMessageInsteadOfEdit; // 0x00000114 length: 4
         BOOLEnum isNameEntryActive; // 0x00000118 length: 4
         DWORD nameEntryStartTime; // 0x0000011C length: 4
         byte unused_0x120[8]; // 0x00000120 length: 8
         int scribeAnimationFrameCopy; // 0x00000128 length: 4
-        int taxesSettingUnk; // 0x0000012C length: 4
+        int scribeAnimationSequence; // 0x0000012C length: 4
         int scribeAnimationPhase; // 0x00000130 length: 4
         int scribeAnimationFrame; // 0x00000134 length: 4
         int scribeAnimationFrame2; // 0x00000138 length: 4
-        int taxestimeUnk; // 0x0000013C length: 4
+        int scribeAnimationStepTime; // 0x0000013C length: 4
         byte unused_0x140[4]; // 0x00000140 length: 4
         int popularityMessagePage; // 0x00000144 length: 4
         int popularityMessagePageCount; // 0x00000148 length: 4
         BOOLEnum isBinkVideoPlaying; // 0x0000014C length: 4
         dword section1095; // 0x00000150 length: 4
         dword newPlayerID; // 0x00000154 length: 4
-        dword hasMenuRenderedUnk; // 0x00000158 length: 4
-        dword field_0x15c; // 0x0000015C length: 4
+        dword isMenuFading; // 0x00000158 length: 4
+        dword isRightClickViewChanged; // 0x0000015C length: 4
         int xbowProducible_logic; // 0x00000160 length: 4
         int pikeProducible_logic; // 0x00000164 length: 4
         int swordProducible_logic; // 0x00000168 length: 4
@@ -165,9 +165,9 @@ namespace Game {
         int canBeginMainLoop; // 0x00001DA4 length: 4
         int twohundred; // 0x00001DA8 length: 4
         byte unused_0x1dac[4]; // 0x00001DAC length: 4
-        MenuItemActionHandler* menuType7_MenuItemClickHandlerUnk; // 0x00001DB0 length: 4
-        int numOfAIsWithCastleUnk; // 0x00001DB4 length: 4
-        int arrayOfLordIdsWithAIVsUnk[16]; // 0x00001DB8 length: 64
+        MenuItemActionHandler* menuSwitchHandler; // 0x00001DB0 length: 4
+        int numberOfAIsWithAIV; // 0x00001DB4 length: 4
+        int aiIDsWithAIV[16]; // 0x00001DB8 length: 64
         int furthestSkirmishTrailMission; // 0x00001DF8 length: 4
         int skirmishTrailMonthsTakenOrChicken[50]; // 0x00001DFC length: 200
         int skirmishTrailStartDateInMonths[50]; // 0x00001EC4 length: 200
@@ -190,11 +190,11 @@ namespace Game {
         int extremeTrailStartDateMonths; // 0x000022DC length: 4
         dword field_0x22e0; // 0x000022E0 length: 4
         int extremeTrailProgress; // 0x000022E4 length: 4
-        int lordIconUnk; // 0x000022E8 length: 4
+        int lordIcon; // 0x000022E8 length: 4
         int lordIcons[9]; // 0x000022EC length: 36
         byte unused_0x2310[4]; // 0x00002310 length: 4
-        int selectedLordTypeUnk; // 0x00002314 length: 4
-        int selectedLordType_2Unk; // 0x00002318 length: 4
+        int selectedLordType; // 0x00002314 length: 4
+        int missionLordType; // 0x00002318 length: 4
         int selectedLordTypes[9]; // 0x0000231C length: 36
         dword field_0x2340; // 0x00002340 length: 4
         dword gamePausedLogical; // 0x00002344 length: 4
@@ -205,13 +205,13 @@ namespace Game {
         int viewportFocusBeforeKeepHotkey; // 0x00002358 length: 4
         int viewportFocusBeforeArmoryHotkey; // 0x0000235C length: 4
         int viewportFocusBeforeEngineersGuildHotkey; // 0x00002360 length: 4
-        int field_0x2364; // 0x00002364 length: 4
+        int viewportFocusBeforeTunnelersGuildHotkey; // 0x00002364 length: 4
         BOOLEnum genieVoiceActive; // 0x00002368 length: 4
         uint timeSum_2; // 0x0000236C length: 4
         dword gameDuration; // 0x00002370 length: 4
         byte tacticalPowersDisplayFlag; // 0x00002374 length: 1
         byte unusedOption1; // 0x00002375 length: 1
-        byte isVictoryOrDefeatUnk; // 0x00002376 length: 1
+        byte isVictoryPending; // 0x00002376 length: 1
         byte skipStoreSKMasters; // 0x00002377 length: 1
         byte altRToggleMinimapHideWildlife; // 0x00002378 length: 1
         byte unused_0x2379[3]; // 0x00002379 length: 3

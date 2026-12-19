@@ -23,7 +23,7 @@ namespace Audio {
             DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 5;
             DAT_SoundEffectsHelperData1.SEC_Section1079.battleEndHandled = 0;
             DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel = troopValueLevel;
-            DAT_SoundEffectsHelperData1.DAT_SomeSoundTime2 = timeGetTime();
+            DAT_SoundEffectsHelperData1.lastTroopValueCheckTime = timeGetTime();
 
             if (troopValueLevel != 2) {
                 if (DAT_TroopValueState.attackInfo.pendingAttackWaveCount == 0) {
@@ -50,10 +50,10 @@ namespace Audio {
                     troopValueLevel = 0;
                     DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel = 0;
                     DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel
-                        = DAT_SoundEffectsHelperData1.SEC_Section1079.incrementorUpTo4;
+                        = DAT_SoundEffectsHelperData1.SEC_Section1079.battleMusicVariation;
                 } else if (DAT_SoundEffectsHelperData1.DAT_Music_TotalTroopValue < 250) {
-                    if ((DAT_SoundEffectsHelperData1.SEC_Section1079.incrementorUpTo4 == 1)
-                        || (DAT_SoundEffectsHelperData1.SEC_Section1079.incrementorUpTo4 == 3)) {
+                    if ((DAT_SoundEffectsHelperData1.SEC_Section1079.battleMusicVariation == 1)
+                        || (DAT_SoundEffectsHelperData1.SEC_Section1079.battleMusicVariation == 3)) {
                         troopValueLevel = 0;
                         DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel = 0;
                         DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel = 5;
@@ -104,11 +104,11 @@ namespace Audio {
                 }
             }
 
-            ++DAT_SoundEffectsHelperData1.SEC_Section1079.incrementorUpTo4;
-            if (4 < DAT_SoundEffectsHelperData1.SEC_Section1079.incrementorUpTo4) {
-                DAT_SoundEffectsHelperData1.SEC_Section1079.incrementorUpTo4 = 1;
+            ++DAT_SoundEffectsHelperData1.SEC_Section1079.battleMusicVariation;
+            if (4 < DAT_SoundEffectsHelperData1.SEC_Section1079.battleMusicVariation) {
+                DAT_SoundEffectsHelperData1.SEC_Section1079.battleMusicVariation = 1;
             }
-            if (this->sec_Section1055_0x3274 != 0) {
+            if (this->playingMusicID != 0) {
                 this->setSomeSoundTime();
             }
 
@@ -143,7 +143,7 @@ namespace Audio {
                 if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
                     this->endSoundStream(enums::SND_STR_MUSIC);
                     this->musicFadeState = 0;
-                    this->sec_Section1055_0x3274 = 0;
+                    this->playingMusicID = 0;
                     if (DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel != 1) {
                         DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker = 1;
                         this->setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_BATTLE_L2_GLORY1);
@@ -156,7 +156,7 @@ namespace Audio {
                     DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker = 1;
                     this->endSoundStream(enums::SND_STR_MUSIC);
                     this->musicFadeState = 0;
-                    this->sec_Section1055_0x3274 = 0;
+                    this->playingMusicID = 0;
                     DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel = 2;
                     this->setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_BATTLE_L2_GLORY1);
                 }

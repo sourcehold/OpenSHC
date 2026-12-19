@@ -28,14 +28,14 @@ namespace Map {
         UnitStateShort const state = DAT_UnitsState.units[unitID].state.generic;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.commitUnitLocation(unitID);
             if (DAT_UnitsState.units[trader].state.generic == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
                 return;
             }
             if (DAT_UnitsState.units[trader].state.generic == OpenSHC::Map::Units::States::US_IDLEUnk) {
-                DAT_UnitsState.setDestinationForUnit(unitID, DAT_UnitsState.units[trader].destinationX_2Unk,
-                    DAT_UnitsState.units[trader].destinationY_2Unk, 0);
+                DAT_UnitsState.setDestinationForUnit(unitID, DAT_UnitsState.units[trader].requestedDestinationX,
+                    DAT_UnitsState.units[trader].requestedDestinationY, 0);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker = 20;
                 return;
@@ -57,7 +57,7 @@ namespace Map {
         if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
             DAT_UnitsState.clearHiddenFlagAndUpdatePosition(unitID);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
@@ -76,8 +76,8 @@ namespace Map {
         }
         if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
             DAT_UnitsState.units[unitID].gfxNumber = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
-            if (DAT_GameState.mapAndTime.traderRelated2 == 1) {
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
+            if (DAT_GameState.mapAndTime.traderState == 1) {
                 DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
             }
             return;
@@ -92,11 +92,11 @@ namespace Map {
                 DAT_UnitsState.units[unitID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
                 DAT_UnitsState.units[unitID].stateBasedSpeed = 0;
-                DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+                DAT_UnitsState.units[unitID].loopAnimationType = 16;
                 DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             } else {
                 DAT_UnitsState.units[unitID].stateBasedSpeed = 0;
-                DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+                DAT_UnitsState.units[unitID].loopAnimationType = 16;
                 DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             }
             if (DAT_UnitsState.units[unitID].moveInstructionSpeedDelayTracker != 0) {
@@ -111,7 +111,7 @@ namespace Map {
         }
         if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(unitID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.clearHiddenFlagAndUpdatePosition(unitID);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;

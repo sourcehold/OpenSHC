@@ -25,8 +25,7 @@ namespace UI {
             DWORD const now = timeGetTime();
             // this menu's three buttons start their animation 1600 ms apart
             for (int i = 0; i < 3; ++i) {
-                DAT_UIButtonDefinedData.ButtonGmDataArray[360 + i].stateTransitionTimeBaseUnk_0x18
-                    = now - (3 - i) * 1600;
+                DAT_UIButtonDefinedData.ButtonGmDataArray[360 + i].animationStartTime_0x18 = now - (3 - i) * 1600;
             }
             INT_00b95abc = -1;
             DAT_GameCore.isTimeHalted2 = 0;

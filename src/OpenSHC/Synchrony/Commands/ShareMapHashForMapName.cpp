@@ -64,7 +64,7 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.isHost) {
             return;
         }
-        strcpy(DAT_GameSynchronyState.unknownMapName_01, mapName);
+        strcpy(DAT_GameSynchronyState.mapNameToReceive, mapName);
         // ".map"
         strcat(mapName, S__MAP_005A2294);
         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, mapName);

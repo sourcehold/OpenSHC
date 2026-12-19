@@ -7,11 +7,11 @@ namespace Rendering {
     int ViewportRenderState::resetBatchedRender()
     {
         this->unitBatchedRenderCounterUntil6 = 1;
-        this->unitRender1 = 0;
-        this->unitRender2 = 0;
-        this->unitRender3 = 0;
-        this->unitRender4 = 0;
-        this->unitRender5 = 0;
+        this->unitBatch1Count = 0;
+        this->unitBatch2Count = 0;
+        this->unitBatch3Count = 0;
+        this->unitBatch4Count = 0;
+        this->unitBatch5Count = 0;
         return 0;
     }
 

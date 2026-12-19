@@ -12,7 +12,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1090
         void UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_Options(int value, ...)
         {
-            if (value >= (int)DAT_MenuModalComposition1.mbr_0x64) {
+            if (value >= (int)DAT_MenuModalComposition1.optionCount) {
                 return;
             }
             DAT_MenuModalComposition1.sliderValue = value;

@@ -56,8 +56,8 @@ namespace Map {
         int const bowProducible = DAT_GameCore.bowProducible_logic;
         int const spearProducible = DAT_GameCore.spearProducible_logic;
         int const maceProducible = DAT_GameCore.maceProducible_logic;
-        int const jester = DAT_GameState.mapAndTime.unitJesterRelated;
-        int const lady = DAT_GameState.mapAndTime.unitLadyRelated;
+        int const jester = DAT_GameState.mapAndTime.isJesterEnabled;
+        int const lady = DAT_GameState.mapAndTime.isLadyEnabled;
         // a byte buffer: the original has a security cookie, and these two sit right under it
         char savedFields[8];
         memcpy(savedFields, DAT_GameState.mapAndTime.hintRevealed, sizeof(savedFields));
@@ -92,8 +92,8 @@ namespace Map {
                 }
             }
         }
-        DAT_GameState.mapAndTime.unitJesterRelated = (short)jester;
-        DAT_GameState.mapAndTime.unitLadyRelated = (short)lady;
+        DAT_GameState.mapAndTime.isJesterEnabled = (short)jester;
+        DAT_GameState.mapAndTime.isLadyEnabled = (short)lady;
         for (int i = 0; i < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); i++) {
             DAT_GameSynchronyState.currentPlayerFullIDArray[i] = -1;
         }
@@ -203,7 +203,7 @@ namespace Map {
             DAT_GameState.mapAndTime.euroRecruitableCopy_index_6_c = 1;
         }
         DAT_GameState.mapAndTime.countUpTo201 = 0;
-        DAT_GameState.mapAndTime.cathedralRelated1 = 0;
+        DAT_GameState.mapAndTime.wasCathedralDestroyed = 0;
         this->importTradingCosts();
         DAT_TroopValueState.clearAttackInfo();
         DAT_AICState.recomputeAIZonerLayer();

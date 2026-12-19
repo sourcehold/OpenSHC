@@ -59,7 +59,7 @@ namespace Map {
                 && DAT_PathFindingState.ALGO_TotalTroopValue < 20) {
                 return FALSE;
             }
-            int const targetUnitID = DAT_PathFindingState.field_0x64;
+            int const targetUnitID = DAT_PathFindingState.firstFoundUnitID;
             if (targetUnitID == 0) {
                 return FALSE;
             }

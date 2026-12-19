@@ -86,7 +86,7 @@ namespace Map {
             if (DAT_BuildingsState.buildings[buildingID].currentHealth == 0) {
                 return TRUE;
             }
-            DAT_GameCore.cowPoisonTrackerUnk += damageUnk * 10;
+            DAT_GameCore.battleIntensityAccumulator += damageUnk * 10;
             if (DAT_BuildingDefinedData.BuildingTypeHasHealth[DAT_BuildingsState.buildings[buildingID].buildingType]
                 == 0) {
                 return TRUE;
@@ -151,9 +151,9 @@ namespace Map {
             if (unitID != 0) {
                 if (DAT_GameState.mapAndTime.playerTeams[DAT_BuildingsState.buildings[buildingID].owner]
                     == DAT_GameState.mapAndTime.playerTeams[playerID]) {
-                    DAT_UnitsState.units[unitID].friendlyFireCounterUnk += 1;
+                    DAT_UnitsState.units[unitID].friendlyFireCounter += 1;
                 } else {
-                    DAT_UnitsState.units[unitID].friendlyFireCounterUnk = 0;
+                    DAT_UnitsState.units[unitID].friendlyFireCounter = 0;
                 }
             }
 
@@ -423,9 +423,9 @@ namespace Map {
                 if (unitID != 0) {
                     if (DAT_GameState.mapAndTime.playerTeams[wallOwner]
                         == DAT_GameState.mapAndTime.playerTeams[playerID]) {
-                        DAT_UnitsState.units[unitID].friendlyFireCounterUnk += 1;
+                        DAT_UnitsState.units[unitID].friendlyFireCounter += 1;
                     } else {
-                        DAT_UnitsState.units[unitID].friendlyFireCounterUnk = 0;
+                        DAT_UnitsState.units[unitID].friendlyFireCounter = 0;
                     }
                 }
                 this->countLogicPropertyInSurroundingTiles(
@@ -439,7 +439,7 @@ namespace Map {
                     damageUnk = 0;
                 }
                 DAT_TroopValueState.attackInfo.buildingDamageEventCount += 1;
-                DAT_GameCore.cowPoisonTrackerUnk += damageUnk * 10;
+                DAT_GameCore.battleIntensityAccumulator += damageUnk * 10;
                 if (suppressDamage == 0 && (this->LogicLayer[tile] & L_UNKNOWN_WALL_RELATED) == 0
                     && this->DamageLayer[tile] == 0 && this->HeightLayer[tile] > this->DefaultHeightLayer[tile] + 60) {
                     this->HeightLayer[tile] -= 20;
@@ -452,7 +452,7 @@ namespace Map {
                         this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
                         this->DamageLayer[tile] = 0;
                         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-                        DAT_TileMapState.field_0x554a30 = 1;
+                        DAT_TileMapState.mapLayoutChanged = 1;
                         destroyed = TRUE;
                         break;
                     }

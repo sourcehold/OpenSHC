@@ -38,7 +38,7 @@ namespace Map {
                         && this->getPlayerNot1AndHasKeep((int)_pUnit->owner)
                         && (_pUnit->unitType == Map::Units::UT_E_ARCHER
                             || (_pUnit->unitType == Map::Units::UT_A_ARCHER))
-                        && !_pUnit->dying && _pUnit->field_0x40d != false
+                        && !_pUnit->dying && _pUnit->isNearBrazier != false
                         && _pUnit->targetingType != Map::Units::UIT_LIGHT_PITCH) {
                         int const _ditchY = (int)DAT_TileMapState.pitchDitches[_ditchID].y;
                         int const _ditchX = (int)DAT_TileMapState.pitchDitches[_ditchID].x;
@@ -72,12 +72,12 @@ namespace Map {
             DAT_UnitsState.units[_minUnitID]
                 .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                 = DAT_TileMapState.pitchDitches[_ditchID].uid;
-            DAT_UnitsState.units[_minUnitID].field_0x3c5 = 34;
+            DAT_UnitsState.units[_minUnitID].queuedInstructionType = 34;
             DAT_UnitsState.units[_minUnitID].targetingType = Map::Units::UIT_LIGHT_PITCH;
             DAT_UnitsState.units[_minUnitID].field_0x3f8 = 0;
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(_minUnitID);
             DAT_UnitsState.units[_minUnitID].state.generic = Map::Units::States::US_FIRE_WEAPONUnk;
-            DAT_UnitsState.units[_minUnitID].field_0x40e = true;
+            DAT_UnitsState.units[_minUnitID].forceShotPending = true;
             return 1;
         }
 

@@ -15,7 +15,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00426C50
         void UnusedEconomicMissionSelect::MenuView_UnusedEconomicMissionSelect_Prepare()
         {
-            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_GameCore.isInGame = FALSE;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_economics2.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_economics2_tgx_005a203c);

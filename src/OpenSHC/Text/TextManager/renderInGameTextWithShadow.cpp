@@ -8,13 +8,13 @@ namespace Text {
         TextAlignment alignment, uint foregroundColor, uint backgroundColor, int fontSize, BOOLEnum keepOffsetX,
         int blendStrength)
     {
-        int const savedXOffset = this->currentXOffset_0x0;
-        int const savedField24 = this->field_0x24;
+        int const savedXOffset = this->currentXOffset;
+        int const savedField24 = this->firstCharIconEnabled;
         this->drawingTextShadow = TRUE;
         this->renderTextToScreen(
             textAddress, xParam, yParam, alignment, backgroundColor, fontSize, keepOffsetX, blendStrength);
-        this->currentXOffset_0x0 = savedXOffset;
-        this->field_0x28 = savedField24;
+        this->currentXOffset = savedXOffset;
+        this->firstCharIconSpacingEnabled = savedField24;
         this->renderTextToScreen(
             textAddress, xParam - 2, yParam - 1, alignment, foregroundColor, fontSize, keepOffsetX, blendStrength);
         this->drawingTextShadow = FALSE;

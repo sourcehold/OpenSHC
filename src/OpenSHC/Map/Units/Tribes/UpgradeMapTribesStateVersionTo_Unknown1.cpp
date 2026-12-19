@@ -21,7 +21,7 @@ namespace Map {
                         DAT_TribesState.tribes[tribeID].herdMinSize = DAT_TribesState.tribes[tribeID].size / 2;
                         DAT_TribesState.tribes[tribeID].herdMaxSize = DAT_TribesState.tribes[tribeID].size * 2;
                     }
-                    DAT_TribesState.tribes[tribeID].field_0x284 = 0;
+                    DAT_TribesState.tribes[tribeID].herdSpawnTimer = 0;
                 }
             }
         }

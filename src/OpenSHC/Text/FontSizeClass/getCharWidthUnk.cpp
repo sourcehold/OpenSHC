@@ -16,8 +16,8 @@ namespace Text {
             this->fontStartImageId_0x8 = GMFirstPictureIndex[this->fontGmID_0x0] + this->numberOfFontStartInGm_0x4 - 1;
         }
 
-        int const imageSeqID = DAT_TextInputDefinedData
-                                   .CharToImageSeqIDMapping[DAT_TextManagerObject.alternativeCodePageUsedUnk][charUnk];
+        int const imageSeqID
+            = DAT_TextInputDefinedData.CharToImageSeqIDMapping[DAT_TextManagerObject.isAlternativeCodePage][charUnk];
 
         if (imageSeqID == -1) {
             if (charUnk >= ' ') {

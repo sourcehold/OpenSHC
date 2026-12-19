@@ -17,8 +17,8 @@ namespace Input {
 
         this->index = 0;
 
-        this->storedScreenSpaceX = this->screenSpaceX;
-        this->storedScreenSpaceY = this->screenSpaceY;
+        this->rightDragOriginX = this->screenSpaceX;
+        this->rightDragOriginY = this->screenSpaceY;
 
         for (int i = 0; i < 10; ++i) {
             this->mouseXY8[i] = 8;
@@ -27,25 +27,25 @@ namespace Input {
         this->field_0x184 = 0;
         this->field_0x174 = 0;
         this->field_0x188 = 8;
-        this->field_0x198 = 0;
-        this->field_0x19c = 0;
+        this->zoomGestureState = 0;
+        this->flatViewGestureState = 0;
 
         this->mapOrientationCopy1 = DAT_TileMapState.mapOrientation;
-        this->mapOrientationCopy2 = DAT_TileMapState.mapOrientation;
-        this->mapOrientationCopy3 = DAT_TileMapState.mapOrientation;
+        this->previousRightDragMapOrientation = DAT_TileMapState.mapOrientation;
+        this->rightDragMapOrientation = DAT_TileMapState.mapOrientation;
 
-        this->field_0x1b4 = 0;
+        this->isRotateGestureDone = 0;
 
         this->currentTime1 = timeGetTime();
-        this->currentTime2 = timeGetTime();
+        this->rightDragGestureTime = timeGetTime();
         this->currentTime3 = timeGetTime();
 
-        this->field_0x1ac = 0;
-        this->field_0x1b8 = 0;
-        this->field_0x1bc = 0;
-        this->field_0x1c0 = 0;
-        this->field_0x1c4 = 0;
-        this->field_0x1c8 = 0;
+        this->rightDragGestureElapsed = 0;
+        this->activeRightDragGesture = 0;
+        this->isRotateGestureDisabled = 0;
+        this->isLowerViewGestureDisabled = 0;
+        this->isFlatViewGestureDisabled = 0;
+        this->isZoomGestureDisabled = 0;
     }
 
 }

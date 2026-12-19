@@ -51,7 +51,7 @@ namespace UI {
             int const headerX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30;
             int const headerY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 50;
             // the header's first letter is drawn decorated (renderTextChar clears the flag after one letter)
-            DAT_TextManagerObject.field_0x24 = 1;
+            DAT_TextManagerObject.firstCharIconEnabled = 1;
             // after a won mission the player plays on: "Objectives Complete" instead of "Objectives"
             if (DAT_GameCore.section1095 == OpenSHC::Game::Enums::MWCS_CONTINUING_AFTER_WIN) {
                 DAT_TextManagerObject.renderTextToScreen(
@@ -325,10 +325,9 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_OBJECTIVES, 25),
                         labelX, y + 9, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     int barX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 301;
-                    if (DAT_TextManagerObject.currentXOffset_0x0 + DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40
+                    if (DAT_TextManagerObject.currentXOffset + DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40
                         > barX) {
-                        barX = DAT_TextManagerObject.currentXOffset_0x0 + DAT_WindowAndDirectDraw.mainMenuBorderWidth
-                            + 40;
+                        barX = DAT_TextManagerObject.currentXOffset + DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40;
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     DAT_TextureRenderCoreObject.renderGMWithBlending(
@@ -393,10 +392,10 @@ namespace UI {
                             labelX, y + 9, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE,
                             0);
                         int barX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 301;
-                        if (DAT_TextManagerObject.currentXOffset_0x0 + DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40
+                        if (DAT_TextManagerObject.currentXOffset + DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40
                             > barX) {
-                            barX = DAT_TextManagerObject.currentXOffset_0x0
-                                + DAT_WindowAndDirectDraw.mainMenuBorderWidth + 40;
+                            barX = DAT_TextManagerObject.currentXOffset + DAT_WindowAndDirectDraw.mainMenuBorderWidth
+                                + 40;
                         }
                         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(

@@ -8,8 +8,8 @@ namespace Map {
         BuildingsState::BuildingsState()
         {
             this->field_0x18e080 = timeGetTime();
-            this->field_0x18e024 = 1;
-            this->pathLinkageKeepWasUpdatedUnk = 0;
+            this->refreshAllFieldTiles = 1;
+            this->gatePathLinkageUpdatePending = 0;
             this->counter = 0;
             this->clearBuildings();
             this->maxBuildingsCount = 2000;

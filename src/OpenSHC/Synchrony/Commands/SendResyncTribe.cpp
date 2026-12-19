@@ -19,8 +19,9 @@ namespace Synchrony {
         DAT_GameSynchronyState.DAT_CommandSize = 824;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             // the tribe goes out with its time cleared
-            int const savedTime = DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].time;
-            DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].time = 0;
+            int const savedTime
+                = DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].reservedUntilTick;
+            DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].reservedUntilTick = 0;
             DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
                 4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
@@ -29,7 +30,7 @@ namespace Synchrony {
                 &DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0],
                 sizeof(DAT_TribesState.tribes[0]), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].time = savedTime;
+            DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].reservedUntilTick = savedTime;
             return;
         }
         if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE
@@ -40,11 +41,11 @@ namespace Synchrony {
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         int const tribeID = DAT_GameSynchronyState.DAT_GameCommandParam0;
         // the received tribe keeps this machine's time
-        int const savedTime = DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].time;
-        DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].time = 0;
+        int const savedTime = DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].reservedUntilTick;
+        DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].reservedUntilTick = 0;
         OpenSHC::Synchrony::Commands::MemCopyFromParameter(
             (char*)&DAT_TribesState.tribes[tribeID], sizeof(DAT_TribesState.tribes[0]), tribeID);
-        DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].time = savedTime;
+        DAT_TribesState.tribes[DAT_GameSynchronyState.DAT_GameCommandParam0].reservedUntilTick = savedTime;
     }
 
 }

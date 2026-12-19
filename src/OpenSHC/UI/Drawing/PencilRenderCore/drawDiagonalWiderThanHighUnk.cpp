@@ -14,11 +14,11 @@ namespace UI {
             for (; this->currentWidth_0x28 >= 0; --this->currentWidth_0x28) {
                 this->drawCurrentPixel();
                 if (error > 0) {
-                    this->currentX += this->moveDirectionXUnk_0x20;
-                    this->currentY += this->moveDirectionYUnk_0x24;
+                    this->currentX += this->stepX_0x20;
+                    this->currentY += this->stepY_0x24;
                     error += diagonalStep;
                 } else {
-                    this->currentX += this->moveDirectionXUnk_0x20;
+                    this->currentX += this->stepX_0x20;
                     error += straightStep;
                 }
             }

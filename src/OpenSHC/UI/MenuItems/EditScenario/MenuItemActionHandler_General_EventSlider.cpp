@@ -27,7 +27,7 @@ namespace UI {
                 limit = 20;
                 break;
             case -10:
-                limit = DAT_MapPropertiesState.invasionEventContent.field_0xa4;
+                limit = DAT_MapPropertiesState.invasionEventContent.triggeredEventStrengthLimit;
                 break;
             }
             // scrollbarEvent 1 sets a slider up, 2 and 3 store its value, 4 brings the stored value into range,
@@ -204,37 +204,37 @@ namespace UI {
                 case 1:
                     *minValue = 1;
                     *maxValue = limit;
-                    *currentValue = DAT_MapPropertiesState.invasionEventContent.field_0xa8;
+                    *currentValue = DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength;
                     return;
                 case 2:
                 case 3:
                     *minValue = 1;
-                    DAT_MapPropertiesState.invasionEventContent.field_0xa8 = *currentValue;
+                    DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength = *currentValue;
                     return;
                 case 4:
-                    *currentValue = DAT_MapPropertiesState.invasionEventContent.field_0xa8;
+                    *currentValue = DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength;
                     *minValue = 1;
                     *maxValue = limit;
                     if (*currentValue > limit) {
                         *currentValue = limit;
-                        DAT_MapPropertiesState.invasionEventContent.field_0xa8 = *maxValue;
+                        DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength = *maxValue;
                     }
                     if (*currentValue < *minValue) {
                         *currentValue = *minValue;
-                        DAT_MapPropertiesState.invasionEventContent.field_0xa8 = *minValue;
+                        DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength = *minValue;
                     }
                     break;
                 case 5:
-                    if (DAT_MapPropertiesState.invasionEventContent.field_0xa8 < *maxValue) {
-                        ++DAT_MapPropertiesState.invasionEventContent.field_0xa8;
+                    if (DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength < *maxValue) {
+                        ++DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength;
                     }
-                    *currentValue = DAT_MapPropertiesState.invasionEventContent.field_0xa8;
+                    *currentValue = DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength;
                     return;
                 case 6:
-                    if (DAT_MapPropertiesState.invasionEventContent.field_0xa8 > 0) {
-                        --DAT_MapPropertiesState.invasionEventContent.field_0xa8;
+                    if (DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength > 0) {
+                        --DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength;
                     }
-                    *currentValue = DAT_MapPropertiesState.invasionEventContent.field_0xa8;
+                    *currentValue = DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength;
                 }
                 break;
             }

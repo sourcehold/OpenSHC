@@ -21,8 +21,7 @@ namespace UI {
         void EditScenario::MenuView_EditScenario_DoEveryFrame()
         {
             // the background, centred
-            DAT_TextureRenderCoreObject.currentRenderSurfaceIdentifierUnk_0x8
-                = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.gfxRenderTarget_0x8 = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(0,
                 (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2,
                 (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height) / 2);

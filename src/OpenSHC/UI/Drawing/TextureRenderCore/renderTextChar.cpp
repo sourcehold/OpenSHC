@@ -24,8 +24,9 @@ namespace UI {
             int lineHeight, ushort fillColor, int blendStrength)
         {
             ushort* const imageSource = (ushort*)(DAT_GMImageOffsets[imageId] + this->gmProcessedImageData);
-            this->mbr_0x6c = 0;
-            if (DAT_TextManagerObject.field_0x24 != 0 || DAT_TextManagerObject.field_0x28 != 0) {
+            this->charExtraAdvance = 0;
+            if (DAT_TextManagerObject.firstCharIconEnabled != 0
+                || DAT_TextManagerObject.firstCharIconSpacingEnabled != 0) {
                 int shadowOffset = 0;
                 if (DAT_TextManagerObject.drawingTextShadow) {
                     shadowOffset = 2;
@@ -46,23 +47,23 @@ namespace UI {
                               .width;
                     int const iconX = xPos;
                     xPos += (iconWidth - DAT_GMImageHeaders.imh[imageId].width) / 2 + shadowOffset;
-                    if (DAT_TextManagerObject.field_0x24 != 0 && blendStrength != 32) {
+                    if (DAT_TextManagerObject.firstCharIconEnabled != 0 && blendStrength != 32) {
                         DAT_TextureRenderCoreObject.renderGMWithBlending(IO::Graphics::GID_INTERFACE_ICONS_3,
                             iconImageID, iconX, iconOffsetY - lineHeight + yPos, blendStrength);
                     }
-                    this->mbr_0x6c = iconWidth - DAT_GMImageHeaders.imh[imageId].width + 3;
+                    this->charExtraAdvance = iconWidth - DAT_GMImageHeaders.imh[imageId].width + 3;
                 }
-                if (DAT_TextManagerObject.field_0x24 != 0) {
-                    DAT_TextManagerObject.field_0x24 = 0;
+                if (DAT_TextManagerObject.firstCharIconEnabled != 0) {
+                    DAT_TextManagerObject.firstCharIconEnabled = 0;
                 }
-                if (DAT_TextManagerObject.field_0x28 != 0) {
-                    DAT_TextManagerObject.field_0x28 = 0;
+                if (DAT_TextManagerObject.firstCharIconSpacingEnabled != 0) {
+                    DAT_TextManagerObject.firstCharIconSpacingEnabled = 0;
                 }
             }
             if (blendStrength == 32) {
                 return;
             }
-            if (DAT_TextManagerObject.field_0x14 == 0) {
+            if (DAT_TextManagerObject.isGlyphBoxHidden == 0) {
                 int const top = yPos - DAT_GMImageHeaders.imh[imageId].tileOffset;
                 DAT_PencilRenderCore.drawColorBox(xPos - 1, top - 2, DAT_GMImageHeaders.imh[imageId].width + 1 + xPos,
                     top + 2 + lineHeight, COL_WHITE.shortValue);

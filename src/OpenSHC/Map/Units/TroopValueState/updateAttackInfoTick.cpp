@@ -24,12 +24,12 @@ namespace Map {
         {
             if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
                 && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
-                DAT_TroopValueState.attackInfo.pitchRelatedPlayerID = 1;
-                DAT_TroopValueState.attackInfo.playerID_0x2c850 = 2;
+                DAT_TroopValueState.attackInfo.defendingPlayerID = 1;
+                DAT_TroopValueState.attackInfo.attackingPlayerID = 2;
             } else {
-                DAT_TroopValueState.attackInfo.pitchRelatedPlayerID
+                DAT_TroopValueState.attackInfo.defendingPlayerID
                     = OpenSHC::Map::Units::TroopValue::FindFirstOpponentWithKeep();
-                DAT_TroopValueState.attackInfo.playerID_0x2c850 = 1;
+                DAT_TroopValueState.attackInfo.attackingPlayerID = 1;
             }
             if (!DAT_TroopValueState.attackInfo.aiTickPhase) {
                 DAT_TroopValueState.attackInfo.unitsSentToKeepFlag = FALSE;

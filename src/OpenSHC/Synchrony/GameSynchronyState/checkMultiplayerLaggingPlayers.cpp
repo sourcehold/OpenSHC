@@ -23,11 +23,11 @@ namespace Synchrony {
             this->commandDelay = 0;
             return;
         }
-        if (this->shouldSendAnnouncementUnk) {
+        if (this->isAnnouncementPending) {
             this->queueCommand(Synchrony::GCT_UNKNOWN_93);
-            this->shouldSendAnnouncementUnk = FALSE;
+            this->isAnnouncementPending = FALSE;
         }
-        if ((!this->syncStatus) && (!this->saveRelated)) {
+        if ((!this->syncStatus) && (!this->isSaveInProgress)) {
             if (DAT_GameCore.getAreWeInAInGameMenu()) {
                 // Only when every other player in the game has reported in.
                 BOOLEnum allReported = TRUE;
@@ -45,13 +45,13 @@ namespace Synchrony {
                             && player != DAT_GameSynchronyState.currentPlayerSlotID
                             && this->connectionLagInfoArray[player].time != 0) {
                             if (15000 < (int)(now - this->connectionLagInfoArray[player].time) && this->isHost
-                                && this->laggingPlayerIDUnk == 0) {
+                                && this->laggingPlayerID == 0) {
                                 this->DAT_GameCommandParam0 = player;
-                                this->laggingPlayerIDUnk = player;
+                                this->laggingPlayerID = player;
                                 this->queueCommand(Synchrony::GCT_UNKNOWN_98);
                             }
                             if (60000 < (int)(now - this->connectionLagInfoArray[player].time)) {
-                                this->kickDueToLagStatusUnk = 62;
+                                this->leaveReason = 62;
                                 this->removePlayerFromLobby(player);
                             }
                         }
@@ -59,12 +59,12 @@ namespace Synchrony {
                 }
             }
             DWORD const currentTime = timeGetTime();
-            if (1800 < (int)(currentTime - this->otherTime1)) {
-                this->otherTime1 = currentTime;
+            if (1800 < (int)(currentTime - this->lastPingTime)) {
+                this->lastPingTime = currentTime;
                 this->sendSyncPacket126();
             }
-            if (180 <= (int)(currentTime - this->now2)) {
-                this->now2 = currentTime;
+            if (180 <= (int)(currentTime - this->lastSyncMessageTime)) {
+                this->lastSyncMessageTime = currentTime;
                 this->sendSomeMultiplayerSyncMessageWithType(0);
                 if (0 < this->syncRelatedCountdown) {
                     --this->syncRelatedCountdown;

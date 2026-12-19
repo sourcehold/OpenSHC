@@ -97,7 +97,7 @@ namespace UI {
                 }
             }
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
-            DAT_MenuTextInputState.DAT_SomeTextArrayIndex = OpenSHC::Text::TAIT_NINE__FILTER_B;
+            DAT_MenuTextInputState.savedTextArrayIndex = OpenSHC::Text::TAIT_NINE__FILTER_B;
             DAT_MenuTextInputState.clearAnyOtherModalDialogs();
         }
 

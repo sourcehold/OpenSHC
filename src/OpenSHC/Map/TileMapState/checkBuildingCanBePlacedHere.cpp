@@ -77,23 +77,20 @@ namespace Map {
         this->buildingPlacementProperty_3
             = DAT_BuildingDefinedData
                   .BuildingPlacement_Property_3[DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(command)];
-        this->buildingPlacementProperty_4
-            = DAT_BuildingDefinedData
-                  .BuildingPlacement_Property_4[DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(command)];
+        this->allowedOnRock = DAT_BuildingDefinedData.BuildingPlacement_AIAllowedOnRock[DAT_BuildingsState
+                .convertCommandBuildingTypeToBuildingType(command)];
         if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
             || DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
             || DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
-            this->buildingPlacementProperty_4 = 0;
+            this->allowedOnRock = 0;
         }
         this->buildingPlacementProperty_5
             = DAT_BuildingDefinedData
                   .BuildingPlacement_Property_5[DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(command)];
-        this->buildingPlacementProperty_6
-            = DAT_BuildingDefinedData
-                  .BuildingPlacement_Property_6[DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(command)];
-        this->buildingPlacementProperty_7
-            = DAT_BuildingDefinedData
-                  .BuildingPlacement_Property_7[DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(command)];
+        this->allowedOnMarsh = DAT_BuildingDefinedData.BuildingPlacement_AllowedOnMarsh[DAT_BuildingsState
+                .convertCommandBuildingTypeToBuildingType(command)];
+        this->allowedOnMoat = DAT_BuildingDefinedData.BuildingPlacement_AllowedOnMoat[DAT_BuildingsState
+                .convertCommandBuildingTypeToBuildingType(command)];
         if (commandBuildingType == OpenSHC::Map::M_MAPPER_SIEGE_TOWER_BASE) {
             return;
         }
@@ -219,7 +216,7 @@ namespace Map {
                         tileIndex++;
                     } while (tileIndex < this->constructionTileCount);
                     if (DAT_PathFindingState.isSignPostWithinDistance(
-                            x, y, DAT_GameState.mapAndTime.unk_signpostDistance + 5)) {
+                            x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + 5)) {
                         this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_21;
                     } else if (siteClear) {
                         break;
@@ -281,7 +278,7 @@ namespace Map {
                         tileIndex++;
                     } while (tileIndex < this->constructionTileCount);
                     if (DAT_PathFindingState.isSignPostWithinDistance(
-                            x, y, DAT_GameState.mapAndTime.unk_signpostDistance + 5)) {
+                            x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + 5)) {
                         this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_21;
                         this->buildingPlacementFail = BPFS_BLOCKED;
                     } else if (!noEnemyNearby) {
@@ -401,7 +398,7 @@ namespace Map {
                 uint const tileY = this->buildingY + y;
                 uint const tileX = this->buildingX + x;
                 if (tileX > MC_MAP_XY_LIMIT_INCLUSIVE || tileY > MC_MAP_XY_LIMIT_INCLUSIVE
-                    || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
+                    || DAT_ViewportRenderState.validTiles[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
                     this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
@@ -667,8 +664,8 @@ namespace Map {
             return;
         }
         if (commandShort == OpenSHC::Map::M_MAPPER_OIL_SMELTER) {
-            x += DAT_TerrainDefinedData.field_0x19c[this->DAT_TempBuildingRotation].x;
-            y += DAT_TerrainDefinedData.field_0x19c[this->DAT_TempBuildingRotation].y;
+            x += DAT_TerrainDefinedData.OilSmelter_BuildingPartsOffsets[this->DAT_TempBuildingRotation].x;
+            y += DAT_TerrainDefinedData.OilSmelter_BuildingPartsOffsets[this->DAT_TempBuildingRotation].y;
             tileIndex = 0;
             do {
                 this->getBuildingSizeIndexMappingData(tileIndex, 4);

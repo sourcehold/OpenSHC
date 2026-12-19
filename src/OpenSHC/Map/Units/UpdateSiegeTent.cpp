@@ -17,7 +17,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x005307B0
     void Units::UpdateSiegeTent()
     {
-        DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+        DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
         int const frame = (DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng + 1) & 3;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = frame;
         // fixme: never true after the & 3, but the original compares and stores it
@@ -46,7 +46,7 @@ namespace Map {
         DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, keepX, keepY);
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = DAT_DirectionAlgorithmState.orientation;
-        DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc = 0;
+        DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = 0;
     }
 
 }

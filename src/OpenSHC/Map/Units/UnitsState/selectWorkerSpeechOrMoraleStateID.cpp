@@ -28,18 +28,18 @@ namespace Map {
             int _rngMod4 = _rng % 4;
             if (unitID != INT_00ee1038) {
                 INT_00ee1038 = unitID;
-                if (DAT_UnitPropertiesDefinedData.field_0x12260 == 25) {
-                    DAT_UnitPropertiesDefinedData.field_0x12260 = 0;
-                    DAT_UnitPropertiesDefinedData.field_0x12264 = 25;
-                    DAT_UnitPropertiesDefinedData.field_0x12268 = 10;
-                } else if (DAT_UnitPropertiesDefinedData.field_0x12264 == 25) {
-                    DAT_UnitPropertiesDefinedData.field_0x12260 = 10;
-                    DAT_UnitPropertiesDefinedData.field_0x12264 = 0;
-                    DAT_UnitPropertiesDefinedData.field_0x12268 = 25;
-                } else if (DAT_UnitPropertiesDefinedData.field_0x12268 == 25) {
-                    DAT_UnitPropertiesDefinedData.field_0x12260 = 25;
-                    DAT_UnitPropertiesDefinedData.field_0x12264 = 10;
-                    DAT_UnitPropertiesDefinedData.field_0x12268 = 0;
+                if (DAT_UnitPropertiesDefinedData.rationsSpeechWeightBonus == 25) {
+                    DAT_UnitPropertiesDefinedData.rationsSpeechWeightBonus = 0;
+                    DAT_UnitPropertiesDefinedData.taxesSpeechWeightBonus = 25;
+                    DAT_UnitPropertiesDefinedData.productivitySpeechWeightBonus = 10;
+                } else if (DAT_UnitPropertiesDefinedData.taxesSpeechWeightBonus == 25) {
+                    DAT_UnitPropertiesDefinedData.rationsSpeechWeightBonus = 10;
+                    DAT_UnitPropertiesDefinedData.taxesSpeechWeightBonus = 0;
+                    DAT_UnitPropertiesDefinedData.productivitySpeechWeightBonus = 25;
+                } else if (DAT_UnitPropertiesDefinedData.productivitySpeechWeightBonus == 25) {
+                    DAT_UnitPropertiesDefinedData.rationsSpeechWeightBonus = 25;
+                    DAT_UnitPropertiesDefinedData.taxesSpeechWeightBonus = 10;
+                    DAT_UnitPropertiesDefinedData.productivitySpeechWeightBonus = 0;
                 }
             }
             int _worstPopularityReason = -1;
@@ -61,13 +61,13 @@ namespace Map {
                 }
             }
             if (_worstPopularityReason != -1) {
-                if (DAT_UnitPropertiesDefinedData.field_0x1225c == _worstPopularityReason) {
+                if (DAT_UnitPropertiesDefinedData.lastWorstPopularityReason == _worstPopularityReason) {
                     ++DAT_00ee1034;
                     if ((int)DAT_00ee1034 >= 2) {
                         DAT_GameState.mapAndTime.scenarioEventTimers[_worstPopularityReason] = 0;
                     }
                 } else {
-                    DAT_UnitPropertiesDefinedData.field_0x1225c = _worstPopularityReason;
+                    DAT_UnitPropertiesDefinedData.lastWorstPopularityReason = _worstPopularityReason;
                     DAT_00ee1034 = 0;
                 }
                 switch (_worstPopularityReason) {
@@ -132,7 +132,7 @@ namespace Map {
                 _candidateSpeechID = _rngMod4 + 68;
             }
             if (_weight != 0) {
-                _weight += DAT_UnitPropertiesDefinedData.field_0x12260;
+                _weight += DAT_UnitPropertiesDefinedData.rationsSpeechWeightBonus;
                 ++_candidateCount;
                 if (_bestSpeechID == -1 || _weight > _bestWeight) {
                     _bestSpeechID = _candidateSpeechID;
@@ -163,7 +163,7 @@ namespace Map {
                 }
                 if (_weight != 0) {
                     ++_candidateCount;
-                    _weight += DAT_UnitPropertiesDefinedData.field_0x12264;
+                    _weight += DAT_UnitPropertiesDefinedData.taxesSpeechWeightBonus;
                     if (_bestSpeechID == -1 || _weight > _bestWeight) {
                         _bestSpeechID = _candidateSpeechID;
                         _bestWeight = _weight;
@@ -171,7 +171,7 @@ namespace Map {
                 }
             }
             int _productivity
-                = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorProductivityUnk;
+                = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorProductivity;
             _weight = 0;
             if (_productivity < 100) {
                 ++_candidateCount;
@@ -236,7 +236,8 @@ namespace Map {
                 }
             }
             if (_productivity > 100 || _weight > 0) {
-                if (_bestSpeechID == -1 || DAT_UnitPropertiesDefinedData.field_0x12268 + _weight > _bestWeight) {
+                if (_bestSpeechID == -1
+                    || DAT_UnitPropertiesDefinedData.productivitySpeechWeightBonus + _weight > _bestWeight) {
                     _bestSpeechID = _candidateSpeechID;
                 }
             }

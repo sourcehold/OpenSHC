@@ -97,7 +97,7 @@ namespace Game {
             // check game sync
             DAT_GameSynchronyState.recomputeHashesAndSendResync(0);
         }
-        ++this->mapAndTime.totalGameTicksUnk;
+        ++this->mapAndTime.totalGameTicks;
         if (DAT_GameCore.gameMode_2 == GM_EDITOR) {
             return;
         }

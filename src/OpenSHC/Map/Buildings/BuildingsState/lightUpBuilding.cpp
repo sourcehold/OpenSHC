@@ -84,7 +84,7 @@ namespace Map {
                         (DAT_TileMapState.buildingX + x) * 8, (DAT_TileMapState.buildingY + y) * 8,
                         DAT_TileMapState.HeightLayer[tile] - 8, 2);
                     if (entityID != 0) {
-                        DAT_EntityState.entityArray[entityID].someTracker = -(SEC_RNG.currentNumber2 % 120);
+                        DAT_EntityState.entityArray[entityID].firePhase_OR_flagState = -(SEC_RNG.currentNumber2 % 120);
                         SEC_RNG.nextRandomNumber2();
                     }
                 }

@@ -20,31 +20,31 @@ namespace Rendering {
             if (this->currentMessageVfxFile_0xc[0] != '\0') {
                 DAT_BinkControlState.stopBinkPlayback(1);
             }
-            this->mbr_0x928 = 0;
+            this->shieldPlayerID_0x928 = 0;
             DAT_GameCore.countdown = 2;
             this->currentMessageVfxFile_0xc[0] = '\0';
             this->currentMessageSfxFile_0x70[0] = '\0';
             this->currentMessageText_0x8 = NULL;
             this->messagePlaying_0x0 = FALSE;
             if (this->storedMessages_0x924 != 0) {
-                this->currentMessageUnknownValue_0x4 = this->savedMessageUnknownValue_0x104[0];
+                this->isNarrowText_0x4 = this->savedIsNarrowText_0x104[0];
                 // Two identical arms: the original keeps two blocks here.
-                if (!this->savedMessageUnknownValue_0x104[0]) {
+                if (!this->savedIsNarrowText_0x104[0]) {
                     this->currentMessageText_0x8 = this->savedMessageTextPtr_0xdc[0];
-                    this->currentMessageUnknownValue2_0xd4 = this->savedMessageUnknownValue2_0x8fc[0];
+                    this->senderPlayerID_0xd4 = this->savedSenderPlayerID_0x8fc[0];
                     this->playVideoOverMap(this->savedMessageVfxFile_0x12c[0], this->savedMessageSfxFile_0x514[0]);
                 } else {
                     this->currentMessageText_0x8 = this->savedMessageTextPtr_0xdc[0];
-                    this->currentMessageUnknownValue2_0xd4 = this->savedMessageUnknownValue2_0x8fc[0];
+                    this->senderPlayerID_0xd4 = this->savedSenderPlayerID_0x8fc[0];
                     this->playVideoOverMap(this->savedMessageVfxFile_0x12c[0], this->savedMessageSfxFile_0x514[0]);
                 }
                 // move the remaining messages up the queue
                 for (int i = 1; i < this->storedMessages_0x924; ++i) {
-                    this->savedMessageUnknownValue_0x104[i - 1] = this->savedMessageUnknownValue_0x104[i];
+                    this->savedIsNarrowText_0x104[i - 1] = this->savedIsNarrowText_0x104[i];
                     this->savedMessageTextPtr_0xdc[i - 1] = this->savedMessageTextPtr_0xdc[i];
                     strcpy(this->savedMessageVfxFile_0x12c[i - 1], this->savedMessageVfxFile_0x12c[i]);
                     strcpy(this->savedMessageSfxFile_0x514[i - 1], this->savedMessageSfxFile_0x514[i]);
-                    this->savedMessageUnknownValue2_0x8fc[i - 1] = this->savedMessageUnknownValue2_0x8fc[i];
+                    this->savedSenderPlayerID_0x8fc[i - 1] = this->savedSenderPlayerID_0x8fc[i];
                 }
                 --this->storedMessages_0x924;
                 return TRUE;

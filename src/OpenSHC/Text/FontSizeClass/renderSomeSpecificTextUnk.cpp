@@ -19,50 +19,51 @@ namespace Text {
         int lineHeight = (this->lineHeight_0x14 * 38) >> 5;
         int blendValue = (otherBlendValueUnk * 32) / 100;
 
-        if (1 > DAT_TextManagerObject.count1 || DAT_TextManagerObject.count1 > 32 || lengthUnk < 1) {
+        if (1 > DAT_TextManagerObject.wrappedLineCount || DAT_TextManagerObject.wrappedLineCount > 32
+            || lengthUnk < 1) {
             return;
         }
 
-        if (DAT_TextManagerObject.count1 == 1) {
-            int lengthStr = strlen(DAT_TextManagerObject.stringArray1[0]);
+        if (DAT_TextManagerObject.wrappedLineCount == 1) {
+            int lengthStr = strlen(DAT_TextManagerObject.wrappedLines[0]);
             if (1 <= lengthStr) {
                 if (lengthUnk > lengthStr) {
-                    this->renderText(DAT_TextManagerObject.stringArray1[0], lengthStr, _runXPos, yPos, color, 0);
+                    this->renderText(DAT_TextManagerObject.wrappedLines[0], lengthStr, _runXPos, yPos, color, 0);
                 } else {
                     if (0 < lengthUnk - 1) {
-                        OpenSHC::OS::_memcpy(strBuffer, DAT_TextManagerObject.stringArray1[0], lengthStr);
+                        OpenSHC::OS::_memcpy(strBuffer, DAT_TextManagerObject.wrappedLines[0], lengthStr);
                         strBuffer[lengthUnk - 1] = '\0';
                         this->renderText(strBuffer, lengthUnk - 1, _runXPos, yPos, color, 0);
                         _runXPos = this->getWidthOfText(strBuffer, lengthUnk - 1);
                         _runXPos += xPos;
                     }
-                    strBuffer[0] = DAT_TextManagerObject.stringArray1[0][lengthUnk - 1];
+                    strBuffer[0] = DAT_TextManagerObject.wrappedLines[0][lengthUnk - 1];
                     strBuffer[1] = '\0';
                     this->renderText(strBuffer, 1, _runXPos, yPos, color, blendValue);
                 }
             }
         } else {
-            for (int _index = 0; _index < (int)DAT_TextManagerObject.count1; ++_index) {
-                int lengthStr = strlen(DAT_TextManagerObject.stringArray1[_index]);
+            for (int _index = 0; _index < (int)DAT_TextManagerObject.wrappedLineCount; ++_index) {
+                int lengthStr = strlen(DAT_TextManagerObject.wrappedLines[_index]);
                 if (lengthStr < 1) {
                     break;
                 }
 
                 if (lengthUnk > lengthStr) {
-                    this->renderText(DAT_TextManagerObject.stringArray1[_index], lengthStr, xPos, _runYPos, color, 0);
+                    this->renderText(DAT_TextManagerObject.wrappedLines[_index], lengthStr, xPos, _runYPos, color, 0);
                     _runYPos += lineHeight;
                     lengthUnk -= lengthStr;
                     continue;
                 }
 
                 if (0 < lengthUnk - 1) {
-                    OpenSHC::OS::_memcpy(strBuffer, DAT_TextManagerObject.stringArray1[_index], lengthStr);
+                    OpenSHC::OS::_memcpy(strBuffer, DAT_TextManagerObject.wrappedLines[_index], lengthStr);
                     strBuffer[lengthUnk - 1] = '\0';
                     this->renderText(strBuffer, lengthUnk - 1, xPos, _runYPos, color, 0);
                     _runXPos = this->getWidthOfText(strBuffer, lengthUnk - 1);
                     _runXPos += xPos;
                 }
-                strBuffer[0] = DAT_TextManagerObject.stringArray1[_index][lengthUnk - 1];
+                strBuffer[0] = DAT_TextManagerObject.wrappedLines[_index][lengthUnk - 1];
                 strBuffer[1] = '\0';
                 this->renderText(strBuffer, 1, _runXPos, _runYPos, color, blendValue);
                 break;

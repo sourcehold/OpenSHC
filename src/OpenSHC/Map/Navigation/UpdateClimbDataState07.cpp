@@ -21,7 +21,7 @@ namespace Map {
             = DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].bottomXPosition;
         DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topYPosition
             = DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].bottomYPosition - 2;
-        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topTilePositionUnk
+        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topTilePosition
             = DAT_ViewportRenderState
                   .translationMatrix[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topYPosition]
                   .addXgetTile
@@ -31,7 +31,7 @@ namespace Map {
                   .PathConnectionLayer[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].bottomTilePosition];
         DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].wallGroupAreaID
             = DAT_TileMapState
-                  .PathConnectionLayer[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topTilePositionUnk];
+                  .PathConnectionLayer[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topTilePosition];
         DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].buildingArea = -1;
     }
 

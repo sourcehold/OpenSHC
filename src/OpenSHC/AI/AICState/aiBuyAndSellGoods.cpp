@@ -13,10 +13,10 @@ namespace AI {
         int marketID = DAT_GameState.playerDataArray[playerID]
                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                            .id;
-        DAT_GameState.playerDataArray[playerID].hasMarketUnk = 0;
+        DAT_GameState.playerDataArray[playerID].hasMarketplace = 0;
         if (marketID != 0)
-            DAT_GameState.playerDataArray[playerID].hasMarketUnk = 1;
-        if (DAT_GameState.playerDataArray[playerID].hasMarketUnk == 0)
+            DAT_GameState.playerDataArray[playerID].hasMarketplace = 1;
+        if (DAT_GameState.playerDataArray[playerID].hasMarketplace == 0)
             return;
 
         DAT_GameState.playerDataArray[playerID].willBuy ^= TRUE;

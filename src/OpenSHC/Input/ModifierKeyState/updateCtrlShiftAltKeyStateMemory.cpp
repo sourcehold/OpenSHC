@@ -27,7 +27,7 @@ namespace Input {
         }
 
         if (!GetAsyncKeyState('V')) {
-            this->v = FALSE;
+            this->isVKeyDown = FALSE;
         }
     }
 

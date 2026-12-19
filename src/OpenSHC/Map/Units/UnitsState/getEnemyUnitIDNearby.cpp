@@ -18,7 +18,7 @@ namespace Map {
                 return 0;
             }
             for (int _visited = 0; _visited < 2000; ++_visited) {
-                if (!this->units[_otherUnitID].dying && !this->units[_otherUnitID].unknownTestAgainst0_2
+                if (!this->units[_otherUnitID].dying && !this->units[_otherUnitID].isHidden
                     && this->units[_otherUnitID].moveRelatedFlag != 1) {
                     if (this->units[_otherUnitID].buildingHeight + this->units[_otherUnitID].terrainOrClimbHeight
                             <= unitHeight + 32

@@ -20,12 +20,12 @@ namespace UI {
             }
             int const slot = DAT_GameSynchronyState.currentPlayerSlotID;
             // while a tax setting is animated: one step every 60 milliseconds
-            if (DAT_GameCore.taxesSettingUnk != 0) {
+            if (DAT_GameCore.scribeAnimationSequence != 0) {
                 DWORD const now = timeGetTime();
-                if ((int)(now - DAT_GameCore.taxestimeUnk) < 60) {
+                if ((int)(now - DAT_GameCore.scribeAnimationStepTime) < 60) {
                     return;
                 }
-                DAT_GameCore.taxestimeUnk = now;
+                DAT_GameCore.scribeAnimationStepTime = now;
                 // the phase is read from the global at each use: kept in a local, it takes the register the original
                 // keeps the zero in
                 switch (DAT_GameCore.scribeAnimationPhase) {
@@ -54,7 +54,7 @@ namespace UI {
                     } else if (DAT_GameCore.scribeAnimationFrame < target) {
                         ++DAT_GameCore.scribeAnimationFrame;
                     } else {
-                        DAT_GameCore.taxesSettingUnk = 0;
+                        DAT_GameCore.scribeAnimationSequence = 0;
                     }
                     break;
                 }
@@ -62,7 +62,7 @@ namespace UI {
             }
             // no setting: the frame that shows the popularity. Settings 1 to 3 in phase 1: the frame from the setting's
             // sequence, which a 0 ends.
-            switch (DAT_GameCore.taxesSettingUnk) {
+            switch (DAT_GameCore.scribeAnimationSequence) {
             case 0:
                 DAT_GameCore.scribeAnimationFrame
                     = (100 - DAT_GameState.playerDataArray[slot].popularity / 100) / 10 + 1;
@@ -74,7 +74,7 @@ namespace UI {
                     if (entry != 0) {
                         DAT_GameCore.scribeAnimationFrame = entry;
                     } else {
-                        DAT_GameCore.taxesSettingUnk = 0;
+                        DAT_GameCore.scribeAnimationSequence = 0;
                     }
                 }
                 break;
@@ -85,7 +85,7 @@ namespace UI {
                     if (entry != 0) {
                         DAT_GameCore.scribeAnimationFrame = entry;
                     } else {
-                        DAT_GameCore.taxesSettingUnk = 0;
+                        DAT_GameCore.scribeAnimationSequence = 0;
                     }
                 }
                 break;
@@ -96,7 +96,7 @@ namespace UI {
                     if (entry != 0) {
                         DAT_GameCore.scribeAnimationFrame = entry;
                     } else {
-                        DAT_GameCore.taxesSettingUnk = 0;
+                        DAT_GameCore.scribeAnimationSequence = 0;
                     }
                 }
                 break;

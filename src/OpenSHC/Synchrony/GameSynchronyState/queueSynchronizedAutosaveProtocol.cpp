@@ -24,7 +24,7 @@ namespace Synchrony {
         if (this->currentGameMode != Game::GM_SOLITARY && this->currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
             && this->isHost && this->skirmishAutoSaveEveryMinutes && this->timeSkirmishGameStart) {
             BOOLEnum _inGameMenu = DAT_GameCore.getAreWeInAInGameMenu();
-            if (_inGameMenu && !this->syncStatus && !this->saveRelated) {
+            if (_inGameMenu && !this->syncStatus && !this->isSaveInProgress) {
                 DWORD _now = timeGetTime();
                 int _elapsed = _now - this->timeSkirmishGameStart;
                 if (_elapsed > this->skirmishAutoSaveEveryMinutes * 60000) {

@@ -37,9 +37,9 @@ namespace UI {
             switch (action) {
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_NEXT_IP_ADDRESSUnk:
                 DAT_UserTextHandlerState.setTextEntryAndUpdateCursor(
-                    5, DAT_GameSynchronyState.ipRelatedArray[DAT_GameSynchronyState.ipArrayIndex]);
+                    5, DAT_GameSynchronyState.recentIPAddresses[DAT_GameSynchronyState.ipArrayIndex]);
                 ++DAT_GameSynchronyState.ipArrayIndex;
-                if (DAT_GameSynchronyState.ipArrayIndex >= countof(DAT_GameSynchronyState.ipRelatedArray)) {
+                if (DAT_GameSynchronyState.ipArrayIndex >= countof(DAT_GameSynchronyState.recentIPAddresses)) {
                     DAT_GameSynchronyState.ipArrayIndex = 0;
                 }
                 return;
@@ -66,9 +66,9 @@ namespace UI {
                 if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_GRANARY_OR_MPMENU_TCPIP
                     && strlen(DAT_UserTextHandlerState.getTextArrayPointer(5)) != 0) {
                     OpenSHC::WindowsHelper::Enums::BOOLEnum known = FALSE;
-                    for (int entry = 0; entry < countof(DAT_GameSynchronyState.ipRelatedArray); ++entry) {
+                    for (int entry = 0; entry < countof(DAT_GameSynchronyState.recentIPAddresses); ++entry) {
                         if (OpenSHC::OS::__stricmp(DAT_UserTextHandlerState.getTextArrayPointer(5),
-                                DAT_GameSynchronyState.ipRelatedArray[entry])
+                                DAT_GameSynchronyState.recentIPAddresses[entry])
                             == 0) {
                             known = TRUE;
                             break;
@@ -76,9 +76,9 @@ namespace UI {
                     }
                     if (!known) {
                         OpenSHC::WindowsHelper::Enums::BOOLEnum stored = FALSE;
-                        for (int slot = 0; slot < countof(DAT_GameSynchronyState.ipRelatedArray); ++slot) {
-                            if (strlen(DAT_GameSynchronyState.ipRelatedArray[slot]) == 0) {
-                                strcpy(DAT_GameSynchronyState.ipRelatedArray[slot],
+                        for (int slot = 0; slot < countof(DAT_GameSynchronyState.recentIPAddresses); ++slot) {
+                            if (strlen(DAT_GameSynchronyState.recentIPAddresses[slot]) == 0) {
+                                strcpy(DAT_GameSynchronyState.recentIPAddresses[slot],
                                     DAT_UserTextHandlerState.getTextArrayPointer(5));
                                 stored = TRUE;
                                 break;
@@ -86,24 +86,24 @@ namespace UI {
                         }
                         if (!stored) {
                             // memcpy and memset compile to the original's dword moves
-                            for (int row = 0; row < countof(DAT_GameSynchronyState.ipRelatedArray) - 1; ++row) {
-                                memcpy(DAT_GameSynchronyState.ipRelatedArray[row],
-                                    DAT_GameSynchronyState.ipRelatedArray[row + 1],
-                                    sizeof(DAT_GameSynchronyState.ipRelatedArray[row]));
+                            for (int row = 0; row < countof(DAT_GameSynchronyState.recentIPAddresses) - 1; ++row) {
+                                memcpy(DAT_GameSynchronyState.recentIPAddresses[row],
+                                    DAT_GameSynchronyState.recentIPAddresses[row + 1],
+                                    sizeof(DAT_GameSynchronyState.recentIPAddresses[row]));
                             }
                             memset(DAT_GameSynchronyState
-                                       .ipRelatedArray[countof(DAT_GameSynchronyState.ipRelatedArray) - 1],
+                                       .recentIPAddresses[countof(DAT_GameSynchronyState.recentIPAddresses) - 1],
                                 0,
                                 sizeof(DAT_GameSynchronyState
-                                        .ipRelatedArray[countof(DAT_GameSynchronyState.ipRelatedArray) - 1]));
+                                        .recentIPAddresses[countof(DAT_GameSynchronyState.recentIPAddresses) - 1]));
                             strcpy(DAT_GameSynchronyState
-                                       .ipRelatedArray[countof(DAT_GameSynchronyState.ipRelatedArray) - 1],
+                                       .recentIPAddresses[countof(DAT_GameSynchronyState.recentIPAddresses) - 1],
                                 DAT_UserTextHandlerState.getTextArrayPointer(5));
                         }
                     }
                 }
                 if (DAT_GameSynchronyState.initializeDirectPlayAndCreateOrJoinSession(FALSE) >= 0) {
-                    DAT_GameSynchronyState.unkEnumerationRelatedBool = false;
+                    DAT_GameSynchronyState.isEnumeratingSessions = false;
                     DAT_GameSynchronyState.scrollBarIndex = -1;
                     DAT_GameSynchronyState.scrollBarItemOffset = 0;
                     DAT_GameSynchronyState.restartDPlaySessionEnumeration(FALSE);
@@ -121,7 +121,7 @@ namespace UI {
                     DAT_GameCore.menuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
                     DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_LOBBY_MENU, 0);
                     OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData();
-                    Menu_LobbyMenu.thousand = 0;
+                    Menu_LobbyMenu.clickHighlightDuration = 0;
                     OpenSHC::OS::_memset(
                         DAT_GameSynchronyState.DAT_PlayerNames, 0, sizeof(DAT_GameSynchronyState.DAT_PlayerNames));
                     strcpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));

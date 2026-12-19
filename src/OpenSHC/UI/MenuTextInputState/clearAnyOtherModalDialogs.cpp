@@ -18,18 +18,18 @@ namespace UI {
     {
         // the original reads some fields through the global instance rather than this, so they stay that way
         DAT_UserTextHandlerState.allowUserTextInput = 0;
-        DAT_UserTextHandlerState.resetToTextIndex(DAT_MenuTextInputState.DAT_SomeTextArrayIndex);
-        if (DAT_MenuTextInputState.DAT_SomeTextArrayIndex != 0) {
+        DAT_UserTextHandlerState.resetToTextIndex(DAT_MenuTextInputState.savedTextArrayIndex);
+        if (DAT_MenuTextInputState.savedTextArrayIndex != 0) {
             DAT_UserTextHandlerState.clearTextAndCursor();
         }
         this->currentModalDialog = OpenSHC::UI::Enums::MMT_NO_MENU;
         DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, TRUE);
         this->clearModalDialog2to6();
-        if (this->field_0x9c != 0) {
+        if (this->redrawMenuOnDialogClose != 0) {
             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
-            DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
+            DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
         }
-        this->field_0x9c = 0;
+        this->redrawMenuOnDialogClose = 0;
     }
 
 }

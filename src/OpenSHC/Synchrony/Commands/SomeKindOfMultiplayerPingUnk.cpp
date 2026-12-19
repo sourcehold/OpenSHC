@@ -28,7 +28,7 @@ namespace Synchrony {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&readBuffer, 2,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             DAT_GameSynchronyState.lagNotificationCode = readBuffer;
-            DAT_GameSynchronyState.DAT_SomeTime = timeGetTime();
+            DAT_GameSynchronyState.lagNotificationTime = timeGetTime();
         }
     }
 

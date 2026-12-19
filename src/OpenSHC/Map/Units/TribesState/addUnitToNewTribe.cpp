@@ -75,7 +75,7 @@ namespace Map {
                 } else if (_unitType == Map::Units::UT_S_FBALLISTA) {
                     this->tribes[_newTribeID].tribeType = AI::Tribes::AITT_FIRE_BALLISTA;
                 }
-                this->tribes[_newTribeID].someIndex = 1;
+                this->tribes[_newTribeID].destinationIndex = 1;
                 this->tribes[_newTribeID].attackWave = DAT_TroopValueState.attackInfo.inv_count;
                 _unitType = DAT_UnitsState.units[unitID].unitType;
                 if (_unitType == Map::Units::UT_E_ENGINEER) {

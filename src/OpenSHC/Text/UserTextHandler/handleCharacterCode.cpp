@@ -13,7 +13,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x00474110
     void UserTextHandler::handleCharacterCode(ushort characterCode)
     {
-        if (this->unknown01 == 0) {
+        if (this->isTextEntryActive == 0) {
             return;
         }
 

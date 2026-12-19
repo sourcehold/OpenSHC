@@ -327,7 +327,7 @@ namespace UI {
                     OpenSHC::UI::StatusMenus::RenderStatusMenu_Weapons();
                     break;
                 }
-                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+                DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
                 if (!DAT_GameCore.isBinkVideoPlaying && !DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying
                     && DAT_WindowAndDirectDraw.currentGameResolution != OpenSHC::Rendering::SRE_640x480) {
                     DAT_MinimapViewState.needsRedraw = TRUE;

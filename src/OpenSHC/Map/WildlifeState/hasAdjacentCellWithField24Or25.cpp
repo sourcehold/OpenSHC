@@ -15,7 +15,7 @@ namespace Map {
             uint const x = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + cellX;
             uint const y = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + cellY;
             if (x <= countof(this->grid) - 1 && y <= countof(this->grid[0]) - 1 && this->grid[x][y].firstMember > 0
-                && (this->grid[x][y].field_0x60 != 0 || this->grid[x][y].field_0x64 != 0)) {
+                && (this->grid[x][y].castleCoreLevel != 0 || this->grid[x][y].castleExtent != 0)) {
                 return TRUE;
             }
         }

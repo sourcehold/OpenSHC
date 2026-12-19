@@ -58,7 +58,7 @@ namespace UI {
                             if (unitType <= Map::Units::UT_E_KNIGHT) {
                                 // Store through the array (through the pointer: quick_diff 0.8731 -> 0.6425)
                                 DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
-                                    .stateTransitionTimeBaseUnk_0x18 = 0;
+                                    .animationStartTime_0x18 = 0;
                                 ButtonGmData* const buttonGmData
                                     = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                                 DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
@@ -67,7 +67,7 @@ namespace UI {
                             }
                         } else {
                             DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
-                                .stateTransitionTimeBaseUnk_0x18 = 0;
+                                .animationStartTime_0x18 = 0;
                             ButtonGmData* const buttonGmData
                                 = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                             DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,

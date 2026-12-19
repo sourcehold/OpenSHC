@@ -57,7 +57,7 @@ namespace Map {
                         /* stores the largest distance into _distanceX */
                         _distanceX = _distanceY;
                     }
-                    if (this->units[_enemyUnitID].targetShootRelated != 0) {
+                    if (this->units[_enemyUnitID].targetedCountdown != 0) {
                         _distanceX += 10;
                     }
                     if (_distanceX < _minDistance) {
@@ -71,7 +71,7 @@ namespace Map {
                     this->units[unitID].shootTargetedUnit = _bestEnemyUnitID;
                     this->units[unitID].targetUID = this->units[_bestEnemyUnitID].uid;
                     this->units[unitID].distanceToEnemyUnitLadders = _minDistance;
-                    this->units[_bestEnemyUnitID].targetShootRelated = 25;
+                    this->units[_bestEnemyUnitID].targetedCountdown = 25;
                     return TRUE;
                 }
             }

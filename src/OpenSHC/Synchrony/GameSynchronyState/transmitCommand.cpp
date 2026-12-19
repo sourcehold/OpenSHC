@@ -20,7 +20,7 @@ namespace Synchrony {
             || this->DPLAYX_4A == NULL) {
             return;
         }
-        ++this->transmissionCounterUnk;
+        ++this->packetsTransmitted;
         // Small commands go as they are; larger ones are compressed behind the prefix 125.
         if (size <= 200 || commandCategory == Synchrony::GCT_SEND_RESYNC_LOGICALTILEMAP) {
             this->DAT_Packet.packet.commandProtocol = commandCategory;

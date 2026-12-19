@@ -12,7 +12,7 @@ namespace UI {
         this->elementID_0x8 = elementID;
         this->x_0x0 = xPos;
         this->y_0x4 = yPos;
-        this->elementStateUnk_0xc = elementState;
+        this->elementState_0xc = elementState;
         this->activationTime_0x10 = 0;
         this->displayDuration_0x14 = -1;
         this->renderFunction_0x18 = renderFunction;

@@ -104,7 +104,7 @@ namespace UI {
             if (button == 10) {
                 OpenSHC::OS::_memcpy(DAT_TextureRenderCoreObject.bitmapsFaces_0x94
                         + (DAT_GameSynchronyState.currentPlayerSlotID + 19) * 66 * 64,
-                    DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + (DAT_GameCore.lordIconUnk - 2) * 66 * 64,
+                    DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + (DAT_GameCore.lordIcon - 2) * 66 * 64,
                     66 * 64 * sizeof(ushort));
                 DAT_TextureRenderCoreObject.bitmapFaceSizes[DAT_GameSynchronyState.currentPlayerSlotID + 19]
                     = 66 * 64 * sizeof(ushort);

@@ -41,26 +41,27 @@ namespace UI {
             if (DAT_GameCore.missionNumber1to20 > 1) {
                 // field_0x28 is the first of one row per mission, each holding the state of the 20 map regions
                 Game::CampaignInfoStruct1 const* rows
-                    = &(&DAT_MissionDefinedData.field_0x28)[DAT_GameCore.missionNumber1to20 - 2];
+                    = &(&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2];
                 // collect the regions (1 to 20) that change from the previous mission's row to this one's (counted from
                 // 1: a 0-based counter moves the loop registers). The loop names both rows from the mission index
                 // rather than through `rows`, with the next row as [1] of the current one; that is what makes MSVC give
                 // the row pointer esi and the loop pointer edx as the original does.
-                for (int region = 1; region <= countof(rows->sub.field_0x0); region++) {
-                    if ((&(&DAT_MissionDefinedData.field_0x28)[DAT_GameCore.missionNumber1to20 - 2])[1]
-                            .sub.field_0x0[region - 1]
-                        != (&DAT_MissionDefinedData.field_0x28)[DAT_GameCore.missionNumber1to20 - 2]
-                            .sub.field_0x0[region - 1]) {
+                for (int region = 1; region <= countof(rows->sub.regionStates); region++) {
+                    if ((&(&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2])[1]
+                            .sub.regionStates[region - 1]
+                        != (&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2]
+                            .sub.regionStates[region - 1]) {
                         INT_ARRAY_00eb9afc[INT_00ed27b0] = region;
                         INT_00ed27b0++;
                     }
                 }
-                for (int region = 0; region < countof(DAT_00ec02f4.field_0x0); region++) {
-                    DAT_00ec02f4.field_0x0[region] = rows->sub.field_0x0[region];
+                for (int region = 0; region < countof(DAT_00ec02f4.regionStates); region++) {
+                    DAT_00ec02f4.regionStates[region] = rows->sub.regionStates[region];
                 }
             } else {
-                for (int region = 0; region < countof(DAT_00ec02f4.field_0x0); region++) {
-                    DAT_00ec02f4.field_0x0[region] = DAT_MissionDefinedData.field_0x28.sub.field_0x0[region];
+                for (int region = 0; region < countof(DAT_00ec02f4.regionStates); region++) {
+                    DAT_00ec02f4.regionStates[region]
+                        = DAT_MissionDefinedData.campaignMapRegionStates.sub.regionStates[region];
                 }
             }
             INT_00ed2778 = 0;

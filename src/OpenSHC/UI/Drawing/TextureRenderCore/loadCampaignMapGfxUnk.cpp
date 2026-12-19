@@ -41,7 +41,7 @@ namespace UI {
                     if (colour == MAGENTA_555) {
                         colour = MAGENTA_565;
                     }
-                    this->campaignMapColorMapsUnk_0x16c886[map][i] = colour;
+                    this->campaignMapPalettes_0x16c884[map][i] = colour;
                 }
             }
         }

@@ -42,12 +42,12 @@ namespace Map {
         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             DAT_UnitsState.units[unitID].movementSpeed = 1;
         }
-        DAT_GameState.playerDataArray[owner].nonInteractiveCitizenCountUnk++;
+        DAT_GameState.playerDataArray[owner].nonInteractiveCitizenCount++;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex = 0;
         short const state = DAT_UnitsState.units[unitID].state.ox;
         if (state == OpenSHC::Map::Units::States::USOS_RESET) {
             DAT_UnitsState.units[unitID].animationSpeed = 4;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             // both paths write the two stores that send the ox back: written once behind the if, they lose the match
             if (DAT_UnitsState.units[unitID].resourceToDeposit >= 8) {
                 int const storage = DAT_BuildingsState.getBuildingThatCanStoreThisResource(
@@ -78,7 +78,7 @@ namespace Map {
         }
         if (state == OpenSHC::Map::Units::States::USOS_EATING_GRASS) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 4;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_DirectionAlgorithmState.calculateOrientation(DAT_UnitsState.units[unitID].x,
                 DAT_UnitsState.units[unitID].y, DAT_BuildingsState.buildings[workplace].x,
                 DAT_BuildingsState.buildings[workplace].y);
@@ -87,8 +87,8 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = DAT_DirectionAlgorithmState.orientation;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x4b1c[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                      .oxEatGrass[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             // a flag, so that the reset is written once: written in each arm, or after both, it loses the match
             BOOLEnum reset = TRUE;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
@@ -120,7 +120,7 @@ namespace Map {
         }
         if (state == OpenSHC::Map::Units::States::USOS_TAKING_GOODS_TO_STORE) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 129;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.units[unitID].movementSpeed = 3;
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 DAT_UnitsState.units[unitID].movementSpeed = 1;
@@ -130,7 +130,7 @@ namespace Map {
                 DAT_UnitsState.units[unitID].moveInstructionSpeedDelayTracker--;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                 DAT_UnitsState.units[unitID].movementSpeed += 5;
-                DAT_UnitsState.units[unitID].field_0x30_animRelated = 0;
+                DAT_UnitsState.units[unitID].loopAnimationType = 0;
                 return;
             }
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
@@ -141,7 +141,7 @@ namespace Map {
         }
         if (state == OpenSHC::Map::Units::States::USOS_WAITING) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f2 = 0;
             if (DAT_UnitsState.units[unitID].resourceToDeposit <= 0) {
                 if (DAT_UnitsState.setWorkplaceBuildingEntryAsTarget(DAT_CurrentUnitSlotID, 1)) {
@@ -189,7 +189,7 @@ namespace Map {
         }
         if (state == OpenSHC::Map::Units::States::USOS_GOING_TO_WORKPLACE) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.units[unitID].movementSpeed = 3;
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 DAT_UnitsState.units[unitID].movementSpeed = 1;
@@ -215,7 +215,7 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker--;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 return;
             }
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
@@ -227,17 +227,17 @@ namespace Map {
         }
         if (state == OpenSHC::Map::Units::States::US_UNKNOWN_108) {
             DAT_UnitsState.units[unitID].stateBasedSpeed = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             return;
         }
         if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 4;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x4bc4[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                      .oxDeath[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber == 1
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented) {
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,

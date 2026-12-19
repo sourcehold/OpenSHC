@@ -43,7 +43,7 @@ namespace UI {
 
                 // the map table's background fades in (negative, set on entry) or out (positive, before a menu switch)
                 if (DAT_00b960dc != 0) {
-                    DAT_GameCore.hasMenuRenderedUnk = 1;
+                    DAT_GameCore.isMenuFading = 1;
                     if ((int)DAT_00b960dc < 0) {
                         DAT_ButtonBackgroundBlendStrength -= (timeGetTime() - DWORD_00b95b1c) / 40;
                         if (DAT_ButtonBackgroundBlendStrength <= 0) {

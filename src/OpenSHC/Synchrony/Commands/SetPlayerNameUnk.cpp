@@ -70,7 +70,7 @@ namespace Synchrony {
         // and so do the eight players' faces (they follow the 20 lords' faces)
         OpenSHC::OS::_memcpy(DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + 28 * BC_FACE_HEIGHT * BC_FACE_WIDTH,
             DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + 20 * BC_FACE_HEIGHT * BC_FACE_WIDTH, 8 * BC_FACE_SIZE);
-        DAT_GameSynchronyState.DAT_SomePlayerID = DAT_GameSynchronyState.currentPlayerSlotID;
+        DAT_GameSynchronyState.snapshotPlayerSlotID = DAT_GameSynchronyState.currentPlayerSlotID;
         DAT_GameSynchronyState.clearChatEvents();
         DAT_GameSynchronyState.setSessionDescription();
         OpenSHC::UI::MenuItems::ProgressBarBox::ProgressBarRelated();

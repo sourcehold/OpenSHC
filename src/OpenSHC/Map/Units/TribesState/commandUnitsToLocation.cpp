@@ -47,7 +47,7 @@ namespace Map {
                         DAT_UnitsState.units[unitID].rallyRelatedFlag = TRUE;
                         continue;
                     }
-                    if (DAT_UnitsState.units[unitID].movementType_OR_targetUnitID != 0
+                    if (DAT_UnitsState.units[unitID].chasedEnemyUnitID != 0
                         && DAT_UnitsState
                                 .units[DAT_UnitsState.units[unitID].targetedUnitID__OR__engineerMannedSiegeEngineRef]
                                 .logicalState
@@ -56,7 +56,7 @@ namespace Map {
                         continue;
                     }
                     short const shootTarget = DAT_UnitsState.units[unitID].shootTargetedUnit;
-                    if (shootTarget != 0 && this->tribes[OpenSHC::DAT_CurrentTribeID].countdown2 > 0
+                    if (shootTarget != 0 && this->tribes[OpenSHC::DAT_CurrentTribeID].shotFiredCountdown > 0
                         && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_A_HARCHER
                         && DAT_UnitsState.units[unitID].targetUID == DAT_UnitsState.units[shootTarget].uid) {
                         DAT_UnitsState.units[unitID].rallyRelatedFlag = TRUE;
@@ -75,9 +75,9 @@ namespace Map {
                             continue;
                         }
                     }
-                    if (DAT_UnitsState.units[unitID].engineerRelatedUnk != 0
+                    if (DAT_UnitsState.units[unitID].isOilDutyEngineer != 0
                         && (DAT_UnitsState.units[unitID].resourceToDeposit == 0
-                            || DAT_UnitsState.units[unitID].field_0x3c4 != 0)) {
+                            || DAT_UnitsState.units[unitID].isHeatingOil != 0)) {
                         DAT_UnitsState.units[unitID].rallyRelatedFlag = TRUE;
                         continue;
                     }

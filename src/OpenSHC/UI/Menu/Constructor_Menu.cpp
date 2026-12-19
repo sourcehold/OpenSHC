@@ -19,9 +19,9 @@ namespace UI {
         this->menuItemArray = menuItemArrayAddress;
         this->xPosition = 0;
         this->yPosition = 0;
-        this->thousand = 1000;
-        this->zero = 0;
-        this->someTimestampUnk = 0;
+        this->clickHighlightDuration = 1000;
+        this->tooltipState = 0;
+        this->tooltipHoverStartTime = 0;
         this->mouseXScreenSpace = -1000;
         for (MenuItem* item = menuItemArrayAddress; item->menuItemType != MIT_LAST_ENTRY; ++item) {
             item->menuPointer = this;
@@ -30,7 +30,7 @@ namespace UI {
             } else {
                 item->ucID = -1;
             }
-            item->unknownZero = 0;
+            item->isDisabled = 0;
             if (item->menuItemType == MIT_TAB_CONSIDER_ITEM_SKIP_BECAUSE_OTHER_MENU_TAB) {
                 // a tab's items reach up to the next tab, the end, or past a stop item
                 int count = 0;

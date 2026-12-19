@@ -18,7 +18,7 @@ namespace Map {
         {
             int wordIndex;
             if (param_2 == 0) {
-                wordIndex = this->tribes[tribeID].highestID;
+                wordIndex = this->tribes[tribeID].firstMemberWordIndex;
                 DAT_Tribe_HighestID = wordIndex;
                 DAT_00ee0fb4 = 0;
             } else {

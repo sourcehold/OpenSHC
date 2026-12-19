@@ -17,7 +17,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00426830
         void HistoricMissionSelect::MenuView_HistoricMissionSelect_Prepare()
         {
-            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_GameCore.isInGame = FALSE;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_combat2.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat2_tgx_005a2010);

@@ -24,12 +24,12 @@ namespace AI {
 
         // an ally asked for help and is still alive: drop everything and go to their keep
         // fixme: != 1 is redundant beside == 2, but the original makes both compares
-        if (DAT_GameState.playerDataArray[playerID].requestStateUnk != 1
-            && DAT_GameState.playerDataArray[playerID].requestStateUnk == 2
-            && DAT_UnitsState.getAliveLordForPlayer(DAT_GameState.playerDataArray[playerID].playerID_askerUnk)) {
+        if (DAT_GameState.playerDataArray[playerID].allyRequestType != 1
+            && DAT_GameState.playerDataArray[playerID].allyRequestType == 2
+            && DAT_UnitsState.getAliveLordForPlayer(DAT_GameState.playerDataArray[playerID].allyRequesterPlayerID)) {
             this->clearRallyFlagOnAllAIAttackTribes(playerID);
             this->sendUnitsToPlayerIDsKeepIfPossible(
-                playerID, DAT_GameState.playerDataArray[playerID].playerID_askerUnk);
+                playerID, DAT_GameState.playerDataArray[playerID].allyRequesterPlayerID);
             return;
         }
 
@@ -124,7 +124,7 @@ namespace AI {
             this->recomputeAIPathCostToAttackedKeep(playerID, 0);
             this->computeAttackPossibilities(playerID);
             DAT_GameState.playerDataArray[playerID].aiPlayerState = 4;
-            DAT_GameState.playerDataArray[playerID].attackAssaultDelayRelatedValue = 0;
+            DAT_GameState.playerDataArray[playerID].attackAssaultDelayCounter = 0;
             this->aiCommandTribe12AggressiveApproach(playerID);
             return;
         }
@@ -137,9 +137,9 @@ namespace AI {
             this->aiCommandSiegeEngineTribes(playerID);
             this->sendTribeToAttack(playerID);
             if (this->countSiegeEngineUnits(playerID) <= 0)
-                DAT_GameState.playerDataArray[playerID].attackAssaultDelayRelatedValue = 100;
-            DAT_GameState.playerDataArray[playerID].attackAssaultDelayRelatedValue++;
-            if (DAT_GameState.playerDataArray[playerID].attackAssaultDelayRelatedValue
+                DAT_GameState.playerDataArray[playerID].attackAssaultDelayCounter = 100;
+            DAT_GameState.playerDataArray[playerID].attackAssaultDelayCounter++;
+            if (DAT_GameState.playerDataArray[playerID].attackAssaultDelayCounter
                 <= this->aics[_aicIndex].AttAssaultDelay)
                 return;
             this->recomputeAIPathCostToAttackedKeep(playerID, 0);
@@ -155,7 +155,7 @@ namespace AI {
                 this->aiCommandTribe13DefensiveWave(playerID);
                 this->recomputeAIPathCostToAttackedKeep(playerID, 0);
                 this->computeAttackPossibilities(playerID);
-                DAT_GameState.playerDataArray[playerID].unknownCounter01 = 0;
+                DAT_GameState.playerDataArray[playerID].wallAssaultCommandTicker = 0;
                 return;
             }
             DAT_GameState.playerDataArray[playerID].aiPlayerState = 6;
@@ -166,10 +166,10 @@ namespace AI {
             // attack walls
             if (DAT_GameState.playerDataArray[playerID].shortestDistanceTile <= 0)
                 DAT_GameState.playerDataArray[playerID].aiPlayerState = 0;
-            DAT_GameState.playerDataArray[playerID].unknownCounter01++;
+            DAT_GameState.playerDataArray[playerID].wallAssaultCommandTicker++;
             DAT_GameState.playerDataArray[playerID].attackTicker++;
-            DAT_GameState.playerDataArray[playerID].someResourceCounter = 0;
-            if (DAT_GameState.playerDataArray[playerID].unknownCounter01 >= 4) {
+            DAT_GameState.playerDataArray[playerID].noCowsTracker = 0;
+            if (DAT_GameState.playerDataArray[playerID].wallAssaultCommandTicker >= 4) {
                 this->recomputeAIPathCostToAttackedKeep(playerID, 0);
                 this->computeAttackPossibilities(playerID);
                 this->aiCommandWallAssaultTribes(playerID);
@@ -177,7 +177,7 @@ namespace AI {
                 this->setTribe0x11ToAggressiveAndAttackIfConditionMet(playerID);
                 this->setEightTribe0xc0TribesToAggressiveAndAttack(playerID);
                 this->sendTribeToAttack(playerID);
-                DAT_GameState.playerDataArray[playerID].unknownCounter01 = 0;
+                DAT_GameState.playerDataArray[playerID].wallAssaultCommandTicker = 0;
                 this->removeOrganismsAndSetMoveDestinationPairs(playerID);
                 this->commandFourTribesToMove(playerID);
                 this->setTribe0xCtoAggressiveAndAttack(playerID);
@@ -199,7 +199,7 @@ namespace AI {
                 DAT_GameState.playerDataArray[playerID].aiPlayerState = 0;
             DAT_GameState.playerDataArray[playerID].attackTicker++;
             int _attackedPlayerID = DAT_GameState.playerDataArray[playerID].attackedPlayerID;
-            DAT_GameState.playerDataArray[playerID].someResourceCounter = 0;
+            DAT_GameState.playerDataArray[playerID].noCowsTracker = 0;
             DAT_GameState.calculateAttackVectorsToCampFireOfPlayer(_attackedPlayerID);
             if (this->sendUnitsToAttackBreachedCastle(playerID))
                 return;
@@ -213,7 +213,7 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].aiPlayerState = 5;
             this->recomputeAIPathCostToAttackedKeep(playerID, 0);
             this->computeAttackPossibilities(playerID);
-            DAT_GameState.playerDataArray[playerID].unknownCounter01 = 0;
+            DAT_GameState.playerDataArray[playerID].wallAssaultCommandTicker = 0;
             return;
         }
 

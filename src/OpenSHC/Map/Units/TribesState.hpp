@@ -47,7 +47,7 @@ namespace Map {
         public:
             undefined4 DAT_CurrentTribeID; // 0x00000000 length: 4
             int clans; // 0x00000004 length: 4
-            undefined4 field_0x8; // 0x00000008 length: 4
+            undefined4 highestActiveTribeID; // 0x00000008 length: 4
             undefined4 ALG_ResultX; // 0x0000000C length: 4
             undefined4 ALG_ResultY; // 0x00000010 length: 4
             undefined4 ALG_ResultTileIndex; // 0x00000014 length: 4
@@ -56,12 +56,12 @@ namespace Map {
             undefined4 rallyCount; // 0x00000020 length: 4
             undefined4 field_0x24; // 0x00000024 length: 4
             Tribe tribes[1250]; // 0x00000028 length: 1025000
-            UnitIDMovementDistancePair someUnitIDMovementDistancePair[1001]; // 0x000FA410 length: 4004
-            int someUnitIDArrayCount; // 0x000FB3B4 length: 4
+            UnitIDMovementDistancePair unitsByMovementDistance[1001]; // 0x000FA410 length: 4004
+            int unitsByMovementDistanceCount; // 0x000FB3B4 length: 4
             int fcn_mtribe; // 0x000FB3B8 length: 4
             int tribeCopiedToSlot0; // 0x000FB3BC length: 4
-            int unknownX_01; // 0x000FB3C0 length: 4
-            int unknownY_01; // 0x000FB3C4 length: 4
+            int lastRabbitSpawnX; // 0x000FB3C0 length: 4
+            int lastRabbitSpawnY; // 0x000FB3C4 length: 4
             DWORD constructorTime; // 0x000FB3C8 length: 4
             undefined1 padding_0xfb3cc[4]; // 0x000FB3CC length: 4
 

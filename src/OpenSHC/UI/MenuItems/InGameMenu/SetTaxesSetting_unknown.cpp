@@ -13,10 +13,10 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00433560
         void InGameMenu::SetTaxesSetting_unknown(int taxesSettingUnk)
         {
-            if (DAT_GameCore.taxesSettingUnk == 0) {
-                DAT_GameCore.taxesSettingUnk = taxesSettingUnk;
+            if (DAT_GameCore.scribeAnimationSequence == 0) {
+                DAT_GameCore.scribeAnimationSequence = taxesSettingUnk;
                 DAT_GameCore.scribeAnimationPhase = TRUE;
-                DAT_GameCore.taxestimeUnk = timeGetTime();
+                DAT_GameCore.scribeAnimationStepTime = timeGetTime();
                 DAT_GameCore.scribeAnimationFrame2 = 0;
             }
         }

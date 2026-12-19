@@ -41,7 +41,7 @@ namespace Synchrony {
         }
         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ANNOUNCE_GAME_VERSION);
         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ANNOUNCE_PLAYER_INFO);
-        if (parameter0 == 1 && DAT_GameCore.lordIconUnk >= 2) {
+        if (parameter0 == 1 && DAT_GameCore.lordIcon >= 2) {
             DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_AIV_HASH);
         }
     }

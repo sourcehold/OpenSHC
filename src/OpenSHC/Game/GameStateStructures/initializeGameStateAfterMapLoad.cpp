@@ -20,7 +20,7 @@ namespace Game {
         if (DAT_GameSynchronyState.currentGameMode == GM_SOLITARY) {
             DAT_GameState.resetTeams();
         }
-        DAT_BuildingsState.unknownCountdown01 = 2000;
+        DAT_BuildingsState.freeBuildingSlots = 2000;
         this->gameTicksLoadBalancer = 0;
         DAT_BuildingsState.setSignpostDataForBuildings();
         this->clearDataAndSignpostDataIfNecessary();

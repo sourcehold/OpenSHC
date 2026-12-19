@@ -32,8 +32,8 @@ namespace Map {
             } else {
                 tryIndex = tileCount - 2;
             }
-            for (int side = 0; side < countof(this->buildings[buildingID].field_0x280); ++side) {
-                this->buildings[buildingID].field_0x280[side] = false;
+            for (int side = 0; side < countof(this->buildings[buildingID].sideBordersWall); ++side) {
+                this->buildings[buildingID].sideBordersWall[side] = false;
             }
             for (int i = 0; i < tileCount; ++i) {
                 this->setupBuildingEntrancesOffset(size, 1, tryIndex, 0);
@@ -49,7 +49,7 @@ namespace Map {
                               + this->buildings[buildingID].x + this->DAT_TempXOffset];
                 if ((logic & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0 && (logic & LogicHelpers::L_STOCKPILEUnk) == 0
                     && (logic & LogicHelpers::L_CRENEL) == 0) {
-                    this->buildings[buildingID].field_0x280[i / sideLength] = true;
+                    this->buildings[buildingID].sideBordersWall[i / sideLength] = true;
                 }
             }
         }

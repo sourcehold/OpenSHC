@@ -15,11 +15,11 @@ namespace Map {
     void Entities::UpdateEntity_41()
     {
         int const ownerID = DAT_EntityState.entityArray[DAT_CurrentEntityID].owner;
-        DAT_EntityState.entityArray[DAT_CurrentEntityID].unkOne_1 = 2;
-        int const animTick = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].ticksPerAnimationFrame = 2;
+        int const animTick = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame;
         if (DAT_EntityDefinedData.SharedEntityAnimationFrames[animTick] <= 0) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
-            DAT_GameState.playerDataArray[ownerID].someCount33 = 70;
+            DAT_GameState.playerDataArray[ownerID].popularityPopupCooldown = 70;
         } else {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength
                 = DAT_EntityDefinedData.SharedEntityAnimationFrames[animTick] - 1;
@@ -35,13 +35,13 @@ namespace Map {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayGmPictureIndex = 128;
         }
         DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayOffsetX = 22;
-        short tick = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+        short tick = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame;
         if (tick > 16) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayOffsetX = 38 - tick;
         }
         DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayOffsetY = 34;
         DAT_EntityState.entityArray[DAT_CurrentEntityID].displayValueOffsetX = 50;
-        tick = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+        tick = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame;
         if (tick > 16) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].displayValueOffsetX = tick + 34;
         }

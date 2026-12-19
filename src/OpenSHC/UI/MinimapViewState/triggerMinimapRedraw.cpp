@@ -6,12 +6,12 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004B5300
     void MinimapViewState::triggerMinimapRedraw(int unknown)
     {
-        if (this->field_0x38 == 0) {
-            this->field_0x34 = 0;
-            this->field_0x38 = 2;
+        if (this->pendingRefreshPasses == 0) {
+            this->refreshProgressPercent = 0;
+            this->pendingRefreshPasses = 2;
             return;
         }
-        this->field_0x38 = 1;
+        this->pendingRefreshPasses = 1;
     }
 
 }

@@ -32,7 +32,7 @@ namespace UI {
             OpenSHC::UI::MenuViews::General::LoadTGX_shc_back();
             INT_00b95abc = -1;
             DAT_UnknownGFXIndex = 0;
-            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_GameCore.isInGame = FALSE;
             DAT_GameCore.gameMode_2 = OpenSHC::Game::GM_CAMPAIGN_MISSION;
             DAT_MainMenuSwingSwordBool = 0;
             DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);

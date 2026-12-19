@@ -17,14 +17,14 @@ namespace Map {
     void TileMapState::updateShowHiLayerOrResetChangedLayer()
     {
         BOOLEnum importHeight = FALSE;
-        this->refreshRelatedTwo = 0;
+        this->viewHeightChangeState = 0;
         if (this->refreshCertainTileMap == LVT_NONE) {
             return;
         }
 
-        this->counter1 += 1;
+        this->viewHeightTransitionSteps += 1;
         this->refreshCertainTileMap_old = this->refreshCertainTileMap;
-        this->refreshRelatedOne = 0;
+        this->isViewFullyRaised = 0;
         for (int row = 0; row < countof(this->heightBasedScreenYOffset); row++) {
             int const loweredOffset = row / 4 + 1;
             int step;
@@ -72,18 +72,18 @@ namespace Map {
             }
         }
 
-        this->refreshRelatedTwo = 1;
+        this->viewHeightChangeState = 1;
         if (!importHeight) {
             if (this->refreshCertainTileMap == LVT_RAISE || this->refreshCertainTileMap == LVT_SET_NORMAL) {
-                this->refreshRelatedOne = 1;
+                this->isViewFullyRaised = 1;
             } else {
-                this->refreshRelatedOne = 0;
-                this->refreshRelatedTwo = 2;
+                this->isViewFullyRaised = 0;
+                this->viewHeightChangeState = 2;
             }
             this->refreshCertainTileMap = LVT_NONE;
             this->forceUpdateLogicalAndMiscDisplayLayers = TRUE;
             this->setChangedLayerToThreeAndMapping0x40x40();
-            this->counter1 = 0;
+            this->viewHeightTransitionSteps = 0;
             DAT_RotateMapOrPullDownTerrain = 1;
             return;
         }

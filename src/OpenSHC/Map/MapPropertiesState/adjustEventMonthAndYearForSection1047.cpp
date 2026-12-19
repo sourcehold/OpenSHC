@@ -13,7 +13,7 @@ namespace Map {
     {
         DAT_GameState.mapAndTime.militaryCampaignStage = 0;
         DAT_GameState.mapAndTime.monthCopy = (short)DAT_GameState.mapAndTime.month;
-        DAT_GameState.mapAndTime.field3183_0x27dc = 0;
+        DAT_GameState.mapAndTime.militaryCampaignAttackTauntPlayed = 0;
         DAT_GameState.mapAndTime.militaryCampaignFlags = 0;
         DAT_GameState.mapAndTime.yearCopy = (short)DAT_GameState.mapAndTime.year;
         if (DAT_GameCore.missionNumber1to20 == 17) {

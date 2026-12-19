@@ -27,7 +27,7 @@ namespace UI {
         // SIZE: 0x00000042
         class PencilRenderCore {
         public:
-            ushort otherColorUnk_0x0; // 0x00000000 length: 2
+            ushort boxColor_0x0; // 0x00000000 length: 2
             undefined1 padding_0x2[2]; // 0x00000002 length: 2
             ushort* surfacePtr; // 0x00000004 length: 4
             dword horizontalByteSize; // 0x00000008 length: 4
@@ -36,8 +36,8 @@ namespace UI {
             int currentY; // 0x00000014 length: 4
             dword field_0x18; // 0x00000018 length: 4
             dword field_0x1c; // 0x0000001C length: 4
-            int moveDirectionXUnk_0x20; // 0x00000020 length: 4
-            int moveDirectionYUnk_0x24; // 0x00000024 length: 4
+            int stepX_0x20; // 0x00000020 length: 4
+            int stepY_0x24; // 0x00000024 length: 4
             int currentWidth_0x28; // 0x00000028 length: 4
             int currentHeight_0x2c; // 0x0000002C length: 4
             int drawStartX; // 0x00000030 length: 4

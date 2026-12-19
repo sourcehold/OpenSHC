@@ -60,7 +60,8 @@ namespace Map {
                 if (campgroundArea != 0) {
                     int const entryArea = DAT_TileMapState.PathConnectionLayer[entryTile];
                     if (entryArea != campgroundArea
-                        && !DAT_BuildingDefinedData.ABuildingTypeValueArray[this->buildings[buildingID].buildingType]
+                        && !DAT_BuildingDefinedData
+                            .BuildingExemptFromReachabilityCheck[this->buildings[buildingID].buildingType]
                         && DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                this->buildings[buildingID].owner, campgroundArea, entryArea, 0)
                             == 0) {

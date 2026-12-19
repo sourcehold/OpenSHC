@@ -16,7 +16,7 @@ namespace UI {
             if (blendStrengthUnk < 0 || blendStrengthUnk > 31) {
                 return;
             }
-            this->drawBufferChoiceValue = this->currentRenderSurfaceIdentifierUnk_0x8;
+            this->drawBufferChoiceValue = this->gfxRenderTarget_0x8;
             this->renderInterfaceOrBuildingOccupationArea(x, y, this->loadedGfxArray[gfxIndex].width,
                 this->loadedGfxArray[gfxIndex].height, source, blendStrengthUnk);
             this->drawBufferChoiceValue = savedTarget;

@@ -27,7 +27,7 @@ namespace Map {
         int const buildingID = DAT_CurrentBuildingID;
         int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
         // assignment via a local stack pointer is required for 100% match
-        int* playerColorUnkPtr = &DAT_BuildingsState.buildings[buildingID].playerColorUnk;
+        int* playerColorUnkPtr = &DAT_BuildingsState.buildings[buildingID].renderColorPlayerID;
         *playerColorUnkPtr = 0;
         // assignment via a local stack pointer is required for 100% match
         int* displayOwnerFlagPtr = &DAT_BuildingsState.buildings[buildingID].displayOwnerFlag;

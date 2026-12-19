@@ -20,7 +20,7 @@ namespace Synchrony {
         this->fetchSessionGUID(&selectedSession);
         // With respectTimeout, the sessions are enumerated again at most every 3 seconds. It is compared with TRUE,
         // as in the original: a plain truth test changes the code.
-        if (this->unkEnumerationRelatedBool
+        if (this->isEnumeratingSessions
             || (respectTimeout == TRUE && (int)(now - TIME_EnumerateSessionsMoment) < 3000)) {
             return;
         }
@@ -29,13 +29,13 @@ namespace Synchrony {
         OS::_memset(&description, 0, sizeof(description));
         description.dwSize = sizeof(description);
         description.guidApplication = GUID_APP;
-        this->unkEnumerationRelatedBool = true;
+        this->isEnumeratingSessions = true;
         // The original checks the DirectPlay interface of the global instance here.
         if (DAT_GameSynchronyState.DPLAYX_4A != NULL) {
             this->DPLAYX_4A->EnumSessions(&description, 0, Synchrony::EnumSessionsCallback_addSession_async, NULL,
                 DirectPlay::ESFE_RETURN_STATUS | DirectPlay::ESFE_ASYNC_ENUMERATION | DirectPlay::ESFE_AVAILABLE);
         }
-        this->unkEnumerationRelatedBool = false;
+        this->isEnumeratingSessions = false;
         this->resolveEqualEntries(&selectedSession);
         TIME_EnumerateSessionsMoment = timeGetTime();
     }

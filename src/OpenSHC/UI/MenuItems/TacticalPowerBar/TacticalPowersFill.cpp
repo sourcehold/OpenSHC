@@ -11,8 +11,8 @@ namespace UI {
         void TacticalPowerBar::TacticalPowersFill()
         {
             if (DAT_TacticalPowersHelpTextDisplayBool != 0) {
-                DAT_MissionDefinedData.field39_0x1370 -= 1;
-                if (DAT_MissionDefinedData.field39_0x1370 == 0) {
+                DAT_MissionDefinedData.tacticalPowersHelpTextCountdown -= 1;
+                if (DAT_MissionDefinedData.tacticalPowersHelpTextCountdown == 0) {
                     DAT_TacticalPowersHelpTextDisplayBool = 0;
                 }
             }

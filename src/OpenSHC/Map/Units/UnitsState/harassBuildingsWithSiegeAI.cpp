@@ -68,9 +68,9 @@ namespace Map {
             }
             uint _defaultHeightAtTarget = 0;
             uint _heightAtTarget = 0;
-            if (this->units[unitID].field_0x3bc > 0) {
-                _defaultHeightAtTarget = DAT_TileMapState.DefaultHeightLayer[this->units[unitID].field_0x3bc];
-                _heightAtTarget = DAT_TileMapState.HeightLayer[this->units[unitID].field_0x3bc];
+            if (this->units[unitID].targetSearchCooldown > 0) {
+                _defaultHeightAtTarget = DAT_TileMapState.DefaultHeightLayer[this->units[unitID].targetSearchCooldown];
+                _heightAtTarget = DAT_TileMapState.HeightLayer[this->units[unitID].targetSearchCooldown];
             }
             int _shootAtMicroX;
             int _shootAtMicroY;
@@ -88,30 +88,33 @@ namespace Map {
                         + DAT_BuildingsState.buildings[this->units[unitID].targetID_OR_targetBuildingID].x * 8;
                     _shootAtMicroY = _halfBuildingSize
                         + DAT_BuildingsState.buildings[this->units[unitID].targetID_OR_targetBuildingID].y * 8;
-                    _shootAtZ = DAT_BuildingsState.buildings[this->units[unitID].targetID_OR_targetBuildingID]
-                                    .terrainHeightUnk;
+                    _shootAtZ
+                        = DAT_BuildingsState.buildings[this->units[unitID].targetID_OR_targetBuildingID].terrainHeight;
                 } else {
                     this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
                     return FALSE;
                 }
-            } else if (this->units[unitID].field_0x3bc > 0
-                && (DAT_TileMapState.LogicLayer[this->units[unitID].field_0x3bc] & LogicHelpers::L_WALL_OR_GATEHOUSE)
+            } else if (this->units[unitID].targetSearchCooldown > 0
+                && (DAT_TileMapState.LogicLayer[this->units[unitID].targetSearchCooldown]
+                       & LogicHelpers::L_WALL_OR_GATEHOUSE)
                     != 0
                 && (int)(_heightAtTarget - _defaultHeightAtTarget) > 30
                 && _siegeKind != OpenSHC::Map::Entities::ET_FIREBALLISTA
                 && DAT_GameState.mapAndTime.playerTeams[_playerID]
                     != DAT_GameState.mapAndTime
-                        .playerTeams[(DAT_TileMapState.WallOwnerLayer[this->units[unitID].field_0x3bc]
+                        .playerTeams[(DAT_TileMapState.WallOwnerLayer[this->units[unitID].targetSearchCooldown]
                                          & LogicHelpers::WO_OWNER_MASK)
                             + 1]) {
                 _shootAtZ = (int)(_heightAtTarget - _defaultHeightAtTarget) / 2 + _defaultHeightAtTarget;
                 _shootAtMicroY
-                    = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[this->units[unitID].field_0x3bc] * 8;
-                _shootAtMicroX = (this->units[unitID].field_0x3bc
-                                     - DAT_ViewportRenderState
-                                         .translationMatrix[DAT_ViewportRenderState
-                                                 .tileTranslationMatrix_YComponent[this->units[unitID].field_0x3bc]]
-                                         .addXgetTile)
+                    = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[this->units[unitID].targetSearchCooldown]
+                    * 8;
+                _shootAtMicroX
+                    = (this->units[unitID].targetSearchCooldown
+                          - DAT_ViewportRenderState
+                              .translationMatrix[DAT_ViewportRenderState
+                                      .tileTranslationMatrix_YComponent[this->units[unitID].targetSearchCooldown]]
+                              .addXgetTile)
                     * 8;
             } else {
                 DAT_PathFindingState.ALG_TargetTile = 0;
@@ -135,8 +138,7 @@ namespace Map {
                     DAT_PathFindingState.findBestAttackTargetTileWithHeightAndOwner(_searchFlags, this->units[unitID].x,
                         this->units[unitID].y, this->units[unitID].facingDirection + _attackFacingDirection & 7,
                         _searchRange, _attackFacingDirection, this->units[unitID].siegeTargetPlayerID,
-                        DAT_TroopValueState.attackInfo.playerInfo[_playerID - 1].someMinimumDistance + 15,
-                        _isFireBallista);
+                        DAT_TroopValueState.attackInfo.playerInfo[_playerID - 1].minHackPathCost + 15, _isFireBallista);
                 } else {
                     DAT_PathFindingState.findBestAttackTargetTileWithHeightAndOwner(_searchFlags, this->units[unitID].x,
                         this->units[unitID].y, this->units[unitID].facingDirection + _attackFacingDirection & 7,
@@ -170,9 +172,9 @@ namespace Map {
                 _shootAtMicroX = DAT_PathFindingState.ALG_TargetX * 8;
                 _shootAtMicroY = DAT_PathFindingState.ALG_TargetY * 8;
                 _shootAtZ = DAT_TileMapState.HeightLayer[DAT_PathFindingState.ALG_TargetTile] - 45;
-                this->units[unitID].field_0x3bc = DAT_PathFindingState.ALG_TargetTile;
+                this->units[unitID].targetSearchCooldown = DAT_PathFindingState.ALG_TargetTile;
                 if (DAT_PathFindingState.ALG_TargetTile == 0) {
-                    this->units[unitID].field_0x3bc = -50;
+                    this->units[unitID].targetSearchCooldown = -50;
                     return FALSE;
                 }
             }

@@ -31,7 +31,7 @@ namespace Synchrony {
         }
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.currentPlayerSlotID, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        int const lordIcon = DAT_GameCore.lordIconUnk;
+        int const lordIcon = DAT_GameCore.lordIcon;
         DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_GameSynchronyState.currentPlayerSlotID]
             = DAT_GameSynchronyState.DPLAYX_PlayerHandle;
         if (lordIcon >= 2) {
@@ -40,7 +40,7 @@ namespace Synchrony {
         // the chosen lord's face goes into the player's own face slot
         OpenSHC::OS::_memcpy(
             DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + (DAT_GameSynchronyState.currentPlayerSlotID + 19) * 66 * 64,
-            DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + (DAT_GameCore.lordIconUnk - 2) * 66 * 64,
+            DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + (DAT_GameCore.lordIcon - 2) * 66 * 64,
             66 * 64 * sizeof(ushort));
         DAT_TextureRenderCoreObject.bitmapFaceSizes[DAT_GameSynchronyState.currentPlayerSlotID + 19]
             = 66 * 64 * sizeof(ushort);

@@ -24,18 +24,18 @@ namespace Map {
             int const attackLocationIndex = DAT_PathFindingState.algFindAttackAngle(
                 200, DAT_UnitsState.units[targetUnitID].x, DAT_UnitsState.units[targetUnitID].y, tribeID);
             if (attackLocationIndex) {
-                short const previousSiegeIndex = DAT_TribesState.tribes[tribeID].siegeIndexValue1;
+                short const previousSiegeIndex = DAT_TribesState.tribes[tribeID].tentPointIndex;
                 int const tribeUID = DAT_TribesState.tribes[tribeID].uid;
-                DAT_TribesState.tribes[tribeID].siegeIndexValue2 = previousSiegeIndex;
+                DAT_TribesState.tribes[tribeID].oldTentPointIndex = previousSiegeIndex;
                 DAT_TroopValueState.attackInfo.tentPointsValues[previousSiegeIndex].tribeID = 0;
                 DAT_TroopValueState.attackInfo.tentPointsValues[previousSiegeIndex].tribeUID = 0;
                 DAT_TroopValueState.attackInfo.tentPointsValues[attackLocationIndex].tribeUID = tribeUID;
                 int const y = DAT_TroopValueState.attackInfo.tentPointsValues[attackLocationIndex].y;
                 int const x = DAT_TroopValueState.attackInfo.tentPointsValues[attackLocationIndex].x;
                 DAT_TroopValueState.attackInfo.tentPointsValues[attackLocationIndex].tribeID = tribeID;
-                DAT_TroopValueState.attackInfo.tentPointsValues[attackLocationIndex].three = 3;
+                DAT_TroopValueState.attackInfo.tentPointsValues[attackLocationIndex].claimCooldown = 3;
                 int const playerID = DAT_TribesState.tribes[tribeID].owner;
-                DAT_TribesState.tribes[tribeID].siegeIndexValue1 = attackLocationIndex;
+                DAT_TribesState.tribes[tribeID].tentPointIndex = attackLocationIndex;
                 DAT_TileMapState.placeBuilding(playerID, x - 1, y - 1, commandBuildingType, 3, 15);
                 int const buildingID = DAT_TileMapState.placedBuildingID;
                 DAT_BuildingsState.buildings[DAT_TileMapState.placedBuildingID].attackWave
