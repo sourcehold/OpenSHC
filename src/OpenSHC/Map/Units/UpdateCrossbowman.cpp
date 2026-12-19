@@ -268,7 +268,7 @@ namespace Map {
                     ? 4
                     : 2;
             }
-            if (DAT_TileMapState.processDamageToBuildingThunk(tile,
+            if (DAT_TileMapState.processDamageToBuildingWithoutUnit(tile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileY, damage,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].nextAttackHurtsWall,
@@ -461,7 +461,7 @@ namespace Map {
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented) {
                 int const target = DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetedUnit;
                 if (target >= 0) {
-                    int const flightTime = DAT_EntityState.arrowShootingRelated(
+                    int const flightTime = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microXPosition,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].terrainOrClimbHeight + 30

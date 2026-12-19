@@ -22,7 +22,7 @@ namespace UI {
             if (button == 10) {
                 if (DAT_GameCore.gameSuspended == 1) {
                     DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
-                    DAT_MouseState.resetMouseState2();
+                    DAT_MouseState.resetMouseButtonStates();
                     return;
                 }
                 // the next mission of the trail, while there is one: 20, 30 and 50 missions long
@@ -40,7 +40,7 @@ namespace UI {
                         OpenSHC::Game::Skirmish::SetupSkirmishMode(DAT_GameCore.skirmishTrailProgress);
                     }
                 }
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 return;
             }
             if (button == 11) {

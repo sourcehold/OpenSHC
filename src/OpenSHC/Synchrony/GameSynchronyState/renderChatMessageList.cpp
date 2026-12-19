@@ -38,7 +38,7 @@ namespace Synchrony {
                             [this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer]]),
                     0, 19, FALSE, value / 32 + 32);
                 char* message = this->DAT_ChatMessageArray[this->chatMessageRenderIndex];
-                value = DAT_TextManagerObject.fontSizeClassArray[19].renderMultilineTextUnk(
+                value = DAT_TextManagerObject.fontSizeClassArray[19].renderOrMeasureMultilineText(
                     message, 0, 0, 494 - DAT_TextManagerObject.currentXOffset, 0, 0, 1);
                 if (value > 24) {
                     value = (DAT_ButtonBackgroundBlendStrength - 32) * 32;
@@ -52,7 +52,8 @@ namespace Synchrony {
                         0, 19, FALSE, value / 32 + 32);
                 }
                 value = (DAT_ButtonBackgroundBlendStrength - 32) * 32;
-                DAT_TextManagerObject.renderMultilineText6Unk(this->DAT_ChatMessageArray[this->chatMessageRenderIndex],
+                DAT_TextManagerObject.renderMultilineTextWithShadow(
+                    this->DAT_ChatMessageArray[this->chatMessageRenderIndex],
                     DAT_TextManagerObject.currentXOffset + 6 + xPos, yPos, 494 - DAT_TextManagerObject.currentXOffset,
                     Rendering::Colors::COL_00A2FF, Rendering::Colors::COL_003E66, 19, value / 32 + 32);
             }

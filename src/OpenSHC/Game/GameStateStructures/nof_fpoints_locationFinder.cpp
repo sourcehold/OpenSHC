@@ -16,7 +16,7 @@ namespace Game {
         if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY) {
             return;
         }
-        DAT_PathFindingState.findSuitableSpawnLocationUnk(DAT_TroopValueState.attackInfo.nof_fpointsArray[0][0],
+        DAT_PathFindingState.findLinkageBasedPathThroughFreeTiles(DAT_TroopValueState.attackInfo.nof_fpointsArray[0][0],
             DAT_TroopValueState.attackInfo.nof_fpointsArray[0][1], -1, -1, 1000000, 0);
         DAT_PathFindingState.searchCertainPathLayer();
     }

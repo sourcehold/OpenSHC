@@ -122,7 +122,7 @@ namespace Map {
             BOOLEnum findLinkageBasedPathOrWalkRadius(
                 uint x, uint y, uint x2, uint y2, int maxIterations, BOOLEnum continuePreviousSearch);
 
-            BOOLEnum findSuitableSpawnLocationUnk(
+            BOOLEnum findLinkageBasedPathThroughFreeTiles(
                 int x, int y, int x2, int y2, int maxIterations, BOOLEnum continuePreviousSearch);
 
             BOOLEnum findPathUsingClimbingWithHeightMargin16(
@@ -137,21 +137,21 @@ namespace Map {
 
             BOOLEnum updateSeparateAreaTileMap(BOOLEnum forceUpdate);
 
-            BOOLEnum updatePathLinkageLayerBasedOnBuildingsUnk(int yUnk, int tile);
+            BOOLEnum computePathLinkageAtTile(int yUnk, int tile);
 
-            void updatePathLinkageLayerAtTileForSomeLogicalReason(int tile, int y);
+            void mirrorPathLinkageToNeighbours(int tile, int y);
 
-            void updatePathLinkageTileMapRelatedToGates(int buildingID);
+            void updateGatePassagePathLinkage(int buildingID);
 
-            void updatePathLinkageTileMapRelatedToKeeps(int buildingID);
+            void linkKeepEntrancePathLinkage(int buildingID);
 
-            void updatePathLinkageTileMapRelatedToSiegeTower(int param_1);
+            void linkPlacedSiegeTowerPathLinkage(int param_1);
 
             BOOLEnum tracePathPlanToDestinationViaUnoccupiedTiles(uint x, uint y, uint destX, uint destY);
 
             void reverseCurrentPathPlan();
 
-            void raiseLand2(uint x, uint y, int maxDistance);
+            void raiseLandInConnectedRadius(uint x, uint y, int maxDistance);
 
             void updateWalkAndPathLayer(int param_1, uint xPosition, uint yPosition);
 
@@ -159,7 +159,7 @@ namespace Map {
 
             BOOLEnum getYSmallerThanYLimit();
 
-            void pathFindingDeerAndLionsUnk(int originArea, uint destinationX, uint destinationY);
+            void findNearbyTileInArea(int originArea, uint destinationX, uint destinationY);
 
             void algTunnelerFindTarget(int playerID, int targetPlayerID, int distance, int originX, int originY);
 
@@ -173,7 +173,7 @@ namespace Map {
 
             BOOLEnum findNoTreeInRange(int budget, uint x, uint y);
 
-            BOOLEnum findDestinationCostLowerThan6(int tile, int maxDistance);
+            BOOLEnum findSearchedTileInCastleDistance40To45(int tile, int maxDistance);
 
             void computeTotalUnitsWithinDistance(
                 int playerID, int sameTeamUnits, int someLogicalTileProperty, int tile, int distance);
@@ -188,7 +188,7 @@ namespace Map {
 
             void findWalkableTileThatDoesNotContainUnit(int unitID, uint x, uint y, int considerUnits);
 
-            BOOLEnum someBinaryAlgFunctionPathFinding(int unitID);
+            BOOLEnum isUnitConfinedToWallsOrKeep(int unitID);
 
             BOOLEnum findClosestFreeTileNearUnitOnBuilding(int buildingID, int unitID, int x, int y, int* pX, int* pY);
 
@@ -198,13 +198,13 @@ namespace Map {
 
             void updateUnitDeathHeatmapIn3SpacesAroundTile(uint x, uint y);
 
-            void recomputeALGPathFindingTileMapUnk(int someMax, uint x, uint y, undefined4 aiInfoFlag);
+            void floodFillAIInfoLayerFlag(int someMax, uint x, uint y, undefined4 aiInfoFlag);
 
-            void updateAIZoneWithFloodFill0x20(int max, uint x, uint y);
+            void markWideAttackSpotSurroundings(int max, uint x, uint y);
 
             BOOLEnum findAIZoneWithFlags(int maxDistance, uint x, uint y, byte aiInfoFlags);
 
-            int findArcherRelatedAttackInfoIndex(int max, uint x, uint y, int tribeID);
+            int findNearestFreeArcherPoint(int max, uint x, uint y, int tribeID);
 
             int findSupportPointIndex(int max, uint x, uint y, int tribeID);
 
@@ -213,9 +213,9 @@ namespace Map {
             dword findAppropriateLocationForSiegeTent(
                 int distanceUnk, uint x, uint y, undefined4 selectionID, uint requiredDistanceFromAIZone, int playerID);
 
-            dword pathFindingRelated(int param_1, uint param_2, uint param_3, int param_4);
+            dword findNearbyTileWithLowestPathCost(int param_1, uint param_2, uint param_3, int param_4);
 
-            int pathfindingRelated49ff20(uint x, uint y, int playerID, uint distanceUnk, int usePenalty);
+            int findReachableTileAtCastleDistance(uint x, uint y, int playerID, uint distanceUnk, int usePenalty);
 
             int findBestAttackTileByPathCost(uint param_1, uint param_2, int param_3, uint param_4);
 
@@ -223,29 +223,29 @@ namespace Map {
 
             int findNearestEnemyUnitWithinDistance(int param_1, int param_2, int param_3, int param_4);
 
-            int getGatehouseNearSomethingUnk(int param_1, int param_2, int param_3, int maxDistance);
+            int findNearestEnemyGatehouse(int param_1, int param_2, int param_3, int maxDistance);
 
-            int findDistanceOrThreatLevelToUnitUnk(int param_1, int param_2, int param_3, int param_4);
+            int findMostThreateningEnemyUnitNearby(int param_1, int param_2, int param_3, int param_4);
 
             void setWalkabilityBorderLogicLayerForSmallerMapSizes();
 
             void aggressiveStanceTargetBuildingAtRange(int unitID, int maxDistance);
 
-            BOOLEnum isEnemyTooCloseUnk(int playerID, uint x, uint y, int requiredDistance);
+            BOOLEnum isEnemyUnitWithinDistance(int playerID, uint x, uint y, int requiredDistance);
 
-            int tracePathToFriendlyDefensesAndReturnTileUnk(int playerID, uint x, uint y);
+            int findReachableTileNextToFriendlyDefense(int playerID, uint x, uint y);
 
             dword findOwnedGatehouse(int playerID, uint x, uint y);
 
             BOOLEnum isTileInRangeOfKeepRange(int playerID, uint x, uint y, int range);
 
-            BOOLEnum findSomeSuitableLocationUnk(int playerID, uint x, uint y, int maxDistance);
+            BOOLEnum isEnemyStructureWithinDistance(int playerID, uint x, uint y, int maxDistance);
 
             void placeCommemoratingStatueAtGoodLocation(int playerID);
 
             BOOLEnum isSignPostWithinDistance(uint x, uint y, int limit);
 
-            BOOLEnum spreadAlgorithmForFlagsAndBraziersUnk(
+            BOOLEnum findOrRemoveOwnFlagsAndBraziersNearby(
                 int playerID, uint x, uint y, int maxDistance, int destroyFound);
 
             BOOLEnum igniteFireAtTilesDistanceAway(int tile, int maxDistance, int playerID);
@@ -254,7 +254,8 @@ namespace Map {
 
             BOOLEnum healUnitsOfPlayerWithinRadius(int param_1, int param_2, int param_3, int param_4);
 
-            BOOLEnum certainDamageToUnitsUnk(int tile, int maxDistance, int playerID, int damage, bool isArrowVolley);
+            BOOLEnum damageEnemyUnitsWithinRadius(
+                int tile, int maxDistance, int playerID, int damage, bool isArrowVolley);
 
             bool pathFindingToAttackCastleIncludingMoat(
                 int playerID, int wallOwnerPlayerID, uint x, uint y, byte* out_reachedWall, int* out_x, int* out_y);
@@ -291,7 +292,7 @@ namespace Map {
                 int heightMargin, int attackFacingDirection, int targetPlayerID, int maxZoneDistance,
                 BOOLEnum isFireBallista);
 
-            void storeDestinationOptionsUnk(int signpostID);
+            void storeSpacedMoveDestinationsForSignpost(int signpostID);
 
             void setDestinationPairsBasedOnPreviousSearch(int playerIDMin1, int attackedPlayerID);
 
@@ -309,7 +310,8 @@ namespace Map {
 
             void updateWalkLayerAndAIPathCostLayer(int limit, uint borderDistance, dword fromArea, int playerID);
 
-            void pathfindingForAttacksUnk(int tribeID, int buildingID, int param_3, dword param_4, int param_5);
+            void collectBuildingAttackDestinations(
+                int tribeID, int buildingID, int param_3, dword param_4, int param_5);
 
             void pathPlanningForTribe(
                 uint tribeID, undefined4 targetUnitID, uint x, uint y, int unitCount, dword area, int playerID);
@@ -324,7 +326,7 @@ namespace Map {
 
             int findBuildingAccessPoint(int unitID, int buildingID, int* pResultTile);
 
-            void pathfindingUpdate_0x4a8ab0(int param_1);
+            void clearStructuresAroundSignposts(int param_1);
 
             BOOLEnum isOpponentBuildingInRange(
                 int playerID, int x, int y, int range, int param_5, int param_6, int keepRange);

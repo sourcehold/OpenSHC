@@ -1033,7 +1033,7 @@ namespace Map {
                     } else {
                         unitIndexUnk = 0;
                     }
-                    DAT_PathFindingState.pathfindingForAttacksUnk(tribeID, targetIndexUnk, id,
+                    DAT_PathFindingState.collectBuildingAttackDestinations(tribeID, targetIndexUnk, id,
                         (dword)((int)((
                             short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[_selTargetUnitID1].tile])),
                         unitIndexUnk);

@@ -357,7 +357,7 @@ namespace UI {
             for (int player = 1; player < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++player) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] != -1) {
                     DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, player + 718, x, y);
-                    DAT_TextureRenderCoreObject.renderFacesSmallUnk(player + 19, x + 2, y + 2);
+                    DAT_TextureRenderCoreObject.drawBitmapFaceHalfSize(player + 19, x + 2, y + 2);
                     DAT_PencilRenderCore.drawBorderBox(x, y, x + 35, y + 35, COL_BLACK.shortValue);
                     ++drawn;
                     x += 40;

@@ -33,7 +33,7 @@ namespace Audio {
             SHC_SoundStream const speechStream = (SHC_SoundStream)DAT_SFXDefinedData.lastUsedSpeechStream;
             this->streamTargetVolume[3] = 100;
             this->streamTargetVolume[4] = 100;
-            this->playSoundStreamUnk(speechStream, filename, 1);
+            this->playSoundStream(speechStream, filename, 1);
             DAT_SoundSystemState.lastUsedSpeechStream = DAT_SFXDefinedData.lastUsedSpeechStream;
         }
 

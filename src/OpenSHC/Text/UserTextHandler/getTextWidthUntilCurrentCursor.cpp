@@ -10,7 +10,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x00471570
     int UserTextHandler::getTextWidthUntilCurrentCursor()
     {
-        return DAT_TextManagerObject.getTextWidthTillCursorUnk(this->textArray[this->textArrayIndex],
+        return DAT_TextManagerObject.getTextPrefixWidth(this->textArray[this->textArrayIndex],
             this->textCursorIndexArray[this->textArrayIndex], this->textArrayFontSizes[this->textArrayIndex]);
     }
 

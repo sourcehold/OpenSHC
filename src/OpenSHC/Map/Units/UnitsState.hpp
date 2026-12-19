@@ -213,7 +213,7 @@ namespace Map {
 
             void updateMicroPosition(int unitID);
 
-            void adjustUnitMapOrientationRelatedPositionBasedOnMapOrientationCorrectedFacingDirection(int param_1);
+            void stepMicroPositionAlongFacingDirection(int param_1);
 
             void applyTunnelDamageAlongPathPlan(uint unitID);
 
@@ -380,7 +380,7 @@ namespace Map {
 
             void setTowerSiegeEngineToIdle(int buildingID);
 
-            void setAIControlStatusTo100000();
+            void holdBackAllAIPlayers();
 
             int getUnitStateTextParameterAndResourceType(int unitIndex, ResourceType* pResourceType);
 

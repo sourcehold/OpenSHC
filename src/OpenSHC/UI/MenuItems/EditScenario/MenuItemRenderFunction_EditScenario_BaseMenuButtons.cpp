@@ -50,20 +50,21 @@ namespace UI {
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     if (!DAT_ButtonCurrentlyInteracting) {
                         // "Gold"
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 61, DAT_ButtonX + 10,
-                            DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18,
-                            FALSE);
-                        DAT_TextManagerObject.renderNumberToScreen2(DAT_CopyOfScenarioGold,
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 61,
+                            DAT_ButtonX + 10, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT,
+                            OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_CopyOfScenarioGold,
                             DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_RIGHT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                         return;
                     }
                     // "Gold"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 61, DAT_ButtonX + 10,
-                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
-                    DAT_TextManagerObject.renderNumberToScreen2(DAT_CopyOfScenarioGold, DAT_ButtonW - 10 + DAT_ButtonX,
-                        DAT_ButtonY + 6, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
-                        0);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 61,
+                        DAT_ButtonX + 10, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_CopyOfScenarioGold,
+                        DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_RIGHT,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                     return;
                 }
                 if (button == 166) {
@@ -72,13 +73,13 @@ namespace UI {
                                                   .field_0x3448[DAT_GameState.mapAndTime.scenarioRationsSetting];
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     if (!DAT_ButtonCurrentlyInteracting) {
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, rationsTextID,
-                            DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY,
+                            rationsTextID, DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                         return;
                     }
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, rationsTextID,
-                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY,
+                        rationsTextID, DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                     return;
                 }
@@ -87,12 +88,12 @@ namespace UI {
                     int const taxesTextID = DAT_GameState.mapAndTime.scenarioTaxesSetting + 7;
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     if (!DAT_ButtonCurrentlyInteracting) {
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, taxesTextID,
-                            DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_KEEP,
+                            taxesTextID, DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                         return;
                     }
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, taxesTextID,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, taxesTextID,
                         DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 }
@@ -107,17 +108,19 @@ namespace UI {
                 // fixme: both states draw the label in COL_C2F0EB, the number in COL_CCFAFF; other buttons switch
                 if (!DAT_ButtonCurrentlyInteracting) {
                     // "Starting Gold"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 168, DAT_ButtonX + 10,
-                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
-                    DAT_TextManagerObject.renderNumberToScreen2(
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 168,
+                        DAT_ButtonX + 10, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(
                         DAT_MapPropertiesState.SEC_StartingResources[OpenSHC::Game::Resources::RT_GOLD],
                         DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 } else {
                     // "Starting Gold"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 168, DAT_ButtonX + 10,
-                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
-                    DAT_TextManagerObject.renderNumberToScreen2(
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 168,
+                        DAT_ButtonX + 10, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(
                         DAT_MapPropertiesState.SEC_StartingResources[OpenSHC::Game::Resources::RT_GOLD],
                         DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
@@ -135,19 +138,21 @@ namespace UI {
                 // fixme: both states draw the label in COL_C2F0EB, the number in COL_CCFAFF; other buttons switch
                 if (!DAT_ButtonCurrentlyInteracting) {
                     // "Starting Pitch"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 169, DAT_ButtonX + 10,
-                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 169,
+                        DAT_ButtonX + 10, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                     // pitch is kept in the partial-pitch slot
-                    DAT_TextManagerObject.renderNumberToScreen2(
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(
                         DAT_MapPropertiesState.SEC_StartingResources[OpenSHC::Game::Resources::RT_PARTIALPITCH],
                         DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 } else {
                     // "Starting Pitch"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 169, DAT_ButtonX + 10,
-                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 169,
+                        DAT_ButtonX + 10, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                     // pitch is kept in the partial-pitch slot
-                    DAT_TextManagerObject.renderNumberToScreen2(
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(
                         DAT_MapPropertiesState.SEC_StartingResources[OpenSHC::Game::Resources::RT_PARTIALPITCH],
                         DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
@@ -179,17 +184,19 @@ namespace UI {
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 if (!DAT_ButtonCurrentlyInteracting) {
                     // "Popularity"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79, DAT_ButtonX + 10,
-                        DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
-                    DAT_TextManagerObject.renderNumberToScreen2(DAT_MapPropertiesState.SEC_StartingPopularity,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79,
+                        DAT_ButtonX + 10, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_MapPropertiesState.SEC_StartingPopularity,
                         DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     return;
                 }
                 // "Popularity"
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79, DAT_ButtonX + 10,
-                    DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
-                DAT_TextManagerObject.renderNumberToScreen2(DAT_MapPropertiesState.SEC_StartingPopularity,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79,
+                    DAT_ButtonX + 10, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF,
+                    18, FALSE);
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_MapPropertiesState.SEC_StartingPopularity,
                     DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_RIGHT,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 return;

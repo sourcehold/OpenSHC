@@ -61,7 +61,7 @@ namespace UI {
                 FilePackagerObj.readMapOrSavFile(DAT_MapDefinedData.MapSectionAddressArray);
                 DAT_GameCore.section1095 = 0;
                 DAT_TileMapState.prepareMap();
-                DAT_GameState.clearEnemyRelatedStructures();
+                DAT_GameState.resetGameStateForNewMap();
                 DAT_UnitsState.lastSelectedUnitID = 0;
                 DAT_UnitsState.deselectAllUnitsOneByOne();
                 DAT_UnitsState.clearSelectionCountsAndPlayerIDs();

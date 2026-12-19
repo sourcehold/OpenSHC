@@ -19,8 +19,8 @@ namespace UI {
             DAT_TextManagerObject.renderInGameTextWithShadow(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_FEEDBACK, 23), posX - 3,
                 posY, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE, 0);
-            DAT_TextManagerObject.renderNumber2(DAT_GameCore.gameSpeedLevel, posX, posY, OpenSHC::Text::TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE, 0);
+            DAT_TextManagerObject.renderNumberWithShadow(DAT_GameCore.gameSpeedLevel, posX, posY,
+                OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE, 0);
         }
 
     }

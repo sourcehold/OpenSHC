@@ -335,7 +335,7 @@ namespace UI {
             }
             DAT_TileMapState.currentMapperCommand = buttonID;
             DAT_TileMapState.unitPlacementCount = 1;
-            DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x87);
+            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x87);
             if (buttonID != OpenSHC::Map::M_MAPPER_CATAPULT && buttonID != OpenSHC::Map::M_MAPPER_ARAB_BALLISTA
                 && buttonID != OpenSHC::Map::M_MAPPER_TREBUCHET && buttonID != OpenSHC::Map::M_MAPPER_SIEGE_TOWER
                 && buttonID != OpenSHC::Map::M_MAPPER_BATTERING_RAM

@@ -57,7 +57,7 @@ namespace UI {
         for (int i = 0; i < groupSize; ++i) {
             DAT_TextureRenderCoreObject.renderLoadedGfx(firstGroupIcon + i + 4, x + 85 + i * 46, top + 40);
             // read as [0][group * 9 + i]: [group][i] drops the quick_diff ratio from 0.776 to 0.644
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 DAT_UnitTypeRelatedCounter[DAT_UnitTypeGroups[0][firstGroupIcon + i]], nudge + i * 46 + x + 111,
                 top + 125, OpenSHC::Text::TTA_CENTER, 0, 17, FALSE, 0);
             if (i > 2) {
@@ -75,7 +75,7 @@ namespace UI {
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 31),
                     x + 156, top + 25, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel * 5,
                     x + 162, top + 25, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_00FF00, 0, 18, TRUE, 0);
                 // "%"
@@ -88,7 +88,7 @@ namespace UI {
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 31),
                     x + 146, top + 25, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel * 5,
                     x + 152, top + 25, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0000FF, 0, 18, TRUE, 0);
                 // "%"
@@ -109,7 +109,7 @@ namespace UI {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 16),
                 x + 116, top + 25, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].armySize, x + 122, top + 25,
                 OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;

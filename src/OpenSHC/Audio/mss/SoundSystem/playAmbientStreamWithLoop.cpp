@@ -22,9 +22,9 @@ namespace Audio {
             this->streamTargetVolume[3] = 100;
             this->streamTargetVolume[4] = 100;
             if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_UNUSED_EXTREME_AD) {
-                this->playSoundStreamUnk(soundStream, param_1, 1);
+                this->playSoundStream(soundStream, param_1, 1);
             } else {
-                this->playSoundStreamUnk(soundStream, param_1, FLAG_SOUND_UNKNOWN_FLAG_1 | 1);
+                this->playSoundStream(soundStream, param_1, FLAG_SOUND_UNKNOWN_FLAG_1 | 1);
             }
         }
     }

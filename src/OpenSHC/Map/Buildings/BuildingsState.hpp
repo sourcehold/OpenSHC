@@ -94,7 +94,7 @@ namespace Map {
 
             int getBuildingHeightForBuildingID(int buildingID);
 
-            undefined4 getBuildingHeightForBuildingID2(int buildingID);
+            undefined4 getOffsetGraphicsHeightForBuildingID(int buildingID);
 
             int getSpriteID(MappersEnum commandBuildingType);
 
@@ -104,7 +104,7 @@ namespace Map {
 
             void displayPopularityAndGoldPopups(int buildingID, int param_2, int param_3, undefined4 param_4);
 
-            void spawnCrowForBuilding(int buildingID);
+            void spawnDemolitionSmokeForBuilding(int buildingID);
 
             BOOLEnum isFearFactorBuilding(int buildingID);
 
@@ -167,7 +167,7 @@ namespace Map {
 
             void setupBuildingEntrancesOffset(int buildingSize, int nudge, int try_, int offset);
 
-            void setupNextCandidateLocationComputeOffsets2(int size, int nudge, int try_, int offset);
+            void computePerimeterTileOffset(int size, int nudge, int try_, int offset);
 
             BOOLEnum buildingHasSpaceForResource(int buildingID, ResourceType resourceType);
 
@@ -267,7 +267,7 @@ namespace Map {
 
             void clearBuildingValueWhenStateIsTwo();
 
-            int getBuildingFlag3(int param_1);
+            int getBuildingCastsNoShadow(int param_1);
 
             int getBuildingFlag1(int param_1);
 

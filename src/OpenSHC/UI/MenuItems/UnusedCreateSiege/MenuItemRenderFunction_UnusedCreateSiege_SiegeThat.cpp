@@ -39,20 +39,21 @@ namespace UI {
             if ((button == 35 || button == 36) && !INT_00b960ec) {
                 // "Save Map" and "Lock Map", greyed out while INT_00b960ec is 0
                 AlphaAndButtonSurfaceObj.renderNonInteractingButtonBackground(0);
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
                     DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_7F7F7F, 17, FALSE);
                 return;
             }
             AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             if (DAT_ButtonCurrentlyInteracting) {
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
                     DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE);
                 return;
             }
-            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button, DAT_ButtonW / 2 + DAT_ButtonX,
-                DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE);
+            DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
+                DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER,
+                OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE);
         }
 
     }

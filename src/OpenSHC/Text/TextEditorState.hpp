@@ -110,7 +110,7 @@ namespace Text {
 
         void bltTextToScreenIfNeedBe();
 
-        void drawBorderStyle0x20(int x, int y, int width, int height);
+        void setDialogFrameRect(int x, int y, int width, int height);
 
         void drawHelpWindowBackground();
 
@@ -118,11 +118,11 @@ namespace Text {
 
         int findOrAddHelpGraphicName(char* param_1);
 
-        int getNextHelpSectionID(int param_1);
+        int getNextHelpFontSize(int param_1);
 
-        int getPrevHelpSectionID(int param_1);
+        int getPrevHelpFontSize(int param_1);
 
-        char* getHelpSectionText(int param_1);
+        char* getHelpFontName(int param_1);
 
         int getNextHelpColorEntryIndex(int param_1);
 

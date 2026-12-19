@@ -83,7 +83,7 @@ namespace UI {
             }
             DAT_TileMapState.buildingPlacementFailReason = Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE;
             if (DAT_TileMapState.flatViewToggleValue1) {
-                DAT_ViewportRenderState.setupMouseTileXY2();
+                DAT_ViewportRenderState.setupMouseTileXYFromFlatTile();
             } else {
                 DAT_ViewportRenderState.setupMouseTileXY();
             }
@@ -1045,7 +1045,7 @@ namespace UI {
             case M_MAPPER_POND3_LARGE1:
             case M_MAPPER_POND4_LARGE2:
             case M_MAPPER_WELL:
-                OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(2);
+                OpenSHC::UI::MenuItems::InGameMenu::StartScribeAnimationSequence(2);
                 break;
             case M_MAPPER_GALLOWS:
             case M_MAPPER_STOCKS:
@@ -1059,7 +1059,7 @@ namespace UI {
             case M_MAPPER_RACK_STRETCHING:
             case M_MAPPER_CHOPPING_BLOCK:
             case M_MAPPER_DUNKING_STOOL:
-                OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(3);
+                OpenSHC::UI::MenuItems::InGameMenu::StartScribeAnimationSequence(3);
                 break;
             }
         }

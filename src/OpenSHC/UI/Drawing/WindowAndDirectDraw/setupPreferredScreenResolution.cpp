@@ -80,7 +80,7 @@ namespace UI {
             this->byteSizeofScreenResolution = this->byteSizeOfOneHorizontalLine * this->gameResolutionY;
             this->numPixel_GameX_x_3_x_GameY_0x4c = this->gameResolutionY * this->gameResolutionX * 3;
             DAT_TextureRenderCoreObject.setRenderingRectToGameResolution();
-            DAT_TextureRenderCoreObject.setMapSurfaceHeightRangeUnk();
+            DAT_TextureRenderCoreObject.resetMapSurfaceHeightRange();
             DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
             DAT_TextManagerObject.resetTextClipRange();
         }

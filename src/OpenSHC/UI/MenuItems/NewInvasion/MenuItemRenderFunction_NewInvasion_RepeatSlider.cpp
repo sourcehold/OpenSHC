@@ -39,8 +39,8 @@ namespace UI {
             }
             DAT_PencilRenderCore.drawColorBox(
                 thumbX + 1, buttonY + 2, thumbX + thumbWidth - 2, buttonY + DAT_ButtonH - 4, color);
-            DAT_TextManagerObject.renderNumberToScreen2(sliderValue, DAT_ButtonW + DAT_ButtonX + 20, DAT_ButtonY + 6,
-                Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(sliderValue, DAT_ButtonW + DAT_ButtonX + 20,
+                DAT_ButtonY + 6, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
             // y before x: x first, or both written in the call, loses the match
             int const labelY = DAT_ButtonY + 6;
             int const labelX = DAT_ButtonX - 150;

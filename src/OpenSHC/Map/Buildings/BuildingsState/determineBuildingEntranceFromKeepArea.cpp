@@ -94,7 +94,7 @@ namespace Map {
             // Tiles one step further away
             tileCount = DAT_BuildingDefinedData.BuildingAccessibleTilesCountForOneLarger[size];
             for (tries = 0; tries < tileCount; ++tries) {
-                this->setupNextCandidateLocationComputeOffsets2(size, 1, index, 0);
+                this->computePerimeterTileOffset(size, 1, index, 0);
                 int const tile = DAT_ViewportRenderState
                                      .translationMatrix[this->buildings[buildingID].y - flag + this->DAT_TempYOffset]
                                      .addXgetTile

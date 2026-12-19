@@ -207,7 +207,7 @@ namespace UI {
                 DAT_VideoBikQueue.playEventVideoBik(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ACTION, 12),
                     DAT_MissionAestheticsDefinedData.RandomEvent12VideoName, S_RANDOM_EVENTS12_WAV_005AA8B0);
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_CHAPEL_BELL);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_CHAPEL_BELL);
                 DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                 return;
             case OpenSHC::UI::Enums::STI_JESTER:

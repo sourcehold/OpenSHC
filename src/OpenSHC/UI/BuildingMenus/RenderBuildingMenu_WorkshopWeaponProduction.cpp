@@ -47,7 +47,7 @@ namespace UI {
                     == OpenSHC::Map::Units::States::US_STAND_UPUnk))
             && (paused = OpenSHC::Map::Units::CheckUnitProductionPaused(workerIDOrPosition), paused == FALSE)) {
             // "Not producing - No Wood"
-            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 11,
+            DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 11,
                 DAT_MenuHandlerState.x + 175, DAT_MenuHandlerState.y + 505, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
         } else if (((DAT_BuildingsState.buildings[buildingIDOrY].buildingType == OpenSHC::Map::Buildings::BT_POLETURNER)
                        && (workerIDOrPosition = (int)DAT_BuildingsState.buildings[buildingIDOrY].workerID[0],
@@ -55,7 +55,7 @@ namespace UI {
             && ((DAT_UnitsState.units[workerIDOrPosition].state.generic == OpenSHC::Map::Units::States::US_IDLEUnk
                 && (paused = OpenSHC::Map::Units::CheckUnitProductionPaused(workerIDOrPosition), paused == FALSE)))) {
             // "Not producing - No Wood"
-            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 11,
+            DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 11,
                 DAT_MenuHandlerState.x + 175, DAT_MenuHandlerState.y + 505, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
         } else if (((DAT_BuildingsState.buildings[buildingIDOrY].buildingType == OpenSHC::Map::Buildings::BT_BLACKSMITH)
                        && (workerIDOrPosition = (int)DAT_BuildingsState.buildings[buildingIDOrY].workerID[0],
@@ -64,7 +64,7 @@ namespace UI {
                     == (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk)
                 && (paused = OpenSHC::Map::Units::CheckUnitProductionPaused(workerIDOrPosition), paused == FALSE)))) {
             // "Not producing - No Iron"
-            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 12,
+            DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 12,
                 DAT_MenuHandlerState.x + 175, DAT_MenuHandlerState.y + 505, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
         } else {
             blendStrength = 0;

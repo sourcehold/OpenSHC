@@ -257,37 +257,37 @@ namespace UI {
                 }
                 DAT_GameSynchronyState.queueCommand((Synchrony::GameCommandType)52);
                 if (DAT_GameSynchronyState.skirmishNoRushSetting == 0) {
-                    DAT_TextManagerObject.renderInGameText2(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95,
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadow(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95,
                         DAT_ButtonX + DAT_ButtonW - 20, DAT_ButtonY + 7, Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_B8E6F5, 0, 18, FALSE,
                         (((int)DAT_ButtonBackgroundBlendStrength - 32) * 32) / 32 + 32);
                 }
                 if (DAT_GameSynchronyState.skirmishNoRushSetting == 1) {
-                    DAT_TextManagerObject.renderInGameText2(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 96,
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadow(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 96,
                         DAT_ButtonX + DAT_ButtonW - 20, DAT_ButtonY + 7, Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_B8E6F5, 0, 18, FALSE,
                         (((int)DAT_ButtonBackgroundBlendStrength - 32) * 32) / 32 + 32);
                 }
                 if (DAT_GameSynchronyState.skirmishNoRushSetting == 2) {
-                    DAT_TextManagerObject.renderInGameText2(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 97,
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadow(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 97,
                         DAT_ButtonX + DAT_ButtonW - 20, DAT_ButtonY + 7, Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_B8E6F5, 0, 18, FALSE,
                         (((int)DAT_ButtonBackgroundBlendStrength - 32) * 32) / 32 + 32);
                 }
                 if (DAT_GameSynchronyState.skirmishNoRushSetting == 3) {
-                    DAT_TextManagerObject.renderInGameText2(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 98,
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadow(DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 98,
                         DAT_ButtonX + DAT_ButtonW - 20, DAT_ButtonY + 7, Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_B8E6F5, 0, 18, FALSE,
                         (((int)DAT_ButtonBackgroundBlendStrength - 32) * 32) / 32 + 32);
                 }
                 if (DAT_GameSynchronyState.skirmishNoRushSetting == 4) {
-                    DAT_TextManagerObject.renderInGameText2(DE::SHCDE::TEXT_SKIRMISH_MISC, 8,
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadow(DE::SHCDE::TEXT_SKIRMISH_MISC, 8,
                         DAT_ButtonX + DAT_ButtonW - 20, DAT_ButtonY + 7, Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_B8E6F5, 0, 18, FALSE,
                         (((int)DAT_ButtonBackgroundBlendStrength - 32) * 32) / 32 + 32);
                 }
                 if (DAT_GameSynchronyState.skirmishNoRushSetting == 5) {
-                    DAT_TextManagerObject.renderInGameText2(DE::SHCDE::TEXT_SKIRMISH_MISC, 9,
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadow(DE::SHCDE::TEXT_SKIRMISH_MISC, 9,
                         DAT_ButtonX + DAT_ButtonW - 20, DAT_ButtonY + 7, Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_B8E6F5, 0, 18, FALSE,
                         (((int)DAT_ButtonBackgroundBlendStrength - 32) * 32) / 32 + 32);

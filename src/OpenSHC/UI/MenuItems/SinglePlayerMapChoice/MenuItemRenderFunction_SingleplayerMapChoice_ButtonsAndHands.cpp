@@ -38,21 +38,21 @@ namespace UI {
             switch (button) {
             // the scroll arrows of the two lists
             case -10:
-                DAT_PencilRenderCore.renderUpDownButtonUnk(0, DAT_ButtonBackgroundBlendStrength);
+                DAT_PencilRenderCore.renderScrollArrowButton(0, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -11:
-                DAT_PencilRenderCore.renderUpDownButtonUnk(1, DAT_ButtonBackgroundBlendStrength);
+                DAT_PencilRenderCore.renderScrollArrowButton(1, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -100:
-                DAT_PencilRenderCore.renderUpDownButtonUnk(0, DAT_ButtonBackgroundBlendStrength);
+                DAT_PencilRenderCore.renderScrollArrowButton(0, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -101:
-                DAT_PencilRenderCore.renderUpDownButtonUnk(1, DAT_ButtonBackgroundBlendStrength);
+                DAT_PencilRenderCore.renderScrollArrowButton(1, DAT_ButtonBackgroundBlendStrength);
                 break;
             case 2:
                 // the blend strength goes through * 32 / 32, as the original computes it (shl 5, then a signed divide)
                 DAT_ButtonUnknownZero = FALSE;
-                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 break;
             case 69:
@@ -141,7 +141,7 @@ namespace UI {
                     factor = 16;
                     DAT_ButtonCurrentlyInteracting = FALSE;
                 }
-                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                     32 - (32 - DAT_ButtonBackgroundBlendStrength) * factor / 32);
                 break;
             }

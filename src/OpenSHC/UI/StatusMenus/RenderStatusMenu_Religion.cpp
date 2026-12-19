@@ -42,14 +42,14 @@ namespace UI {
         DAT_TextManagerObject.renderTextToScreen(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 22), x + 220,
             y + 38, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].priestCount, x + 226, y + 38,
             OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         // "Blessed People %"
         DAT_TextManagerObject.renderTextToScreen(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 17), x + 220,
             y + 60, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].blessedPeoplePercentage, x + 225,
             y + 60, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         // "Popularity Effect:"
@@ -92,7 +92,7 @@ namespace UI {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 28),
                 x + 220, y + 104, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 nextLevel, x + 225, y + 104, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             DAT_TextManagerObject.renderTextToScreen(
                 // "%"

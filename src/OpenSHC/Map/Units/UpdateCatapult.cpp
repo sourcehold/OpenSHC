@@ -331,27 +331,27 @@ namespace Map {
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
-                int tile = DAT_PathFindingState.pathFindingRelated(5, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
+                int tile = DAT_PathFindingState.findNearbyTileWithLowestPathCost(5,
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].siegeTargetPlayerID);
                 if (DAT_PathFindingState.bestCostGain <= 2) {
-                    tile = DAT_PathFindingState.pathFindingRelated(10, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
+                    tile = DAT_PathFindingState.findNearbyTileWithLowestPathCost(10,
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].siegeTargetPlayerID);
                 }
                 if (DAT_PathFindingState.bestCostGain <= 2) {
-                    tile = DAT_PathFindingState.pathFindingRelated(20, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
+                    tile = DAT_PathFindingState.findNearbyTileWithLowestPathCost(20,
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].siegeTargetPlayerID);
                 }
                 if (DAT_PathFindingState.bestCostGain <= 2) {
-                    tile = DAT_PathFindingState.pathFindingRelated(60, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
+                    tile = DAT_PathFindingState.findNearbyTileWithLowestPathCost(60,
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].siegeTargetPlayerID);
                 }
                 if (DAT_PathFindingState.bestCostGain <= 2) {
-                    tile = DAT_PathFindingState.pathFindingRelated(120, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
+                    tile = DAT_PathFindingState.findNearbyTileWithLowestPathCost(120,
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].siegeTargetPlayerID);
                 }
                 if (tile > 0) {

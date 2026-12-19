@@ -89,7 +89,7 @@ namespace IO {
 
         void replaceMapNameWith(dword id1, dword id2);
 
-        char* getCurrentResourceCoreNameUnk();
+        char* getCurrentResourceBaseName();
 
         BOOLEnum doesFileOfActiveResourceExist();
 

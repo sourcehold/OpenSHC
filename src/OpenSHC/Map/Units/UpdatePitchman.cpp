@@ -92,10 +92,10 @@ namespace Map {
         } else if (state == OpenSHC::Map::Units::States::USPM_GOING_TO_WORKPLACE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
-                if (OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk(DAT_CurrentUnitSlotID)) {
+                if (OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreak(DAT_CurrentUnitSlotID)) {
                     return;
                 }
                 if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
@@ -120,7 +120,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             }
         } else if (state == OpenSHC::Map::Units::States::USPM_WORKING) {
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_BuildingsState.updateBuildingSignpostCounter(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1, 1)
                 != 0) {
@@ -166,7 +166,7 @@ namespace Map {
         } else if (state == OpenSHC::Map::Units::States::USPM_TAKING_GOODS_TO_STORE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker < 5) {
                 return;
@@ -202,7 +202,7 @@ namespace Map {
                 }
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit <= 0) {
-                OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, TRUE);
+                OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, TRUE);
                 if (DAT_UnitsState.setWorkplaceBuildingEntryAsTarget(DAT_CurrentUnitSlotID, 1)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.pitchMan
                         = OpenSHC::Map::Units::States::USPM_GOING_TO_WORKPLACE;

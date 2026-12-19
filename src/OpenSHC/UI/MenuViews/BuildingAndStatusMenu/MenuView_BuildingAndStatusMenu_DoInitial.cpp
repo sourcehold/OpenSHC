@@ -41,20 +41,20 @@ namespace UI {
             }
             if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
-                    DAT_TextureRenderCoreObject.setMenuTabIndexUnk(7);
+                    DAT_TextureRenderCoreObject.setActiveMenuTabIndex(7);
                 } else {
-                    DAT_TextureRenderCoreObject.setMenuTabIndexUnk(3);
+                    DAT_TextureRenderCoreObject.setActiveMenuTabIndex(3);
                 }
             } else if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
-                    DAT_TextureRenderCoreObject.setMenuTabIndexUnk(7);
+                    DAT_TextureRenderCoreObject.setActiveMenuTabIndex(7);
                 } else {
-                    DAT_TextureRenderCoreObject.setMenuTabIndexUnk(3);
+                    DAT_TextureRenderCoreObject.setActiveMenuTabIndex(3);
                 }
             } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
-                DAT_TextureRenderCoreObject.setMenuTabIndexUnk(6);
+                DAT_TextureRenderCoreObject.setActiveMenuTabIndex(6);
             } else {
-                DAT_TextureRenderCoreObject.setMenuTabIndexUnk(1);
+                DAT_TextureRenderCoreObject.setActiveMenuTabIndex(1);
             }
             if (!DAT_WindowAndDirectDraw.pendingMenuRedraw) {
                 return;

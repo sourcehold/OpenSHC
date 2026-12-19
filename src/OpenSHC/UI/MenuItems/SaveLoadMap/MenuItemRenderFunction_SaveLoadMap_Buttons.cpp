@@ -72,9 +72,9 @@ namespace UI {
                 }
             } else if (button == -1) {
                 // -1 is the list's up arrow, the other negative buttons its down arrow
-                DAT_PencilRenderCore.renderUpDownButtonUnk(0, 0);
+                DAT_PencilRenderCore.renderScrollArrowButton(0, 0);
             } else {
-                DAT_PencilRenderCore.renderUpDownButtonUnk(1, 0);
+                DAT_PencilRenderCore.renderScrollArrowButton(1, 0);
             }
         }
 

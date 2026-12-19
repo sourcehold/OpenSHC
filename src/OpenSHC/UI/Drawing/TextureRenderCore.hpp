@@ -91,29 +91,29 @@ namespace UI {
 
             ~TextureRenderCore();
 
-            void drawLoadingBarUnk(GmID currentGmId, int barLengthUnk);
+            void drawLoadingProgressBar(GmID currentGmId, int barLengthUnk);
 
             void transformGmColorTableFromRGB555To565IfRequired(int gmID);
 
-            void transformRawWithMarkerUnkToRGB555To565(int imageOffset, int imageSize);
+            void transformRawFromRGB555To565SkippingTransparencyMarker(int imageOffset, int imageSize);
 
             void transformTgxFromRGB555ToRGB565(ushort* tgxDataPtr, int tgxByteSize);
 
             void transformTileObjectToRGB565(int imageOffset);
 
-            void transformRawToRGB555To565(int imageOffset, int imageSize);
+            void transformRawFromRGB555To565(int imageOffset, int imageSize);
 
             RGB15 transformBGR24ToScreenColor(BGR24 color);
 
-            void clearSomeMemory();
+            void clearRenderLookupTables();
 
             void setMapSurfaceHeightRange(int start, int end);
 
-            void setMapSurfaceHeightRangeUnk();
+            void resetMapSurfaceHeightRange();
 
-            void temporarySaveMapSurfaceHeightRangeUnk();
+            void saveMapSurfaceHeightRange();
 
-            void restoreMapSurfaceHeightRangeFromTemporaryUnk();
+            void restoreMapSurfaceHeightRange();
 
             void setScreenMenuSurfaceHeightRange(int start, int end);
 
@@ -121,9 +121,9 @@ namespace UI {
 
             void drawBitmapFace(int bitmapFaceIndex, int xPos, int yPos);
 
-            void renderFacesSmallUnk(int facesIndex, int drawX, int drawY);
+            void drawBitmapFaceHalfSize(int facesIndex, int drawX, int drawY);
 
-            void drawBitmapFaceWithBlendUnk(int bitmapFaceIndex, int xPos, int yPos, int colorOrBlendOrGammaUnk);
+            void drawBitmapFaceWithBlend(int bitmapFaceIndex, int xPos, int yPos, int colorOrBlendOrGammaUnk);
 
             void renderFunctionResponsibleForManyGameObjects(
                 int drawX, int drawY, int imageWidth, int imageHeight, ushort* imageAddress);
@@ -136,15 +136,15 @@ namespace UI {
             void renderGmWithPreparedAlphaMask(
                 int x, int y, int width, int height, ushort* imageDataPtr, int blendStrength);
 
-            void renderTgxWithColorUnk(
+            void renderTgxInSolidColor(
                 int xPos, int yPos, int width, int height, ushort* imageSource, ushort fillColorUnk);
 
-            void renderTgxWithColorAndBlendingUnk(int xPos, int yPos, int width, int height, ushort* imageSource,
+            void renderTgxInBlendedColor(int xPos, int yPos, int width, int height, ushort* imageSource,
                 ushort fillColorUnk, int blendStrengthUnk);
 
-            void renderUnitAnimationUnk(int xPosition, int yPosition, int width, int height, byte* imageAddress);
+            void renderUnitAnimation(int xPosition, int yPosition, int width, int height, byte* imageAddress);
 
-            void renderUnitAnimationWithBlendingUnk(
+            void renderUnitAnimationWithBlending(
                 int xPosition, int yPosition, int width, int height, byte* imageAddress, int blendStrengthUnk);
 
             int loadGfxFile(char const* tgxFileName);
@@ -167,15 +167,15 @@ namespace UI {
 
             void drawTgxOnFlaggedSurface(int xPos, int yPos, int gfxWidth, int gfxHeight, ushort* tgxSourcePtr);
 
-            void loadCampaignMapGfxUnk();
+            void loadCampaignMapPalettes();
 
-            void setMenuTabIndexUnk(int indexToSetToMinusOne);
+            void setActiveMenuTabIndex(int indexToSetToMinusOne);
 
             void setActiveMenuTabIndexToZero();
 
             void moveOverlappingMenuPartsToMapSurface();
 
-            void transformUncompressedImageWithMarkerUnkToRGB565(int imageIndex);
+            void transformUncompressedImageSkippingTransparencyMarkerToRGB565(int imageIndex);
 
             void transformTgxCompressedImageToRGB565(int imageIndex);
 

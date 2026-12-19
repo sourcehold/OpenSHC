@@ -43,18 +43,18 @@ namespace UI {
             if (gold >= 100000) {
                 width -= 2;
             }
-            DAT_TextManagerObject.renderPartOfNumberUnk(gold, DAT_MenuHandlerState.x - width + 743,
+            DAT_TextManagerObject.renderSlantedNumberDigit(gold, DAT_MenuHandlerState.x - width + 743,
                 DAT_MenuHandlerState.y + 537, 5, goldColor, goldDigitSet, FALSE);
             // Parts 4 to 0, one call each: a for loop over them compiles differently.
-            DAT_TextManagerObject.renderPartOfNumberUnk(gold, DAT_MenuHandlerState.x - width + 743,
+            DAT_TextManagerObject.renderSlantedNumberDigit(gold, DAT_MenuHandlerState.x - width + 743,
                 DAT_MenuHandlerState.y + 537, 4, goldColor, goldDigitSet, TRUE);
-            DAT_TextManagerObject.renderPartOfNumberUnk(gold, DAT_MenuHandlerState.x - width + 743,
+            DAT_TextManagerObject.renderSlantedNumberDigit(gold, DAT_MenuHandlerState.x - width + 743,
                 DAT_MenuHandlerState.y + 537, 3, goldColor, goldDigitSet, TRUE);
-            DAT_TextManagerObject.renderPartOfNumberUnk(gold, DAT_MenuHandlerState.x - width + 743,
+            DAT_TextManagerObject.renderSlantedNumberDigit(gold, DAT_MenuHandlerState.x - width + 743,
                 DAT_MenuHandlerState.y + 537, 2, goldColor, goldDigitSet, TRUE);
-            DAT_TextManagerObject.renderPartOfNumberUnk(gold, DAT_MenuHandlerState.x - width + 743,
+            DAT_TextManagerObject.renderSlantedNumberDigit(gold, DAT_MenuHandlerState.x - width + 743,
                 DAT_MenuHandlerState.y + 537, 1, goldColor, goldDigitSet, TRUE);
-            DAT_TextManagerObject.renderPartOfNumberUnk(gold, DAT_MenuHandlerState.x - width + 743,
+            DAT_TextManagerObject.renderSlantedNumberDigit(gold, DAT_MenuHandlerState.x - width + 743,
                 DAT_MenuHandlerState.y + 537, 0, goldColor, goldDigitSet, TRUE);
 
             int populationDigitSetUnk = 0;
@@ -79,23 +79,23 @@ namespace UI {
             }
             int const populationDigitSet = populationDigitSetUnk + 1;
             width = DAT_TextManagerObject.calcRenderedNumberWidth(population, populationDigitSet);
-            DAT_TextManagerObject.renderPartOfNumberUnk(population, DAT_MenuHandlerState.x - width + 729,
+            DAT_TextManagerObject.renderSlantedNumberDigit(population, DAT_MenuHandlerState.x - width + 729,
                 DAT_MenuHandlerState.y + 552, 2, populationColor, populationDigitSet, FALSE);
-            DAT_TextManagerObject.renderPartOfNumberUnk(population, DAT_MenuHandlerState.x - width + 729,
+            DAT_TextManagerObject.renderSlantedNumberDigit(population, DAT_MenuHandlerState.x - width + 729,
                 DAT_MenuHandlerState.y + 552, 1, populationColor, populationDigitSet, TRUE);
-            DAT_TextManagerObject.renderPartOfNumberUnk(population, DAT_MenuHandlerState.x - width + 729,
+            DAT_TextManagerObject.renderSlantedNumberDigit(population, DAT_MenuHandlerState.x - width + 729,
                 DAT_MenuHandlerState.y + 552, 0, populationColor, populationDigitSet, TRUE);
             // the "/" between the population and the cap
-            DAT_TextManagerObject.renderPartOfNumberUnk(population, DAT_MenuHandlerState.x + 729,
+            DAT_TextManagerObject.renderSlantedNumberDigit(population, DAT_MenuHandlerState.x + 729,
                 DAT_MenuHandlerState.y + 552, -1, populationColor, populationDigitSet, FALSE);
             // The cap's parts 2 to 0, one call each: a for loop over them compiles differently.
-            DAT_TextManagerObject.renderPartOfNumberUnk(populationCap,
+            DAT_TextManagerObject.renderSlantedNumberDigit(populationCap,
                 DAT_MenuHandlerState.x + 727 + populationDigitSetUnk, DAT_MenuHandlerState.y + 552, 2, populationColor,
                 populationDigitSet, TRUE);
-            DAT_TextManagerObject.renderPartOfNumberUnk(populationCap,
+            DAT_TextManagerObject.renderSlantedNumberDigit(populationCap,
                 DAT_MenuHandlerState.x + 727 + populationDigitSetUnk, DAT_MenuHandlerState.y + 552, 1, populationColor,
                 populationDigitSet, TRUE);
-            DAT_TextManagerObject.renderPartOfNumberUnk(populationCap,
+            DAT_TextManagerObject.renderSlantedNumberDigit(populationCap,
                 DAT_MenuHandlerState.x + 727 + populationDigitSetUnk, DAT_MenuHandlerState.y + 552, 0, populationColor,
                 populationDigitSet, TRUE);
 
@@ -106,12 +106,15 @@ namespace UI {
                 popularityColor = OpenSHC::Rendering::Colors::COL_007D3E;
             }
             int const popularityHalfWidth = DAT_TextManagerObject.calcRenderedNumberWidth(popularity, 0) / 2;
-            DAT_TextManagerObject.renderPartOfNumberUnk(popularity, DAT_MenuHandlerState.x - popularityHalfWidth + 747,
-                DAT_MenuHandlerState.y + 515, 2, popularityColor, 0, FALSE);
-            DAT_TextManagerObject.renderPartOfNumberUnk(popularity, DAT_MenuHandlerState.x - popularityHalfWidth + 747,
-                DAT_MenuHandlerState.y + 515, 1, popularityColor, 0, TRUE);
-            DAT_TextManagerObject.renderPartOfNumberUnk(popularity, DAT_MenuHandlerState.x - popularityHalfWidth + 747,
-                DAT_MenuHandlerState.y + 515, 0, popularityColor, 0, TRUE);
+            DAT_TextManagerObject.renderSlantedNumberDigit(popularity,
+                DAT_MenuHandlerState.x - popularityHalfWidth + 747, DAT_MenuHandlerState.y + 515, 2, popularityColor, 0,
+                FALSE);
+            DAT_TextManagerObject.renderSlantedNumberDigit(popularity,
+                DAT_MenuHandlerState.x - popularityHalfWidth + 747, DAT_MenuHandlerState.y + 515, 1, popularityColor, 0,
+                TRUE);
+            DAT_TextManagerObject.renderSlantedNumberDigit(popularity,
+                DAT_MenuHandlerState.x - popularityHalfWidth + 747, DAT_MenuHandlerState.y + 515, 0, popularityColor, 0,
+                TRUE);
         }
 
     }

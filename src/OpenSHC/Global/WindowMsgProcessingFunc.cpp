@@ -198,7 +198,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                  */
                 DAT_WindowAndDirectDraw.reinitWindow();
             }
-            DAT_MouseState.resetMouseState2();
+            DAT_MouseState.resetMouseButtonStates();
             DAT_MouseState.storeXYAndResetMouseState();
         }
         DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
@@ -1365,8 +1365,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (DAT_GameCore.gameSpeedLevel > 90) {
                 DAT_GameCore.gameSpeedLevel = 90;
             }
-            UI::DisplayElements::ActivateGameSpeedAndResourceLackDisplayElementUnk(
-                UI::Enums::DEID_GAME_SPEED_TEXT, 1, 5000);
+            UI::DisplayElements::ShowDisplayElementForDuration(UI::Enums::DEID_GAME_SPEED_TEXT, 1, 5000);
             break;
         case VK_SUBTRACT:
             if ((lParam & 0x40000000U) || !DAT_GameCore.getAreWeInAInGameMenu()
@@ -1380,8 +1379,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (DAT_GameCore.gameSpeedLevel < 20) {
                 DAT_GameCore.gameSpeedLevel = 20;
             }
-            UI::DisplayElements::ActivateGameSpeedAndResourceLackDisplayElementUnk(
-                UI::Enums::DEID_GAME_SPEED_TEXT, 1, 5000);
+            UI::DisplayElements::ShowDisplayElementForDuration(UI::Enums::DEID_GAME_SPEED_TEXT, 1, 5000);
             break;
         case VK_F3:
         case VK_F4:
@@ -1447,7 +1445,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         case 'T':
             if ((DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY)
                 && (DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER)) {
-                UI::DisplayElements::TogglePlayerPingDisplayElementUnk(UI::Enums::DEID_PLAYER_PING_Unk_19, 1);
+                UI::DisplayElements::ToggleDisplayElementUnlimited(UI::Enums::DEID_PLAYER_PING_Unk_19, 1);
             }
             break;
         case 'E':

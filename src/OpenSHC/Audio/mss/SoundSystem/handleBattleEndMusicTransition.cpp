@@ -29,7 +29,7 @@ namespace Audio {
                     return;
                 }
 
-                this->setSomeSoundTime();
+                this->fadeOutMusic();
                 DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
                 if (DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel == 0) {
                     return;
@@ -39,16 +39,16 @@ namespace Audio {
             switch (DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel) {
             case 1:
                 if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
-                    this->setSomeSoundTime();
+                    this->fadeOutMusic();
                     DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
                 } else {
                     this->stopMusicPlayback();
                     this->setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_BATTLE_L1D, 100);
-                    DAT_SFXState.playVictoryMusic678();
+                    DAT_SFXState.playNextVictoryFanfare();
                 }
                 break;
             case 2:
-                this->setSomeSoundTime();
+                this->fadeOutMusic();
                 if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
                     this->setupVolumeAndSoundIDWithMultiplier(
                         (eMusicIDs)(DAT_SoundEffectsHelperData1.DAT_WinMusicVariation + DE::SHCDE::MUSIC_TUNE_WIN1),
@@ -60,7 +60,7 @@ namespace Audio {
                 } else {
                     DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
                 }
-                DAT_SFXState.playVictoryMusic678();
+                DAT_SFXState.playNextVictoryFanfare();
                 break;
             }
         }

@@ -48,13 +48,13 @@ namespace UI {
                     }
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     if (!DAT_ButtonCurrentlyInteracting) {
-                        DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_MapPropertiesState
                                 .SEC_StartingResources[DAT_MissionAestheticsDefinedData.editorResourceRowTypes[index]],
                             DAT_ButtonX + DAT_ButtonW - 10, DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     } else {
-                        DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_MapPropertiesState
                                 .SEC_StartingResources[DAT_MissionAestheticsDefinedData.editorResourceRowTypes[index]],
                             DAT_ButtonX + DAT_ButtonW - 10, DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT,
@@ -79,12 +79,12 @@ namespace UI {
                     }
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     if (!DAT_ButtonCurrentlyInteracting) {
-                        DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_MapPropertiesState.SEC_SiegeInformation[index - 20], DAT_ButtonX + DAT_ButtonW - 10,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18,
                             FALSE, 0);
                     } else {
-                        DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_MapPropertiesState.SEC_SiegeInformation[index - 20], DAT_ButtonX + DAT_ButtonW - 10,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
@@ -104,11 +104,11 @@ namespace UI {
                     // "Popularity"
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     if (!DAT_ButtonCurrentlyInteracting) {
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79,
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79,
                             DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                     } else {
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79,
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 79,
                             DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                     }
@@ -119,12 +119,12 @@ namespace UI {
                     }
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     if (!DAT_ButtonCurrentlyInteracting) {
-                        DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[index - 40],
                             DAT_ButtonX + DAT_ButtonW - 10, DAT_ButtonY + 8, OpenSHC::Text::TTA_RIGHT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     } else {
-                        DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[index - 40],
                             DAT_ButtonX + DAT_ButtonW - 10, DAT_ButtonY + 8, OpenSHC::Text::TTA_RIGHT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);

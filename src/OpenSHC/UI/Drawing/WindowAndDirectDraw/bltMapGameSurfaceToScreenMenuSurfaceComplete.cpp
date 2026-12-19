@@ -24,7 +24,7 @@ namespace UI {
             destinationRect.right = DAT_WindowAndDirectDraw.resolutionX;
             destinationRect.left = 0;
             destinationRect.top = 0;
-            this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
+            this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
             this->directDrawOffscreenSurfacePointer_screenMenu->Blt(
                 &destinationRect, this->directDrawOffscreenSurfacePointer_mapGame, &sourceRect, DDBLT_WAIT, NULL);
         }

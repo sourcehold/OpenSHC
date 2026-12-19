@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuViews {
         namespace Unknown33 {
 
-            void __cdecl MenuView_Unknown33_DoEveryFrame();
+            void __cdecl MenuView_WaitForPlayersAfterLoad_DoEveryFrame();
 
         } // namespace Unknown33
     } // namespace MenuViews

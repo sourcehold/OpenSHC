@@ -9,7 +9,7 @@ namespace Map {
         this->forceUpdateLogicalAndMiscDisplayLayers = TRUE;
         this->forceUpdateTextureTilemap = TRUE;
         this->forceUpdateGFXLayers = TRUE;
-        this->setChangedLayerToThreeAndMapping0x40x40();
+        this->markAllTilesAndSectionsChanged();
     }
 
 }

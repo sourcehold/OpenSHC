@@ -37,7 +37,7 @@ namespace UI {
             }
             // The last filter entry is still zero until the filter arrays are built
             if (DAT_BlendFilterArrays[32][31][0] == 0) {
-                OpenSHC::Rendering::InitBlendFilterArraysUnk();
+                OpenSHC::Rendering::InitBlendFilterArrays();
             }
             short* const dstFilter = DAT_BlendFilterArrays[blendStrengthUnk][0];
             short* const srcFilter = DAT_BlendFilterArrays[32 - blendStrengthUnk][0];

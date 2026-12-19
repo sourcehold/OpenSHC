@@ -34,7 +34,7 @@ namespace Text {
             DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
             DAT_TextureRenderCoreObject.setRenderingRectToGameResolution();
         } else {
-            DAT_TextureRenderCoreObject.setMapSurfaceHeightRangeUnk();
+            DAT_TextureRenderCoreObject.resetMapSurfaceHeightRange();
             DAT_TextureRenderCoreObject.setRenderingRectToGameResolution();
             DAT_TextManagerObject.textSurfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
             DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;

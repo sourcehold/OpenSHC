@@ -40,7 +40,7 @@ namespace UI {
                 if (DAT_EnoughGoldForRequestedUnit) {
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     Map::Units::EuroRecruitableState const permission
-                        = OpenSHC::UI::MenuItems::BuildingAndStatusMenu::IsEuroUnitRecruitableUnk(unitType);
+                        = OpenSHC::UI::MenuItems::BuildingAndStatusMenu::GetEuroUnitRecruitState(unitType);
                     if (DAT_ButtonCurrentlyInteracting) {
                         INT_00df3350 = unitType - Map::Units::UT_E_ARCHER;
                     }

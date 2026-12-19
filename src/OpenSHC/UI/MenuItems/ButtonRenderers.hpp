@@ -23,7 +23,7 @@ namespace UI {
 
             void __cdecl RenderCurrentButtonOnScreenMenu();
 
-            void __cdecl RenderCurrentButtonToScreenMenuWithBlendingUnk(int blendStrengthUnk);
+            void __cdecl RenderCurrentButtonToScreenMenuWithBlending(int blendStrengthUnk);
 
             void __cdecl MenuItemRenderFunction_InGameMenu_MainButtons(int param_1, ...);
 

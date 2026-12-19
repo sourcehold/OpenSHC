@@ -48,7 +48,7 @@ namespace UI {
                     += this->gmFileHeaderColorpaletteArray[this->gmFileID].numberOfPicturesInFile;
                 ++this->gmFileID;
             }
-            this->loadCampaignMapGfxUnk();
+            this->loadCampaignMapPalettes();
             // The font's .gm1 holds five font sets of the same size
             DAT_TextManagerObject.imagesPerFontSet
                 = this->gmFileHeaderColorpaletteArray[OpenSHC::IO::Graphics::GID_FONT_STRONGHOLD_AA]

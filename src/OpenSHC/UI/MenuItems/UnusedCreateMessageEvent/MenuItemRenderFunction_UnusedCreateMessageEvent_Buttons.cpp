@@ -68,7 +68,7 @@ namespace UI {
                     DAT_ButtonY += 72;
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 }
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, button,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, button,
                     DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 return;
@@ -103,11 +103,11 @@ namespace UI {
             }
             // An if/else, not an early return (early return: quick_diff 0.9718 -> 0.8870)
             if (!DAT_ButtonCurrentlyInteracting) {
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, button,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, button,
                     DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
             } else {
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, button,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, button,
                     DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
             }

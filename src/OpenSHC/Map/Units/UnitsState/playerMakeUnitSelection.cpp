@@ -37,7 +37,7 @@ namespace Map {
             DAT_TribesState.removeSelectedUnitsFromTheirCurrentTribes(playerID);
             int _newTribeID = DAT_TribesState.createPlayerTribe(playerID, 1, tribeID);
             DAT_TribesState.addUnitsToTribeAndComputeMovementSpeed(playerID, _newTribeID);
-            DAT_TribesState.importStoredInfoFromSlot0(playerID, _newTribeID);
+            DAT_TribesState.restoreSelectionTribeSnapshot(playerID, _newTribeID);
             if (DAT_TribesState.tribes[_newTribeID].owner != DAT_GameSynchronyState.currentPlayerSlotID) {
                 DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
                 return;

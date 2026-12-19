@@ -133,12 +133,12 @@ namespace Map {
             }
         } else if (state == OpenSHC::Map::Units::States::USB_GOING_TO_WORKPLACE) {
             // walking to the bakery
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
-                if (OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk(DAT_CurrentUnitSlotID)) {
+                if (OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreak(DAT_CurrentUnitSlotID)) {
                     return;
                 }
                 if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
@@ -160,7 +160,7 @@ namespace Map {
             }
         } else if (state == OpenSHC::Map::Units::States::USB_GOING_TO_GET_SUPPLIES) {
             // fetching flour from the stockpile
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
@@ -220,7 +220,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
         } else if (state == OpenSHC::Map::Units::States::USB_RETURNING_WITH_SUPPLIES) {
             // carrying flour to the bakery
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 326;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -245,7 +245,7 @@ namespace Map {
             }
         } else if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
             // baking
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_BuildingsState.buildings[bakery].workers[0] = (short)DAT_CurrentUnitSlotID;
             if (DAT_BuildingsState.updateBuildingSignpostCounter(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1, 1)
@@ -269,7 +269,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
         } else if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
             // putting the flour into the oven
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_BuildingsState.buildings[bakery].workers[0] = (short)DAT_CurrentUnitSlotID;
             DAT_BuildingsState.updateBuildingSignpostCounter(
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1, 2);
@@ -302,7 +302,7 @@ namespace Map {
             }
         } else if (state == OpenSHC::Map::Units::States::USB_TAKING_GOODS_TO_STORE) {
             // carrying bread to the granary
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
@@ -344,7 +344,7 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit > 0) {
                 return;
             }
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, TRUE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, TRUE);
             int const stockpile = DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
                 OpenSHC::Game::Resources::RT_FLOUR, 1, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner);
             // both paths write the going-home stores: written once behind the tests, they lose the match

@@ -51,7 +51,7 @@ namespace UI {
             DAT_GameCore.temporaryTextBufferOfSize1000[0] = '\0';
             DAT_TileMapState.unitPlacementCount = 1;
             DAT_MapPropertiesState.setStartingYearAndStartingResources();
-            DAT_TribesState.clearAnimalSpawnLocationsUnk();
+            DAT_TribesState.clearAnimalSpawnLocations();
             DAT_GameCore.mapU4Int3_balanced = 0;
             for (int i = 0; i < 7; ++i) {
                 DAT_MapPropertiesState.barracksRecruitability.array.barracksRecruitability[i] = 1;

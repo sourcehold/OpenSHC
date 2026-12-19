@@ -41,12 +41,12 @@ namespace UI {
         int width = DAT_TextManagerObject.computeTextWidth(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC,
                 (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel != 0
-                        ? OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomeFearFactorComputation()
-                        : OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomeGoldRelatedComputation())),
+                        ? OpenSHC::UI::MenuItems::BuildingAndStatusPanel::GetFearFactorDescriptionTextIndex()
+                        : OpenSHC::UI::MenuItems::BuildingAndStatusPanel::GetPlayerMottoTextIndex())),
             19);
         width += DAT_TextManagerObject.computeTextWidth(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, 40), 19);
-        int const widthPopularity = OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomePopularityRelatedComputation();
+        int const widthPopularity = OpenSHC::UI::MenuItems::BuildingAndStatusPanel::GetPopularityDescriptionTextIndex();
         width += 12
             + DAT_TextManagerObject.computeTextWidth(DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                                          OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, widthPopularity),
@@ -54,13 +54,13 @@ namespace UI {
         int const x = DAT_MenuHandlerState.x - width / 2 + 141;
         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel != 0) {
             int const descY = DAT_MenuHandlerState.y + 578;
-            int const description = OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomeFearFactorComputation();
+            int const description = OpenSHC::UI::MenuItems::BuildingAndStatusPanel::GetFearFactorDescriptionTextIndex();
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, description),
                 x, descY, OpenSHC::Text::TTA_LEFT, 0, 19, FALSE, 0);
         } else {
             int const descY = DAT_MenuHandlerState.y + 578;
-            int const description = OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomeGoldRelatedComputation();
+            int const description = OpenSHC::UI::MenuItems::BuildingAndStatusPanel::GetPlayerMottoTextIndex();
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, description),
                 x, descY, OpenSHC::Text::TTA_LEFT, 0, 19, FALSE, 0);
@@ -71,7 +71,7 @@ namespace UI {
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, 40), x + 6, andY,
             OpenSHC::Text::TTA_LEFT, 0, 19, TRUE, 0);
         int const popY = DAT_MenuHandlerState.y + 578;
-        int const popularity = OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomePopularityRelatedComputation();
+        int const popularity = OpenSHC::UI::MenuItems::BuildingAndStatusPanel::GetPopularityDescriptionTextIndex();
         DAT_TextManagerObject.renderTextToScreen(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, popularity),
             x + 12, popY, OpenSHC::Text::TTA_LEFT, 0, 19, TRUE, 0);

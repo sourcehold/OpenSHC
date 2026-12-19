@@ -84,13 +84,13 @@ namespace UI {
                 // the event's month, in full
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 if (!DAT_ButtonCurrentlyInteracting) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MONTHS,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MONTHS,
                         DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.month + 12,
                         DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                     return;
                 }
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MONTHS,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MONTHS,
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.month + 12,
                     DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);

@@ -54,7 +54,7 @@ namespace Audio {
 
             void loadWavSounds(char* param_1);
 
-            void setUpSFXToPlayUnk(SoundEffectID sfxOffsetInArray);
+            void scheduleSFX(SoundEffectID sfxOffsetInArray);
 
             void setSoundWithVariation(int unknownSfxID, int volumePercentage);
 
@@ -70,9 +70,9 @@ namespace Audio {
 
             void notifyAmbientSoundEvent(int ambientSoundType);
 
-            void playAmbientSoundStreamUnk(AmbientSFXType ambientSoundIndexUnk);
+            void playNextAmbientSoundOnSfxStream1(AmbientSFXType ambientSoundIndexUnk);
 
-            void playAmbientSoundStream2Unk(int ambientSoundIndexUnk);
+            void playNextAmbientSoundOnSfxStream2(int ambientSoundIndexUnk);
 
             int getSoundVolumeForFilename(char const* soundFileName);
 
@@ -86,7 +86,7 @@ namespace Audio {
 
             void playSpeechSFXFile(char* filename);
 
-            void playVictoryMusic678();
+            void playNextVictoryFanfare();
 
             void playSFXWeAreUnderAttack();
 
@@ -102,7 +102,7 @@ namespace Audio {
 
             void playSFXVoices();
 
-            void soundRelatedMethod1();
+            void updateAudioFrame();
         };
 
         static_assert_cpp98_obj(sizeof(SFXState) == 36496, SFXState);

@@ -66,7 +66,7 @@ namespace Map {
 
         void __cdecl UpdateStables();
 
-        void __cdecl UpdateBuildingShared2();
+        void __cdecl UpdateChapelChurchOrEngineersGuild();
 
         void __cdecl UpdateCathedral();
 
@@ -80,7 +80,7 @@ namespace Map {
 
         void __cdecl UpdateTunnel();
 
-        void __cdecl UpdateBuildingShared1();
+        void __cdecl UpdateNonAnimatedBuilding();
 
         void __cdecl UpdateCampGround();
 
@@ -110,7 +110,7 @@ namespace Map {
 
         void __cdecl UpdateTower1();
 
-        void __cdecl UpdateBadBuildingCessPitOrDancingBearUnk();
+        void __cdecl UpdateCessPitBeehivePondOrBearCave();
 
         void __cdecl UpdateBadBuildingBurningStake();
 
@@ -136,11 +136,11 @@ namespace Map {
 
         void __cdecl VersionUpgradeFirst9Buildings();
 
-        void __cdecl VersionUpgradeBuildingField1();
+        void __cdecl VersionUpgradeSetBuildingUidWhenPlaced();
 
-        void __cdecl VersionUpgradeBuildingFlag1();
+        void __cdecl VersionUpgradeResetBuildingFlagDefaults();
 
-        void __cdecl VersionUpgradeBuildingProperties1(int version);
+        void __cdecl VersionUpgradeRefreshBuildingTypeProperties(int version);
 
         void __cdecl VersionUpgradeSetDairyCheeseToZero();
 
@@ -150,9 +150,9 @@ namespace Map {
 
         void __cdecl VersionUpgradeSetBuildingsEmployeeCountToValue();
 
-        void __cdecl VersionUpgradeUpgradeBuildingField2();
+        void __cdecl VersionUpgradeClearBuildingRefundAndBurnCountdown();
 
-        void __cdecl VersionUpgradeSolitaryMapBuildingField3();
+        void __cdecl VersionUpgradeSolitaryResetBuildingRenderColor();
 
         void __cdecl VersionUpgradeLogicAndDisplayLayerForDairyFarms();
 
@@ -162,7 +162,7 @@ namespace Map {
 
         void __cdecl VersionUpgradeKillingPitField();
 
-        void __cdecl VersionUpgradeBuildingField4();
+        void __cdecl VersionUpgradeClearBuildingCapturingPlayer();
 
         void __cdecl VersionUpgradeClearBuildings1000AndHigher();
 

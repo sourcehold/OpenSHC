@@ -67,10 +67,10 @@ namespace UI {
                 }
                 DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = OpenSHC::UI::Enums::BMTT_CASTLE;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
-                DAT_MenuTextInputState.clearModalDialog2to6();
+                DAT_MenuTextInputState.clearPreviousModalDialogs();
                 DAT_00ed2794 = 0;
                 DAT_SoundSystemState.endSpeechStreamsAndResetLoopFlags();
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 return;
             case 12:
             case 13:
@@ -160,11 +160,11 @@ namespace UI {
                     }
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
                         DAT_GameCore.missionDifficulty = DAT_GameState.mapAndTime.difficulty;
-                        OpenSHC::UI::MenuItems::ScenarioDescription::ResetEventStatusUnk();
+                        OpenSHC::UI::MenuItems::ScenarioDescription::LoadMissionObjectivesFromWinEvent();
                         return;
                     }
                     DAT_GameCore.missionDifficulty2 = DAT_GameState.mapAndTime.difficulty;
-                    OpenSHC::UI::MenuItems::ScenarioDescription::ResetEventStatusUnk();
+                    OpenSHC::UI::MenuItems::ScenarioDescription::LoadMissionObjectivesFromWinEvent();
                 }
                 return;
             case -2: // "View Briefing"

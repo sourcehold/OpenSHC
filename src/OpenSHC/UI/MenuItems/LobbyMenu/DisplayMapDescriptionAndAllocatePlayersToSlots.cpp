@@ -47,10 +47,10 @@ namespace UI {
                 INT_00b95b74 = 0;
                 DAT_00b960f4 = -19;
                 if (DAT_GameCore.mapDescUseStringTable == 0) {
-                    INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderMultilineTextUnk(
+                    INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderOrMeasureMultilineText(
                         DAT_GameCore.mapDescription, 0, 0, 345, 0, 0, 1);
                 } else if (DAT_GameCore.mapDescUseStringTableIndex != 0) {
-                    INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderMultilineTextUnk(
+                    INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderOrMeasureMultilineText(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(
                             OpenSHC::DE::SHCDE::TEXT_MAP_NAMES, DAT_GameCore.mapDescUseStringTableIndex),
                         0, 0, 345, 0, 0, 1);

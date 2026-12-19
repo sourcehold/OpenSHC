@@ -15,7 +15,7 @@ namespace Audio {
     // FUNCTION: STRONGHOLDCRUSADER 0x00471720
     void MissingResourceState::playResourceLackSFX(int resourceTextElement, ResourceLackSFX resourceType)
     {
-        UI::DisplayElements::ActivateGameSpeedAndResourceLackDisplayElementUnk(
+        UI::DisplayElements::ShowDisplayElementForDuration(
             (UI::Enums::DisplayElementID)(resourceTextElement + UI::Enums::DEID_IN_GAME_CHAT_Unk), resourceType, 5000);
         if (DAT_SoundSystemState.shouldSoundXNotBePlaying()) {
             return;

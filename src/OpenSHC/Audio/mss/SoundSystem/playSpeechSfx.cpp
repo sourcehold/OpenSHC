@@ -35,7 +35,7 @@ namespace Audio {
             int const nextVolume = DAT_SFXState.getSoundVolumeForFilename(soundFileName);
             this->streamTargetVolume[3] = nextVolume;
             this->streamTargetVolume[4] = nextVolume;
-            this->playSoundStreamUnk((SHC_SoundStream)DAT_SFXDefinedData.speechStreamCursor, soundFileName, 1);
+            this->playSoundStream((SHC_SoundStream)DAT_SFXDefinedData.speechStreamCursor, soundFileName, 1);
             DAT_SoundSystemState.lastUsedSpeechStream = DAT_SFXDefinedData.speechStreamCursor;
         }
     }

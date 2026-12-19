@@ -50,7 +50,7 @@ namespace Map {
                             = DAT_BuildingsState.getBuildingHeightForBuildingID(_buildingID);
                     }
                     this->units[unitID].offsetGraphicsHeight
-                        = DAT_BuildingsState.getBuildingHeightForBuildingID2(_buildingID);
+                        = DAT_BuildingsState.getOffsetGraphicsHeightForBuildingID(_buildingID);
                     this->units[unitID].terrainOrClimbHeight = DAT_BuildingsState.buildings[_buildingID].terrainHeight;
                 }
             } else if (_buildingID != 0) {

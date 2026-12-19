@@ -69,7 +69,7 @@ namespace UI {
                             && DAT_GameCore.isTestingEditorMap == 0)
                         || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER)) {
                     AlphaAndButtonSurfaceObj.renderNonInteractingButtonBackground(0);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 44,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 44,
                         DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_7F7F7F, 18, FALSE);
                     return;

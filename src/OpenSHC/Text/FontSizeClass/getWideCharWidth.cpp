@@ -10,7 +10,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x00471670
     dword FontSizeClass::getWideCharWidth(WCHAR wChar)
     {
-        return this->getCharWidthUnk(DAT_WideCharMultiByteState.singleWideCharToMultiByte(wChar));
+        return this->getCharAdvanceWidth(DAT_WideCharMultiByteState.singleWideCharToMultiByte(wChar));
     }
 
 }

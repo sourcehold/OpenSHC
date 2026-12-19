@@ -157,9 +157,9 @@ namespace UI {
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     // two calls (one with button != -1: 100.0% -> 89.1%)
                     if (button == -1) {
-                        DAT_PencilRenderCore.renderUpDownButtonUnk(0, 0);
+                        DAT_PencilRenderCore.renderScrollArrowButton(0, 0);
                     } else {
-                        DAT_PencilRenderCore.renderUpDownButtonUnk(1, 0);
+                        DAT_PencilRenderCore.renderScrollArrowButton(1, 0);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
@@ -167,12 +167,12 @@ namespace UI {
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // two calls, one per colour (one call with a colour local: 100.0% -> 67.3%)
                 if (DAT_ButtonCurrentlyInteracting) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
                         DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + textOffsetY, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, fontSize, FALSE);
                     return;
                 }
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
                     DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + textOffsetY, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_C2F0EB, fontSize, FALSE);
             }

@@ -96,7 +96,7 @@ namespace UI {
                 if (DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                     return;
                 }
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFC);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFC);
                 DAT_MenuModalComposition1.activateModalDialog(
                     OpenSHC::UI::Enums::MMT_CHOOSE_RANDOM_NUMBER_OF_ENEMIES, FALSE);
                 DAT_MenuHandlerState.currentMenu->hoveredItem = NULL;

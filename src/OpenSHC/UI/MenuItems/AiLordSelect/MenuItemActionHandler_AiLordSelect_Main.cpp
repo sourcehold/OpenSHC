@@ -22,7 +22,7 @@ namespace UI {
         void AiLordSelect::MenuItemActionHandler_AiLordSelect_Main(int buttonID, ...)
         {
             if (buttonID == 100) {
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
                 return;
             }
@@ -63,7 +63,7 @@ namespace UI {
             if (occupied != 8) {
                 return;
             }
-            DAT_MouseState.resetMouseState2();
+            DAT_MouseState.resetMouseButtonStates();
             DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
         }
 

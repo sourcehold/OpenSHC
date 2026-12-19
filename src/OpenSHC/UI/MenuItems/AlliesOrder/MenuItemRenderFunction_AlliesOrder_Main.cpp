@@ -129,7 +129,8 @@ namespace UI {
                     return;
                 }
                 // the AI's name
-                DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                    OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
                     DAT_GameSynchronyState.currentAIArray[DAT_00df51f8] * 8
                         + DAT_GameSynchronyState.aiVariationArray[DAT_00df51f8] + 103,
                     x + 5, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, TRUE);

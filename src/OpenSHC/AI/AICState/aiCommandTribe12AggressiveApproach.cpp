@@ -34,19 +34,19 @@ namespace AI {
             DAT_UnitsState.units[targetUnitID].x, DAT_UnitsState.units[targetUnitID].y, -1, -1, 10000, FALSE);
         DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
 
-        if (DAT_PathFindingState.findDestinationCostLowerThan6(
+        if (DAT_PathFindingState.findSearchedTileInCastleDistance40To45(
                 DAT_GameState.playerDataArray[playerID].attackedPlayerID, 200)) {
             DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_PathFindingState.ALG_ResultX,
                 DAT_PathFindingState.ALG_ResultY, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
-        } else if (DAT_PathFindingState.findDestinationCostLowerThan6(
+        } else if (DAT_PathFindingState.findSearchedTileInCastleDistance40To45(
                        DAT_GameState.playerDataArray[playerID].attackedPlayerID, 150)) {
             DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_PathFindingState.ALG_ResultX,
                 DAT_PathFindingState.ALG_ResultY, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
-        } else if (DAT_PathFindingState.findDestinationCostLowerThan6(
+        } else if (DAT_PathFindingState.findSearchedTileInCastleDistance40To45(
                        DAT_GameState.playerDataArray[playerID].attackedPlayerID, 100)) {
             DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_PathFindingState.ALG_ResultX,
                 DAT_PathFindingState.ALG_ResultY, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
-        } else if (DAT_PathFindingState.findDestinationCostLowerThan6(
+        } else if (DAT_PathFindingState.findSearchedTileInCastleDistance40To45(
                        DAT_GameState.playerDataArray[playerID].attackedPlayerID, 50)) {
             DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_PathFindingState.ALG_ResultX,
                 DAT_PathFindingState.ALG_ResultY, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);

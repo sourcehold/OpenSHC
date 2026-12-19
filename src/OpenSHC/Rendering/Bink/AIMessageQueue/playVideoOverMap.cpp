@@ -59,7 +59,7 @@ namespace Rendering {
                 DAT_ResourceManager.resolveResourceFileName(IO::FRT_GFX_SPEECH, this->currentMessageSfxFile_0x70);
                 DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SPEECH_1);
                 DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SPEECH_2);
-                DAT_SoundSystemState.playSoundOnStream3Unk(DAT_ResourceManager.getFileNameOfCurrentActiveResource(),
+                DAT_SoundSystemState.playSoundOnSpeechStream1(DAT_ResourceManager.getFileNameOfCurrentActiveResource(),
                     Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_2
                         | Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_1 | 1);
                 this->speechFinished_0x92c = 0;

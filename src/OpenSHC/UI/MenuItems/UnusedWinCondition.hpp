@@ -15,7 +15,7 @@ namespace UI {
 
             void __cdecl MenuItemRenderFunction_UnusedWinCondition_Options(int param_1, ...);
 
-            void __cdecl MenuItemActionHandler_UnusedWinCondition_DeselectUnk(int param_1, ...);
+            void __cdecl MenuItemActionHandler_UnusedWinCondition_CloseOnClickOutside(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_UnusedWinCondition_Options(int param_1, ...);
 

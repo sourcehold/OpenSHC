@@ -986,7 +986,7 @@ namespace Rendering {
                         && !_flatView && DAT_TileMapState.isViewFullyRaised != 0
                         && (DAT_TileMapState.MiscDisplayLayer[layerTileIndex] & Map::LogicHelpers::MD_BUILDING_TILES)
                             == Map::LogicHelpers::MD_BUILDING_MAIN_TILE) {
-                        this->renderGmOverlayBuilding2(tileBuildingID, DAT_RenderMap_DrawSomeX,
+                        this->renderBuildingStatusIconsAndCracks(tileBuildingID, DAT_RenderMap_DrawSomeX,
                             INT_00ed3154 + DAT_RenderMap_DrawSomeY, layerTileIndex);
                     }
                     /*
@@ -1069,13 +1069,13 @@ namespace Rendering {
                                 if (unitVanish != 0) {
                                     if (unitVanish != 1) {
                                         if (waveFrameUnk != 0) {
-                                            DAT_TextureRenderCoreObject.renderUnitAnimationWithBlendingUnk(unitDrawX,
+                                            DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(unitDrawX,
                                                 shortValueUnk, drawWidthUnk, DAT_UnitsState.units[unitID].drawHeight1,
                                                 (byte*)((int)((DAT_GMImageOffsets[imageIndex]
                                                     + (int)DAT_TextureRenderCoreObject.gmProcessedImageData))),
                                                 waveFrameUnk);
                                         } else {
-                                            DAT_TextureRenderCoreObject.renderUnitAnimationUnk(unitDrawX, shortValueUnk,
+                                            DAT_TextureRenderCoreObject.renderUnitAnimation(unitDrawX, shortValueUnk,
                                                 drawWidthUnk, DAT_UnitsState.units[unitID].drawHeight1,
                                                 (byte*)((int)((DAT_GMImageOffsets[imageIndex]
                                                     + (int)DAT_TextureRenderCoreObject.gmProcessedImageData))));
@@ -1135,8 +1135,8 @@ namespace Rendering {
                                                     savedHeightUnk = heightUnk;
                                                 }
                                                 frameUnk = (32 - waveFrameUnk) / 3;
-                                                DAT_TextureRenderCoreObject.renderUnitAnimationWithBlendingUnk(
-                                                    unitDrawX, DAT_UnitsState.units[unitID].gfxYOffset + shortValueUnk,
+                                                DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(unitDrawX,
+                                                    DAT_UnitsState.units[unitID].gfxYOffset + shortValueUnk,
                                                     drawWidthUnk,
                                                     DAT_UnitsState.units[unitID].drawHeight1 - savedHeightUnk,
                                                     (byte*)((int)((DAT_GMImageOffsets[imageA - 1 + imageIndexUnk]
@@ -1151,7 +1151,7 @@ namespace Rendering {
                                                     } else {
                                                         offA = shortValueUnk;
                                                     }
-                                                    DAT_TextureRenderCoreObject.renderUnitAnimationWithBlendingUnk(
+                                                    DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(
                                                         DAT_UnitsState.units[unitID].drawX,
                                                         shortValueUnk + DAT_UnitsState.units[unitID].drawY,
                                                         DAT_UnitsState.units[unitID].drawWidth,
@@ -1173,7 +1173,7 @@ namespace Rendering {
                                                 } else {
                                                     offB = field86A;
                                                 }
-                                                DAT_TextureRenderCoreObject.renderUnitAnimationWithBlendingUnk(
+                                                DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(
                                                     DAT_UnitsState.units[unitID].drawX,
                                                     field86A + DAT_UnitsState.units[unitID].drawY,
                                                     DAT_UnitsState.units[unitID].drawWidth,
@@ -1187,7 +1187,7 @@ namespace Rendering {
                                                 } else {
                                                     offC = field86A;
                                                 }
-                                                DAT_TextureRenderCoreObject.renderUnitAnimationUnk(
+                                                DAT_TextureRenderCoreObject.renderUnitAnimation(
                                                     DAT_UnitsState.units[unitID].drawX,
                                                     field86A + DAT_UnitsState.units[unitID].drawY,
                                                     DAT_UnitsState.units[unitID].drawWidth,
@@ -1209,7 +1209,7 @@ namespace Rendering {
                                                     } else {
                                                         offF = field88A;
                                                     }
-                                                    DAT_TextureRenderCoreObject.renderUnitAnimationUnk(
+                                                    DAT_TextureRenderCoreObject.renderUnitAnimation(
                                                         DAT_UnitsState.units[unitID].drawX,
                                                         field88A + DAT_UnitsState.units[unitID].drawY,
                                                         DAT_UnitsState.units[unitID].drawWidth,
@@ -1231,7 +1231,7 @@ namespace Rendering {
                                                     } else {
                                                         offG = drawYOffsetB;
                                                     }
-                                                    DAT_TextureRenderCoreObject.renderUnitAnimationUnk(
+                                                    DAT_TextureRenderCoreObject.renderUnitAnimation(
                                                         DAT_UnitsState.units[unitID].drawX,
                                                         drawYOffsetB + DAT_UnitsState.units[unitID].drawY,
                                                         DAT_UnitsState.units[unitID].drawWidth,
@@ -1349,7 +1349,7 @@ namespace Rendering {
                                                 alphaUnk = (uint)heightUnk;
                                             }
                                             frameUnk = (32 - waveFrameUnk) / 3;
-                                            DAT_TextureRenderCoreObject.renderUnitAnimationWithBlendingUnk(unitDrawX,
+                                            DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(unitDrawX,
                                                 DAT_UnitsState.units[unitID].gfxYOffset + shortValueUnk, drawWidthUnk,
                                                 (int)(DAT_UnitsState.units[unitID].drawHeight1 - alphaUnk),
                                                 (byte*)((int)((DAT_GMImageOffsets[imageD - 1 + imageIndexUnk]
@@ -1363,7 +1363,7 @@ namespace Rendering {
                                                 } else {
                                                     offD = shortValueUnk;
                                                 }
-                                                DAT_TextureRenderCoreObject.renderUnitAnimationWithBlendingUnk(
+                                                DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(
                                                     DAT_UnitsState.units[unitID].drawX,
                                                     shortValueUnk + DAT_UnitsState.units[unitID].drawY,
                                                     DAT_UnitsState.units[unitID].drawWidth,
@@ -1380,7 +1380,7 @@ namespace Rendering {
                                         *this->viewportState.ptrColor = COL_MAGENTA.shortValue;
                                         byteValueUnk = DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown;
                                         if (byteValueUnk != 0) {
-                                            DAT_TextureRenderCoreObject.renderUnitAnimationWithBlendingUnk(
+                                            DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(
                                                 DAT_UnitsState.units[unitID].drawX, DAT_UnitsState.units[unitID].drawY,
                                                 DAT_UnitsState.units[unitID].drawWidth,
                                                 DAT_UnitsState.units[unitID].drawHeight1,
@@ -1403,7 +1403,7 @@ namespace Rendering {
                                             } else {
                                                 offE = field86B;
                                             }
-                                            DAT_TextureRenderCoreObject.renderUnitAnimationUnk(
+                                            DAT_TextureRenderCoreObject.renderUnitAnimation(
                                                 DAT_UnitsState.units[unitID].drawX,
                                                 field86B + DAT_UnitsState.units[unitID].drawY,
                                                 DAT_UnitsState.units[unitID].drawWidth,
@@ -1424,7 +1424,7 @@ namespace Rendering {
                                                     } else {
                                                         offH = field88B;
                                                     }
-                                                    DAT_TextureRenderCoreObject.renderUnitAnimationUnk(
+                                                    DAT_TextureRenderCoreObject.renderUnitAnimation(
                                                         DAT_UnitsState.units[unitID].drawX,
                                                         field88B + DAT_UnitsState.units[unitID].drawY,
                                                         DAT_UnitsState.units[unitID].drawWidth,
@@ -1446,7 +1446,7 @@ namespace Rendering {
                                                     } else {
                                                         offI = drawYOffsetD;
                                                     }
-                                                    DAT_TextureRenderCoreObject.renderUnitAnimationUnk(
+                                                    DAT_TextureRenderCoreObject.renderUnitAnimation(
                                                         DAT_UnitsState.units[unitID].drawX,
                                                         drawYOffsetD + DAT_UnitsState.units[unitID].drawY,
                                                         DAT_UnitsState.units[unitID].drawWidth,
@@ -1993,7 +1993,7 @@ namespace Rendering {
                                         DAT_EntityState.entityArray[entityID].overlayOffsetX + frameUnk,
                                         DAT_EntityState.entityArray[entityID].overlayOffsetY + imageIndexUnk,
                                         scratchUnk);
-                                    DAT_TextManagerObject.renderNumberToScreen2(
+                                    DAT_TextManagerObject.renderNumberToScreenWithBlend(
                                         DAT_EntityState.entityArray[entityID].displayValue,
                                         DAT_EntityState.entityArray[entityID].displayValueOffsetX + frameUnk,
                                         DAT_EntityState.entityArray[entityID].displayValueOffsetY + imageIndexUnk,
@@ -2019,7 +2019,7 @@ namespace Rendering {
                               renders trees
                              */
 
-                            DAT_TextureRenderCoreObject.renderUnitAnimationUnk(
+                            DAT_TextureRenderCoreObject.renderUnitAnimation(
                                 (DAT_RenderMap_DrawSomeX - DAT_LandscapeState.trees[valueUnk].gmOriginX) + 14,
                                 ((DAT_RenderMap_DrawSomeY - DAT_LandscapeState.trees[valueUnk].gmOriginY)
                                     - DAT_RenderMap_YOffset)
@@ -2227,7 +2227,7 @@ namespace Rendering {
                                         this->renderGmOverlayBuilding(
                                             indexUnk, DAT_RenderMap_DrawSomeX, valueUnk, _yOffset_01);
                                     } else {
-                                        this->renderGmOverlayBuilding2(
+                                        this->renderBuildingStatusIconsAndCracks(
                                             indexUnk, DAT_RenderMap_DrawSomeX, valueUnk, _yOffset_01);
                                     }
                                 }
@@ -2492,13 +2492,13 @@ namespace Rendering {
                 DAT_TextManagerObject.renderInGameTextWithShadow("(", columnUnk + 60, boundUnk + 7,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
-                    DAT_TextManagerObject.renderNumber2(
+                    DAT_TextManagerObject.renderNumberWithShadow(
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].startResources[4]
                             - DAT_TileMapState.wallPlacementCost,
                         columnUnk + 60, boundUnk + 7, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18,
                         TRUE, 0);
                 } else {
-                    DAT_TextManagerObject.renderNumber2(
+                    DAT_TextManagerObject.renderNumberWithShadow(
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentResources[4]
                             - DAT_TileMapState.wallPlacementCost,
                         columnUnk + 60, boundUnk + 7, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18,
@@ -2516,7 +2516,7 @@ namespace Rendering {
                 _numberToDisplay
                     = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentResources[2]
                     - DAT_TileMapState.wallPlacementCost;
-                DAT_TextManagerObject.renderNumber2(_numberToDisplay, columnUnk + 60, boundUnk + 7,
+                DAT_TextManagerObject.renderNumberWithShadow(_numberToDisplay, columnUnk + 60, boundUnk + 7,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
             }
             DAT_TextManagerObject.renderInGameTextWithShadow(")", columnUnk + 60, boundUnk + 7, OpenSHC::Text::TTA_LEFT,
@@ -2527,7 +2527,7 @@ namespace Rendering {
     clearFloaters:
         DAT_MouseState.commandCursorOverlay = -1;
         this->clearAllFloatingLayerElements();
-        DAT_TextureRenderCoreObject.setMapSurfaceHeightRangeUnk();
+        DAT_TextureRenderCoreObject.resetMapSurfaceHeightRange();
         DAT_TextureRenderCoreObject.isZoom2 = 0;
         DAT_TileMapState.showMoatOverlay = 0;
     }

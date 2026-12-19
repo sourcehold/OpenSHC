@@ -390,7 +390,7 @@ namespace UI {
                 case OpenSHC::Text::Enums::HTT_FONT: {
                     WCHAR* const text = DAT_TextEditorState.helpTextBuffer;
                     int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
-                    text[hotspot + 1] = (WCHAR)DAT_TextEditorState.getPrevHelpSectionID(text[hotspot + 1]);
+                    text[hotspot + 1] = (WCHAR)DAT_TextEditorState.getPrevHelpFontSize(text[hotspot + 1]);
                     DAT_TextEditorState.initializeAndLayoutHelpText();
                     break;
                 }
@@ -420,7 +420,7 @@ namespace UI {
                 case OpenSHC::Text::Enums::HTT_FONT: {
                     WCHAR* const text = DAT_TextEditorState.helpTextBuffer;
                     int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
-                    text[hotspot + 1] = (WCHAR)DAT_TextEditorState.getNextHelpSectionID(text[hotspot + 1]);
+                    text[hotspot + 1] = (WCHAR)DAT_TextEditorState.getNextHelpFontSize(text[hotspot + 1]);
                     DAT_TextEditorState.initializeAndLayoutHelpText();
                     break;
                 }

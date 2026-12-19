@@ -315,7 +315,7 @@ namespace Map {
                     ? 1
                     : 4;
             }
-            if (DAT_TileMapState.processDamageToBuildingThunk(tile,
+            if (DAT_TileMapState.processDamageToBuildingWithoutUnit(tile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileY, damage,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].nextAttackHurtsWall,
@@ -507,7 +507,7 @@ namespace Map {
                 int const target = DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetedUnit;
                 // `> -1` where the aim state has `>= 0`: the original compares with -1 here
                 if (target > -1) {
-                    int const flightTime = DAT_EntityState.arrowShootingRelated(
+                    int const flightTime = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microXPosition,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].terrainOrClimbHeight + 30

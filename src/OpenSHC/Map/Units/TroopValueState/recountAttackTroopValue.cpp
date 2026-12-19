@@ -51,7 +51,7 @@ namespace Map {
                 for (int tribeID = 1; tribeID < countof(DAT_TribesState.tribes); ++tribeID) {
                     if (DAT_TribesState.tribes[tribeID].tribeState != Map::Enums::TS_UNUSED) {
                         BOOLEnum const fullIDIsMinus1
-                            = DAT_GameState.isFullIDEqualsToMinus1(DAT_TribesState.tribes[tribeID].owner);
+                            = DAT_GameState.isNonHumanPlayer(DAT_TribesState.tribes[tribeID].owner);
                         if (!fullIDIsMinus1) {
                             if (DAT_TribesState.tribes[tribeID].owner == DAT_GameSynchronyState.currentPlayerSlotID) {
                                 DAT_TroopValueState.attackInfo.size += DAT_TribesState.tribes[tribeID].size;

@@ -18,7 +18,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00520F70
         void TroopValueState::aiControlNonSkirmishUnitMovement()
         {
-            this->decrementTileMap1104();
+            this->decayTileMap1104Slice();
             if (DAT_GameCore.gameMode_2 == Game::GM_EDITOR
                 || DAT_GameCore.gameMode_2 == Game::GM_SKIRMISH_AND_MULTIPLAYER
                 || DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {

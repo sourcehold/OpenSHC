@@ -188,7 +188,7 @@ namespace Rendering {
         subY *= 16;
         this->viewportState.mouseMicroOffsetX = DAT_UnitPropertiesDefinedData.microPositionOffsets[0][subX + subY];
         this->viewportState.mouseMicroOffsetY = DAT_UnitPropertiesDefinedData.microPositionOffsets[0][subX + subY + 1];
-        this->setupMouseTileXY2();
+        this->setupMouseTileXYFromFlatTile();
 
         int lastBuildingID = -1;
         int hoveredBuildingID = -1;

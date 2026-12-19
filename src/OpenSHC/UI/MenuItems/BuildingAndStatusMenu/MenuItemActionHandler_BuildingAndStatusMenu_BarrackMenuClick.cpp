@@ -36,7 +36,7 @@ namespace UI {
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_BarrackMenuClick(int unitType, ...)
         {
             EuroRecruitableState const permission
-                = OpenSHC::UI::MenuItems::BuildingAndStatusMenu::IsEuroUnitRecruitableUnk(unitType);
+                = OpenSHC::UI::MenuItems::BuildingAndStatusMenu::GetEuroUnitRecruitState(unitType);
             if (permission == OpenSHC::Map::Units::ERS_CAN_RECRUITUnk) {
                 if (DAT_UnitsState.euroRecruit(unitType,
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -46,8 +46,8 @@ namespace UI {
                     != 0) {
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = unitType;
                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_RECRUIT_UNIT);
-                    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrueUnk();
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_BUTTON_CLICK_01);
+                    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrue();
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_BUTTON_CLICK_01);
                     DWORD const now = timeGetTime();
                     // the unit's own voice line, unless the same unit was clicked less than 8 seconds ago; near the
                     // army limit the genie speaks instead, at most every 30 seconds

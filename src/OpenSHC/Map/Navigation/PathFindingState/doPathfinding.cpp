@@ -57,7 +57,7 @@ namespace Map {
                     _found = this->findLinkageBasedPathOrWalkRadius(
                         this->unitX, this->unitY, this->destinationX, this->destinationY, _budget, FALSE);
                 } else {
-                    _found = this->findSuitableSpawnLocationUnk(
+                    _found = this->findLinkageBasedPathThroughFreeTiles(
                         this->unitX, this->unitY, this->destinationX, this->destinationY, _budget, 0);
                 }
                 if (_found == FALSE) {

@@ -105,7 +105,7 @@ namespace Rendering {
         void scheduleUnitForBatchedRendering(
             int unitIDOrStatus, int drawX, int drawY, int imageID, int blendStrength, int gmID, int batchesEarlier);
 
-        void renderGmOverlayBuilding2(int param_1, int param_2, int param_3, int param_4);
+        void renderBuildingStatusIconsAndCracks(int param_1, int param_2, int param_3, int param_4);
 
         void renderBuildingAnimation(int buildingID, int screenX, int screenY, int tile, BOOLEnum clipToBuilding);
 
@@ -117,7 +117,7 @@ namespace Rendering {
 
         void setViewportBasedOnMapSize();
 
-        void setupMouseTileXY2();
+        void setupMouseTileXYFromFlatTile();
 
         void setupMouseTileXY();
 
@@ -135,7 +135,7 @@ namespace Rendering {
 
         void resetupViewport(int zoomUnk);
 
-        void resetupViewportThunk();
+        void resetupViewportAtCurrentZoom();
 
         void renderUnits();
 

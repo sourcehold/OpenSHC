@@ -62,7 +62,7 @@ namespace UI {
                             DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
                         // "Siege"
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 28,
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 28,
                             DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE);
                         break;
@@ -73,12 +73,12 @@ namespace UI {
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
                         if (DAT_GameCore.mapU3EndInt == 0) {
                             // "Invasion"
-                            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 29,
+                            DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 29,
                                 DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                                 OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE);
                         } else {
                             // "Economic"
-                            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 30,
+                            DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 30,
                                 DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                                 OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE);
                         }
@@ -89,7 +89,7 @@ namespace UI {
                             DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
                         // "Economic"
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 30,
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 30,
                             DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE);
                         break;
@@ -99,7 +99,7 @@ namespace UI {
                             DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
                         // "Landscape"
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 33,
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 33,
                             DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 35, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE);
                         break;

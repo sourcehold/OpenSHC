@@ -130,7 +130,7 @@ namespace Map {
             uint const tileX = cellX * 10 + 5;
             uint const tileY = cellY * 10 + 5;
             if (DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
-                DAT_PathFindingState.pathFindingDeerAndLionsUnk(areaID, tileX, tileY);
+                DAT_PathFindingState.findNearbyTileInArea(areaID, tileX, tileY);
                 DAT_TribesState.tribes[tribeID].rallyPointArray[DAT_TribesState.tribes[tribeID].rallyPointCount][0]
                     = (short)DAT_PathFindingState.climbX;
                 DAT_TribesState.tribes[tribeID].rallyPointArray[DAT_TribesState.tribes[tribeID].rallyPointCount][1]

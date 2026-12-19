@@ -74,12 +74,12 @@ namespace UI {
             }
             switch (renderType) {
             case Text::FRT_COLOR:
-                this->renderTgxWithColorUnk(xPos, yPos - DAT_GMImageHeaders.imh[imageId].tileOffset,
+                this->renderTgxInSolidColor(xPos, yPos - DAT_GMImageHeaders.imh[imageId].tileOffset,
                     DAT_GMImageHeaders.imh[imageId].width, DAT_GMImageHeaders.imh[imageId].height, imageSource,
                     fillColor);
                 break;
             case Text::FRT_BLENDED_COLOR:
-                this->renderTgxWithColorAndBlendingUnk(xPos, yPos - DAT_GMImageHeaders.imh[imageId].tileOffset,
+                this->renderTgxInBlendedColor(xPos, yPos - DAT_GMImageHeaders.imh[imageId].tileOffset,
                     DAT_GMImageHeaders.imh[imageId].width, DAT_GMImageHeaders.imh[imageId].height, imageSource,
                     fillColor, blendStrength);
                 break;

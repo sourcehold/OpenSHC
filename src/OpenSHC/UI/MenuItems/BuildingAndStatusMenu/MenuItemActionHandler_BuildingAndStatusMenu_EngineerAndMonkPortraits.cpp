@@ -45,7 +45,7 @@ namespace UI {
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = unitType;
                     DAT_GameSynchronyState.queueCommand(Synchrony::GCT_RECRUIT_UNIT);
                     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForLadderman();
-                    DAT_SFXState.setUpSFXToPlayUnk(Audio::SFX::SEID_BUTTON_CLICK_01);
+                    DAT_SFXState.scheduleSFX(Audio::SFX::SEID_BUTTON_CLICK_01);
                     // The unit answers when it differs from the last one clicked, or 8 seconds after that.
                     if (unitType != INT_00df3368 || timeGetTime() - DWORD_00df3364 > 8000) {
                         // One call per voice: choosing the file first loads it into a register instead.

@@ -73,7 +73,7 @@ namespace UI {
                 // the fades go through locals as in the original: inlining them loses the match
                 int const nameFade = (DAT_ButtonBackgroundBlendStrength - 32) * 32;
                 DAT_TextManagerObject.isSingleLineMode = 1;
-                DAT_TextManagerObject.renderMultilineText5Unk(
+                DAT_TextManagerObject.renderMultilineText(
                     mapName, DAT_ButtonX + 24 + textShift, DAT_ButtonY + 3, nameWidth, color, 18, nameFade / 32 + 32);
                 // fixme: the original reads the load-game list's scroll offset here, not DAT_MapSelectionScrollOffset
                 // the file's DOS time stamp: day, month, two-digit year, hour, minute

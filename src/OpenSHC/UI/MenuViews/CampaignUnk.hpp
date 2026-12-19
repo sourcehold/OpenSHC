@@ -13,11 +13,11 @@ namespace UI {
     namespace MenuViews {
         namespace CampaignUnk {
 
-            void __cdecl MenuView_CampaignUnk_DoEveryFrame();
+            void __cdecl MenuView_CampaignMapEngland_DoEveryFrame();
 
-            void __cdecl MenuView_CampaignUnk_Prepare();
+            void __cdecl MenuView_CampaignMapEngland_Prepare();
 
-            void __cdecl MenuView_CampaignUnk_DoInitial();
+            void __cdecl MenuView_CampaignMapEngland_DoInitial();
 
         } // namespace CampaignUnk
     } // namespace MenuViews

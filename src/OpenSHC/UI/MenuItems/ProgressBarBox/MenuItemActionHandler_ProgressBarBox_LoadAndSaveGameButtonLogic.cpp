@@ -185,7 +185,7 @@ namespace UI {
                 DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying = FALSE;
                 DAT_BinkControlState.stopAllBinkPlayback();
                 DAT_SoundSystemState.pendingMusicID = -1;
-                DAT_SoundSystemState.setSomeSoundTime();
+                DAT_SoundSystemState.fadeOutMusic();
                 if (DAT_SoundSystemState.playingMusicID < 0) {
                     DAT_SoundSystemState.playingMusicID = 0;
                 }
@@ -257,7 +257,7 @@ namespace UI {
                 break;
             }
             }
-            DAT_MouseState.resetMouseState2();
+            DAT_MouseState.resetMouseButtonStates();
         }
 
     }

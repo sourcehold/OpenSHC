@@ -157,7 +157,7 @@ namespace Map {
 
         int sumInvasionEventUnitCount();
 
-        void adjustEventMonthAndYearForSection1047();
+        void resetMilitaryCampaignMissionState();
 
         void spawnAttackWaveForPlayer(
             int param_1, int param_2, int param_3, int param_4, int param_5, undefined4 param_6);

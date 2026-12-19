@@ -21,7 +21,7 @@ namespace Audio {
                 if (AIL_sample_status(DAT_SoundSystemState.musicSample) != SMP_PLAYING) {
                     DAT_SoundSystemState.stopMusicPlayback();
                 } else {
-                    DAT_SoundSystemState.playMusicUnk();
+                    DAT_SoundSystemState.refillMusicBuffer();
                 }
             }
             DAT_SoundEffectsHelperData1.isTimerCallbackRunning = FALSE;

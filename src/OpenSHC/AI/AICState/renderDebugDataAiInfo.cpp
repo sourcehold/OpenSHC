@@ -49,7 +49,7 @@ namespace AI {
             uint color = DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[playerID]];
 
             // Player number and name
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 playerID, x + 6, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
             // "-"
             DAT_TextManagerObject.renderTextToScreen(
@@ -76,8 +76,8 @@ namespace AI {
             // "P:"
             DAT_TextManagerObject.renderInGameTextWithShadow(
                 s_P__005aad64, x + 262, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumber2(DAT_GameState.playerDataArray[playerID].aivCurrentPause, x + 264, y,
-                OpenSHC::Text::TTA_LEFT, color, 0, 18, TRUE, 0);
+            DAT_TextManagerObject.renderNumberWithShadow(DAT_GameState.playerDataArray[playerID].aivCurrentPause,
+                x + 264, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, TRUE, 0);
 
             // Attack target and coordination level
             // "Atk:%d W:%d"

@@ -83,7 +83,7 @@ namespace UI {
                     0);
                 return;
             }
-            DAT_TextManagerObject.renderNumber2(value, DAT_ButtonX + DAT_ButtonW + 12, DAT_ButtonY + 6,
+            DAT_TextManagerObject.renderNumberWithShadow(value, DAT_ButtonX + DAT_ButtonW + 12, DAT_ButtonY + 6,
                 OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, FALSE, 0);
         }
 

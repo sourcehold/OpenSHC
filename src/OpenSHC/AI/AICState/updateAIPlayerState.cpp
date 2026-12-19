@@ -70,7 +70,7 @@ namespace AI {
                 this->addEngineersToTribe(playerID);
                 this->aiReassignTunnelersToTribe(playerID);
                 this->findAttackTribePositionAndPathToDefenses(playerID);
-                this->makeUnitsGoDefensiveAndBackToSomeLocation(playerID);
+                this->retreatAttackTribesToDefensePoint(playerID);
             } else if (DAT_GameState.playerDataArray[playerID].aiPlayerState < 7) {
                 DAT_GameState.playerDataArray[playerID].aiPlayerState = 7;
             }
@@ -230,7 +230,7 @@ namespace AI {
             this->addEngineersToTribe(playerID);
             this->aiReassignTunnelersToTribe(playerID);
             this->findAttackTribePositionAndPathToDefenses(playerID);
-            this->makeUnitsGoDefensiveAndBackToSomeLocation(playerID);
+            this->retreatAttackTribesToDefensePoint(playerID);
             return;
         }
 
@@ -244,7 +244,7 @@ namespace AI {
             this->addEngineersToTribe(playerID);
             this->aiReassignTunnelersToTribe(playerID);
             this->findAttackTribePositionAndPathToDefenses(playerID);
-            this->makeUnitsGoDefensiveAndBackToSomeLocation(playerID);
+            this->retreatAttackTribesToDefensePoint(playerID);
             if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker <= 0)
                 this->playAnger1BikFromPlayer(playerID);
             return;

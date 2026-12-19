@@ -24,15 +24,15 @@ namespace Synchrony {
         // Small commands go as they are; larger ones are compressed behind the prefix 125.
         if (size <= 200 || commandCategory == Synchrony::GCT_SEND_RESYNC_LOGICALTILEMAP) {
             this->DAT_Packet.packet.commandProtocol = commandCategory;
-            DAT_LowLevelMemory.moveLowerThreeBytesIntoParam2(&time, &this->DAT_Packet.packet.time);
+            DAT_LowLevelMemory.copyThreeBytes(&time, &this->DAT_Packet.packet.time);
             DAT_LowLevelMemory.copyData(
                 size, addressOfFullCommandObjectOrCommandParameters, this->DAT_Packet.packet.payload);
         } else {
             this->DAT_Packet.prefixedPacket.prefix = 125;
             this->DAT_Packet.prefixedPacket.packet.commandProtocol = commandCategory;
-            DAT_LowLevelMemory.moveLowerThreeBytesIntoParam2(&time, &this->DAT_Packet.prefixedPacket.packet.time);
+            DAT_LowLevelMemory.copyThreeBytes(&time, &this->DAT_Packet.prefixedPacket.packet.time);
             int const uncompressedSize = size;
-            size = this->compressOrCreateLengthPrefixedPacketUnk(size, addressOfFullCommandObjectOrCommandParameters,
+            size = this->compressPacket(size, addressOfFullCommandObjectOrCommandParameters,
                        this->DAT_Packet.prefixedPacket.packet.payload)
                 + 1;
             if (size > uncompressedSize) {

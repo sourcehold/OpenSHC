@@ -110,7 +110,7 @@ namespace UI {
                     DAT_MenuModalComposition1.activateModalDialog(
                         OpenSHC::UI::Enums::MMT_FINDING_NETWORK_SESSIONS, FALSE);
                 }
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 return;
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_HOST_GAME:
                 DAT_GameSynchronyState.isHost = TRUE;
@@ -128,7 +128,7 @@ namespace UI {
                     DAT_GameSynchronyState.waitForMultiplayerHost();
                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
                 }
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 return;
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_EXIT:
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_EXIT_ALTUnk:
@@ -136,7 +136,7 @@ namespace UI {
                 DAT_GameSynchronyState.kickedAtTime = 0;
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 return;
             }
         }

@@ -73,7 +73,7 @@ namespace UI {
             void drawScrollbar(
                 uint xPos, int yPos, int height, int thumbYPos, BOOLEnum isDragged, int thumbHeight, int blendStrength);
 
-            void renderUpDownButtonUnk(int isDownButtonUnk, int blendStrengthUnk);
+            void renderScrollArrowButton(int isDownButtonUnk, int blendStrengthUnk);
 
             void drawTableCellBackground(BOOLEnum isSelected, int indexToGetStripes, int blendStrength);
 
@@ -91,9 +91,9 @@ namespace UI {
 
             void drawBorderBox(int left, int top, int right, int bottom, short color);
 
-            void drawDiagonalHeigherThanWideUnk();
+            void drawSteepLine();
 
-            void drawDiagonalWiderThanHighUnk();
+            void drawShallowLine();
 
             void drawPixelPattern4x4OverWholeScreen();
 

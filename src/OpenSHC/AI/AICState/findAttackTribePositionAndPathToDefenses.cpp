@@ -42,7 +42,7 @@ namespace AI {
         if (x == 0)
             return;
 
-        int const tile = DAT_PathFindingState.tracePathToFriendlyDefensesAndReturnTileUnk(playerID, x, y);
+        int const tile = DAT_PathFindingState.findReachableTileNextToFriendlyDefense(playerID, x, y);
         if (tile <= 0)
             return;
 

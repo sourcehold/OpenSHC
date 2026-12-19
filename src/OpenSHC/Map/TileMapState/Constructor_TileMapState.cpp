@@ -32,7 +32,7 @@ namespace Map {
         this->forceUpdateTextureTilemap = TRUE;
         this->forceUpdateGFXLayers = TRUE;
         this->refreshCertainTileMap_old = OpenSHC::Map::Enums::LVT_RAISE;
-        this->setChangedLayerToThreeAndMapping0x40x40();
+        this->markAllTilesAndSectionsChanged();
         this->moatTileCount = 0;
         this->skipPlacementCheck = 0;
         this->gateOrientationVariant = 80;

@@ -107,14 +107,14 @@ namespace UI {
                     goldMultiplier = 3;
                 }
                 // the human side's starting gold, then the computer side's
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_RenderingDefinedData.StartGoldPerFairnessLevel[DAT_GameSynchronyState.skirmishGameIntensityType
                         - 1][DAT_GameSynchronyState.skirmishCurrentAdvantageBalance - 1][0]
                         * goldMultiplier,
                     DAT_ButtonX + 110, DAT_ButtonY + 48, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_RenderingDefinedData.StartGoldPerFairnessLevel[DAT_GameSynchronyState.skirmishGameIntensityType
                         - 1][DAT_GameSynchronyState.skirmishCurrentAdvantageBalance - 1][1]
                         * goldMultiplier,
@@ -145,7 +145,7 @@ namespace UI {
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             }
             // not the chosen type, or no longer after the draw: the plain button
-            OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+            OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                 (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
         }
 

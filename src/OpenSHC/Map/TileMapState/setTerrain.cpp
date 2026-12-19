@@ -363,7 +363,8 @@ namespace Map {
                 x = DAT_ViewportRenderState.computeTileXOffset(tile, yParam);
                 if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
                     && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-                    && DAT_PathFindingState.isEnemyTooCloseUnk(playerID, x, yParam, moatEnemyDistance) != FALSE) {
+                    && DAT_PathFindingState.isEnemyUnitWithinDistance(playerID, x, yParam, moatEnemyDistance)
+                        != FALSE) {
                     continue;
                 }
                 if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {

@@ -86,7 +86,7 @@ namespace UI {
 
         void activateModalDialogAndClearText(MenuModalType dialogID);
 
-        void clearModalDialog2to6();
+        void clearPreviousModalDialogs();
 
         void clearAnyOtherModalDialogs();
 

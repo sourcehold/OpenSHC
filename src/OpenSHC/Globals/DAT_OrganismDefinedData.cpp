@@ -18,14 +18,14 @@ OpenSHC::Map::OrganismDefinedData DAT_OrganismDefinedData = {
         &OpenSHC::Map::Trees::UpdateAppleTree, &OpenSHC::Map::Trees::UpdatePipeCactus,
         &OpenSHC::Map::Trees::UpdateSucculent, &OpenSHC::Map::Trees::UpdateCycad,
         &OpenSHC::Map::Trees::UpdatePricklyPear }, // UpdateTree
-    { &OpenSHC::Global::DoNothing, &OpenSHC::Map::Rocks::UpdateRockFunc1, &OpenSHC::Map::Rocks::UpdateRockFunc2,
-        &OpenSHC::Map::Rocks::UpdateRockFunc3, &OpenSHC::Map::Rocks::UpdateRockFunc4,
-        &OpenSHC::Map::Rocks::UpdateRockFunc5, &OpenSHC::Map::Rocks::UpdateRockFunc6,
-        &OpenSHC::Map::Rocks::UpdateRockFunc7, &OpenSHC::Map::Rocks::UpdateRockFunc8,
-        &OpenSHC::Map::Rocks::UpdateRockFunc9, &OpenSHC::Map::Rocks::UpdateRockFunc10,
-        &OpenSHC::Map::Rocks::UpdateRockFunc11, &OpenSHC::Map::Rocks::UpdateRockFunc12,
-        &OpenSHC::Map::Rocks::UpdateRockFunc13, &OpenSHC::Map::Rocks::UpdateRockFunc14,
-        &OpenSHC::Map::Rocks::UpdateRockFunc15, &OpenSHC::Map::Rocks::UpdateRockFunc16, &OpenSHC::Global::DoNothing,
+    { &OpenSHC::Global::DoNothing, &OpenSHC::Map::Rocks::UpdateRock1x1A, &OpenSHC::Map::Rocks::UpdateRock1x1B,
+        &OpenSHC::Map::Rocks::UpdateRock1x1C, &OpenSHC::Map::Rocks::UpdateRock1x1D,
+        &OpenSHC::Map::Rocks::UpdateRock2x2A, &OpenSHC::Map::Rocks::UpdateRock2x2B,
+        &OpenSHC::Map::Rocks::UpdateRock2x2C, &OpenSHC::Map::Rocks::UpdateRock2x2D,
+        &OpenSHC::Map::Rocks::UpdateRock3x3A, &OpenSHC::Map::Rocks::UpdateRock3x3B,
+        &OpenSHC::Map::Rocks::UpdateRock3x3C, &OpenSHC::Map::Rocks::UpdateRock3x3D,
+        &OpenSHC::Map::Rocks::UpdateRock4x4A, &OpenSHC::Map::Rocks::UpdateRock4x4B,
+        &OpenSHC::Map::Rocks::UpdateRock4x4C, &OpenSHC::Map::Rocks::UpdateRock4x4D, &OpenSHC::Global::DoNothing,
         &OpenSHC::Global::DoNothing, &OpenSHC::Global::DoNothing }, // RockTypeFunctions
     { { 0 }, { 1, 2, 4, 9, 9 }, { 1, 2, 4, 9, 9 }, { 1, 2, 4, 9, 9 }, { 1, 2, 4, 9, 9 } }, // TreeRelated1
     { { 0 }, { 2, 3, 4, 5, 5 }, { 2, 3, 4, 5, 5 }, { 2, 3, 4, 5, 5 }, { 2, 3, 4, 5, 5 } }, // TreeRelated2

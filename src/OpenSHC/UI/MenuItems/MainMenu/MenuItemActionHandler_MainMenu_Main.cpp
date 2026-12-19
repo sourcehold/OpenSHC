@@ -124,7 +124,7 @@ namespace UI {
                     (char*)s_Crusader_tutorial_map_005a1ff8);
                 DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = OpenSHC::UI::Enums::BMTT_CASTLE;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
-                DAT_MenuTextInputState.clearModalDialog2to6();
+                DAT_MenuTextInputState.clearPreviousModalDialogs();
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_TUTORIAL_BOX, FALSE);
                 OpenSHC::UI::Tutorial::InitTutorialState();
                 return;
@@ -133,7 +133,7 @@ namespace UI {
                 DAT_GameSynchronyState.currentPlayerSlotID = 0;
                 DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
                 DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_MAIN_MENU_OPTIONS);
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x101);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x101);
                 return;
             case 5:
                 // quit

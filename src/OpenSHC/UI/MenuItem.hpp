@@ -65,7 +65,7 @@ namespace UI {
 
         void prepareAndRenderMenuItems();
 
-        void resetMenuItemStateUnk();
+        void resetMenuItemState();
     };
 
     static_assert_cpp98_obj(sizeof(MenuItem) == 80, MenuItem);

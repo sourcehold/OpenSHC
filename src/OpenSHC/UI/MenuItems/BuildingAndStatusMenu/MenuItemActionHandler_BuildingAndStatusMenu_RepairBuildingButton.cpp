@@ -38,7 +38,7 @@ namespace UI {
                 } else {
                     requiredDistance = 30;
                 }
-                BOOLEnum const enemyTooClose = DAT_PathFindingState.isEnemyTooCloseUnk(
+                BOOLEnum const enemyTooClose = DAT_PathFindingState.isEnemyUnitWithinDistance(
                     DAT_BuildingsState.buildings[buildingID].owner, DAT_BuildingsState.buildings[buildingID].x,
                     DAT_BuildingsState.buildings[buildingID].y, requiredDistance);
                 if (enemyTooClose || notDamaged) {

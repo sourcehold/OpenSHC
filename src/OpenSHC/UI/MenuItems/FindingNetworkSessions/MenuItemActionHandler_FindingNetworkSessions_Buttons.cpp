@@ -78,7 +78,7 @@ namespace UI {
                         Menu_LobbyMenu.clickHighlightDuration = 0;
                         DAT_GameSynchronyState.waitForMultiplayerHost();
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
-                        DAT_MouseState.resetMouseState2();
+                        DAT_MouseState.resetMouseButtonStates();
                     } else {
                         DPSESSIONDESC2 description;
                         OpenSHC::OS::_memset(&description, 0, sizeof(description));
@@ -93,7 +93,7 @@ namespace UI {
                         DAT_GameSynchronyState.initializeMultiplayerLobby();
                         DAT_MenuModalComposition1.activateModalDialog(
                             OpenSHC::UI::Enums::MMT_CHOOSE_NETWORK_SERVICE_PROVIDER, FALSE);
-                        DAT_MouseState.resetMouseState2();
+                        DAT_MouseState.resetMouseButtonStates();
                     }
                     break;
                 }

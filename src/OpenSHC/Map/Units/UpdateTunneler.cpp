@@ -315,11 +315,11 @@ namespace Map {
                 return;
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].tunnelerFrame < 65) {
-                DAT_TileMapState.processEntityDamageToBuildingCollateralThunk(
+                DAT_TileMapState.processEntityDamageToBuildingCollateralWithoutUnit(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].tile, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, 10,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner, 0);
-                DAT_TileMapState.processDamageToBuildingThunk(DAT_UnitsState.units[DAT_CurrentUnitSlotID].tile,
+                DAT_TileMapState.processDamageToBuildingWithoutUnit(DAT_UnitsState.units[DAT_CurrentUnitSlotID].tile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, 10, 0,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner, FALSE);
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
@@ -460,7 +460,7 @@ namespace Map {
                     ? 4
                     : 20;
             }
-            if (DAT_TileMapState.processDamageToBuildingThunk(tile,
+            if (DAT_TileMapState.processDamageToBuildingWithoutUnit(tile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileY, damage,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].nextAttackHurtsWall,

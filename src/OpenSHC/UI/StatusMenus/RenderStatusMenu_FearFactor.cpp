@@ -37,11 +37,11 @@ namespace UI {
             top + 20, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         // the good and the bad things the player has built
         DAT_TextureRenderCoreObject.renderLoadedGfx(0, x + 100, top + 50);
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].goodStuffCount, x + 128,
             top + 118, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         DAT_TextureRenderCoreObject.renderLoadedGfx(1, x + 180, top + 50);
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].badStuffCount, x + 208, top + 118,
             OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         // languageOffset + x + 280 is written out at each use: the original evaluates it after the y argument.
@@ -82,15 +82,15 @@ namespace UI {
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 27),
                     languageOffset + x + 280, top + 45, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].objectsLeftUntilNextLevel,
                     languageOffset + x + 285, top + 45, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF,
                     0, 18, TRUE, 0);
             } else if (bad > good) {
                 // "Bad things for next level:"
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 26, languageOffset + x + 280,
-                    top + 45, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 26,
+                    languageOffset + x + 280, top + 45, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].objectsLeftUntilNextLevel,
                     languageOffset + x + 285, top + 45, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF,
                     0, 18, TRUE, 0);
@@ -98,19 +98,19 @@ namespace UI {
         }
         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel == 0) {
             // "No effect on population."
-            DAT_TextManagerObject.renderMultilineText5Unk(
+            DAT_TextManagerObject.renderMultilineText(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 10),
                 languageOffset + x + 280, top + 75, 250, 0, 18, 0);
         }
         if (0 < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel) {
             // "People are happier, but idler."
-            DAT_TextManagerObject.renderMultilineText5Unk(
+            DAT_TextManagerObject.renderMultilineText(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 11),
                 languageOffset + x + 280, top + 75, 250, 0, 18, 0);
         }
         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel < 0) {
             // "People are less happy, but more efficient."
-            DAT_TextManagerObject.renderMultilineText5Unk(
+            DAT_TextManagerObject.renderMultilineText(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 12),
                 languageOffset + x + 280, top + 75, 250, 0, 18, 0);
         }
@@ -118,7 +118,7 @@ namespace UI {
         DAT_TextManagerObject.renderTextToScreen(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 19),
             languageOffset + x + 280, top + 125, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-        DAT_TextManagerObject.renderNumber2(
+        DAT_TextManagerObject.renderNumberWithShadow(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorProductivity,
             languageOffset + x + 285, top + 126, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18,
             TRUE, 0);

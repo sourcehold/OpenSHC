@@ -110,7 +110,7 @@ namespace Map {
                             this->updatePathLinkageLayerForEachBuildingAtEachTile();
                             this->updateSeparateAreaTileMap(1);
                             DAT_BuildingsState.updatePathLinkageLayerForAllBuildings();
-                            this->updatePathLinkageLayerAtTileForSomeLogicalReason(tileUnk, curY);
+                            this->mirrorPathLinkageToNeighbours(tileUnk, curY);
                             return;
                         }
                         tileUnk = next;

@@ -21,7 +21,7 @@ namespace Map {
                 for (int x = 0; x < countof(this->grid); x++) {
                     this->grid[x][y].castleProximity = 0;
                     this->grid[x][y].isAttackStagingCandidate = 0;
-                    if (this->grid[x][y].castlebuildings != 0 && this->hasAdjacentCellWithField24Or25(x, y) != 0) {
+                    if (this->grid[x][y].castlebuildings != 0 && this->hasCardinalNeighbourInCastleArea(x, y) != 0) {
                         this->grid[x][y].castleExtent++;
                     }
                 }

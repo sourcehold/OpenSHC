@@ -55,7 +55,7 @@ namespace UI {
                     // the text positions are named locals, y first: that gives the original's register order
                     int const textY = DAT_MenuHandlerState.y + 118;
                     int const textX = DAT_MenuHandlerState.x + 18;
-                    DAT_TextManagerObject.renderMultilineText6Unk(
+                    DAT_TextManagerObject.renderMultilineTextWithShadow(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 37), textX,
                         textY, 456, Rendering::Colors::COL_CCFAFF, OpenSHC::Rendering::Colors::COL_000000, 17, 0);
                 }

@@ -30,7 +30,7 @@ namespace Rendering {
         }
 
         if (clipToBuilding) {
-            DAT_TextureRenderCoreObject.temporarySaveMapSurfaceHeightRangeUnk();
+            DAT_TextureRenderCoreObject.saveMapSurfaceHeightRange();
             DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
                 screenY - 39 < 0 ? 0 : screenY - 39, Enums::VC_MAP_SURFACE_HEIGHT);
         }
@@ -50,7 +50,7 @@ namespace Rendering {
                 DAT_BuildingsState.buildings[buildingID].spriteOffetY + screenY);
         }
         if (clipToBuilding) {
-            DAT_TextureRenderCoreObject.restoreMapSurfaceHeightRangeFromTemporaryUnk();
+            DAT_TextureRenderCoreObject.restoreMapSurfaceHeightRange();
         }
     }
 

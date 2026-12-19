@@ -65,7 +65,7 @@ namespace Map {
         DAT_TileMapState.setupAllMapSections();
         DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, mapName);
         FilePackagerObj.readMapOrSavFile(DAT_MapDefinedData.MapSectionAddressArray);
-        DAT_SoundSystemState.mapLoadingAndLaunchGameRelated1();
+        DAT_SoundSystemState.resetBattleMusicState();
         DAT_GameCore.gameMode_2 = gameMode;
         DAT_GameCore.mapTimeInTicks = 1;
         DAT_GameCore.section1127 = 1;
@@ -121,7 +121,7 @@ namespace Map {
         DAT_GameState.mapAndTime.month = this->SEC_StartingMonth;
         DAT_GameState.mapAndTime.year = this->SEC_StartingYear;
         if (DAT_GameCore.missionNumber1to20 >= 16 && DAT_GameCore.missionNumber1to20 <= 20) {
-            this->adjustEventMonthAndYearForSection1047();
+            this->resetMilitaryCampaignMissionState();
         }
         // the start goods only apply when the events left the start date alone
         if (DAT_GameState.mapAndTime.month == this->SEC_StartingMonth
@@ -144,7 +144,7 @@ namespace Map {
         this->SEC_Section1081 = FALSE;
         DAT_TribesState.countDeerEfficiently();
         DAT_TileMapState.prepareMap();
-        DAT_GameState.clearEnemyRelatedStructures();
+        DAT_GameState.resetGameStateForNewMap();
         DAT_UnitsState.lastSelectedUnitID = 0;
         DAT_UnitsState.deselectAllUnitsOneByOne();
         DAT_UnitsState.clearSelectionCountsAndPlayerIDs();

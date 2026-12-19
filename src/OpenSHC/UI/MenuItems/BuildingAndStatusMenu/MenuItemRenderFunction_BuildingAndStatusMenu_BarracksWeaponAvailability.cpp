@@ -57,7 +57,7 @@ namespace UI {
                                 = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                       .availableHorses;
                             if (horses != 0) {
-                                DAT_TextManagerObject.renderNumberToScreen2(
+                                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                                     horses, DAT_ButtonX + 8, DAT_ButtonY + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
                             }
                         } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -68,7 +68,7 @@ namespace UI {
                             DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
                                 buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX,
                                 DAT_ButtonY);
-                            DAT_TextManagerObject.renderNumberToScreen2(
+                            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .availableHorses,
                                 DAT_ButtonX + 8, DAT_ButtonY + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
@@ -107,7 +107,7 @@ namespace UI {
                     int const stock = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                           .currentResources[resourceType];
                     if (stock != 0) {
-                        DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             stock, DAT_ButtonX + 8, DAT_ButtonY + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
                     }
                 } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -117,7 +117,7 @@ namespace UI {
                         = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                     DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
                         buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX, DAT_ButtonY);
-                    DAT_TextManagerObject.renderNumberToScreen2(
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .currentResources[resourceType],
                         DAT_ButtonX + 8, DAT_ButtonY + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);

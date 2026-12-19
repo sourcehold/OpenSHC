@@ -24,11 +24,11 @@ namespace UI {
 
             void __cdecl MenuItemActionHandler_General_AdvancedGameOptions(int param_1, ...);
 
-            void __cdecl ResetSomeValuesFunctionUnk();
+            void __cdecl ResetInGameInterfaceState();
 
-            void __cdecl MenuItemActionHandler_General_Unknown2(int param_1, ...);
+            void __cdecl MenuItemActionHandler_General_SetBuildMenuReturnTab(int param_1, ...);
 
-            void __cdecl MenuItemFunction_General_Unknown(int param_1, ...);
+            void __cdecl MenuItemActionHandler_General_PassClickThrough(int param_1, ...);
 
             HCURSOR __cdecl SetCursorDependingOnProgramState();
 

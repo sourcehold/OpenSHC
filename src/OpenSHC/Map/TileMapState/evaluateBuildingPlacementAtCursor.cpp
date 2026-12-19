@@ -76,7 +76,7 @@ namespace Map {
         int const enemyDistance = DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY ? 15 : 30;
         if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
             && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-            && DAT_PathFindingState.isEnemyTooCloseUnk(playerID, anchorX, anchorY, enemyDistance)) {
+            && DAT_PathFindingState.isEnemyUnitWithinDistance(playerID, anchorX, anchorY, enemyDistance)) {
             this->demolishBlocked = 1;
             this->buildingPlacementFail = BPFS_BLOCKED;
             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_20;

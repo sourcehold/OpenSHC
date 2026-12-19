@@ -10,7 +10,7 @@ namespace Map {
         {
             this->entityArray[entityID].height = this->entityArray[entityID].startingHeight + heightOffset;
             if (this->entityArray[entityID].height <= 2 && !skipCollision) {
-                this->doSomethingWithOtherEntitiesOnTile(entityID);
+                this->unlinkEntityFromTile(entityID);
                 this->processEntityHitBuildingOrUnit(entityID);
             }
             short const currentHeight = this->entityArray[entityID].height;

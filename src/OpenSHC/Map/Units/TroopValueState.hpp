@@ -89,11 +89,11 @@ namespace Map {
 
             int findEnemyWalls(int unitID);
 
-            void setScale3(BOOLEnum includeAll, int playerID);
+            void countAvailableScaleValueSlots(BOOLEnum includeAll, int playerID);
 
             int findNearestAvailableScalePoint(int unitID);
 
-            void setTown2(BOOLEnum includeAll, int playerID);
+            void countAvailableTownValueSlots(BOOLEnum includeAll, int playerID);
 
             int findEnemyBuildingsClosestToUnit(int unitID);
 
@@ -105,15 +105,15 @@ namespace Map {
 
             int findEnemyLord(int unitID);
 
-            void setGate2(BOOLEnum includeAll, int playerID);
+            void countAvailableGateValueSlots(BOOLEnum includeAll, int playerID);
 
             int findEnemyTowersOrGates(int unitID);
 
-            void setWide3(BOOLEnum includeAll, int playerID);
+            void countAvailableWideValueSlots(BOOLEnum includeAll, int playerID);
 
             int getClosestWideValueBasedOnPlayer(int unitID);
 
-            void setMoat3(BOOLEnum includeAll, int playerID);
+            void countAvailableMoatValueSlots(BOOLEnum includeAll, int playerID);
 
             int calculateTile2MoatValueClosestToUnit(int unitID);
 
@@ -133,11 +133,11 @@ namespace Map {
 
             BOOLEnum attackInfoHasArch2Building(int buildingID);
 
-            void expandAIZoneLayerStage1();
+            void growAIInfoRings1And2();
 
-            void expandAIZoneLayerStage2();
+            void growAIInfoRing3();
 
-            void expandAIZoneLayerStage3();
+            void growAIInfoRing4();
 
             int findOrReserveArcherPointSlot(int param_1);
 
@@ -214,7 +214,7 @@ namespace Map {
 
             void moveTowardsParticularUnits(int param_1);
 
-            void decrementTileMap1104();
+            void decayTileMap1104Slice();
 
             void advanceAttackWaveStaging(int param_1);
 
@@ -244,7 +244,7 @@ namespace Map {
 
             void initializeOrAdvanceAttackWave(int param_1);
 
-            void aiRecomputeAttacks2(BOOLEnum param_1, int param_2);
+            void aiRecomputeAttacksAndScanAttackPoints(BOOLEnum param_1, int param_2);
 
             void aiRecomputeAttacks(int param_1, int param_2);
 

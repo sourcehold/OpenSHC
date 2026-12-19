@@ -82,7 +82,7 @@ namespace Map {
             }
             this->refreshCertainTileMap = LVT_NONE;
             this->forceUpdateLogicalAndMiscDisplayLayers = TRUE;
-            this->setChangedLayerToThreeAndMapping0x40x40();
+            this->markAllTilesAndSectionsChanged();
             this->viewHeightTransitionSteps = 0;
             DAT_RotateMapOrPullDownTerrain = 1;
             return;

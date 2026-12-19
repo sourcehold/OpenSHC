@@ -35,7 +35,7 @@ namespace UI {
             OpenSHC::UI::MenuViews::Campaign::ColorEntireScreen(COL_BLACK.shortValue);
         }
         if (INT_00ed27a4 == 1) {
-            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(DAT_00eb9af4, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(DAT_00eb9af4, 0, 0);
         }
         if (DAT_00eb0e40 == 5) {
             DAT_PencilRenderCore.drawBlendedBlackBox(0, 0, DAT_WindowAndDirectDraw.resolutionX - 1,
@@ -67,7 +67,7 @@ namespace UI {
                         gfxIndex = element.hoverGfxIndex;
                     }
                     if (element.fadeMode == 0) {
-                        OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(gfxIndex, element.x, element.y);
+                        OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(gfxIndex, element.x, element.y);
                     } else {
                         OpenSHC::UI::MenuViews::Campaign::RenderMenuGfxHelper(
                             gfxIndex, element.x, element.y, (int)element.blendStrength);
@@ -146,9 +146,11 @@ namespace UI {
                         && DAT_MouseState.screenSpaceY - DAT_WindowAndDirectDraw.mainMenuBorderHeight >= element.y
                         && DAT_MouseState.screenSpaceY - DAT_WindowAndDirectDraw.mainMenuBorderHeight
                             < element.height + element.y) {
-                        OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(element.xSpace + 1, element.x, element.y);
+                        OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(
+                            element.xSpace + 1, element.x, element.y);
                     } else {
-                        OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(element.xSpace, element.x, element.y);
+                        OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(
+                            element.xSpace, element.x, element.y);
                     }
                 }
             }

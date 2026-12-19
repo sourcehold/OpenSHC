@@ -112,7 +112,7 @@ namespace Game {
         DAT_TileMapState.rotateFearFactorBuildingVariations();
         DAT_BuildingsState.updatePathLinkageForGatesKeepsSiegeTowers();
         DAT_PathFindingState.updateSeparateAreaTileMap(0);
-        DAT_TileMapState.updateLogicalTileMapRelatedSections();
+        DAT_TileMapState.updateLogicAndMiscDisplayLayers();
         DAT_TileMapState.updateMacroLayer();
         // called when rotating the screen
         DAT_TileMapState.updateGfxLayer();
@@ -163,7 +163,7 @@ namespace Game {
         DAT_TribesState.spawnQueuedReinforcementWaves();
         DAT_TribesState.respawnDeer();
         DAT_TileMapState.generateDustClouds();
-        DAT_TileMapState.updateGameRelatedValue();
+        DAT_TileMapState.updateSignpostNoBuildDistanceGrowth();
         // the original calls this empty function as a TileMapState member (this in ecx); the generated header has it as
         // a global, so pass the object through a one-argument __fastcall pointer
         ((void(__fastcall*)(Map::TileMapState*))Global::DoNothing)(&DAT_TileMapState);

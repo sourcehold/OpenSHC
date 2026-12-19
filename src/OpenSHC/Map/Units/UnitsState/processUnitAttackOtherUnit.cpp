@@ -161,12 +161,12 @@ namespace Map {
                         }
                         if (_unit2Type == OpenSHC::Map::Units::UT_LORD) {
                             if (this->units[unit2ID].owner == DAT_GameSynchronyState.currentPlayerSlotID) {
-                                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_PLAYER_LORD_DEATH);
+                                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_PLAYER_LORD_DEATH);
                                 if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-                                    DAT_SoundSystemState.setSomeSoundTime();
+                                    DAT_SoundSystemState.fadeOutMusic();
                                 }
                             } else {
-                                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_AI_LORD_DEATH);
+                                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_AI_LORD_DEATH);
                             }
                             _hasSpecialDeathSound = TRUE;
                         } else if (_unit2Type == OpenSHC::Map::Units::UT_JESTER) {

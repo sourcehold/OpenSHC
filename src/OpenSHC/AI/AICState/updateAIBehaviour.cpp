@@ -69,7 +69,7 @@ namespace AI {
 
             if (DAT_GameState.mapAndTime.monthTicks == playerID) {
                 DAT_TileMapState.countMoatsOwnedByEachPlayer();
-                this->instructTribe166ToMove(playerID);
+                this->commandSortieRangedTribe(playerID);
                 this->giveMoveCommandToSortieUnits(playerID);
                 this->updateAIStrengthState(playerID, 1);
                 this->selectAttackTarget(playerID);

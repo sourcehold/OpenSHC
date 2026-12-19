@@ -41,8 +41,8 @@ namespace Map {
                         continue;
                     }
                     if (DAT_DirectionAlgorithmState.distanceHigh < 54) {
-                        int _shotResult = DAT_EntityState.arrowShootingRelated(this->units[unitID].microXPosition,
-                            this->units[unitID].microYPosition,
+                        int _shotResult = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
+                            this->units[unitID].microXPosition, this->units[unitID].microYPosition,
                             this->units[unitID].buildingHeight + 30 + this->units[unitID].terrainOrClimbHeight,
                             this->units[_deerUnitID].microXPosition, this->units[_deerUnitID].microYPosition,
                             this->units[_deerUnitID].terrainOrClimbHeight + 26

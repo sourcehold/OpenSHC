@@ -73,10 +73,10 @@ namespace UI {
             INT_00b95b74 = 0;
             DAT_00b960f4 = 0;
             if (DAT_GameCore.mapDescUseStringTable == 0) {
-                INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderMultilineTextUnk(
+                INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderOrMeasureMultilineText(
                     DAT_GameCore.mapDescription, 0, 0, 413, 0, 0, 1);
             } else if (DAT_GameCore.mapDescUseStringTableIndex != 0) {
-                INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderMultilineTextUnk(
+                INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderOrMeasureMultilineText(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         OpenSHC::DE::SHCDE::TEXT_MAP_NAMES, DAT_GameCore.mapDescUseStringTableIndex),
                     0, 0, 413, 0, 0, 1);
@@ -85,7 +85,7 @@ namespace UI {
             if (DAT_MapMissionType != 2) {
                 return;
             }
-            OpenSHC::UI::MenuItems::SinglePlayerMapChoice::ClearSiegeInformationArray2();
+            OpenSHC::UI::MenuItems::SinglePlayerMapChoice::ClearSiegeArmyPerDifficulty();
             // section 1059 holds the map's siege army
             FilePackagerObj.readMapHeaderSectionByID(DAT_MapDefinedData.MapSectionAddressArray, 1059);
             // the siege army's 21 unit counts as one array (nested [7][3] searches: quick_diff 0.9807 -> 0.8696)
@@ -109,8 +109,8 @@ namespace UI {
                 DAT_SH1_SiegeAdvancedMode = 1;
                 DAT_GameSynchronyState.currentPlayerSlotID = 2;
                 DAT_GameState.mapAndTime.difficulty = 1;
-                OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeUnitsComputation(1);
-                OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeRelatedCopying(1);
+                OpenSHC::UI::MenuItems::SinglePlayerMapChoice::ComputeSiegeArmiesForAllDifficulties(1);
+                OpenSHC::UI::MenuItems::SinglePlayerMapChoice::LoadSiegeArmyForDifficulty(1);
                 return;
             }
             // an army with no units yet gets 70% of the map's own, with no points left
@@ -127,8 +127,9 @@ namespace UI {
             // slot 10 takes 70% of the tunnelers, over the loop's value
             siegeUnits[10] = DAT_MapPropertiesState.SEC_Section1067.tunnelersCount * 7 / 10;
             DAT_SiegeRemainingPoints = 0;
-            OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeUnitsComputation(1);
-            OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeRelatedCopying(DAT_GameState.mapAndTime.difficulty);
+            OpenSHC::UI::MenuItems::SinglePlayerMapChoice::ComputeSiegeArmiesForAllDifficulties(1);
+            OpenSHC::UI::MenuItems::SinglePlayerMapChoice::LoadSiegeArmyForDifficulty(
+                DAT_GameState.mapAndTime.difficulty);
         }
 
     }

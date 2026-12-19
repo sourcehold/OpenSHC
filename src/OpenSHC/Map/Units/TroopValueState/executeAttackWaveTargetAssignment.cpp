@@ -55,7 +55,7 @@ namespace Map {
                 return;
             }
             DAT_TroopValueState.attackInfo.attackStageCounter++;
-            this->aiRecomputeAttacks2(FALSE, param_1);
+            this->aiRecomputeAttacksAndScanAttackPoints(FALSE, param_1);
             if (DAT_TroopValueState.attackInfo.playerInfo[_playerID - 1].minGatePathCost
                 < DAT_TroopValueState.attackInfo.playerInfo[_playerID - 1].minHackPathCost) {
                 DAT_TroopValueState.attackInfo.maxGateAttackTribes++;

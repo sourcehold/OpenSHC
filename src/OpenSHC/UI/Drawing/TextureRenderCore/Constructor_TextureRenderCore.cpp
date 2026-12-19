@@ -28,7 +28,7 @@ namespace UI {
             this->field_0x12c = 0;
             this->field_0x2c = 1;
             this->isZoom2 = 0;
-            this->clearSomeMemory();
+            this->clearRenderLookupTables();
             this->unknownSfxAndGmRelatedFlag = FALSE;
             // bufferAllocStateUnk_0x0 records a failed allocation: 1 for an image buffer, 2 and 3 for the other two
             this->gmProcessedImageData = (byte*)OpenSHC::OS::_malloc(this->gmProcessedImageDataBufferSize_0x74);

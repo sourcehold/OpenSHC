@@ -61,7 +61,7 @@ namespace Map {
         }
         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID != 0) {
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState = 2;
-            DAT_UnitsState.setAIControlStatusTo100000();
+            DAT_UnitsState.holdBackAllAIPlayers();
             DAT_GameState.mapAndTime.gameEndCountdown = 240;
             if (DAT_GameCore.gameMode_2 == 2 && DAT_MapPropertiesState.SEC_U3_MapType2_1 == 0) {
                 DAT_GameState.mapAndTime.gameEndCountdown = 640;

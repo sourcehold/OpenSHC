@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuModals {
         namespace UnusedSiegeAttackingForceUnk {
 
-            void __cdecl MenuModalRenderFunction_UnusedSiegeAttackingForceUnk(int x, int y, int width, int height);
+            void __cdecl MenuModalRenderFunction_UnusedSiegeAttackingForce(int x, int y, int width, int height);
 
         } // namespace UnusedSiegeAttackingForceUnk
     } // namespace MenuModals

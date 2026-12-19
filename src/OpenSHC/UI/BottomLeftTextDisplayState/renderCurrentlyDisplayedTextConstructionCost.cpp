@@ -68,14 +68,14 @@ namespace UI {
                 if (DAT_GameState.mapAndTime.euroRecruitable[unitIndex] == 0) {
                     break;
                 }
-                DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                    this->displayedTextNumInGroup_0x8, DAT_ButtonX + 260, DAT_ButtonY, TTA_CENTER,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                    (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8,
+                    DAT_ButtonX + 260, DAT_ButtonY, TTA_CENTER, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
                 if (DAT_GameSynchronyState.currentGameMode != 0 && DAT_GameSynchronyState.skirmishTroopsCostGold == 0) {
                     break;
                 }
-                DAT_TextManagerObject.renderText((eTextSections)22, 2, DAT_ButtonX, DAT_ButtonY, TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend((eTextSections)22, 2, DAT_ButtonX,
+                    DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
                 DAT_TextManagerObject.renderNumber(
                     DAT_TroopDefinedData.BarracksUnitCost[this->displayedTextSubject.unitsAndWeaponsType],
                     DAT_ButtonX + 6, DAT_ButtonY, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE);
@@ -86,9 +86,9 @@ namespace UI {
                 if (DAT_GameState.mapAndTime.euroRecruitable[unitIndex - 10] == 0) {
                     break;
                 }
-                DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                    this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY, TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                    (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX,
+                    DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
             }
             break;
         }
@@ -96,14 +96,14 @@ namespace UI {
             if (this->displayedTextSubject.unitsAndWeaponsType >= 10) {
                 break;
             }
-            DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                this->displayedTextNumInGroup_0x8, DAT_ButtonX + 260, DAT_ButtonY + 152, TTA_CENTER,
-                OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+            DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX + 260,
+                DAT_ButtonY + 152, TTA_CENTER, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
             if (DAT_GameSynchronyState.currentGameMode != 0 && DAT_GameSynchronyState.skirmishTroopsCostGold == 0) {
                 break;
             }
-            DAT_TextManagerObject.renderText((eTextSections)22, 2, DAT_ButtonX + 10, DAT_ButtonY + 152, TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+            DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend((eTextSections)22, 2, DAT_ButtonX + 10,
+                DAT_ButtonY + 152, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
             DAT_TextManagerObject.renderNumber(
                 DAT_TroopDefinedData.NonEuroUnitCost[this->displayedTextSubject.unitsAndWeaponsType], DAT_ButtonX + 16,
                 DAT_ButtonY + 152, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE);
@@ -114,13 +114,13 @@ namespace UI {
         case 13:
             if (menuViewType == Enums::MVT_LOBBY_MENU && DAT_MenuModalComposition1.activeModalDialogID == -1
                 && DAT_TextManagerObject.gameLanguage != 0 && DAT_TextManagerObject.gameLanguage != 1) {
-                DAT_TextManagerObject.renderMultilineText3Unk((eTextSections)this->displayedTextGroupIndex_0x4,
-                    this->displayedTextNumInGroup_0x8, DAT_ButtonX - 50, DAT_ButtonY, DAT_ButtonW + 100,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, 0);
+                DAT_TextManagerObject.renderMultilineTextFromTextGroupWithShadow(
+                    (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8,
+                    DAT_ButtonX - 50, DAT_ButtonY, DAT_ButtonW + 100, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, 0);
             } else {
-                DAT_TextManagerObject.renderMultilineText3Unk((eTextSections)this->displayedTextGroupIndex_0x4,
-                    this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY, DAT_ButtonW,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, 0);
+                DAT_TextManagerObject.renderMultilineTextFromTextGroupWithShadow(
+                    (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX,
+                    DAT_ButtonY, DAT_ButtonW, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, 0);
             }
             break;
         case 1:
@@ -131,37 +131,37 @@ namespace UI {
                 this->displayedTextNumInGroup_0x8 = DAT_00ee1094;
             }
             if (this->displayedTextGroupIndex_0x4 == 77) {
-                int const height = DAT_TextManagerObject.renderMultilineText2(
+                int const height = DAT_TextManagerObject.computeMultilineTextHeightFromTextGroup(
                     (eTextSections)77, this->displayedTextNumInGroup_0x8, 480, 18);
-                DAT_TextManagerObject.renderMultilineText3Unk((eTextSections)this->displayedTextGroupIndex_0x4,
-                    this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY - height + 24, 480,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, 0);
+                DAT_TextManagerObject.renderMultilineTextFromTextGroupWithShadow(
+                    (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX,
+                    DAT_ButtonY - height + 24, 480, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, 0);
             } else {
-                DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                    this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY, TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                    (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX,
+                    DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
             }
             break;
         case 10:
             this->displayedTextNumInGroup_0x8 = DAT_RenderingDefinedData.selectionSlotUnitTextOffsets[DAT_UnitsState
                     .selectionSlots[this->displayedTextSubject.unitsAndWeaponsType]];
             if (this->displayedTextNumInGroup_0x8 != 0) {
-                DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                    this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY, TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                    (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX,
+                    DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
             }
             break;
         case 7:
             if (DAT_MenuModalComposition1.activeModalDialogID == -1) {
                 if (this->displayedTextNumInGroup_0x8 >= 310 && this->displayedTextNumInGroup_0x8 <= 313) {
-                    int const height = DAT_TextManagerObject.renderMultilineText2(
+                    int const height = DAT_TextManagerObject.computeMultilineTextHeightFromTextGroup(
                         (eTextSections)7, this->displayedTextNumInGroup_0x8 - 309, DAT_ButtonW, 18);
                     DAT_TextManagerObject.firstCharIconEnabled = 1;
-                    DAT_TextManagerObject.renderMultilineText3Unk((eTextSections)7,
+                    DAT_TextManagerObject.renderMultilineTextFromTextGroupWithShadow((eTextSections)7,
                         this->displayedTextNumInGroup_0x8 - 309, DAT_ButtonX, DAT_ButtonY, DAT_ButtonW,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, 0);
                     DAT_TextManagerObject.firstCharIconEnabled = 1;
-                    DAT_TextManagerObject.renderMultilineText3Unk((eTextSections)250,
+                    DAT_TextManagerObject.renderMultilineTextFromTextGroupWithShadow((eTextSections)250,
                         this->displayedTextNumInGroup_0x8 - 301, DAT_ButtonX, DAT_ButtonY + height, DAT_ButtonW,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, 0);
                     break;
@@ -169,21 +169,22 @@ namespace UI {
                 DAT_TextManagerObject.firstCharIconEnabled = 1;
                 if (this->displayedTextGroupIndex_0x4 == 8 && this->displayedTextNumInGroup_0x8 == 229
                     && DAT_GameCore.directDrawStatus < 1792) {
-                    DAT_TextManagerObject.renderMultilineText3Unk((eTextSections)this->displayedTextGroupIndex_0x4, 344,
-                        DAT_ButtonX, DAT_ButtonY, DAT_ButtonW, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, 0);
+                    DAT_TextManagerObject.renderMultilineTextFromTextGroupWithShadow(
+                        (eTextSections)this->displayedTextGroupIndex_0x4, 344, DAT_ButtonX, DAT_ButtonY, DAT_ButtonW,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, 0);
                 } else {
-                    DAT_TextManagerObject.renderMultilineText3Unk((eTextSections)this->displayedTextGroupIndex_0x4,
-                        this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY, DAT_ButtonW,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, 0);
+                    DAT_TextManagerObject.renderMultilineTextFromTextGroupWithShadow(
+                        (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8,
+                        DAT_ButtonX, DAT_ButtonY, DAT_ButtonW, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, 0);
                 }
             } else {
                 this->displayedMessageType = 0;
             }
             break;
         case 5:
-            DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY, TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+            DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX,
+                DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
             break;
         case 2: {
             Map::Buildings::BuildingType const buildingType
@@ -216,12 +217,12 @@ namespace UI {
                 wood = 0;
                 DAT_BuildingsState.getBuildingCost(this->displayedTextSubject.buildingType, &stone, &gold);
             }
-            DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY, TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+            DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX,
+                DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
             int offset = 30;
             if (wood != 0) {
-                DAT_TextManagerObject.renderNumber2(wood, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
+                DAT_TextManagerObject.renderNumberWithShadow(wood, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
                 DAT_TextureRenderCoreObject.renderGM(GM_INTERFACE_ICONS2, 126,
@@ -229,7 +230,7 @@ namespace UI {
                 offset += 32;
                 DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_close_005a2778, DAT_ButtonX + offset,
                     DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentResources[RT_WOOD],
                     DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE,
                     0);
@@ -238,7 +239,7 @@ namespace UI {
                 offset += 30;
             }
             if (stone != 0) {
-                DAT_TextManagerObject.renderNumber2(stone, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
+                DAT_TextManagerObject.renderNumberWithShadow(stone, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
                 DAT_TextureRenderCoreObject.renderGM(GM_INTERFACE_ICONS2, 123,
@@ -246,14 +247,14 @@ namespace UI {
                 offset += 32;
                 DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_close_005a2778, DAT_ButtonX + offset,
                     DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
-                DAT_TextManagerObject.renderNumber2(stoneOwned, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
+                DAT_TextManagerObject.renderNumberWithShadow(stoneOwned, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_open_005a2774, DAT_ButtonX + offset,
                     DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 30;
             }
             if (iron != 0) {
-                DAT_TextManagerObject.renderNumber2(iron, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
+                DAT_TextManagerObject.renderNumberWithShadow(iron, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
                 DAT_TextureRenderCoreObject.renderGM(GM_INTERFACE_ICONS2, 125,
@@ -261,7 +262,7 @@ namespace UI {
                 offset += 32;
                 DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_close_005a2778, DAT_ButtonX + offset,
                     DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentResources[RT_IRON],
                     DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE,
                     0);
@@ -270,7 +271,7 @@ namespace UI {
                 offset += 30;
             }
             if (pitch != 0) {
-                DAT_TextManagerObject.renderNumber2(pitch, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
+                DAT_TextManagerObject.renderNumberWithShadow(pitch, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
                 DAT_TextureRenderCoreObject.renderGM(GM_INTERFACE_ICONS2, 155,
@@ -278,7 +279,7 @@ namespace UI {
                 offset += 26;
                 DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_close_005a2778, DAT_ButtonX + offset,
                     DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .currentResources[RT_PITCH],
                     DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE,
@@ -288,7 +289,7 @@ namespace UI {
                 offset += 10;
             }
             if (gold != 0) {
-                DAT_TextManagerObject.renderNumber2(gold, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
+                DAT_TextManagerObject.renderNumberWithShadow(gold, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
                 DAT_TextureRenderCoreObject.renderGM(GM_INTERFACE_ICONS2, 124,
@@ -296,7 +297,7 @@ namespace UI {
                 offset += 32;
                 DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_close_005a2778, DAT_ButtonX + offset,
                     DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
-                DAT_TextManagerObject.renderNumber2(goldOwned, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
+                DAT_TextManagerObject.renderNumberWithShadow(goldOwned, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_open_005a2774, DAT_ButtonX + offset,
                     DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
@@ -304,19 +305,19 @@ namespace UI {
             break;
         }
         case 4:
-            DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY, TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+            DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX,
+                DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
             DAT_TextureRenderCoreObject.renderGM(
                 GM_INTERFACE_ICONS2, 123, DAT_TextManagerObject.currentXOffset + DAT_ButtonX + 30, DAT_ButtonY - 4);
             DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_close_005a2778, DAT_ButtonX + 62, DAT_ButtonY,
                 TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
             if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].startResources[RT_STONE],
                     DAT_ButtonX + 62, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
             } else {
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .currentResources[RT_STONE],
                     DAT_ButtonX + 62, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
@@ -325,14 +326,14 @@ namespace UI {
                 TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
             break;
         case 9:
-            DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY, TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+            DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX,
+                DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
             DAT_TextureRenderCoreObject.renderGM(
                 GM_INTERFACE_ICONS2, 126, DAT_TextManagerObject.currentXOffset + DAT_ButtonX + 30, DAT_ButtonY - 4);
             DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_close_005a2778, DAT_ButtonX + 62, DAT_ButtonY,
                 TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
-            DAT_TextManagerObject.renderNumber2(
+            DAT_TextManagerObject.renderNumberWithShadow(
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentResources[RT_WOOD],
                 DAT_ButtonX + 62, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
             DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_open_005a2774, DAT_ButtonX + 62, DAT_ButtonY,
@@ -352,16 +353,16 @@ namespace UI {
                 cost = 10;
                 break;
             }
-            DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY, TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
-            DAT_TextManagerObject.renderNumber2(
+            DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX,
+                DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+            DAT_TextManagerObject.renderNumberWithShadow(
                 cost, DAT_ButtonX + 30, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
             DAT_TextureRenderCoreObject.renderGM(
                 GM_INTERFACE_ICONS2, 124, DAT_TextManagerObject.currentXOffset + DAT_ButtonX + 32, DAT_ButtonY - 4);
             DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_close_005a2778, DAT_ButtonX + 64, DAT_ButtonY,
                 TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
-            DAT_TextManagerObject.renderNumber2(
+            DAT_TextManagerObject.renderNumberWithShadow(
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentResources[RT_GOLD],
                 DAT_ButtonX + 64, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
             DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_open_005a2774, DAT_ButtonX + 64, DAT_ButtonY,
@@ -379,9 +380,9 @@ namespace UI {
                 } else {
                     textOffset = crowding <= 70;
                 }
-                DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                    this->displayedTextNumInGroup_0x8 + textOffset, DAT_ButtonX + scroll, DAT_ButtonY, TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                    (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8 + textOffset,
+                    DAT_ButtonX + scroll, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
                 int percentage;
                 if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentPopulation == 0) {
                     percentage = 0;
@@ -428,20 +429,21 @@ namespace UI {
                 } else {
                     textOffset = 1;
                 }
-                DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4, textOffset + 4,
-                    DAT_ButtonX, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                    (eTextSections)this->displayedTextGroupIndex_0x4, textOffset + 4, DAT_ButtonX, DAT_ButtonY,
+                    TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
             }
             break;
         }
         case 8: {
             int const woodCost = DAT_BuildingsState.INT_SelectedBuildingStoneWoodCost;
             int const stoneCost = DAT_BuildingsState.INT_SelectedBuildingStoneRepairCost;
-            DAT_TextManagerObject.renderText((eTextSections)this->displayedTextGroupIndex_0x4,
-                this->displayedTextNumInGroup_0x8, DAT_ButtonX, DAT_ButtonY, TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+            DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                (eTextSections)this->displayedTextGroupIndex_0x4, this->displayedTextNumInGroup_0x8, DAT_ButtonX,
+                DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
             int offset = 30;
             if (woodCost != 0) {
-                DAT_TextManagerObject.renderNumber2(woodCost, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
+                DAT_TextManagerObject.renderNumberWithShadow(woodCost, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
                 DAT_TextureRenderCoreObject.renderGM(GM_INTERFACE_ICONS2, 126,
@@ -449,7 +451,7 @@ namespace UI {
                 offset += 32;
                 DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_close_005a2778, DAT_ButtonX + offset,
                     DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentResources[RT_WOOD],
                     DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE,
                     0);
@@ -458,7 +460,7 @@ namespace UI {
                 offset += 30;
             }
             if (stoneCost != 0) {
-                DAT_TextManagerObject.renderNumber2(stoneCost, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
+                DAT_TextManagerObject.renderNumberWithShadow(stoneCost, DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
                 DAT_TextureRenderCoreObject.renderGM(GM_INTERFACE_ICONS2, 123,
@@ -466,7 +468,7 @@ namespace UI {
                 offset += 32;
                 DAT_TextManagerObject.renderInGameTextWithShadow(s_brace_close_005a2778, DAT_ButtonX + offset,
                     DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .currentResources[RT_STONE],
                     DAT_ButtonX + offset, DAT_ButtonY, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE,

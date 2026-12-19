@@ -13,9 +13,9 @@ namespace Map {
 
     void __cdecl UpgradeMapLogicToVersion_125();
 
-    void __cdecl UpgradeMapLogicToVersion_Unknown1();
+    void __cdecl UpgradeMapLogicClearStaleRaisedGatehouseFlags();
 
-    void __cdecl UpgradeMapLogicToVersion_Unknown2();
+    void __cdecl UpgradeMapLogicRemoveFlatStairs();
 
     void __cdecl UpgradeMapLogicToVersion_128();
 
@@ -27,7 +27,7 @@ namespace Map {
 
     void __cdecl UpgradeMapLogicToVersion_147();
 
-    void __cdecl UpgradeMapLogicToVersion_Unknown3();
+    void __cdecl UpgradeMapLogicCompleteDugMoats();
 
 } // namespace Map
 } // namespace OpenSHC

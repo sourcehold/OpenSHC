@@ -98,7 +98,7 @@ namespace Synchrony {
                     this->DPLAY_ReceiveData.prefixedPacket.packet.payload, this->DPLAY_ReceiveData.packet.payload);
             }
             this->receivedCommandMapTimeInTicks = 0;
-            DAT_LowLevelMemory.moveLowerThreeBytesIntoParam2(
+            DAT_LowLevelMemory.copyThreeBytes(
                 &this->DPLAY_ReceiveData.packet.time, &this->receivedCommandMapTimeInTicks);
             if (this->DPLAY_ReceiveData.packet.commandProtocol >= 126) {
                 this->computeAndSetLatencyInformation();

@@ -18,11 +18,11 @@ namespace Map {
         void PathFindingState::updatePathLinkagesInAllEightDirections(int y, int tile)
         {
             BOOLEnum _someLinkageResult = FALSE;
-            this->updatePathLinkageLayerBasedOnBuildingsUnk(y, tile);
+            this->computePathLinkageAtTile(y, tile);
             for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
                 int _nextTile = DAT_TileMapState.directionTranslationMatrix[y][_direction] + tile;
                 int _nextY = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + y;
-                BOOLEnum _tileIsKeepUnk = this->updatePathLinkageLayerBasedOnBuildingsUnk(_nextY, _nextTile);
+                BOOLEnum _tileIsKeepUnk = this->computePathLinkageAtTile(_nextY, _nextTile);
                 if (_tileIsKeepUnk) {
                     _someLinkageResult = TRUE;
                 }

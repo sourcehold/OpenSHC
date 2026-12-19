@@ -50,7 +50,7 @@ namespace UI {
         DAT_TextureRenderCoreObject.renderGM(
             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 169, DAT_MenuHandlerState.x + 180, DAT_MenuHandlerState.y + 465);
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             (int)DAT_BuildingsState.buildings[buildingIDOrAleCoverage].flagonsOfAleOrCheeseOrReleaseDogs / 160,
             DAT_MenuHandlerState.x + 200, (int)(DAT_MenuHandlerState.y + 471), OpenSHC::Text::TTA_LEFT, 0, 18, FALSE,
             0);
@@ -65,7 +65,7 @@ namespace UI {
         DAT_TextManagerObject.renderTextToScreen(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_INN, 3), xOrFontSize,
             yOrBonus, alignment, color, fontSizeOrBlendStrength, keepOffsetX, blendStrength);
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             (int)DAT_BuildingsState.buildings[buildingIDOrAleCoverage].flagonsOfAleOrCheeseOrReleaseDogs,
             DAT_MenuHandlerState.x + 224, DAT_MenuHandlerState.y + 471, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         fontSizeOrBlendStrength = 0;
@@ -79,12 +79,12 @@ namespace UI {
         DAT_TextManagerObject.renderTextToScreen(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_INN, 7), yOrBonus,
             buildingIDOrAleCoverage, alignment, color, xOrFontSize, keepOffsetX, fontSizeOrBlendStrength);
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].workingInnsCount,
             DAT_MenuHandlerState.x + 184, DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         DAT_TextManagerObject.renderTextToScreen(
             "(", DAT_MenuHandlerState.x + 194, DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].countInns,
             DAT_MenuHandlerState.x + 196, DAT_MenuHandlerState.y + 489, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         DAT_TextManagerObject.renderTextToScreen(
@@ -101,7 +101,7 @@ namespace UI {
         DAT_TextManagerObject.renderTextToScreen(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_INN, 5), xOrFontSize,
             yOrBonus, alignment, color, fontSizeOrBlendStrength, keepOffsetX, blendStrength);
-        DAT_TextManagerObject.renderNumberToScreen2(buildingIDOrAleCoverage, DAT_MenuHandlerState.x + 184,
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(buildingIDOrAleCoverage, DAT_MenuHandlerState.x + 184,
             DAT_MenuHandlerState.y + 507, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         DAT_TextManagerObject.renderTextToScreen(
             "%", DAT_MenuHandlerState.x + 186, DAT_MenuHandlerState.y + 507, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
@@ -152,7 +152,7 @@ namespace UI {
         DAT_TextManagerObject.renderTextToScreen(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_INN, 6), xOrFontSize,
             yOrBonus, alignment, color, fontSizeOrBlendStrength, keepOffsetX, blendStrength);
-        DAT_TextManagerObject.renderNumberToScreen2(buildingIDOrAleCoverage, DAT_MenuHandlerState.x + 184,
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(buildingIDOrAleCoverage, DAT_MenuHandlerState.x + 184,
             DAT_MenuHandlerState.y + 525, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         DAT_TextManagerObject.renderTextToScreen(
             "%", DAT_MenuHandlerState.x + 186, DAT_MenuHandlerState.y + 525, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);

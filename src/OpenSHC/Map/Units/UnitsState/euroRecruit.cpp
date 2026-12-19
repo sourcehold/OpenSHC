@@ -115,7 +115,7 @@ namespace Map {
                 DAT_BuildingsState.processResourceLoss(playerID, (ResourceType)_armourResource, 1, 0);
                 DAT_BuildingsState.processResourceLoss(playerID, (ResourceType)_unknownResource, 1, 0);
                 if (_horseResource == -1) {
-                    int _stableBuildingID = DAT_GameState.linkageBetweenHorseUnitAndStableUnk(playerID, unitID);
+                    int _stableBuildingID = DAT_GameState.takeHorseFromStableForUnit(playerID, unitID);
                     this->units[unitID].supplyBuildingID = _stableBuildingID;
                     this->units[unitID].supplyBuildingUID = DAT_BuildingsState.buildings[_stableBuildingID].uid;
                 }

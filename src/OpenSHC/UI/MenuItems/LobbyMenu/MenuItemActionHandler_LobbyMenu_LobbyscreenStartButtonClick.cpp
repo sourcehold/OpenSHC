@@ -95,7 +95,7 @@ namespace UI {
                     DAT_UserTextHandlerState.resetToTextIndex(9);
                     DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                     OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                        MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                        MenuItemActionHandler_General_ConfirmationDialogAnswer(22);
                     if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE
                         || DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT
                         || DAT_MenuModalComposition1.activeModalDialogID
@@ -246,7 +246,7 @@ namespace UI {
                 DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_103);
                 break;
             case 413:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFD);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFD);
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_RANKING_GAMES, 0);
                 break;
             }

@@ -104,7 +104,7 @@ namespace UI {
                 }
             }
             DAT_MouseState.waitCursorToggle = FALSE;
-            OpenSHC::UI::MenuItems::ScenarioDescription::ResetEventStatusUnk();
+            OpenSHC::UI::MenuItems::ScenarioDescription::LoadMissionObjectivesFromWinEvent();
             INT_00eb0b24 = 0;
             INT_00ed27c4 = 1;
             DAT_ARRAY_00ed26d0[0].y = 0;

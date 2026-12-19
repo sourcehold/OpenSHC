@@ -142,7 +142,7 @@ namespace Map {
             }
             if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
                 && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-                && DAT_PathFindingState.isEnemyTooCloseUnk(playerID, x, y, enemyRange) != FALSE) {
+                && DAT_PathFindingState.isEnemyUnitWithinDistance(playerID, x, y, enemyRange) != FALSE) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                 return;
             }
@@ -170,7 +170,7 @@ namespace Map {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                 return;
             }
-            if (DAT_PathFindingState.findSomeSuitableLocationUnk(playerID, x, y, 2) != FALSE) {
+            if (DAT_PathFindingState.isEnemyStructureWithinDistance(playerID, x, y, 2) != FALSE) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                 return;
             }

@@ -123,7 +123,7 @@ namespace UI {
                 left, top, left + width, top + height, OpenSHC::UI::Enums::RBERL_STRONG);
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAMEUnk) != 0) {
-            DAT_TextEditorState.drawBorderStyle0x20(left, top, width, height);
+            DAT_TextEditorState.setDialogFrameRect(left, top, width, height);
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_ROUNDED_BORDER_COLORED) != 0) {
             DAT_PencilRenderCore.drawBoxWithRoundedEdgesAndColor(

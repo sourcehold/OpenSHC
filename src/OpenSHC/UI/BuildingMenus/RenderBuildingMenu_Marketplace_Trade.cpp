@@ -43,14 +43,14 @@ namespace UI {
                     .y
                 + 522 + DAT_MenuHandlerState.y);
         // its stock
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentResources
                 [DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].marketSelectedResourceType],
             DAT_MenuHandlerState.x + 152, DAT_MenuHandlerState.y + 510, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         // the gold coin and the player's gold
         DAT_TextureRenderCoreObject.renderGM(
             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 113, DAT_MenuHandlerState.x + 420, DAT_MenuHandlerState.y + 537);
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                 .currentResources[OpenSHC::Game::Resources::RT_GOLD],
             DAT_MenuHandlerState.x + 440, DAT_MenuHandlerState.y + 510, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);

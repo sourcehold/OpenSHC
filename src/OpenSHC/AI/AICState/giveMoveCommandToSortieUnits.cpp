@@ -46,7 +46,7 @@ namespace AI {
                            (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile],
                            (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[unitID].tile], 0)
                         != 0) {
-                    DAT_TribesState.unsetRallyRelatedFlagOnUnits(tribeID);
+                    DAT_TribesState.clearTribeUnitsMoveExclusionFlag(tribeID);
                     DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_UnitsState.units[unitID].x,
                         DAT_UnitsState.units[unitID].y, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
                     sendToKeep = false;

@@ -42,7 +42,7 @@ namespace AI {
             }
 
             if (DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID].resourceToDeposit != 0) {
-                DAT_TribesState.unsetRallyRelatedFlagOnUnits(tribeID);
+                DAT_TribesState.clearTribeUnitsMoveExclusionFlag(tribeID);
                 this->sendTribeToAIVLocationSlot(tribeID, OpenSHC::AI::AIVUT_ENGINEER, i - 1);
                 continue;
             }

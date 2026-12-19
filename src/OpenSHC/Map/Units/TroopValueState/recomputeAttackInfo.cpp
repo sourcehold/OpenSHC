@@ -282,7 +282,7 @@ namespace Map {
                                                 // Duplicated from the gate scan; _someLimit is 1 here rather than
                                                 // someDistanceLimit.
                                                 DAT_TileMapState.scanTileX = _tile - _directionStep;
-                                                DAT_PathFindingState.recomputeALGPathFindingTileMapUnk(
+                                                DAT_PathFindingState.floodFillAIInfoLayerFlag(
                                                     _someLimit, (uint)(DAT_TileMapState.scanTileX), (uint)(_someY), 1);
                                             }
                                             break;
@@ -353,7 +353,7 @@ namespace Map {
                                         DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wide1++;
                                         DAT_TileMapState.scanTileX = _tile
                                             - DAT_ViewportRenderState.translationMatrix[_directionStep].addXgetTile;
-                                        DAT_PathFindingState.updateAIZoneWithFloodFill0x20(
+                                        DAT_PathFindingState.markWideAttackSpotSurroundings(
                                             4, (uint)(DAT_TileMapState.scanTileX), (uint)(_directionStep));
                                         wideHit = true;
                                         break;
@@ -406,7 +406,7 @@ namespace Map {
                                             DAT_TileMapState.scanTileX = _tile
                                                 - DAT_ViewportRenderState.translationMatrix[DAT_TileMapState.scanTileY]
                                                       .addXgetTile;
-                                            DAT_PathFindingState.recomputeALGPathFindingTileMapUnk(
+                                            DAT_PathFindingState.floodFillAIInfoLayerFlag(
                                                 DAT_TroopValueState.attackInfo.someDistanceLimit,
                                                 (uint)(DAT_TileMapState.scanTileX), (uint)(DAT_TileMapState.scanTileY),
                                                 1);
@@ -462,7 +462,7 @@ namespace Map {
                                                     = DAT_ViewportRenderState.translationMatrix[_someY].addXgetTile;
                                                 _someLimit = DAT_TroopValueState.attackInfo.someDistanceLimit;
                                                 DAT_TileMapState.scanTileX = _tile - _directionStep;
-                                                DAT_PathFindingState.recomputeALGPathFindingTileMapUnk(
+                                                DAT_PathFindingState.floodFillAIInfoLayerFlag(
                                                     _someLimit, (uint)(DAT_TileMapState.scanTileX), (uint)(_someY), 1);
                                             }
                                             break;
@@ -529,7 +529,7 @@ namespace Map {
                                                 = DAT_ViewportRenderState.translationMatrix[_someY].addXgetTile;
                                             _someLimit = DAT_TroopValueState.attackInfo.someDistanceLimit;
                                             DAT_TileMapState.scanTileX = _tile - _directionStep;
-                                            DAT_PathFindingState.recomputeALGPathFindingTileMapUnk(
+                                            DAT_PathFindingState.floodFillAIInfoLayerFlag(
                                                 _someLimit, (uint)(DAT_TileMapState.scanTileX), (uint)(_someY), 1);
                                         }
                                     }

@@ -22,10 +22,10 @@ namespace UI {
         {
             AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             if (taunt < 10) {
-                DAT_TextManagerObject.renderNumberToScreen2(taunt, DAT_ButtonX + 12, DAT_ButtonY + 9,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(taunt, DAT_ButtonX + 12, DAT_ButtonY + 9,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
             } else {
-                DAT_TextManagerObject.renderNumberToScreen2(taunt, DAT_ButtonX + 9, DAT_ButtonY + 9,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(taunt, DAT_ButtonX + 9, DAT_ButtonY + 9,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
             }
             if (DAT_ButtonCurrentlyInteracting) {

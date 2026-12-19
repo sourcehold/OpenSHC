@@ -118,7 +118,7 @@ namespace UI {
                         // 7 is the "Quit Mission" action
                         DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                         OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                            MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                            MenuItemActionHandler_General_ConfirmationDialogAnswer(22);
                         if (DAT_GameSynchronyState.isHost) {
                             SEC_SkirmishLobbySetupStructure.restoreSkirmishLobbySetup();
                             DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);

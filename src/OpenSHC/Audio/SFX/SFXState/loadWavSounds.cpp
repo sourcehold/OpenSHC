@@ -60,7 +60,7 @@ namespace Audio {
 
                 IO::Graphics::GmID currentGmId = (IO::Graphics::GmID)(loadingBar / 270 + DAT_LoadingBarProgress);
 
-                DAT_TextureRenderCoreObject.drawLoadingBarUnk(currentGmId, DAT_LoadingBarProgress + 180);
+                DAT_TextureRenderCoreObject.drawLoadingProgressBar(currentGmId, DAT_LoadingBarProgress + 180);
             }
         }
 

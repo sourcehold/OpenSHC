@@ -11,7 +11,7 @@
 namespace OpenSHC {
 namespace Rendering {
 
-    void __cdecl InitBlendFilterArraysUnk();
+    void __cdecl InitBlendFilterArrays();
 
     void __cdecl RenderTerrainTilesCenterPiece();
 

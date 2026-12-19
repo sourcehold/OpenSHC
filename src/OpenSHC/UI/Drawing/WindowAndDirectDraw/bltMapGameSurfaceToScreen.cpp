@@ -40,7 +40,7 @@ namespace UI {
                 destinationRect.right = this->gameResolutionX;
                 destinationRect.bottom = this->gameResolutionY;
             }
-            this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
+            this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
             this->directDrawBackbufferSurfacePointer->Blt(
                 &destinationRect, this->directDrawOffscreenSurfacePointer_mapGame, &sourceRect, DDBLT_WAIT, NULL);
             // compared with TRUE, though the same field is tested for truth above: the original compares with 1 here

@@ -73,7 +73,7 @@ namespace UI {
                             && DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_MERCENARYPOST))
                     && DAT_MenuTextInputState.currentModalDialog == OpenSHC::UI::Enums::MMT_NO_MENU) {
                     DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_PAUSE_MENU);
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x101);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x101);
                 }
                 return;
             }
@@ -232,22 +232,22 @@ namespace UI {
                         DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
                         switch (buttonID) {
                         case OpenSHC::UI::Enums::BMTT_CASTLE:
-                            DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7B);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7B);
                             break;
                         case OpenSHC::UI::Enums::BMTT_INDUSTRY:
-                            DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7c);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7c);
                             break;
                         case OpenSHC::UI::Enums::BMTT_TOWN:
-                            DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7d);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7d);
                             break;
                         case OpenSHC::UI::Enums::BMTT_FARMS:
-                            DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7e);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7e);
                             break;
                         case OpenSHC::UI::Enums::BMTT_FOOD:
-                            DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7f);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7f);
                             break;
                         case OpenSHC::UI::Enums::BMTT_WEAPONS:
-                            DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x80);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x80);
                             break;
                         }
                     }

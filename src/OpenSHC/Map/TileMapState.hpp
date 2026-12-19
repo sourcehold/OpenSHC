@@ -270,13 +270,13 @@ namespace Map {
 
         TileMapState();
 
-        void processEntityDamageToBuildingCollateralThunk(
+        void processEntityDamageToBuildingCollateralWithoutUnit(
             int tile, uint x_2, uint y_2, int damage, int playerID, undefined4 unused);
 
-        BOOLEnum processDamageToBuildingThunk(int targetedTile, uint targetedTileX, uint targetedTileY, int damage,
-            int param_5, int playerID, BOOLEnum aiBuildDelayRelated);
+        BOOLEnum processDamageToBuildingWithoutUnit(int targetedTile, uint targetedTileX, uint targetedTileY,
+            int damage, int param_5, int playerID, BOOLEnum aiBuildDelayRelated);
 
-        void setChangedLayerToThreeAndMapping0x40x40();
+        void markAllTilesAndSectionsChanged();
 
         void setupMovementDirectionTranslationMatrix();
 
@@ -294,7 +294,7 @@ namespace Map {
 
         void setMapRotation(undefined4 newRotation);
 
-        void updateLogicalTileMapRelatedSections();
+        void updateLogicAndMiscDisplayLayers();
 
         void rebuildShowHiLayerFromHeights();
 
@@ -426,13 +426,13 @@ namespace Map {
 
         void updateGFXLayers();
 
-        void updateMacroLayerRelated(uint param_1, uint param_2, int param_3);
+        void updateTerrainMacroTiles(uint param_1, uint param_2, int param_3);
 
-        void updateMacroLayerRelated2();
+        void updateSeaMacroTiles();
 
         uint setBitFlagBasedOnWallTowerGatehouseOrKeep(int x, int y);
 
-        uint returnSomeHeight(int tile, int param_2);
+        uint getTileHeightIncludingObstacles(int tile, int param_2);
 
         int getTotalHeightAtTile(int tile);
 
@@ -492,9 +492,9 @@ namespace Map {
 
         void setSignpostDistanceForCampaignMission();
 
-        int spreadFlagPlacementAlgorithm(int param_1, uint param_2, uint param_3);
+        int hasOwnFlagOrBrazierNearby(int param_1, uint param_2, uint param_3);
 
-        void spreadBrazierPlacementAlgorithm(int playerID, uint x, uint y);
+        void removeOwnFlagsAndBraziersNearby(int playerID, uint x, uint y);
 
         void forceFullTileMapRedraw();
 
@@ -613,7 +613,7 @@ namespace Map {
 
         int placePitchDitch(int playerID, int x, int y);
 
-        void updateGameRelatedValue();
+        void updateSignpostNoBuildDistanceGrowth();
 
         void upgradeMapFormatLogicLayer(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion);

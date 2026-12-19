@@ -41,7 +41,7 @@ namespace UI {
 
             void prepareButtonAndAlphaSurface();
 
-            BOOLEnum isMouseOnButtonImageUnk();
+            BOOLEnum isMouseOnOpaqueButtonPixel();
 
             void processBuildingClickBonus(int buildingIndex);
 

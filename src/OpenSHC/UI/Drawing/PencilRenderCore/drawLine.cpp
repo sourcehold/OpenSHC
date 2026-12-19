@@ -20,10 +20,10 @@ namespace UI {
                 return;
             }
             if (this->currentHeight_0x2c > this->currentWidth_0x28) {
-                this->drawDiagonalHeigherThanWideUnk();
+                this->drawSteepLine();
                 return;
             }
-            this->drawDiagonalWiderThanHighUnk();
+            this->drawShallowLine();
         }
 
     }

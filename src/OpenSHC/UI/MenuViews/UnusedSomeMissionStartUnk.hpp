@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuViews {
         namespace UnusedSomeMissionStartUnk {
 
-            void __cdecl MenuView_UnusedSomeMissionStartUnk_Prepare();
+            void __cdecl MenuView_UnusedStartMission_Prepare();
 
         } // namespace UnusedSomeMissionStartUnk
     } // namespace MenuViews

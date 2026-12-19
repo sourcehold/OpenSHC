@@ -345,7 +345,7 @@ namespace Map {
                     s_General_Warning6_wav_005abe10);
                 DWORD_00ee1044 = timeGetTime();
             }
-            if (DAT_TileMapState.processDamageToBuildingThunk(
+            if (DAT_TileMapState.processDamageToBuildingWithoutUnit(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileY, 50, 0,

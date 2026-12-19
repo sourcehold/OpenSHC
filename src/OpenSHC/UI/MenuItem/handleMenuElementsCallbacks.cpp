@@ -71,7 +71,7 @@ namespace UI {
                 DAT_CurrentButtonGmDataIndex = this->firstItemTypeData.gmDataIndex & 0x7fffff;
                 DAT_ButtonCurrentlyInteracting = (BOOLEnum)(this->hovering | this->clicked);
                 DAT_CurrentButtonPictureInGm = this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc;
-                if (!AlphaAndButtonSurfaceObj.isMouseOnButtonImageUnk()) {
+                if (!AlphaAndButtonSurfaceObj.isMouseOnOpaqueButtonPixel()) {
                     return 0;
                 }
             }
@@ -83,12 +83,12 @@ namespace UI {
                 if (sound != 1) {
                     if (sound >= 2 && sound <= 7) {
                         this->menuPointer->lastHoveredItem_0x3c = this;
-                        DAT_SFXState.setUpSFXToPlayUnk((SoundEffectID)(this->textMessageLookupIndex.hoverSound + 127));
+                        DAT_SFXState.scheduleSFX((SoundEffectID)(this->textMessageLookupIndex.hoverSound + 127));
                         this->menuPointer->hoverSoundPlayed = 1;
                     }
                 } else {
                     this->menuPointer->lastHoveredItem_0x3c = this;
-                    DAT_SFXState.setUpSFXToPlayUnk(((SoundEffectID)136));
+                    DAT_SFXState.scheduleSFX(((SoundEffectID)136));
                     this->menuPointer->hoverSoundPlayed = 1;
                 }
             }

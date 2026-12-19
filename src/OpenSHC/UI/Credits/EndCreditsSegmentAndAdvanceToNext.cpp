@@ -42,7 +42,7 @@ namespace UI {
             }
             for (DAT_UnknownBinkIndex += 1; DAT_UnknownBinkIndex < DAT_UnknownBinkCount; DAT_UnknownBinkIndex += 1) {
                 if (DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].commandType == 39) {
-                    DAT_SoundSystemState.setSomeSoundTime();
+                    DAT_SoundSystemState.fadeOutMusic();
                     DAT_SoundSystemState.setupVolumeAndSoundID(
                         (eMusicIDs)DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream);
                 }

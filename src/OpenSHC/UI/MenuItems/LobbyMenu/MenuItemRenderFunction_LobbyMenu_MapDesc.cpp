@@ -105,14 +105,14 @@ namespace UI {
             }
             // the description: the map's own text, or one from the string table
             if (!DAT_GameCore.mapDescUseStringTable) {
-                DAT_TextManagerObject.renderMultilineText5Unk(DAT_GameCore.mapDescription, x - 100,
-                    y - DAT_00b960f4 + 11, DAT_ButtonW + 170, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
+                DAT_TextManagerObject.renderMultilineText(DAT_GameCore.mapDescription, x - 100, y - DAT_00b960f4 + 11,
+                    DAT_ButtonW + 170, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
                 return;
             }
             if (DAT_GameCore.mapDescUseStringTableIndex != 0) {
-                DAT_TextManagerObject.renderMultilineTextUnk(OpenSHC::DE::SHCDE::TEXT_MAP_NAMES,
+                DAT_TextManagerObject.renderMultilineTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_MAP_NAMES,
                     DAT_GameCore.mapDescUseStringTableIndex, x - 100, y - DAT_00b960f4 + 11, DAT_ButtonW + 170,
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);

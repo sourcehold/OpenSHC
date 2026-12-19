@@ -61,7 +61,7 @@ namespace Map {
                 this->entityArray[entityID].travelledDistance++;
                 this->entityArray[entityID].clearanceStepsRemaining--;
                 if (entityID != 0) {
-                    this->doSomethingWithOtherEntitiesOnTile(entityID);
+                    this->unlinkEntityFromTile(entityID);
                 }
                 this->updateEntityMicroMovement(entityID);
                 if (DAT_EntityDefinedData.EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]

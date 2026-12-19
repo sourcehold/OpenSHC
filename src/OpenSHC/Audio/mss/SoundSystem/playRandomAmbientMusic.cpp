@@ -63,7 +63,7 @@ namespace Audio {
                         this->playingMusicID = 0;
                         this->musicFadeState = 0;
                     } else {
-                        this->setStreamAndSampleVolumeUnk(
+                        this->setStreamPlaybackVolume(
                             enums::SND_STR_MUSIC, ((100 - transitionPercent) * this->streamTargetVolume[0]) / 100);
                         return;
                     }
@@ -71,11 +71,10 @@ namespace Audio {
                 if (this->musicFadeState == 1) {
                     unsigned int const transitionPercent = (timeGetTime() - this->musicFadeStartTime) / 200;
                     if (transitionPercent >= 100) {
-                        this->setStreamAndSampleVolumeUnk(
-                            enums::SND_STR_MUSIC, (100 * this->streamTargetVolume[0]) / 100);
+                        this->setStreamPlaybackVolume(enums::SND_STR_MUSIC, (100 * this->streamTargetVolume[0]) / 100);
                         this->musicFadeState = 0;
                     } else {
-                        this->setStreamAndSampleVolumeUnk(
+                        this->setStreamPlaybackVolume(
                             enums::SND_STR_MUSIC, (transitionPercent * this->streamTargetVolume[0]) / 100);
                         return;
                     }
@@ -88,11 +87,11 @@ namespace Audio {
                     this->fadeInPendingMusic = 0;
                 }
                 if (DAT_SFXDefinedData.Pointers[this->pendingMusicID].isLooping) {
-                    this->playOrSetupMusicUnk(
+                    this->playMusicLooped(
                         DAT_SFXDefinedData.Pointers[this->pendingMusicID].musicFile, this->pendingMusicVolume);
                     this->playingMusicID = this->pendingMusicID;
                 } else {
-                    this->playOrEndMusicUnk(
+                    this->playMusicOnce(
                         DAT_SFXDefinedData.Pointers[this->pendingMusicID].musicFile, this->pendingMusicVolume);
                     this->playingMusicID = this->pendingMusicID;
                     this->pendingMusicID = 0;
@@ -108,9 +107,9 @@ namespace Audio {
                     && 0 < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .totalEnemyUnitsCount) {
                     if (DAT_SoundEffectsHelperData1.SEC_Section1079.field_0x1c) {
-                        this->playRandomMusic02(2);
+                        this->startBattleMusic(2);
                     } else {
-                        this->playRandomMusic02(1);
+                        this->startBattleMusic(1);
                     }
                     DAT_TroopValueState.attackInfo.pendingAttackWaveCount = 0;
                 }
@@ -172,11 +171,11 @@ namespace Audio {
                     }
                 }
                 if (DAT_SoundEffectsHelperData1.SEC_Section1079.field_0x1c != 0) {
-                    this->playRandomMusic02(2);
+                    this->startBattleMusic(2);
                 } else if (0
                         < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].totalEnemyUnitsCount
                     && !DAT_TroopValueState.attackInfo.attackForceTooWeak) {
-                    this->playRandomMusic02(1);
+                    this->startBattleMusic(1);
                     this->playBattleGloryMusicIfConditionsMet();
                 }
 
@@ -228,7 +227,7 @@ namespace Audio {
                         --DAT_GameCore.battleLevel2;
                     }
                     if (DAT_GameCore.battleLevel >= battleLevelTemp) {
-                        this->playRandomMusic02(2);
+                        this->startBattleMusic(2);
                         DAT_GameCore.battleLevel2 = 0;
                     }
                 } else {

@@ -34,23 +34,23 @@ namespace Map {
 
         void __cdecl UpdateExplosionEntity();
 
-        void __cdecl UpdateEntity_27();
+        void __cdecl UpdateImpactDebrisEntity();
 
         void __cdecl UpdateCrowEntity();
 
         void __cdecl UpdateSeagullEntity();
 
-        void __cdecl UpdateEntity_30();
+        void __cdecl UpdateSmokePuffEntity();
 
-        void __cdecl UpdateEntity_31();
+        void __cdecl UpdateSplashEntity();
 
-        void __cdecl UpdateEntity_32();
+        void __cdecl UpdateFireEmberEntity();
 
-        void __cdecl UpdateEntity_40();
+        void __cdecl UpdateGoldPopupEntity();
 
-        void __cdecl UpdateEntity_41();
+        void __cdecl UpdatePopularityPopupEntity();
 
-        void __cdecl UpdateEntity_42_43();
+        void __cdecl UpdateTradePopupEntity();
 
         void __cdecl UpdateFlag_1_2_4_Entity();
 
@@ -64,7 +64,7 @@ namespace Map {
 
         void __cdecl VersionUpgradeDeleteSeagull();
 
-        uint __cdecl SomeFireSpreadFunction(int param_1, int x, int y, int param_4, int param_5);
+        uint __cdecl IgniteBoilingOilFire(int param_1, int x, int y, int param_4, int param_5);
 
         uint __cdecl IgniteFireAtMiniTile(
             int playerID, int miniTileX, int miniTileY, int tileHeightMin8, int two, int fireIntensity);
@@ -77,7 +77,7 @@ namespace Map {
 
         void __cdecl UpdateHeadsOnSpikesEntity();
 
-        void __cdecl UpdateEntityType8();
+        void __cdecl UpdateBoilingOilEntity();
 
         uint __cdecl IgniteFireAtMiniTile_Convenience(
             int playerID, int miniTileX, int miniTileY, int tileHeightMin8, int two);

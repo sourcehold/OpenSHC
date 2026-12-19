@@ -24,7 +24,7 @@ namespace UI {
             void __cdecl MenuItemRenderFunction_TextEditor_Scrollbar(
                 int param_1, int thumbYPos, int param_3, int thumbHeight, BOOLEnum isDragged);
 
-            void __cdecl MenuItemActionHandler_TextEditor_TextInputRelatedUnk();
+            void __cdecl MenuItemActionHandler_TextEditor_ProcessKeyboardInput();
 
             void __cdecl MenuItemActionHandler_TextEditor_Buttons(int param_1, ...);
 

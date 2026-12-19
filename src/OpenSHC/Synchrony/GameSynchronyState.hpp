@@ -390,7 +390,7 @@ namespace Synchrony {
 
         void computeLatencyAdjustmentFromMatchTimes(int param_1);
 
-        int compressOrCreateLengthPrefixedPacketUnk(int size, char* src, void* dst);
+        int compressPacket(int size, char* src, void* dst);
 
         void decompressTooLongPacketData(byte* source, byte* destination);
 
@@ -410,7 +410,7 @@ namespace Synchrony {
 
         BOOLEnum checkAllPlayersReadyAndCleanupSlots();
 
-        int computeSomeHashOnUnitArray();
+        int computeUnitsHash();
 
         void renderDebugDataSplitInfo(int x, int y, int width, int height);
 
@@ -430,7 +430,7 @@ namespace Synchrony {
 
         void scheduleReceivedCommand(char commandCategory, DWORD dxPlayerHandle, dword time, void* address);
 
-        BOOLEnum getCommandIDFromCommandSelectionStuff();
+        BOOLEnum selectDueGameCommands();
 
         int getGameCommandArrayIndex();
 
@@ -458,11 +458,11 @@ namespace Synchrony {
         void transmitCommand(byte commandCategory, undefined4 time, char* addressOfFullCommandObjectOrCommandParameters,
             int size, undefined4 idTo);
 
-        void sendSomeMultiplayerSyncMessageWithType(undefined4 syncPacketType2);
+        void sendMatchTimeSyncPacket(undefined4 syncPacketType2);
 
         void processSyncPacket(int param_1);
 
-        void sendSyncPacket126();
+        void sendPingPacket();
 
         void computeAndSetLatencyInformation();
 

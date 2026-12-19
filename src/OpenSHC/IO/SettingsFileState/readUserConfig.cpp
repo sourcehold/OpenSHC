@@ -258,7 +258,7 @@ namespace IO {
         DAT_GameCore.unusedOption1 = 0;
         DAT_UserTextHandlerState.resetToTextIndex(9);
         DAT_ViewportRenderState.viewportState.isZoomedOut = 0;
-        DAT_GameCore.setStartDateUnk(0);
+        DAT_GameCore.recomputeTrailMissionStartDates(0);
     }
 
 }

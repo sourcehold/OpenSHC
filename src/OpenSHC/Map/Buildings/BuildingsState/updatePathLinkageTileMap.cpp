@@ -36,7 +36,7 @@ namespace Map {
                     } else {
                         DAT_PathFindingState.climbData[climbDataID].isRecognizedByPathfinding = 1;
                     }
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
+                    DAT_PathFindingState.updateGatePassagePathLinkage(buildingID);
                 }
             }
         }

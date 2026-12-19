@@ -10,9 +10,9 @@ namespace Map {
     void TileMapState::upgradeMapFormatLogicLayer(
         PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
     {
-        OpenSHC::Map::UpgradeMapLogicToVersion_Unknown1();
-        OpenSHC::Map::UpgradeMapLogicToVersion_Unknown2();
-        OpenSHC::Map::UpgradeMapLogicToVersion_Unknown3();
+        OpenSHC::Map::UpgradeMapLogicClearStaleRaisedGatehouseFlags();
+        OpenSHC::Map::UpgradeMapLogicRemoveFlatStairs();
+        OpenSHC::Map::UpgradeMapLogicCompleteDugMoats();
         if (this->mapSize == 0) {
             this->mapSize = MC_MAP_XY_LIMIT;
         }

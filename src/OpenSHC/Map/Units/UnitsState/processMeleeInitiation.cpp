@@ -54,7 +54,7 @@ namespace Map {
                     DAT_TileMapState.scanTile = this->units[unitID].tile;
                     DAT_TileMapState.scanTileY
                         = (int)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[DAT_TileMapState.scanTile];
-                    uint _teamBitFlags = DAT_GameState.teamToBitFlagsUnk(unitID);
+                    uint _teamBitFlags = DAT_GameState.getEnemyPlayerMaskForUnit(unitID);
                     /* Handwritten assembly in the original: gathers a 24-bit mask of the surrounding tiles
                        (two rings) whose occupancy has a bit of another team set. It reads a dword at every
                        tile of the byte layer and parks the row centre with push/pop. */

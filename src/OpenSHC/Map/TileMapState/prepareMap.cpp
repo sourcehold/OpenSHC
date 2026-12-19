@@ -91,7 +91,7 @@ namespace Map {
         this->toggleFlatView(0);
         DAT_TileMapState.field_0x5548d0 = 0;
         DAT_TileMapState.flatViewToggleValue2 = 0;
-        this->setChangedLayerToThreeAndMapping0x40x40();
+        this->markAllTilesAndSectionsChanged();
         this->forceUpdateLogicalAndMiscDisplayLayers = 1;
         this->forceUpdateTextureTilemap = 1;
         this->forceUpdateGFXLayers = 1;
@@ -122,7 +122,7 @@ namespace Map {
         DAT_BuildingsState.updatePathLinkageLayerForAllBuildings();
         DAT_PathFindingState.updateClimbData();
         DAT_BuildingsState.clearBuildingValueWhenStateIsTwo();
-        DAT_LandscapeState.setCurrentTimeOnSomeTrees();
+        DAT_LandscapeState.resetTreeAnimationTimes();
         DAT_LandscapeState.resetWind();
         this->collectCliffEdgeTilesForClimbData();
         this->clearInvalidMoatEntries();
@@ -140,7 +140,7 @@ namespace Map {
         DAT_WildlifeState.updateWildlife();
         DAT_WildlifeState.updateSection1034Info();
         DAT_WildlifeState.updateNofFpoints();
-        OpenSHC::UI::MenuItems::General::ResetSomeValuesFunctionUnk();
+        OpenSHC::UI::MenuItems::General::ResetInGameInterfaceState();
         DAT_WallAndPitchState.countdown = 0;
         DAT_HoveredState.clearHoveredState();
         DAT_GameCore.gamePausedLogical = 0xffffffff;

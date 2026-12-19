@@ -160,7 +160,7 @@ namespace Input {
 
         void storeXYAndResetMouseState();
 
-        void resetMouseState2();
+        void resetMouseButtonStates();
 
         void loadAndSetCursor(int notAniDefaultCursorRef, int notAniDeleteCursorRef, int notAniDeleteNotCursorRef,
             int unused1, int unused2, int unused3, int unused4, int notAniUnknownCursorRef);

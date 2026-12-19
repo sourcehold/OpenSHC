@@ -315,7 +315,7 @@ namespace Map {
                 }
                 break;
             }
-            DAT_DirectionAlgorithmState.somethingWithProjectileDistance(microX, microY, targetX, targetY);
+            DAT_DirectionAlgorithmState.calculateProjectileOrientation(microX, microY, targetX, targetY);
             this->entityArray[param_1].orientation = DAT_DirectionAlgorithmState.orientation;
             if (microY > targetY) {
                 this->entityArray[param_1].pathDeltaY = (short)(microY - targetY);

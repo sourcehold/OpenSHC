@@ -308,7 +308,7 @@ namespace Map {
                         = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
                 }
             } else if (DAT_BuildingsState.getBuildingFlammabilityFactor(building) == 0) {
-                DAT_TileMapState.processDamageToBuildingThunk(
+                DAT_TileMapState.processDamageToBuildingWithoutUnit(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileY, 8,

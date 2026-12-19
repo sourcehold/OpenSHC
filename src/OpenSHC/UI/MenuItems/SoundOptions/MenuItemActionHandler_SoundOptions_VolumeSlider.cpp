@@ -37,22 +37,22 @@ namespace UI {
                     switch (slider) {
                     case 0:
                         if (DAT_MenuTextInputState.pendingStreamVolume0 != *currentValue) {
-                            DAT_SoundSystemState.setVolumeUnk(0, *currentValue);
+                            DAT_SoundSystemState.setMasterVolume(0, *currentValue);
                         }
                         DAT_MenuTextInputState.pendingStreamVolume0 = *currentValue;
                         return;
                     case 1:
                         if (DAT_MenuTextInputState.pendingStreamVolume1 != *currentValue) {
-                            DAT_SoundSystemState.setVolumeUnk(1, *currentValue);
-                            DAT_SoundSystemState.setVolumeUnk(2, *currentValue);
-                            DAT_SoundSystemState.setVolumeUnk(-1, *currentValue);
+                            DAT_SoundSystemState.setMasterVolume(1, *currentValue);
+                            DAT_SoundSystemState.setMasterVolume(2, *currentValue);
+                            DAT_SoundSystemState.setMasterVolume(-1, *currentValue);
                         }
                         DAT_MenuTextInputState.pendingStreamVolume1 = *currentValue;
                         return;
                     case 2:
                         if (DAT_MenuTextInputState.pendingStreamVolume3 != *currentValue) {
-                            DAT_SoundSystemState.setVolumeUnk(3, *currentValue);
-                            DAT_SoundSystemState.setVolumeUnk(4, *currentValue);
+                            DAT_SoundSystemState.setMasterVolume(3, *currentValue);
+                            DAT_SoundSystemState.setMasterVolume(4, *currentValue);
                         }
                         DAT_MenuTextInputState.pendingStreamVolume3 = *currentValue;
                         return;

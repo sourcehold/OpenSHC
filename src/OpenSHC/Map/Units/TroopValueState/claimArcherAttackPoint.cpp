@@ -20,7 +20,7 @@ namespace Map {
             int const unitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             int pointIndex = DAT_TribesState.tribeHasActiveLaddermanUnit(tribeID);
             if (!pointIndex) {
-                pointIndex = DAT_PathFindingState.findArcherRelatedAttackInfoIndex(
+                pointIndex = DAT_PathFindingState.findNearestFreeArcherPoint(
                     200, DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, tribeID);
                 if (!pointIndex) {
                     return 0;

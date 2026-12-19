@@ -58,18 +58,18 @@ namespace Rendering {
             // shared first call and re-reads the member for the later ones
             char* const message = this->currentMessageText_0x8;
             if (!this->isNarrowText_0x4) {
-                textHeight = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineWideTextUnk(
+                textHeight = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineWideText(
                     (WCHAR*)message, 0, 0, 580, 0, 0, 1);
-                textWidth = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineWideTextUnk(
+                textWidth = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineWideText(
                     (WCHAR*)this->currentMessageText_0x8, 0, 0, 580, 0, 0, 2);
-                DAT_TextManagerObject.renderMultilineWideTextUnk((WCHAR*)this->currentMessageText_0x8, x - textWidth,
-                    yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
+                DAT_TextManagerObject.renderMultilineWideTextWithShadow((WCHAR*)this->currentMessageText_0x8,
+                    x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
             } else {
-                textHeight
-                    = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineTextUnk(message, 0, 0, 580, 0, 0, 1);
-                textWidth = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineTextUnk(
+                textHeight = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
+                    message, 0, 0, 580, 0, 0, 1);
+                textWidth = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
                     this->currentMessageText_0x8, 0, 0, 580, 0, 0, 2);
-                DAT_TextManagerObject.renderMultilineText6Unk(
+                DAT_TextManagerObject.renderMultilineTextWithShadow(
                     this->currentMessageText_0x8, x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
             }
             // the sending player
@@ -78,11 +78,11 @@ namespace Rendering {
                 // afterwards (one stack slot written here and read at the end of this block). A separate nameWidth
                 // local, and locals for the face position below, compile to other registers (74.5%).
                 int const savedTextWidth = textWidth;
-                int const nameHeight = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineTextUnk(
+                int const nameHeight = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
                     DAT_GameSynchronyState.DAT_PlayerNames[this->senderPlayerID_0xd4], 0, 0, 580, 0, 0, 1);
-                textWidth = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineTextUnk(
+                textWidth = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
                     DAT_GameSynchronyState.DAT_PlayerNames[this->senderPlayerID_0xd4], 0, 0, 580, 0, 0, 2);
-                DAT_TextManagerObject.renderMultilineText6Unk(
+                DAT_TextManagerObject.renderMultilineTextWithShadow(
                     DAT_GameSynchronyState.DAT_PlayerNames[this->senderPlayerID_0xd4], x - textWidth,
                     yOffset - nameHeight + y, 580, COL_CCFAFF, 0, 18, 0);
                 int aiCharacter = 0;

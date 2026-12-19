@@ -202,7 +202,7 @@ namespace UI {
                 DAT_GameState.mapAndTime.startingPopularity = DAT_MapPropertiesState.SEC_StartingPopularity * 10;
                 DAT_GameState.setMonthAndYear(
                     DAT_MapPropertiesState.SEC_StartingMonth, DAT_MapPropertiesState.SEC_StartingYear);
-                DAT_GameState.clearEnemyRelatedStructures();
+                DAT_GameState.resetGameStateForNewMap();
                 // in front of the recruitable loop (behind it the loop's copies take other registers)
                 DAT_GameCore.xbowProducible_logic = DAT_MapPropertiesState.SEC_XbowProducible_save;
                 DAT_GameCore.bowProducible_logic = DAT_MapPropertiesState.SEC_BowProducible_save;

@@ -19,11 +19,11 @@ namespace Map {
         {
             int const selectedUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             int targetUnitID
-                = DAT_PathFindingState.findDistanceOrThreatLevelToUnitUnk(DAT_TribesState.tribes[tribeID].owner,
+                = DAT_PathFindingState.findMostThreateningEnemyUnitNearby(DAT_TribesState.tribes[tribeID].owner,
                     DAT_UnitsState.units[selectedUnitID].x, DAT_UnitsState.units[selectedUnitID].y, 80);
             if (!targetUnitID) {
                 targetUnitID
-                    = DAT_PathFindingState.findDistanceOrThreatLevelToUnitUnk(DAT_TribesState.tribes[tribeID].owner,
+                    = DAT_PathFindingState.findMostThreateningEnemyUnitNearby(DAT_TribesState.tribes[tribeID].owner,
                         DAT_UnitsState.units[selectedUnitID].x, DAT_UnitsState.units[selectedUnitID].y, 200);
                 if (!targetUnitID) {
                     return;

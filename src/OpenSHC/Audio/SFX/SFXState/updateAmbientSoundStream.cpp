@@ -107,14 +107,14 @@ namespace Audio {
                         DAT_SFXFadeState = 100;
                     }
                     if (DAT_SpeechDefinedData.currentStreamID == 6) {
-                        DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1Unk,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[4]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[4].variationIndex]
                                       * FLOAT_00b986f8)
                                 / 100.0));
                     }
                     if (DAT_SpeechDefinedData.currentStreamID == 5) {
-                        DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1Unk,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[3]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[3].variationIndex]
                                       * FLOAT_00b986f8)
@@ -132,14 +132,14 @@ namespace Audio {
                         FLOAT_00b986f8 = 1.0;
                     }
                     if (DAT_SpeechDefinedData.currentStreamID == 6) {
-                        DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1Unk,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[4]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[4].variationIndex]
                                       * FLOAT_00b986f8)
                                 / 100.0));
                     }
                     if (DAT_SpeechDefinedData.currentStreamID == 5) {
-                        DAT_SoundSystemState.setStreamAndSampleVolumeUnk(MSS::enums::SND_STR_SFX_1Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1Unk,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[3]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[3].variationIndex]
                                       * FLOAT_00b986f8)
@@ -261,25 +261,25 @@ namespace Audio {
                 switch (_pick) {
                 case 4:
                     if (DAT_LandscapeState.wind.valueIs2 != 0) {
-                        this->playAmbientSoundStreamUnk(ASFXT_WIND_1);
+                        this->playNextAmbientSoundOnSfxStream1(ASFXT_WIND_1);
                     } else if (DAT_LandscapeState.wind.valueIs1 != 0) {
-                        this->playAmbientSoundStreamUnk(ASFXT_WIND_0);
+                        this->playNextAmbientSoundOnSfxStream1(ASFXT_WIND_0);
                     }
                     DAT_SpeechDefinedData.currentStreamID = 4;
                     return;
                 case 2:
-                    this->playAmbientSoundStreamUnk(ASFXT_UNKNOWN);
+                    this->playNextAmbientSoundOnSfxStream1(ASFXT_UNKNOWN);
                     DAT_SpeechDefinedData.currentStreamID = 2;
                     return;
                 case 5:
-                    this->playAmbientSoundStreamUnk(ASFXT_HEAVY);
+                    this->playNextAmbientSoundOnSfxStream1(ASFXT_HEAVY);
                     DAT_SpeechDefinedData.currentStreamID = 5;
                     FLOAT_00b986f8 = 1.0;
                     DAT_SFXFadeState = SFXFS_FADE_IN;
                     DAT_SoundSystemState.streamTargetVolume[1] = 1;
                     return;
                 case 6:
-                    this->playAmbientSoundStreamUnk(ASFXT_BATTLE_OR_INTENSE);
+                    this->playNextAmbientSoundOnSfxStream1(ASFXT_BATTLE_OR_INTENSE);
                     DAT_SpeechDefinedData.currentStreamID = 6;
                     FLOAT_00b986f8 = 1.0;
                     DAT_SFXFadeState = SFXFS_FADE_IN;

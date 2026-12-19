@@ -13,11 +13,11 @@ namespace UI {
     namespace MenuViews {
         namespace Unknown26 {
 
-            void __cdecl MenuView_Unknown26_CampaignRelatedUnk_Prepare();
+            void __cdecl MenuView_ScriptedSequence_Prepare();
 
-            void __cdecl MenuView_Unknown26_CampaignRelatedUnk_DoInitial();
+            void __cdecl MenuView_ScriptedSequence_DoInitial();
 
-            void __cdecl MenuView_Unknown26_CampaignRelatedUnk_DoEveryFrame();
+            void __cdecl MenuView_ScriptedSequence_DoEveryFrame();
 
         } // namespace Unknown26
     } // namespace MenuViews

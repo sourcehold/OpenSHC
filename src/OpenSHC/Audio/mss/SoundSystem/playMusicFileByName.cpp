@@ -24,7 +24,7 @@ namespace Audio {
             } else {
                 this->streamTargetVolume[0] = (this->musicVolumePercent * this->currentMusicFileVolume) / 100;
             }
-            this->playSoundStreamUnk(enums::SND_STR_MUSIC, filename, 0);
+            this->playSoundStream(enums::SND_STR_MUSIC, filename, 0);
             this->streamTargetVolume[0] = (this->musicVolumePercent * this->currentMusicFileVolume) / 100;
         }
 

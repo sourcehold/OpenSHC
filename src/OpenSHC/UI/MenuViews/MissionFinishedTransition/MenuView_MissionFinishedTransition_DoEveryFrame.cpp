@@ -118,7 +118,7 @@ namespace UI {
                                         < 0) {
                                     DAT_GameCore.extremeTrailMonthsTakenOrChicken[DAT_GameCore.extremeTrailProgress]
                                         = months - DAT_GameCore.extremeTrailStartDateMonths;
-                                    DAT_GameCore.setStartDateUnk(3);
+                                    DAT_GameCore.recomputeTrailMissionStartDates(3);
                                 }
                             } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
                                 if (months - DAT_GameCore.warchestTrailStartDateMonths < DAT_GameCore
@@ -128,7 +128,7 @@ namespace UI {
                                         < 0) {
                                     DAT_GameCore.warchestTrailMonthsTakenOrChicken[DAT_GameCore.warchestTrailProgress]
                                         = months - DAT_GameCore.warchestTrailStartDateMonths;
-                                    DAT_GameCore.setStartDateUnk(2);
+                                    DAT_GameCore.recomputeTrailMissionStartDates(2);
                                 }
                             } else {
                                 if (months - DAT_GameCore.skirmishTrailStartDateMonths < DAT_GameCore
@@ -138,7 +138,7 @@ namespace UI {
                                         < 0) {
                                     DAT_GameCore.skirmishTrailMonthsTakenOrChicken[DAT_GameCore.skirmishTrailProgress]
                                         = months - DAT_GameCore.skirmishTrailStartDateMonths;
-                                    DAT_GameCore.setStartDateUnk(1);
+                                    DAT_GameCore.recomputeTrailMissionStartDates(1);
                                 }
                             }
                         }
@@ -212,7 +212,7 @@ namespace UI {
                 } else {
                     DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                     OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                        MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                        MenuItemActionHandler_General_ConfirmationDialogAnswer(22);
                     if (DAT_GameSynchronyState.isHost) {
                         SEC_SkirmishLobbySetupStructure.restoreSkirmishLobbySetup();
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);

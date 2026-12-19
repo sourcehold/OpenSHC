@@ -144,7 +144,7 @@ namespace UI {
                 }
                 break;
             case OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM:
-                OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrueUnk();
+                OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrue();
                 break;
             case OpenSHC::UI::Enums::BASMTT_MERCENARYPOST:
                 OpenSHC::UI::MenuItems::BuildingAndStatusMenu::DisableMercPostPortraits();
@@ -164,47 +164,47 @@ namespace UI {
             case OpenSHC::UI::Enums::BASMTT_CHAPEL_AND_CHURCH:
                 switch (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].buildingType) {
                 case OpenSHC::Map::Buildings::BT_CHAPEL:
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_CHAPEL_BELL);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_CHAPEL_BELL);
                     break;
                 case OpenSHC::Map::Buildings::BT_CHURCH:
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_CHURCH_BELL);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_CHURCH_BELL);
                     break;
                 case OpenSHC::Map::Buildings::BT_CATHEDRAL:
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_CATHEDRAL_BELL);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_CATHEDRAL_BELL);
                     break;
                 }
                 // "wedding_sketch.tgx"
                 DAT_TextureRenderCoreObject.loadGfxFile(s_wedding_sketch_tgx_005a2ab8);
                 break;
             case OpenSHC::UI::Enums::BASMTT_INN_OR_MPMMENU_UNK:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_INN);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_INN);
                 break;
             case OpenSHC::UI::Enums::BASMTT_MILL:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_MILL);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_MILL);
                 break;
             case OpenSHC::UI::Enums::BASMTT_STABLES:
-                DAT_SFXState.setUpSFXToPlayUnk((SoundEffectID)89);
+                DAT_SFXState.scheduleSFX((SoundEffectID)89);
                 break;
             case OpenSHC::UI::Enums::BASMTT_CHOPPINGBLOCK:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_PIKE_KILL);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_PIKE_KILL);
                 break;
             case OpenSHC::UI::Enums::BASMTT_STRETCHINGRACK:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_STRETCHING_RACK);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_STRETCHING_RACK);
                 break;
             case OpenSHC::UI::Enums::BASMTT_CESSPIT:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_FLIES);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_FLIES);
                 break;
             case OpenSHC::UI::Enums::BASMTT_GALLOWS:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_GALLOWS);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_GALLOWS);
                 break;
             case OpenSHC::UI::Enums::BASMTT_DUNGEON:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_DUNGEON);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_DUNGEON);
                 break;
             case OpenSHC::UI::Enums::BASMTT_OILSMELTER:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x3D);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x3D);
                 break;
             case OpenSHC::UI::Enums::BASMTT_DAIRYFARM:
-                DAT_SFXState.setUpSFXToPlayUnk((SoundEffectID)76);
+                DAT_SFXState.scheduleSFX((SoundEffectID)76);
                 break;
             case OpenSHC::UI::Enums::BASMTT_PEASANT: {
                 int const unitID = DAT_BuildingsState.menuSelectedUnitID;

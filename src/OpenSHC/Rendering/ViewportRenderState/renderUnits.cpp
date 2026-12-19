@@ -143,7 +143,7 @@ namespace Rendering {
                     overlayX = DAT_UnitsState.units[_unitID].imageID2;
                     if (overlayX != 0) {
                         overlayY = (32 - _alpha) / 3;
-                        DAT_TextureRenderCoreObject.renderUnitAnimationWithBlendingUnk(_drawX, _drawY, _imageID,
+                        DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(_drawX, _drawY, _imageID,
                             _blendStrength,
                             DAT_TextureRenderCoreObject.gmProcessedImageData
                                 + DAT_GMImageOffsets[GMFirstPictureIndex[(int)DAT_CurrentlyRenderedSpriteID] + overlayX
@@ -151,7 +151,7 @@ namespace Rendering {
                             (16 - overlayY) * 2);
                         graphicSize = DAT_UnitsState.units[_unitID].imageID2YOffset_OR_trailImageID;
                         if (graphicSize != 0) {
-                            DAT_TextureRenderCoreObject.renderUnitAnimationWithBlendingUnk(_drawX, _drawY, _imageID,
+                            DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(_drawX, _drawY, _imageID,
                                 _blendStrength,
                                 DAT_TextureRenderCoreObject.gmProcessedImageData
                                     + DAT_GMImageOffsets[GMFirstPictureIndex[(int)DAT_CurrentlyRenderedSpriteID]
@@ -161,7 +161,7 @@ namespace Rendering {
                     }
                 }
                 if (_alpha != 0) {
-                    DAT_TextureRenderCoreObject.renderUnitAnimationWithBlendingUnk(
+                    DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(
                         _drawX, _drawY, _imageID, _blendStrength, (byte*)_gmID, _alpha);
                     if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA.shortValue) {
                         this->viewportState.mouseRayUnitID = _unitID;
@@ -179,7 +179,7 @@ namespace Rendering {
                     } else {
                         overlayX = graphicSize;
                     }
-                    DAT_TextureRenderCoreObject.renderUnitAnimationUnk(
+                    DAT_TextureRenderCoreObject.renderUnitAnimation(
                         _drawX, graphicSize + _drawY, _imageID, _blendStrength - overlayX, (byte*)_gmID);
                     graphicSize = DAT_UnitsState.units[_unitID].graphicSize;
                     if (graphicSize != 4 && graphicSize >= 2) {
@@ -196,7 +196,7 @@ namespace Rendering {
                             } else {
                                 overlayY = graphicSize;
                             }
-                            DAT_TextureRenderCoreObject.renderUnitAnimationUnk(
+                            DAT_TextureRenderCoreObject.renderUnitAnimation(
                                 _drawX, graphicSize + _drawY, _imageID, _blendStrength - overlayY, image);
                         }
                     }
@@ -212,7 +212,7 @@ namespace Rendering {
                             } else {
                                 overlayY = graphicSize;
                             }
-                            DAT_TextureRenderCoreObject.renderUnitAnimationUnk(
+                            DAT_TextureRenderCoreObject.renderUnitAnimation(
                                 _drawX, graphicSize + _drawY, _imageID, _blendStrength - overlayY, image);
                         }
                         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {

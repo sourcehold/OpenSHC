@@ -32,7 +32,7 @@ namespace Map {
             }
             if (DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] == 0) {
                 DAT_TroopValueState.attackInfo.attackStageCounter++;
-                this->aiRecomputeAttacks2(TRUE, attackID);
+                this->aiRecomputeAttacksAndScanAttackPoints(TRUE, attackID);
                 if (0 < DAT_TroopValueState.attackInfo.tentPoints) {
                     this->placeSiegeTentsAndAssignEngineers(attackID, TRUE);
                     this->placeTunnelForEveryTunneler(attackID);

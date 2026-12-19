@@ -26,7 +26,7 @@ namespace Map {
                     continue;
                 }
                 BOOLEnum const fullIDIsMinus1
-                    = DAT_GameState.isFullIDEqualsToMinus1(DAT_TribesState.tribes[siegeTribeID].owner);
+                    = DAT_GameState.isNonHumanPlayer(DAT_TribesState.tribes[siegeTribeID].owner);
                 if (!fullIDIsMinus1) {
                     continue;
                 }

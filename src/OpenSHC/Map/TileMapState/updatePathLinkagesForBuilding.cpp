@@ -30,35 +30,35 @@ namespace Map {
 
         short buildingType = DAT_BuildingsState.buildings[buildingID].buildingType;
         if (buildingType == OpenSHC::Map::Buildings::BT_GATEHOUSELARGE) {
-            DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
+            DAT_PathFindingState.updateGatePassagePathLinkage(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_GATEHOUSESMALL) {
-            DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
+            DAT_PathFindingState.updateGatePassagePathLinkage(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_WOODGATE1) {
-            DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
+            DAT_PathFindingState.updateGatePassagePathLinkage(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_STONEKEEP) {
-            DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
+            DAT_PathFindingState.linkKeepEntrancePathLinkage(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_STRONGHOLD) {
-            DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
+            DAT_PathFindingState.linkKeepEntrancePathLinkage(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_KEEPFOUR) {
-            DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
+            DAT_PathFindingState.linkKeepEntrancePathLinkage(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_KEEPFIVE) {
-            DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
+            DAT_PathFindingState.linkKeepEntrancePathLinkage(buildingID);
             return;
         }
         if (buildingType == OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED) {
-            DAT_PathFindingState.updatePathLinkageTileMapRelatedToSiegeTower(buildingID);
+            DAT_PathFindingState.linkPlacedSiegeTowerPathLinkage(buildingID);
         }
     }
 

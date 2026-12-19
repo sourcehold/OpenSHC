@@ -37,7 +37,7 @@ namespace UI {
         // the stock of the four foods
         int x = left + 12;
         for (int food = 0; food < 4; ++food) {
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                     .currentResources[DAT_ARRAY_0061818c[food]],
                 x, DAT_MenuHandlerState.y + 549, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);

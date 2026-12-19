@@ -144,29 +144,31 @@ namespace UI {
             // 100 to 102 show a total under a "Total Troops" label
             case 100: {
                 // "Total Troops"
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 16,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 16,
                     DAT_ButtonW / 2 - 20 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                 int const unitPoints = DAT_MapPropertiesState.sumUnitPoints();
-                DAT_TextManagerObject.renderNumberToScreen2(unitPoints, DAT_ButtonW / 2 - 10 + DAT_ButtonX,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(unitPoints, DAT_ButtonW / 2 - 10 + DAT_ButtonX,
                     DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                 break;
             }
             case 101: {
                 // "Total Troops"
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 16, DAT_ButtonX + 20,
-                    DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 16,
+                    DAT_ButtonX + 20, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                    18, FALSE);
                 int const unitCount = DAT_MapPropertiesState.sumUnitCounts();
-                DAT_TextManagerObject.renderNumberToScreen2(unitCount, DAT_ButtonW - 10 + DAT_ButtonX, DAT_ButtonY + 6,
-                    OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(unitCount, DAT_ButtonW - 10 + DAT_ButtonX,
+                    DAT_ButtonY + 6, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                 break;
             }
             case 102: {
                 // "Total Troops"
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 16, DAT_ButtonX + 20,
-                    DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 16,
+                    DAT_ButtonX + 20, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                    18, FALSE);
                 int const invasionUnitCount = DAT_MapPropertiesState.sumInvasionEventUnitCount();
-                DAT_TextManagerObject.renderNumberToScreen2(invasionUnitCount, DAT_ButtonW - 10 + DAT_ButtonX,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(invasionUnitCount, DAT_ButtonW - 10 + DAT_ButtonX,
                     DAT_ButtonY + 6, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                 break;
             }

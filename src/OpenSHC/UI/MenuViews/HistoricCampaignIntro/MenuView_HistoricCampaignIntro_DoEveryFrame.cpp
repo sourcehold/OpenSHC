@@ -31,7 +31,7 @@ namespace UI {
             void MenuView_HistoricCampaignIntro_DoEveryFrame()
             {
                 if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SFX_1Unk)) {
-                    DAT_SFXState.playAmbientSoundStreamUnk(Audio::SFX::ASFXT_WIND_0);
+                    DAT_SFXState.playNextAmbientSoundOnSfxStream1(Audio::SFX::ASFXT_WIND_0);
                 }
                 if (DAT_MouseState.leftClickStart != 0) {
                     if (DAT_00ed2780 == 0) {
@@ -45,8 +45,8 @@ namespace UI {
                 if (OpenSHC::Util::Timing::TicksSinceCounterStart() == 0) {
                     return;
                 }
-                OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
-                OpenSHC::UI::MenuViews::Campaign::RenderHistoryBookEdgeUnk();
+                OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(0, 0, 0);
+                OpenSHC::UI::MenuViews::Campaign::RenderAnimatedHistoryBookEdge();
                 int blendStrength = 0;
                 if (DAT_00ed2780 == 1) {
                     blendStrength = 31 - (int)FLOAT_00ec0834;
@@ -55,11 +55,11 @@ namespace UI {
                 }
                 OpenSHC::UI::MenuViews::Campaign::DrawLoadedMenuStringHelperWithBlending(
                     0, 280, 150, 600, 0, 17, FALSE, blendStrength);
-                DAT_TextManagerObject.renderMultilineText5Unk(DAT_ArrayOfStoredMenuStrings[1],
+                DAT_TextManagerObject.renderMultilineText(DAT_ArrayOfStoredMenuStrings[1],
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 280, 740, 0, 17, blendStrength);
                 if (DAT_00ed2780 == 0) {
-                    OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(DAT_00eb0b20, 43, 63);
+                    OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(DAT_00eb0b20, 43, 63);
                 }
                 if (DAT_00ed2780 != 0) {
                     OpenSHC::UI::MenuViews::Campaign::RenderMenuGfxHelper(DAT_00eb0b20, 43, 63, blendStrength);
@@ -69,16 +69,16 @@ namespace UI {
                     if (FLOAT_00ec0834 <= 0.0f) {
                         switch (DAT_GameCore.historicCampaignNumber) {
                         case 1:
-                            DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_INTRO_01_WAV_005AB144, 1);
+                            DAT_SoundSystemState.playSoundOnSpeechStream1(S_FX_SPEECH_INTRO_01_WAV_005AB144, 1);
                             break;
                         case 2:
-                            DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_INTRO_02_WAV_005AB12C, 1);
+                            DAT_SoundSystemState.playSoundOnSpeechStream1(S_FX_SPEECH_INTRO_02_WAV_005AB12C, 1);
                             break;
                         case 3:
-                            DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_INTRO_03_WAV_005AB114, 1);
+                            DAT_SoundSystemState.playSoundOnSpeechStream1(S_FX_SPEECH_INTRO_03_WAV_005AB114, 1);
                             break;
                         case 4:
-                            DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_INTRO_04_WAV_005AB0FC, 1);
+                            DAT_SoundSystemState.playSoundOnSpeechStream1(S_FX_SPEECH_INTRO_04_WAV_005AB0FC, 1);
                             break;
                         }
                     }

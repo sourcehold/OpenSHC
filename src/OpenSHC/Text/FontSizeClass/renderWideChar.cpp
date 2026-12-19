@@ -10,7 +10,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x00473830
     int FontSizeClass::renderWideChar(WCHAR wideChar, int xPos, int yPos, int bgr24, int blendStrengthUnk)
     {
-        return this->renderCharUnk(
+        return this->renderChar(
             DAT_WideCharMultiByteState.singleWideCharToMultiByte(wideChar), xPos, yPos, bgr24, blendStrengthUnk);
     }
 

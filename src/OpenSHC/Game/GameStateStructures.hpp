@@ -59,7 +59,7 @@ namespace Game {
 
         void resetCountsAndStatistics();
 
-        BOOLEnum isFullIDEqualsToMinus1(int param_1);
+        BOOLEnum isNonHumanPlayer(int param_1);
 
         void processUnitLossStatistic(int playerID, int unitID);
 
@@ -195,13 +195,13 @@ namespace Game {
 
         int findAITeamMate(int playerID1);
 
-        uint teamToBitFlagsUnk(int unitID);
+        uint getEnemyPlayerMaskForUnit(int unitID);
 
         BOOLEnum areActivePlayersMostlySameTeam();
 
         void recountStablesAndHorses();
 
-        int linkageBetweenHorseUnitAndStableUnk(int playerID, int unitID);
+        int takeHorseFromStableForUnit(int playerID, int unitID);
 
         void spawnPoisonCloudsAroundBuilding(int buildingID);
 
@@ -225,11 +225,11 @@ namespace Game {
 
         int selectARandomBuildingOwnedByPlayer(int playerID);
 
-        void resetSomethingBuildingRelatedForAllPlayers();
+        void validateBuildingCategoryReferencesForAllPlayers();
 
         void computePopulationStatistics();
 
-        void clearEnemyRelatedStructures();
+        void resetGameStateForNewMap();
 
         void initializeGameStateAfterMapLoad();
 

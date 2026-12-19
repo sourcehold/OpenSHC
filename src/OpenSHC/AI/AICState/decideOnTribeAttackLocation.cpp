@@ -104,7 +104,7 @@ namespace AI {
         if (buildingID != 0) {
             int targetUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             if (targetUnitID != 0) {
-                DAT_PathFindingState.pathfindingForAttacksUnk(tribeID, buildingID, 1,
+                DAT_PathFindingState.collectBuildingAttackDestinations(tribeID, buildingID, 1,
                     (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile], targetPlayer);
                 if (DAT_PathFindingState.searchQueue.destinationsArray[0].tile2OrAHelper == 0)
                     destinationTile = DAT_ViewportRenderState

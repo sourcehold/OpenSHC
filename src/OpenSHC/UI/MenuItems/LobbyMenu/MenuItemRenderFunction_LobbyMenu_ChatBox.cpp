@@ -48,10 +48,10 @@ namespace UI {
                 if (buttonID != -2) {
                     // the waiting room's texts, and for -1 the player's own name
                     if (buttonID != -1) {
-                        DAT_TextManagerObject.renderInGameText2(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, buttonID,
-                            DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT,
-                            OpenSHC::Rendering::Colors::COL_00A2FF, OpenSHC::Rendering::Colors::COL_003E66, 17, FALSE,
-                            blend * 32 / 32 + 32);
+                        DAT_TextManagerObject.renderTextFromTextGroupWithShadow(
+                            OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, buttonID, DAT_ButtonX, DAT_ButtonY + 6,
+                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_00A2FF,
+                            OpenSHC::Rendering::Colors::COL_003E66, 17, FALSE, blend * 32 / 32 + 32);
                         return;
                     }
                     DAT_TextManagerObject.renderInGameTextWithShadow(

@@ -50,7 +50,7 @@ namespace UI {
         if (yOrHealerCount >= 3) {
             yOrHealerCount = 3;
         }
-        DAT_TextManagerObject.renderNumberToScreen2(yOrHealerCount * 20, DAT_MenuHandlerState.x + 183,
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(yOrHealerCount * 20, DAT_MenuHandlerState.x + 183,
             DAT_MenuHandlerState.y + 515, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         DAT_TextManagerObject.renderTextToScreen(
             "%", DAT_MenuHandlerState.x + 183, DAT_MenuHandlerState.y + 515, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);

@@ -62,7 +62,7 @@ namespace UI {
                     } else {
                         requiredDistance = 30;
                     }
-                    if (DAT_PathFindingState.isEnemyTooCloseUnk(
+                    if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                             DAT_GameSynchronyState.currentPlayerSlotID, tileX, tileY, requiredDistance)) {
                         DAT_TileMapState.demolishBlocked = 1;
                     }
@@ -119,7 +119,7 @@ namespace UI {
                     }
                 }
                 DAT_TileMapState.buildingPlacementFailReason = Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE;
-                if (DAT_TileMapState.spreadFlagPlacementAlgorithm(DAT_GameSynchronyState.currentPlayerSlotID,
+                if (DAT_TileMapState.hasOwnFlagOrBrazierNearby(DAT_GameSynchronyState.currentPlayerSlotID,
                         DAT_TileMapState.DAT_ClickedTileX, DAT_TileMapState.DAT_ClickedTileY)) {
                     DAT_WallAndPitchState.countdown = 0;
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_TileMapState.DAT_ClickedTileX;

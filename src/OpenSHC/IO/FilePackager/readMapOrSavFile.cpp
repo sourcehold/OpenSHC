@@ -54,10 +54,10 @@ namespace IO {
 
         if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
             DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
         }
 
-        DAT_SoundSystemState.mapLoadingAndLaunchGameRelated1();
+        DAT_SoundSystemState.resetBattleMusicState();
 
         DAT_LowLevelMemory.fillMemory_IntegerValue(sizeof(DAT_GameState.mapAndTime), 0, &DAT_GameState.mapAndTime);
 
@@ -200,7 +200,7 @@ namespace IO {
         {
             int _hardcodedMapTextAddressUnk;
             Global::GetStringBasedOnHardcodedMaps(
-                DAT_ResourceManager.getCurrentResourceCoreNameUnk(), &_hardcodedMapTextAddressUnk);
+                DAT_ResourceManager.getCurrentResourceBaseName(), &_hardcodedMapTextAddressUnk);
             if (_hardcodedMapTextAddressUnk) {
                 DAT_GameCore.descriptionUseStringTable = 1;
                 DAT_GameCore.descriptionStringTableIndex = _hardcodedMapTextAddressUnk;

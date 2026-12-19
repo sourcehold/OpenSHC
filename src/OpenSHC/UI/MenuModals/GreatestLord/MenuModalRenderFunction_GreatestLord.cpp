@@ -143,7 +143,7 @@ namespace UI {
                             entries[count].tieBreaker = 0;
                             ++count;
                         } else {
-                            entries[count].value = OpenSHC::Audio::SFX::ComputePlayerPoints1(player);
+                            entries[count].value = OpenSHC::Audio::SFX::ComputePlayerRankingPoints(player);
                             entries[count].tieBreaker = 0;
                             ++count;
                         }
@@ -191,8 +191,8 @@ namespace UI {
                             DAT_GameState.mapAndTime.playerGroupArray[player] * 2 + 492, textX - 20, rowY - 2);
                     }
                     DAT_TextManagerObject.isSingleLineMode = TRUE;
-                    DAT_TextManagerObject.renderMultilineText6Unk(DAT_GameSynchronyState.finalResults.names[player],
-                        textX, rowY + nameOffsetY, 260,
+                    DAT_TextManagerObject.renderMultilineTextWithShadow(
+                        DAT_GameSynchronyState.finalResults.names[player], textX, rowY + nameOffsetY, 260,
                         DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0, 18,
                         0);
                     if (!playerIsDead) {
@@ -201,11 +201,11 @@ namespace UI {
                         if (gold < 0) {
                             gold = 0;
                         }
-                        DAT_TextManagerObject.renderNumberToScreen2(gold, x + 365, rowY, OpenSHC::Text::TTA_LEFT,
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(gold, x + 365, rowY,
+                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(
+                            DAT_GameState.playerDataArray[player].armySize, x + 495, rowY, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
-                        DAT_TextManagerObject.renderNumberToScreen2(DAT_GameState.playerDataArray[player].armySize,
-                            x + 495, rowY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
-                            0);
                     }
                 }
                 if (DAT_GreatestLordDefinedData.tableSortBy == 1) {

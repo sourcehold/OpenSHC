@@ -58,14 +58,13 @@ namespace UI {
             DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRange(
                 DAT_ButtonY + 7, DAT_ButtonH - 42 + DAT_ButtonY);
             if (!DAT_GameCore.descriptionUseStringTable) {
-                DAT_TextManagerObject.renderMultilineText5Unk(DAT_GameCore.temporaryTextBufferOfSize1000,
-                    DAT_ButtonX + 5, DAT_ButtonY - DAT_00b960f4 + 11, 360, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
-                    0);
+                DAT_TextManagerObject.renderMultilineText(DAT_GameCore.temporaryTextBufferOfSize1000, DAT_ButtonX + 5,
+                    DAT_ButtonY - DAT_00b960f4 + 11, 360, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, 0);
                 DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
                 return;
             }
             if (DAT_GameCore.descriptionStringTableIndex != 0) {
-                DAT_TextManagerObject.renderMultilineText2Unk(OpenSHC::DE::SHCDE::TEXT_MAP_NAMES,
+                DAT_TextManagerObject.renderMultilineTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAP_NAMES,
                     DAT_GameCore.descriptionStringTableIndex, DAT_ButtonX + 5, DAT_ButtonY - DAT_00b960f4 + 11, 360,
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 19);
             }

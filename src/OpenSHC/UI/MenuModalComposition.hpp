@@ -74,7 +74,7 @@ namespace UI {
         void setSliderParameters(
             int minimum, int maximum, int value, undefined* destination, NoArgCallback* callbackFunction);
 
-        void setSliderParameters2(
+        void setSliderParametersForShortDestination(
             dword minimum, dword maximum, dword value, dword destination, NoArgCallback* callbackFunction);
 
         void setModalSliderParameters(
@@ -82,7 +82,7 @@ namespace UI {
 
         void renderMenuModal();
 
-        void activateModalDialog2(MenuModalType modalDialogID);
+        void renderModalDialogOnceToScreen(MenuModalType modalDialogID);
     };
 
     static_assert_cpp98_obj(sizeof(MenuModalComposition) == 124, MenuModalComposition);

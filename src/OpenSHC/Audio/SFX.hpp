@@ -12,7 +12,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace SFX {
 
-        int __cdecl ComputePlayerPoints1(int playerID);
+        int __cdecl ComputePlayerRankingPoints(int playerID);
 
         void __cdecl ProcessUnitValueLoss(int value);
 

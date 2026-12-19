@@ -24,7 +24,7 @@ namespace UI {
         }
         this->currentModalDialog = OpenSHC::UI::Enums::MMT_NO_MENU;
         DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, TRUE);
-        this->clearModalDialog2to6();
+        this->clearPreviousModalDialogs();
         if (this->redrawMenuOnDialogClose != 0) {
             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
             DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;

@@ -45,7 +45,7 @@ namespace UI {
             DAT_MouseState.commandCursorOverlay = 1000;
             // the tile under the mouse
             if (DAT_TileMapState.flatViewToggleValue1) {
-                DAT_ViewportRenderState.setupMouseTileXY2();
+                DAT_ViewportRenderState.setupMouseTileXYFromFlatTile();
             } else {
                 DAT_ViewportRenderState.setupMouseTileXY();
             }

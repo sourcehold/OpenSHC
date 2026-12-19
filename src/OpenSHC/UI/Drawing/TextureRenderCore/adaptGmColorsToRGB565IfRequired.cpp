@@ -23,7 +23,7 @@ namespace UI {
                 || imageType == OpenSHC::IO::Graphics::GIT_Font) {
                 this->transformTgxCompressedImageToRGB565(imageIndex);
             } else if (imageType == OpenSHC::IO::Graphics::GIT_UncompressedImageUnk) {
-                this->transformUncompressedImageWithMarkerUnkToRGB565(imageIndex);
+                this->transformUncompressedImageSkippingTransparencyMarkerToRGB565(imageIndex);
             } else if (imageType == OpenSHC::IO::Graphics::GIT_CompressedImage) {
                 this->transformTgxCompressedImageToRGB565(imageIndex);
             } else if (imageType == OpenSHC::IO::Graphics::GIT_Tileset) {

@@ -12,7 +12,7 @@ namespace Map {
         void PathFindingState::updatePathLinkageLayerForEachBuildingAtEachTile()
         {
             for (int tileIndex = 0; tileIndex < Map::MC_MAP_TILES_COUNT; ++tileIndex) {
-                this->updatePathLinkageLayerBasedOnBuildingsUnk(
+                this->computePathLinkageAtTile(
                     DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tileIndex], tileIndex);
             }
         }

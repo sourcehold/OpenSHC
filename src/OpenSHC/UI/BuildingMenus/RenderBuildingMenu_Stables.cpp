@@ -35,7 +35,7 @@ namespace UI {
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_STABLES, 0), x, y, alignment,
             color, fontSize, keepOffsetX, blendStrength);
 
-        DAT_TextManagerObject.renderNumberToScreen2(DAT_BuildingsState.buildings[buildingID].numberOfAnimals
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_BuildingsState.buildings[buildingID].numberOfAnimals
                 - DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount,
             DAT_MenuHandlerState.x + 175, DAT_MenuHandlerState.y + 517, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         blendStrength = 0;
@@ -59,7 +59,7 @@ namespace UI {
                 alignment, color, fontSize, keepOffsetX, blendStrength);
         }
 
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount, DAT_MenuHandlerState.x + 175,
             DAT_MenuHandlerState.y + 537, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         blendStrength = 0;

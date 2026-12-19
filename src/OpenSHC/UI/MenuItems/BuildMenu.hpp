@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace BuildMenu {
 
-            void __cdecl MenuItemActionHandler_BuildMenu_SomeKeepAndGranaryCheckUnk(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildMenu_ExitKeepPlacementTabWhenKeepAndGranaryPlaced(int param_1, ...);
 
             void __cdecl MenuItemRenderFunction_BuildMenu_BuildingKeepSubcategoryButton(int param_1, ...);
 

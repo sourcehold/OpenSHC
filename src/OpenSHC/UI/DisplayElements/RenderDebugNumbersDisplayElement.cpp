@@ -35,7 +35,7 @@ namespace UI {
         }
         int averageDuration = durationSum / countof(DAT_GameLoopDurationBuffer);
         if ((int)elementState != -1000) {
-            DAT_TextManagerObject.renderNumber2(lastGameLoopDuration, posX, posY + 5, OpenSHC::Text::TTA_LEFT,
+            DAT_TextManagerObject.renderNumberWithShadow(lastGameLoopDuration, posX, posY + 5, OpenSHC::Text::TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_0080FF, 0, 15, FALSE, 0);
         }
         // The maximum is never used, but the original computes it. Hand-unrolled by five: a plain loop over the
@@ -60,15 +60,15 @@ namespace UI {
             }
         }
         if ((int)elementState != -1000) {
-            DAT_TextManagerObject.renderNumber2(averageDuration, posX + 48, posY, OpenSHC::Text::TTA_LEFT,
+            DAT_TextManagerObject.renderNumberWithShadow(averageDuration, posX + 48, posY, OpenSHC::Text::TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_0080FF, 0, 17, FALSE, 0);
         }
         if (averageDuration == 0) {
             averageDuration = 1;
         }
         if ((int)elementState != -1000) {
-            DAT_TextManagerObject.renderNumber2(1000 / averageDuration, posX + 48, posY + 20, OpenSHC::Text::TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_0080FF, 0, 17, FALSE, 0);
+            DAT_TextManagerObject.renderNumberWithShadow(1000 / averageDuration, posX + 48, posY + 20,
+                OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0080FF, 0, 17, FALSE, 0);
         }
         DAT_CurrentFramerate = 1000 / averageDuration;
         if (tickRateSum == 0) {
@@ -79,8 +79,8 @@ namespace UI {
             durationPerTick = 1;
         }
         if ((int)elementState != -1000) {
-            DAT_TextManagerObject.renderNumber2(1000 / durationPerTick, posX + 48, posY + 40, OpenSHC::Text::TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_0080FF, 0, 17, FALSE, 0);
+            DAT_TextManagerObject.renderNumberWithShadow(1000 / durationPerTick, posX + 48, posY + 40,
+                OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0080FF, 0, 17, FALSE, 0);
         }
     }
 

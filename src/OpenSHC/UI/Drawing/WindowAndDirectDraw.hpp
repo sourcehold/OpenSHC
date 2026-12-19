@@ -99,7 +99,7 @@ namespace UI {
 
             void finalizeDirectDrawShutdown();
 
-            void adjustForNotExclusiveFullscreenUnk(LPRECT destinationRect, LPRECT sourceRect);
+            void clipBltRectsToScreenInWindowedMode(LPRECT destinationRect, LPRECT sourceRect);
 
             BOOLEnum restoreDXSurfaces();
 
@@ -113,7 +113,7 @@ namespace UI {
 
             void createCrusaderWindow(HINSTANCE hInstance, LPCSTR windowName, uint cursorResource);
 
-            void prepareWindowAndDDrawUnk();
+            void reinitializeDirectDrawWithFallback();
 
             void renderBltAndFlip(int request);
 
@@ -127,7 +127,8 @@ namespace UI {
 
             void reinitWindow();
 
-            void prepareWindowAndDDraw_2Unk(BOOLEnum runAsExclusiveFullscreen, ScreenResolutionEnum resEnum);
+            void setDisplayModeAndReinitializeDirectDraw(
+                BOOLEnum runAsExclusiveFullscreen, ScreenResolutionEnum resEnum);
 
             void takeScreenshot(int screenshotNumber);
         };

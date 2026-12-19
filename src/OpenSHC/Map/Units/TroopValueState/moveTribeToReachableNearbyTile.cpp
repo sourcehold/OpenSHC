@@ -21,13 +21,13 @@ namespace Map {
         {
             int const unitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             DAT_BuildingsState.updatePathLinkageTileMap(1);
-            int tile = DAT_PathFindingState.pathfindingRelated49ff20(DAT_UnitsState.units[unitID].x,
+            int tile = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[unitID].x,
                 DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, 12, 0);
             if (tile <= 0) {
-                tile = DAT_PathFindingState.pathfindingRelated49ff20(DAT_UnitsState.units[unitID].x,
+                tile = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[unitID].x,
                     DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, 30, 0);
                 if (tile <= 0) {
-                    tile = DAT_PathFindingState.pathfindingRelated49ff20(DAT_UnitsState.units[unitID].x,
+                    tile = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[unitID].x,
                         DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, 50, 0);
                 }
             }

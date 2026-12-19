@@ -94,7 +94,7 @@ namespace UI {
                     item->prepareAndRenderMenuItems();
                     break;
                 case MIHS_RESET_MENU_ITEM_STATEUnk:
-                    item->resetMenuItemStateUnk();
+                    item->resetMenuItemState();
                     break;
                 }
             }

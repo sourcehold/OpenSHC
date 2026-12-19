@@ -24,7 +24,7 @@ namespace Map {
                     DAT_BuildingsState.buildings[buildingID].gatePhase = OpenSHC::Map::Buildings::Enums::GP_OPEN;
                     DAT_BuildingsState.buildings[buildingID].gateCommand = OpenSHC::Map::Buildings::Enums::GC_OPEN;
                     DAT_BuildingsState.buildings[buildingID].gateCloseOpenTimer = 2500;
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
+                    DAT_PathFindingState.updateGatePassagePathLinkage(buildingID);
                 }
             }
         }

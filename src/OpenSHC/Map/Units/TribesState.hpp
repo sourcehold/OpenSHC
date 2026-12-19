@@ -79,7 +79,7 @@ namespace Map {
 
             void clearAllTribes();
 
-            void reassignOwnerForTribesOfBehaviorType2(int param_1, int param_2);
+            void reassignActiveTribesOwner(int param_1, int param_2);
 
             void swapTribeOwnership(int playerA, int playerB);
 
@@ -147,7 +147,7 @@ namespace Map {
 
             void snapshotSelectionTribeAndComputeStance(int playerID);
 
-            void importStoredInfoFromSlot0(undefined4 param_1, int tribeID);
+            void restoreSelectionTribeSnapshot(undefined4 param_1, int tribeID);
 
             void trimTribeToSize(int tribeID, int smallerSize);
 
@@ -163,7 +163,7 @@ namespace Map {
             int spawnUnitsAroundLocation(
                 AITribeType tribeType, int aroundX, int aroundY, int playerID, UnitType unitType, int count);
 
-            void clearAnimalSpawnLocationsUnk();
+            void clearAnimalSpawnLocations();
 
             void storeDeerXAndYinMapInfo(undefined4 x, undefined4 y);
 
@@ -200,7 +200,7 @@ namespace Map {
 
             BOOLEnum updateTribeRallyFlags(int tribeID);
 
-            void unsetRallyRelatedFlagOnUnits(int tribeID);
+            void clearTribeUnitsMoveExclusionFlag(int tribeID);
 
             BOOLEnum isTribeAllAssassins(int tribeID);
 

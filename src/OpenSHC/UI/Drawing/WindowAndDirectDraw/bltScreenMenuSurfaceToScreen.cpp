@@ -36,7 +36,7 @@ namespace UI {
                 _destinationRect.right = this->gameResolutionX;
                 _destinationRect.bottom = this->gameResolutionY;
             }
-            this->adjustForNotExclusiveFullscreenUnk(&_destinationRect, &_sourceRect);
+            this->clipBltRectsToScreenInWindowedMode(&_destinationRect, &_sourceRect);
             this->directDrawBackbufferSurfacePointer->Blt(
                 &_destinationRect, this->directDrawOffscreenSurfacePointer_screenMenu, &_sourceRect, DDBLT_WAIT, NULL);
             if (this->NOTSelfBufferOrWindowMode_0xf8 == TRUE) {

@@ -16,7 +16,7 @@ namespace Audio {
                 && DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel != 1
                 && DAT_SoundEffectsHelperData1.SEC_Section1079.field_0x1c == 0) {
                 DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker = 1;
-                this->setSomeSoundTime();
+                this->fadeOutMusic();
                 this->setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_BATTLE_L2_GLORY1, 100);
             }
         }

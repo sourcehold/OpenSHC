@@ -247,7 +247,7 @@ namespace Map {
                         }
                     }
                 } else {
-                    this->adjustUnitMapOrientationRelatedPositionBasedOnMapOrientationCorrectedFacingDirection(unitID);
+                    this->stepMicroPositionAlongFacingDirection(unitID);
                 }
                 this->units[unitID].enteredNextTile = 0;
                 DAT_UnitsState.updateUnitFadeAndVisibilityNearStructures(unitID);

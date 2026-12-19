@@ -17,7 +17,7 @@ namespace UI {
 
             void __cdecl ShowProgressBarSaveLoadDialog(int param_1);
 
-            void __cdecl ProgressBarRelated();
+            void __cdecl LoadGameWithProgressBar();
 
         } // namespace ProgressBarBox
     } // namespace MenuItems

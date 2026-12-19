@@ -76,7 +76,7 @@ namespace Map {
                             n = 4;
                         }
                         for (int i = 1; i < n; i++) {
-                            lastHeight = DAT_TileMapState.returnSomeHeight(
+                            lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(
                                 DAT_ViewportRenderState.translationMatrix[targetY / 8 - stepY * i].addXgetTile
                                     + targetX / 8,
                                 1);
@@ -100,7 +100,7 @@ namespace Map {
                         for (int i = 1; i < n; i++) {
                             int const tile = targetX / 8 - stepX * i
                                 + DAT_ViewportRenderState.translationMatrix[targetY / 8].addXgetTile;
-                            lastHeight = DAT_TileMapState.returnSomeHeight(tile, 1);
+                            lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
                             if (lastHeight > targetHeight) {
                                 clearance = 28;
                             }
@@ -141,7 +141,7 @@ namespace Map {
                                         || !(
                                             flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
                                 blocked = TRUE;
-                                lastHeight = DAT_TileMapState.returnSomeHeight(tile, 1);
+                                lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
                                 if (abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
                                     return 0;
                                 }
@@ -177,7 +177,7 @@ namespace Map {
                                         || !(
                                             flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
                                 blocked = TRUE;
-                                lastHeight = DAT_TileMapState.returnSomeHeight(tile, 1);
+                                lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
                                 if (abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
                                     return 0;
                                 }
@@ -219,7 +219,7 @@ namespace Map {
                                         || !(
                                             flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
                                 blocked = TRUE;
-                                lastHeight = DAT_TileMapState.returnSomeHeight(tile, 1);
+                                lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
                                 if (abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
                                     return 0;
                                 }
@@ -261,7 +261,7 @@ namespace Map {
                                         || !(
                                             flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
                                 blocked = TRUE;
-                                lastHeight = DAT_TileMapState.returnSomeHeight(tile, 1);
+                                lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
                                 if (abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
                                     return 0;
                                 }

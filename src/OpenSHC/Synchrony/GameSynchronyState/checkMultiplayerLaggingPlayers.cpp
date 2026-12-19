@@ -61,11 +61,11 @@ namespace Synchrony {
             DWORD const currentTime = timeGetTime();
             if (1800 < (int)(currentTime - this->lastPingTime)) {
                 this->lastPingTime = currentTime;
-                this->sendSyncPacket126();
+                this->sendPingPacket();
             }
             if (180 <= (int)(currentTime - this->lastSyncMessageTime)) {
                 this->lastSyncMessageTime = currentTime;
-                this->sendSomeMultiplayerSyncMessageWithType(0);
+                this->sendMatchTimeSyncPacket(0);
                 if (0 < this->syncRelatedCountdown) {
                     --this->syncRelatedCountdown;
                 }

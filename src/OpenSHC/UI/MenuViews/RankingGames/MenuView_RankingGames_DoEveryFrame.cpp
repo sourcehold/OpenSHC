@@ -50,7 +50,7 @@ namespace UI {
             int const mouseX = DAT_MouseState.screenSpaceX;
             int const mouseY = DAT_MouseState.screenSpaceY;
             int hoveredRow = -1;
-            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(0, 0, 0);
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             DAT_PencilRenderCore.drawBorderedBoxWithBlendedBackground(DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16,
                 DAT_WindowAndDirectDraw.mainMenuBorderHeight + 12, 768, 576);
@@ -102,7 +102,7 @@ namespace UI {
                     numberY += 47;
                     continue;
                 }
-                DAT_TextManagerObject.renderNumberToScreen2(INT_00ed3120 + row + 1, x + 5, numberY,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(INT_00ed3120 + row + 1, x + 5, numberY,
                     OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 SkMasterDataEntry& entry = DAT_SkMasters2Data.entries[INT_ARRAY_00eb96d8[INT_00ed3120 + row]];
                 x += 38;
@@ -113,9 +113,9 @@ namespace UI {
                         char* const longName
                             = OpenSHC::Global::GetStringBasedOnHardcodedMaps(entry.mapName, &hardcodedMapGroup2);
                         // field_0x30: the next multiline text stays on one line, cut by character
-                        // (renderMultilineTextUnk and getWordStartingFromPos read it)
+                        // (renderOrMeasureMultilineText and getWordStartingFromPos read it)
                         DAT_TextManagerObject.isSingleLineMode = TRUE;
-                        DAT_TextManagerObject.renderMultilineText5Unk(
+                        DAT_TextManagerObject.renderMultilineText(
                             longName, x, nameY, 145, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
                         DAT_TextManagerObject.renderTextToScreen(s___005ab7a8, x + 145, nameY, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
@@ -123,7 +123,7 @@ namespace UI {
                         char* const shortName
                             = OpenSHC::Global::GetStringBasedOnHardcodedMaps(entry.mapName, &hardcodedMapGroup1);
                         DAT_TextManagerObject.isSingleLineMode = TRUE;
-                        DAT_TextManagerObject.renderMultilineText5Unk(
+                        DAT_TextManagerObject.renderMultilineText(
                             shortName, x, nameY, 160, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
                     }
                 }
@@ -134,23 +134,23 @@ namespace UI {
                     int const width = DAT_TextManagerObject.computeTextWidth(trailName, 18);
                     DAT_TextManagerObject.isSingleLineMode = TRUE;
                     if (width > 160) {
-                        DAT_TextManagerObject.renderMultilineText5Unk(
+                        DAT_TextManagerObject.renderMultilineText(
                             trailName, x, nameY, 145, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
                         DAT_TextManagerObject.renderTextToScreen(s___005ab7a8, x + 145, nameY, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                     } else {
-                        DAT_TextManagerObject.renderMultilineText5Unk(
+                        DAT_TextManagerObject.renderMultilineText(
                             trailName, x, nameY, 155, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
                     }
                 }
-                DAT_TextManagerObject.renderNumberToScreen2(entry.localTimeDay, x, dateY, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(entry.localTimeDay, x, dateY,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
                 int const month = entry.localTimeMonth - 1;
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month), x + 4,
                     dateY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, TRUE, 0);
-                DAT_TextManagerObject.renderNumberToScreen2(entry.localTimeYear, x + 8, dateY, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 19, TRUE, 0);
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(entry.localTimeYear, x + 8, dateY,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, TRUE, 0);
                 int const minutes = entry.gameDurationInMinutes % 60;
                 if (minutes < 10) {
                     OpenSHC::OS::_sprintf(durationText, s__d_0_d_005ab798, entry.gameDurationInMinutes / 60, minutes);
@@ -284,7 +284,7 @@ namespace UI {
                     DAT_TextureRenderCoreObject.renderGM(
                         OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, scoreX - 6, numberY);
                 }
-                DAT_TextManagerObject.renderNumberToScreen2(entry.skMasterScore, scoreX + 14, numberY,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(entry.skMasterScore, scoreX + 14, numberY,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 boxTop += 47;
                 boxBottom += 47;
@@ -299,7 +299,7 @@ namespace UI {
                 // "Left Click a game for more information or Right Click to Delete"
                 int const hintY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522;
                 int const hintX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 450;
-                DAT_TextManagerObject.renderMultilineText5Unk(
+                DAT_TextManagerObject.renderMultilineText(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_MASTERS, 5),
                     hintX, hintY, 300, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
                 SkMasterDataEntry& hovered = DAT_SkMasters2Data.entries[INT_ARRAY_00eb96d8[INT_00ed3120 + hoveredRow]];
@@ -311,7 +311,7 @@ namespace UI {
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 175,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
-                        DAT_TextManagerObject.renderNumberToScreen2(hovered.score - 80,
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(hovered.score - 80,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 175,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
@@ -320,7 +320,7 @@ namespace UI {
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 175,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
-                        DAT_TextManagerObject.renderNumberToScreen2(hovered.score - 50,
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(hovered.score - 50,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 175,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
@@ -329,7 +329,7 @@ namespace UI {
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 175,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
-                        DAT_TextManagerObject.renderNumberToScreen2(hovered.score,
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(hovered.score,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 175,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 522, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
@@ -358,7 +358,7 @@ namespace UI {
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 176,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 550, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
-                DAT_TextManagerObject.renderNumberToScreen2(INT_00eb9b60,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(INT_00eb9b60,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 182,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 550, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);

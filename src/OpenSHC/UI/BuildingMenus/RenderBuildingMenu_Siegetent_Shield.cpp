@@ -35,7 +35,7 @@ namespace UI {
         DAT_TextManagerObject.renderTextToScreen(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_SIEGE_TENT, 5), xOrFontSize,
             yOrX, alignment, color, fontSizeOrBlendStrength, keepOffsetX, blendStrength);
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             (DAT_BuildingsState.buildings[buildingIDOrY].buildingProgress * 100) / 120, DAT_MenuHandlerState.x + 180,
             DAT_MenuHandlerState.y + 521, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         fontSizeOrBlendStrength = 0;

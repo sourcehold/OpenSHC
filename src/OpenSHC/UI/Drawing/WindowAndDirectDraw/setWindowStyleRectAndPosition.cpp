@@ -23,7 +23,7 @@ namespace UI {
             RECT windowRect;
             SetRect(&windowRect, 0, 0, this->resolutionX, this->resolutionY);
             AdjustWindowRect(&windowRect, style, FALSE);
-            DAT_WindowInformation.storeWindowRectangleInfoUnk(0, 0, this->resolutionX, this->resolutionY);
+            DAT_WindowInformation.setGameWindowRect(0, 0, this->resolutionX, this->resolutionY);
             if (this->runGameAsExclusiveFullscreen) {
                 SetRect(
                     &this->clientOnScreenCoords, 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));

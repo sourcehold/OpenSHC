@@ -26,7 +26,7 @@ namespace UI {
             menu->yPosition = borderHeight;
             DAT_MenuHandlerState.x = borderWidth;
             DAT_MenuHandlerState.y = borderHeight;
-            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(0, 0, 0);
         }
 
     }

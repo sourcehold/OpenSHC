@@ -21,7 +21,7 @@ namespace UI {
             xPos += DAT_WindowAndDirectDraw.mainMenuBorderWidth;
             yPos += DAT_WindowAndDirectDraw.mainMenuBorderHeight;
             if (!isSingleLine) {
-                DAT_TextManagerObject.renderMultilineText5Unk(DAT_ArrayOfStoredMenuStrings[loadedMenuStringIndex], xPos,
+                DAT_TextManagerObject.renderMultilineText(DAT_ArrayOfStoredMenuStrings[loadedMenuStringIndex], xPos,
                     yPos, maxWidth, color, fontSize, blendStrength);
             } else {
                 DAT_TextManagerObject.renderTextToScreen(DAT_ArrayOfStoredMenuStrings[loadedMenuStringIndex], xPos,

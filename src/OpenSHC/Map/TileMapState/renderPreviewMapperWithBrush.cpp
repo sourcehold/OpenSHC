@@ -122,7 +122,7 @@ namespace Map {
                     enemyRange = 30;
                     searchRange = 30;
                 }
-                if (DAT_PathFindingState.isEnemyTooCloseUnk(
+                if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                         DAT_GameSynchronyState.currentPlayerSlotID, x, y, enemyRange)
                     != FALSE) {
                     gfx = 62;

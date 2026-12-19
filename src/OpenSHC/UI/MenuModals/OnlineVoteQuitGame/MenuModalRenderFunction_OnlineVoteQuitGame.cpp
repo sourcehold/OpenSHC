@@ -24,7 +24,7 @@ namespace UI {
             if (secondsLeft < 0) {
                 secondsLeft = 0;
             }
-            DAT_TextManagerObject.renderNumberToScreen2(secondsLeft, x + 20, y + 125, OpenSHC::Text::TTA_LEFT,
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(secondsLeft, x + 20, y + 125, OpenSHC::Text::TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
         }
 

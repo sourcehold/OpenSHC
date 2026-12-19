@@ -43,9 +43,9 @@ namespace UI {
             // the soldiers tab has its own menu picture and edge pictures
             if (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS) {
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
-                    DAT_TextureRenderCoreObject.setMenuTabIndexUnk(8);
+                    DAT_TextureRenderCoreObject.setActiveMenuTabIndex(8);
                 } else {
-                    DAT_TextureRenderCoreObject.setMenuTabIndexUnk(4);
+                    DAT_TextureRenderCoreObject.setActiveMenuTabIndex(4);
                 }
                 if (!DAT_WindowAndDirectDraw.pendingMenuRedraw) {
                     return;
@@ -352,11 +352,11 @@ namespace UI {
                     return;
                 }
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
-                    DAT_TextureRenderCoreObject.setMenuTabIndexUnk(9);
+                    DAT_TextureRenderCoreObject.setActiveMenuTabIndex(9);
                 } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
-                    DAT_TextureRenderCoreObject.setMenuTabIndexUnk(5);
+                    DAT_TextureRenderCoreObject.setActiveMenuTabIndex(5);
                 } else {
-                    DAT_TextureRenderCoreObject.setMenuTabIndexUnk(0);
+                    DAT_TextureRenderCoreObject.setActiveMenuTabIndex(0);
                 }
                 if (!DAT_WindowAndDirectDraw.pendingMenuRedraw) {
                     return;

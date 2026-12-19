@@ -7,7 +7,7 @@ namespace Random {
     RNG::RNG()
     {
         this->setTimeBasedSeed();
-        this->populateRNG1040();
+        this->seedAndFillRandomNumberTable();
     }
 
     // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).

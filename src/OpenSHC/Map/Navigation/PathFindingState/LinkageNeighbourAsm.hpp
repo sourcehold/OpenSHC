@@ -6,7 +6,7 @@
   The inner loop of the PathLinkageLayer searches - pushing the eight neighbours of the tile just
   taken off the queue - is handwritten assembly in the original, and it is a MACRO: the identical
   instruction stream appears verbatim inside findLinkageBasedPathOrWalkRadius (0x00497740),
-  findSuitableSpawnLocationUnk (0x00497B80) and updateSeparateAreaTileMap (0x004995E0), never as a
+  findLinkageBasedPathThroughFreeTiles (0x00497B80) and updateSeparateAreaTileMap (0x004995E0), never as a
   call. It is recognisable by
 
     - "mov eax, 0" followed by "mov ax, word ptr [..]", a zero extension no compiler writes that way

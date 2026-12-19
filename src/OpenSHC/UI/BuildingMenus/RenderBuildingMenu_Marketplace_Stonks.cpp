@@ -95,14 +95,14 @@ namespace UI {
                     blendStrengthOrPriceY = DAT_MenuHandlerState.y + xOrRowY + 485;
                     fontSizeOrPriceX = DAT_MenuHandlerState.x + yOrColumnX + 70;
                     int price = DAT_GameState.getBuyPriceForOneUnit(resourceType);
-                    DAT_TextManagerObject.renderNumber2(price, fontSizeOrPriceX, blendStrengthOrPriceY,
+                    DAT_TextManagerObject.renderNumberWithShadow(price, fontSizeOrPriceX, blendStrengthOrPriceY,
                         OpenSHC::Text::TTA_LEFT, 12775659, 0, 18, FALSE, 0);
                     DAT_TextManagerObject.renderInGameTextWithShadow("/", DAT_MenuHandlerState.x + 70 + yOrColumnX,
                         DAT_MenuHandlerState.y + 485 + xOrRowY, OpenSHC::Text::TTA_LEFT, 12775659, 0, 18, TRUE, 0);
                     blendStrengthOrPriceY = DAT_MenuHandlerState.y + xOrRowY + 485;
                     fontSizeOrPriceX = DAT_MenuHandlerState.x + yOrColumnX + 70;
                     price = DAT_GameState.getSalePriceOfGood(resourceType);
-                    DAT_TextManagerObject.renderNumber2(price, fontSizeOrPriceX, blendStrengthOrPriceY,
+                    DAT_TextManagerObject.renderNumberWithShadow(price, fontSizeOrPriceX, blendStrengthOrPriceY,
                         OpenSHC::Text::TTA_LEFT, 12775659, 0, 18, TRUE, 0);
                 }
             }

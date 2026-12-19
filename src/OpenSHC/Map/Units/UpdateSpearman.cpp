@@ -386,7 +386,7 @@ namespace Map {
                     damage = 8;
                 }
             }
-            if (DAT_TileMapState.processDamageToBuildingThunk(
+            if (DAT_TileMapState.processDamageToBuildingWithoutUnit(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileY, damage,

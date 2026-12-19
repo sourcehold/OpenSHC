@@ -26,7 +26,7 @@ namespace UI {
                 return;
             }
             if (DAT_TileMapState.flatViewToggleValue1) {
-                DAT_ViewportRenderState.setupMouseTileXY2();
+                DAT_ViewportRenderState.setupMouseTileXYFromFlatTile();
             } else {
                 DAT_ViewportRenderState.setupMouseTileXY();
             }

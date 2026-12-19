@@ -30,8 +30,9 @@ namespace UI {
                 }
                 OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
-                DAT_TextManagerObject.renderNumber2(DAT_SkirmishTrailRelated1, DAT_ButtonX + 53, DAT_ButtonY + 98,
-                    OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 15, FALSE, 0);
+                DAT_TextManagerObject.renderNumberWithShadow(DAT_SkirmishTrailRelated1, DAT_ButtonX + 53,
+                    DAT_ButtonY + 98, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 15, FALSE,
+                    0);
                 if (!INT_00ed2bdc) {
                     return;
                 }

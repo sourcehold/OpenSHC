@@ -146,7 +146,7 @@ namespace Synchrony {
         this->DAT_MapFileReceivingState = 0;
         DAT_GameState.mapAndTime.skirmishFogOfWar = 0;
         UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(UI::Enums::DEID_WIN_DEFEAT_WINDOW, 0);
-        DAT_MouseState.resetMouseState2();
+        DAT_MouseState.resetMouseButtonStates();
         DAT_VideoBikQueue.storedMessages_0x924 = 0;
         DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
         DAT_MenuModalComposition2.activateModalDialog(UI::Enums::MMT_NONE, FALSE);

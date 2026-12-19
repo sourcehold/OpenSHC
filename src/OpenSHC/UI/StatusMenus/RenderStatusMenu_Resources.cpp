@@ -39,7 +39,7 @@ namespace UI {
             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                 DAT_StockpileMenuResourceIcons[good], DAT_StockpileIconsPositionNudges[good].x + iconX,
                 DAT_StockpileIconsPositionNudges[good].y + top);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 amount, iconX + 12, top + 50, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         }
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;

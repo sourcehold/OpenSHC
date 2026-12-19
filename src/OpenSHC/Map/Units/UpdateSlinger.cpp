@@ -279,7 +279,7 @@ namespace Map {
                     damage = 4;
                 }
             }
-            if (DAT_TileMapState.processDamageToBuildingThunk(tile,
+            if (DAT_TileMapState.processDamageToBuildingWithoutUnit(tile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileY, damage,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].nextAttackHurtsWall,
@@ -538,7 +538,7 @@ namespace Map {
                 int target = DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetedUnit;
                 // compared with -1, as the original does (>= 0 loses the match)
                 if (target > -1) {
-                    int flightTime = DAT_EntityState.arrowShootingRelated(
+                    int flightTime = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microXPosition,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].terrainOrClimbHeight + 30

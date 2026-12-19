@@ -110,8 +110,8 @@ namespace Map {
                             return FALSE;
                         }
                     } else {
-                        int const _shootDistanceScore = DAT_EntityState.arrowShootingRelated(_microXUnit, _microYUnit,
-                            _unitTotalHeight + 30, this->units[_targetID].microXPosition,
+                        int const _shootDistanceScore = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
+                            _microXUnit, _microYUnit, _unitTotalHeight + 30, this->units[_targetID].microXPosition,
                             this->units[_targetID].microYPosition,
                             this->units[_targetID].buildingHeight + this->units[_targetID].terrainOrClimbHeight + 26);
                         if (_shootDistanceScore > 0
@@ -460,10 +460,11 @@ namespace Map {
                             }
                         }
                         if (_score < _bestScore || _score < _bestUntargetedScore) {
-                            int const _shotFlightDistance = DAT_EntityState.arrowShootingRelated(_microXUnit,
-                                _microYUnit, _unitTotalHeight + 30, this->units[_targetID].microXPosition, _enemyMicroY,
-                                this->units[_targetID].terrainOrClimbHeight + this->units[_targetID].buildingHeight
-                                    + 26);
+                            int const _shotFlightDistance
+                                = DAT_EntityState.computeLineOfSightDistanceEitherDirection(_microXUnit, _microYUnit,
+                                    _unitTotalHeight + 30, this->units[_targetID].microXPosition, _enemyMicroY,
+                                    this->units[_targetID].terrainOrClimbHeight + this->units[_targetID].buildingHeight
+                                        + 26);
                             if (_shotFlightDistance > 0) {
                                 if (_score < _bestScore) {
                                     _shotDistance = _shotFlightDistance;

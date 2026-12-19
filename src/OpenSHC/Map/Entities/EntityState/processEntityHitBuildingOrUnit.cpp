@@ -150,7 +150,8 @@ namespace Map {
                             if (this->entityArray[entityID].logicalState == Enums::ELS_ACTIVE
                                 && DAT_UnitsState.processEntityDamageToUnit(unit, entityID, 0)) {
                                 if (this->entityArray[entityID].entityType == Map::Entities::ET_COW_FLYING) {
-                                    this->entityArray[entityID].height = DAT_TileMapState.returnSomeHeight(tile, 0);
+                                    this->entityArray[entityID].height
+                                        = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 0);
                                     goto cowSplat;
                                 }
                                 this->markEntityDestroyed(entityID);
@@ -217,7 +218,7 @@ namespace Map {
                 }
             }
             {
-                int groundHeight = DAT_TileMapState.returnSomeHeight(tile, 0);
+                int groundHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 0);
                 int building;
                 building = DAT_TileMapState.BuildingLayer[tile];
                 if (building != 0) {
@@ -481,7 +482,7 @@ namespace Map {
                             DAT_TileMapState.processDamageToBuilding(tile, this->entityArray[entityID].xPosition,
                                 this->entityArray[entityID].yPosition, damage, 0, this->entityArray[entityID].owner,
                                 FALSE, this->entityArray[entityID].shooterUnitID_OR_seagullID);
-                            DAT_TileMapState.processEntityDamageToBuildingCollateralThunk(tile,
+                            DAT_TileMapState.processEntityDamageToBuildingCollateralWithoutUnit(tile,
                                 this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                                 collateral, this->entityArray[entityID].owner, 0);
                         }

@@ -208,7 +208,7 @@ namespace Map {
             this->entityArray[entityID].startingHeight = height;
             this->entityArray[entityID].blendStrength = 0;
             // sets DAT_TempBuildingOrientation
-            DAT_DirectionAlgorithmState.somethingWithProjectileDistance(microX, microY, targetX, targetY);
+            DAT_DirectionAlgorithmState.calculateProjectileOrientation(microX, microY, targetX, targetY);
             this->entityArray[entityID].orientation = DAT_DirectionAlgorithmState.orientation;
             // fixme: both arms store 0, but the original tests the game mode; one plain store drops that test
             if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
@@ -220,7 +220,7 @@ namespace Map {
                 || entityType == ET_FLAG_3) {
                 this->entityArray[entityID].renderColorPlayerID = ownerColorUnk;
             }
-            this->setProjectileEntityValues2(entityID, entityType);
+            this->setProjectileTypeParameters(entityID, entityType);
             if (this->entityArray[entityID].rng_2 != 0) {
                 this->entityArray[entityID].gmID = 145;
             }

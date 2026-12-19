@@ -26,7 +26,7 @@ namespace UI {
                 DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
                 DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                 OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                    MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                    MenuItemActionHandler_General_ConfirmationDialogAnswer(22);
                 break;
             case 2: {
                 // a vote needs someone else to answer it
@@ -54,7 +54,7 @@ namespace UI {
                 DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
                 DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                 OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                    MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                    MenuItemActionHandler_General_ConfirmationDialogAnswer(22);
                 break;
             }
             case 4:
@@ -71,7 +71,7 @@ namespace UI {
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 break;
             }
-            DAT_MouseState.resetMouseState2();
+            DAT_MouseState.resetMouseButtonStates();
         }
 
     }

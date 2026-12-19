@@ -42,7 +42,7 @@ namespace UI {
         void TutorialBox::MenuItemActionHandler_TutorialBox_Main(int button, ...)
         {
             if (button == 2) {
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 DAT_VideoBikQueue.storedMessages_0x924 = 0;
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 DAT_MenuModalComposition2.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);

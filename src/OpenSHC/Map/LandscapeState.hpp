@@ -66,11 +66,11 @@ namespace Map {
 
         int createTree(int x, int y, TreeType treeType, short size, int stageRelatedValue, short param_6, int stage);
 
-        void setTreeStageRelatedValues(int treeID, int stage);
+        void resetTreeWoodAndHealthForStage(int treeID, int stage);
 
         void removeTree(int treeID);
 
-        void setCurrentTimeOnSomeTrees();
+        void resetTreeAnimationTimes();
 
         int createRock(int x, int y, RockType rockType, int size, int orientation);
 

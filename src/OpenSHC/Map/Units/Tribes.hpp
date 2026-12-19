@@ -15,9 +15,9 @@ namespace Map {
 
             void __cdecl UpgradeMapTribesStateVersionTo_142();
 
-            void __cdecl UpgradeMapTribesStateVersionTo_Unknown1();
+            void __cdecl UpgradeMapTribesStateTrimHerdSizes();
 
-            void __cdecl UpgradeMapTribesStateVersionTo_Unknown2();
+            void __cdecl UpgradeMapTribesStateRefreshHasUnitsFlags();
 
         } // namespace Tribes
     } // namespace Units

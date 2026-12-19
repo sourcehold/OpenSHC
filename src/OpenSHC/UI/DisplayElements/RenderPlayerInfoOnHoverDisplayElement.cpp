@@ -111,8 +111,9 @@ namespace UI {
                 return;
             DAT_TextManagerObject.computeTextWidthForTextGroup(
                 OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, DAT_00df5530 + 204, 16);
-            DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, DAT_00df5530 + 204, posX,
-                posY - 20, OpenSHC::Text::TTA_CENTER, Rendering::Colors::COL_C2F0EB, 0, 16, FALSE);
+            DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_TEXT,
+                DAT_00df5530 + 204, posX, posY - 20, OpenSHC::Text::TTA_CENTER, Rendering::Colors::COL_C2F0EB, 0, 16,
+                FALSE);
             return;
         }
         if (DAT_00df5530 == 0)
@@ -171,7 +172,7 @@ namespace UI {
                 } else if (0 < DAT_TextureRenderCoreObject.bitmapFaceSizes[DAT_00df5530 + 19]) {
                     DAT_TextureRenderCoreObject.renderGMWithBlending(
                         OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 541, posX, iconY, (int)(blendStrength));
-                    DAT_TextureRenderCoreObject.drawBitmapFaceWithBlendUnk(
+                    DAT_TextureRenderCoreObject.drawBitmapFaceWithBlend(
                         DAT_00df5530 + 19, posX + 4, posY - 34, (int)(blendStrength));
                 }
             } else {

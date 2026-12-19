@@ -36,11 +36,10 @@ namespace Synchrony {
         if (200 < this->DAT_CommandSize && (undefined1)commandCategory != Synchrony::GCT_SEND_RESYNC_LOGICALTILEMAP) {
             this->DAT_Packet.packet.commandProtocol = 125;
             this->DAT_Packet.prefixedPacket.packet.commandProtocol = (undefined1)commandCategory;
-            DAT_LowLevelMemory.moveLowerThreeBytesIntoParam2(
-                this->DAT_GameCommandArray + this->DAT_CurrentGameCommandID,
+            DAT_LowLevelMemory.copyThreeBytes(this->DAT_GameCommandArray + this->DAT_CurrentGameCommandID,
                 &this->DAT_Packet.prefixedPacket.packet.time);
-            _size = this->compressOrCreateLengthPrefixedPacketUnk(this->DAT_CommandSize,
-                (char*)this->DAT_GameCommandFixedParameterLocation, this->DAT_Packet.prefixedPacket.packet.payload);
+            _size = this->compressPacket(this->DAT_CommandSize, (char*)this->DAT_GameCommandFixedParameterLocation,
+                this->DAT_Packet.prefixedPacket.packet.payload);
             ++_size;
         }
         this->clearGameCommandEntry(this->DAT_CurrentGameCommandID);

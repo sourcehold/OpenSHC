@@ -140,7 +140,7 @@ namespace Game {
         switch (menuID) {
         case UI::Enums::MVT_MAP_EDITOR_LANDSCAPING:
         case UI::Enums::MVT_MAP_EDITOR_PROPERTIES:
-            DAT_SoundSystemState.setupVolumeAndSoundID0xF0_100();
+            DAT_SoundSystemState.queueHappy2MusicAndFadeOut();
             return;
         case UI::Enums::MVT_BUILD_MENU:
             if (this->currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU
@@ -153,11 +153,11 @@ namespace Game {
                 if (DAT_SoundSystemState.pendingMusicID == 9) {
                     return;
                 }
-                DAT_SoundSystemState.setSomeSoundTime();
+                DAT_SoundSystemState.fadeOutMusic();
                 DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_TUTORIAL, 70);
                 return;
             }
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.lastMusicChangeTime = timeGetTime() >> 1;
             DAT_SoundSystemState.pendingMusicID = -1;
             return;
@@ -167,7 +167,7 @@ namespace Game {
                 || this->currentMenuViewType == UI::Enums::MVT_RANKING_GAMES) {
                 return;
             }
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_INTRO, 100);
             return;
         case UI::Enums::MVT_RANKING_GAMES:
@@ -191,7 +191,7 @@ namespace Game {
             }
             if (DAT_GameCore.missionNumber1to20 == 1000) {
                 if (DAT_SoundSystemState.playingMusicID != 7) {
-                    DAT_SoundSystemState.setSomeSoundTime();
+                    DAT_SoundSystemState.fadeOutMusic();
                 }
                 DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_CHOIR, 100);
                 return;
@@ -200,21 +200,21 @@ namespace Game {
                 || DAT_GameCore.isInGame == TRUE) {
                 return;
             }
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_NARR1);
             return;
         case UI::Enums::MVT_HISTORIC_CAMPAIGN_INTRO:
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundID(
                 (DE::SHCDE::eMusicIDs)(DAT_GameCore.historicCampaignNumber * 5 + DE::SHCDE::MUSIC_TUNE_WIN1));
             return;
         case UI::Enums::MVT_HISTORIC_CAMPAIGN_OUTRO:
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundID(
                 (DE::SHCDE::eMusicIDs)(DAT_GameCore.historicCampaignNumber + 66));
             return;
         case UI::Enums::MVT_CREDITS:
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             if (INT_00b95954 == 0) {
                 DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier((DE::SHCDE::eMusicIDs)15, 100);
             }
@@ -228,7 +228,7 @@ namespace Game {
             if (this->currentMenuViewType == UI::Enums::MVT_RANKING_GAMES) {
                 return;
             }
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_OFF);
             return;
         case UI::Enums::MVT_MP_CONNECTION:
@@ -242,16 +242,16 @@ namespace Game {
             if (DAT_SoundSystemState.pendingMusicID == 3 && DAT_SoundSystemState.musicFadeState == 0) {
                 return;
             }
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_INTRO, 100);
             return;
         case UI::Enums::MVT_UNUSED_EXTREME_AD:
-            DAT_SoundSystemState.endSoundStreamsUnk();
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.endSpeechStreams();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_TUTORIAL, 50);
             return;
         case UI::Enums::MVT_CRUSADE_ENDSCREEN:
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_HAPPY2, 50);
             return;
         case UI::Enums::MVT_BUILDING_AND_STATUS_MENU:
@@ -277,7 +277,7 @@ namespace Game {
         case UI::Enums::MVT_EDIT_SCENARIO:
             return;
         default:
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_INTRO, 100);
             return;
         }

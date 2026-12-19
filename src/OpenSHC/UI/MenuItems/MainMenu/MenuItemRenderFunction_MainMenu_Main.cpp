@@ -53,7 +53,7 @@ namespace UI {
             } else {
                 if (button == 5) {
                     if (DAT_ButtonCurrentlyInteracting && !BOOL_WasInteracting) {
-                        DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFB);
+                        DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFB);
                     }
                     BOOL_WasInteracting = DAT_ButtonCurrentlyInteracting;
                 }
@@ -72,7 +72,7 @@ namespace UI {
                 // the hover sound plays once, when the pointer moves onto another button
                 if ((button < 5 || button == 9) && DAT_ButtonCurrentlyInteracting) {
                     if (INT_00b95abc != button) {
-                        DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x92);
+                        DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x92);
                     }
                     INT_00b95abc = button;
                 }
@@ -80,9 +80,9 @@ namespace UI {
             if (button < 5) {
                 if (button == 4 && DAT_GameCore.directDrawStatus < OpenSHC::Rendering::Enums::DD7_LOADED) {
                     // "Multiplayer", greyed out
-                    DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 29, DAT_ButtonX + 30,
-                        DAT_ButtonY + 15, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_7F7F7F, 0, 16,
-                        FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS,
+                        29, DAT_ButtonX + 30, DAT_ButtonY + 15, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_7F7F7F, 0, 16, FALSE);
                 } else if (!DAT_ButtonCurrentlyInteracting) {
                     // one call per hover state, the two the same, each reading y before x, for the match
                     int const textY = DAT_ButtonY + 15;

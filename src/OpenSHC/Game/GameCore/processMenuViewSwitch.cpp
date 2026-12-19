@@ -54,7 +54,7 @@ namespace Game {
             // this code is executed when changing menus
             this->currentMenuViewType = this->menuViewToSwitchTo;
             this->activeMenuTab = this->menuTabToSwitchTo;
-            DAT_ViewportRenderState.resetupViewportThunk();
+            DAT_ViewportRenderState.resetupViewportAtCurrentZoom();
             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
             DAT_MenuView_TriggerPrepare = TRUE;
             DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;

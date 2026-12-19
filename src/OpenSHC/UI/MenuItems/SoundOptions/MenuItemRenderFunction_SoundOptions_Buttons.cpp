@@ -53,20 +53,20 @@ namespace UI {
                     // "Music Volume", "FX Volume" and "Speech Volume" are labels, never drawn hovered
                     DAT_ButtonCurrentlyInteracting = FALSE;
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button,
                         DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                     return;
                 }
                 if (!DAT_ButtonCurrentlyInteracting) {
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button,
                         DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                     return;
                 }
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button,
                     DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 return;

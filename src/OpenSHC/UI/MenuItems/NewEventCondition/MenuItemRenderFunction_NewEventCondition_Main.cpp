@@ -47,12 +47,12 @@ namespace UI {
                 // One call per colour (one call with a colour local: quick_diff 0.9440 -> 0.9237)
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 if (!DAT_ButtonCurrentlyInteracting) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MONTHS,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MONTHS,
                         DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.month + 12,
                         DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                 } else {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MONTHS,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MONTHS,
                         DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.month + 12,
                         DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
@@ -188,14 +188,14 @@ namespace UI {
                 if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[slot]
                         .enabled) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber, DAT_ButtonX + 5,
-                        DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, color, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber,
+                        DAT_ButtonX + 5, DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, color, 18, FALSE);
                     if (DAT_MissionAestheticsDefinedData.EventConditionMaxValue[slot] == 0) {
                         return;
                     }
                     // ParamKind 1: one of EventConditionOptionTextOffsets (goods); 2: one of field_0x170 (an opponent)
                     if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[slot] == 1) {
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
                             DAT_MissionAestheticsDefinedData.EventConditionOptionTextOffsets[DAT_MapPropertiesState
                                     .scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                     .data.scenario.conditions[slot]
@@ -203,7 +203,7 @@ namespace UI {
                             DAT_ButtonX + 14, DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
                     }
                     if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[slot] == 2) {
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
                             DAT_MissionAestheticsDefinedData.field_0x170[DAT_MapPropertiesState
                                     .scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                     .data.scenario.conditions[slot]
@@ -218,8 +218,9 @@ namespace UI {
                         DAT_ButtonW + DAT_ButtonX - 8, DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT, color, 18, FALSE);
                     return;
                 }
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber, DAT_ButtonX + 5,
-                    DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_7F7F7F, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber,
+                    DAT_ButtonX + 5, DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_7F7F7F,
+                    18, FALSE);
                 return;
             }
             case 1001:
@@ -269,7 +270,7 @@ namespace UI {
                 if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[DAT_MapPropertiesState.invasionTroopIndex]
                     == 1) {
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
                         DAT_MissionAestheticsDefinedData.EventConditionOptionTextOffsets[DAT_MapPropertiesState
                                 .scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
@@ -282,7 +283,7 @@ namespace UI {
                     return;
                 }
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO,
                     DAT_MissionAestheticsDefinedData
                         .field_0x170[DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]

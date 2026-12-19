@@ -223,7 +223,7 @@ namespace Map {
                         if (DAT_GameCore.isTestingEditorMap) {
                             DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                             OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                                MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                                MenuItemActionHandler_General_ConfirmationDialogAnswer(22);
                         } else {
                             if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                                 == 1) {
@@ -1050,7 +1050,7 @@ namespace Map {
                                             || (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)))) {
                                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                             .gameEndState = 2;
-                                        DAT_UnitsState.setAIControlStatusTo100000();
+                                        DAT_UnitsState.holdBackAllAIPlayers();
                                         DAT_GameState.mapAndTime.gameEndCountdown = 240;
                                         if ((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)
                                             && (DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE)) {
@@ -1789,7 +1789,7 @@ namespace Map {
                                     DAT_VideoBikQueue.playEventVideoBik(
                                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ACTION, 12),
                                         DAT_MissionAestheticsDefinedData.RandomEvent12VideoName, "Random_Events12.wav");
-                                    DAT_SFXState.setUpSFXToPlayUnk(Audio::SFX::SEID_CHAPEL_BELL);
+                                    DAT_SFXState.scheduleSFX(Audio::SFX::SEID_CHAPEL_BELL);
                                     this->sortEventsByDate();
                                     break;
                                 case SET_JESTER:

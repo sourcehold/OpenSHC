@@ -24,10 +24,10 @@ OpenSHC::Map::Entities::EntityState::angleToRotationFrameIndex
     OpenSHC::Map::Entities::EntityState::deleteEntity
     OpenSHC::Map::Entities::EntityState::initializeProjectileVelocities
     OpenSHC::Map::Entities::EntityState::handleProjectileWallBounce
-    OpenSHC::Map::Entities::EntityState::arrowShootingRelated
+    OpenSHC::Map::Entities::EntityState::computeLineOfSightDistanceEitherDirection
     OpenSHC::Map::Entities::VersionUpgradeDeleteSeagull
     OpenSHC::Map::Entities::EntityState::spawnProjectileEntity
-    OpenSHC::Map::Entities::SomeFireSpreadFunction
+    OpenSHC::Map::Entities::IgniteBoilingOilFire
     OpenSHC::Map::Entities::IgniteFireAtMiniTile
     OpenSHC::Map::Entities::AFireSpreadFunction
     OpenSHC::Map::Entities::UpdateFireEntity
@@ -37,7 +37,7 @@ OpenSHC::Map::Entities::EntityState::angleToRotationFrameIndex
     OpenSHC::Map::Entities::EntityState::spawnProjectileImpactDebris
     OpenSHC::Map::Entities::EntityState::createSeagull
     OpenSHC::Map::Entities::EntityState::processSeaGulls
-    OpenSHC::Map::Entities::UpdateEntityType8
+    OpenSHC::Map::Entities::UpdateBoilingOilEntity
     OpenSHC::Map::Entities::IgniteFireAtMiniTile_Convenience
     OpenSHC::Map::Entities::SetPlaceOnFire
     OpenSHC::Map::Entities::EntityState::processEntityHitBuildingOrUnit
@@ -46,12 +46,12 @@ OpenSHC::Map::Entities::EntityState::angleToRotationFrameIndex
 OpenSHC::Map::Buildings::BuildingsState::convertCommandBuildingTypeToBuildingType
     OpenSHC::Map::Buildings::BuildingsState::convertBuildingTypeToCommandBuildingType
     OpenSHC::Map::Buildings::BuildingsState::getBuildingHeightForBuildingID
-    OpenSHC::Map::Buildings::BuildingsState::getBuildingHeightForBuildingID2
+    OpenSHC::Map::Buildings::BuildingsState::getOffsetGraphicsHeightForBuildingID
     OpenSHC::Map::Buildings::BuildingsState::getSpriteID
     OpenSHC::Map::Buildings::BuildingsState::getSpriteID2
     OpenSHC::Map::Buildings::BuildingsState::clearBuildings
     OpenSHC::Map::Buildings::BuildingsState::displayPopularityAndGoldPopups
-    OpenSHC::Map::Buildings::BuildingsState::spawnCrowForBuilding
+    OpenSHC::Map::Buildings::BuildingsState::spawnDemolitionSmokeForBuilding
     OpenSHC::Map::Buildings::BuildingsState::isFearFactorBuilding
     OpenSHC::Map::Buildings::BuildingsState::isReligiousBuilding
     OpenSHC::Map::Buildings::BuildingsState::copyPlayerDataArrayValues
@@ -81,7 +81,7 @@ OpenSHC::Map::Buildings::BuildingsState::convertCommandBuildingTypeToBuildingTyp
     OpenSHC::Map::Buildings::BuildingsState::getBuildingHasHealthProperty
     OpenSHC::Map::Buildings::BuildingsState::hasHumanPlayerUnitsOnBuilding
     OpenSHC::Map::Buildings::BuildingsState::setupBuildingEntrancesOffset
-    OpenSHC::Map::Buildings::BuildingsState::setupNextCandidateLocationComputeOffsets2
+    OpenSHC::Map::Buildings::BuildingsState::computePerimeterTileOffset
     OpenSHC::Map::Buildings::BuildingsState::buildingHasSpaceForResource
     OpenSHC::Map::Buildings::BuildingsState::extendResourceCountdownForPlayerBuildingsOfType
     OpenSHC::Map::Buildings::BuildingsState::canBuildingStoreTheAmount
@@ -130,7 +130,7 @@ OpenSHC::Map::Buildings::BuildingsState::convertCommandBuildingTypeToBuildingTyp
     OpenSHC::Map::Buildings::BuildingsState::updateBuildingSignpostCounter
     OpenSHC::Map::Buildings::BuildingsState::setBuildingToAppleFarm
     OpenSHC::Map::Buildings::BuildingsState::clearBuildingValueWhenStateIsTwo
-    OpenSHC::Map::Buildings::BuildingsState::getBuildingFlag3
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingCastsNoShadow
     OpenSHC::Map::Buildings::BuildingsState::getBuildingFlag1
     OpenSHC::Map::Buildings::BuildingsState::determinePeasantSitPosition
     OpenSHC::Map::Buildings::BuildingsState::refreshAllBuildingTileDisplays
@@ -182,14 +182,14 @@ OpenSHC::Map::Buildings::BuildingsState::convertCommandBuildingTypeToBuildingTyp
     OpenSHC::Map::Buildings::BuildingsState::validateBuildingTetheredUnits
     OpenSHC::Map::Buildings::BuildingsState::removeTetheredUnitFromBuilding
     OpenSHC::Map::Buildings::UpdateStables
-    OpenSHC::Map::Buildings::UpdateBuildingShared2
+    OpenSHC::Map::Buildings::UpdateChapelChurchOrEngineersGuild
     OpenSHC::Map::Buildings::UpdateCathedral
     OpenSHC::Map::Buildings::UpdateKeepManorHouse
     OpenSHC::Map::Buildings::UpdateKeepStoneKeep
     OpenSHC::Map::Buildings::UpdateKeepStronghold
     OpenSHC::Map::Buildings::UpdateDrawBridge
     OpenSHC::Map::Buildings::UpdateTunnel
-    OpenSHC::Map::Buildings::UpdateBuildingShared1
+    OpenSHC::Map::Buildings::UpdateNonAnimatedBuilding
     OpenSHC::Map::Buildings::UpdateCampGround
     OpenSHC::Map::Buildings::UpdateParadeGround2
     OpenSHC::Map::Buildings::UpdateParadeGround3
@@ -205,7 +205,7 @@ OpenSHC::Map::Buildings::BuildingsState::convertCommandBuildingTypeToBuildingTyp
     OpenSHC::Map::Buildings::UpdateKeepDoor
     OpenSHC::Map::Buildings::UpdateTower1
     OpenSHC::Map::Buildings::BuildingsState::getRequiredEngineersCount
-    OpenSHC::Map::Buildings::UpdateBadBuildingCessPitOrDancingBearUnk
+    OpenSHC::Map::Buildings::UpdateCessPitBeehivePondOrBearCave
     OpenSHC::Map::Buildings::UpdateBadBuildingBurningStake
     OpenSHC::Map::Buildings::UpdateBadBuildingGibbet
     OpenSHC::Map::Buildings::UpdateBadBuildingDungeon
@@ -229,20 +229,20 @@ OpenSHC::Map::Buildings::BuildingsState::convertCommandBuildingTypeToBuildingTyp
     OpenSHC::Map::Buildings::BuildingsState::findClosestEnemyBuildingWithinRadius
     OpenSHC::Map::Buildings::VersionUpgradeSetUndamagedBuildingHealthToValue
     OpenSHC::Map::Buildings::VersionUpgradeFirst9Buildings
-    OpenSHC::Map::Buildings::VersionUpgradeBuildingField1
-    OpenSHC::Map::Buildings::VersionUpgradeBuildingFlag1
-    OpenSHC::Map::Buildings::VersionUpgradeBuildingProperties1
+    OpenSHC::Map::Buildings::VersionUpgradeSetBuildingUidWhenPlaced
+    OpenSHC::Map::Buildings::VersionUpgradeResetBuildingFlagDefaults
+    OpenSHC::Map::Buildings::VersionUpgradeRefreshBuildingTypeProperties
     OpenSHC::Map::Buildings::VersionUpgradeSetDairyCheeseToZero
     OpenSHC::Map::Buildings::VersionUpgradeTowerLogicLayer
     OpenSHC::Map::Buildings::VersionUpgradeSetHovelBuildOrder
     OpenSHC::Map::Buildings::VersionUpgradeSetBuildingsEmployeeCountToValue
-    OpenSHC::Map::Buildings::VersionUpgradeUpgradeBuildingField2
-    OpenSHC::Map::Buildings::VersionUpgradeSolitaryMapBuildingField3
+    OpenSHC::Map::Buildings::VersionUpgradeClearBuildingRefundAndBurnCountdown
+    OpenSHC::Map::Buildings::VersionUpgradeSolitaryResetBuildingRenderColor
     OpenSHC::Map::Buildings::VersionUpgradeLogicAndDisplayLayerForDairyFarms
     OpenSHC::Map::Buildings::VersionUpgradeDestroyDrawbridgesInFirst10Buildings
     OpenSHC::Map::Buildings::VersionUpgradePitchDitchBuildingIntoPitchDitchObject
     OpenSHC::Map::Buildings::VersionUpgradeKillingPitField
-    OpenSHC::Map::Buildings::VersionUpgradeBuildingField4
+    OpenSHC::Map::Buildings::VersionUpgradeClearBuildingCapturingPlayer
     OpenSHC::Map::Buildings::VersionUpgradeClearBuildings1000AndHigher
     OpenSHC::Map::Buildings::VersionUpgradeKnightsAndStables
     OpenSHC::Map::Buildings::VersionUpgradeOutpostField
@@ -301,14 +301,14 @@ OpenSHC::Map::Buildings::BuildingsState::convertCommandBuildingTypeToBuildingTyp
 # span 3: 151 functions with a .cpp, 0 without
 OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
     OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_PeasantBuildAndRightClickMenuSelection
-    OpenSHC::UI::MenuItems::InGameMenu::SomeUnitAndViewportCheck
-    OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk
+    OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile
+    OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControls
     OpenSHC::UI::MenuItems::InGameMenu::HandleWallTerrainMouseDrag
     OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceWallCommand
     OpenSHC::UI::MenuItems::InGameMenu::PlayPlacementWarning
     OpenSHC::UI::Actions::PlaceUnit
     OpenSHC::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_DeleteAction
-    OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_RightClickMenuAndMaybeResets
+    OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_RightDragCameraGestures
     OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_UnitActionButtons
     OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroops
     OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroopsDeselectHelper
@@ -317,7 +317,7 @@ OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
     OpenSHC::UI::MenuItems::BuildingAndStatusPanel::HandleBuildingSelectionSpeech
     OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_StopBuildingOrPeasantBinkPlayback
     OpenSHC::UI::MenuViews::BuildingAndStatusMenu::MenuView_BuildingAndStatusMenu_DoInitial
-    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_Unknown_Countdown
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_ForceMenuRedraw
     OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_BuildingHelpTextButton
     OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingHelpTextButton
     OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BarracksAndMercenaryPostHelpText
@@ -355,7 +355,7 @@ OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Engineersguild
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Tunnelersguild
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Cathedral
-    OpenSHC::UI::BuildingMenus::RenderPeasantMenu_CurrentActionUnk
+    OpenSHC::UI::BuildingMenus::RenderUnitCurrentActionText
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace_Stonks
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace_Food
@@ -402,11 +402,11 @@ OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_RenderTowerAndGateHealth
     OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons
     OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_StatusMainMenuButtons
-    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomePopularityRelatedComputation
-    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomeFearFactorComputation
-    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomeGoldRelatedComputation
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::GetPopularityDescriptionTextIndex
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::GetFearFactorDescriptionTextIndex
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::GetPlayerMottoTextIndex
     OpenSHC::UI::StatusMenus::RenderStatusMenu_Popularity
-    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_PopularityMenuSwitchButtonUnk
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_PopularityMenuSwitchButton
     OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_PopularityMenuSwitchButton
     OpenSHC::UI::StatusMenus::RenderStatusMenu_FearFactor
     OpenSHC::UI::StatusMenus::RenderStatusMenu_Population
@@ -423,13 +423,13 @@ OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
     OpenSHC::UI::MenuItems::BuildingAndStatusPanel::CountPlayerUnitsByType
     OpenSHC::UI::MenuViews::UnusedHelpTextEditor::MenuView_UnusedHelpTextEditor_Prepare
     OpenSHC::UI::MenuViews::UnusedHelpTextEditor::MenuView_UnusedHelpTextEditor_DoEveryFrame
-    OpenSHC::UI::MenuItems::General::MenuItemFunction_General_Unknown
+    OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough
     OpenSHC::UI::MenuItems::UnusedOldTitleMenu::MenuItemActionHandler_UnusedOldTitleMenu_General
     OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState
     OpenSHC::UI::MenuViews::GameStartEnterName::MenuView_GameStartEnterName_Prepare
     OpenSHC::UI::MenuViews::GameStartEnterName::MenuView_GameStartEnterName_DoInitial
     OpenSHC::UI::MenuItems::CustomScenarios::MenuItemActionHandler_CustomScenarios_Main
-    OpenSHC::UI::MenuViews::Unknown61ReturnToSkrimishMenuUnk::MenuView_Unknown61ReturnToSkrimishMenuUnk_Prepare
+    OpenSHC::UI::MenuViews::Unknown61ReturnToSkrimishMenuUnk::MenuView_ReturnToSkirmishSetup_Prepare
     OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectHeader
     OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons
     OpenSHC::UI::MenuItems::LobbyMenu::DisplayMapDescriptionAndAllocatePlayersToSlots
@@ -453,18 +453,18 @@ OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
 # span 4: 19 functions with a .cpp, 0 without
 OpenSHC::Audio::SFX::SFXState::Constructor_SFXState_resetAmbientEventCounters
     OpenSHC::Audio::SFX::SFXState::notifyAmbientSoundEvent
-    OpenSHC::Audio::SFX::SFXState::playAmbientSoundStreamUnk
-    OpenSHC::Audio::SFX::SFXState::playAmbientSoundStream2Unk
+    OpenSHC::Audio::SFX::SFXState::playNextAmbientSoundOnSfxStream1
+    OpenSHC::Audio::SFX::SFXState::playNextAmbientSoundOnSfxStream2
     OpenSHC::Audio::SFX::SFXState::getSoundVolumeForFilename
     OpenSHC::Audio::SFX::SFXState::playUnitSpeechEffect
     OpenSHC::Audio::SFX::SFXState::playSpeechSFX
     OpenSHC::Audio::SFX::SFXState::playWAVSFX
     OpenSHC::Audio::SFX::SFXState::playOnSpeechSfxStream
     OpenSHC::Audio::SFX::SFXState::playSpeechSFXFile
-    OpenSHC::Audio::SFX::SFXState::playVictoryMusic678
+    OpenSHC::Audio::SFX::SFXState::playNextVictoryFanfare
     OpenSHC::Audio::SFX::SFXState::playSFXWeAreUnderAttack
     OpenSHC::Audio::ResetGreatestLordGenieSpeechState
-    OpenSHC::Audio::SFX::ComputePlayerPoints1
+    OpenSHC::Audio::SFX::ComputePlayerRankingPoints
     OpenSHC::Audio::SFX::ProcessUnitValueLoss
     OpenSHC::Audio::SFX::ProcessUnitLossData
     OpenSHC::Audio::SFX::VersionUpgradeDestroyedBuildingCountData
@@ -472,27 +472,27 @@ OpenSHC::Audio::SFX::SFXState::Constructor_SFXState_resetAmbientEventCounters
     OpenSHC::Audio::SFX::SFXState::SFXState
 # span 5: 44 functions with a .cpp, 0 without
 OpenSHC::UI::Drawing::TextureRenderCore::transformTileObjectToRGB565
-    OpenSHC::UI::Drawing::TextureRenderCore::transformRawToRGB555To565
+    OpenSHC::UI::Drawing::TextureRenderCore::transformRawFromRGB555To565
     OpenSHC::UI::Drawing::TextureRenderCore::transformBGR24ToScreenColor
-    OpenSHC::UI::Drawing::TextureRenderCore::clearSomeMemory
+    OpenSHC::UI::Drawing::TextureRenderCore::clearRenderLookupTables
     OpenSHC::UI::Drawing::TextureRenderCore::setMapSurfaceHeightRange
-    OpenSHC::UI::Drawing::TextureRenderCore::setMapSurfaceHeightRangeUnk
-    OpenSHC::UI::Drawing::TextureRenderCore::temporarySaveMapSurfaceHeightRangeUnk
-    OpenSHC::UI::Drawing::TextureRenderCore::restoreMapSurfaceHeightRangeFromTemporaryUnk
+    OpenSHC::UI::Drawing::TextureRenderCore::resetMapSurfaceHeightRange
+    OpenSHC::UI::Drawing::TextureRenderCore::saveMapSurfaceHeightRange
+    OpenSHC::UI::Drawing::TextureRenderCore::restoreMapSurfaceHeightRange
     OpenSHC::UI::Drawing::TextureRenderCore::setScreenMenuSurfaceHeightRange
     OpenSHC::UI::Drawing::TextureRenderCore::setScreenMenuSurfaceHeightRangeToResolution
     OpenSHC::UI::Drawing::TextureRenderCore::drawBitmapFace
-    OpenSHC::UI::Drawing::TextureRenderCore::renderFacesSmallUnk
-    OpenSHC::UI::Drawing::TextureRenderCore::drawBitmapFaceWithBlendUnk
+    OpenSHC::UI::Drawing::TextureRenderCore::drawBitmapFaceHalfSize
+    OpenSHC::UI::Drawing::TextureRenderCore::drawBitmapFaceWithBlend
     OpenSHC::UI::Drawing::TextureRenderCore::renderFunctionResponsibleForManyGameObjects
-    OpenSHC::Rendering::InitBlendFilterArraysUnk
+    OpenSHC::Rendering::InitBlendFilterArrays
     OpenSHC::UI::Drawing::TextureRenderCore::renderInterfaceOrBuildingOccupationArea
     OpenSHC::UI::Drawing::TextureRenderCore::renderBlendedBlackBox
     OpenSHC::UI::Drawing::TextureRenderCore::renderGmWithPreparedAlphaMask
-    OpenSHC::UI::Drawing::TextureRenderCore::renderTgxWithColorUnk
-    OpenSHC::UI::Drawing::TextureRenderCore::renderTgxWithColorAndBlendingUnk
-    OpenSHC::UI::Drawing::TextureRenderCore::renderUnitAnimationUnk
-    OpenSHC::UI::Drawing::TextureRenderCore::renderUnitAnimationWithBlendingUnk
+    OpenSHC::UI::Drawing::TextureRenderCore::renderTgxInSolidColor
+    OpenSHC::UI::Drawing::TextureRenderCore::renderTgxInBlendedColor
+    OpenSHC::UI::Drawing::TextureRenderCore::renderUnitAnimation
+    OpenSHC::UI::Drawing::TextureRenderCore::renderUnitAnimationWithBlending
     OpenSHC::Rendering::RenderTerrainTilesCenterPiece
     OpenSHC::Rendering::ApplyBlending
     OpenSHC::Rendering::BlitMapImageWithVerticalClip
@@ -507,12 +507,12 @@ OpenSHC::UI::Drawing::TextureRenderCore::transformTileObjectToRGB565
     OpenSHC::UI::Drawing::TextureRenderCore::checkIfGfxTgxStartsWithTransparentPixels
     OpenSHC::UI::Drawing::TextureRenderCore::renderGfxTgxWithBlending
     OpenSHC::UI::Drawing::TextureRenderCore::drawTgxOnFlaggedSurface
-    OpenSHC::UI::Drawing::TextureRenderCore::loadCampaignMapGfxUnk
-    OpenSHC::UI::Drawing::TextureRenderCore::setMenuTabIndexUnk
+    OpenSHC::UI::Drawing::TextureRenderCore::loadCampaignMapPalettes
+    OpenSHC::UI::Drawing::TextureRenderCore::setActiveMenuTabIndex
     OpenSHC::UI::Drawing::TextureRenderCore::setActiveMenuTabIndexToZero
     OpenSHC::UI::Drawing::TextureRenderCore::moveOverlappingMenuPartsToMapSurface
     OpenSHC::UI::Drawing::TextureRenderCore::TextureRenderCore
-    OpenSHC::UI::Drawing::TextureRenderCore::transformUncompressedImageWithMarkerUnkToRGB565
+    OpenSHC::UI::Drawing::TextureRenderCore::transformUncompressedImageSkippingTransparencyMarkerToRGB565
     OpenSHC::UI::Drawing::TextureRenderCore::transformTgxCompressedImageToRGB565
     OpenSHC::UI::Drawing::TextureRenderCore::transformTilesetToRGB565
 # span 6: 46 functions with a .cpp, 0 without
@@ -536,10 +536,10 @@ OpenSHC::Game::GameStateStructures::getSellResourceAmount
     OpenSHC::Game::GameStateStructures::resetTeams
     OpenSHC::Game::GameStateStructures::getTeamsDifferent
     OpenSHC::Game::GameStateStructures::findAITeamMate
-    OpenSHC::Game::GameStateStructures::teamToBitFlagsUnk
+    OpenSHC::Game::GameStateStructures::getEnemyPlayerMaskForUnit
     OpenSHC::Game::GameStateStructures::areActivePlayersMostlySameTeam
     OpenSHC::Game::GameStateStructures::recountStablesAndHorses
-    OpenSHC::Game::GameStateStructures::linkageBetweenHorseUnitAndStableUnk
+    OpenSHC::Game::GameStateStructures::takeHorseFromStableForUnit
     OpenSHC::Game::GameStateStructures::spawnPoisonCloudsAroundBuilding
     OpenSHC::Game::GameStateStructures::playSFXNoSpaceInTheStockPile
     OpenSHC::Game::GameStateStructures::clearTribeHotKey
@@ -554,9 +554,9 @@ OpenSHC::Game::GameStateStructures::getSellResourceAmount
     OpenSHC::Game::GameStateStructures::addBuildingInRegistry
     OpenSHC::Game::GameStateStructures::resetBuildingsCurrentIndexCounter
     OpenSHC::Game::GameStateStructures::selectARandomBuildingOwnedByPlayer
-    OpenSHC::Game::GameStateStructures::resetSomethingBuildingRelatedForAllPlayers
+    OpenSHC::Game::GameStateStructures::validateBuildingCategoryReferencesForAllPlayers
     OpenSHC::Game::GameStateStructures::computePopulationStatistics
-    OpenSHC::Game::GameStateStructures::clearEnemyRelatedStructures
+    OpenSHC::Game::GameStateStructures::resetGameStateForNewMap
     OpenSHC::Game::GameStateStructures::initializeGameStateAfterMapLoad
     OpenSHC::Game::GameStateStructures::switchPlayerOwnership
     OpenSHC::Game::GameStateStructures::processPeasantSpawnAndDespawnCycle
@@ -573,7 +573,7 @@ OpenSHC::Text::TextEditorState::getNextHelpColorEntryIndex
     OpenSHC::UI::MenuItems::TextEditor::MenuItemRenderFunction_TextEditor_Scrollbar
     OpenSHC::Text::TextEditorState::helpToken_getHelpTokenAdvanceLength
     OpenSHC::Text::TextEditorState::helpToken_insertSpaceForHelpTextToken
-    OpenSHC::UI::MenuItems::DisplayScenarioHelpText::MenuItemRenderFunction_DisplayScenarioHelpText_AnotherButtonUnk
+    OpenSHC::UI::MenuItems::DisplayScenarioHelpText::MenuItemRenderFunction_DisplayScenarioHelpText_BackButton
     OpenSHC::Text::TextEditorState::TextEditorState
     OpenSHC::Text::TextEditorState::closeHelpDialogAndReturnToMenu
     OpenSHC::Text::TextEditorState::readCrusaderHelpHlp
@@ -583,7 +583,7 @@ OpenSHC::Text::TextEditorState::getNextHelpColorEntryIndex
     OpenSHC::Text::TextEditorState::setTextRenderingLogic
     OpenSHC::Text::TextEditorState::initializeAndLayoutHelpText
     OpenSHC::Text::TextEditorState::renderHelpDialogIfOpen
-    OpenSHC::UI::MenuItems::TextEditor::MenuItemActionHandler_TextEditor_TextInputRelatedUnk
+    OpenSHC::UI::MenuItems::TextEditor::MenuItemActionHandler_TextEditor_ProcessKeyboardInput
     OpenSHC::Text::TextEditorState::loadAndLayoutHelpContent
     OpenSHC::Text::TextEditorState::openBuildingHelpDialog
     OpenSHC::Text::TextEditorState::openInGameHelpDialog
@@ -596,7 +596,7 @@ OpenSHC::Text::TextEditorState::getNextHelpColorEntryIndex
     OpenSHC::UI::MenuItems::TextEditor::MenuItemActionHandler_TextEditor_Buttons
 # span 8: 67 functions with a .cpp, 0 without
 OpenSHC::UI::Drawing::ButtonGmData::getPictureNumberInGm
-    OpenSHC::UI::Drawing::AlphaAndButtonSurface::isMouseOnButtonImageUnk
+    OpenSHC::UI::Drawing::AlphaAndButtonSurface::isMouseOnOpaqueButtonPixel
     OpenSHC::UI::Drawing::AlphaAndButtonSurface::processBuildingClickBonus
     OpenSHC::UI::Drawing::AlphaAndButtonSurface::openBuildingStatusMenuForBuildingID
     OpenSHC::UI::Drawing::AlphaAndButtonSurface::selectUnitAndOpenStatusMenu
@@ -606,13 +606,13 @@ OpenSHC::UI::Drawing::ButtonGmData::getPictureNumberInGm
     OpenSHC::UI::MenuItems::ButtonRenderers::RenderButtonImageWithBlending
     OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main
     OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonOnScreenMenu
-    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk
+    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending
     OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_InGameMenu_MainButtons
     OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_Unknown_Min1
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_ResetHoveredRecruitUnit
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_BarracksWeaponAvailability
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_UnknownMin1Unk
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::IsEuroUnitRecruitableUnk
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::GetEuroUnitRecruitState
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::GetUnitRecruitPermission
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionRecruitUnit
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::HasEnoughGold
@@ -686,13 +686,13 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::Game::GameCore::swapBuildMenuTab
     OpenSHC::Game::GameCore::switchToMenuView
     OpenSHC::Game::GameCore::processMenuViewSwitch
-    OpenSHC::Game::GameCore::viewportAndScrollingRelated
+    OpenSHC::Game::GameCore::updateMenuRedrawCountdown
     OpenSHC::Game::GameCore::getAreWeInAInGameMenu
     OpenSHC::Game::GameCore::isInBuildingTab
     OpenSHC::Game::GameCore::removeJesterAndLadyUnitsInCertainMissions
     OpenSHC::Game::GameCore::removeLadyAndJester
     OpenSHC::Game::GameCore::isGameHaltingMenuOpen
-    OpenSHC::Game::GameCore::setStartDateUnk
+    OpenSHC::Game::GameCore::recomputeTrailMissionStartDates
     OpenSHC::IO::ResourceManager::loadMapMetaByID
     OpenSHC::IO::ResourceManager::getChecksumOfMapByName
     OpenSHC::IO::ResourceManager::mapNames_getLoadedMapNameForIndex
@@ -711,7 +711,7 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::Map::Navigation::DirectionAlgorithmState::calculateOrientation
     OpenSHC::Map::Navigation::DirectionAlgorithmState::calculateOrientationFromTiles
     OpenSHC::Map::Navigation::DirectionAlgorithmState::calculatePreferredRelativeOrientation
-    OpenSHC::Map::Navigation::DirectionAlgorithmState::somethingWithProjectileDistance
+    OpenSHC::Map::Navigation::DirectionAlgorithmState::calculateProjectileOrientation
     OpenSHC::Map::Navigation::DirectionAlgorithmState::setAxisBasedDistanceResult
     OpenSHC::Map::Navigation::DirectionAlgorithmState::getMouseVectorLengthBasedOnDirection
     OpenSHC::Map::Navigation::DirectionAlgorithmState::computeHash
@@ -737,7 +737,7 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::UI::Drawing::WindowAndDirectDraw::setupPreferredScreenResolution
     OpenSHC::UI::Drawing::WindowAndDirectDraw::initializeDirectDraw
     OpenSHC::UI::Drawing::WindowAndDirectDraw::createCrusaderWindow
-    OpenSHC::UI::Drawing::WindowAndDirectDraw::prepareWindowAndDDrawUnk
+    OpenSHC::UI::Drawing::WindowAndDirectDraw::reinitializeDirectDrawWithFallback
     OpenSHC::UI::Drawing::WindowAndDirectDraw::renderBltAndFlip
     OpenSHC::UI::Drawing::WindowAndDirectDraw::bltMapGameSurfaceToScreenMenuSurfaceComplete
     OpenSHC::UI::Drawing::WindowAndDirectDraw::bltMapGameSurfaceToScreenMenuSurface
@@ -754,8 +754,8 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::UI::Drawing::PencilRenderCore::dimBox
     OpenSHC::UI::Drawing::PencilRenderCore::drawBoxWithRoundedEdges
     OpenSHC::UI::Drawing::PencilRenderCore::drawBorderBox
-    OpenSHC::UI::Drawing::PencilRenderCore::drawDiagonalHeigherThanWideUnk
-    OpenSHC::UI::Drawing::PencilRenderCore::drawDiagonalWiderThanHighUnk
+    OpenSHC::UI::Drawing::PencilRenderCore::drawSteepLine
+    OpenSHC::UI::Drawing::PencilRenderCore::drawShallowLine
     OpenSHC::UI::Drawing::PencilRenderCore::drawPixelPattern4x4OverWholeScreen
     OpenSHC::UI::Drawing::PencilRenderCore::drawBorderedBoxWithBlendedBackground
     OpenSHC::UI::Drawing::PencilRenderCore::drawBorderedBoxWithCustomBlendedBackground
@@ -780,7 +780,7 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::IO::ResourceManager::mapNames_syncLoadedMapNames
     OpenSHC::IO::ResourceManager::swapMapDataWithNextMap
     OpenSHC::IO::ResourceManager::replaceMapNameWith
-    OpenSHC::IO::ResourceManager::getCurrentResourceCoreNameUnk
+    OpenSHC::IO::ResourceManager::getCurrentResourceBaseName
     OpenSHC::IO::ResourceManager::doesFileOfActiveResourceExist
     OpenSHC::IO::ResourceManager::resetOpenFileNameStruct
     OpenSHC::IO::ResourceManager::readCurrentResourceIntoDestination
@@ -797,7 +797,7 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::IO::BitMapState::loadAndBlitBitmap
     OpenSHC::IO::DecoderState::doImplode
     OpenSHC::IO::DecoderState::doExplode
-    OpenSHC::UI::Drawing::WindowAndDirectDraw::prepareWindowAndDDraw_2Unk
+    OpenSHC::UI::Drawing::WindowAndDirectDraw::setDisplayModeAndReinitializeDirectDraw
     OpenSHC::Input::MouseState::drawMouseBasedBox
     OpenSHC::UI::Drawing::PencilRenderCore::drawLine
     OpenSHC::Text::UserTextHandler::clearTextAndCursor
@@ -806,24 +806,24 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::Text::UserTextHandler::isTextInputAtCapacity
     OpenSHC::Text::UserTextHandler::handleDeleteKey
     OpenSHC::Text::FontSizeClass::renderText
-    OpenSHC::Text::FontSizeClass::renderMultilineTextUnk
-    OpenSHC::Text::FontSizeClass::renderMultilineWideTextUnk
-    OpenSHC::Text::FontSizeClass::renderSomeSpecificTextUnk
-    OpenSHC::Text::FontSizeClass::renderCharUnk
+    OpenSHC::Text::FontSizeClass::renderOrMeasureMultilineText
+    OpenSHC::Text::FontSizeClass::renderOrMeasureMultilineWideText
+    OpenSHC::Text::FontSizeClass::renderWrappedLinesUpToCharCount
+    OpenSHC::Text::FontSizeClass::renderChar
     OpenSHC::Text::FontSizeClass::renderWideText
     OpenSHC::Text::FontSizeClass::renderWideChar
     OpenSHC::Text::TextManager::loadCRTex
-    OpenSHC::Text::TextManager::renderMultilineText5Unk
-    OpenSHC::Text::TextManager::renderMultilineText6Unk
-    OpenSHC::Text::TextManager::renderMultilineWideTextUnk
-    OpenSHC::Text::TextManager::renderSomeSpecificTextUnk
+    OpenSHC::Text::TextManager::renderMultilineText
+    OpenSHC::Text::TextManager::renderMultilineTextWithShadow
+    OpenSHC::Text::TextManager::renderMultilineWideTextWithShadow
+    OpenSHC::Text::TextManager::renderTypewriterText
     OpenSHC::IO::DecoderState::encodeData
     OpenSHC::IO::DecoderState::decodeData
     OpenSHC::Text::UserTextHandler::handleCharacterCode
     OpenSHC::Text::TextManager::renderTextToScreen
     OpenSHC::Text::TextManager::renderWideText
-    OpenSHC::Text::TextManager::renderNumber2
-    OpenSHC::Text::TextManager::renderNumberToScreen2
+    OpenSHC::Text::TextManager::renderNumberWithShadow
+    OpenSHC::Text::TextManager::renderNumberToScreenWithBlend
     OpenSHC::IO::FilePackager::writeMapOrSaveFile
     OpenSHC::IO::FilePackager::readMapOrSavFile
     OpenSHC::IO::FilePackager::readMapHeaderSectionByID
@@ -844,7 +844,7 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::UI::Drawing::WindowAndDirectDraw::takeScreenshot
 # span 10: 186 functions with a .cpp, 0 without
 OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
-    OpenSHC::Synchrony::GameSynchronyState::compressOrCreateLengthPrefixedPacketUnk
+    OpenSHC::Synchrony::GameSynchronyState::compressPacket
     OpenSHC::Synchrony::GameSynchronyState::decompressTooLongPacketData
     OpenSHC::Synchrony::GameSynchronyState::countActiveHumanPlayers
     OpenSHC::Synchrony::GameSynchronyState::countOccupiedPlayerSlots
@@ -854,7 +854,7 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::GameSynchronyState::addPlayerToCurrentPlayerArray
     OpenSHC::Synchrony::GameSynchronyState::handleUnexpectedDPlayXResult
     OpenSHC::Synchrony::GameSynchronyState::checkAllPlayersReadyAndCleanupSlots
-    OpenSHC::Synchrony::GameSynchronyState::computeSomeHashOnUnitArray
+    OpenSHC::Synchrony::GameSynchronyState::computeUnitsHash
     OpenSHC::Synchrony::GameSynchronyState::renderDebugDataSplitInfo
     OpenSHC::Synchrony::GameSynchronyState::addChatMessageToDisplayList
     OpenSHC::Synchrony::GameSynchronyState::clearChatEvents
@@ -867,7 +867,7 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::GameSynchronyState::clearGameCommandEntry
     OpenSHC::Synchrony::GameSynchronyState::sendLongerDataSuchAsResync
     OpenSHC::Synchrony::GameSynchronyState::scheduleReceivedCommand
-    OpenSHC::Synchrony::GameSynchronyState::getCommandIDFromCommandSelectionStuff
+    OpenSHC::Synchrony::GameSynchronyState::selectDueGameCommands
     OpenSHC::Synchrony::GameSynchronyState::getGameCommandArrayIndex
     OpenSHC::Synchrony::GameSynchronyState::getPendingGameCommandsCount
     OpenSHC::Synchrony::GameSynchronyState::serializeOrDeserializeCommandParameter
@@ -889,7 +889,7 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::Commands::ClickCreatePlateau
     OpenSHC::Synchrony::Commands::ClickPlaceWall
     OpenSHC::Synchrony::Commands::ClickPlaceRockOrTree
-    OpenSHC::Synchrony::Commands::ClickRaiseLand2Unk
+    OpenSHC::Synchrony::Commands::ClickRaiseHillOrMountain
     OpenSHC::Synchrony::Commands::ClickPlaceBuilding
     OpenSHC::Synchrony::Commands::ClickDestroyBuilding
     OpenSHC::Synchrony::Commands::ClickRecruitUnit
@@ -898,7 +898,7 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::Commands::ClickChangeTaxes
     OpenSHC::Synchrony::Commands::ClickChangeRations
     OpenSHC::Synchrony::Commands::ClickGiveUnitsInstruction
-    OpenSHC::Synchrony::Commands::ClickSomethingWithDrawBridgeUnk
+    OpenSHC::Synchrony::Commands::ClickOpenOrCloseDrawbridge
     OpenSHC::Synchrony::Commands::ClickBuyOrSell
     OpenSHC::Synchrony::Commands::ClickDestroy
     OpenSHC::Synchrony::Commands::ClickPlaceSiegeTent
@@ -913,37 +913,37 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::Commands::SharePlayerName
     OpenSHC::Synchrony::Commands::SendResyncCharLayer
     OpenSHC::Synchrony::Commands::ResyncShortLayer
-    OpenSHC::Synchrony::Commands::ResyncStatus2
-    OpenSHC::Synchrony::Commands::ResetSyncStatusUnk
+    OpenSHC::Synchrony::Commands::ReportResyncFinished
+    OpenSHC::Synchrony::Commands::ResetSyncStatus
     OpenSHC::Synchrony::Commands::ClickRepairTower
     OpenSHC::Synchrony::Commands::CommandSpawnEntity
     OpenSHC::Synchrony::Commands::ClickUnitStance
     OpenSHC::Synchrony::Commands::ClickExtendRallyPoint
-    OpenSHC::Synchrony::Commands::SiegeEngineRelated
-    OpenSHC::Synchrony::Commands::TribeRelated1
+    OpenSHC::Synchrony::Commands::ClickSelectSiegeEngine
+    OpenSHC::Synchrony::Commands::SelectTribeUnits
     OpenSHC::Synchrony::Commands::ReleaseDogs
     OpenSHC::Synchrony::Commands::RemoveTowerSiegeEngine
     OpenSHC::Synchrony::Commands::DestroyWallOrPitch
     OpenSHC::Synchrony::Commands::DeselectUnit
     OpenSHC::Synchrony::Commands::TriggerRecalculationOfUnitSameTileLinkage
     OpenSHC::Synchrony::Commands::ResyncZone
-    OpenSHC::Synchrony::Commands::KickPlayerUnk
+    OpenSHC::Synchrony::Commands::KickPlayer
     OpenSHC::Synchrony::Commands::CommandSelectionReplenishAmmo
-    OpenSHC::Synchrony::Commands::BroadCastSyncRelatedStatus
+    OpenSHC::Synchrony::Commands::AcknowledgeResyncBatch
     OpenSHC::Synchrony::Commands::VoteKick_K_D_B_G_J
     OpenSHC::Synchrony::Commands::SyncPacketSizeAnnouncement
     OpenSHC::Synchrony::Commands::ShareAnnouncementWithHost
     OpenSHC::Synchrony::Commands::CloseModalDialogForEveryone
-    OpenSHC::Synchrony::Commands::SomePlayerNameUpdateCommand
-    OpenSHC::Synchrony::Commands::FlagsAndBraziersCommandUnk
+    OpenSHC::Synchrony::Commands::SharePlayerNameChange
+    OpenSHC::Synchrony::Commands::ClickRemoveFlagsAndBraziers
     OpenSHC::Synchrony::Commands::NotifyLaggingPlayer
-    OpenSHC::Synchrony::Commands::SomeKindOfMultiplayerPingUnk
+    OpenSHC::Synchrony::Commands::ShareLagNotification
     OpenSHC::Synchrony::Commands::ShareGameStatePartialHashes
     OpenSHC::Synchrony::Commands::ResyncStatusStart
     OpenSHC::Synchrony::Commands::SetUnitAssemblyPoint
     OpenSHC::Synchrony::Commands::StartSendingMapFile
     OpenSHC::Synchrony::Commands::StartReceivingMapFile
-    OpenSHC::Synchrony::Commands::MapSendingRelated
+    OpenSHC::Synchrony::Commands::AcknowledgeOrCancelMapPart
     OpenSHC::Synchrony::Commands::HostAnnounceRoundTable
     OpenSHC::Synchrony::Commands::AddAIPlayer
     OpenSHC::Synchrony::Commands::SendPlayerToPlayerRequestOrResponse
@@ -965,9 +965,9 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::GameSynchronyState::setupSkirmishLobby
     OpenSHC::Synchrony::GameSynchronyState::determineGameTicksToPerform
     OpenSHC::Synchrony::GameSynchronyState::transmitCommand
-    OpenSHC::Synchrony::GameSynchronyState::sendSomeMultiplayerSyncMessageWithType
+    OpenSHC::Synchrony::GameSynchronyState::sendMatchTimeSyncPacket
     OpenSHC::Synchrony::GameSynchronyState::processSyncPacket
-    OpenSHC::Synchrony::GameSynchronyState::sendSyncPacket126
+    OpenSHC::Synchrony::GameSynchronyState::sendPingPacket
     OpenSHC::Synchrony::GameSynchronyState::computeAndSetLatencyInformation
     OpenSHC::Synchrony::Commands::MemCopyFromParameter
     OpenSHC::Synchrony::GameSynchronyState::renderDebugDataNetwork
@@ -978,7 +978,7 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::Commands::TriggerLobbyPlayerInformationRefresh
     OpenSHC::Synchrony::Commands::ClickTauntOrChat
     OpenSHC::Synchrony::Commands::AutoSaveTriggered
-    OpenSHC::Synchrony::Commands::SetPlayerNameUnk
+    OpenSHC::Synchrony::Commands::ShareMultiplayerSaveToLoad
     OpenSHC::Synchrony::Commands::CommandLoadMapHeader
     OpenSHC::Synchrony::Commands::SubmitMSVMapIndexAndProperties
     OpenSHC::Synchrony::Commands::ResyncChimp
@@ -986,7 +986,7 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::Commands::SendResyncVeg
     OpenSHC::Synchrony::Commands::SendResyncTribe
     OpenSHC::Synchrony::Commands::SendResyncPlayerData
-    OpenSHC::Synchrony::Commands::SendResyncUnknown
+    OpenSHC::Synchrony::Commands::SendResyncMapAndTimeState
     OpenSHC::Synchrony::Commands::SendResyncEntity
     OpenSHC::Synchrony::Commands::SendResyncIntLayer
     OpenSHC::Synchrony::Commands::DestroyPlayer
@@ -994,7 +994,7 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::Commands::ResyncTeleClimb
     OpenSHC::Synchrony::Commands::ResyncPitch
     OpenSHC::Synchrony::Commands::CommandSwitchTeams
-    OpenSHC::Synchrony::Commands::SyncRelatedSomething
+    OpenSHC::Synchrony::Commands::AnnounceResyncBatch
     OpenSHC::Synchrony::Commands::SendQuitGameQuestion
     OpenSHC::Synchrony::Commands::ShareQuitGameVote
     OpenSHC::Synchrony::Commands::VoteKick_SEND_L_E_C_A_F_H_ZAP
@@ -1032,27 +1032,27 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
 # span 11: 38 functions with a .cpp, 0 without
 OpenSHC::UI::DisplayElements::FindDisplayElementWithID
     OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay
-    OpenSHC::UI::DisplayElements::ActivateGameSpeedAndResourceLackDisplayElementUnk
-    OpenSHC::UI::DisplayElements::TogglePlayerPingDisplayElementUnk
+    OpenSHC::UI::DisplayElements::ShowDisplayElementForDuration
+    OpenSHC::UI::DisplayElements::ToggleDisplayElementUnlimited
     OpenSHC::UI::DisplayElements::GetIfDisplayElementStateNotZero
-    OpenSHC::UI::DisplayElements::RenderDisplayElementsUnk
+    OpenSHC::UI::DisplayElements::RenderActiveDisplayElements
     OpenSHC::UI::DisplayElements::RenderInGameChatDisplayElement
     OpenSHC::UI::DisplayElements::RenderResourceMissing1DisplayElement
     OpenSHC::UI::DisplayElements::RenderResourceMissing2DisplayElement
     OpenSHC::UI::DisplayElements::RenderDebugNumbersDisplayElement
-    OpenSHC::UI::DisplayElements::RenderUnknownDisplayElement7
-    OpenSHC::UI::DisplayElements::RenderSomeMissionNumberUnkDisplayElement9
+    OpenSHC::UI::DisplayElements::RenderAIAttackRecomputeTimeDisplayElement
+    OpenSHC::UI::DisplayElements::RenderMissionNumberDisplayElement
     OpenSHC::UI::DisplayElements::RenderNoTreeGrowthTextDisplayElement
     OpenSHC::UI::DisplayElements::RenderInGameWinDefeatWindowDisplayElement
     OpenSHC::UI::DisplayElements::RenderMissionWinDefeatBannerDisplayElement
-    OpenSHC::UI::DisplayElements::RenderSomeMultiplayerInfoUnkDisplayElement19
+    OpenSHC::UI::DisplayElements::RenderConnectionLostResyncDisplayElement
     OpenSHC::UI::DisplayElements::RenderPlayerInfoOnHoverDisplayElement
     OpenSHC::UI::DisplayElements::RenderGameSpeedTextDisplayElement
-    OpenSHC::UI::DisplayElements::RenderUnknownDisplayElement25
+    OpenSHC::UI::DisplayElements::RenderPlayerSkirmishPointsDisplayElement
     OpenSHC::UI::DisplayElements::RenderPeopleLeftToPlaceDisplayElement
     OpenSHC::UI::MenuModalComposition::renderMenuModal
     OpenSHC::UI::MenuItems::OverlaySlider::MenuItemActionHandler_OverlaySlider_Deselect
-    OpenSHC::UI::MenuItems::UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_DeselectUnk
+    OpenSHC::UI::MenuItems::UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_CloseOnClickOutside
     OpenSHC::UI::MenuItems::UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_Options
     OpenSHC::UI::MenuItems::SendReceiveMap::MenuItemActionHandler_SendReceiveMap_Main
     OpenSHC::UI::MenuItems::Allies::MenuItemActionHandler_Allies_Main
@@ -1063,10 +1063,10 @@ OpenSHC::UI::DisplayElements::FindDisplayElementWithID
     OpenSHC::UI::MenuModals::AiLordSelect::MenuModalRenderFunction_AiLordSelect
     OpenSHC::UI::MenuModals::Roundtable::MenuModalRenderFunction_Roundtable
     OpenSHC::UI::DisplayElements::RenderAndPlayKeepAndGranaryPlacementInfoDisplayElement
-    OpenSHC::UI::DisplayElements::RenderPlayerPingUnkDisplayElement22
+    OpenSHC::UI::DisplayElements::RenderPlayerPingDisplayElement
     OpenSHC::UI::DisplayElements::RenderGamePausedTextDisplayElement
     OpenSHC::UI::DisplayElements::RenderTimeUntilVictoryDisplayElement
-    OpenSHC::UI::DisplayElements::RenderNoRushDisplayElementUnk
+    OpenSHC::UI::DisplayElements::RenderNoRushDisplayElement
     OpenSHC::UI::DisplayElements::RenderTimeUntilDefeatDisplayElement
 # span 12: 30 functions with a .cpp, 0 without
 OpenSHC::AI::AICState::getCurrentDesiredAttackRaidUnitCount
@@ -1103,13 +1103,13 @@ OpenSHC::AI::AICState::getCurrentDesiredAttackRaidUnitCount
 OpenSHC::Rendering::ViewportRenderState::resetBatchedRender
     OpenSHC::Rendering::ViewportRenderState::renderAssassinClimbingOverlay
     OpenSHC::Rendering::ViewportRenderState::scheduleUnitForBatchedRendering
-    OpenSHC::Rendering::ViewportRenderState::renderGmOverlayBuilding2
+    OpenSHC::Rendering::ViewportRenderState::renderBuildingStatusIconsAndCracks
     OpenSHC::Rendering::ViewportRenderState::renderBuildingAnimation
     OpenSHC::Rendering::ViewportRenderState::renderGmOverlayBuilding
     OpenSHC::Rendering::ViewportRenderState::updateWaterAnimationFrames
     OpenSHC::Rendering::ViewportRenderState::assignRandomTiles
     OpenSHC::Rendering::ViewportRenderState::setViewportBasedOnMapSize
-    OpenSHC::Rendering::ViewportRenderState::setupMouseTileXY2
+    OpenSHC::Rendering::ViewportRenderState::setupMouseTileXYFromFlatTile
     OpenSHC::Rendering::ViewportRenderState::setupMouseTileXY
     OpenSHC::Rendering::ViewportRenderState::focusOnTile
     OpenSHC::Rendering::ViewportRenderState::computeMouseTileFromScreenPosition
@@ -1118,7 +1118,7 @@ OpenSHC::Rendering::ViewportRenderState::resetBatchedRender
     OpenSHC::Rendering::ViewportRenderState::renderDebugDataMousePointing
     OpenSHC::Rendering::ViewportRenderState::setupViewport
     OpenSHC::Rendering::ViewportRenderState::resetupViewport
-    OpenSHC::Rendering::ViewportRenderState::resetupViewportThunk
+    OpenSHC::Rendering::ViewportRenderState::resetupViewportAtCurrentZoom
     OpenSHC::Rendering::ViewportRenderState::renderUnits
     OpenSHC::Rendering::ViewportRenderState::updateBuildingPreviewPosition
     OpenSHC::Rendering::ViewportRenderState::saveFocusTileAndCenterPreview
@@ -1143,9 +1143,9 @@ OpenSHC::AI::AIVState::findAppropriateGridLocationForBuilding
 OpenSHC::Map::LandscapeState::getValueFrom0UpTo3ForTreeTypeAndTreeStage
     OpenSHC::Map::LandscapeState::clearRocksAndTrees
     OpenSHC::Map::LandscapeState::createTree
-    OpenSHC::Map::LandscapeState::setTreeStageRelatedValues
+    OpenSHC::Map::LandscapeState::resetTreeWoodAndHealthForStage
     OpenSHC::Map::LandscapeState::removeTree
-    OpenSHC::Map::LandscapeState::setCurrentTimeOnSomeTrees
+    OpenSHC::Map::LandscapeState::resetTreeAnimationTimes
     OpenSHC::Map::LandscapeState::createRock
     OpenSHC::Map::LandscapeState::removeRock
     OpenSHC::Map::LandscapeState::lightUpTree
@@ -1157,22 +1157,22 @@ OpenSHC::Map::LandscapeState::getValueFrom0UpTo3ForTreeTypeAndTreeStage
     OpenSHC::Map::Trees::UpdateCycad
     OpenSHC::Map::Trees::UpdatePricklyPear
     OpenSHC::Map::LandscapeState::getRandomRockImageOffset
-    OpenSHC::Map::Rocks::UpdateRockFunc1
-    OpenSHC::Map::Rocks::UpdateRockFunc2
-    OpenSHC::Map::Rocks::UpdateRockFunc3
-    OpenSHC::Map::Rocks::UpdateRockFunc4
-    OpenSHC::Map::Rocks::UpdateRockFunc5
-    OpenSHC::Map::Rocks::UpdateRockFunc6
-    OpenSHC::Map::Rocks::UpdateRockFunc7
-    OpenSHC::Map::Rocks::UpdateRockFunc8
-    OpenSHC::Map::Rocks::UpdateRockFunc9
-    OpenSHC::Map::Rocks::UpdateRockFunc10
-    OpenSHC::Map::Rocks::UpdateRockFunc11
-    OpenSHC::Map::Rocks::UpdateRockFunc12
-    OpenSHC::Map::Rocks::UpdateRockFunc13
-    OpenSHC::Map::Rocks::UpdateRockFunc14
-    OpenSHC::Map::Rocks::UpdateRockFunc15
-    OpenSHC::Map::Rocks::UpdateRockFunc16
+    OpenSHC::Map::Rocks::UpdateRock1x1A
+    OpenSHC::Map::Rocks::UpdateRock1x1B
+    OpenSHC::Map::Rocks::UpdateRock1x1C
+    OpenSHC::Map::Rocks::UpdateRock1x1D
+    OpenSHC::Map::Rocks::UpdateRock2x2A
+    OpenSHC::Map::Rocks::UpdateRock2x2B
+    OpenSHC::Map::Rocks::UpdateRock2x2C
+    OpenSHC::Map::Rocks::UpdateRock2x2D
+    OpenSHC::Map::Rocks::UpdateRock3x3A
+    OpenSHC::Map::Rocks::UpdateRock3x3B
+    OpenSHC::Map::Rocks::UpdateRock3x3C
+    OpenSHC::Map::Rocks::UpdateRock3x3D
+    OpenSHC::Map::Rocks::UpdateRock4x4A
+    OpenSHC::Map::Rocks::UpdateRock4x4B
+    OpenSHC::Map::Rocks::UpdateRock4x4C
+    OpenSHC::Map::Rocks::UpdateRock4x4D
     OpenSHC::Map::LandscapeState::getTreeGrowthTargetStage
     OpenSHC::Map::LandscapeState::setTreeSpreadInterval
     OpenSHC::Map::LandscapeState::ageFourFifthsOfGrowingTrees
@@ -1187,10 +1187,10 @@ OpenSHC::Map::LandscapeState::getValueFrom0UpTo3ForTreeTypeAndTreeStage
     OpenSHC::Map::LandscapeState::selectClosestAppleTree
     OpenSHC::Map::LandscapeState::resetWind
     OpenSHC::Map::LandscapeState::updateWind
-    OpenSHC::Map::Trees::VersionUpgradeFixTrees2
-    OpenSHC::Map::Rocks::VersionUpgradeRemoveCertainRockTypesUnk
+    OpenSHC::Map::Trees::VersionUpgradeFixFruitTreeOriginsAndSpacing
+    OpenSHC::Map::Rocks::VersionUpgradeRemoveOrphanedRocks
     OpenSHC::Map::Trees::VersionUpgradeOfCertainTypes
-    OpenSHC::Map::Rocks::UpgradeRemoveRocksBeyond1000
+    OpenSHC::Map::Rocks::VersionUpgradeClearRocks2000To3999
     OpenSHC::Map::LandscapeState::LandscapeState
     OpenSHC::Map::LandscapeState::updateTreeStage
 # span 16: 200 functions with a .cpp, 0 without
@@ -1201,7 +1201,7 @@ OpenSHC::Map::TileMapState::setupLogicalMapBorders
     OpenSHC::Map::TileMapState::toggleFlatView
     OpenSHC::Map::TileMapState::noop1
     OpenSHC::Map::TileMapState::setMapRotation
-    OpenSHC::Map::TileMapState::updateLogicalTileMapRelatedSections
+    OpenSHC::Map::TileMapState::updateLogicAndMiscDisplayLayers
     OpenSHC::Map::TileMapState::rebuildShowHiLayerFromHeights
     OpenSHC::Map::TileMapState::computeTileLuminescence
     OpenSHC::Map::TileMapState::increaseHeightForTunnelSingleTile
@@ -1266,10 +1266,10 @@ OpenSHC::Map::TileMapState::setupLogicalMapBorders
     OpenSHC::Map::TileMapState::isCliffDropInDirection
     OpenSHC::Map::TileMapState::computeClimbRampRotation
     OpenSHC::Map::TileMapState::updateGFXLayers
-    OpenSHC::Map::TileMapState::updateMacroLayerRelated
-    OpenSHC::Map::TileMapState::updateMacroLayerRelated2
+    OpenSHC::Map::TileMapState::updateTerrainMacroTiles
+    OpenSHC::Map::TileMapState::updateSeaMacroTiles
     OpenSHC::Map::TileMapState::setBitFlagBasedOnWallTowerGatehouseOrKeep
-    OpenSHC::Map::TileMapState::returnSomeHeight
+    OpenSHC::Map::TileMapState::getTileHeightIncludingObstacles
     OpenSHC::Map::TileMapState::getTotalHeightAtTile
     OpenSHC::Map::TileMapState::getTotalHeightAt
     OpenSHC::Map::TileMapState::getHeightAtTileIncludingOwnersBuildings
@@ -1312,17 +1312,17 @@ OpenSHC::Map::TileMapState::setupLogicalMapBorders
     OpenSHC::UI::HoveredState::clearHoveredState
     OpenSHC::UI::HoveredState::clearInvalidatedHoverStates
     OpenSHC::UI::HoveredState::createHoverStateElement
-    OpenSHC::Map::TileMapState::spreadFlagPlacementAlgorithm
-    OpenSHC::Map::TileMapState::spreadBrazierPlacementAlgorithm
+    OpenSHC::Map::TileMapState::hasOwnFlagOrBrazierNearby
+    OpenSHC::Map::TileMapState::removeOwnFlagsAndBraziersNearby
     OpenSHC::Map::UpgradeMapLogicToVersion_125
-    OpenSHC::Map::UpgradeMapLogicToVersion_Unknown1
-    OpenSHC::Map::UpgradeMapLogicToVersion_Unknown2
+    OpenSHC::Map::UpgradeMapLogicClearStaleRaisedGatehouseFlags
+    OpenSHC::Map::UpgradeMapLogicRemoveFlatStairs
     OpenSHC::Map::UpgradeMapLogicToVersion_128
     OpenSHC::Map::UpgradeMapLogicToVersion_102
     OpenSHC::Map::UpgradeMapLogicToVersion_120
     OpenSHC::Map::UpgradeMapLogicToVersion_145
     OpenSHC::Map::UpgradeMapLogicToVersion_147
-    OpenSHC::Map::UpgradeMapLogicToVersion_Unknown3
+    OpenSHC::Map::UpgradeMapLogicCompleteDugMoats
     OpenSHC::Map::TileMapState::forceFullTileMapRedraw
     OpenSHC::Map::TileMapState::useEraserBrush
     OpenSHC::Map::TileMapState::updateShowHiLayerOrResetChangedLayer
@@ -1374,7 +1374,7 @@ OpenSHC::Map::TileMapState::setupLogicalMapBorders
     OpenSHC::Map::TileMapState::removeMoat
     OpenSHC::Map::TileMapState::updatePitchDitches
     OpenSHC::Map::TileMapState::placePitchDitch
-    OpenSHC::Map::TileMapState::updateGameRelatedValue
+    OpenSHC::Map::TileMapState::updateSignpostNoBuildDistanceGrowth
     OpenSHC::Map::WallAndPitchState::confirmAndQueueDestructionCommand
     OpenSHC::UI::HoveredState::HoveredState
     OpenSHC::UI::HoveredState::calculateHoveredTile
@@ -1416,7 +1416,7 @@ OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
     OpenSHC::Map::Units::TroopValueState::decideAndExecuteTribeAttackAction
     OpenSHC::Map::Units::TroopValueState::moveTribeToNearbyGatehouse
     OpenSHC::Map::Units::TroopValueState::moveTowardsParticularUnits
-    OpenSHC::Map::Units::TroopValueState::decrementTileMap1104
+    OpenSHC::Map::Units::TroopValueState::decayTileMap1104Slice
     OpenSHC::Map::Units::TroopValueState::TroopValueState
     OpenSHC::Map::Units::TroopValueState::advanceAttackWaveStaging
     OpenSHC::Map::Units::TroopValueState::updateActiveAttackWaveState
@@ -1432,7 +1432,7 @@ OpenSHC::Map::WildlifeState::floodFillField13FromCell
     OpenSHC::Map::WildlifeState::floodFillField20FromCell
     OpenSHC::Map::WildlifeState::findAndSetNewRallyPointForDeerAndLions
     OpenSHC::Map::WildlifeState::buildRallyPointPathForTribe
-    OpenSHC::Map::WildlifeState::hasAdjacentCellWithField24Or25
+    OpenSHC::Map::WildlifeState::hasCardinalNeighbourInCastleArea
     OpenSHC::Map::WildlifeState::isAttackStagingCandidateCell
     OpenSHC::Map::WildlifeState::floodFillZoneProximityFromCell
     OpenSHC::Map::WildlifeState::floodFillCasDisFromSignpost
@@ -1476,10 +1476,10 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::UpdateSiegeTent
     OpenSHC::Map::Units::UnitsState::setRandomNumberOnCows
     OpenSHC::Map::Units::UnitsState::setMissionNumberSpecificLord
-    OpenSHC::Map::Units::UpdateBurningAnimal1
-    OpenSHC::Map::Units::UpdateBurningAnimal2
-    OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
-    OpenSHC::Map::Units::ConsiderHavingABreakNowUnk
+    OpenSHC::Map::Units::UpdateBurningAnimalBig
+    OpenSHC::Map::Units::UpdateBurningAnimalSmall
+    OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage
+    OpenSHC::Map::Units::ConsiderHavingABreakNow
     OpenSHC::Map::Units::SetStateToFreetimeWalking
     OpenSHC::Map::Units::CheckUnitProductionPaused
     OpenSHC::Map::Units::ComputeGoodsProduced
@@ -1514,7 +1514,7 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::UnitsState::saveUnitStateBeforeInterruption
     OpenSHC::Map::Units::UnitsState::despawnUnreachableUnit
     OpenSHC::Map::Units::UnitsState::updateMicroPosition
-    OpenSHC::Map::Units::UnitsState::adjustUnitMapOrientationRelatedPositionBasedOnMapOrientationCorrectedFacingDirection
+    OpenSHC::Map::Units::UnitsState::stepMicroPositionAlongFacingDirection
     OpenSHC::Map::Units::UnitsState::applyTunnelDamageAlongPathPlan
     OpenSHC::Map::Units::UnitsState::stopUnitIfNextToTarget
     OpenSHC::Map::Units::UnitsState::isWorkplaceBuildingOnAdjacentTile
@@ -1595,7 +1595,7 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::UnitsState::findClosestEnemyByAreaAndRange
     OpenSHC::Map::Units::UnitsState::tryAttackUnitID
     OpenSHC::Map::Units::UnitsState::setTowerSiegeEngineToIdle
-    OpenSHC::Map::Units::UnitsState::setAIControlStatusTo100000
+    OpenSHC::Map::Units::UnitsState::holdBackAllAIPlayers
     OpenSHC::Map::Units::UnitsState::getUnitStateTextParameterAndResourceType
     OpenSHC::Map::Units::UnitsState::getPeasantGmID
     OpenSHC::Map::Units::UnitsState::chooseHusbandAndWife
@@ -1606,11 +1606,11 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::UnitsState::getLivingSelectableUnit
     OpenSHC::Map::Units::UnitsState::renderDebugDataUnitData
     OpenSHC::Map::Units::UpgradeMapUnitsTo_117
-    OpenSHC::Map::Units::UpgradeMapUnitsTo_UnknownVersion2
+    OpenSHC::Map::Units::UpgradeMapUnitsRefreshMeleeAndBaseHealth
     OpenSHC::Map::Units::UpgradeMapUnitsTo_114
     OpenSHC::Map::Units::UpgradeMapUnitsTo_112
     OpenSHC::Map::Units::UpgradeMapUnitsTo_100
-    OpenSHC::Map::Units::UpgradeMapUnitsTo_UnknownVersion1
+    OpenSHC::Map::Units::UpgradeMapUnitsRefreshTypeProperties
     OpenSHC::Map::Units::UpgradeMapUnitsAttackTileLogicTo_122
     OpenSHC::Map::Units::UpgradeMapUnitsTo_130
     OpenSHC::Map::Units::UpgradeMapUnitsTo_149
@@ -1626,7 +1626,7 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::UpdateBurningMan
     OpenSHC::Map::Units::UpdateCamel
     OpenSHC::Map::Units::UpdateShield
-    OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
+    OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreak
     OpenSHC::Map::Units::UnitsState::getEnemyUnitIDNearby
     OpenSHC::Map::Units::UnitsState::prepareProjectileTarget
     OpenSHC::Map::Units::UnitsState::harassBuildingsWithSiegeAI
@@ -1774,16 +1774,16 @@ OpenSHC::Map::Units::UpdateHorseArcher
 OpenSHC::Map::Buildings::UpdateQuarry
     inline OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
 OpenSHC::Map::Units::TroopValueState::recomputeAttackInfo
-    OpenSHC::Map::Navigation::PathFindingState::updateAIZoneWithFloodFill0x20
+    OpenSHC::Map::Navigation::PathFindingState::markWideAttackSpotSurroundings
     OpenSHC::Map::Units::TroopValueState::attackInfoHasArch2Building
     OpenSHC::Map::Units::TroopValueState::attackInfoHasHigh2Building
     OpenSHC::Map::Units::TroopValueState::getTileInTargetedBuildingTiles
 OpenSHC::Map::Entities::IgniteFireAtMiniTile
     OpenSHC::Map::Entities::EntityState::getFireEntityIDAtTile
 OpenSHC::UI::Credits::ProcessCreditsScriptCommands
-    OpenSHC::UI::Credits::InsertElementIntoAnArrayAt_ec0348
-    OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_3
-    OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_2
+    OpenSHC::UI::Credits::AddCreditsImageOrBoxElement
+    OpenSHC::UI::Credits::AddCreditsHoverImageElement
+    OpenSHC::UI::Credits::AddCreditsTextElement
 OpenSHC::Map::TileMapState::checkBuildingCanBePlacedHere
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand
@@ -1805,7 +1805,7 @@ OpenSHC::Game::GameStateStructures::spawnPoisonCloudsAroundBuilding
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Entities::AFireSpreadFunction
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Entities::SomeFireSpreadFunction
+OpenSHC::Map::Entities::IgniteBoilingOilFire
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Entities::EntityState::processEntityHitBuildingOrUnit
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
@@ -1823,7 +1823,7 @@ OpenSHC::Map::Navigation::PathFindingState::budgetFloodFillOnCertainPathLayer
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::canNavigateFunctionReturnsArea
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::certainDamageToUnitsUnk
+OpenSHC::Map::Navigation::PathFindingState::damageEnemyUnitsWithinRadius
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::computeNextRallyPointDestination
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
@@ -1831,7 +1831,7 @@ OpenSHC::Map::Navigation::PathFindingState::findAIZoneWithFlags
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::findAppropriateLocationForSiegeTent
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::findArcherRelatedAttackInfoIndex
+OpenSHC::Map::Navigation::PathFindingState::findNearestFreeArcherPoint
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::findBestAdjacentClimbTileToTarget
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
@@ -1861,17 +1861,17 @@ OpenSHC::Map::Navigation::PathFindingState::isSignPostWithinDistance
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::isTileInRangeOfKeepRange
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::pathfindingForAttacksUnk
+OpenSHC::Map::Navigation::PathFindingState::collectBuildingAttackDestinations
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::pathFindingWithBuildingsIncluded
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::raiseLand2
+OpenSHC::Map::Navigation::PathFindingState::raiseLandInConnectedRadius
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::traceAndCommitPathPlan
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::tracePathPlanToDestinationViaUnoccupiedTiles
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::updateAIZoneWithFloodFill0x20
+OpenSHC::Map::Navigation::PathFindingState::markWideAttackSpotSurroundings
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::TileMapState::computeTileCliffEdgeFlags
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
@@ -1885,7 +1885,7 @@ OpenSHC::Map::TileMapState::setXYBasedOnMoatID
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::TileMapState::storeMinAndMaxHeightOfArea
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::TileMapState::updateMacroLayerRelated2
+OpenSHC::Map::TileMapState::updateSeaMacroTiles
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Units::TribesState::findRecentOrSignpostSpawnLocation
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
@@ -1927,29 +1927,29 @@ OpenSHC::Map::Navigation::PathFindingState::findNoTreeInRange
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::findOwnedGatehouse
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::findSomeSuitableLocationUnk
+OpenSHC::Map::Navigation::PathFindingState::isEnemyStructureWithinDistance
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::findSuitableSpawnLocationUnk
+OpenSHC::Map::Navigation::PathFindingState::findLinkageBasedPathThroughFreeTiles
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::findWalkableTileThatDoesNotContainUnit
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::isOpponentBuildingInRange
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::pathFindingDeerAndLionsUnk
+OpenSHC::Map::Navigation::PathFindingState::findNearbyTileInArea
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::pathFindingRelated
+OpenSHC::Map::Navigation::PathFindingState::findNearbyTileWithLowestPathCost
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::pathfindingRelated49ff20
+OpenSHC::Map::Navigation::PathFindingState::findReachableTileAtCastleDistance
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::pathFindingToAttackCastleIncludingMoat
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::pathPlanningForTribe
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::recomputeALGPathFindingTileMapUnk
+OpenSHC::Map::Navigation::PathFindingState::floodFillAIInfoLayerFlag
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::setupBabyTreeLocationInfo
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
-OpenSHC::Map::Navigation::PathFindingState::spreadAlgorithmForFlagsAndBraziersUnk
+OpenSHC::Map::Navigation::PathFindingState::findOrRemoveOwnFlagsAndBraziersNearby
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Navigation::PathFindingState::updateUnitDeathHeatmapIn3SpacesAroundTile
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid

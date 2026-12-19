@@ -24,7 +24,7 @@ namespace Map {
             this->entityArray[entityID].targetY = targetY;
             this->entityArray[entityID].targetZ = targetZ;
             this->entityArray[entityID].heightDifference = targetZ - height;
-            DAT_DirectionAlgorithmState.somethingWithProjectileDistance(x, y, targetX, targetY);
+            DAT_DirectionAlgorithmState.calculateProjectileOrientation(x, y, targetX, targetY);
             this->entityArray[entityID].orientation = DAT_DirectionAlgorithmState.orientation;
             this->initializeProjectileVelocities(entityID, x, y, height, targetX, targetY, targetZ);
         }

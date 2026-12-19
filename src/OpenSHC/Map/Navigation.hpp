@@ -14,11 +14,11 @@ namespace Map {
 
         int __cdecl CalcApproxEuclideanDistance(int param_1, int param_2, int param_3, int param_4);
 
-        void __cdecl UpdateClimbDataState01();
+        void __cdecl UpdateClimbDataLadder();
 
-        void __cdecl UpdateClimbDataState03();
+        void __cdecl UpdateClimbDataGatehouseLarge();
 
-        void __cdecl UpdateClimbDataState04();
+        void __cdecl UpdateClimbDataGatehouseSmall();
 
         void __cdecl UpdateClimbDataState05();
 

@@ -123,8 +123,8 @@ namespace Map {
             DAT_UnitsState.units[unitID].forceShotPending = false;
             // `> -1`, not `>= 0`: the original compares with -1
             if (target > -1) {
-                int distance = DAT_EntityState.arrowShootingRelated(DAT_UnitsState.units[unitID].microXPosition,
-                    DAT_UnitsState.units[unitID].microYPosition,
+                int distance = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
+                    DAT_UnitsState.units[unitID].microXPosition, DAT_UnitsState.units[unitID].microYPosition,
                     DAT_UnitsState.units[unitID].terrainOrClimbHeight + 45
                         + DAT_UnitsState.units[unitID].buildingHeight,
                     DAT_UnitsState.units[target].microXPosition, DAT_UnitsState.units[target].microYPosition,

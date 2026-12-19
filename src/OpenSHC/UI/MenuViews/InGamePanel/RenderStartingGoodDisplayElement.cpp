@@ -93,12 +93,12 @@ namespace UI {
                         posY + 5, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
                 } else if (goodsPopupState == 1) {
                     // "Starting goods"
-                    DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_STARTUP, 0, posX, posY + 30,
-                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(OpenSHC::DE::SHCDE::TEXT_STARTUP, 0,
+                        posX, posY + 30, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE);
                 } else if (goodsPopupState == 2) {
                     // "Captured goods"
-                    DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_STARTUP, 2, posX, posY + 30,
-                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(OpenSHC::DE::SHCDE::TEXT_STARTUP, 2,
+                        posX, posY + 30, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE);
                 }
                 // the slot is read again after the text calls, as the original does
                 int const scrolledPlayerSlotID = DAT_GameSynchronyState.currentPlayerSlotID;
@@ -139,7 +139,7 @@ namespace UI {
                                 .height
                             / 2)
                         + goodsRowY + 12 + posY);
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].startResources[goodIndex],
                     posX + 30,
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].textYOffset + goodsRowY

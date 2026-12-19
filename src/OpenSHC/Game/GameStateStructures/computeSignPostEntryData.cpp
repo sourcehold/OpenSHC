@@ -18,9 +18,10 @@ namespace Game {
         for (int signpostID = 0; signpostID < 8; ++signpostID) {
             if (this->mapAndTime.signpostEntryData[signpostID].x != 0
                 || this->mapAndTime.signpostEntryData[signpostID].y != 0) {
-                DAT_PathFindingState.findSuitableSpawnLocationUnk(this->mapAndTime.signpostEntryData[signpostID].x,
-                    this->mapAndTime.signpostEntryData[signpostID].y, -1, -1, 1000000, 0);
-                DAT_PathFindingState.storeDestinationOptionsUnk(signpostID);
+                DAT_PathFindingState.findLinkageBasedPathThroughFreeTiles(
+                    this->mapAndTime.signpostEntryData[signpostID].x, this->mapAndTime.signpostEntryData[signpostID].y,
+                    -1, -1, 1000000, 0);
+                DAT_PathFindingState.storeSpacedMoveDestinationsForSignpost(signpostID);
             }
         }
     }

@@ -128,7 +128,7 @@ namespace Map {
                     tileIndex = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
-                        if (DAT_PathFindingState.isEnemyTooCloseUnk(
+                        if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                                 playerID, this->buildingX + x, this->buildingY + y, 3)) {
                             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                             this->buildingPlacementFail = BPFS_BLOCKED;
@@ -190,7 +190,7 @@ namespace Map {
                     tileIndex = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
-                        if (DAT_PathFindingState.isEnemyTooCloseUnk(
+                        if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                                 playerID, this->buildingX + x, this->buildingY + y, distance)) {
                             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                             siteClear = FALSE;
@@ -251,7 +251,7 @@ namespace Map {
                     tileIndex = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
-                        if (DAT_PathFindingState.isEnemyTooCloseUnk(
+                        if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                                 playerID, this->buildingX + x, this->buildingY + y, 3)) {
                             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                             this->buildingPlacementFail = BPFS_BLOCKED;
@@ -269,7 +269,7 @@ namespace Map {
                     tileIndex = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
-                        if (DAT_PathFindingState.isEnemyTooCloseUnk(
+                        if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                                 playerID, this->buildingX + x, this->buildingY + y, distance)) {
                             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                             noEnemyNearby = FALSE;
@@ -291,7 +291,7 @@ namespace Map {
                 tileIndex = 0;
                 do {
                     this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
-                    if (DAT_PathFindingState.findSomeSuitableLocationUnk(
+                    if (DAT_PathFindingState.isEnemyStructureWithinDistance(
                             playerID, this->buildingX + x, this->buildingY + y, 2)) {
                         this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                         this->buildingPlacementFail = BPFS_BLOCKED;

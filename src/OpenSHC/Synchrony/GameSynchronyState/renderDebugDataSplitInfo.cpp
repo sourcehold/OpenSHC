@@ -45,18 +45,18 @@ namespace Synchrony {
         // "Total split data items:  "
         DAT_TextManagerObject.renderTextToScreen(s_Total_split_data_items__005a71e8, left, y + 28, Text::TTA_LEFT,
             Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-        DAT_TextManagerObject.renderNumberToScreen2(
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
             this->totalSplitDataItems, left + 10, y + 28, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
         if (this->splinterType == 0) {
             // "Total split chimps:  "
             DAT_TextManagerObject.renderTextToScreen(s_Total_split_chimps__005a71d0, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->totalSplitChimps, left + 10, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             // "First split chimp:  "
             DAT_TextManagerObject.renderTextToScreen(s_First_split_chimp__005a71b8, left + 200, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->firstSplitChimps, left + 210, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             // The first ten unit hashes of players 1 and 2, red where they differ.
             // The column lives only here and steps after the unit, in the for header: other forms swap y and the
@@ -69,43 +69,43 @@ namespace Synchrony {
                 } else {
                     color = Rendering::Colors::COL_0000FF;
                 }
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     this->HASH_Units[1][unit], column, y + 70, Text::TTA_LEFT, color, 18, FALSE, 0);
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     this->HASH_Units[2][unit], column, y + 84, Text::TTA_LEFT, color, 18, FALSE, 0);
             }
         } else if (this->splinterType == 1) {
             // "Total split structures:  "
             DAT_TextManagerObject.renderTextToScreen(s_Total_split_structures__005a719c, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(this->totalSplitStructures, left + 10, y + 42, Text::TTA_LEFT,
-                Rendering::Colors::COL_0080FF, 18, TRUE, 0);
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(this->totalSplitStructures, left + 10, y + 42,
+                Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             // "First split structure:  "
             DAT_TextManagerObject.renderTextToScreen(s_First_split_structure__005a7180, left + 200, y + 42,
                 Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(this->firstSplitStructures, left + 210, y + 42, Text::TTA_LEFT,
-                Rendering::Colors::COL_0080FF, 18, TRUE, 0);
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(this->firstSplitStructures, left + 210, y + 42,
+                Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
         } else if (this->splinterType == 2) {
             // "Total split veg:  "
             DAT_TextManagerObject.renderTextToScreen(
                 s_Total_split_veg__005a716c, left, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->totalSplitVeg, left + 10, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             // "First split veg:  "
             DAT_TextManagerObject.renderTextToScreen(s_First_split_veg__005a7158, left + 200, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->firstSplitVeg, left + 210, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
         } else if (this->splinterType == 3) {
             // "Total split tribes:  "
             DAT_TextManagerObject.renderTextToScreen(s_Total_split_tribes__005a7140, left, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->totalSplitTribes, left + 10, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             // "First split tribe:  "
             DAT_TextManagerObject.renderTextToScreen(s_First_split_tribe__005a7128, left + 200, y + 42, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 this->firstSplitTribe, left + 210, y + 42, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
         } else if (this->splinterType == 4) {
             // "Total split players:  "

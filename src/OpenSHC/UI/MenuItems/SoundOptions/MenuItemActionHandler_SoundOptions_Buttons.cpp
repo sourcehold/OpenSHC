@@ -22,11 +22,11 @@ namespace UI {
             case OpenSHC::UI::Enums::SMCT_TOGGLE_SOUND_ACTIVEUnk:
                 if (DAT_MenuTextInputState.DAT_SoundActiveMenuVar) {
                     DAT_MenuTextInputState.DAT_SoundActiveMenuVar = FALSE;
-                    DAT_SoundSystemState.deactivateSoundFromMenuFuncUnk();
+                    DAT_SoundSystemState.disableSound();
                     return;
                 }
                 DAT_MenuTextInputState.DAT_SoundActiveMenuVar = TRUE;
-                DAT_SoundSystemState.activateSoundFromMenuFuncUnk();
+                DAT_SoundSystemState.enableSound();
                 return;
             case OpenSHC::UI::Enums::SMCT_TOGGLE_GENIE:
                 if (!DAT_MenuTextInputState.DAT_GenieVoiceActiveMenuVar) {

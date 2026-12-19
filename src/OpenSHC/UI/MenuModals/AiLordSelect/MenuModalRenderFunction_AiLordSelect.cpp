@@ -38,8 +38,8 @@ namespace UI {
             int textX = x + 24;
             if (DAT_LobbyAddAICurrentlyHoveredAI == 0) {
                 // "Highlight character for information. Click to use."
-                DAT_TextManagerObject.renderMultilineText5Unk(DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                                                                  OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 401),
+                DAT_TextManagerObject.renderMultilineText(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                              OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 401),
                     textX, yPos, 450, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
             } else {
                 DAT_TextManagerObject.renderTextToScreen(
@@ -48,9 +48,8 @@ namespace UI {
                     textX, yPos, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 yPos += 30;
                 int const descOffset = DAT_LobbyAddAICurrentlyHoveredAI + 384;
-                DAT_TextManagerObject.renderMultilineText5Unk(
-                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                        OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, descOffset),
+                DAT_TextManagerObject.renderMultilineText(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                              OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, descOffset),
                     textX, yPos, 566, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
             }
         }

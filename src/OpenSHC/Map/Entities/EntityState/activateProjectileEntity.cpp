@@ -15,7 +15,7 @@ namespace Map {
         {
             this->entityArray[entityID].logicalState = 2;
             this->entityArray[entityID].field_0xa8 = 1;
-            this->setProjectileEntityValues2(entityID, (EntityType)this->entityArray[entityID].entityType2);
+            this->setProjectileTypeParameters(entityID, (EntityType)this->entityArray[entityID].entityType2);
             return entityID;
         }
 

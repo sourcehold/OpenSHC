@@ -39,12 +39,12 @@ namespace UI {
             }
             AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             if (DAT_ButtonCurrentlyInteracting) {
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, buttonID,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, buttonID,
                     DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE);
                 return;
             }
-            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, buttonID,
+            DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, buttonID,
                 DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
                 OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE);
         }

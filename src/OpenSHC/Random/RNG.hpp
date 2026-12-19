@@ -34,7 +34,7 @@ namespace Random {
 
         void setTimeBasedSeed();
 
-        void populateRNG1040();
+        void seedAndFillRandomNumberTable();
 
         void nextRandomNumber2();
 

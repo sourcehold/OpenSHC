@@ -115,7 +115,7 @@ namespace UI {
                         .data.scenario.actionData,
                     (undefined*)&DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.actionData,
-                    OpenSHC::UI::MenuItems::EditScenario::CaptureCurrentTimeToUnknownTime01);
+                    OpenSHC::UI::MenuItems::EditScenario::RecordEventSliderCloseTime);
                 DAT_MapPropertiesState.sliderPopupDelay = 2;
                 DAT_MapPropertiesState.sliderPopupX = DAT_ButtonX + 58;
                 DAT_MapPropertiesState.sliderPopupY = DAT_ButtonY + 28;

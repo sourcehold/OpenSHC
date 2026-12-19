@@ -44,7 +44,7 @@ namespace UI {
         void HistoricMissionIntro::MenuView_HistoricMissionIntro_DoEveryFrame()
         {
             if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SFX_1Unk)) {
-                DAT_SFXState.playAmbientSoundStreamUnk(Audio::SFX::ASFXT_WIND_0);
+                DAT_SFXState.playNextAmbientSoundOnSfxStream1(Audio::SFX::ASFXT_WIND_0);
             }
             // DAT_00ed2780 is the intro's MenuFadePhase: fading in, showing the scrolling text, fading out
             if (DAT_MouseState.leftClickStart) {
@@ -61,15 +61,15 @@ namespace UI {
             if (!OpenSHC::Util::Timing::TicksSinceCounterStart()) {
                 return;
             }
-            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
-            OpenSHC::UI::MenuViews::Campaign::RenderHistoryBookEdgeUnk();
+            OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderAnimatedHistoryBookEdge();
             int blendStrength = 0;
             if (DAT_00ed2780 == UI::Enums::MFP_FADING_IN) {
                 blendStrength = 31 - (long)FLOAT_00ec0834;
             } else if (DAT_00ed2780 == UI::Enums::MFP_FADING_OUT) {
                 blendStrength = (long)FLOAT_00ec0834;
             } else if (DAT_00ed2780 == UI::Enums::MFP_SHOWING) {
-                OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(DAT_00eb0b20, 36, 86);
+                OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(DAT_00eb0b20, 36, 86);
             }
             if (DAT_00ed2780 != UI::Enums::MFP_SHOWING) {
                 OpenSHC::UI::MenuViews::Campaign::RenderMenuGfxHelper(DAT_00eb0b20, 36, 86, blendStrength);
@@ -79,14 +79,14 @@ namespace UI {
                 int const textX = DAT_00eb9b30;
                 int const borderW = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
                 int const borderH = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
-                DAT_TextManagerObject.renderMultilineText5Unk(DAT_ArrayOfStoredMenuStrings[DAT_00eb9b2c],
-                    textX + borderW, textY + borderH, DAT_00eb9b38, DAT_00eb9b3c, DAT_00eb9b40, blendStrength);
+                DAT_TextManagerObject.renderMultilineText(DAT_ArrayOfStoredMenuStrings[DAT_00eb9b2c], textX + borderW,
+                    textY + borderH, DAT_00eb9b38, DAT_00eb9b3c, DAT_00eb9b40, blendStrength);
             } else if (DAT_00ed2780 == UI::Enums::MFP_SHOWING) {
                 UI::Credits::RenderScrollingCreditsTextFrame(30.0f);
             }
             OpenSHC::UI::MenuViews::Campaign::DrawLoadedMenuStringHelperWithBlending(
                 0, 350, 170, 400, 0, 17, FALSE, blendStrength);
-            DAT_TextManagerObject.renderMultilineText5Unk(DAT_ArrayOfStoredMenuStrings[1],
+            DAT_TextManagerObject.renderMultilineText(DAT_ArrayOfStoredMenuStrings[1],
                 DAT_WindowAndDirectDraw.mainMenuBorderWidth + 350, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 210,
                 400, 0, 17, blendStrength);
             if (DAT_00ed2780 == UI::Enums::MFP_SHOWING) {
@@ -103,7 +103,7 @@ namespace UI {
                 DAT_00ed2780 = UI::Enums::MFP_SHOWING;
                 int const missionIndex = DAT_GameCore.missionNumber1to20 - 1;
                 if (missionIndex < countof(DAT_MissionDefinedData.HistoricMissionIntroSoundNames)) {
-                    DAT_SoundSystemState.playSoundOnStream3Unk(
+                    DAT_SoundSystemState.playSoundOnSpeechStream1(
                         DAT_MissionDefinedData.HistoricMissionIntroSoundNames[missionIndex], 1);
                 }
             }

@@ -132,7 +132,7 @@ namespace Map {
             if (frame <= 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gatePhase
                     = OpenSHC::Map::Buildings::Enums::GP_CLOSED;
-                DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(DAT_CurrentBuildingID);
+                DAT_PathFindingState.updateGatePassagePathLinkage(DAT_CurrentBuildingID);
                 if (variation == 80) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage1 = 12;
                 } else {
@@ -158,7 +158,7 @@ namespace Map {
                                    [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
             if (frame <= 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gatePhase = OpenSHC::Map::Buildings::Enums::GP_OPEN;
-                DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(DAT_CurrentBuildingID);
+                DAT_PathFindingState.updateGatePassagePathLinkage(DAT_CurrentBuildingID);
                 return;
             }
             if (variation == 80) {

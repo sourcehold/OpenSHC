@@ -40,7 +40,7 @@ namespace UI {
         y = DAT_MenuHandlerState.y + 507;
         x = DAT_MenuHandlerState.x + 175;
         // "Boils oil for siege defence."
-        DAT_TextManagerObject.renderMultilineText5Unk(
+        DAT_TextManagerObject.renderMultilineText(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_OIL_SMELTER, 1), x, y,
             fontSizeOrWidth, color2, blendStrengthOrFontSize, blendStrength);
     }

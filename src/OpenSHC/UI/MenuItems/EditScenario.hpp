@@ -37,7 +37,7 @@ namespace UI {
 
             void __cdecl MenuItemRenderFunction_EditScenario_UpDownButtons(int param_1, ...);
 
-            void __cdecl CaptureCurrentTimeToUnknownTime01();
+            void __cdecl RecordEventSliderCloseTime();
 
             void __cdecl MenuItemActionHandler_General_EventSlider(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);

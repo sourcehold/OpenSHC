@@ -122,7 +122,7 @@ namespace UI {
                 }
                 break;
             }
-            DAT_MouseState.resetMouseState2();
+            DAT_MouseState.resetMouseButtonStates();
         }
 
     }

@@ -68,7 +68,7 @@ namespace UI {
         int scale;
         if (highest <= 50) {
             scale = 1;
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 50, x + 172, top + 45, OpenSHC::Text::TTA_LEFT, 0, 19, FALSE, 0);
         } else {
             if (highest <= 100) {
@@ -83,18 +83,19 @@ namespace UI {
                 scale = 32;
             }
             if (scale == 32) {
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     1600, x + 156, top + 45, OpenSHC::Text::TTA_LEFT, 0, 19, FALSE, 0);
             } else {
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     scale * 50, x + 164, top + 45, OpenSHC::Text::TTA_LEFT, 0, 19, FALSE, 0);
             }
         }
-        DAT_TextManagerObject.renderNumberToScreen2(0, x + 180, top + 120, OpenSHC::Text::TTA_LEFT, 0, 19, FALSE, 0);
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
+            0, x + 180, top + 120, OpenSHC::Text::TTA_LEFT, 0, 19, FALSE, 0);
         // a year label every five years; the years count by themselves (label * 5 in the sum loses the match)
         for (int label = 0, years = 0; label <= 5; ++label, years += 5) {
             // the first year shown is at least 0, through max() (an if loses the match)
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 max(0, (DAT_GameState.mapAndTime.populationIndex - 300) / 12) + years, label * 1475 / 25 + 190 + x,
                 top + 130, OpenSHC::Text::TTA_LEFT, 0, 19, FALSE, 0);
         }

@@ -105,7 +105,7 @@ namespace UI {
                 }
             }
             this->gmSizeOfProcessedPictures_0x44 += totalSize;
-            this->drawLoadingBarUnk(gmID, DAT_LoadingBarProgress + 180);
+            this->drawLoadingProgressBar(gmID, DAT_LoadingBarProgress + 180);
         }
 
     }

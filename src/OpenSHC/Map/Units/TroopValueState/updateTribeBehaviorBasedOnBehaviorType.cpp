@@ -381,8 +381,9 @@ namespace Map {
                 if (updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
                     DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
                     int const unitID = DAT_TribesState.tribes[supportTribeID].selectionTargetUnitID;
-                    int const targetTile = DAT_PathFindingState.pathFindingRelated(2, DAT_UnitsState.units[unitID].x,
-                        DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].siegeTargetPlayerID);
+                    int const targetTile
+                        = DAT_PathFindingState.findNearbyTileWithLowestPathCost(2, DAT_UnitsState.units[unitID].x,
+                            DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].siegeTargetPlayerID);
                     if (targetTile > 0) {
                         int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[targetTile];
                         int const x = targetTile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;

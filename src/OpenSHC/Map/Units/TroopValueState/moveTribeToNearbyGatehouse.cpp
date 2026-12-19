@@ -22,10 +22,10 @@ namespace Map {
         BOOLEnum TroopValueState::moveTribeToNearbyGatehouse(int tribeID)
         {
             int const unitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
-            int gatehouseID = DAT_PathFindingState.getGatehouseNearSomethingUnk(DAT_TribesState.tribes[tribeID].owner,
+            int gatehouseID = DAT_PathFindingState.findNearestEnemyGatehouse(DAT_TribesState.tribes[tribeID].owner,
                 DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, 80);
             if (!gatehouseID) {
-                gatehouseID = DAT_PathFindingState.getGatehouseNearSomethingUnk(DAT_TribesState.tribes[tribeID].owner,
+                gatehouseID = DAT_PathFindingState.findNearestEnemyGatehouse(DAT_TribesState.tribes[tribeID].owner,
                     DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, 200);
                 if (!gatehouseID) {
                     return FALSE;

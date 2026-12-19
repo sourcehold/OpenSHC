@@ -22,8 +22,7 @@ namespace Map {
                 if (DAT_TribesState.tribes[tribeID].tribeState == 0) {
                     continue;
                 }
-                BOOLEnum const fullIDIsMinus1
-                    = DAT_GameState.isFullIDEqualsToMinus1(DAT_TribesState.tribes[tribeID].owner);
+                BOOLEnum const fullIDIsMinus1 = DAT_GameState.isNonHumanPlayer(DAT_TribesState.tribes[tribeID].owner);
                 if (fullIDIsMinus1 && DAT_TribesState.tribes[tribeID].tribeBehaviorType == Map::Units::STBT_0x3f7) {
                     this->x = DAT_TribesState.tribes[tribeID].targetX;
                     this->y = DAT_TribesState.tribes[tribeID].targetY;

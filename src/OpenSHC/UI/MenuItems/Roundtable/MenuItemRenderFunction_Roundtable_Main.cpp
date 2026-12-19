@@ -136,7 +136,7 @@ namespace UI {
                             DAT_ButtonCurrentlyInteracting = FALSE;
                         }
                     }
-                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                         (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;

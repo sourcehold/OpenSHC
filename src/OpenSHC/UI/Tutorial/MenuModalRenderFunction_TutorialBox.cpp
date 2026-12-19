@@ -101,7 +101,7 @@ namespace UI {
         if (!INT_00df5564) {
             // The text's offset is worked out before the call (in the call: quick_diff 0.9764 -> 0.9291)
             int const bodyTextOffset = DAT_00df5558 + 1 + tutorialTextOffset;
-            DAT_TextManagerObject.renderMultilineText5Unk(
+            DAT_TextManagerObject.renderMultilineText(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_TUTORIAL, bodyTextOffset),
                 textX, bodyY, textWidth, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, blendStrength);
             bodyY += DAT_TextManagerObject.lastMultilineTextHeight;
@@ -112,14 +112,14 @@ namespace UI {
             int const measuredText = INT_00df5644 + 3;
             // "That's not a valid option at this time." or "You can't do that at this point in the tutorial.":
             // wrapped when taller than 35 pixels (more than one line), centred on one line otherwise
-            if (DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineTextUnk(
+            if (DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         OpenSHC::DE::SHCDE::TEXT_TUTORIAL_BUTTONS, measuredText),
                     0, 0, textWidth, 0, 0, 1)
                 > 35) {
                 int const hintText = INT_00df5644 + 3;
-                DAT_TextManagerObject.renderMultilineText5Unk(DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                                                                  OpenSHC::DE::SHCDE::TEXT_TUTORIAL_BUTTONS, hintText),
+                DAT_TextManagerObject.renderMultilineText(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                              OpenSHC::DE::SHCDE::TEXT_TUTORIAL_BUTTONS, hintText),
                     textX, bodyY, textWidth, OpenSHC::Rendering::Colors::COL_0000FF, 18, blendStrength);
             } else {
                 int const hintText = INT_00df5644 + 3;

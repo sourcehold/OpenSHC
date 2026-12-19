@@ -69,7 +69,7 @@ namespace Map {
                     case Map::Entities::ET_DUST_CLOUD:
                         if (this->entityArray[DAT_CurrentEntityID].unitID != 2) {
                             if (this->entityArray[DAT_CurrentEntityID].animationFrame & 1) {
-                                this->doSomethingWithOtherEntitiesOnTile(DAT_CurrentEntityID);
+                                this->unlinkEntityFromTile(DAT_CurrentEntityID);
                                 this->entityArray[DAT_CurrentEntityID].height++;
                                 short const stepX = this->entityArray[DAT_CurrentEntityID].startingAngle;
                                 int const frameX = this->entityArray[DAT_CurrentEntityID].animationFrame;
@@ -94,7 +94,7 @@ namespace Map {
                             }
                         } else {
                             if (this->entityArray[DAT_CurrentEntityID].animationFrame & 1) {
-                                this->doSomethingWithOtherEntitiesOnTile(DAT_CurrentEntityID);
+                                this->unlinkEntityFromTile(DAT_CurrentEntityID);
                                 this->entityArray[DAT_CurrentEntityID].height++;
                                 int const frameX = this->entityArray[DAT_CurrentEntityID].animationFrame;
                                 short const stepX = this->entityArray[DAT_CurrentEntityID].startingAngle;
@@ -129,7 +129,7 @@ namespace Map {
                     case Map::Entities::ET_COW_POISON_CLOUD:
                         this->entityArray[DAT_CurrentEntityID].launchVelocity++;
                         if (this->entityArray[DAT_CurrentEntityID].launchVelocity > 30) {
-                            this->doSomethingWithOtherEntitiesOnTile(DAT_CurrentEntityID);
+                            this->unlinkEntityFromTile(DAT_CurrentEntityID);
                             if (this->entityArray[DAT_CurrentEntityID].launchVelocity != 1000) {
                                 this->entityArray[DAT_CurrentEntityID].currentAngle--;
                                 if ((short)this->entityArray[DAT_CurrentEntityID].currentAngle <= 0) {
@@ -183,7 +183,7 @@ namespace Map {
                     case Map::Entities::ET_FLAG_3:
                     case Map::Entities::ET_BRAZIER:
                     case Map::Entities::ET_HEADS_ON_SPIKES:
-                        this->doSomethingWithOtherEntitiesOnTile(DAT_CurrentEntityID);
+                        this->unlinkEntityFromTile(DAT_CurrentEntityID);
                         this->processEntityHitBuildingOrUnit(DAT_CurrentEntityID);
                         break;
                     default:
@@ -198,13 +198,13 @@ namespace Map {
                             && this->entityArray[DAT_CurrentEntityID].gmLookupValue != 0
                             && this->entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter == 0) {
                             if (this->entityArray[DAT_CurrentEntityID].gmLookupValue != 3) {
-                                this->spawnEntityEffect2(this->entityArray[DAT_CurrentEntityID].microX,
+                                this->spawnProjectileTrailEntity(this->entityArray[DAT_CurrentEntityID].microX,
                                     this->entityArray[DAT_CurrentEntityID].microY,
                                     this->entityArray[DAT_CurrentEntityID].height,
                                     Map::Entities::ET_FIRETHROW_SECONDARY,
                                     this->entityArray[DAT_CurrentEntityID].gmLookupValue);
                             } else {
-                                this->spawnEntityEffect1(this->entityArray[DAT_CurrentEntityID].microX,
+                                this->spawnArrowTrailEntity(this->entityArray[DAT_CurrentEntityID].microX,
                                     this->entityArray[DAT_CurrentEntityID].microY,
                                     this->entityArray[DAT_CurrentEntityID].height, Map::Entities::ET_ARROWS_SECONDARY,
                                     this->entityArray[DAT_CurrentEntityID].gmID,

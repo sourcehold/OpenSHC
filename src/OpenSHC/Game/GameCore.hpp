@@ -234,7 +234,7 @@ namespace Game {
 
         void processMenuViewSwitch();
 
-        void viewportAndScrollingRelated();
+        void updateMenuRedrawCountdown();
 
         BOOLEnum getAreWeInAInGameMenu();
 
@@ -246,7 +246,7 @@ namespace Game {
 
         BOOLEnum isGameHaltingMenuOpen();
 
-        void setStartDateUnk(int param_1);
+        void recomputeTrailMissionStartDates(int param_1);
 
         void incrementMissionProgress();
 

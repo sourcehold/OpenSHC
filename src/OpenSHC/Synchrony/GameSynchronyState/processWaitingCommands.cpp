@@ -14,7 +14,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x004892F0
     void GameSynchronyState::processWaitingCommands()
     {
-        int _gameCommandID = this->getCommandIDFromCommandSelectionStuff();
+        int _gameCommandID = this->selectDueGameCommands();
         if ((_gameCommandID) && (_gameCommandID = 0, 0 < this->selectedCommandsCount)) {
             int (*_selected)[2] = this->selectedGameCommands;
             while (_gameCommandID < this->selectedCommandsCount) {

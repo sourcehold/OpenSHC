@@ -5,8 +5,8 @@
 
   Converting RGB555 pixels to RGB565 in place is handwritten assembly in the original, and it is a
   MACRO: the identical instruction stream appears, never as a call, as the whole loop in
-  transformRawWithMarkerUnkToRGB555To565 (0x0044C940), transformTileObjectToRGB565 (0x0044CAE0) and
-  transformRawToRGB555To565 (0x0044CB60), and as the pixel body twice in transformTgxFromRGB555ToRGB565
+  transformRawFromRGB555To565SkippingTransparencyMarker (0x0044C940), transformTileObjectToRGB565 (0x0044CAE0) and
+  transformRawFromRGB555To565 (0x0044CB60), and as the pixel body twice in transformTgxFromRGB555ToRGB565
   (0x0044C9C0: at 0x0044CA08 with the marker test, at 0x0044CA6D without). It is recognisable by
 
     - "cmp edx, 0" where MSVC would emit "test edx, edx",

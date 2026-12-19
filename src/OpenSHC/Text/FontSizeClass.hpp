@@ -58,7 +58,7 @@ namespace Text {
 
         void wrapTextIntoLines(char* text, int allowedWidth);
 
-        int getCharWidthUnk(byte charUnk);
+        int getCharAdvanceWidth(byte charUnk);
 
         int getWidthOfWideText(LPWSTR wideText, int numberOfChars);
 
@@ -66,15 +66,15 @@ namespace Text {
 
         int renderText(char const* text, int textLength, int xPos, int yPos, BGR24 color, int blendStrength);
 
-        int renderMultilineTextUnk(
+        int renderOrMeasureMultilineText(
             char* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk);
 
-        int renderMultilineWideTextUnk(
+        int renderOrMeasureMultilineWideText(
             LPWSTR _wideText, int xPos, int yPos, int maxWidth, uint color, int blendStrength, int modeUnk);
 
-        void renderSomeSpecificTextUnk(int lengthUnk, int otherBlendValueUnk, int xPos, int yPos, BGR24 color);
+        void renderWrappedLinesUpToCharCount(int lengthUnk, int otherBlendValueUnk, int xPos, int yPos, BGR24 color);
 
-        int renderCharUnk(byte charId, int xPos, int yPosUnk, int bgr24, int blendStrengthUnk);
+        int renderChar(byte charId, int xPos, int yPosUnk, int bgr24, int blendStrengthUnk);
 
         int renderWideText(LPWSTR wideText, int textLength, int xPos, int yPos, BGR24 color, int blendStrength);
 

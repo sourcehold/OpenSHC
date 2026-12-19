@@ -46,8 +46,8 @@ namespace Map {
                         int const _unitX = _ditchX - _pUnit->x;
                         int _distancePyth = _unitX * _unitX + _unitY * _unitY;
                         if (_distancePyth <= 2500
-                            && 0 < DAT_EntityState.arrowShootingRelated((int)_pUnit->microXPosition,
-                                   (int)(_pUnit->microYPosition),
+                            && 0 < DAT_EntityState.computeLineOfSightDistanceEitherDirection(
+                                   (int)_pUnit->microXPosition, (int)(_pUnit->microYPosition),
                                    (int)(_pUnit->buildingHeight + 30 + _pUnit->terrainOrClimbHeight), _ditchX * 8 + 4,
                                    _ditchY * 8 + 4,
                                    (int)(DAT_TileMapState.HeightLayer[DAT_TileMapState.pitchDitches[_ditchID].tile]))

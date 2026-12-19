@@ -64,7 +64,7 @@ namespace Map {
             return;
         }
         this->trees[treeID].stage++;
-        this->setTreeStageRelatedValues(treeID, this->trees[treeID].stage);
+        this->resetTreeWoodAndHealthForStage(treeID, this->trees[treeID].stage);
         if (this->trees[treeID].stage >= 6) {
             this->trees[treeID].state = 3;
             return;

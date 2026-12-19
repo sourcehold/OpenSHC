@@ -33,7 +33,7 @@ namespace UI {
             DAT_PencilRenderCore.drawColorBox(x + 42, y - barFillHeight + 300, x + 43, y + 300, COL_WHITE.shortValue);
             if (DAT_TacticalPowersHelpTextDisplayBool) {
                 // "Click on an Icon to use Tactical Powers"
-                DAT_TextManagerObject.renderMultilineText6Unk(
+                DAT_TextManagerObject.renderMultilineTextWithShadow(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_EXTREME_DEMO, 7),
                     x - 200, y + 250, 195, OpenSHC::Rendering::Colors::COL_FFFFFF, 0, 18, 0);
                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 468, x - 27, y + 267);

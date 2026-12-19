@@ -79,7 +79,7 @@ namespace Audio {
 
             void stopMusicPlayback();
 
-            void endSoundStreamsUnk();
+            void endSpeechStreams();
 
             void endSoundStream(SHC_SoundStream sndStreamIndex);
 
@@ -87,13 +87,13 @@ namespace Audio {
 
             BOOLEnum shouldSoundXNotBePlaying();
 
-            void setStreamAndSampleVolumeUnk(SHC_SoundStream sndStreamIndex, int volumeParam);
+            void setStreamPlaybackVolume(SHC_SoundStream sndStreamIndex, int volumeParam);
 
             void restoreMusicVolumeAfterSpeechEnds();
 
             int loadSoundFileAndGetIndex(char* fileName);
 
-            void findSamplePlaceForSoundUnk(int soundIndex);
+            void assignFreeSampleSlotToSound(int soundIndex);
 
             void setupSampleForNextSound(int soundIndex, int sampleVolumePercentage, int samplePan);
 
@@ -101,15 +101,15 @@ namespace Audio {
 
             void playSound(int soundIndex);
 
-            void setVolumeUnk(int streamIndex, int volume);
+            void setMasterVolume(int streamIndex, int volume);
 
-            void deactivateSoundFromMenuFuncUnk();
+            void disableSound();
 
             void pauseAudioSample();
 
             void resumeAudioSample();
 
-            void mapLoadingAndLaunchGameRelated1();
+            void resetBattleMusicState();
 
             void setupVolumeAndSoundID(eMusicIDs soundID);
 
@@ -117,9 +117,9 @@ namespace Audio {
 
             void markMusicChangePending();
 
-            void setSomeSoundTime();
+            void fadeOutMusic();
 
-            void setupVolumeAndSoundID0xF0_100();
+            void queueHappy2MusicAndFadeOut();
 
             void selectAndPlayMoodBasedMusic();
 
@@ -135,30 +135,30 @@ namespace Audio {
 
             void shutdownSoundSystem();
 
-            void playMusicUnk();
+            void refillMusicBuffer();
 
             void stopAllActiveSounds();
 
             void endSpeechSoundStreams();
 
-            void playRandomMusic02(int param_1);
+            void startBattleMusic(int param_1);
 
             void handleBattleEndMusicTransition();
 
-            void playSoundStreamUnk(
+            void playSoundStream(
                 SHC_SoundStream sndStreamIndex, char* filename, SoundFlagsAndLoopCount flagsAndLoopCount);
 
             void playMusicFileByName(char* filename);
 
-            void playOrSetupMusicUnk(char* filename, int someVolumeUnk);
+            void playMusicLooped(char* filename, int someVolumeUnk);
 
-            void playOrEndMusicUnk(char* filename, int volume);
+            void playMusicOnce(char* filename, int volume);
 
             void openSound(char* filePath);
 
-            void playOnSfx1SoundStreamOnceOrOnRepeatUnk(char* filename);
+            void playSoundOnceOnSfxStream1Uninterruptable(char* filename);
 
-            void playSoundOnSoundStream2(char* filename);
+            void playSoundOnceOnSfxStream2(char* filename);
 
             void playSoundOnSpeechStream(char* filename);
 
@@ -166,19 +166,19 @@ namespace Audio {
 
             void playAmbientStreamWithLoop(char* param_1);
 
-            void playSomeMusicUnk(char* filename, SoundFlagsAndLoopCount flagsAndLoop);
+            void playMusicWithFlags(char* filename, SoundFlagsAndLoopCount flagsAndLoop);
 
-            void playOnSfx1SoundStreamUnk(char* soundFileName, SoundFlagsAndLoopCount flagsAndLoopCount);
+            void playSoundOnSfxStream1(char* soundFileName, SoundFlagsAndLoopCount flagsAndLoopCount);
 
-            void playSoundOnSfxSoundStream2(char* filename, SoundFlagsAndLoopCount flagsAndLoopCount);
+            void playSoundOnSfxStream2(char* filename, SoundFlagsAndLoopCount flagsAndLoopCount);
 
-            void playSoundOnStream3Unk(char* filename, SoundFlagsAndLoopCount flagsAndLoopCount);
+            void playSoundOnSpeechStream1(char* filename, SoundFlagsAndLoopCount flagsAndLoopCount);
 
-            void activateSoundFromMenuFuncUnk();
+            void enableSound();
 
             void playRandomAmbientMusic();
 
-            void playRandomBackgroundMusicUnk();
+            void queueNextBattleMusicSegment();
 
             void initMiles();
         };

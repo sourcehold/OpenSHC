@@ -13,7 +13,7 @@ namespace IO {
         this->resetOpenFileNameStruct();
         this->setHelpFileFilter();
         this->openFileNameA.lpstrTitle = param_1;
-        DAT_MouseState.resetMouseState2();
+        DAT_MouseState.resetMouseButtonStates();
         return GetOpenFileNameA((LPOPENFILENAMEA) & this->openFileNameA) != NULL;
     }
 

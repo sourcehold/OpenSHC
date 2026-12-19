@@ -70,14 +70,14 @@ namespace Game {
                 DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
             }
             if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                DAT_SFXState.setUpSFXToPlayUnk(((SoundEffectID)260));
+                DAT_SFXState.scheduleSFX(((SoundEffectID)260));
             }
             break;
         }
         case 1:
             DAT_PathFindingState.healUnitsOfPlayerWithinRadius(tile, 6, playerID, 8000);
             if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                DAT_SFXState.setUpSFXToPlayUnk(Audio::SFX::SEID_CHAPEL_BELL);
+                DAT_SFXState.scheduleSFX(Audio::SFX::SEID_CHAPEL_BELL);
             }
             break;
         case 5:
@@ -85,12 +85,12 @@ namespace Game {
             SEC_RNG.nextRandomNumber2();
             break;
         case 0:
-            DAT_PathFindingState.certainDamageToUnitsUnk(tile, 6, playerID, 6000, 1);
+            DAT_PathFindingState.damageEnemyUnitsWithinRadius(tile, 6, playerID, 6000, 1);
             break;
         case 7:
-            DAT_PathFindingState.certainDamageToUnitsUnk(tile, 9, playerID, 18000, 0);
+            DAT_PathFindingState.damageEnemyUnitsWithinRadius(tile, 9, playerID, 18000, 0);
             if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
-                DAT_SFXState.setUpSFXToPlayUnk(((SoundEffectID)261));
+                DAT_SFXState.scheduleSFX(((SoundEffectID)261));
             }
             break;
         default:

@@ -30,7 +30,7 @@ namespace UI {
             }
             // built on first use: the full-strength table's last entry is 0 until then
             if (DAT_BlendFilterArrays[32][31][0] == 0) {
-                OpenSHC::Rendering::InitBlendFilterArraysUnk();
+                OpenSHC::Rendering::InitBlendFilterArrays();
             }
             // the strength's table row; MSVC gives it the parameter's stack slot, as in the original
             short* const blendTable = DAT_BlendFilterArrays[blendStrengthUnk][0];

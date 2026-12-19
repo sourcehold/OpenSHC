@@ -11,7 +11,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004039F0
         void EntityState::deleteEntity(uint entityID)
         {
-            this->doSomethingWithOtherEntitiesOnTile(entityID);
+            this->unlinkEntityFromTile(entityID);
             DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(Entity), 0, &this->entityArray[entityID]);
         }
 

@@ -148,7 +148,7 @@ namespace UI {
         Game::Skirmish::SkirmishStatistics const finalResults = DAT_GameSynchronyState.finalResults;
 
         FilePackagerObj.readMapOrSavFile(DAT_MapDefinedData.MapSectionAddressArray);
-        DAT_SoundSystemState.mapLoadingAndLaunchGameRelated1();
+        DAT_SoundSystemState.resetBattleMusicState();
 
         DAT_GameSynchronyState.finalResults = finalResults;
         memcpy(&SEC_SkirmishLobbySetupStructure, &lobbySetup, sizeof(lobbySetup));
@@ -177,7 +177,7 @@ namespace UI {
         DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes = autoSaveMinutes;
         DAT_GameSynchronyState.currentPlayerSlotID = currentPlayerSlotID;
         SEC_RNG.seed = seed;
-        SEC_RNG.populateRNG1040();
+        SEC_RNG.seedAndFillRandomNumberTable();
         DAT_GameSynchronyState.skirmishPoints = skirmishPoints;
         DAT_GameState.mapAndTime.skirmishFogOfWar = fogOfWar;
         for (int i = 0; i < countof(savedTeams); ++i) {
@@ -406,7 +406,7 @@ namespace UI {
         DAT_WildlifeState.clearWildlifeState();
         DAT_GameSynchronyState.currentGameMode = gameMode;
         DAT_GameState.mapAndTime.rawDeerCount = DAT_UnitsState.getRawDeerCount();
-        DAT_GameState.clearEnemyRelatedStructures();
+        DAT_GameState.resetGameStateForNewMap();
         DAT_GameState.mapAndTime.militaryCampaignStage = 0;
         DAT_GameState.mapAndTime.militaryCampaignAttackTauntPlayed = 0;
         DAT_GameState.mapAndTime.militaryCampaignFlags = 0;
@@ -517,7 +517,7 @@ namespace UI {
         DAT_GameState.mapAndTime.skirmishExtremeMode2 = DAT_GameSynchronyState.skirmishExtremeMode2;
         DAT_GameState.mapAndTime.countUpTo201 = 0;
         DAT_GameState.mapAndTime.skirmishNoRushTicksLeft = DAT_GameState.mapAndTime.skirmishNoRushTicks;
-        DAT_MenuTextInputState.clearModalDialog2to6();
+        DAT_MenuTextInputState.clearPreviousModalDialogs();
         DAT_GameSynchronyState.timeSkirmishGameStart = timeGetTime();
         DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = UI::Enums::BASMTT_HUNTERSHUT;
         DAT_MissionDefinedData.isCrusadeMissionIntroPrepared = false;

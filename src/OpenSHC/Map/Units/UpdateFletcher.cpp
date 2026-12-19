@@ -89,7 +89,7 @@ namespace Map {
             }
         } else if (state == OpenSHC::Map::Units::States::USF_GOING_TO_GET_SUPPLIES) {
             // taking wood from the stockpile
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
@@ -146,7 +146,7 @@ namespace Map {
             return;
         } else if (state == OpenSHC::Map::Units::States::USF_RETURNING_WITH_SUPPLIES) {
             // bringing the wood to the workshop
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -186,7 +186,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher = OpenSHC::Map::Units::States::USF_WAITING;
         } else if (state == OpenSHC::Map::Units::States::USF_GOING_TO_WORKPLACE) {
             // walking to the workshop
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
@@ -214,7 +214,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher = OpenSHC::Map::Units::States::USF_WAITING;
         } else if (state == OpenSHC::Map::Units::States::USF_WORKING_4) {
             // the weapon is finished
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             if (DAT_BuildingsState.updateBuildingSignpostCounter(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1, 1)
@@ -232,7 +232,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
         } else if (state == OpenSHC::Map::Units::States::USF_WORKING_5) {
             // carving
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker < 30) {
@@ -292,7 +292,7 @@ namespace Map {
                 = OpenSHC::Map::Units::States::USF_TAKING_GOODS_TO_STORE;
         } else if (state == OpenSHC::Map::Units::States::USF_TAKING_GOODS_TO_STORE) {
             // carrying the weapon to the armory
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             // a ternary: the original picks the offset without a branch
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset
                 = DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
@@ -351,8 +351,8 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, TRUE);
-            if (OpenSHC::Map::Units::ConsiderHavingABreakNowUnk(
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, TRUE);
+            if (OpenSHC::Map::Units::ConsiderHavingABreakNow(
                     DAT_CurrentUnitSlotID, OpenSHC::Map::Units::States::US_STATE_3Unk)) {
                 return;
             }

@@ -97,7 +97,7 @@ namespace Rendering {
                     DAT_RenderedUnitOwner = 0;
                     DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_WOODCUTTER;
                     if (DAT_GmImageAddressToBeRendered != 0) {
-                        DAT_TextureRenderCoreObject.renderUnitAnimationUnk(xUnk - 35, yUnk - 57,
+                        DAT_TextureRenderCoreObject.renderUnitAnimation(xUnk - 35, yUnk - 57,
                             DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].width,
                             DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].height,
                             DAT_TextureRenderCoreObject.gmProcessedImageData
@@ -105,7 +105,7 @@ namespace Rendering {
                     }
                     DAT_GmImageAddressToBeRendered = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite2;
                     if (DAT_GmImageAddressToBeRendered != 0) {
-                        DAT_TextureRenderCoreObject.renderUnitAnimationUnk(xUnk - 56, yUnk - 70,
+                        DAT_TextureRenderCoreObject.renderUnitAnimation(xUnk - 56, yUnk - 70,
                             DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].width,
                             DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].height,
                             DAT_TextureRenderCoreObject.gmProcessedImageData

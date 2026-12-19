@@ -25,21 +25,21 @@ namespace Map {
                     continue;
                 }
                 if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_GATEHOUSELARGE) {
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
+                    DAT_PathFindingState.updateGatePassagePathLinkage(buildingID);
                 } else if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_GATEHOUSESMALL) {
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
+                    DAT_PathFindingState.updateGatePassagePathLinkage(buildingID);
                 } else if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_WOODGATE1) {
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
+                    DAT_PathFindingState.updateGatePassagePathLinkage(buildingID);
                 } else if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_STONEKEEP) {
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
+                    DAT_PathFindingState.linkKeepEntrancePathLinkage(buildingID);
                 } else if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_STRONGHOLD) {
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
+                    DAT_PathFindingState.linkKeepEntrancePathLinkage(buildingID);
                 } else if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_KEEPFOUR) {
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
+                    DAT_PathFindingState.linkKeepEntrancePathLinkage(buildingID);
                 } else if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_KEEPFIVE) {
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToKeeps(buildingID);
+                    DAT_PathFindingState.linkKeepEntrancePathLinkage(buildingID);
                 } else if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_SIEGETOWER_PLACED) {
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToSiegeTower(buildingID);
+                    DAT_PathFindingState.linkPlacedSiegeTowerPathLinkage(buildingID);
                 }
             }
         }

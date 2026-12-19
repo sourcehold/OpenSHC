@@ -123,8 +123,9 @@ namespace UI {
                         .data.scenario.scenarioEventType) {
                     DAT_ButtonCurrentlyInteracting = TRUE;
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber, DAT_ButtonX + 14,
-                        DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber,
+                        DAT_ButtonX + 14, DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                     if (iconOffset > -1) {
                         // " - "
                         DAT_TextManagerObject.renderTextToScreen(s___005a2304, DAT_ButtonX + 20, DAT_ButtonY + 7,
@@ -148,7 +149,7 @@ namespace UI {
                     case 146:
                     case 148:
                     case 179:
-                        DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.actionData,
                             DAT_ButtonW + DAT_ButtonX - 14, DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT,
@@ -159,7 +160,7 @@ namespace UI {
                         DAT_TextManagerObject.renderTextToScreen(s_percentage_005a2770, DAT_ButtonW + DAT_ButtonX - 14,
                             DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                             FALSE, 0);
-                        DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.actionData,
                             DAT_ButtonW + DAT_ButtonX - 28, DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT,
@@ -171,12 +172,14 @@ namespace UI {
                 // The same draw in both branches (one draw without the test: quick_diff 0.9184 -> 0.7731)
                 if (!DAT_ButtonCurrentlyInteracting) {
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber, DAT_ButtonX + 14,
-                        DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber,
+                        DAT_ButtonX + 14, DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                 } else {
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber, DAT_ButtonX + 14,
-                        DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumber,
+                        DAT_ButtonX + 14, DAT_ButtonY + 7, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                 }
                 if (iconOffset > -1) {
                     // " - "

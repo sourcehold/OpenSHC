@@ -36,7 +36,7 @@ namespace IO {
         LowLevelMemory();
         ~LowLevelMemory();
 
-        void moveLowerThreeBytesIntoParam2(void* src, void* dst);
+        void copyThreeBytes(void* src, void* dst);
 
         void fillMemory_setMemoryToValue_0x001();
 

@@ -115,7 +115,7 @@ namespace Map {
                 int const climbArea = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                     tribe.owner, targetArea, area, canClimb);
                 if (climbArea == 0) {
-                    if (!DAT_PathFindingState.someBinaryAlgFunctionPathFinding(targetUnitID)) {
+                    if (!DAT_PathFindingState.isUnitConfinedToWallsOrKeep(targetUnitID)) {
                         return 0;
                     }
                     if (!DAT_PathFindingState.findCrossAreaBridgeTileToTarget(targetUnitID, x1, y1)) {
