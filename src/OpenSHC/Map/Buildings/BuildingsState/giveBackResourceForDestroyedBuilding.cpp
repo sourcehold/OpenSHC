@@ -56,12 +56,16 @@ namespace Map {
                 return;
             }
 
+            // the tower mangonel's and tower ballista's prices are kept in the cost rows of the tower 1 and 2 ruins
             if (buildingIDORIfNegResourceType == Enums::GBRS_TOWER_MANGONEL) {
-                int const wood = DAT_BuildingsState.buildingCosts[BT_MANGONEL].requiredWood * percentage / 100;
-                int const stone = DAT_BuildingsState.buildingCosts[BT_MANGONEL].requiredStone_0x4 * percentage / 100;
-                int const iron = DAT_BuildingsState.buildingCosts[BT_MANGONEL].requiredIron_0x8 * percentage / 100;
-                int const pitch = DAT_BuildingsState.buildingCosts[BT_MANGONEL].requiredPitch_0xc * percentage / 100;
-                int const gold = DAT_BuildingsState.buildingCosts[BT_MANGONEL].requiredGold * percentage / 100;
+                int const wood = DAT_BuildingsState.buildingCosts[BT_TOWER1_DESTROYED].requiredWood * percentage / 100;
+                int const stone
+                    = DAT_BuildingsState.buildingCosts[BT_TOWER1_DESTROYED].requiredStone_0x4 * percentage / 100;
+                int const iron
+                    = DAT_BuildingsState.buildingCosts[BT_TOWER1_DESTROYED].requiredIron_0x8 * percentage / 100;
+                int const pitch
+                    = DAT_BuildingsState.buildingCosts[BT_TOWER1_DESTROYED].requiredPitch_0xc * percentage / 100;
+                int const gold = DAT_BuildingsState.buildingCosts[BT_TOWER1_DESTROYED].requiredGold * percentage / 100;
                 if (!DAT_BuildingsState.processResourceGain(playerID, OpenSHC::Game::Resources::RT_WOOD, wood)) {
                     DAT_GameState.playSFXNoSpaceInTheStockPile(playerID);
                 }
@@ -78,11 +82,14 @@ namespace Map {
                     DAT_GameState.playSFXNoSpaceInTheStockPile(playerID);
                 }
             } else if (buildingIDORIfNegResourceType == Enums::GBRS_TOWER_BALLISTA) {
-                int const wood = DAT_BuildingsState.buildingCosts[BT_BALLISTA].requiredWood * percentage / 100;
-                int const stone = DAT_BuildingsState.buildingCosts[BT_BALLISTA].requiredStone_0x4 * percentage / 100;
-                int const iron = DAT_BuildingsState.buildingCosts[BT_BALLISTA].requiredIron_0x8 * percentage / 100;
-                int const pitch = DAT_BuildingsState.buildingCosts[BT_BALLISTA].requiredPitch_0xc * percentage / 100;
-                int const gold = DAT_BuildingsState.buildingCosts[BT_BALLISTA].requiredGold * percentage / 100;
+                int const wood = DAT_BuildingsState.buildingCosts[BT_TOWER2_DESTROYED].requiredWood * percentage / 100;
+                int const stone
+                    = DAT_BuildingsState.buildingCosts[BT_TOWER2_DESTROYED].requiredStone_0x4 * percentage / 100;
+                int const iron
+                    = DAT_BuildingsState.buildingCosts[BT_TOWER2_DESTROYED].requiredIron_0x8 * percentage / 100;
+                int const pitch
+                    = DAT_BuildingsState.buildingCosts[BT_TOWER2_DESTROYED].requiredPitch_0xc * percentage / 100;
+                int const gold = DAT_BuildingsState.buildingCosts[BT_TOWER2_DESTROYED].requiredGold * percentage / 100;
                 if (!DAT_BuildingsState.processResourceGain(playerID, OpenSHC::Game::Resources::RT_WOOD, wood)) {
                     DAT_GameState.playSFXNoSpaceInTheStockPile(playerID);
                 }

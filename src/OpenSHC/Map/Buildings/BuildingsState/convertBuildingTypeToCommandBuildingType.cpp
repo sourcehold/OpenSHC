@@ -115,9 +115,9 @@ namespace Map {
                 return Map::M_MAPPER_TOWER4;
             case BT_TOWER5:
                 return Map::M_MAPPER_TOWER5;
-            case BT_MANGONEL:
+            case BT_TOWER1_DESTROYED:
                 return Map::M_MAPPER_TOWER1_DESTROYED;
-            case BT_BALLISTA:
+            case BT_TOWER2_DESTROYED:
                 return Map::M_MAPPER_TOWER2_DESTROYED;
             case BT_TOWER3_DESTROYED:
                 return Map::M_MAPPER_TOWER3_DESTROYED;

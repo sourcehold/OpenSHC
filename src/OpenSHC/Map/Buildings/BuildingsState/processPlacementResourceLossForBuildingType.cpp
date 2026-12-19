@@ -63,6 +63,9 @@ namespace Map {
                 return;
             }
 
+            // fixme: placeBuilding also calls this for the ruin a collapsing tower leaves. The rows of
+            // fixme: BT_TOWER1_DESTROYED and BT_TOWER2_DESTROYED hold the tower mangonel's and tower ballista's price,
+            // fixme: so the owner of a destroyed lookout or perimeter tower pays 50 gold for its ruin.
             int const wood = DAT_BuildingsState.buildingCosts[buildingType].requiredWood;
             int stone = DAT_BuildingsState.buildingCosts[buildingType].requiredStone_0x4;
             int iron = DAT_BuildingsState.buildingCosts[buildingType].requiredIron_0x8;

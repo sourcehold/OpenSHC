@@ -50,11 +50,12 @@ namespace Map {
             case Units::UT_S_TREBUCHET:
                 *outPrice = this->buildingCosts[BT_TREBUCHET].requiredGold;
                 return;
+            // the tower mangonel's and tower ballista's prices are kept in the cost rows of the tower 1 and 2 ruins
             case Units::UT_S_MANGONEL:
-                *outPrice = this->buildingCosts[BT_MANGONEL].requiredGold;
+                *outPrice = this->buildingCosts[BT_TOWER1_DESTROYED].requiredGold;
                 return;
             case Units::UT_S_BALLISTA:
-                *outPrice = this->buildingCosts[BT_BALLISTA].requiredGold;
+                *outPrice = this->buildingCosts[BT_TOWER2_DESTROYED].requiredGold;
                 return;
             case Units::UT_S_FBALLISTA:
                 *outPrice = this->buildingCosts[BT_FIREBALLISTA].requiredGold;

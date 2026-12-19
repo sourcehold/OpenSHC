@@ -128,12 +128,13 @@ namespace Map {
                 return BT_TOWER4;
             case Map::M_MAPPER_TOWER5:
                 return BT_TOWER5;
+            // the tower mangonel and ballista map to the tower 1 and 2 ruins, whose cost rows hold their prices
             case Map::M_MAPPER_TOWER1_DESTROYED:
             case Map::M_MAPPER_MANGONEL:
-                return BT_MANGONEL;
+                return BT_TOWER1_DESTROYED;
             case Map::M_MAPPER_TOWER2_DESTROYED:
             case Map::M_MAPPER_BALLISTA:
-                return BT_BALLISTA;
+                return BT_TOWER2_DESTROYED;
             case Map::M_MAPPER_TOWER3_DESTROYED:
                 return BT_TOWER3_DESTROYED;
             case Map::M_MAPPER_TOWER4_DESTROYED:

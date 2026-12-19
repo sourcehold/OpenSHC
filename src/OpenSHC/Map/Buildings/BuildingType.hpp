@@ -99,8 +99,11 @@ namespace Map {
             BT_BATTERING_RAM = 83, // 0x00000053
             BT_SHIELD = 84, // 0x00000054
             BT_TUNNEL_CONSTRUCTION = 85, // 0x00000055
-            BT_MANGONEL = 86, // 0x00000056
-            BT_BALLISTA = 87, // 0x00000057
+            // fixme: the cost rows of the two ruins below also hold the price of the tower mangonel and the tower
+            // fixme: ballista (50 gold). placeBuilding charges a building's cost row for every placement, also for the
+            // fixme: ruin a collapsing tower leaves, so losing a lookout or perimeter tower costs its owner 50 gold.
+            BT_TOWER1_DESTROYED = 86, // 0x00000056
+            BT_TOWER2_DESTROYED = 87, // 0x00000057
             BT_TOWER3_DESTROYED = 88, // 0x00000058
             BT_TOWER4_DESTROYED = 89, // 0x00000059
             BT_WALL = 90, // 0x0000005A
