@@ -40,9 +40,9 @@ namespace UI {
         void setBottomLeftTextDisplayText(int messageTypeUnk, int textGroupIndex, int textNumInGroup,
             int associatedTypeUnk, int importanceUnk, int displayDurationUnk);
 
-        void hasPassedCountdownOrDuration();
+        void updateDisplayedTextTimers();
 
-        void renderCurrentlyDisplayedTextConstructionCost(int param_1);
+        void renderDisplayedText(int param_1);
     };
 
     static_assert_cpp98_obj(sizeof(BottomLeftTextDisplayState) == 36, BottomLeftTextDisplayState);

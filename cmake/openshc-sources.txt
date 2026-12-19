@@ -2430,8 +2430,8 @@ src/OpenSHC/UI/MenuHandlerState/startBuildMenuTransition.cpp
 src/OpenSHC/UI/MenuHandlerState/computeBuildMenuTransitionShift.cpp
 src/OpenSHC/UI/UCPointerStruct/loadMenuElement.cpp
 src/OpenSHC/UI/BottomLeftTextDisplayState/setBottomLeftTextDisplayText.cpp
-src/OpenSHC/UI/BottomLeftTextDisplayState/hasPassedCountdownOrDuration.cpp
-src/OpenSHC/UI/BottomLeftTextDisplayState/renderCurrentlyDisplayedTextConstructionCost.cpp
+src/OpenSHC/UI/BottomLeftTextDisplayState/updateDisplayedTextTimers.cpp
+src/OpenSHC/UI/BottomLeftTextDisplayState/renderDisplayedText.cpp
 src/OpenSHC/UI/MenuViews/RenderCurrentMenuView.cpp
 src/OpenSHC/UI/Menu/handleMenuItems.cpp
 src/OpenSHC/UI/Menu/updateMenuButtons.cpp

@@ -43967,11 +43967,11 @@ enum {
     // location: OpenSHC/UI/BottomLeftTextDisplayState
     // type: function
     SHC_3BB0A8C1_0x004F4E00 = 0x004F4E00,
-    // label: hasPassedCountdownOrDuration
+    // label: updateDisplayedTextTimers
     // location: OpenSHC/UI/BottomLeftTextDisplayState
     // type: function
     SHC_3BB0A8C1_0x004F4EF0 = 0x004F4EF0,
-    // label: renderCurrentlyDisplayedTextConstructionCost
+    // label: renderDisplayedText
     // location: OpenSHC/UI/BottomLeftTextDisplayState
     // type: function
     SHC_3BB0A8C1_0x004F4F60 = 0x004F4F60,

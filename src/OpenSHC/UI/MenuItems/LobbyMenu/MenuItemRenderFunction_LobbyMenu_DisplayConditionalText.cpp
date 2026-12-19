@@ -17,7 +17,7 @@ namespace UI {
             void MenuItemRenderFunction_LobbyMenu_DisplayConditionalText(int textID, ...)
             {
                 if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
-                    DAT_BottomLeftTextDisplayState.renderCurrentlyDisplayedTextConstructionCost(textID);
+                    DAT_BottomLeftTextDisplayState.renderDisplayedText(textID);
                 }
             }
 

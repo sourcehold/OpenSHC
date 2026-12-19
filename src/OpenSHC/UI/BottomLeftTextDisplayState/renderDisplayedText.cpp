@@ -39,7 +39,7 @@ namespace UI {
     using namespace OpenSHC::Game::Resources;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4F60
-    void BottomLeftTextDisplayState::renderCurrentlyDisplayedTextConstructionCost(int param_1)
+    void BottomLeftTextDisplayState::renderDisplayedText(int param_1)
     {
         int const activeMenuTab = DAT_GameCore.activeMenuTab.tabType;
         int const menuViewType = DAT_GameCore.currentMenuViewType;

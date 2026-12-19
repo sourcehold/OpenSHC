@@ -6,7 +6,7 @@ namespace OpenSHC {
 namespace UI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4EF0
-    void BottomLeftTextDisplayState::hasPassedCountdownOrDuration()
+    void BottomLeftTextDisplayState::updateDisplayedTextTimers()
     {
         if (this->displayedMessageType != 0) {
             if (this->textMessageDuration == 0) {
