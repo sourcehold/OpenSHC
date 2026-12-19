@@ -39446,7 +39446,7 @@ enum {
     // location: OpenSHC/AI/AICState
     // type: function
     SHC_3BB0A8C1_0x004CCAF0 = 0x004CCAF0,
-    // label: getDefensiveTribeForUnit
+    // label: getRaidTribeForUnit
     // location: OpenSHC/AI/AICState
     // type: function
     SHC_3BB0A8C1_0x004CCBE0 = 0x004CCBE0,
@@ -40250,7 +40250,7 @@ enum {
     // location: OpenSHC/AI/AICState
     // type: function
     SHC_3BB0A8C1_0x004D2730 = 0x004D2730,
-    // label: aiAssignUnitToDefensiveTribe
+    // label: aiAssignUnitToRaidTribe
     // location: OpenSHC/AI/AICState
     // type: function
     SHC_3BB0A8C1_0x004D2790 = 0x004D2790,
@@ -94367,7 +94367,7 @@ enum {
     // label: DAT_SiegeEngineMetaInfoArray
     // location:
     SHC_3BB0A8C1_0x00B42688 = 0x00B42688,
-    // label: DefenseTribesUnitTypeArray
+    // label: raidTribesUnitTypes
     // location:
     SHC_3BB0A8C1_0x00B426C8 = 0x00B426C8,
     // label: AIVUnitTypeMaxLocationPairArray_RangedUnits

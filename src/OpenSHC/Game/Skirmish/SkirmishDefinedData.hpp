@@ -70,7 +70,7 @@ namespace Game {
             UnitTypeInt aivUnitTypeUnitTypes[20]; // 0x00003AB4 length: 80
             int AITribeIDOffsetForAIVUnitType[20]; // 0x00003B04 length: 80
             EngineerSiegeEngineMapping SiegeEngineMetaInfoArray[4]; // 0x00003B54 length: 64
-            UnitTypeInt DefenseTribesUnitTypeArray[20]; // 0x00003B94 length: 80
+            UnitTypeInt raidTribesUnitTypes[20]; // 0x00003B94 length: 80
             AIVUnitTypeMaxLocationPair MaxAIVLocationForRangedUnits[6]; // 0x00003BE4 length: 48
             AIVUnitTypeMaxLocationPair MaxAIVLocationForGroundUnits[6]; // 0x00003C14 length: 48
             AIVUnitTypeMaxLocationPair MaxAIVLocationForPatrolUnits[3]; // 0x00003C44 length: 24

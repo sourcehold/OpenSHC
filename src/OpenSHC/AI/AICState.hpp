@@ -166,7 +166,7 @@ namespace AI {
 
         int getSmallestPatrolTribe(int playerID, int tribeCount);
 
-        int getDefensiveTribeForUnit(int playerID, int unitID);
+        int getRaidTribeForUnit(int playerID, int unitID);
 
         int addUnitToSmallestBehaviourTypeTribe(
             undefined4 playerID, undefined4 param_2, undefined4 aiUnitBehaviourType);
@@ -370,7 +370,7 @@ namespace AI {
 
         void addUnitToSmallestPatrolTribe(int unitID);
 
-        void aiAssignUnitToDefensiveTribe(int unitID);
+        void aiAssignUnitToRaidTribe(int unitID);
 
         void addUnitToItsTribe(int unitID, int aiUnitBehaviourType);
 

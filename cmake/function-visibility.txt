@@ -1081,7 +1081,7 @@ OpenSHC::AI::AICState::getCurrentDesiredAttackRaidUnitCount
     OpenSHC::AI::AICState::aiRecruitEngineerForOilDuty
     OpenSHC::AI::AICState::assignUnitToATribe
     OpenSHC::AI::AICState::addUnitToSmallestPatrolTribe
-    OpenSHC::AI::AICState::aiAssignUnitToDefensiveTribe
+    OpenSHC::AI::AICState::aiAssignUnitToRaidTribe
     OpenSHC::AI::AICState::addUnitToItsTribe
     OpenSHC::AI::AICState::ifHasTribe0SendUnitsToKeep
     OpenSHC::AI::AICState::sendTribeAtOffset1ToCampfire

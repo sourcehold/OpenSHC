@@ -2052,7 +2052,7 @@ src/OpenSHC/AI/AICState/unitIDIsRangedOrArmored.cpp
 src/OpenSHC/AI/AICState/createTribeForUnitType.cpp
 src/OpenSHC/AI/AICState/smallestTribeOfUnitType.cpp
 src/OpenSHC/AI/AICState/getSmallestPatrolTribe.cpp
-src/OpenSHC/AI/AICState/getDefensiveTribeForUnit.cpp
+src/OpenSHC/AI/AICState/getRaidTribeForUnit.cpp
 src/OpenSHC/AI/AICState/addUnitToSmallestBehaviourTypeTribe.cpp
 src/OpenSHC/AI/AICState/checksAndGenerateAITribesForPlayerIfNotExisting.cpp
 src/OpenSHC/AI/AICState/checkTribeActivityPercentages.cpp
@@ -2154,7 +2154,7 @@ src/OpenSHC/AI/AICState/aiCreateSiegeUnits.cpp
 src/OpenSHC/AI/AICState/aiRecruitEngineerForOilDuty.cpp
 src/OpenSHC/AI/AICState/assignUnitToATribe.cpp
 src/OpenSHC/AI/AICState/addUnitToSmallestPatrolTribe.cpp
-src/OpenSHC/AI/AICState/aiAssignUnitToDefensiveTribe.cpp
+src/OpenSHC/AI/AICState/aiAssignUnitToRaidTribe.cpp
 src/OpenSHC/AI/AICState/addUnitToItsTribe.cpp
 src/OpenSHC/AI/AICState/ifHasTribe0SendUnitsToKeep.cpp
 src/OpenSHC/AI/AICState/sendTribeAtOffset1ToCampfire.cpp

@@ -12,13 +12,13 @@ namespace OpenSHC {
 namespace AI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004CCBE0
-    int AICState::getDefensiveTribeForUnit(int playerID, int unitID)
+    int AICState::getRaidTribeForUnit(int playerID, int unitID)
     {
         int index = 0;
-        for (; index < countof(DAT_SkirmishDefinedData.DefenseTribesUnitTypeArray); index++) {
-            if (DAT_UnitsState.units[unitID].unitType == DAT_SkirmishDefinedData.DefenseTribesUnitTypeArray[index]
+        for (; index < countof(DAT_SkirmishDefinedData.raidTribesUnitTypes); index++) {
+            if (DAT_UnitsState.units[unitID].unitType == DAT_SkirmishDefinedData.raidTribesUnitTypes[index]
                 || DAT_UnitsState.units[unitID].unitTypeToChangeInto
-                    == DAT_SkirmishDefinedData.DefenseTribesUnitTypeArray[index])
+                    == DAT_SkirmishDefinedData.raidTribesUnitTypes[index])
                 break;
         }
 

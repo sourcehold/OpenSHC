@@ -240,7 +240,7 @@ namespace AI {
                     this->assignUnitToATribe(unitID);
                 }
             } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_RAIDING) {
-                this->aiAssignUnitToDefensiveTribe(unitID);
+                this->aiAssignUnitToRaidTribe(unitID);
             } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState
                 == OpenSHC::AI::AIRUC_ATTACKING) {
                 this->addUnitToItsTribe(unitID, behaviourType);
