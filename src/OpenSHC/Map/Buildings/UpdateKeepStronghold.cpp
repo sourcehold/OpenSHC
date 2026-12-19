@@ -1,6 +1,7 @@
 #include "../Buildings.func.hpp"
 
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentBuildingID.hpp"
@@ -29,11 +30,11 @@ namespace Map {
             && DAT_GameCore.gameMode_2 != Game::GM_SIEGE_THAT) {
             int pending = DAT_GameState.playerDataArray[owner].startResources[15];
             if (pending > 0) {
-                int chunk = 1;
-                if (pending > 1000) {
-                    chunk = 100;
-                } else if (pending > 100) {
-                    chunk = 10;
+                int chunk = Buildings::KSG_SMALL_STEP;
+                if (pending > Buildings::KSG_LARGE_STEP_ABOVE) {
+                    chunk = Buildings::KSG_LARGE_STEP;
+                } else if (pending > Buildings::KSG_MEDIUM_STEP_ABOVE) {
+                    chunk = Buildings::KSG_MEDIUM_STEP;
                 }
                 DAT_GameState.playerDataArray[owner].startResources[15] = pending - chunk;
                 DAT_GameState.playerDataArray[owner].currentResources[15] += chunk;

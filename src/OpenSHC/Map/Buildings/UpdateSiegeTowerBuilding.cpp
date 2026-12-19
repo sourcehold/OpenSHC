@@ -11,6 +11,8 @@
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -64,7 +66,7 @@ namespace Map {
         }
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress
             += DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount;
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress <= 1280) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress <= Buildings::SEBT_SIEGE_TOWER) {
             return;
         }
         int const unitID = DAT_UnitsState.spawnUnit(DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner,
@@ -77,7 +79,7 @@ namespace Map {
                 -= DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount;
             return;
         }
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != 4) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != Buildings::SECR_SIEGE_TOWER) {
             int position = SEC_RNG.currentNumber2 % 16;
             SEC_RNG.nextRandomNumber2();
             for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
@@ -112,7 +114,7 @@ namespace Map {
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount = 0;
         } else {
-            for (int i = 0; i != 4; ++i) {
+            for (int i = 0; i != Buildings::SECR_SIEGE_TOWER; ++i) {
                 DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i]].state.engineer
                     = OpenSHC::Map::Units::States::USEN_CREWING_SIEGE_ENGINE;
             }

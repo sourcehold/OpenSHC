@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -24,7 +25,7 @@ namespace Map {
                 for (int t = 0; t < 8; ++t) {
                     int tree = DAT_TileMapState.OrganismLayer[this->buildings[i].tileRefs[t]];
                     DAT_LandscapeState.trees[tree].stage = 4;
-                    DAT_LandscapeState.trees[tree].stageTracker = -1200;
+                    DAT_LandscapeState.trees[tree].stageTracker = FDEV_APPLE_TREE_STAGE_TRACKER;
                 }
             }
         }

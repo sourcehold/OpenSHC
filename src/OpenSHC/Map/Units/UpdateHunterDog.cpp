@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -66,7 +67,8 @@ namespace Map {
                 }
                 return;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 200) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                > OpenSHC::Map::Units::CEDI_ANIMAL_FRIGHTENED) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hunterDog
                     = OpenSHC::Map::Units::States::USHD_SITTING_AT_HUT;
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 0) {

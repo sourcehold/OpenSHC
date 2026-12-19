@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
@@ -39,12 +40,12 @@ namespace Game {
             }
             if (DAT_GameSynchronyState.currentGameMode == GM_SKIRMISH_SINGLE_PLAYER) {
                 if (DAT_GameState.playerDataArray[playerID].isSafeFromEnemyTroops != 0) {
-                    if (DAT_GameState.playerDataArray[playerID].totalEnemyTroopValue > 100) {
+                    if (DAT_GameState.playerDataArray[playerID].totalEnemyTroopValue > FMSP_ENEMY_TROOP_VALUE_UNSAFE) {
                         DAT_GameState.playerDataArray[playerID].isSafeFromEnemyTroops = 0;
                         continue;
                     }
                 } else {
-                    if (DAT_GameState.playerDataArray[playerID].totalEnemyTroopValue > 40) {
+                    if (DAT_GameState.playerDataArray[playerID].totalEnemyTroopValue > FMSP_ENEMY_TROOP_VALUE_SAFE) {
                         continue;
                     }
                     DAT_GameState.playerDataArray[playerID].isSafeFromEnemyTroops = 1;
@@ -52,8 +53,8 @@ namespace Game {
             } else if (this->playerDataArray[playerID].sumOfTotalEnemyUnitsCount > 0) {
                 continue;
             }
-            int spawnBudget
-                = (75 - this->playerDataArray[playerID].childCount) - this->playerDataArray[playerID].motherCount;
+            int spawnBudget = (FMSP_MAX_MOTHERS_AND_CHILDREN - this->playerDataArray[playerID].childCount)
+                - this->playerDataArray[playerID].motherCount;
             for (int buildingID = 0; buildingID < DAT_BuildingsState.maxBuildingsCount; ++buildingID) {
                 if (DAT_BuildingsState.buildings[buildingID].logicalState == Map::Buildings::BLS_NONE
                     || DAT_BuildingsState.buildings[buildingID].logicalState == Map::Buildings::BLS_REMOVE
@@ -84,17 +85,22 @@ namespace Game {
                                 DAT_UnitsState.units[motherUnitID].workplaceBuildingID_1 = buildingID;
                                 --spawnBudget;
                                 DAT_BuildingsState.buildings[buildingID].childSpawnCountdown
-                                    = (DAT_BuildingsState.buildings[buildingID].randomSeed >> 10) % 3 + 1;
+                                    = (DAT_BuildingsState.buildings[buildingID].randomSeed >> 10)
+                                        % FMSP_CHILD_COUNTDOWN_RANDOM_RANGE
+                                    + 1;
                             }
                         }
                     }
-                } else if (DAT_GameState.playerDataArray[playerID].popularity / 100 >= 50) {
+                } else if (DAT_GameState.playerDataArray[playerID].popularity / 100
+                    >= FMSP_MIN_POPULARITY_FOR_CHILDREN) {
                     --DAT_BuildingsState.buildings[buildingID].childSpawnCountdown;
                     if (DAT_BuildingsState.buildings[buildingID].childSpawnCountdown <= 0
                         && DAT_BuildingsState.buildings[buildingID].maxOccupants
                             != DAT_BuildingsState.buildings[buildingID].currentEmployeeCount) {
                         DAT_BuildingsState.buildings[buildingID].childSpawnCountdown
-                            = (DAT_BuildingsState.buildings[buildingID].randomSeed >> 10) % 3 + 1;
+                            = (DAT_BuildingsState.buildings[buildingID].randomSeed >> 10)
+                                % FMSP_CHILD_COUNTDOWN_RANDOM_RANGE
+                            + 1;
                         short childEntryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
                         if (childEntryX > 0) {
                             short childEntryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;

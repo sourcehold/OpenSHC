@@ -10,6 +10,7 @@
 // translation unit declares: the Ghidra sync that added AITT_DEER..AITT_CAMEL dropped the function from 1.0 to
 // 0.52 in quick_diff, and this include brings it back
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_AttackInfoDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
@@ -40,7 +41,7 @@ namespace Map {
                 DAT_TribesState.applyTribeBehaviorType(attackWave, Map::Units::STBT_3);
             }
             if (DAT_TroopValueState.attackInfo.idleTribeCounts[attackWave]
-                >= DAT_TroopValueState.attackInfo.nof_tribes[attackWave] - 5) {
+                >= DAT_TroopValueState.attackInfo.nof_tribes[attackWave] - AWTM_GATHER_STRAGGLERS) {
                 DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave]++;
                 if (DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave]
                     >= DAT_AttackInfoDefinedData.AIAttackWaveAdvanceDelay[DAT_TroopValueState.attackInfo.attacker]) {

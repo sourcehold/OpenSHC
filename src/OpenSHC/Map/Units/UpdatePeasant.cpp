@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -131,7 +132,8 @@ namespace Map {
             // the last two arms store the same values: the original keeps them apart
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {

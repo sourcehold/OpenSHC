@@ -8,6 +8,7 @@
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -64,7 +65,7 @@ namespace Map {
                     }
                     DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                         _campfireX, _campfireY, DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y);
-                    if (DAT_DirectionAlgorithmState.distanceHigh < 60) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh < TRVR_AROUND_CAMPFIRE) {
                         DAT_GameState.playerDataArray[playerID].totalTeamTroopValue
                             += DAT_TroopValueState.getValueOfTroopType(
                                 (UnitType)(short)DAT_UnitsState.units[unitID].unitType);
@@ -101,7 +102,7 @@ namespace Map {
                         DAT_GameState.playerDataArray[playerID].totalEnemyUnitsCount += 1;
                         DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                             _campfireX, _campfireY, DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y);
-                        if (DAT_DirectionAlgorithmState.distanceHigh < 60) {
+                        if (DAT_DirectionAlgorithmState.distanceHigh < TRVR_AROUND_CAMPFIRE) {
                             int const _owner = DAT_UnitsState.units[unitID].owner;
                             if (DAT_GameSynchronyState.currentPlayerFullIDArray[_owner] != -1
                                 || DAT_GameSynchronyState.currentAIArray[_owner] == 0

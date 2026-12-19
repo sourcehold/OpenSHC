@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/AI/AIC/AITargetChoice.hpp"
 #include "OpenSHC/AI/AIC/AITargetChoiceInt.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AITypeInt.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
@@ -99,10 +100,10 @@ namespace AI {
                     selectedPlayerID = i;
                 }
             } else if (targetChoice == OpenSHC::AI::AIC::AITC_BALANCED) {
-                int points = DAT_GameState.playerDataArray[i].currentPopulation * 5
+                int points = DAT_GameState.playerDataArray[i].currentPopulation * ABTS_POPULATION_WEIGHT
                     + DAT_GameState.playerDataArray[i].totalTroopValue
-                    + DAT_GameState.playerDataArray[i].currentResources[Game::Resources::RT_GOLD] / 100
-                    + DAT_DirectionAlgorithmState.distanceHigh * 2;
+                    + DAT_GameState.playerDataArray[i].currentResources[Game::Resources::RT_GOLD] / ABTS_GOLD_DIVISOR
+                    + DAT_DirectionAlgorithmState.distanceHigh * ABTS_DISTANCE_WEIGHT;
                 if (points <= lowestPoints) {
                     lowestPoints = points;
                     selectedPlayerID = i;

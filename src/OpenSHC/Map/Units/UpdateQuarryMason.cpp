@@ -5,6 +5,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -135,7 +136,7 @@ namespace Map {
             }
             // The slot is read again here, as the original does (the workplace local: quick_diff 1.0000 -> 0.8536)
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-                .workerLossCountdown = 4000;
+                .workerLossCountdown = OpenSHC::Map::Units::WPWL_COUNTDOWN_TICKS;
         } else {
             DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(unitID);

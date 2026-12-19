@@ -14,6 +14,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/States/UnitState_Woodcutter.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -255,7 +256,8 @@ namespace Map {
                     return;
                 }
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].woodCutterChopsCount++;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].woodCutterChopsCount <= 3) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].woodCutterChopsCount
+                    <= OpenSHC::Map::Units::HVW_CHOPS_BEFORE_TREE_FALLS) {
                     return;
                 }
                 DAT_LandscapeState.advanceTreeDecayState(
@@ -316,7 +318,8 @@ namespace Map {
             // sawing
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker < 48) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker
+                < OpenSHC::Map::Units::WSWT_WOODCUTTER_PLANK) {
                 DAT_BuildingsState.updateBuildingSignpostCounter(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1, 3);
                 return;
@@ -370,7 +373,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.woodcutter
                 = OpenSHC::Map::Units::States::USWC_TAKING_GOODS_TO_STORE;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
-                = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 12, TRUE);
+                = (short)OpenSHC::Map::Units::ComputeGoodsProduced(
+                    DAT_CurrentUnitSlotID, OpenSHC::Map::Units::GPPC_WOODCUTTER, TRUE);
             return;
         }
         if (state == OpenSHC::Map::Units::States::USWC_TAKING_GOODS_TO_STORE) {
@@ -395,7 +399,8 @@ namespace Map {
                 != 0) {
                 DAT_BuildingsState.addResourceToStockpile(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_WOOD, 1, 48, 1);
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_WOOD, 1,
+                    OpenSHC::Map::Units::STRC_STOCKPILE_WOOD, 1);
                 DAT_GameSynchronyState.finalResults
                     .finalWoodProduced[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]++;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit--;
@@ -610,7 +615,7 @@ namespace Map {
                 }
             }
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-                .workerLossCountdown = 4000;
+                .workerLossCountdown = OpenSHC::Map::Units::WPWL_COUNTDOWN_TICKS;
             return;
         }
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.woodcutter

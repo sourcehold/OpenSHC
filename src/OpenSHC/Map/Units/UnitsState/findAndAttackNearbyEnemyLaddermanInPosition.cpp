@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -58,7 +59,7 @@ namespace Map {
                         _distanceX = _distanceY;
                     }
                     if (this->units[_enemyUnitID].targetedCountdown != 0) {
-                        _distanceX += 10;
+                        _distanceX += LDTG_ALREADY_TARGETED_PENALTY;
                     }
                     if (_distanceX < _minDistance) {
                         this->climbX2 = DAT_PathFindingState.climbX;
@@ -71,7 +72,7 @@ namespace Map {
                     this->units[unitID].shootTargetedUnit = _bestEnemyUnitID;
                     this->units[unitID].targetUID = this->units[_bestEnemyUnitID].uid;
                     this->units[unitID].distanceToEnemyUnitLadders = _minDistance;
-                    this->units[_bestEnemyUnitID].targetedCountdown = 25;
+                    this->units[_bestEnemyUnitID].targetedCountdown = LDTG_TARGETED_TICKS;
                     return TRUE;
                 }
             }

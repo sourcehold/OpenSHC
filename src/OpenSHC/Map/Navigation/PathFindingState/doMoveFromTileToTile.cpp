@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
+#include "OpenSHC/Map/Navigation/PathFindingStateConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -107,7 +108,7 @@ namespace Map {
                         return TRUE;
                     }
                     DAT_UnitsState.units[unitID].counter++;
-                    DAT_UnitsState.units[unitID].blockedWaitCountdown = 5;
+                    DAT_UnitsState.units[unitID].blockedWaitCountdown = FBWT_WAIT_TICKS;
                     DAT_UnitsState.units[unitID].hasWaitedForFire = 1;
                     return FALSE;
                 }

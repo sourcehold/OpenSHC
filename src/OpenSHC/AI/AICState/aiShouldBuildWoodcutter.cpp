@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 
@@ -29,9 +30,9 @@ namespace AI {
         } else {
             if (count >= this->aics[aicIndex].maxWoodcutters)
                 return FALSE;
-            if (count >= 6 && DAT_AIVState.mapExtraInfo.totalWoodAvailable <= 90)
+            if (count >= AWCL_MANY_HUTS && DAT_AIVState.mapExtraInfo.totalWoodAvailable <= AWCL_MANY_HUTS_WOOD_AT_MOST)
                 return FALSE;
-            if (count >= 3 && DAT_AIVState.mapExtraInfo.totalWoodAvailable <= 30)
+            if (count >= AWCL_SOME_HUTS && DAT_AIVState.mapExtraInfo.totalWoodAvailable <= AWCL_SOME_HUTS_WOOD_AT_MOST)
                 return FALSE;
         }
         return DAT_GameState.playerDataArray[playerID].currentPopulation / count

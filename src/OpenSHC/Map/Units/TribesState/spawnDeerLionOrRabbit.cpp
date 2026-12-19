@@ -1,6 +1,7 @@
 #include "../TribesState.func.hpp"
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -41,7 +42,7 @@ namespace Map {
             short const size = this->tribes[tribeID].size;
             int const roll = SEC_RNG.currentNumber2 & 0x7f;
             if (size <= herdMinSize) {
-                spawnInterval /= 4;
+                spawnInterval /= HGI_BELOW_MIN_SIZE_DIVISOR;
             }
             ++this->tribes[tribeID].herdSpawnTimer;
             if (this->tribes[tribeID].herdSpawnTimer < spawnInterval) {
@@ -53,11 +54,11 @@ namespace Map {
             }
             int chance;
             if (unitType == Map::Units::UT_RABBIT && DAT_GameState.mapAndTime.eventCountdownRabbitInfestation) {
-                chance = 110;
+                chance = HGR_RABBIT_INFESTATION;
             } else if (size < herdMinSize) {
-                chance = 25;
+                chance = HGR_BELOW_MIN_SIZE;
             } else {
-                chance = 100;
+                chance = HGR_DEFAULT;
             }
             if (chance > roll) {
                 return FALSE;

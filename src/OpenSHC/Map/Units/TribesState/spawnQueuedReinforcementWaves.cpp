@@ -7,6 +7,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/Units/UnitTypeInt.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -73,27 +74,27 @@ namespace Map {
                     || (DAT_GameCore.gameMode_2 == Game::GM_CRUSADER_TUTORIAL)) {
                     siegeCountField = &DAT_GameState.mapAndTime.siegeInformation;
                     do {
-                        percent = 100;
+                        percent = SADP_UNCHANGED;
                         switch (DAT_GameState.mapAndTime.difficulty) {
                         case 0:
                             if (DAT_GameSynchronyState.currentPlayerSlotID == 1) {
-                                percent = 67;
+                                percent = SADP_DIFFICULTY_0_AS_DEFENDER;
                             } else if (!DAT_SH1_SiegeAdvancedMode) {
-                                percent = 167;
+                                percent = SADP_DIFFICULTY_0_AS_ATTACKER;
                             }
                             break;
                         case 2:
                             if (DAT_GameSynchronyState.currentPlayerSlotID == 1) {
-                                percent = 133;
+                                percent = SADP_DIFFICULTY_2_AS_DEFENDER;
                             } else if (!DAT_SH1_SiegeAdvancedMode) {
-                                percent = 75;
+                                percent = SADP_DIFFICULTY_2_AS_ATTACKER;
                             }
                             break;
                         case 3:
                             if (DAT_GameSynchronyState.currentPlayerSlotID == 1) {
-                                percent = 167;
+                                percent = SADP_DIFFICULTY_3_AS_DEFENDER;
                             } else if (!DAT_SH1_SiegeAdvancedMode) {
-                                percent = 50;
+                                percent = SADP_DIFFICULTY_3_AS_ATTACKER;
                             }
                             break;
                         }
@@ -177,8 +178,8 @@ namespace Map {
                             }
                             do {
                                 int _nUnits = DAT_GameState.mapAndTime.startGoods[_siegeInfoSubIndex + 25];
-                                if (9 < _nUnits) {
-                                    _nUnits = 9;
+                                if (RFW_MAX_UNITS_PER_TRIBE < _nUnits) {
+                                    _nUnits = RFW_MAX_UNITS_PER_TRIBE;
                                 }
                                 DAT_GameState.mapAndTime.startGoods[_siegeInfoSubIndex + 25] -= _nUnits;
                                 _destinationIndex = _destinationIndexTracker;
@@ -197,8 +198,8 @@ namespace Map {
                     tunnelersLeft = DAT_MapPropertiesState.SEC_Section1067.tunnelersCount;
                     while (tunnelersLeft) {
                         batchSize = tunnelersLeft;
-                        if (9 < tunnelersLeft) {
-                            batchSize = 9;
+                        if (RFW_MAX_UNITS_PER_TRIBE < tunnelersLeft) {
+                            batchSize = RFW_MAX_UNITS_PER_TRIBE;
                         }
                         tunnelersLeft -= batchSize;
                         destination = _destinationIndexTracker;
@@ -218,7 +219,7 @@ namespace Map {
                     || !DAT_GameState.mapAndTime.skirmishNoRushTicks) {
                     if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
                         DAT_GameState.mapAndTime.countUpTo201++;
-                        if (200 < DAT_GameState.mapAndTime.countUpTo201) {
+                        if (RFW_CAMPAIGN_INTERVAL < DAT_GameState.mapAndTime.countUpTo201) {
                             DAT_GameState.mapAndTime.countUpTo201 = 0;
                             // a do loop: as a for it compiles differently (reccmp normalized 90.2% -> 89.8%)
                             slotIndex = 0;
@@ -266,8 +267,8 @@ namespace Map {
                                     }
                                     goodsCount = DAT_GameState.mapAndTime.startGoods[slotIndex + 25];
                                     _unitType1Count = goodsCount;
-                                    if (9 < goodsCount) {
-                                        _unitType1Count = 9;
+                                    if (RFW_MAX_UNITS_PER_TRIBE < goodsCount) {
+                                        _unitType1Count = RFW_MAX_UNITS_PER_TRIBE;
                                     }
                                     int _playerID = 1;
                                     DAT_GameState.mapAndTime.startGoods[slotIndex + 25] = goodsCount - _unitType1Count;
@@ -328,8 +329,8 @@ namespace Map {
                                     }
                                     goodsCount = DAT_GameState.mapAndTime.startGoods[slotIndex + 25];
                                     _unitType1Count = goodsCount;
-                                    if (9 < goodsCount) {
-                                        _unitType1Count = 9;
+                                    if (RFW_MAX_UNITS_PER_TRIBE < goodsCount) {
+                                        _unitType1Count = RFW_MAX_UNITS_PER_TRIBE;
                                     }
                                     playerID = 1;
                                     DAT_GameState.mapAndTime.startGoods[slotIndex + 25] = goodsCount - _unitType1Count;
@@ -358,11 +359,11 @@ namespace Map {
                         }
                     } else {
                         DAT_GameState.mapAndTime.countUpTo201++;
-                        waveInterval = 200;
+                        waveInterval = RFW_TRAIL_INTERVAL;
                         if (DAT_GameCore.gameMode_2 == Game::GM_SKIRMISH_AND_MULTIPLAYER
                             && DAT_GameCore.isSkirmishTrail == TRUE
                             && DAT_GameCore.currentTrailType == Game::TT_EXTREME) {
-                            waveInterval = 50;
+                            waveInterval = RFW_TRAIL_INTERVAL_EXTREME;
                         }
                         if (DAT_GameState.mapAndTime.countUpTo201 > waveInterval) {
                             DAT_GameState.mapAndTime.countUpTo201 = 0;
@@ -452,8 +453,8 @@ namespace Map {
                                             }
                                             siegeCount = *(int*)(DAT_GameState.mapAndTime.unused_0x3ff00
                                                 + (_unitType1Count + slotIndex) * 4);
-                                            if (9 < siegeCount) {
-                                                siegeCount = 9;
+                                            if (RFW_MAX_UNITS_PER_TRIBE < siegeCount) {
+                                                siegeCount = RFW_MAX_UNITS_PER_TRIBE;
                                             }
                                             *(int*)(DAT_GameState.mapAndTime.unused_0x3ff00
                                                 + (_unitType1Count + slotIndex) * 4) -= siegeCount;

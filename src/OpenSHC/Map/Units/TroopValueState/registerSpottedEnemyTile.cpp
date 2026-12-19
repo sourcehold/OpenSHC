@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -46,7 +47,7 @@ namespace Map {
             }
             if (-1 < freeSlot) {
                 DAT_TroopValueState.attackInfo.spottedEnemyTiles[freeSlot].tile = enemyTile;
-                DAT_TroopValueState.attackInfo.spottedEnemyTiles[freeSlot].value = 100;
+                DAT_TroopValueState.attackInfo.spottedEnemyTiles[freeSlot].value = SETL_COUNTDOWN;
             }
         }
 

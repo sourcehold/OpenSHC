@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -21,17 +22,17 @@ namespace Map {
             int _searchRadius;
             DAT_TroopValueState.attackInfo.archerPoints = 0;
             if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < 0) {
-                _searchRadius = 8;
-            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < 2) {
-                _searchRadius = 5;
-            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < 4) {
-                _searchRadius = 6;
-            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < 8) {
-                _searchRadius = 7;
-            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < 20) {
-                _searchRadius = 8;
+                _searchRadius = APSP_RADIUS_NO_PREVIOUS_COUNT;
+            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < APSP_COUNT_1) {
+                _searchRadius = APSP_RADIUS_BELOW_COUNT_1;
+            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < APSP_COUNT_2) {
+                _searchRadius = APSP_RADIUS_BELOW_COUNT_2;
+            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < APSP_COUNT_3) {
+                _searchRadius = APSP_RADIUS_BELOW_COUNT_3;
+            } else if ((int)DAT_TroopValueState.attackInfo.archerPointCountPrev < APSP_COUNT_4) {
+                _searchRadius = APSP_RADIUS_BELOW_COUNT_4;
             } else {
-                _searchRadius = 10;
+                _searchRadius = APSP_RADIUS_MANY;
             }
             for (int tile = 0; tile < 80400; ++tile) {
                 if (DAT_TileMapState.AIInfoLayer[tile] == '') {

@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
@@ -59,7 +60,8 @@ namespace Map {
                 return;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationTickCounter += 1;
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationTickCounter < 100) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationTickCounter
+                < Buildings::OTT_TICKS_BEFORE_NEW_OX) {
                 return;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationTickCounter = 0;
@@ -89,7 +91,7 @@ namespace Map {
             DAT_BuildingsState.determineBuildingEntranceFromKeepArea(DAT_CurrentBuildingID, 1, 0);
             return;
         }
-        // An ox is already out: forget it once its unit slot was reused, and wait 300 ticks when it burns
+        // An ox is already out: forget it once its unit slot was reused, and wait a while when it burns
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oxTetherRelatedUnitUID
             != DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oxTetherRelatedUnitID].uid) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oxTetherRelatedUnitID = 0;
@@ -97,7 +99,7 @@ namespace Map {
         }
         if (DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oxTetherRelatedUnitID].unitType
             == OpenSHC::Map::Units::UT_BURNING_ANIMAL_BIG) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = 300;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = Buildings::OTT_TICKS_AFTER_OX_BURNED;
         }
     }
 

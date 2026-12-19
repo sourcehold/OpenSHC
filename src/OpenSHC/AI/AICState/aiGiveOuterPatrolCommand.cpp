@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 
@@ -39,11 +40,11 @@ namespace AI {
             if (DAT_TribesState.tribes[tribeID].uid
                 != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_PATROL_FIRST])
                 continue;
-            if (DAT_TribesState.tribes[tribeID].percentageMoving > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageMoving > ATAP_BUSY_ABOVE)
                 continue;
-            if (DAT_TribesState.tribes[tribeID].percentageShooting > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageShooting > ATAP_BUSY_ABOVE)
                 continue;
-            if (DAT_TribesState.tribes[tribeID].percentageMeleeAttacking > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageMeleeAttacking > ATAP_BUSY_ABOVE)
                 continue;
 
             int tile;

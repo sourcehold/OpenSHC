@@ -1,5 +1,6 @@
 #include "../BuildingsState.func.hpp"
 
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState_HopsFarmer.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -43,7 +44,7 @@ namespace Map {
                 }
             }
 
-            if (growing >= 6) {
+            if (growing >= FHT_HOPS_GROWN_TILES_TO_HARVEST) {
                 this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USHF_WALKING_TO_HARVEST;
                 return;
             }

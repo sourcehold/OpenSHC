@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -82,23 +83,24 @@ namespace AI {
         }
 
         int population = DAT_GameState.playerDataArray[playerID].currentPopulation;
-        if (population < 10) {
+        if (population < ARSH_FEW_PEOPLE) {
             if (DAT_GameState.playerDataArray[playerID].farmsWithoutWorkers != 0) {
                 allowQuarries = FALSE;
-            } else if (DAT_GameState.playerDataArray[playerID].countWoodcutters > 2) {
+            } else if (DAT_GameState.playerDataArray[playerID].countWoodcutters > ARSH_MANY_WOODCUTTERS) {
                 allowQuarries = FALSE;
             }
         }
 
-        if (wood >= 20 && population < 10 && DAT_GameState.playerDataArray[playerID].farmsWithoutWorkers != 0
-            && DAT_GameState.playerDataArray[playerID].totalFood < 8) {
+        if (wood >= ARSH_ENOUGH_WOOD && population < ARSH_FEW_PEOPLE
+            && DAT_GameState.playerDataArray[playerID].farmsWithoutWorkers != 0
+            && DAT_GameState.playerDataArray[playerID].totalFood < ARSH_LITTLE_FOOD) {
             allowWoodcutters = FALSE;
         }
 
         if (buildingBurning == 0
             && DAT_GameState.playerDataArray[playerID].farmsWithoutWorkers
                 >= DAT_GameState.playerDataArray[playerID].countFarms
-            && DAT_GameState.playerDataArray[playerID].currentResources[RT_GOLD] < 500) {
+            && DAT_GameState.playerDataArray[playerID].currentResources[RT_GOLD] < ARSH_LOW_GOLD) {
             allowWells = FALSE;
         }
 
@@ -106,44 +108,44 @@ namespace AI {
             == 0) {
             allowFletchers = FALSE;
         }
-        if (DAT_GameState.playerDataArray[playerID].noWoodTracker > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noWoodTracker > ARSH_NO_WOOD_TURNS) {
             allowFletchers = FALSE;
         }
         if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY].id
             == 0) {
             allowPoleturners = FALSE;
         }
-        if (DAT_GameState.playerDataArray[playerID].noWoodTracker > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noWoodTracker > ARSH_NO_WOOD_TURNS) {
             allowPoleturners = FALSE;
         }
         if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY].id
             == 0) {
             allowBlacksmiths = FALSE;
         }
-        if (DAT_GameState.playerDataArray[playerID].noIronTracker > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noIronTracker > ARSH_NO_IRON_TURNS) {
             allowBlacksmiths = FALSE;
         }
         if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY].id
             == 0) {
             allowArmourers = FALSE;
         }
-        if (DAT_GameState.playerDataArray[playerID].noIronTracker > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noIronTracker > ARSH_NO_IRON_TURNS) {
             allowArmourers = FALSE;
         }
         if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY].id
             == 0) {
             allowTanners = FALSE;
         }
-        if (DAT_GameState.playerDataArray[playerID].noCowsTracker > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noCowsTracker > ARSH_NO_COWS_TURNS) {
             allowTanners = FALSE;
         }
-        if (DAT_GameState.playerDataArray[playerID].noFlourTracker > 36) {
+        if (DAT_GameState.playerDataArray[playerID].noFlourTracker > ARSH_NO_FLOUR_TURNS) {
             allowBakeries = FALSE;
         }
-        if (DAT_GameState.playerDataArray[playerID].noHopsTracker > 72) {
+        if (DAT_GameState.playerDataArray[playerID].noHopsTracker > ARSH_NO_HOPS_TURNS) {
             allowBreweries = FALSE;
         }
-        if (DAT_GameState.playerDataArray[playerID].noAleTracker > 72) {
+        if (DAT_GameState.playerDataArray[playerID].noAleTracker > ARSH_NO_ALE_TURNS) {
             allowInns = FALSE;
         }
 
@@ -211,21 +213,21 @@ namespace AI {
             return;
         }
 
-        if (DAT_GameState.playerDataArray[playerID].noWoodTracker > 36
+        if (DAT_GameState.playerDataArray[playerID].noWoodTracker > ARSH_NO_WOOD_TURNS
             && DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_WOOD] == 0) {
-            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_WOOD] = 5;
+            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_WOOD] = ARSH_WOOD_TO_BUY;
         }
-        if (DAT_GameState.playerDataArray[playerID].noIronTracker > 36
+        if (DAT_GameState.playerDataArray[playerID].noIronTracker > ARSH_NO_IRON_TURNS
             && DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_IRON] == 0) {
-            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_IRON] = 2;
+            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_IRON] = ARSH_IRON_TO_BUY;
         }
-        if (DAT_GameState.playerDataArray[playerID].noFlourTracker > 36
+        if (DAT_GameState.playerDataArray[playerID].noFlourTracker > ARSH_NO_FLOUR_TURNS
             && DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_FLOUR] == 0) {
-            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_FLOUR] = 2;
+            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_FLOUR] = ARSH_FLOUR_TO_BUY;
         }
-        if (DAT_GameState.playerDataArray[playerID].noHopsTracker > 72
+        if (DAT_GameState.playerDataArray[playerID].noHopsTracker > ARSH_NO_HOPS_TURNS
             && DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_HOPS] == 0) {
-            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_HOPS] = 2;
+            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[RT_HOPS] = ARSH_HOPS_TO_BUY;
         }
     }
 

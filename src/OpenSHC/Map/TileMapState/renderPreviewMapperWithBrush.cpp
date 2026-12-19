@@ -5,6 +5,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -116,11 +117,11 @@ namespace Map {
                 int enemyRange;
                 int searchRange;
                 if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-                    enemyRange = 15;
-                    searchRange = 7;
+                    enemyRange = PLED_UNIT_MULTIPLAYER;
+                    searchRange = PLED_BUILDING_MULTIPLAYER;
                 } else {
-                    enemyRange = 30;
-                    searchRange = 30;
+                    enemyRange = PLED_UNIT_SOLITARY;
+                    searchRange = PLED_BUILDING_SOLITARY;
                 }
                 if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                         DAT_GameSynchronyState.currentPlayerSlotID, x, y, enemyRange)
@@ -128,14 +129,14 @@ namespace Map {
                     gfx = 62;
                 }
                 if (DAT_PathFindingState.isSignPostWithinDistance(
-                        x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + 5)
+                        x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + SNBD_PLACEMENT_MARGIN)
                     != FALSE) {
                     gfx = 62;
                 }
                 if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                     int const buildRange = this->getCastleBuildRangeForMapSize();
-                    if (DAT_PathFindingState.isOpponentBuildingInRange(
-                            DAT_GameSynchronyState.currentPlayerSlotID, x, y, searchRange, -1, -1, buildRange + 5)
+                    if (DAT_PathFindingState.isOpponentBuildingInRange(DAT_GameSynchronyState.currentPlayerSlotID, x, y,
+                            searchRange, -1, -1, buildRange + CBRG_OPPONENT_MARGIN)
                         != 0) {
                         gfx = 62;
                     }

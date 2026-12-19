@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -23,12 +24,12 @@ namespace Map {
             }
             int const _targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
             int unitSelectionIndex = 0;
-            int _searchQueueIndex = 100;
+            int _searchQueueIndex = SCTA_FIRST_QUEUE_INDEX;
             DAT_PathFindingState.findLinkageBasedPathThroughFreeTiles(
                 DAT_UnitsState.units[_targetUnitID].x, DAT_UnitsState.units[_targetUnitID].y, -1, -1, 5000, 0);
             int const _queueTileCount = DAT_PathFindingState.getComputationalTileIndex();
             int _size = this->tribes[tribeID].size;
-            if (_queueTileCount < _size * 16 + 200) {
+            if (_queueTileCount < _size * SCTA_TILES_PER_UNIT + SCTA_EXTRA_TILES) {
                 return FALSE;
             }
             while (unitSelectionIndex < this->tribes[tribeID].size) {

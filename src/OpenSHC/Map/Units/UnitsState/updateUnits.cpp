@@ -8,11 +8,13 @@
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -119,7 +121,8 @@ namespace Map {
                                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_CHICKEN_FLAP);
                             }
-                            if ((int)(DAT_GameCore.mapTimeInTicks - this->units[DAT_CurrentUnitSlotID].time) >= 1000
+                            if ((int)(DAT_GameCore.mapTimeInTicks - this->units[DAT_CurrentUnitSlotID].time)
+                                    >= STUR_MIN_AGE_TICKS
                                 && this->units[DAT_CurrentUnitSlotID].unitType != OpenSHC::Map::Units::UT_S_TOWER) {
                                 if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_LORD) {
                                     int const _targetY = DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetY_2;
@@ -479,7 +482,7 @@ namespace Map {
                         || _previousState == OpenSHC::Map::Units::States::US_FILL_MOAT)) {
                     int const _digTile = this->units[DAT_CurrentUnitSlotID].digTileTarget;
                     if (DAT_TileMapState.moats[_digTile].owner != 0) {
-                        DAT_TileMapState.moats[_digTile].diggerCrowding -= 20;
+                        DAT_TileMapState.moats[_digTile].diggerCrowding -= MDIG_CROWDING_PER_DIGGER;
                     }
                 }
                 this->units[DAT_CurrentUnitSlotID].climbDrawXOffset = 0;

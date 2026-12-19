@@ -11,6 +11,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/States/UnitState_QuarryWorker.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -65,7 +66,8 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber < 20) {
                 return;
             }
-            if (DAT_BuildingsState.buildings[workplace].resources[OpenSHC::Game::Resources::RT_STONE] < 8) {
+            if (DAT_BuildingsState.buildings[workplace].resources[OpenSHC::Game::Resources::RT_STONE]
+                < OpenSHC::Map::Units::HVW_OX_LOAD) {
                 int const pile = DAT_BuildingsState.findQuarryPileThatIsCloseAndHasMostStone(owner,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
                     DAT_CurrentUnitSlotID);
@@ -96,7 +98,7 @@ namespace Map {
                     DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                         .resources[OpenSHC::Game::Resources::RT_STONE] = 0;
                     DAT_UnitsState.units[ox].resourceToDeposit
-                        = (short)OpenSHC::Map::Units::ComputeGoodsProduced(ox, 8, TRUE);
+                        = (short)OpenSHC::Map::Units::ComputeGoodsProduced(ox, OpenSHC::Map::Units::GPPC_QUARRY, TRUE);
                 }
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
@@ -329,8 +331,8 @@ namespace Map {
                 != 0) {
                 DAT_BuildingsState.addResourceToStockpile(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_STONE, 1, 48,
-                    1);
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_STONE, 1,
+                    OpenSHC::Map::Units::STRC_STOCKPILE_STONE, 1);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 0;
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_DROP_PLANK);
@@ -441,7 +443,7 @@ namespace Map {
             }
         }
         DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-            .workerLossCountdown = 4000;
+            .workerLossCountdown = OpenSHC::Map::Units::WPWL_COUNTDOWN_TICKS;
     }
 
 }

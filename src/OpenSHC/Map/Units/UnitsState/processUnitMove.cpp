@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -63,7 +64,7 @@ namespace Map {
                 --this->units[unitID].moveInstructionSpeedDelayTracker;
             }
             if (this->units[unitID].moveDelay > 1) {
-                this->units[unitID].moveDelay -= 2;
+                this->units[unitID].moveDelay -= UMVT_MOVE_DELAY_DECAY;
             } else {
                 this->units[unitID].moveDelay = 0;
             }
@@ -183,7 +184,7 @@ namespace Map {
                             if (!DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                                     this->units[unitID].destinationXPosition, this->units[unitID].destinationYPosition,
                                     0)) {
-                                this->units[unitID].blockedWaitCountdown = 40;
+                                this->units[unitID].blockedWaitCountdown = UMVT_BLOCKED_WAIT_TICKS;
                                 return FALSE;
                             }
                             this->changeDestinationByLeftover(unitID);
@@ -243,7 +244,7 @@ namespace Map {
                         if (_buildingType == OpenSHC::Map::Buildings::BT_TOWER1
                             || _buildingType == OpenSHC::Map::Buildings::BT_TOWER4) {
                             DAT_BuildingsState.buildings[_buildingID].hasUnitsOntop = 1;
-                            DAT_BuildingsState.buildings[_buildingID].tileScanCountdown = 100;
+                            DAT_BuildingsState.buildings[_buildingID].tileScanCountdown = UMVT_TOWER_SCAN_COUNTDOWN;
                         }
                     }
                 } else {

@@ -1,6 +1,7 @@
 #include "../TribesState.func.hpp"
 
 #include "OpenSHC/Game/GameModeInt.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -17,7 +18,7 @@ namespace Map {
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 return FALSE;
             }
-            if (DAT_GameState.mapAndTime.wildlifeCount >= 160) {
+            if (DAT_GameState.mapAndTime.wildlifeCount >= WLDL_ANIMALS) {
                 return FALSE;
             }
             for (int i = 0; i < 12; ++i) {

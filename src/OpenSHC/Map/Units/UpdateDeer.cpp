@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -44,7 +45,7 @@ namespace Map {
         switch (DAT_UnitsState.units[unitID].state.generic) {
         case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
-            if (DAT_UnitsState.units[unitID].closestEnemyMicroDistance > 200) {
+            if (DAT_UnitsState.units[unitID].closestEnemyMicroDistance > OpenSHC::Map::Units::CEDI_ANIMAL_FRIGHTENED) {
                 DAT_UnitsState.setUnitFacingDirectionTowardsTarget(
                     unitID, DAT_TribesState.tribes[tribe].selectionTargetUnitID);
                 if (DAT_TribesState.tribes[tribe].tribeBehaviorType == OpenSHC::Map::Units::STBT_1) {

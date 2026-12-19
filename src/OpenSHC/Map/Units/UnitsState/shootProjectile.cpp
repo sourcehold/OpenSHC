@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
@@ -26,14 +27,14 @@ namespace Map {
                     DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                         this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
                         this->units[unitID].microYPosition,
-                        this->units[unitID].buildingHeight + 130 + this->units[unitID].terrainOrClimbHeight, targetX,
-                        targetY, targetZUnk, OpenSHC::Map::Entities::ET_COW_FLYING, 0);
+                        this->units[unitID].buildingHeight + PRLH_TREBUCHET + this->units[unitID].terrainOrClimbHeight,
+                        targetX, targetY, targetZUnk, OpenSHC::Map::Entities::ET_COW_FLYING, 0);
                 } else {
                     DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                         this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
                         this->units[unitID].microYPosition,
-                        this->units[unitID].buildingHeight + 130 + this->units[unitID].terrainOrClimbHeight, targetX,
-                        targetY, targetZUnk, OpenSHC::Map::Entities::ET_TREBUCHET, 0);
+                        this->units[unitID].buildingHeight + PRLH_TREBUCHET + this->units[unitID].terrainOrClimbHeight,
+                        targetX, targetY, targetZUnk, OpenSHC::Map::Entities::ET_TREBUCHET, 0);
                 }
             } else if (projectileType == OpenSHC::Map::Entities::ET_CATAPULT) {
                 switch (this->units[unitID].facingDirection) {
@@ -70,14 +71,14 @@ namespace Map {
                     DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                         this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition + _offsetX,
                         this->units[unitID].microYPosition + _offsetY,
-                        this->units[unitID].buildingHeight + 56 + this->units[unitID].terrainOrClimbHeight, targetX,
-                        targetY, targetZUnk, OpenSHC::Map::Entities::ET_COW_FLYING, 0);
+                        this->units[unitID].buildingHeight + PRLH_CATAPULT + this->units[unitID].terrainOrClimbHeight,
+                        targetX, targetY, targetZUnk, OpenSHC::Map::Entities::ET_COW_FLYING, 0);
                 } else {
                     DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                         this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition + _offsetX,
                         this->units[unitID].microYPosition + _offsetY,
-                        this->units[unitID].buildingHeight + 56 + this->units[unitID].terrainOrClimbHeight, targetX,
-                        targetY, targetZUnk, OpenSHC::Map::Entities::ET_CATAPULT, 0);
+                        this->units[unitID].buildingHeight + PRLH_CATAPULT + this->units[unitID].terrainOrClimbHeight,
+                        targetX, targetY, targetZUnk, OpenSHC::Map::Entities::ET_CATAPULT, 0);
                 }
             } else if (projectileType == OpenSHC::Map::Entities::ET_MANGONEL) {
                 switch (this->units[unitID].facingDirection) {
@@ -111,8 +112,8 @@ namespace Map {
                 DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                     this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition + _offsetX,
                     this->units[unitID].microYPosition + _offsetY,
-                    this->units[unitID].buildingHeight + 64 + this->units[unitID].terrainOrClimbHeight, targetX,
-                    targetY, targetZUnk, OpenSHC::Map::Entities::ET_MANGONEL, 0);
+                    this->units[unitID].buildingHeight + PRLH_MANGONEL + this->units[unitID].terrainOrClimbHeight,
+                    targetX, targetY, targetZUnk, OpenSHC::Map::Entities::ET_MANGONEL, 0);
             } else if (projectileType != OpenSHC::Map::Entities::ET_BALLISTA
                 && projectileType != OpenSHC::Map::Entities::ET_FIREBALLISTA) {
                 /* -1 has no name yet */
@@ -121,15 +122,17 @@ namespace Map {
                         DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                             this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
                             this->units[unitID].microYPosition,
-                            this->units[unitID].buildingHeight + 45 + this->units[unitID].terrainOrClimbHeight, targetX,
-                            targetY, targetZUnk, projectileType, this->units[unitID].shootTargetedUnit);
+                            this->units[unitID].buildingHeight + PRLH_HORSE_ARCHER
+                                + this->units[unitID].terrainOrClimbHeight,
+                            targetX, targetY, targetZUnk, projectileType, this->units[unitID].shootTargetedUnit);
                     } else {
                         /* This limits the range of arrow type projectiles */
                         DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                             this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
                             this->units[unitID].microYPosition,
-                            this->units[unitID].buildingHeight + 30 + this->units[unitID].terrainOrClimbHeight, targetX,
-                            targetY, targetZUnk, projectileType, this->units[unitID].shootTargetedUnit);
+                            this->units[unitID].buildingHeight + PRLH_OTHER_SHOOTER
+                                + this->units[unitID].terrainOrClimbHeight,
+                            targetX, targetY, targetZUnk, projectileType, this->units[unitID].shootTargetedUnit);
                     }
                 } else {
                     switch (this->units[unitID].facingDirection) {
@@ -165,19 +168,20 @@ namespace Map {
                     DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                         this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition + _offsetX,
                         this->units[unitID].microYPosition + _offsetY,
-                        this->units[unitID].buildingHeight + 12 + this->units[unitID].terrainOrClimbHeight, targetX,
-                        targetY, targetZUnk, projectileType, 0);
+                        this->units[unitID].buildingHeight + PRLH_BOILING_OIL
+                            + this->units[unitID].terrainOrClimbHeight,
+                        targetX, targetY, targetZUnk, projectileType, 0);
                 }
             } else {
                 DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                     this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
                     this->units[unitID].microYPosition,
-                    this->units[unitID].buildingHeight + 25 + this->units[unitID].terrainOrClimbHeight, targetX,
-                    targetY, targetZUnk, projectileType, 0);
+                    this->units[unitID].buildingHeight + PRLH_BALLISTA + this->units[unitID].terrainOrClimbHeight,
+                    targetX, targetY, targetZUnk, projectileType, 0);
             }
             int const _tribeID = this->units[unitID].tribeID;
             if (_tribeID != 0) {
-                DAT_TribesState.tribes[_tribeID].shotFiredCountdown = 500;
+                DAT_TribesState.tribes[_tribeID].shotFiredCountdown = TRSF_COUNTDOWN_TICKS;
             }
         }
 

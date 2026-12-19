@@ -4,7 +4,9 @@
 #include "OpenSHC/Map/Units/Enums/TribeInitialMoveState.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -22,18 +24,18 @@ namespace Map {
             BOOLEnum const allStopped = this->hasEveryTribeUnitStoppedWalking(tribeID, this->tribes[tribeID].uid);
             ++this->tribes[tribeID].hungerCounter;
             this->tribes[tribeID].isAnimalTribe = TRUE;
-            if (this->tribes[tribeID].hungerCounter >= 8000) {
-                this->tribes[tribeID].hungerCounter = 4000;
+            if (this->tribes[tribeID].hungerCounter >= ANH_COUNTER_LIMIT) {
+                this->tribes[tribeID].hungerCounter = ANH_COUNTER_RESET;
             }
             ushort const countdown = this->tribes[tribeID].recentlyAttackedCountdown;
             if (countdown != 0) {
-                if (countdown == 100) {
+                if (countdown == UF_TRIBE_RECENTLY_ATTACKED_TICKS) {
                     this->setStateForAllTribeUnits(tribeID, Map::Units::States::US_STOP_WALKING);
                     this->tribes[tribeID].isEnraged = TRUE;
                 }
                 return;
             }
-            if (allStopped && this->spawnDeerLionOrRabbit(tribeID, 500, Map::Units::UT_LIONSHWOLF)) {
+            if (allStopped && this->spawnDeerLionOrRabbit(tribeID, HGI_LION, Map::Units::UT_LIONSHWOLF)) {
                 this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_GIVEN;
                 this->tribes[tribeID].behaviorTickCounter = 0;
                 return;
@@ -76,7 +78,7 @@ namespace Map {
                         this->standUpAllTribeUnits(tribeID);
                         this->applyLadderDestructionToTribeUnits(tribeID);
                     }
-                } else if (this->tribes[tribeID].behaviorTickCounter == 150) {
+                } else if (this->tribes[tribeID].behaviorTickCounter == ANDD_LION) {
                     if (this->tribes[tribeID].unknownBool02 == 0) {
                         short const lastRallyPoint = this->tribes[tribeID].rallyPointCount;
                         if (lastRallyPoint > 0) {
@@ -91,7 +93,7 @@ namespace Map {
                 }
             } else if (this->tribes[tribeID].tribeBehaviorType == Map::Units::STBT_1) {
                 ++this->tribes[tribeID].behaviorTickCounter;
-                if (this->tribes[tribeID].behaviorTickCounter == 300) {
+                if (this->tribes[tribeID].behaviorTickCounter == ANRT_LION) {
                     this->tribes[tribeID].tribeBehaviorType = 0;
                     this->tribes[tribeID].behaviorTickCounter = 0;
                 }

@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 
@@ -18,16 +19,16 @@ namespace AI {
         if (DAT_GameState.playerDataArray[playerID].currentPopulation
             > DAT_GameState.playerDataArray[playerID].populationCap)
             return FALSE;
-        if (DAT_GameState.playerDataArray[playerID].currentPopulation <= 8)
+        if (DAT_GameState.playerDataArray[playerID].currentPopulation <= AIDM_HOVEL_MIN_POPULATION)
             return FALSE;
-        if (DAT_GameState.playerDataArray[playerID].averageAvailablePeasants <= 20)
+        if (DAT_GameState.playerDataArray[playerID].averageAvailablePeasants <= AIDM_HOVEL_MIN_AVERAGE_PEASANTS)
             return FALSE;
 
         int hovelID = DAT_BuildingsState.findFirstBuildingIDForPlayerAndType(playerID, Map::Buildings::BT_HOVEL);
         if (hovelID == 0)
             return FALSE;
 
-        DAT_BuildingsState.giveBackResourceForDestroyedBuilding(hovelID, playerID, 50);
+        DAT_BuildingsState.giveBackResourceForDestroyedBuilding(hovelID, playerID, AIDM_REFUND_PERCENTAGE);
         DAT_BuildingsState.destroyBuilding(hovelID);
         return TRUE;
     }

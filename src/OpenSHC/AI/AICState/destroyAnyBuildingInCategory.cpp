@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 
@@ -89,7 +90,7 @@ namespace AI {
             if (!matches)
                 continue;
 
-            DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, playerID, 50);
+            DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, playerID, AIDM_REFUND_PERCENTAGE);
             DAT_BuildingsState.destroyBuilding(buildingID);
         }
     }

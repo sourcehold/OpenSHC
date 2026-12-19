@@ -3,6 +3,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -25,12 +26,12 @@ namespace AI {
                 .tileEntry];
 
         int borderDistance;
-        if (DAT_GameState.playerDataArray[attackedPlayerID].aiZonePathDistance > 120) {
-            borderDistance = 98;
-        } else if (DAT_GameState.playerDataArray[attackedPlayerID].aiZonePathDistance > 90) {
-            borderDistance = 70;
+        if (DAT_GameState.playerDataArray[attackedPlayerID].aiZonePathDistance > AABD_FAR_PATH_ABOVE) {
+            borderDistance = AABD_FAR;
+        } else if (DAT_GameState.playerDataArray[attackedPlayerID].aiZonePathDistance > AABD_MEDIUM_PATH_ABOVE) {
+            borderDistance = AABD_MEDIUM;
         } else {
-            borderDistance = 50;
+            borderDistance = AABD_NEAR;
         }
         if (useBorderDistance == 0) {
             borderDistance = 0;

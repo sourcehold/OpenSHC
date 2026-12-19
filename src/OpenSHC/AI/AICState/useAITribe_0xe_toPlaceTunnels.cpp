@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
@@ -48,7 +49,7 @@ namespace AI {
             DAT_TribesState.addUnitToTribe(unitID, tribeID);
 
             DAT_TroopValueState.placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers(
-                tribeID, OpenSHC::Map::M_MAPPER_TUNNEL_CONSTRUCTION, 50, (UnitInstructionType)21);
+                tribeID, OpenSHC::Map::M_MAPPER_TUNNEL_CONSTRUCTION, ASSD_TUNNEL, (UnitInstructionType)21);
         }
     }
 

@@ -1,6 +1,7 @@
 #include "../WallAndPitchState.func.hpp"
 
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Map/WallAndPitchStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -20,7 +21,7 @@ namespace Map {
             && (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT)) {
             this->id = entityID;
             this->state = 1;
-            this->countdown = 400;
+            this->countdown = QDRF_WINDOW_TICKS;
             this->uid = DAT_EntityState.entityArray[entityID].uid;
             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
         }

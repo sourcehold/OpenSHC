@@ -30,6 +30,7 @@
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/MapPropertiesStateConstants.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
@@ -876,7 +877,7 @@ namespace Map {
                                                 valueUnk++;
                                             }
                                         }
-                                        if (valueUnk >= 4) {
+                                        if (valueUnk >= SCGT_STAFFED_DAIRY_FARMS) {
                                             *_pConditionIsMet = 1;
                                             savedCounter++;
                                         } else {
@@ -901,7 +902,7 @@ namespace Map {
                                                 valueUnk++;
                                             }
                                         }
-                                        if (valueUnk >= 2) {
+                                        if (valueUnk >= SCGT_SUPPLIED_INNS) {
                                             *_pConditionIsMet = 1;
                                             savedCounter++;
                                         } else {
@@ -1181,8 +1182,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1247,13 +1249,14 @@ namespace Map {
                                     break;
                                 case SET_PLAGUE:
                                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                        .eventPlagueCountdown = 24;
+                                        .eventPlagueCountdown = EVCD_PLAGUE;
                                     scratchUnk
                                         = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                               .popularity;
-                                    if (6000 < scratchUnk) {
+                                    if (EVPL_POPULARITY_THRESHOLD < scratchUnk) {
                                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                            .popularity = (scratchUnk - 6000) / 2 + 6000;
+                                            .popularity = (scratchUnk - EVPL_POPULARITY_THRESHOLD) / EVPL_EXCESS_DIVISOR
+                                            + EVPL_POPULARITY_THRESHOLD;
                                     }
                                     DAT_GameState.spawnPoisonCloudsAtRandomStorageOrArmyBuilding(
                                         valueUnk, this->scenarioEvents[_eventIndex].data.scenario.actionData);
@@ -1273,8 +1276,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1312,8 +1316,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1352,8 +1357,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1393,8 +1399,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1426,8 +1433,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1451,7 +1459,8 @@ namespace Map {
                                                         DAT_GameSynchronyState.currentPlayerSlotID,
                                                         Map::Buildings::BT_WHEATFARM),
                                                     valueUnk != 0)))) {
-                                        DAT_GameState.mapAndTime.eventCountdownRabbitInfestation = 1200;
+                                        DAT_GameState.mapAndTime.eventCountdownRabbitInfestation
+                                            = EVCD_RABBIT_INFESTATION;
                                         DAT_TribesState.spawnRabbitAtFirstFreeSpawnPoint();
                                         DAT_MinimapViewState.setSpawnMoment(
                                             DAT_TribesState.lastRabbitSpawnX, DAT_TribesState.lastRabbitSpawnY);
@@ -1475,8 +1484,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1497,11 +1507,12 @@ namespace Map {
                                         && (callResult = DAT_ViewportRenderState.xyAreValid(spawnX, spawnY),
                                             valueUnk = DAT_GameSynchronyState.currentPlayerSlotID, callResult)) {
                                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                            .eventLionsCountdown = 12;
+                                            .eventLionsCountdown = EVCD_LIONS;
                                         scratchUnk = DAT_GameState.playerDataArray[valueUnk].popularity;
-                                        if (6000 < scratchUnk) {
+                                        if (EVPL_POPULARITY_THRESHOLD < scratchUnk) {
                                             DAT_GameState.playerDataArray[valueUnk].popularity
-                                                = (scratchUnk - 6000) / 2 + 6000;
+                                                = (scratchUnk - EVPL_POPULARITY_THRESHOLD) / EVPL_EXCESS_DIVISOR
+                                                + EVPL_POPULARITY_THRESHOLD;
                                         }
                                         valueUnk = 0;
                                         if (0 < this->scenarioEvents[_eventIndex].data.scenario.actionData) {
@@ -1541,8 +1552,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1560,7 +1572,7 @@ namespace Map {
                                     callResult = DAT_GameState.hasAnySignpost();
                                     if (callResult) {
                                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                            .eventBanditsCountdown = 16;
+                                            .eventBanditsCountdown = EVCD_BANDITS;
                                         DAT_TroopValueState.attackInfo.inv_count++;
                                         if (DAT_TroopValueState.attackInfo.inv_count >= 50) {
                                             DAT_TroopValueState.attackInfo.inv_count = 1;
@@ -1609,8 +1621,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1653,8 +1666,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1759,8 +1773,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1776,7 +1791,7 @@ namespace Map {
                                 case SET_MARRIAGE:
                                     DAT_GameState.mapAndTime.isLadyEnabled = 1;
                                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                        .eventMarriageCountdown = 12;
+                                        .eventMarriageCountdown = EVCD_MARRIAGE;
                                     if (10000
                                         < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                             .popularity) {
@@ -1795,7 +1810,7 @@ namespace Map {
                                 case SET_JESTER:
                                     DAT_GameState.mapAndTime.isJesterEnabled = 1;
                                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                        .eventJesterCountdown = 48;
+                                        .eventJesterCountdown = EVCD_JESTER;
                                     if (10000
                                         < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                             .popularity) {
@@ -1843,8 +1858,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -1859,7 +1875,7 @@ namespace Map {
                                     break;
                                 case SET_FIRE:
                                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                        .eventFireCountdown = 8;
+                                        .eventFireCountdown = EVCD_FIRE;
                                     DAT_BuildingsState.spreadFireRandomlyToBuildings(
                                         DAT_GameSynchronyState.currentPlayerSlotID,
                                         this->scenarioEvents[_eventIndex].data.scenario.actionData);
@@ -1897,8 +1913,9 @@ namespace Map {
                                     }
                                     repeatDelay = repeatInterval;
                                     this->scenarioEvents[_eventIndex].header.done = 0;
-                                    if (repeatDelay >= 4) {
-                                        repeatDelay += (int)SEC_RNG.currentNumber2 % (repeatDelay / 4);
+                                    if (repeatDelay >= EVRP_RANDOM_DELAY_DIVISOR) {
+                                        repeatDelay
+                                            += (int)SEC_RNG.currentNumber2 % (repeatDelay / EVRP_RANDOM_DELAY_DIVISOR);
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
@@ -2037,7 +2054,7 @@ namespace Map {
                                     case 6:
                                         _unitAIBehaviourTypeUnk = 10;
                                         _unitType = Map::Units::UT_E_KNIGHT;
-                                        _unitSpawnTotalAdjustment = 10;
+                                        _unitSpawnTotalAdjustment = IVGS_DEFAULT;
                                         goto setInvasionAmplifier;
                                     case 7:
                                         _unitAIBehaviourTypeUnk = 4;
@@ -2082,17 +2099,17 @@ namespace Map {
                                     case 17:
                                         _unitAIBehaviourTypeUnk = 26;
                                         _unitType = Map::Units::UT_A_SLAVE;
-                                        _unitSpawnTotalAdjustment = 20;
+                                        _unitSpawnTotalAdjustment = IVGS_SLAVE;
                                         goto setInvasionAmplifier;
                                     case 18:
                                         _unitAIBehaviourTypeUnk = 27;
                                         _unitType = Map::Units::UT_A_SLINGER;
-                                        _unitSpawnTotalAdjustment = 20;
+                                        _unitSpawnTotalAdjustment = IVGS_SLINGER;
                                         goto setInvasionAmplifier;
                                     case 19:
                                         _unitAIBehaviourTypeUnk = 28;
                                         _unitType = Map::Units::UT_A_ASSASSIN;
-                                        _unitSpawnTotalAdjustment = 2;
+                                        _unitSpawnTotalAdjustment = IVGS_ASSASSIN;
                                         goto setInvasionAmplifier;
                                     case 20:
                                         _unitAIBehaviourTypeUnk = 29;
@@ -2101,12 +2118,12 @@ namespace Map {
                                     case 21:
                                         _unitAIBehaviourTypeUnk = 30;
                                         _unitType = Map::Units::UT_A_SWORDSMAN;
-                                        _unitSpawnTotalAdjustment = 8;
+                                        _unitSpawnTotalAdjustment = IVGS_ARABIAN_SWORDSMAN;
                                         goto setInvasionAmplifier;
                                     case 22:
                                         _unitAIBehaviourTypeUnk = 31;
                                         _unitType = Map::Units::UT_A_FIRETHROWER;
-                                        _unitSpawnTotalAdjustment = 4;
+                                        _unitSpawnTotalAdjustment = IVGS_FIRETHROWER;
                                         goto setInvasionAmplifier;
                                     case 23:
                                         _unitAIBehaviourTypeUnk = 24;
@@ -2115,19 +2132,19 @@ namespace Map {
                                     default:
                                         goto setInvasionAmplifier;
                                     }
-                                    _unitSpawnTotalAdjustment = 10;
+                                    _unitSpawnTotalAdjustment = IVGS_DEFAULT;
                                 // the unit-type cases share the amplifier setup, as in the original
                                 setInvasionAmplifier:
-                                    _invasionAmplifier = 100;
+                                    _invasionAmplifier = IVDP_NORMAL;
                                     switch (DAT_GameState.mapAndTime.difficulty) {
                                     case 0:
-                                        _invasionAmplifier = 50;
+                                        _invasionAmplifier = IVDP_EASY;
                                         break;
                                     case 2:
-                                        _invasionAmplifier = 140;
+                                        _invasionAmplifier = IVDP_HARD;
                                         break;
                                     case 3:
-                                        _invasionAmplifier = 200;
+                                        _invasionAmplifier = IVDP_VERY_HARD;
                                         break;
                                     }
                                     _amplifiedUnitTotalForUnitType = (_invasionAmplifier * valueUnk) / 100;

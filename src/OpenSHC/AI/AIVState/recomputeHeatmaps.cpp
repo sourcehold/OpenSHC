@@ -1,6 +1,7 @@
 #include "../AIVState.func.hpp"
 
 #include "OpenSHC/Map/LandscapeState.func.hpp"
+#include "OpenSHC/AI/AIVStateConstants.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
@@ -82,7 +83,7 @@ namespace AI {
                     this->heatMaps[gridX][gridY].highestTerrainHeight = height;
                 }
                 if (this->heatMaps[gridX][gridY].highestTerrainHeight
-                    > this->heatMaps[gridX][gridY].lowestTerrainHeight + 12) {
+                    > this->heatMaps[gridX][gridY].lowestTerrainHeight + AIVHM_UNEVEN_HEIGHT_DIFFERENCE) {
                     this->heatMaps[gridX][gridY].terrainDiffHigherThan12 = 1;
                 }
 
@@ -97,8 +98,8 @@ namespace AI {
                             || DAT_LandscapeState.trees[treeID].treeType == Map::Trees::TT_TREE_CHERRY)
                         && DAT_LandscapeState.trees[treeID].stage < 4 && DAT_LandscapeState.trees[treeID].state == 2
                         && DAT_LandscapeState.isTreeAdult(treeID, DAT_LandscapeState.trees[treeID].uid)) {
-                        this->heatMaps[gridX][gridY].treeCount += 3;
-                        this->mapExtraInfo.totalWoodAvailable += 3;
+                        this->heatMaps[gridX][gridY].treeCount += AIVHM_WOOD_PER_TREE;
+                        this->mapExtraInfo.totalWoodAvailable += AIVHM_WOOD_PER_TREE;
                     }
                     continue;
                 }
@@ -158,8 +159,8 @@ namespace AI {
                         || DAT_LandscapeState.trees[treeID].treeType == Map::Trees::TT_TREE_CHERRY)
                     && DAT_LandscapeState.trees[treeID].stage < 4 && DAT_LandscapeState.trees[treeID].state == 2
                     && DAT_LandscapeState.isTreeAdult(treeID, DAT_LandscapeState.trees[treeID].uid)) {
-                    this->heatMaps[gridX][gridY].treeCount += 3;
-                    this->mapExtraInfo.totalWoodAvailable += 3;
+                    this->heatMaps[gridX][gridY].treeCount += AIVHM_WOOD_PER_TREE;
+                    this->mapExtraInfo.totalWoodAvailable += AIVHM_WOOD_PER_TREE;
                 }
             } else if (DAT_TileMapState.BuildingLayer[tile] != 0) {
                 int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];

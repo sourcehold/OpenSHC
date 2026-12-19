@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -81,7 +82,8 @@ namespace Map {
                     ++i;
                 } while (i < DAT_TileMapState.constructionTileCount);
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].hasUnitsOntop = unitsOnTop;
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].tileScanCountdown = 100;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].tileScanCountdown
+                    = Buildings::TUS_TICKS_BETWEEN_SCANS;
             }
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].hasUnitsOntop != 0) {

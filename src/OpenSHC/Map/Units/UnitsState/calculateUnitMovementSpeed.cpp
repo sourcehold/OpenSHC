@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -58,40 +59,44 @@ namespace Map {
                 short _unitHeight = this->units[unitID].terrainOrClimbHeight;
                 if (_tileHeight > _unitHeight) {
                     int _heightDifference = _tileHeight - _unitHeight;
-                    if (_heightDifference > 16) {
+                    if (_heightDifference > UPHM_STEP_UP_ABOVE) {
                         this->units[unitID].terrainOrClimbHeight = _tileHeight;
                         this->units[unitID].calculatedMovementSpeed = this->units[unitID].movementSpeed;
-                    } else if (_heightDifference >= 12) {
-                        this->units[unitID].terrainOrClimbHeight = _unitHeight + 4;
-                        this->units[unitID].calculatedMovementSpeed = this->units[unitID].movementSpeed + 5;
-                        this->units[unitID].movementRunUpTime = 12;
-                    } else if (_heightDifference >= 8) {
-                        this->units[unitID].terrainOrClimbHeight = _unitHeight + 4;
-                        this->units[unitID].calculatedMovementSpeed = this->units[unitID].movementSpeed + 4;
-                        this->units[unitID].movementRunUpTime = 8;
-                    } else if (_heightDifference >= 4) {
-                        this->units[unitID].terrainOrClimbHeight = _unitHeight + 3;
-                        this->units[unitID].calculatedMovementSpeed = this->units[unitID].movementSpeed + 3;
-                    } else if (_heightDifference >= 2) {
-                        this->units[unitID].terrainOrClimbHeight = _unitHeight + 2;
-                        this->units[unitID].calculatedMovementSpeed = this->units[unitID].movementSpeed + 1;
+                    } else if (_heightDifference >= UPHM_STEEP) {
+                        this->units[unitID].terrainOrClimbHeight = _unitHeight + UPHM_STEEP_CLIMB;
+                        this->units[unitID].calculatedMovementSpeed
+                            = this->units[unitID].movementSpeed + UPHM_STEEP_SLOWDOWN;
+                        this->units[unitID].movementRunUpTime = UPHM_STEEP_RUN_UP;
+                    } else if (_heightDifference >= UPHM_MEDIUM) {
+                        this->units[unitID].terrainOrClimbHeight = _unitHeight + UPHM_MEDIUM_CLIMB;
+                        this->units[unitID].calculatedMovementSpeed
+                            = this->units[unitID].movementSpeed + UPHM_MEDIUM_SLOWDOWN;
+                        this->units[unitID].movementRunUpTime = UPHM_MEDIUM_RUN_UP;
+                    } else if (_heightDifference >= UPHM_GENTLE) {
+                        this->units[unitID].terrainOrClimbHeight = _unitHeight + UPHM_GENTLE_CLIMB;
+                        this->units[unitID].calculatedMovementSpeed
+                            = this->units[unitID].movementSpeed + UPHM_GENTLE_SLOWDOWN;
+                    } else if (_heightDifference >= UPHM_SLIGHT) {
+                        this->units[unitID].terrainOrClimbHeight = _unitHeight + UPHM_SLIGHT_CLIMB;
+                        this->units[unitID].calculatedMovementSpeed
+                            = this->units[unitID].movementSpeed + UPHM_SLIGHT_SLOWDOWN;
                     } else {
                         this->units[unitID].terrainOrClimbHeight = _unitHeight + 1;
                         this->units[unitID].calculatedMovementSpeed = this->units[unitID].movementSpeed;
                     }
                 } else if (_tileHeight < _unitHeight) {
                     int _heightDifference = _unitHeight - _tileHeight;
-                    if (_heightDifference > 16) {
+                    if (_heightDifference > DNHM_STEP_DOWN_ABOVE) {
                         this->units[unitID].terrainOrClimbHeight = _tileHeight;
                         this->units[unitID].calculatedMovementSpeed = this->units[unitID].movementSpeed;
-                    } else if (_heightDifference >= 12) {
-                        this->units[unitID].terrainOrClimbHeight = _unitHeight - 4;
+                    } else if (_heightDifference >= DNHM_STEEP) {
+                        this->units[unitID].terrainOrClimbHeight = _unitHeight - DNHM_STEEP_DESCENT;
                         this->units[unitID].calculatedMovementSpeed = this->units[unitID].movementSpeed;
-                    } else if (_heightDifference >= 8) {
-                        this->units[unitID].terrainOrClimbHeight = _unitHeight - 3;
+                    } else if (_heightDifference >= DNHM_MEDIUM) {
+                        this->units[unitID].terrainOrClimbHeight = _unitHeight - DNHM_MEDIUM_DESCENT;
                         this->units[unitID].calculatedMovementSpeed = this->units[unitID].movementSpeed;
-                    } else if (_heightDifference >= 4) {
-                        this->units[unitID].terrainOrClimbHeight = _unitHeight - 2;
+                    } else if (_heightDifference >= DNHM_GENTLE) {
+                        this->units[unitID].terrainOrClimbHeight = _unitHeight - DNHM_GENTLE_DESCENT;
                         this->units[unitID].calculatedMovementSpeed = this->units[unitID].movementSpeed;
                     } else {
                         this->units[unitID].terrainOrClimbHeight = _unitHeight - 1;
@@ -118,27 +123,27 @@ namespace Map {
                 }
             }
             if (_isInMoat != 0) {
-                if ((char)this->units[unitID].negativeHeight < 24) {
-                    this->units[unitID].negativeHeight += 4;
+                if ((char)this->units[unitID].negativeHeight < WADM_MOAT_MAX_DEPTH) {
+                    this->units[unitID].negativeHeight += WADM_MOAT_SINK;
                 }
-                if ((char)this->units[unitID].negativeHeight < 5) {
-                    this->units[unitID].calculatedMovementSpeed += 3;
-                } else if ((char)this->units[unitID].negativeHeight < 10) {
-                    this->units[unitID].calculatedMovementSpeed += 4;
+                if ((char)this->units[unitID].negativeHeight < WADM_MOAT_SHALLOW_BELOW) {
+                    this->units[unitID].calculatedMovementSpeed += WADM_MOAT_SHALLOW_SLOWDOWN;
+                } else if ((char)this->units[unitID].negativeHeight < WADM_MOAT_MEDIUM_BELOW) {
+                    this->units[unitID].calculatedMovementSpeed += WADM_MOAT_MEDIUM_SLOWDOWN;
                 } else {
-                    this->units[unitID].calculatedMovementSpeed += 6;
+                    this->units[unitID].calculatedMovementSpeed += WADM_MOAT_DEEP_SLOWDOWN;
                 }
             } else if (_isFord != 0) {
-                if ((char)this->units[unitID].negativeHeight < 16) {
-                    this->units[unitID].negativeHeight += 4;
+                if ((char)this->units[unitID].negativeHeight < WADM_FORD_MAX_DEPTH) {
+                    this->units[unitID].negativeHeight += WADM_FORD_SINK;
                 }
-                this->units[unitID].calculatedMovementSpeed += 2;
+                this->units[unitID].calculatedMovementSpeed += WADM_FORD_SLOWDOWN;
             } else if (this->units[unitID].negativeHeight != 0) {
-                this->units[unitID].negativeHeight -= 8;
+                this->units[unitID].negativeHeight -= WADM_LEAVING_WATER_RISE;
                 if ((char)this->units[unitID].negativeHeight < 0) {
                     this->units[unitID].negativeHeight = 0;
                 }
-                this->units[unitID].calculatedMovementSpeed += 3;
+                this->units[unitID].calculatedMovementSpeed += WADM_LEAVING_WATER_SLOWDOWN;
             }
             this->units[unitID].isOnKeep = 0;
             if ((DAT_TileMapState.LogicLayer[_tile] & LogicHelpers::L_PLAIN2_AND_PITCH) != 0) {

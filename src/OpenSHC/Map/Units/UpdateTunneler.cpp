@@ -15,6 +15,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/States/UnitState_Tunneler.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -74,12 +75,14 @@ namespace Map {
                 DAT_GameState.playerDataArray[owner].tunnelersGuildRallyCount++;
                 return;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                > OpenSHC::Map::Units::CEDI_NEARBY) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler = OpenSHC::Map::Units::States::UST_IDLING;
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 96
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                    > OpenSHC::Map::Units::CEDI_CLOSE
                 // a ternary: the original picks the state without a branch
                 ? OpenSHC::Map::Units::States::UST_IDLING_NEAR_ENEMY
                 : OpenSHC::Map::Units::States::UST_IDLING;
@@ -108,7 +111,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -166,7 +170,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -322,11 +327,12 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].tunnelerFrame < 65) {
                 DAT_TileMapState.processEntityDamageToBuildingCollateralWithoutUnit(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].tile, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, 10,
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::Map::Units::BDBU_TUNNEL_COLLAPSE,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner, 0);
                 DAT_TileMapState.processDamageToBuildingWithoutUnit(DAT_UnitsState.units[DAT_CurrentUnitSlotID].tile,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, 10, 0,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner, FALSE);
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
+                    OpenSHC::Map::Units::BDBU_TUNNEL_COLLAPSE, 0, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner,
+                    FALSE);
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_WALLDROP);
             } else {
@@ -451,10 +457,10 @@ namespace Map {
             }
             int const tile = DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile;
             int const isWall = DAT_TileMapState.LogicLayer[tile] & LogicHelpers::L_WALL_OR_GATEHOUSE;
-            // set in each arm below: 6 for a wall, 4 or 20 for a building
+            // set in each arm below: one value for a wall, two for a building
             int damage;
             if (isWall != 0) {
-                damage = 6;
+                damage = OpenSHC::Map::Units::BDBU_TUNNELER_WALL;
             } else {
                 building = DAT_TileMapState.BuildingLayer[tile];
                 if (building <= 0) {
@@ -464,8 +470,8 @@ namespace Map {
                 }
                 damage = DAT_BuildingDefinedData.IsGateOrTowerArray[DAT_BuildingsState.buildings[building].buildingType]
                     // a ternary: the original picks the damage without a branch
-                    ? 4
-                    : 20;
+                    ? OpenSHC::Map::Units::BDBU_TUNNELER_GATE_OR_TOWER
+                    : OpenSHC::Map::Units::BDBU_TUNNELER_OTHER;
             }
             if (DAT_TileMapState.processDamageToBuildingWithoutUnit(tile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
@@ -494,7 +500,8 @@ namespace Map {
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                         .currentPlayerID_OR_attackedPlayerID_OR_one]
                                 [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 15) {
+                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                + OpenSHC::Map::Units::ABAG_WALL_PATH_COST_MARGIN) {
                             if (DAT_UnitsState.setDestinationNearTargetedBuilding(DAT_CurrentUnitSlotID, 1)) {
                                 return;
                             }
@@ -505,7 +512,8 @@ namespace Map {
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                         .currentPlayerID_OR_attackedPlayerID_OR_one]
                                 [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 10) {
+                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                + OpenSHC::Map::Units::ABAG_GATE_OR_TOWER_PATH_COST_MARGIN) {
                         if (!DAT_TribesState.moveUnitToBehaviorTarget(DAT_CurrentUnitSlotID,
                                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].behaviorTargetType)) {
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.tunneler

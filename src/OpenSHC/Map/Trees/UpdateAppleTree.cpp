@@ -1,5 +1,7 @@
 #include "../Trees.func.hpp"
 
+#include "OpenSHC/Map/TreesConstants.hpp"
+
 #include "OpenSHC/Globals/DAT_CurrentTreeID.hpp"
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
 #include "OpenSHC/Globals/DAT_OrganismDefinedData.hpp"
@@ -55,7 +57,7 @@ namespace Map {
         } else {
             DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 0;
             DAT_LandscapeState.trees[DAT_CurrentTreeID].stageTracker += 1;
-            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].stageTracker > 1200) {
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].stageTracker > BAPT_UPDATES_UNTIL_REMOVED) {
                 DAT_LandscapeState.trees[DAT_CurrentTreeID].state = 3;
             }
         }

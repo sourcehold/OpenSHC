@@ -1,6 +1,7 @@
 #include "../EntityState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/Entities/EntityStateConstants.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
@@ -23,7 +24,7 @@ namespace Map {
                     DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(this->entityArray[cloudEntityID].xPosition,
                         this->entityArray[cloudEntityID].yPosition, this->entityArray[claimedCloudID].xPosition,
                         this->entityArray[claimedCloudID].yPosition);
-                    if (DAT_DirectionAlgorithmState.distanceHigh < 7) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh < PCCU_RADIUS) {
                         this->entityArray[cloudEntityID].nearbyClaimedCloudID = claimedCloudID;
                         this->entityArray[cloudEntityID].uidRef = DAT_EntityState.entityArray[claimedCloudID].uid;
                     }

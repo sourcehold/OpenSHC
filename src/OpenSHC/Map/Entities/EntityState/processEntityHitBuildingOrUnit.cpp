@@ -10,6 +10,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/Entities/EntityStateConstants.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
@@ -145,7 +146,7 @@ namespace Map {
                         || this->entityArray[entityID].entityType == Map::Entities::ET_TREBUCHET
                         || this->entityArray[entityID].entityType == Map::Entities::ET_CATAPULT
                         || this->entityArray[entityID].entityType == Map::Entities::ET_MANGONEL
-                        || this->entityArray[entityID].launchVelocity > 80) {
+                        || this->entityArray[entityID].launchVelocity > PUH_FAST_VELOCITY_ABOVE) {
                         for (; unit != 0; unit = DAT_UnitsState.units[unit].nextUnitOnTheSameTile) {
                             if (this->entityArray[entityID].logicalState == Enums::ELS_ACTIVE
                                 && DAT_UnitsState.processEntityDamageToUnit(unit, entityID, 0)) {
@@ -162,7 +163,7 @@ namespace Map {
                     if (this->entityArray[entityID].entityType == Map::Entities::ET_TREBUCHET
                         || this->entityArray[entityID].entityType == Map::Entities::ET_CATAPULT
                         || this->entityArray[entityID].entityType == Map::Entities::ET_MANGONEL
-                        || this->entityArray[entityID].launchVelocity > 80) {
+                        || this->entityArray[entityID].launchVelocity > PUH_FAST_VELOCITY_ABOVE) {
                         for (int direction = 1; direction < 8; direction += 2) {
                             for (int neighbour = DAT_TileMapState
                                      .UnitLayer[DAT_TileMapState.directionTranslationMatrix[this->entityArray[entityID]
@@ -188,7 +189,8 @@ namespace Map {
                         + tile;
                     for (int unit = DAT_TileMapState.UnitLayer[neighbourTile]; unit != 0;
                         unit = DAT_UnitsState.units[unit].nextUnitOnTheSameTile) {
-                        if (abs(cloudHeight - DAT_TileMapState.getTotalHeightAtTile(neighbourTile)) < 120
+                        if (abs(cloudHeight - DAT_TileMapState.getTotalHeightAtTile(neighbourTile))
+                                < PCR_MAX_HEIGHT_DIFFERENCE
                             && this->entityArray[entityID].logicalState == Enums::ELS_ACTIVE) {
                             DAT_UnitsState.processEntityDamageToUnit(unit, entityID, 1);
                         }
@@ -200,7 +202,8 @@ namespace Map {
                         DAT_EntityDefinedData.EntityBlastTileOffsets[i].yOffset);
                     for (int unit = DAT_TileMapState.UnitLayer[blastTile]; unit != 0;
                         unit = DAT_UnitsState.units[unit].nextUnitOnTheSameTile) {
-                        if (abs(cloudHeight - DAT_TileMapState.getTotalHeightAtTile(blastTile)) < 120
+                        if (abs(cloudHeight - DAT_TileMapState.getTotalHeightAtTile(blastTile))
+                                < PCR_MAX_HEIGHT_DIFFERENCE
                             && this->entityArray[entityID].logicalState == Enums::ELS_ACTIVE) {
                             DAT_UnitsState.processEntityDamageToUnit(unit, entityID, 2);
                         }
@@ -354,9 +357,10 @@ namespace Map {
                                     if (DAT_UnitsState.units[unitID].unitType == Map::Units::UT_S_FBALLISTA) {
                                         DAT_TileMapState.processDamageToBuilding(tile,
                                             this->entityArray[entityID].xPosition,
-                                            this->entityArray[entityID].yPosition, 10, 0,
+                                            this->entityArray[entityID].yPosition, PBD_FIRE_BALLISTA_BOLT, 0,
                                             this->entityArray[entityID].owner, FALSE, unitID);
-                                        if (DAT_TileMapState.getNonFarmFieldBuildingHealthAtTileOr1000(tile) < 50) {
+                                        if (DAT_TileMapState.getNonFarmFieldBuildingHealthAtTileOr1000(tile)
+                                            < PBD_FIRE_BALLISTA_IGNITES_BELOW_HEALTH) {
                                             Map::Entities::SetPlaceOnFire(this->entityArray[entityID].owner,
                                                 this->entityArray[entityID].xPosition * 8,
                                                 this->entityArray[entityID].yPosition * 8,
@@ -365,12 +369,12 @@ namespace Map {
                                     } else if (this->entityArray[entityID].entityType == Map::Entities::ET_BALLISTA) {
                                         DAT_TileMapState.processDamageToBuilding(tile,
                                             this->entityArray[entityID].xPosition,
-                                            this->entityArray[entityID].yPosition, 2, 0,
+                                            this->entityArray[entityID].yPosition, PBD_BALLISTA_BOLT, 0,
                                             this->entityArray[entityID].owner, FALSE, unitID);
                                     } else {
                                         DAT_TileMapState.processDamageToBuilding(tile,
                                             this->entityArray[entityID].xPosition,
-                                            this->entityArray[entityID].yPosition, 1, 0,
+                                            this->entityArray[entityID].yPosition, PBD_OTHER_MISSILE, 0,
                                             this->entityArray[entityID].owner, FALSE, unitID);
                                     }
                                     this->entityArray[entityID].impactCountdown_OR_burnCounter = 1;
@@ -392,8 +396,8 @@ namespace Map {
                     || hitType == Map::Entities::ET_MANGONEL) {
                     this->entityArray[entityID].impactCountdown_OR_burnCounter = 1;
                     uint const flags = DAT_TileMapState.LogicLayer[tile];
-                    int damage = 10;
-                    int collateral = 10;
+                    int damage = SSBD_DEFAULT;
+                    int collateral = SSBD_DEFAULT_COLLATERAL;
                     if (flags & (LogicHelpers::L_SEA | LogicHelpers::L_RIVER | LogicHelpers::L_MOAT)) {
                         DAT_SFXState.playSFXAtLocation(this->entityArray[entityID].xPosition,
                             this->entityArray[entityID].yPosition, DE::SHCDE::FX_ROCK_SPLASH);
@@ -447,13 +451,13 @@ namespace Map {
                         this->spawnProjectileImpactDebris(entityID);
                         short const rockType = this->entityArray[entityID].entityType;
                         if (rockType == Map::Entities::ET_TREBUCHET) {
-                            damage = 60;
-                            collateral = 30;
+                            damage = SSBD_TREBUCHET;
+                            collateral = SSBD_TREBUCHET_COLLATERAL;
                         } else if (rockType == Map::Entities::ET_CATAPULT) {
-                            damage = 20;
+                            damage = SSBD_CATAPULT;
                         } else if (rockType == Map::Entities::ET_MANGONEL) {
-                            damage = 5;
-                            collateral = 0;
+                            damage = SSBD_MANGONEL;
+                            collateral = SSBD_MANGONEL_COLLATERAL;
                         }
                         int const building = DAT_TileMapState.BuildingLayer[tile];
                         if (building != 0) {
@@ -502,7 +506,7 @@ namespace Map {
                             this->entityArray[entityID].impactCountdown_OR_burnCounter = 1;
                         } else {
                             this->entityArray[entityID].impactCountdown_OR_burnCounter = 40;
-                            DAT_GameCore.battleIntensityAccumulator += 500;
+                            DAT_GameCore.battleIntensityAccumulator += FCI_BATTLE_INTENSITY;
                             for (int i = SEC_RNG.currentNumber2 % 5 - 2; i < 8; i++) {
                                 DAT_EntityState.spawnProjectileEntity(0, this->entityArray[entityID].owner, 0,
                                     this->entityArray[entityID].microX, this->entityArray[entityID].microY,

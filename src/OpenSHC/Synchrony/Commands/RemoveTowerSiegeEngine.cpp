@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/Units/UnitTypeShort.hpp"
+#include "OpenSHC/Synchrony/CommandsConstants.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
@@ -53,15 +54,17 @@ namespace Synchrony {
                     DAT_BuildingsState.buildings[buildingID].defensiveTowerEngineType = 0;
                 }
                 // -3 asks for a tower mangonel's cost
-                DAT_BuildingsState.giveBackResourceForDestroyedBuilding(
-                    -3, DAT_GameSynchronyState.protocolInvokerPlayerID, 100);
+                DAT_BuildingsState.giveBackResourceForDestroyedBuilding(-3,
+                    DAT_GameSynchronyState.protocolInvokerPlayerID,
+                    OpenSHC::Synchrony::Commands::TERR_TOWER_MANGONEL_PERCENTAGE);
             } else if (unitType == OpenSHC::Map::Units::UT_S_BALLISTA) {
                 if (buildingID != 0) {
                     DAT_BuildingsState.buildings[buildingID].defensiveTowerEngineType = 0;
                 }
                 // -4 asks for a tower ballista's cost
-                DAT_BuildingsState.giveBackResourceForDestroyedBuilding(
-                    -4, DAT_GameSynchronyState.protocolInvokerPlayerID, 100);
+                DAT_BuildingsState.giveBackResourceForDestroyedBuilding(-4,
+                    DAT_GameSynchronyState.protocolInvokerPlayerID,
+                    OpenSHC::Synchrony::Commands::TERR_TOWER_BALLISTA_PERCENTAGE);
             }
             DAT_UnitsState.units[id].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             break;

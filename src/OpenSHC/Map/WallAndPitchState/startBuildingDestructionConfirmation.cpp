@@ -1,6 +1,7 @@
 #include "../WallAndPitchState.func.hpp"
 
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Map/WallAndPitchStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -25,7 +26,7 @@ namespace Map {
                 return;
             }
             this->state = 0;
-            this->countdown = 400;
+            this->countdown = QDRF_WINDOW_TICKS;
             this->id = buildingID;
             this->uid = DAT_BuildingsState.buildings[buildingID].uid;
             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;

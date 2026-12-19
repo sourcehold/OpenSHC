@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Enums/MoatStage.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -51,7 +52,7 @@ namespace Map {
             if ((this->LogicLayer[tile] & (L_MOAT_DUG_OR_PLANNED | L_MOAT)) == 0) {
                 continue;
             }
-            if (this->moats[moatID].diggerCrowding >= 100) {
+            if (this->moats[moatID].diggerCrowding >= MDIG_MAX_CROWDING) {
                 continue;
             }
             if (this->UnitLayer[tile] != 0 && DAT_UnitsState.units[this->UnitLayer[tile]].someUnitStat4 == 0) {
@@ -75,9 +76,9 @@ namespace Map {
                 fromTarget = 0;
             }
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1) {
-                score += pathCost * 10;
+                score += pathCost * MDIG_PATH_COST_WEIGHT;
             }
-            score += fromTarget / 2 + this->moats[moatID].diggerCrowding;
+            score += fromTarget / MDIG_TARGET_DISTANCE_DIVISOR + this->moats[moatID].diggerCrowding;
             if (score < best) {
                 best = score;
                 bestMoatID = moatID;
@@ -85,7 +86,7 @@ namespace Map {
         }
 
         if (bestMoatID != 0) {
-            this->moats[bestMoatID].diggerCrowding += 20;
+            this->moats[bestMoatID].diggerCrowding += MDIG_CROWDING_PER_DIGGER;
         }
         return bestMoatID;
     }

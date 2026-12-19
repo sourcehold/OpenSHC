@@ -4,6 +4,7 @@
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BottomLeftTextDisplayState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -74,7 +75,7 @@ namespace Map {
                 > DAT_GameState.playerDataArray[playerID].availablePeasantsAtFire
             && (DAT_GameState.playerDataArray[playerID].populationCap
                     <= DAT_GameState.playerDataArray[playerID].currentPopulation
-                || DAT_GameState.playerDataArray[playerID].popularity < 5000)) {
+                || DAT_GameState.playerDataArray[playerID].popularity < PSWN_MIN_POPULARITY)) {
             DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(
                 1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
         }

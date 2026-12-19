@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
@@ -23,14 +24,14 @@ namespace Map {
                 if (MC_MAP_TILES_COUNT <= tile) {
                     DAT_TroopValueState.attackInfo.spottedEnemyTiles[i].tile = 0;
                 }
-                if (DAT_TroopValueState.attackInfo.spottedEnemyTiles[i].value == 100) {
+                if (DAT_TroopValueState.attackInfo.spottedEnemyTiles[i].value == SETL_COUNTDOWN) {
                     BOOLEnum const shouldLightPitch = this->shouldLightPitchBasedOnTroopValue(tile,
                         DAT_TroopValueState.attackInfo.defendingPlayerID,
                         DAT_TroopValueState.attackInfo.attackingPlayerID);
                     if (shouldLightPitch) {
                         this->giveLightPitchInstructionToUnitClosestToPitch(tile);
                     }
-                    DAT_TroopValueState.attackInfo.spottedEnemyTiles[i].value = 99;
+                    DAT_TroopValueState.attackInfo.spottedEnemyTiles[i].value = SETL_COUNTDOWN - 1;
                 } else {
                     int const countdown = DAT_TroopValueState.attackInfo.spottedEnemyTiles[i].value - 1;
                     DAT_TroopValueState.attackInfo.spottedEnemyTiles[i].value = countdown;

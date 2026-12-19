@@ -1,6 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
 namespace OpenSHC {
@@ -12,37 +13,37 @@ namespace Map {
         {
             switch (unitType) {
             case Units::UT_E_ARCHER:
-                *outPrice = 12;
+                *outPrice = UGP_ARCHER;
                 return;
             case Units::UT_E_SPEAR:
-                *outPrice = 8;
+                *outPrice = UGP_SPEARMAN;
                 return;
             case Units::UT_E_PIKE:
-                *outPrice = 20;
+                *outPrice = UGP_PIKEMAN;
                 return;
             case Units::UT_E_MACE:
-                *outPrice = 20;
+                *outPrice = UGP_MACEMAN;
                 return;
             case Units::UT_E_XBOW:
-                *outPrice = 20;
+                *outPrice = UGP_CROSSBOWMAN;
                 return;
             case Units::UT_E_SWORD:
-                *outPrice = 40;
+                *outPrice = UGP_SWORDSMAN;
                 return;
             case Units::UT_E_KNIGHT:
-                *outPrice = 40;
+                *outPrice = UGP_KNIGHT;
                 return;
             case Units::UT_E_LADDER:
-                *outPrice = 1;
+                *outPrice = UGP_LADDERMAN;
                 return;
             case Units::UT_E_ENGINEER:
-                *outPrice = 30;
+                *outPrice = UGP_ENGINEER;
                 return;
             case Units::UT_E_MONK:
-                *outPrice = 10;
+                *outPrice = UGP_MONK;
                 return;
             case Units::UT_TUNNELER:
-                *outPrice = 20;
+                *outPrice = UGP_TUNNELER;
                 return;
             case Units::UT_S_CATAPULT:
                 *outPrice = this->buildingCosts[BT_CATAPULT].requiredGold;

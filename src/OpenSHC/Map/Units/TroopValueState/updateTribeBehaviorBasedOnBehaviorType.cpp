@@ -10,6 +10,8 @@
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -102,12 +104,12 @@ namespace Map {
                 return;
             case Map::Units::STBT_8:
                 if (DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID].totalSizeOfPathPlan
-                    < 25) {
+                    < ATBT_AGGRESSIVE_PATH_STEPS) {
                     DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
                 }
                 return;
             case Map::Units::STBT_1:
-                if (updateCounter >= 30) {
+                if (updateCounter >= ATBT_UNBLOCK_CHECK_TICKS) {
                     DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
                     if (DAT_TribesState.isTribeUnitBlockedByOtherUnit(tribeID)) {
                         DAT_TribesState.moveTribeToNearbyClearTile(tribeID);
@@ -195,7 +197,7 @@ namespace Map {
                     if (rallyPointCount > 1
                         && DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID]
                                 .closestEnemyMicroDistance
-                            > 96) {
+                            > TCST_RALLY_MELEE_ENEMY_MICRO_DISTANCE) {
                         DAT_TribesState.giveTribeMoveInstruction(
                             tribeID, rallyX, rallyY, 0, 0, Map::Units::Instructions::UMSE_0);
                     }

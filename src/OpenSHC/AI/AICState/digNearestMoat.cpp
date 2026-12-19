@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 
@@ -23,7 +24,7 @@ namespace AI {
             return;
         if (DAT_TribesState.tribes[tribeID].size <= 0)
             return;
-        if (DAT_TribesState.tribes[tribeID].percentageDiggingMoat > 80)
+        if (DAT_TribesState.tribes[tribeID].percentageDiggingMoat > ATAP_DIGGING_MOAT_ABOVE)
             return;
 
         if (DAT_TileMapState.countUnfinishedMoatTilesForPlayer(playerID) <= 0) {

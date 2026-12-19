@@ -4,6 +4,7 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -25,7 +26,7 @@ namespace Map {
                 sizeof(DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[waveIndex]), 0,
                 &DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[waveIndex]);
             DAT_TroopValueState.attackInfo.aiTickPhase = 0;
-            DAT_TroopValueState.attackInfo.troopRecountCounter = 16;
+            DAT_TroopValueState.attackInfo.troopRecountCounter = TRCT_INTERVAL;
             DAT_TroopValueState.attackInfo.archerPointCountPrev = -1;
             DAT_TroopValueState.attackInfo.delayedWaveAssignmentCount = 0;
             DAT_TroopValueState.attackInfo.buildingDamageEventCount = 0;

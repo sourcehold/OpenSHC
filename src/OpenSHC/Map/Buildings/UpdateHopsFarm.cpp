@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -32,7 +33,7 @@ namespace Map {
         short* renderPtr = &DAT_BuildingsState.buildings[buildingID].renderAnimation;
         *renderPtr = 0;
         DAT_BuildingsState.buildings[buildingID].growCounter += 1;
-        if (DAT_BuildingsState.buildings[buildingID].growCounter > 400) {
+        if (DAT_BuildingsState.buildings[buildingID].growCounter > Buildings::FGT_HOPS) {
             DAT_BuildingsState.buildings[buildingID].growCounter = 0;
             DAT_BuildingsState.growHops(buildingID);
         }

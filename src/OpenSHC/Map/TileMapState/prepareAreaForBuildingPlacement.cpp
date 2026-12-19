@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Buildings/Enums/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -66,7 +67,7 @@ namespace Map {
                     || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_HOPFARM
                     || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_APPLEFARM
                     || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_DAIRYFARM) {
-                    DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, playerID, 50);
+                    DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, playerID, BRRF_PERCENTAGE);
                     DAT_TileMapState.clearBuildingFromTerrain(buildingID);
                     DAT_GameState.updatePrimaryBuildingPlayerDataReferences(buildingID);
                     DAT_LowLevelMemory.fillMemory_ByteValue(
@@ -76,7 +77,7 @@ namespace Map {
             } else if ((DAT_TileMapState.LogicLayer[tile] & L_FARM_FIELD_APPLE) != 0) {
                 buildingID = DAT_BuildingsState.getFarmThatHasTile(tile);
                 if (buildingID != 0) {
-                    DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, playerID, 50);
+                    DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, playerID, BRRF_PERCENTAGE);
                     DAT_TileMapState.clearBuildingFromTerrain(buildingID);
                     DAT_GameState.updatePrimaryBuildingPlayerDataReferences(buildingID);
                     DAT_LowLevelMemory.fillMemory_ByteValue(

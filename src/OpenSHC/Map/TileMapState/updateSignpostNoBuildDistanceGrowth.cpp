@@ -1,6 +1,7 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -15,14 +16,14 @@ namespace Map {
             return;
         }
 
-        if (DAT_GameState.mapAndTime.gameEventRelatedCountdown == 40) {
+        if (DAT_GameState.mapAndTime.gameEventRelatedCountdown == SZGR_COUNTDOWN_STEPS) {
             this->lastSignpostDistance = -1;
         }
         DAT_GameState.mapAndTime.gameEventRelatedCountdown -= 1;
         this->setSignpostDistanceForCampaignMission();
-        int signpostDistance = ((40 - DAT_GameState.mapAndTime.gameEventRelatedCountdown)
+        int signpostDistance = ((SZGR_COUNTDOWN_STEPS - DAT_GameState.mapAndTime.gameEventRelatedCountdown)
                                    * DAT_GameState.mapAndTime.signpostNoBuildDistance)
-            / 40;
+            / SZGR_COUNTDOWN_STEPS;
         if (signpostDistance == this->lastSignpostDistance) {
             return;
         }

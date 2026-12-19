@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
@@ -35,7 +36,7 @@ namespace Map {
                 int const pointX = DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].x;
                 DAT_TribesState.tribes[tribeID].archerPointIndex = pointIndex;
                 DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].tribeID = tribeID;
-                DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].claimCooldown = 3;
+                DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].claimCooldown = APCL_COOLDOWN;
                 DAT_TribesState.giveTribeMoveInstruction(
                     tribeID, pointX, pointY, 0, 0, Map::Units::Instructions::UMSE_0);
                 return pointIndex;

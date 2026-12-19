@@ -3,6 +3,7 @@
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -31,13 +32,14 @@ namespace Map {
                     || DAT_UnitsState.units[unitID].state.engineer != Map::Units::States::USEN_HOLDING_OIL_POT) {
                     continue;
                 }
-                int radius = 3;
-                if (110 < DAT_UnitsState.units[unitID].terrainOrClimbHeight) {
-                    radius = 5;
+                int radius = AOT_AI_RADIUS;
+                if (AOT_HIGH_GROUND_HEIGHT < DAT_UnitsState.units[unitID].terrainOrClimbHeight) {
+                    radius = AOT_AI_RADIUS_HIGH_GROUND;
                 }
                 DAT_PathFindingState.computeTotalUnitsWithinDistance(
                     DAT_TroopValueState.attackInfo.defendingPlayerID, 0, 0, DAT_UnitsState.units[unitID].tile, radius);
-                if (DAT_PathFindingState.ALGO_TotalTroopValue < 10 || DAT_PathFindingState.ALGO_TotalTroopCount < 2
+                if (DAT_PathFindingState.ALGO_TotalTroopValue < AOT_AI_MIN_TROOP_VALUE
+                    || DAT_PathFindingState.ALGO_TotalTroopCount < AOT_AI_MIN_TROOP_COUNT
                     || !DAT_PathFindingState.firstFoundUnitID) {
                     continue;
                 }

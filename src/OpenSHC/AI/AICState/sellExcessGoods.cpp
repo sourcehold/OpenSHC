@@ -1,5 +1,6 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/Trading/AIResourceTradeCategory.hpp"
 #include "OpenSHC/Game/Player/PlayerData.hpp"
@@ -48,25 +49,25 @@ namespace AI {
             amount += variance;
 
             if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0
-                && DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] < 500) {
-                // Nervous and low on gold: keep a quarter of the food and up to 10000 weapons, sell everything else
+                && DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] < AEXG_LOW_GOLD) {
+                // Nervous and low on gold: keep part of the food and the weapons, sell everything else
                 if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic == OpenSHC::AI::Trading::AIRTC_FOOD) {
-                    amount /= 4;
+                    amount /= AEXG_NERVOUS_FOOD_DIVISOR;
                 } else if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic
                     == OpenSHC::AI::Trading::AIRTC_WEAPONS) {
-                    amount = 10000;
+                    amount = AEXG_NERVOUS_WEAPONS_KEPT;
                 } else {
                     amount = 0;
                 }
                 variance = 0;
             } else if (DAT_GameState.playerDataArray[playerID].popularity < this->aics[aicIndex].criticalPopularity) {
-                // Critical popularity: keep all food, sell all weapons, keep a quarter of everything else
+                // Critical popularity: keep all food, sell all weapons, keep part of everything else
                 if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic != OpenSHC::AI::Trading::AIRTC_FOOD) {
                     if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic
                         == OpenSHC::AI::Trading::AIRTC_WEAPONS) {
                         amount = 0;
                     } else {
-                        amount /= 4;
+                        amount /= AEXG_CRITICAL_DIVISOR;
                     }
                 }
                 variance = 0;

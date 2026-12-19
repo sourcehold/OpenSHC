@@ -3,6 +3,7 @@
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Enums/AIInfoFlag.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -37,7 +38,7 @@ namespace Map {
                     }
                     int const x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
                     BOOLEnum const hasSupportZoneFlag
-                        = DAT_PathFindingState.findAIZoneWithFlags(8, x, y, Map::Enums::AIF_SUPPORT_POINT);
+                        = DAT_PathFindingState.findAIZoneWithFlags(SPSP_RADIUS, x, y, Map::Enums::AIF_SUPPORT_POINT);
                     if (hasSupportZoneFlag) {
                         continue;
                     }

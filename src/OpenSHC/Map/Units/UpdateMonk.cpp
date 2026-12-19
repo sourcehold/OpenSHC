@@ -12,6 +12,7 @@
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -85,7 +86,8 @@ namespace Map {
                     = OpenSHC::Map::Units::States::USMK_IDLING_RELAXED;
                 return;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance <= 400) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                <= OpenSHC::Map::Units::CEDI_NEARBY) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.monk = OpenSHC::Map::Units::States::USMK_IDLING_ALERT;
             } else {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.monk
@@ -102,7 +104,9 @@ namespace Map {
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID) != FALSE) {
                 DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 4;
-                if ((int)(DAT_GameCore.mapTimeInTicks + DAT_CurrentUnitSlotID) % 40 == 0
+                if ((int)(DAT_GameCore.mapTimeInTicks + DAT_CurrentUnitSlotID)
+                            % OpenSHC::Map::Units::UICI_TICKS_BETWEEN_CHECKS
+                        == 0
                     && DAT_BuildingsState.findFreeCathedralAssemblyTile(owner, DAT_CurrentUnitSlotID) != 0) {
                     DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID, DAT_BuildingsState.DAT_TempXOffset,
                         DAT_BuildingsState.DAT_TempYOffset, 0);
@@ -119,7 +123,8 @@ namespace Map {
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -157,7 +162,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -226,7 +232,7 @@ namespace Map {
             int isWall = DAT_TileMapState.LogicLayer[tile] & LogicHelpers::L_WALL_OR_GATEHOUSE;
             int damage;
             if (isWall != 0) {
-                damage = 4;
+                damage = OpenSHC::Map::Units::BDBU_MONK_WALL;
             } else {
                 building = (short)DAT_TileMapState.BuildingLayer[tile];
                 if (building <= 0) {
@@ -236,8 +242,8 @@ namespace Map {
                 }
                 damage = DAT_BuildingDefinedData.IsGateOrTowerArray[DAT_BuildingsState.buildings[building].buildingType]
                         != FALSE
-                    ? 3
-                    : 20;
+                    ? OpenSHC::Map::Units::BDBU_MONK_GATE_OR_TOWER
+                    : OpenSHC::Map::Units::BDBU_MONK_OTHER;
             }
             if (DAT_TileMapState.processDamageToBuildingWithoutUnit(tile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
@@ -265,7 +271,8 @@ namespace Map {
                                     [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                             .currentPlayerID_OR_attackedPlayerID_OR_one]
                                     [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                                > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 15
+                                > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                    + OpenSHC::Map::Units::ABAG_WALL_PATH_COST_MARGIN
                             && DAT_UnitsState.setDestinationNearTargetedBuilding(DAT_CurrentUnitSlotID, 1) != 0) {
                             return;
                         }
@@ -276,7 +283,8 @@ namespace Map {
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                         .currentPlayerID_OR_attackedPlayerID_OR_one]
                                 [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 10) {
+                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                + OpenSHC::Map::Units::ABAG_GATE_OR_TOWER_PATH_COST_MARGIN) {
                         if (DAT_TribesState.moveUnitToBehaviorTarget(
                                 DAT_CurrentUnitSlotID, DAT_UnitsState.units[DAT_CurrentUnitSlotID].behaviorTargetType)
                             == 0) {
@@ -300,7 +308,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 10;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].SA = 1;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance < 192
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                    < OpenSHC::Map::Units::CEDI_MELEE_ENGAGE
                 && DAT_GameState.playerDataArray[owner].totalEnemyUnitsCount != 0) {
                 DAT_UnitHasBecomeIdle = 1;
             }

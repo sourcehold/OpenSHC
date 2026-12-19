@@ -1,5 +1,6 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -40,7 +41,7 @@ namespace AI {
         case Map::M_MAPPER_POND3_LARGE1:
         case Map::M_MAPPER_POND4_LARGE2:
             DAT_GameState.playerDataArray[playerID].aivPositiveFearFactorDelay += 1;
-            if (DAT_GameState.playerDataArray[playerID].aivPositiveFearFactorDelay < 200) {
+            if (DAT_GameState.playerDataArray[playerID].aivPositiveFearFactorDelay < AFFB_GOOD_THINGS_DELAY) {
                 return TRUE;
             }
             DAT_GameState.playerDataArray[playerID].aivPositiveFearFactorDelay = 0;

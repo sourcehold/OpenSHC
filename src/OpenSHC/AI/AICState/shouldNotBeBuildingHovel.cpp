@@ -1,5 +1,6 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -15,7 +16,7 @@ namespace AI {
         }
 
         int const populationCap = DAT_GameState.playerDataArray[playerID].populationCap;
-        if (populationCap <= 12) {
+        if (populationCap <= AHVB_MIN_POPULATION_CAP) {
             return FALSE;
         }
 
@@ -23,15 +24,15 @@ namespace AI {
             return TRUE;
         }
 
-        if (DAT_GameState.playerDataArray[playerID].previousAvailablePeasants >= 5) {
+        if (DAT_GameState.playerDataArray[playerID].previousAvailablePeasants >= AHVB_ENOUGH_PEASANTS) {
             return TRUE;
         }
 
-        if (DAT_GameState.playerDataArray[playerID].averageAvailablePeasants >= 5) {
+        if (DAT_GameState.playerDataArray[playerID].averageAvailablePeasants >= AHVB_ENOUGH_PEASANTS) {
             return TRUE;
         }
 
-        return DAT_GameState.playerDataArray[playerID].popularity < 5000;
+        return DAT_GameState.playerDataArray[playerID].popularity < AHVB_MIN_POPULARITY;
     }
 }
 }

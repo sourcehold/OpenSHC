@@ -2,6 +2,7 @@
 
 #include "OpenSHC/IO/FilePackager.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
+#include "OpenSHC/AI/AIVStateConstants.hpp"
 #include "OpenSHC/AI/AIVUnitType.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVDefinedData.hpp"
@@ -173,7 +174,7 @@ namespace AI {
         }
         DAT_GameState.playerDataArray[playerID].aivCurrentPauseIndex = 1;
         if (DAT_AIVState.pauseDelay <= 0) {
-            DAT_AIVState.pauseDelay = 100;
+            DAT_AIVState.pauseDelay = AIVP_DEFAULT_PAUSE_DELAY;
         }
         DAT_GameState.playerDataArray[playerID].aivPauseDelay = DAT_AIVState.pauseDelay;
 

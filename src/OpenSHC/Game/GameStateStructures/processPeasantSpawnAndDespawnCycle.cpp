@@ -8,6 +8,7 @@
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
@@ -46,7 +47,7 @@ namespace Game {
                     = DAT_TroopDefinedData
                           .PeasantSpawnClockIncrementSkirmish[this->playerDataArray[playerID].popularity / 500];
             } else {
-                if (this->playerDataArray[playerID].currentPopulation > 100) {
+                if (this->playerDataArray[playerID].currentPopulation > PSCL_SOLITARY_LARGE_POPULATION) {
                     this->playerDataArray[playerID].vclockIncrement
                         = DAT_TroopDefinedData.PeasantSpawnClockIncrementSolitaryPopMoreThan100
                               [this->playerDataArray[playerID].popularity / 500];
@@ -57,13 +58,13 @@ namespace Game {
                 }
             }
             this->playerDataArray[playerID].vclock += this->playerDataArray[playerID].vclockIncrement;
-            if (this->playerDataArray[playerID].vclock >= 4000) {
-                this->playerDataArray[playerID].vclock = 4000;
+            if (this->playerDataArray[playerID].vclock >= PSCL_FULL) {
+                this->playerDataArray[playerID].vclock = PSCL_FULL;
             } else if (this->playerDataArray[playerID].vclock < 0) {
                 this->playerDataArray[playerID].vclock = 0;
             }
             if (this->playerDataArray[playerID].vclockIncrement == 0) {
-                this->playerDataArray[playerID].vclock = 2000;
+                this->playerDataArray[playerID].vclock = PSCL_RESET;
             }
             if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id <= 0) {
                 continue;
@@ -72,13 +73,13 @@ namespace Game {
             if (campgroundID <= 0) {
                 continue;
             }
-            if (this->playerDataArray[playerID].vclock >= 4000) {
+            if (this->playerDataArray[playerID].vclock >= PSCL_FULL) {
                 if (this->playerDataArray[playerID].currentPopulation < this->playerDataArray[playerID].populationCap
-                    && this->playerDataArray[playerID].availablePeasantsOrHousedPeasants < 24) {
-                    // the population cap is not reached and fewer than 24 peasants wait at the campfire
+                    && this->playerDataArray[playerID].availablePeasantsOrHousedPeasants < PSCL_MAX_WAITING_PEASANTS) {
+                    // the population cap is not reached and not too many peasants wait at the campfire
                     int x = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].xEntry;
                     int y = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].yEntry;
-                    this->playerDataArray[playerID].vclock = 2000;
+                    this->playerDataArray[playerID].vclock = PSCL_RESET;
                     int peasantUnitID = DAT_UnitsState.spawnUnit(playerID, playerID, x * 8, y * 8,
                         DAT_BuildingsState.buildings[campgroundID].terrainHeight, Map::Units::UT_PEASANT);
                     if (peasantUnitID != 0) {
@@ -103,8 +104,8 @@ namespace Game {
             } else if (this->playerDataArray[playerID].vclock <= 0
                 && this->playerDataArray[playerID].availablePeasantsOrHousedPeasants
                         + this->playerDataArray[playerID].workingPopulation
-                    > 4) {
-                this->playerDataArray[playerID].vclock = 2000;
+                    > PSCL_MIN_PEOPLE_TO_LEAVE) {
+                this->playerDataArray[playerID].vclock = PSCL_RESET;
                 // let a peasant disappear?
                 this->despawnPeasantOrWorker(playerID);
                 if (this->playerDataArray[playerID].isEmigrationAnnounced == 0) {

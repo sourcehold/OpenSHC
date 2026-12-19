@@ -1,6 +1,7 @@
 #include "../EntityState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/Entities/EntityStateConstants.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
@@ -21,7 +22,7 @@ namespace Map {
                     DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(DAT_UnitsState.units[unitID].x,
                         DAT_UnitsState.units[unitID].y, this->entityArray[entityID].xPosition,
                         this->entityArray[entityID].yPosition);
-                    if (DAT_DirectionAlgorithmState.distanceHigh < 7) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh < PCCU_RADIUS) {
                         this->entityArray[entityID].animationFrame = 1016;
                     }
                 }

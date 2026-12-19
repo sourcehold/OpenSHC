@@ -11,6 +11,7 @@
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -241,7 +242,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit++;
             DAT_TileMapState.DamageLayer[DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile] = 80;
             OpenSHC::WindowsHelper::Enums::BOOLEnum const found = DAT_BuildingsState.setNewOnFarmDestination(farm);
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit >= 6) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
+                >= OpenSHC::Map::Units::HVW_HOPS_PER_TRIP) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hopsFarmer
                     = OpenSHC::Map::Units::States::USHF_AWAITING_STORE_SPACE;
                 return;
@@ -298,10 +300,12 @@ namespace Map {
                     = OpenSHC::Map::Units::States::USHF_TAKING_GOODS_TO_STORE;
                 if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
-                        = OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 2, TRUE);
+                        = OpenSHC::Map::Units::ComputeGoodsProduced(
+                            DAT_CurrentUnitSlotID, OpenSHC::Map::Units::GPPC_HOPS_FARMER, TRUE);
                 } else {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
-                        = OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 1, TRUE);
+                        = OpenSHC::Map::Units::ComputeGoodsProduced(
+                            DAT_CurrentUnitSlotID, OpenSHC::Map::Units::GPPC_HOPS_FARMER_SOLITARY, TRUE);
                 }
             }
         } else if (state == OpenSHC::Map::Units::States::USHF_TAKING_GOODS_TO_STORE) {
@@ -323,7 +327,8 @@ namespace Map {
                 != 0) {
                 DAT_BuildingsState.addResourceToStockpile(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_HOPS, 1, 16, 1);
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_HOPS, 1,
+                    OpenSHC::Map::Units::STRC_STOCKPILE_HOPS, 1);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit--;
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_STOCK_HOPS);
@@ -436,7 +441,7 @@ namespace Map {
                 }
             }
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-                .workerLossCountdown = 4000;
+                .workerLossCountdown = OpenSHC::Map::Units::WPWL_COUNTDOWN_TICKS;
         } else {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.hopsFarmer
                 = OpenSHC::Map::Units::States::USHF_WAITING_FOR_FIELD_WORK;

@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Random/RNG.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AITypeInt.hpp"
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
@@ -32,7 +33,7 @@ namespace AI {
             DAT_SkirmishDefinedData.attackUnitRequired[i].required = 0;
         }
 
-        int engineersCount = DAT_GameState.playerDataArray[playerID].currentAttackWave * 4;
+        int engineersCount = DAT_GameState.playerDataArray[playerID].currentAttackWave * AAUN_ENGINEERS_PER_WAVE;
         if (engineersCount > this->aics[aicIndex].AttMaxEngineers) {
             engineersCount = this->aics[aicIndex].AttMaxEngineers;
         }
@@ -44,7 +45,7 @@ namespace AI {
 
         if (this->aics[aicIndex].AttDiggingUnitMax != 0
             && DAT_GameState.playerDataArray[playerID].totalDiggingUnitTroops < this->aics[aicIndex].AttDiggingUnitMax
-            && DAT_GameState.playerDataArray[attackedPlayerID].moatsOwned > 5) {
+            && DAT_GameState.playerDataArray[attackedPlayerID].moatsOwned > AAUN_MIN_TARGET_MOATS) {
             requiredCount++;
             DAT_SkirmishDefinedData.attackUnitRequired[1].required = 1;
         }

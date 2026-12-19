@@ -9,6 +9,7 @@
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -65,23 +66,28 @@ namespace Map {
                     }
                     return;
                 }
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                    = -OpenSHC::Map::Units::RTD_NO_TARGET_TICKS;
                 return;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 680
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                    > OpenSHC::Map::Units::CEDI_SIEGE_ENGINE_ATTACK
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType != OpenSHC::Map::Units::UIT_ATTACK_LAND
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
                     != OpenSHC::Map::Units::UIT_ATTACK_BUILDING) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                    = -OpenSHC::Map::Units::RTD_NO_TARGET_TICKS;
                 return;
             }
             if (DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
                 if (DAT_UnitsState.checkTargetBuildingPossibilityOrState(DAT_CurrentUnitSlotID)) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop = 10;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop
+                        = OpenSHC::Map::Units::RTD_INVALID_BUILDING_ATTEMPTS;
                 } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop > 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop--;
                 } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop == 0) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -80;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                        = -OpenSHC::Map::Units::RTD_INVALID_BUILDING_TICKS;
                     return;
                 }
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
@@ -90,7 +96,8 @@ namespace Map {
                         = OpenSHC::Map::Units::States::USBA_AIMING;
                 }
             } else {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                    = -OpenSHC::Map::Units::RTD_NO_TARGET_TICKS;
             }
             return;
         }
@@ -139,7 +146,7 @@ namespace Map {
                     if (dx > dy) {
                         distance = dx;
                     }
-                    if (distance < 30) {
+                    if (distance < OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE) {
                         present++;
                     }
                 }
@@ -202,7 +209,7 @@ namespace Map {
                 if (dx > dy) {
                     distance = dx;
                 }
-                if (distance < 30) {
+                if (distance < OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE) {
                     crew[count] = i;
                     count++;
                     if (count >= 2) {
@@ -255,7 +262,8 @@ namespace Map {
                 }
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -200;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                = -OpenSHC::Map::Units::RTD_CREW_WAIT_TICKS;
             return;
         }
         if (state == OpenSHC::Map::Units::States::USBA_AIMING) {
@@ -294,8 +302,9 @@ namespace Map {
             }
             int const dy = targetY - DAT_UnitsState.units[DAT_CurrentUnitSlotID].y;
             int const dx = targetX - DAT_UnitsState.units[DAT_CurrentUnitSlotID].x;
-            if (dx * dx + dy * dy > 7225) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
+            if (dx * dx + dy * dy > OpenSHC::Map::Units::ARIT_BALLISTA * OpenSHC::Map::Units::ARIT_BALLISTA) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                    = -OpenSHC::Map::Units::RTD_NO_TARGET_TICKS;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.ballista
                     = OpenSHC::Map::Units::States::USBA_CHOOSING_TARGET;
                 return;
@@ -361,11 +370,12 @@ namespace Map {
                         .ballistaFire[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber]
                     == 12
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented) {
-                int heightOffset = 26;
+                int heightOffset = OpenSHC::Map::Units::PAIM_BALLISTA_TARGET_POINT_HEIGHT;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetedUnit < 0) {
                     heightOffset = 0;
                 }
-                DAT_UnitsState.prepareProjectileTarget(DAT_CurrentUnitSlotID, -1, 200);
+                DAT_UnitsState.prepareProjectileTarget(
+                    DAT_CurrentUnitSlotID, -1, OpenSHC::Map::Units::PAIM_DEFAULT_FLIGHT_TIME);
                 DAT_UnitsState.shootProjectile(DAT_CurrentUnitSlotID, OpenSHC::Map::Entities::ET_BALLISTA,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroX,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroY,

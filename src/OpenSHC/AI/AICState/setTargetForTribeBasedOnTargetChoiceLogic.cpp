@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/AI/AIC/AITargetChoice.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 
@@ -68,10 +69,11 @@ namespace AI {
                     targetPlayer = player;
                 }
             } else if (this->aics[aicIndex].TargetChoice == AIC::AITC_BALANCED) {
-                int const points = DAT_GameState.playerDataArray[player].currentPopulation * 5
+                int const points = DAT_GameState.playerDataArray[player].currentPopulation * ABTS_POPULATION_WEIGHT
                     + DAT_GameState.playerDataArray[player].totalTroopValue
-                    + DAT_GameState.playerDataArray[player].currentResources[Game::Resources::RT_GOLD] / 100
-                    + DAT_DirectionAlgorithmState.distanceHigh * 2;
+                    + DAT_GameState.playerDataArray[player].currentResources[Game::Resources::RT_GOLD]
+                        / ABTS_GOLD_DIVISOR
+                    + DAT_DirectionAlgorithmState.distanceHigh * ABTS_DISTANCE_WEIGHT;
                 if (points <= minPoints) {
                     minPoints = points;
                     targetPlayer = player;

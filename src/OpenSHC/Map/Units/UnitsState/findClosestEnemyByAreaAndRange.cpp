@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -54,7 +55,7 @@ namespace Map {
                     if (DAT_TileMapState.PathConnectionLayer[this->units[unitID].tile] != _areaOfOrigin) {
                         continue;
                     }
-                    _distance += this->units[unitID].huntedBy * 3;
+                    _distance += this->units[unitID].huntedBy * HUTS_PER_HUNTER;
                     if (_distance < _bestScore) {
                         _bestScore = _distance;
                         _bestUnitID = unitID;

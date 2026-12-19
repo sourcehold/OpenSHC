@@ -8,6 +8,7 @@
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Player/PlayerData.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/LandscapeStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -80,7 +81,7 @@ namespace Map {
                 this->trees[treeID].xPosition * 8, this->trees[treeID].yPosition * 8,
                 DAT_TileMapState.HeightLayer[this->trees[treeID].tile] + 30, targetX * 8, targetY * 8, 250,
                 Map::Entities::ET_CROW, 0);
-            this->trees[treeID].crowCooldown = SEC_RNG.currentNumber2 % 100 + 200;
+            this->trees[treeID].crowCooldown = SEC_RNG.currentNumber2 % CRWT_COOLDOWN_RANDOM + CRWT_COOLDOWN_MIN;
             if (!playedSound) {
                 DAT_SFXState.playSFXAtLocation(
                     this->trees[treeID].xPosition, this->trees[treeID].yPosition, DE::SHCDE::FX_CROW);

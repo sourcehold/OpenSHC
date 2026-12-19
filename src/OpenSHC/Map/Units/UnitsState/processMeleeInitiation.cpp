@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -33,19 +34,19 @@ namespace Map {
                 && this->units[unitID].moveRelatedFlag != 1) {
                 int _distanceThreshold;
                 if (this->units[unitID].stateBasedSpeed > 0) {
-                    _distanceThreshold = 270;
+                    _distanceThreshold = MEGD_WITH_STATE_SPEED;
                 } else if (this->units[unitID].isSelectable_OR_matchTime != 0) {
-                    /* 50 or 150 depending on selectable */
-                    _distanceThreshold = 150;
+                    /* depends on whether the unit is selectable */
+                    _distanceThreshold = MEGD_SELECTABLE;
                 } else {
-                    _distanceThreshold = 50;
+                    _distanceThreshold = MEGD_OTHER;
                 }
                 if (this->units[unitID].closestEnemyMicroDistance <= _distanceThreshold
                     || this->units[unitID].attackedUnitID != 0
                     || this->units[unitID].unitType == OpenSHC::Map::Units::UT_LIONSHWOLF
                     || (this->units[unitID].isStalked != 0
                         && (((DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
-                                 || (100 < this->unitCount))
+                                 || (LBUC_MANY_UNITS < this->unitCount))
                             && (((this->units[unitID].fixedRng ^ DAT_GameState.mapAndTime.totalGameTicks) & 0xf)
                                 == 0))))) {
                     int _totalHeight = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
@@ -422,7 +423,7 @@ namespace Map {
                                         continue;
                                     }
                                     if (abs(_totalHeight - DAT_TileMapState.getTotalHeightAtTile(_candidateTile))
-                                        >= 32) {
+                                        >= MLRH_MAX_HEIGHT_DIFFERENCE) {
                                         continue;
                                     }
                                     if (_otherUnitID
@@ -460,13 +461,14 @@ namespace Map {
                                 if (abs(_totalHeight
                                         - _neighbourHeights
                                             [DAT_UnitPropertiesDefinedData.meleeSlotHeightNeighbours[_tileSlot].x])
-                                    > 32) {
+                                    > MLRH_MAX_HEIGHT_DIFFERENCE) {
                                     continue;
                                 }
                                 int _secondHeightIndex
                                     = DAT_UnitPropertiesDefinedData.meleeSlotHeightNeighbours[_tileSlot].y;
                                 if (_secondHeightIndex != -1) {
-                                    if (abs(_totalHeight - _neighbourHeights[_secondHeightIndex]) > 32) {
+                                    if (abs(_totalHeight - _neighbourHeights[_secondHeightIndex])
+                                        > MLRH_MAX_HEIGHT_DIFFERENCE) {
                                         continue;
                                     }
                                 }
@@ -483,7 +485,7 @@ namespace Map {
                             }
                             if (abs((_totalHeight - this->units[_otherUnitID].buildingHeight)
                                     - this->units[_otherUnitID].terrainOrClimbHeight)
-                                > 32) {
+                                > MLRH_MAX_HEIGHT_DIFFERENCE) {
                                 continue;
                             }
                             if ((this->units[unitID].unitType == OpenSHC::Map::Units::UT_LIONSHWOLF

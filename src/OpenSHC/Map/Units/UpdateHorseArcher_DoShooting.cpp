@@ -8,6 +8,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -125,10 +126,11 @@ namespace Map {
             if (target > -1) {
                 int distance = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
                     DAT_UnitsState.units[unitID].microXPosition, DAT_UnitsState.units[unitID].microYPosition,
-                    DAT_UnitsState.units[unitID].terrainOrClimbHeight + 45
+                    DAT_UnitsState.units[unitID].terrainOrClimbHeight
+                        + OpenSHC::Map::Units::PAIM_HORSE_ARCHER_SHOOTER_HEIGHT
                         + DAT_UnitsState.units[unitID].buildingHeight,
                     DAT_UnitsState.units[target].microXPosition, DAT_UnitsState.units[target].microYPosition,
-                    DAT_UnitsState.units[target].terrainOrClimbHeight + 26
+                    DAT_UnitsState.units[target].terrainOrClimbHeight + OpenSHC::Map::Units::PAIM_TARGET_UNIT_HEIGHT
                         + DAT_UnitsState.units[target].buildingHeight);
                 if (distance <= 0 || DAT_UnitsState.units[target].uid != DAT_UnitsState.units[unitID].targetUID
                     || DAT_UnitsState.units[target].logicalState != OpenSHC::Map::Units::ULS_NORMAL
@@ -148,16 +150,17 @@ namespace Map {
                     DAT_UnitsState.prepareProjectileTarget(unitID, target, distance);
                     DAT_UnitsState.shootProjectile(unitID, OpenSHC::Map::Entities::ET_ARROW_AND_DEFAULT,
                         DAT_UnitsState.units[unitID].shootTargetMicroX, DAT_UnitsState.units[unitID].shootTargetMicroY,
-                        DAT_UnitsState.units[unitID].shootTargetZ + 30);
+                        DAT_UnitsState.units[unitID].shootTargetZ + OpenSHC::Map::Units::PAIM_TARGET_POINT_HEIGHT);
                     DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
                         OpenSHC::DE::SHCDE::FX_ARROW_FIRE);
                     DAT_UnitsState.units[unitID].field_0x3f8 = 0;
                 }
             } else {
-                DAT_UnitsState.prepareProjectileTarget(DAT_CurrentUnitSlotID, -1, 200);
+                DAT_UnitsState.prepareProjectileTarget(
+                    DAT_CurrentUnitSlotID, -1, OpenSHC::Map::Units::PAIM_DEFAULT_FLIGHT_TIME);
                 DAT_UnitsState.shootProjectile(DAT_CurrentUnitSlotID, OpenSHC::Map::Entities::ET_ARROW_UNTARGETED,
                     DAT_UnitsState.units[unitID].shootTargetMicroX, DAT_UnitsState.units[unitID].shootTargetMicroY,
-                    DAT_UnitsState.units[unitID].shootTargetZ + 30);
+                    DAT_UnitsState.units[unitID].shootTargetZ + OpenSHC::Map::Units::PAIM_TARGET_POINT_HEIGHT);
                 DAT_SFXState.playSFXAtLocation(
                     DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, OpenSHC::DE::SHCDE::FX_ARROW_FIRE);
                 DAT_UnitsState.units[unitID].field_0x3f8 = 0;

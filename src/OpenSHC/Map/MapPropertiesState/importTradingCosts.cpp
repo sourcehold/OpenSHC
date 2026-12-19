@@ -1,5 +1,7 @@
 #include "../MapPropertiesState.func.hpp"
 
+#include "OpenSHC/Map/MapPropertiesStateConstants.hpp"
+
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
 
@@ -11,8 +13,8 @@ namespace Map {
     {
         DAT_GameState.mapAndTime.field1363_0x71c = 0;
         DAT_GameState.mapAndTime.field1364_0x720 = 0;
-        DAT_GameState.mapAndTime.traderStayDuration = 10;
-        DAT_GameState.mapAndTime.traderSpawnInterval = 6;
+        DAT_GameState.mapAndTime.traderStayDuration = TRDT_STAY_DURATION;
+        DAT_GameState.mapAndTime.traderSpawnInterval = TRDT_SPAWN_INTERVAL;
         DAT_GameState.mapAndTime.traderState = 0;
         DAT_GameState.mapAndTime.traderTimer = 0;
         for (int resourceType = 0; resourceType < countof(DAT_GameState.mapAndTime.isResourceTradeable);

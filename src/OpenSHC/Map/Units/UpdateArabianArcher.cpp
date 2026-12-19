@@ -19,6 +19,8 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -95,15 +97,19 @@ namespace Map {
                     DAT_UnitsState.ifOnADefensiveStructureSetDestinationInDirectionOfTarget(DAT_CurrentUnitSlotID);
                 }
             } else if (DAT_GameState.playerDataArray[owner].aiHoldBackTicks > 0
-                && (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400
-                    || DAT_GameState.playerDataArray[owner].aiHoldBackTicks == 100000)) {
+                && (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                        > OpenSHC::Map::Units::CEDI_NEARBY
+                    || DAT_GameState.playerDataArray[owner].aiHoldBackTicks
+                        == OpenSHC::Map::Units::AIHB_ALL_AI_PLAYERS_TICKS)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.arabianArcher
                     = OpenSHC::Map::Units::States::USAA_CHEERING;
-            } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400) {
+            } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                > OpenSHC::Map::Units::CEDI_NEARBY) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.arabianArcher
                     = OpenSHC::Map::Units::States::USAA_IDLING_RELAXED;
-            } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 432) {
-                // the original has this arm although it can never be true behind the > 400 test above
+            } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                > OpenSHC::Map::Units::CEDI_RANGED_ATTACK) {
+                // the original has this arm although it can never be true behind the CEDI_NEARBY test above
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.arabianArcher
                     = OpenSHC::Map::Units::States::USAA_IDLING_ALERT;
             } else if (DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
@@ -127,8 +133,11 @@ namespace Map {
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed;
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 4;
-                if (((int)DAT_GameCore.mapTimeInTicks + DAT_CurrentUnitSlotID) % 40 == 0) {
-                    if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance <= 432
+                if (((int)DAT_GameCore.mapTimeInTicks + DAT_CurrentUnitSlotID)
+                        % OpenSHC::Map::Units::UICI_TICKS_BETWEEN_CHECKS
+                    == 0) {
+                    if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                            <= OpenSHC::Map::Units::CEDI_RANGED_ATTACK
                         && DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.arabianArcher
                             = OpenSHC::Map::Units::States::USAA_DRAWING_ARROW;
@@ -150,7 +159,8 @@ namespace Map {
             // arms storing the same values: the original keeps them apart
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -244,7 +254,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -302,10 +313,10 @@ namespace Map {
             }
             int const tile = DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile;
             int const isWall = DAT_TileMapState.LogicLayer[tile] & LogicHelpers::L_WALL_OR_GATEHOUSE;
-            // set in each arm below: 2 for a wall, 1 or 4 for a building
+            // set in each arm below: one value for a wall, two for a building
             int damage;
             if (isWall != 0) {
-                damage = 2;
+                damage = OpenSHC::Map::Units::BDBU_ARABIAN_ARCHER_WALL;
             } else {
                 building = DAT_TileMapState.BuildingLayer[tile];
                 if (building <= 0) {
@@ -315,8 +326,8 @@ namespace Map {
                 }
                 damage = DAT_BuildingDefinedData.IsGateOrTowerArray[DAT_BuildingsState.buildings[building].buildingType]
                     // a ternary: the original picks the damage without a branch
-                    ? 1
-                    : 4;
+                    ? OpenSHC::Map::Units::BDBU_ARABIAN_ARCHER_GATE_OR_TOWER
+                    : OpenSHC::Map::Units::BDBU_ARABIAN_ARCHER_OTHER;
             }
             if (DAT_TileMapState.processDamageToBuildingWithoutUnit(tile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
@@ -345,7 +356,8 @@ namespace Map {
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                         .currentPlayerID_OR_attackedPlayerID_OR_one]
                                 [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 15) {
+                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                + OpenSHC::Map::Units::ABAG_WALL_PATH_COST_MARGIN) {
                             if (DAT_UnitsState.setDestinationNearTargetedBuilding(DAT_CurrentUnitSlotID, 1)) {
                                 return;
                             }
@@ -356,7 +368,8 @@ namespace Map {
                                 [DAT_TroopValueState.attackInfo.playerInfo[attacker - 1]
                                         .currentPlayerID_OR_attackedPlayerID_OR_one]
                                 [DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile]
-                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost + 10) {
+                            > DAT_TroopValueState.attackInfo.playerInfo[attacker - 1].minHackPathCost
+                                + OpenSHC::Map::Units::ABAG_GATE_OR_TOWER_PATH_COST_MARGIN) {
                         if (!DAT_TribesState.moveUnitToBehaviorTarget(DAT_CurrentUnitSlotID,
                                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].behaviorTargetType)) {
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
@@ -514,10 +527,11 @@ namespace Map {
                     int const flightTime = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microXPosition,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].terrainOrClimbHeight + 30
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].terrainOrClimbHeight
+                            + OpenSHC::Map::Units::PAIM_SHOOTER_HEIGHT
                             + DAT_UnitsState.units[DAT_CurrentUnitSlotID].buildingHeight,
                         DAT_UnitsState.units[target].microXPosition, DAT_UnitsState.units[target].microYPosition,
-                        DAT_UnitsState.units[target].terrainOrClimbHeight + 26
+                        DAT_UnitsState.units[target].terrainOrClimbHeight + OpenSHC::Map::Units::PAIM_TARGET_UNIT_HEIGHT
                             + DAT_UnitsState.units[target].buildingHeight);
                     OpenSHC::Map::Entities::EntityType projectile = OpenSHC::Map::Entities::ET_ARROW_AND_DEFAULT;
                     if (DAT_EntityState.isBrazierNearby(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
@@ -550,7 +564,8 @@ namespace Map {
                         DAT_UnitsState.shootProjectile(DAT_CurrentUnitSlotID, projectile,
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroX,
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroY,
-                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ + 30);
+                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ
+                                + OpenSHC::Map::Units::PAIM_TARGET_POINT_HEIGHT);
                         if (projectile == (OpenSHC::Map::Entities::EntityType)91
                             || projectile == (OpenSHC::Map::Entities::EntityType)93) {
                             DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
@@ -566,8 +581,10 @@ namespace Map {
                     int targetZ;
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
                         != OpenSHC::Map::Units::UIT_LIGHT_PITCH) {
-                        DAT_UnitsState.prepareProjectileTarget(DAT_CurrentUnitSlotID, -1, 200);
-                        targetZ = DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ + 30;
+                        DAT_UnitsState.prepareProjectileTarget(
+                            DAT_CurrentUnitSlotID, -1, OpenSHC::Map::Units::PAIM_DEFAULT_FLIGHT_TIME);
+                        targetZ = DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ
+                            + OpenSHC::Map::Units::PAIM_TARGET_POINT_HEIGHT;
                     } else {
                         targetZ = DAT_TileMapState.HeightLayer[DAT_TileMapState
                                           .pitchDitches[DAT_UnitsState.units[DAT_CurrentUnitSlotID]
@@ -689,7 +706,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = DAT_CurrentUnitSlotID & 15;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = 102;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance < 400
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance < OpenSHC::Map::Units::CEDI_NEARBY
                 || (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f8 == 0
                     && (DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
                             == OpenSHC::Map::Units::UIT_UNIT_ATTACK_UNIT
@@ -782,7 +799,8 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance <= 400
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                    <= OpenSHC::Map::Units::CEDI_NEARBY
                 || DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
                     == OpenSHC::Map::Units::UIT_UNIT_ATTACK_UNIT
                 || DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_BUILDING

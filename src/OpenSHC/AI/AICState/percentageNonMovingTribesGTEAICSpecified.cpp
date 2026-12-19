@@ -1,5 +1,6 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AITypeInt.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -42,7 +43,7 @@ namespace AI {
                 }
 
                 tribeTotal++;
-                if (DAT_TribesState.tribes[tribeID].percentageMoving < 20) {
+                if (DAT_TribesState.tribes[tribeID].percentageMoving < ATAP_RALLIED_BELOW) {
                     notReallyMoving++;
                 }
             }

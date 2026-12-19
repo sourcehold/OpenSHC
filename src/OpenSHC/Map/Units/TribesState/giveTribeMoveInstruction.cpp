@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -208,23 +209,23 @@ namespace Map {
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_CATAPULT
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == SEMC_CATAPULT)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_FBALLISTA
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == SEMC_FIRE_BALLISTA)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TOWER
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == SEMC_SIEGE_TOWER)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_BATTERINGRAM
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == SEMC_BATTERING_RAM)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_SHIELD
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 1)) {
+                            == SEMC_PORTABLE_SHIELD)) {
                     if (DAT_UnitsState.units[unitID].unitType == Map::Units::UT_E_ENGINEER) {
                         DAT_UnitsState.units[unitID].isHeatingOil = 0;
                     }
@@ -300,23 +301,23 @@ namespace Map {
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_CATAPULT
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == SEMC_CATAPULT)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_FBALLISTA
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == SEMC_FIRE_BALLISTA)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TOWER
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == SEMC_SIEGE_TOWER)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_BATTERINGRAM
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == SEMC_BATTERING_RAM)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_SHIELD
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 1)) {
+                            == SEMC_PORTABLE_SHIELD)) {
                     if (unitState == Map::Units::States::US_MELEE_ATTACK) {
                         DAT_UnitsState.units[unitID].movementCooldown = DAT_UnitsState.units[unitID].movementSpeed * -4;
                     }
@@ -394,23 +395,23 @@ namespace Map {
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_CATAPULT
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == SEMC_CATAPULT)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_FBALLISTA
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 2)
+                            == SEMC_FIRE_BALLISTA)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TOWER
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == SEMC_SIEGE_TOWER)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_BATTERINGRAM
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 4)
+                            == SEMC_BATTERING_RAM)
                     && (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_SHIELD
                         || DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                            == 1)) {
+                            == SEMC_PORTABLE_SHIELD)) {
                     int const delayIndex = DAT_UnitsState.units[unitID].topSpeedDelayIndex;
                     if (tribe.isAnimalTribe) {
                         DAT_UnitsState.units[unitID].moveInstructionSpeedDelayTracker

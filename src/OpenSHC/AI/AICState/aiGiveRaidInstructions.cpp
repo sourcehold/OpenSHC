@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
@@ -128,7 +129,7 @@ namespace AI {
                     && this->checkTribeActivityPercentages(tribeID, i, TRUE)) {
                     if (DAT_GameState.mapAndTime.yearChanged != 0)
                         DAT_TribesState.tribes[tribeID].targetBuildingID = 0;
-                    DAT_GameState.playerDataArray[playerID].raidCooldown = 100;
+                    DAT_GameState.playerDataArray[playerID].raidCooldown = AIRO_COOLDOWN;
                     continue;
                 }
 
@@ -140,7 +141,7 @@ namespace AI {
                     DAT_TribesState.tribes[tribeID].targetBuildingID = targetBuildingID;
                     DAT_TribesState.tribes[tribeID].targetBuildingUID
                         = DAT_BuildingsState.buildings[targetBuildingID].uid;
-                    DAT_GameState.playerDataArray[playerID].raidCooldown = 100;
+                    DAT_GameState.playerDataArray[playerID].raidCooldown = AIRO_COOLDOWN;
                     continue;
                 }
                 DAT_TribesState.tribes[tribeID].targetBuildingID = 0;

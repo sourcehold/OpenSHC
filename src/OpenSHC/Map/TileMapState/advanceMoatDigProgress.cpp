@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -18,10 +19,10 @@ namespace Map {
     BOOLEnum TileMapState::advanceMoatDigProgress(int moatID)
     {
         this->moats[moatID].fillProgress += 1;
-        if (this->moats[moatID].fillProgress >= 4) {
+        if (this->moats[moatID].fillProgress >= MDIG_STEPS_PER_TILE) {
             int tile = this->moats[moatID].tile;
             this->moats[moatID].diggerCrowding = 0;
-            this->moats[moatID].fillProgress = 4;
+            this->moats[moatID].fillProgress = MDIG_STEPS_PER_TILE;
             this->moats[moatID].stage = 2;
             this->HeightLayer[tile] = 0;
             this->LogicLayer[this->moats[moatID].tile] &= ~L_MOAT_DUG_OR_PLANNED;

@@ -1,6 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 
@@ -28,7 +29,7 @@ namespace Map {
                         return;
                     }
                     if (setTimer) {
-                        DAT_BuildingsState.buildings[gateID].gateCloseOpenTimer = 600;
+                        DAT_BuildingsState.buildings[gateID].gateCloseOpenTimer = GAO_OPENED_BY_DRAWBRIDGE_TICKS;
                     }
                     DAT_BuildingsState.buildings[gateID].gateCommand = OpenSHC::Map::Buildings::Enums::GC_OPEN;
                 } else {

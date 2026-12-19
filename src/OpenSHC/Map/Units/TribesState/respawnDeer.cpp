@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -30,7 +31,7 @@ namespace Map {
                 || (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                     && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE)
                 || DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
-                || !DAT_GameState.mapAndTime.aliveDeerCount || 6 <= DAT_GameState.mapAndTime.deerCount) {
+                || !DAT_GameState.mapAndTime.aliveDeerCount || WLDL_DEER <= DAT_GameState.mapAndTime.deerCount) {
                 return;
             }
             for (int spawnCandidate = 0; spawnCandidate < 5; ++spawnCandidate) {

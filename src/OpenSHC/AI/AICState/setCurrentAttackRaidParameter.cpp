@@ -1,6 +1,7 @@
 #include "../AICState.func.hpp"
 
 #include "OpenSHC/Random/RNG.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -22,14 +23,16 @@ namespace AI {
 
         int attackedPlayerID = DAT_GameState.playerDataArray[playerID].raidTargetPlayerID;
         int raidUnits = this->aics[aicIndex].RaidUnitsRandom;
-        if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] < 1000) {
+        if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] < ARSZ_POOR_GOLD) {
             raidUnits = 0;
-        } else if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] >= 5000) {
-            raidUnits *= 2;
+        } else if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
+            >= ARSZ_RICH_GOLD) {
+            raidUnits *= ARSZ_RICH_MULTIPLIER;
         }
 
-        if (DAT_GameState.playerDataArray[attackedPlayerID].currentResources[Game::Resources::RT_GOLD] < 500) {
-            raidUnits = -(this->aics[aicIndex].RaidUnitsBase / 2);
+        if (DAT_GameState.playerDataArray[attackedPlayerID].currentResources[Game::Resources::RT_GOLD]
+            < ARSZ_POOR_TARGET_GOLD) {
+            raidUnits = -(this->aics[aicIndex].RaidUnitsBase / ARSZ_POOR_TARGET_DIVISOR);
         }
 
         DAT_GameState.playerDataArray[playerID].currentAttackRaidParameter = (raidUnits * randomPercent) / 100;

@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Units/Enums/TribeInitialMoveState.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -21,10 +22,12 @@ namespace Map {
             BOOLEnum const allStopped = this->hasEveryTribeUnitStoppedWalking(tribeID, this->tribes[tribeID].uid);
             ++this->tribes[tribeID].hungerCounter;
             this->tribes[tribeID].isAnimalTribe = TRUE;
-            if (this->tribes[tribeID].hungerCounter >= 8000) {
-                this->tribes[tribeID].hungerCounter = 4000;
+            if (this->tribes[tribeID].hungerCounter >= ANH_COUNTER_LIMIT) {
+                this->tribes[tribeID].hungerCounter = ANH_COUNTER_RESET;
             }
-            if (allStopped && this->trySpawnAdditionalWildlifeForTribe(tribeID, 1000, 10, Map::Units::UT_CAMELSHBEAR)) {
+            if (allStopped
+                && this->trySpawnAdditionalWildlifeForTribe(
+                    tribeID, HGI_CAMEL, WLDL_CAMELS, Map::Units::UT_CAMELSHBEAR)) {
                 this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_GIVEN;
                 this->tribes[tribeID].behaviorTickCounter = 0;
                 return;
@@ -75,9 +78,9 @@ namespace Map {
                     this->tribes[tribeID].behaviorTickCounter = 0;
                 }
             } else if (this->tribes[tribeID].tribeBehaviorType == Map::Units::STBT_1) {
-                int timeout = 800;
-                if (this->tribes[tribeID].hungerCounter <= 100) {
-                    timeout = 10;
+                int timeout = ANRT_CAMEL;
+                if (this->tribes[tribeID].hungerCounter <= ANH_CAMEL_EARLY_HUNGER) {
+                    timeout = ANRT_CAMEL_EARLY;
                 }
                 ++this->tribes[tribeID].behaviorTickCounter;
                 if (this->tribes[tribeID].behaviorTickCounter >= timeout) {

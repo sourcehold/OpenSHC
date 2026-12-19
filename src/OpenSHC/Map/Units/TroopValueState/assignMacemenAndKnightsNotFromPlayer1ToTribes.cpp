@@ -3,6 +3,7 @@
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -41,20 +42,20 @@ namespace Map {
                 DAT_TribesState.removeUnitFromTribe(unitID, DAT_UnitsState.units[unitID].tribeID);
             }
             int macemenLimit;
-            if (macemenCount > 40) {
-                macemenLimit = 10;
-            } else if (macemenCount > 20) {
-                macemenLimit = 8;
+            if (macemenCount > MATS_MACEMEN_LARGE_ARMY) {
+                macemenLimit = MATS_MACEMEN_PER_TRIBE_LARGE_ARMY;
+            } else if (macemenCount > MATS_MACEMEN_MEDIUM_ARMY) {
+                macemenLimit = MATS_MACEMEN_PER_TRIBE_MEDIUM_ARMY;
             } else {
-                macemenLimit = 5;
+                macemenLimit = MATS_MACEMEN_PER_TRIBE_SMALL_ARMY;
             }
             int knightLimit;
-            if (knightCount > 18) {
-                knightLimit = 6;
-            } else if (knightCount > 12) {
-                knightLimit = 4;
+            if (knightCount > MATS_KNIGHTS_LARGE_ARMY) {
+                knightLimit = MATS_KNIGHTS_PER_TRIBE_LARGE_ARMY;
+            } else if (knightCount > MATS_KNIGHTS_MEDIUM_ARMY) {
+                knightLimit = MATS_KNIGHTS_PER_TRIBE_MEDIUM_ARMY;
             } else {
-                knightLimit = 2;
+                knightLimit = MATS_KNIGHTS_PER_TRIBE_SMALL_ARMY;
             }
             if (macemenCount <= 0) {
                 DAT_TroopValueState.attackInfo.macemenTribeCount = 0;

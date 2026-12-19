@@ -1,6 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
@@ -27,14 +28,14 @@ namespace Game {
         int const tile = DAT_ViewportRenderState.translationMatrix[entryY].addXgetTile + entryX;
         this->playerDataArray[playerID].lastDrunkardSpawnBuildingID = buildingID;
         int drunkardLimit;
-        if (this->playerDataArray[playerID].workingPopulation < 20) {
-            drunkardLimit = 1;
-        } else if (this->playerDataArray[playerID].workingPopulation < 50) {
-            drunkardLimit = 2;
-        } else if (this->playerDataArray[playerID].workingPopulation < 100) {
-            drunkardLimit = 3;
+        if (this->playerDataArray[playerID].workingPopulation < DRKL_SMALL_WORKFORCE_LIMIT) {
+            drunkardLimit = DRKL_SMALL_WORKFORCE;
+        } else if (this->playerDataArray[playerID].workingPopulation < DRKL_MEDIUM_WORKFORCE_LIMIT) {
+            drunkardLimit = DRKL_MEDIUM_WORKFORCE;
+        } else if (this->playerDataArray[playerID].workingPopulation < DRKL_LARGE_WORKFORCE_LIMIT) {
+            drunkardLimit = DRKL_LARGE_WORKFORCE;
         } else {
-            drunkardLimit = 4;
+            drunkardLimit = DRKL_HUGE_WORKFORCE;
         }
         int drunkardsToSpawn = (SEC_RNG.currentNumber2 & 3) + 1;
         if (drunkardsToSpawn > drunkardLimit) {

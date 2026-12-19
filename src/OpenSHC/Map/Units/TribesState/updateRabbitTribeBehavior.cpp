@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Units/Enums/TribeInitialMoveState.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -32,9 +33,9 @@ namespace Map {
                                        .marshTiles;
             BOOLEnum const allStopped = this->hasEveryTribeUnitStoppedWalking(tribeID, this->tribes[tribeID].uid);
             this->tribes[tribeID].isAnimalTribe = TRUE;
-            int spawnInterval = 80;
+            int spawnInterval = HGI_RABBIT;
             if (DAT_GameState.mapAndTime.eventCountdownRabbitInfestation) {
-                spawnInterval = 3;
+                spawnInterval = HGI_RABBIT_INFESTATION;
             }
             this->spawnDeerLionOrRabbit(tribeID, spawnInterval, Map::Units::UT_RABBIT);
             if (this->tribes[tribeID].initialMoveOrderGiven == Map::Units::Enums::TIMS_NOT_GIVEN) {
@@ -61,7 +62,7 @@ namespace Map {
                     this->scatterTribeUnitsRandomly(tribeID);
                 }
                 ++this->tribes[tribeID].predatorNearby;
-                if (this->tribes[tribeID].predatorNearby >= 3000) {
+                if (this->tribes[tribeID].predatorNearby >= ANFT_RABBIT) {
                     this->tribes[tribeID].predatorNearby = 0;
                 }
                 return;
@@ -75,7 +76,7 @@ namespace Map {
                         this->standUpAllTribeUnits(tribeID);
                         this->applyLadderDestructionToTribeUnits(tribeID);
                     }
-                } else if (this->tribes[tribeID].behaviorTickCounter == 150) {
+                } else if (this->tribes[tribeID].behaviorTickCounter == ANDD_RABBIT) {
                     short const lastRallyPoint = this->tribes[tribeID].rallyPointCount;
                     if (lastRallyPoint > 0) {
                         this->giveUnitSelectionMoveInstructionNoMatchedSpeed(tribeID,
@@ -88,11 +89,11 @@ namespace Map {
                 }
             } else if (this->tribes[tribeID].tribeBehaviorType == Map::Units::STBT_1) {
                 if (marshTiles != 0) {
-                    this->tribes[tribeID].wanderIntervalTicks = 20;
-                } else if (rockyTiles > 20) {
-                    this->tribes[tribeID].wanderIntervalTicks = 20;
+                    this->tribes[tribeID].wanderIntervalTicks = ANWT_RABBIT_ROUGH_TERRAIN;
+                } else if (rockyTiles > ANWT_ROCKY_TILES_FOR_ROUGH_TERRAIN) {
+                    this->tribes[tribeID].wanderIntervalTicks = ANWT_RABBIT_ROUGH_TERRAIN;
                 } else {
-                    this->tribes[tribeID].wanderIntervalTicks = 400;
+                    this->tribes[tribeID].wanderIntervalTicks = ANWT_RABBIT;
                 }
                 ++this->tribes[tribeID].behaviorTickCounter;
                 if (this->tribes[tribeID].behaviorTickCounter >= this->tribes[tribeID].wanderIntervalTicks) {

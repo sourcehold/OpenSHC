@@ -1,5 +1,6 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -22,7 +23,7 @@ namespace Game {
                 ++signpostCount;
                 if (DAT_PathFindingState.zoneSizesArray[(
                         short)DAT_TileMapState.PathConnectionLayer[this->mapAndTime.signpostEntryData[slot].tile]]
-                    > 10000) {
+                    > SPR_REACHABLE_ZONE_SIZE_ABOVE) {
                     ++accessibleCount;
                 }
             }
@@ -44,7 +45,7 @@ namespace Game {
                     == Map::Buildings::BT_SIGNPOST
                 && DAT_PathFindingState.zoneSizesArray[(
                        short)DAT_TileMapState.PathConnectionLayer[this->mapAndTime.signpostEntryData[slot].tile]]
-                    > 10000) {
+                    > SPR_REACHABLE_ZONE_SIZE_ABOVE) {
                 if (accessibleIndex++ == randomIndex) {
                     return slot;
                 }

@@ -14,6 +14,7 @@
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
@@ -180,9 +181,9 @@ namespace Map {
             if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                 || DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
                 || DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
-                this->buildings[buildingID].cooldownTimer = 400;
+                this->buildings[buildingID].cooldownTimer = BFC_NEW_BUILDING;
             } else {
-                this->buildings[buildingID].cooldownTimer = 2000;
+                this->buildings[buildingID].cooldownTimer = BFC_NEW_AI_BUILDING_IN_MULTIPLAYER;
             }
             this->buildings[buildingID].currentlyNeededEmployeeCount = 0;
             this->buildings[buildingID].renderAnimation = 0;
@@ -424,9 +425,10 @@ namespace Map {
                 this->buildings[buildingID].enabledUnitGroupMask = 255;
                 this->buildings[buildingID].sizeSetting = 1;
                 this->buildings[buildingID].delaySetting = 0;
-                this->buildings[buildingID].garrisonTarget_OR_tetheredUnitCount = SEC_RNG.currentNumber2 % 2 + 6;
+                this->buildings[buildingID].garrisonTarget_OR_tetheredUnitCount
+                    = SEC_RNG.currentNumber2 % OPG_RANDOM_RANGE + OPG_MIN_SIZE;
                 SEC_RNG.nextRandomNumber2();
-                this->buildings[buildingID].actionTimer = 1200;
+                this->buildings[buildingID].actionTimer = OPG_TICKS_BETWEEN_CHECKS;
                 break;
             }
 

@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -21,17 +22,17 @@ namespace Map {
         {
             int const targetUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             DAT_BuildingsState.updatePathLinkageTileMap(1);
-            int destinationTile
-                = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[targetUnitID].x,
-                    DAT_UnitsState.units[targetUnitID].y, DAT_UnitsState.units[targetUnitID].owner, 12, 1);
+            int destinationTile = DAT_PathFindingState.findReachableTileAtCastleDistance(
+                DAT_UnitsState.units[targetUnitID].x, DAT_UnitsState.units[targetUnitID].y,
+                DAT_UnitsState.units[targetUnitID].owner, AISD_CASTLE_TILE_NEAR, 1);
             if (destinationTile <= 0) {
-                destinationTile
-                    = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[targetUnitID].x,
-                        DAT_UnitsState.units[targetUnitID].y, DAT_UnitsState.units[targetUnitID].owner, 30, 1);
+                destinationTile = DAT_PathFindingState.findReachableTileAtCastleDistance(
+                    DAT_UnitsState.units[targetUnitID].x, DAT_UnitsState.units[targetUnitID].y,
+                    DAT_UnitsState.units[targetUnitID].owner, AISD_CASTLE_TILE_MIDDLE, 1);
                 if (destinationTile <= 0) {
-                    destinationTile
-                        = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[targetUnitID].x,
-                            DAT_UnitsState.units[targetUnitID].y, DAT_UnitsState.units[targetUnitID].owner, 50, 1);
+                    destinationTile = DAT_PathFindingState.findReachableTileAtCastleDistance(
+                        DAT_UnitsState.units[targetUnitID].x, DAT_UnitsState.units[targetUnitID].y,
+                        DAT_UnitsState.units[targetUnitID].owner, AISD_CASTLE_TILE_FAR, 1);
                 }
             }
             DAT_BuildingsState.updatePathLinkageTileMap(0);

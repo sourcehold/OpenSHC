@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
@@ -44,7 +45,8 @@ namespace AI {
         if (aiType == OpenSHC::AI::AIT_NULL) {
             return;
         }
-        if (DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD] < 500) {
+        if (DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
+            < AHSE_MIN_GOLD) {
             return;
         }
 
@@ -62,7 +64,7 @@ namespace AI {
         if (DAT_GameState.playerDataArray[playerID].harassingSiegeEnginesCount >= harrassingSiegeEnginesMax) {
             return;
         }
-        if (DAT_GameState.playerDataArray[playerID].harassingSiegeEngineerCount >= 20) {
+        if (DAT_GameState.playerDataArray[playerID].harassingSiegeEngineerCount >= AHSE_MAX_ENGINEERS) {
             return;
         }
 
@@ -72,12 +74,13 @@ namespace AI {
         if (tribeID != 0
             && DAT_TribesState.tribes[tribeID].uid
                 == DAT_GameState.playerDataArray[playerID].aiTribeUIDs[OpenSHC::AI::Tribes::AITI_HARASS_SIEGE_ENGINES]
-            && DAT_TribesState.tribes[tribeID].size >= 2)
+            && DAT_TribesState.tribes[tribeID].size >= AHSE_ENGINEERS_NEEDED)
             hasEngineers = TRUE;
         if (!hasEngineers) {
             // Not enough engineers yet: recruit one at the engineers guild
             if (!DAT_GameState.playerDataArray[playerID].canStartSpending
-                || DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD] < 30
+                || DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
+                    < AIER_MIN_GOLD
                 || engineersGuildID <= 0
                 || DAT_BuildingsState.buildings[engineersGuildID].buildingType
                     != OpenSHC::Map::Buildings::BT_ENGINEERSGUILD) {
@@ -153,7 +156,7 @@ namespace AI {
             }
         }
 
-        DAT_GameState.playerDataArray[playerID].harrasingEngineRecruitTimeout = 8;
+        DAT_GameState.playerDataArray[playerID].harrasingEngineRecruitTimeout = AHSE_RECRUIT_TIMEOUT;
     }
 
 }

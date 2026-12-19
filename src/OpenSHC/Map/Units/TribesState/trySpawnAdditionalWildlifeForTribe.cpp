@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -50,7 +51,7 @@ namespace Map {
                 return FALSE;
             }
             this->tribes[tribeID].camelSpawnTimer = 0;
-            if (_spawnRoll < 100) {
+            if (_spawnRoll < HGR_CAMEL) {
                 return FALSE;
             }
             _unitID = DAT_UnitsState.countLivingNondyingUnitsForPlayer(unitType);

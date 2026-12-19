@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/AI/AIVUnitType.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
@@ -30,7 +31,7 @@ namespace AI {
                           .id;
         if (!DAT_GameState.playerDataArray[playerID].canStartSpending)
             return;
-        if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] < 30)
+        if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] < AIER_MIN_GOLD)
             return;
         if (guildID <= 0)
             return;
@@ -50,7 +51,8 @@ namespace AI {
 
         if (DAT_BuildingsState.buildings[smelterID].resources[Game::Resources::RT_PITCH] <= 0
             && DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_PITCH] <= 0) {
-            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[Game::Resources::RT_PITCH] = 4;
+            DAT_GameState.playerDataArray[playerID].resourcesToAcquireArray[Game::Resources::RT_PITCH]
+                = AIER_OIL_DUTY_PITCH_TO_BUY;
             return;
         }
         if (!this->checksAndGenerateAITribesForPlayerIfNotExisting(playerID, amount, TRUE))

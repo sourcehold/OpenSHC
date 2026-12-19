@@ -3,6 +3,7 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/WildlifeStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -72,8 +73,8 @@ namespace Map {
                     = (short)this->grid[gridX][gridY].floodLevel;
                 DAT_TroopValueState.attackInfo.nof_fpointsArray[DAT_TroopValueState.attackInfo.nof_fpoints][6]
                     = (DAT_TroopValueState.attackInfo.nof_fpointsArray[DAT_TroopValueState.attackInfo.nof_fpoints][5]
-                          + 4)
-                        * 50
+                          + STPS_FLOOD_LEVEL_OFFSET)
+                        * STPS_FLOOD_LEVEL_WEIGHT
                     - DAT_TroopValueState.attackInfo.nof_fpointsArray[DAT_TroopValueState.attackInfo.nof_fpoints][4];
                 DAT_TroopValueState.attackInfo.nof_fpoints++;
             }

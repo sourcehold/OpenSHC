@@ -1,6 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -10,22 +11,22 @@ namespace Map {
         int BuildingsState::getRequiredEngineersCount(int buildingID)
         {
             if (this->buildings[buildingID].buildingType == BT_TREBUCHET) {
-                return 3 - this->buildings[buildingID].currentEmployeeCount;
+                return SECR_TREBUCHET - this->buildings[buildingID].currentEmployeeCount;
             }
             if (this->buildings[buildingID].buildingType == BT_CATAPULT) {
-                return 2 - this->buildings[buildingID].currentEmployeeCount;
+                return SECR_CATAPULT - this->buildings[buildingID].currentEmployeeCount;
             }
             if (this->buildings[buildingID].buildingType == BT_FIREBALLISTA) {
-                return 2 - this->buildings[buildingID].currentEmployeeCount;
+                return SECR_FIRE_BALLISTA - this->buildings[buildingID].currentEmployeeCount;
             }
             if (this->buildings[buildingID].buildingType == BT_SIEGE_TOWER) {
-                return 4 - this->buildings[buildingID].currentEmployeeCount;
+                return SECR_SIEGE_TOWER - this->buildings[buildingID].currentEmployeeCount;
             }
             if (this->buildings[buildingID].buildingType == BT_BATTERING_RAM) {
-                return 4 - this->buildings[buildingID].currentEmployeeCount;
+                return SECR_BATTERING_RAM - this->buildings[buildingID].currentEmployeeCount;
             }
             if (this->buildings[buildingID].buildingType == BT_SHIELD) {
-                return 1 - this->buildings[buildingID].currentEmployeeCount;
+                return SECR_PORTABLE_SHIELD - this->buildings[buildingID].currentEmployeeCount;
             }
             return 0;
         }

@@ -1,5 +1,7 @@
 #include "../AIVState.func.hpp"
 
+#include "OpenSHC/AI/AIVStateConstants.hpp"
+
 namespace OpenSHC {
 namespace AI {
 
@@ -7,7 +9,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004EDCB0
     void AIVState::resetCountdownInHeatMap(int x, int y)
     {
-        this->heatMaps[x / 5][y / 5].destructionBasedPlacementCooldown = 10;
+        this->heatMaps[x / 5][y / 5].destructionBasedPlacementCooldown = AIVCD_BUILDING_DESTROYED;
     }
 
 }

@@ -11,6 +11,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/States/UnitState_Ox.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -49,7 +50,7 @@ namespace Map {
             DAT_UnitsState.units[unitID].animationSpeed = 4;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             // both paths write the two stores that send the ox back: written once behind the if, they lose the match
-            if (DAT_UnitsState.units[unitID].resourceToDeposit >= 8) {
+            if (DAT_UnitsState.units[unitID].resourceToDeposit >= OpenSHC::Map::Units::HVW_OX_LOAD) {
                 int const storage = DAT_BuildingsState.getBuildingThatCanStoreThisResource(
                     OpenSHC::Game::Resources::RT_STONE, 1, DAT_UnitsState.units[unitID].owner);
                 if (DAT_BuildingsState.buildingIsAccessible(storage, 1) == 0) {
@@ -109,7 +110,7 @@ namespace Map {
                     = OpenSHC::Map::Units::States::USOX_CHOOSING_NEXT_TASK;
                 return;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit < 8
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit < OpenSHC::Map::Units::HVW_OX_LOAD
                 || DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3f2 != 0) {
                 return;
             }
@@ -163,8 +164,8 @@ namespace Map {
                 != 0) {
                 DAT_BuildingsState.addResourceToStockpile(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_STONE, 1, 48,
-                    1);
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_STONE, 1,
+                    OpenSHC::Map::Units::STRC_STOCKPILE_STONE, 1);
                 DAT_GameSynchronyState.finalResults
                     .finalStoneProduced[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]++;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit--;

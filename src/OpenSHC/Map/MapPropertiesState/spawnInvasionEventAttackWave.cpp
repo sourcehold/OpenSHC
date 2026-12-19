@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Rendering/Bink/AIMessageQueue.func.hpp"
+#include "OpenSHC/Map/MapPropertiesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/Units/UnitTypeInt.hpp"
 
@@ -46,122 +47,122 @@ namespace Map {
             case 0:
                 troopType = 3;
                 unitType = Map::Units::UT_E_ARCHER;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 1:
                 troopType = 7;
                 unitType = Map::Units::UT_E_XBOW;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 2:
                 troopType = 5;
                 unitType = Map::Units::UT_E_SPEAR;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 3:
                 troopType = 6;
                 unitType = Map::Units::UT_E_PIKE;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 4:
                 troopType = 9;
                 unitType = Map::Units::UT_E_MACE;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 5:
                 troopType = 8;
                 unitType = Map::Units::UT_E_SWORD;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 6:
                 troopType = 10;
                 unitType = Map::Units::UT_E_KNIGHT;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 7:
                 troopType = 4;
                 unitType = Map::Units::UT_E_LADDER;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 8:
                 troopType = 11;
                 unitType = Map::Units::UT_E_ENGINEER;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 9:
                 troopType = 22;
                 unitType = Map::Units::UT_S_CATAPULT;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 10:
                 troopType = 23;
                 unitType = Map::Units::UT_S_TREBUCHET;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 11:
                 troopType = 19;
                 unitType = Map::Units::UT_S_BATTERINGRAM;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 12:
                 troopType = 20;
                 unitType = Map::Units::UT_S_TOWER;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 13:
                 troopType = 21;
                 unitType = Map::Units::UT_S_SHIELD;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 14:
                 troopType = 12;
                 unitType = Map::Units::UT_E_MONK;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 15:
                 troopType = 2;
                 unitType = Map::Units::UT_TUNNELER;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 16:
                 troopType = 25;
                 unitType = Map::Units::UT_A_ARCHER;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 17:
                 troopType = 26;
                 unitType = Map::Units::UT_A_SLAVE;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 18:
                 troopType = 27;
                 unitType = Map::Units::UT_A_SLINGER;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 19:
                 troopType = 28;
                 unitType = Map::Units::UT_A_ASSASSIN;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 20:
                 troopType = 29;
                 unitType = Map::Units::UT_A_HARCHER;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 21:
                 troopType = 30;
                 unitType = Map::Units::UT_A_SWORDSMAN;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 22:
                 troopType = 31;
                 unitType = Map::Units::UT_A_FIRETHROWER;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             case 23:
                 troopType = 24;
                 unitType = Map::Units::UT_S_FBALLISTA;
-                divisor = 10;
+                divisor = IVGS_DEFAULT;
                 break;
             }
             int remaining = count;
@@ -185,7 +186,7 @@ namespace Map {
                 DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][8]
                     += count;
             } else {
-                // split the troops into groups of about a tenth, one per map edge signpost in turn
+                // split the troops into groups, one per map edge signpost in turn
                 int perTribe = remaining / (remaining / divisor + 1);
                 while (remaining > 0) {
                     if (perTribe > remaining) {

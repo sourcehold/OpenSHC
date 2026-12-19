@@ -1,5 +1,6 @@
 #include "../UnitsState.func.hpp"
 
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -21,9 +22,9 @@ namespace Map {
                 if (!this->units[_otherUnitID].dying && !this->units[_otherUnitID].isHidden
                     && this->units[_otherUnitID].moveRelatedFlag != 1) {
                     if (this->units[_otherUnitID].buildingHeight + this->units[_otherUnitID].terrainOrClimbHeight
-                            <= unitHeight + 32
+                            <= unitHeight + MLRH_MAX_HEIGHT_DIFFERENCE
                         && this->units[_otherUnitID].buildingHeight + this->units[_otherUnitID].terrainOrClimbHeight
-                            >= unitHeight - 32
+                            >= unitHeight - MLRH_MAX_HEIGHT_DIFFERENCE
                         && !this->shouldUnitsEngageInMelee(unitID, _otherUnitID)
                         && (DAT_GameState.mapAndTime.playerTeams[this->units[_otherUnitID].owner]
                                 != DAT_GameState.mapAndTime.playerTeams[_ownerPlayerID]

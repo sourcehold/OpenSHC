@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -18,7 +19,7 @@ namespace Map {
         void TribesState::spawnRabbitAtFirstFreeSpawnPoint()
         {
             if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
-                || 160 <= DAT_GameState.mapAndTime.wildlifeCount) {
+                || WLDL_ANIMALS <= DAT_GameState.mapAndTime.wildlifeCount) {
                 return;
             }
             for (int _slot = 0; _slot

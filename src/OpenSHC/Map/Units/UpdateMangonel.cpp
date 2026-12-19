@@ -10,6 +10,7 @@
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -58,7 +59,8 @@ namespace Map {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
                 == -1) {
                 // the AI shoots at units in range, or else at the closest enemy building
-                if ((DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance <= 680
+                if ((DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                            <= OpenSHC::Map::Units::CEDI_SIEGE_ENGINE_ATTACK
                         || DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
                             == OpenSHC::Map::Units::UIT_ATTACK_LAND
                         || DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
@@ -70,7 +72,7 @@ namespace Map {
                 }
                 int const building = DAT_BuildingsState.findClosestEnemyBuildingWithinRadius(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, 68);
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::Map::Units::SBSR_MANGONEL);
                 if (building != 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID = building;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID]
@@ -85,23 +87,28 @@ namespace Map {
                         = OpenSHC::Map::Units::States::USMG_AIMING;
                     return;
                 }
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                    = -OpenSHC::Map::Units::RTD_NO_TARGET_TICKS;
                 return;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 680
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                    > OpenSHC::Map::Units::CEDI_SIEGE_ENGINE_ATTACK
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType != OpenSHC::Map::Units::UIT_ATTACK_LAND
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
                     != OpenSHC::Map::Units::UIT_ATTACK_BUILDING) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                    = -OpenSHC::Map::Units::RTD_NO_TARGET_TICKS;
                 return;
             }
             if (DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
                 if (DAT_UnitsState.checkTargetBuildingPossibilityOrState(DAT_CurrentUnitSlotID)) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop = 10;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop
+                        = OpenSHC::Map::Units::RTD_INVALID_BUILDING_ATTEMPTS;
                 } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop > 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop--;
                 } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop == 0) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -80;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                        = -OpenSHC::Map::Units::RTD_INVALID_BUILDING_TICKS;
                     return;
                 }
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
@@ -111,7 +118,8 @@ namespace Map {
                 }
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                = -OpenSHC::Map::Units::RTD_NO_TARGET_TICKS;
             return;
         }
         if (state == OpenSHC::Map::Units::States::USMG_WAITING_FOR_CREW) {
@@ -166,7 +174,7 @@ namespace Map {
                     if (dx > dy) {
                         distance = dx;
                     }
-                    if (distance < 30) {
+                    if (distance < OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE) {
                         engineersInPlace++;
                     }
                 }
@@ -230,7 +238,7 @@ namespace Map {
                 if (dx > dy) {
                     distance = dx;
                 }
-                if (distance >= 30) {
+                if (distance >= OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE) {
                     continue;
                 }
                 engineers[found] = unitID;
@@ -287,7 +295,8 @@ namespace Map {
                 }
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -200;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                = -OpenSHC::Map::Units::RTD_CREW_WAIT_TICKS;
             return;
         }
         if (state == OpenSHC::Map::Units::States::USMG_AIMING) {
@@ -326,8 +335,10 @@ namespace Map {
             }
             int const distanceY = targetY - DAT_UnitsState.units[DAT_CurrentUnitSlotID].y;
             int const distanceX = targetX - DAT_UnitsState.units[DAT_CurrentUnitSlotID].x;
-            if (distanceX * distanceX + distanceY * distanceY > 70 * 70) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
+            if (distanceX * distanceX + distanceY * distanceY
+                > OpenSHC::Map::Units::ARIT_MANGONEL * OpenSHC::Map::Units::ARIT_MANGONEL) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown
+                    = -OpenSHC::Map::Units::RTD_NO_TARGET_TICKS;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.mangonel
                     = OpenSHC::Map::Units::States::USMG_CHOOSING_TARGET;
                 return;
@@ -394,7 +405,8 @@ namespace Map {
                     == 22
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented) {
                 for (int i = 0; i < 7; ++i) {
-                    DAT_UnitsState.prepareProjectileTarget(DAT_CurrentUnitSlotID, -1, 200);
+                    DAT_UnitsState.prepareProjectileTarget(
+                        DAT_CurrentUnitSlotID, -1, OpenSHC::Map::Units::PAIM_DEFAULT_FLIGHT_TIME);
                     DAT_UnitsState.shootProjectile(DAT_CurrentUnitSlotID, OpenSHC::Map::Entities::ET_MANGONEL,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroX,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroY,

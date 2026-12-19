@@ -14,6 +14,7 @@
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AttackInfoDefinedData.hpp"
@@ -159,7 +160,7 @@ namespace Map {
                         dy = DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition
                             - DAT_UnitsState.units[engineer].microYPosition;
                     }
-                    if (max(dx, dy) < 30) {
+                    if (max(dx, dy) < OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE) {
                         engineersInPlace++;
                     }
                 }
@@ -215,7 +216,8 @@ namespace Map {
                         - DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition
                     : DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition
                         - DAT_UnitsState.units[i].microYPosition;
-                if ((dx > dy ? dx : dy) < 30 && crewCount[DAT_UnitsState.units[i].owner] < 4) {
+                if ((dx > dy ? dx : dy) < OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE
+                    && crewCount[DAT_UnitsState.units[i].owner] < 4) {
                     crew[DAT_UnitsState.units[i].owner][crewCount[DAT_UnitsState.units[i].owner]] = i;
                     crewCount[DAT_UnitsState.units[i].owner] += 1;
                 }
@@ -293,7 +295,8 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 9;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {

@@ -1,5 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
+
 namespace OpenSHC {
 namespace Game {
 
@@ -12,7 +14,7 @@ namespace Game {
         if (this->playerDataArray[playerID].currentPopulation <= 0) {
             return 0;
         }
-        int const aleCoverage = (this->playerDataArray[playerID].workingInnsCount * 3000)
+        int const aleCoverage = (this->playerDataArray[playerID].workingInnsCount * ALEC_PERCENTAGE_POINTS_PER_INN)
             / this->playerDataArray[playerID].currentPopulation;
         if (aleCoverage < 0) {
             return 0;

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -89,7 +90,8 @@ namespace Map {
         case 2:
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1 += 1;
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1 < 2000) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationState1
+                < Buildings::KPL_SPRUNG_PIT_TICKS) {
                 DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
                 return;
             }

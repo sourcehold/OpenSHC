@@ -1,5 +1,7 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
+
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_SkirmishDefinedData.hpp"
@@ -21,13 +23,13 @@ namespace AI {
 
             // The stores stay in each arm: one shared copy behind the three tests loses the match.
             for (int j = 0; j < chosenPriority; ++j) {
-                if (rng <= 1) {
+                if (rng <= ATBC_SET3_MAX_ROLL) {
                     if (DAT_BuildingsState.buildings[buildingID].buildingType
                         == DAT_SkirmishDefinedData.BuildingTargetPrioritySet3[j]) {
                         chosenPriority = j;
                         chosenBuildingID = buildingID;
                     }
-                } else if (rng <= 3) {
+                } else if (rng <= ATBC_SET2_MAX_ROLL) {
                     if (DAT_BuildingsState.buildings[buildingID].buildingType
                         == DAT_SkirmishDefinedData.BuildingTargetPrioritySet2[j]) {
                         chosenPriority = j;

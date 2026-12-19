@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 
@@ -54,7 +55,7 @@ namespace AI {
             }
         } else if ((this->hasNoTroopsOrAllAreDiggers(playerID) && _aiPlayerState != 9)
             || (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0 && _aiPlayerState <= 5)
-            || DAT_GameState.playerDataArray[playerID].attackTicker >= 200) {
+            || DAT_GameState.playerDataArray[playerID].attackTicker >= AATM_MAX_ATTACK_TICKS) {
             DAT_GameState.playerDataArray[playerID].aiPlayerState = 8;
         }
 
@@ -137,7 +138,7 @@ namespace AI {
             this->aiCommandSiegeEngineTribes(playerID);
             this->sendTribeToAttack(playerID);
             if (this->countSiegeEngineUnits(playerID) <= 0)
-                DAT_GameState.playerDataArray[playerID].attackAssaultDelayCounter = 100;
+                DAT_GameState.playerDataArray[playerID].attackAssaultDelayCounter = AATM_NO_SIEGE_ASSAULT_DELAY;
             DAT_GameState.playerDataArray[playerID].attackAssaultDelayCounter++;
             if (DAT_GameState.playerDataArray[playerID].attackAssaultDelayCounter
                 <= this->aics[_aicIndex].AttAssaultDelay)
@@ -169,7 +170,7 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].wallAssaultCommandTicker++;
             DAT_GameState.playerDataArray[playerID].attackTicker++;
             DAT_GameState.playerDataArray[playerID].noCowsTracker = 0;
-            if (DAT_GameState.playerDataArray[playerID].wallAssaultCommandTicker >= 4) {
+            if (DAT_GameState.playerDataArray[playerID].wallAssaultCommandTicker >= AATM_WALL_ASSAULT_INTERVAL) {
                 this->recomputeAIPathCostToAttackedKeep(playerID, 0);
                 this->computeAttackPossibilities(playerID);
                 this->aiCommandWallAssaultTribes(playerID);
@@ -251,11 +252,11 @@ namespace AI {
         }
 
         if (_aiPlayerState == 9) {
-            // retreating: back to idle once the units are home (or after 20 ticks)
+            // retreating: back to idle once the units are home (or after AATM_MAX_RETREAT_TICKS)
             DAT_GameState.playerDataArray[playerID].attackTicker++;
             // reset at each exit, not after one combined test: written once, the compiler keeps 1 in a register
             // instead of 0
-            if (DAT_GameState.playerDataArray[playerID].attackTicker >= 20) {
+            if (DAT_GameState.playerDataArray[playerID].attackTicker >= AATM_MAX_RETREAT_TICKS) {
                 DAT_GameState.playerDataArray[playerID].aiPlayerState = 0;
                 return;
             }

@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Units/Selection/UnitSelectionEnumInt.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -36,7 +37,7 @@ namespace Map {
                     int _tileCapacity = DAT_BuildingsState.buildings[_buildingID].widthOrHeight
                         * DAT_BuildingsState.buildings[_buildingID].widthOrHeight;
                     if (_buildingType == OpenSHC::Map::Buildings::BT_TOWER1) {
-                        _tileCapacity = 5;
+                        _tileCapacity = TWCR_LOOKOUT_TOWER_CAPACITY;
                     }
                     int _buildingY = DAT_BuildingsState.buildings[_buildingID].y;
                     int _buildingX = DAT_BuildingsState.buildings[_buildingID].x;
@@ -61,7 +62,7 @@ namespace Map {
                         }
                         ++_constructionTile;
                     } while (_constructionTile < DAT_TileMapState.constructionTileCount);
-                    if (tile >= _tileCapacity / 2) {
+                    if (tile >= _tileCapacity / TWCR_CHECK_SELECTION_DIVISOR) {
                         if (tile >= _tileCapacity) {
                             return TRUE;
                         }
@@ -77,7 +78,7 @@ namespace Map {
                                 _selectedUnitCount += this->selectionUnitType[selectionType];
                             }
                         }
-                        if (_selectedUnitCount > _tileCapacity * 2) {
+                        if (_selectedUnitCount > _tileCapacity * TWCR_SELECTION_MULTIPLIER) {
                             return TRUE;
                         }
                         return FALSE;

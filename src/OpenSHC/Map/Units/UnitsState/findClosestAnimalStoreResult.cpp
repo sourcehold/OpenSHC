@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -61,7 +62,7 @@ namespace Map {
                     }
                     this->unusedUnitIDArray[this->unusedUnitIDArrayIndex] = unitID;
                     ++this->unusedUnitIDArrayIndex;
-                    _distance += this->units[unitID].huntedBy * 3;
+                    _distance += this->units[unitID].huntedBy * HUTS_PER_HUNTER;
                     if (_distance < _bestScore) {
                         _bestScore = _distance;
                         _bestUnitID = unitID;

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 
@@ -33,7 +34,7 @@ namespace Map {
                 if (this->buildings[i].buildingType == BT_ARMORY) {
                     space += this->computeArmoryRemainingCapacity(i, resource);
                 } else if (this->buildings[i].buildingType == BT_GRANARY) {
-                    space += this->getResourceCountThatCanBeDeposited(i, resource, 250);
+                    space += this->getResourceCountThatCanBeDeposited(i, resource, SBC_GRANARY);
                 } else if (this->buildings[i].currentNumberOfResource == 0
                     || this->buildings[i].resources[resource] != 0) {
                     // A stockpile only stores a single resource type at a time

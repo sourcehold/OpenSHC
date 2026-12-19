@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -25,13 +26,14 @@ namespace Map {
                         & (LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_MARSH))
                     == 0) {
                     if (DAT_TileMapState.BuildingLayer[_tile] == 0
-                        && (DAT_TileMapState.HeightLayer[_tile] < 16
-                            || DAT_TileMapState.DefaultHeightLayer[_tile] < 16)) {
-                        DAT_TileMapState.increaseHeightForTunnelWithBrush(_tile, _xPosition, _yPosition, -2);
+                        && (DAT_TileMapState.HeightLayer[_tile] < TUNC_LOW_GROUND_BELOW
+                            || DAT_TileMapState.DefaultHeightLayer[_tile] < TUNC_LOW_GROUND_BELOW)) {
+                        DAT_TileMapState.increaseHeightForTunnelWithBrush(
+                            _tile, _xPosition, _yPosition, TUNC_CAVE_IN_HEIGHT_CHANGE);
                         DAT_TileMapState.HeightLayer[_tile] = 0;
                     } else {
-                        DAT_TileMapState.processDamageToBuilding(
-                            _tile, _xPosition, _yPosition, 5, 0, DAT_UnitsState.units[unitID].owner, FALSE, 0);
+                        DAT_TileMapState.processDamageToBuilding(_tile, _xPosition, _yPosition, TUNC_BUILDING_DAMAGE, 0,
+                            DAT_UnitsState.units[unitID].owner, FALSE, 0);
                     }
                     DAT_PathFindingState.updateWalkAndPathLayer(1, _xPosition, _yPosition);
                 }

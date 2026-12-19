@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
+#include "OpenSHC/AI/AIVStateConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
@@ -494,11 +495,12 @@ namespace AI {
                     continue;
                 }
             }
-            if (DAT_GameState.playerDataArray[playerID].closestEnemyDistanceToTheLord < 120) {
+            if (DAT_GameState.playerDataArray[playerID].closestEnemyDistanceToTheLord
+                < AIVBC_ENEMY_TOO_CLOSE_DISTANCE) {
                 continue;
             }
             if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(mapper, playerID, FALSE)
-                || DAT_BuildingsState.freeBuildingSlots < 20) {
+                || DAT_BuildingsState.freeBuildingSlots < AIVBC_MIN_FREE_BUILDING_SLOTS) {
                 continue;
             }
             if (mapper == Map::M_MAPPER_WOODSMAN) {
@@ -651,7 +653,7 @@ namespace AI {
                     buildingStep.buildStatus = AIVBSS_built;
                 }
             }
-            buildingStep.wait = buildingStep.buildStatus == AIVBSS_built ? 10 : 16;
+            buildingStep.wait = buildingStep.buildStatus == AIVBSS_built ? AIVSW_BUILDING_BUILT : AIVSW_BUILDING_FAILED;
             if (!DAT_TileMapState.buildingPlacementFail) {
                 return TRUE;
             }

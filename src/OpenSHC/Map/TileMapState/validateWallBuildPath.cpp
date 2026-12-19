@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
 #include "OpenSHC/Map/Buildings/Enums/BuildingPlacementFailState.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -50,11 +51,11 @@ namespace Map {
         int enemyRange;
         int searchRange;
         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-            enemyRange = 15;
-            searchRange = 7;
+            enemyRange = PLED_UNIT_MULTIPLAYER;
+            searchRange = PLED_BUILDING_MULTIPLAYER;
         } else {
-            enemyRange = 30;
-            searchRange = 30;
+            enemyRange = PLED_UNIT_SOLITARY;
+            searchRange = PLED_BUILDING_SOLITARY;
         }
         this->buildingPlacementFail = BPFS_NONE;
         this->illegalBuild = TRUE;
@@ -166,16 +167,17 @@ namespace Map {
                 }
             }
             if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
-                && DAT_PathFindingState.isOpponentBuildingInRange(playerID, x, y, 7, -1, -1, -1) != FALSE) {
+                && DAT_PathFindingState.isOpponentBuildingInRange(playerID, x, y, PLED_BUILDING_EDITOR, -1, -1, -1)
+                    != FALSE) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                 return;
             }
-            if (DAT_PathFindingState.isEnemyStructureWithinDistance(playerID, x, y, 2) != FALSE) {
+            if (DAT_PathFindingState.isEnemyStructureWithinDistance(playerID, x, y, PLED_ENEMY_STRUCTURE) != FALSE) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                 return;
             }
             if (DAT_PathFindingState.isSignPostWithinDistance(
-                    x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + 5)
+                    x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + SNBD_PLACEMENT_MARGIN)
                 != FALSE) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_SIGNPOST;
                 return;

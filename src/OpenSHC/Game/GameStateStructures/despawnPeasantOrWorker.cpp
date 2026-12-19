@@ -1,6 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -35,70 +36,70 @@ namespace Game {
                 int despawnPriority;
                 switch (DAT_UnitsState.units[unitID].unitType) {
                 case Map::Units::UT_WHEATFARMER:
-                    despawnPriority = 4;
+                    despawnPriority = DSPP_WHEAT_FARMER;
                     break;
                 case Map::Units::UT_HOPSFARMER:
-                    despawnPriority = 14;
+                    despawnPriority = DSPP_HOPS_FARMER;
                     break;
                 case Map::Units::UT_APPLEFARMER:
-                    despawnPriority = 2;
+                    despawnPriority = DSPP_APPLE_FARMER;
                     break;
                 case Map::Units::UT_DAIRYFARMER:
-                    despawnPriority = 1;
+                    despawnPriority = DSPP_DAIRY_FARMER;
                     break;
                 case Map::Units::UT_HUNTER:
-                    despawnPriority = 3;
+                    despawnPriority = DSPP_HUNTER;
                     break;
                 case Map::Units::UT_MILLER:
-                    despawnPriority = 5;
+                    despawnPriority = DSPP_MILLER;
                     break;
                 case Map::Units::UT_BAKER:
-                    despawnPriority = 6;
+                    despawnPriority = DSPP_BAKER;
                     break;
                 case Map::Units::UT_WOODCUTTER:
-                    despawnPriority = 7;
+                    despawnPriority = DSPP_WOODCUTTER;
                     break;
                 case Map::Units::UT_QUARRYMASON:
-                    despawnPriority = 8;
+                    despawnPriority = DSPP_QUARRY_MASON;
                     break;
                 case Map::Units::UT_QUARRYWORKER:
-                    despawnPriority = 9;
+                    despawnPriority = DSPP_QUARRY_WORKER;
                     break;
                 case Map::Units::UT_PITCHMAN:
-                    despawnPriority = 12;
+                    despawnPriority = DSPP_PITCHMAN;
                     break;
                 case Map::Units::UT_MINER:
-                    despawnPriority = 11;
+                    despawnPriority = DSPP_MINER;
                     break;
                 case Map::Units::UT_TRANSPORTMINER:
-                    despawnPriority = 10;
+                    despawnPriority = DSPP_TRANSPORT_MINER;
                     break;
                 case Map::Units::UT_FLETCHER:
-                    despawnPriority = 15;
+                    despawnPriority = DSPP_FLETCHER;
                     break;
                 case Map::Units::UT_BREWER:
-                    despawnPriority = 20;
+                    despawnPriority = DSPP_BREWER;
                     break;
                 case Map::Units::UT_POLETURNER:
-                    despawnPriority = 16;
+                    despawnPriority = DSPP_POLETURNER;
                     break;
                 case Map::Units::UT_SMITH:
-                    despawnPriority = 17;
+                    despawnPriority = DSPP_SMITH;
                     break;
                 case Map::Units::UT_ARMORER:
-                    despawnPriority = 18;
+                    despawnPriority = DSPP_ARMORER;
                     break;
                 case Map::Units::UT_TANNER:
-                    despawnPriority = 19;
+                    despawnPriority = DSPP_TANNER;
                     break;
                 case Map::Units::UT_PRIEST:
-                    despawnPriority = 22;
+                    despawnPriority = DSPP_PRIEST;
                     break;
                 case Map::Units::UT_HEALER:
-                    despawnPriority = 23;
+                    despawnPriority = DSPP_HEALER;
                     break;
                 case Map::Units::UT_INNKEEPER:
-                    despawnPriority = 21;
+                    despawnPriority = DSPP_INNKEEPER;
                     break;
                 default:
                     continue;

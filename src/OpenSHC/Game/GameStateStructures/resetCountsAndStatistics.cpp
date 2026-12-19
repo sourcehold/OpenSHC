@@ -1,5 +1,6 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {
@@ -92,7 +93,7 @@ namespace Game {
             this->playerDataArray[playerID].raisedDrawbridgeCount = 0;
             this->playerDataArray[playerID].currentResources[0] = 1;
             if (this->playerDataArray[playerID].aleRate <= 0) {
-                this->playerDataArray[playerID].aleRate = 30;
+                this->playerDataArray[playerID].aleRate = ALER_INITIAL;
             }
             if (this->playerDataArray[playerID].goldPopupCooldown != 0) {
                 --this->playerDataArray[playerID].goldPopupCooldown;

@@ -1,5 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
+
 namespace OpenSHC {
 namespace Game {
 
@@ -7,19 +9,19 @@ namespace Game {
     int GameStateStructures::getSellResourceAmount(int playerID, int resourceType)
     {
         int const stock = this->playerDataArray[playerID].currentResources[resourceType];
-        if (stock < 5) {
+        if (stock < SBS_SELL_ALL_BELOW) {
             return stock;
         }
-        if (stock < 50) {
-            return 5;
+        if (stock < SBS_SMALL_STOCK_LIMIT) {
+            return SBS_SMALL_STOCK_AMOUNT;
         }
-        if (stock < 100) {
-            return 10;
+        if (stock < SBS_MEDIUM_STOCK_LIMIT) {
+            return SBS_MEDIUM_STOCK_AMOUNT;
         }
-        if (stock < 200) {
-            return 20;
+        if (stock < SBS_LARGE_STOCK_LIMIT) {
+            return SBS_LARGE_STOCK_AMOUNT;
         }
-        return 50;
+        return SBS_HUGE_STOCK_AMOUNT;
     }
 
 }

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/Bink/AIMessageQueue.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -21,7 +22,7 @@ namespace AI {
             return;
         }
 
-        DAT_GameState.playerDataArray[playerID].requestHelpBikCooldown = 48;
+        DAT_GameState.playerDataArray[playerID].requestHelpBikCooldown = AMCD_REQUEST_HELP;
 
         if (DAT_GameState.mapAndTime.playerTeams[playerID]
             != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {

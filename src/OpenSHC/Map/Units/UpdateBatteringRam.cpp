@@ -14,6 +14,7 @@
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -119,7 +120,7 @@ namespace Map {
                         dy = DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition
                             - DAT_UnitsState.units[engineer].microYPosition;
                     }
-                    if (max(dx, dy) < 30) {
+                    if (max(dx, dy) < OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE) {
                         engineersInPlace++;
                     }
                 }
@@ -196,7 +197,8 @@ namespace Map {
                     dy = DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition
                         - DAT_UnitsState.units[searched].microYPosition;
                 }
-                if (max(dx, dy) < 30 && engineerCounts[DAT_UnitsState.units[searched].owner] < 4) {
+                if (max(dx, dy) < OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE
+                    && engineerCounts[DAT_UnitsState.units[searched].owner] < 4) {
                     engineerIDs[DAT_UnitsState.units[searched].owner]
                                [engineerCounts[DAT_UnitsState.units[searched].owner]] = searched;
                     engineerCounts[DAT_UnitsState.units[searched].owner]++;
@@ -351,8 +353,8 @@ namespace Map {
             if (DAT_TileMapState.processDamageToBuildingWithoutUnit(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileY, 50, 0,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner, TRUE)
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileY, OpenSHC::Map::Units::BDBU_BATTERING_RAM,
+                    0, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner, TRUE)
                 && ((logic & OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE) == 0
                     || !DAT_UnitsState.setDestinationNearTargetedBuilding(DAT_CurrentUnitSlotID, 0))) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedBuildingTile = 0;

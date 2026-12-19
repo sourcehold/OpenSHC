@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -33,7 +34,7 @@ namespace Map {
                 DAT_TroopValueState.attackInfo.tentPointsValues[tentPointIndex].tribeUID = tribeUID;
                 int const playerID = DAT_TribesState.tribes[tribeID].owner;
                 DAT_TroopValueState.attackInfo.tentPointsValues[tentPointIndex].tribeID = tribeID;
-                DAT_TroopValueState.attackInfo.tentPointsValues[tentPointIndex].claimCooldown = 3;
+                DAT_TroopValueState.attackInfo.tentPointsValues[tentPointIndex].claimCooldown = APCL_COOLDOWN;
                 int const tentPointX = DAT_TroopValueState.attackInfo.tentPointsValues[tentPointIndex].x;
                 DAT_TribesState.tribes[tribeID].tentPointIndex = tentPointIndex;
                 DAT_TileMapState.placeBuilding(

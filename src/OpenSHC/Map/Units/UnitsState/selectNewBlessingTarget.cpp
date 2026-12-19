@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_UnitPropertiesDefinedData.hpp"
@@ -31,16 +32,16 @@ namespace Map {
                 if (DAT_UnitPropertiesDefinedData.NotBlessableUnits[this->units[_targetUnitID].unitType] != 0) {
                     continue;
                 }
-                if (this->units[_targetUnitID].blessedAmount >= 4000) {
+                if (this->units[_targetUnitID].blessedAmount >= PRBL_FULLY_BLESSED) {
                     continue;
                 }
-                int _preference = (4000 - this->units[_targetUnitID].blessedAmount) >> 6;
+                int _preference = (PRBL_FULLY_BLESSED - this->units[_targetUnitID].blessedAmount) >> 6;
                 int _distance = DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                     _x, _y, this->units[_targetUnitID].x, this->units[_targetUnitID].y);
-                if (_distance > 40) {
+                if (_distance > PRBL_RANGE) {
                     continue;
                 }
-                _preference += _distance / -2;
+                _preference += _distance / PRBL_DISTANCE_DIVISOR;
                 if (_preference > _highestPreference) {
                     _highestPreference = _preference;
                     _bestUnitID = _targetUnitID;

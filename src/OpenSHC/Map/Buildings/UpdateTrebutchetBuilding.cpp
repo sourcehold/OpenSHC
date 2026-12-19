@@ -12,6 +12,8 @@
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -65,7 +67,7 @@ namespace Map {
         }
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress
             += DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount;
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress <= 640) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress <= Buildings::SEBT_TREBUCHET) {
             return;
         }
         int const unitID = DAT_UnitsState.spawnUnit(DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner,
@@ -80,7 +82,7 @@ namespace Map {
         }
         DAT_AICState.generateSiegeCreationInformation(
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner, DAT_CurrentBuildingID, unitID);
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != 3) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != Buildings::SECR_TREBUCHET) {
             int position = SEC_RNG.currentNumber2 % 16;
             SEC_RNG.nextRandomNumber2();
             for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
@@ -115,7 +117,7 @@ namespace Map {
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount = 0;
         } else {
-            for (int i = 0; i != 3; ++i) {
+            for (int i = 0; i != Buildings::SECR_TREBUCHET; ++i) {
                 DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i]].state.engineer
                     = OpenSHC::Map::Units::States::USEN_CREWING_SIEGE_ENGINE;
             }

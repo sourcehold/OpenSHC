@@ -1,5 +1,7 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
+
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
 
 namespace OpenSHC {
@@ -9,7 +11,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00519310
         void TroopValueState::computeAttackWaveTroopComposition()
         {
-            if (DAT_TroopValueState.attackInfo.attackTribeCount < 6) {
+            if (DAT_TroopValueState.attackInfo.attackTribeCount < AWST_VERY_SMALL) {
                 DAT_TroopValueState.attackInfo.maxWallScaleTribes = DAT_TroopValueState.attackInfo.spearmenAndMacemen;
                 DAT_TroopValueState.attackInfo.maxTownAttackTribes = 1;
                 DAT_TroopValueState.attackInfo.maxMoatAttackTribes = 1;
@@ -18,7 +20,7 @@ namespace Map {
                 DAT_TroopValueState.attackInfo.maxLadderTribes = 0;
                 DAT_TroopValueState.attackInfo.maxTunnelerTribes = 0;
                 DAT_TroopValueState.attackInfo.maxEngineerTribes = DAT_TroopValueState.attackInfo.engineers;
-            } else if (DAT_TroopValueState.attackInfo.attackTribeCount < 10) {
+            } else if (DAT_TroopValueState.attackInfo.attackTribeCount < AWST_SMALL) {
                 if (DAT_TroopValueState.attackInfo.spearmenAndMacemen <= 0) {
                     DAT_TroopValueState.attackInfo.maxWallScaleTribes = 0;
                 } else if (DAT_TroopValueState.attackInfo.spearmenAndMacemen <= 1) {
@@ -59,7 +61,7 @@ namespace Map {
                     DAT_TroopValueState.attackInfo.maxTunnelerTribes = 0;
                 }
                 DAT_TroopValueState.attackInfo.maxEngineerTribes = DAT_TroopValueState.attackInfo.engineers;
-            } else if (DAT_TroopValueState.attackInfo.attackTribeCount < 20) {
+            } else if (DAT_TroopValueState.attackInfo.attackTribeCount < AWST_MEDIUM) {
                 if (DAT_TroopValueState.attackInfo.spearmenAndMacemen <= 0) {
                     DAT_TroopValueState.attackInfo.maxWallScaleTribes = 0;
                 } else if (DAT_TroopValueState.attackInfo.spearmenAndMacemen <= 1) {
@@ -96,7 +98,7 @@ namespace Map {
                 }
                 DAT_TroopValueState.attackInfo.maxTunnelerTribes = 1;
                 DAT_TroopValueState.attackInfo.maxEngineerTribes = DAT_TroopValueState.attackInfo.engineers;
-            } else if (DAT_TroopValueState.attackInfo.attackTribeCount < 30) {
+            } else if (DAT_TroopValueState.attackInfo.attackTribeCount < AWST_LARGE) {
                 if (DAT_TroopValueState.attackInfo.spearmenAndMacemen <= 0) {
                     DAT_TroopValueState.attackInfo.maxWallScaleTribes = 0;
                 } else if (DAT_TroopValueState.attackInfo.spearmenAndMacemen <= 1) {
@@ -185,7 +187,7 @@ namespace Map {
                 > DAT_TroopValueState.attackInfo.maxTownAttackTribes) {
                 DAT_TroopValueState.attackInfo.maxTownAttackTribes = DAT_TroopValueState.attackInfo.assassinTribeCount;
             }
-            DAT_TroopValueState.attackInfo.maxLordAttackTribes = 3;
+            DAT_TroopValueState.attackInfo.maxLordAttackTribes = AWRL_LORD_ATTACK_TRIBES;
         }
 
     }

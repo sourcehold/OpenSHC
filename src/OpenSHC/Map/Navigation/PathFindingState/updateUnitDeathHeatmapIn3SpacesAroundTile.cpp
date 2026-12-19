@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
+#include "OpenSHC/Map/Navigation/PathFindingStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -49,14 +50,14 @@ namespace Map {
                     this->searchQueue.currentDistance = _distance;
                     return;
                 }
-                if (_distance > 3) {
+                if (_distance > UDHM_RADIUS) {
                     this->searchQueue.currentDistance = _distance;
                     return;
                 }
                 this->searchQueue.currentDistance = _distance;
-                if (DAT_TileMapState.unitDeathHeatMap[_tile] < 250) {
+                if (DAT_TileMapState.unitDeathHeatMap[_tile] < UDHM_MAX_HEAT) {
                     DAT_TileMapState.unitDeathHeatMap[_tile]
-                        = DAT_TileMapState.unitDeathHeatMap[_tile] - this->searchQueue.currentDistance + 4;
+                        = DAT_TileMapState.unitDeathHeatMap[_tile] - this->searchQueue.currentDistance + UDHM_HEAT_BASE;
                 }
                 // queue the tiles reachable in each linked direction
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; ++_direction) {

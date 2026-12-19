@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIRecruitUnitChoice.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
@@ -51,20 +52,20 @@ namespace AI {
             = (&this->aics[aicIndex].RecruitInterval)[DAT_GameState.playerDataArray[playerID].aiStrengthFeeling];
         int recruitCount;
         if (recruitInterval != 0) {
-            recruitCount = 1;
+            recruitCount = AIRM_COUNT_WITH_INTERVAL;
         } else {
-            recruitCount = 2;
+            recruitCount = AIRM_COUNT_WITHOUT_INTERVAL;
         }
         if (isExtremeTrail) {
             if (recruitInterval != 0) {
-                recruitCount = 2;
+                recruitCount = AIRM_EXTREME_COUNT_WITH_INTERVAL;
             } else {
-                recruitCount = 3;
+                recruitCount = AIRM_EXTREME_COUNT_WITHOUT_INTERVAL;
             }
         }
 
         if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
-            recruitCount = 4;
+            recruitCount = AIRM_NERVOUS_COUNT;
         } else {
             DAT_GameState.playerDataArray[playerID].aiRecruitIntervalTracker++;
             if (DAT_GameState.playerDataArray[playerID].aiRecruitIntervalTracker < recruitInterval) {
@@ -83,10 +84,10 @@ namespace AI {
         if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_DEFENSIVE) {
             int defTotal = this->aics[aicIndex].DefTotal;
             if (isExtremeTrail) {
-                defTotal = defTotal * 4 / 3;
+                defTotal = defTotal * AETF_NUMERATOR / AETF_DENOMINATOR;
             }
             if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
-                defTotal *= 4;
+                defTotal *= AIRM_NERVOUS_DEF_TOTAL_MULTIPLIER;
             }
             if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops >= defTotal) {
                 return;
@@ -221,7 +222,8 @@ namespace AI {
                 }
                 if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
                     DAT_GameState.playerDataArray[playerID]
-                        .resourcesToAcquireArray[DAT_UnitsState.euroUnitRequiredResource] = 5;
+                        .resourcesToAcquireArray[DAT_UnitsState.euroUnitRequiredResource]
+                        = AIRM_NERVOUS_EQUIPMENT_TO_BUY;
                 } else {
                     DAT_GameState.playerDataArray[playerID]
                         .resourcesToAcquireArray[DAT_UnitsState.euroUnitRequiredResource]

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/Bink/AIMessageQueue.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -26,7 +27,7 @@ namespace AI {
         int const& aiTypeRef = DAT_GameState.playerDataArray[playerID].aiType;
         int aicIndex = aiTypeRef - 1;
         int currentPlayerID = DAT_GameSynchronyState.currentPlayerSlotID;
-        DAT_GameState.playerDataArray[playerID].nervousBikCountdown = 48;
+        DAT_GameState.playerDataArray[playerID].nervousBikCountdown = AMCD_NERVOUS2;
         if (DAT_GameState.mapAndTime.playerTeams[playerID] == DAT_GameState.mapAndTime.playerTeams[currentPlayerID]) {
             return;
         }

@@ -1,5 +1,6 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -24,30 +25,30 @@ namespace Game {
             = DAT_TileMapState.PathConnectionLayer
                   [this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].tileEntry];
         int const zoneSize = DAT_PathFindingState.zoneSizesArray[keepArea];
-        if (zoneSize < 300) {
+        if (zoneSize < KEZS_MINIMUM) {
             return FALSE;
         }
-        if (zoneSize > (DAT_PathFindingState.sum * 3) / 4) {
+        if (zoneSize > (DAT_PathFindingState.sum * KEZS_MAX_SHARE_NUMERATOR) / KEZS_MAX_SHARE_DENOMINATOR) {
             return FALSE;
         }
         switch (DAT_TileMapState.mapSize) {
         case Map::MC_MAP_SIZE_160:
-            if (zoneSize > 8000) {
+            if (zoneSize > KEZS_MAX_MAP_160) {
                 return FALSE;
             }
             break;
         case Map::MC_MAP_SIZE_200:
-            if (zoneSize > 10000) {
+            if (zoneSize > KEZS_MAX_MAP_200) {
                 return FALSE;
             }
             break;
         case Map::MC_MAP_SIZE_300:
-            if (zoneSize > 20000) {
+            if (zoneSize > KEZS_MAX_MAP_300) {
                 return FALSE;
             }
             break;
         case Map::MC_MAP_SIZE_400:
-            if (zoneSize > 25000) {
+            if (zoneSize > KEZS_MAX_MAP_400) {
                 return FALSE;
             }
         }

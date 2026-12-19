@@ -1,6 +1,7 @@
 #include "../AIVState.func.hpp"
 
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/AI/AIVStateConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVDefinedData.hpp"
@@ -16,7 +17,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004EDDF0
     BOOLEnum AIVState::findSuitableFarmLocationAndPlaceFarm(int playerID, MappersEnum farmType)
     {
-        if (DAT_BuildingsState.freeBuildingSlots < 20
+        if (DAT_BuildingsState.freeBuildingSlots < AIVBC_MIN_FREE_BUILDING_SLOTS
             || DAT_GameState.playerDataArray[playerID].countFarms
                 >= DAT_GameState.playerDataArray[playerID].availableOasisGridTiles) {
             return FALSE;
@@ -59,7 +60,7 @@ namespace AI {
             int const x = this->heatMapXArray[this->algAIndex];
             int const y = this->heatMapYArray[this->algAIndex];
             this->visitCount = this->heatMaps[x][y].searchDistance;
-            if (this->visitCount > 40) {
+            if (this->visitCount > AIVRS_MAX_SEARCH_DISTANCE) {
                 break;
             }
             // only the four cardinal directions
@@ -77,7 +78,7 @@ namespace AI {
                 }
                 int const notInLargestArea = this->heatMaps[gridX][gridY].tilesNotPartOfLargestAreaCount;
                 this->heatMaps[gridX][gridY].algorithmIterationNumber = this->mapExtraInfo.algorithmIterationNumber;
-                if (notInLargestArea > 16) {
+                if (notInLargestArea > AIVRS_UNUSABLE_TILES_LIMIT) {
                     continue;
                 }
                 this->heatMaps[gridX][gridY].searchDistance = this->visitCount + 1;
@@ -90,8 +91,8 @@ namespace AI {
                 if (this->heatMaps[gridX][gridY].tilesNotPartOfLargestAreaCount
                     || this->heatMaps[gridX][gridY].structureCount || this->heatMaps[gridX][gridY].treeCount
                     || this->heatMaps[gridX][gridY].destructionBasedPlacementCooldown
-                    || this->heatMaps[gridX][gridY].oasisScrubCount < 25
-                    || this->heatMaps[gridX][gridY].oasisThickScrubCount < 14) {
+                    || this->heatMaps[gridX][gridY].oasisScrubCount < AIVRS_MIN_OASIS_SCRUB_TILES
+                    || this->heatMaps[gridX][gridY].oasisThickScrubCount < AIVRS_MIN_OASIS_THICK_SCRUB_TILES) {
                     continue;
                 }
                 int const xOffset
@@ -114,7 +115,7 @@ namespace AI {
                 this->algAIndex = 0;
             }
         }
-        DAT_GameState.playerDataArray[playerID].algoOasisCooldown = 5;
+        DAT_GameState.playerDataArray[playerID].algoOasisCooldown = AIVCD_FAILED_SEARCH;
         return FALSE;
     }
 

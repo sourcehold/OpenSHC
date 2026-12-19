@@ -8,6 +8,7 @@
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -111,9 +112,10 @@ namespace Map {
                         }
                     } else {
                         int const _shootDistanceScore = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
-                            _microXUnit, _microYUnit, _unitTotalHeight + 30, this->units[_targetID].microXPosition,
-                            this->units[_targetID].microYPosition,
-                            this->units[_targetID].buildingHeight + this->units[_targetID].terrainOrClimbHeight + 26);
+                            _microXUnit, _microYUnit, _unitTotalHeight + TLOS_SHOOTER,
+                            this->units[_targetID].microXPosition, this->units[_targetID].microYPosition,
+                            this->units[_targetID].buildingHeight + this->units[_targetID].terrainOrClimbHeight
+                                + TLOS_TARGET);
                         if (_shootDistanceScore > 0
                             && this->units[unitID].unitType != OpenSHC::Map::Units::UT_S_MANGONEL
                             && this->units[unitID].unitType != OpenSHC::Map::Units::UT_S_BALLISTA) {
@@ -123,7 +125,7 @@ namespace Map {
                             this->units[unitID].shootTargetMicroX = this->units[_targetID].microXPosition;
                             this->units[unitID].shootTargetMicroY = this->units[_targetID].microYPosition;
                             this->units[unitID].shootTargetZ = this->units[_targetID].terrainOrClimbHeight;
-                            if (_shootDistanceScore > 100) {
+                            if (_shootDistanceScore > SHAE_LONG_SHOT_DISTANCE) {
                                 this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                             } else {
                                 int const _targetTotalHeight = this->units[_targetID].buildingHeight
@@ -131,9 +133,9 @@ namespace Map {
                                 int const _shooterTotalHeight
                                     = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
                                 // 1 when shooting down at the target, 0 when level with it, -1 when shooting up
-                                if (_shooterTotalHeight > _targetTotalHeight + 70) {
+                                if (_shooterTotalHeight > _targetTotalHeight + SHAE_HEIGHT_DIFFERENCE) {
                                     this->units[unitID].aimElevation_OR_lifetimeTicks = 1;
-                                } else if (_shooterTotalHeight >= _targetTotalHeight - 70) {
+                                } else if (_shooterTotalHeight >= _targetTotalHeight - SHAE_HEIGHT_DIFFERENCE) {
                                     this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                                 } else {
                                     this->units[unitID].aimElevation_OR_lifetimeTicks = -1;
@@ -281,7 +283,8 @@ namespace Map {
                             }
                             break;
                         case OpenSHC::Map::Units::UT_A_ASSASSIN:
-                            if (DAT_UnitsState.units[_targetID].assassinNearestEnemyMicroDistance > 160) {
+                            if (DAT_UnitsState.units[_targetID].assassinNearestEnemyMicroDistance
+                                > SHTP_ASSASSIN_VISIBLE_WITHIN) {
                                 continue;
                             }
                             break;
@@ -310,7 +313,7 @@ namespace Map {
                             _score = _yDistance;
                         }
                         /* targets that others already aim at score worse */
-                        _score += this->units[_targetID].shooterCount * 50;
+                        _score += this->units[_targetID].shooterCount * SHTP_PER_SHOOTER;
                         if (_entityType == OpenSHC::Map::Entities::ET_MANGONEL) {
                             /* mangonels prefer siege engines, other targets only for a human player */
                             switch (this->units[_targetID].unitType) {
@@ -329,9 +332,10 @@ namespace Map {
                                     continue;
                                 }
                                 if (this->units[_targetID].isSelectable_OR_matchTime != 0) {
-                                    _score = _score * 3 + 100;
+                                    _score = _score * SHTP_MANGONEL_SELECTABLE_FACTOR + SHTP_MANGONEL_SELECTABLE_BIAS;
                                 } else {
-                                    _score = (_score * 5 + 50) * 2;
+                                    _score = (_score * SHTP_MANGONEL_OTHER_FACTOR + SHTP_MANGONEL_OTHER_BIAS)
+                                        * SHTP_MANGONEL_OTHER_MULTIPLIER;
                                 }
                             }
                             if (_score == -1) {
@@ -350,7 +354,7 @@ namespace Map {
                             case OpenSHC::Map::Units::UT_S_BALLISTA:
                             case OpenSHC::Map::Units::UT_A_FIRETHROWER:
                             case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                                _score = _score * 2 + 100;
+                                _score = _score * SHTP_TIER1_FACTOR + SHTP_TIER1_BIAS;
                                 break;
                             case OpenSHC::Map::Units::UT_E_ARCHER:
                             case OpenSHC::Map::Units::UT_E_XBOW:
@@ -362,7 +366,7 @@ namespace Map {
                             case OpenSHC::Map::Units::UT_A_SLINGER:
                             case OpenSHC::Map::Units::UT_A_ASSASSIN:
                             case OpenSHC::Map::Units::UT_A_HARCHER:
-                                _score = _score * 5 + 200;
+                                _score = _score * SHTP_TIER2_FACTOR + SHTP_TIER2_BIAS;
                                 break;
                             case OpenSHC::Map::Units::UT_E_PIKE:
                             case OpenSHC::Map::Units::UT_E_SWORD:
@@ -370,7 +374,7 @@ namespace Map {
                             case OpenSHC::Map::Units::UT_A_SWORDSMAN:
                                 break;
                             default:
-                                _score = (_score * 5 + 200) * 2;
+                                _score = (_score * SHTP_TIER2_FACTOR + SHTP_TIER2_BIAS) * SHTP_TIER3_MULTIPLIER;
                             }
                         } else if (_entityType == OpenSHC::Map::Entities::ET_FIREBALLISTA) {
                             switch (this->units[_targetID].unitType) {
@@ -384,14 +388,14 @@ namespace Map {
                             case OpenSHC::Map::Units::UT_S_BALLISTA:
                             case OpenSHC::Map::Units::UT_A_FIRETHROWER:
                             case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                                _score = _score * 2 + 100;
+                                _score = _score * SHTP_TIER1_FACTOR + SHTP_TIER1_BIAS;
                                 break;
                             case OpenSHC::Map::Units::UT_LORD:
                                 /* a human player's fire ballista leaves the lord alone */
                                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[_unitPlayerID] == -1) {
                                     continue;
                                 }
-                                _score = _score * 5 + 200;
+                                _score = _score * SHTP_TIER2_FACTOR + SHTP_TIER2_BIAS;
                                 break;
                             case OpenSHC::Map::Units::UT_E_ARCHER:
                             case OpenSHC::Map::Units::UT_E_XBOW:
@@ -403,7 +407,7 @@ namespace Map {
                             case OpenSHC::Map::Units::UT_A_SLINGER:
                             case OpenSHC::Map::Units::UT_A_ASSASSIN:
                             case OpenSHC::Map::Units::UT_A_HARCHER:
-                                _score = _score * 5 + 200;
+                                _score = _score * SHTP_TIER2_FACTOR + SHTP_TIER2_BIAS;
                                 break;
                             case OpenSHC::Map::Units::UT_E_PIKE:
                             case OpenSHC::Map::Units::UT_E_SWORD:
@@ -420,14 +424,14 @@ namespace Map {
                             if (this->units[_targetID].isOnKeep != 0
                                 && DAT_GameSynchronyState.currentPlayerFullIDArray[this->units[_targetID].owner]
                                     == -1) {
-                                _score /= 3;
+                                _score /= SHTP_ON_AI_KEEP_DIVISOR;
                             }
                             switch (this->units[_targetID].unitType) {
                             case OpenSHC::Map::Units::UT_E_ARCHER:
                             case OpenSHC::Map::Units::UT_E_XBOW:
                             case OpenSHC::Map::Units::UT_A_ARCHER:
                             case OpenSHC::Map::Units::UT_A_HARCHER:
-                                _score += 75;
+                                _score += SHTP_ARCHER_BIAS;
                                 break;
                             case OpenSHC::Map::Units::UT_E_SPEAR:
                             case OpenSHC::Map::Units::UT_E_PIKE:
@@ -438,16 +442,16 @@ namespace Map {
                             case OpenSHC::Map::Units::UT_A_SLINGER:
                             case OpenSHC::Map::Units::UT_A_ASSASSIN:
                             case OpenSHC::Map::Units::UT_A_SWORDSMAN:
-                                _score = _score * 5 + 200;
+                                _score = _score * SHTP_TIER2_FACTOR + SHTP_TIER2_BIAS;
                                 break;
                             case OpenSHC::Map::Units::UT_E_LADDER:
-                                _score = _score * 7 + 300;
+                                _score = _score * SHTP_LADDERMAN_FACTOR + SHTP_LADDERMAN_BIAS;
                                 break;
                             case OpenSHC::Map::Units::UT_E_ENGINEER:
                             case OpenSHC::Map::Units::UT_S_CATAPULT:
                             case OpenSHC::Map::Units::UT_S_TREBUCHET:
                             case OpenSHC::Map::Units::UT_LORD:
-                                _score = _score * 2 + 100;
+                                _score = _score * SHTP_TIER1_FACTOR + SHTP_TIER1_BIAS;
                                 break;
                             case OpenSHC::Map::Units::UT_S_MANGONEL:
                             case OpenSHC::Map::Units::UT_S_BALLISTA:
@@ -455,16 +459,16 @@ namespace Map {
                             case OpenSHC::Map::Units::UT_S_FBALLISTA:
                                 break;
                             default:
-                                _score = (_score * 5 + 200) * 2;
+                                _score = (_score * SHTP_TIER2_FACTOR + SHTP_TIER2_BIAS) * SHTP_TIER3_MULTIPLIER;
                                 break;
                             }
                         }
                         if (_score < _bestScore || _score < _bestUntargetedScore) {
-                            int const _shotFlightDistance
-                                = DAT_EntityState.computeLineOfSightDistanceEitherDirection(_microXUnit, _microYUnit,
-                                    _unitTotalHeight + 30, this->units[_targetID].microXPosition, _enemyMicroY,
-                                    this->units[_targetID].terrainOrClimbHeight + this->units[_targetID].buildingHeight
-                                        + 26);
+                            int const _shotFlightDistance = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
+                                _microXUnit, _microYUnit, _unitTotalHeight + TLOS_SHOOTER,
+                                this->units[_targetID].microXPosition, _enemyMicroY,
+                                this->units[_targetID].terrainOrClimbHeight + this->units[_targetID].buildingHeight
+                                    + TLOS_TARGET);
                             if (_shotFlightDistance > 0) {
                                 if (_score < _bestScore) {
                                     _shotDistance = _shotFlightDistance;
@@ -482,7 +486,9 @@ namespace Map {
                     if (_validTargetID == 0) {
                         return FALSE;
                     }
-                    if (_untargetedTargetID != 0 && _bestUntargetedScore < (_bestScore * 3) / 2) {
+                    if (_untargetedTargetID != 0
+                        && _bestUntargetedScore
+                            < (_bestScore * SHTP_UNTARGETED_NUMERATOR) / SHTP_UNTARGETED_DENOMINATOR) {
                         _validTargetID = _untargetedTargetID;
                         _shotDistance = _untargetedShotDistance;
                     }
@@ -508,7 +514,7 @@ namespace Map {
                     this->units[unitID].aimedAtUnitID = _validTargetID;
                     this->units[unitID].targetUID = this->units[_validTargetID].uid;
                     this->units[unitID].distanceToEnemyUnitLadders = _shotDistance;
-                    if (_shotDistance > 100) {
+                    if (_shotDistance > SHAE_LONG_SHOT_DISTANCE) {
                         this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                         this->units[_validTargetID].isShotTarget = 1;
                         return TRUE;
@@ -517,13 +523,13 @@ namespace Map {
                         = this->units[_validTargetID].terrainOrClimbHeight + this->units[_validTargetID].buildingHeight;
                     int const _shooterTotalHeight
                         = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
-                    if (_shooterTotalHeight > _targetTotalHeight + 70) {
+                    if (_shooterTotalHeight > _targetTotalHeight + SHAE_HEIGHT_DIFFERENCE) {
                         this->units[unitID].aimElevation_OR_lifetimeTicks = 1;
                         this->units[_validTargetID].isShotTarget = 1;
                         return TRUE;
                     }
                     // 0 when level with the target, -1 when shooting up at it
-                    if (_shooterTotalHeight >= _targetTotalHeight - 70) {
+                    if (_shooterTotalHeight >= _targetTotalHeight - SHAE_HEIGHT_DIFFERENCE) {
                         this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                     } else {
                         this->units[unitID].aimElevation_OR_lifetimeTicks = -1;

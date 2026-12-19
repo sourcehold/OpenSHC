@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveStateInt.hpp"
+#include "OpenSHC/Map/Units/TroopValueStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -49,7 +50,8 @@ namespace Map {
                         }
                     }
                     if (waveComplete) {
-                        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].aiHoldBackTicks = 600;
+                        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].aiHoldBackTicks
+                            = AWTM_HOLD_BACK_TICKS;
                     }
                 } else if (holdBackTimer > 0) {
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].aiHoldBackTicks
@@ -77,7 +79,7 @@ namespace Map {
                 if (DAT_TroopValueState.attackInfo.nof_tribes[wave] != 0) {
                     DAT_TroopValueState.attackInfo.currentAttackWave = wave;
                     int const waveAge = ++DAT_TroopValueState.attackInfo.attackWaveAges[wave - 1];
-                    if (DAT_TroopValueState.attackInfo.attackForceTooWeak && waveAge > 10
+                    if (DAT_TroopValueState.attackInfo.attackForceTooWeak && waveAge > AWTM_WEAK_WAVE_MAX_AGE
                         && DAT_TroopValueState.attackInfo.attackWaveStates[wave] != Map::Enums::AWS_ENDED) {
                         DAT_TroopValueState.attackInfo.attackWaveTicker[wave] = 0;
                         DAT_TroopValueState.attackInfo.attackWaveStates[wave] = Map::Enums::AWS_ENDED;

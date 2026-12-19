@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
+#include "OpenSHC/Map/MapPropertiesStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
@@ -46,134 +47,134 @@ namespace Map {
             case 22:
                 tribeType = 3;
                 unitType = 22;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 23:
                 tribeType = 7;
                 unitType = 23;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 24:
                 tribeType = 5;
                 unitType = 24;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 25:
                 tribeType = 6;
                 unitType = 25;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 26:
                 tribeType = 9;
                 unitType = 26;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 27:
                 tribeType = 8;
                 unitType = 27;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 28:
                 tribeType = 10;
                 unitType = 28;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 29:
                 tribeType = 4;
                 unitType = 29;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 30:
                 tribeType = 11;
                 unitType = 30;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 39:
                 tribeType = 22;
                 unitType = 39;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 40:
                 tribeType = 23;
                 unitType = 40;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 59:
                 tribeType = 19;
                 unitType = 59;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 58:
                 tribeType = 20;
                 unitType = 58;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 60:
                 tribeType = 21;
                 unitType = 60;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 37:
                 tribeType = 12;
                 unitType = 37;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 5:
                 tribeType = 2;
                 unitType = 5;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 70:
                 tribeType = 25;
                 unitType = 70;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 71:
                 tribeType = 26;
                 unitType = 71;
-                groupSizeDivisor = 20;
+                groupSizeDivisor = IVGS_SLAVE;
                 break;
             case 72:
                 tribeType = 27;
                 unitType = 72;
-                groupSizeDivisor = 20;
+                groupSizeDivisor = IVGS_SLINGER;
                 break;
             case 73:
                 tribeType = 28;
                 unitType = 73;
-                groupSizeDivisor = 2;
+                groupSizeDivisor = IVGS_ASSASSIN;
                 break;
             case 74:
                 tribeType = 29;
                 unitType = 74;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             case 75:
                 tribeType = 30;
                 unitType = 75;
-                groupSizeDivisor = 8;
+                groupSizeDivisor = IVGS_ARABIAN_SWORDSMAN;
                 break;
             case 76:
                 tribeType = 31;
                 unitType = 76;
-                groupSizeDivisor = 4;
+                groupSizeDivisor = IVGS_FIRETHROWER;
                 break;
             case 77:
                 tribeType = 24;
                 unitType = 77;
-                groupSizeDivisor = 10;
+                groupSizeDivisor = IVGS_DEFAULT;
                 break;
             }
-            int difficultyPercent = 100;
+            int difficultyPercent = IVDP_NORMAL;
             switch (DAT_GameState.mapAndTime.difficulty) {
             case 0:
-                difficultyPercent = 50;
+                difficultyPercent = IVDP_EASY;
                 break;
             case 2:
-                difficultyPercent = 140;
+                difficultyPercent = IVDP_HARD;
                 break;
             case 3:
-                difficultyPercent = 200;
+                difficultyPercent = IVDP_VERY_HARD;
                 break;
             }
             int remaining = difficultyPercent * unitCount / 100;

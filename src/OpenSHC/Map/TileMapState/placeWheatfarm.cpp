@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BottomLeftTextDisplayState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -76,7 +77,7 @@ namespace Map {
         Game::Player::PlayerData const& player = DAT_GameState.playerDataArray[playerID];
         if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
             && DAT_BuildingsState.buildings[buildingID].buildingTypeBasedEmployeeCount > player.availablePeasantsAtFire
-            && (player.populationCap <= player.currentPopulation || player.popularity < 5000)) {
+            && (player.populationCap <= player.currentPopulation || player.popularity < PSWN_MIN_POPULARITY)) {
             DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(
                 1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
         }

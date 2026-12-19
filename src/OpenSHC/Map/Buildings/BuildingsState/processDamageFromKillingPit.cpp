@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
@@ -40,7 +41,7 @@ namespace Map {
                 || DAT_UnitsState.units[unitID].dying != 0) {
                 return;
             }
-            DAT_UnitsState.units[unitID].health += -18000;
+            DAT_UnitsState.units[unitID].health += -KPD_TO_UNIT;
             if (DAT_UnitsState.units[unitID].health <= 0) {
                 DAT_UnitsState.units[unitID].health = 0;
                 DAT_UnitsState.units[unitID].state.generic = Units::States::US_STONE_DEATH_01;

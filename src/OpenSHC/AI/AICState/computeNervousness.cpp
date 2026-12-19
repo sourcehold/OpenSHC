@@ -1,5 +1,6 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -19,20 +20,20 @@ namespace AI {
 
         BOOLEnum isNotNervous = TRUE;
         int margin;
-        if (enemyTroopValue < 50)
-            margin = -20;
-        else if (enemyTroopValue < 100)
-            margin = 0;
-        else if (enemyTroopValue < 200)
-            margin = 20;
-        else if (enemyTroopValue < 400)
-            margin = 100;
-        else if (enemyTroopValue < 600)
-            margin = 200;
-        else if (enemyTroopValue < 800)
-            margin = 300;
+        if (enemyTroopValue < ANRV_TIER1_ENEMY_BELOW)
+            margin = ANRV_TIER1_MARGIN;
+        else if (enemyTroopValue < ANRV_TIER2_ENEMY_BELOW)
+            margin = ANRV_TIER2_MARGIN;
+        else if (enemyTroopValue < ANRV_TIER3_ENEMY_BELOW)
+            margin = ANRV_TIER3_MARGIN;
+        else if (enemyTroopValue < ANRV_TIER4_ENEMY_BELOW)
+            margin = ANRV_TIER4_MARGIN;
+        else if (enemyTroopValue < ANRV_TIER5_ENEMY_BELOW)
+            margin = ANRV_TIER5_MARGIN;
+        else if (enemyTroopValue < ANRV_TIER6_ENEMY_BELOW)
+            margin = ANRV_TIER6_MARGIN;
         else
-            margin = 500;
+            margin = ANRV_TIER7_MARGIN;
 
         if (troopValueNearKeep > enemyTroopValue + margin) {
             isNotNervous = FALSE;

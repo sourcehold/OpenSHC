@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/Bink/AIMessageQueue.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -29,7 +30,7 @@ namespace AI {
         }
 
         DWORD now = timeGetTime();
-        if (INT_ARRAY_00eb0af0[playerID] != 0 && now - INT_ARRAY_00eb0af0[playerID] < 600000) {
+        if (INT_ARRAY_00eb0af0[playerID] != 0 && now - INT_ARRAY_00eb0af0[playerID] < AMCD_ANGER1_MS) {
             return;
         }
 

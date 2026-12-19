@@ -1,6 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -14,10 +15,10 @@ namespace Map {
             *ptrRequiredGold = this->buildingCosts[buildingType].requiredGold;
             switch (buildingType) {
             case BT_KILLINGPIT:
-                *ptrRequiredGold = 5;
+                *ptrRequiredGold = PGC_KILLING_PIT;
                 break;
             case BT_PITCHDITCH:
-                *ptrRequiredGold = 2;
+                *ptrRequiredGold = PGC_PITCH_DITCH;
                 break;
             }
         }

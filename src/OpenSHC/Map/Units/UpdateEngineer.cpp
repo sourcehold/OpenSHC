@@ -18,11 +18,13 @@
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -63,7 +65,8 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].aiUnitBehaviourType != OpenSHC::AI::AIUBT_ENGINEERING
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].aiUnitBehaviourType == OpenSHC::AI::AIUBT_HARASS_SIEGE) {
                 DAT_GameState.playerDataArray[owner].harassingSiegeEngineerCount++;
-                if (DAT_GameState.playerDataArray[owner].harassingSiegeEngineerCount > 20) {
+                if (DAT_GameState.playerDataArray[owner].harassingSiegeEngineerCount
+                    > OpenSHC::Map::Units::AISH_MAX_ENGINEERS) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
                 }
             }
@@ -116,7 +119,7 @@ namespace Map {
                             = OpenSHC::Map::Units::States::US_DIG_MOAT;
                         return;
                     }
-                    DAT_TileMapState.moats[moat].diggerCrowding -= 20;
+                    DAT_TileMapState.moats[moat].diggerCrowding -= OpenSHC::Map::MDIG_CROWDING_PER_DIGGER;
                 }
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
@@ -139,7 +142,7 @@ namespace Map {
                         == 0) {
                         // this order: the original computes the unit pointer before the countdown, stores after it
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
-                        DAT_TileMapState.moats[moat].diggerCrowding -= 20;
+                        DAT_TileMapState.moats[moat].diggerCrowding -= OpenSHC::Map::MDIG_CROWDING_PER_DIGGER;
                     } else {
                         if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                                 DAT_TileMapState.ALG_MoatXResult, DAT_TileMapState.ALG_MoatYResult, 0)) {
@@ -148,7 +151,7 @@ namespace Map {
                                 = OpenSHC::Map::Units::States::US_FILL_MOAT;
                             return;
                         }
-                        DAT_TileMapState.moats[moat].diggerCrowding -= 20;
+                        DAT_TileMapState.moats[moat].diggerCrowding -= OpenSHC::Map::MDIG_CROWDING_PER_DIGGER;
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                     }
                 } else {
@@ -157,10 +160,12 @@ namespace Map {
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.engineer
                     = OpenSHC::Map::Units::States::USEN_HOLDING_OIL_POT;
-            } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 400) {
+            } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                > OpenSHC::Map::Units::CEDI_NEARBY) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.engineer
                     = OpenSHC::Map::Units::States::USEN_IDLING_RELAXED;
-            } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance > 96) {
+            } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance
+                > OpenSHC::Map::Units::CEDI_CLOSE) {
                 // the same store as the else arm: the original branches here, a two-way if / else would not
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.engineer
                     = OpenSHC::Map::Units::States::USEN_IDLING_ALERT;
@@ -204,7 +209,8 @@ namespace Map {
                 DAT_GameState.playerDataArray[owner].idleEngineerCount++;
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -274,7 +280,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
+                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -1015,7 +1022,8 @@ namespace Map {
             DAT_UnitsState.shootProjectile(DAT_CurrentUnitSlotID, OpenSHC::Map::Entities::ET_BOILING_OIL,
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroX,
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroY,
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ + 10);
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ
+                    + OpenSHC::Map::Units::PAIM_BOILING_OIL_TARGET_HEIGHT);
             DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_OIL_DUMP);
             return;

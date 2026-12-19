@@ -1,6 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -91,13 +92,13 @@ namespace Game {
                     = (short)this->playerDataArray[playerID].currentPopulation;
             }
             if (DAT_GameCore.gameMode_2 != GM_EDITOR) {
-                if (this->playerDataArray[playerID].tacticalPowersBarLevel < 7000) {
+                if (this->playerDataArray[playerID].tacticalPowersBarLevel < TPWR_BAR_MAXIMUM) {
                     ++this->playerDataArray[playerID].tacticalPowersBarLevel;
                 }
                 if (this->playerDataArray[playerID].goldDonation > 0) {
                     int goldIncrement = this->playerDataArray[playerID].goldDonation;
-                    if (goldIncrement > 10) {
-                        goldIncrement = 10;
+                    if (goldIncrement > TPWR_GOLD_PAID_PER_TICK) {
+                        goldIncrement = TPWR_GOLD_PAID_PER_TICK;
                     }
                     this->playerDataArray[playerID].currentResources[Resources::RT_GOLD] += goldIncrement;
                     this->playerDataArray[playerID].goldDonation -= goldIncrement;

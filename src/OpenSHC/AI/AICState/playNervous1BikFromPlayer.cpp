@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/Bink/AIMessageQueue.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
@@ -20,7 +21,7 @@ namespace AI {
             return;
         }
 
-        DAT_GameState.playerDataArray[playerID].nervous1BikCooldown = 48;
+        DAT_GameState.playerDataArray[playerID].nervous1BikCooldown = AMCD_NERVOUS1;
         DAT_VideoBikQueue.playBikVideoFromPlayer(playerID, DAT_GameState.playerDataArray[playerID].aiType - 1, 8);
     }
 }

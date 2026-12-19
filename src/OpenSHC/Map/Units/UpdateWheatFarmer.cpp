@@ -11,6 +11,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/States/UnitState_WheatFarmer.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
@@ -389,7 +390,8 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer
                 = OpenSHC::Map::Units::States::USWF_TAKING_GOODS_TO_STORE;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit
-                = (short)OpenSHC::Map::Units::ComputeGoodsProduced(DAT_CurrentUnitSlotID, 2, FALSE);
+                = (short)OpenSHC::Map::Units::ComputeGoodsProduced(
+                    DAT_CurrentUnitSlotID, OpenSHC::Map::Units::GPPC_WHEAT_FARMER, FALSE);
             return;
         } else if (state == OpenSHC::Map::Units::States::USWF_TAKING_GOODS_TO_STORE) {
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
@@ -409,8 +411,8 @@ namespace Map {
                 != 0) {
                 DAT_BuildingsState.addResourceToStockpile(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_WHEAT, 1, 32,
-                    1);
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID, OpenSHC::Game::Resources::RT_WHEAT, 1,
+                    OpenSHC::Map::Units::STRC_STOCKPILE_WHEAT, 1);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit--;
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_STOCK_WHEAT);
@@ -528,7 +530,7 @@ namespace Map {
                         }
                     }
                     DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
-                        .workerLossCountdown = 4000;
+                        .workerLossCountdown = OpenSHC::Map::Units::WPWL_COUNTDOWN_TICKS;
                     return;
                 }
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.wheatFarmer

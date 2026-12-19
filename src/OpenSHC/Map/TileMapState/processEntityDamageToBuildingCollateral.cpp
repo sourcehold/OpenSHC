@@ -15,6 +15,7 @@
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Map/TileMapStateConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -89,7 +90,7 @@ namespace Map {
                         DAT_UnitsState.units[unitID].friendlyFireCounter = 0;
                     }
                 }
-                DAT_GameCore.battleIntensityAccumulator += damage * 10;
+                DAT_GameCore.battleIntensityAccumulator += damage * BDBI_PER_DAMAGE_POINT;
                 for (int hit = 0; hit < damage; hit++) {
                     if (*(byte volatile*)&this->HeightLayer[brushTile] <= this->DefaultHeightLayer[brushTile]) {
                         DAT_EntityState.destroyEntitiesOnTile(brushTile);
@@ -135,7 +136,7 @@ namespace Map {
             }
 
             DAT_BuildingsState.buildings[buildingID].currentHealth -= damage;
-            DAT_GameCore.battleIntensityAccumulator += damage * 10;
+            DAT_GameCore.battleIntensityAccumulator += damage * BDBI_PER_DAMAGE_POINT;
             switch (buildingType) {
             case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
             case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
@@ -188,7 +189,7 @@ namespace Map {
             BOOLEnum destroyNormally = TRUE;
             switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
             case OpenSHC::Map::Buildings::BT_TOWER1: {
-                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, 25);
+                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_LOOKOUT_TOWER);
                 int towerOwner = DAT_BuildingsState.buildings[buildingID].owner;
                 destroyedX = DAT_BuildingsState.buildings[buildingID].x;
                 DAT_BuildingsState.buildings[buildingID].noRubble = 0;
@@ -198,7 +199,7 @@ namespace Map {
                 destroyNormally = FALSE;
             } break;
             case OpenSHC::Map::Buildings::BT_TOWER2: {
-                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, 50);
+                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_PERIMETER_TOWER);
                 int towerOwner = DAT_BuildingsState.buildings[buildingID].owner;
                 destroyedX = DAT_BuildingsState.buildings[buildingID].x;
                 DAT_BuildingsState.buildings[buildingID].noRubble = 0;
@@ -208,7 +209,7 @@ namespace Map {
                 destroyNormally = FALSE;
             } break;
             case OpenSHC::Map::Buildings::BT_TOWER3: {
-                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, 50);
+                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_DEFENSE_TURRET);
                 int towerOwner = DAT_BuildingsState.buildings[buildingID].owner;
                 destroyedX = DAT_BuildingsState.buildings[buildingID].x;
                 DAT_BuildingsState.buildings[buildingID].noRubble = 0;
@@ -218,7 +219,7 @@ namespace Map {
                 destroyNormally = FALSE;
             } break;
             case OpenSHC::Map::Buildings::BT_TOWER4: {
-                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, 50);
+                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_SQUARE_TOWER);
                 int towerOwner = DAT_BuildingsState.buildings[buildingID].owner;
                 destroyedX = DAT_BuildingsState.buildings[buildingID].x;
                 DAT_BuildingsState.buildings[buildingID].noRubble = 0;
@@ -228,7 +229,7 @@ namespace Map {
                 destroyNormally = FALSE;
             } break;
             case OpenSHC::Map::Buildings::BT_TOWER5: {
-                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, 50);
+                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_ROUND_TOWER);
                 int towerOwner = DAT_BuildingsState.buildings[buildingID].owner;
                 destroyedX = DAT_BuildingsState.buildings[buildingID].x;
                 DAT_BuildingsState.buildings[buildingID].noRubble = 0;
@@ -248,12 +249,12 @@ namespace Map {
                 DAT_BuildingsState.buildings[buildingID].noRubble = 0;
                 destroyedY = DAT_BuildingsState.buildings[buildingID].y;
                 DAT_BuildingsState.deleteBuilding(buildingID);
-                if (oilAmount <= 4) {
+                if (oilAmount <= OSDF_MAX_PITCH_FOR_SMALL_FIRE) {
                     OpenSHC::Map::Entities::SetPlaceOnFire(smelterOwner, destroyedX * 8 + 16, destroyedY * 8 + 16,
-                        DAT_TileMapState.HeightLayer[smelterTile], 3);
+                        DAT_TileMapState.HeightLayer[smelterTile], OSDF_SMALL_FIRE_STRENGTH);
                 } else {
                     OpenSHC::Map::Entities::SetPlaceOnFire(smelterOwner, destroyedX * 8 + 16, destroyedY * 8 + 16,
-                        DAT_TileMapState.HeightLayer[smelterTile], 5);
+                        DAT_TileMapState.HeightLayer[smelterTile], OSDF_LARGE_FIRE_STRENGTH);
                     DAT_EntityState.spawnProjectileEntity(0, smelterOwner, 0, destroyedX * 8 + 16, destroyedY * 8 + 16,
                         DAT_TileMapState.HeightLayer[smelterTile], 0, 0, 0, OpenSHC::Map::Entities::ET_EXPLOSION, 0);
                 }
@@ -289,7 +290,7 @@ namespace Map {
                 }
                 destroyedX = DAT_BuildingsState.buildings[buildingID].x;
                 destroyedY = DAT_BuildingsState.buildings[buildingID].y;
-                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, 50);
+                DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_GATEHOUSE);
                 this->showNoRubbleWhenDestroyingBuilding
                     = DAT_BuildingDefinedData
                           .BuildingShowRubbleWhenDestroyed[DAT_BuildingsState.buildings[buildingID].buildingType]

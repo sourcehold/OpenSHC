@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Units/Enums/TribeInitialMoveState.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
+#include "OpenSHC/Map/Units/TribesStateConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -43,18 +44,18 @@ namespace Map {
                       .lionCount;
             short const size = this->tribes[tribeID].size;
             this->tribes[tribeID].isAnimalTribe = TRUE;
-            if (size > 30) {
-                this->trimTribeToSize(tribeID, 30);
-                this->tribes[tribeID].herdMinSize = 15;
-                this->tribes[tribeID].herdMaxSize = 60;
+            if (size > AHSL_DEER_MAX_HERD) {
+                this->trimTribeToSize(tribeID, AHSL_DEER_MAX_HERD);
+                this->tribes[tribeID].herdMinSize = AHSL_DEER_TRIMMED_MIN_SIZE;
+                this->tribes[tribeID].herdMaxSize = AHSL_DEER_TRIMMED_MAX_SIZE;
             } else {
-                this->tribes[tribeID].herdMinSize = size / 2;
-                this->tribes[tribeID].herdMaxSize = size * 2;
+                this->tribes[tribeID].herdMinSize = size / AHSL_MIN_SIZE_DIVISOR;
+                this->tribes[tribeID].herdMaxSize = size * AHSL_MAX_SIZE_MULTIPLIER;
             }
             if (predatorCount != 0 && this->tribes[tribeID].predatorNearby == 0) {
                 this->tribes[tribeID].predatorNearby = 1;
             }
-            if (this->spawnDeerLionOrRabbit(tribeID, 100, Map::Units::UT_ANTELOPESHDEER)) {
+            if (this->spawnDeerLionOrRabbit(tribeID, HGI_DEER, Map::Units::UT_ANTELOPESHDEER)) {
                 DAT_WildlifeState.findAndSetNewRallyPointForDeerAndLions(tribeID, 2, 0);
                 this->standUpAllTribeUnits(tribeID);
                 this->giveTribeMoveInstruction(tribeID,
@@ -99,22 +100,23 @@ namespace Map {
                     }
                 }
                 ++this->tribes[tribeID].predatorNearby;
-                if (this->tribes[tribeID].predatorNearby >= 800) {
+                if (this->tribes[tribeID].predatorNearby >= ANFT_DEER) {
                     this->tribes[tribeID].predatorNearby = 0;
                 }
                 return;
             }
             if (this->tribes[tribeID].tribeBehaviorType == 0) {
                 if (marshTiles != 0) {
-                    this->tribes[tribeID].wanderIntervalTicks = 200;
+                    this->tribes[tribeID].wanderIntervalTicks = ANWT_DEER_ROUGH_TERRAIN;
                 }
-                if (rockyTiles > 20) {
-                    this->tribes[tribeID].wanderIntervalTicks = 200;
+                if (rockyTiles > ANWT_ROCKY_TILES_FOR_ROUGH_TERRAIN) {
+                    this->tribes[tribeID].wanderIntervalTicks = ANWT_DEER_ROUGH_TERRAIN;
                 }
                 ++this->tribes[tribeID].behaviorTickCounter;
                 if (this->tribes[tribeID].behaviorTickCounter >= this->tribes[tribeID].wanderIntervalTicks) {
                     this->tribes[tribeID].behaviorTickCounter = 0;
-                    this->tribes[tribeID].wanderIntervalTicks = (4 - (SEC_RNG.currentNumber2 & 3)) * 200;
+                    this->tribes[tribeID].wanderIntervalTicks
+                        = (ANWT_DEER_STEPS - (SEC_RNG.currentNumber2 & 3)) * ANWT_DEER_STEP;
                     if (this->tribes[tribeID].rallyPointCount <= 0) {
                         DAT_WildlifeState.findAndSetNewRallyPointForDeerAndLions(tribeID, 5, 0);
                         return;
@@ -131,7 +133,7 @@ namespace Map {
                 }
             } else if (this->tribes[tribeID].tribeBehaviorType == Map::Units::STBT_1) {
                 ++this->tribes[tribeID].behaviorTickCounter;
-                if (this->tribes[tribeID].behaviorTickCounter == 800) {
+                if (this->tribes[tribeID].behaviorTickCounter == ANRT_DEER) {
                     this->tribes[tribeID].behaviorTickCounter = 0;
                     this->tribes[tribeID].tribeBehaviorType = 0;
                 }

@@ -1,6 +1,7 @@
 #include "../WildlifeState.func.hpp"
 
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/WildlifeStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
 
@@ -28,7 +29,8 @@ namespace Map {
                 uint const x = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[dir].int_.xOffset + cellX;
                 uint const y = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[dir].int_.yOffset + cellY;
                 if (x <= countof(this->grid) - 1 && y <= countof(this->grid[0]) - 1 && this->grid[x][y].firstMember > 0
-                    && this->grid[x][y].unclaimedArea <= 10 && this->grid[x][y].castleProximity < nextValue) {
+                    && this->grid[x][y].unclaimedArea <= CPRX_MAX_IMPASSABLE_TILES
+                    && this->grid[x][y].castleProximity < nextValue) {
                     this->grid[x][y].castleProximity = nextValue;
                     this->DAT_X10_Array_Section1034[this->candidateIndex2] = x;
                     this->DAT_Y10_Array_Section1034[this->candidateIndex2] = y;

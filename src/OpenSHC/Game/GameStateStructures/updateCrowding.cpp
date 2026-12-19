@@ -1,5 +1,7 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game/GameStateStructuresConstants.hpp"
+
 namespace OpenSHC {
 namespace Game {
 
@@ -45,7 +47,7 @@ namespace Game {
             if (this->playerDataArray[playerID].currentPopulation <= 0) {
                 this->playerDataArray[playerID].crowding = 0;
             } else if (populationCap <= 0) {
-                this->playerDataArray[playerID].crowding = 150;
+                this->playerDataArray[playerID].crowding = CRWD_WITHOUT_HOUSING;
             } else {
                 this->playerDataArray[playerID].crowding
                     = (this->playerDataArray[playerID].currentPopulation * 100) / populationCap;

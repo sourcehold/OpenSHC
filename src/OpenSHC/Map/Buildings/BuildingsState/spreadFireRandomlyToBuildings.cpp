@@ -4,6 +4,7 @@
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
@@ -18,7 +19,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00422C60
         void BuildingsState::spreadFireRandomlyToBuildings(int playerID, int count)
         {
-            // Sets count random buildings of player playerID on fire. Very flammable buildings are 5 times as likely.
+            // Sets count random buildings of player playerID on fire. Very flammable buildings are more likely.
             int weight = 0;
             if (count < 1
                 || DAT_GameState.playerDataArray[playerID]
@@ -40,7 +41,7 @@ namespace Map {
                     ++weight;
                 }
                 if (flammability == 5) {
-                    weight += 4;
+                    weight += FSW_VERY_FLAMMABLE_EXTRA;
                 }
             }
             if (weight == 0) {
@@ -63,7 +64,7 @@ namespace Map {
                     --pick;
                     // The original asks for the flammability a second time instead of reusing it
                     if (this->getBuildingFlammabilityFactor(i) == 5) {
-                        pick -= 4;
+                        pick -= FSW_VERY_FLAMMABLE_EXTRA;
                     }
                     if (pick >= 0) {
                         continue;
@@ -73,7 +74,7 @@ namespace Map {
                     --weight;
                     // Note: the original checks building 2000 instead of the building set on fire
                     if (this->getBuildingFlammabilityFactor(2000) == 5) {
-                        weight -= 4;
+                        weight -= FSW_VERY_FLAMMABLE_EXTRA;
                     }
                     break;
                 }

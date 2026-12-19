@@ -1,5 +1,6 @@
 #include "../AICState.func.hpp"
 
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 
@@ -16,7 +17,7 @@ namespace AI {
             && DAT_GameCore.currentTrailType == Game::TT_EXTREME)
             return (DAT_GameState.playerDataArray[playerID].currentAttackRaidParameter
                        + this->aics[aiType].RaidUnitsBase)
-                * 4 / 3;
+                * AETF_NUMERATOR / AETF_DENOMINATOR;
         return DAT_GameState.playerDataArray[playerID].currentAttackRaidParameter + this->aics[aiType].RaidUnitsBase;
     }
 }

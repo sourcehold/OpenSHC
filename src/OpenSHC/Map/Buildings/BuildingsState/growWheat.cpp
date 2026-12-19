@@ -1,5 +1,6 @@
 #include "../BuildingsState.func.hpp"
 
+#include "OpenSHC/Map/Buildings/BuildingsStateConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState_WheatFarmer.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -55,11 +56,11 @@ namespace Map {
                 }
             }
 
-            if (stage121 >= 4) {
+            if (stage121 >= FHT_WHEAT_CUT_TILES_TO_COLLECT_SHEAF) {
                 this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USWF_COLLECTING_SHEAF;
                 return;
             }
-            if (growing >= 12 || (growing != 0 && stage120 != 0)) {
+            if (growing >= FHT_WHEAT_GROWN_TILES_TO_HARVEST || (growing != 0 && stage120 != 0)) {
                 this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USWF_WALKING_TO_HARVEST;
                 return;
             }

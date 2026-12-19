@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
@@ -23,8 +24,8 @@ namespace AI {
 
         if (DAT_GameState.playerDataArray[playerID].enemyEncounterCounter > 0)
             DAT_GameState.playerDataArray[playerID].enemyEncounterCounter--;
-        if (DAT_GameState.playerDataArray[playerID].enemyEncounterCounter > 50)
-            DAT_GameState.playerDataArray[playerID].enemyEncounterCounter = 50;
+        if (DAT_GameState.playerDataArray[playerID].enemyEncounterCounter > ASRT_MAX_ENCOUNTER_COUNTER)
+            DAT_GameState.playerDataArray[playerID].enemyEncounterCounter = ASRT_MAX_ENCOUNTER_COUNTER;
 
         int const tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[166];
         BOOLEnum keepEnclosed = DAT_GameState.checkKeepEnclosed(playerID);
@@ -33,7 +34,8 @@ namespace AI {
         if (DAT_TribesState.tribes[tribeID].uid != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[166])
             return;
 
-        if (DAT_TribesState.tribes[tribeID].size < DAT_GameState.playerDataArray[playerID].totalSortieRangedTroops - 5)
+        if (DAT_TribesState.tribes[tribeID].size
+            < DAT_GameState.playerDataArray[playerID].totalSortieRangedTroops - ASRT_REGATHER_MARGIN)
             this->gatherSortieRangedUnitsIntoTribe(playerID);
 
         if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0 && !keepEnclosed) {

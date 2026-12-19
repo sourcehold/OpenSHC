@@ -3,6 +3,7 @@
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -21,10 +22,10 @@ namespace Map {
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
         DAT_BuildingsState.validateBuildingTetheredUnits(DAT_CurrentBuildingID);
-        // A new horse every 550 ticks, up to four
-        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals < 4) {
+        // Breed horses up to the stable's limit
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals < Buildings::SHB_MAX_HORSES) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer += 1;
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 550) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > Buildings::SHB_TICKS_PER_HORSE) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = 0;
                 DAT_GameState.recountStablesAndHorses();

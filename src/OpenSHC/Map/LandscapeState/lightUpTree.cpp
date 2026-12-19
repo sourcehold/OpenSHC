@@ -1,6 +1,7 @@
 #include "../LandscapeState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/LandscapeStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_OrganismDefinedData.hpp"
@@ -26,7 +27,7 @@ namespace Map {
         case OpenSHC::Map::Trees::TT_TREE_DATE:
         case OpenSHC::Map::Trees::TT_TREE_COCONUT:
         case OpenSHC::Map::Trees::TT_TREE_CHERRY:
-            if (DAT_GameState.mapAndTime.burningTreeCount >= 20) {
+            if (DAT_GameState.mapAndTime.burningTreeCount >= TRFI_MAX_BURNING_TREES) {
                 return FALSE;
             }
             if (this->trees[treeID].stage < 3) {
@@ -34,9 +35,9 @@ namespace Map {
             }
             this->trees[treeID].stage = 6;
             this->trees[treeID].stageTracker = DAT_OrganismDefinedData.TreeStageLevels[treeType][treeType];
-            this->trees[treeID].burningCountdown = 20;
+            this->trees[treeID].burningCountdown = TRFI_BURNING_COUNTDOWN;
             this->trees[treeID].igniterPlayer = playerID;
-            DAT_PathFindingState.igniteFireAtTilesDistanceAway(tileUnk, 2, playerID);
+            DAT_PathFindingState.igniteFireAtTilesDistanceAway(tileUnk, TRFI_TREE_FIRE_SPREAD_DISTANCE, playerID);
             return TRUE;
         case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
         case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_B:
@@ -57,9 +58,9 @@ namespace Map {
         case OpenSHC::Map::Trees::TT_TREE_APPLE:
             this->trees[treeID].stageTracker = 0;
             this->trees[treeID].stage = 6;
-            this->trees[treeID].burningCountdown = 20;
+            this->trees[treeID].burningCountdown = TRFI_BURNING_COUNTDOWN;
             this->trees[treeID].igniterPlayer = playerID;
-            DAT_PathFindingState.igniteFireAtTilesDistanceAway(tileUnk, 1, playerID);
+            DAT_PathFindingState.igniteFireAtTilesDistanceAway(tileUnk, TRFI_APPLE_TREE_FIRE_SPREAD_DISTANCE, playerID);
             return TRUE;
         }
         return FALSE;

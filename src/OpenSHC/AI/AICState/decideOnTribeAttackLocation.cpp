@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
+#include "OpenSHC/AI/AICStateConstants.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 
@@ -38,7 +39,7 @@ namespace AI {
 
         DAT_TribesState.tribes[tribeID].castlePathCheckCounter++;
         if (DAT_TribesState.tribes[tribeID].castlePathCheckCounter
-            == DAT_TribesState.tribes[tribeID].castlePathCheckSeed % 6 + 7) {
+            == DAT_TribesState.tribes[tribeID].castlePathCheckSeed % AAPC_RANDOM_INTERVAL + AAPC_MIN_INTERVAL) {
             DAT_TribesState.tribes[tribeID].castlePathCheckCounter = 0;
             byte reachedWall = 0;
             int x = 0;
