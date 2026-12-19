@@ -38,27 +38,27 @@ namespace Text {
     // SIZE: 0x00057274
     class TextManager {
     public:
-        int currentXOffset_0x0; // 0x00000000 length: 4
-        dword field_0x4; // 0x00000004 length: 4
+        int currentXOffset; // 0x00000000 length: 4
+        dword lastMultilineTextHeight; // 0x00000004 length: 4
         int textClipMin; // 0x00000008 length: 4
         int textClipMax; // 0x0000000C length: 4
         CodePageInt codePage; // 0x00000010 length: 4
-        dword field_0x14; // 0x00000014 length: 4
+        dword isGlyphBoxHidden; // 0x00000014 length: 4
         BOOLEnum helpTextLinkActive; // 0x00000018 length: 4
         RenderTargetInt textSurfaceTarget; // 0x0000001C length: 4
         BOOLEnum renderPlusSignForNumbers; // 0x00000020 length: 4
-        int field_0x24; // 0x00000024 length: 4
-        int field_0x28; // 0x00000028 length: 4
+        int firstCharIconEnabled; // 0x00000024 length: 4
+        int firstCharIconSpacingEnabled; // 0x00000028 length: 4
         BOOLEnum drawingTextShadow; // 0x0000002C length: 4
-        BOOLEnum field_0x30; // 0x00000030 length: 4
-        dword field_0x34; // 0x00000034 length: 4
+        BOOLEnum isSingleLineMode; // 0x00000030 length: 4
+        dword lineHeightOverride; // 0x00000034 length: 4
         dword textColor; // 0x00000038 length: 4
-        int sizeOfOneFontSet_0x3c; // 0x0000003C length: 4
-        BOOLEnum alternativeCodePageUsedUnk; // 0x00000040 length: 4
+        int imagesPerFontSet; // 0x0000003C length: 4
+        BOOLEnum isAlternativeCodePage; // 0x00000040 length: 4
         GameLanguageInt gameLanguage; // 0x00000044 length: 4
         FontSizeClass fontSizeClassArray[20]; // 0x00000048 length: 720
-        char stringArray1[32][128]; // 0x00000318 length: 4096
-        int count1; // 0x00001318 length: 4
+        char wrappedLines[32][128]; // 0x00000318 length: 4096
+        int wrappedLineCount; // 0x00001318 length: 4
         undefined1 padding_0x131c[4]; // 0x0000131C length: 4
         char integerTextBuffer[20]; // 0x00001320 length: 20
         char field_0x1334[20]; // 0x00001334 length: 20
@@ -77,33 +77,35 @@ namespace Text {
         void renderInGameText(char const* textAddress, int xParam, int yParam, TextAlignment alignment, uint color1,
             uint color2, int fontSize, BOOLEnum keepOffsetX);
 
-        void renderTextToScreen2(char const* textAddress, int xParam, int yParam, TextAlignment alignment, BGR24 color,
-            int fontSize, BOOLEnum keepOffsetX);
+        void renderTextToScreenNoBlend(char const* textAddress, int xParam, int yParam, TextAlignment alignment,
+            BGR24 color, int fontSize, BOOLEnum keepOffsetX);
 
-        void renderText(eTextSections textGroupIndex, int textNumInGroup, int xPosition, int yPosition,
-            TextAlignment textShift, uint color, uint param_7, int fontSize, BOOLEnum param_9);
+        void renderTextFromTextGroupWithShadowNoBlend(eTextSections textGroupIndex, int textNumInGroup, int xPosition,
+            int yPosition, TextAlignment textShift, uint color, uint param_7, int fontSize, BOOLEnum param_9);
 
-        void renderText2(eTextSections textOffsetIndex, int textNumInGroup, int xParam, int yParam,
+        void renderTextFromTextGroupNoBlend(eTextSections textOffsetIndex, int textNumInGroup, int xParam, int yParam,
             TextAlignment alignment, uint color, int fontSize, BOOLEnum keepOffsetX);
 
-        void renderInGameText2(eTextSections textOffsetIndex, int textNumInGroup, int xParam, int yParam,
-            TextAlignment alignment, uint color1, uint color2, int fontSize, BOOLEnum keepOffsetX, int blendStrength);
+        void renderTextFromTextGroupWithShadow(eTextSections textOffsetIndex, int textNumInGroup, int xParam,
+            int yParam, TextAlignment alignment, uint color1, uint color2, int fontSize, BOOLEnum keepOffsetX,
+            int blendStrength);
 
         void renderTextFromTextGroup(eTextSections offsetIndex, int numInGroup, int xParam, int yParam,
             TextAlignment alignment, uint color, int fontSize, BOOLEnum keepOffsetX, int blendStrength);
 
-        int renderMultilineText2(eTextSections textOffsetIndex, int textNumInGroup, int maxWidth, int fontSize);
+        int computeMultilineTextHeightFromTextGroup(
+            eTextSections textOffsetIndex, int textNumInGroup, int maxWidth, int fontSize);
 
-        void renderMultilineTextUnk(eTextSections textOffsetIndex, int textNumInGroup, int xPos, int yPos, int maxWidth,
-            uint color, int fontSize, int blendStrength);
+        void renderMultilineTextFromTextGroup(eTextSections textOffsetIndex, int textNumInGroup, int xPos, int yPos,
+            int maxWidth, uint color, int fontSize, int blendStrength);
 
-        void renderMultilineText2Unk(eTextSections textOffsetIndex, int textNumInGroup, int xPos, int yPos,
-            int maxWidth, uint color, int fontSize);
+        void renderMultilineTextFromTextGroupNoBlend(eTextSections textOffsetIndex, int textNumInGroup, int xPos,
+            int yPos, int maxWidth, uint color, int fontSize);
 
-        void renderMultilineText3Unk(eTextSections textOffsetIndex, int textNumInGroup, int xPos, int yPos,
-            int maxWidth, uint color1, uint color2, int fontSize, int blendStrength);
+        void renderMultilineTextFromTextGroupWithShadow(eTextSections textOffsetIndex, int textNumInGroup, int xPos,
+            int yPos, int maxWidth, uint color1, uint color2, int fontSize, int blendStrength);
 
-        void renderMultilineText4Unk(eTextSections textOffsetIndex, int textNumInGroup, int xPos, int yPos,
+        void renderSingleLineTextFromTextGroup(eTextSections textOffsetIndex, int textNumInGroup, int xPos, int yPos,
             int maxWidth, uint color, int fontSize, int blendStrength);
 
         void renderNumber(
@@ -125,13 +127,13 @@ namespace Text {
 
         void trimText(char* text, int allowedWidth, int fontSize);
 
-        int getTextWidthTillCursorUnk(char const* text, int cursorIndex, int fontSize);
+        int getTextPrefixWidth(char const* text, int cursorIndex, int fontSize);
 
         void fillIntegerTextBuffer(int numberInt);
 
         char* getTextStringInGroupAtOffset(eTextSections offsetIndex, int numInGroup);
 
-        void renderPartOfNumberUnk(int numberToRenderUnk, int xPosUnk, int yPosUnk, int integerPartToRenderUnk,
+        void renderSlantedNumberDigit(int numberToRenderUnk, int xPosUnk, int yPosUnk, int integerPartToRenderUnk,
             int bgr24, SlantedFontSetInt digitSet, BOOL useCurrentXOffsetUnk);
 
         int calcRenderedNumberWidth(int number, SlantedFontSetInt fontSet);
@@ -144,17 +146,16 @@ namespace Text {
 
         void loadCRTex();
 
-        void renderMultilineText5Unk(
+        void renderMultilineText(
             char* text, int xPos, int yPos, int maxWidth, uint color, int fontSize, int blendStrength);
 
-        void renderMultilineText6Unk(
+        void renderMultilineTextWithShadow(
             char* text, int xPos, int yPos, int maxWidth, uint color1, uint color2, int fontSize, int blendStrength);
 
-        void renderMultilineWideTextUnk(LPWSTR _wideText, int xPos, int yPos, int maxWidth, uint color1, uint color2,
-            int fontSize, int blendStrength);
+        void renderMultilineWideTextWithShadow(LPWSTR _wideText, int xPos, int yPos, int maxWidth, uint color1,
+            uint color2, int fontSize, int blendStrength);
 
-        void renderSomeSpecificTextUnk(
-            int lengthUnk, int otherBlendValueUnk, int xPos, int yPos, uint color, int fontSize);
+        void renderTypewriterText(int lengthUnk, int otherBlendValueUnk, int xPos, int yPos, uint color, int fontSize);
 
         void renderTextToScreen(char const* textAddress, int xParam, int yParam, int alignmentOrCenterWidth,
             BGR24 color, int fontSize, BOOLEnum keepOffsetX, int blendStrength);
@@ -162,10 +163,10 @@ namespace Text {
         void renderWideText(LPWSTR wideText, int xPos, int yPos, TextAlignment alignment, uint color, int fontSize,
             BOOL keepXOffset, int blendStrength);
 
-        void renderNumber2(int integer, int xPosition, int yPosition, TextAlignment textShift, uint color, uint param_6,
-            int fontSize, BOOLEnum param_8, int param_9);
+        void renderNumberWithShadow(int integer, int xPosition, int yPosition, TextAlignment textShift, uint color,
+            uint param_6, int fontSize, BOOLEnum param_8, int param_9);
 
-        void renderNumberToScreen2(int number, int xParam, int yParam, TextAlignment alignment, uint color,
+        void renderNumberToScreenWithBlend(int number, int xParam, int yParam, TextAlignment alignment, uint color,
             int fontSize, BOOLEnum keepOffsetX, int blendStrength);
 
         void renderInGameTextWithShadow(char const* textAddress, int xParam, int yParam, TextAlignment alignment,

@@ -20,7 +20,7 @@ namespace Map {
                 for (OpenSHC::DAT_CurrentTribeID = countof(this->tribes) - 1; OpenSHC::DAT_CurrentTribeID > 0;
                     --OpenSHC::DAT_CurrentTribeID) {
                     if (this->tribes[OpenSHC::DAT_CurrentTribeID].tribeState == Map::Enums::TS_UNUSED
-                        && this->tribes[OpenSHC::DAT_CurrentTribeID].time == 0) {
+                        && this->tribes[OpenSHC::DAT_CurrentTribeID].reservedUntilTick == 0) {
                         tribeID = OpenSHC::DAT_CurrentTribeID;
                         break;
                     }
@@ -28,20 +28,20 @@ namespace Map {
                 if (tribeID <= 0) {
                     return 0;
                 }
-                this->tribes[tribeID].time = 1;
+                this->tribes[tribeID].reservedUntilTick = 1;
                 return tribeID;
             }
             for (tribeID = countof(this->tribes) - playerID, OpenSHC::DAT_CurrentTribeID = tribeID; tribeID > 0;
                 tribeID -= 8, OpenSHC::DAT_CurrentTribeID = tribeID) {
                 if (this->tribes[OpenSHC::DAT_CurrentTribeID].tribeState == Map::Enums::TS_UNUSED
-                    && this->tribes[OpenSHC::DAT_CurrentTribeID].time == 0) {
+                    && this->tribes[OpenSHC::DAT_CurrentTribeID].reservedUntilTick == 0) {
                     break;
                 }
             }
             if (tribeID <= 0) {
                 return 0;
             }
-            this->tribes[tribeID].time = DAT_GameCore.mapTimeInTicks + 400;
+            this->tribes[tribeID].reservedUntilTick = DAT_GameCore.mapTimeInTicks + 400;
             return tribeID;
         }
 

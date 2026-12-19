@@ -30,41 +30,41 @@ namespace Audio {
         // SIZE: 0x0000328C
         class SoundSystem {
         public:
-            DWORD soundActiveUnk_0x0; // 0x00000000 length: 4
-            HDIGDRIVER digSndDriver_0x4; // 0x00000004 length: 4
-            BOOLEnum waveOutOpenUnk_0x8; // 0x00000008 length: 4
-            HSTREAM stream_0xc[5]; // 0x0000000C length: 20
-            int streamActiveUnk_0x20[5]; // 0x00000020 length: 20
-            SoundFlagsAndLoopCount streamFlagsUnkAndLoopCount_0x34[5]; // 0x00000034 length: 20
-            int streamFileVolumeNextUnk_0x48[5]; // 0x00000048 length: 20
-            int streamFileVolumeCurrentUnk_0x5c[5]; // 0x0000005C length: 20
+            DWORD isSoundEnabled; // 0x00000000 length: 4
+            HDIGDRIVER digitalDriver; // 0x00000004 length: 4
+            BOOLEnum isWaveOutOpen; // 0x00000008 length: 4
+            HSTREAM streams[5]; // 0x0000000C length: 20
+            int isStreamActive[5]; // 0x00000020 length: 20
+            SoundFlagsAndLoopCount streamFlagsAndLoopCount[5]; // 0x00000034 length: 20
+            int streamTargetVolume[5]; // 0x00000048 length: 20
+            int streamAppliedVolume[5]; // 0x0000005C length: 20
             int streamVolume[5]; // 0x00000070 length: 20
-            char currIdSoundFilenameUnk_0x84[200]; // 0x00000084 length: 200
+            char currentMusicFilename[200]; // 0x00000084 length: 200
             int musicVolumePercent; // 0x0000014C length: 4
-            int currIdSoundFileVolumeUnk_0x150; // 0x00000150 length: 4
+            int currentMusicFileVolume; // 0x00000150 length: 4
             dword musicFadeState; // 0x00000154 length: 4
-            dword someSoundTime_0x158; // 0x00000158 length: 4
-            int streamPaused_0x15c[5]; // 0x0000015C length: 20
-            HSAMPLE musicSampleUnk_0x170; // 0x00000170 length: 4
-            int musicSampleFileHandleUnk_0x174; // 0x00000174 length: 4
-            int musicFileHandle_0x178; // 0x00000178 length: 4
-            void* sampleBufferPtrUnk_0x17c[2]; // 0x0000017C length: 8
-            int sampleBufferSizeUnk_0x184; // 0x00000184 length: 4
-            dword mbr_0x188; // 0x00000188 length: 4
+            dword musicFadeStartTime; // 0x00000158 length: 4
+            int isStreamPaused[5]; // 0x0000015C length: 20
+            HSAMPLE musicSample; // 0x00000170 length: 4
+            int currentMusicFileHandle; // 0x00000174 length: 4
+            int nextMusicFileHandle; // 0x00000178 length: 4
+            void* musicBuffers[2]; // 0x0000017C length: 8
+            int musicBufferSize; // 0x00000184 length: 4
+            dword isMusicStopped; // 0x00000188 length: 4
             HSAMPLE sample[32]; // 0x0000018C length: 128
-            int sampleSoundIndex_0x20c[32]; // 0x0000020C length: 128
-            int soundFileCurrSampleNum_0x28c[1000]; // 0x0000028C length: 4000
-            void* soundFileDataPointerArray_0x122c[1000]; // 0x0000122C length: 4000
-            int soundFileSizes_0x21cc[1000]; // 0x000021CC length: 4000
-            int loadedSoundsCountAndIndex_0x316c; // 0x0000316C length: 4
+            int sampleSoundIndex[32]; // 0x0000020C length: 128
+            int soundSampleSlot[1000]; // 0x0000028C length: 4000
+            void* soundFileData[1000]; // 0x0000122C length: 4000
+            int soundFileSizes[1000]; // 0x000021CC length: 4000
+            int nextSoundIndex; // 0x0000316C length: 4
             int sampleVolume; // 0x00003170 length: 4
-            int sampleSndStructVolumePercentage_0x3174[32]; // 0x00003174 length: 128
-            int samplePaused_0x31f4[32]; // 0x000031F4 length: 128
-            int sec_Section1055_0x3274; // 0x00003274 length: 4
-            int currentSoundID_0x3278; // 0x00003278 length: 4
-            dword currentSoundIDVolumeUnk_0x327c; // 0x0000327C length: 4
-            dword mbr_0x3280; // 0x00003280 length: 4
-            int lastUsedSpeechStreamUnk_0x3284; // 0x00003284 length: 4
+            int sampleVolumePercent[32]; // 0x00003174 length: 128
+            int isSamplePaused[32]; // 0x000031F4 length: 128
+            int playingMusicID; // 0x00003274 length: 4
+            int pendingMusicID; // 0x00003278 length: 4
+            dword pendingMusicVolume; // 0x0000327C length: 4
+            dword fadeInPendingMusic; // 0x00003280 length: 4
+            int lastUsedSpeechStream; // 0x00003284 length: 4
             dword lastMusicChangeTime; // 0x00003288 length: 4
 
         private:
@@ -79,7 +79,7 @@ namespace Audio {
 
             void stopMusicPlayback();
 
-            void endSoundStreamsUnk();
+            void endSpeechStreams();
 
             void endSoundStream(SHC_SoundStream sndStreamIndex);
 
@@ -87,13 +87,13 @@ namespace Audio {
 
             BOOLEnum shouldSoundXNotBePlaying();
 
-            void setStreamAndSampleVolumeUnk(SHC_SoundStream sndStreamIndex, int volumeParam);
+            void setStreamPlaybackVolume(SHC_SoundStream sndStreamIndex, int volumeParam);
 
             void restoreMusicVolumeAfterSpeechEnds();
 
             int loadSoundFileAndGetIndex(char* fileName);
 
-            void findSamplePlaceForSoundUnk(int soundIndex);
+            void assignFreeSampleSlotToSound(int soundIndex);
 
             void setupSampleForNextSound(int soundIndex, int sampleVolumePercentage, int samplePan);
 
@@ -101,15 +101,15 @@ namespace Audio {
 
             void playSound(int soundIndex);
 
-            void setVolumeUnk(int streamIndex, int volume);
+            void setMasterVolume(int streamIndex, int volume);
 
-            void deactivateSoundFromMenuFuncUnk();
+            void disableSound();
 
             void pauseAudioSample();
 
             void resumeAudioSample();
 
-            void mapLoadingAndLaunchGameRelated1();
+            void resetBattleMusicState();
 
             void setupVolumeAndSoundID(eMusicIDs soundID);
 
@@ -117,9 +117,9 @@ namespace Audio {
 
             void markMusicChangePending();
 
-            void setSomeSoundTime();
+            void fadeOutMusic();
 
-            void setupVolumeAndSoundID0xF0_100();
+            void queueHappy2MusicAndFadeOut();
 
             void selectAndPlayMoodBasedMusic();
 
@@ -135,30 +135,30 @@ namespace Audio {
 
             void shutdownSoundSystem();
 
-            void playMusicUnk();
+            void refillMusicBuffer();
 
             void stopAllActiveSounds();
 
             void endSpeechSoundStreams();
 
-            void playRandomMusic02(int param_1);
+            void startBattleMusic(int param_1);
 
             void handleBattleEndMusicTransition();
 
-            void playSoundStreamUnk(
+            void playSoundStream(
                 SHC_SoundStream sndStreamIndex, char* filename, SoundFlagsAndLoopCount flagsAndLoopCount);
 
             void playMusicFileByName(char* filename);
 
-            void playOrSetupMusicUnk(char* filename, int someVolumeUnk);
+            void playMusicLooped(char* filename, int someVolumeUnk);
 
-            void playOrEndMusicUnk(char* filename, int volume);
+            void playMusicOnce(char* filename, int volume);
 
             void openSound(char* filePath);
 
-            void playOnSfx1SoundStreamOnceOrOnRepeatUnk(char* filename);
+            void playSoundOnceOnSfxStream1Uninterruptable(char* filename);
 
-            void playSoundOnSoundStream2(char* filename);
+            void playSoundOnceOnSfxStream2(char* filename);
 
             void playSoundOnSpeechStream(char* filename);
 
@@ -166,19 +166,19 @@ namespace Audio {
 
             void playAmbientStreamWithLoop(char* param_1);
 
-            void playSomeMusicUnk(char* filename, SoundFlagsAndLoopCount flagsAndLoop);
+            void playMusicWithFlags(char* filename, SoundFlagsAndLoopCount flagsAndLoop);
 
-            void playOnSfx1SoundStreamUnk(char* soundFileName, SoundFlagsAndLoopCount flagsAndLoopCount);
+            void playSoundOnSfxStream1(char* soundFileName, SoundFlagsAndLoopCount flagsAndLoopCount);
 
-            void playSoundOnSfxSoundStream2(char* filename, SoundFlagsAndLoopCount flagsAndLoopCount);
+            void playSoundOnSfxStream2(char* filename, SoundFlagsAndLoopCount flagsAndLoopCount);
 
-            void playSoundOnStream3Unk(char* filename, SoundFlagsAndLoopCount flagsAndLoopCount);
+            void playSoundOnSpeechStream1(char* filename, SoundFlagsAndLoopCount flagsAndLoopCount);
 
-            void activateSoundFromMenuFuncUnk();
+            void enableSound();
 
             void playRandomAmbientMusic();
 
-            void playRandomBackgroundMusicUnk();
+            void queueNextBattleMusicSegment();
 
             void initMiles();
         };

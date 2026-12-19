@@ -20,7 +20,7 @@ namespace Map {
         this->moats[moatID].fillProgress += 1;
         if (this->moats[moatID].fillProgress >= 4) {
             int tile = this->moats[moatID].tile;
-            this->moats[moatID].someCountDown = 0;
+            this->moats[moatID].diggerCrowding = 0;
             this->moats[moatID].fillProgress = 4;
             this->moats[moatID].stage = 2;
             this->HeightLayer[tile] = 0;

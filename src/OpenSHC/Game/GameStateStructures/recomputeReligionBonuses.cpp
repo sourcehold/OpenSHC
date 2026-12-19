@@ -15,9 +15,9 @@ namespace Game {
     void GameStateStructures::recomputeReligionBonuses()
     {
         for (int playerID = 1; playerID < 9; ++playerID) {
-            DAT_GameState.playerDataArray[playerID].religionVar1 = 0;
-            DAT_GameState.playerDataArray[playerID].ownsChurchUnk = 0;
-            DAT_GameState.playerDataArray[playerID].ownsCathedralUnk = 0;
+            DAT_GameState.playerDataArray[playerID].chapelCount = 0;
+            DAT_GameState.playerDataArray[playerID].churchCount = 0;
+            DAT_GameState.playerDataArray[playerID].cathedralCount = 0;
         }
         for (int buildingID = 1; buildingID < DAT_BuildingsState.maxBuildingsCount; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].logicalState == (BuildingLogicalState)0
@@ -26,11 +26,11 @@ namespace Game {
             }
             int const owner = DAT_BuildingsState.buildings[buildingID].owner;
             if (DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_CHAPEL) {
-                DAT_GameState.playerDataArray[owner].religionVar1 += 1;
+                DAT_GameState.playerDataArray[owner].chapelCount += 1;
             } else if (DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_CHURCH) {
-                DAT_GameState.playerDataArray[owner].ownsChurchUnk += 1;
+                DAT_GameState.playerDataArray[owner].churchCount += 1;
             } else if (DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_CATHEDRAL) {
-                DAT_GameState.playerDataArray[owner].ownsCathedralUnk += 1;
+                DAT_GameState.playerDataArray[owner].cathedralCount += 1;
             }
         }
     }

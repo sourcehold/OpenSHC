@@ -13,7 +13,7 @@ namespace UI {
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BarracksAndMercenaryPostHelpText(
             int param_1, ...)
         {
-            if (DAT_BuildingsState.field_0x18e04c != 0) {
+            if (DAT_BuildingsState.menuBuildingHelpName != 0) {
                 OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             }

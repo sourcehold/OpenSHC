@@ -171,14 +171,14 @@ namespace Audio {
                 if (!this->DAT_SoundStructures[i].pointerToFilename) {
                     continue;
                 }
-                this->DAT_SoundStructures[i].baseVolumePercentageUnk
+                this->DAT_SoundStructures[i].baseVolumePercentage
                     = this->getSoundVolumeForFilename(this->DAT_SoundStructures[i].pointerToFilename);
             }
 
             for (int i = 0; i < 10; ++i) {
                 for (int j = 0; j < 8; ++j) {
-                    DAT_SpeechDefinedData.AmbientSounds[i].volumeUnk_0x28[j]
-                        = this->getSoundVolumeForFilename(DAT_SpeechDefinedData.AmbientSounds[i].ambientWavs_0x8[j]);
+                    DAT_SpeechDefinedData.AmbientSounds[i].wavVolumes[j]
+                        = this->getSoundVolumeForFilename(DAT_SpeechDefinedData.AmbientSounds[i].ambientWavs[j]);
                 }
             }
         }

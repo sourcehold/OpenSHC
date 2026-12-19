@@ -50,7 +50,7 @@ namespace UI {
                 DAT_CurrentButtonPictureInGm
                     = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
                 if (INT_00b95abc != buttonID) {
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x92);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_SHIELD_ROLLOVER);
                 }
                 INT_00b95abc = buttonID;
             } else {
@@ -72,19 +72,19 @@ namespace UI {
             }
             if (buttonID == 1) {
                 // "New Castle Builder Map"
-                DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_MAP_TITLES, 1, DAT_ButtonX + 26,
-                    DAT_ButtonY + textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, fontSize,
-                    FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(OpenSHC::DE::SHCDE::TEXT_MAP_TITLES, 1,
+                    DAT_ButtonX + 26, DAT_ButtonY + textY, OpenSHC::Text::TTA_LEFT,
+                    OpenSHC::Rendering::Colors::COL_C2F0EB, 0, fontSize, FALSE);
             } else if (buttonID == 2) {
                 // "New Custom Scenario Map"
-                DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_SHC_STANDALONE, 2, DAT_ButtonX + 26,
-                    DAT_ButtonY + textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, fontSize,
-                    FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(OpenSHC::DE::SHCDE::TEXT_SHC_STANDALONE,
+                    2, DAT_ButtonX + 26, DAT_ButtonY + textY, OpenSHC::Text::TTA_LEFT,
+                    OpenSHC::Rendering::Colors::COL_C2F0EB, 0, fontSize, FALSE);
             } else if (buttonID == 3) {
                 // "New Crusader Map"
-                DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_MAP_TITLES, 2, DAT_ButtonX + 26,
-                    DAT_ButtonY + textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, fontSize,
-                    FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(OpenSHC::DE::SHCDE::TEXT_MAP_TITLES, 2,
+                    DAT_ButtonX + 26, DAT_ButtonY + textY, OpenSHC::Text::TTA_LEFT,
+                    OpenSHC::Rendering::Colors::COL_C2F0EB, 0, fontSize, FALSE);
             }
         }
 

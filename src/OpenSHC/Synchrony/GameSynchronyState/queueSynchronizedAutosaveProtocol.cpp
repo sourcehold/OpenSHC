@@ -24,7 +24,7 @@ namespace Synchrony {
         if (this->currentGameMode != Game::GM_SOLITARY && this->currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
             && this->isHost && this->skirmishAutoSaveEveryMinutes && this->timeSkirmishGameStart) {
             BOOLEnum _inGameMenu = DAT_GameCore.getAreWeInAInGameMenu();
-            if (_inGameMenu && !this->syncStatus && !this->saveRelated) {
+            if (_inGameMenu && !this->syncStatus && !this->isSaveInProgress) {
                 DWORD _now = timeGetTime();
                 int _elapsed = _now - this->timeSkirmishGameStart;
                 if (_elapsed > this->skirmishAutoSaveEveryMinutes * 60000) {
@@ -34,7 +34,7 @@ namespace Synchrony {
                     // s_autosave_005a74b4 *global* from string-literals.hpp costs (100% -> 62.2%).
                     strcpy(DAT_GameSynchronyState.shortMapName, S_AUTOSAVE_005A74B4);
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_GameCore.mapTimeInTicks;
-                    DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_GameSynchronyState.computeSomeHashOnUnitArray();
+                    DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_GameSynchronyState.computeUnitsHash();
                     DAT_GameSynchronyState.DAT_GameCommandParam2 = 1;
                     DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SAVE);
                 }

@@ -35,20 +35,19 @@ namespace Map {
         for (int i = 0; i < countof(DAT_TerrainDefinedData.WheatFarmTiles[0]); i++) {
             DAT_BuildingsState.buildings[buildingID].tileRefs[i]
                 = DAT_ViewportRenderState
-                      .translationMatrix
-                          [DAT_TerrainDefinedData
-                                  .WheatFarmTiles[DAT_GameState.playerDataArray[playerID].unkWheatFarmOrientation][i]
-                                  .y
-                              + y]
+                      .translationMatrix[DAT_TerrainDefinedData
+                                             .WheatFarmTiles[DAT_GameState.playerDataArray[playerID].wheatFarmVariation]
+                                                            [i]
+                                             .y
+                          + y]
                       .addXgetTile
                 + x
-                + DAT_TerrainDefinedData
-                      .WheatFarmTiles[DAT_GameState.playerDataArray[playerID].unkWheatFarmOrientation][i]
+                + DAT_TerrainDefinedData.WheatFarmTiles[DAT_GameState.playerDataArray[playerID].wheatFarmVariation][i]
                       .x;
         }
-        DAT_GameState.playerDataArray[playerID].unkWheatFarmOrientation++;
-        if (DAT_GameState.playerDataArray[playerID].unkWheatFarmOrientation > 1) {
-            DAT_GameState.playerDataArray[playerID].unkWheatFarmOrientation = 0;
+        DAT_GameState.playerDataArray[playerID].wheatFarmVariation++;
+        if (DAT_GameState.playerDataArray[playerID].wheatFarmVariation > 1) {
+            DAT_GameState.playerDataArray[playerID].wheatFarmVariation = 0;
         }
 
         do {

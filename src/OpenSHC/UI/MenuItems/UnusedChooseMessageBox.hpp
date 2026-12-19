@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace UnusedChooseMessageBox {
 
-            void __cdecl MenuItemActionHandler_UnusedChooseMessageBox_Unknown(int param_1, ...);
+            void __cdecl MenuItemActionHandler_UnusedChooseMessageBox_SelectListEntry(int param_1, ...);
 
         } // namespace UnusedChooseMessageBox
     } // namespace MenuItems

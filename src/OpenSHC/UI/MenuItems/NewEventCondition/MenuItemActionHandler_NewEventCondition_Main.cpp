@@ -110,7 +110,7 @@ namespace UI {
                 }
                 if (DAT_MissionAestheticsDefinedData.EventConditionMaxValue[DAT_MapPropertiesState.invasionTroopIndex]
                     != 0) {
-                    DAT_MenuModalComposition2.setSliderParameters2(
+                    DAT_MenuModalComposition2.setSliderParametersForShortDestination(
                         DAT_MissionAestheticsDefinedData
                             .EventConditionMinValue[DAT_MapPropertiesState.invasionTroopIndex],
                         DAT_MissionAestheticsDefinedData
@@ -121,7 +121,7 @@ namespace UI {
                         (dword)&DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                             .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
                             .value,
-                        OpenSHC::UI::MenuItems::EditScenario::CaptureCurrentTimeToUnknownTime01);
+                        OpenSHC::UI::MenuItems::EditScenario::RecordEventSliderCloseTime);
                     DAT_MenuModalComposition2.setExtraActiveModalDialog(
                         UI::Enums::MMT_OVERLAY_SLIDER, DAT_ButtonX + 58, DAT_ButtonY + 28);
                 }

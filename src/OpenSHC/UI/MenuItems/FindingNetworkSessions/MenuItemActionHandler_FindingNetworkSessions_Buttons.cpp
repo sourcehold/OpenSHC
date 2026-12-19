@@ -75,10 +75,10 @@ namespace UI {
                         DAT_GameCore.menuTabToSwitchTo.tabType = 0;
                         DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_LOBBY_MENU, 0);
                         OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData();
-                        Menu_LobbyMenu.thousand = 0;
+                        Menu_LobbyMenu.clickHighlightDuration = 0;
                         DAT_GameSynchronyState.waitForMultiplayerHost();
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
-                        DAT_MouseState.resetMouseState2();
+                        DAT_MouseState.resetMouseButtonStates();
                     } else {
                         DPSESSIONDESC2 description;
                         OpenSHC::OS::_memset(&description, 0, sizeof(description));
@@ -93,7 +93,7 @@ namespace UI {
                         DAT_GameSynchronyState.initializeMultiplayerLobby();
                         DAT_MenuModalComposition1.activateModalDialog(
                             OpenSHC::UI::Enums::MMT_CHOOSE_NETWORK_SERVICE_PROVIDER, FALSE);
-                        DAT_MouseState.resetMouseState2();
+                        DAT_MouseState.resetMouseButtonStates();
                     }
                     break;
                 }

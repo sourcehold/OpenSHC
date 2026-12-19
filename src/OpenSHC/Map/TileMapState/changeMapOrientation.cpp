@@ -19,7 +19,7 @@ namespace Map {
         DAT_ViewportRenderState.restoreFocusTile();
         this->forceFullTileMapRedraw();
         DAT_BuildingsState.refreshAllBuildingTileDisplays();
-        DAT_BuildingsState.field_0x10 = 5;
+        DAT_BuildingsState.tileGraphicsRefreshCountdown = 5;
         switch (this->mapOrientation) {
         case OpenSHC::Map::Enums::MO_NORTH:
             this->screenSouthEastDirection = OpenSHC::Map::Enums::CD_SOUTHEAST;

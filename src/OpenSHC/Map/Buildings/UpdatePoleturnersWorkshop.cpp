@@ -60,8 +60,8 @@ namespace Map {
                 }
                 char frame;
                 if (DAT_GameSynchronyState.currentGameMode == 0) {
-                    frame = (char)DAT_BuildingDefinedData
-                                .field_0x54cc[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                    frame = (char)DAT_BuildingDefinedData.PoleturnersWorkshopAnimationFrames4Solitary
+                                [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 } else {
                     frame = (char)DAT_BuildingDefinedData.PoleturnersWorkshopAnimationFrames4
                                 [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
@@ -130,8 +130,8 @@ namespace Map {
                 }
                 char frame;
                 if (DAT_GameSynchronyState.currentGameMode == 0) {
-                    frame = (char)DAT_BuildingDefinedData
-                                .field_0x53bc[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                    frame = (char)DAT_BuildingDefinedData.PoleturnersWorkshopAnimationFrames2Solitary
+                                [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 } else {
                     frame = (char)DAT_BuildingDefinedData.PoleturnersWorkshopAnimationFrames2
                                 [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
@@ -180,9 +180,10 @@ namespace Map {
 
         int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[0];
         if (workerID != 0) {
-            if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+            if (DAT_UnitsState.units[workerID].state.poleTurner == OpenSHC::Map::Units::States::USPT_LOADING_WOOD) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
-            } else if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+            } else if (DAT_UnitsState.units[workerID].state.poleTurner
+                == OpenSHC::Map::Units::States::USPT_TURNING_POLE) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;

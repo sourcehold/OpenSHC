@@ -52,7 +52,7 @@ namespace Map {
             BT_CHAPEL = 36, // 0x00000024
             BT_CHURCH = 37, // 0x00000025
             BT_CATHEDRAL = 38, // 0x00000026
-            BT_UNKNOWN1 = 39, // 0x00000027
+            BT_RUINS = 39, // 0x00000027
             BT_MANORHOUSE = 40, // 0x00000028
             BT_STONEKEEP = 41, // 0x00000029
             BT_STRONGHOLD = 42, // 0x0000002A
@@ -92,18 +92,21 @@ namespace Map {
             BT_TOWER3 = 76, // 0x0000004C
             BT_TOWER4 = 77, // 0x0000004D
             BT_TOWER5 = 78, // 0x0000004E
-            BT_UNKNOWN3 = 79, // 0x0000004F
+            BT_TOWER5_DESTROYED = 79, // 0x0000004F
             BT_CATAPULT = 80, // 0x00000050
             BT_TREBUCHET = 81, // 0x00000051
-            BT_BATTERINGRAM = 82, // 0x00000052
-            BT_SIEGETOWER = 83, // 0x00000053
+            BT_SIEGE_TOWER = 82, // 0x00000052
+            BT_BATTERING_RAM = 83, // 0x00000053
             BT_SHIELD = 84, // 0x00000054
-            BT_UNKNOWN4 = 85, // 0x00000055
-            BT_MANGONEL = 86, // 0x00000056
-            BT_BALLISTA = 87, // 0x00000057
-            BT_UNKNOWN5 = 88, // 0x00000058
-            BT_UNKNOWN6 = 89, // 0x00000059
-            BT_UNKNOWN7 = 90, // 0x0000005A
+            BT_TUNNEL_CONSTRUCTION = 85, // 0x00000055
+            // fixme: the cost rows of the two ruins below also hold the price of the tower mangonel and the tower
+            // fixme: ballista (50 gold). placeBuilding charges a building's cost row for every placement, also for the
+            // fixme: ruin a collapsing tower leaves, so losing a lookout or perimeter tower costs its owner 50 gold.
+            BT_TOWER1_DESTROYED = 86, // 0x00000056
+            BT_TOWER2_DESTROYED = 87, // 0x00000057
+            BT_TOWER3_DESTROYED = 88, // 0x00000058
+            BT_TOWER4_DESTROYED = 89, // 0x00000059
+            BT_WALL = 90, // 0x0000005A
             BT_CESSPIT = 91, // 0x0000005B
             BT_BURNINGSTAKE = 92, // 0x0000005C
             BT_GIBBET = 93, // 0x0000005D

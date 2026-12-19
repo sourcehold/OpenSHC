@@ -27,16 +27,16 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051CA50
         void TroopValueState::collectArcherUnitsByLocation()
         {
-            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.unitIDArray_0x2b57c), 0,
-                DAT_TroopValueState.attackInfo.unitIDArray_0x2b57c);
-            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.tileArray_0x2bd50), 0,
-                DAT_TroopValueState.attackInfo.tileArray_0x2bd50);
-            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.unitIDArray_0x2c070), 0,
-                DAT_TroopValueState.attackInfo.unitIDArray_0x2c070);
-            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.uidArray_0x2c200), 0,
-                DAT_TroopValueState.attackInfo.uidArray_0x2c200);
-            DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c = 0;
-            DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520 = 0;
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.reserveArcherUnitIDs), 0,
+                DAT_TroopValueState.attackInfo.reserveArcherUnitIDs);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.archerPostTiles), 0,
+                DAT_TroopValueState.attackInfo.archerPostTiles);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.archerPostUnitIDs), 0,
+                DAT_TroopValueState.attackInfo.archerPostUnitIDs);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.archerPostUIDs), 0,
+                DAT_TroopValueState.attackInfo.archerPostUIDs);
+            DAT_TroopValueState.attackInfo.reserveArcherCount = 0;
+            DAT_TroopValueState.attackInfo.archerPostCount = 0;
             for (int _unitID = 1; _unitID < DAT_UnitsState.maxUnitCount; ++_unitID) {
                 if (DAT_UnitsState.units[_unitID].logicalState != Map::Units::ULS_INVISIBLE
                     && this->getPlayerNot1AndHasKeep(DAT_UnitsState.units[_unitID].owner)
@@ -44,28 +44,28 @@ namespace Map {
                         || DAT_UnitsState.units[_unitID].unitType == Map::Units::UT_E_XBOW)) {
                     if (DAT_TileMapState.LogicLayer[DAT_UnitsState.units[_unitID].tile]
                         & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) {
-                        if (DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520
-                            < countof(DAT_TroopValueState.attackInfo.tileArray_0x2bd50)) {
+                        if (DAT_TroopValueState.attackInfo.archerPostCount
+                            < countof(DAT_TroopValueState.attackInfo.archerPostTiles)) {
                             int const _tribeID = DAT_UnitsState.units[_unitID].tribeID;
-                            if (_tribeID == 0 || DAT_TribesState.tribes[_tribeID].isRallyingUnk == 0) {
+                            if (_tribeID == 0 || DAT_TribesState.tribes[_tribeID].rallyMode == 0) {
                                 DAT_TroopValueState.attackInfo
-                                    .tileArray_0x2bd50[DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520]
+                                    .archerPostTiles[DAT_TroopValueState.attackInfo.archerPostCount]
                                     = DAT_UnitsState.units[_unitID].tile;
                                 DAT_TroopValueState.attackInfo
-                                    .uidArray_0x2c200[DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520]
+                                    .archerPostUIDs[DAT_TroopValueState.attackInfo.archerPostCount]
                                     = DAT_UnitsState.units[_unitID].uid;
                                 DAT_TroopValueState.attackInfo
-                                    .unitIDArray_0x2c070[DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520] = _unitID;
-                                DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520++;
+                                    .archerPostUnitIDs[DAT_TroopValueState.attackInfo.archerPostCount] = _unitID;
+                                DAT_TroopValueState.attackInfo.archerPostCount++;
                             }
                         }
                     } else {
-                        if (DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c
-                            < countof(DAT_TroopValueState.attackInfo.unitIDArray_0x2b57c)) {
+                        if (DAT_TroopValueState.attackInfo.reserveArcherCount
+                            < countof(DAT_TroopValueState.attackInfo.reserveArcherUnitIDs)) {
                             DAT_TribesState.removeUnitFromTribe(_unitID, DAT_UnitsState.units[_unitID].tribeID);
                             DAT_TroopValueState.attackInfo
-                                .unitIDArray_0x2b57c[DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c] = _unitID;
-                            DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c++;
+                                .reserveArcherUnitIDs[DAT_TroopValueState.attackInfo.reserveArcherCount] = _unitID;
+                            DAT_TroopValueState.attackInfo.reserveArcherCount++;
                         }
                     }
                 }

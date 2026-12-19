@@ -52,7 +52,7 @@ namespace UI {
                 return;
             }
             case 12: // zoomed out, on or off
-                DAT_MenuTextInputState.unknownZoomRelatedFlag01 ^= 1;
+                DAT_MenuTextInputState.pendingZoomedOut ^= 1;
                 return;
             case 16: // scroll speed
                 DAT_MenuTextInputState.menuScrollSpeedSetting++;
@@ -64,11 +64,11 @@ namespace UI {
             case 18: // apply the settings, then close
                 if (DAT_MenuTextInputState.menuCurrentlySelectedResolution
                     != DAT_WindowAndDirectDraw.currentGameResolution) {
-                    DAT_WindowAndDirectDraw.prepareWindowAndDDraw_2Unk(
+                    DAT_WindowAndDirectDraw.setDisplayModeAndReinitializeDirectDraw(
                         DAT_WindowAndDirectDraw.runGameAsExclusiveFullscreen,
                         (OpenSHC::Rendering::ScreenResolutionEnum)
                             DAT_MenuTextInputState.menuCurrentlySelectedResolution);
-                    DAT_ViewportRenderState.resetupViewportThunk();
+                    DAT_ViewportRenderState.resetupViewportAtCurrentZoom();
                     OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                         MenuItemActionHandler_BuildingAndStatusMenu_StopBuildingOrPeasantBinkPlayback();
                     DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
@@ -123,10 +123,9 @@ namespace UI {
                         }
                     }
                 }
-                if (DAT_MenuTextInputState.unknownZoomRelatedFlag01
-                    != DAT_ViewportRenderState.viewportState.isZoomedOutUnk) {
-                    DAT_ViewportRenderState.resetupViewport(DAT_MenuTextInputState.unknownZoomRelatedFlag01);
-                    DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+                if (DAT_MenuTextInputState.pendingZoomedOut != DAT_ViewportRenderState.viewportState.isZoomedOut) {
+                    DAT_ViewportRenderState.resetupViewport(DAT_MenuTextInputState.pendingZoomedOut);
+                    DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
                     DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
                 }
                 if (DAT_MenuTextInputState.menuCursorType != DAT_MouseState.cursorType) {

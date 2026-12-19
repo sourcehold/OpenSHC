@@ -42,17 +42,17 @@ namespace Synchrony {
         int subTotal = 0;
         for (int unit = 0; unit < countof(DAT_UnitsState.units); unit = unit + 1) {
             // two fields are left out of the hash
-            int const saved41c = DAT_UnitsState.units[unit].field_0x41c;
-            int const saved420 = DAT_UnitsState.units[unit].field_0x420;
-            DAT_UnitsState.units[unit].field_0x420 = 0;
-            DAT_UnitsState.units[unit].field_0x41c = 0;
+            int const saved41c = DAT_UnitsState.units[unit].ropeDrawX;
+            int const saved420 = DAT_UnitsState.units[unit].ropeDrawY;
+            DAT_UnitsState.units[unit].ropeDrawY = 0;
+            DAT_UnitsState.units[unit].ropeDrawX = 0;
             hash = DAT_DirectionAlgorithmState.computeHash(1028, (int*)&DAT_UnitsState.units[unit].logicalState);
             hash += DAT_UnitsState.units[unit].animationLeapTicksTotal + DAT_UnitsState.units[unit].animationSpeed
                 + DAT_UnitsState.units[unit].animationTicker;
             subTotal += hash;
             this->HASH_Units[this->currentPlayerSlotID][unit] = hash;
-            DAT_UnitsState.units[unit].field_0x41c = saved41c;
-            DAT_UnitsState.units[unit].field_0x420 = saved420;
+            DAT_UnitsState.units[unit].ropeDrawX = saved41c;
+            DAT_UnitsState.units[unit].ropeDrawY = saved420;
         }
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[0] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] += subTotal;
@@ -66,7 +66,7 @@ namespace Synchrony {
             hash += DAT_BuildingsState.buildings[building].extraAnimationFrame3
                 + DAT_BuildingsState.buildings[building].extraAnimationFrame2
                 + DAT_BuildingsState.buildings[building].extraAnimationFrame1
-                + DAT_BuildingsState.buildings[building].campgroundVclock
+                + DAT_BuildingsState.buildings[building].stateAnimationFrame
                 + DAT_BuildingsState.buildings[building].animAdvanceThrottle;
             DAT_BuildingsState.buildings[building].wheatFieldIndexToGrow = wheatFieldIndexToGrow;
             subTotal += hash;
@@ -93,24 +93,24 @@ namespace Synchrony {
         subTotal = 0;
         for (int player = 0; player < 9; player = player + 1) {
             // four countdowns and the ignition time are left out of the hash
-            int const countdown3 = DAT_GameState.playerDataArray[player].someAiCountdown3;
-            int const countdown4 = DAT_GameState.playerDataArray[player].someAiCountdown4;
-            int const countdown5 = DAT_GameState.playerDataArray[player].someAiCountdown5;
-            int const countdown6 = DAT_GameState.playerDataArray[player].someAiCountdown6;
+            int const countdown3 = DAT_GameState.playerDataArray[player].anger2BikCooldown;
+            int const countdown4 = DAT_GameState.playerDataArray[player].victory2BikCooldown;
+            int const countdown5 = DAT_GameState.playerDataArray[player].nervous1BikCooldown;
+            int const countdown6 = DAT_GameState.playerDataArray[player].requestHelpBikCooldown;
             int const ignitionTime = DAT_GameState.playerDataArray[player].ignitionTime;
             DAT_GameState.playerDataArray[player].ignitionTime = 0;
-            DAT_GameState.playerDataArray[player].someAiCountdown6 = 0;
-            DAT_GameState.playerDataArray[player].someAiCountdown5 = 0;
-            DAT_GameState.playerDataArray[player].someAiCountdown4 = 0;
-            DAT_GameState.playerDataArray[player].someAiCountdown3 = 0;
+            DAT_GameState.playerDataArray[player].requestHelpBikCooldown = 0;
+            DAT_GameState.playerDataArray[player].nervous1BikCooldown = 0;
+            DAT_GameState.playerDataArray[player].victory2BikCooldown = 0;
+            DAT_GameState.playerDataArray[player].anger2BikCooldown = 0;
             hash = DAT_DirectionAlgorithmState.computeHash(
                 14748, (int*)DAT_GameState.playerDataArray[player].padding_0x58);
             subTotal += hash;
             this->HASH_PlayerDatas[this->currentPlayerSlotID][player] = hash;
-            DAT_GameState.playerDataArray[player].someAiCountdown3 = countdown3;
-            DAT_GameState.playerDataArray[player].someAiCountdown4 = countdown4;
-            DAT_GameState.playerDataArray[player].someAiCountdown5 = countdown5;
-            DAT_GameState.playerDataArray[player].someAiCountdown6 = countdown6;
+            DAT_GameState.playerDataArray[player].anger2BikCooldown = countdown3;
+            DAT_GameState.playerDataArray[player].victory2BikCooldown = countdown4;
+            DAT_GameState.playerDataArray[player].nervous1BikCooldown = countdown5;
+            DAT_GameState.playerDataArray[player].requestHelpBikCooldown = countdown6;
             DAT_GameState.playerDataArray[player].ignitionTime = ignitionTime;
         }
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[4] = subTotal;
@@ -333,8 +333,7 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[13] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] += subTotal;
         if (!dontSendSyncCommand) {
-            DAT_GameSynchronyState.queueCommand(
-                Synchrony::GCT_ANNOUNCE_PLAYER_INFORMATION_AVAILABLE_AIVSSPECIALTRANSMITLOGIC);
+            DAT_GameSynchronyState.queueCommand(Synchrony::GCT_CHECK_SYNC);
         }
     }
 

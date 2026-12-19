@@ -14,7 +14,7 @@ namespace IO {
         this->resetOpenFileNameStruct();
         this->setHelpFileFilter();
         this->openFileNameA.lpstrTitle = s_Select_help_file_to_save_005a6284;
-        DAT_MouseState.resetMouseState2();
+        DAT_MouseState.resetMouseButtonStates();
         return GetSaveFileNameA((LPOPENFILENAMEA) & this->openFileNameA) != NULL;
     }
 

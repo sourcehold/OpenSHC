@@ -30,8 +30,8 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004DBF00
             void MenuView_HistoricCampaignOutro_DoEveryFrame()
             {
-                if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SFX_1Unk)) {
-                    DAT_SFXState.playAmbientSoundStreamUnk(Audio::SFX::ASFXT_WIND_0);
+                if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SFX_1)) {
+                    DAT_SFXState.playNextAmbientSoundOnSfxStream1(Audio::SFX::ASFXT_WIND_0);
                 }
                 if (DAT_MouseState.leftClickStart != 0) {
                     if (DAT_00ed2780 == 0) {
@@ -45,8 +45,8 @@ namespace UI {
                 if (OpenSHC::Util::Timing::TicksSinceCounterStart() == 0) {
                     return;
                 }
-                OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
-                OpenSHC::UI::MenuViews::Campaign::RenderHistoryBookEdgeUnk();
+                OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(0, 0, 0);
+                OpenSHC::UI::MenuViews::Campaign::RenderAnimatedHistoryBookEdge();
                 int blendStrength = 0;
                 if (DAT_00ed2780 == 1) {
                     blendStrength = 31 - (int)FLOAT_00ec0834;
@@ -55,11 +55,11 @@ namespace UI {
                 }
                 OpenSHC::UI::MenuViews::Campaign::DrawLoadedMenuStringHelperWithBlending(
                     0, 300, 150, 600, 0, 15, FALSE, blendStrength);
-                DAT_TextManagerObject.renderMultilineText5Unk(DAT_ArrayOfStoredMenuStrings[1],
+                DAT_TextManagerObject.renderMultilineText(DAT_ArrayOfStoredMenuStrings[1],
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 280, 740, 0, 17, blendStrength);
                 if (DAT_00ed2780 == 0) {
-                    OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(DAT_00eb0b20, 43, 63);
+                    OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(DAT_00eb0b20, 43, 63);
                 }
                 if (DAT_00ed2780 != 0) {
                     OpenSHC::UI::MenuViews::Campaign::RenderMenuGfxHelper(DAT_00eb0b20, 43, 63, blendStrength);
@@ -72,9 +72,9 @@ namespace UI {
                     if (DAT_00ed2780 == 2) {
                         DAT_GameCore.switchToMenuView(UI::Enums::MVT_MAIN_MENU, 0);
                         FLOAT_00ec0834 = 31.0f;
-                        DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SFX_1Unk);
-                        DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
-                        DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
+                        DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SFX_1);
+                        DAT_SoundSystemState.streamFlagsAndLoopCount[Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
+                        DAT_SoundSystemState.streamFlagsAndLoopCount[Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
                         DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SPEECH_1);
                         DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SPEECH_2);
                         return;
@@ -82,16 +82,16 @@ namespace UI {
                     DAT_00ed2780 = 0;
                     switch (DAT_GameCore.historicCampaignNumber) {
                     case 1:
-                        DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_AFTER_01_WAV_005AB1A4, 1);
+                        DAT_SoundSystemState.playSoundOnSpeechStream1(S_FX_SPEECH_AFTER_01_WAV_005AB1A4, 1);
                         break;
                     case 2:
-                        DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_AFTER_02_WAV_005AB18C, 1);
+                        DAT_SoundSystemState.playSoundOnSpeechStream1(S_FX_SPEECH_AFTER_02_WAV_005AB18C, 1);
                         break;
                     case 3:
-                        DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_AFTER_03_WAV_005AB174, 1);
+                        DAT_SoundSystemState.playSoundOnSpeechStream1(S_FX_SPEECH_AFTER_03_WAV_005AB174, 1);
                         break;
                     case 4:
-                        DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_AFTER_04_WAV_005AB15C, 1);
+                        DAT_SoundSystemState.playSoundOnSpeechStream1(S_FX_SPEECH_AFTER_04_WAV_005AB15C, 1);
                         break;
                     }
                 }

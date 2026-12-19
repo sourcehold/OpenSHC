@@ -24,9 +24,9 @@ namespace Map {
         int* displayOwnerFlagPtr = &DAT_BuildingsState.buildings[buildingID].displayOwnerFlag;
         *displayOwnerFlagPtr = 1;
         DAT_BuildingsState.buildings[buildingID].animationFrame = 0;
-        short* someXPtr = &DAT_BuildingsState.buildings[buildingID].someX;
+        short* someXPtr = &DAT_BuildingsState.buildings[buildingID].defensePointX;
         *someXPtr = DAT_BuildingsState.buildings[buildingID].x + 1;
-        DAT_BuildingsState.buildings[buildingID].someY = DAT_BuildingsState.buildings[buildingID].y + 1;
+        DAT_BuildingsState.buildings[buildingID].defensePointY = DAT_BuildingsState.buildings[buildingID].y + 1;
         DAT_BuildingsState.buildings[buildingID].extraAnimationSprite1 = 1;
         DAT_BuildingsState.buildings[buildingID].extraAnimationSprite2 = 0;
         DAT_BuildingsState.buildings[buildingID].extraAnimationSprite3 = 0;
@@ -66,8 +66,8 @@ namespace Map {
         }
         if (cracks != 0) {
             for (int i = 0; i < cracks; ++i) {
-                damage[((DAT_BuildingsState.buildings[buildingID].fireRelatedRNG1 >> 8) + i) & 7]
-                    = ((DAT_BuildingsState.buildings[buildingID].fireRelatedRNG1 + i) & 0xf) + 1;
+                damage[((DAT_BuildingsState.buildings[buildingID].randomSeed >> 8) + i) & 7]
+                    = ((DAT_BuildingsState.buildings[buildingID].randomSeed + i) & 0xf) + 1;
             }
             DAT_BuildingsState.buildings[buildingID].extraOverlayImage5 = damage[0];
             DAT_BuildingsState.buildings[buildingID].extraOverlayImage6 = damage[1];
@@ -78,7 +78,7 @@ namespace Map {
             DAT_BuildingsState.buildings[buildingID].overlayImageID = damage[6];
             DAT_BuildingsState.buildings[buildingID].extraOverlayImage10 = damage[7];
         }
-        if (DAT_BuildingsState.field_0x18e074 == 0) {
+        if (DAT_BuildingsState.miscDisplayLayersRebuilt == 0) {
             return;
         }
         // Mark the tiles listed for the current map orientation, clear the rest
@@ -94,7 +94,8 @@ namespace Map {
             // this unit: 100% -> 99.6%
             DAT_TileMapState.MiscDisplayLayer[tile] &= ~0x10;
             for (int j = 0; j < 4; ++j) {
-                if (DAT_BuildingDefinedData.field_0xa73c[DAT_TileMapState.mapOrientation / 2 * 4 + j] == i) {
+                if (DAT_BuildingDefinedData.Tower2BatchedSpriteTiles[DAT_TileMapState.mapOrientation / 2 * 4 + j]
+                    == i) {
                     // 0x10 is MD_BATCHED_SPRITES; MiscDisplay.hpp for its name moves UpdateCatapultBuilding, a later
                     // member of this unit: 100% -> 99.6%
                     DAT_TileMapState.MiscDisplayLayer[tile] |= 0x10;

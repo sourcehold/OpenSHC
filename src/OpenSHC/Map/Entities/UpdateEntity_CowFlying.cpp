@@ -13,29 +13,28 @@ namespace Map {
     void Entities::UpdateEntity_CowFlying()
     {
         int const entityID = DAT_CurrentEntityID;
-        if (DAT_EntityState.entityArray[entityID].someCounter_OR_hitGround != 0) {
-            if (DAT_EntityState.entityArray[entityID].unknownAnimationFrameRelated < 100) {
-                DAT_EntityState.entityArray[entityID].unknownAnimationFrameRelated = 100;
+        if (DAT_EntityState.entityArray[entityID].impactCountdown_OR_burnCounter != 0) {
+            if (DAT_EntityState.entityArray[entityID].animationFrame < 100) {
+                DAT_EntityState.entityArray[entityID].animationFrame = 100;
             }
-            if (DAT_EntityState.entityArray[entityID].unknownAnimationFrameRelated >= 120) {
-                DAT_EntityState.entityArray[entityID].unknownAnimationFrameRelated = 119;
+            if (DAT_EntityState.entityArray[entityID].animationFrame >= 120) {
+                DAT_EntityState.entityArray[entityID].animationFrame = 119;
             }
-            short* const counter = &DAT_EntityState.entityArray[entityID].someCounter_OR_hitGround;
+            short* const counter = &DAT_EntityState.entityArray[entityID].impactCountdown_OR_burnCounter;
             (*counter)--;
             if (*counter <= 0) {
                 DAT_EntityState.entityArray[entityID].logicalState = Entities::Enums::ELS_FADING_OUT;
             }
             DAT_EntityState.entityArray[entityID].graphicType2
-                = (DAT_EntityState.entityArray[entityID].unknownAnimationFrameRelated - 100) / 4 + 12
-                + DAT_EntityState.entityArray[entityID].graphicType2RelatedOffset;
+                = (DAT_EntityState.entityArray[entityID].animationFrame - 100) / 4 + 12
+                + DAT_EntityState.entityArray[entityID].graphicType2Base;
             DAT_EntityState.entityArray[entityID].imageID = 0;
         } else {
-            if (DAT_EntityState.entityArray[entityID].unknownAnimationFrameRelated >= 12) {
-                DAT_EntityState.entityArray[entityID].unknownAnimationFrameRelated = 0;
+            if (DAT_EntityState.entityArray[entityID].animationFrame >= 12) {
+                DAT_EntityState.entityArray[entityID].animationFrame = 0;
             }
-            DAT_EntityState.entityArray[entityID].graphicType2
-                = DAT_EntityState.entityArray[entityID].graphicType2RelatedOffset
-                + DAT_EntityState.entityArray[entityID].unknownAnimationFrameRelated;
+            DAT_EntityState.entityArray[entityID].graphicType2 = DAT_EntityState.entityArray[entityID].graphicType2Base
+                + DAT_EntityState.entityArray[entityID].animationFrame;
             DAT_EntityState.entityArray[entityID].imageID
                 = (short)(DAT_EntityState.entityArray[entityID].graphicType2 + 17);
         }

@@ -12,8 +12,8 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_PLAIN2_AND_PITCH;
-    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_EDGEUnk;
-    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_INNERUnk;
+    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_EDGE;
+    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_INNER;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005116E0
     int TileMapState::placePitchDitch(int playerID, int x, int y)
@@ -53,8 +53,8 @@ namespace Map {
             }
             SEC_RNG.nextRandomNumber2();
             this->LogicLayer[pitchDitch.tile] |= L_PLAIN2_AND_PITCH;
-            this->MiscDisplayLayer[pitchDitch.tile] &= ~MD_RUBBLE_INNERUnk;
-            this->MiscDisplayLayer[pitchDitch.tile] &= ~MD_RUBBLE_EDGEUnk;
+            this->MiscDisplayLayer[pitchDitch.tile] &= ~MD_RUBBLE_INNER;
+            this->MiscDisplayLayer[pitchDitch.tile] &= ~MD_RUBBLE_EDGE;
             this->ChangedLayer[pitchDitch.tile] = 2;
             return pitchDitchID;
         }

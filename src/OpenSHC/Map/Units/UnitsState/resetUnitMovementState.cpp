@@ -7,12 +7,12 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053E870
         void UnitsState::resetUnitMovementState(int unitID)
         {
-            int _wasPositionPending = this->units[unitID].unknownTestAgainst0_2;
+            int _wasPositionPending = this->units[unitID].isHidden;
             this->units[unitID].currentIndexInPathPlan = 0;
             this->units[unitID].tunnelerFinishedDigging = 0;
-            this->units[unitID].movementRelated = 8;
-            this->units[unitID].unknownTestAgainst0_2 = 0;
-            this->units[unitID].field_0xe8 = FALSE;
+            this->units[unitID].stepProgress = 8;
+            this->units[unitID].isHidden = 0;
+            this->units[unitID].enteredNextTile = FALSE;
             this->units[unitID].movementCooldown = 0;
             if (_wasPositionPending != 0) {
                 this->commitPendingUnitPosition(unitID);

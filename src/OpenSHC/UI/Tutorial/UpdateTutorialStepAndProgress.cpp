@@ -74,7 +74,7 @@ namespace UI {
             INT_00df5650 = 1;
             // "%s%s", "fx\\speech\\"
             OS::_sprintf(speechPath, s__s_s_005aa800, s_fx_speech__005a64cc,
-                DAT_MissionAestheticsDefinedData.field_0x41e4[DAT_TutorialCurrentStep][DAT_00df5558]);
+                DAT_MissionAestheticsDefinedData.tutorialSpeechFileNames[DAT_TutorialCurrentStep][DAT_00df5558]);
             if (OpenSHC::UI::Tutorial::FileExists(speechPath)) {
                 DAT_SoundSystemState.playAmbientStreamWithLoop(speechPath);
             }
@@ -86,7 +86,7 @@ namespace UI {
             && DAT_00df5558 < DAT_00df555c - 1) {
             if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SPEECH_1)
                 && !DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SPEECH_2)
-                && DAT_SoundSystemState.waveOutOpenUnk_0x8 && DAT_SoundSystemState.soundActiveUnk_0x0) {
+                && DAT_SoundSystemState.isWaveOutOpen && DAT_SoundSystemState.isSoundEnabled) {
                 UI::MenuItems::TutorialBox::MenuItemActionHandler_TutorialBox_Main(1);
             }
         }
@@ -98,7 +98,7 @@ namespace UI {
             if (fade >= 32) {
                 // "%s%s", "fx\\speech\\"
                 OS::_sprintf(speechPath, s__s_s_005aa800, s_fx_speech__005a64cc,
-                    DAT_MissionAestheticsDefinedData.field_0x41e4[DAT_TutorialCurrentStep][0]);
+                    DAT_MissionAestheticsDefinedData.tutorialSpeechFileNames[DAT_TutorialCurrentStep][0]);
                 if (OpenSHC::UI::Tutorial::FileExists(speechPath)) {
                     DAT_SoundSystemState.playAmbientStreamWithLoop(speechPath);
                 }
@@ -331,7 +331,7 @@ namespace UI {
                 char praisePath[32];
                 // "%s%s", "fx\\speech\\"
                 OS::_sprintf(praisePath, s__s_s_005aa800, s_fx_speech__005a64cc,
-                    DAT_MissionAestheticsDefinedData.field_0x41e4[DAT_00df556c++][0]);
+                    DAT_MissionAestheticsDefinedData.tutorialSpeechFileNames[DAT_00df556c++][0]);
                 DAT_SoundSystemState.playAmbientStreamWithLoop(praisePath);
                 if (DAT_00df556c > 39) {
                     DAT_00df556c = 36;

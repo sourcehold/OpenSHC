@@ -19,7 +19,7 @@ namespace Map {
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
                 && DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_KILLINGPIT) {
-                DAT_BuildingsState.buildings[buildingID].killingPitField = 0;
+                DAT_BuildingsState.buildings[buildingID].extraAnimationState2 = 0;
             }
         }
     }

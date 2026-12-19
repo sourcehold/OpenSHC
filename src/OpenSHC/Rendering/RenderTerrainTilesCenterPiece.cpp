@@ -39,7 +39,7 @@ void Rendering::RenderTerrainTilesCenterPiece()
                 mov edx, MAP_ROW
                 mul edx
                 add edi, eax
-                mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
+                mov DAT_WindowAndDirectDraw.tileBlitDestination, edi
                 mov eax, dword ptr [esi]
                 mov ebx, dword ptr [esi + 4]
                 mov ecx, dword ptr [esi + 8]
@@ -313,7 +313,7 @@ void Rendering::RenderTerrainTilesCenterPiece()
             mov edx, MAP_ROW
             mul edx
             add edi, eax
-            mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
+            mov DAT_WindowAndDirectDraw.tileBlitDestination, edi
             and ebx, 1
             cmp ebx, 0
             jne odd_row

@@ -39,7 +39,7 @@ namespace UI {
                 DAT_GameCore.switchToMenuView(Enums::MVT_MAP_EDITOR_LANDSCAPING, 0);
                 DAT_TileMapState.currentMapperCommand = Map::M_MAPPER_NULL;
                 DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
-                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
+                DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
             }
 
         }

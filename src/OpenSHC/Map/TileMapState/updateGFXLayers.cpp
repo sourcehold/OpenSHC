@@ -26,7 +26,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_HIGH;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_MEDIUM;
     using OpenSHC::Map::LogicHelpers::L2_SCRUB;
-    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DUNES;
     using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
     using OpenSHC::Map::LogicHelpers::L_DEFAULT_EARTH_OR_TEXTURE;
     using OpenSHC::Map::LogicHelpers::L_MARSH;
@@ -73,38 +73,39 @@ namespace Map {
             return;
         }
 
-        rotation = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
-        for (sectorRow = this->someIndex; sectorRow <= this->someLimit; sectorRow++) {
-            for (sectorColumn = this->someYLike; sectorColumn <= this->someYLikeLimit; sectorColumn++) {
+        rotation = DAT_PathFindingState.dirtyMinY % MC_MAP_SECTOR_SIZE;
+        for (sectorRow = this->dirtySectionMinRow; sectorRow <= this->dirtySectionMaxRow; sectorRow++) {
+            for (sectorColumn = this->dirtySectionMinColumn; sectorColumn <= this->dirtySectionMaxColumn;
+                sectorColumn++) {
                 if (DAT_TileMapState.mapping40x40[sectorRow][sectorColumn] != 0) {
                     tileRow = rotation;
                     rotation = 0;
                     for (; tileRow < MC_MAP_SECTOR_SIZE; tileRow++) {
-                        for (tileColumn = 0, this->DAT_SomeY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
-                            this->DAT_SomeX = sectorColumn * MC_MAP_SECTOR_SIZE;
-                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->DAT_SomeX++) {
-                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
+                        for (tileColumn = 0, this->scanTileY = sectorRow * MC_MAP_SECTOR_SIZE + tileRow,
+                            this->scanTileX = sectorColumn * MC_MAP_SECTOR_SIZE;
+                            tileColumn < MC_MAP_SECTOR_SIZE; tileColumn++, this->scanTileX++) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->scanTileX, this->scanTileY) == FALSE) {
                                 continue;
                             }
-                            this->DAT_SomeTile
-                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
-                            if ((this->LogicLayer[this->DAT_SomeTile] & L_DEFAULT_EARTH_OR_TEXTURE) == 0) {
+                            this->scanTile
+                                = DAT_ViewportRenderState.translateXYToTile(this->scanTileX, this->scanTileY);
+                            if ((this->LogicLayer[this->scanTile] & L_DEFAULT_EARTH_OR_TEXTURE) == 0) {
                                 continue;
                             }
-                            if (this->GfxLayer[this->DAT_SomeTile] != 0) {
+                            if (this->GfxLayer[this->scanTile] != 0) {
                                 continue;
                             }
-                            luminescence = this->LuminesenceLayer[this->DAT_SomeTile];
+                            luminescence = this->LuminesenceLayer[this->scanTile];
                             if (luminescence < 2) {
                                 luminescence = 2;
                             }
-                            macroSizeType = this->MacroLayer[this->DAT_SomeTile] & MLT_SIZE_MASK;
-                            macroMid = (this->MacroLayer[this->DAT_SomeTile] & MLT_PART_MASK) >> 6;
-                            macroTop = (this->MacroLayer[this->DAT_SomeTile] & MLT_VARIANT_MASK) >> 12;
+                            macroSizeType = this->MacroLayer[this->scanTile] & MLT_SIZE_MASK;
+                            macroMid = (this->MacroLayer[this->scanTile] & MLT_PART_MASK) >> 6;
+                            macroTop = (this->MacroLayer[this->scanTile] & MLT_VARIANT_MASK) >> 12;
                             macroTop &= 3;
-                            this->PillarGFXLayer[this->DAT_SomeTile] = *(int volatile*)&GMFirstPictureIndex[9];
+                            this->PillarGFXLayer[this->scanTile] = *(int volatile*)&GMFirstPictureIndex[9];
 
-                            if ((this->LogicLayer[this->DAT_SomeTile] & L_MARSH) != 0) {
+                            if ((this->LogicLayer[this->scanTile] & L_MARSH) != 0) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_4(1, L_MARSH)
                                 edgeBase = 1;
                                 cornerFrame = 3;
@@ -113,8 +114,8 @@ namespace Map {
                                 macroBase = 37;
                                 perLevel = 4;
                                 drawMode = 0;
-                            } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_EARTH_AND_STONES) != 0) {
-                                elevation = this->HeightLayer[this->DAT_SomeTile];
+                            } else if ((this->Logic2Layer[this->scanTile] & L2_EARTH_AND_STONES) != 0) {
+                                elevation = this->HeightLayer[this->scanTile];
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(2, L2_EARTH_AND_STONES)
                                 edgeBase = 153;
                                 cornerFrame = 155;
@@ -123,7 +124,7 @@ namespace Map {
                                 macroBase = 189;
                                 perLevel = 4;
                                 drawMode = 0;
-                            } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_OASIS_GRASS) != 0) {
+                            } else if ((this->Logic2Layer[this->scanTile] & L2_OASIS_GRASS) != 0) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(3, L2_OASIS_GRASS)
                                 edgeBase = 457;
                                 cornerFrame = 459;
@@ -132,8 +133,8 @@ namespace Map {
                                 macroBase = 493;
                                 perLevel = 4;
                                 drawMode = 0;
-                            } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_STONES_OR_DRIVEN_SANDUnk) != 0) {
-                                MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(4, L2_STONES_OR_DRIVEN_SANDUnk)
+                            } else if ((this->Logic2Layer[this->scanTile] & L2_STONES_OR_DUNES) != 0) {
+                                MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(4, L2_STONES_OR_DUNES)
                                 edgeBase = 609;
                                 cornerFrame = 611;
                                 flatFrame = 629;
@@ -141,7 +142,7 @@ namespace Map {
                                 macroBase = 645;
                                 perLevel = 4;
                                 drawMode = 0;
-                            } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_SCRUB) != 0) {
+                            } else if ((this->Logic2Layer[this->scanTile] & L2_SCRUB) != 0) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(5, L2_SCRUB)
                                 edgeBase = 761;
                                 cornerFrame = 763;
@@ -150,7 +151,7 @@ namespace Map {
                                 macroBase = 797;
                                 perLevel = 4;
                                 drawMode = 0;
-                            } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_THICK_SCRUB) != 0) {
+                            } else if ((this->Logic2Layer[this->scanTile] & L2_THICK_SCRUB) != 0) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(6, L2_SCRUB)
                                 edgeBase = 1193;
                                 cornerFrame = 1195;
@@ -159,7 +160,7 @@ namespace Map {
                                 macroBase = 1229;
                                 perLevel = 4;
                                 drawMode = 0;
-                            } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_PLATEAU_MEDIUM) != 0) {
+                            } else if ((this->Logic2Layer[this->scanTile] & L2_PLATEAU_MEDIUM) != 0) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(7, L2_PLATEAU_MEDIUM)
                                 edgeBase = 305;
                                 cornerFrame = 307;
@@ -168,7 +169,7 @@ namespace Map {
                                 macroBase = 341;
                                 perLevel = 4;
                                 drawMode = 2;
-                            } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_PLATEAU_HIGH) != 0) {
+                            } else if ((this->Logic2Layer[this->scanTile] & L2_PLATEAU_HIGH) != 0) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(8, L2_PLATEAU_HIGH)
                                 edgeBase = 305;
                                 cornerFrame = 307;
@@ -177,7 +178,7 @@ namespace Map {
                                 macroBase = 341;
                                 perLevel = 4;
                                 drawMode = 2;
-                            } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_BEACH) != 0) {
+                            } else if ((this->Logic2Layer[this->scanTile] & L2_BEACH) != 0) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(9, L2_BEACH)
                                 priorBitFlag = this->bitFlag;
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_4(10, L_SEA)
@@ -214,86 +215,82 @@ namespace Map {
                                 }
 
                                 if (drawMode == 1) {
-                                    this->GfxLayer[this->DAT_SomeTile] = 0;
+                                    this->GfxLayer[this->scanTile] = 0;
                                     for (partIndex = 0; partIndex < 4; partIndex++) {
-                                        if (DAT_TerrainDefinedData.TerrainEdgeGraphicLookup[partIndex].unk1
+                                        if (DAT_TerrainDefinedData.TerrainEdgeGraphicLookup[partIndex].neighbourMask
                                             == this->bitFlag) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + edgeBase
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + edgeBase
                                                 + ((luminescence - 2) * perLevel - 1)
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 1)
-                                                + DAT_TerrainDefinedData.TerrainEdgeGraphicLookup[partIndex].unk2;
+                                                + (this->RandomLayer[this->scanTile] & 1)
+                                                + DAT_TerrainDefinedData.TerrainEdgeGraphicLookup[partIndex]
+                                                      .frameOffset;
                                         }
                                     }
                                     for (partIndex = 4; partIndex < 8; partIndex++) {
-                                        if (DAT_TerrainDefinedData.TerrainEdgeGraphicLookup[partIndex].unk1
+                                        if (DAT_TerrainDefinedData.TerrainEdgeGraphicLookup[partIndex].neighbourMask
                                             == this->bitFlag) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + cornerFrame
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + cornerFrame
                                                 + ((luminescence - 2) * perLevel - 1)
-                                                + DAT_TerrainDefinedData.TerrainEdgeGraphicLookup[partIndex].unk2;
+                                                + DAT_TerrainDefinedData.TerrainEdgeGraphicLookup[partIndex]
+                                                      .frameOffset;
                                         }
                                     }
-                                    if (this->GfxLayer[this->DAT_SomeTile] == 0) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + flatFrame
+                                    if (this->GfxLayer[this->scanTile] == 0) {
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + flatFrame
                                             + ((luminescence - 2) * perLevel - 1)
-                                            + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                            + (this->RandomLayer[this->scanTile] & 3);
                                     }
                                 } else if (luminescence == 2) {
                                     if (this->bitFlag != 0) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + flatFrame
-                                            + (this->RandomLayer[this->DAT_SomeTile] & 7) - 1;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + flatFrame
+                                            + (this->RandomLayer[this->scanTile] & 7) - 1;
                                     } else {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + lowGfx
-                                            + (this->RandomLayer[this->DAT_SomeTile] & 7) - 1;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + lowGfx
+                                            + (this->RandomLayer[this->scanTile] & 7) - 1;
                                     }
                                 } else if (drawMode == 2) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + edgeBase
-                                        + ((luminescence - 3) * perLevel - 1)
-                                        + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + edgeBase
+                                        + ((luminescence - 3) * perLevel - 1) + (this->RandomLayer[this->scanTile] & 3);
                                 } else if (this->bitFlag != 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + edgeBase
-                                        + ((luminescence - 3) * perLevel - 1)
-                                        + (this->RandomLayer[this->DAT_SomeTile] & 1);
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + edgeBase
+                                        + ((luminescence - 3) * perLevel - 1) + (this->RandomLayer[this->scanTile] & 1);
                                 } else {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + cornerFrame
-                                        + ((luminescence - 3) * perLevel - 1)
-                                        + (this->RandomLayer[this->DAT_SomeTile] & 1);
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + cornerFrame
+                                        + ((luminescence - 3) * perLevel - 1) + (this->RandomLayer[this->scanTile] & 1);
                                 }
                             } else if (luminescence > 2) {
                                 if (drawMode == 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + cornerFrame
-                                        + ((luminescence - 3) * perLevel - 1)
-                                        + (this->RandomLayer[this->DAT_SomeTile] & 1);
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + cornerFrame
+                                        + ((luminescence - 3) * perLevel - 1) + (this->RandomLayer[this->scanTile] & 1);
                                 } else if (drawMode == 2) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + edgeBase
-                                        + ((luminescence - 3) * perLevel - 1)
-                                        + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + edgeBase
+                                        + ((luminescence - 3) * perLevel - 1) + (this->RandomLayer[this->scanTile] & 3);
                                 } else {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + lowGfx
-                                        + ((luminescence - 2) * perLevel - 1)
-                                        + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + lowGfx
+                                        + ((luminescence - 2) * perLevel - 1) + (this->RandomLayer[this->scanTile] & 3);
                                 }
                             } else if (macroSizeType == MLT_PLAIN) {
                                 if (drawMode == 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + lowGfx
-                                        + (this->RandomLayer[this->DAT_SomeTile] & 7) - 1;
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + lowGfx
+                                        + (this->RandomLayer[this->scanTile] & 7) - 1;
                                 } else {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + lowGfx
-                                        + (this->RandomLayer[this->DAT_SomeTile] & 3) - 1;
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + lowGfx
+                                        + (this->RandomLayer[this->scanTile] & 3) - 1;
                                 }
                             } else if (macroSizeType == MLT_MACRO_2X2) {
                                 macroMid = DAT_TerrainDefinedData
                                                .MacroLayerPartFrameOffsets[0][this->mapOrientation / 2][macroMid];
-                                this->GfxLayer[this->DAT_SomeTile]
+                                this->GfxLayer[this->scanTile]
                                     = GMFirstPictureIndex[55] + macroBase + macroMid + macroTop * 4 - 1;
                             } else if (macroSizeType == MLT_MACRO_3X3) {
                                 macroMid = DAT_TerrainDefinedData
                                                .MacroLayerPartFrameOffsets[1][this->mapOrientation / 2][macroMid];
-                                this->GfxLayer[this->DAT_SomeTile]
+                                this->GfxLayer[this->scanTile]
                                     = GMFirstPictureIndex[55] + macroBase + macroTop * 9 + macroMid + 15;
                             } else if (macroSizeType == MLT_MACRO_4X4) {
                                 macroMid = DAT_TerrainDefinedData
                                                .MacroLayerPartFrameOffsets[2][this->mapOrientation / 2][macroMid];
-                                this->GfxLayer[this->DAT_SomeTile]
+                                this->GfxLayer[this->scanTile]
                                     = GMFirstPictureIndex[55] + macroBase + macroTop * 16 + macroMid + 51;
                             }
                         }

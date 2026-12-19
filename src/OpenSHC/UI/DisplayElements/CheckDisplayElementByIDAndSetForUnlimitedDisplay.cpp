@@ -20,10 +20,10 @@ namespace UI {
             DisplayElement* const displayElement
                 = OpenSHC::UI::DisplayElements::FindDisplayElementWithID(displayElementID);
             if (displayElement != NULL) {
-                if (displayElement->elementStateUnk_0xc != elementState) {
+                if (displayElement->elementState_0xc != elementState) {
                     BOOL_RelatedToInitialGranaryAndKeepPlacement = FALSE;
                 }
-                displayElement->elementStateUnk_0xc = elementState;
+                displayElement->elementState_0xc = elementState;
                 displayElement->displayDuration_0x14 = -1;
             }
         }

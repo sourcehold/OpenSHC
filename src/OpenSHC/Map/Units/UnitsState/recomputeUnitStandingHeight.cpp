@@ -20,16 +20,16 @@ namespace Map {
             int _tile = this->units[unitID].tile;
             uint _logicFlags = DAT_TileMapState.LogicLayer[_tile]
                 & (LogicHelpers::L_STAIRS | LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_BUILDING
-                    | LogicHelpers::L_KEEP_NON_MANOR_HOUSE | LogicHelpers::L_UNKNOWN_WALL_RELATED);
+                    | LogicHelpers::L_KEEP_NON_MANOR_HOUSE | LogicHelpers::L_LOW_WALL);
             int _buildingID = DAT_TileMapState.BuildingLayer[_tile];
             this->units[unitID].buildingHeight = 0;
-            this->units[unitID].field_0x84 = 0;
+            this->units[unitID].offsetGraphicsHeight = 0;
             if (_logicFlags != 0) {
                 if ((_logicFlags & LogicHelpers::L_STAIRS) != 0) {
                     this->units[unitID].buildingHeight = 12;
                 } else if ((_logicFlags & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                     if (_buildingID != 0) {
-                        if (this->units[unitID].unknownCountdown_0x402 != 0) {
+                        if (this->units[unitID].gatePassageCountdown != 0) {
                             this->units[unitID].buildingHeight = -90;
                             if (this->units[unitID].terrainOrClimbHeight - 90 < 8) {
                                 this->units[unitID].buildingHeight = 0;
@@ -44,14 +44,14 @@ namespace Map {
                 } else if ((_logicFlags & LogicHelpers::L_BUILDING) != 0) {
                     this->units[unitID].buildingHeight = 2;
                 } else if ((_logicFlags & LogicHelpers::L_KEEP_NON_MANOR_HOUSE) != 0) {
-                    if (this->units[unitID].unknownCountdown_0x402 == 0
+                    if (this->units[unitID].gatePassageCountdown == 0
                         && this->units[unitID].unitType != OpenSHC::Map::Units::UT_S_TOWER) {
                         this->units[unitID].buildingHeight
                             = DAT_BuildingsState.getBuildingHeightForBuildingID(_buildingID);
                     }
-                    this->units[unitID].field_0x84 = DAT_BuildingsState.getBuildingHeightForBuildingID2(_buildingID);
-                    this->units[unitID].terrainOrClimbHeight
-                        = DAT_BuildingsState.buildings[_buildingID].terrainHeightUnk;
+                    this->units[unitID].offsetGraphicsHeight
+                        = DAT_BuildingsState.getOffsetGraphicsHeightForBuildingID(_buildingID);
+                    this->units[unitID].terrainOrClimbHeight = DAT_BuildingsState.buildings[_buildingID].terrainHeight;
                 }
             } else if (_buildingID != 0) {
                 if (DAT_BuildingsState.buildings[_buildingID].buildingType == OpenSHC::Map::Buildings::BT_DRAWBRIDGE) {
@@ -61,8 +61,8 @@ namespace Map {
                 this->units[unitID].terrainOrClimbHeight = DAT_TileMapState.HeightLayer[_tile];
                 this->units[unitID].wasOnStoneGate = 0;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x418 != 0) {
-                this->units[unitID].buildingHeight += DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x418;
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].ropeClimbProgress != 0) {
+                this->units[unitID].buildingHeight += DAT_UnitsState.units[DAT_CurrentUnitSlotID].ropeClimbProgress;
             }
         }
 

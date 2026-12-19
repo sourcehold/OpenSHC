@@ -36,8 +36,8 @@ namespace UI {
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_BarrackMenuClick(int unitType, ...)
         {
             EuroRecruitableState const permission
-                = OpenSHC::UI::MenuItems::BuildingAndStatusMenu::IsEuroUnitRecruitableUnk(unitType);
-            if (permission == OpenSHC::Map::Units::ERS_CAN_RECRUITUnk) {
+                = OpenSHC::UI::MenuItems::BuildingAndStatusMenu::GetEuroUnitRecruitState(unitType);
+            if (permission == OpenSHC::Map::Units::ERS_CAN_RECRUIT) {
                 if (DAT_UnitsState.euroRecruit(unitType,
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
@@ -46,13 +46,14 @@ namespace UI {
                     != 0) {
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = unitType;
                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_RECRUIT_UNIT);
-                    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrueUnk();
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_BUTTON_CLICK_01);
+                    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrue();
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_BUTTON_CLICK_01);
                     DWORD const now = timeGetTime();
                     // the unit's own voice line, unless the same unit was clicked less than 8 seconds ago; near the
                     // army limit the genie speaks instead, at most every 30 seconds
                     if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].armySize
-                                + DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].count_2
+                                + DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                    .pendingRecruitCount
                             >= DAT_GameState.mapAndTime.armySizeLimit * 9 / 10
                         && now - DWORD_00df3378 > 30000) {
                         if (DAT_GameCore.genieVoiceActive) {

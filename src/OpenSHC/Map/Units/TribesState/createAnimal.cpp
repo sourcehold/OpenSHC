@@ -36,7 +36,7 @@ namespace Map {
             }
             int const blockingTerrain = Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_BORDER
                 | Map::LogicHelpers::L_BORDER_EDGE | Map::LogicHelpers::L_ROCKY | Map::LogicHelpers::L_BUILDING
-                | Map::LogicHelpers::L_TREE | Map::LogicHelpers::L_RIVER | Map::LogicHelpers::L_CRENEL_VARIATIONUnk
+                | Map::LogicHelpers::L_TREE | Map::LogicHelpers::L_RIVER | Map::LogicHelpers::L_CRENEL_MERLON
                 | Map::LogicHelpers::L_FARM_FIELD_HOP | Map::LogicHelpers::L_FARM_FIELD_DAIRY
                 | Map::LogicHelpers::L_MOAT;
             int const logicTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;

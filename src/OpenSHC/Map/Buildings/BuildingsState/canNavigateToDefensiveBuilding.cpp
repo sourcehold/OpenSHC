@@ -44,13 +44,15 @@ namespace Map {
                     && this->buildings[buildingID].buildingType != BT_GATEHOUSESMALL) {
                     continue;
                 }
-                if (this->buildings[buildingID].someX == 0) {
+                if (this->buildings[buildingID].defensePointX == 0) {
                     continue;
                 }
                 int const toArea
-                    = (short)DAT_TileMapState.PathConnectionLayer
-                          [DAT_ViewportRenderState.translationMatrix[this->buildings[buildingID].someY].addXgetTile
-                              + this->buildings[buildingID].someX];
+                    = (short)DAT_TileMapState
+                          .PathConnectionLayer[DAT_ViewportRenderState
+                                                   .translationMatrix[this->buildings[buildingID].defensePointY]
+                                                   .addXgetTile
+                              + this->buildings[buildingID].defensePointX];
                 if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                         this->buildings[buildingID].owner, fromArea, toArea, 0)
                     != 0) {

@@ -37,7 +37,7 @@ namespace Synchrony {
         // through the global instance is needed for the match.
         // One row counter for both tile map loops: a counter per loop changes the stack slots.
         int row;
-        switch (this->somePacketSubTypeUnk) {
+        switch (this->resyncResumeCategory) {
         default:
             index = 0;
         case 0:
@@ -52,9 +52,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 0;
+                                this->resyncResumeCategory = 0;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -75,9 +75,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 1;
+                                this->resyncResumeCategory = 1;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -98,9 +98,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 2;
+                                this->resyncResumeCategory = 2;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -121,9 +121,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 3;
+                                this->resyncResumeCategory = 3;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -144,9 +144,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 4;
+                                this->resyncResumeCategory = 4;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -163,13 +163,13 @@ namespace Synchrony {
                             && this->HASH_Section1023[DAT_GameSynchronyState.currentPlayerSlotID][index]
                                 != this->HASH_Section1023[player][index]) {
                             this->DAT_GameCommandParam0 = index;
-                            this->queueCommand(Synchrony::GCT_SEND_RESYNC_UNKNOWN);
+                            this->queueCommand(Synchrony::GCT_SEND_RESYNC_MAP_AND_TIME_STATE);
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 5;
+                                this->resyncResumeCategory = 5;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -190,9 +190,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 6;
+                                this->resyncResumeCategory = 6;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -213,9 +213,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 7;
+                                this->resyncResumeCategory = 7;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -236,9 +236,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 8;
+                                this->resyncResumeCategory = 8;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -259,9 +259,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 9;
+                                this->resyncResumeCategory = 9;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -278,13 +278,13 @@ namespace Synchrony {
                             && this->HASH_Unknown2[DAT_GameSynchronyState.currentPlayerSlotID][index]
                                 != this->HASH_Unknown2[player][index]) {
                             this->DAT_GameCommandParam0 = index;
-                            this->queueCommand(Synchrony::GCT_SEND_RESYNC_UNKNOWN2);
+                            this->queueCommand(Synchrony::GCT_SEND_RESYNC_ZONE);
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 10;
+                                this->resyncResumeCategory = 10;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -308,9 +308,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 11;
+                                this->resyncResumeCategory = 11;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -335,10 +335,10 @@ namespace Synchrony {
                                 this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                                 sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                                 if (sentSize > this->resyncPacketBudget) {
-                                    this->somePacketSubTypeUnk = 12;
+                                    this->resyncResumeCategory = 12;
                                     this->resyncResumeOuterIndex = row;
                                     this->resyncResumeInnerIndex = entry + 1;
-                                    this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                    this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                     return;
                                 }
                                 break;
@@ -364,10 +364,10 @@ namespace Synchrony {
                                 this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                                 sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                                 if (sentSize > this->resyncPacketBudget) {
-                                    this->somePacketSubTypeUnk = 13;
+                                    this->resyncResumeCategory = 13;
                                     this->resyncResumeOuterIndex = row;
                                     this->resyncResumeInnerIndex = entry + 1;
-                                    this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                    this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                     return;
                                 }
                                 break;
@@ -390,9 +390,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 14;
+                                this->resyncResumeCategory = 14;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -413,9 +413,9 @@ namespace Synchrony {
                             this->currentPacketTotalSize += this->DAT_CurrentTransmitCommandPacketSize;
                             sentSize += this->DAT_CurrentTransmitCommandPacketSize;
                             if (sentSize > this->resyncPacketBudget) {
-                                this->somePacketSubTypeUnk = 15;
+                                this->resyncResumeCategory = 15;
                                 this->resyncResumeOuterIndex = index + 1;
-                                this->queueCommand(Synchrony::GCT_QUIT_MULTIPLAYERGAME);
+                                this->queueCommand(Synchrony::GCT_ANNOUNCE_RESYNC_BATCH);
                                 return;
                             }
                             break;
@@ -424,7 +424,7 @@ namespace Synchrony {
                 }
             }
         }
-        this->queueCommand(Synchrony::GCT_CHECK_GAME_SYNCUnk);
+        this->queueCommand(Synchrony::GCT_RESYNC_RESUME);
         // Setting the status through the global instance is needed for the match.
         DAT_GameSynchronyState.syncStatus = 3;
     }

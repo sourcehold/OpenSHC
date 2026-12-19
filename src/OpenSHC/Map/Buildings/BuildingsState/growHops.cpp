@@ -1,5 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
+#include "OpenSHC/Map/Units/States/UnitState_HopsFarmer.hpp"
+
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 
 namespace OpenSHC {
@@ -42,14 +44,16 @@ namespace Map {
             }
 
             if (growing >= 6) {
-                this->buildings[buildingID].farmGrowState = 5;
+                this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USHF_WALKING_TO_HARVEST;
                 return;
             }
             if (growing != 0 && ripe != 0) {
-                this->buildings[buildingID].farmGrowState = 5;
+                this->buildings[buildingID].farmerNextState = OpenSHC::Map::Units::States::USHF_WALKING_TO_HARVEST;
                 return;
             }
-            this->buildings[buildingID].farmGrowState = empty != 0 ? 3 : 2;
+            this->buildings[buildingID].farmerNextState = empty != 0
+                ? OpenSHC::Map::Units::States::USHF_WALKING_TO_PLANT
+                : OpenSHC::Map::Units::States::USHF_GOING_TO_WORKPLACE;
         }
 
     }

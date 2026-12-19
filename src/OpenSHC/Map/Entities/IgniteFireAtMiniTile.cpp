@@ -50,11 +50,11 @@ namespace Map {
             }
             int const fireID = DAT_EntityState.getFireEntityIDAtTile(tile);
             if (fireID) {
-                DAT_EntityState.entityArray[fireID].someTracker = 0;
-                if (two > DAT_EntityState.entityArray[fireID].fireParameter_0xb6) {
-                    DAT_EntityState.entityArray[fireID].fireParameter_0xb6 = (short)two;
+                DAT_EntityState.entityArray[fireID].firePhase_OR_flagState = 0;
+                if (two > DAT_EntityState.entityArray[fireID].fireStrength) {
+                    DAT_EntityState.entityArray[fireID].fireStrength = (short)two;
                 }
-                DAT_EntityState.entityArray[fireID].unknownAnimationFrameRelated = 0;
+                DAT_EntityState.entityArray[fireID].animationFrame = 0;
                 return 0;
             }
             if (buildingID) {
@@ -66,11 +66,11 @@ namespace Map {
             uint const entityID = DAT_EntityState.spawnProjectileEntity(
                 0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0, Map::Entities::ET_FIRE, 0);
             if (two >= 3 && !(DAT_TileMapState.RandomLayer[tile] & 3)) {
-                DAT_EntityState.spawnProjectileEntity(0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0,
-                    Map::Entities::EntityTypeInt__ET_EXPLOSION, 0);
+                DAT_EntityState.spawnProjectileEntity(
+                    0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0, Map::Entities::ET_EXPLOSION, 0);
             }
             if (entityID) {
-                DAT_EntityState.entityArray[entityID].fireParameter_0xb6 = (short)two;
+                DAT_EntityState.entityArray[entityID].fireStrength = (short)two;
                 DAT_EntityState.entityArray[entityID].fireIntensity = (short)fireIntensity;
             }
             return entityID;

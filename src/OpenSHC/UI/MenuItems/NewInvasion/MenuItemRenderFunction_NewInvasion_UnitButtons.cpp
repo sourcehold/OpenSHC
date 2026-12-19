@@ -107,11 +107,11 @@ namespace UI {
                                       .data.invasion.unitCountsPerUnitType[unitType];
             if (unitCount != 0) {
                 if (!DAT_ButtonCurrentlyInteracting) {
-                    DAT_TextManagerObject.renderNumberToScreen2(unitCount, DAT_ButtonX + DAT_ButtonW - 10,
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(unitCount, DAT_ButtonX + DAT_ButtonW - 10,
                         DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE,
                         0);
                 } else {
-                    DAT_TextManagerObject.renderNumberToScreen2(unitCount, DAT_ButtonX + DAT_ButtonW - 10,
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(unitCount, DAT_ButtonX + DAT_ButtonW - 10,
                         DAT_ButtonY + 7, OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
                         0);
                 }

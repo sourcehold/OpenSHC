@@ -25,8 +25,8 @@ namespace Map {
                 }
                 if (DAT_TroopValueState.attackInfo.spottedEnemyTiles[i].value == 100) {
                     BOOLEnum const shouldLightPitch = this->shouldLightPitchBasedOnTroopValue(tile,
-                        DAT_TroopValueState.attackInfo.pitchRelatedPlayerID,
-                        DAT_TroopValueState.attackInfo.playerID_0x2c850);
+                        DAT_TroopValueState.attackInfo.defendingPlayerID,
+                        DAT_TroopValueState.attackInfo.attackingPlayerID);
                     if (shouldLightPitch) {
                         this->giveLightPitchInstructionToUnitClosestToPitch(tile);
                     }

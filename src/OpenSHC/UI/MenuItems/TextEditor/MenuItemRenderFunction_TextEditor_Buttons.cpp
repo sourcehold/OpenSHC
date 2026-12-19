@@ -34,10 +34,10 @@ namespace UI {
         {
             switch (button) {
             case -1:
-                DAT_PencilRenderCore.renderUpDownButtonUnk(0, 0);
+                DAT_PencilRenderCore.renderScrollArrowButton(0, 0);
                 break;
             case -2:
-                DAT_PencilRenderCore.renderUpDownButtonUnk(1, 0);
+                DAT_PencilRenderCore.renderScrollArrowButton(1, 0);
                 return;
             case -4:
                 if (DAT_TextEditorState.helpSectionHistoryStack[0] != -1) {
@@ -96,116 +96,116 @@ namespace UI {
                 }
                 if (DAT_ButtonCurrentlyInteracting) {
                     DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
-                    DAT_PencilRenderCore.otherColorUnk_0x0 = COL_BLACK.shortValue;
+                    DAT_PencilRenderCore.boxColor_0x0 = COL_BLACK.shortValue;
                 } else {
                     DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_000000;
-                    DAT_PencilRenderCore.otherColorUnk_0x0 = COL_WHITE.shortValue;
+                    DAT_PencilRenderCore.boxColor_0x0 = COL_WHITE.shortValue;
                 }
                 DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
-                    DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.otherColorUnk_0x0);
+                    DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.boxColor_0x0);
                 switch (button) {
                 case -4:
                     // "Back"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_HELP, 1, DAT_ButtonX, DAT_ButtonY + 3,
-                        (TextAlignment)DAT_ButtonW, DAT_TextManagerObject.textColor, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_HELP, 1, DAT_ButtonX,
+                        DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW, DAT_TextManagerObject.textColor, 18, FALSE);
                     return;
                 case -5:
                     // "Exit"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_HELP, 2, DAT_ButtonX, DAT_ButtonY + 3,
-                        (TextAlignment)DAT_ButtonW, DAT_TextManagerObject.textColor, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_HELP, 2, DAT_ButtonX,
+                        DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW, DAT_TextManagerObject.textColor, 18, FALSE);
                     return;
                 case 1:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Symbols"
                         (char*)s_Symbols_005a5608, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 2:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "New Page"
                         (char*)s_New_Page_005a55fc, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 3:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Load"
                         (char*)s_Load_005a55f4, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 4:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Save"
                         (char*)s_Save_005a55ec, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 20:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "ScrSize"
                         (char*)s_ScrSize_005a55e4, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 5:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Pic"
                         (char*)s_Pic_005a55e0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 6:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Link"
                         (char*)s_Link_005a55d8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 7:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "\\Link"
                         (char*)s__Link_005a55d0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 8:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Font"
                         (char*)s_Font_005a55c8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 9:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Centre"
                         (char*)s_Centre_005a55c0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 10:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "\\Centre"
                         (char*)s__Centre_005a55b8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 11:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Colour"
                         (char*)s_Colour_005a55b0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 12:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "LinkClr"
                         (char*)s_LinkClr_005a55a8, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 13:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Sound"
                         (char*)s_Sound_005a55a0, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 14:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "String"
                         (char*)s_String_005a5598, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
                     return;
                 case 15:
-                    DAT_TextManagerObject.renderTextToScreen2(
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "Include"
                         (char*)s_Include_005a5590, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
@@ -215,7 +215,7 @@ namespace UI {
             case 31:
                 DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
                     DAT_ButtonH + DAT_ButtonY, COL_BLACK.shortValue);
-                switch (DAT_TextEditorState.field_0x23970) {
+                switch (DAT_TextEditorState.tokenAtCursor) {
                 case 1:
                     DAT_TextManagerObject.renderTextToScreen(
                         // "PIC"
@@ -285,19 +285,19 @@ namespace UI {
                 break;
             case 32:
                 if (DAT_ButtonCurrentlyInteracting) {
-                    DAT_PencilRenderCore.otherColorUnk_0x0 = COL_WHITE.shortValue;
+                    DAT_PencilRenderCore.boxColor_0x0 = COL_WHITE.shortValue;
                     DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
                 } else {
-                    DAT_PencilRenderCore.otherColorUnk_0x0 = COL_BLACK.shortValue;
+                    DAT_PencilRenderCore.boxColor_0x0 = COL_BLACK.shortValue;
                     DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_FFFFFF;
                 }
-                switch (DAT_TextEditorState.field_0x23970) {
+                switch (DAT_TextEditorState.tokenAtCursor) {
                 case 1:
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
-                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.otherColorUnk_0x0);
-                    DAT_TextManagerObject.renderTextToScreen2(
+                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.boxColor_0x0);
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         DAT_TextEditorState.graphicFileNames[DAT_TextEditorState
-                                .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]],
+                                .helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]],
                         DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT, DAT_TextManagerObject.textColor, 19,
                         FALSE);
                     return;
@@ -305,8 +305,8 @@ namespace UI {
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
                         DAT_ButtonH + DAT_ButtonY, COL_BLACK.shortValue);
                     DAT_TextManagerObject.renderTextToScreen(
-                        DAT_TextEditorState.getHelpSectionText(DAT_TextEditorState
-                                .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]),
+                        DAT_TextEditorState.getHelpFontName(
+                            DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]),
                         DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
                     return;
@@ -316,8 +316,8 @@ namespace UI {
                         DAT_ButtonH + DAT_ButtonY, COL_BLACK.shortValue);
                     DAT_TextManagerObject.renderTextToScreen(
                         DAT_UserHelpDefinedData
-                            .field_0x7a16c[DAT_TextEditorState
-                                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]]
+                            .helpColors[DAT_TextEditorState
+                                    .helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]]
                             .name_0x0,
                         DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_FFFFFF, 19, FALSE, 0);
@@ -325,10 +325,10 @@ namespace UI {
                 case 4:
                 case 14:
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
-                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.otherColorUnk_0x0);
-                    DAT_TextManagerObject.renderTextToScreen2(
+                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.boxColor_0x0);
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         DAT_UserHelpDefinedData.HelpSections[DAT_TextEditorState
-                                .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]],
+                                .helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]],
                         DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT, DAT_TextManagerObject.textColor, 19,
                         FALSE);
                     return;
@@ -338,19 +338,18 @@ namespace UI {
                     return;
                 case 11:
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
-                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.otherColorUnk_0x0);
-                    DAT_TextManagerObject.renderTextToScreen2(
+                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.boxColor_0x0);
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         DAT_TextEditorState.soundFileNames[DAT_TextEditorState
-                                .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1]],
+                                .helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1]],
                         DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT, DAT_TextManagerObject.textColor, 19,
                         FALSE);
                     return;
                 case 12:
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
-                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.otherColorUnk_0x0);
+                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.boxColor_0x0);
                     DAT_TextManagerObject.renderNumberToScreen(
-                        DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 1],
+                        DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 1],
                         DAT_ButtonX + 3, DAT_ButtonY + 3, OpenSHC::Text::TTA_LEFT, DAT_TextManagerObject.textColor, 19,
                         FALSE);
                 }
@@ -358,11 +357,9 @@ namespace UI {
             case 33:
                 DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
                     DAT_ButtonH + DAT_ButtonY, COL_BLACK.shortValue);
-                switch (DAT_TextEditorState.field_0x23970) {
+                switch (DAT_TextEditorState.tokenAtCursor) {
                 case 1:
-                    if (DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
-                        == 0) {
+                    if (DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2] == 0) {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
                     } else {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_FFFFFF;
@@ -378,14 +375,14 @@ namespace UI {
                 case 12:
                     if (DAT_ButtonCurrentlyInteracting) {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
-                        DAT_PencilRenderCore.otherColorUnk_0x0 = COL_WHITE.shortValue;
+                        DAT_PencilRenderCore.boxColor_0x0 = COL_WHITE.shortValue;
                     } else {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_FFFFFF;
-                        DAT_PencilRenderCore.otherColorUnk_0x0 = COL_BLACK.shortValue;
+                        DAT_PencilRenderCore.boxColor_0x0 = COL_BLACK.shortValue;
                     }
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
-                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.otherColorUnk_0x0);
-                    DAT_TextManagerObject.renderTextToScreen2(
+                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.boxColor_0x0);
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "PREV"
                         (char*)s_PREV_005a552c, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
@@ -394,11 +391,9 @@ namespace UI {
             case 34:
                 DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
                     DAT_ButtonH + DAT_ButtonY, COL_BLACK.shortValue);
-                switch (DAT_TextEditorState.field_0x23970) {
+                switch (DAT_TextEditorState.tokenAtCursor) {
                 case 1:
-                    if (DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
-                        == 1) {
+                    if (DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2] == 1) {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
                     } else {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_FFFFFF;
@@ -414,14 +409,14 @@ namespace UI {
                 case 12:
                     if (DAT_ButtonCurrentlyInteracting) {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
-                        DAT_PencilRenderCore.otherColorUnk_0x0 = COL_WHITE.shortValue;
+                        DAT_PencilRenderCore.boxColor_0x0 = COL_WHITE.shortValue;
                     } else {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_FFFFFF;
-                        DAT_PencilRenderCore.otherColorUnk_0x0 = COL_BLACK.shortValue;
+                        DAT_PencilRenderCore.boxColor_0x0 = COL_BLACK.shortValue;
                     }
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
-                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.otherColorUnk_0x0);
-                    DAT_TextManagerObject.renderTextToScreen2(
+                        DAT_ButtonH + DAT_ButtonY, DAT_PencilRenderCore.boxColor_0x0);
+                    DAT_TextManagerObject.renderTextToScreenNoBlend(
                         // "NEXT"
                         (char*)s_NEXT_005a5524, DAT_ButtonX, DAT_ButtonY + 3, (TextAlignment)DAT_ButtonW,
                         DAT_TextManagerObject.textColor, 19, FALSE);
@@ -430,11 +425,9 @@ namespace UI {
             case 35:
                 DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
                     DAT_ButtonH + DAT_ButtonY, COL_BLACK.shortValue);
-                switch (DAT_TextEditorState.field_0x23970) {
+                switch (DAT_TextEditorState.tokenAtCursor) {
                 case 1:
-                    if (DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
-                        == 2) {
+                    if (DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2] == 2) {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
                     } else {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_FFFFFF;
@@ -448,11 +441,9 @@ namespace UI {
             case 36:
                 DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
                     DAT_ButtonH + DAT_ButtonY, COL_BLACK.shortValue);
-                switch (DAT_TextEditorState.field_0x23970) {
+                switch (DAT_TextEditorState.tokenAtCursor) {
                 case 1:
-                    if (DAT_TextEditorState
-                            .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState.activeHelpHotspotIndex + 2]
-                        == 3) {
+                    if (DAT_TextEditorState.helpTextBuffer[DAT_TextEditorState.activeHelpHotspotIndex + 2] == 3) {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
                     } else {
                         DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_FFFFFF;

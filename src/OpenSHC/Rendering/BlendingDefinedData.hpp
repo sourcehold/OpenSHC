@@ -20,11 +20,11 @@ namespace Rendering {
         int DefaultPlayerSlotUnitColor[9]; // 0x00002714 length: 36
         int PlayerSlotUnitColor[9]; // 0x00002738 length: 36
         undefined1 padding_0x275c[160]; // 0x0000275C length: 160
-        int field_0x27fc[256]; // 0x000027FC length: 1024
-        int field_0x2bfc[128]; // 0x00002BFC length: 512
-        int field_0x2dfc[128]; // 0x00002DFC length: 512
+        int tilePixelOffsets[256]; // 0x000027FC length: 1024
+        int zoomedEvenRowPixelOffsets[128]; // 0x00002BFC length: 512
+        int zoomedOddRowPixelOffsets[128]; // 0x00002DFC length: 512
         pointer campaign_map_england[6]; // 0x00002FFC length: 24
-        int field_0x3014[55][8]; // 0x00003014 length: 1760
+        int menuOverlapRects[55][8]; // 0x00003014 length: 1760
 
     } BlendingDefinedData;
 #pragma pack(pop)

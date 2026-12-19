@@ -35,8 +35,7 @@ namespace UI {
                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 555, DAT_ButtonX, DAT_ButtonY);
             if (button == 23) {
                 // the lord's own face in its frame
-                DAT_TextureRenderCoreObject.drawBitmapFace(
-                    DAT_GameCore.lordIconUnk - 2, DAT_ButtonX + 4, DAT_ButtonY + 4);
+                DAT_TextureRenderCoreObject.drawBitmapFace(DAT_GameCore.lordIcon - 2, DAT_ButtonX + 4, DAT_ButtonY + 4);
                 DAT_TextureRenderCoreObject.renderGM(
                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 541, DAT_ButtonX, DAT_ButtonY);
                 return;
@@ -48,8 +47,8 @@ namespace UI {
             DAT_TextureRenderCoreObject.renderGM(
                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, imageID, DAT_ButtonX, DAT_ButtonY);
             // buttons 21 and 22 are the two lord types: the selected one is framed
-            if ((button == 21 && DAT_GameCore.selectedLordTypeUnk == 0)
-                || (button == 22 && DAT_GameCore.selectedLordTypeUnk == 1)) {
+            if ((button == 21 && DAT_GameCore.selectedLordType == 0)
+                || (button == 22 && DAT_GameCore.selectedLordType == 1)) {
                 DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 514,
                     DAT_ButtonX - 6, DAT_ButtonY - 6, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 513, 0);
             }

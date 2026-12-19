@@ -15,7 +15,7 @@ namespace Game {
             typedef enum LeaderBoardSortColumn {
 
                 LBSC_UNKNOWN_0 = 0, // 0x00000000
-                LBSC_UNKNOWN_1 = 1, // 0x00000001
+                LBSC_SCORE = 1, // 0x00000001
                 LBSC_MISSION = 2, // 0x00000002
                 LBSC_DURATION = 3, // 0x00000003
                 LBSC_DATE = 4 // 0x00000004

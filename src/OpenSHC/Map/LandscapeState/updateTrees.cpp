@@ -33,9 +33,9 @@ namespace Map {
         if (DAT_GameCore.gameMode_2 == Game::GM_EDITOR) {
             updateStages = FALSE;
         }
-        this->field_0x0 = 0;
-        if (DAT_TileMapState.refreshRelatedOne == 0 || DAT_TileMapState.flatViewToggleValue1 != 0) {
-            this->field_0x0 = 1;
+        this->hideTrees = 0;
+        if (DAT_TileMapState.isViewFullyRaised == 0 || DAT_TileMapState.flatViewToggleValue1 != 0) {
+            this->hideTrees = 1;
         }
         DAT_GameState.mapAndTime.newOrganisms = 0;
         this->DAT_TotalOrganisms = 0;
@@ -47,11 +47,10 @@ namespace Map {
                 this->trees[DAT_CurrentTreeID].state = 2;
                 break;
             case 4:
-                if (this->field_0x0 != 0) {
-                    this->trees[DAT_CurrentTreeID].animationFrameUnk = 0;
+                if (this->hideTrees != 0) {
+                    this->trees[DAT_CurrentTreeID].spriteFrame = 0;
                 } else {
-                    this->trees[DAT_CurrentTreeID].animationFrameUnk
-                        = this->trees[DAT_CurrentTreeID].animationFrame2Unk;
+                    this->trees[DAT_CurrentTreeID].spriteFrame = this->trees[DAT_CurrentTreeID].animationFrame2Unk;
                 }
                 break;
             case 3:
@@ -61,22 +60,22 @@ namespace Map {
             default: {
                 this->DAT_TotalOrganisms += 1;
                 if ((this->trees[DAT_CurrentTreeID].yPosition & 0x1f) >= this->wind.countdown) {
-                    this->trees[DAT_CurrentTreeID].one = this->wind.value;
+                    this->trees[DAT_CurrentTreeID].windLevel = this->wind.value;
                 }
-                if (this->trees[DAT_CurrentTreeID].one == 3 && this->trees[DAT_CurrentTreeID].zeroUpTo2 == 0) {
-                    this->trees[DAT_CurrentTreeID].zeroUpTo2 = 1;
+                if (this->trees[DAT_CurrentTreeID].windLevel == 3 && this->trees[DAT_CurrentTreeID].fellState == 0) {
+                    this->trees[DAT_CurrentTreeID].fellState = 1;
                     this->trees[DAT_CurrentTreeID].animationFrameIndex = 1;
-                    this->trees[DAT_CurrentTreeID].field_0x14 = DAT_00ed31a0;
+                    this->trees[DAT_CurrentTreeID].lastAnimationAdvanceTime = DAT_00ed31a0;
                 }
-                if ((int)(DAT_00ed31a0 - this->trees[DAT_CurrentTreeID].field_0x14)
-                    >= this->trees[DAT_CurrentTreeID].treeTypeRelated2) {
-                    this->trees[DAT_CurrentTreeID].field_0x14 = DAT_00ed31a0;
-                    if (this->trees[DAT_CurrentTreeID].one != 0) {
+                if ((int)(DAT_00ed31a0 - this->trees[DAT_CurrentTreeID].lastAnimationAdvanceTime)
+                    >= this->trees[DAT_CurrentTreeID].animationFrameInterval) {
+                    this->trees[DAT_CurrentTreeID].lastAnimationAdvanceTime = DAT_00ed31a0;
+                    if (this->trees[DAT_CurrentTreeID].windLevel != 0) {
                         this->trees[DAT_CurrentTreeID].animationFrameIndex += 1;
                     }
                 }
-                if (this->trees[DAT_CurrentTreeID].rng200till300 != 0) {
-                    this->trees[DAT_CurrentTreeID].rng200till300 -= 1;
+                if (this->trees[DAT_CurrentTreeID].crowCooldown != 0) {
+                    this->trees[DAT_CurrentTreeID].crowCooldown -= 1;
                 }
                 if (updateStages) {
                     // createTree inside updateTreeStage overwrites the current tree ID
@@ -85,12 +84,12 @@ namespace Map {
                     DAT_CurrentTreeID = savedTreeID;
                 }
                 DAT_OrganismDefinedData.UpdateTree[this->trees[DAT_CurrentTreeID].treeType]();
-                if (this->trees[DAT_CurrentTreeID].field_0x98 != 0) {
+                if (this->trees[DAT_CurrentTreeID].burningCountdown != 0) {
                     if (this->trees[DAT_CurrentTreeID].treeType != Trees::TT_TREE_APPLE) {
                         DAT_GameState.mapAndTime.burningTreeCount += 1;
                     }
-                    if (this->trees[DAT_CurrentTreeID].field_0x98 > 1) {
-                        this->trees[DAT_CurrentTreeID].field_0x98 -= 1;
+                    if (this->trees[DAT_CurrentTreeID].burningCountdown > 1) {
+                        this->trees[DAT_CurrentTreeID].burningCountdown -= 1;
                     }
                 }
                 break;

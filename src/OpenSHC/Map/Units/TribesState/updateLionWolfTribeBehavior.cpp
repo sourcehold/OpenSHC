@@ -20,28 +20,28 @@ namespace Map {
         void TribesState::updateLionWolfTribeBehavior(int tribeID)
         {
             BOOLEnum const noTunnelers = this->isTribeFreeOfTunnelingUnits(tribeID, this->tribes[tribeID].uid);
-            ++this->tribes[tribeID].unknownCounter01;
-            this->tribes[tribeID].unkIsAnimalTribe = TRUE;
-            if (this->tribes[tribeID].unknownCounter01 >= 8000) {
-                this->tribes[tribeID].unknownCounter01 = 4000;
+            ++this->tribes[tribeID].hungerCounter;
+            this->tribes[tribeID].isAnimalTribe = TRUE;
+            if (this->tribes[tribeID].hungerCounter >= 8000) {
+                this->tribes[tribeID].hungerCounter = 4000;
             }
-            ushort const countdown = this->tribes[tribeID].countdown;
+            ushort const countdown = this->tribes[tribeID].recentlyAttackedCountdown;
             if (countdown != 0) {
                 if (countdown == 100) {
-                    this->setStateForAllTribeUnits(tribeID, Map::Units::States::US_UNKNOWN_208);
-                    this->tribes[tribeID].unknownBool01 = TRUE;
+                    this->setStateForAllTribeUnits(tribeID, Map::Units::States::US_STOP_WALKING);
+                    this->tribes[tribeID].isEnraged = TRUE;
                 }
                 return;
             }
             if (noTunnelers && this->spawnDeerLionOrRabbit(tribeID, 500, Map::Units::UT_LIONSHWOLF)) {
                 this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_GIVEN;
-                this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                this->tribes[tribeID].behaviorTickCounter = 0;
                 return;
             }
             ushort const moveOrder = this->tribes[tribeID].initialMoveOrderGiven;
             if (moveOrder == Map::Units::Enums::TIMS_NOT_GIVEN) {
                 int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
-                this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                this->tribes[tribeID].behaviorTickCounter = 0;
                 this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_ROAMING;
                 this->giveTribeMoveInstruction(tribeID, DAT_UnitsState.units[targetUnitID].x,
                     DAT_UnitsState.units[targetUnitID].y, 0, 0, Map::Units::Instructions::UMSE_0);
@@ -49,7 +49,7 @@ namespace Map {
                 return;
             }
             if (moveOrder == Map::Units::Enums::TIMS_GIVEN) {
-                this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                this->tribes[tribeID].behaviorTickCounter = 0;
                 this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_ROAMING;
                 DAT_WildlifeState.findAndSetNewRallyPointForDeerAndLions(tribeID, 2, 0);
                 this->standUpAllTribeUnits(tribeID);
@@ -66,17 +66,17 @@ namespace Map {
                 return;
             }
             if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
-                this->tribes[tribeID].unknownCounter01 = 0;
+                this->tribes[tribeID].hungerCounter = 0;
                 return;
             }
             if (this->tribes[tribeID].tribeBehaviorType == 0) {
-                if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter++ == 0) {
+                if (this->tribes[tribeID].behaviorTickCounter++ == 0) {
                     DAT_WildlifeState.findAndSetNewRallyPointForDeerAndLions(tribeID, 2, 0);
                     if (this->tribes[tribeID].rallyPointCount > 0) {
                         this->standUpAllTribeUnits(tribeID);
                         this->applyLadderDestructionToTribeUnits(tribeID);
                     }
-                } else if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 150) {
+                } else if (this->tribes[tribeID].behaviorTickCounter == 150) {
                     if (this->tribes[tribeID].unknownBool02 == 0) {
                         short const lastRallyPoint = this->tribes[tribeID].rallyPointCount;
                         if (lastRallyPoint > 0) {
@@ -87,13 +87,13 @@ namespace Map {
                     }
                 } else if (noTunnelers) {
                     this->tribes[tribeID].tribeBehaviorType = Map::Units::STBT_1;
-                    this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                    this->tribes[tribeID].behaviorTickCounter = 0;
                 }
             } else if (this->tribes[tribeID].tribeBehaviorType == Map::Units::STBT_1) {
-                ++this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
-                if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 300) {
+                ++this->tribes[tribeID].behaviorTickCounter;
+                if (this->tribes[tribeID].behaviorTickCounter == 300) {
                     this->tribes[tribeID].tribeBehaviorType = 0;
-                    this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                    this->tribes[tribeID].behaviorTickCounter = 0;
                 }
             }
         }

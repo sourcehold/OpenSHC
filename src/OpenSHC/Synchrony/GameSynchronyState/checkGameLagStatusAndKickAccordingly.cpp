@@ -26,7 +26,7 @@ namespace Synchrony {
                             DAT_GameSynchronyState.DAT_GameCommandParam0 = _player;
                             DAT_GameSynchronyState.DAT_GameCommandParam1 = 63;
                             DAT_GameSynchronyState.queueCommand(Synchrony::GCT_LEAVE_GAME);
-                            this->receivedSyncStatusByPlayerUnk[_player] = 2;
+                            this->resyncStagePerPlayer[_player] = 2;
                         }
                     }
                     break;

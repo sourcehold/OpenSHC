@@ -15,8 +15,8 @@ namespace UI {
             if (this->unknownMemPtr_1_0x80 != NULL) {
                 OS::_free_base(this->unknownMemPtr_1_0x80);
             }
-            if (this->address2 != NULL) {
-                OS::_free_base(this->address2);
+            if (this->bitmapBuffer != NULL) {
+                OS::_free_base(this->bitmapBuffer);
             }
             if (this->bitmapsFaces_0x94 != NULL) {
                 OS::_free_base(this->bitmapsFaces_0x94);

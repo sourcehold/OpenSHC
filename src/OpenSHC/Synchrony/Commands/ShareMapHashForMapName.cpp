@@ -64,7 +64,7 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.isHost) {
             return;
         }
-        strcpy(DAT_GameSynchronyState.unknownMapName_01, mapName);
+        strcpy(DAT_GameSynchronyState.mapNameToReceive, mapName);
         // ".map"
         strcat(mapName, S__MAP_005A2294);
         DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, mapName);
@@ -76,7 +76,7 @@ namespace Synchrony {
         }
         // parameter 0 is the flag StartSendingMapFile reads: this machine has the map
         DAT_GameSynchronyState.DAT_GameCommandParam0 = 1;
-        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
+        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_START_SENDING_MAP_FILE);
     }
 
 }

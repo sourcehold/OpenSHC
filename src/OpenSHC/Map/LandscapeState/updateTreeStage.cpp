@@ -46,13 +46,13 @@ namespace Map {
         if (treeType >= 5 && treeType <= 19) {
             return;
         }
-        if (this->trees[treeID].zeroUpTo2 != 0) {
+        if (this->trees[treeID].fellState != 0) {
             return;
         }
-        if (this->trees[treeID].stageRelated1 < (short)this->trees[treeID].stageRelated2) {
+        if (this->trees[treeID].health < (short)this->trees[treeID].maxHealth) {
             return;
         }
-        if (!this->field_0x4) {
+        if (!this->isTreeGrowthEnabled) {
             return;
         }
         if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
@@ -64,7 +64,7 @@ namespace Map {
             return;
         }
         this->trees[treeID].stage++;
-        this->setTreeStageRelatedValues(treeID, this->trees[treeID].stage);
+        this->resetTreeWoodAndHealthForStage(treeID, this->trees[treeID].stage);
         if (this->trees[treeID].stage >= 6) {
             this->trees[treeID].state = 3;
             return;

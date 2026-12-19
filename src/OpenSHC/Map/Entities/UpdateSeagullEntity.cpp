@@ -18,13 +18,13 @@ namespace Map {
             return;
         }
         if (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2 < 0) {
-            DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 3;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame = 3;
         }
-        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated >= 8) {
-            DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 0;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame >= 8) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame = 0;
         }
         DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
-            = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated + 1
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame + 1
             + DAT_EntityState.entityArray[DAT_CurrentEntityID].screenDirection * 8;
         DAT_EntityState.entityArray[DAT_CurrentEntityID].imageID
             = DAT_EntityState.entityArray[DAT_CurrentEntityID].screenDirection + 129;

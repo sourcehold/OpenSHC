@@ -49,9 +49,9 @@ namespace AI {
             }
         }
 
-        for (int someUnitTypeIndex = 0; someUnitTypeIndex < countof(DAT_SkirmishDefinedData.SomeAIUnitTypeArray);
+        for (int someUnitTypeIndex = 0; someUnitTypeIndex < countof(DAT_SkirmishDefinedData.aivUnitTypeUnitTypes);
             someUnitTypeIndex++) {
-            if (DAT_SkirmishDefinedData.SomeAIUnitTypeArray[someUnitTypeIndex] == effectiveUnitType) {
+            if (DAT_SkirmishDefinedData.aivUnitTypeUnitTypes[someUnitTypeIndex] == effectiveUnitType) {
                 return (AIVUnitType)someUnitTypeIndex;
             }
         }

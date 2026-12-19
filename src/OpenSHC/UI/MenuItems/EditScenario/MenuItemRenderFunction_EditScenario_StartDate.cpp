@@ -42,10 +42,10 @@ namespace UI {
                 default:
                     // any other button shows its own scenario text, centred unless the button has no width
                     if (DAT_ButtonW == 0) {
-                        DAT_TextManagerObject.renderText2(DE::SHCDE::TEXT_SCENARIO, button, DAT_ButtonX,
-                            DAT_ButtonY + 6, Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(DE::SHCDE::TEXT_SCENARIO, button,
+                            DAT_ButtonX, DAT_ButtonY + 6, Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, FALSE);
                     } else {
-                        DAT_TextManagerObject.renderText2(DE::SHCDE::TEXT_SCENARIO, button,
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(DE::SHCDE::TEXT_SCENARIO, button,
                             DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, Text::TTA_CENTER,
                             Rendering::Colors::COL_CCFAFF, 18, FALSE);
                     }

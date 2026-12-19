@@ -10,7 +10,7 @@ namespace Text {
         int fontSize, BOOLEnum keepXOffset, int blendStrength)
     {
         if (keepXOffset == FALSE) {
-            this->currentXOffset_0x0 = 0;
+            this->currentXOffset = 0;
         }
         if (text == NULL) {
             return;
@@ -21,9 +21,9 @@ namespace Text {
         } else if (alignmentOrCenterWidth < 0) {
             xPos -= textWidth;
         } else {
-            xPos += this->currentXOffset_0x0;
+            xPos += this->currentXOffset;
         }
-        this->currentXOffset_0x0 += textWidth;
+        this->currentXOffset += textWidth;
         this->fontSizeClassArray[fontSize].renderText(text, strlen(text), xPos, yPos, color, blendStrength);
     }
 

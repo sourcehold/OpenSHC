@@ -45,20 +45,20 @@ namespace Map {
             if (this->units[unitID].tunnelerFinishedDigging == 5) {
                 this->setupUnitSharingCurrentTilePosition(unitID);
                 this->commitPendingUnitPosition(unitID);
-                this->units[unitID].field_0x58 = 0;
+                this->units[unitID].faceViewer = 0;
                 return FALSE;
             }
             if (this->units[unitID].tunnelerFinishedDigging != 4 && this->units[unitID].tunnelerFinishedDigging != 2) {
-                this->units[unitID].movementRelated = 8;
+                this->units[unitID].stepProgress = 8;
                 this->updateMicroPosition(unitID);
                 if (this->units[unitID].climbDataID != 0 && !this->updateClimbing(unitID)) {
-                    this->setDestinationForUnit(
-                        unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
+                    this->setDestinationForUnit(unitID, this->units[unitID].requestedDestinationX,
+                        this->units[unitID].requestedDestinationY, 0);
                     this->changeDestinationByLeftover(unitID);
                 }
                 return FALSE;
             }
-            this->units[unitID].field_0x58 = 0;
+            this->units[unitID].faceViewer = 0;
             if (this->units[unitID].moveInstructionSpeedDelayTracker != 0) {
                 --this->units[unitID].moveInstructionSpeedDelayTracker;
             }
@@ -67,37 +67,38 @@ namespace Map {
             } else {
                 this->units[unitID].moveDelay = 0;
             }
-            speedCategory += this->units[unitID].field_0x3d2;
+            speedCategory += this->units[unitID].meleeAttackPending;
             for (int _step = 0; _step <= speedCategory; ++_step) {
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x32d == 1) {
-                    if (this->units[DAT_CurrentUnitSlotID].field_0x37e <= 3
-                        || this->units[DAT_CurrentUnitSlotID].field_0x37e >= 12) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].hopMovementType == 1) {
+                    if (this->units[DAT_CurrentUnitSlotID].loopFrame16 <= 3
+                        || this->units[DAT_CurrentUnitSlotID].loopFrame16 >= 12) {
                         continue;
                     }
-                } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x32d == 2) {
-                    if (this->units[DAT_CurrentUnitSlotID].field_0x37e <= 4) {
+                } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].hopMovementType == 2) {
+                    if (this->units[DAT_CurrentUnitSlotID].loopFrame16 <= 4) {
                         continue;
                     }
-                    if (this->units[DAT_CurrentUnitSlotID].field_0x37e >= 10) {
-                        if (this->units[DAT_CurrentUnitSlotID].field_0x37e >= 12) {
-                            this->units[DAT_CurrentUnitSlotID].field_0x37e = 3;
+                    if (this->units[DAT_CurrentUnitSlotID].loopFrame16 >= 10) {
+                        if (this->units[DAT_CurrentUnitSlotID].loopFrame16 >= 12) {
+                            this->units[DAT_CurrentUnitSlotID].loopFrame16 = 3;
                         }
                         continue;
                     }
                 }
-                this->units[unitID].field_0xe8 = 0;
-                ++this->units[unitID].movementRelated;
-                if (this->units[unitID].movementRelated >= 8) {
+                this->units[unitID].enteredNextTile = 0;
+                ++this->units[unitID].stepProgress;
+                if (this->units[unitID].stepProgress >= 8) {
                     short _pathIndex = this->units[unitID].currentIndexInPathPlan;
-                    if (_pathIndex >= this->units[unitID].totalSizeOfPathPlan && this->units[unitID].field_0x3f4 == 0) {
+                    if (_pathIndex >= this->units[unitID].totalSizeOfPathPlan
+                        && this->units[unitID].blockedWaitCountdown == 0) {
                         this->units[unitID].movementCooldown = 0;
                         this->units[unitID].tunnelerFinishedDigging = 0;
-                        this->units[unitID].movementRelated = 8;
-                        this->units[unitID].destinationX_2Unk = this->units[unitID].x;
-                        this->units[unitID].destinationY_2Unk = this->units[unitID].y;
+                        this->units[unitID].stepProgress = 8;
+                        this->units[unitID].requestedDestinationX = this->units[unitID].x;
+                        this->units[unitID].requestedDestinationY = this->units[unitID].y;
                         return FALSE;
                     }
-                    this->units[unitID].movementRelated = 0;
+                    this->units[unitID].stepProgress = 0;
                     uint _direction = (char)this->units[unitID].pathPlanStart[_pathIndex / 2];
                     if ((_pathIndex & 1) != 0) {
                         _direction = (int)_direction >> 4;
@@ -105,12 +106,12 @@ namespace Map {
                         _direction &= 0xf;
                     }
                     this->units[unitID].facingDirection = _direction;
-                    if (this->units[unitID].field_0x3f4 == 0) {
+                    if (this->units[unitID].blockedWaitCountdown == 0) {
                         this->units[unitID].currentIndexInPathPlan = _pathIndex + 1;
                     }
-                    if (this->units[unitID].field_0x3d2 != 0) {
+                    if (this->units[unitID].meleeAttackPending != 0) {
                         this->saveUnitStateBeforeInterruption(unitID);
-                        this->units[unitID].movementRelated = 8;
+                        this->units[unitID].stepProgress = 8;
                         this->units[unitID].lookForEnemy = 0;
                         this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MELEE_ATTACK;
                         this->units[unitID].SA = 0;
@@ -118,18 +119,18 @@ namespace Map {
                         return FALSE;
                     }
                     if (this->units[unitID].moveRelatedFlag != 1) {
-                        if (this->units[unitID].field_0x3f4 != 0
+                        if (this->units[unitID].blockedWaitCountdown != 0
                             || !DAT_PathFindingState.doMoveFromTileToTile(unitID, this->units[unitID].tile,
                                 this->units[unitID].y, _direction, this->units[unitID].moveRelatedFlag,
                                 this->units[unitID].cannotClimb)) {
-                            this->units[unitID].movementRelated = 8;
-                            if (this->units[unitID].field_0x3f4 > 0) {
-                                --this->units[unitID].field_0x3f4;
-                                if (this->units[unitID].field_0x3f4 > 0) {
+                            this->units[unitID].stepProgress = 8;
+                            if (this->units[unitID].blockedWaitCountdown > 0) {
+                                --this->units[unitID].blockedWaitCountdown;
+                                if (this->units[unitID].blockedWaitCountdown > 0) {
                                     return FALSE;
                                 }
                             }
-                            ++this->unknownInitially0_01;
+                            ++this->blockedMoveCounter;
                             int _destinationY = this->units[unitID].destinationYPosition;
                             int _destinationX = this->units[unitID].destinationXPosition;
                             /* an invalid destination keeps area 0 and is handled as an unreachable one */
@@ -182,7 +183,7 @@ namespace Map {
                             if (!DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                                     this->units[unitID].destinationXPosition, this->units[unitID].destinationYPosition,
                                     0)) {
-                                this->units[unitID].field_0x3f4 = 40;
+                                this->units[unitID].blockedWaitCountdown = 40;
                                 return FALSE;
                             }
                             this->changeDestinationByLeftover(unitID);
@@ -190,8 +191,8 @@ namespace Map {
                         }
                         DAT_LandscapeState.spawnCrowFromNearbyTree(unitID);
                     }
-                    this->units[unitID].currentTilePosition_2Unk = this->units[unitID].tile;
-                    this->units[unitID].nextTileUnk
+                    this->units[unitID].stepStartTile = this->units[unitID].tile;
+                    this->units[unitID].nextTile
                         = DAT_TileMapState.directionTranslationMatrix[this->units[unitID].y][_direction]
                         + this->units[unitID].tile;
                     this->units[unitID].mimicCurrentXPosition
@@ -202,9 +203,9 @@ namespace Map {
                         + this->units[unitID].y;
                     this->units[unitID].microXPosition = this->units[unitID].x * 8 + 4;
                     this->units[unitID].microYPosition = this->units[unitID].y * 8 + 4;
-                } else if (this->units[unitID].movementRelated
+                } else if (this->units[unitID].stepProgress
                     >= DAT_UnitPropertiesDefinedData.field_0x119cc[this->units[unitID].facingDirection]) {
-                    this->units[unitID].field_0xe8 = 1;
+                    this->units[unitID].enteredNextTile = 1;
                 }
                 this->setupUnitSharingCurrentTilePosition(unitID);
                 switch (this->units[unitID].facingDirection) {
@@ -233,7 +234,7 @@ namespace Map {
                     --this->units[unitID].microXPosition;
                 }
                 this->commitPendingUnitPosition(unitID);
-                if (this->units[unitID].field_0xe8) {
+                if (this->units[unitID].enteredNextTile) {
                     this->updateMicroPosition(unitID);
                     DAT_BuildingsState.processDamageFromKillingPit(unitID);
                     int const _buildingID = DAT_TileMapState.BuildingLayer[DAT_UnitsState.units[unitID].tile];
@@ -246,9 +247,9 @@ namespace Map {
                         }
                     }
                 } else {
-                    this->adjustUnitMapOrientationRelatedPositionBasedOnMapOrientationCorrectedFacingDirection(unitID);
+                    this->stepMicroPositionAlongFacingDirection(unitID);
                 }
-                this->units[unitID].field_0xe8 = 0;
+                this->units[unitID].enteredNextTile = 0;
                 DAT_UnitsState.updateUnitFadeAndVisibilityNearStructures(unitID);
             }
             return TRUE;

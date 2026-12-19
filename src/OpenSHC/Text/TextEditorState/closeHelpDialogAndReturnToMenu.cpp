@@ -29,11 +29,11 @@ namespace Text {
             }
             if (this->customHelpTextPointer) {
                 if (!this->isCustomHelpTextWide) {
-                    DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(this->customHelpTextPointer,
-                        this->DAT_PointerToTemporaryTextMemory, this->customHelpTextBufferSize);
+                    DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(
+                        this->customHelpTextPointer, this->helpTextBuffer, this->customHelpTextBufferSize);
                 } else {
-                    OS::_wcsncpy((wchar_t*)this->customHelpTextPointer, this->DAT_PointerToTemporaryTextMemory,
-                        this->customHelpTextBufferSize);
+                    OS::_wcsncpy(
+                        (wchar_t*)this->customHelpTextPointer, this->helpTextBuffer, this->customHelpTextBufferSize);
                 }
             }
             DAT_MenuView_TriggerPrepare = TRUE;

@@ -45,11 +45,11 @@ namespace Synchrony {
         if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION || DAT_GameState.mapAndTime.gameOver != FALSE) {
             return;
         }
-        if (DAT_GameCore.unknownAlwaysZero != 0) {
-            DAT_GameCore.unknownAlwaysZero = 0;
+        if (DAT_GameCore.forceCurrentPlayerWin != 0) {
+            DAT_GameCore.forceCurrentPlayerWin = 0;
             for (player = 1; player < 9; ++player) {
                 DAT_GameState.mapAndTime.playerIsAlive[player] = 0;
-                DAT_GameState.playerDataArray[player].playerDeathRelated = 1;
+                DAT_GameState.playerDataArray[player].gameEndState = 1;
             }
             DAT_GameState.mapAndTime.gameOver = TRUE;
             DAT_GameState.mapAndTime.gameOverTime = timeGetTime();
@@ -91,14 +91,14 @@ namespace Synchrony {
             won[player] = 0;
         }
         if (defeatedTeams >= activeTeams - 1) {
-            DAT_GameCore.unknownAlwaysZero = 0;
+            DAT_GameCore.forceCurrentPlayerWin = 0;
         } else {
             if (DAT_GameCore.mapU4Int0 == 0) {
                 return;
             }
             for (player = 1; player < 9; ++player) {
                 if ((this->currentPlayerFullIDArray[player] != -1 || this->currentAIArray[player] != 0)
-                    && DAT_GameState.playerDataArray[player].field_0x229c == 0) {
+                    && DAT_GameState.playerDataArray[player].skirmishPoints == 0) {
                     winningTeam = DAT_GameState.mapAndTime.playerTeams[player];
                     found = TRUE;
                 }
@@ -120,12 +120,12 @@ namespace Synchrony {
             }
             DAT_GameState.mapAndTime.playerIsAlive[player] = (short)won[player];
             DAT_GameState.mapAndTime.gameOver = TRUE;
-            DAT_GameState.playerDataArray[player].playerDeathRelated = 1;
+            DAT_GameState.playerDataArray[player].gameEndState = 1;
             DAT_GameState.mapAndTime.gameOverTime = timeGetTime();
             DAT_GameCore.skipStoreSKMasters = 0;
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(UI::Enums::DEID_WIN_DEFEAT_WINDOW, 1);
             if (DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab == UI::Enums::BMTT_SOLDIERS
-                || DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab == UI::Enums::BMTT_UNKNOWN_62) {
+                || DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab == UI::Enums::BMTT_SOLDIERS_MENU_HIDDEN) {
                 DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = DAT_GameCore.tabTypeSiegeSubset;
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILD_MENU, 0);
             }

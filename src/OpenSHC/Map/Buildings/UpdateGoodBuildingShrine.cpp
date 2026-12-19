@@ -18,9 +18,9 @@ namespace Map {
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someX
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].defensePointX
             = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingEntryX;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someY
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].defensePointY
             = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingEntryY;
     }
 

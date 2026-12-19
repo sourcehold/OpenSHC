@@ -31,7 +31,7 @@ namespace UI {
             void MenuView_MapEditorProperties_Prepare()
             {
                 DAT_MenuModalComposition3.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-                DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+                DAT_GameCore.isInGame = FALSE;
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
                 DAT_MapEditorProperties_ClickedButton = 0;
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
@@ -55,11 +55,11 @@ namespace UI {
                 // the height of the map's description in pixels (mode 1 only measures)
                 if (DAT_GameCore.mapLoadedForEditor) {
                     if (!DAT_GameCore.descriptionUseStringTable) {
-                        INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderMultilineTextUnk(
+                        INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderOrMeasureMultilineText(
                             DAT_GameCore.temporaryTextBufferOfSize1000, 0, 0, 360,
                             OpenSHC::Rendering::Colors::COL_000000, 0, 1);
                     } else if (DAT_GameCore.descriptionStringTableIndex != 0) {
-                        INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderMultilineTextUnk(
+                        INT_00b95b74 = DAT_TextManagerObject.fontSizeClassArray[19].renderOrMeasureMultilineText(
                             DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                 OpenSHC::DE::SHCDE::TEXT_MAP_NAMES, DAT_GameCore.descriptionStringTableIndex),
                             0, 0, 360, OpenSHC::Rendering::Colors::COL_000000, 0, 1);

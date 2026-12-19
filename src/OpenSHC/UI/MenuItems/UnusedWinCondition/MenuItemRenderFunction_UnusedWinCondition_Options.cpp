@@ -27,7 +27,7 @@ namespace UI {
         void UnusedWinCondition::MenuItemRenderFunction_UnusedWinCondition_Options(int value, ...)
         {
             // only the dialog's options, as its handler does
-            if (value >= (int)DAT_MenuModalComposition1.mbr_0x64) {
+            if (value >= (int)DAT_MenuModalComposition1.optionCount) {
                 return;
             }
             // set in each branch (a default overridden when hovered: quick_diff 0.9531 -> 0.9449)

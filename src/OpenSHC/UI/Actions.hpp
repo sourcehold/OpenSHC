@@ -12,7 +12,7 @@ namespace OpenSHC {
 namespace UI {
     namespace Actions {
 
-        void __cdecl LaunchSinglePlayerGameUnk(int param_1);
+        void __cdecl LaunchSinglePlayerMapGame(int param_1);
 
         void __cdecl PlaceUnit();
 

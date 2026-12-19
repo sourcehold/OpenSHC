@@ -36,7 +36,7 @@ namespace UI {
             ResourceType resourceType = (ResourceType)DAT_RawResourceTypes[i];
             int x = DAT_MenuHandlerState.x + offset + 151;
             if (DAT_GameState.isResourceTypeTradeable(resourceType) != FALSE) {
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .currentResources[resourceType],
                     x, DAT_MenuHandlerState.y + 562, OpenSHC::Text::TTA_CENTER, 0, 17, FALSE, 0);

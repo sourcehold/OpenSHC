@@ -303,8 +303,7 @@ namespace UI {
             UCID_BLD_WATERPOT = 294, // 0x00000126
             UCID_BLD_ARAB_BALLISTA = 295, // 0x00000127
             UCID_BLD_OUTPOST = 296, // 0x00000128
-            UCID_BLD_OUTPOST_ARAB = 297, // 0x00000129
-            UserControlIDShort__UCID__BLD_BAKER = 50 // 0x00000032
+            UCID_BLD_OUTPOST_ARAB = 297 // 0x00000129
 
         } UserControlID;
 

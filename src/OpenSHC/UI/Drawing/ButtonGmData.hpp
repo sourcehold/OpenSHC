@@ -26,10 +26,10 @@ namespace UI {
             GmIDInt gmId_0x0; // 0x00000000 length: 4
             int pictureInGm_0x4; // 0x00000004 length: 4
             int numOfAdditionalIconStates_0x8; // 0x00000008 length: 4
-            GmIDInt alphaGmIdUnk_0xc; // 0x0000000C length: 4
+            GmIDInt alphaGmId_0xc; // 0x0000000C length: 4
             int field_0x10; // 0x00000010 length: 4
             int field_0x14; // 0x00000014 length: 4
-            int stateTransitionTimeBaseUnk_0x18; // 0x00000018 length: 4
+            int animationStartTime_0x18; // 0x00000018 length: 4
 
             int getPictureNumberInGm(BOOLEnum buttonIsInteracting);
         };

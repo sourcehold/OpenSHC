@@ -67,29 +67,29 @@ namespace UI {
             // the scroll buttons (up, down): -1 / -2 the chat, -10 / -11 the map list, -100 / -101 the map description
             // six cases in this order (-11 and -101 may swap): the compiler joins them itself; joined here, no match
             case -10:
-                DAT_PencilRenderCore.renderUpDownButtonUnk(0, DAT_ButtonBackgroundBlendStrength);
+                DAT_PencilRenderCore.renderScrollArrowButton(0, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -1:
                 // the chat's scroll buttons are not drawn in a single-player skirmish
                 if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     break;
                 }
-                DAT_PencilRenderCore.renderUpDownButtonUnk(0, DAT_ButtonBackgroundBlendStrength);
+                DAT_PencilRenderCore.renderScrollArrowButton(0, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -11:
-                DAT_PencilRenderCore.renderUpDownButtonUnk(1, DAT_ButtonBackgroundBlendStrength);
+                DAT_PencilRenderCore.renderScrollArrowButton(1, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -2:
                 if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     break;
                 }
-                DAT_PencilRenderCore.renderUpDownButtonUnk(1, DAT_ButtonBackgroundBlendStrength);
+                DAT_PencilRenderCore.renderScrollArrowButton(1, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -100:
-                DAT_PencilRenderCore.renderUpDownButtonUnk(0, DAT_ButtonBackgroundBlendStrength);
+                DAT_PencilRenderCore.renderScrollArrowButton(0, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -101:
-                DAT_PencilRenderCore.renderUpDownButtonUnk(1, DAT_ButtonBackgroundBlendStrength);
+                DAT_PencilRenderCore.renderScrollArrowButton(1, DAT_ButtonBackgroundBlendStrength);
                 break;
             // 1: the host's Load button, lit once every human player is ready and checkPlayerSetValid gives 2 or more
             case 1: {
@@ -102,25 +102,25 @@ namespace UI {
                 }
                 for (int i = 1; i < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++i) {
                     if (DAT_GameSynchronyState.currentPlayerFullIDArray[i] != -1
-                        && DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[i] == 0) {
+                        && DAT_GameSynchronyState.isPlayerReady[i] == 0) {
                         allReady = FALSE;
                         break;
                     }
                 }
                 if (DAT_GameSynchronyState.checkPlayerSetValid() >= 2 && allReady) {
                     // the fade written the long way round, for the match; it comes back to the blend strength itself
-                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                         (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 } else {
                     DAT_ButtonCurrentlyInteracting = FALSE;
-                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                         (DAT_ButtonBackgroundBlendStrength - 32) * 16 / 32 + 32);
                 }
                 break;
             }
             // 2: Main Menu (leave the lobby), always lit
             case 2:
-                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 break;
             // 3: a Ready text button (its click toggles ready, as -20's does); the text is lighter while it is
@@ -157,11 +157,10 @@ namespace UI {
                     DAT_ButtonCurrentlyInteracting = FALSE;
                 }
                 // a player who is not ready yet gets the next picture
-                if (DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID]
-                    == 0) {
+                if (DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.currentPlayerSlotID] == 0) {
                     ++DAT_CurrentButtonGmDataIndex;
                 }
-                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 break;
             // 4: the host's Launch Game button, lit once every human player is ready, checkPlayerSetValid gives 2 or
@@ -173,7 +172,7 @@ namespace UI {
                 }
                 for (int i = 1; i < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++i) {
                     if (DAT_GameSynchronyState.currentPlayerFullIDArray[i] != -1
-                        && DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[i] == 0) {
+                        && DAT_GameSynchronyState.isPlayerReady[i] == 0) {
                         allReady = FALSE;
                         break;
                     }
@@ -186,14 +185,14 @@ namespace UI {
                     || DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
                             + DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                         < 0
-                    || DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[DAT_MenuTextInputState
+                    || DAT_GameSynchronyState.mapAvailabilityArray[DAT_MenuTextInputState
                                .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                                    + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]]
                         <= 0) {
                     DAT_ButtonCurrentlyInteracting = FALSE;
                     strength = 16;
                 }
-                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                     32 - (32 - DAT_ButtonBackgroundBlendStrength) * strength / 32);
                 break;
             }
@@ -221,7 +220,7 @@ namespace UI {
                     break;
                 }
                 if (!DAT_GameSynchronyState.isHost || DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected < 0
-                    || DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[DAT_MenuTextInputState
+                    || DAT_GameSynchronyState.mapAvailabilityArray[DAT_MenuTextInputState
                                .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                                    + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]]
                         != 0
@@ -253,7 +252,7 @@ namespace UI {
                     DAT_ButtonUnknownZero = TRUE;
                     break;
                 }
-                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 break;
             }

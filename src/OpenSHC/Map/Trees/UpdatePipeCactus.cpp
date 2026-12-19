@@ -10,7 +10,7 @@ namespace Map {
     void Trees::UpdatePipeCactus()
     {
         int const frame = (DAT_LandscapeState.trees[DAT_CurrentTreeID].rng1 & 7U) + 10;
-        DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk = frame;
+        DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame = frame;
         DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrame2Unk = frame;
     }
 

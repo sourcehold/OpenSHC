@@ -37,7 +37,7 @@ namespace Game {
         switch (menuID) {
         case UI::Enums::MVT_MAP_EDITOR_LANDSCAPING:
             this->menuTabToSwitchTo = this->landscapingmenuMenuTabToSwitchTo;
-            DAT_TileMapState.unknownBrushRelated = (int)DAT_TileMapState.editorActiveBrush >> 1;
+            DAT_TileMapState.rockSizeIndex = (int)DAT_TileMapState.editorActiveBrush >> 1;
             if (this->landscapingmenuMenuTabToSwitchTo.buildMenuTab != UI::Enums::BMTT_MENU_HIDDEN
                 && this->activeMenuTab.buildMenuTab != UI::Enums::BMTT_MENU_HIDDEN) {
                 DAT_TileMapState.currentMapperCommand = Map::M_MAPPER_NULL;
@@ -55,12 +55,12 @@ namespace Game {
             if (UI::DisplayElements::GetIfDisplayElementStateNotZero(UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER)) {
                 this->buildmenuMenuTabToSwitchTo.buildMenuTab = 48;
                 this->menuTabToSwitchTo.buildMenuTab = 48;
-            } else if (((DAT_GameCore.gameMode_2 == GM_BUILDERUnk || DAT_GameCore.gameMode_2 == GM_CRUSADER_TUTORIAL)
+            } else if (((DAT_GameCore.gameMode_2 == GM_CUSTOM_MAP || DAT_GameCore.gameMode_2 == GM_CRUSADER_TUTORIAL)
                            && DAT_GameSynchronyState.currentPlayerSlotID == 2)
                 || (DAT_GameSynchronyState.currentPlayerSlotID == 1
                     && DAT_GameState.singlePlayerHasKeepAndGranaryCheck() == 0
                     && DAT_UnitsState.getArmySize(DAT_GameSynchronyState.currentPlayerSlotID) != 0)
-                || (DAT_GameCore.gameMode_2 == GM_BUILDERUnk
+                || (DAT_GameCore.gameMode_2 == GM_CUSTOM_MAP
                     && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE)
                 || (DAT_GameCore.gameMode_2 == GM_SKIRMISH_AND_MULTIPLAYER
                     && DAT_GameSynchronyState.currentGameMode == GM_SKIRMISH_SINGLE_PLAYER
@@ -140,7 +140,7 @@ namespace Game {
         switch (menuID) {
         case UI::Enums::MVT_MAP_EDITOR_LANDSCAPING:
         case UI::Enums::MVT_MAP_EDITOR_PROPERTIES:
-            DAT_SoundSystemState.setupVolumeAndSoundID0xF0_100();
+            DAT_SoundSystemState.queueHappy2MusicAndFadeOut();
             return;
         case UI::Enums::MVT_BUILD_MENU:
             if (this->currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU
@@ -150,16 +150,16 @@ namespace Game {
                 return;
             }
             if (this->gameMode_2 == GM_CRUSADER_TUTORIAL) {
-                if (DAT_SoundSystemState.currentSoundID_0x3278 == 9) {
+                if (DAT_SoundSystemState.pendingMusicID == 9) {
                     return;
                 }
-                DAT_SoundSystemState.setSomeSoundTime();
+                DAT_SoundSystemState.fadeOutMusic();
                 DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_TUTORIAL, 70);
                 return;
             }
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.lastMusicChangeTime = timeGetTime() >> 1;
-            DAT_SoundSystemState.currentSoundID_0x3278 = -1;
+            DAT_SoundSystemState.pendingMusicID = -1;
             return;
         case UI::Enums::MVT_CRUSADE_MAP:
             if (this->currentMenuViewType == UI::Enums::MVT_SELECT_CRUSADE
@@ -167,7 +167,7 @@ namespace Game {
                 || this->currentMenuViewType == UI::Enums::MVT_RANKING_GAMES) {
                 return;
             }
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_INTRO, 100);
             return;
         case UI::Enums::MVT_RANKING_GAMES:
@@ -190,31 +190,31 @@ namespace Game {
                 return;
             }
             if (DAT_GameCore.missionNumber1to20 == 1000) {
-                if (DAT_SoundSystemState.sec_Section1055_0x3274 != 7) {
-                    DAT_SoundSystemState.setSomeSoundTime();
+                if (DAT_SoundSystemState.playingMusicID != 7) {
+                    DAT_SoundSystemState.fadeOutMusic();
                 }
                 DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_CHOIR, 100);
                 return;
             }
-            if (DAT_SoundSystemState.currentSoundID_0x3278 == 4 || DAT_GameCore.gameSuspended != 0
-                || DAT_GameCore.currentlyInGameUnk_0xa4 == TRUE) {
+            if (DAT_SoundSystemState.pendingMusicID == 4 || DAT_GameCore.gameSuspended != 0
+                || DAT_GameCore.isInGame == TRUE) {
                 return;
             }
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_NARR1);
             return;
         case UI::Enums::MVT_HISTORIC_CAMPAIGN_INTRO:
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundID(
                 (DE::SHCDE::eMusicIDs)(DAT_GameCore.historicCampaignNumber * 5 + DE::SHCDE::MUSIC_TUNE_WIN1));
             return;
         case UI::Enums::MVT_HISTORIC_CAMPAIGN_OUTRO:
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundID(
                 (DE::SHCDE::eMusicIDs)(DAT_GameCore.historicCampaignNumber + 66));
             return;
         case UI::Enums::MVT_CREDITS:
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             if (INT_00b95954 == 0) {
                 DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier((DE::SHCDE::eMusicIDs)15, 100);
             }
@@ -224,11 +224,11 @@ namespace Game {
             }
             return;
         case UI::Enums::MVT_MISSION_FINISHED_TRANSITION:
-        case UI::Enums::MVT_GAME_LOSTUnk:
+        case UI::Enums::MVT_GAME_LOST:
             if (this->currentMenuViewType == UI::Enums::MVT_RANKING_GAMES) {
                 return;
             }
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_OFF);
             return;
         case UI::Enums::MVT_MP_CONNECTION:
@@ -239,19 +239,19 @@ namespace Game {
         case UI::Enums::MVT_UNUSED_ECONOMIC_GAMETYPE_SELECT:
         case UI::Enums::MVT_CUSTOM_SCENARIOS:
         case UI::Enums::MVT_UNUSED_SELECT_RANDOM_NUMBER_OF_ENEMIES:
-            if (DAT_SoundSystemState.currentSoundID_0x3278 == 3 && DAT_SoundSystemState.musicFadeState == 0) {
+            if (DAT_SoundSystemState.pendingMusicID == 3 && DAT_SoundSystemState.musicFadeState == 0) {
                 return;
             }
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_INTRO, 100);
             return;
         case UI::Enums::MVT_UNUSED_EXTREME_AD:
-            DAT_SoundSystemState.endSoundStreamsUnk();
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.endSpeechStreams();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_TUTORIAL, 50);
             return;
         case UI::Enums::MVT_CRUSADE_ENDSCREEN:
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_HAPPY2, 50);
             return;
         case UI::Enums::MVT_BUILDING_AND_STATUS_MENU:
@@ -259,17 +259,17 @@ namespace Game {
         case UI::Enums::MVT_UNUSED_HELP_TEXT_EDITOR:
         case 23:
         case 24:
-        case UI::Enums::MVT_UNKNOWN_26_CAMPAIGN_RELATEDUnk:
-        case UI::Enums::MVT_UNKNOWN_27_CAMPAIGNUnk:
+        case UI::Enums::MVT_SCRIPTED_SEQUENCE:
+        case UI::Enums::MVT_CAMPAIGN_MAP_ENGLAND:
         case UI::Enums::MVT_SCENARIO_DESCRIPTION:
         case UI::Enums::MVT_NEW_MAP_MAPSIZE:
         case UI::Enums::MVT_UNUSED_CHOOSE_AVAILABLE_KEEPS:
-        case UI::Enums::MVT_UNKNOWN_33:
+        case UI::Enums::MVT_WAIT_FOR_PLAYERS_AFTER_LOAD:
         case UI::Enums::MVT_SINGLEPLAYER_MAP_CHOICE:
         case 36:
         case UI::Enums::MVT_UNUSED_CHOOSE_GAME_TYPE:
         case UI::Enums::MVT_HISTORIC_MISSION_SELECT:
-        case UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECTUnk:
+        case UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECT:
         case UI::Enums::MVT_INTRO_VIDEO:
         case UI::Enums::MVT_HISTORIC_MISSION_INTRO:
         case UI::Enums::MVT_SELECT_CRUSADE:
@@ -277,7 +277,7 @@ namespace Game {
         case UI::Enums::MVT_EDIT_SCENARIO:
             return;
         default:
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
             DAT_SoundSystemState.setupVolumeAndSoundIDWithMultiplier(DE::SHCDE::MUSIC_TUNE_INTRO, 100);
             return;
         }

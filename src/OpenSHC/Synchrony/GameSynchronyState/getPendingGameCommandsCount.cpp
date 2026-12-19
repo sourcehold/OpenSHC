@@ -14,7 +14,7 @@ namespace Synchrony {
     {
         int _pending = 0;
         for (int _command = this->gameCommandID; _command < 200; ++_command) {
-            GameCommandStateByte _state = this->DAT_GameCommandArray[_command].stateUnk;
+            GameCommandStateByte _state = this->DAT_GameCommandArray[_command].processingState;
             if (_state != 0 && _state < Synchrony::GCS_PROCESSED) {
                 ++_pending;
             }

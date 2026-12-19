@@ -21,7 +21,7 @@ namespace Game {
             if (this->playerDataArray[playerID].lordKilledByPlayerID != 0) {
                 continue;
             }
-            if (this->playerDataArray[playerID].playerDeathRelated != 0) {
+            if (this->playerDataArray[playerID].gameEndState != 0) {
                 continue;
             }
             // currentPlayerFullIDArray and currentAIArray are two of four parallel int[9] arrays laid out
@@ -41,13 +41,13 @@ namespace Game {
                 == this->playerDataArray[playerID].currentGoldDelayed) {
                 continue;
             }
-            this->playerDataArray[playerID].field_0x450 += 1;
-            if (this->playerDataArray[playerID].field_0x450 < 2) {
+            this->playerDataArray[playerID].goldPopupDelayCounter += 1;
+            if (this->playerDataArray[playerID].goldPopupDelayCounter < 2) {
                 continue;
             }
             this->playerDataArray[playerID].currentGoldDelayed
                 = this->playerDataArray[playerID].currentResources[Resources::RT_GOLD];
-            this->playerDataArray[playerID].field_0x450 = 0;
+            this->playerDataArray[playerID].goldPopupDelayCounter = 0;
             if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id != 0) {
                 DAT_BuildingsState.displayPopularityAndGoldPopups(
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id, 0, 0, 0);

@@ -36,12 +36,14 @@ namespace Map {
             return;
         }
         int const buildingID = DAT_CurrentBuildingID;
-        if (DAT_BuildingsState.buildings[buildingID].field_0x2c8 != 0) {
-            DAT_BuildingsState.buildings[buildingID].field_0x2d4 = 0;
+        if (DAT_BuildingsState.buildings[buildingID].isAIVPlaced != 0) {
+            DAT_BuildingsState.buildings[buildingID].treePathLength = 0;
         }
-        if (DAT_BuildingsState.buildings[buildingID].field_0x2d4 > DAT_GameState.playerDataArray[owner].someCount10) {
-            DAT_GameState.playerDataArray[owner].someCount10 = DAT_BuildingsState.buildings[buildingID].field_0x2d4;
-            DAT_GameState.playerDataArray[owner].someCount11 = buildingID;
+        if (DAT_BuildingsState.buildings[buildingID].treePathLength
+            > DAT_GameState.playerDataArray[owner].longestWoodcutterPathLength) {
+            DAT_GameState.playerDataArray[owner].longestWoodcutterPathLength
+                = DAT_BuildingsState.buildings[buildingID].treePathLength;
+            DAT_GameState.playerDataArray[owner].longestWoodcutterPathBuildingID = buildingID;
         }
         DAT_AICState.addBuildingToTargetableBuildings(buildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);

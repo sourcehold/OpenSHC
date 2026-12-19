@@ -25,13 +25,13 @@ namespace Game {
         }
         int const playerID = DAT_BuildingsState.buildings[buildingID].owner;
         int const tile = DAT_ViewportRenderState.translationMatrix[entryY].addXgetTile + entryX;
-        this->playerDataArray[playerID].field_0x2178 = buildingID;
+        this->playerDataArray[playerID].lastDrunkardSpawnBuildingID = buildingID;
         int drunkardLimit;
-        if (this->playerDataArray[playerID].populationRelatedCrowdingCountUnk < 20) {
+        if (this->playerDataArray[playerID].workingPopulation < 20) {
             drunkardLimit = 1;
-        } else if (this->playerDataArray[playerID].populationRelatedCrowdingCountUnk < 50) {
+        } else if (this->playerDataArray[playerID].workingPopulation < 50) {
             drunkardLimit = 2;
-        } else if (this->playerDataArray[playerID].populationRelatedCrowdingCountUnk < 100) {
+        } else if (this->playerDataArray[playerID].workingPopulation < 100) {
             drunkardLimit = 3;
         } else {
             drunkardLimit = 4;
@@ -48,7 +48,7 @@ namespace Game {
             if (unitID != 0) {
                 DAT_UnitsState.units[unitID].resourceToDeposit = 0;
                 DAT_UnitsState.units[unitID].substate = SEC_RNG.currentNumber2 & 1;
-                DAT_UnitsState.units[unitID].state.generic = Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[unitID].state.drunkard = Map::Units::States::USDR_STAGGERING_AROUND;
                 DAT_UnitsState.units[unitID].destinationNeeded = Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             }
         }

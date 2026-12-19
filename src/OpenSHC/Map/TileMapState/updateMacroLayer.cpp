@@ -22,14 +22,14 @@ namespace Map {
         }
 
         this->forceUpdateMacroLayerFlag = FALSE;
-        this->updateMacroLayerRelated(L_DEFAULT_EARTH_OR_TEXTURE, L2_SCRUB, 0);
-        this->updateMacroLayerRelated(L_MARSH, L2_NONE, 0);
-        this->updateMacroLayerRelated(L_NONE, L2_EARTH_AND_STONES, 0);
-        this->updateMacroLayerRelated(L_NONE, L2_OASIS_GRASS, 0);
-        this->updateMacroLayerRelated(L_NONE, L2_BEACH, 0);
-        this->updateMacroLayerRelated(L_NONE, L2_PLATEAU_MEDIUM, 0);
-        this->updateMacroLayerRelated(L_NONE, L2_PLATEAU_HIGH, 0);
-        this->updateMacroLayerRelated2();
+        this->updateTerrainMacroTiles(L_DEFAULT_EARTH_OR_TEXTURE, L2_SCRUB, 0);
+        this->updateTerrainMacroTiles(L_MARSH, L2_NONE, 0);
+        this->updateTerrainMacroTiles(L_NONE, L2_EARTH_AND_STONES, 0);
+        this->updateTerrainMacroTiles(L_NONE, L2_OASIS_GRASS, 0);
+        this->updateTerrainMacroTiles(L_NONE, L2_BEACH, 0);
+        this->updateTerrainMacroTiles(L_NONE, L2_PLATEAU_MEDIUM, 0);
+        this->updateTerrainMacroTiles(L_NONE, L2_PLATEAU_HIGH, 0);
+        this->updateSeaMacroTiles();
         this->forceUpdateTextureTilemap = TRUE;
     }
 

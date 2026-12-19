@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace ScenarioDescription {
 
-            void __cdecl ResetEventStatusUnk();
+            void __cdecl LoadMissionObjectivesFromWinEvent();
 
             void __cdecl MenuItemRenderFunction_ScenarioDescription_Main(int param_1, ...);
 

@@ -11,8 +11,8 @@ namespace Map {
     void Entities::UpdateFirethrowEntity()
     {
         DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
-            = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset;
-        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround != 0) {
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2Base;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter != 0) {
             Entities::AFireSpreadFunction(DAT_EntityState.entityArray[DAT_CurrentEntityID].owner,
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].microX,
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].microY,

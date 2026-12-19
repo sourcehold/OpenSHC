@@ -21,13 +21,13 @@ namespace Map {
         void TribesState::computeTribePercentages(int tribeID)
         {
             int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
-            this->tribes[tribeID].percentageDyingUnk = 0;
-            this->tribes[tribeID].percentageMovingUnk = 0;
-            this->tribes[tribeID].percentageAttackingUnk = 0;
+            this->tribes[tribeID].percentageDying = 0;
+            this->tribes[tribeID].percentageMoving = 0;
+            this->tribes[tribeID].percentageMeleeAttacking = 0;
             this->tribes[tribeID].field_0x29c = 0;
-            this->tribes[tribeID].percentageShootingUnk = 0;
+            this->tribes[tribeID].percentageShooting = 0;
             this->tribes[tribeID].field_0x2a0 = 0;
-            this->tribes[tribeID].percentageSomething = 0;
+            this->tribes[tribeID].percentageDiggingMoat = 0;
             this->tribes[tribeID].movementSpeed = DAT_UnitsState.units[targetUnitID].movementSpeed;
             // The original keeps `this` in a stack slot and reloads it for the two calls below. Written with a plain
             // `this` at both, it gets a register and the loop index loses ebp (58.6%), so the pointer lives in a local
@@ -54,7 +54,7 @@ namespace Map {
                     countDying++;
                     continue;
                 }
-                if (DAT_UnitsState.units[unitID].movementRelated != 8) {
+                if (DAT_UnitsState.units[unitID].stepProgress != 8) {
                     countMoving++;
                 }
                 if (DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_MELEE_ATTACK) {
@@ -66,10 +66,12 @@ namespace Map {
                 if (DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_DIG_MOAT) {
                     countDiggingMoat++;
                 }
-                if (DAT_UnitsState.units[unitID].field_0x430 != 0
-                    && (DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_RELOAD_WEAPONUnk
-                        || DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_AIM_WEAPONUnk
-                        || DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_FIRE_WEAPONUnk)) {
+                if (DAT_UnitsState.units[unitID].isRangedUnit != 0
+                    // the crossbowman, arabian archer, slinger and fire thrower load, aim and shoot with the same
+                    // values; the horse archer's 4 is USHA_SHOOTING_STANDING
+                    && (DAT_UnitsState.units[unitID].state.crusaderArcher == Map::Units::States::USCA_DRAWING_ARROW
+                        || DAT_UnitsState.units[unitID].state.crusaderArcher == Map::Units::States::USCA_AIMING
+                        || DAT_UnitsState.units[unitID].state.crusaderArcher == Map::Units::States::USCA_SHOOTING)) {
                     countShooting++;
                 }
                 UnitTypeShort const unitType = this->tribes[tribeID].unitType;
@@ -84,11 +86,11 @@ namespace Map {
             int const size = this->tribes[tribeID].size;
             // an empty tribe counts as 100% of everything; the original tests size for every field, one if/else
             // around all five assignments drops twelve instructions (quick_diff 0.99 -> 0.81)
-            this->tribes[tribeID].percentageDyingUnk = (short)(size == 0 ? 100 : countDying * 100 / size);
-            this->tribes[tribeID].percentageMovingUnk = (short)(size == 0 ? 100 : countMoving * 100 / size);
-            this->tribes[tribeID].percentageAttackingUnk = (short)(size == 0 ? 100 : countAttacking * 100 / size);
-            this->tribes[tribeID].percentageShootingUnk = (short)(size == 0 ? 100 : countShooting * 100 / size);
-            this->tribes[tribeID].percentageSomething = (short)(size == 0 ? 100 : countDiggingMoat * 100 / size);
+            this->tribes[tribeID].percentageDying = (short)(size == 0 ? 100 : countDying * 100 / size);
+            this->tribes[tribeID].percentageMoving = (short)(size == 0 ? 100 : countMoving * 100 / size);
+            this->tribes[tribeID].percentageMeleeAttacking = (short)(size == 0 ? 100 : countAttacking * 100 / size);
+            this->tribes[tribeID].percentageShooting = (short)(size == 0 ? 100 : countShooting * 100 / size);
+            this->tribes[tribeID].percentageDiggingMoat = (short)(size == 0 ? 100 : countDiggingMoat * 100 / size);
         }
 
     }

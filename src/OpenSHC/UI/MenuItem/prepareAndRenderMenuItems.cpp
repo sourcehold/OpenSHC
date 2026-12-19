@@ -24,7 +24,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F49D0
     void MenuItem::prepareAndRenderMenuItems()
     {
-        if (this->iconDeactivatedUnk_0x36 != 0) {
+        if (this->isDeactivated_0x36 != 0) {
             return;
         }
         if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_GM_DATA_IMAGE) {
@@ -35,21 +35,20 @@ namespace UI {
             this->itemWidth = DAT_GMImageHeaders.imh[image].width;
             this->itemHeight = DAT_GMImageHeaders.imh[image].height;
         }
-        DAT_ButtonX = this->menuPointer->xPosition - this->menuPointer->currentBuildMenuButtonShiftUnk_0x14
-            + this->position.position.x;
+        DAT_ButtonX = this->menuPointer->xPosition - this->menuPointer->itemsLeftShift_0x14 + this->position.position.x;
         DAT_ButtonY = this->menuPointer->yPosition + this->position.position.y;
         DAT_ButtonW = this->itemWidth;
         DAT_ButtonH = this->itemHeight;
-        // the low 23 bits are the index (the same mask as MIT_MENU_ITEM_TYPE_ID_PARTUnk)
+        // the low 23 bits are the index (the same mask as MIT_MENU_ITEM_TYPE_ID_MASK)
         int const gmDataIndexMask = 0x7fffff;
         DAT_CurrentButtonGmDataIndex = this->firstItemTypeData.gmDataIndex & gmDataIndexMask;
         DAT_ButtonCurrentlyInteracting = this->clicked | this->hovering;
         DAT_ButtonBlendStrength = 0;
-        DAT_ButtonUnknownZero = this->unknownZero;
-        if (DAT_GameCore.hasMenuRenderedUnk) {
+        DAT_ButtonUnknownZero = this->isDisabled;
+        if (DAT_GameCore.isMenuFading) {
             DAT_ButtonCurrentlyInteracting = FALSE;
         }
-        int const shift = this->menuPointer->currentBuildMenuButtonShiftUnk_0x14;
+        int const shift = this->menuPointer->itemsLeftShift_0x14;
         if (shift != 0) {
             // while the build menu slides, items outside its area aren't drawn, and none are around the halfway point
             if (this->position.position.x - shift < (int)DAT_MenuHandlerState.const017) {
@@ -91,8 +90,8 @@ namespace UI {
             BOOLEnum isDragged = FALSE;
             int thumbPos = 0;
             int length = this->itemWidth;
-            if ((this->menuItemType & OpenSHC::UI::Enums::MIT_MENU_ITEM_TYPE_ID_PARTUnk)
-                == OpenSHC::UI::Enums::MIT_SCROLLBARUnk) {
+            if ((this->menuItemType & OpenSHC::UI::Enums::MIT_MENU_ITEM_TYPE_ID_MASK)
+                == OpenSHC::UI::Enums::MIT_SCROLLBAR) {
                 length = this->itemHeight;
             }
             int thumbLength = length;
@@ -118,7 +117,7 @@ namespace UI {
             }
             (*this->menuItemRenderFunction.slider)(this->callbackParameter.parameter, thumbPos,
                 this->secondItemTypeData.scrollbarOrSliderState.currentValue, thumbLength, isDragged);
-        } else if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_SIMPLE_RENDERUnk) {
+        } else if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_SIMPLE_RENDER) {
             (*this->menuItemRenderFunction.simple)(this->callbackParameter.parameter);
         } else if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_GM_DATA_IMAGE) {
             (*this->menuItemRenderFunction.gmDataImage)(this->callbackParameter.parameter);
@@ -126,9 +125,9 @@ namespace UI {
         }
         if (this->menuPointer->hoveredItem == this
             && DAT_ButtonCurrentlyInteracting != (this->clicked | this->hovering)) {
-            this->menuPointer->zero = 0;
+            this->menuPointer->tooltipState = 0;
         }
-        this->unknownZero = DAT_ButtonUnknownZero;
+        this->isDisabled = DAT_ButtonUnknownZero;
     }
 
 }

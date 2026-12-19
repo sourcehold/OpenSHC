@@ -32,7 +32,7 @@ namespace Audio {
                 deadPlayers[player] = 1;
                 playerPoints[count][1] = 0;
             } else {
-                playerPoints[count][1] = Audio::SFX::ComputePlayerPoints1(player);
+                playerPoints[count][1] = Audio::SFX::ComputePlayerRankingPoints(player);
             }
             count++;
         }

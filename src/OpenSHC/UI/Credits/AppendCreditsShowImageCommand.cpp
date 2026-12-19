@@ -14,11 +14,11 @@ namespace UI {
             if (DAT_UnknownBinkCount < countof(DAT_ARRAY_00eb9b68) && gfxIndex >= 0 && command == 41) {
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].commandType = 41;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].soundStream = gfxIndex;
-                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x38 = 0;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].hoverGfxIndex = 0;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].x = x;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].y = y;
-                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x28 = field10;
-                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x1c = 0;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].layer = field10;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].fadeMode = 0;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].width = width;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].height = height;
                 DAT_UnknownBinkCount += 1;

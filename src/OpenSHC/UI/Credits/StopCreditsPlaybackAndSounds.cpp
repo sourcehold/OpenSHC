@@ -13,16 +13,16 @@
 namespace OpenSHC {
 namespace UI {
 
-    using OpenSHC::Audio::MSS::enums::SND_STR_SFX_1Unk;
+    using OpenSHC::Audio::MSS::enums::SND_STR_SFX_1;
     using OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1;
     using OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004DA180
     void Credits::StopCreditsPlaybackAndSounds()
     {
-        DAT_SoundSystemState.endSoundStream(SND_STR_SFX_1Unk);
-        DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[SND_STR_SPEECH_2] = 0;
-        DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[SND_STR_SPEECH_1] = 0;
+        DAT_SoundSystemState.endSoundStream(SND_STR_SFX_1);
+        DAT_SoundSystemState.streamFlagsAndLoopCount[SND_STR_SPEECH_2] = 0;
+        DAT_SoundSystemState.streamFlagsAndLoopCount[SND_STR_SPEECH_1] = 0;
         DAT_SoundSystemState.endSoundStream(SND_STR_SPEECH_1);
         DAT_SoundSystemState.endSoundStream(SND_STR_SPEECH_2);
         if (INT_00ed27a4 != 2) {

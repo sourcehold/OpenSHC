@@ -30,12 +30,12 @@ namespace Rendering {
         }
 
         if (clipToBuilding) {
-            DAT_TextureRenderCoreObject.temporarySaveMapSurfaceHeightRangeUnk();
+            DAT_TextureRenderCoreObject.saveMapSurfaceHeightRange();
             DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
                 screenY - 39 < 0 ? 0 : screenY - 39, Enums::VC_MAP_SURFACE_HEIGHT);
         }
 
-        DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[buildingID].playerColorUnk;
+        DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[buildingID].renderColorPlayerID;
         DAT_CurrentlyRenderedSpriteID = DAT_BuildingsState.buildings[buildingID].spriteID2;
         if (DAT_BuildingsState.buildings[buildingID].renderBlendStrength != 0) {
             DAT_TextureRenderCoreObject.renderGMWithBlending((OpenSHC::IO::Graphics::GmID)DAT_CurrentlyRenderedSpriteID,
@@ -50,7 +50,7 @@ namespace Rendering {
                 DAT_BuildingsState.buildings[buildingID].spriteOffetY + screenY);
         }
         if (clipToBuilding) {
-            DAT_TextureRenderCoreObject.restoreMapSurfaceHeightRangeFromTemporaryUnk();
+            DAT_TextureRenderCoreObject.restoreMapSurfaceHeightRange();
         }
     }
 

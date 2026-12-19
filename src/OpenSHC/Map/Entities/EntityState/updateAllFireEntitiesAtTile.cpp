@@ -18,9 +18,9 @@ namespace Map {
                     break;
                 }
                 if (this->entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_FIRE) {
-                    this->entityArray[entityID].someTracker = 2;
-                    this->entityArray[entityID].fireParameter_0xb6 = 1;
-                    this->entityArray[entityID].unknownAnimationFrameRelated = 0;
+                    this->entityArray[entityID].firePhase_OR_flagState = 2;
+                    this->entityArray[entityID].fireStrength = 1;
+                    this->entityArray[entityID].animationFrame = 0;
                 }
                 if (entityID == this->entityArray[entityID].nextEntityOnThisTileByID) {
                     break;

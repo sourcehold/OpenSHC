@@ -31,7 +31,7 @@ namespace UI {
                 // OK: take the year typed in, also for the message, count the units, close the dialog and keep the
                 // events in date order.
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year
-                    = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_11));
+                    = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_EVENT_YEAR));
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].data.invasion.messageYear
                     = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year;
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]

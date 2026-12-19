@@ -78,7 +78,7 @@ namespace UI {
 
         void __cdecl RenderBuildingMenu_Cathedral();
 
-        void __cdecl RenderPeasantMenu_CurrentActionUnk(int unitID, int xPos, int yPos);
+        void __cdecl RenderUnitCurrentActionText(int unitID, int xPos, int yPos);
 
         void __cdecl RenderBuildingMenu_Marketplace();
 

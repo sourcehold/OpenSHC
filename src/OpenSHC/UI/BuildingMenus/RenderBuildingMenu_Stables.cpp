@@ -35,8 +35,8 @@ namespace UI {
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_STABLES, 0), x, y, alignment,
             color, fontSize, keepOffsetX, blendStrength);
 
-        DAT_TextManagerObject.renderNumberToScreen2(DAT_BuildingsState.buildings[buildingID].numberOfAnimals
-                - DAT_BuildingsState.buildings[buildingID].randomOutpostField,
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_BuildingsState.buildings[buildingID].numberOfAnimals
+                - DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount,
             DAT_MenuHandlerState.x + 175, DAT_MenuHandlerState.y + 517, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         blendStrength = 0;
         keepOffsetX = TRUE;
@@ -46,7 +46,7 @@ namespace UI {
         alignment = OpenSHC::Text::TTA_LEFT;
         // offset 1 is the label for any count but one, offset 3 the label for exactly one
         if (DAT_BuildingsState.buildings[buildingID].numberOfAnimals
-                - DAT_BuildingsState.buildings[buildingID].randomOutpostField
+                - DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount
             != 1) {
             x = DAT_MenuHandlerState.x + 180;
             DAT_TextManagerObject.renderTextToScreen(
@@ -59,15 +59,16 @@ namespace UI {
                 alignment, color, fontSize, keepOffsetX, blendStrength);
         }
 
-        DAT_TextManagerObject.renderNumberToScreen2(DAT_BuildingsState.buildings[buildingID].randomOutpostField,
-            DAT_MenuHandlerState.x + 175, DAT_MenuHandlerState.y + 537, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
+            DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount, DAT_MenuHandlerState.x + 175,
+            DAT_MenuHandlerState.y + 537, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         blendStrength = 0;
         keepOffsetX = TRUE;
         fontSize = 18;
         color = 0;
         alignment = OpenSHC::Text::TTA_LEFT;
         // "Horse In Use": offset 2 for any count but one, offset 4 for exactly one
-        if (DAT_BuildingsState.buildings[buildingID].randomOutpostField != 1) {
+        if (DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount != 1) {
             y = DAT_MenuHandlerState.y + 537;
             x = DAT_MenuHandlerState.x + 180;
             DAT_TextManagerObject.renderTextToScreen(

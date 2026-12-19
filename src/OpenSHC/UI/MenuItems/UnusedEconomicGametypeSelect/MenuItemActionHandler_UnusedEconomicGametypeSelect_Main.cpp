@@ -22,7 +22,7 @@ namespace UI {
             case 1:
                 DAT_GameCore.gameSuspended = 0;
                 DAT_GameState.mapAndTime.difficulty = DAT_GameCore.missionDifficulty2;
-                DAT_GameCore.switchToMenuView(UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECTUnk, 0);
+                DAT_GameCore.switchToMenuView(UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECT, 0);
                 for (int i = 0; i < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor); ++i) {
                     DAT_BlendingDefinedData.PlayerSlotUnitColor[i]
                         = DAT_BlendingDefinedData.DefaultPlayerSlotUnitColor[i];
@@ -30,7 +30,7 @@ namespace UI {
                 return;
             case 2:
                 DAT_GameCore.missionNumber1to20 = 0;
-                DAT_GameCore.gameMode_2 = Game::GM_BUILDERUnk;
+                DAT_GameCore.gameMode_2 = Game::GM_CUSTOM_MAP;
                 DAT_GameCore.xbowProducible_logic = 1;
                 DAT_GameCore.pikeProducible_logic = 1;
                 DAT_GameCore.swordProducible_logic = 1;
@@ -50,7 +50,7 @@ namespace UI {
                 return;
             case 3:
                 DAT_GameCore.missionNumber1to20 = 0;
-                DAT_GameCore.gameMode_2 = Game::GM_BUILDERUnk;
+                DAT_GameCore.gameMode_2 = Game::GM_CUSTOM_MAP;
                 DAT_GameCore.xbowProducible_logic = 1;
                 DAT_GameCore.pikeProducible_logic = 1;
                 DAT_GameCore.swordProducible_logic = 1;

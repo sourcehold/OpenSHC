@@ -63,7 +63,7 @@ namespace UI {
             switch (button) {
             case 2:
                 // load a map
-                DAT_MenuTextInputState.field_0x9c = 1;
+                DAT_MenuTextInputState.redrawMenuOnDialogClose = 1;
                 DAT_MenuTextInputState.activateLoadOrSaveMapUI(UI::Enums::MMT_LOAD_MAP);
                 return;
             case 3:
@@ -72,7 +72,7 @@ namespace UI {
                     return;
                 }
                 DAT_MapPropertiesState.determineScenarioMissionTypeAndResetEvents();
-                DAT_MenuTextInputState.field_0x9c = 1;
+                DAT_MenuTextInputState.redrawMenuOnDialogClose = 1;
                 DAT_MenuTextInputState.field_0xa4 = 0;
                 DAT_MenuTextInputState.activateLoadOrSaveMapUI(UI::Enums::MMT_SAVE_MAP);
                 INT_00b960e4 = TRUE;
@@ -138,13 +138,13 @@ namespace UI {
                     DAT_BlendingDefinedData.PlayerSlotUnitColor[1] = 1;
                     DAT_BlendingDefinedData.PlayerSlotUnitColor[2] = 2;
                 }
-                DAT_MenuTextInputState.DAT_SomeTextArrayIndex = OpenSHC::Text::TAIT_NINE__FILTER_B;
+                DAT_MenuTextInputState.savedTextArrayIndex = OpenSHC::Text::TAIT_NINE__FILTER_B;
                 DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                 DAT_GameSynchronyState.currentPlayerSlotID = 1;
                 DAT_GameSynchronyState.currentPlayerFullIDArray[1] = 1;
                 DAT_TileMapState.currentMapperCommand = Map::M_MAPPER_NULL;
-                DAT_GameCore.gameMode_2 = Game::GM_BUILDERUnk;
-                DAT_GameCore.field_0x6c = 1;
+                DAT_GameCore.gameMode_2 = Game::GM_CUSTOM_MAP;
+                DAT_GameCore.isTestingEditorMap = 1;
                 DAT_GameState.mapAndTime.difficulty = 1;
                 DAT_GameCore.section1095 = 0;
                 DAT_TroopValueState.clearAttackInfo();
@@ -155,17 +155,17 @@ namespace UI {
                 }
                 DAT_TroopValueState.initializeAttackWaveSlot(DAT_TroopValueState.attackInfo.inv_count, 1);
                 DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[DAT_TroopValueState.attackInfo.inv_count] = 2;
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][0]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][0]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[0];
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][1]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][1]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[1];
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][2]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][2]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[3];
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][3]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][3]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[2];
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][4]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][4]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[4];
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][8]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][8]
                     += DAT_MapPropertiesState.SEC_Section1067.siegeEngineCounts[5];
                 // a loop (with memcpy the compiler reads the next statement's value from the scenario's array)
                 for (int i = 0; i < countof(DAT_GameState.mapAndTime.startGoods); ++i) {
@@ -202,7 +202,7 @@ namespace UI {
                 DAT_GameState.mapAndTime.startingPopularity = DAT_MapPropertiesState.SEC_StartingPopularity * 10;
                 DAT_GameState.setMonthAndYear(
                     DAT_MapPropertiesState.SEC_StartingMonth, DAT_MapPropertiesState.SEC_StartingYear);
-                DAT_GameState.clearEnemyRelatedStructures();
+                DAT_GameState.resetGameStateForNewMap();
                 // in front of the recruitable loop (behind it the loop's copies take other registers)
                 DAT_GameCore.xbowProducible_logic = DAT_MapPropertiesState.SEC_XbowProducible_save;
                 DAT_GameCore.bowProducible_logic = DAT_MapPropertiesState.SEC_BowProducible_save;

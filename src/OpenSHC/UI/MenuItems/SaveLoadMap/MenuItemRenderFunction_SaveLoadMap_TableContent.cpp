@@ -53,8 +53,8 @@ namespace UI {
             int const textY = DAT_ButtonY + 3;
             int const textX = DAT_ButtonX + 8;
             char* const mapName = DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(mapIndex);
-            DAT_TextManagerObject.field_0x30 = 1;
-            DAT_TextManagerObject.renderMultilineText5Unk(mapName, textX, textY, 195, color, 18, 0);
+            DAT_TextManagerObject.isSingleLineMode = 1;
+            DAT_TextManagerObject.renderMultilineText(mapName, textX, textY, 195, color, 18, 0);
             char dateText[32];
             // "%02d/%02d/%02d %02d:%02d"
             OpenSHC::OS::_sprintf(dateText, s__02d_02d_02d__02d_02d_005a229c, (fileTime >> 16) & 31,

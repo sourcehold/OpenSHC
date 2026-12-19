@@ -161,7 +161,7 @@ namespace IO {
         {
             int _hardcodedMapTextAddressUnk;
             Global::GetStringBasedOnHardcodedMaps(
-                DAT_ResourceManager.getCurrentResourceCoreNameUnk(), &_hardcodedMapTextAddressUnk);
+                DAT_ResourceManager.getCurrentResourceBaseName(), &_hardcodedMapTextAddressUnk);
         }
 
         if (_dynamicHeaderBuffer) {

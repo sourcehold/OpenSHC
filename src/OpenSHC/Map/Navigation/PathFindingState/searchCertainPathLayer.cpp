@@ -22,8 +22,8 @@ namespace Map {
                 uint x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
                 if (DAT_TileMapState.CertainPathLayer[tile] != 100) {
                     this->budgetFloodFillOnCertainPathLayer(x, y, 100, 60);
-                    DAT_GameState.mapAndTime.somePairArray[pairIndex].x = x;
-                    DAT_GameState.mapAndTime.somePairArray[pairIndex].y = y;
+                    DAT_GameState.mapAndTime.spacedSearchLocations[pairIndex].x = x;
+                    DAT_GameState.mapAndTime.spacedSearchLocations[pairIndex].y = y;
                     pairIndex += 1;
                 }
                 if (pairIndex >= 40) {

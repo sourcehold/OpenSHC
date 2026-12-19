@@ -20,7 +20,7 @@ namespace Game {
     {
         DAT_UnitsState.transferNonCourtUnitsToPlayer(fromPlayer, toPlayer);
         DAT_BuildingsState.copyPlayerDataArrayValues(fromPlayer, toPlayer);
-        DAT_TribesState.reassignOwnerForTribesOfBehaviorType2(fromPlayer, toPlayer);
+        DAT_TribesState.reassignActiveTribesOwner(fromPlayer, toPlayer);
         DAT_TileMapState.reassignWallOwnershipForPlayer(fromPlayer, toPlayer);
         DAT_TileMapState.setMoatOwnerForAllMatching(fromPlayer, toPlayer);
         DAT_EntityState.reassignEntitiesOwner(fromPlayer, toPlayer);

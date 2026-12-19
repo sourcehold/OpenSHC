@@ -18,10 +18,10 @@ namespace Map {
             if (this->buildings[buildingID].buildingType == BT_FIREBALLISTA) {
                 return 2 - this->buildings[buildingID].currentEmployeeCount;
             }
-            if (this->buildings[buildingID].buildingType == BT_BATTERINGRAM) {
+            if (this->buildings[buildingID].buildingType == BT_SIEGE_TOWER) {
                 return 4 - this->buildings[buildingID].currentEmployeeCount;
             }
-            if (this->buildings[buildingID].buildingType == BT_SIEGETOWER) {
+            if (this->buildings[buildingID].buildingType == BT_BATTERING_RAM) {
                 return 4 - this->buildings[buildingID].currentEmployeeCount;
             }
             if (this->buildings[buildingID].buildingType == BT_SHIELD) {

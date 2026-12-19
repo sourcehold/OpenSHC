@@ -11,10 +11,10 @@ namespace Map {
     {
         DAT_GameState.mapAndTime.field1363_0x71c = 0;
         DAT_GameState.mapAndTime.field1364_0x720 = 0;
-        DAT_GameState.mapAndTime.traderRelated1 = 10;
-        DAT_GameState.mapAndTime.traderRelatedCounter2 = 6;
-        DAT_GameState.mapAndTime.traderRelated2 = 0;
-        DAT_GameState.mapAndTime.traderRelatedCounter1 = 0;
+        DAT_GameState.mapAndTime.traderStayDuration = 10;
+        DAT_GameState.mapAndTime.traderSpawnInterval = 6;
+        DAT_GameState.mapAndTime.traderState = 0;
+        DAT_GameState.mapAndTime.traderTimer = 0;
         for (int resourceType = 0; resourceType < countof(DAT_GameState.mapAndTime.isResourceTradeable);
             ++resourceType) {
             DAT_GameState.mapAndTime.copyOfBuyAndSalesPrice[resourceType].buyPrice

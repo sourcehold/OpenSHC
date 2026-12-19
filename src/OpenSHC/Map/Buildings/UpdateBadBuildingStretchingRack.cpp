@@ -17,7 +17,7 @@ namespace Map {
     void Buildings::UpdateBadBuildingStretchingRack()
     {
         int owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].playerColorUnk = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderColorPlayerID = 0;
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         int const buildingID = DAT_CurrentBuildingID;

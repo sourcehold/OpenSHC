@@ -9,7 +9,7 @@ namespace Audio {
         {
             this->endSoundStream(enums::SND_STR_MUSIC);
             this->musicFadeState = 0;
-            this->sec_Section1055_0x3274 = 0;
+            this->playingMusicID = 0;
         }
 
     }

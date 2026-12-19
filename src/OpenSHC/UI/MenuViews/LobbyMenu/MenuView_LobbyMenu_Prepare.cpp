@@ -31,7 +31,7 @@ namespace UI {
             DAT_MenuModalComposition3.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
             DAT_GameCore.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
             DAT_GameCore.currentTrailType = Game::TT_FIRST_EDITION;
-            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_GameCore.isInGame = FALSE;
             DAT_GameSynchronyState.field_0x106ee4 = 0;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_combat3.tgx"
@@ -85,7 +85,7 @@ namespace UI {
             DAT_MenuHandlerState.x = borderWidth;
             DAT_MenuHandlerState.y = borderHeight;
             DAT_UserTextHandlerState.allowUserTextInput = 0;
-            DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_UNKNOWN);
+            DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_CHAT_MESSAGE);
             DAT_UserTextHandlerState.clearTextAndCursor();
             INT_00b960fc = timeGetTime();
             INT_00b95f6c = 0;

@@ -26,7 +26,7 @@ namespace UI {
 
             void __cdecl ProcessAllyAcceptsRequest(int param_1, int param_2);
 
-            void __cdecl ProcessAllyDeniesRequest2(int param_1, int param_2);
+            void __cdecl ProcessAllyDeniesAttackOrAidRequest(int param_1, int param_2);
 
             void __cdecl ProcessAllyRequestAttackDefense(
                 int targetPlayerID, int playerID, int requestedByPlayerID, int param_4);

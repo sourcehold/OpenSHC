@@ -7,8 +7,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053E8D0
         void UnitsState::clearHiddenFlagAndUpdatePosition(int unitID)
         {
-            if (this->units[unitID].unknownTestAgainst0_2 != 0) {
-                this->units[unitID].unknownTestAgainst0_2 = 0;
+            if (this->units[unitID].isHidden != 0) {
+                this->units[unitID].isHidden = 0;
                 this->commitPendingUnitPosition(unitID);
             }
         }

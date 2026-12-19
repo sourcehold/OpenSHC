@@ -91,7 +91,7 @@ namespace Game {
             && requiredStone > this->playerDataArray[playerID].currentResources[Resources::RT_STONE]) {
             result = FALSE;
             if (playResourceLackMsgUnk) {
-                DAT_MissingResourceState.playResourceLackSFX(1, Audio::SFX::RLSFX_PARTIAL_STONEUnk);
+                DAT_MissingResourceState.playResourceLackSFX(1, Audio::SFX::RLSFX_WOOD_AND_STONE);
             }
             if (isAI) {
                 int woodToBuy = requiredWood - this->playerDataArray[playerID].currentResources[Resources::RT_WOOD];

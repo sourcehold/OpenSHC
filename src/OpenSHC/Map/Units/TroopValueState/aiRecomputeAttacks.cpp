@@ -32,12 +32,11 @@ namespace Map {
             this->recountAttackTroopValue(TRUE);
             this->computeAttackWaveTroopComposition();
             int const defaultSignpostTile = DAT_GameState.mapAndTime.signpostEntryData[0].tile;
-            int signpostTile
-                = DAT_GameState.mapAndTime
-                      .signpostEntryData[DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[attackID]]
-                      .tile;
+            int signpostTile = DAT_GameState.mapAndTime
+                                   .signpostEntryData[DAT_TroopValueState.attackInfo.attackWaveSignposts[attackID]]
+                                   .tile;
             if (signpostTile <= 0) {
-                DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[attackID] = 0;
+                DAT_TroopValueState.attackInfo.attackWaveSignposts[attackID] = 0;
                 signpostTile = defaultSignpostTile;
             }
             DAT_PathFindingState.computeAIZoneLayer(
@@ -49,13 +48,13 @@ namespace Map {
                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one);
             this->computeSiegeSpotScores(
                 DAT_GameSynchronyState.currentPlayerSlotID, DAT_TroopValueState.attackInfo.attacker);
-            this->setScale3(TRUE, playerID);
-            this->setTown2(TRUE, playerID);
+            this->countAvailableScaleValueSlots(TRUE, playerID);
+            this->countAvailableTownValueSlots(TRUE, playerID);
             this->countAvailablePeopleValueSlots(TRUE);
             this->countAvailableLordValueSlots(TRUE);
-            this->setGate2(TRUE, playerID);
-            this->setWide3(TRUE, playerID);
-            this->setMoat3(TRUE, playerID);
+            this->countAvailableGateValueSlots(TRUE, playerID);
+            this->countAvailableWideValueSlots(TRUE, playerID);
+            this->countAvailableMoatValueSlots(TRUE, playerID);
             this->countAvailableHighValueSlots(TRUE);
             this->countAvailableArcherValueSlots(TRUE);
             if (DAT_TroopValueState.attackInfo.attackVectorRecomputeThrottle <= 0) {

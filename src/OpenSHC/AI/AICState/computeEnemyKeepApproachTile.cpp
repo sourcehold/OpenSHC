@@ -77,7 +77,7 @@ namespace AI {
         DAT_PathFindingState.findLinkageBasedPathOrWalkRadius(
             DAT_GameState.mapAndTime.signpostEntryData[playerID - 1].x,
             DAT_GameState.mapAndTime.signpostEntryData[playerID - 1].y, -1, -1, 2000, FALSE);
-        DAT_PathFindingState.storeDestinationOptionsUnk(playerID - 1);
+        DAT_PathFindingState.storeSpacedMoveDestinationsForSignpost(playerID - 1);
     }
 
 }

@@ -16,7 +16,7 @@ namespace UI {
 
             using OpenSHC::UI::ChooseNetworkServiceProvider::ChooseNetworkServiceProviderButtonActions;
 
-            void __cdecl MenuItemActionHandler_ChooseNetworkServiceProvider_ProviderScrollbarUnk(
+            void __cdecl MenuItemActionHandler_ChooseNetworkServiceProvider_ProviderScrollbar(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
 
             void __cdecl MenuItemRenderFunction_ChooseNetworkServiceProvider_ProviderTableRows(int param_1, ...);
@@ -25,7 +25,7 @@ namespace UI {
 
             void __cdecl MenuItemRenderFunction_ChooseNetworkServiceProvider_YourIpDisplay(int param_1, ...);
 
-            void __cdecl MenuItemActionHandler_ChooseNetworkServiceProvider_ModemScrollbarUnk(
+            void __cdecl MenuItemActionHandler_ChooseNetworkServiceProvider_ModemScrollbar(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
 
             void __cdecl MenuItemActionHandler_ChooseNetworkServiceProvider_ModemTableRows(int param_1, ...);

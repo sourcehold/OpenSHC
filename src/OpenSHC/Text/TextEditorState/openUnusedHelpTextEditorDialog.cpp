@@ -29,8 +29,8 @@ namespace Text {
         if (!this->isDialogStateInitialized) {
             this->savedMenuViewType = DAT_GameCore.currentMenuViewType;
             this->savedActiveMenuTab = DAT_GameCore.activeMenuTab.tabType;
-            this->savedMenuFlag = DAT_GameCore.unknownAlwaysZero01;
-            this->field_0x23960 = 1;
+            this->savedMenuFlag = DAT_GameCore.activeMenuOptionValue;
+            this->isMapBltPending = 1;
             this->isDialogStateInitialized = TRUE;
             this->useInGameHelpHandler = FALSE;
             this->helpDialogVariant = 0;
@@ -56,7 +56,7 @@ namespace Text {
             DAT_GameCore.menuTabToSwitchTo.tabType = 1;
             DAT_GameCore.switchToMenuView(UI::Enums::MVT_UNUSED_HELP_TEXT_EDITOR, 0);
         }
-        Menu_UnusedHelpTextEditor.thousand = 0;
+        Menu_UnusedHelpTextEditor.clickHighlightDuration = 0;
 
         int const dialogX = DAT_WindowAndDirectDraw.mainMenuBorderWidth + 80;
         int const dialogY = DAT_WindowAndDirectDraw.mainMenuBorderHeight + 60;

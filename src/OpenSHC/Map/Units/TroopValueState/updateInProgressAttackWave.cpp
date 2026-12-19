@@ -31,8 +31,8 @@ namespace Map {
                 return;
             }
             if (DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] == 0) {
-                DAT_TroopValueState.attackInfo.someCounter1++;
-                this->aiRecomputeAttacks2(TRUE, attackID);
+                DAT_TroopValueState.attackInfo.attackStageCounter++;
+                this->aiRecomputeAttacksAndScanAttackPoints(TRUE, attackID);
                 if (0 < DAT_TroopValueState.attackInfo.tentPoints) {
                     this->placeSiegeTentsAndAssignEngineers(attackID, TRUE);
                     this->placeTunnelForEveryTunneler(attackID);
@@ -55,7 +55,7 @@ namespace Map {
                 >= DAT_AttackInfoDefinedData.AttackWaveDurationPerAttacker[DAT_TroopValueState.attackInfo.attacker]) {
                 BOOLEnum isMission39 = DAT_GameCore.missionNumber1to20 == 39;
                 DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] = 10000;
-                DAT_TroopValueState.attackInfo.value3Array01[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
+                DAT_TroopValueState.attackInfo.attackWaveStates[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
                 DAT_TroopValueState.attackInfo.value10 = 0;
                 if ((isMission39) && (DAT_TroopValueState.attackInfo.attacker == 4)) {
                     /*

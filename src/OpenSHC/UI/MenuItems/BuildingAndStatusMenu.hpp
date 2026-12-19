@@ -28,13 +28,13 @@ namespace UI {
             using OpenSHC::Map::Units::UnitType;
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_Unknown_Min1();
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_ResetHoveredRecruitUnit();
 
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_BarracksWeaponAvailability(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_UnknownMin1Unk();
 
-            EuroRecruitableState __cdecl IsEuroUnitRecruitableUnk(int barrackUnitIdUnk);
+            EuroRecruitableState __cdecl GetEuroUnitRecruitState(int barrackUnitIdUnk);
 
             EuroRecruitableState __cdecl GetUnitRecruitPermission(UnitType unitType);
 
@@ -138,7 +138,7 @@ namespace UI {
 
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_TunnelerPortrait(int param_1, ...);
 
-            void __cdecl SetEnoughGoldForRequestedUnitToTrueUnk();
+            void __cdecl SetEnoughGoldForRequestedUnitToTrue();
 
             void __cdecl DisableMercPostPortraits();
 

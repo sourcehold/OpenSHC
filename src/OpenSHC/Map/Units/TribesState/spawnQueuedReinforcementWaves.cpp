@@ -62,14 +62,14 @@ namespace Map {
             BOOLEnum goodsSpawned = FALSE;
             if (DAT_GameCore.gameMode_2 != Game::GM_EDITOR && DAT_GameCore.gameMode_2 != Game::GM_SIEGE_THAT
                 && (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
-                    || (((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                    || (((DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                              || (DAT_GameCore.gameMode_2 == Game::GM_CRUSADER_TUTORIAL))
                         || (0 < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                 .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
                                 .id))))
                 && 0 <= DAT_GameState.mapAndTime.countUpTo201) {
                 this->updateTribeUnitAssignments();
-                if ((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)
+                if ((DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP)
                     || (DAT_GameCore.gameMode_2 == Game::GM_CRUSADER_TUTORIAL)) {
                     siegeCountField = &DAT_GameState.mapAndTime.siegeInformation;
                     do {
@@ -190,7 +190,7 @@ namespace Map {
                                         DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[0][_destinationIndex].x,
                                         DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[0][_destinationIndex].y, 2,
                                         (UnitType)((int)(_unitType)), _nUnits);
-                                DAT_TribesState.tribes[_tribeID1].unknownAttackRelatedUpdateCounter = 50;
+                                DAT_TribesState.tribes[_tribeID1].behaviorTickCounter = 50;
                             } while (DAT_GameState.mapAndTime.startGoods[_siegeInfoSubIndex + 25] != 0);
                         }
                     }
@@ -210,7 +210,7 @@ namespace Map {
                             DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[0][destination].x,
                             DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[0][destination].y, 2,
                             Map::Units::UT_TUNNELER, batchSize);
-                        DAT_TribesState.tribes[newTribeID].unknownAttackRelatedUpdateCounter = 50;
+                        DAT_TribesState.tribes[newTribeID].behaviorTickCounter = 50;
                     }
                     DAT_GameState.mapAndTime.countUpTo201 = -1;
                 } else if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY
@@ -281,7 +281,7 @@ namespace Map {
                                                 _destinationIndexTracker++, _tribeType, (int)(*campgroundEntry),
                                                 (int)(campgroundEntry[1]), _playerID, (UnitType)((int)(_unitType)),
                                                 ((UnitType)0), _unitType1Count, 0);
-                                            DAT_TribesState.tribes[newTribeID].unknownAttackRelatedUpdateCounter = 50;
+                                            DAT_TribesState.tribes[newTribeID].behaviorTickCounter = 50;
                                             goodsSpawned = TRUE;
                                         }
                                         _playerID++;
@@ -343,7 +343,7 @@ namespace Map {
                                                 _destinationIndexTracker++, _tribeType, (int)(*campgroundEntry),
                                                 (int)(campgroundEntry[1]), playerID, (UnitType)((int)(_unitType)),
                                                 ((UnitType)0), _unitType1Count, 0);
-                                            DAT_TribesState.tribes[newTribeID].unknownAttackRelatedUpdateCounter = 50;
+                                            DAT_TribesState.tribes[newTribeID].behaviorTickCounter = 50;
                                             goodsSpawned = TRUE;
                                         }
                                         playerID++;
@@ -461,7 +461,7 @@ namespace Map {
                                                 _destinationIndexTracker++, _tribeType, (int)(*campgroundEntry),
                                                 (int)(campgroundEntry[1]), siegePlayerID, (UnitType)((int)(_unitType)),
                                                 ((UnitType)0), siegeCount, 0);
-                                            DAT_TribesState.tribes[newTribeID].unknownAttackRelatedUpdateCounter = 50;
+                                            DAT_TribesState.tribes[newTribeID].behaviorTickCounter = 50;
                                             siegeSpawned = TRUE;
                                             break;
                                         }

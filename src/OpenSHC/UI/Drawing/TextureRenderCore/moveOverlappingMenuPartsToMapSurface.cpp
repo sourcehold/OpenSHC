@@ -25,16 +25,16 @@ namespace UI {
             // the zero-based tab as a value of its own (tab - 1 written into the index loses the match)
             int const tabIndex = tab - 1;
             // a tab's ten records (x, y, width, height) take five rows of eight ints; -1 ends them
-            if (DAT_BlendingDefinedData.field_0x3014[tabIndex * 5][0] == -1) {
+            if (DAT_BlendingDefinedData.menuOverlapRects[tabIndex * 5][0] == -1) {
                 return;
             }
             // the record index once more, as the original computes it a second time (one shared index loses the match)
             int const record = tabIndex * 5;
             // four pointers stepping through the records, as the original keeps them (one index loses the match)
-            int* width = &DAT_BlendingDefinedData.field_0x3014[record][2];
-            int* x = &DAT_BlendingDefinedData.field_0x3014[record][0];
-            int* height = &DAT_BlendingDefinedData.field_0x3014[record][3];
-            int* y = &DAT_BlendingDefinedData.field_0x3014[record][1];
+            int* width = &DAT_BlendingDefinedData.menuOverlapRects[record][2];
+            int* x = &DAT_BlendingDefinedData.menuOverlapRects[record][0];
+            int* height = &DAT_BlendingDefinedData.menuOverlapRects[record][3];
+            int* y = &DAT_BlendingDefinedData.menuOverlapRects[record][1];
             // the end test at the bottom, as in the original (in the for's header it loses the match)
             for (;;) {
                 // -2: the records after it lie outside the 800 pixels of the menu, so 800x600 stops here

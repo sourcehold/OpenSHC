@@ -20,7 +20,7 @@ namespace UI {
         } else {
             this->buildMenuTransitionDirection_0x2c = -1;
         }
-        DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x67);
+        DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_MENU_SLIDE);
     }
 
 }

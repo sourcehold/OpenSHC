@@ -25,9 +25,9 @@ namespace AI {
                 .tileEntry];
 
         int borderDistance;
-        if (DAT_GameState.playerDataArray[attackedPlayerID].unknownPathBorderDistanceRelated > 120) {
+        if (DAT_GameState.playerDataArray[attackedPlayerID].aiZonePathDistance > 120) {
             borderDistance = 98;
-        } else if (DAT_GameState.playerDataArray[attackedPlayerID].unknownPathBorderDistanceRelated > 90) {
+        } else if (DAT_GameState.playerDataArray[attackedPlayerID].aiZonePathDistance > 90) {
             borderDistance = 70;
         } else {
             borderDistance = 50;

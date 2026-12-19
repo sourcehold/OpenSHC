@@ -55,7 +55,7 @@ namespace UI {
                 BOOLEnum timedOut = FALSE;
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                     && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER
-                    && DAT_BinkControlState.unknown02_zero[0] != 0) {
+                    && DAT_BinkControlState.holdingLastFrame[0] != 0) {
                     if (DWORD_00ed27b4 == 0) {
                         DWORD_00ed27b4 = timeGetTime();
                     } else if (timeGetTime() - DWORD_00ed27b4 > 5000) {
@@ -70,8 +70,8 @@ namespace UI {
                 }
 
                 // SoundSystem::endSpeechStreamsAndResetLoopFlags (0x00424700), inlined
-                DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
-                DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
+                DAT_SoundSystemState.streamFlagsAndLoopCount[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
+                DAT_SoundSystemState.streamFlagsAndLoopCount[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
                 DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);
                 DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2);
                 DAT_BinkControlState.stopAllBinkPlayback();
@@ -118,7 +118,7 @@ namespace UI {
                         // 7 is the "Quit Mission" action
                         DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                         OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                            MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                            MenuItemActionHandler_General_ConfirmationDialogAnswer(22);
                         if (DAT_GameSynchronyState.isHost) {
                             SEC_SkirmishLobbySetupStructure.restoreSkirmishLobbySetup();
                             DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);
@@ -128,7 +128,7 @@ namespace UI {
                     DAT_GameCore.switchToScenarioDescriptionMenuView();
                 } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1) {
                     DAT_GameCore.exitToScenarioDescriptionMenu();
-                } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+                } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
                     // a switch, as the original's sub / je (if / else: quick_diff 0.9221 -> 0.9121)
                     switch (DAT_MapPropertiesState.SEC_U3_MapType2_1) {
                     case OpenSHC::Map::MT_ECONOMIC:

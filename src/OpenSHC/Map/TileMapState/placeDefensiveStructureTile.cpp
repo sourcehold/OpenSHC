@@ -19,13 +19,13 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_BOULDERS;
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
     using OpenSHC::Map::LogicHelpers::L_IRON;
+    using OpenSHC::Map::LogicHelpers::L_LOW_WALL;
     using OpenSHC::Map::LogicHelpers::L_PEBBLES;
     using OpenSHC::Map::LogicHelpers::L_PLAIN2_AND_PITCH;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
     using OpenSHC::Map::LogicHelpers::L_TREE;
-    using OpenSHC::Map::LogicHelpers::L_UNKNOWN_WALL_RELATED;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
     using OpenSHC::Map::Walls::WALL_HIGH_CRENAL_HEIGHT;
@@ -53,17 +53,17 @@ namespace Map {
             this->LogicLayer[tile] |= L_CRENEL;
             this->HeightLayer[tile] += WALL_HIGH_CRENAL_HEIGHT;
             if ((x & 1) == 1 && (y & 1) == 0) {
-                this->LogicLayer[tile] |= L_CRENEL_VARIATIONUnk;
+                this->LogicLayer[tile] |= L_CRENEL_MERLON;
             } else if ((x & 1) == 0 && (y & 1) == 1) {
-                this->LogicLayer[tile] |= L_CRENEL_VARIATIONUnk;
+                this->LogicLayer[tile] |= L_CRENEL_MERLON;
             }
         } else if (command == OpenSHC::Map::M_MAPPER_CRENAL2) {
             this->LogicLayer[tile] |= L_CRENEL;
             this->HeightLayer[tile] += WALL_LOW_CRENAL_HEIGHT;
             if ((x & 1) == 1 && (y & 1) == 0) {
-                this->LogicLayer[tile] |= L_CRENEL_VARIATIONUnk;
+                this->LogicLayer[tile] |= L_CRENEL_MERLON;
             } else if ((x & 1) == 0 && (y & 1) == 1) {
-                this->LogicLayer[tile] |= L_CRENEL_VARIATIONUnk;
+                this->LogicLayer[tile] |= L_CRENEL_MERLON;
             }
         } else if (command == OpenSHC::Map::M_MAPPER_STAIR1) {
             this->LogicLayer[tile] |= L_STAIRS;
@@ -82,8 +82,8 @@ namespace Map {
             this->HeightLayer[tile] += 16;
         }
 
-        this->LogicLayer[tile] = this->LogicLayer[tile] & ~(L_UNKNOWN_WALL_RELATED | L_BOULDERS | L_PEBBLES | L_IRON)
-            | L_WALL_OR_GATEHOUSE;
+        this->LogicLayer[tile]
+            = this->LogicLayer[tile] & ~(L_LOW_WALL | L_BOULDERS | L_PEBBLES | L_IRON) | L_WALL_OR_GATEHOUSE;
         if ((this->LogicLayer[tile] & L_PLAIN2_AND_PITCH) != 0) {
             this->LogicLayer[tile] &= ~L_PLAIN2_AND_PITCH;
             this->HeightLayer[tile] += 4;
@@ -95,7 +95,7 @@ namespace Map {
             }
         }
         if (command == OpenSHC::Map::M_MAPPER_WOODWALL) {
-            this->LogicLayer[tile] |= L_UNKNOWN_WALL_RELATED;
+            this->LogicLayer[tile] |= L_LOW_WALL;
         }
         this->WallOwnerLayer[tile] = (this->WallOwnerLayer[tile] & ~WO_OWNER_MASK) | (playerID - 1);
         DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, tile);

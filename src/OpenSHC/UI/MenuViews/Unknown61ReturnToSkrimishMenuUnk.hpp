@@ -13,11 +13,11 @@ namespace UI {
     namespace MenuViews {
         namespace Unknown61ReturnToSkrimishMenuUnk {
 
-            void __cdecl MenuView_Unknown61ReturnToSkrimishMenuUnk_DoInitial();
+            void __cdecl MenuView_ReturnToSkirmishSetup_DoInitial();
 
-            void __cdecl MenuView_Unknown61ReturnToSkrimishMenuUnk_DoEveryFrame();
+            void __cdecl MenuView_ReturnToSkirmishSetup_DoEveryFrame();
 
-            void __cdecl MenuView_Unknown61ReturnToSkrimishMenuUnk_Prepare();
+            void __cdecl MenuView_ReturnToSkirmishSetup_Prepare();
 
         } // namespace Unknown61ReturnToSkrimishMenuUnk
     } // namespace MenuViews

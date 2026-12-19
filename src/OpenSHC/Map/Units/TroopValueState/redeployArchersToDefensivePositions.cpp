@@ -21,27 +21,26 @@ namespace Map {
         void TroopValueState::redeployArchersToDefensivePositions()
         {
             if (DAT_TroopValueState.attackInfo.unitsSentToKeepFlag
-                || DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c <= 0) {
+                || DAT_TroopValueState.attackInfo.reserveArcherCount <= 0) {
                 return;
             }
-            for (int index = 0; index < DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520; ++index) {
-                int const postedUnitID = DAT_TroopValueState.attackInfo.unitIDArray_0x2c070[index];
+            for (int index = 0; index < DAT_TroopValueState.attackInfo.archerPostCount; ++index) {
+                int const postedUnitID = DAT_TroopValueState.attackInfo.archerPostUnitIDs[index];
                 if (postedUnitID
-                    && DAT_UnitsState.units[postedUnitID].uid
-                        == DAT_TroopValueState.attackInfo.uidArray_0x2c200[index]) {
+                    && DAT_UnitsState.units[postedUnitID].uid == DAT_TroopValueState.attackInfo.archerPostUIDs[index]) {
                     continue;
                 }
-                int const tile = DAT_TroopValueState.attackInfo.tileArray_0x2bd50[index];
+                int const tile = DAT_TroopValueState.attackInfo.archerPostTiles[index];
                 if (!(DAT_TileMapState.LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE))) {
                     continue;
                 }
                 int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
-                --DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c;
+                --DAT_TroopValueState.attackInfo.reserveArcherCount;
                 int const unitID = DAT_TroopValueState.attackInfo
-                                       .unitIDArray_0x2b57c[DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c];
+                                       .reserveArcherUnitIDs[DAT_TroopValueState.attackInfo.reserveArcherCount];
                 int const rowStartTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
-                DAT_TroopValueState.attackInfo.uidArray_0x2c200[index] = DAT_UnitsState.units[unitID].uid;
-                DAT_TroopValueState.attackInfo.unitIDArray_0x2c070[index] = unitID;
+                DAT_TroopValueState.attackInfo.archerPostUIDs[index] = DAT_UnitsState.units[unitID].uid;
+                DAT_TroopValueState.attackInfo.archerPostUnitIDs[index] = unitID;
                 DAT_UnitsState.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
                 DAT_UnitsState.setDestinationForUnit(unitID, tile - rowStartTile, y, 0);
             }

@@ -18,16 +18,16 @@ namespace Map {
                     && (DAT_BuildingsState.buildings[buildingID].buildingType == BT_GATEHOUSELARGE
                         || DAT_BuildingsState.buildings[buildingID].buildingType == BT_GATEHOUSESMALL)) {
                     if (param_1 == 1) {
-                        DAT_BuildingsState.buildings[buildingID].pathLinkageRelated1
+                        DAT_BuildingsState.buildings[buildingID].savedGatePhase
                             = (char)DAT_BuildingsState.buildings[buildingID].gatePhase;
                         DAT_BuildingsState.buildings[buildingID].gatePhase = OpenSHC::Map::Buildings::Enums::GP_CLOSED;
                     } else if (param_1 == 2) {
-                        DAT_BuildingsState.buildings[buildingID].pathLinkageRelated1
+                        DAT_BuildingsState.buildings[buildingID].savedGatePhase
                             = (char)DAT_BuildingsState.buildings[buildingID].gatePhase;
                         DAT_BuildingsState.buildings[buildingID].gatePhase = OpenSHC::Map::Buildings::Enums::GP_OPEN;
                     } else {
                         DAT_BuildingsState.buildings[buildingID].gatePhase
-                            = (byte)DAT_BuildingsState.buildings[buildingID].pathLinkageRelated1;
+                            = (byte)DAT_BuildingsState.buildings[buildingID].savedGatePhase;
                     }
                     int const climbDataID = DAT_BuildingsState.buildings[buildingID].laddermanDataID;
                     if (DAT_BuildingsState.buildings[buildingID].gatePhase
@@ -36,7 +36,7 @@ namespace Map {
                     } else {
                         DAT_PathFindingState.climbData[climbDataID].isRecognizedByPathfinding = 1;
                     }
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
+                    DAT_PathFindingState.updateGatePassagePathLinkage(buildingID);
                 }
             }
         }

@@ -65,7 +65,7 @@ namespace UI {
             // in multiplayer only while saveRelated is not set
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                 && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
-                && DAT_GameSynchronyState.saveRelated) {
+                && DAT_GameSynchronyState.isSaveInProgress) {
                 return;
             }
             // The original copies the name and appends the extension inline, so the macros are used here.
@@ -92,18 +92,18 @@ namespace UI {
                     strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                     // ".sav"
                     strcat(fileName, S__SAV_005A75A0);
-                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 } else if (DAT_GameSynchronyState.isHost) {
                     // host and client save under the same name
                     strcpy(fileName, DAT_GameSynchronyState.shortMapName);
                     // ".msv"
                     strcat(fileName, S__MSV_005A7498);
-                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 } else {
                     strcpy(fileName, DAT_GameSynchronyState.shortMapName);
                     // ".msv"
                     strcat(fileName, S__MSV_005A7498);
-                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 }
                 DAT_UserTextHandlerState.allowUserTextInput = 0;
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
@@ -153,7 +153,7 @@ namespace UI {
                             strcat(fileName, S__MSV_005A7498);
                         }
                         DAT_TileMapState.setupAllMapSections();
-                        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                     } else {
                         strcpy(fileName,
                             DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
@@ -162,7 +162,7 @@ namespace UI {
                             OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                         // ".sav"
                         strcat(fileName, S__SAV_005A75A0);
-                        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                     }
                 } else {
                     strcpy(fileName,
@@ -173,8 +173,8 @@ namespace UI {
                     strcat(fileName, S__MAP_005A2294);
                     DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, fileName);
                 }
-                DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
-                DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
+                DAT_SoundSystemState.streamFlagsAndLoopCount[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
+                DAT_SoundSystemState.streamFlagsAndLoopCount[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
                 DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);
                 DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2);
                 DAT_SFXState.playSpeechSFX(OpenSHC::Audio::SFX::SEID_GENERAL_LOADING);
@@ -184,13 +184,13 @@ namespace UI {
                 DAT_GameCore.isBinkVideoPlaying = FALSE;
                 DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying = FALSE;
                 DAT_BinkControlState.stopAllBinkPlayback();
-                DAT_SoundSystemState.currentSoundID_0x3278 = -1;
-                DAT_SoundSystemState.setSomeSoundTime();
-                if (DAT_SoundSystemState.sec_Section1055_0x3274 < 0) {
-                    DAT_SoundSystemState.sec_Section1055_0x3274 = 0;
+                DAT_SoundSystemState.pendingMusicID = -1;
+                DAT_SoundSystemState.fadeOutMusic();
+                if (DAT_SoundSystemState.playingMusicID < 0) {
+                    DAT_SoundSystemState.playingMusicID = 0;
                 }
                 DAT_SoundSystemState.setupVolumeAndSoundID(
-                    (OpenSHC::DE::SHCDE::eMusicIDs)(DAT_SoundSystemState.sec_Section1055_0x3274));
+                    (OpenSHC::DE::SHCDE::eMusicIDs)(DAT_SoundSystemState.playingMusicID));
                 DAT_TileMapState.prepareMap();
                 DAT_VideoBikQueue.playNextStoredBinkVideo();
                 DAT_MenuTextInputState.clearAnyOtherModalDialogs();
@@ -215,13 +215,13 @@ namespace UI {
                         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                             && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                             DAT_GameCore.gameMode_2 = OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER;
-                            DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_UNKNOWN_33, 0);
+                            DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_WAIT_FOR_PLAYERS_AFTER_LOAD, 0);
                         } else {
-                            int const soundID = DAT_SoundSystemState.currentSoundID_0x3278;
+                            int const soundID = DAT_SoundSystemState.pendingMusicID;
                             DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_HUNTERSHUT;
                             DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
                             if (soundID > 0) {
-                                DAT_SoundSystemState.currentSoundID_0x3278 = soundID;
+                                DAT_SoundSystemState.pendingMusicID = soundID;
                             }
                             for (int i = 0; i < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++i) {
                                 DAT_GameSynchronyState.currentPlayerFullIDArray[i] = -1;
@@ -232,8 +232,8 @@ namespace UI {
                             DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                 = 1;
                             if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                                DAT_GameCore.lordIcons[1] = DAT_GameCore.lordIconUnk;
-                                if (DAT_GameCore.lordIconUnk >= 2) {
+                                DAT_GameCore.lordIcons[1] = DAT_GameCore.lordIcon;
+                                if (DAT_GameCore.lordIcon >= 2) {
                                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_AIV_HASH);
                                 }
                             }
@@ -250,14 +250,14 @@ namespace UI {
                         INT_00b960e4 = 1;
                         DAT_GameCore.gameMode_2 = OpenSHC::Game::GM_EDITOR;
                         for (int i = 1; i < countof(DAT_GameState.playerDataArray); ++i) {
-                            DAT_GameState.playerDataArray[i].playerDeathRelated = 0;
+                            DAT_GameState.playerDataArray[i].gameEndState = 0;
                         }
                     }
                 }
                 break;
             }
             }
-            DAT_MouseState.resetMouseState2();
+            DAT_MouseState.resetMouseButtonStates();
         }
 
     }

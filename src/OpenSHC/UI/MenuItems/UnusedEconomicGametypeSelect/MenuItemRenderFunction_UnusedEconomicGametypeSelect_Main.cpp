@@ -35,8 +35,7 @@ namespace UI {
                 int const buttonIndex = DAT_CurrentButtonGmDataIndex;
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 int frame
-                    = ((timeGetTime()
-                           - DAT_UIButtonDefinedData.ButtonGmDataArray[buttonIndex].stateTransitionTimeBaseUnk_0x18)
+                    = ((timeGetTime() - DAT_UIButtonDefinedData.ButtonGmDataArray[buttonIndex].animationStartTime_0x18)
                           / 100)
                     & 63;
                 if (frame >= 16) {
@@ -75,7 +74,7 @@ namespace UI {
                 = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
             if (button < 5) {
                 if (INT_00b95abc != button) {
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x92);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_SHIELD_ROLLOVER);
                 }
                 INT_00b95abc = button;
             }

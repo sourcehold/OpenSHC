@@ -63,8 +63,8 @@ namespace Map {
                     frame = (char)DAT_BuildingDefinedData.FletcherWorkshopAnimationCycle
                                 [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 } else {
-                    frame = (char)DAT_BuildingDefinedData
-                                .field_0x430c[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                    frame = (char)DAT_BuildingDefinedData.FletcherBowAnimationFramesSolitary
+                                [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 }
                 if (frame <= 0) {
                     animationDone = TRUE;
@@ -91,11 +91,11 @@ namespace Map {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 0) {
                 char frame;
                 if (DAT_GameSynchronyState.currentGameMode != 0) {
-                    frame = (char)DAT_BuildingDefinedData
-                                .field_0x4674[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                    frame = (char)DAT_BuildingDefinedData.FletcherCrossbowAnimationFrames
+                                [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 } else {
-                    frame = (char)DAT_BuildingDefinedData
-                                .field_0x44e4[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
+                    frame = (char)DAT_BuildingDefinedData.FletcherCrossbowAnimationFramesSolitary
+                                [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 }
                 if (frame <= 0) {
                     animationDone = TRUE;
@@ -148,10 +148,10 @@ namespace Map {
 
         int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[0];
         if (workerID != 0) {
-            if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+            if (DAT_UnitsState.units[workerID].state.fletcher == OpenSHC::Map::Units::States::USF_PREPARING_TO_CRAFT) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
-            } else if (DAT_UnitsState.units[workerID].state.generic
-                == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+            } else if (DAT_UnitsState.units[workerID].state.fletcher
+                == OpenSHC::Map::Units::States::USF_CRAFTING_WEAPON) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;

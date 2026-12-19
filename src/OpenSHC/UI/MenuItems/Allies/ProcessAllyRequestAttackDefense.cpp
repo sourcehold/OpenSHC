@@ -18,7 +18,7 @@ namespace UI {
             int targetPlayerID, int playerID, int requestedByPlayerID, int param_4)
         {
             if (param_4 == 10) {
-                DAT_GameState.playerDataArray[playerID].requestStateUnk = 0;
+                DAT_GameState.playerDataArray[playerID].allyRequestType = 0;
                 DAT_GameState.playerDataArray[requestedByPlayerID].isNotNervousByEnemyTroopValue = FALSE;
                 return;
             }
@@ -30,14 +30,14 @@ namespace UI {
                                 DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 70));
                         DAT_GameSynchronyState.addChatMessageToDisplayList(requestedByPlayerID, 0);
                     }
-                    DAT_GameState.playerDataArray[playerID].playerID_askerUnk = requestedByPlayerID;
-                    DAT_GameState.playerDataArray[playerID].requestStateUnk = 2;
+                    DAT_GameState.playerDataArray[playerID].allyRequesterPlayerID = requestedByPlayerID;
+                    DAT_GameState.playerDataArray[playerID].allyRequestType = 2;
                     DAT_GameState.playerDataArray[requestedByPlayerID].isNotNervousByEnemyTroopValue = TRUE;
                     return;
                 }
                 if (DAT_AICState.determineAIPlayerHelp(playerID, requestedByPlayerID)) {
-                    DAT_GameState.playerDataArray[playerID].playerID_askerUnk = requestedByPlayerID;
-                    DAT_GameState.playerDataArray[playerID].requestStateUnk = 2;
+                    DAT_GameState.playerDataArray[playerID].allyRequesterPlayerID = requestedByPlayerID;
+                    DAT_GameState.playerDataArray[playerID].allyRequestType = 2;
                 }
                 return;
             }
@@ -47,16 +47,16 @@ namespace UI {
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 71));
                     DAT_GameSynchronyState.addChatMessageToDisplayList(requestedByPlayerID, targetPlayerID);
                 }
-                DAT_GameState.playerDataArray[playerID].playerID_askerUnk = requestedByPlayerID;
-                DAT_GameState.playerDataArray[playerID].requestedAttackTargetUnk = targetPlayerID;
-                DAT_GameState.playerDataArray[playerID].requestStateUnk = 1;
+                DAT_GameState.playerDataArray[playerID].allyRequesterPlayerID = requestedByPlayerID;
+                DAT_GameState.playerDataArray[playerID].allyRequestTargetPlayerID = targetPlayerID;
+                DAT_GameState.playerDataArray[playerID].allyRequestType = 1;
                 DAT_GameState.playerDataArray[requestedByPlayerID].isNotNervousByEnemyTroopValue = FALSE;
                 return;
             }
             if (DAT_AICState.determineAIPlayerAttackRequestResponse(playerID, targetPlayerID, requestedByPlayerID)) {
-                DAT_GameState.playerDataArray[playerID].requestStateUnk = 1;
-                DAT_GameState.playerDataArray[playerID].requestedAttackTargetUnk = targetPlayerID;
-                DAT_GameState.playerDataArray[playerID].playerID_askerUnk = requestedByPlayerID;
+                DAT_GameState.playerDataArray[playerID].allyRequestType = 1;
+                DAT_GameState.playerDataArray[playerID].allyRequestTargetPlayerID = targetPlayerID;
+                DAT_GameState.playerDataArray[playerID].allyRequesterPlayerID = requestedByPlayerID;
                 DAT_AICState.abortAttackAndGoIdle(playerID);
             }
         }

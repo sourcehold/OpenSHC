@@ -55,7 +55,7 @@ namespace UI {
                     return;
                 }
                 if (INT_00b95abc != button) {
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x92);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_SHIELD_ROLLOVER);
                 }
                 INT_00b95abc = button;
             }

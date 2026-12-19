@@ -41,7 +41,7 @@ namespace UI {
             }
             DAT_PencilRenderCore.drawColorBox(
                 thumbX + 1, buttonY + 2, thumbX + thumbWidth - 2, buttonY + DAT_ButtonH - 4, color);
-            DAT_TextManagerObject.renderNumber2(volume, DAT_ButtonW + DAT_ButtonX + 20, DAT_ButtonY + 7,
+            DAT_TextManagerObject.renderNumberWithShadow(volume, DAT_ButtonW + DAT_ButtonX + 20, DAT_ButtonY + 7,
                 OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, FALSE, 0);
         }
 

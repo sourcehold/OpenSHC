@@ -74,11 +74,11 @@ namespace UI {
                             DAT_GMImageOffsets[picture] = DAT_GMImageOffsets[picture - 1];
                         } else {
                             DAT_GMImageOffsets[picture]
-                                = DAT_GMImageOffsets[DAT_GMImageHeaders.imh[picture].alternativeImageIndexUnk
+                                = DAT_GMImageOffsets[DAT_GMImageHeaders.imh[picture].sharedImageRelativeIndex
                                     + picture];
                         }
                         DAT_GMImageSizes[picture]
-                            = DAT_GMImageSizes[DAT_GMImageHeaders.imh[picture].alternativeImageIndexUnk + picture];
+                            = DAT_GMImageSizes[DAT_GMImageHeaders.imh[picture].sharedImageRelativeIndex + picture];
                     } else {
                         DAT_LowLevelMemory.copyData(DAT_GMImageSizes[picture],
                             this->gmAndGfxImageDataBuffer + DAT_GMImageOffsets[picture],
@@ -92,7 +92,7 @@ namespace UI {
                     if ((DAT_GMImageHeaders.imh[picture].animatedColor & 4) != 0) {
                         DAT_GMImageOffsets[picture] = DAT_GMImageOffsets[picture - 1];
                         DAT_GMImageSizes[picture]
-                            = DAT_GMImageSizes[DAT_GMImageHeaders.imh[picture].alternativeImageIndexUnk + picture];
+                            = DAT_GMImageSizes[DAT_GMImageHeaders.imh[picture].sharedImageRelativeIndex + picture];
                     } else {
                         DAT_LowLevelMemory.copyData(DAT_GMImageSizes[picture],
                             this->gmAndGfxImageDataBuffer + DAT_GMImageOffsets[picture],
@@ -105,7 +105,7 @@ namespace UI {
                 }
             }
             this->gmSizeOfProcessedPictures_0x44 += totalSize;
-            this->drawLoadingBarUnk(gmID, DAT_LoadingBarProgress + 180);
+            this->drawLoadingProgressBar(gmID, DAT_LoadingBarProgress + 180);
         }
 
     }

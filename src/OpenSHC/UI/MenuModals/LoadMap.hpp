@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuModals {
         namespace LoadMap {
 
-            void __cdecl SetupPreviewMinimapDataUnk();
+            void __cdecl ReadSelectedFileHeaderForPreview();
 
             void __cdecl MenuModalRenderFunction_LoadMap(int x, int y, int width, int height);
 

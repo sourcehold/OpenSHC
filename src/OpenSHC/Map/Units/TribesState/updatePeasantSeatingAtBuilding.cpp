@@ -33,7 +33,7 @@ namespace Map {
                 if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
                     && !DAT_UnitsState.units[unitID].dying && DAT_UnitsState.units[unitID].owner == _owner
                     && DAT_UnitsState.units[unitID].unitType == Map::Units::UT_PEASANT
-                    && DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_STAND_UPUnk
+                    && DAT_UnitsState.units[unitID].state.peasant == Map::Units::States::USP_WAITING_AT_CAMPFIRE
                     && DAT_UnitsState.units[unitID].workplaceBuildingID_1 == buildingID) {
                     ++_matchingPeasantCount;
                     DAT_UnitsState.units[unitID].peasantSeatingRelated = 0;

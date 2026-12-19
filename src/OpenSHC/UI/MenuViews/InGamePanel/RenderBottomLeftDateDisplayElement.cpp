@@ -39,7 +39,7 @@ namespace UI {
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(
                     OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameState.mapAndTime.month),
                 posX, posY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_000000, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_GameState.mapAndTime.year, posX + 4, posY,
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameState.mapAndTime.year, posX + 4, posY,
                 OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_000000, 18, TRUE, 0);
         }
 

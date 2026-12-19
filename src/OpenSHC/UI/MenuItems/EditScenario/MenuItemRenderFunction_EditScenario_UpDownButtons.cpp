@@ -29,9 +29,9 @@ namespace UI {
                 if (button < 0) {
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     if (button == -1) {
-                        DAT_PencilRenderCore.renderUpDownButtonUnk(0, 0);
+                        DAT_PencilRenderCore.renderScrollArrowButton(0, 0);
                     } else {
-                        DAT_PencilRenderCore.renderUpDownButtonUnk(1, 0);
+                        DAT_PencilRenderCore.renderScrollArrowButton(1, 0);
                     }
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;

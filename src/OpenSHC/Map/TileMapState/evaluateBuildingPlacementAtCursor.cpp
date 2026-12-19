@@ -28,7 +28,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
     using OpenSHC::Map::LogicHelpers::L_MOAT;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     using OpenSHC::Map::Buildings::BuildingFailReasonEnum;
@@ -48,7 +48,7 @@ namespace Map {
         uint anchorY = y;
         this->buildingPlacementFail = BPFS_NONE;
         int wallTile = DAT_ViewportRenderState.viewportState.cursorWallTile;
-        if (DAT_ViewportRenderState.viewportState.field_0x3c != 0) {
+        if (DAT_ViewportRenderState.viewportState.ownMoatAtCursor != 0) {
             moatTile = DAT_ViewportRenderState.viewportState.cursorTile;
             this->savedCursorTile = DAT_ViewportRenderState.viewportState.cursorTile;
         }
@@ -59,7 +59,7 @@ namespace Map {
             wallTile = 0;
             if ((DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseFlatTile] & L_WALL_OR_GATEHOUSE)
                     != 0
-                && ((DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseFlatTile] & L_STOCKPILEUnk)
+                && ((DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseFlatTile] & L_STOCKPILE)
                         == 0
                     || buildingID == 0)) {
                 wallTile = DAT_ViewportRenderState.viewportState.mouseFlatTile;
@@ -76,10 +76,10 @@ namespace Map {
         int const enemyDistance = DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY ? 15 : 30;
         if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
             && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-            && DAT_PathFindingState.isEnemyTooCloseUnk(playerID, anchorX, anchorY, enemyDistance)) {
+            && DAT_PathFindingState.isEnemyUnitWithinDistance(playerID, anchorX, anchorY, enemyDistance)) {
             this->demolishBlocked = 1;
             this->buildingPlacementFail = BPFS_BLOCKED;
-            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_20;
+            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY_TO_DELETE;
             if (buildingID != 0) {
                 if (DAT_BuildingsState.buildings[buildingID].owner == playerID || playerID == 0) {
                     return;
@@ -109,10 +109,10 @@ namespace Map {
             return;
         }
 
-        if (DAT_ViewportRenderState.viewportState.somePitchDitchID != 0) {
-            if (this->pitchDitches[DAT_ViewportRenderState.viewportState.somePitchDitchID].owner
+        if (DAT_ViewportRenderState.viewportState.cursorPitchDitchID != 0) {
+            if (this->pitchDitches[DAT_ViewportRenderState.viewportState.cursorPitchDitchID].owner
                 == DAT_GameSynchronyState.currentPlayerSlotID) {
-                this->cursorTargetID = -DAT_ViewportRenderState.viewportState.somePitchDitchID;
+                this->cursorTargetID = -DAT_ViewportRenderState.viewportState.cursorPitchDitchID;
                 return;
             }
             this->buildingPlacementFail = BPFS_BLOCKED;
@@ -126,7 +126,7 @@ namespace Map {
         bool checkMoat = true;
         if (wallTile > 0) {
             if ((this->LogicLayer[wallTile] & L_WALL_OR_GATEHOUSE) != 0
-                && (this->LogicLayer[wallTile] & L_STOCKPILEUnk) != 0) {
+                && (this->LogicLayer[wallTile] & L_STOCKPILE) != 0) {
                 this->buildingPlacementFail = BPFS_BLOCKED;
                 return;
             }
@@ -176,7 +176,7 @@ namespace Map {
                 && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT;
             if (isRegularGame) {
                 switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
-                case OpenSHC::Map::Buildings::BT_UNKNOWN1:
+                case OpenSHC::Map::Buildings::BT_RUINS:
                 case OpenSHC::Map::Buildings::BT_MANORHOUSE:
                 case OpenSHC::Map::Buildings::BT_STONEKEEP:
                 case OpenSHC::Map::Buildings::BT_STRONGHOLD:

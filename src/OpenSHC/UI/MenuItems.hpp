@@ -12,9 +12,9 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        void __cdecl MenuItemActionHandler_General_DisplayConditionalText(int param_1, ...);
+        void __cdecl MenuItemRenderFunction_General_DisplayConditionalText(int param_1, ...);
 
-        void __cdecl MenuItemActionHandler_General_RemoveConditionalTextOrReleaseHoverUnk(int param_1, ...);
+        void __cdecl MenuItemActionHandler_General_ExpireConditionalText(int param_1, ...);
 
     } // namespace MenuItems
 } // namespace UI

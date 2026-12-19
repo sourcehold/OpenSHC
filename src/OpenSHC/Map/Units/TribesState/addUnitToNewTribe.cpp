@@ -75,16 +75,17 @@ namespace Map {
                 } else if (_unitType == Map::Units::UT_S_FBALLISTA) {
                     this->tribes[_newTribeID].tribeType = AI::Tribes::AITT_FIRE_BALLISTA;
                 }
-                this->tribes[_newTribeID].someIndex = 1;
+                this->tribes[_newTribeID].destinationIndex = 1;
                 this->tribes[_newTribeID].attackWave = DAT_TroopValueState.attackInfo.inv_count;
                 _unitType = DAT_UnitsState.units[unitID].unitType;
                 if (_unitType == Map::Units::UT_E_ENGINEER) {
-                    if (DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_STAND_UPUnk) {
+                    if (DAT_UnitsState.units[unitID].state.engineer == Map::Units::States::USEN_WALKING_TO_SIEGE_TENT) {
                         this->tribes[_newTribeID].tribeBehaviorType
                             = Map::Units::STBT_0x410_SIEGE_EQUIPMENT_CONSTRUCTION;
                     }
                 } else if ((_unitType == Map::Units::UT_TUNNELER)
-                    && (DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_LOOK_AROUNDUnk)) {
+                    && (DAT_UnitsState.units[unitID].state.tunneler
+                        == Map::Units::States::UST_WALKING_TO_TUNNEL_SITE)) {
                     this->tribes[_newTribeID].tribeBehaviorType = Map::Units::STBT_0x415;
                 }
                 this->addUnitToTribe(unitID, _newTribeID);

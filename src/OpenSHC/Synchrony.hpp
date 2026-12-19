@@ -23,8 +23,7 @@ namespace Synchrony {
     BOOLEnum __stdcall EnumSessionsCallback_addSession_async(
         LPCDPSESSIONDESC2 lpThisSD, LPDWORD lpdwTimeOut, DWORD dwFlags, LPVOID lpContext);
 
-    BOOLEnum __stdcall DirectPlayModemRelated_MemoryAllocationCallback(
-        GUID* guidDataType, DWORD dataSize, char* data, void* context);
+    BOOLEnum __stdcall EnumModemAddressCallback(GUID* guidDataType, DWORD dataSize, char* data, void* context);
 
     void __cdecl VersionUpgradeOldSection1124();
 

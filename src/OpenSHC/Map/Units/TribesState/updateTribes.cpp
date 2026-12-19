@@ -22,8 +22,8 @@ namespace Map {
             OpenSHC::DAT_CurrentTribeID = 1;
             do {
                 if (this->tribes[OpenSHC::DAT_CurrentTribeID].tribeState == 2) {
-                    if (this->tribes[OpenSHC::DAT_CurrentTribeID].countdown2 > 0) {
-                        this->tribes[OpenSHC::DAT_CurrentTribeID].countdown2--;
+                    if (this->tribes[OpenSHC::DAT_CurrentTribeID].shotFiredCountdown > 0) {
+                        this->tribes[OpenSHC::DAT_CurrentTribeID].shotFiredCountdown--;
                     }
                     if ((OpenSHC::DAT_CurrentTribeID & 0x1f) == tickSlot) {
                         this->computeTribePercentages(OpenSHC::DAT_CurrentTribeID);
@@ -98,8 +98,8 @@ namespace Map {
                             break;
                         }
                     }
-                    if (this->tribes[OpenSHC::DAT_CurrentTribeID].countdown != 0) {
-                        this->tribes[OpenSHC::DAT_CurrentTribeID].countdown--;
+                    if (this->tribes[OpenSHC::DAT_CurrentTribeID].recentlyAttackedCountdown != 0) {
+                        this->tribes[OpenSHC::DAT_CurrentTribeID].recentlyAttackedCountdown--;
                     }
                 }
                 OpenSHC::DAT_CurrentTribeID++;

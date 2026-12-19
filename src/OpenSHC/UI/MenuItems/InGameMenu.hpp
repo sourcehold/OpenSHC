@@ -18,11 +18,11 @@ namespace UI {
             using OpenSHC::Map::Buildings::BuildingFailReasonEnum;
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-            void __cdecl MenuItemActionHandler_InGameMenu_UnknownBinkRelated(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_RedrawMenuWhileBinkPlays(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange(int param_1, ...);
 
-            void __cdecl SetTaxesSetting_unknown(int taxesSettingUnk);
+            void __cdecl StartScribeAnimationSequence(int taxesSettingUnk);
 
             void __cdecl MenuItemActionHandler_InGameMenu_ViewToKeeps(int param_1, ...);
 
@@ -34,9 +34,9 @@ namespace UI {
 
             void __cdecl MenuItemActionHandler_InGameMenu_PeasantBuildAndRightClickMenuSelection(int param_1, ...);
 
-            BOOLEnum __cdecl SomeUnitAndViewportCheck(int unitID);
+            BOOLEnum __cdecl IsUnitNotBehindHoveredWallTile(int unitID);
 
-            void __cdecl MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_UnitSelectionAndControls(int param_1, ...);
 
             void __cdecl HandleWallTerrainMouseDrag();
 
@@ -44,7 +44,7 @@ namespace UI {
 
             void __cdecl PlayPlacementWarning(BuildingFailReasonEnum param_1);
 
-            void __cdecl MenuItemActionHandler_InGameMenu_RightClickMenuAndMaybeResets(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_RightDragCameraGestures(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_InGameMenu_MainButtons(int param_1, ...);
 

@@ -24,7 +24,7 @@ namespace Map {
             uint const x = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + cellX;
             uint const y = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + cellY;
             if (x <= countof(this->grid) - 1 && y <= countof(this->grid[0]) - 1 && this->grid[x][y].firstMember > 0
-                && this->grid[x][y].unknownNonZero01 != 0) {
+                && this->grid[x][y].castleProximity != 0) {
                 return TRUE;
             }
         }

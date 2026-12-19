@@ -165,7 +165,7 @@ OpenSHC::Game::Skirmish::SkirmishDefinedData DAT_SkirmishDefinedData = {
         60 }, // AITribeIDOffsetForAIVUnitType
     { { 2, 41, 86 }, { 3, 61, 87 }, { 4, 40, 81, (OpenSHC::Map::MappersEnum)191 },
         { 5, 77, 54, (OpenSHC::Map::MappersEnum)358 } }, // SiegeEngineMetaInfoArray
-    { 28, 74, 22, 23, 70, 72, 76, 24, 26, 37, 71, 73, 25, 27, 75, 39, 58, 59, 60, 77 }, // DefenseTribesUnitTypeArray
+    { 28, 74, 22, 23, 70, 72, 76, 24, 26, 37, 71, 73, 25, 27, 75, 39, 58, 59, 60, 77 }, // raidTribesUnitTypes
     { { 20, 6 }, { 30, 7 }, { 40, 14 }, { 50, 16 }, { 60, 19 }, { 70, 1 } }, // MaxAIVLocationForRangedUnits
     { { 120, 9 }, { 130, 11 }, { 140, 12 }, { 150, 15 }, { 160, 18 }, { 100, 13 } }, // MaxAIVLocationForGroundUnits
     { { 80, 8 }, { 90, 10 }, { 110, 17 } }, // MaxAIVLocationForPatrolUnits
@@ -183,8 +183,8 @@ OpenSHC::Game::Skirmish::SkirmishDefinedData DAT_SkirmishDefinedData = {
     { 2, 3, 4, 4, 1, 2 }, // SiegeEngineTypeRequiredEngineers
     { { 192, 8 }, { 190, 2 }, { 12, 1 }, { 11, 1 }, { 186, 3 }, { 189, 1 }, { 15, 2 }, { 17, 1 }, { 18, 1 }, { 14, 1 },
         { 13, 1 } }, // MaxBreachTribes
-    { 0, 0, 3, 4, 2, 19, 3, 9, 1, 7, 1, 2, 2, 1, 2, 5, 2, 3, 1, 15, 3, 10, 1, 14, 3, 0, 2, 13, 2, 17, 2, 8, 1,
-        11 }, // field_0x3f94
+    { { 0, 0 }, { 3, 4 }, { 2, 19 }, { 3, 9 }, { 1, 7 }, { 1, 2 }, { 2, 1 }, { 2, 5 }, { 2, 3 }, { 1, 15 }, { 3, 10 },
+        { 1, 14 }, { 3, 0 }, { 2, 13 }, { 2, 17 }, { 2, 8 }, { 1, 11 } }, // tauntResponses
 };
 
 } // namespace OpenSHC

@@ -4,7 +4,7 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00502950
@@ -18,7 +18,7 @@ namespace Map {
             if ((this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                 continue;
             }
-            if ((this->LogicLayer[tile] & L_STOCKPILEUnk) != 0) {
+            if ((this->LogicLayer[tile] & L_STOCKPILE) != 0) {
                 continue;
             }
             if ((this->LogicLayer[tile] & L_CRENEL) != 0) {

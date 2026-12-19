@@ -86,10 +86,10 @@ namespace Synchrony {
         OpenSHC::UI::MenuItems::ProgressBarBox::ShowProgressBarSaveLoadDialog(
             DAT_GameSynchronyState.DAT_GameCommandParam2);
         DAT_GameSynchronyState.lastAutoSaveTime = timeGetTime();
-        DAT_GameSynchronyState.saveRelated = 1;
+        DAT_GameSynchronyState.isSaveInProgress = 1;
         // a client announces its save; the host waits for the announcements
         if (!DAT_GameSynchronyState.isHost) {
-            DAT_GameSynchronyState.shouldSendAnnouncementUnk = 1;
+            DAT_GameSynchronyState.isAnnouncementPending = 1;
             return;
         }
         DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();

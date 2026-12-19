@@ -51,7 +51,7 @@ namespace Map {
                     DAT_PathFindingState.updateWalkAndPathLayer(3, x, y);
                 }
                 DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-                DAT_TileMapState.field_0x554a30 = 1;
+                DAT_TileMapState.mapLayoutChanged = 1;
             }
         }
 

@@ -22,10 +22,10 @@ namespace Map {
     {
         int const unitID = DAT_CurrentUnitSlotID;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex = 1;
-        UnitStateShort const state = DAT_UnitsState.units[unitID].state.generic;
-        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
+        OpenSHC::Map::Units::States::UnitState_MerchantShort const state = DAT_UnitsState.units[unitID].state.merchant;
+        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             DAT_UnitsState.units[unitID].gfxNumber = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             int const marketplace = DAT_GameState.playerDataArray[DAT_GameState.mapAndTime.traderVisitsPlayer]
                                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                                         .id;
@@ -33,46 +33,49 @@ namespace Map {
                 DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                     DAT_BuildingsState.buildings[marketplace].buildingEntryX,
                     DAT_BuildingsState.buildings[marketplace].buildingEntryY, 0);
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.merchant
+                    = OpenSHC::Map::Units::States::USMR_GOING_TO_MARKETPLACE;
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
+        if (state == OpenSHC::Map::Units::States::USMR_GOING_TO_MARKETPLACE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = DAT_TroopValueState.attackInfo.aiTroops > 1;
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.clearHiddenFlagAndUpdatePosition(DAT_CurrentUnitSlotID);
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_GameState.activateTraderState();
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                    = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 2;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.merchant
+                    = OpenSHC::Map::Units::States::USMR_TRADING_AT_MARKETPLACE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
+        if (state == OpenSHC::Map::Units::States::USMR_TRADING_AT_MARKETPLACE) {
             DAT_UnitsState.units[unitID].gfxNumber = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
-            if (DAT_GameState.mapAndTime.traderRelated2 == 1) {
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
+            if (DAT_GameState.mapAndTime.traderState == 1) {
                 DAT_UnitsState.units[unitID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 DAT_UnitsState.units[unitID].animationCycleNumber = 0;
-                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown = 32;
                 DAT_UnitsState.units[unitID].engineerManningSiegeStateRef_checkType = -2;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState = OpenSHC::Map::Units::States::US_STATE_3Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.merchant
+                    = OpenSHC::Map::Units::States::USMR_GOING_HOME;
                 DAT_UnitsState.units[unitID].updateTickTracker = 0;
                 DAT_UnitsState.resetUnitMovementState(DAT_CurrentUnitSlotID);
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+        if (state == OpenSHC::Map::Units::States::USMR_GOING_HOME) {
             if (DAT_UnitsState.units[unitID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
@@ -85,7 +88,7 @@ namespace Map {
             // through a pointer, so these two stores come after the stateBasedSpeed store as in the original
             Unit* const unit = &DAT_UnitsState.units[DAT_CurrentUnitSlotID];
             unit->gfxNumber = 1;
-            unit->field_0x30_animRelated = 16;
+            unit->loopAnimationType = 16;
             DAT_UnitsState.clearHiddenFlagAndUpdatePosition(DAT_CurrentUnitSlotID);
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
@@ -94,7 +97,7 @@ namespace Map {
         }
         if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             DAT_UnitsState.clearHiddenFlagAndUpdatePosition(DAT_CurrentUnitSlotID);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
@@ -111,7 +114,7 @@ namespace Map {
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+        if (state == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
             DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown
                 += DAT_UnitsState.units[unitID].engineerManningSiegeStateRef_checkType;
             if ((char)DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown < 0) {
@@ -124,7 +127,7 @@ namespace Map {
                 DAT_UnitsState.units[unitID].updateTickTracker = 0;
                 DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                    = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
                 if ((char)DAT_UnitsState.units[unitID].engineerManningSiegeStateRef_checkType > 0) {
                     DAT_UnitsState.commitUnitLocation(DAT_CurrentUnitSlotID);
                 }
@@ -132,7 +135,7 @@ namespace Map {
             }
             return;
         }
-        DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+        DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
         DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
     }
 

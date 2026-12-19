@@ -24,7 +24,7 @@ namespace UI {
                 DAT_ButtonUnknownZero = 1;
                 return;
             }
-            if (DAT_BuildingsState.field_0x18e04c != 0) {
+            if (DAT_BuildingsState.menuBuildingHelpName != 0) {
                 OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             }

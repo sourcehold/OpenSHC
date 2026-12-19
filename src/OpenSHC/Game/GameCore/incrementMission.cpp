@@ -26,15 +26,15 @@ namespace Game {
             DAT_GameCore.switchToMenuView(UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
         } else {
             DAT_GameSynchronyState.currentPlayerSlotID = 1;
-            if (this->missionNumber1to20 != 33 && !DAT_GameCore.field_0x74) {
+            if (this->missionNumber1to20 != 33 && !DAT_GameCore.isMissionSelectedFromMenu) {
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
             } else {
                 DAT_GameCore.gameSuspended = 0;
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
             }
         }
-        DAT_GameCore.field_0x74 = 0;
-        DAT_GameCore.unknownAlwaysZero = 0;
+        DAT_GameCore.isMissionSelectedFromMenu = 0;
+        DAT_GameCore.forceCurrentPlayerWin = 0;
     }
 
 }

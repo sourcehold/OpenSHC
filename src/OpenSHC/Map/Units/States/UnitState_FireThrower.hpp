@@ -14,10 +14,12 @@ namespace Map {
         namespace States {
             typedef enum UnitState_FireThrower {
 
-                USFT_THROW_PREPARE = 4, // 0x00000004
-                USFT_THROWING = 5, // 0x00000005
-                USFT_THROWN = 6, // 0x00000006
-                USFT_IDLE = 11 // 0x0000000B
+                USFT_MOVING = 2, // 0x00000002
+                USFT_PREPARING_THROW = 4, // 0x00000004
+                USFT_AIMING = 5, // 0x00000005
+                USFT_THROWING = 6, // 0x00000006
+                USFT_IDLING_ALERT = 8, // 0x00000008
+                USFT_IDLING_RELAXED = 11 // 0x0000000B
 
             } UnitState_FireThrower;
 

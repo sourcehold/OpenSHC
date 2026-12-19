@@ -106,17 +106,17 @@ namespace Map {
         uchar unitDeathHeatMap[80400]; // 0x00428370 length: 80400
         uchar SEC_TileMap1104[80400]; // 0x0043BD80 length: 80400
         uchar SEC_PathfindingCostTileMap1105[9][80400]; // 0x0044F790 length: 723600
-        int someIndex; // 0x00500220 length: 4
-        int someLimit; // 0x00500224 length: 4
-        int someYLike; // 0x00500228 length: 4
-        int someYLikeLimit; // 0x0050022C length: 4
+        int dirtySectionMinRow; // 0x00500220 length: 4
+        int dirtySectionMaxRow; // 0x00500224 length: 4
+        int dirtySectionMinColumn; // 0x00500228 length: 4
+        int dirtySectionMaxColumn; // 0x0050022C length: 4
         char mapping40x40[40][40]; // 0x00500230 length: 1600
         Moat moats[16000]; // 0x00500870 length: 256000
         int currentMoatCount; // 0x0053F070 length: 4
         int moatTileCount; // 0x0053F074 length: 4
         undefined4 ALG_MoatXResult; // 0x0053F078 length: 4
         undefined4 ALG_MoatYResult; // 0x0053F07C length: 4
-        int someMoatTile; // 0x0053F080 length: 4
+        int moatResultTile; // 0x0053F080 length: 4
         PitchDitch pitchDitches[4000]; // 0x0053F084 length: 80000
         int maxPitchDitchCount; // 0x00552904 length: 4
         undefined1 padding_0x552908[4]; // 0x00552908 length: 4
@@ -147,13 +147,13 @@ namespace Map {
         int orientedRowStep; // 0x005548B4 length: 4
         LoweredViewTransition refreshCertainTileMap; // 0x005548B8 length: 4
         LoweredViewTransition refreshCertainTileMap_old; // 0x005548BC length: 4
-        undefined4 counter1; // 0x005548C0 length: 4
-        undefined4 refreshRelatedOne; // 0x005548C4 length: 4
+        undefined4 viewHeightTransitionSteps; // 0x005548C0 length: 4
+        undefined4 isViewFullyRaised; // 0x005548C4 length: 4
         BOOLEnum disableElevationRendering; // 0x005548C8 length: 4
         BOOLEnum flatViewToggleValue1; // 0x005548CC length: 4
         undefined4 field_0x5548d0; // 0x005548D0 length: 4
         BOOLEnum flatViewToggleValue2; // 0x005548D4 length: 4
-        undefined4 refreshRelatedTwo; // 0x005548D8 length: 4
+        undefined4 viewHeightChangeState; // 0x005548D8 length: 4
         int savedEditorActiveBrush; // 0x005548DC length: 4
         int editorActiveBrush; // 0x005548E0 length: 4
         MappersEnum currentMapperCommand; // 0x005548E4 length: 4
@@ -161,7 +161,7 @@ namespace Map {
         int unitPlacementCount; // 0x005548EC length: 4
         BOOLEnum mapperMax; // 0x005548F0 length: 4
         undefined4 rockFlagStartNumber; // 0x005548F4 length: 4
-        int unknownBrushRelated; // 0x005548F8 length: 4
+        int rockSizeIndex; // 0x005548F8 length: 4
         undefined4 editorSnapToMode; // 0x005548FC length: 4
         undefined4 unknownZero_0x554900; // 0x00554900 length: 4
         EditorAffectTypeInt editorAffectType; // 0x00554904 length: 4
@@ -171,7 +171,7 @@ namespace Map {
         int dragEndX; // 0x00554914 length: 4
         int dragEndY; // 0x00554918 length: 4
         BOOLEnum illegalBuild; // 0x0055491C length: 4
-        undefined4 field_0x554920; // 0x00554920 length: 4
+        undefined4 wallPathStartValid; // 0x00554920 length: 4
         undefined4 maxWallHeightInPath; // 0x00554924 length: 4
         undefined4 DAT_ClickedTileX; // 0x00554928 length: 4
         undefined4 DAT_ClickedTileY; // 0x0055492C length: 4
@@ -190,10 +190,10 @@ namespace Map {
         int buildingMaxHeight; // 0x00554960 length: 4
         int buildingMaxHeightDifference; // 0x00554964 length: 4
         undefined4 buildingPlacementProperty_3; // 0x00554968 length: 4
-        undefined4 buildingPlacementProperty_4; // 0x0055496C length: 4
+        undefined4 allowedOnRock; // 0x0055496C length: 4
         undefined4 buildingPlacementProperty_5; // 0x00554970 length: 4
-        undefined4 buildingPlacementProperty_6; // 0x00554974 length: 4
-        undefined4 buildingPlacementProperty_7; // 0x00554978 length: 4
+        undefined4 allowedOnMarsh; // 0x00554974 length: 4
+        undefined4 allowedOnMoat; // 0x00554978 length: 4
         undefined1 padding_0x55497c[4]; // 0x0055497C length: 4
         BOOLEnum wallDragButtonUp; // 0x00554980 length: 4
         int constructionTileCount; // 0x00554984 length: 4
@@ -209,7 +209,7 @@ namespace Map {
         int destinationNearTargetY; // 0x005549AC length: 4
         int wallPlacementCost; // 0x005549B0 length: 4
         int DAT_TempBuildingRotation; // 0x005549B4 length: 4
-        int field_0x5549b8; // 0x005549B8 length: 4
+        int showMoatOverlay; // 0x005549B8 length: 4
         undefined4 cursorAnimationTime; // 0x005549BC length: 4
         int cursorOverlayAnimationFrame; // 0x005549C0 length: 4
         undefined4 cursorOverlayImageBase; // 0x005549C4 length: 4
@@ -219,32 +219,32 @@ namespace Map {
         undefined4 DAT_SelectionIconType; // 0x005549D4 length: 4
         undefined4 pendingUnitCommand; // 0x005549D8 length: 4
         undefined1 padding_0x5549dc[8]; // 0x005549DC length: 8
-        int shiftRelated0or3; // 0x005549E4 length: 4
+        int unitSelectionMode; // 0x005549E4 length: 4
         undefined4 instructionTargetUnitID; // 0x005549E8 length: 4
         undefined4 activeTacticalPower; // 0x005549EC length: 4
         undefined4 instructionTargetX; // 0x005549F0 length: 4
         undefined4 instructionTargetY; // 0x005549F4 length: 4
-        undefined4 uiSelectedUnitIDUnk; // 0x005549F8 length: 4
-        undefined4 DAT_SomeUNitUIDUIRelated; // 0x005549FC length: 4
-        undefined4 field_0x554a00; // 0x00554A00 length: 4
-        undefined4 field_0x554a04; // 0x00554A04 length: 4
+        undefined4 attackTargetUnitID; // 0x005549F8 length: 4
+        undefined4 attackTargetUnitUID; // 0x005549FC length: 4
+        undefined4 clickTileX; // 0x00554A00 length: 4
+        undefined4 clickTileY; // 0x00554A04 length: 4
         undefined4 field_0x554a08; // 0x00554A08 length: 4
         int mapSize; // 0x00554A0C length: 4
-        int field_0x554a10; // 0x00554A10 length: 4
+        int lastSignpostDistance; // 0x00554A10 length: 4
         undefined4 skipPlacementFailChecks; // 0x00554A14 length: 4
         undefined1 padding_0x554a18[4]; // 0x00554A18 length: 4
         undefined4 decorationVariantIndex; // 0x00554A1C length: 4
         undefined4 demolishBlocked; // 0x00554A20 length: 4
         undefined4 clearKeepFootprintOnPlace; // 0x00554A24 length: 4
         undefined1 padding_0x554a28[8]; // 0x00554A28 length: 8
-        int field_0x554a30; // 0x00554A30 length: 4
-        int DAT_SomeX; // 0x00554A34 length: 4
-        int DAT_SomeY; // 0x00554A38 length: 4
-        int DAT_SomeTile; // 0x00554A3C length: 4
+        int mapLayoutChanged; // 0x00554A30 length: 4
+        int scanTileX; // 0x00554A34 length: 4
+        int scanTileY; // 0x00554A38 length: 4
+        int scanTile; // 0x00554A3C length: 4
         undefined1 bitFlag; // 0x00554A40 length: 1
         undefined1 padding_0x554a41[3]; // 0x00554A41 length: 3
         int DAT_CardinalTilesAroundTile; // 0x00554A44 length: 4
-        undefined4 field_0x554a48; // 0x00554A48 length: 4
+        undefined4 adjacentEnemyMask; // 0x00554A48 length: 4
         undefined1 padding_0x554a4c[4]; // 0x00554A4C length: 4
         short gfxTileHeight; // 0x00554A50 length: 2
         undefined1 padding_0x554a52[6]; // 0x00554A52 length: 6
@@ -270,13 +270,13 @@ namespace Map {
 
         TileMapState();
 
-        void processEntityDamageToBuildingCollateralThunk(
+        void processEntityDamageToBuildingCollateralWithoutUnit(
             int tile, uint x_2, uint y_2, int damage, int playerID, undefined4 unused);
 
-        BOOLEnum processDamageToBuildingThunk(int targetedTile, uint targetedTileX, uint targetedTileY, int damage,
-            int param_5, int playerID, BOOLEnum aiBuildDelayRelated);
+        BOOLEnum processDamageToBuildingWithoutUnit(int targetedTile, uint targetedTileX, uint targetedTileY,
+            int damage, int param_5, int playerID, BOOLEnum aiBuildDelayRelated);
 
-        void setChangedLayerToThreeAndMapping0x40x40();
+        void markAllTilesAndSectionsChanged();
 
         void setupMovementDirectionTranslationMatrix();
 
@@ -294,7 +294,7 @@ namespace Map {
 
         void setMapRotation(undefined4 newRotation);
 
-        void updateLogicalTileMapRelatedSections();
+        void updateLogicAndMiscDisplayLayers();
 
         void rebuildShowHiLayerFromHeights();
 
@@ -426,13 +426,13 @@ namespace Map {
 
         void updateGFXLayers();
 
-        void updateMacroLayerRelated(uint param_1, uint param_2, int param_3);
+        void updateTerrainMacroTiles(uint param_1, uint param_2, int param_3);
 
-        void updateMacroLayerRelated2();
+        void updateSeaMacroTiles();
 
         uint setBitFlagBasedOnWallTowerGatehouseOrKeep(int x, int y);
 
-        uint returnSomeHeight(int tile, int param_2);
+        uint getTileHeightIncludingObstacles(int tile, int param_2);
 
         int getTotalHeightAtTile(int tile);
 
@@ -492,9 +492,9 @@ namespace Map {
 
         void setSignpostDistanceForCampaignMission();
 
-        int spreadFlagPlacementAlgorithm(int param_1, uint param_2, uint param_3);
+        int hasOwnFlagOrBrazierNearby(int param_1, uint param_2, uint param_3);
 
-        void spreadBrazierPlacementAlgorithm(int playerID, uint x, uint y);
+        void removeOwnFlagsAndBraziersNearby(int playerID, uint x, uint y);
 
         void forceFullTileMapRedraw();
 
@@ -613,7 +613,7 @@ namespace Map {
 
         int placePitchDitch(int playerID, int x, int y);
 
-        void updateGameRelatedValue();
+        void updateSignpostNoBuildDistanceGrowth();
 
         void upgradeMapFormatLogicLayer(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion);

@@ -21,7 +21,7 @@ namespace Map {
         void TroopValueState::updateActiveAttackWaveState(int attackWave)
         {
             int playerID = DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[attackWave];
-            if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+            if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                 && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                 playerID = 2;
             }
@@ -37,7 +37,7 @@ namespace Map {
                 }
                 return;
             }
-            ++DAT_TroopValueState.attackInfo.someCounter1;
+            ++DAT_TroopValueState.attackInfo.attackStageCounter;
             DAT_BuildingsState.removeSiegeBuildings(attackWave, playerID);
             this->exitSiegeEquipmentForWave(attackWave);
             this->sortAttackInfoTribeIDArrayBasedOn(attackWave, 1000, 10000, Map::Units::STBT_0x3ff);

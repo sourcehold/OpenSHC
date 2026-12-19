@@ -61,7 +61,7 @@ namespace UI {
                 FilePackagerObj.readMapOrSavFile(DAT_MapDefinedData.MapSectionAddressArray);
                 DAT_GameCore.section1095 = 0;
                 DAT_TileMapState.prepareMap();
-                DAT_GameState.clearEnemyRelatedStructures();
+                DAT_GameState.resetGameStateForNewMap();
                 DAT_UnitsState.lastSelectedUnitID = 0;
                 DAT_UnitsState.deselectAllUnitsOneByOne();
                 DAT_UnitsState.clearSelectionCountsAndPlayerIDs();
@@ -94,7 +94,7 @@ namespace UI {
                 INT_00b960ec = TRUE;
                 break;
             case 2:
-                DAT_MenuTextInputState.field_0x9c = 1;
+                DAT_MenuTextInputState.redrawMenuOnDialogClose = 1;
                 DAT_MenuTextInputState.loadOrSaveMap(OpenSHC::UI::Enums::MMT_LOAD_MAP);
                 INT_00b960ec = TRUE;
                 break;
@@ -102,7 +102,7 @@ namespace UI {
                 if (INT_00b960ec) {
                     DAT_MapPropertiesState.SEC_U3_MapType2_1 = OpenSHC::Map::MT_SIEGE;
                     DAT_MapPropertiesState.determineScenarioMissionTypeAndResetEvents();
-                    DAT_MenuTextInputState.field_0x9c = 1;
+                    DAT_MenuTextInputState.redrawMenuOnDialogClose = 1;
                     DAT_MenuTextInputState.field_0xa4 = 0;
                     DAT_GameCore.U3_mapLockedState = OpenSHC::Map::MLS_EDITABLE;
                     DAT_MenuTextInputState.loadOrSaveMap(OpenSHC::UI::Enums::MMT_SAVE_MAP);
@@ -113,7 +113,7 @@ namespace UI {
                 if (INT_00b960ec) {
                     DAT_MapPropertiesState.SEC_U3_MapType2_1 = OpenSHC::Map::MT_SIEGE;
                     DAT_MapPropertiesState.determineScenarioMissionTypeAndResetEvents();
-                    DAT_MenuTextInputState.field_0x9c = 1;
+                    DAT_MenuTextInputState.redrawMenuOnDialogClose = 1;
                     DAT_MenuTextInputState.field_0xa4 = 0;
                     DAT_GameCore.U3_mapLockedState = OpenSHC::Map::MLS_PLAYABLE;
                     DAT_MenuTextInputState.activateLoadOrSaveMapUI(OpenSHC::UI::Enums::MMT_SAVE_MAP);

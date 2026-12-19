@@ -14,7 +14,7 @@ namespace IO {
         this->resetOpenFileNameStruct();
         this->setSoundFileFilter();
         this->openFileNameA.lpstrTitle = s_Select_sound_file_to_import_005a62a0;
-        DAT_MouseState.resetMouseState2();
+        DAT_MouseState.resetMouseButtonStates();
         return GetOpenFileNameA((LPOPENFILENAMEA) & this->openFileNameA) != NULL;
     }
 

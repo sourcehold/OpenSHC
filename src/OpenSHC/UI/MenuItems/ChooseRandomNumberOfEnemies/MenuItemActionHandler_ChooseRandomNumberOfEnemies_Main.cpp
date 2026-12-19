@@ -25,18 +25,17 @@ namespace UI {
             }
             for (int slot = 2; slot < 9; ++slot) {
                 DAT_GameSynchronyState.currentAIArray[slot] = 0;
-                DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[slot] = 0;
+                DAT_GameSynchronyState.isPlayerReady[slot] = 0;
                 OpenSHC::UI::MenuItems::LobbyMenu::RemovePositionOfPlayer(slot);
             }
             // i from 1 with slot = i + 1 gives the original's cmp 1 / jl guard (0x004B191F)
             for (int i = 1; i <= enemyCount; ++i) {
                 int const slot = i + 1;
                 DAT_GameSynchronyState.currentAIArray[slot]
-                    = DAT_GameCore
-                          .arrayOfLordIdsWithAIVsUnk[SEC_RNG.currentNumber2 % DAT_GameCore.numOfAIsWithCastleUnk];
+                    = DAT_GameCore.aiIDsWithAIV[SEC_RNG.currentNumber2 % DAT_GameCore.numberOfAIsWithAIV];
                 SEC_RNG.nextRandomNumber2();
                 OpenSHC::UI::MenuItems::LobbyMenu::ResetAiVariationArrayValue(slot);
-                DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[slot] = 1;
+                DAT_GameSynchronyState.isPlayerReady[slot] = 1;
                 OpenSHC::UI::MenuItems::LobbyMenu::PutPlayerIntoRandomSlot(slot);
             }
             DAT_GameSynchronyState.reorderTeamsAndPositions();

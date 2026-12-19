@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuModals {
         namespace DebugDataAivStateUnk {
 
-            void __cdecl MenuModalRenderFunction_DebugDataAivStateUnk(int x, int y, int width, int height);
+            void __cdecl MenuModalRenderFunction_DebugDataAivPlacementSuccess(int x, int y, int width, int height);
 
         } // namespace DebugDataAivStateUnk
     } // namespace MenuModals

@@ -47,7 +47,7 @@ namespace Game {
     void GameStateStructures::processGameTick()
     {
         DAT_RotateMapOrPullDownTerrain = 0;
-        if (DAT_GameSynchronyState.saveRelated != 0) {
+        if (DAT_GameSynchronyState.isSaveInProgress != 0) {
             if (DAT_GameSynchronyState.isHost) {
                 DAT_GameSynchronyState.checkGameLagStatusAndKickAccordingly();
                 return;
@@ -85,13 +85,13 @@ namespace Game {
                 }
                 if (DAT_GameSynchronyState.syncStatus == 3) {
                     DAT_GameSynchronyState.syncStatus = 4;
-                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SEND_KEEP_ALIVE);
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_REPORT_RESYNC_FINISHED);
                     return;
                 }
             }
             return;
         }
-        if (DAT_GameSynchronyState.quitGameVoteRelated != 0
+        if (DAT_GameSynchronyState.quitGameVoteState != 0
             && timeGetTime() - DAT_GameSynchronyState.quitGameVoteRequestTime > 11000) {
             DAT_GameSynchronyState.DAT_GameCommandParam0 = 2;
             DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SEND_QUIT_GAME_VOTE);
@@ -112,7 +112,7 @@ namespace Game {
         DAT_TileMapState.rotateFearFactorBuildingVariations();
         DAT_BuildingsState.updatePathLinkageForGatesKeepsSiegeTowers();
         DAT_PathFindingState.updateSeparateAreaTileMap(0);
-        DAT_TileMapState.updateLogicalTileMapRelatedSections();
+        DAT_TileMapState.updateLogicAndMiscDisplayLayers();
         DAT_TileMapState.updateMacroLayer();
         // called when rotating the screen
         DAT_TileMapState.updateGfxLayer();
@@ -144,7 +144,7 @@ namespace Game {
         this->resetCountsAndStatistics();
         this->resetBuildingsCurrentIndexCounter();
         DAT_LandscapeState.updateWind();
-        DAT_PathFindingState.field_0x90 = 0;
+        DAT_PathFindingState.isAreaPairCacheValid = 0;
         DAT_PathFindingState.updateClimbData();
         DAT_BuildingsState.updateBuildings();
         DAT_TileMapState.updatePitchDitches();
@@ -163,7 +163,7 @@ namespace Game {
         DAT_TribesState.spawnQueuedReinforcementWaves();
         DAT_TribesState.respawnDeer();
         DAT_TileMapState.generateDustClouds();
-        DAT_TileMapState.updateGameRelatedValue();
+        DAT_TileMapState.updateSignpostNoBuildDistanceGrowth();
         // the original calls this empty function as a TileMapState member (this in ecx); the generated header has it as
         // a global, so pass the object through a one-argument __fastcall pointer
         ((void(__fastcall*)(Map::TileMapState*))Global::DoNothing)(&DAT_TileMapState);

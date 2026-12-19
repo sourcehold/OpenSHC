@@ -33,7 +33,7 @@ namespace Map {
                 _boxTop = DAT_MouseState.selectionBox.top;
                 _boxBottom = DAT_MouseState.selectionBox.bottom;
             }
-            this->field_0x55c = 0;
+            this->selectedForeignUnitOwner = 0;
             this->totalUnitsInSelection = 0;
             for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
                 this->units[DAT_CurrentUnitSlotID].isSelected = 0;
@@ -43,26 +43,26 @@ namespace Map {
                 if (this->units[DAT_CurrentUnitSlotID].dying) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID].unknownTestAgainst0_2) {
+                if (this->units[DAT_CurrentUnitSlotID].isHidden) {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].state.generic
-                    == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+                    == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime == 0) {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_S_TOWER
-                    && this->units[DAT_CurrentUnitSlotID].state.generic
-                        == (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk)) {
+                    && this->units[DAT_CurrentUnitSlotID].state.siegeTower
+                        == OpenSHC::Map::Units::States::USTW_DOCKED) {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_TUNNELER
-                    && (this->units[DAT_CurrentUnitSlotID].state.generic
-                            == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk
-                        || this->units[DAT_CurrentUnitSlotID].state.generic
-                            == OpenSHC::Map::Units::States::US_STAND_UPUnk)) {
+                    && (this->units[DAT_CurrentUnitSlotID].state.tunneler
+                            == OpenSHC::Map::Units::States::UST_WALKING_TO_TUNNEL_SITE
+                        || this->units[DAT_CurrentUnitSlotID].state.tunneler
+                            == OpenSHC::Map::Units::States::UST_DIGGING_TUNNEL_ENTRANCE)) {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].drawX == 0 && this->units[DAT_CurrentUnitSlotID].drawY == 0) {
@@ -72,17 +72,17 @@ namespace Map {
                     >= _boxRight) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID].drawY + this->units[DAT_CurrentUnitSlotID].someDrawYOffset
+                if (this->units[DAT_CurrentUnitSlotID].drawY + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                     >= _boxBottom) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID].spriteWidthUnk + this->units[DAT_CurrentUnitSlotID].drawX
+                if (this->units[DAT_CurrentUnitSlotID].spriteWidth + this->units[DAT_CurrentUnitSlotID].drawX
                         + this->units[DAT_CurrentUnitSlotID].drawXOffset
                     < _boxLeft) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID].spriteHeightUnk + this->units[DAT_CurrentUnitSlotID].drawY
-                        + this->units[DAT_CurrentUnitSlotID].someDrawYOffset
+                if (this->units[DAT_CurrentUnitSlotID].spriteHeight + this->units[DAT_CurrentUnitSlotID].drawY
+                        + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                     < _boxTop) {
                     continue;
                 }
@@ -94,7 +94,7 @@ namespace Map {
                 if (this->units[DAT_CurrentUnitSlotID].owner == 0) {
                     return;
                 }
-                this->field_0x55c = this->units[DAT_CurrentUnitSlotID].owner;
+                this->selectedForeignUnitOwner = this->units[DAT_CurrentUnitSlotID].owner;
                 return;
             }
         }

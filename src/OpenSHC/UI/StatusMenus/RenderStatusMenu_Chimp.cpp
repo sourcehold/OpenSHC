@@ -69,22 +69,23 @@ namespace UI {
                 DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 481, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
             char const surnameIndex = DAT_UnitsState.units[unitID].rng1_to_70;
             if (surnameIndex != 0) {
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_PEASANT_SURNAMES, surnameIndex,
-                    DAT_MenuHandlerState.x + 145, DAT_MenuHandlerState.y + 481, OpenSHC::Text::TTA_LEFT, 0, 17, TRUE);
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_PEASANT_SURNAMES,
+                    surnameIndex, DAT_MenuHandlerState.x + 145, DAT_MenuHandlerState.y + 481, OpenSHC::Text::TTA_LEFT,
+                    0, 17, TRUE);
             }
             if (type != OpenSHC::Map::Units::UT_COW && type != OpenSHC::Map::Units::UT_CHICKEN
                 && type != OpenSHC::Map::Units::UT_HUNTERDOG && type != OpenSHC::Map::Units::UT_QUARRYOX
                 && type != OpenSHC::Map::Units::UT_TRADERHORSE) {
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_CHIMP_NAMES, type,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_CHIMP_NAMES, type,
                     DAT_MenuHandlerState.x + 160, DAT_MenuHandlerState.y + 486, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE);
             }
             // what the unit is doing; written in both arms, as the original evaluates the arguments in each
-            OpenSHC::UI::BuildingMenus::RenderPeasantMenu_CurrentActionUnk(
+            OpenSHC::UI::BuildingMenus::RenderUnitCurrentActionText(
                 unitID, DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 521);
         } else {
             renderTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_CHIMP_NAMES, type, DAT_MenuHandlerState.x + 140,
                 DAT_MenuHandlerState.y + 481, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
-            OpenSHC::UI::BuildingMenus::RenderPeasantMenu_CurrentActionUnk(
+            OpenSHC::UI::BuildingMenus::RenderUnitCurrentActionText(
                 unitID, DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 521);
         }
         // the comment, chosen once per selected unit; these types have none
@@ -100,7 +101,7 @@ namespace UI {
                 commentID = DAT_UnitsState.selectWorkerSpeechOrMoraleStateID(unitID);
                 DAT_00b95b6c = commentID;
             }
-            DAT_TextManagerObject.renderMultilineTextUnk(OpenSHC::DE::SHCDE::TEXT_CHIMP_COMMENT, commentID,
+            DAT_TextManagerObject.renderMultilineTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_CHIMP_COMMENT, commentID,
                 DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 557, 350, 0, 18, 0);
             if (newUnit) {
                 // the tanner, the mother and the brewer have the female voice

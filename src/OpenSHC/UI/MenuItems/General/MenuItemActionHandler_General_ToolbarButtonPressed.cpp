@@ -51,10 +51,10 @@ namespace UI {
             if (DAT_GameSynchronyState.syncStatus != 0) {
                 return;
             }
-            if (DAT_GameSynchronyState.saveRelated != 0) {
+            if (DAT_GameSynchronyState.isSaveInProgress != 0) {
                 return;
             }
-            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated != 0) {
+            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState != 0) {
                 if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                     return;
                 }
@@ -130,7 +130,7 @@ namespace UI {
                                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
                                            .id;
                 if (buildingID != 0
-                    && DAT_BuildingsState.buildings[buildingID].surfaceAreaUnk
+                    && DAT_BuildingsState.buildings[buildingID].visibleTileCount
                         != DAT_BuildingsState.buildings[buildingID].widthOrHeight
                             * DAT_BuildingsState.buildings[buildingID].widthOrHeight) {
                     DAT_ViewportRenderState.focusOnCoordinate(
@@ -145,7 +145,7 @@ namespace UI {
                                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
                                            .id;
                 if (buildingID != 0
-                    && DAT_BuildingsState.buildings[buildingID].surfaceAreaUnk
+                    && DAT_BuildingsState.buildings[buildingID].visibleTileCount
                         != DAT_BuildingsState.buildings[buildingID].widthOrHeight
                             * DAT_BuildingsState.buildings[buildingID].widthOrHeight) {
                     DAT_ViewportRenderState.focusOnCoordinate(
@@ -160,7 +160,7 @@ namespace UI {
                                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
                                            .id;
                 if (buildingID != 0
-                    && DAT_BuildingsState.buildings[buildingID].surfaceAreaUnk
+                    && DAT_BuildingsState.buildings[buildingID].visibleTileCount
                         != DAT_BuildingsState.buildings[buildingID].widthOrHeight
                             * DAT_BuildingsState.buildings[buildingID].widthOrHeight) {
                     DAT_ViewportRenderState.focusOnCoordinate(
@@ -175,7 +175,7 @@ namespace UI {
                                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                                            .id;
                 if (buildingID != 0
-                    && DAT_BuildingsState.buildings[buildingID].surfaceAreaUnk
+                    && DAT_BuildingsState.buildings[buildingID].visibleTileCount
                         != DAT_BuildingsState.buildings[buildingID].widthOrHeight
                             * DAT_BuildingsState.buildings[buildingID].widthOrHeight) {
                     DAT_ViewportRenderState.focusOnCoordinate(
@@ -190,7 +190,7 @@ namespace UI {
                                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                                            .id;
                 if (buildingID != 0
-                    && DAT_BuildingsState.buildings[buildingID].surfaceAreaUnk
+                    && DAT_BuildingsState.buildings[buildingID].visibleTileCount
                         != DAT_BuildingsState.buildings[buildingID].widthOrHeight
                             * DAT_BuildingsState.buildings[buildingID].widthOrHeight) {
                     DAT_ViewportRenderState.focusOnCoordinate(
@@ -205,7 +205,7 @@ namespace UI {
                                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                                            .id;
                 if (buildingID != 0
-                    && DAT_BuildingsState.buildings[buildingID].surfaceAreaUnk
+                    && DAT_BuildingsState.buildings[buildingID].visibleTileCount
                         != DAT_BuildingsState.buildings[buildingID].widthOrHeight
                             * DAT_BuildingsState.buildings[buildingID].widthOrHeight) {
                     DAT_ViewportRenderState.focusOnCoordinate(
@@ -220,7 +220,7 @@ namespace UI {
                                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                                            .id;
                 if (buildingID != 0
-                    && DAT_BuildingsState.buildings[buildingID].surfaceAreaUnk
+                    && DAT_BuildingsState.buildings[buildingID].visibleTileCount
                         != DAT_BuildingsState.buildings[buildingID].widthOrHeight
                             * DAT_BuildingsState.buildings[buildingID].widthOrHeight) {
                     DAT_ViewportRenderState.focusOnCoordinate(
@@ -235,7 +235,7 @@ namespace UI {
                                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                                            .id;
                 if (buildingID != 0
-                    && DAT_BuildingsState.buildings[buildingID].surfaceAreaUnk
+                    && DAT_BuildingsState.buildings[buildingID].visibleTileCount
                         != DAT_BuildingsState.buildings[buildingID].widthOrHeight
                             * DAT_BuildingsState.buildings[buildingID].widthOrHeight) {
                     DAT_ViewportRenderState.focusOnCoordinate(
@@ -311,13 +311,13 @@ namespace UI {
                         }
                         DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_UnitsState.unitIDSelectedCatapultOrTrebuchet;
                         DAT_GameSynchronyState.DAT_GameCommandParam1 = 0;
-                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_86);
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SELECTION_REPLENISH_AMMO);
                         return;
                     }
                     if (siegeEngines == 2) {
                         DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_TribesState.DAT_CurrentTribeID;
                         DAT_GameSynchronyState.DAT_GameCommandParam1 = 1;
-                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_86);
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SELECTION_REPLENISH_AMMO);
                         return;
                     }
                 }
@@ -335,7 +335,7 @@ namespace UI {
             }
             DAT_TileMapState.currentMapperCommand = buttonID;
             DAT_TileMapState.unitPlacementCount = 1;
-            DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x87);
+            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_WOOD_BUTTON_PUSH);
             if (buttonID != OpenSHC::Map::M_MAPPER_CATAPULT && buttonID != OpenSHC::Map::M_MAPPER_ARAB_BALLISTA
                 && buttonID != OpenSHC::Map::M_MAPPER_TREBUCHET && buttonID != OpenSHC::Map::M_MAPPER_SIEGE_TOWER
                 && buttonID != OpenSHC::Map::M_MAPPER_BATTERING_RAM
@@ -359,8 +359,8 @@ namespace UI {
                 && DAT_TileMapState.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTE2
                 && DAT_TileMapState.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTT1
                 && DAT_TileMapState.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTK1
-                && DAT_GameCore.activeMenuTab.tabType != DAT_GameCore.field_0x30) {
-                DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = DAT_GameCore.field_0x30;
+                && DAT_GameCore.activeMenuTab.tabType != DAT_GameCore.buildMenuReturnTabType) {
+                DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = DAT_GameCore.buildMenuReturnTabType;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
             }
         }

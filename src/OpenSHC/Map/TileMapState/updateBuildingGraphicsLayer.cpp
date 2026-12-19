@@ -27,11 +27,11 @@ namespace Map {
         int const buildingYPos = DAT_BuildingsState.buildings[buildingID].y;
         int index = 0;
         DAT_BuildingsState.buildings[buildingID].useOffsetGraphics = 0;
-        if (this->refreshRelatedOne == 0 && DAT_BuildingsState.buildings[buildingID].gfxOffset != 0) {
+        if (this->isViewFullyRaised == 0 && DAT_BuildingsState.buildings[buildingID].gfxOffset != 0) {
             DAT_BuildingsState.buildings[buildingID].useOffsetGraphics = 1;
         }
         int const stored = DAT_BuildingsState.buildings[buildingID].currentNumberOfResource
-            - DAT_BuildingsState.buildings[buildingID].someResourceNumber;
+            - DAT_BuildingsState.buildings[buildingID].previewResourceLoss;
 
         do {
             this->getBuildingSizeIndexMappingData(index, DAT_BuildingsState.buildings[buildingID].widthOrHeight);
@@ -47,16 +47,16 @@ namespace Map {
                     == OpenSHC::Map::Buildings::BT_QUARRYSTOCKPILE) {
                 if (stored > 0) {
                     int const pileGfx
-                        = DAT_TerrainDefinedData
-                              .field_0x84c[DAT_BuildingsState.buildings[buildingID].currentStoredResourceType];
+                        = DAT_TerrainDefinedData.StockpilePileSpriteOffsets[DAT_BuildingsState.buildings[buildingID]
+                                .currentStoredResourceType];
                     int pile;
                     if (DAT_TerrainDefinedData
-                            .field_0x8b4[DAT_BuildingsState.buildings[buildingID].currentStoredResourceType]
+                            .StockpilePileFillModes[DAT_BuildingsState.buildings[buildingID].currentStoredResourceType]
                         == 2) {
                         int const remaining = DAT_BuildingsState.buildings[buildingID].currentLimitOfResource - stored;
                         pile = this->buildingOrientedPartIndex + (remaining / 4 + (remaining & 3) * 12) * 4;
-                    } else if (DAT_TerrainDefinedData
-                                   .field_0x8b4[DAT_BuildingsState.buildings[buildingID].currentStoredResourceType]
+                    } else if (DAT_TerrainDefinedData.StockpilePileFillModes[DAT_BuildingsState.buildings[buildingID]
+                                       .currentStoredResourceType]
                         != 0) {
                         pile = this->buildingOrientedPartIndex
                             + (DAT_BuildingsState.buildings[buildingID].currentLimitOfResource - stored) * 4;
@@ -95,25 +95,25 @@ namespace Map {
                     }
                 } else if (facing != MO_EAST && facing != MO_WEST) {
                     this->GfxLayer[tile] = GMFirstPictureIndex[DAT_BuildingsState.buildings[buildingID].spriteSheetID]
-                        + DAT_BuildingsState.buildings[buildingID].unknownManorHouseOrStoneKeepRelated
+                        + DAT_BuildingsState.buildings[buildingID].keepSpriteVariantOffset
                         + DAT_BuildingsState.buildings[buildingID].spriteID - 1;
                 } else {
                     this->GfxLayer[tile] = GMFirstPictureIndex[DAT_BuildingsState.buildings[buildingID].spriteSheetID]
-                        + DAT_BuildingsState.buildings[buildingID].unknownManorHouseOrStoneKeepRelated
+                        + DAT_BuildingsState.buildings[buildingID].keepSpriteVariantOffset
                         + DAT_BuildingsState.buildings[buildingID].spriteID;
                 }
             } else if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_KEEPDOOR) {
                 if (DAT_BuildingsState.buildings[buildingID].useOffsetGraphics != 0) {
                     this->GfxLayer[tile] = GMFirstPictureIndex[DAT_BuildingsState.buildings[buildingID].spriteSheetID]
-                        + DAT_BuildingsState.buildings[buildingID].unknownManorHouseOrStoneKeepRelated
+                        + DAT_BuildingsState.buildings[buildingID].keepSpriteVariantOffset
                         + DAT_BuildingsState.buildings[buildingID].gfxOffset - 1;
                 } else if (this->mapOrientation != MO_EAST && this->mapOrientation != MO_WEST) {
                     this->GfxLayer[tile] = GMFirstPictureIndex[DAT_BuildingsState.buildings[buildingID].spriteSheetID]
-                        + DAT_BuildingsState.buildings[buildingID].unknownManorHouseOrStoneKeepRelated
+                        + DAT_BuildingsState.buildings[buildingID].keepSpriteVariantOffset
                         + DAT_BuildingsState.buildings[buildingID].spriteID - 1;
                 } else {
                     this->GfxLayer[tile] = GMFirstPictureIndex[DAT_BuildingsState.buildings[buildingID].spriteSheetID]
-                        + DAT_BuildingsState.buildings[buildingID].unknownManorHouseOrStoneKeepRelated
+                        + DAT_BuildingsState.buildings[buildingID].keepSpriteVariantOffset
                         + DAT_BuildingsState.buildings[buildingID].spriteID;
                 }
             } else if (DAT_BuildingsState.buildings[buildingID].buildingType
@@ -232,12 +232,12 @@ namespace Map {
                     } else {
                         this->GfxLayer[tile]
                             = GMFirstPictureIndex[DAT_BuildingsState.buildings[buildingID].spriteSheetID]
-                            + DAT_BuildingsState.buildings[buildingID].unknownManorHouseOrStoneKeepRelated
+                            + DAT_BuildingsState.buildings[buildingID].keepSpriteVariantOffset
                             + DAT_BuildingsState.buildings[buildingID].spriteID + this->buildingOrientedPartIndex - 1;
                     }
                     this->AlphaGFXLayer[tile]
                         = GMFirstPictureIndex[DAT_BuildingsState.buildings[buildingID].spriteSheetID]
-                        + DAT_BuildingsState.buildings[buildingID].unknownManorHouseOrStoneKeepRelated
+                        + DAT_BuildingsState.buildings[buildingID].keepSpriteVariantOffset
                         + DAT_BuildingsState.buildings[buildingID].spriteID + this->buildingOrientedPartIndex - 1;
                 }
             }

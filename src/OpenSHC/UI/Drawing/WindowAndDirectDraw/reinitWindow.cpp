@@ -16,7 +16,7 @@ namespace UI {
             this->isNotProcessingInputEvents = FALSE;
             // the fullscreen flag is read through the global instance, as in the original
             if (DAT_WindowAndDirectDraw.runGameAsExclusiveFullscreen) {
-                this->prepareWindowAndDDrawUnk();
+                this->reinitializeDirectDrawWithFallback();
                 SetRect(
                     &this->clientOnScreenCoords, 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
             } else {

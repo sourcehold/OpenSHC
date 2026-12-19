@@ -26,7 +26,7 @@ namespace Map {
             this->climbData[climbID].canBeUsed = TRUE;
             this->climbData[climbID].type = size;
             this->climbData[climbID].isRecognizedByPathfinding = 0;
-            this->climbData[climbID].climbDataRelated = DAT_GameCore.uniqueGameObjectTracker;
+            this->climbData[climbID].uid = DAT_GameCore.uniqueGameObjectTracker;
             ++DAT_GameCore.uniqueGameObjectTracker;
             this->climbData[climbID].buildingID = buildingID;
             this->climbData[climbID].unitID = unitID;
@@ -46,11 +46,11 @@ namespace Map {
                     this->climbData[climbID].ladderDirection = direction;
                     return climbID;
                 }
-                if (size == OpenSHC::Map::Enums::CDT_BUILDING_4Unk) {
+                if (size == OpenSHC::Map::Enums::CDT_GATEHOUSE_SMALL) {
                     this->climbData[climbID].ladderDirection = direction;
                     return climbID;
                 }
-                if (size == OpenSHC::Map::Enums::CDT_BUILDING_3Unk) {
+                if (size == OpenSHC::Map::Enums::CDT_GATEHOUSE_LARGE) {
                     this->climbData[climbID].ladderDirection = direction;
                 }
                 return climbID;

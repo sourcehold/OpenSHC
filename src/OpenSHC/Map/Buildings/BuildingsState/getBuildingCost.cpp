@@ -52,11 +52,12 @@ namespace Map {
             case Map::M_MAPPER_PEOPLE_TREBUCHETS:
                 *pGold = this->buildingCosts[BT_TREBUCHET].requiredGold;
                 break;
+            // the tower mangonel's and tower ballista's prices are kept in the cost rows of the tower 1 and 2 ruins
             case Map::M_MAPPER_MANGONEL:
-                *pGold = this->buildingCosts[BT_MANGONEL].requiredGold;
+                *pGold = this->buildingCosts[BT_TOWER1_DESTROYED].requiredGold;
                 break;
             case Map::M_MAPPER_BALLISTA:
-                *pGold = this->buildingCosts[BT_BALLISTA].requiredGold;
+                *pGold = this->buildingCosts[BT_TOWER2_DESTROYED].requiredGold;
                 break;
             case Map::M_MAPPER_PEOPLE_PORTABLE_SHIELDS:
                 *pGold = this->buildingCosts[BT_SHIELD].requiredGold;
@@ -64,10 +65,10 @@ namespace Map {
             case Map::M_MAPPER_PEOPLE_SIEGE_TOWERS:
                 // The original reads entry 82 here and entry 83 for battering rams, so one of the two enums
                 // probably has these names swapped.
-                *pGold = this->buildingCosts[BT_BATTERINGRAM].requiredGold;
+                *pGold = this->buildingCosts[BT_SIEGE_TOWER].requiredGold;
                 break;
             case Map::M_MAPPER_PEOPLE_BATTERING_RAMS:
-                *pGold = this->buildingCosts[BT_SIEGETOWER].requiredGold;
+                *pGold = this->buildingCosts[BT_BATTERING_RAM].requiredGold;
                 break;
             case Map::M_MAPPER_PEOPLE_ARAB_BALLISTA:
                 *pGold = this->buildingCosts[BT_FIREBALLISTA].requiredGold;

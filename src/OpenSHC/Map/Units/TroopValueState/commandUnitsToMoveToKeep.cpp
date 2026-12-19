@@ -37,7 +37,7 @@ namespace Map {
         {
             uint y1;
             uint x1;
-            int _playerID = DAT_TroopValueState.attackInfo.pitchRelatedPlayerID;
+            int _playerID = DAT_TroopValueState.attackInfo.defendingPlayerID;
             uint _keep = DAT_GameState.playerDataArray[_playerID].buildingEntryInfos[Game::Player::Enums::BEIE_KEEP].id;
             if (0 < (int)_keep) {
                 BuildingTypeShort _buildingType = DAT_BuildingsState.buildings[_keep].buildingType;
@@ -59,7 +59,7 @@ namespace Map {
                 } else {
                     return;
                 }
-                int _swordsTribe = DAT_TribesState.createTribe(DAT_TroopValueState.attackInfo.pitchRelatedPlayerID, 0);
+                int _swordsTribe = DAT_TribesState.createTribe(DAT_TroopValueState.attackInfo.defendingPlayerID, 0);
                 DAT_TribesState.tribes[_swordsTribe].tribeType = AI::Tribes::AITT_SWORDSMEN;
                 int _archersTribe = DAT_TribesState.createTribe(_playerID, 0);
                 DAT_TribesState.tribes[_archersTribe].tribeType = AI::Tribes::AITT_ARCHERS;

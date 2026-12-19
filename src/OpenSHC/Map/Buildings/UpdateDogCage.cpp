@@ -34,8 +34,8 @@ namespace Map {
             if (unitID != 0
                 && DAT_BuildingsState.buildings[buildingID].insideUnitUID[i] == DAT_UnitsState.units[unitID].uid) {
                 ++unitCount;
-                // Unit state 210 has no UnitState constant.
-                if (DAT_UnitsState.units[unitID].state.generic == 210) {
+                // counts the dogs still waiting in the kennel
+                if (DAT_UnitsState.units[unitID].state.cageDog == OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL) {
                     ++dogCount;
                 }
             }

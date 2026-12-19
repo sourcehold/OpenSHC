@@ -79,7 +79,7 @@ namespace UI {
                                 // Render Player portrait
                                 DAT_TextureRenderCoreObject.renderGM(
                                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, playerIndex + 719, drawX, drawY);
-                                DAT_TextureRenderCoreObject.renderFacesSmallUnk(
+                                DAT_TextureRenderCoreObject.drawBitmapFaceHalfSize(
                                     DAT_GameSynchronyState.playerPositionsArray[position] + 20, drawX + 2, drawY + 2);
                                 DAT_PencilRenderCore.drawBorderBox(
                                     drawX, drawY, drawX + 35, drawY + 35, COL_BLACK.shortValue);

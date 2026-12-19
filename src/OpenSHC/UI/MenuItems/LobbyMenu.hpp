@@ -50,7 +50,7 @@ namespace UI {
 
             void __cdecl SetAIPlayerNickNames();
 
-            void __cdecl MenuItemRenderFunction_LobbyMenu_Unknown(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_LobbyMenu_DisplayConditionalText(int param_1, ...);
 
             int __cdecl GetPlayerPosition(int playerID);
 

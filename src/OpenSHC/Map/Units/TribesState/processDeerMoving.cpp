@@ -42,7 +42,7 @@ namespace Map {
                            [DAT_UnitsState.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
                       .lionCount;
             short const size = this->tribes[tribeID].size;
-            this->tribes[tribeID].unkIsAnimalTribe = TRUE;
+            this->tribes[tribeID].isAnimalTribe = TRUE;
             if (size > 30) {
                 this->trimTribeToSize(tribeID, 30);
                 this->tribes[tribeID].herdMinSize = 15;
@@ -77,7 +77,7 @@ namespace Map {
                 return;
             }
             if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
-                this->tribes[tribeID].unknownCounter01 = 0;
+                this->tribes[tribeID].hungerCounter = 0;
                 return;
             }
             short const predatorNearby = this->tribes[tribeID].predatorNearby;
@@ -111,10 +111,9 @@ namespace Map {
                 if (rockyTiles > 20) {
                     this->tribes[tribeID].wanderIntervalTicks = 200;
                 }
-                ++this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
-                if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter
-                    >= this->tribes[tribeID].wanderIntervalTicks) {
-                    this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                ++this->tribes[tribeID].behaviorTickCounter;
+                if (this->tribes[tribeID].behaviorTickCounter >= this->tribes[tribeID].wanderIntervalTicks) {
+                    this->tribes[tribeID].behaviorTickCounter = 0;
                     this->tribes[tribeID].wanderIntervalTicks = (4 - (SEC_RNG.currentNumber2 & 3)) * 200;
                     if (this->tribes[tribeID].rallyPointCount <= 0) {
                         DAT_WildlifeState.findAndSetNewRallyPointForDeerAndLions(tribeID, 5, 0);
@@ -131,9 +130,9 @@ namespace Map {
                     }
                 }
             } else if (this->tribes[tribeID].tribeBehaviorType == Map::Units::STBT_1) {
-                ++this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
-                if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 800) {
-                    this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                ++this->tribes[tribeID].behaviorTickCounter;
+                if (this->tribes[tribeID].behaviorTickCounter == 800) {
+                    this->tribes[tribeID].behaviorTickCounter = 0;
                     this->tribes[tribeID].tribeBehaviorType = 0;
                 }
             }

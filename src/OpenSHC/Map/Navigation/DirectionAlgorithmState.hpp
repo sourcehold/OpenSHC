@@ -40,7 +40,7 @@ namespace Map {
 
             void calculatePreferredRelativeOrientation(int param_1, int param_2, int param_3, int param_4);
 
-            void somethingWithProjectileDistance(int x, int y, int targetX, int targetY);
+            void calculateProjectileOrientation(int x, int y, int targetX, int targetY);
 
             int setAxisBasedDistanceResult(
                 int destinationXPosition, int destinationYPosition, int fromXPosition, int fromYPosition);

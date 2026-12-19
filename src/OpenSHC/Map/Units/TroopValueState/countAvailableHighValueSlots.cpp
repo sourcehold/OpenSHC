@@ -13,7 +13,7 @@ namespace Map {
             DAT_TroopValueState.attackInfo.high3 = 0;
             for (int i = 0; i < DAT_TroopValueState.attackInfo.high2; ++i) {
                 int const buildingID = DAT_TroopValueState.attackInfo.high2ValuesArray[i].buildingID;
-                if (DAT_BuildingsState.buildings[buildingID].unknownCounterTo10000_0x2b4 < 9999
+                if (DAT_BuildingsState.buildings[buildingID].adjacentSpecialArea < 9999
                     && (DAT_TroopValueState.attackInfo.high2ValuesArray[i].unitID == 0 || includeOccupied)) {
                     DAT_TroopValueState.attackInfo.high3++;
                 }

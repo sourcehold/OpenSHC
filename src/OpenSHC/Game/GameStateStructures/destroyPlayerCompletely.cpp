@@ -19,7 +19,7 @@ namespace Game {
         DAT_UnitsState.killUnits(playerID);
         DAT_BuildingsState.destroyBuildings(playerID);
         DAT_TileMapState.destroyWallsOfPlayer(playerID);
-        DAT_EntityState.destroyEntitiesPart2(playerID);
+        DAT_EntityState.destroyEntitiesOfPlayer(playerID);
     }
 
 }

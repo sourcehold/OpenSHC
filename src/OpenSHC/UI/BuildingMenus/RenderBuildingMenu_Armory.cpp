@@ -97,7 +97,7 @@ namespace UI {
                     }
                 }
             }
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 stock, iconX + 12, DAT_MenuHandlerState.y + 559, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
             iconX += 60;
         }

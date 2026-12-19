@@ -54,7 +54,7 @@ namespace Map {
                 if (this->units[unitID].dying != 0) {
                     continue;
                 }
-                if (this->units[unitID].unknownTestAgainst0_2 != 0) {
+                if (this->units[unitID].isHidden != 0) {
                     continue;
                 }
                 if (DAT_GameState.mapAndTime.playerTeams[this->units[unitID].owner]

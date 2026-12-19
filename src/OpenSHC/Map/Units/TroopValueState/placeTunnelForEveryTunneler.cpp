@@ -34,7 +34,7 @@ namespace Map {
             if (!_playerID) {
                 _playerID = 2;
             }
-            if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+            if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                 && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                 _playerID = 2;
             }
@@ -72,8 +72,8 @@ namespace Map {
                 DAT_TribesState.tribes[_tribe].tribeType = AI::Tribes::AITT_TUNNELERS;
                 DAT_TribesState.tribes[_tribe].tribeBehaviorType = Map::Units::STBT_0x415;
                 DAT_TribesState.tribes[_tribe].attackWave = DAT_TribesState.tribes[_tribeID].attackWave;
-                DAT_TribesState.tribes[_tribe].attackInfo_someCounter1
-                    = DAT_TribesState.tribes[_tribeID].attackInfo_someCounter1;
+                DAT_TribesState.tribes[_tribe].assignedAttackStage
+                    = DAT_TribesState.tribes[_tribeID].assignedAttackStage;
                 if (unitID >= DAT_UnitsState.maxUnitCount) {
                     return;
                 }

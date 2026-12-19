@@ -24,7 +24,7 @@ namespace Map {
             if ((DAT_TileMapState.LogicLayer[this->units[unitID].tile] & LogicHelpers::L_WALL_OR_GATEHOUSE) == 0) {
                 return;
             }
-            if (DAT_PathFindingState.someBinaryAlgFunctionPathFinding(unitID) == 0) {
+            if (DAT_PathFindingState.isUnitConfinedToWallsOrKeep(unitID) == 0) {
                 return;
             }
             this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;

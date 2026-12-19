@@ -27,7 +27,7 @@ namespace Map {
         }
 
         if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_STOCKPILE) {
-            if (DAT_BuildingsState.buildings[buildingID].field_0x190 == 1) {
+            if (DAT_BuildingsState.buildings[buildingID].stockpilePartIndex == 1) {
                 this->clearStockpileFootprintTiles(x, y);
             }
             this->clearFixedSizeTwoBuildingFootprint(x, y);
@@ -66,8 +66,8 @@ namespace Map {
             this->updateAreaBasedOnSurrounding(x, y, size);
         } else if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_CATAPULT
             || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_TREBUCHET
-            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_BATTERINGRAM
-            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_SIEGETOWER
+            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_SIEGE_TOWER
+            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_BATTERING_RAM
             || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_SHIELD
             || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_FIREBALLISTA) {
             this->clearBuildingFootprintWithEdgeRubble(x, y, size);
@@ -90,7 +90,7 @@ namespace Map {
         }
         DAT_PathFindingState.updateWalkAndPathLayer(size + 6, x, y);
         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-        DAT_TileMapState.field_0x554a30 = 1;
+        DAT_TileMapState.mapLayoutChanged = 1;
         DAT_MinimapViewState.triggerMinimapRedraw(1);
     }
 

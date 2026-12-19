@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace InGameMenuIcons {
 
-            void __cdecl MenuItemRenderFunction_InGameMenu_MapEventIconUnk(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_InGameMenu_MapEventIcon(int param_1, ...);
 
-            void __cdecl MenuItemActionHandler_InGameMenu_MapEventIconUnk(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_MapEventIcon(int param_1, ...);
 
             void __cdecl MenuItemRenderFunction_InGameMenu_KeepEnclosedSymbol(int param_1, ...);
 

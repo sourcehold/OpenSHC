@@ -11,19 +11,19 @@ namespace Map {
         BOOLEnum BuildingsState::hasBuildingExitFlagForOrientation(int buildingID)
         {
             if (DAT_TileMapState.mapOrientation == 0) {
-                if (DAT_BuildingsState.buildings[buildingID].field_0x280[2]) {
+                if (DAT_BuildingsState.buildings[buildingID].sideBordersWall[2]) {
                     return TRUE;
                 }
             } else if (DAT_TileMapState.mapOrientation == 2) {
-                if (DAT_BuildingsState.buildings[buildingID].field_0x280[3]) {
+                if (DAT_BuildingsState.buildings[buildingID].sideBordersWall[3]) {
                     return TRUE;
                 }
             } else if (DAT_TileMapState.mapOrientation == 4) {
-                if (DAT_BuildingsState.buildings[buildingID].field_0x280[0]) {
+                if (DAT_BuildingsState.buildings[buildingID].sideBordersWall[0]) {
                     return TRUE;
                 }
             } else if (DAT_TileMapState.mapOrientation == 6) {
-                if (DAT_BuildingsState.buildings[buildingID].field_0x280[1]) {
+                if (DAT_BuildingsState.buildings[buildingID].sideBordersWall[1]) {
                     return TRUE;
                 }
             }

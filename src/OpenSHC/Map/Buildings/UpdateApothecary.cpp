@@ -30,7 +30,8 @@ namespace Map {
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         buildingID = DAT_CurrentBuildingID;
         int workerID = DAT_BuildingsState.buildings[buildingID].workerID[0];
-        if (workerID != 0 && DAT_UnitsState.units[workerID].state.generic == 2) {
+        if (workerID != 0
+            && DAT_UnitsState.units[workerID].state.healer == OpenSHC::Map::Units::States::USHL_INSIDE_APOTHECARY) {
             DAT_BuildingsState.buildings[buildingID].buildingIsVisuallyActive = 1;
             DAT_BuildingsState.buildings[buildingID].renderAnimation = 1;
         } else {

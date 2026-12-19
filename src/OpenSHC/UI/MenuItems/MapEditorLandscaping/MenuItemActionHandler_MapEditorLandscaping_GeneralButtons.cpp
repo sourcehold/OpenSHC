@@ -57,7 +57,7 @@ namespace UI {
                         DAT_TileMapState.editorActiveBrush = 7;
                     }
                 }
-                DAT_TileMapState.unknownBrushRelated = DAT_TileMapState.editorActiveBrush >> 1;
+                DAT_TileMapState.rockSizeIndex = DAT_TileMapState.editorActiveBrush >> 1;
                 DAT_StopHandlingMenuItems = 0;
                 return;
             case OpenSHC::Map::M_MAPPER_AFFECT_TYPE:
@@ -195,7 +195,7 @@ namespace UI {
                         DAT_TileMapState.editorActiveBrush = 5;
                     }
                 }
-                DAT_TileMapState.unknownBrushRelated = DAT_TileMapState.editorActiveBrush >> 1;
+                DAT_TileMapState.rockSizeIndex = DAT_TileMapState.editorActiveBrush >> 1;
                 DAT_StopHandlingMenuItems = 0;
                 return;
             case OpenSHC::Map::M_MAPPER_TEST:

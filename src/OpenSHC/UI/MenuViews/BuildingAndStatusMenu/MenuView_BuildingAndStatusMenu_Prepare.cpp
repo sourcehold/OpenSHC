@@ -65,8 +65,8 @@ namespace UI {
             }
             DAT_MenuHandlerState.y = menuY;
             DAT_UserTextHandlerState.resetToTextIndex(4);
-            DAT_BuildingsState.field_0x18e04c = 0;
-            DAT_BuildingsState.field_0x18e050 = 0;
+            DAT_BuildingsState.menuBuildingHelpName = 0;
+            DAT_BuildingsState.menuBuildingHelpSectionID = 0;
             DAT_BuildingsState.DAT_CurrentlyPlayingBuildingBik = 0;
             DAT_00b96108 = 0;
             DAT_00b95b68 = 0;
@@ -79,7 +79,8 @@ namespace UI {
                         != 0
                     && DAT_TextEditorState.loadAndParseHelpFile(DAT_RenderingDefinedData
                             .BuildingHelpArray[DAT_BuildingsState.buildings[buildingID].buildingType])) {
-                    DAT_BuildingsState.field_0x18e04c = (undefined4)DAT_RenderingDefinedData.BuildingHelpArray[*type];
+                    DAT_BuildingsState.menuBuildingHelpName
+                        = (undefined4)DAT_RenderingDefinedData.BuildingHelpArray[*type];
                 }
                 if (DAT_RenderingDefinedData.BuildingTgxSketchArray[*type] != 0) {
                     DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
@@ -143,7 +144,7 @@ namespace UI {
                 }
                 break;
             case OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM:
-                OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrueUnk();
+                OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrue();
                 break;
             case OpenSHC::UI::Enums::BASMTT_MERCENARYPOST:
                 OpenSHC::UI::MenuItems::BuildingAndStatusMenu::DisableMercPostPortraits();
@@ -157,60 +158,60 @@ namespace UI {
             case OpenSHC::UI::Enums::BASMTT_FLETCHER:
             case OpenSHC::UI::Enums::BASMTT_BLACKSMITH:
             case OpenSHC::UI::Enums::BASMTT_POLETURNER:
-                DAT_GameState.playerDataArray[playerID].weaponRelated
+                DAT_GameState.playerDataArray[playerID].workshopSelectedWeapon
                     = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].producedItemType;
                 break;
             case OpenSHC::UI::Enums::BASMTT_CHAPEL_AND_CHURCH:
                 switch (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].buildingType) {
                 case OpenSHC::Map::Buildings::BT_CHAPEL:
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_CHAPEL_BELL);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_CHAPEL_BELL);
                     break;
                 case OpenSHC::Map::Buildings::BT_CHURCH:
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_CHURCH_BELL);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_CHURCH_BELL);
                     break;
                 case OpenSHC::Map::Buildings::BT_CATHEDRAL:
-                    DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_CATHEDRAL_BELL);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_CATHEDRAL_BELL);
                     break;
                 }
                 // "wedding_sketch.tgx"
                 DAT_TextureRenderCoreObject.loadGfxFile(s_wedding_sketch_tgx_005a2ab8);
                 break;
             case OpenSHC::UI::Enums::BASMTT_INN_OR_MPMMENU_UNK:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_INN);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_INN);
                 break;
             case OpenSHC::UI::Enums::BASMTT_MILL:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_MILL);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_MILL);
                 break;
             case OpenSHC::UI::Enums::BASMTT_STABLES:
-                DAT_SFXState.setUpSFXToPlayUnk((SoundEffectID)89);
+                DAT_SFXState.scheduleSFX((SoundEffectID)89);
                 break;
             case OpenSHC::UI::Enums::BASMTT_CHOPPINGBLOCK:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_PIKE_KILL);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_PIKE_KILL);
                 break;
             case OpenSHC::UI::Enums::BASMTT_STRETCHINGRACK:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_STRETCHING_RACK);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_STRETCHING_RACK);
                 break;
             case OpenSHC::UI::Enums::BASMTT_CESSPIT:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_FLIES);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_FLIES);
                 break;
             case OpenSHC::UI::Enums::BASMTT_GALLOWS:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_GALLOWS);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_GALLOWS);
                 break;
             case OpenSHC::UI::Enums::BASMTT_DUNGEON:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_DUNGEON);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_DUNGEON);
                 break;
             case OpenSHC::UI::Enums::BASMTT_OILSMELTER:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x3D);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_CAULDRON);
                 break;
             case OpenSHC::UI::Enums::BASMTT_DAIRYFARM:
-                DAT_SFXState.setUpSFXToPlayUnk((SoundEffectID)76);
+                DAT_SFXState.scheduleSFX((SoundEffectID)76);
                 break;
             case OpenSHC::UI::Enums::BASMTT_PEASANT: {
                 int const unitID = DAT_BuildingsState.menuSelectedUnitID;
                 UnitTypeShort const unitType = DAT_UnitsState.units[unitID].unitType;
                 DAT_00b95b6c = -1;
-                if (unitType == OpenSHC::Map::Units::UT_JESTER && (int)DAT_GameCore.field_0x90 < 3) {
-                    DAT_GameCore.field_0x90++;
+                if (unitType == OpenSHC::Map::Units::UT_JESTER && (int)DAT_GameCore.jesterSelectCount < 3) {
+                    DAT_GameCore.jesterSelectCount++;
                 }
                 DAT_GameState.mapAndTime.drunkenManStatus++;
                 if (DAT_GameState.mapAndTime.drunkenManStatus >= 32) {
@@ -234,7 +235,7 @@ namespace UI {
                 if (DAT_RenderingDefinedData.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType] != 0
                     && DAT_TextEditorState.loadAndParseHelpFile(
                         DAT_RenderingDefinedData.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType])) {
-                    DAT_BuildingsState.field_0x18e04c
+                    DAT_BuildingsState.menuBuildingHelpName
                         = (undefined4)(DAT_RenderingDefinedData.ChimpHelpArray[DAT_UnitsState.units[unitID].unitType]);
                 }
                 if (DAT_RenderingDefinedData.ChimpBikArray[DAT_UnitsState.units[unitID].unitType] != 0) {
@@ -253,7 +254,7 @@ namespace UI {
             }
             case OpenSHC::UI::Enums::BASMTT_STATUS_OVERVIEW:
                 DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
-                if (DAT_GameCore.selectedLordTypeUnk == 0) {
+                if (DAT_GameCore.selectedLordType == 0) {
                     // "shield1.tgx"
                     DAT_TextureRenderCoreObject.loadGfxFile(s_shield1_tgx_005a2aac);
                 } else {
@@ -415,9 +416,9 @@ namespace UI {
                 DAT_TextureRenderCoreObject.loadGfxFile(s_religion_sketch_tgx_005a27dc);
                 break;
             }
-            if (DAT_BuildingsState.field_0x18e04c != 0) {
-                DAT_BuildingsState.field_0x18e050
-                    = DAT_TextEditorState.findOrAddHelpSectionName((char*)DAT_BuildingsState.field_0x18e04c);
+            if (DAT_BuildingsState.menuBuildingHelpName != 0) {
+                DAT_BuildingsState.menuBuildingHelpSectionID
+                    = DAT_TextEditorState.findOrAddHelpSectionName((char*)DAT_BuildingsState.menuBuildingHelpName);
             }
             DAT_WindowAndDirectDraw.pendingMenuRedraw = TRUE;
         }

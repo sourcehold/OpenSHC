@@ -182,7 +182,7 @@ namespace UI {
                 }
                 DAT_GameState.mapAndTime.eventCountdownRabbitInfestation = 1200;
                 DAT_TribesState.spawnRabbitAtFirstFreeSpawnPoint();
-                DAT_MinimapViewState.setSpawnMoment(DAT_TribesState.unknownX_01, DAT_TribesState.unknownY_01);
+                DAT_MinimapViewState.setSpawnMoment(DAT_TribesState.lastRabbitSpawnX, DAT_TribesState.lastRabbitSpawnY);
                 // "Rabbits are breeding at an alarming rate Liege.  Our crops are threatened."
                 DAT_VideoBikQueue.playEventVideoBik(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ACTION, 7),
@@ -198,7 +198,7 @@ namespace UI {
                 DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                 return;
             case OpenSHC::UI::Enums::STI_MARRIAGE:
-                DAT_GameState.mapAndTime.unitLadyRelated = 1;
+                DAT_GameState.mapAndTime.isLadyEnabled = 1;
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].eventMarriageCountdown = 12;
                 if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].popularity > 10000) {
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].popularity = 10000;
@@ -207,11 +207,11 @@ namespace UI {
                 DAT_VideoBikQueue.playEventVideoBik(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ACTION, 12),
                     DAT_MissionAestheticsDefinedData.RandomEvent12VideoName, S_RANDOM_EVENTS12_WAV_005AA8B0);
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_CHAPEL_BELL);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_CHAPEL_BELL);
                 DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                 return;
             case OpenSHC::UI::Enums::STI_JESTER:
-                DAT_GameState.mapAndTime.unitJesterRelated = 1;
+                DAT_GameState.mapAndTime.isJesterEnabled = 1;
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].eventJesterCountdown = 48;
                 if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].popularity > 10000) {
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].popularity = 10000;
@@ -228,24 +228,24 @@ namespace UI {
             case OpenSHC::UI::Enums::STI_BANDITS:
             case OpenSHC::UI::Enums::STI_ARCHERS:
             case OpenSHC::UI::Enums::STI_FIRE:
-                DAT_MapPropertiesState.invasionEventContent.field_0xa0 = action;
-                DAT_MapPropertiesState.invasionEventContent.field_0xa8 = 1;
+                DAT_MapPropertiesState.invasionEventContent.triggeredEventType = action;
+                DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength = 1;
                 switch (action) {
                 case OpenSHC::UI::Enums::STI_BANDITS:
                 case OpenSHC::UI::Enums::STI_ARCHERS:
-                    DAT_MapPropertiesState.invasionEventContent.field_0xa4 = 50;
+                    DAT_MapPropertiesState.invasionEventContent.triggeredEventStrengthLimit = 50;
                     break;
                 case OpenSHC::UI::Enums::STI_PLAGUE:
                 case OpenSHC::UI::Enums::STI_LION_ATTACK:
                 case OpenSHC::UI::Enums::STI_FIRE:
-                    DAT_MapPropertiesState.invasionEventContent.field_0xa4 = 10;
+                    DAT_MapPropertiesState.invasionEventContent.triggeredEventStrengthLimit = 10;
                     break;
                 }
                 DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_TRIGGER_EVENT_SLIDER);
                 return;
             case OpenSHC::UI::Enums::STI_OK:
                 // the slider dialog: trigger the chosen event with the slider's strength
-                switch (DAT_MapPropertiesState.invasionEventContent.field_0xa0) {
+                switch (DAT_MapPropertiesState.invasionEventContent.triggeredEventType) {
                 case OpenSHC::UI::Enums::STI_PLAGUE: {
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].eventPlagueCountdown = 24;
                     int const popularity
@@ -256,7 +256,7 @@ namespace UI {
                     }
                     DAT_GameState.spawnPoisonCloudsAtRandomStorageOrArmyBuilding(
                         DAT_GameSynchronyState.currentPlayerSlotID,
-                        DAT_MapPropertiesState.invasionEventContent.field_0xa8);
+                        DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength);
                     // "Plague has descended on our castle your lordship."
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ACTION, 2),
@@ -276,7 +276,8 @@ namespace UI {
                     if (popularity > 6000) {
                         DAT_GameState.playerDataArray[playerID].popularity = (popularity - 6000) / 2 + 6000;
                     }
-                    for (int lion = 0; lion < DAT_MapPropertiesState.invasionEventContent.field_0xa8; ++lion) {
+                    for (int lion = 0; lion < DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength;
+                        ++lion) {
                         DAT_TribesState.findRecentOrSignpostSpawnLocation(&spawnX, &spawnY);
                         dword const lionTribe = DAT_TribesState.createAnimal(OpenSHC::Map::M_MAPPER_LION, spawnX,
                             spawnY,
@@ -284,7 +285,7 @@ namespace UI {
                                 .HeightLayer[DAT_ViewportRenderState.translationMatrix[spawnY].addXgetTile + spawnX]);
                         DAT_MinimapViewState.setSpawnMoment(spawnX, spawnY);
                         DAT_TribesState.tribes[lionTribe].unknownBool02 = 0;
-                        DAT_TribesState.tribes[lionTribe].unknownBool01 = 1;
+                        DAT_TribesState.tribes[lionTribe].isEnraged = 1;
                     }
                     // "I have alarming reports that lions are abroad in the land. People are scared my Lord."
                     DAT_VideoBikQueue.playEventVideoBik(
@@ -310,7 +311,7 @@ namespace UI {
                     dword const tribeID = DAT_TribesState.createTribeWithSpawnedUnit(0,
                         OpenSHC::AI::Tribes::AITT_MACEMEN, DAT_GameState.mapAndTime.signpostEntryData[signpost].x,
                         DAT_GameState.mapAndTime.signpostEntryData[signpost].y, 8, OpenSHC::Map::Units::UT_E_MACE,
-                        DAT_MapPropertiesState.invasionEventContent.field_0xa8 + 1);
+                        DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength + 1);
                     DAT_MinimapViewState.setSpawnMoment(DAT_GameState.mapAndTime.signpostEntryData[signpost].x,
                         DAT_GameState.mapAndTime.signpostEntryData[signpost].y);
                     // a for-loop over the tribe's size changes the registers (the original keeps ULS_NORMAL in ebx)
@@ -340,7 +341,7 @@ namespace UI {
                         OpenSHC::AI::Tribes::AITT_ARCHERS, DAT_GameState.mapAndTime.signpostEntryData[signpost].x,
                         DAT_GameState.mapAndTime.signpostEntryData[signpost].y,
                         DAT_GameSynchronyState.currentPlayerSlotID, OpenSHC::Map::Units::UT_E_ARCHER,
-                        DAT_MapPropertiesState.invasionEventContent.field_0xa8);
+                        DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength);
                     action = archerTribe;
                     dword const monkTribe
                         = DAT_TribesState.spawnUnitsAroundLocation(OpenSHC::AI::Tribes::AITT_HOPS_FARMER_UNK,
@@ -412,7 +413,7 @@ namespace UI {
                 case OpenSHC::UI::Enums::STI_FIRE:
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].eventFireCountdown = 8;
                     DAT_BuildingsState.spreadFireRandomlyToBuildings(DAT_GameSynchronyState.currentPlayerSlotID,
-                        DAT_MapPropertiesState.invasionEventContent.field_0xa8);
+                        DAT_MapPropertiesState.invasionEventContent.triggeredEventStrength);
                     if (DAT_BuildingsState.findFirstBuildingOfType(
                             DAT_GameSynchronyState.currentPlayerSlotID, OpenSHC::Map::Buildings::BT_WELL)) {
                         // "A fire has broken out in the castle!"

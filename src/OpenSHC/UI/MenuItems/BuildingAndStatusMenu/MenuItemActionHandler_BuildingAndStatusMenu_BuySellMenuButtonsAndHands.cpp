@@ -131,7 +131,7 @@ namespace UI {
                     }
                 }
                 if (button == 0 || button == 1) {
-                    DAT_SFXState.setUpSFXToPlayUnk(Audio::SFX::SEID_DRAWBRIDGE_CONTROL);
+                    DAT_SFXState.scheduleSFX(Audio::SFX::SEID_DRAWBRIDGE_CONTROL);
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].storageMarketFailState
                         = Game::Player::Enums::SMFS_NONE;
                 }

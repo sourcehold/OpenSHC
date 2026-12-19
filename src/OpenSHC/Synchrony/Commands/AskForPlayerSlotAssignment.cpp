@@ -49,7 +49,7 @@ namespace Synchrony {
             OpenSHC::OS::_memcpy(DAT_TextureRenderCoreObject.bitmapsFaces_0x94
                     + (DAT_GameSynchronyState.currentPlayerSlotID + 19) * BC_FACE_HEIGHT * BC_FACE_WIDTH,
                 DAT_TextureRenderCoreObject.bitmapsFaces_0x94
-                    + (DAT_GameCore.lordIconUnk - 2) * BC_FACE_HEIGHT * BC_FACE_WIDTH,
+                    + (DAT_GameCore.lordIcon - 2) * BC_FACE_HEIGHT * BC_FACE_WIDTH,
                 BC_FACE_SIZE);
             DAT_TextureRenderCoreObject.bitmapFaceSizes[DAT_GameSynchronyState.currentPlayerSlotID + 19] = BC_FACE_SIZE;
             return;
@@ -78,19 +78,19 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.currentPlayerSlotID == 0) {
             // the host itself had no slot yet
             DAT_GameSynchronyState.currentPlayerSlotID = senderSlot;
-            if (DAT_GameCore.lordIconUnk >= 2) {
+            if (DAT_GameCore.lordIcon >= 2) {
                 DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_AIV_HASH);
             }
             OpenSHC::OS::_memcpy(DAT_TextureRenderCoreObject.bitmapsFaces_0x94
                     + (DAT_GameSynchronyState.currentPlayerSlotID + 19) * BC_FACE_HEIGHT * BC_FACE_WIDTH,
                 DAT_TextureRenderCoreObject.bitmapsFaces_0x94
-                    + (DAT_GameCore.lordIconUnk - 2) * BC_FACE_HEIGHT * BC_FACE_WIDTH,
+                    + (DAT_GameCore.lordIcon - 2) * BC_FACE_HEIGHT * BC_FACE_WIDTH,
                 BC_FACE_SIZE);
             DAT_TextureRenderCoreObject.bitmapFaceSizes[DAT_GameSynchronyState.currentPlayerSlotID + 19] = BC_FACE_SIZE;
         } else {
             DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASSIGN_PLAYERID_TO_PLAYER_SLOT);
         }
-        DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[senderSlot] = 0;
+        DAT_GameSynchronyState.isPlayerReady[senderSlot] = 0;
         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);
         DAT_GameSynchronyState.DAT_GameCommandParam0 = 1;
         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_TRIGGER_LOBBY_PLAYER_INFORMATION_REFRESH);

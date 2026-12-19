@@ -261,9 +261,10 @@ namespace Map {
 
         int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[0];
         if (workerID != 0) {
-            if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+            if (DAT_UnitsState.units[workerID].state.blacksmith == OpenSHC::Map::Units::States::USBS_LOADING_IRON) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
-            } else if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+            } else if (DAT_UnitsState.units[workerID].state.blacksmith
+                == OpenSHC::Map::Units::States::USBS_FORGING_WEAPON) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;
@@ -285,13 +286,13 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
         } else {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 == 0) {
                 if (DAT_BuildingDefinedData.BlacksmithsWorkshopAnimationFrames1
-                        [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock]
+                        [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame]
                     <= 0) {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
                     if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 0) {
                         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 = 0;
                     } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 2) {
@@ -304,17 +305,17 @@ namespace Map {
                 }
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
                     = DAT_BuildingDefinedData.BlacksmithsWorkshopAnimationFrames1
-                          [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock];
+                          [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame];
             } else {
-                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock == 0
-                    || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock == 16) {
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame == 0
+                    || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame == 16) {
                     DAT_SFXState.playSFXAtLocation(DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x,
                         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y, OpenSHC::DE::SHCDE::FX_BS_BELLOW);
                 }
                 if (DAT_BuildingDefinedData.BlacksmithsWorkshopAnimationFrames2
-                        [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock]
+                        [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame]
                     <= 0) {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
                     if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 0) {
                         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 = 0;
                     } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 2) {
@@ -327,7 +328,7 @@ namespace Map {
                 }
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
                     = DAT_BuildingDefinedData.BlacksmithsWorkshopAnimationFrames2
-                          [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock];
+                          [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame];
             }
         }
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationTickCounter += 1;

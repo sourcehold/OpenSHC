@@ -31,18 +31,19 @@ namespace AI {
         DAT_GameState.playerDataArray[playerID].outerPatrolRallyDelayTracker = 0;
 
         for (; i < groupsCount; i++) {
-            int tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_PAT_Unk + i];
+            int tribeID
+                = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_PATROL_FIRST + i];
             DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
             if (tribeID == 0)
                 continue;
             if (DAT_TribesState.tribes[tribeID].uid
-                != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_PAT_Unk])
+                != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_PATROL_FIRST])
                 continue;
-            if (DAT_TribesState.tribes[tribeID].percentageMovingUnk > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageMoving > 10)
                 continue;
-            if (DAT_TribesState.tribes[tribeID].percentageShootingUnk > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageShooting > 10)
                 continue;
-            if (DAT_TribesState.tribes[tribeID].percentageAttackingUnk > 10)
+            if (DAT_TribesState.tribes[tribeID].percentageMeleeAttacking > 10)
                 continue;
 
             int tile;

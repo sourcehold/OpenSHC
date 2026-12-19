@@ -40,7 +40,7 @@ namespace UI {
         y = DAT_MenuHandlerState.y + 507;
         x = DAT_MenuHandlerState.x + 175;
         // "An Ox will transport stone from here to the stockpile."
-        DAT_TextManagerObject.renderMultilineText5Unk(
+        DAT_TextManagerObject.renderMultilineText(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_OXEN_BASE, 3), x, y,
             fontSizeOrWidth, color2, blendStrengthOrFontSize, blendStrength);
     }

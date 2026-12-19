@@ -21,10 +21,10 @@ namespace Map {
             return;
         }
 
-        if (index >= countof(DAT_TerrainDefinedData.field_0xc)) {
+        if (index >= countof(DAT_TerrainDefinedData.BrushWalkDirections)) {
             index = 0;
         }
-        int brushStep = DAT_TerrainDefinedData.field_0xc[index];
+        int brushStep = DAT_TerrainDefinedData.BrushWalkDirections[index];
         if (brushStep == OpenSHC::Map::Enums::CD_UNSPECIFIED) {
             return;
         }

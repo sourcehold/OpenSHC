@@ -21,7 +21,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L2_BEACH;
     using OpenSHC::Map::LogicHelpers::L2_OASIS_GRASS;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_HIGH;
-    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DUNES;
     using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
     using OpenSHC::Map::LogicHelpers::L_RIVER;
     using OpenSHC::Map::LogicHelpers::RF_EAST_SIDE;
@@ -99,7 +99,7 @@ namespace Map {
             }
         } else if (highest > height) {
             if (highest > height + 16) {
-                this->Logic2Layer[tile] = flags | L2_STONES_OR_DRIVEN_SANDUnk;
+                this->Logic2Layer[tile] = flags | L2_STONES_OR_DUNES;
             } else {
                 this->Logic2Layer[tile] = flags | L2_THICK_SCRUB;
             }

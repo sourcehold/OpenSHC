@@ -26,10 +26,9 @@ namespace Synchrony {
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.field_0x75c, 9,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue,
-                sizeof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue),
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.isPlayerReady,
+                sizeof(DAT_GameSynchronyState.isPlayerReady), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.currentAIArray,
                 sizeof(DAT_GameSynchronyState.currentAIArray), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
@@ -53,10 +52,9 @@ namespace Synchrony {
             OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.field_0x75c, 9,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-            DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue,
-            sizeof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue),
-            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.isPlayerReady,
+            sizeof(DAT_GameSynchronyState.isPlayerReady), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.currentAIArray,
             sizeof(DAT_GameSynchronyState.currentAIArray), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
             OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);

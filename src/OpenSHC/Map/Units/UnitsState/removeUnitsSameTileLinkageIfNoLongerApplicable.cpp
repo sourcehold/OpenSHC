@@ -31,7 +31,7 @@ namespace Map {
                 }
                 for (; unitID != 0; unitID = this->units[unitID].nextUnitOnTheSameTile) {
                     if (this->units[unitID].tile != tile && this->units[unitID].usingTeleport == 0
-                        && this->units[unitID].field_0x413 == 0) {
+                        && this->units[unitID].isRopeClimbing == 0) {
                         DAT_TileMapState.UnitLayer[tile] = this->units[unitID].nextUnitOnTheSameTile;
                         break;
                     }

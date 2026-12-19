@@ -17,8 +17,8 @@ namespace Map {
     void Buildings::UpdateBadBuildingGibbet()
     {
         int owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].playerColorUnk
-            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 % 9;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderColorPlayerID
+            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed % 9;
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         int const buildingID = DAT_CurrentBuildingID;

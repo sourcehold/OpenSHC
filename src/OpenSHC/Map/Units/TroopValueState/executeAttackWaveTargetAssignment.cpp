@@ -33,7 +33,7 @@ namespace Map {
             int _siegeArcherBudget = 0;
             int _siegeHackBudget = 0;
             int _playerID = DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[param_1];
-            if ((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)
+            if ((DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP)
                 && (DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE)) {
                 _playerID = 2;
                 _siegeArcherBudget = 5;
@@ -49,21 +49,21 @@ namespace Map {
             BOOLEnum _canReachSignpostZone = DAT_GameState.canKeepReachSignpostZone(
                 DAT_GameSynchronyState.currentPlayerSlotID, _playerID, param_1);
             if ((_canReachSignpostZone) && (DAT_TroopValueState.attackInfo.attacker != 8)) {
-                DAT_TroopValueState.attackInfo.value3Array01[param_1] = Map::Enums::AWS_DELAYED_TARGET_ASSIGNMENT;
+                DAT_TroopValueState.attackInfo.attackWaveStates[param_1] = Map::Enums::AWS_DELAYED_TARGET_ASSIGNMENT;
                 DAT_TroopValueState.attackInfo.attackWaveTicker[param_1] = 10000;
                 DAT_TroopValueState.attackInfo.attackWaveSignpostShorts[param_1] = 0;
                 return;
             }
-            DAT_TroopValueState.attackInfo.someCounter1++;
-            this->aiRecomputeAttacks2(FALSE, param_1);
-            if (DAT_TroopValueState.attackInfo.playerInfo[_playerID - 1].field22_0x3ea4
-                < DAT_TroopValueState.attackInfo.playerInfo[_playerID - 1].someMinimumDistance) {
+            DAT_TroopValueState.attackInfo.attackStageCounter++;
+            this->aiRecomputeAttacksAndScanAttackPoints(FALSE, param_1);
+            if (DAT_TroopValueState.attackInfo.playerInfo[_playerID - 1].minGatePathCost
+                < DAT_TroopValueState.attackInfo.playerInfo[_playerID - 1].minHackPathCost) {
                 DAT_TroopValueState.attackInfo.maxGateAttackTribes++;
             }
             if (DAT_TroopValueState.attackInfo.attacker == 8) {
-                if (10 <= DAT_TroopValueState.attackInfo.someCounter1) {
+                if (10 <= DAT_TroopValueState.attackInfo.attackStageCounter) {
                     DAT_TroopValueState.attackInfo.attackWaveTicker[param_1] = 0;
-                    DAT_TroopValueState.attackInfo.value3Array01[param_1] = Map::Enums::AWS_ENDED;
+                    DAT_TroopValueState.attackInfo.attackWaveStates[param_1] = Map::Enums::AWS_ENDED;
                     DAT_SoundSystemState.handleBattleEndMusicTransition();
                     return;
                 }
@@ -129,7 +129,7 @@ namespace Map {
                     DAT_TroopValueState.attackInfo.playerInfo[_playerID - 1].moat3, Map::Units::STBT_0x3f7);
                 this->applyTribeBehaviorTypes(Map::Units::STBT_0x3f7, Map::Units::STBT_1, 10, 10);
                 DAT_TroopValueState.attackInfo.tribesToSortCount
-                    = DAT_TroopValueState.attackInfo.unknownTribeCounterRelated;
+                    = DAT_TroopValueState.attackInfo.behaviorAssignedTribeCount;
             }
             this->sortAttackInfoTribeIDArrayBasedOn(param_1, 1000, 10000, Map::Units::STBT_0x418);
             this->applyTribeBehaviorTypes(Map::Units::STBT_0x418, Map::Units::STBT_1, 20, 70);

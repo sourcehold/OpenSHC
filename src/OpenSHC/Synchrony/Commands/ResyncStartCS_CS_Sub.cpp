@@ -27,8 +27,8 @@ namespace Synchrony {
         DAT_GameSynchronyState.currentPacketTotalSize = 0;
         DAT_GameSynchronyState.connectionInfoExpanded = FALSE;
         OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
-            OpenSHC::UI::Enums::DEID_SOME_MULTIPLAYER_INFO_Unk_19, 1);
-        DAT_GameSynchronyState.field_0xbe8 = DAT_GameSynchronyState.resyncStartTime;
+            OpenSHC::UI::Enums::DEID_CONNECTION_LOST_RESYNC, 1);
+        DAT_GameSynchronyState.syncCheckStartTime = DAT_GameSynchronyState.resyncStartTime;
         DAT_GameSynchronyState.announcementReceiveTime = DAT_GameSynchronyState.resyncStartTime;
         DAT_GameSynchronyState.announcementReceivedBool = FALSE;
     }

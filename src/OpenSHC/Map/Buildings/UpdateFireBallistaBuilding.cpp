@@ -43,7 +43,7 @@ namespace Map {
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState == -1) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].playerColorUnk
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderColorPlayerID
                 = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
@@ -66,7 +66,7 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner,
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x * 8,
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y * 8,
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].terrainHeightUnk, OpenSHC::Map::Units::UT_S_FBALLISTA);
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].terrainHeight, OpenSHC::Map::Units::UT_S_FBALLISTA);
         if (unitID == 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingProgress
                 -= DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount;
@@ -77,10 +77,10 @@ namespace Map {
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != 2) {
             for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
                 int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
-                DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[workerID].disappearFadeAlphaCountdown = 32;
                 DAT_UnitsState.units[workerID].engineerManningSiegeStateRef_checkType = 254;
-                DAT_UnitsState.units[workerID].cachedState = 0;
+                DAT_UnitsState.units[workerID].cachedState.generic = 0;
                 DAT_UnitsState.units[workerID].totalSizeOfPathPlan = 0;
                 DAT_UnitsState.units[workerID].movementCooldown = 0;
                 DAT_UnitsState.resetUnitMovementState(workerID);
@@ -98,8 +98,8 @@ namespace Map {
                 DAT_UnitsState.units[unitID].aiUnitBehaviourType = OpenSHC::AI::AIUBT_SIEGE_01;
             }
             for (int i = 0; i != 2; ++i) {
-                DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i]].state.generic
-                    = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                DAT_UnitsState.units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i]].state.engineer
+                    = OpenSHC::Map::Units::States::USEN_CREWING_SIEGE_ENGINE;
             }
         }
         DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(DAT_UnitsState.units[unitID].x,
@@ -137,8 +137,8 @@ namespace Map {
             = employeeCount;
         if (DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU
             && DAT_CurrentBuildingID == DAT_BuildingsState.menuSelectedBuildingID) {
-            DAT_BuildingsState.siegeEngineCreationRelated01 = 2;
-            DAT_BuildingsState.unitID = unitID;
+            DAT_BuildingsState.selectBuiltSiegeEngineCountdown = 2;
+            DAT_BuildingsState.builtSiegeEngineUnitID = unitID;
         }
         DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;
         DAT_BuildingsState.destroyBuilding(DAT_CurrentBuildingID);

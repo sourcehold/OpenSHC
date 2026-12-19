@@ -51,10 +51,10 @@ namespace Map {
         int targetedBuildingTilesArraySize; // 0x00020DF0 length: 4
         int startCon; // 0x00020DF4 length: 4
         int keepCon; // 0x00020DF8 length: 4
-        int counter; // 0x00020DFC length: 4
+        int troopRecountCounter; // 0x00020DFC length: 4
         int archerPointCountPrev; // 0x00020E00 length: 4
         int assassinTribeCount; // 0x00020E04 length: 4
-        int index; // 0x00020E08 length: 4
+        int currentAttackWave; // 0x00020E08 length: 4
         undefined1 padding_0x20e0c[304]; // 0x00020E0C length: 304
         int maxLordAttackTribes; // 0x00020F3C length: 4
         int maxTunnelerTribes; // 0x00020F40 length: 4
@@ -81,13 +81,13 @@ namespace Map {
         int scaleZone; // 0x00020F94 length: 4
         int attackWaveSweepActive; // 0x00020F98 length: 4
         BOOLEnum attackAlarmPlayed; // 0x00020F9C length: 4
-        int someCounter1; // 0x00020FA0 length: 4
+        int attackStageCounter; // 0x00020FA0 length: 4
         undefined1 padding_0x20fa4[4]; // 0x00020FA4 length: 4
         short nof_fpointsArray[100][8]; // 0x00020FA8 length: 1600
         short nof_fpointsArrayCopy[100][8]; // 0x000215E8 length: 1600
         undefined1 padding_0x21c28[16]; // 0x00021C28 length: 16
         int nof_fpoints; // 0x00021C38 length: 4
-        BOOLEnum lowTroopValueRelated; // 0x00021C3C length: 4
+        BOOLEnum attackForceTooWeak; // 0x00021C3C length: 4
         int size; // 0x00021C40 length: 4
         int value10; // 0x00021C44 length: 4
         int reservedTroopBudget; // 0x00021C48 length: 4
@@ -101,37 +101,37 @@ namespace Map {
         int playerTotalTroopValueArray[10]; // 0x00025B04 length: 40
         int playerTotalTroopValueOfTroopsNearKeep[10]; // 0x00025B2C length: 40
         undefined1 padding_0x25b54[20476]; // 0x00025B54 length: 20476
-        int someIntArray2[50]; // 0x0002AB50 length: 200
+        int attackWaveAges[50]; // 0x0002AB50 length: 200
         undefined1 padding_0x2ac18[1596]; // 0x0002AC18 length: 1596
         AttackInfoPitchRelated spottedEnemyTiles[100]; // 0x0002B254 length: 800
         int aiTickPhase; // 0x0002B574 length: 4
         BOOLEnum unitsSentToKeepFlag; // 0x0002B578 length: 4
-        short unitIDArray_0x2b57c[1000]; // 0x0002B57C length: 2000
-        int unitIDIndex_0x2bd4c; // 0x0002BD4C length: 4
-        int tileArray_0x2bd50[200]; // 0x0002BD50 length: 800
-        short unitIDArray_0x2c070[200]; // 0x0002C070 length: 400
-        int uidArray_0x2c200[200]; // 0x0002C200 length: 800
-        int unitIDIndex_0x2c520; // 0x0002C520 length: 4
+        short reserveArcherUnitIDs[1000]; // 0x0002B57C length: 2000
+        int reserveArcherCount; // 0x0002BD4C length: 4
+        int archerPostTiles[200]; // 0x0002BD50 length: 800
+        short archerPostUnitIDs[200]; // 0x0002C070 length: 400
+        int archerPostUIDs[200]; // 0x0002C200 length: 800
+        int archerPostCount; // 0x0002C520 length: 4
         int macemenTribeCount; // 0x0002C524 length: 4
         int knightTribeCount; // 0x0002C528 length: 4
         int macemenTribeArray[100]; // 0x0002C52C length: 400
         int knightTribeArray[100]; // 0x0002C6BC length: 400
-        int pitchRelatedPlayerID; // 0x0002C84C length: 4
-        int playerID_0x2c850; // 0x0002C850 length: 4
+        int defendingPlayerID; // 0x0002C84C length: 4
+        int attackingPlayerID; // 0x0002C850 length: 4
         int attackInfoTickWrapCount; // 0x0002C854 length: 4
-        int someArea; // 0x0002C858 length: 4
+        int lordArea; // 0x0002C858 length: 4
         int field127541_0x2c85c; // 0x0002C85C length: 4
         int lord1; // 0x0002C860 length: 4
         int lord3; // 0x0002C864 length: 4
         int lord2; // 0x0002C868 length: 4
         AttackInfoSubArrayElement1 lordValuesArray[1001]; // 0x0002C86C length: 16016
         int inv_count; // 0x000306FC length: 4
-        AttackWaveStateInt value3Array01[50]; // 0x00030700 length: 200
+        AttackWaveStateInt attackWaveStates[50]; // 0x00030700 length: 200
         int attackWaveTicker[50]; // 0x000307C8 length: 200
         char nof_tribes[50]; // 0x00030890 length: 50
-        char unknownByteArray02[50]; // 0x000308C2 length: 50
+        char idleTribeCounts[50]; // 0x000308C2 length: 50
         char attackWavePlayerIDArray[50]; // 0x000308F4 length: 50
-        char someSinglePlayerScore[50][10]; // 0x00030926 length: 500
+        char attackWaveSiegeEngineCounts[50][10]; // 0x00030926 length: 500
         short attackWaveSignpostShorts[50]; // 0x00030B1A length: 100
         undefined1 padding_0x30b7e[2]; // 0x00030B7E length: 2
         int aiTribeSizesPerTribeType[40]; // 0x00030B80 length: 160
@@ -143,19 +143,19 @@ namespace Map {
         AttackInfoSubArrayElement3 tentPointsValues[2001]; // 0x00032550 length: 64032
         int createTribeAmount; // 0x00041F70 length: 4
         EngineerBuildingAndCountPair engineerBuildQueue[250]; // 0x00041F74 length: 2000
-        int field127625_0x42744; // 0x00042744 length: 4
+        int moatAttackTribeID; // 0x00042744 length: 4
         int people1; // 0x00042748 length: 4
         int people2; // 0x0004274C length: 4
         int people3; // 0x00042750 length: 4
         AttackInfoSubArrayElement1 peopleValuesArray[1001]; // 0x00042754 length: 16016
         int tribeIDArraySize; // 0x000465E4 length: 4
-        int unknownTribeCounterRelated; // 0x000465E8 length: 4
+        int behaviorAssignedTribeCount; // 0x000465E8 length: 4
         int tribeIDArray[50]; // 0x000465EC length: 200
         int field127657_0x466b4[50]; // 0x000466B4 length: 200
         int tribeRelatedArrayValue0UpTo12[50]; // 0x0004677C length: 200
         undefined1 padding_0x46844[200]; // 0x00046844 length: 200
-        int unknownSignpostRelatedArray[50]; // 0x0004690C length: 200
-        int field_0x469d4; // 0x000469D4 length: 4
+        int attackWaveSignposts[50]; // 0x0004690C length: 200
+        int currentSignpostIndex; // 0x000469D4 length: 4
         int delayedWaveAssignmentCount; // 0x000469D8 length: 4
         int enemyUnitsInsideCastleCount; // 0x000469DC length: 4
         int buildingDamageEventCount; // 0x000469E0 length: 4

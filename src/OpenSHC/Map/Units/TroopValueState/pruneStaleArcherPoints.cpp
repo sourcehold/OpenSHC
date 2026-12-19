@@ -20,7 +20,7 @@ namespace Map {
         {
             for (int slot = 1; slot < countof(DAT_TroopValueState.attackInfo.archerPointArray) - 1; ++slot) {
                 if (DAT_TroopValueState.attackInfo.archerPointArray[slot].lastSeenCounter
-                    != DAT_TroopValueState.attackInfo.someCounter1) {
+                    != DAT_TroopValueState.attackInfo.attackStageCounter) {
                     DAT_LowLevelMemory.fillMemory_ByteValue(
                         sizeof(DAT_TroopValueState.attackInfo.archerPointArray[slot]), 0,
                         &DAT_TroopValueState.attackInfo.archerPointArray[slot]);

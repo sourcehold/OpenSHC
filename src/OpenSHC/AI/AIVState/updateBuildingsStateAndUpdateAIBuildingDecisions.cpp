@@ -67,9 +67,9 @@ namespace AI {
             for (int player = 1; player < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++player) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] == -1
                     && DAT_GameSynchronyState.currentAIArray[player] != 0
-                    && DAT_GameState.playerDataArray[player].playerDeathRelated == 0
+                    && DAT_GameState.playerDataArray[player].gameEndState == 0
                     && DAT_GameState.playerDataArray[player].lordKilledByPlayerID == 0
-                    && DAT_GameState.playerDataArray[player].someCount31 == 0) {
+                    && DAT_GameState.playerDataArray[player].raisedDrawbridgeCount == 0) {
                     DAT_BuildingsState.updateHeatmapBasedOnBuildingAccessibility(player);
                     DAT_UnitsState.makeUnitsDisappearThatCannotReachTheKeep(player);
                 }
@@ -81,7 +81,7 @@ namespace AI {
         for (int player = 1; player < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++player) {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] == -1
                 && DAT_GameSynchronyState.currentAIArray[player] != 0
-                && DAT_GameState.playerDataArray[player].playerDeathRelated == 0
+                && DAT_GameState.playerDataArray[player].gameEndState == 0
                 && DAT_GameState.playerDataArray[player].lordKilledByPlayerID == 0
                 && DAT_GameState.mapAndTime.dayTicks == player) {
                 this->aiDecideOnNewBuildings(player);

@@ -12,7 +12,7 @@ namespace UI {
             {
                 // Toggle the bit selected by the menu action in the currently selected
                 // building's outpost unit-selection mask.
-                DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].outpostRelatedUnk1
+                DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].enabledUnitGroupMask
                     ^= (ushort)(1 << bitIndex);
             }
 

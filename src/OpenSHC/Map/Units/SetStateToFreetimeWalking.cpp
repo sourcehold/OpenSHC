@@ -13,7 +13,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00530CF0
     BOOLEnum Units::SetStateToFreetimeWalking(int unitID, int shouldFindNewGoodThing, int substateCount)
     {
-        if (DAT_UnitsState.units[unitID].field_0x2fe != 1) {
+        if (DAT_UnitsState.units[unitID].isResting != 1) {
             return FALSE;
         }
         DAT_UnitsState.units[unitID].idle += 1;
@@ -26,7 +26,7 @@ namespace Map {
             DAT_UnitsState.units[unitID].substate = 0;
         }
         // resting
-        DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_UNKNOWN_121;
+        DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_TAKING_A_BREAK;
         return TRUE;
     }
 

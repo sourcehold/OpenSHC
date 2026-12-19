@@ -14,10 +14,10 @@ namespace Map {
         PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
     {
         OpenSHC::Map::Trees::VersionUpgradeOfCertainTypes();
-        OpenSHC::Map::Trees::VersionUpgradeFixTrees2();
-        OpenSHC::Map::Rocks::VersionUpgradeRemoveCertainRockTypesUnk();
+        OpenSHC::Map::Trees::VersionUpgradeFixFruitTreeOriginsAndSpacing();
+        OpenSHC::Map::Rocks::VersionUpgradeRemoveOrphanedRocks();
         if (receivedMapVersion != packagerMapVersion && (int)receivedMapVersion < 165) {
-            OpenSHC::Map::Rocks::UpgradeRemoveRocksBeyond1000();
+            OpenSHC::Map::Rocks::VersionUpgradeClearRocks2000To3999();
         }
     }
 

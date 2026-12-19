@@ -17,7 +17,7 @@ namespace UI {
             {
                 DAT_GameCore.buildingandstatusmenuMenuTabToSwitchTo = tabType;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
-                DAT_GameCore.field_0x100 = tabType;
+                DAT_GameCore.lastMarketMenuTabType = tabType;
             }
 
         }

@@ -61,7 +61,7 @@ namespace UI {
             // the menu fades in or out over time
             if (DAT_00b960dc != 0 && !DAT_GameSynchronyState.reparseMaps) {
                 int const elapsed = now - DWORD_00b95b1c;
-                DAT_GameCore.hasMenuRenderedUnk = 1;
+                DAT_GameCore.isMenuFading = 1;
                 if ((int)DAT_00b960dc < 0) {
                     DAT_ButtonBackgroundBlendStrength += elapsed / -40;
                     if (DAT_ButtonBackgroundBlendStrength <= 0) {
@@ -163,8 +163,7 @@ namespace UI {
                 INT_00b960f0 = now;
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_00b960f8;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_GameSynchronyState.currentPlayerSlotID;
-                DAT_GameSynchronyState.queueCommand(
-                    OpenSHC::Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAPSPECIALTRANSMITLOGIC);
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAP);
                 DAT_00b960f8++;
                 if ((int)DAT_00b960f8 >= 66) {
                     DAT_00b960f8 = 0;
@@ -218,9 +217,9 @@ namespace UI {
                             DAT_GameSynchronyState.mapBalanceArray[mapID] = DAT_GameCore.savedMapBalance;
                             DAT_GameSynchronyState.mapU4Int0_2Array[mapID] = DAT_GameCore.mapU4Int0_2;
                             if (DAT_GameCore.mapPlayerCount >= playerCount) {
-                                DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[mapID] = 1;
+                                DAT_GameSynchronyState.mapAvailabilityArray[mapID] = 1;
                             } else {
-                                DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[mapID] = -1;
+                                DAT_GameSynchronyState.mapAvailabilityArray[mapID] = -1;
                             }
                             DAT_GameSynchronyState.DAT_GameCommandParam0 = mapID;
                             if (DAT_GameSynchronyState.isHost) {
@@ -357,7 +356,7 @@ namespace UI {
             for (int player = 1; player < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++player) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] != -1) {
                     DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, player + 718, x, y);
-                    DAT_TextureRenderCoreObject.renderFacesSmallUnk(player + 19, x + 2, y + 2);
+                    DAT_TextureRenderCoreObject.drawBitmapFaceHalfSize(player + 19, x + 2, y + 2);
                     DAT_PencilRenderCore.drawBorderBox(x, y, x + 35, y + 35, COL_BLACK.shortValue);
                     ++drawn;
                     x += 40;

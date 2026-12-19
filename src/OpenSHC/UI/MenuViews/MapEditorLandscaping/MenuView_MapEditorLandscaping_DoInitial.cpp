@@ -47,7 +47,7 @@ namespace UI {
             }
             if (DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_SIEGETENT_SIEGETOWER
                 && DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_SIEGETENT_SHIELD) {
-                DAT_TextureRenderCoreObject.setMenuTabIndexUnk(2);
+                DAT_TextureRenderCoreObject.setActiveMenuTabIndex(2);
             }
             if (!DAT_WindowAndDirectDraw.pendingMenuRedraw) {
                 return;

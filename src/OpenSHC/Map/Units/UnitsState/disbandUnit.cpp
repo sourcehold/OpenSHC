@@ -23,11 +23,10 @@ namespace Map {
         void UnitsState::disbandUnit(int unitID)
         {
             if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_E_KNIGHT
-                && this->units[unitID].horseOriginStablesBuildingIndexUnk != 0) {
-                if (this->units[unitID].horseOriginStableIDUnk
-                    == DAT_BuildingsState.buildings[this->units[unitID].horseOriginStablesBuildingIndexUnk].uid) {
-                    DAT_BuildingsState.removeTetheredUnitFromBuilding(
-                        this->units[unitID].horseOriginStablesBuildingIndexUnk, unitID);
+                && this->units[unitID].supplyBuildingID != 0) {
+                if (this->units[unitID].supplyBuildingUID
+                    == DAT_BuildingsState.buildings[this->units[unitID].supplyBuildingID].uid) {
+                    DAT_BuildingsState.removeTetheredUnitFromBuilding(this->units[unitID].supplyBuildingID, unitID);
                 }
             }
             if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
@@ -41,10 +40,10 @@ namespace Map {
             }
             if (DAT_GameState.playerHasACampground(this->units[unitID].owner)) {
                 this->units[unitID].disappearFadeAlphaCountdown = 0;
-                this->units[unitID].state_2 = 0;
-                this->units[unitID].cachedState = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                this->units[unitID].stateAfterTypeChange.generic = 0;
+                this->units[unitID].cachedState.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 this->units[unitID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_PEASANT;
-                this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 this->units[unitID].engineerManningSiegeStateRef_checkType = 1;
                 this->units[unitID].isDisappearingUnk = 1;
                 return;
@@ -52,7 +51,7 @@ namespace Map {
             this->units[unitID].disappearFadeAlphaCountdown = 0;
             this->units[unitID].updateTickTracker = 0;
             this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
-            this->units[unitID].killedFlagUnk = 1;
+            this->units[unitID].skipLossStatistic = 1;
         }
 
     }

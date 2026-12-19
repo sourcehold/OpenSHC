@@ -56,8 +56,8 @@ namespace Game {
                 DAT_GameState.mapAndTime.populationIndex = 0;
                 memset(DAT_GameState.mapAndTime.lionLocationsXY, 0, sizeof(DAT_GameState.mapAndTime.lionLocationsXY));
                 DAT_GameState.mapAndTime.animalSpawnSlotCursor = 0;
-                DAT_GameState.mapAndTime.unitLadyRelated = 0;
-                DAT_GameState.mapAndTime.unitJesterRelated = 0;
+                DAT_GameState.mapAndTime.isLadyEnabled = 0;
+                DAT_GameState.mapAndTime.isJesterEnabled = 0;
             }
             if (receivedMapVersion < 133) {
                 for (int unitID = 1; unitID < 2500; ++unitID) {
@@ -81,7 +81,7 @@ namespace Game {
             }
             if (receivedMapVersion < 136) {
                 DAT_GameState.mapAndTime.gameEventRelatedCountdown = 0;
-                DAT_GameState.mapAndTime.unk_signpostDistance = 30;
+                DAT_GameState.mapAndTime.signpostNoBuildDistance = 30;
             }
             if (receivedMapVersion < 138) {
                 for (int playerID = 1; playerID < 9; ++playerID) {
@@ -125,9 +125,9 @@ namespace Game {
                 for (int unitID = 1; unitID < 2500; ++unitID) {
                     if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_INVISIBLE
                         && ((DAT_UnitsState.units[unitID].unitType == Map::Units::UT_JESTER
-                                && DAT_GameState.mapAndTime.unitJesterRelated == 0)
+                                && DAT_GameState.mapAndTime.isJesterEnabled == 0)
                             || (DAT_UnitsState.units[unitID].unitType == Map::Units::UT_LADY
-                                && DAT_GameState.mapAndTime.unitLadyRelated == 0))) {
+                                && DAT_GameState.mapAndTime.isLadyEnabled == 0))) {
                         DAT_UnitsState.units[unitID].logicalState = Map::Units::ULS_REMOVE;
                     }
                 }

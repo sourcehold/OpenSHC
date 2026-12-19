@@ -31,7 +31,7 @@ namespace UI {
             if (DAT_MouseState.rightClickState) {
                 return;
             }
-            int scrollDistance = DAT_ScrollingHandler.getScrollDistanceBaseUnk();
+            int scrollDistance = DAT_ScrollingHandler.getScrollDistanceBase();
             if (scrollDistance == 0) {
                 return;
             }

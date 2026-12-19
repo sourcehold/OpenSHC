@@ -157,7 +157,7 @@ namespace UI {
             }
             if (button == 100) {
                 DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 DAT_GameSynchronyState.reorderTeamsAndPositions();
                 int grouped = 0;
                 for (int playerID = 1; playerID < countof(DAT_GameSynchronyState.DAT_PlayerGroupArray); ++playerID) {
@@ -172,11 +172,11 @@ namespace UI {
                 return;
             }
             if (button == 101) {
-                memcpy(DAT_GameSynchronyState.DAT_PlayerGroupArray, DAT_GameSynchronyState.playerGroupArray2Unk,
+                memcpy(DAT_GameSynchronyState.DAT_PlayerGroupArray, DAT_GameSynchronyState.savedPlayerGroupArray,
                     sizeof(DAT_GameSynchronyState.DAT_PlayerGroupArray));
                 DAT_GameSynchronyState.reorderTeamsAndPositions();
                 DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 DAT_GameSynchronyState.reorderTeamsAndPositions();
                 return;
             }

@@ -53,7 +53,7 @@ namespace UI {
             BOOLEnum named = FALSE;
             for (int lord = 0; lord < countof(DAT_SpeechDefinedData.LordNameToCall); ++lord) {
                 if (DAT_LowLevelMemory.isLordNameCallable(lordName, DAT_SpeechDefinedData.LordNameToCall[lord].name)) {
-                    DAT_SoundSystemState.playSoundOnStream3Unk(DAT_SpeechDefinedData.LordNameToCall[lord].source, 1);
+                    DAT_SoundSystemState.playSoundOnSpeechStream1(DAT_SpeechDefinedData.LordNameToCall[lord].source, 1);
                     named = TRUE;
                     break;
                 }

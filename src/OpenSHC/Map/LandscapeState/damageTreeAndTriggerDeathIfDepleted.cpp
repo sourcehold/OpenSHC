@@ -10,11 +10,11 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3010
     BOOLEnum LandscapeState::damageTreeAndTriggerDeathIfDepleted(int treeID, undefined4 healthDelta, int treeUID)
     {
-        if (this->trees[treeID].uid == treeUID && this->trees[treeID].zeroUpTo2 == 0) {
-            this->trees[treeID].stageRelated1 += healthDelta;
-            if (this->trees[treeID].stageRelated1 <= 0) {
-                this->trees[treeID].stageRelated1 = 0;
-                this->trees[treeID].zeroUpTo2 = 1;
+        if (this->trees[treeID].uid == treeUID && this->trees[treeID].fellState == 0) {
+            this->trees[treeID].health += healthDelta;
+            if (this->trees[treeID].health <= 0) {
+                this->trees[treeID].health = 0;
+                this->trees[treeID].fellState = 1;
                 this->trees[treeID].animationFrameIndex = 0;
                 DAT_TileMapState.applyTreeBrushToLogicalLayer(treeID, 1);
                 return TRUE;

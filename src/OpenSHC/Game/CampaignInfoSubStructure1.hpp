@@ -15,7 +15,7 @@ namespace Game {
     // SIZE: 0x00000054
     typedef struct CampaignInfoSubStructure1 {
 
-        undefined4 field_0x0[20]; // 0x00000000 length: 80
+        undefined4 regionStates[20]; // 0x00000000 length: 80
         undefined4 field_0x50; // 0x00000050 length: 4
 
     } CampaignInfoSubStructure1;

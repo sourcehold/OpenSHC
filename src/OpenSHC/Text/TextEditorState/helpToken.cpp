@@ -29,8 +29,7 @@ namespace Text {
     {
         int tokenLength = this->helpToken_getHelpTokenAdvanceLength(token);
         for (int textIndex = this->customHelpTextLength; textIndex >= this->activeHelpHotspotIndex; --textIndex) {
-            this->DAT_PointerToTemporaryTextMemory[textIndex + tokenLength]
-                = this->DAT_PointerToTemporaryTextMemory[textIndex];
+            this->helpTextBuffer[textIndex + tokenLength] = this->helpTextBuffer[textIndex];
         }
         this->customHelpTextLength += tokenLength;
     }

@@ -33,7 +33,7 @@ namespace Map {
             DAT_GameState.playerDataArray[owner].farmsWithoutWorkers += 1;
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals > 0) {
-            DAT_GameState.playerDataArray[owner].someResourceCounter = 0;
+            DAT_GameState.playerDataArray[owner].noCowsTracker = 0;
         }
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
@@ -43,7 +43,7 @@ namespace Map {
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationTickCounter += 1;
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationTickCounter > 1) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationTickCounter = 0;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 += 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 += 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 += 1;
@@ -55,9 +55,9 @@ namespace Map {
         // Stage 0 waits, 1-2 bring in a new cow, 3-6 milk one and make a cheese. The animation tables are declared
         // byte, but the original reads them signed
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workers[0] == 0) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage = 0;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
@@ -67,17 +67,17 @@ namespace Map {
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage == 0) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals < 3
                 && DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagonsOfAleOrCheeseOrReleaseDogs == 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 += 1;
-                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 > 400) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer += 1;
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 400) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage = 1;
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = 0;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 32;
                 }
             } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID]
                            .resources[OpenSHC::Game::Resources::RT_CHEESE]
                 == 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 += 1;
-                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 > 400) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer += 1;
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer > 400) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerRotationIndex += 1;
                     if ((char)DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerRotationIndex > 3) {
                         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerRotationIndex = 1;
@@ -89,10 +89,10 @@ namespace Map {
                             != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerUID[slot]) {
                         return;
                     }
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].outpostRelatedUnk4 = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = 0;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage = 3;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 32;
-                    DAT_UnitsState.units[cowID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                    DAT_UnitsState.units[cowID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                     DAT_UnitsState.units[cowID].animationCycleNumber = 0;
                     DAT_UnitsState.units[cowID].engineerManningSiegeStateRef_checkType = 1;
                 }
@@ -102,18 +102,17 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength <= 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 0;
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage = 2;
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage == 2) {
-            char const frame
-                = (char)DAT_BuildingDefinedData
-                      .DairyFarmAnimationFrames1[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock];
+            char const frame = (char)DAT_BuildingDefinedData.DairyFarmAnimationFrames1
+                                   [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame];
             if (frame == 24) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength += 1;
                 if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength >= 32) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 32;
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
                     // Find a free cow slot, or free the first one whose cow is gone
                     int slot;
                     if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[1] == 0) {
@@ -139,8 +138,7 @@ namespace Map {
                     int const tileY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
                     int const tileX = tile - DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile;
                     int const cowID = DAT_UnitsState.spawnUnit(owner, 0, tileX * 8, tileY * 8,
-                        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].terrainHeightUnk,
-                        OpenSHC::Map::Units::UT_COW);
+                        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].terrainHeight, OpenSHC::Map::Units::UT_COW);
                     if (cowID != 0) {
                         DAT_GameState.playerDataArray[owner].availableCows += 1;
                         DAT_UnitsState.units[cowID].workplaceBuildingUID
@@ -151,7 +149,7 @@ namespace Map {
                         DAT_UnitsState.units[cowID].substate = -1;
                         DAT_UnitsState.units[cowID].workplaceBuildingID_1 = DAT_CurrentBuildingID;
                         DAT_UnitsState.units[cowID].idInTribe = slot;
-                        DAT_UnitsState.units[cowID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                        DAT_UnitsState.units[cowID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                         DAT_UnitsState.units[cowID].disappearFadeAlphaCountdown = 32;
                         DAT_UnitsState.units[cowID].facingDirection = DAT_UnitsState.units[cowID].fixedRng & 7;
                         DAT_UnitsState.units[cowID].animationCycleNumber = 0;
@@ -188,7 +186,7 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength <= 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 0;
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage = 4;
             }
@@ -203,7 +201,7 @@ namespace Map {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 32;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage = 5;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2 = 0;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 = 0;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 = 0;
@@ -211,7 +209,7 @@ namespace Map {
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
                     = (char)DAT_BuildingDefinedData.DairyFarmAnimationFrames2
-                          [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock];
+                          [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame];
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2
                     = (char)DAT_BuildingDefinedData.DairyFarmAnimationFrames3
                           [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1]
@@ -244,14 +242,14 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CHEESE] = 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage = 0;
         } else {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 = 0;
         }
-        if (DAT_BuildingsState.field_0x10 != 0) {
+        if (DAT_BuildingsState.tileGraphicsRefreshCountdown != 0) {
             DAT_BuildingsState.updateBuildingAreaTileGraphics(DAT_CurrentBuildingID);
         }
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].numberOfAnimals = 0;

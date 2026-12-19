@@ -28,21 +28,21 @@ namespace Map {
             int const column1X = x + 2;
             DAT_TextManagerObject.renderTextToScreen(
                 s_Biggest_zone__005abb48, column1X, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_TroopValueState.attackInfo.biggestZone, column1X, y,
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_TroopValueState.attackInfo.biggestZone, column1X, y,
                 Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             int const column2X = column1X + 10;
             DAT_TextManagerObject.renderTextToScreen(
                 s_Start_zone__005abb38, column2X, y, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_TroopValueState.attackInfo.startZone, column2X, y,
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_TroopValueState.attackInfo.startZone, column2X, y,
                 Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             int rowY = y + 16;
             DAT_TextManagerObject.renderTextToScreen(
                 s_Scale_zone__005abb28, column1X, rowY, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_TroopValueState.attackInfo.scaleZone, column1X, rowY,
-                Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_TroopValueState.attackInfo.scaleZone, column1X,
+                rowY, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             DAT_TextManagerObject.renderTextToScreen(
                 s_keep_POS__005abb1c, column2X, rowY, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                     .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
                     .yEntry,
@@ -50,34 +50,34 @@ namespace Map {
             rowY = y + 32;
             DAT_TextManagerObject.renderTextToScreen(
                 s_nof_fpoints__005abb0c, column1X, rowY, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_TroopValueState.attackInfo.nof_fpoints, column1X, rowY,
-                Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_TroopValueState.attackInfo.nof_fpoints, column1X,
+                rowY, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             DAT_TextManagerObject.renderTextToScreen(
                 s_inv_count__005abb00, column2X, rowY, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_TroopValueState.attackInfo.inv_count, column2X, rowY,
-                Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_TroopValueState.attackInfo.inv_count, column2X,
+                rowY, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             DAT_TextManagerObject.renderTextToScreen(s_nof_tribes__005abaf0, column1X + 20, rowY, Text::TTA_LEFT,
                 Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 DAT_TroopValueState.attackInfo.nof_tribes[DAT_TroopValueState.attackInfo.inv_count], column1X + 20,
                 rowY, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             rowY = y + 48;
             DAT_TextManagerObject.renderTextToScreen(
                 s_Start_con__005abae4, column1X, rowY, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_TroopValueState.attackInfo.startCon, column1X, rowY,
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_TroopValueState.attackInfo.startCon, column1X, rowY,
                 Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             DAT_TextManagerObject.renderTextToScreen(
                 s_Keep_con__005abad8, column2X, rowY, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_TroopValueState.attackInfo.keepCon, column2X, rowY,
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_TroopValueState.attackInfo.keepCon, column2X, rowY,
                 Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             DAT_TextManagerObject.renderTextToScreen(
                 s_cas_dis__005abacc, column1X + 20, rowY, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_TroopValueState.attackInfo.casDis, column1X + 20, rowY,
-                Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_TroopValueState.attackInfo.casDis, column1X + 20,
+                rowY, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             DAT_TextManagerObject.renderTextToScreen(
                 s_zone_size__005abac0, column1X + 30, rowY, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_TroopValueState.attackInfo.zoneSize, column1X + 30, rowY,
-                Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_TroopValueState.attackInfo.zoneSize, column1X + 30,
+                rowY, Text::TTA_LEFT, Rendering::Colors::COL_0080FF, 18, TRUE, 0);
             OS::_sprintf(textBuffer, s_Hack_d_d_d__Scale_d_d_d__005aba94,
                 DAT_TroopValueState.attackInfo.playerInfo[DAT_TroopValueState.attackInfo.attacker - 1].hack1,
                 DAT_TroopValueState.attackInfo.playerInfo[DAT_TroopValueState.attackInfo.attacker - 1].hack2,

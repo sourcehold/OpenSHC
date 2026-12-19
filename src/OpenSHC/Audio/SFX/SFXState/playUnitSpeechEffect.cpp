@@ -26,14 +26,14 @@ namespace Audio {
                 return;
             }
 
-            int soundVariantCount = DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].field_0x0;
+            int soundVariantCount = DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].variationCount;
             if (!soundVariantCount) {
                 return;
             }
             if (1 < soundVariantCount) {
-                soundVariantIndex = DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].field_0xc++;
-                if (DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].field_0xc >= soundVariantCount) {
-                    DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].field_0xc = 0;
+                soundVariantIndex = DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].variationCursor++;
+                if (DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].variationCursor >= soundVariantCount) {
+                    DAT_SpeechDefinedData.SpeechEffectPathArray[speechEffectID].variationCursor = 0;
                 }
             }
 

@@ -31,26 +31,24 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004C2280
     void MapPropertiesState::updateMilitaryCampaignMissionState()
     {
-        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated != 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState != 0) {
             if (DAT_BinkControlState.binkObjPtrArray[1] == 0 && DAT_VideoBikQueue.storedMessages_0x924 == 0) {
-                DAT_GameState.mapAndTime.unknownCountdown01 -= 1;
+                DAT_GameState.mapAndTime.gameEndCountdown -= 1;
             }
-            if (DAT_GameState.mapAndTime.unknownCountdown01 == 0) {
+            if (DAT_GameState.mapAndTime.gameEndCountdown == 0) {
                 DAT_VideoBikQueue.storedMessages_0x924 = 0;
                 DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
                 DAT_MenuModalComposition2.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
                 DAT_MenuModalComposition3.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
-                DAT_MenuTextInputState.DAT_SomeTextArrayIndex = 9;
+                DAT_MenuTextInputState.savedTextArrayIndex = 9;
                 DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                 if (DAT_GameCore.gameMode_2 == 0) {
-                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
-                        == 1) {
+                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState == 1) {
                         DAT_GameCore.incrementMissionProgress();
                         DAT_GameCore.section1066 = 2;
                     }
-                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated
-                        == 2) {
-                        DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOSTUnk, 0);
+                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState == 2) {
+                        DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOST, 0);
                         DAT_GameCore.section1066 = 0;
                     }
                     UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
@@ -62,11 +60,11 @@ namespace Map {
             return;
         }
         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID != 0) {
-            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated = 2;
-            DAT_UnitsState.setAIControlStatusTo100000();
-            DAT_GameState.mapAndTime.unknownCountdown01 = 240;
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState = 2;
+            DAT_UnitsState.holdBackAllAIPlayers();
+            DAT_GameState.mapAndTime.gameEndCountdown = 240;
             if (DAT_GameCore.gameMode_2 == 2 && DAT_MapPropertiesState.SEC_U3_MapType2_1 == 0) {
-                DAT_GameState.mapAndTime.unknownCountdown01 = 640;
+                DAT_GameState.mapAndTime.gameEndCountdown = 640;
             }
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                 UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 2);
@@ -440,8 +438,8 @@ namespace Map {
                     }
                 }
                 if (DAT_GameState.playerDataArray[5].aiPlayerState >= 2
-                    && DAT_GameState.mapAndTime.field3183_0x27dc == 0) {
-                    DAT_GameState.mapAndTime.field3183_0x27dc = 1;
+                    && DAT_GameState.mapAndTime.militaryCampaignAttackTauntPlayed == 0) {
+                    DAT_GameState.mapAndTime.militaryCampaignAttackTauntPlayed = 1;
                     DAT_VideoBikQueue.playEventVideoBik(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_NEW_TEXT2, 22),
                         (char*)s_good_soldier_taunt_bik_005aaa10, (char*)s_Ap_Milit42_wav_005aa900);
@@ -459,8 +457,8 @@ namespace Map {
         if (!missionWon) {
             return;
         }
-        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated = 1;
-        DAT_GameState.mapAndTime.unknownCountdown01 = 240;
+        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState = 1;
+        DAT_GameState.mapAndTime.gameEndCountdown = 240;
         UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
             UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 1);
         if (DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab == UI::Enums::BMTT_SOLDIERS

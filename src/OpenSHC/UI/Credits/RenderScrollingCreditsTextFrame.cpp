@@ -33,12 +33,12 @@ namespace UI {
                 }
             }
             if (DAT_00eb9b28 != 0) {
-                DAT_TextManagerObject.renderMultilineText5Unk(DAT_ArrayOfStoredMenuStrings[DAT_00eb9b2c],
+                DAT_TextManagerObject.renderMultilineText(DAT_ArrayOfStoredMenuStrings[DAT_00eb9b2c],
                     DAT_00eb9b30 + DAT_WindowAndDirectDraw.mainMenuBorderWidth,
                     DAT_00eb9b34 + DAT_WindowAndDirectDraw.mainMenuBorderHeight, DAT_00eb9b38, DAT_00eb9b3c,
                     DAT_00eb9b40, 0);
             } else {
-                DAT_TextManagerObject.renderSomeSpecificTextUnk(INT_00eb9b20, (int)FLOAT_00eb9b1c,
+                DAT_TextManagerObject.renderTypewriterText(INT_00eb9b20, (int)FLOAT_00eb9b1c,
                     DAT_00eb9b30 + DAT_WindowAndDirectDraw.mainMenuBorderWidth,
                     DAT_00eb9b34 + DAT_WindowAndDirectDraw.mainMenuBorderHeight, DAT_00eb9b3c, DAT_00eb9b40);
             }

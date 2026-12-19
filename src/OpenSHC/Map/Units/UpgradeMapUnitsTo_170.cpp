@@ -26,8 +26,8 @@ namespace Map {
                     ++i) {
                     int crewID = DAT_UnitsState.units[unitID].manningEngineerRef[i];
                     if (DAT_UnitsState.units[crewID].uid == DAT_UnitsState.units[unitID].manningEngineerUIDRef[i]
-                        && DAT_UnitsState.units[crewID].state.generic == Units::States::US_LOOK_AROUNDUnk) {
-                        DAT_UnitsState.units[crewID].state.generic = Units::States::US_AIM_WEAPONUnk;
+                        && DAT_UnitsState.units[crewID].state.engineer == Units::States::USEN_BUILDING_SIEGE_ENGINE) {
+                        DAT_UnitsState.units[crewID].state.engineer = Units::States::USEN_CREWING_SIEGE_ENGINE;
                     }
                 }
             }

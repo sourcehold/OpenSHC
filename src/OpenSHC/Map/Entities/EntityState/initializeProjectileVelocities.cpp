@@ -35,8 +35,8 @@ namespace Map {
             }
             this->entityArray[entityID].pathTargetX = targetX;
             this->entityArray[entityID].pathTargetY = targetY;
-            this->entityArray[entityID].someMicroX = x <= targetX ? 1 : -1;
-            this->entityArray[entityID].someMicroY = y <= targetY ? 1 : -1;
+            this->entityArray[entityID].microStepX = x <= targetX ? 1 : -1;
+            this->entityArray[entityID].microStepY = y <= targetY ? 1 : -1;
             if (this->entityArray[entityID].pathDeltaX == 0 && this->entityArray[entityID].pathDeltaY == 0) {
                 this->entityArray[entityID].pathAxisCase = Enums::PAC_NONE;
             } else if (this->entityArray[entityID].pathDeltaX == 0) {
@@ -70,7 +70,7 @@ namespace Map {
                 this->entityArray[entityID].clearanceStepsRemaining = this->lineOfSightClearanceSteps;
                 short const distance = distanceRaw;
                 this->entityArray[entityID].startingAngle = this->computeLaunchAngle(
-                    this->entityArray[entityID].entityType, this->entityArray[entityID].velocityUnk, distance,
+                    this->entityArray[entityID].entityType, this->entityArray[entityID].launchVelocity, distance,
                     this->entityArray[entityID].heightDifference);
             } else if (curveType == Enums::PCT_SOLVE_VELOCITY) {
                 int const distanceRaw = this->computeLineOfSightDistance(x, y, height, targetX, targetY, targetZ, 1);
@@ -78,8 +78,9 @@ namespace Map {
                 this->entityArray[entityID].totalFlightDistance = distanceRaw;
                 this->entityArray[entityID].clearanceStepsRemaining = this->lineOfSightClearanceSteps;
                 short const distance = distanceRaw;
-                this->entityArray[entityID].velocityUnk = this->computeVelocity(this->entityArray[entityID].entityType,
-                    this->entityArray[entityID].startingAngle, distance, this->entityArray[entityID].heightDifference);
+                this->entityArray[entityID].launchVelocity = this->computeVelocity(
+                    this->entityArray[entityID].entityType, this->entityArray[entityID].startingAngle, distance,
+                    this->entityArray[entityID].heightDifference);
             } else if (curveType == Enums::PCT_SOLVE_VELOCITY_LOW_ARC) {
                 int const distanceRaw = this->computeLineOfSightDistance(x, y, height, targetX, targetY, targetZ, 1);
                 this->entityArray[entityID].field_0x94 = distanceRaw;
@@ -90,32 +91,33 @@ namespace Map {
                     this->entityArray[entityID].startingAngle = 3;
                 }
                 int const heightDifference = this->entityArray[entityID].heightDifference;
-                this->entityArray[entityID].velocityUnk = this->computeVelocity(this->entityArray[entityID].entityType,
-                    this->entityArray[entityID].startingAngle, distance, heightDifference);
-                if (this->entityArray[entityID].velocityUnk <= 0) {
+                this->entityArray[entityID].launchVelocity
+                    = this->computeVelocity(this->entityArray[entityID].entityType,
+                        this->entityArray[entityID].startingAngle, distance, heightDifference);
+                if (this->entityArray[entityID].launchVelocity <= 0) {
                     int const type = this->entityArray[entityID].entityType;
                     this->entityArray[entityID].startingAngle = 15;
-                    this->entityArray[entityID].velocityUnk
+                    this->entityArray[entityID].launchVelocity
                         = this->computeVelocity(type, 15.0, distance, heightDifference);
                 }
             } else if (curveType == Enums::PCT_RANDOM_ARC) {
                 ushort const rng = this->entityArray[entityID].rng_1;
                 this->entityArray[entityID].startingAngle = (rng & 0xf) + 8;
-                this->entityArray[entityID].velocityUnk = (rng & 7) + 21;
+                this->entityArray[entityID].launchVelocity = (rng & 7) + 21;
             } else if (curveType == Enums::PCT_RANDOM_SCATTER) {
                 this->entityArray[entityID].startingAngle = (this->entityArray[entityID].rng_1 % 20 + 16);
                 if (this->entityArray[entityID].rng_1 & 0x80) {
                     this->entityArray[entityID].startingAngle = -this->entityArray[entityID].startingAngle;
                 }
-                this->entityArray[entityID].velocityUnk = ((this->entityArray[entityID].rng_1 >> 8) % 20 + 16);
+                this->entityArray[entityID].launchVelocity = ((this->entityArray[entityID].rng_1 >> 8) % 20 + 16);
                 if (this->entityArray[entityID].rng_1 & 0x8000) {
-                    this->entityArray[entityID].velocityUnk = -this->entityArray[entityID].velocityUnk;
+                    this->entityArray[entityID].launchVelocity = -this->entityArray[entityID].launchVelocity;
                 }
                 return;
             } else if (curveType == Enums::PCT_DRIFT) {
-                this->entityArray[entityID].velocityUnk = 0;
+                this->entityArray[entityID].launchVelocity = 0;
                 this->entityArray[entityID].startingAngle = this->entityArray[entityID].rng_1 & 7;
-                this->entityArray[entityID].graphicRotationUnk = ((this->entityArray[entityID].rng_1 >> 8) & 0x3f);
+                this->entityArray[entityID].currentAngle = ((this->entityArray[entityID].rng_1 >> 8) & 0x3f);
                 return;
             } else if (curveType == Enums::PCT_SOLVE_ANGLE_CAPPED) {
                 int const distanceRaw = this->computeLineOfSightDistance(x, y, height, targetX, targetY, targetZ, 1);
@@ -124,28 +126,28 @@ namespace Map {
                 this->entityArray[entityID].clearanceStepsRemaining = this->lineOfSightClearanceSteps;
                 short const distance = distanceRaw;
                 if (distance > 150) {
-                    this->entityArray[entityID].velocityUnk = 125;
+                    this->entityArray[entityID].launchVelocity = 125;
                 }
                 this->entityArray[entityID].startingAngle = this->computeLaunchAngle(
-                    this->entityArray[entityID].entityType, this->entityArray[entityID].velocityUnk, distance,
+                    this->entityArray[entityID].entityType, this->entityArray[entityID].launchVelocity, distance,
                     this->entityArray[entityID].heightDifference);
             } else if (curveType == Enums::PCT_NONE || curveType == Enums::PCT_RISING) {
                 return;
             } else if (curveType == Enums::PCT_RANDOM_ARC_BY_SOURCE) {
-                if (this->entityArray[entityID].unitID_OR_seaGullID == 0) {
+                if (this->entityArray[entityID].shooterUnitID_OR_seagullID == 0) {
                     this->entityArray[entityID].startingAngle = this->entityArray[entityID].rng_1 % 60 + 8;
-                    this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 35;
-                } else if (this->entityArray[entityID].unitID_OR_seaGullID == 4) {
+                    this->entityArray[entityID].launchVelocity = (this->entityArray[entityID].rng_1 & 7) + 35;
+                } else if (this->entityArray[entityID].shooterUnitID_OR_seagullID == 4) {
                     this->entityArray[entityID].startingAngle = this->entityArray[entityID].rng_1 % 30 + 15;
-                    this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 15;
-                    this->entityArray[entityID]._elapsedTimeOrGravityAccumulator *= 0.75;
-                } else if (this->entityArray[entityID].unitID_OR_seaGullID == 5) {
+                    this->entityArray[entityID].launchVelocity = (this->entityArray[entityID].rng_1 & 7) + 15;
+                    this->entityArray[entityID].flightTimeStep *= 0.75;
+                } else if (this->entityArray[entityID].shooterUnitID_OR_seagullID == 5) {
                     this->entityArray[entityID].startingAngle = this->entityArray[entityID].rng_1 % 30 + 45;
-                    this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 35;
+                    this->entityArray[entityID].launchVelocity = (this->entityArray[entityID].rng_1 & 7) + 35;
                 } else {
                     this->entityArray[entityID].startingAngle = this->entityArray[entityID].rng_1 % 35 + 20;
-                    this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 25;
-                    this->entityArray[entityID]._elapsedTimeOrGravityAccumulator *= 0.75;
+                    this->entityArray[entityID].launchVelocity = (this->entityArray[entityID].rng_1 & 7) + 25;
+                    this->entityArray[entityID].flightTimeStep *= 0.75;
                 }
             } else if (curveType == Enums::PCT_FLAT) {
                 this->entityArray[entityID].startingAngle = 0;
@@ -156,11 +158,11 @@ namespace Map {
                 this->entityArray[entityID].hasDoneEffectUnk = 1;
             }
             int const angle = this->entityArray[entityID].startingAngle;
-            this->entityArray[entityID].speedUnk = 0;
+            this->entityArray[entityID].flightTime = 0;
             this->entityArray[entityID].travelledDistance = 0;
             double const radians = angle * 3.1415926535 / 180.0;
-            this->entityArray[entityID].vCos = (float)(cos(radians) * this->entityArray[entityID].velocityUnk);
-            this->entityArray[entityID].vSin = (float)(sin(radians) * this->entityArray[entityID].velocityUnk);
+            this->entityArray[entityID].vCos = (float)(cos(radians) * this->entityArray[entityID].launchVelocity);
+            this->entityArray[entityID].vSin = (float)(sin(radians) * this->entityArray[entityID].launchVelocity);
             this->entityArray[entityID].rotationFrameIndex = this->angleToRotationFrameIndex(angle);
         }
 

@@ -20,8 +20,8 @@ namespace Map {
             this->wallPlacementInfoArray[this->index].height = DAT_TileMapState.HeightLayer[tile];
             this->wallPlacementInfoArray[this->index].logic = DAT_TileMapState.LogicLayer[tile]
                 & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL | LogicHelpers::L_STAIRS
-                    | LogicHelpers::L_UNKNOWN_WALL_RELATED | LogicHelpers::L_BOULDERS | LogicHelpers::L_PEBBLES
-                    | LogicHelpers::L_CRENEL_VARIATIONUnk);
+                    | LogicHelpers::L_LOW_WALL | LogicHelpers::L_BOULDERS | LogicHelpers::L_PEBBLES
+                    | LogicHelpers::L_CRENEL_MERLON);
             this->wallPlacementInfoArray[this->index].damage = DAT_TileMapState.DamageLayer[tile];
             this->index += 1;
         }

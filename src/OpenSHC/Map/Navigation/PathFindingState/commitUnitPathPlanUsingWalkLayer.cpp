@@ -31,15 +31,15 @@ namespace Map {
                     return 0;
                 }
                 if (searchBudgetLevel == 0) {
-                    DAT_PathFindingState.findSuitableSpawnLocationUnk(x, unitY, -1, -1, 80, 0);
+                    DAT_PathFindingState.findLinkageBasedPathThroughFreeTiles(x, unitY, -1, -1, 80, 0);
                 } else if (searchBudgetLevel == 1) {
-                    DAT_PathFindingState.findSuitableSpawnLocationUnk(x, unitY, -1, -1, 200, 0);
+                    DAT_PathFindingState.findLinkageBasedPathThroughFreeTiles(x, unitY, -1, -1, 200, 0);
                 } else if (searchBudgetLevel == 2) {
-                    DAT_PathFindingState.findSuitableSpawnLocationUnk(x, unitY, -1, -1, 500, 0);
+                    DAT_PathFindingState.findLinkageBasedPathThroughFreeTiles(x, unitY, -1, -1, 500, 0);
                 } else if (searchBudgetLevel == 3) {
-                    DAT_PathFindingState.findSuitableSpawnLocationUnk(x, unitY, -1, -1, 1000, 0);
+                    DAT_PathFindingState.findLinkageBasedPathThroughFreeTiles(x, unitY, -1, -1, 1000, 0);
                 } else {
-                    DAT_PathFindingState.findSuitableSpawnLocationUnk(x, unitY, -1, -1, 2000, 0);
+                    DAT_PathFindingState.findLinkageBasedPathThroughFreeTiles(x, unitY, -1, -1, 2000, 0);
                 }
                 int const walk = DAT_TileMapState.WalkLayer[tile];
                 int rng = SEC_RNG.currentNumber2;

@@ -88,11 +88,11 @@ namespace AI {
             if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
                 defTotal *= 4;
             }
-            if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroopsUnk >= defTotal) {
+            if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops >= defTotal) {
                 return;
             }
         } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_RAIDING) {
-            if (DAT_GameState.playerDataArray[playerID].totalRaidingTroopsUnk
+            if (DAT_GameState.playerDataArray[playerID].totalRaidingTroops
                 >= this->getCurrentDesiredAttackRaidUnitCount(aicIndex, playerID)) {
                 return;
             }
@@ -234,13 +234,13 @@ namespace AI {
                 this->aiAddUnitToMoatDiggerTribe(unitID);
             } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState
                 == OpenSHC::AI::AIRUC_DEFENSIVE) {
-                if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroopsUnk >= this->aics[aicIndex].DefWalls) {
+                if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops >= this->aics[aicIndex].DefWalls) {
                     this->addUnitToSmallestPatrolTribe(unitID);
                 } else {
                     this->assignUnitToATribe(unitID);
                 }
             } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_RAIDING) {
-                this->aiAssignUnitToDefensiveTribe(unitID);
+                this->aiAssignUnitToRaidTribe(unitID);
             } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState
                 == OpenSHC::AI::AIRUC_ATTACKING) {
                 this->addUnitToItsTribe(unitID, behaviourType);

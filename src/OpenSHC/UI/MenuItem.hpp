@@ -55,8 +55,8 @@ namespace UI {
         UserControlIDShort ucID; // 0x00000030 length: 2
         short hovering; // 0x00000032 length: 2
         short clicked; // 0x00000034 length: 2
-        ushort iconDeactivatedUnk_0x36; // 0x00000036 length: 2
-        short unknownZero; // 0x00000038 length: 2
+        ushort isDeactivated_0x36; // 0x00000036 length: 2
+        short isDisabled; // 0x00000038 length: 2
         short field_0x3a; // 0x0000003A length: 2
         MenuItemSecondItemTypeData secondItemTypeData; // 0x0000003C length: 16
         Menu* menuPointer; // 0x0000004C length: 4
@@ -65,7 +65,7 @@ namespace UI {
 
         void prepareAndRenderMenuItems();
 
-        void resetMenuItemStateUnk();
+        void resetMenuItemState();
     };
 
     static_assert_cpp98_obj(sizeof(MenuItem) == 80, MenuItem);

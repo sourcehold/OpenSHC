@@ -17,7 +17,7 @@ namespace Map {
         if (treeID >= countof(this->trees)) {
             return FALSE;
         }
-        if (this->trees[treeID].field_0x98 != 0) {
+        if (this->trees[treeID].burningCountdown != 0) {
             return FALSE;
         }
         int const treeType = this->trees[treeID].treeType;
@@ -34,7 +34,7 @@ namespace Map {
             }
             this->trees[treeID].stage = 6;
             this->trees[treeID].stageTracker = DAT_OrganismDefinedData.TreeStageLevels[treeType][treeType];
-            this->trees[treeID].field_0x98 = 20;
+            this->trees[treeID].burningCountdown = 20;
             this->trees[treeID].igniterPlayer = playerID;
             DAT_PathFindingState.igniteFireAtTilesDistanceAway(tileUnk, 2, playerID);
             return TRUE;
@@ -57,7 +57,7 @@ namespace Map {
         case OpenSHC::Map::Trees::TT_TREE_APPLE:
             this->trees[treeID].stageTracker = 0;
             this->trees[treeID].stage = 6;
-            this->trees[treeID].field_0x98 = 20;
+            this->trees[treeID].burningCountdown = 20;
             this->trees[treeID].igniterPlayer = playerID;
             DAT_PathFindingState.igniteFireAtTilesDistanceAway(tileUnk, 1, playerID);
             return TRUE;

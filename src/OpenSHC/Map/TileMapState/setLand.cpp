@@ -23,13 +23,13 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_HOP;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_WHEAT;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
+    using OpenSHC::Map::LogicHelpers::L_LOW_WALL;
     using OpenSHC::Map::LogicHelpers::L_MOAT;
     using OpenSHC::Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
     using OpenSHC::Map::LogicHelpers::L_PLAIN1_AND_FARM;
     using OpenSHC::Map::LogicHelpers::L_ROCKY;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_TREE;
-    using OpenSHC::Map::LogicHelpers::L_UNKNOWN_WALL_RELATED;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::MD_DESTROY_PENDING;
     using OpenSHC::Map::LogicHelpers::MD_GATEHOUSE_RAISED;
@@ -72,10 +72,9 @@ namespace Map {
                     DAT_ViewportRenderState.tileTranslationMatrix_YComponent[brushTile]);
                 this->LogicLayer[brushTile] &= ~(L_MOAT | L_MOAT_DUG_OR_PLANNED);
             }
-            this->LogicLayer[brushTile]
-                &= (L_STOCKPILEUnk | L_PLAIN1_AND_FARM | L_BORDER | L_BORDER_EDGE | L_BUILDING | L_MOAT_DUG_OR_PLANNED
-                    | L_DEFAULT_EARTH_OR_TEXTURE | L_UNKNOWN_WALL_RELATED | L_CLIMBABLE | L_FARM_FIELD_WHEAT
-                    | L_FARM_FIELD_HOP | L_FARM_FIELD_APPLE | L_FARM_FIELD_DAIRY | L_KEEP_NON_MANOR_HOUSE | L_MOAT);
+            this->LogicLayer[brushTile] &= (L_STOCKPILE | L_PLAIN1_AND_FARM | L_BORDER | L_BORDER_EDGE | L_BUILDING
+                | L_MOAT_DUG_OR_PLANNED | L_DEFAULT_EARTH_OR_TEXTURE | L_LOW_WALL | L_CLIMBABLE | L_FARM_FIELD_WHEAT
+                | L_FARM_FIELD_HOP | L_FARM_FIELD_APPLE | L_FARM_FIELD_DAIRY | L_KEEP_NON_MANOR_HOUSE | L_MOAT);
             this->MiscDisplayLayer[brushTile] &= ~(MD_SEA_EDGES | MD_DESTROY_PENDING);
             this->Logic2Layer[brushTile] = 0;
             if (DAT_TileMapState.HeightLayer[brushTile] == 80) {

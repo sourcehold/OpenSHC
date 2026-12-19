@@ -24,7 +24,7 @@ namespace AI {
             this->aivs[aivID].aivPoorCounter = 0;
             this->aivs[aivID].aivSubType = 0;
 
-            this->aivs[aivID].aivPoorLimit_OR_AIC_buildInterval = DAT_AICState.getAIBuildInterval(playerID);
+            this->aivs[aivID].buildInterval = DAT_AICState.getAIBuildInterval(playerID);
 
             ++this->aivCount;
             return aivID;

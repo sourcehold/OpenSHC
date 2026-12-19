@@ -12,12 +12,12 @@ namespace Synchrony {
     {
         if (this->isHost) {
             for (int player = 1; player < 9; ++player) {
-                if (this->DAT_CurrentPlayerFullIDArray2[player] != -1 && this->unknownPlayerInfo_01[player] == 0) {
+                if (this->DAT_CurrentPlayerFullIDArray2[player] != -1 && this->isSnapshotSlotClaimed[player] == 0) {
                     return FALSE;
                 }
             }
             for (int player = 1; player < 9; ++player) {
-                if (this->somePlayerRelatedArray[player] == 0) {
+                if (this->isSlotClaimed[player] == 0) {
                     this->currentPlayerFullIDArray[player] = -1;
                 }
             }

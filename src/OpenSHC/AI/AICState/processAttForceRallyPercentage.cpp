@@ -50,7 +50,7 @@ namespace AI {
                 }
 
                 tribeTotal++;
-                if (DAT_TribesState.tribes[tribeID].percentageMovingUnk < 20) {
+                if (DAT_TribesState.tribes[tribeID].percentageMoving < 20) {
                     notReallyMoving++;
                 }
                 DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_STAND_GROUND;

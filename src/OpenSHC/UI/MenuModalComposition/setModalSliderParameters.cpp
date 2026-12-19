@@ -12,7 +12,7 @@ namespace UI {
     {
         this->textGroup = textGroup;
         this->textIndex = textIndex;
-        this->mbr_0x64 = itemCount;
+        this->optionCount = itemCount;
         this->sliderValue = sliderValue;
         this->destination = destination;
         Menu_OverlaySlider.one = 1;

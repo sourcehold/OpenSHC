@@ -26,7 +26,7 @@ namespace UI {
                 DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
                 DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                 OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                    MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                    MenuItemActionHandler_General_ConfirmationDialogAnswer(22);
                 break;
             case 2: {
                 // a vote needs someone else to answer it
@@ -38,8 +38,8 @@ namespace UI {
                 }
                 if (playerCount > 1) {
                     DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_91);
-                    DAT_GameSynchronyState.quitGameVoteRelated = 2;
+                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SEND_QUIT_GAME_QUESTION);
+                    DAT_GameSynchronyState.quitGameVoteState = 2;
                     // the empty slots count as yes votes, and so does the player asking
                     for (int slot = 1; slot < countof(DAT_GameSynchronyState.quitGameVoteArray); ++slot) {
                         DAT_GameSynchronyState.quitGameVoteArray[slot]
@@ -54,7 +54,7 @@ namespace UI {
                 DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
                 DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                 OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                    MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                    MenuItemActionHandler_General_ConfirmationDialogAnswer(22);
                 break;
             }
             case 4:
@@ -71,7 +71,7 @@ namespace UI {
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 break;
             }
-            DAT_MouseState.resetMouseState2();
+            DAT_MouseState.resetMouseButtonStates();
         }
 
     }

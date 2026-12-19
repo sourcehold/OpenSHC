@@ -56,7 +56,7 @@ namespace Rendering {
         int image3Slot;
         int flagSlot;
 
-        DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[tileIndex].playerColorUnk;
+        DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[tileIndex].renderColorPlayerID;
         mineOffsetXOrImage9Slot = 0;
         mineOffsetYOrOverlaySlot = 0;
         if (DAT_BuildingsState.buildings[tileIndex].displayOwnerFlag != 0) {
@@ -97,7 +97,7 @@ namespace Rendering {
                     DAT_RenderedUnitOwner = 0;
                     DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_WOODCUTTER;
                     if (DAT_GmImageAddressToBeRendered != 0) {
-                        DAT_TextureRenderCoreObject.renderUnitAnimationUnk(xUnk - 35, yUnk - 57,
+                        DAT_TextureRenderCoreObject.renderUnitAnimation(xUnk - 35, yUnk - 57,
                             DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].width,
                             DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].height,
                             DAT_TextureRenderCoreObject.gmProcessedImageData
@@ -105,7 +105,7 @@ namespace Rendering {
                     }
                     DAT_GmImageAddressToBeRendered = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite2;
                     if (DAT_GmImageAddressToBeRendered != 0) {
-                        DAT_TextureRenderCoreObject.renderUnitAnimationUnk(xUnk - 56, yUnk - 70,
+                        DAT_TextureRenderCoreObject.renderUnitAnimation(xUnk - 56, yUnk - 70,
                             DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].width,
                             DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].height,
                             DAT_TextureRenderCoreObject.gmProcessedImageData
@@ -232,21 +232,21 @@ namespace Rendering {
                     DAT_RenderedUnitOwner = 0;
                     DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_IRON_MINER;
                     if (frame != 0) {
-                        if (DAT_BuildingsState.buildings[tileIndex].field_0x11a == 0) {
+                        if (DAT_BuildingsState.buildings[tileIndex].extraAnimationState1 == 0) {
                             mineOffsetXOrImage9Slot = -31;
                             mineOffsetYOrOverlaySlot = -88;
-                        } else if (DAT_BuildingsState.buildings[tileIndex].field_0x11a == 1
-                            || DAT_BuildingsState.buildings[tileIndex].field_0x11a == 2) {
+                        } else if (DAT_BuildingsState.buildings[tileIndex].extraAnimationState1 == 1
+                            || DAT_BuildingsState.buildings[tileIndex].extraAnimationState1 == 2) {
                             mineOffsetYOrOverlaySlot = -157;
                             mineOffsetXOrImage9Slot = -26;
                         }
-                        if (DAT_BuildingsState.buildings[tileIndex].field_0x11a == 0) {
+                        if (DAT_BuildingsState.buildings[tileIndex].extraAnimationState1 == 0) {
                             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_MINE_ANIMS, frame,
                                 mineOffsetXOrImage9Slot + xUnk, mineOffsetYOrOverlaySlot + yUnk);
                         } else {
                             DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_IRON_MINER,
                                 frame, mineOffsetXOrImage9Slot + xUnk, mineOffsetYOrOverlaySlot + yUnk,
-                                DAT_BuildingsState.buildings[tileIndex].field_0x292);
+                                DAT_BuildingsState.buildings[tileIndex].smelterBlendStrength);
                         }
                     }
                     frame = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite4;
@@ -824,7 +824,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 15 + offsetY, frame);
                     }
                     if (param_4 == DAT_BuildingsState.buildings[tileIndex].tileRefs[flagSlot]) {
-                        DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[tileIndex].playerColorUnk;
+                        DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[tileIndex].renderColorPlayerID;
                         frame = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage8;
                         DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
                         if (frame != 0) {
@@ -1206,7 +1206,7 @@ namespace Rendering {
                 }
             }
         }
-        if ((DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk)
+        if ((DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP)
             || (DAT_MapPropertiesState.SEC_U3_MapType2_1 != OpenSHC::Map::MT_SIEGE)) {
             if (DAT_BuildingsState.buildings[tileIndex].sleeping) {
                 int const animationTick = (DAT_TileMapState.cursorOverlayAnimationFrame - 1) % 8;
@@ -1216,7 +1216,7 @@ namespace Rendering {
                         - barYOffset - 42,
                     OpenSHC::IO::Graphics::GID_FLOAT_POP_CIRC, animationTick + 211, 0);
             } else if (DAT_BuildingsState.buildings[tileIndex].currentlyNeededEmployeeCount != 0
-                && DAT_GameCore.field_0x108 != 0) {
+                && DAT_GameCore.showMissingWorkerIcons != 0) {
                 DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                     DAT_TileMapState.cursorOverlayAnimationFrame + 280, xUnk - 35,
                     yUnk - DAT_BuildingDefinedData.BuildingHeights[DAT_BuildingsState.buildings[tileIndex].buildingType]

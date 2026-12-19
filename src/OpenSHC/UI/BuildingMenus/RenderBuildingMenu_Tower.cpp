@@ -44,7 +44,7 @@ namespace UI {
         fontSizeOrWidth = 310;
         y = DAT_MenuHandlerState.y + 507;
         x = DAT_MenuHandlerState.x + 175;
-        DAT_TextManagerObject.renderMultilineText5Unk(
+        DAT_TextManagerObject.renderMultilineText(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_TOWER, selectedType - 73), x,
             y, fontSizeOrWidth, color2, blendStrengthOrFontSize, blendStrength);
         OpenSHC::UI::BuildingMenus::RenderBuildingMenu_RenderTowerAndGateHealth();

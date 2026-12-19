@@ -55,7 +55,7 @@ namespace UI {
                         = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
                     if (button < 5) {
                         if (INT_00b95abc != button) {
-                            DAT_SFXState.setUpSFXToPlayUnk(Audio::SFX::SEID_UNKNOWN_0x92);
+                            DAT_SFXState.scheduleSFX(Audio::SFX::SEID_SHIELD_ROLLOVER);
                         }
                         INT_00b95abc = button;
                     }
@@ -84,12 +84,14 @@ namespace UI {
                     // "Load a Map" (button 1) or "New Crusader Map" (3)
                     // the same call twice, as the original has it: one call loses the match
                     if (!DAT_ButtonCurrentlyInteracting) {
-                        DAT_TextManagerObject.renderText(DE::SHCDE::TEXT_MAP_TITLES, button - 1, DAT_ButtonX + 26,
-                            DAT_ButtonY + 19, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE);
+                        DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(DE::SHCDE::TEXT_MAP_TITLES,
+                            button - 1, DAT_ButtonX + 26, DAT_ButtonY + 19, Text::TTA_LEFT,
+                            OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE);
                         return;
                     }
-                    DAT_TextManagerObject.renderText(DE::SHCDE::TEXT_MAP_TITLES, button - 1, DAT_ButtonX + 26,
-                        DAT_ButtonY + 19, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(DE::SHCDE::TEXT_MAP_TITLES,
+                        button - 1, DAT_ButtonX + 26, DAT_ButtonY + 19, Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE);
                 }
             }
 

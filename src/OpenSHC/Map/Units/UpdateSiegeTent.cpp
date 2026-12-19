@@ -17,7 +17,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x005307B0
     void Units::UpdateSiegeTent()
     {
-        DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+        DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
         int const frame = (DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng + 1) & 3;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = frame;
         // fixme: never true after the & 3, but the original compares and stores it
@@ -33,10 +33,12 @@ namespace Map {
         // state_2 is stored in both arms: one store after the if turns the type store into a select
         if ((DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng & 2) != 0) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_S_TREBUCHET;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state_2 = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateAfterTypeChange.trebuchet
+                = OpenSHC::Map::Units::States::USTB_WAITING_FOR_CREW;
         } else {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeToChangeInto = OpenSHC::Map::Units::UT_S_CATAPULT;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state_2 = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateAfterTypeChange.catapult
+                = OpenSHC::Map::Units::States::USCP_WAITING_FOR_CREW;
         }
         // face the keep of player 1 (y is read before x)
         int const keepY
@@ -46,7 +48,7 @@ namespace Map {
         DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, keepX, keepY);
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = DAT_DirectionAlgorithmState.orientation;
-        DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc = 0;
+        DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = 0;
     }
 
 }

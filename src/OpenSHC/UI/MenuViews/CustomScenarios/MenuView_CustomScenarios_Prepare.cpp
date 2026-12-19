@@ -33,8 +33,7 @@ namespace UI {
             DWORD const now = timeGetTime();
             // the four buttons start their animation 1600 ms apart
             for (int i = 0; i < 4; ++i) {
-                DAT_UIButtonDefinedData.ButtonGmDataArray[364 + i].stateTransitionTimeBaseUnk_0x18
-                    = now - (3 - i) * 1600;
+                DAT_UIButtonDefinedData.ButtonGmDataArray[364 + i].animationStartTime_0x18 = now - (3 - i) * 1600;
             }
             INT_00b95abc = -1;
             DAT_MenuTextInputState.dialogResult = 0;

@@ -31,15 +31,15 @@ namespace UI {
             DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 45, x, y, width, height);
             int const xPos = x + 310;
             // "Crusader or Arabic Lord"
-            DAT_TextManagerObject.renderMultilineText5Unk(
+            DAT_TextManagerObject.renderMultilineText(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 50), xPos,
                 y + 110, 165, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
             // "Choose Portrait"
-            DAT_TextManagerObject.renderMultilineText5Unk(
+            DAT_TextManagerObject.renderMultilineText(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 51), xPos,
                 y + 210, 165, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
             DAT_CurrentlyRenderedSpriteID = OpenSHC::DE::SHCDE::GM_BODY_LORD;
-            if (DAT_GameCore.selectedLordTypeUnk != 0) {
+            if (DAT_GameCore.selectedLordType != 0) {
                 DAT_CurrentlyRenderedSpriteID = OpenSHC::DE::SHCDE::GM_BODY_ARABIC_LORD;
             }
             DAT_RenderedUnitOwner = 1;

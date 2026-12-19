@@ -48,7 +48,8 @@ namespace UI {
                 // The original copies the name and appends the extension inline, so the macros are used here.
                 char fileName[1008]; // the size of the original's buffer
                 // load
-                // An if around the body, so the early exit shares the case's resetMouseState2 call as in the original.
+                // An if around the body, so the early exit shares the case's resetMouseButtonStates call as in the
+                // original.
                 if (DAT_MenuTextInputState.menuLoadGameRelativeSelectionIndex != -1) {
                     if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
@@ -76,11 +77,11 @@ namespace UI {
                             && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                             // ".msv"
                             strcat(fileName, S__MSV_005A7498);
-                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         } else {
                             // ".sav"
                             strcat(fileName, S__SAV_005A75A0);
-                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         }
                     } else {
                         // ".map"
@@ -94,7 +95,7 @@ namespace UI {
                             strcpy(DAT_GameSynchronyState.shortMapName,
                                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[listIndex]));
-                            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_40);
+                            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_MULTIPLAYER_SAVE_TO_LOAD);
                         } else {
                             DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 31;
                             DAT_MenuTextInputState.activateModalDialogAndClearText(
@@ -103,14 +104,15 @@ namespace UI {
                         }
                     }
                 }
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 break;
             }
             case 3: {
                 // The original copies the name and appends the extension inline, so the macros are used here.
                 char fileName[1008]; // the size of the original's buffer
                 // save
-                // An if around the body, so the early exit shares the case's resetMouseState2 call as in the original.
+                // An if around the body, so the early exit shares the case's resetMouseButtonStates call as in the
+                // original.
                 if (DAT_UserTextHandlerState.textContentLengthArray[DAT_UserTextHandlerState.textArrayIndex] != 0) {
                     // One resolve call per arm and != tests with the else arm last: the original lays the chain out
                     // this way.
@@ -125,12 +127,12 @@ namespace UI {
                             strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                             // ".msv"
                             strcat(fileName, S__MSV_005A7498);
-                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         } else {
                             strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                             // ".sav"
                             strcat(fileName, S__SAV_005A75A0);
-                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         }
                     } else {
                         strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
@@ -146,8 +148,7 @@ namespace UI {
                         strcpy(DAT_GameSynchronyState.shortMapName, DAT_UserTextHandlerState.getCurrentText());
                         DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                         DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_GameCore.mapTimeInTicks;
-                        DAT_GameSynchronyState.DAT_GameCommandParam1
-                            = DAT_GameSynchronyState.computeSomeHashOnUnitArray();
+                        DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_GameSynchronyState.computeUnitsHash();
                         DAT_GameSynchronyState.DAT_GameCommandParam2 = 0;
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SAVE);
                     } else {
@@ -159,7 +160,7 @@ namespace UI {
                     DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
                     DAT_UserTextHandlerState.allowUserTextInput = 1;
                 }
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 break;
             }
             case 17:

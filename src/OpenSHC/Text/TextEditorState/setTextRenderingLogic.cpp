@@ -25,7 +25,7 @@ namespace Text {
                 this->dialogContentY, this->dialogContentHeight + this->dialogContentY);
             DAT_TextManagerObject.textSurfaceTarget = Rendering::Enums::RT_MAP_GAME;
             DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_MAP_GAME;
-            DAT_TextureRenderCoreObject.currentRenderSurfaceIdentifierUnk_0x8 = Rendering::Enums::RT_MAP_GAME;
+            DAT_TextureRenderCoreObject.gfxRenderTarget_0x8 = Rendering::Enums::RT_MAP_GAME;
         }
         this->processHelpRichTextTokens(TRUE);
         this->renderHelpImageHotspots();
@@ -34,11 +34,11 @@ namespace Text {
             DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
             DAT_TextureRenderCoreObject.setRenderingRectToGameResolution();
         } else {
-            DAT_TextureRenderCoreObject.setMapSurfaceHeightRangeUnk();
+            DAT_TextureRenderCoreObject.resetMapSurfaceHeightRange();
             DAT_TextureRenderCoreObject.setRenderingRectToGameResolution();
             DAT_TextManagerObject.textSurfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
             DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
-            DAT_TextureRenderCoreObject.currentRenderSurfaceIdentifierUnk_0x8 = Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.gfxRenderTarget_0x8 = Rendering::Enums::RT_SCREEN_MENU;
         }
     }
 

@@ -18,7 +18,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00520F70
         void TroopValueState::aiControlNonSkirmishUnitMovement()
         {
-            this->decrementTileMap1104();
+            this->decayTileMap1104Slice();
             if (DAT_GameCore.gameMode_2 == Game::GM_EDITOR
                 || DAT_GameCore.gameMode_2 == Game::GM_SKIRMISH_AND_MULTIPLAYER
                 || DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
@@ -43,7 +43,7 @@ namespace Map {
                     BOOLEnum waveComplete = TRUE;
                     for (int wave = 0; wave < countof(DAT_TroopValueState.attackInfo.nof_tribes); ++wave) {
                         if (DAT_TroopValueState.attackInfo.nof_tribes[wave] != 0
-                            && DAT_TroopValueState.attackInfo.value3Array01[wave] != Map::Enums::AWS_ENDED) {
+                            && DAT_TroopValueState.attackInfo.attackWaveStates[wave] != Map::Enums::AWS_ENDED) {
                             waveComplete = FALSE;
                             break;
                         }
@@ -63,7 +63,7 @@ namespace Map {
                         = holdBackTimer + 1;
                 }
             }
-            DAT_TroopValueState.attackInfo.value3Array01[0] = Map::Enums::AWS_GATHERING;
+            DAT_TroopValueState.attackInfo.attackWaveStates[0] = Map::Enums::AWS_GATHERING;
             DAT_TroopValueState.attackInfo.attackWaveTicker[0] = 0;
             for (int wave = 1; wave < countof(DAT_TroopValueState.attackInfo.nof_tribes); ++wave) {
                 DAT_TroopValueState.attackInfo.attacker = DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[wave];
@@ -75,15 +75,16 @@ namespace Map {
                 }
                 DAT_GameState.playerDataArray[DAT_TroopValueState.attackInfo.attacker].attackedPlayerID = 1;
                 if (DAT_TroopValueState.attackInfo.nof_tribes[wave] != 0) {
-                    DAT_TroopValueState.attackInfo.index = wave;
-                    int const waveAge = ++DAT_TroopValueState.attackInfo.someIntArray2[wave - 1];
-                    if (DAT_TroopValueState.attackInfo.lowTroopValueRelated && waveAge > 10
-                        && DAT_TroopValueState.attackInfo.value3Array01[wave] != Map::Enums::AWS_ENDED) {
+                    DAT_TroopValueState.attackInfo.currentAttackWave = wave;
+                    int const waveAge = ++DAT_TroopValueState.attackInfo.attackWaveAges[wave - 1];
+                    if (DAT_TroopValueState.attackInfo.attackForceTooWeak && waveAge > 10
+                        && DAT_TroopValueState.attackInfo.attackWaveStates[wave] != Map::Enums::AWS_ENDED) {
                         DAT_TroopValueState.attackInfo.attackWaveTicker[wave] = 0;
-                        DAT_TroopValueState.attackInfo.value3Array01[wave] = Map::Enums::AWS_ENDED;
+                        DAT_TroopValueState.attackInfo.attackWaveStates[wave] = Map::Enums::AWS_ENDED;
                         DAT_SoundSystemState.handleBattleEndMusicTransition();
                     }
-                    Map::Enums::AttackWaveStateInt const waveState = DAT_TroopValueState.attackInfo.value3Array01[wave];
+                    Map::Enums::AttackWaveStateInt const waveState
+                        = DAT_TroopValueState.attackInfo.attackWaveStates[wave];
                     if (waveState == Map::Enums::AWS_GATHERING) {
                         this->initializeOrAdvanceAttackWave(wave);
                     } else if (waveState == Map::Enums::AWS_ADVANCING) {
@@ -99,10 +100,10 @@ namespace Map {
                         this->updateActiveAttackWaveState(wave);
                     }
                 } else {
-                    DAT_TroopValueState.attackInfo.value3Array01[wave] = Map::Enums::AWS_GATHERING;
+                    DAT_TroopValueState.attackInfo.attackWaveStates[wave] = Map::Enums::AWS_GATHERING;
                 }
                 DAT_TroopValueState.attackInfo.nof_tribes[wave] = 0;
-                DAT_TroopValueState.attackInfo.unknownByteArray02[wave] = 0;
+                DAT_TroopValueState.attackInfo.idleTribeCounts[wave] = 0;
             }
             DAT_TroopValueState.attackInfo.attackWaveSweepActive = 0;
         }

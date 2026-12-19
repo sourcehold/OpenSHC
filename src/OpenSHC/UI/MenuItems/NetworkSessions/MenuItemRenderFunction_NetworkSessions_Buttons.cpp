@@ -76,30 +76,30 @@ namespace UI {
                     DAT_ButtonUnknownZero = 1;
                     DAT_ButtonCurrentlyInteracting = FALSE;
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, button,
-                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
-                        OpenSHC::Rendering::Colors::COL_7F7F7F, 17, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(
+                        OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, button, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_7F7F7F, 17, FALSE);
                     return;
                 }
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 if (!DAT_ButtonCurrentlyInteracting) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, button,
-                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
-                        OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(
+                        OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, button, DAT_ButtonW / 2 + DAT_ButtonX,
+                        DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE);
                     return;
                 }
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, button,
-                    DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION,
+                    button, DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE);
                 return;
             }
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             if (button == -1) {
-                DAT_PencilRenderCore.renderUpDownButtonUnk(0, 0);
+                DAT_PencilRenderCore.renderScrollArrowButton(0, 0);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 return;
             }
-            DAT_PencilRenderCore.renderUpDownButtonUnk(1, 0);
+            DAT_PencilRenderCore.renderScrollArrowButton(1, 0);
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         }
 

@@ -17,30 +17,30 @@ namespace Game {
         if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY) {
             return;
         }
-        ++this->mapAndTime.traderRelatedCounter1;
-        if (this->mapAndTime.traderRelated2 == 1) {
-            this->mapAndTime.traderRelatedCounter1 = 0;
+        ++this->mapAndTime.traderTimer;
+        if (this->mapAndTime.traderState == 1) {
+            this->mapAndTime.traderTimer = 0;
             return;
         }
-        if (this->mapAndTime.traderRelated2 == 2) {
+        if (this->mapAndTime.traderState == 2) {
             if (DAT_TroopValueState.attackInfo.aiTroops <= 1
-                && this->mapAndTime.traderRelatedCounter1 >= this->mapAndTime.traderRelated1) {
+                && this->mapAndTime.traderTimer >= this->mapAndTime.traderStayDuration) {
                 this->mapAndTime.traderVisitsPlayer = 0;
-                this->mapAndTime.traderRelated2 = 1;
-                this->mapAndTime.traderRelatedCounter1 = 0;
+                this->mapAndTime.traderState = 1;
+                this->mapAndTime.traderTimer = 0;
             }
             return;
         }
-        if (this->mapAndTime.traderRelated2 != 0) {
+        if (this->mapAndTime.traderState != 0) {
             return;
         }
         if (DAT_TroopValueState.attackInfo.aiTroops > 1) {
             return;
         }
-        if (this->mapAndTime.traderRelatedCounter1 < this->mapAndTime.traderRelatedCounter2) {
+        if (this->mapAndTime.traderTimer < this->mapAndTime.traderSpawnInterval) {
             return;
         }
-        this->mapAndTime.traderRelatedCounter1 = 0;
+        this->mapAndTime.traderTimer = 0;
         if (this->findNextPlayerWithMarketplace(this->mapAndTime.traderVisitsPlayer) == 0) {
             return;
         }
@@ -49,7 +49,7 @@ namespace Game {
         if (visitingPlayerID == 0) {
             return;
         }
-        this->mapAndTime.traderRelated2 = 1;
+        this->mapAndTime.traderState = 1;
         int const traderUnitID = DAT_UnitsState.spawnUnit(0, 0, this->mapAndTime.signpostsMapEdge[0][0].x * 8,
             this->mapAndTime.signpostsMapEdge[0][0].y * 8, 8, Map::Units::UT_TRADER);
         if (traderUnitID == 0) {

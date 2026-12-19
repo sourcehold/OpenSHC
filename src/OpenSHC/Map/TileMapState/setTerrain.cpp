@@ -22,7 +22,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L2_NONE;
     using OpenSHC::Map::LogicHelpers::L2_OASIS_GRASS;
     using OpenSHC::Map::LogicHelpers::L2_SCRUB;
-    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DUNES;
     using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BOULDERS;
@@ -68,7 +68,7 @@ namespace Map {
 
         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR && flags1 != L_MOAT
             && (flags2 == L2_EARTH_AND_STONES || flags2 == L2_OASIS_GRASS || flags2 == L2_BEACH
-                || flags2 == L2_STONES_OR_DRIVEN_SANDUnk || flags2 == L2_SCRUB || flags2 == L2_THICK_SCRUB)) {
+                || flags2 == L2_STONES_OR_DUNES || flags2 == L2_SCRUB || flags2 == L2_THICK_SCRUB)) {
             this->setLand(tile, yParam, brushType);
         }
         if (flags1 == L_MOAT) {
@@ -363,7 +363,8 @@ namespace Map {
                 x = DAT_ViewportRenderState.computeTileXOffset(tile, yParam);
                 if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
                     && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-                    && DAT_PathFindingState.isEnemyTooCloseUnk(playerID, x, yParam, moatEnemyDistance) != FALSE) {
+                    && DAT_PathFindingState.isEnemyUnitWithinDistance(playerID, x, yParam, moatEnemyDistance)
+                        != FALSE) {
                     continue;
                 }
                 if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
@@ -407,7 +408,7 @@ namespace Map {
                     }
                 }
             } else if (flags2 == L2_EARTH_AND_STONES || flags2 == L2_OASIS_GRASS || flags2 == L2_BEACH
-                || flags2 == L2_STONES_OR_DRIVEN_SANDUnk || flags2 == L2_SCRUB || flags2 == L2_THICK_SCRUB) {
+                || flags2 == L2_STONES_OR_DUNES || flags2 == L2_SCRUB || flags2 == L2_THICK_SCRUB) {
                 if ((this->LogicLayer[tile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                     continue;
                 }
@@ -440,7 +441,7 @@ namespace Map {
                 }
 
                 this->MiscDisplayLayer[tile] &= ~MD_GATEHOUSE_RAISED;
-                if (flags2 == L2_STONES_OR_DRIVEN_SANDUnk) {
+                if (flags2 == L2_STONES_OR_DUNES) {
                 } else if (flags2 == L2_SCRUB) {
                 } else if (flags2 == L2_THICK_SCRUB) {
                 } else if (flags2 == L2_EARTH_AND_STONES) {

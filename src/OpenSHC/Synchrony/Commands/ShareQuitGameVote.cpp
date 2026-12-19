@@ -41,7 +41,7 @@ namespace Synchrony {
         int const voter = DAT_GameSynchronyState.protocolInvokerPlayerID;
         if (DAT_GameSynchronyState.DAT_GameCommandParam0 == 2 || DAT_GameSynchronyState.DAT_GameCommandParam0 == 1) {
             // a no, or the vote called off, ends the vote
-            DAT_GameSynchronyState.quitGameVoteRelated = 0;
+            DAT_GameSynchronyState.quitGameVoteState = 0;
             if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ONLINE_VOTE_QUIT_GAME) {
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
             }
@@ -51,7 +51,7 @@ namespace Synchrony {
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 23));
                 DAT_GameSynchronyState.addChatMessageToDisplayList(voter, 0);
             }
-        } else if (DAT_GameSynchronyState.quitGameVoteRelated == 2) {
+        } else if (DAT_GameSynchronyState.quitGameVoteState == 2) {
             if (DAT_GameSynchronyState.DAT_GameCommandParam0 != 0) {
                 return;
             }

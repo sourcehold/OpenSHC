@@ -34,8 +34,8 @@ namespace UI {
                 }
                 DAT_MapPropertiesState.indexStored = idx;
                 if (idx < 20) {
-                    int resIdx = DAT_MissionAestheticsDefinedData.field_0x345c[idx];
-                    int maxVal = DAT_MissionAestheticsDefinedData.field_0x34b4[idx];
+                    int resIdx = DAT_MissionAestheticsDefinedData.editorResourceRowTypes[idx];
+                    int maxVal = DAT_MissionAestheticsDefinedData.startingGoodsSliderMaxValues[idx];
                     int* resPtr = &DAT_MapPropertiesState.SEC_StartingResources[resIdx];
                     DAT_MenuModalComposition2.setSliderParameters(0, maxVal, *resPtr, (undefined*)resPtr,
                         (Util::FunctionTypes::NoArgCallback*)OpenSHC::UI::MenuItems::EditScenario::SumUnitPoints);
@@ -75,16 +75,17 @@ namespace UI {
                     int* countPtr
                         = &DAT_MapPropertiesState.SEC_StartingResources[DAT_MapPropertiesState.indexStored + 5];
                     DAT_MenuModalComposition2.setSliderParameters(0,
-                        (int)DAT_MissionAestheticsDefinedData.field_0x184[30][11 + DAT_MapPropertiesState.indexStored]
+                        (int)DAT_MissionAestheticsDefinedData
+                                    .aiMessageSpeechSounds[30][11 + DAT_MapPropertiesState.indexStored]
                                 < *countPtr - (int)DAT_MapPropertiesState.DAT_MapEditorUnitPointsSum + 500
                             ? (int)DAT_MissionAestheticsDefinedData
-                                  .field_0x184[30][11 + DAT_MapPropertiesState.indexStored]
+                                  .aiMessageSpeechSounds[30][11 + DAT_MapPropertiesState.indexStored]
                             : *countPtr - (int)DAT_MapPropertiesState.DAT_MapEditorUnitPointsSum + 500,
                         *countPtr, (undefined*)countPtr,
                         (Util::FunctionTypes::NoArgCallback*)OpenSHC::UI::MenuItems::EditScenario::SumUnitPoints);
                     DAT_MenuModalComposition2.textIndex
-                        = (int)
-                              DAT_MissionAestheticsDefinedData.field_0xa64[30][11 + DAT_MapPropertiesState.indexStored];
+                        = (int)DAT_MissionAestheticsDefinedData
+                              .aiMessageVideos[30][11 + DAT_MapPropertiesState.indexStored];
                     DAT_MenuModalComposition2.textGroup = DE::SHCDE::TEXT_SCENARIO;
                     DAT_MenuModalComposition2.setExtraActiveModalDialog(
                         UI::Enums::MMT_OVERLAY_SLIDER, DAT_ButtonX - 37, DAT_ButtonY + 25);

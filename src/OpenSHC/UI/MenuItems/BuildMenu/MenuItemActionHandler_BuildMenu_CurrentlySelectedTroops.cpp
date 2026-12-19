@@ -14,7 +14,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004393C0
         void BuildMenu::MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops(int slotID, ...)
         {
-            DAT_UnitsState.unitControlsRelated = 1;
+            DAT_UnitsState.unitControlMode = 1;
             // 20 selection slots: slotID 0-19 keeps only a slot's unit type selected, 20-39 drops it
             if (slotID < 20) {
                 UnitTypeInt const unitType

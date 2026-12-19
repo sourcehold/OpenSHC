@@ -34,7 +34,7 @@ void Rendering::ApplyBlending(int blendLevel)
     short* sourceTable;
     char* source = (char*)DAT_TextureRenderCoreObject.gmProcessedImageData;
     if (!DAT_TextureRenderCoreObject.isZoom2) {
-        offsets = DAT_BlendingDefinedData.field_0x27fc;
+        offsets = DAT_BlendingDefinedData.tilePixelOffsets;
         int const drawY = DAT_RenderMap_DrawSomeY + (INT_00ed3154 - DAT_RenderMap_YOffset);
         if (drawY < DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start
             || drawY >= DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end) {
@@ -43,7 +43,7 @@ void Rendering::ApplyBlending(int blendLevel)
         source += DAT_GMImageOffsets[DAT_GmImageAddressToBeRendered];
         // Built on first use: the full-strength table's last entry is 0 until then.
         if (DAT_BlendFilterArrays[32][31][0] == 0) {
-            OpenSHC::Rendering::InitBlendFilterArraysUnk();
+            OpenSHC::Rendering::InitBlendFilterArrays();
         }
         destinationTable = DAT_BlendFilterArrays[blendLevel][0];
         sourceTable = DAT_BlendFilterArrays[32 - blendLevel][0];
@@ -59,7 +59,7 @@ void Rendering::ApplyBlending(int blendLevel)
                 mov edx, RC_MAP_ROW
                 mul edx
                 add edi, eax
-                mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
+                mov DAT_WindowAndDirectDraw.tileBlitDestination, edi
                 mov ecx, 256
             pixel_555:
                 mov ax, word ptr [esi]
@@ -129,7 +129,7 @@ void Rendering::ApplyBlending(int blendLevel)
             mov edx, RC_MAP_ROW
             mul edx
             add edi, eax
-            mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
+            mov DAT_WindowAndDirectDraw.tileBlitDestination, edi
             mov ecx, 256
         pixel_565:
             mov ax, word ptr [esi]
@@ -189,8 +189,8 @@ void Rendering::ApplyBlending(int blendLevel)
         return;
     }
 
-    offsets = DAT_BlendingDefinedData.field_0x2dfc;
-    int* evenRowOffsets = DAT_BlendingDefinedData.field_0x2bfc;
+    offsets = DAT_BlendingDefinedData.zoomedOddRowPixelOffsets;
+    int* evenRowOffsets = DAT_BlendingDefinedData.zoomedEvenRowPixelOffsets;
     int const drawY = DAT_RenderMap_DrawSomeY + (INT_00ed3154 - DAT_RenderMap_YOffset);
     if (drawY < DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start
         || drawY >= DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end) {
@@ -199,7 +199,7 @@ void Rendering::ApplyBlending(int blendLevel)
     source += DAT_GMImageOffsets[DAT_GmImageAddressToBeRendered];
     // Built on first use: the full-strength table's last entry is 0 until then.
     if (DAT_BlendFilterArrays[32][31][0] == 0) {
-        OpenSHC::Rendering::InitBlendFilterArraysUnk();
+        OpenSHC::Rendering::InitBlendFilterArrays();
     }
     destinationTable = DAT_BlendFilterArrays[blendLevel][0];
     sourceTable = DAT_BlendFilterArrays[32 - blendLevel][0];
@@ -217,7 +217,7 @@ void Rendering::ApplyBlending(int blendLevel)
             mov edx, RC_MAP_ROW
             mul edx
             add edi, eax
-            mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
+            mov DAT_WindowAndDirectDraw.tileBlitDestination, edi
             and ebx, 1
             cmp ebx, 0
             jne zoom_rows_chosen_555
@@ -297,7 +297,7 @@ void Rendering::ApplyBlending(int blendLevel)
         mov edx, RC_MAP_ROW
         mul edx
         add edi, eax
-        mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
+        mov DAT_WindowAndDirectDraw.tileBlitDestination, edi
         and ebx, 1
         cmp ebx, 0
         jne zoom_rows_chosen_565

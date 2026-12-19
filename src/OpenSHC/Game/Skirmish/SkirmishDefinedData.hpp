@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include "OpenSHC/AI/AIC/AITauntResponse.hpp"
 #include "OpenSHC/AI/AIC/AITribeTypeCountPair.hpp"
 #include "OpenSHC/AI/AIC/AIUnitBehaviourRequiredMapEntry.hpp"
 #include "OpenSHC/AI/Trading/ResourceAICResourceMappingEntry.hpp"
@@ -23,6 +24,7 @@ namespace OpenSHC {
 namespace Game {
     namespace Skirmish {
 
+        using OpenSHC::AI::AIC::AITauntResponse;
         using OpenSHC::AI::AIC::AITribeTypeCountPair;
         using OpenSHC::AI::AIC::AIUnitBehaviourRequiredMapEntry;
         using OpenSHC::AI::Trading::ResourceAICResourceMappingEntry;
@@ -65,10 +67,10 @@ namespace Game {
             ResourceTypeInt ResourceAcquisitionPreferenceOrder[25]; // 0x000039F4 length: 100
             int field_0x3a58; // 0x00003A58 length: 4
             AIUnitBehaviourRequiredMapEntry attackUnitRequired[11]; // 0x00003A5C length: 88
-            UnitTypeInt SomeAIUnitTypeArray[20]; // 0x00003AB4 length: 80
+            UnitTypeInt aivUnitTypeUnitTypes[20]; // 0x00003AB4 length: 80
             int AITribeIDOffsetForAIVUnitType[20]; // 0x00003B04 length: 80
             EngineerSiegeEngineMapping SiegeEngineMetaInfoArray[4]; // 0x00003B54 length: 64
-            UnitTypeInt DefenseTribesUnitTypeArray[20]; // 0x00003B94 length: 80
+            UnitTypeInt raidTribesUnitTypes[20]; // 0x00003B94 length: 80
             AIVUnitTypeMaxLocationPair MaxAIVLocationForRangedUnits[6]; // 0x00003BE4 length: 48
             AIVUnitTypeMaxLocationPair MaxAIVLocationForGroundUnits[6]; // 0x00003C14 length: 48
             AIVUnitTypeMaxLocationPair MaxAIVLocationForPatrolUnits[3]; // 0x00003C44 length: 24
@@ -81,7 +83,7 @@ namespace Game {
             int SiegeEngineUnitType[6]; // 0x00003F0C length: 24
             int SiegeEngineTypeRequiredEngineers[6]; // 0x00003F24 length: 24
             AITribeTypeCountPair MaxBreachTribes[11]; // 0x00003F3C length: 88
-            int field_0x3f94[34]; // 0x00003F94 length: 136
+            AITauntResponse tauntResponses[17]; // 0x00003F94 length: 136
 
         } SkirmishDefinedData;
 #pragma pack(pop)

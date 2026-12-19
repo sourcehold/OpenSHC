@@ -71,7 +71,7 @@ namespace Map {
         DAT_PathFindingState.searchGeneration = 1;
         DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TileMapState.WalkLayer), 0, DAT_TileMapState.WalkLayer);
         DAT_PathFindingState.setChangedLayerZeroBasedOn40x40Layer(0);
-        this->updateLogicalTileMapRelatedSections();
+        this->updateLogicAndMiscDisplayLayers();
         this->updateGfxLayer();
         this->updateGFXLayers();
         this->resetMoatArray();
@@ -90,7 +90,7 @@ namespace Map {
         DAT_GameState.clearCurrentResourcesAndStrongWalls();
         DAT_GameState.initializeGameStateAfterMapLoad();
         DAT_GameState.fillWith0xFF();
-        DAT_TribesState.clearAnimalSpawnLocationsUnk();
+        DAT_TribesState.clearAnimalSpawnLocations();
 
         for (int tribe = 0; tribe < countof(DAT_AICState.tribeIDArray); tribe++) {
             DAT_AICState.tribeIDArray[tribe] = 0;
@@ -99,7 +99,7 @@ namespace Map {
         ((void(__fastcall*)(OpenSHC::Map::Units::UnitsState*))OpenSHC::Global::DoNothing)(&DAT_UnitsState);
         ((void(__fastcall*)(OpenSHC::Map::LandscapeState*))OpenSHC::Global::DoNothing)(&DAT_LandscapeState);
         DAT_EntityState.clearEntityArrayAndSeagullArray();
-        this->setChangedLayerToThreeAndMapping0x40x40();
+        this->markAllTilesAndSectionsChanged();
         this->forceUpdateLogicalAndMiscDisplayLayers = TRUE;
         this->forceUpdateTextureTilemap = TRUE;
         this->forceUpdateGFXLayers = TRUE;
@@ -111,8 +111,8 @@ namespace Map {
         this->field_0x55487c = 500;
         DAT_MinimapViewState.setTileColorsDependingOnMapSize(0, 100);
         DAT_MinimapViewState.setMapPropertyDependingOnMapSize(0, 100);
-        DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
-        OpenSHC::UI::MenuItems::General::ResetSomeValuesFunctionUnk();
+        DAT_GameCore.isInGame = FALSE;
+        OpenSHC::UI::MenuItems::General::ResetInGameInterfaceState();
     }
 
 }

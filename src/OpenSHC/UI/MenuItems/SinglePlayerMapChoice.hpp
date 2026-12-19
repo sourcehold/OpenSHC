@@ -16,11 +16,11 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-            void __cdecl ClearSiegeInformationArray2();
+            void __cdecl ClearSiegeArmyPerDifficulty();
 
-            void __cdecl SomeSiegeUnitsComputation(int param_1);
+            void __cdecl ComputeSiegeArmiesForAllDifficulties(int param_1);
 
-            void __cdecl SomeSiegeRelatedCopying(int param_1);
+            void __cdecl LoadSiegeArmyForDifficulty(int param_1);
 
             void __cdecl MenuItemRenderFunction_SingleplayerMapChoice_ButtonsAndHands(int param_1, ...);
 

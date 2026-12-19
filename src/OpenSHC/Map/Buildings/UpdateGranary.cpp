@@ -38,7 +38,7 @@ namespace Map {
         // Hand out one unit of each starting food while the granary has room
         if ((DAT_GameCore.mapTimeInTicks & 3) == 0 && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
             && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-            && DAT_GameState.playerDataArray[owner].someCountdown01 == 0) {
+            && DAT_GameState.playerDataArray[owner].goodsDeliveryDelay == 0) {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID) < 250) {
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;

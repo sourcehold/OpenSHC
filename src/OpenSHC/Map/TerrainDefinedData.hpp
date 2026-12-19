@@ -32,7 +32,7 @@ namespace Map {
     typedef struct TerrainDefinedData {
 
         undefined1 padding_0x0[12]; // 0x00000000 length: 12
-        int field_0xc[37]; // 0x0000000C length: 148
+        int BrushWalkDirections[37]; // 0x0000000C length: 148
         int BrushSizeArray[8]; // 0x000000A0 length: 32
         XYPair field_0xc0; // 0x000000C0 length: 8
         undefined1 padding_0xc8[8]; // 0x000000C8 length: 8
@@ -42,28 +42,28 @@ namespace Map {
         undefined1 padding_0x134[4]; // 0x00000134 length: 4
         int field_0x138; // 0x00000138 length: 4
         XYPair BuildingPartsOffsets[4][3]; // 0x0000013C length: 96
-        XYPair field_0x19c[4]; // 0x0000019C length: 32
+        XYPair OilSmelter_BuildingPartsOffsets[4]; // 0x0000019C length: 32
         XYPair Stockpile_BuildingPartsOffsets[4]; // 0x000001BC length: 32
         XYPair StockpilePathableOffsets[9]; // 0x000001DC length: 72
         undefined1 padding_0x224[64]; // 0x00000224 length: 64
         XYPair keepDoorOffsets[3][4][3]; // 0x00000264 length: 288
         Point8IntXY keepOutbuildingOffsets_0x384[3][4]; // 0x00000384 length: 96
         Point8IntXY keepOutbuildingOffsets_0x3e4[3][4]; // 0x000003E4 length: 96
-        XYPair field_0x444[24]; // 0x00000444 length: 192
+        XYPair KeepTileRefOffsets[24]; // 0x00000444 length: 192
         undefined1 padding_0x504[8]; // 0x00000504 length: 8
         GateTowerPlacement gateTowerPlacements[4]; // 0x0000050C length: 96
         GateTowerPlacement gateTowerChecks[4]; // 0x0000056C length: 96
         XYPair gateHouseTiles[4][6]; // 0x000005CC length: 192
         XYPair gateTowerTileOffsets[8][5]; // 0x0000068C length: 320
         int ConstructionSpriteRotationTable[8][4]; // 0x000007CC length: 128
-        int field_0x84c[25]; // 0x0000084C length: 100
+        int StockpilePileSpriteOffsets[25]; // 0x0000084C length: 100
         undefined1 padding_0x8b0[4]; // 0x000008B0 length: 4
-        int field_0x8b4[25]; // 0x000008B4 length: 100
+        int StockpilePileFillModes[25]; // 0x000008B4 length: 100
         undefined1 padding_0x918[4]; // 0x00000918 length: 4
         XYPair WheatFarmTiles[4][36]; // 0x0000091C length: 1152
         XYPair HopFarmProperty1[2][24]; // 0x00000D9C length: 384
         XYPair AppleFarmOffsets[8]; // 0x00000F1C length: 64
-        WheatFarmFieldSpec field_0xf5c[4][27]; // 0x00000F5C length: 1296
+        WheatFarmFieldSpec DairyFarmLayouts[4][27]; // 0x00000F5C length: 1296
         undefined1 padding_0x146c[1280]; // 0x0000146C length: 1280
         XYPair MacroLayerScanOffsets2x2[4]; // 0x0000196C length: 32
         XYPair MacroLayerScanOffsets3x3[9]; // 0x0000198C length: 72
@@ -83,11 +83,11 @@ namespace Map {
         int DrawbridgeTileMoatProperty[26]; // 0x0000250C length: 104
         int orientationRelativeBuildingTileOffset2[15][4]; // 0x00002574 length: 240
         int orientationRelativeBuildingTileOffset1[16][4]; // 0x00002664 length: 256
-        XYPair field_0x2764[8][60]; // 0x00002764 length: 3840
+        XYPair OutlineOffsetsBySize[8][60]; // 0x00002764 length: 3840
         XYPair field_0x3664[21]; // 0x00003664 length: 168
         int field_0x370c[8]; // 0x0000370C length: 32
         XYPair field_0x372c[8]; // 0x0000372C length: 64
-        XYPair field_0x376c[4]; // 0x0000376C length: 32
+        XYPair PitchDitchSpreadOffsets[4]; // 0x0000376C length: 32
         XYPair twoTileAxisOffsets[4]; // 0x0000378C length: 32
 
     } TerrainDefinedData;

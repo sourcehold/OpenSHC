@@ -22,20 +22,20 @@ namespace Rendering {
         class AIMessageQueue {
         public:
             BOOLEnum messagePlaying_0x0; // 0x00000000 length: 4
-            dword currentMessageUnknownValue_0x4; // 0x00000004 length: 4
+            dword isNarrowText_0x4; // 0x00000004 length: 4
             char* currentMessageText_0x8; // 0x00000008 length: 4
             char currentMessageVfxFile_0xc[100]; // 0x0000000C length: 100
             char currentMessageSfxFile_0x70[100]; // 0x00000070 length: 100
-            int currentMessageUnknownValue2_0xd4; // 0x000000D4 length: 4
-            dword videoStartTimeUnk_0xd8; // 0x000000D8 length: 4
+            int senderPlayerID_0xd4; // 0x000000D4 length: 4
+            dword videoStartTime_0xd8; // 0x000000D8 length: 4
             char* savedMessageTextPtr_0xdc[10]; // 0x000000DC length: 40
-            int savedMessageUnknownValue_0x104[10]; // 0x00000104 length: 40
+            int savedIsNarrowText_0x104[10]; // 0x00000104 length: 40
             char savedMessageVfxFile_0x12c[10][100]; // 0x0000012C length: 1000
             char savedMessageSfxFile_0x514[10][100]; // 0x00000514 length: 1000
-            int savedMessageUnknownValue2_0x8fc[10]; // 0x000008FC length: 40
+            int savedSenderPlayerID_0x8fc[10]; // 0x000008FC length: 40
             int storedMessages_0x924; // 0x00000924 length: 4
-            dword mbr_0x928; // 0x00000928 length: 4
-            dword mbr_0x92c; // 0x0000092C length: 4
+            dword shieldPlayerID_0x928; // 0x00000928 length: 4
+            dword speechFinished_0x92c; // 0x0000092C length: 4
 
         private:
             AIMessageQueue(AIMessageQueue const&);

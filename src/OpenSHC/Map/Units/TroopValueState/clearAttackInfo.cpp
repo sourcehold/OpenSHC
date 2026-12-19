@@ -17,7 +17,7 @@ namespace Map {
             DAT_TroopValueState.attackInfo.nof_fpoints = 0;
             DAT_TroopValueState.attackInfo.aiTickPhase = 0;
             DAT_TroopValueState.attackInfo.pendingAttackWaveCount = 0;
-            DAT_TroopValueState.attackInfo.field_0x469d4 = 0;
+            DAT_TroopValueState.attackInfo.currentSignpostIndex = 0;
             DAT_TroopValueState.attackInfo.tilemapOffset = 0;
             DAT_TroopValueState.attackInfo.inv_count = 1;
             DAT_TroopValueState.attackInfo.aiTroops = -1;

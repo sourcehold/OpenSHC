@@ -94,8 +94,8 @@ namespace Map {
                 height -= 8;
             }
             int const brushY = y;
-            this->DAT_SomeTile = brushTile;
-            this->DAT_SomeY = brushY;
+            this->scanTile = brushTile;
+            this->scanTileY = brushY;
 
             MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL();
             DAT_PathFindingState.updatePathLinkagesInAllEightDirections(brushY, brushTile);

@@ -30,7 +30,7 @@ namespace Map {
             _minDistance = 1000;
             _bestClimbDataID = 0;
             _bestDirection = 0;
-            if (this->field_0xc0 == 0) {
+            if (this->allowLadderClimbs == 0) {
                 return 200;
             }
             for (int _climbDataID1 = 1; _climbDataID1 < this->maxClimbDataCount; _climbDataID1++) {

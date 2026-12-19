@@ -111,7 +111,7 @@ namespace UI {
                 }
                 OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
-                DAT_TextManagerObject.renderNumber2(DAT_UnitsState.selectionUnitType[troopType],
+                DAT_TextManagerObject.renderNumberWithShadow(DAT_UnitsState.selectionUnitType[troopType],
                     DAT_ButtonW / 2 + buttonX, buttonY + 83, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_FFFFFF,
                     0, 17, FALSE, 0);
             }

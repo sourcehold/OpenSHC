@@ -66,7 +66,7 @@ namespace UI {
             DAT_ButtonW = 380;
             DAT_ButtonH = 40;
             if (DAT_00df4288 != 0) {
-                DAT_BottomLeftTextDisplayState.renderCurrentlyDisplayedTextConstructionCost(0);
+                DAT_BottomLeftTextDisplayState.renderDisplayedText(0);
                 DAT_00df4288 = 0;
             }
         }

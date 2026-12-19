@@ -18,7 +18,7 @@ namespace UI {
             int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
             int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
             Menu* const menu = DAT_MenuHandlerState.currentMenu;
-            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_GameCore.isInGame = FALSE;
             menu->yPosition = borderHeight;
             menu->xPosition = borderWidth;
             DAT_MenuHandlerState.y = borderHeight;

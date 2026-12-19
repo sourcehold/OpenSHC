@@ -23,15 +23,15 @@ namespace Map {
         typedef struct Entity {
 
             int graphicType2; // 0x00000000 length: 4
-            short graphicType2RelatedOffset; // 0x00000004 length: 2
+            short graphicType2Base; // 0x00000004 length: 2
             short gmID; // 0x00000006 length: 2
-            int colorUnk; // 0x00000008 length: 4
+            int renderColorPlayerID; // 0x00000008 length: 4
             short x1; // 0x0000000C length: 2
             short y1; // 0x0000000E length: 2
-            short unkOne_1; // 0x00000010 length: 2
-            short field_0x12; // 0x00000012 length: 2
-            short unknownAnimationFrameRelated; // 0x00000014 length: 2
-            short unkThree_1; // 0x00000016 length: 2
+            short ticksPerAnimationFrame; // 0x00000010 length: 2
+            short animationTickCounter; // 0x00000012 length: 2
+            short animationFrame; // 0x00000014 length: 2
+            short animationFrameCount; // 0x00000016 length: 2
             short originX; // 0x00000018 length: 2
             short originY; // 0x0000001A length: 2
             short screenDirection; // 0x0000001C length: 2
@@ -43,7 +43,7 @@ namespace Map {
             short owner; // 0x0000002C length: 2
             byte unused_0x2e[2]; // 0x0000002E length: 2
             int uid; // 0x00000030 length: 4
-            int field_0x34; // 0x00000034 length: 4
+            int spawnTick; // 0x00000034 length: 4
             short microX; // 0x00000038 length: 2
             short microY; // 0x0000003A length: 2
             short height; // 0x0000003C length: 2
@@ -62,19 +62,19 @@ namespace Map {
             short field_0x5a; // 0x0000005A length: 2
             short pathTargetX; // 0x0000005C length: 2
             short pathDeltaX; // 0x0000005E length: 2
-            short someMicroX; // 0x00000060 length: 2
+            short microStepX; // 0x00000060 length: 2
             short pathTargetY; // 0x00000062 length: 2
             short pathDeltaY; // 0x00000064 length: 2
-            short someMicroY; // 0x00000066 length: 2
+            short microStepY; // 0x00000066 length: 2
             short pathDeltaZ; // 0x00000068 length: 2
             short rotationFrameIndex; // 0x0000006A length: 2
-            short someCounter_OR_hitGround; // 0x0000006C length: 2
+            short impactCountdown_OR_burnCounter; // 0x0000006C length: 2
             short pathErrorStepStraight; // 0x0000006E length: 2
             short pathErrorStepDiagonal; // 0x00000070 length: 2
             short pathError; // 0x00000072 length: 2
             short pathAxisCase; // 0x00000074 length: 2
             byte unused_0x76[2]; // 0x00000076 length: 2
-            float speedUnk; // 0x00000078 length: 4
+            float flightTime; // 0x00000078 length: 4
             float vCos; // 0x0000007C length: 4
             float vSin; // 0x00000080 length: 4
             short travelledDistance; // 0x00000084 length: 2
@@ -84,12 +84,12 @@ namespace Map {
             undefined1 padding_0x8e[2]; // 0x0000008E length: 2
             int heightDifference; // 0x00000090 length: 4
             short field_0x94; // 0x00000094 length: 2
-            short velocityUnk; // 0x00000096 length: 2
-            float _elapsedTimeOrGravityAccumulator; // 0x00000098 length: 4
+            short launchVelocity; // 0x00000096 length: 2
+            float flightTimeStep; // 0x00000098 length: 4
             short startingAngle; // 0x0000009C length: 2
-            short graphicRotationUnk; // 0x0000009E length: 2
+            short currentAngle; // 0x0000009E length: 2
             short unitID; // 0x000000A0 length: 2
-            short unitID_OR_seaGullID; // 0x000000A2 length: 2
+            short shooterUnitID_OR_seagullID; // 0x000000A2 length: 2
             undefined1 padding_0xa4[2]; // 0x000000A4 length: 2
             short gmLookupValue; // 0x000000A6 length: 2
             short field_0xa8; // 0x000000A8 length: 2
@@ -97,9 +97,9 @@ namespace Map {
             int rng_1; // 0x000000AC length: 4
             short blendStrength; // 0x000000B0 length: 2
             short hasDoneEffectUnk; // 0x000000B2 length: 2
-            short someTracker; // 0x000000B4 length: 2
-            short fireParameter_0xb6; // 0x000000B6 length: 2
-            short field_0xb8; // 0x000000B8 length: 2
+            short firePhase_OR_flagState; // 0x000000B4 length: 2
+            short fireStrength; // 0x000000B6 length: 2
+            short spreadNeighbourIndex; // 0x000000B8 length: 2
             short clearanceStepsRemaining; // 0x000000BA length: 2
             short rng_2; // 0x000000BC length: 2
             ushort overlayGmID; // 0x000000BE length: 2
@@ -110,11 +110,11 @@ namespace Map {
             ushort overlayOffsetY; // 0x000000CA length: 2
             ushort displayValueOffsetX; // 0x000000CC length: 2
             ushort displayValueOffsetY; // 0x000000CE length: 2
-            short field_0xd0; // 0x000000D0 length: 2
+            short isFireBallistaBolt; // 0x000000D0 length: 2
             short unitID_healer; // 0x000000D2 length: 2
             int unitUID; // 0x000000D4 length: 4
             short fireIntensity; // 0x000000D8 length: 2
-            short unknownDistanceRelatedValue; // 0x000000DA length: 2
+            short nearbyClaimedCloudID; // 0x000000DA length: 2
             int uidRef; // 0x000000DC length: 4
             byte unused_0xe0[8]; // 0x000000E0 length: 8
 

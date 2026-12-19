@@ -22,14 +22,14 @@ namespace UI {
         void AiLordSelect::MenuItemActionHandler_AiLordSelect_Main(int buttonID, ...)
         {
             if (buttonID == 100) {
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
                 return;
             }
-            if (buttonID > DAT_GameCore.numOfAIsWithCastleUnk) {
+            if (buttonID > DAT_GameCore.numberOfAIsWithAIV) {
                 return;
             }
-            DAT_LobbyAddAICurrentlyHoveredAI = DAT_GameCore.arrayOfLordIdsWithAIVsUnk[buttonID - 1];
+            DAT_LobbyAddAICurrentlyHoveredAI = DAT_GameCore.aiIDsWithAIV[buttonID - 1];
             int slot = 0;
             // player slots 1 to 8 (0 is unused): the original compares with <= 8, which countof() would change
             for (int candidate = 1; candidate <= 8; ++candidate) {
@@ -45,9 +45,9 @@ namespace UI {
             }
             DAT_GameSynchronyState.currentAIArray[slot] = DAT_LobbyAddAICurrentlyHoveredAI;
             OpenSHC::UI::MenuItems::LobbyMenu::ResetAiVariationArrayValue(slot);
-            DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[slot] = 1;
+            DAT_GameSynchronyState.isPlayerReady[slot] = 1;
             DAT_GameSynchronyState.DAT_GameCommandParam0 = slot;
-            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_112);
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ADD_AI_PLAYER);
             DAT_GameSynchronyState.reparseMaps = TRUE;
             // message 22: the lord's line when he is added to the lobby
             OpenSHC::Rendering::Bink::PlayAMessageFromAI(DAT_GameSynchronyState.currentAIArray[slot], 22);
@@ -63,7 +63,7 @@ namespace UI {
             if (occupied != 8) {
                 return;
             }
-            DAT_MouseState.resetMouseState2();
+            DAT_MouseState.resetMouseButtonStates();
             DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
         }
 

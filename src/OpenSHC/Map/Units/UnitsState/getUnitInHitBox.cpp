@@ -44,11 +44,11 @@ namespace Map {
                 if (this->units[DAT_CurrentUnitSlotID].dying) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID].unknownTestAgainst0_2) {
+                if (this->units[DAT_CurrentUnitSlotID].isHidden) {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].state.generic
-                    == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+                    == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
                     continue;
                 }
                 if (DAT_MinimapViewState.minimapClickEnabled != 0) {
@@ -69,31 +69,31 @@ namespace Map {
                         >= _hitboxXEnd) {
                         continue;
                     }
-                    if (this->units[DAT_CurrentUnitSlotID].drawY + this->units[DAT_CurrentUnitSlotID].someDrawYOffset
+                    if (this->units[DAT_CurrentUnitSlotID].drawY + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                         >= _hitboxYEnd) {
                         continue;
                     }
-                    if (this->units[DAT_CurrentUnitSlotID].spriteWidthUnk + this->units[DAT_CurrentUnitSlotID].drawX
+                    if (this->units[DAT_CurrentUnitSlotID].spriteWidth + this->units[DAT_CurrentUnitSlotID].drawX
                             + this->units[DAT_CurrentUnitSlotID].drawXOffset
                         < _hitboxXStart) {
                         continue;
                     }
-                    if (this->units[DAT_CurrentUnitSlotID].spriteHeightUnk + this->units[DAT_CurrentUnitSlotID].drawY
-                            + this->units[DAT_CurrentUnitSlotID].someDrawYOffset
+                    if (this->units[DAT_CurrentUnitSlotID].spriteHeight + this->units[DAT_CurrentUnitSlotID].drawY
+                            + this->units[DAT_CurrentUnitSlotID].hitboxYOffset
                         < _hitboxYStart) {
                         continue;
                     }
                 }
                 if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_S_TOWER
-                    && this->units[DAT_CurrentUnitSlotID].state.generic
-                        == (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk)) {
+                    && this->units[DAT_CurrentUnitSlotID].state.siegeTower
+                        == OpenSHC::Map::Units::States::USTW_DOCKED) {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_TUNNELER
-                    && (this->units[DAT_CurrentUnitSlotID].state.generic
-                            == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk
-                        || this->units[DAT_CurrentUnitSlotID].state.generic
-                            == OpenSHC::Map::Units::States::US_STAND_UPUnk)) {
+                    && (this->units[DAT_CurrentUnitSlotID].state.tunneler
+                            == OpenSHC::Map::Units::States::UST_WALKING_TO_TUNNEL_SITE
+                        || this->units[DAT_CurrentUnitSlotID].state.tunneler
+                            == OpenSHC::Map::Units::States::UST_DIGGING_TUNNEL_ENTRANCE)) {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_CAMELSHBEAR) {

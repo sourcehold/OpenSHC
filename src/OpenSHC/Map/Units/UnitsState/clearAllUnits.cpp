@@ -13,7 +13,7 @@ namespace Map {
         void UnitsState::clearAllUnits()
         {
             this->unitCount = 0;
-            this->unknownInitially0_01 = 0;
+            this->blockedMoveCounter = 0;
             this->totalUnitsInSelection = 0;
             for (int i = 0; i < countof(this->unitCountOfSelection); ++i) {
                 this->unitCountOfSelection[i] = 0;

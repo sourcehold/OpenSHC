@@ -14,18 +14,16 @@ namespace Map {
         namespace States {
             typedef enum UnitState_WheatFarmer {
 
-                USWF_WAITING_0 = 0, // 0x00000000
-                USWF_WAITING_1 = 1, // 0x00000001
+                USWF_WAITING_FOR_FIELD_WORK = 1, // 0x00000001
                 USWF_GOING_TO_WORKPLACE = 2, // 0x00000002
-                USWF_WORKING_3 = 3, // 0x00000003
-                USWF_WORKING_4 = 4, // 0x00000004
-                USWF_WORKING_5 = 5, // 0x00000005
-                USWF_WORKING_6 = 6, // 0x00000006
-                USWF_WORKING_7 = 7, // 0x00000007
-                USWF_WORKING_8 = 8, // 0x00000008
+                USWF_WALKING_TO_PLOUGH = 3, // 0x00000003
+                USWF_PLOUGHING = 4, // 0x00000004
+                USWF_SOWING = 5, // 0x00000005
+                USWF_WALKING_TO_HARVEST = 6, // 0x00000006
+                USWF_HARVESTING = 7, // 0x00000007
+                USWF_COLLECTING_SHEAF = 8, // 0x00000008
                 USWF_AWAITING_STORE_SPACE = 9, // 0x00000009
-                USWF_TAKING_GOODS_TO_STORE = 10, // 0x0000000A
-                USWF_ATTACKING = 106 // 0x0000006A
+                USWF_TAKING_GOODS_TO_STORE = 10 // 0x0000000A
 
             } UnitState_WheatFarmer;
 

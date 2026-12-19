@@ -12,41 +12,41 @@ namespace OpenSHC {
 namespace Map {
     namespace Rocks {
 
-        void __cdecl UpdateRockFunc1();
+        void __cdecl UpdateRock1x1A();
 
-        void __cdecl UpdateRockFunc2();
+        void __cdecl UpdateRock1x1B();
 
-        void __cdecl UpdateRockFunc3();
+        void __cdecl UpdateRock1x1C();
 
-        void __cdecl UpdateRockFunc4();
+        void __cdecl UpdateRock1x1D();
 
-        void __cdecl UpdateRockFunc5();
+        void __cdecl UpdateRock2x2A();
 
-        void __cdecl UpdateRockFunc6();
+        void __cdecl UpdateRock2x2B();
 
-        void __cdecl UpdateRockFunc7();
+        void __cdecl UpdateRock2x2C();
 
-        void __cdecl UpdateRockFunc8();
+        void __cdecl UpdateRock2x2D();
 
-        void __cdecl UpdateRockFunc9();
+        void __cdecl UpdateRock3x3A();
 
-        void __cdecl UpdateRockFunc10();
+        void __cdecl UpdateRock3x3B();
 
-        void __cdecl UpdateRockFunc11();
+        void __cdecl UpdateRock3x3C();
 
-        void __cdecl UpdateRockFunc12();
+        void __cdecl UpdateRock3x3D();
 
-        void __cdecl UpdateRockFunc13();
+        void __cdecl UpdateRock4x4A();
 
-        void __cdecl UpdateRockFunc14();
+        void __cdecl UpdateRock4x4B();
 
-        void __cdecl UpdateRockFunc15();
+        void __cdecl UpdateRock4x4C();
 
-        void __cdecl UpdateRockFunc16();
+        void __cdecl UpdateRock4x4D();
 
-        void __cdecl VersionUpgradeRemoveCertainRockTypesUnk();
+        void __cdecl VersionUpgradeRemoveOrphanedRocks();
 
-        void __cdecl UpgradeRemoveRocksBeyond1000();
+        void __cdecl VersionUpgradeClearRocks2000To3999();
 
     } // namespace Rocks
 } // namespace Map

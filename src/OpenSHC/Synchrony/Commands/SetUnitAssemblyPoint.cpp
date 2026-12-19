@@ -54,7 +54,7 @@ namespace Synchrony {
         if (x > OpenSHC::Map::MC_MAP_XY_LIMIT_INCLUSIVE || y > OpenSHC::Map::MC_MAP_XY_LIMIT_INCLUSIVE) {
             return;
         }
-        if (!DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * OpenSHC::Map::MC_MAP_XY_LIMIT + x]) {
+        if (!DAT_ViewportRenderState.validTiles[y * OpenSHC::Map::MC_MAP_XY_LIMIT + x]) {
             return;
         }
         // the category is read from the parameter each time (a local for it loses the match)

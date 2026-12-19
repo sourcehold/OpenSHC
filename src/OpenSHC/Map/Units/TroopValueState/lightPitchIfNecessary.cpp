@@ -44,10 +44,10 @@ namespace Map {
             DAT_UnitsState.units[unitID]
                 .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                 = DAT_TileMapState.pitchDitches[pitchDitchID].uid;
-            DAT_UnitsState.units[unitID].field_0x3c5 = 34;
+            DAT_UnitsState.units[unitID].queuedInstructionType = 34;
             DAT_UnitsState.units[unitID].targetingType = UIT_LIGHT_PITCH;
             DAT_UnitsState.units[unitID].field_0x3f8 = 0;
-            DAT_UnitsState.units[unitID].field_0x40e = true;
+            DAT_UnitsState.units[unitID].forceShotPending = true;
         }
 
     }

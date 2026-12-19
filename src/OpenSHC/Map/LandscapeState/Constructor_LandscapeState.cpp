@@ -13,7 +13,7 @@ namespace Map {
         this->creationTime = timeGetTime();
         this->clearRocksAndTrees();
         this->resetWind();
-        this->field_0x4 = 1;
+        this->isTreeGrowthEnabled = 1;
     }
 
     // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).

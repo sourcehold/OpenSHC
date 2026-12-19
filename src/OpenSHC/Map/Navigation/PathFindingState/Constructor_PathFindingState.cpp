@@ -10,7 +10,7 @@ namespace Map {
             this->field_0x70 = 0;
             this->field_0x74 = 0;
             this->DAT_lWys = 0;
-            this->notAllAssassinsUnk = 0;
+            this->forceLinkagePathfinding = 0;
             this->DAT_Easy = 0;
             this->DAT_Hard = 0;
             this->DAT_Test_likely = 0;

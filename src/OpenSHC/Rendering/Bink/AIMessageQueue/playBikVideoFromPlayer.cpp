@@ -22,11 +22,11 @@ namespace Rendering {
             --messageType;
             // "" (both text arguments)
             this->prepareSFXandVFX((char*)s__005a5339, (char*)s__005a5339,
-                DAT_MissionAestheticsDefinedData.field_0x12c[aiType], playerIndex);
+                DAT_MissionAestheticsDefinedData.aiMessageAnnouncementSounds[aiType], playerIndex);
             this->prepareSFXandVFX(DAT_TextManagerObject.getTextStringInGroupAtOffset(
                                        DE::SHCDE::TEXT_HOT_KEYS, aiType * 34 + messageType - 33),
-                DAT_MissionAestheticsDefinedData.field_0xa64[messageType][aiType],
-                DAT_MissionAestheticsDefinedData.field_0x184[messageType][aiType], -playerIndex);
+                DAT_MissionAestheticsDefinedData.aiMessageVideos[messageType][aiType],
+                DAT_MissionAestheticsDefinedData.aiMessageSpeechSounds[messageType][aiType], -playerIndex);
         }
 
     }

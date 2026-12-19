@@ -8,7 +8,7 @@ namespace Rendering {
     {
         this->updateBuildingPreviewPosition(
             this->screenPixelWidth / 2 + this->windowX, this->screenPixelHeight / 2 + this->windowY);
-        this->field_0x18b738 = this->viewportState.mouseFlatTile;
+        this->savedFocusTile = this->viewportState.mouseFlatTile;
     }
 
 }

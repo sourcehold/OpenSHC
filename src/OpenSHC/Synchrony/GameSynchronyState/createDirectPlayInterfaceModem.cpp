@@ -39,8 +39,7 @@ namespace Synchrony {
         result = directPlay4A->GetPlayerAddress(0, address, &addressSize);
         if (SUCCEEDED(result)) {
             this->DPLAYX_LOBBY->EnumAddress(
-                (LPDPENUMADDRESSCALLBACK)Synchrony::DirectPlayModemRelated_MemoryAllocationCallback, address,
-                addressSize, NULL);
+                (LPDPENUMADDRESSCALLBACK)Synchrony::EnumModemAddressCallback, address, addressSize, NULL);
         }
         directPlay->Release();
         directPlay4A->Release();

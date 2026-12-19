@@ -57,7 +57,7 @@ namespace Map {
                 _entityType = OpenSHC::Map::Entities::ET_CATAPULT;
                 if ((this->units[unitID].stoneAmmunition <= 0)
                     && (this->units[unitID].targetingType != OpenSHC::Map::Units::UIT_THROW_COW)) {
-                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                     return FALSE;
                 }
                 break;
@@ -65,7 +65,7 @@ namespace Map {
                 _entityType = OpenSHC::Map::Entities::ET_TREBUCHET;
                 if ((this->units[unitID].stoneAmmunition <= 0)
                     && (this->units[unitID].targetingType != OpenSHC::Map::Units::UIT_THROW_COW)) {
-                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                     return FALSE;
                 }
                 break;
@@ -100,7 +100,7 @@ namespace Map {
                     && this->units[_targetID].dying == 0
                     && this->units[_targetID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
                     && !DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(_targetID)
-                    && DAT_UnitsState.units[_targetID].state.generic != OpenSHC::Map::Units::States::US_UNKNOWN_117
+                    && DAT_UnitsState.units[_targetID].state.generic != OpenSHC::Map::Units::States::US_CORPSE
                     && DAT_GameState.mapAndTime.playerTeams[this->units[_targetID].owner]
                         != DAT_GameState.mapAndTime.playerTeams[_unitPlayerID]) {
                     int const _yDifference = _microYUnit / 8 - this->units[_targetID].microYPosition / 8;
@@ -110,8 +110,8 @@ namespace Map {
                             return FALSE;
                         }
                     } else {
-                        int const _shootDistanceScore = DAT_EntityState.arrowShootingRelated(_microXUnit, _microYUnit,
-                            _unitTotalHeight + 30, this->units[_targetID].microXPosition,
+                        int const _shootDistanceScore = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
+                            _microXUnit, _microYUnit, _unitTotalHeight + 30, this->units[_targetID].microXPosition,
                             this->units[_targetID].microYPosition,
                             this->units[_targetID].buildingHeight + this->units[_targetID].terrainOrClimbHeight + 26);
                         if (_shootDistanceScore > 0
@@ -124,7 +124,7 @@ namespace Map {
                             this->units[unitID].shootTargetMicroY = this->units[_targetID].microYPosition;
                             this->units[unitID].shootTargetZ = this->units[_targetID].terrainOrClimbHeight;
                             if (_shootDistanceScore > 100) {
-                                this->units[unitID].jugglerCount = 0;
+                                this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                             } else {
                                 int const _targetTotalHeight = this->units[_targetID].buildingHeight
                                     + this->units[_targetID].terrainOrClimbHeight;
@@ -132,14 +132,14 @@ namespace Map {
                                     = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
                                 // 1 when shooting down at the target, 0 when level with it, -1 when shooting up
                                 if (_shooterTotalHeight > _targetTotalHeight + 70) {
-                                    this->units[unitID].jugglerCount = 1;
+                                    this->units[unitID].aimElevation_OR_lifetimeTicks = 1;
                                 } else if (_shooterTotalHeight >= _targetTotalHeight - 70) {
-                                    this->units[unitID].jugglerCount = 0;
+                                    this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                                 } else {
-                                    this->units[unitID].jugglerCount = -1;
+                                    this->units[unitID].aimElevation_OR_lifetimeTicks = -1;
                                 }
                             }
-                            this->units[_targetID].field_0x39a = 1;
+                            this->units[_targetID].isShotTarget = 1;
                             return TRUE;
                         }
                         if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_HUNTER) {
@@ -153,14 +153,14 @@ namespace Map {
                         return TRUE;
                     }
                 }
-                short const _savedDestinationX = this->units[unitID]._someX_2;
+                short const _savedDestinationX = this->units[unitID].savedDestinationX;
                 this->units[unitID].targetedUnitID__OR__engineerMannedSiegeEngineRef = 0;
                 this->units[unitID].shootTargetedUnit = 0;
-                this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                 if (_savedDestinationX != 0) {
-                    this->setDestinationForUnit(unitID, _savedDestinationX, this->units[unitID]._someY_2, 0);
-                    this->units[unitID]._someX_2 = 0;
-                    this->units[unitID]._someY_2 = 0;
+                    this->setDestinationForUnit(unitID, _savedDestinationX, this->units[unitID].savedDestinationY, 0);
+                    this->units[unitID].savedDestinationX = 0;
+                    this->units[unitID].savedDestinationY = 0;
                     this->units[unitID].moveDelay = 0;
                     this->units[unitID].targetedBuildingTile = 0;
                     this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
@@ -199,7 +199,7 @@ namespace Map {
                     this->units[unitID].shootTargetMicroY = DAT_BuildingsState.buildings[_buildingID].y * 8
                         + ((int)(DAT_BuildingsState.buildings[_buildingID].widthOrHeight * 8) / 2);
                     this->units[unitID].shootTargetedUnit = -1;
-                    this->units[unitID].shootTargetZ = DAT_BuildingsState.buildings[_buildingID].terrainHeightUnk;
+                    this->units[unitID].shootTargetZ = DAT_BuildingsState.buildings[_buildingID].terrainHeight;
                     return TRUE;
                 }
             } else if (this->units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_WALL) {
@@ -251,7 +251,7 @@ namespace Map {
                             if (_tribeID <= 0) {
                                 continue;
                             }
-                            if (DAT_TribesState.tribes[_tribeID].containsRabbit == 0) {
+                            if (DAT_TribesState.tribes[_tribeID].attackTargetIsRabbit == 0) {
                                 continue;
                             }
                             break;
@@ -261,9 +261,9 @@ namespace Map {
                             if (DAT_TribesState.tribes[_enemyTribeID].unknownBool02 != 0) {
                                 continue;
                             }
-                            if (DAT_TribesState.tribes[_enemyTribeID].unknownBool01 == 0) {
+                            if (DAT_TribesState.tribes[_enemyTribeID].isEnraged == 0) {
                                 if (this->units[_targetID].state.generic
-                                    != OpenSHC::Map::Units::States::US_UNKNOWN_207) {
+                                    != OpenSHC::Map::Units::States::US_CHASE_PREY) {
                                     continue;
                                 }
                                 if (this->units[this->units[_targetID].targetedUnitID__OR__engineerMannedSiegeEngineRef]
@@ -281,7 +281,7 @@ namespace Map {
                             }
                             break;
                         case OpenSHC::Map::Units::UT_A_ASSASSIN:
-                            if (DAT_UnitsState.units[_targetID].assassinsMicroDistanceToEnemyUnk > 160) {
+                            if (DAT_UnitsState.units[_targetID].assassinNearestEnemyMicroDistance > 160) {
                                 continue;
                             }
                             break;
@@ -310,7 +310,7 @@ namespace Map {
                             _score = _yDistance;
                         }
                         /* targets that others already aim at score worse */
-                        _score += this->units[_targetID].field_0x3dc * 50;
+                        _score += this->units[_targetID].shooterCount * 50;
                         if (_entityType == OpenSHC::Map::Entities::ET_MANGONEL) {
                             /* mangonels prefer siege engines, other targets only for a human player */
                             switch (this->units[_targetID].unitType) {
@@ -417,7 +417,7 @@ namespace Map {
                                 continue;
                             }
                         } else {
-                            if (this->units[_targetID].field_0x3ff != 0
+                            if (this->units[_targetID].isOnKeep != 0
                                 && DAT_GameSynchronyState.currentPlayerFullIDArray[this->units[_targetID].owner]
                                     == -1) {
                                 _score /= 3;
@@ -460,17 +460,18 @@ namespace Map {
                             }
                         }
                         if (_score < _bestScore || _score < _bestUntargetedScore) {
-                            int const _shotFlightDistance = DAT_EntityState.arrowShootingRelated(_microXUnit,
-                                _microYUnit, _unitTotalHeight + 30, this->units[_targetID].microXPosition, _enemyMicroY,
-                                this->units[_targetID].terrainOrClimbHeight + this->units[_targetID].buildingHeight
-                                    + 26);
+                            int const _shotFlightDistance
+                                = DAT_EntityState.computeLineOfSightDistanceEitherDirection(_microXUnit, _microYUnit,
+                                    _unitTotalHeight + 30, this->units[_targetID].microXPosition, _enemyMicroY,
+                                    this->units[_targetID].terrainOrClimbHeight + this->units[_targetID].buildingHeight
+                                        + 26);
                             if (_shotFlightDistance > 0) {
                                 if (_score < _bestScore) {
                                     _shotDistance = _shotFlightDistance;
                                     _bestScore = _score;
                                     _validTargetID = _targetID;
                                 }
-                                if (this->units[_targetID].field_0x39a == 0 && _score < _bestUntargetedScore) {
+                                if (this->units[_targetID].isShotTarget == 0 && _score < _bestUntargetedScore) {
                                     _untargetedShotDistance = _shotFlightDistance;
                                     _bestUntargetedScore = _score;
                                     _untargetedTargetID = _targetID;
@@ -502,14 +503,14 @@ namespace Map {
                         this->units[unitID].shootTargetZ = this->units[_validTargetID].terrainOrClimbHeight;
                         return TRUE;
                     }
-                    ++this->units[_validTargetID].field_0x3dc;
+                    ++this->units[_validTargetID].shooterCount;
                     this->units[unitID].shootTargetedUnit = _validTargetID;
-                    this->units[unitID].field_0x3de = _validTargetID;
+                    this->units[unitID].aimedAtUnitID = _validTargetID;
                     this->units[unitID].targetUID = this->units[_validTargetID].uid;
                     this->units[unitID].distanceToEnemyUnitLadders = _shotDistance;
                     if (_shotDistance > 100) {
-                        this->units[unitID].jugglerCount = 0;
-                        this->units[_validTargetID].field_0x39a = 1;
+                        this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
+                        this->units[_validTargetID].isShotTarget = 1;
                         return TRUE;
                     }
                     int const _targetTotalHeight
@@ -517,22 +518,22 @@ namespace Map {
                     int const _shooterTotalHeight
                         = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
                     if (_shooterTotalHeight > _targetTotalHeight + 70) {
-                        this->units[unitID].jugglerCount = 1;
-                        this->units[_validTargetID].field_0x39a = 1;
+                        this->units[unitID].aimElevation_OR_lifetimeTicks = 1;
+                        this->units[_validTargetID].isShotTarget = 1;
                         return TRUE;
                     }
                     // 0 when level with the target, -1 when shooting up at it
                     if (_shooterTotalHeight >= _targetTotalHeight - 70) {
-                        this->units[unitID].jugglerCount = 0;
+                        this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                     } else {
-                        this->units[unitID].jugglerCount = -1;
+                        this->units[unitID].aimElevation_OR_lifetimeTicks = -1;
                     }
-                    this->units[_validTargetID].field_0x39a = 1;
+                    this->units[_validTargetID].isShotTarget = 1;
                     return TRUE;
                 }
                 int _attackTileY = this->units[unitID].attackAtTileY;
                 int _attackTileX = this->units[unitID].attackAtTileX;
-                this->units[unitID].jugglerCount = -1;
+                this->units[unitID].aimElevation_OR_lifetimeTicks = -1;
                 BOOLEnum _tileIsValid = DAT_ViewportRenderState.xyAreValid(_attackTileX, (_attackTileY));
                 if (_tileIsValid) {
                     _attackTileX = this->units[unitID].attackAtTileX;
@@ -546,7 +547,7 @@ namespace Map {
                     return TRUE;
                 }
             }
-            this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+            this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
             return FALSE;
         }
 

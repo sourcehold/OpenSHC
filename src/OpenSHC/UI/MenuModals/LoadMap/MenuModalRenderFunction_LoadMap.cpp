@@ -33,9 +33,9 @@ namespace UI {
                 rightColumnX - 20, y1, rightColumnX - 20, y2, COL_VERY_SOFT_YELLOW.shortValue);
             DAT_PencilRenderCore.drawLine(
                 rightColumnX - 19, y2 - 20, rightColumnX, y2 - 20, COL_VERY_SOFT_YELLOW.shortValue);
-            OpenSHC::UI::MenuModals::LoadMap::SetupPreviewMinimapDataUnk();
+            OpenSHC::UI::MenuModals::LoadMap::ReadSelectedFileHeaderForPreview();
             DAT_MinimapViewState.renderMinimapPreview(x + 55, y + 95);
-            DAT_MenuHandlerState.currentMenu->zero = 0;
+            DAT_MenuHandlerState.currentMenu->tooltipState = 0;
             if (DAT_MenuTextInputState.fileListContext == 1) {
                 DAT_MenuTextInputState.savedListSelection1 = DAT_MenuTextInputState.menuLoadGameRelativeSelectionIndex;
                 DAT_MenuTextInputState.savedListOffset1 = DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset;

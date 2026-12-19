@@ -72,8 +72,8 @@ namespace Map {
             }
             int const brushY = y;
             this->Logic2Layer[brushTile] = plateauType;
-            this->DAT_SomeTile = brushTile;
-            this->DAT_SomeY = brushY;
+            this->scanTile = brushTile;
+            this->scanTileY = brushY;
 
             MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL()
             DAT_PathFindingState.updatePathLinkagesInAllEightDirections(brushY, brushTile);

@@ -18,7 +18,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using Map::LogicHelpers::MD_RUBBLE_INNERUnk;
+        using Map::LogicHelpers::MD_RUBBLE_INNER;
 
         /*
           The `short` local stays narrow: widening it costs 3.9 points
@@ -37,7 +37,7 @@ namespace Map {
             // `this` there takes a register from the unit index, so the pointer lives in a local that is read back
             // through a volatile cast.
             TribesState* self = this;
-            short const isRallying = this->tribes[tribeID].isRallyingUnk;
+            short const isRallying = this->tribes[tribeID].rallyMode;
             /*
               Three nested tests, not one chain: the original has three separate forward
               jumps (0x523a53, 0x523a62, 0x523a7d). The player ID is loaded first and the
@@ -69,10 +69,9 @@ namespace Map {
                 int const unitID = (*(TribesState* volatile*)&self)->getSpecificUnitFromTribe(tribeID, index);
                 index++;
                 if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                    && DAT_UnitsState.units[unitID].dying == 0
-                    && DAT_UnitsState.units[unitID].unknownTestAgainst0_2 == 0
+                    && DAT_UnitsState.units[unitID].dying == 0 && DAT_UnitsState.units[unitID].isHidden == 0
                     && DAT_UnitsState.units[unitID].owner == DAT_GameSynchronyState.currentPlayerSlotID) {
-                    short speedMatching = DAT_UnitsState.units[unitID].unitSpeedMatchingRelatedUnk;
+                    short speedMatching = DAT_UnitsState.units[unitID].destinationCursorCountdown;
                     /*
                       The speed-matching arm is the fall-through. The original reads
                       the field and tests it sixteen bits wide, then jumps 0x91 forward
@@ -111,7 +110,7 @@ namespace Map {
                             cursorValue = 15 - cursorValue;
                         }
                         DAT_ViewportRenderState.createFloatingLayerElement(IO::Graphics::GID_CURSORS, cursorValue + 82,
-                            12, 6, tile, DAT_UnitsState.units[unitID].unitSpeedMatchingRelatedUnk << 17 | 2);
+                            12, 6, tile, DAT_UnitsState.units[unitID].destinationCursorCountdown << 17 | 2);
                     } else {
                         if (DAT_UnitsState.units[unitID].currentIndexInPathPlan
                                 < DAT_UnitsState.units[unitID].totalSizeOfPathPlan
@@ -134,7 +133,7 @@ namespace Map {
                     targetingType = DAT_UnitsState.units[unitID].targetingType;
                     if (targetingType == Map::Units::UIT_ATTACK_LAND || targetingType == Map::Units::UIT_THROW_COW) {
                         DAT_TileMapState.spawnFloatingNumberAroundTile(DAT_UnitsState.units[unitID].attackAtTileX,
-                            DAT_UnitsState.units[unitID].attackAtTileY, DAT_UnitsState.units[unitID].unkAttackRelated);
+                            DAT_UnitsState.units[unitID].attackAtTileY, DAT_UnitsState.units[unitID].attackAreaSize);
                     } else if (targetingType == Map::Units::UIT_FILL_MOAT) {
                         DAT_ViewportRenderState.createFloatingTextElement(78, 6, -32,
                             DAT_UnitsState.units[unitID].targetX
@@ -154,7 +153,7 @@ namespace Map {
                                 == DAT_UnitsState.units[unitID]
                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)
                             && (DAT_UnitsState.units[targetUnitID].logicalState == Map::Units::ULS_NORMAL)) {
-                            DAT_UnitsState.units[targetUnitID].field_0x6c = 1;
+                            DAT_UnitsState.units[targetUnitID].cursorOverlayType = 1;
                         }
                     } else if (targetingType == Map::Units::UIT_ATTACK_BUILDING) {
                         short const buildingID = DAT_UnitsState.units[unitID].targetID_OR_targetBuildingID;
@@ -173,7 +172,7 @@ namespace Map {
                                 == DAT_UnitsState.units[unitID]
                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
                             DAT_TileMapState.MiscDisplayLayer[DAT_TileMapState.pitchDitches[pitchDitchIndex].tile]
-                                |= MD_RUBBLE_INNERUnk;
+                                |= MD_RUBBLE_INNER;
                         }
                     } else {
                         uint buildingTile = DAT_UnitsState.units[unitID].targetedBuildingTile;

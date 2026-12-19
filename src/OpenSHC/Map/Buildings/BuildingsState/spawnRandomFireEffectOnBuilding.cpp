@@ -23,19 +23,19 @@ namespace Map {
             }
             int const size = this->buildings[buildingID].widthOrHeight;
             if (size <= 3) {
-                if ((this->buildings[buildingID].fireRelatedRNG1 + this->buildings[buildingID].fireDuration)
+                if ((this->buildings[buildingID].randomSeed + this->buildings[buildingID].fireDuration)
                         % (24 - size * 5)
                     != 0) {
                     return;
                 }
             } else if (size <= 6) {
-                if ((this->buildings[buildingID].fireRelatedRNG1 + this->buildings[buildingID].fireDuration)
+                if ((this->buildings[buildingID].randomSeed + this->buildings[buildingID].fireDuration)
                         % ((8 - size) * 5)
                     != 0) {
                     return;
                 }
             } else {
-                if ((this->buildings[buildingID].fireRelatedRNG1 + this->buildings[buildingID].fireDuration)
+                if ((this->buildings[buildingID].randomSeed + this->buildings[buildingID].fireDuration)
                         % ((16 - size) * 5)
                     != 0) {
                     return;

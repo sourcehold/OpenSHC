@@ -17,7 +17,7 @@ namespace Map {
             int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
             int const x = DAT_UnitsState.units[targetUnitID].x;
             int const y = DAT_UnitsState.units[targetUnitID].y;
-            int const someIndex = this->tribes[tribeID].someIndex;
+            int const someIndex = this->tribes[tribeID].destinationIndex;
             int candidateCount = 40;
             int index = someIndex % candidateCount;
             if (index <= 0) {
@@ -26,8 +26,8 @@ namespace Map {
                 return;
             }
             for (; index < candidateCount; ++index) {
-                uint const candidateX = DAT_UnitSelectionDefinedData.field_0xcc4[index].x + x;
-                uint const candidateY = DAT_UnitSelectionDefinedData.field_0xcc4[index].y + y;
+                uint const candidateX = DAT_UnitSelectionDefinedData.nearbyTileOffsets[index].x + x;
+                uint const candidateY = DAT_UnitSelectionDefinedData.nearbyTileOffsets[index].y + y;
                 if (DAT_ViewportRenderState.xyAreValid(candidateX, candidateY)) {
                     if (this->isTribePathToDestinationClear(tribeID, x, y, candidateX, candidateY)) {
                         this->giveTribeMoveInstruction(

@@ -49,13 +49,13 @@ namespace UI {
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 DAT_PencilRenderCore.drawHeaderBanner(DAT_MenuHandlerState.x + 48, DAT_MenuHandlerState.y + 6, 704, 50);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                if (!DAT_BottomLeftTextDisplayState.currentlyDisplayedTextIsDisplayedUnk) {
+                if (!DAT_BottomLeftTextDisplayState.displayedMessageType) {
                     // "Use the pre-built map and fixed amounts of stone and gold to build the strongest castle ..."
-                    DAT_TextManagerObject.field_0x24 = 1;
+                    DAT_TextManagerObject.firstCharIconEnabled = 1;
                     // the text positions are named locals, y first: that gives the original's register order
                     int const textY = DAT_MenuHandlerState.y + 118;
                     int const textX = DAT_MenuHandlerState.x + 18;
-                    DAT_TextManagerObject.renderMultilineText6Unk(
+                    DAT_TextManagerObject.renderMultilineTextWithShadow(
                         DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 37), textX,
                         textY, 456, Rendering::Colors::COL_CCFAFF, OpenSHC::Rendering::Colors::COL_000000, 17, 0);
                 }

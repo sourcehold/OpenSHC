@@ -14,7 +14,7 @@ namespace Map {
             this->creationTime = timeGetTime();
             this->clearAllUnits();
             this->lastSelectedUnitID = 0;
-            this->unknownInitially0_01 = 0;
+            this->blockedMoveCounter = 0;
             this->lostChimps = 0;
             this->maxUnitCount = 2500;
         }

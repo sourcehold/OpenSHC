@@ -24,7 +24,7 @@ namespace Map {
         BOOLEnum resourceGiven = FALSE;
         int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
-        if (DAT_GameSynchronyState.currentGameMode != 0 && owner == DAT_GameState.mapAndTime.somePlayerID) {
+        if (DAT_GameSynchronyState.currentGameMode != 0 && owner == DAT_GameState.mapAndTime.neutralKeepPlayerID) {
             return;
         }
         if ((DAT_GameCore.mapTimeInTicks & 3) != 0) {
@@ -37,7 +37,7 @@ namespace Map {
             || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
             return;
         }
-        if (DAT_GameState.playerDataArray[owner].someCountdown01 != 0) {
+        if (DAT_GameState.playerDataArray[owner].goodsDeliveryDelay != 0) {
             return;
         }
 

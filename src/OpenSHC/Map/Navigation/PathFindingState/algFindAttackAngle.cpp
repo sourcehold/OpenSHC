@@ -70,9 +70,9 @@ namespace Map {
                     if (this->searchQueue.currentDistance > 4
                         && (DAT_TileMapState.AIInfoLayer[_candidate] & 0x80) != 0) {
                         int const _siegeIndex = DAT_TroopValueState.getSiegeIndexForTile(_candidate);
-                        if (_siegeIndex != 0 && _siegeIndex != DAT_TribesState.tribes[tribeID].siegeIndexValue1
-                            && _siegeIndex != DAT_TribesState.tribes[tribeID].siegeIndexValue2
-                            && DAT_TroopValueState.attackInfo.tentPointsValues[_siegeIndex].three == 0
+                        if (_siegeIndex != 0 && _siegeIndex != DAT_TribesState.tribes[tribeID].tentPointIndex
+                            && _siegeIndex != DAT_TribesState.tribes[tribeID].oldTentPointIndex
+                            && DAT_TroopValueState.attackInfo.tentPointsValues[_siegeIndex].claimCooldown == 0
                             && DAT_TroopValueState.attackInfo.tentPointsValues[_siegeIndex].tribeID == 0) {
                             return _siegeIndex;
                         }

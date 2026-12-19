@@ -34,29 +34,29 @@ namespace UI {
         void MapEditorLandscaping::MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback()
         {
             // the mouse's event: 1, 3, 4 and 5 are handled here and set the flag that a right click's end then clears
-            if (DAT_MouseState.mouseBasedEvent == 1) {
+            if (DAT_MouseState.rightDragAction == 1) {
                 DAT_TileMapState.triggerLoweredView(Map::Enums::LVT_LOWER);
                 INT_00b9844c = 1;
-            } else if ((!DAT_MouseState.rightClickState || DAT_MouseState.mouseBasedEvent == 2)
+            } else if ((!DAT_MouseState.rightClickState || DAT_MouseState.rightDragAction == 2)
                 && (DAT_ModifierKeyState.ctrl == 0 || DAT_ModifierKeyState.downArrow == 0)
-                && DAT_ModifierKeyState.v == 0) {
+                && DAT_ModifierKeyState.isVKeyDown == 0) {
                 DAT_TileMapState.triggerLoweredView(Map::Enums::LVT_RAISE);
-            } else if (DAT_MouseState.mouseBasedEvent == 3) {
-                DAT_TileMapState.setMapRotation(DAT_MouseState.mapOrientationCopy3);
+            } else if (DAT_MouseState.rightDragAction == 3) {
+                DAT_TileMapState.setMapRotation(DAT_MouseState.rightDragMapOrientation);
                 INT_00b9844c = 1;
-            } else if (DAT_MouseState.mouseBasedEvent == 4) {
-                DAT_MouseState.field_0x198 = 2;
+            } else if (DAT_MouseState.rightDragAction == 4) {
+                DAT_MouseState.zoomGestureState = 2;
                 // a call in each arm (as one call with `zoomed ? 0 : 1` the match is lost)
-                if (DAT_ViewportRenderState.viewportState.isZoomedOutUnk) {
+                if (DAT_ViewportRenderState.viewportState.isZoomedOut) {
                     DAT_ViewportRenderState.resetupViewport(0);
                 } else {
                     DAT_ViewportRenderState.resetupViewport(1);
                 }
-                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+                DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
                 DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
                 INT_00b9844c = 1;
-            } else if (DAT_MouseState.mouseBasedEvent == 5) {
-                DAT_MouseState.field_0x19c = 2;
+            } else if (DAT_MouseState.rightDragAction == 5) {
+                DAT_MouseState.flatViewGestureState = 2;
                 DAT_TileMapState.toggleFlatView(DAT_TileMapState.flatViewToggleValue1 ^ 1);
                 INT_00b9844c = 1;
             }
@@ -70,7 +70,7 @@ namespace UI {
                 OpenSHC::UI::MenuItems::InGameMenu::HandleWallTerrainMouseDrag();
                 return;
             }
-            if (DAT_ViewportRenderState.viewportState.field_0x0 == 0) {
+            if (DAT_ViewportRenderState.viewportState.isMouseInViewport == 0) {
                 DAT_MouseState.storeXYAndResetMouseState();
                 return;
             }
@@ -100,7 +100,7 @@ namespace UI {
                 }
                 DAT_TileMapState.renderWallPlacementPreview(DAT_ViewportRenderState.viewportState.mouseTileX,
                     DAT_ViewportRenderState.viewportState.mouseTileY,
-                    DAT_TileMapState.rockFlagStartNumber + DAT_TileMapState.unknownBrushRelated * 4);
+                    DAT_TileMapState.rockFlagStartNumber + DAT_TileMapState.rockSizeIndex * 4);
                 return;
             }
             // the left button is down: go on when the click starts or the mouse has reached another tile
@@ -171,13 +171,13 @@ namespace UI {
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = 5;
-                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_RAISE_LAND2Unk);
+                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_RAISE_HILL_OR_MOUNTAIN);
                 return;
             case Map::M_MAPPER_HILL:
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = 3;
-                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_RAISE_LAND2Unk);
+                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_RAISE_HILL_OR_MOUNTAIN);
                 return;
             case Map::M_MAPPER_LOWER:
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = x;
@@ -247,8 +247,8 @@ namespace UI {
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = Map::M_MAPPER_BIGROCKS;
                 DAT_GameSynchronyState.DAT_GameCommandParam3
-                    = DAT_TileMapState.rockFlagStartNumber + DAT_TileMapState.unknownBrushRelated * 4;
-                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
+                    = DAT_TileMapState.rockFlagStartNumber + DAT_TileMapState.rockSizeIndex * 4;
+                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_ROCK_OR_TREE);
                 ++DAT_TileMapState.rockFlagStartNumber;
                 if ((int)DAT_TileMapState.rockFlagStartNumber >= 4) {
                     DAT_TileMapState.rockFlagStartNumber = 0;
@@ -267,7 +267,7 @@ namespace UI {
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_TileMapState.editorActiveBrush;
                 DAT_GameSynchronyState.DAT_GameCommandParam3 = Map::LogicHelpers::L_NONE;
-                DAT_GameSynchronyState.DAT_GameCommandParam4 = Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+                DAT_GameSynchronyState.DAT_GameCommandParam4 = Map::LogicHelpers::L2_STONES_OR_DUNES;
                 DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SET_TERRAIN);
                 return;
             // param 4 is the river's kind: 0 river, 16 foam, 32 ripple; a ripple takes the brush size 1 (a ripple
@@ -383,14 +383,14 @@ namespace UI {
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = Map::M_MAPPER_TREE_OLIVE;
                 DAT_GameSynchronyState.DAT_GameCommandParam3 = 0;
-                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
+                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_ROCK_OR_TREE);
                 return;
             case Map::M_MAPPER_TREE_DATE:
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = Map::M_MAPPER_TREE_DATE;
                 DAT_GameSynchronyState.DAT_GameCommandParam3 = 0;
-                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
+                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_ROCK_OR_TREE);
                 return;
             case Map::M_MAPPER_SHRUB_NEEDLE_PALM_A:
             case Map::M_MAPPER_SHRUB_NEEDLE_PALM_B:
@@ -410,21 +410,21 @@ namespace UI {
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_TileMapState.currentMapperCommand;
                 DAT_GameSynchronyState.DAT_GameCommandParam3 = 0;
-                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
+                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_ROCK_OR_TREE);
                 return;
             case Map::M_MAPPER_TREE_COCONUT:
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = Map::M_MAPPER_TREE_COCONUT;
                 DAT_GameSynchronyState.DAT_GameCommandParam3 = 0;
-                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
+                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_ROCK_OR_TREE);
                 return;
             case Map::M_MAPPER_TREE_CHERRY:
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = Map::M_MAPPER_TREE_CHERRY;
                 DAT_GameSynchronyState.DAT_GameCommandParam3 = 0;
-                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
+                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_ROCK_OR_TREE);
                 return;
             case Map::M_MAPPER_DEER:
             case Map::M_MAPPER_LION:
@@ -442,7 +442,7 @@ namespace UI {
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_TileMapState.editorActiveBrush;
                 DAT_GameSynchronyState.DAT_GameCommandParam3 = Map::LogicHelpers::L_NONE;
-                DAT_GameSynchronyState.DAT_GameCommandParam4 = Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+                DAT_GameSynchronyState.DAT_GameCommandParam4 = Map::LogicHelpers::L2_STONES_OR_DUNES;
                 DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SET_TERRAIN);
                 return;
             // stored as -128: the thick scrub's 128 as a signed char

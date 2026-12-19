@@ -22,8 +22,8 @@ namespace AI {
                 return;
             }
             int const localPlayer = DAT_GameSynchronyState.currentPlayerSlotID;
-            DAT_GameCore.numOfAIsWithCastleUnk = 0;
-            for (int aiIndex = 0; aiIndex < countof(DAT_GameCore.arrayOfLordIdsWithAIVsUnk); ++aiIndex) {
+            DAT_GameCore.numberOfAIsWithAIV = 0;
+            for (int aiIndex = 0; aiIndex < countof(DAT_GameCore.aiIDsWithAIV); ++aiIndex) {
                 // the original walks this entry with its own pointer next to the received array
                 int const* const availability = &this->aivFileAvailabilityPerAIArray[aiIndex];
                 BOOLEnum available = TRUE;
@@ -51,8 +51,8 @@ namespace AI {
                     }
                 }
                 if (available) {
-                    DAT_GameCore.arrayOfLordIdsWithAIVsUnk[DAT_GameCore.numOfAIsWithCastleUnk] = aiIndex + 1;
-                    ++DAT_GameCore.numOfAIsWithCastleUnk;
+                    DAT_GameCore.aiIDsWithAIV[DAT_GameCore.numberOfAIsWithAIV] = aiIndex + 1;
+                    ++DAT_GameCore.numberOfAIsWithAIV;
                 }
             }
 
@@ -66,8 +66,8 @@ namespace AI {
                 int const& ai = DAT_GameSynchronyState.currentAIArray[player];
                 int const aiID = ai;
                 BOOLEnum hasAIV = FALSE;
-                for (int i = 0; i < DAT_GameCore.numOfAIsWithCastleUnk; ++i) {
-                    if (aiID == DAT_GameCore.arrayOfLordIdsWithAIVsUnk[i]) {
+                for (int i = 0; i < DAT_GameCore.numberOfAIsWithAIV; ++i) {
+                    if (aiID == DAT_GameCore.aiIDsWithAIV[i]) {
                         hasAIV = TRUE;
                         break;
                     }
@@ -88,14 +88,14 @@ namespace AI {
 
             // switch between the small and the extended AI selection
             if (DAT_MenuModalComposition1.activeModalDialogID == UI::Enums::MMT_BASIC_AI_LORD_SELECT) {
-                if (DAT_GameCore.numOfAIsWithCastleUnk > 8) {
+                if (DAT_GameCore.numberOfAIsWithAIV > 8) {
                     OpenSHC::UI::MenuItems::AiLordSelect::ClearLobbyHoveredAI();
                     DAT_MenuModalComposition1.setExtraActiveModalDialog(UI::Enums::MMT_EXTENDED_AI_LORD_SELECT,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 4,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 205);
                 }
             } else if (DAT_MenuModalComposition1.activeModalDialogID == UI::Enums::MMT_EXTENDED_AI_LORD_SELECT
-                && DAT_GameCore.numOfAIsWithCastleUnk <= 8) {
+                && DAT_GameCore.numberOfAIsWithAIV <= 8) {
                 OpenSHC::UI::MenuItems::AiLordSelect::ClearLobbyHoveredAI();
                 DAT_MenuModalComposition1.setExtraActiveModalDialog(UI::Enums::MMT_BASIC_AI_LORD_SELECT,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 4,
@@ -105,11 +105,11 @@ namespace AI {
         }
 
         // single player
-        DAT_GameCore.numOfAIsWithCastleUnk = this->numberOfAIsWithAIV;
+        DAT_GameCore.numberOfAIsWithAIV = this->numberOfAIsWithAIV;
         int count = 0;
-        for (int aiIndex = 0; aiIndex < countof(DAT_GameCore.arrayOfLordIdsWithAIVsUnk); ++aiIndex) {
+        for (int aiIndex = 0; aiIndex < countof(DAT_GameCore.aiIDsWithAIV); ++aiIndex) {
             if (this->aivFileAvailabilityPerAIArray[aiIndex] != 0) {
-                DAT_GameCore.arrayOfLordIdsWithAIVsUnk[count] = aiIndex + 1;
+                DAT_GameCore.aiIDsWithAIV[count] = aiIndex + 1;
                 ++count;
             }
         }

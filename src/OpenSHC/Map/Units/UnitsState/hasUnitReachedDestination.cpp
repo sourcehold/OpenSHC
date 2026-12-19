@@ -15,10 +15,10 @@ namespace Map {
                 return FALSE;
             }
             if (this->units[unitID].climbDataID != 0) {
-                if (this->units[unitID].destinationX_2Unk != this->units[unitID].x) {
+                if (this->units[unitID].requestedDestinationX != this->units[unitID].x) {
                     return FALSE;
                 }
-                if (this->units[unitID].destinationY_2Unk != this->units[unitID].y) {
+                if (this->units[unitID].requestedDestinationY != this->units[unitID].y) {
                     return FALSE;
                 }
             }

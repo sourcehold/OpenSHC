@@ -32,7 +32,7 @@ namespace Text {
 
         int loadedGraphics[4] = { 0, 0, 0, 0 };
         this->customHelpTextLength = 0;
-        DAT_LowLevelMemory.fillMemory_ByteValue(40000, NULL, this->DAT_PointerToTemporaryTextMemory);
+        DAT_LowLevelMemory.fillMemory_ByteValue(40000, NULL, this->helpTextBuffer);
         filePointer[0] = this->readCrusaderHelpHlp(DAT_UserHelpDefinedData.HelpSections[currentHelpSectionID]);
         if (!filePointer[0]) {
             return;
@@ -96,28 +96,24 @@ namespace Text {
                                 if (picId) {
                                     if (OS::__wtol(picId) < loadedGraphics[_filePointerIndex]) {
                                         if (graphicIndexes[_filePointerIndex][OS::__wtol(picId)] != -1) {
-                                            this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_PIC;
-                                            this->DAT_PointerToTemporaryTextMemory[textMemIndex++]
+                                            this->helpTextBuffer[textMemIndex++] = Enums::HTT_PIC;
+                                            this->helpTextBuffer[textMemIndex++]
                                                 = graphicIndexes[_filePointerIndex][OS::__wtol(picId)];
                                             wchar_t* picPosition = this->parseHLPPart(filePointer[_filePointerIndex]);
                                             if (!picPosition) {
                                                 closeFile = TRUE;
                                             } else {
                                                 if (!OS::__wcsicmp(u_left_005a5714, picPosition)) {
-                                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++]
-                                                        = Enums::HTPPT_LEFT;
+                                                    this->helpTextBuffer[textMemIndex++] = Enums::HTPPT_LEFT;
                                                 } else if (!OS::__wcsicmp(u_right_005a5708, picPosition)) {
-                                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++]
-                                                        = Enums::HTPPT_RIGHT;
+                                                    this->helpTextBuffer[textMemIndex++] = Enums::HTPPT_RIGHT;
                                                 } else if (!OS::__wcsicmp(u_centre_005a56f8, picPosition)) {
-                                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++]
-                                                        = Enums::HTPPT_CENTRE;
+                                                    this->helpTextBuffer[textMemIndex++] = Enums::HTPPT_CENTRE;
                                                 } else if (!OS::__wcsicmp(u_here_005a56ec, picPosition)) {
-                                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++]
-                                                        = Enums::HTPPT_HERE;
+                                                    this->helpTextBuffer[textMemIndex++] = Enums::HTPPT_HERE;
                                                 }
                                             }
-                                            this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_PIC;
+                                            this->helpTextBuffer[textMemIndex++] = Enums::HTT_PIC;
                                             continue;
                                         }
                                     }
@@ -132,9 +128,9 @@ namespace Text {
                             if (bodyActive) {
                                 wchar_t* fontId = this->parseHLPPart(filePointer[_filePointerIndex]);
                                 if (fontId) {
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_FONT;
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = (short)OS::__wtol(fontId);
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_FONT;
+                                    this->helpTextBuffer[textMemIndex++] = Enums::HTT_FONT;
+                                    this->helpTextBuffer[textMemIndex++] = (short)OS::__wtol(fontId);
+                                    this->helpTextBuffer[textMemIndex++] = Enums::HTT_FONT;
                                     continue;
                                 }
                             }
@@ -143,9 +139,9 @@ namespace Text {
                             if (bodyActive) {
                                 wchar_t* colorId = this->parseHLPPart(filePointer[_filePointerIndex]);
                                 if (colorId) {
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_COLOUR;
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = (short)OS::__wtol(colorId);
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_COLOUR;
+                                    this->helpTextBuffer[textMemIndex++] = Enums::HTT_COLOUR;
+                                    this->helpTextBuffer[textMemIndex++] = (short)OS::__wtol(colorId);
+                                    this->helpTextBuffer[textMemIndex++] = Enums::HTT_COLOUR;
                                     continue;
                                 }
                             }
@@ -154,10 +150,9 @@ namespace Text {
                             if (bodyActive) {
                                 wchar_t* linkColorId = this->parseHLPPart(filePointer[_filePointerIndex]);
                                 if (linkColorId) {
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_LINKCOLOUR;
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++]
-                                        = (short)OS::__wtol(linkColorId);
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_LINKCOLOUR;
+                                    this->helpTextBuffer[textMemIndex++] = Enums::HTT_LINKCOLOUR;
+                                    this->helpTextBuffer[textMemIndex++] = (short)OS::__wtol(linkColorId);
+                                    this->helpTextBuffer[textMemIndex++] = Enums::HTT_LINKCOLOUR;
                                     continue;
                                 }
                             }
@@ -169,34 +164,34 @@ namespace Text {
                                     char linkNameChars[1000];
                                     DAT_WideCharMultiByteState.wideCharToMultiByteComplete(linkNameChars, linkName);
                                     int const helpSectionIndex = this->findOrAddHelpSectionName(linkNameChars);
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_LINK;
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = helpSectionIndex;
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_LINK;
+                                    this->helpTextBuffer[textMemIndex++] = Enums::HTT_LINK;
+                                    this->helpTextBuffer[textMemIndex++] = helpSectionIndex;
+                                    this->helpTextBuffer[textMemIndex++] = Enums::HTT_LINK;
                                     continue;
                                 }
                             }
 
                         } else if (!OS::__wcsicmp(u__link_005a56a0, hlpTag)) {
                             if (bodyActive) {
-                                this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_ENDLINK;
+                                this->helpTextBuffer[textMemIndex++] = Enums::HTT_ENDLINK;
                                 continue;
                             }
 
                         } else if (!OS::__wcsicmp(u_newparagraph_005a5684, hlpTag)) {
                             if (bodyActive) {
-                                this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_NEWPARAGRAPH;
+                                this->helpTextBuffer[textMemIndex++] = Enums::HTT_NEWPARAGRAPH;
                                 continue;
                             }
 
                         } else if (!OS::__wcsicmp(u_centre_005a56f8, hlpTag)) {
                             if (bodyActive) {
-                                this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_CENTRE;
+                                this->helpTextBuffer[textMemIndex++] = Enums::HTT_CENTRE;
                                 continue;
                             }
 
                         } else if (!OS::__wcsicmp(u__centre_005a5674, hlpTag)) {
                             if (bodyActive) {
-                                this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_ENDCENTRE;
+                                this->helpTextBuffer[textMemIndex++] = Enums::HTT_ENDCENTRE;
                                 continue;
                             }
 
@@ -207,9 +202,9 @@ namespace Text {
                                     char soundNameChars[1000];
                                     DAT_WideCharMultiByteState.wideCharToMultiByteComplete(soundNameChars, soundName);
                                     int const soundIndex = this->findOrAddSoundName(soundNameChars);
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_SOUND;
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = soundIndex;
-                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_SOUND;
+                                    this->helpTextBuffer[textMemIndex++] = Enums::HTT_SOUND;
+                                    this->helpTextBuffer[textMemIndex++] = soundIndex;
+                                    this->helpTextBuffer[textMemIndex++] = Enums::HTT_SOUND;
                                     continue;
                                 }
                             }
@@ -223,9 +218,9 @@ namespace Text {
                                         DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
                                             includeNameChars, includeName);
                                         int const helpSectionIndex = this->findOrAddHelpSectionName(includeNameChars);
-                                        this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_INCLUDE;
-                                        this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = helpSectionIndex;
-                                        this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_INCLUDE;
+                                        this->helpTextBuffer[textMemIndex++] = Enums::HTT_INCLUDE;
+                                        this->helpTextBuffer[textMemIndex++] = helpSectionIndex;
+                                        this->helpTextBuffer[textMemIndex++] = Enums::HTT_INCLUDE;
                                         continue;
                                     }
                                 } else {
@@ -259,19 +254,17 @@ namespace Text {
                                             while (this->intArray1[textIndex][i]) {
                                                 wchar_t const ch = this->intArray1[textIndex][i++];
                                                 if (ch == L'\n') {
-                                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++]
-                                                        = Enums::HTT_NEWPARAGRAPH;
+                                                    this->helpTextBuffer[textMemIndex++] = Enums::HTT_NEWPARAGRAPH;
                                                 } else if (ch >= L' ') {
-                                                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = ch;
+                                                    this->helpTextBuffer[textMemIndex++] = ch;
                                                 }
                                             }
                                         }
 
                                     } else {
-                                        this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_STRING;
-                                        this->DAT_PointerToTemporaryTextMemory[textMemIndex++]
-                                            = (short)OS::__wtol(stringId);
-                                        this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_STRING;
+                                        this->helpTextBuffer[textMemIndex++] = Enums::HTT_STRING;
+                                        this->helpTextBuffer[textMemIndex++] = (short)OS::__wtol(stringId);
+                                        this->helpTextBuffer[textMemIndex++] = Enums::HTT_STRING;
                                     }
                                     continue;
                                 }
@@ -306,7 +299,7 @@ namespace Text {
                 }
 
                 if (bodyActive) {
-                    this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = _wchar;
+                    this->helpTextBuffer[textMemIndex++] = _wchar;
                 }
             };
 

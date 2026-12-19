@@ -15,8 +15,8 @@ namespace Audio {
     // FUNCTION: STRONGHOLDCRUSADER 0x00471720
     void MissingResourceState::playResourceLackSFX(int resourceTextElement, ResourceLackSFX resourceType)
     {
-        UI::DisplayElements::ActivateGameSpeedAndResourceLackDisplayElementUnk(
-            (UI::Enums::DisplayElementID)(resourceTextElement + UI::Enums::DEID_IN_GAME_CHAT_Unk), resourceType, 5000);
+        UI::DisplayElements::ShowDisplayElementForDuration(
+            (UI::Enums::DisplayElementID)(resourceTextElement + UI::Enums::DEID_IN_GAME_CHAT), resourceType, 5000);
         if (DAT_SoundSystemState.shouldSoundXNotBePlaying()) {
             return;
         }
@@ -36,7 +36,7 @@ namespace Audio {
         case SFX::RLSFX_GOLD:
             DAT_SFXState.playSpeechSFX((SFX::SpeechEffectID)(_randomIndex + SFX::SEID_RESOURCE_NEED16));
             break;
-        case SFX::RLSFX_PARTIAL_STONEUnk:
+        case SFX::RLSFX_WOOD_AND_STONE:
             DAT_SFXState.playSpeechSFX(SFX::SEID_RESOURCE_NEED20);
             break;
         case SFX::RLSFX_WOOD:

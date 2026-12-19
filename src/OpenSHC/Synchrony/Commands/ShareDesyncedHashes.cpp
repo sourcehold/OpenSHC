@@ -246,8 +246,7 @@ namespace Synchrony {
                     OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             }
             if (DAT_GameSynchronyState.isHost) {
-                DAT_GameSynchronyState.receivedSyncStatusByPlayerUnk[DAT_GameSynchronyState.protocolInvokerPlayerID]
-                    = 1;
+                DAT_GameSynchronyState.resyncStagePerPlayer[DAT_GameSynchronyState.protocolInvokerPlayerID] = 1;
                 DAT_GameSynchronyState.announcementReceivedBool = TRUE;
                 DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();
             }

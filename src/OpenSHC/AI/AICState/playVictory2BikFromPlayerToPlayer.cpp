@@ -27,11 +27,11 @@ namespace AI {
         if (DAT_UnitsState.getAliveLordForPlayer(playerID) == 0) {
             return;
         }
-        if (DAT_GameState.playerDataArray[targetPlayerID].someAiCountdown4 != 0) {
+        if (DAT_GameState.playerDataArray[targetPlayerID].victory2BikCooldown != 0) {
             return;
         }
 
-        DAT_GameState.playerDataArray[targetPlayerID].someAiCountdown4 = 48;
+        DAT_GameState.playerDataArray[targetPlayerID].victory2BikCooldown = 48;
         if (playerID != DAT_GameSynchronyState.currentPlayerSlotID) {
             return;
         }

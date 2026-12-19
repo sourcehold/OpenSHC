@@ -34,7 +34,7 @@ namespace UI {
         {
             DAT_ButtonUnknownZero = TRUE;
             DAT_StopHandlingMenuItems = 0;
-            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk && button != 10 && button != 12 && button != 13
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP && button != 10 && button != 12 && button != 13
                 && button != -3 && button != -4 && button != -1) {
                 return;
             }
@@ -49,13 +49,13 @@ namespace UI {
                 if ((DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CAMPAIGN_MISSION
                         || DAT_GameCore.missionNumber1to20 <= 3)
                     && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
-                    && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk) {
+                    && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP) {
                     return;
                 }
                 if (DAT_GameCore.mapU4Int1) {
                     return;
                 }
-                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
                     return;
                 }
                 if (DAT_GameCore.gameSuspended == 1) {
@@ -65,13 +65,15 @@ namespace UI {
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // a call for each colour: the original pushes the colour inside each arm
                 if (DAT_ButtonCurrentlyInteracting) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 24, DAT_ButtonX + 10,
-                        DAT_ButtonY + 8, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 24,
+                        DAT_ButtonX + 10, DAT_ButtonY + 8, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 } else {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 24, DAT_ButtonX + 10,
-                        DAT_ButtonY + 8, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 24,
+                        DAT_ButtonX + 10, DAT_ButtonY + 8, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                 }
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS,
                     DAT_GameState.mapAndTime.difficulty + 19, DAT_ButtonX + DAT_ButtonW - 10, DAT_ButtonY + 8,
                     OpenSHC::Text::TTA_RIGHT, OpenSHC::Rendering::Colors::COL_00FF00, 18, FALSE);
                 return;
@@ -90,18 +92,18 @@ namespace UI {
                 DAT_ButtonUnknownZero = FALSE;
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 if (DAT_ButtonCurrentlyInteracting) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MISSION_BUTTONS, 10,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MISSION_BUTTONS, 10,
                         DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 } else {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MISSION_BUTTONS, 10,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MISSION_BUTTONS, 10,
                         DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                 }
                 return;
             }
             if (button == -3) {
-                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk) {
+                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP) {
                     return;
                 }
                 if (DAT_GameCore.gameSuspended != 1) {
@@ -110,18 +112,18 @@ namespace UI {
                 DAT_ButtonUnknownZero = FALSE;
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 if (DAT_ButtonCurrentlyInteracting) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MISSION_BUTTONS, 11,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MISSION_BUTTONS, 11,
                         DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 } else {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MISSION_BUTTONS, 11,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MISSION_BUTTONS, 11,
                         DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                 }
                 return;
             }
             if (button == -4) {
-                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk) {
+                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP) {
                     return;
                 }
                 if (INT_00ed27c4 <= 1) {
@@ -130,11 +132,11 @@ namespace UI {
                 DAT_ButtonUnknownZero = FALSE;
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 if (DAT_ButtonCurrentlyInteracting) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 10,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 10,
                         DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 } else {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 10,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 10,
                         DAT_ButtonX + DAT_ButtonW / 2, DAT_ButtonY + 8, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                 }
@@ -147,7 +149,7 @@ namespace UI {
                 if (button == 11) {
                     return;
                 }
-                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk && DAT_GameCore.gameSuspended == 1) {
+                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP && DAT_GameCore.gameSuspended == 1) {
                     if (button == 12) {
                         return;
                     }

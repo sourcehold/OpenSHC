@@ -32,11 +32,11 @@ namespace Synchrony {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.currentPlayerSlotID,
                 sizeof(DAT_GameSynchronyState.currentPlayerSlotID), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.lordIconUnk,
-                sizeof(DAT_GameCore.lordIconUnk), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.lordIcon,
+                sizeof(DAT_GameCore.lordIcon), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.selectedLordTypeUnk,
-                sizeof(DAT_GameCore.selectedLordTypeUnk), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.selectedLordType,
+                sizeof(DAT_GameCore.selectedLordType), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             DAT_WideCharMultiByteState.multiByteToWideCharWithSize(
                 wideName, DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_ZERO), 250);

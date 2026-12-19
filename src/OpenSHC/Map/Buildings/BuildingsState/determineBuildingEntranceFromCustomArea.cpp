@@ -37,7 +37,7 @@ namespace Map {
             // Tiles that cannot hold an entrance
             enum {
                 BLOCKING_LOGIC = LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING
-                    | LogicHelpers::L_TREE | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                    | LogicHelpers::L_TREE | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON
                     | LogicHelpers::L_KEEP_NON_MANOR_HOUSE | LogicHelpers::L_MOAT
             };
             int const playerID = this->buildings[buildingID].owner;
@@ -60,7 +60,7 @@ namespace Map {
             }
             this->buildings[buildingID].buildingEntryX = 0;
             this->buildings[buildingID].buildingEntryY = 0;
-            int const height = this->buildings[buildingID].terrainHeightUnk;
+            int const height = this->buildings[buildingID].terrainHeight;
 
             // Tiles next to the building.
             // Matching note: the three searches share one counter; a counter per for loop changes the stack slots
@@ -97,7 +97,7 @@ namespace Map {
             // Tiles one step further away (the original reuses the tile count variable)
             tileCount = DAT_BuildingDefinedData.BuildingAccessibleTilesCountForOneLarger[size];
             for (tries = 0; tries < tileCount; ++tries) {
-                this->setupNextCandidateLocationComputeOffsets2(size, 1, index, 0);
+                this->computePerimeterTileOffset(size, 1, index, 0);
                 int const tileY = this->buildings[buildingID].y - param_3 + this->DAT_TempYOffset;
                 int const tileX = this->buildings[buildingID].x - param_3 + this->DAT_TempXOffset;
                 int const tile = DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + tileX;
@@ -112,7 +112,8 @@ namespace Map {
                         || DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                playerID, areaFrom, DAT_TileMapState.PathConnectionLayer[tile], 0)
                             != 0
-                        || DAT_BuildingDefinedData.ABuildingTypeValueArray[this->buildings[buildingID].buildingType])
+                        || DAT_BuildingDefinedData
+                            .BuildingExemptFromReachabilityCheck[this->buildings[buildingID].buildingType])
                     && ++found >= param_2) {
                     this->buildings[buildingID].buildingEntryX
                         = this->DAT_TempXOffset - param_3 + this->buildings[buildingID].x;

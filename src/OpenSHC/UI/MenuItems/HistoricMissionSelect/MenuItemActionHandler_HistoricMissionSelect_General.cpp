@@ -50,7 +50,7 @@ namespace UI {
                 startMission:
                     --DAT_GameCore.missionNumber1to20;
                     DAT_GameCore.gameMode_2 = OpenSHC::Game::GM_CAMPAIGN_MISSION;
-                    DAT_GameCore.field_0x74 = 1;
+                    DAT_GameCore.isMissionSelectedFromMenu = 1;
                     DAT_GameCore.incrementMissionProgress();
                     return;
                 }

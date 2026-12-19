@@ -51,7 +51,7 @@ namespace UI {
                 }
                 // The flag is tested twice (one if/else holding the texts: quick_diff 0.9481 -> 0.6994)
                 BOOLEnum const disabled
-                    = DAT_PathFindingState.isEnemyTooCloseUnk(DAT_BuildingsState.buildings[buildingID].owner,
+                    = DAT_PathFindingState.isEnemyUnitWithinDistance(DAT_BuildingsState.buildings[buildingID].owner,
                           DAT_BuildingsState.buildings[buildingID].x, DAT_BuildingsState.buildings[buildingID].y,
                           requiredDistance)
                     || notDamaged;

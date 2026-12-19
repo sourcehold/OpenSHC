@@ -50,7 +50,7 @@ namespace UI {
                 switch (requestedResource) {
                 case RT_IRON:
                 case RT_GOLD:
-                    DAT_SFXState.setUpSFXToPlayUnk(Audio::SFX::SEID_IRON_DEPOSIT);
+                    DAT_SFXState.scheduleSFX(Audio::SFX::SEID_IRON_DEPOSIT);
                     break;
                 case RT_BOW:
                 case RT_CROSSBOW:
@@ -60,10 +60,10 @@ namespace UI {
                 case RT_SWORD:
                 case RT_LEATHERARMOR:
                 case RT_IRONARMOR:
-                    DAT_SFXState.setUpSFXToPlayUnk(Audio::SFX::SEID_SWORD_DEPOSIT);
+                    DAT_SFXState.scheduleSFX(Audio::SFX::SEID_SWORD_DEPOSIT);
                     break;
                 default:
-                    DAT_SFXState.setUpSFXToPlayUnk(Audio::SFX::SEID_FLOUR_DEPOSIT);
+                    DAT_SFXState.scheduleSFX(Audio::SFX::SEID_FLOUR_DEPOSIT);
                     break;
                 }
             }

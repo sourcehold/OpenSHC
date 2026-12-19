@@ -23,7 +23,7 @@ namespace Map {
             if (_climbDataID == 200) {
                 return FALSE;
             }
-            if (DAT_PathFindingState.climbData[_climbDataID].climbDataRelated != this->units[unitID].climbDataRelated) {
+            if (DAT_PathFindingState.climbData[_climbDataID].uid != this->units[unitID].climbDataUID) {
                 this->units[unitID].climbDataID = 0;
                 return FALSE;
             }
@@ -42,7 +42,7 @@ namespace Map {
                 short _climbDirection = this->units[unitID].climbDirection;
                 this->units[unitID].facingDirection = this->units[_ladderUnitID].facingDirection;
                 this->units[unitID].usingTeleport = DAT_PathFindingState.climbData[_climbDataID].type;
-                this->units[unitID].field_0x35c = 0;
+                this->units[unitID].ladderStepProgress = 0;
                 this->units[unitID].climbingState = 0;
                 if (_climbDirection == 0) {
                     this->units[unitID].climbingDirection = 0;
@@ -52,25 +52,25 @@ namespace Map {
                 if (this->units[unitID].climbingDirection == 1) {
                     this->units[unitID].terrainOrClimbHeight -= 40;
                 }
-                this->units[unitID].unknownStateCopyClimbRelated = this->units[unitID].state.generic;
+                this->units[unitID].stateBeforeClimbing = this->units[unitID].state.generic;
                 this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_CLIMBING_LADDER;
                 this->units[unitID].animationCycleNumber = 0;
             } else if (DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_7Unk) {
                 this->exitLadder(unitID);
                 this->setDestinationForUnit(
-                    unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
+                    unitID, this->units[unitID].requestedDestinationX, this->units[unitID].requestedDestinationY, 0);
                 this->changeDestinationByLeftover(unitID);
             } else if (DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_6Unk) {
                 this->exitLadder(unitID);
                 this->setDestinationForUnit(
-                    unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
+                    unitID, this->units[unitID].requestedDestinationX, this->units[unitID].requestedDestinationY, 0);
                 this->changeDestinationByLeftover(unitID);
             } else if (DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_5Unk
-                || DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_4Unk
-                || DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_3Unk) {
+                || DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_GATEHOUSE_SMALL
+                || DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_GATEHOUSE_LARGE) {
                 this->exitLadder(unitID);
                 this->setDestinationForUnit(
-                    unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
+                    unitID, this->units[unitID].requestedDestinationX, this->units[unitID].requestedDestinationY, 0);
                 this->changeDestinationByLeftover(unitID);
             }
             if (this->units[unitID].climbDirection == 0) {

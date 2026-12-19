@@ -72,7 +72,7 @@ namespace Synchrony {
         int scrollBarIndex; // 0x000000E4 length: 4
         GUID* DPLAY_SessionGUIDs[50]; // 0x000000E8 length: 200
         WCHAR* DPLAY_SessionNames[50]; // 0x000001B0 length: 200
-        bool unkEnumerationRelatedBool; // 0x00000278 length: 1
+        bool isEnumeratingSessions; // 0x00000278 length: 1
         undefined1 padding_0x279[3]; // 0x00000279 length: 3
         IDirectPlay4* DPLAYX_4A; // 0x0000027C length: 4
         IDirectPlayLobby3* DPLAYX_LOBBY; // 0x00000280 length: 4
@@ -97,7 +97,7 @@ namespace Synchrony {
         DPID DPLAYX_PlayerHandle; // 0x000006A4 length: 4
         int currentPlayerFullIDArray[9]; // 0x000006A8 length: 36
         int DAT_CurrentPlayerFullIDArray2[9]; // 0x000006CC length: 36
-        int somePlayerRelatedArray[9]; // 0x000006F0 length: 36
+        int isSlotClaimed[9]; // 0x000006F0 length: 36
         int currentAIArray[9]; // 0x00000714 length: 36
         int aiVariationArray[9]; // 0x00000738 length: 36
         int field_0x75c[9]; // 0x0000075C length: 36
@@ -110,7 +110,7 @@ namespace Synchrony {
         WCHAR DPLAYX_SessionName[250]; // 0x0000089A length: 500
         WCHAR DPLAY_PlayerShortName[125]; // 0x00000A8E length: 250
         int packetsReceived; // 0x00000B88 length: 4
-        int transmissionCounterUnk; // 0x00000B8C length: 4
+        int packetsTransmitted; // 0x00000B8C length: 4
         undefined4 lateCommandPenalty; // 0x00000B90 length: 4
         undefined4 DAT_GameHalted; // 0x00000B94 length: 4
         int syncStatus; // 0x00000B98 length: 4
@@ -118,15 +118,15 @@ namespace Synchrony {
         undefined4 field_0xba0; // 0x00000BA0 length: 4
         undefined4 field_0xba4; // 0x00000BA4 length: 4
         int resyncPacketBudget; // 0x00000BA8 length: 4
-        undefined4 somePacketSubTypeUnk; // 0x00000BAC length: 4
+        undefined4 resyncResumeCategory; // 0x00000BAC length: 4
         undefined4 resyncResumeOuterIndex; // 0x00000BB0 length: 4
         undefined4 resyncResumeInnerIndex; // 0x00000BB4 length: 4
         int syncRelatedStatusArray[9]; // 0x00000BB8 length: 36
         undefined4 resyncTransferTotalSize; // 0x00000BDC length: 4
         undefined4 currentPacketTotalSize; // 0x00000BE0 length: 4
         undefined4 lastAutoSaveTime; // 0x00000BE4 length: 4
-        undefined4 field_0xbe8; // 0x00000BE8 length: 4
-        undefined4 flag_0xbec; // 0x00000BEC length: 4
+        undefined4 syncCheckStartTime; // 0x00000BE8 length: 4
+        undefined4 isDesyncDetected; // 0x00000BEC length: 4
         undefined4 field_0xbf0; // 0x00000BF0 length: 4
         SplinterTypeInt splinterType; // 0x00000BF4 length: 4
         int totalSplitDataItems; // 0x00000BF8 length: 4
@@ -156,16 +156,16 @@ namespace Synchrony {
         int firstSplitPitchDitch; // 0x00000C5C length: 4
         int firstSplitZone; // 0x00000C60 length: 4
         undefined1 padding_0xc64[8]; // 0x00000C64 length: 8
-        undefined4 quitGameVoteRelated; // 0x00000C6C length: 4
+        undefined4 quitGameVoteState; // 0x00000C6C length: 4
         int quitGameVoteArray[9]; // 0x00000C70 length: 36
         int quitGameVoteRequestTime; // 0x00000C94 length: 4
         int announcementReceivedByPlayer[9]; // 0x00000C98 length: 36
-        undefined4 saveRelated; // 0x00000CBC length: 4
-        undefined4 shouldSendAnnouncementUnk; // 0x00000CC0 length: 4
+        undefined4 isSaveInProgress; // 0x00000CBC length: 4
+        undefined4 isAnnouncementPending; // 0x00000CC0 length: 4
         BOOLEnum announcementReceivedBool; // 0x00000CC4 length: 4
         undefined4 announcementReceiveTime; // 0x00000CC8 length: 4
-        undefined4 laggingPlayerIDUnk; // 0x00000CCC length: 4
-        undefined4 DAT_SomeTime; // 0x00000CD0 length: 4
+        undefined4 laggingPlayerID; // 0x00000CCC length: 4
+        undefined4 lagNotificationTime; // 0x00000CD0 length: 4
         undefined4 lagNotificationCode; // 0x00000CD4 length: 4
         PacketUnion DPLAY_ReceiveData; // 0x00000CD8 length: 61000
         byte DAT_PacketDecodingDestination[61100]; // 0x0000FB20 length: 61100
@@ -190,7 +190,7 @@ namespace Synchrony {
         undefined4 DAT_GameCommandParam3; // 0x0007A85C length: 4
         undefined4 DAT_GameCommandParam4; // 0x0007A860 length: 4
         undefined4 DAT_GameCommandParam5; // 0x0007A864 length: 4
-        int receivedMatchTimesTrackerUnk; // 0x0007A868 length: 4
+        int commandDelayDecayCounter; // 0x0007A868 length: 4
         int clTimeDiff; // 0x0007A86C length: 4
         int syncRelatedCountdown; // 0x0007A870 length: 4
         int matchTimes[9]; // 0x0007A874 length: 36
@@ -199,17 +199,17 @@ namespace Synchrony {
         HashContainer HASH_PartialHashPerPlayer; // 0x0007A8E0 length: 432
         int DAT_MultiplayerGameVersions[9]; // 0x0007AA90 length: 36
         BOOLEnum isIncludedPlayer[9]; // 0x0007AAB4 length: 36
-        BOOLEnum flag_0x7aad8; // 0x0007AAD8 length: 4
+        BOOLEnum gameVersionsMatch; // 0x0007AAD8 length: 4
         byte sharedDesyncFlags[14]; // 0x0007AADC length: 14
         undefined1 padding_0x7aaea[2]; // 0x0007AAEA length: 2
         ConnectionLagInfo connectionLagInfoArray[9]; // 0x0007AAEC length: 324
         undefined1 syncPacketType; // 0x0007AC30 length: 1
-        undefined1 syncRelatedCounter; // 0x0007AC31 length: 1
-        undefined1 syncRelated2; // 0x0007AC32 length: 1
+        undefined1 syncPacketPingCounter; // 0x0007AC31 length: 1
+        undefined1 pingCounter; // 0x0007AC32 length: 1
         undefined1 padding_0x7ac33[1]; // 0x0007AC33 length: 1
         int historicalLagInfoPerPlayer[9][100][2]; // 0x0007AC34 length: 7200
-        int counter; // 0x0007C854 length: 4
-        int limit; // 0x0007C858 length: 4
+        int latencyHistoryIndex; // 0x0007C854 length: 4
+        int latencyHistoryLength; // 0x0007C858 length: 4
         int HASH_Units[9][2500]; // 0x0007C85C length: 90000
         int HASH_Buildings[9][2000]; // 0x000927EC length: 72000
         int HASH_Trees[9][2000]; // 0x000A412C length: 72000
@@ -224,8 +224,8 @@ namespace Synchrony {
         int HASH_Unknown2[9][40]; // 0x00100868 length: 1440
         int HASH_AIVS[9][9]; // 0x00100E08 length: 324
         int HASH_HeatMaps[9][80]; // 0x00100F4C length: 2880
-        int receivedSyncStatusByPlayerUnk[9]; // 0x00101A8C length: 36
-        int syncStatus10Related[9]; // 0x00101AB0 length: 36
+        int resyncStagePerPlayer[9]; // 0x00101A8C length: 36
+        int partialHashesReceived[9]; // 0x00101AB0 length: 36
         int relativeTickTime; // 0x00101AD4 length: 4
         char receivedChatMessage[250]; // 0x00101AD8 length: 250
         char DAT_ChatMessageArray[20][250]; // 0x00101BD2 length: 5000
@@ -241,9 +241,9 @@ namespace Synchrony {
         char mapName[1000]; // 0x00105834 length: 1000
         char DAT_PlayerNames[9][250]; // 0x00105C1C length: 2250
         char playerNames2[9][250]; // 0x001064E6 length: 2250
-        int DAT_PlayerSlotArraySomeValue[9]; // 0x00106DB0 length: 36
-        int unknownPlayerInfo_01[9]; // 0x00106DD4 length: 36
-        int unknownPlayerInfo_03[9]; // 0x00106DF8 length: 36
+        int isPlayerReady[9]; // 0x00106DB0 length: 36
+        int isSnapshotSlotClaimed[9]; // 0x00106DD4 length: 36
+        int isLeavingGame[9]; // 0x00106DF8 length: 36
         int lobbyStateReceived; // 0x00106E1C length: 4
         int skirmishUnknownSetting1[4]; // 0x00106E20 length: 16
         int skirmishStartGold; // 0x00106E30 length: 4
@@ -259,7 +259,7 @@ namespace Synchrony {
         undefined1 padding_0x106eec[4]; // 0x00106EEC length: 4
         undefined4 skirmishWinCondition; // 0x00106EF0 length: 4
         undefined4 skirmishTroopsCostGold; // 0x00106EF4 length: 4
-        char unknownMapName_01[1004]; // 0x00106EF8 length: 1004
+        char mapNameToReceive[1004]; // 0x00106EF8 length: 1004
         undefined4 skirmishCurrentAdvantageBalance; // 0x001072E4 length: 4
         int field_0x1072e8; // 0x001072E8 length: 4
         int field_0x1072ec; // 0x001072EC length: 4
@@ -270,7 +270,7 @@ namespace Synchrony {
         int DAT_MapSelectionTotalNumber; // 0x00107300 length: 4
         int DAT_MapSelectionRelativeSelected; // 0x00107304 length: 4
         byte unused04[8]; // 0x00107308 length: 8
-        int unknownMapRelatedReceivedDataArray[500]; // 0x00107310 length: 2000
+        int mapAvailabilityArray[500]; // 0x00107310 length: 2000
         int mapPlayerCountArray[500]; // 0x00107AE0 length: 2000
         int mapBalanceArray[500]; // 0x001082B0 length: 2000
         int mapU4Int0_2Array[500]; // 0x00108A80 length: 2000
@@ -278,14 +278,14 @@ namespace Synchrony {
         undefined4 savedMapTimeInTicks; // 0x00109254 length: 4
         undefined4 savedUnitsCRC32Hash; // 0x00109258 length: 4
         undefined1 padding_0x10925c[4]; // 0x0010925C length: 4
-        undefined4 unknownIncrementBy40_01; // 0x00109260 length: 4
+        undefined4 farAheadGameSpeed; // 0x00109260 length: 4
         int DAT_ChatMessageReceiverArray[9]; // 0x00109264 length: 36
         undefined4 DAT_ChatTauntOrMessage; // 0x00109288 length: 4
         undefined4 skirmishPoints; // 0x0010928C length: 4
         dword resyncStartTime; // 0x00109290 length: 4
         int kickedAtTime; // 0x00109294 length: 4
         undefined4 connectionNoticeShown; // 0x00109298 length: 4
-        undefined4 kickDueToLagStatusUnk; // 0x0010929C length: 4
+        undefined4 leaveReason; // 0x0010929C length: 4
         int skirmishAutoSaveEveryMinutes; // 0x001092A0 length: 4
         undefined4 timeSkirmishGameStart; // 0x001092A4 length: 4
         int DAT_MapU4Int2_2; // 0x001092A8 length: 4
@@ -298,10 +298,10 @@ namespace Synchrony {
         undefined4 skirmishNoRushSetting; // 0x001092C4 length: 4
         undefined4 skirmishExtremeMode; // 0x001092C8 length: 4
         undefined4 skirmishExtremeMode2; // 0x001092CC length: 4
-        int unknownPlayerInfoArray_01[9]; // 0x001092D0 length: 36
+        int allianceRequestTime[9]; // 0x001092D0 length: 36
         int DAT_ReceivedAIVFileAvailabilityPerAIArray[9][20]; // 0x001092F4 length: 720
         SkirmishStatistics finalResults; // 0x001095C4 length: 1912
-        char ipRelatedArray[4][20]; // 0x00109D3C length: 80
+        char recentIPAddresses[4][20]; // 0x00109D3C length: 80
         int ipArrayIndex; // 0x00109D8C length: 4
         undefined4 DAT_TwoIfNotHost; // 0x00109D90 length: 4
         undefined4 DAT_MapFileReceivingState; // 0x00109D94 length: 4
@@ -315,12 +315,12 @@ namespace Synchrony {
         int mapSendRequestStatePerPlayer[9]; // 0x00109E20 length: 36
         char DAT_RoundTableOrderArray[9]; // 0x00109E44 length: 9
         char DAT_PlayerGroupArray[9]; // 0x00109E4D length: 9
-        byte playerGroupArray2Unk[9]; // 0x00109E56 length: 9
+        byte savedPlayerGroupArray[9]; // 0x00109E56 length: 9
         byte slotActionPending[9]; // 0x00109E5F length: 9
         char playerPositionsArray[8]; // 0x00109E68 length: 8
         undefined4 protocolInvokerPlayerID; // 0x00109E70 length: 4
         int currentPlayerSlotID; // 0x00109E74 length: 4
-        undefined4 DAT_SomePlayerID; // 0x00109E78 length: 4
+        undefined4 snapshotPlayerSlotID; // 0x00109E78 length: 4
         undefined4 editorPlacementPlayerID; // 0x00109E7C length: 4
         byte field_0x109e80[9]; // 0x00109E80 length: 9
         undefined1 padding_0x109e89[3]; // 0x00109E89 length: 3
@@ -328,7 +328,7 @@ namespace Synchrony {
         undefined1 padding_0x109e90[4]; // 0x00109E90 length: 4
         undefined4 lastCommandReceiveTime; // 0x00109E94 length: 4
         undefined4 minPlayerMapTime; // 0x00109E98 length: 4
-        int mapTimeInTicksSinglePlayer; // 0x00109E9C length: 4
+        int maxPlayerMapTime; // 0x00109E9C length: 4
         undefined4 localPlayerMapTime; // 0x00109EA0 length: 4
         undefined4 playerMapTimeSpread; // 0x00109EA4 length: 4
         int ticksAheadOfSlowestPlayer; // 0x00109EA8 length: 4
@@ -341,8 +341,8 @@ namespace Synchrony {
         undefined4 receivedCommandMapTimeInTicks; // 0x00109EC4 length: 4
         undefined1 padding_0x109ec8[4]; // 0x00109EC8 length: 4
         int field_0x109ecc; // 0x00109ECC length: 4
-        undefined4 otherTime1; // 0x00109ED0 length: 4
-        undefined4 now2; // 0x00109ED4 length: 4
+        undefined4 lastPingTime; // 0x00109ED0 length: 4
+        undefined4 lastSyncMessageTime; // 0x00109ED4 length: 4
         dword field_0x109ed8; // 0x00109ED8 length: 4
         undefined4 gameCommandID; // 0x00109EDC length: 4
         int DAT_GameCommandArrayIndex; // 0x00109EE0 length: 4
@@ -390,7 +390,7 @@ namespace Synchrony {
 
         void computeLatencyAdjustmentFromMatchTimes(int param_1);
 
-        int compressOrCreateLengthPrefixedPacketUnk(int size, char* src, void* dst);
+        int compressPacket(int size, char* src, void* dst);
 
         void decompressTooLongPacketData(byte* source, byte* destination);
 
@@ -410,7 +410,7 @@ namespace Synchrony {
 
         BOOLEnum checkAllPlayersReadyAndCleanupSlots();
 
-        int computeSomeHashOnUnitArray();
+        int computeUnitsHash();
 
         void renderDebugDataSplitInfo(int x, int y, int width, int height);
 
@@ -430,7 +430,7 @@ namespace Synchrony {
 
         void scheduleReceivedCommand(char commandCategory, DWORD dxPlayerHandle, dword time, void* address);
 
-        BOOLEnum getCommandIDFromCommandSelectionStuff();
+        BOOLEnum selectDueGameCommands();
 
         int getGameCommandArrayIndex();
 
@@ -458,11 +458,11 @@ namespace Synchrony {
         void transmitCommand(byte commandCategory, undefined4 time, char* addressOfFullCommandObjectOrCommandParameters,
             int size, undefined4 idTo);
 
-        void sendSomeMultiplayerSyncMessageWithType(undefined4 syncPacketType2);
+        void sendMatchTimeSyncPacket(undefined4 syncPacketType2);
 
         void processSyncPacket(int param_1);
 
-        void sendSyncPacket126();
+        void sendPingPacket();
 
         void computeAndSetLatencyInformation();
 

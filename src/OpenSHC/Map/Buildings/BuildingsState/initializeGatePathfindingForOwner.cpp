@@ -18,13 +18,13 @@ namespace Map {
                     && DAT_BuildingsState.buildings[buildingID].owner == param_1
                     && (DAT_BuildingsState.buildings[buildingID].buildingType == BT_GATEHOUSELARGE
                         || DAT_BuildingsState.buildings[buildingID].buildingType == BT_GATEHOUSESMALL)
-                    && DAT_BuildingsState.buildings[buildingID].field_0x2c6 == 0) {
+                    && DAT_BuildingsState.buildings[buildingID].capturingPlayerID == 0) {
                     DAT_PathFindingState.climbData[DAT_BuildingsState.buildings[buildingID].laddermanDataID]
                         .isRecognizedByPathfinding = 1;
                     DAT_BuildingsState.buildings[buildingID].gatePhase = OpenSHC::Map::Buildings::Enums::GP_OPEN;
                     DAT_BuildingsState.buildings[buildingID].gateCommand = OpenSHC::Map::Buildings::Enums::GC_OPEN;
                     DAT_BuildingsState.buildings[buildingID].gateCloseOpenTimer = 2500;
-                    DAT_PathFindingState.updatePathLinkageTileMapRelatedToGates(buildingID);
+                    DAT_PathFindingState.updateGatePassagePathLinkage(buildingID);
                 }
             }
         }

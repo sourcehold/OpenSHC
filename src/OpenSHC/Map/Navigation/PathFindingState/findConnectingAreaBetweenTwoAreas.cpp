@@ -44,7 +44,7 @@ namespace Map {
                 if (playerID != 0
                     && DAT_GameState.mapAndTime.playerTeams[this->climbData[_index].owner]
                         != DAT_GameState.mapAndTime.playerTeams[playerID]
-                    && DAT_BuildingsState.buildings[this->climbData[_index].buildingID].field_0x2c6 == 0) {
+                    && DAT_BuildingsState.buildings[this->climbData[_index].buildingID].capturingPlayerID == 0) {
                     continue;
                 }
                 _candidates[_candidateCount].visited = FALSE;

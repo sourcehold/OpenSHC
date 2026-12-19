@@ -22,7 +22,7 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        DAT_GameSynchronyState.saveRelated = 0;
+        DAT_GameSynchronyState.isSaveInProgress = 0;
         DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
     }
 

@@ -17,7 +17,7 @@ namespace Map {
             MD_PILLAR_EAST_SIDEUnk = 2, // 0x00000002
             MD_PILLAR_SIDESUnk = 3, // 0x00000003
             MD_BUILDING_MAIN_TILE = 4, // 0x00000004
-            MD_BUILDING_SECOND_TILEUnk = 8, // 0x00000008
+            MD_BUILDING_OVERLAY_TILE = 8, // 0x00000008
             MD_BUILDING_TILES = 12, // 0x0000000C
             MD_BATCHED_SPRITES = 16, // 0x00000010
             MD_GATEHOUSE_RAISED = 32, // 0x00000020
@@ -29,8 +29,8 @@ namespace Map {
             MD_DESTROY_PENDING = 1024, // 0x00000400
             MD_PILLAR_Y_OFFSETUnk = 2048, // 0x00000800
             MD_DECORATION_ENTITY = 4096, // 0x00001000
-            MD_RUBBLE_EDGEUnk = 8192, // 0x00002000
-            MD_RUBBLE_INNERUnk = 16384, // 0x00004000
+            MD_RUBBLE_EDGE = 8192, // 0x00002000
+            MD_RUBBLE_INNER = 16384, // 0x00004000
             MD_PREVIEW_IGNORES_PLACEMENT_FAIL = 32768 // 0x00008000
 
         } MiscDisplay;

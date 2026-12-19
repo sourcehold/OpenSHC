@@ -15,7 +15,7 @@ namespace Map {
 
             EURCS_WEAPON = 0, // 0x00000000
             EURCS_ARMOUR = 1, // 0x00000001
-            EURCS_UNKNOWN = 2, // 0x00000002
+            EURCS_UNUSED = 2, // 0x00000002
             EURCS_HORSE = 3 // 0x00000003
 
         } EuroUnitResourceCostSlot;

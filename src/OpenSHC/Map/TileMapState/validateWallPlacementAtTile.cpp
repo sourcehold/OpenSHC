@@ -44,10 +44,10 @@ namespace Map {
         if ((logic & (L_SEA | L_ROCKY | L_RIVER | L_FORD | L_MARSH | L_MOAT)) != 0) {
             return;
         }
-        if (DAT_PathFindingState.isEnemyTooCloseUnk(playerID, x, y, 5)) {
+        if (DAT_PathFindingState.isEnemyUnitWithinDistance(playerID, x, y, 5)) {
             return;
         }
-        if (DAT_PathFindingState.findSomeSuitableLocationUnk(playerID, x, y, 2)) {
+        if (DAT_PathFindingState.isEnemyStructureWithinDistance(playerID, x, y, 2)) {
             return;
         }
 

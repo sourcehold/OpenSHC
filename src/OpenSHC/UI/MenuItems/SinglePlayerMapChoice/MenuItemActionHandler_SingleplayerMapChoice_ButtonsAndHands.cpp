@@ -42,7 +42,7 @@ namespace UI {
                 }
                 DWORD_00b95b1c = timeGetTime();
                 DAT_00b960dc = 1;
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 return;
             case -101: {
                 // map description scroll down
@@ -67,7 +67,7 @@ namespace UI {
                 if (DAT_MapMissionType == 0 || DAT_MapMissionType == 3) {
                     DAT_GameState.mapAndTime.difficulty = 1;
                 }
-                OpenSHC::UI::Actions::LaunchSinglePlayerGameUnk(0);
+                OpenSHC::UI::Actions::LaunchSinglePlayerMapGame(0);
                 return;
             }
             case 66:
@@ -108,7 +108,7 @@ namespace UI {
                     if (DAT_GameState.mapAndTime.difficulty >= 4) {
                         DAT_GameState.mapAndTime.difficulty = 0;
                     }
-                    OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeRelatedCopying(
+                    OpenSHC::UI::MenuItems::SinglePlayerMapChoice::LoadSiegeArmyForDifficulty(
                         DAT_GameState.mapAndTime.difficulty);
                 }
                 return;

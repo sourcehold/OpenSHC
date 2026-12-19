@@ -22,7 +22,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004641A0
         void ButtonRenderers::RenderButtonImageWithBlending()
         {
-            if (DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].alphaGmIdUnk_0xc != 0) {
+            if (DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].alphaGmId_0xc != 0) {
                 if (DAT_ButtonBlendStrength != 32) {
                     ButtonGmData* const buttonGmData
                         = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];

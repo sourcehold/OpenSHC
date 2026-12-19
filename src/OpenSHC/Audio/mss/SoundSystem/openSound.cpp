@@ -14,18 +14,18 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047B490
         void SoundSystem::openSound(char* filePath)
         {
-            if (!this->waveOutOpenUnk_0x8) {
+            if (!this->isWaveOutOpen) {
                 return;
             }
 
-            strcpy(this->currIdSoundFilenameUnk_0x84, filePath);
-            if (!this->mbr_0x188) {
-                DAT_SoundEffectsHelperData1.field_0x54 = TRUE;
-                if (this->musicFileHandle_0x178 != -1) {
-                    OS::_ucrt_close(this->musicFileHandle_0x178);
+            strcpy(this->currentMusicFilename, filePath);
+            if (!this->isMusicStopped) {
+                DAT_SoundEffectsHelperData1.isMusicFileLocked = TRUE;
+                if (this->nextMusicFileHandle != -1) {
+                    OS::_ucrt_close(this->nextMusicFileHandle);
                 }
-                this->musicFileHandle_0x178 = OS::_ucrt_open(filePath, _O_BINARY, 0);
-                DAT_SoundEffectsHelperData1.field_0x54 = FALSE;
+                this->nextMusicFileHandle = OS::_ucrt_open(filePath, _O_BINARY, 0);
+                DAT_SoundEffectsHelperData1.isMusicFileLocked = FALSE;
                 return;
             }
 

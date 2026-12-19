@@ -14,22 +14,22 @@ namespace Map {
                 int const tile = this->buildings[buildingID].tileRefs[tileIndex];
                 int const damage = (char)DAT_TileMapState.DamageLayer[tile];
                 DAT_BuildingsState.farmerDestinationTile = tile;
-                if (this->buildings[buildingID].farmGrowState == 6) {
+                if (this->buildings[buildingID].farmerNextState == 6) {
                     if (damage >= 11 && damage < 101) {
                         return TRUE;
                     }
-                } else if (this->buildings[buildingID].farmGrowState == 8) {
+                } else if (this->buildings[buildingID].farmerNextState == 8) {
                     if (damage == 121) {
                         return TRUE;
                     }
-                } else if (this->buildings[buildingID].farmGrowState == 3) {
+                } else if (this->buildings[buildingID].farmerNextState == 3) {
                     if (damage == 0 || damage == 120) {
                         return TRUE;
                     }
                     if (damage >= 101 && damage < 120) {
                         return TRUE;
                     }
-                } else if (this->buildings[buildingID].farmGrowState == 5) {
+                } else if (this->buildings[buildingID].farmerNextState == 5) {
                     if (damage >= 1 && damage < 2) {
                         return TRUE;
                     }

@@ -6,7 +6,7 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8840
@@ -32,7 +32,7 @@ namespace Map {
         if ((this->LogicLayer[first] & L_WALL_OR_GATEHOUSE) == 0) {
             return FALSE;
         }
-        if ((this->LogicLayer[first] & L_STOCKPILEUnk) != 0) {
+        if ((this->LogicLayer[first] & L_STOCKPILE) != 0) {
             return FALSE;
         }
         int minHeight = tileHeight - 16;
@@ -44,7 +44,7 @@ namespace Map {
         if ((this->LogicLayer[second] & L_WALL_OR_GATEHOUSE) == 0) {
             return FALSE;
         }
-        if ((this->LogicLayer[second] & L_STOCKPILEUnk) != 0) {
+        if ((this->LogicLayer[second] & L_STOCKPILE) != 0) {
             return FALSE;
         }
         if (this->HeightLayer[second] < minHeight && this->DamageLayer[second] == 0) {

@@ -41,14 +41,17 @@ namespace Map {
                               .addXgetTile;
                     DAT_ViewportRenderState.createFloatingLayerElement(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                         (int)DAT_TileMapState.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
-                    DAT_ViewportRenderState.createFloatingLayerElement((GmID)DAT_BuildingDefinedData.field_0x9e1c[i][0],
-                        DAT_BuildingDefinedData.field_0x9e1c[i][1], DAT_BuildingDefinedData.field_0x9e1c[i][2] + 41,
-                        DAT_BuildingDefinedData.field_0x9e1c[i][3] - 40, tile, 0xc0006);
+                    DAT_ViewportRenderState.createFloatingLayerElement(
+                        (GmID)DAT_BuildingDefinedData.BarracksAssemblyPointPreviewSprites[i][0],
+                        DAT_BuildingDefinedData.BarracksAssemblyPointPreviewSprites[i][1],
+                        DAT_BuildingDefinedData.BarracksAssemblyPointPreviewSprites[i][2] + 41,
+                        DAT_BuildingDefinedData.BarracksAssemblyPointPreviewSprites[i][3] - 40, tile, 0xc0006);
                     if (i == 6) {
                         DAT_ViewportRenderState.createFloatingLayerElement(
-                            (GmID)DAT_BuildingDefinedData.field_0x9e8c[0], DAT_BuildingDefinedData.field_0x9e8c[1],
-                            DAT_BuildingDefinedData.field_0x9e8c[2] + 41, DAT_BuildingDefinedData.field_0x9e8c[3] - 40,
-                            tile, 0xc0006);
+                            (GmID)DAT_BuildingDefinedData.ExtraAssemblyPointPreviewSprite[0],
+                            DAT_BuildingDefinedData.ExtraAssemblyPointPreviewSprite[1],
+                            DAT_BuildingDefinedData.ExtraAssemblyPointPreviewSprite[2] + 41,
+                            DAT_BuildingDefinedData.ExtraAssemblyPointPreviewSprite[3] - 40, tile, 0xc0006);
                     }
                 }
                 return;
@@ -69,14 +72,17 @@ namespace Map {
                               .addXgetTile;
                     DAT_ViewportRenderState.createFloatingLayerElement(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                         (int)DAT_TileMapState.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
-                    DAT_ViewportRenderState.createFloatingLayerElement((GmID)DAT_BuildingDefinedData.field_0x9e9c[i][0],
-                        DAT_BuildingDefinedData.field_0x9e9c[i][1], DAT_BuildingDefinedData.field_0x9e9c[i][2] + 41,
-                        DAT_BuildingDefinedData.field_0x9e9c[i][3] - 40, tile, 0xc0006);
+                    DAT_ViewportRenderState.createFloatingLayerElement(
+                        (GmID)DAT_BuildingDefinedData.MercenaryAssemblyPointPreviewSprites[i][0],
+                        DAT_BuildingDefinedData.MercenaryAssemblyPointPreviewSprites[i][1],
+                        DAT_BuildingDefinedData.MercenaryAssemblyPointPreviewSprites[i][2] + 41,
+                        DAT_BuildingDefinedData.MercenaryAssemblyPointPreviewSprites[i][3] - 40, tile, 0xc0006);
                     if (i == 1) {
                         DAT_ViewportRenderState.createFloatingLayerElement(
-                            (GmID)DAT_BuildingDefinedData.field_0x9e8c[0], DAT_BuildingDefinedData.field_0x9e8c[1],
-                            DAT_BuildingDefinedData.field_0x9e8c[2] + 41, DAT_BuildingDefinedData.field_0x9e8c[3] - 40,
-                            tile, 0xc0006);
+                            (GmID)DAT_BuildingDefinedData.ExtraAssemblyPointPreviewSprite[0],
+                            DAT_BuildingDefinedData.ExtraAssemblyPointPreviewSprite[1],
+                            DAT_BuildingDefinedData.ExtraAssemblyPointPreviewSprite[2] + 41,
+                            DAT_BuildingDefinedData.ExtraAssemblyPointPreviewSprite[3] - 40, tile, 0xc0006);
                     }
                 }
                 return;
@@ -100,9 +106,11 @@ namespace Map {
                               .addXgetTile;
                     DAT_ViewportRenderState.createFloatingLayerElement(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                         (int)DAT_TileMapState.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
-                    DAT_ViewportRenderState.createFloatingLayerElement((GmID)DAT_BuildingDefinedData.field_0x9f1c[i][0],
-                        DAT_BuildingDefinedData.field_0x9f1c[i][1], DAT_BuildingDefinedData.field_0x9f1c[i][2] + 41,
-                        DAT_BuildingDefinedData.field_0x9f1c[i][3] - 40, tile, 0xc0006);
+                    DAT_ViewportRenderState.createFloatingLayerElement(
+                        (GmID)DAT_BuildingDefinedData.EngineersGuildAssemblyPointPreviewSprites[i][0],
+                        DAT_BuildingDefinedData.EngineersGuildAssemblyPointPreviewSprites[i][1],
+                        DAT_BuildingDefinedData.EngineersGuildAssemblyPointPreviewSprites[i][2] + 41,
+                        DAT_BuildingDefinedData.EngineersGuildAssemblyPointPreviewSprites[i][3] - 40, tile, 0xc0006);
                 }
                 return;
             }

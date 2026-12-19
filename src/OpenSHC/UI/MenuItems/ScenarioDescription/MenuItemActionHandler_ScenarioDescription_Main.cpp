@@ -52,7 +52,7 @@ namespace UI {
                     DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
                     return;
                 }
-                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk) {
+                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP) {
                     if (DAT_GameCore.missionNumber1to20 <= 0) {
                         DAT_GameCore.missionNumber1to20 = 1;
                     }
@@ -67,15 +67,15 @@ namespace UI {
                 }
                 DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = OpenSHC::UI::Enums::BMTT_CASTLE;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
-                DAT_MenuTextInputState.clearModalDialog2to6();
+                DAT_MenuTextInputState.clearPreviousModalDialogs();
                 DAT_00ed2794 = 0;
                 DAT_SoundSystemState.endSpeechStreamsAndResetLoopFlags();
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 return;
             case 12:
             case 13:
                 // in the builder: back to the map choice, or ask first while a game is suspended
-                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
                     // the map choice's mission type: 0 just build, 1 economic, 2 siege, 3 invasion
                     switch (DAT_MapPropertiesState.SEC_U3_MapType2_1) {
                     case OpenSHC::Map::MT_SIEGE:
@@ -116,7 +116,7 @@ namespace UI {
                         DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_HISTORIC_MISSION_SELECT, 0);
                         return;
                     }
-                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECTUnk, 0);
+                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECT, 0);
                     return;
                 }
                 DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 1000;
@@ -160,11 +160,11 @@ namespace UI {
                     }
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
                         DAT_GameCore.missionDifficulty = DAT_GameState.mapAndTime.difficulty;
-                        OpenSHC::UI::MenuItems::ScenarioDescription::ResetEventStatusUnk();
+                        OpenSHC::UI::MenuItems::ScenarioDescription::LoadMissionObjectivesFromWinEvent();
                         return;
                     }
                     DAT_GameCore.missionDifficulty2 = DAT_GameState.mapAndTime.difficulty;
-                    OpenSHC::UI::MenuItems::ScenarioDescription::ResetEventStatusUnk();
+                    OpenSHC::UI::MenuItems::ScenarioDescription::LoadMissionObjectivesFromWinEvent();
                 }
                 return;
             case -2: // "View Briefing"

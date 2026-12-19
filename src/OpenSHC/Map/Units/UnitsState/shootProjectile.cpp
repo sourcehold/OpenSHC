@@ -21,7 +21,7 @@ namespace Map {
             int _offsetX = 0;
             int _offsetY = 0;
             if (projectileType == OpenSHC::Map::Entities::ET_TREBUCHET) {
-                if (DAT_UnitsState.units[unitID].field_0x3b0 != 0) {
+                if (DAT_UnitsState.units[unitID].isThrowingCow != 0) {
                     /* loaded with a dead cow */
                     DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                         this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
@@ -66,7 +66,7 @@ namespace Map {
                     _offsetX = -7;
                     break;
                 }
-                if (DAT_UnitsState.units[unitID].field_0x3b0 != 0) {
+                if (DAT_UnitsState.units[unitID].isThrowingCow != 0) {
                     DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                         this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition + _offsetX,
                         this->units[unitID].microYPosition + _offsetY,
@@ -116,7 +116,7 @@ namespace Map {
             } else if (projectileType != OpenSHC::Map::Entities::ET_BALLISTA
                 && projectileType != OpenSHC::Map::Entities::ET_FIREBALLISTA) {
                 /* -1 has no name yet */
-                if (projectileType != OpenSHC::Map::Entities::ET_UNKNOWN_8 && projectileType != (EntityType)-1) {
+                if (projectileType != OpenSHC::Map::Entities::ET_BOILING_OIL && projectileType != (EntityType)-1) {
                     if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_A_HARCHER) {
                         DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                             this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,
@@ -177,7 +177,7 @@ namespace Map {
             }
             int const _tribeID = this->units[unitID].tribeID;
             if (_tribeID != 0) {
-                DAT_TribesState.tribes[_tribeID].countdown2 = 500;
+                DAT_TribesState.tribes[_tribeID].shotFiredCountdown = 500;
             }
         }
 

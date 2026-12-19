@@ -23,13 +23,13 @@ namespace UI {
         void AiLordSelect::MenuModalRenderFunction_AiLordSelect(int x, int y, int width, int height)
         {
             int yPos = y + 110;
-            if (DAT_GameCore.numOfAIsWithCastleUnk <= 8) {
+            if (DAT_GameCore.numberOfAIsWithAIV <= 8) {
                 DAT_TextureRenderCoreObject.renderLoadedGfx(19, x, y);
             } else {
                 DAT_TextureRenderCoreObject.renderLoadedGfx(20, x, y);
             }
             // tested again, as the original does
-            if (DAT_GameCore.numOfAIsWithCastleUnk > 8) {
+            if (DAT_GameCore.numberOfAIsWithAIV > 8) {
                 yPos += 76;
             }
             if (DAT_MouseState.rightClickStart) {
@@ -38,8 +38,8 @@ namespace UI {
             int textX = x + 24;
             if (DAT_LobbyAddAICurrentlyHoveredAI == 0) {
                 // "Highlight character for information. Click to use."
-                DAT_TextManagerObject.renderMultilineText5Unk(DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                                                                  OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 401),
+                DAT_TextManagerObject.renderMultilineText(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                              OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 401),
                     textX, yPos, 450, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
             } else {
                 DAT_TextManagerObject.renderTextToScreen(
@@ -48,9 +48,8 @@ namespace UI {
                     textX, yPos, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 yPos += 30;
                 int const descOffset = DAT_LobbyAddAICurrentlyHoveredAI + 384;
-                DAT_TextManagerObject.renderMultilineText5Unk(
-                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
-                        OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, descOffset),
+                DAT_TextManagerObject.renderMultilineText(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                              OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, descOffset),
                     textX, yPos, 566, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
             }
         }

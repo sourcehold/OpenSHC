@@ -19,17 +19,17 @@ namespace Map {
         {
             int const selectedUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             int targetUnitID
-                = DAT_PathFindingState.findDistanceOrThreatLevelToUnitUnk(DAT_TribesState.tribes[tribeID].owner,
+                = DAT_PathFindingState.findMostThreateningEnemyUnitNearby(DAT_TribesState.tribes[tribeID].owner,
                     DAT_UnitsState.units[selectedUnitID].x, DAT_UnitsState.units[selectedUnitID].y, 80);
             if (!targetUnitID) {
                 targetUnitID
-                    = DAT_PathFindingState.findDistanceOrThreatLevelToUnitUnk(DAT_TribesState.tribes[tribeID].owner,
+                    = DAT_PathFindingState.findMostThreateningEnemyUnitNearby(DAT_TribesState.tribes[tribeID].owner,
                         DAT_UnitsState.units[selectedUnitID].x, DAT_UnitsState.units[selectedUnitID].y, 200);
                 if (!targetUnitID) {
                     return;
                 }
             }
-            DAT_TribesState.giveTribeAnInstruction(tribeID, Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk, 0, 0, 0);
+            DAT_TribesState.giveTribeAnInstruction(tribeID, Map::Units::UIT_NO_TARGET, 0, 0, 0);
             DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_UnitsState.units[targetUnitID].x,
                 DAT_UnitsState.units[targetUnitID].y, 0, 0, Map::Units::Instructions::UMSE_0);
         }

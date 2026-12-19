@@ -20,14 +20,14 @@ namespace UI {
 
             void __cdecl ColorEntireScreen(ushort color);
 
-            void __cdecl RenderGfxHelperUnk(int loadedGfxIndex, int xPosInMenuRect, int yPosInMenuRect);
+            void __cdecl RenderLoadedGfxInMenuArea(int loadedGfxIndex, int xPosInMenuRect, int yPosInMenuRect);
 
             void __cdecl RenderMenuGfxHelper(int gfxIndex, int x, int y, int blendStrength);
 
             void __cdecl DrawLoadedMenuStringHelperWithBlending(int loadedMenuStringIndex, int xPos, int yPos,
                 int maxWidth, uint color, int fontSize, BOOLEnum isSingleLine, int blendStrength);
 
-            void __cdecl RenderHistoryBookEdgeUnk();
+            void __cdecl RenderAnimatedHistoryBookEdge();
 
             void __cdecl MenuView_General_DoInitial_BlackBorderAndGfx();
 

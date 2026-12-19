@@ -93,10 +93,7 @@ namespace Map {
             UT_A_FIRETHROWER = 76, // 0x0000004C
             UT_S_FBALLISTA = 77, // 0x0000004D
             UT_UNKNOWN2 = 78, // 0x0000004E
-            UT_UNKNOWN3 = 79, // 0x0000004F
-            UnitTypeInt__UT_UNKNOWN1 = 38, // 0x00000026
-            UnitTypeInt__UT_BURNING_ANIMAL_1 = 68, // 0x00000044
-            UnitTypeInt__UT_BURNING_ANIMAL_2 = 69 // 0x00000045
+            UT_UNKNOWN3 = 79 // 0x0000004F
 
         } UnitType;
 

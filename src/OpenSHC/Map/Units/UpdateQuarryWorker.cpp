@@ -33,12 +33,12 @@ namespace Map {
         int const ox = DAT_BuildingsState.buildings[workplace].oxTetherRelatedUnitID;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 1;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState
-            = OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk;
+            = OpenSHC::Map::Units::States::USQW_RESTING;
         OpenSHC::Map::Units::States::UnitState_QuarryWorkerShort const state
             = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker;
-        if (state == OpenSHC::Map::Units::States::USQW_WORKING_0) {
+        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown--;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown < 0) {
@@ -52,15 +52,15 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker
                     = OpenSHC::Map::Units::States::USQW_GOING_TO_WORKPLACE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
-                    = OpenSHC::Map::Units::Pathfinding::DNE_UNKNOWN_2;
+                    = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED_NO_BREAK;
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::USQW_WAITING_1) {
+        if (state == OpenSHC::Map::Units::States::USQW_WAITING_AT_OX_TETHER) {
             // at the quarry: fetching the next stone, or sending the loaded ox off
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x2ac = 1;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber++;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber < 20) {
                 return;
@@ -92,7 +92,7 @@ namespace Map {
                         DAT_BuildingsState.buildings[stockpile].buildingEntryY, 0)) {
                     DAT_UnitsState.tracePathFromLadderExitSetDestination(DAT_CurrentUnitSlotID);
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker
-                        = OpenSHC::Map::Units::States::USQW_TAKING_GOODS_TO_STORE;
+                        = OpenSHC::Map::Units::States::USQW_ESCORTING_OX_TO_STOCKPILE;
                     DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                         .resources[OpenSHC::Game::Resources::RT_STONE] = 0;
                     DAT_UnitsState.units[ox].resourceToDeposit
@@ -102,15 +102,15 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk) {
+        if (state == OpenSHC::Map::Units::States::USQW_RESTING) {
             // idling at the quarry
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x58 = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x2ac = 1;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 1;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x4ad4[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = DAT_UnitPropertiesDefinedData.animationFrames
+                      .quarryWorkerIdle[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 24;
                 DAT_UnitHasBecomeIdle = 1;
@@ -136,11 +136,11 @@ namespace Map {
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::USQW_AWAITING_STORE_SPACE) {
+        if (state == OpenSHC::Map::Units::States::USQW_WAITING_FOR_STONE_AT_QUARRY) {
             // picking up a stone at the pile
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x2ac = 1;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             if (DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetID_OR_targetBuildingID]
                     .uid
                 != DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetUID) {
@@ -187,14 +187,14 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x410 = 8;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker
-                = OpenSHC::Map::Units::States::USQW_WAITING_1;
+                = OpenSHC::Map::Units::States::USQW_WAITING_AT_OX_TETHER;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::USQW_TAKING_GOODS_TO_STORE) {
+        if (state == OpenSHC::Map::Units::States::USQW_ESCORTING_OX_TO_STOCKPILE) {
             // walking to the stockpile; the ox carries the stone
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 3;
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 1;
@@ -202,7 +202,7 @@ namespace Map {
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
             }
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, TRUE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, TRUE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 0;
@@ -212,11 +212,11 @@ namespace Map {
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::USQW_WAITING_6) {
+        if (state == OpenSHC::Map::Units::States::USQW_UNLOADING_OX) {
             // taking a stone off the ox's load
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x2ac = 1;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].idleActivityType = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber++;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber < 5) {
                 return;
@@ -234,7 +234,8 @@ namespace Map {
                 DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                     DAT_BuildingsState.buildings[stockpile].buildingEntryX,
                     DAT_BuildingsState.buildings[stockpile].buildingEntryY, 0);
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = 102;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker
+                    = OpenSHC::Map::Units::States::USQW_CARRYING_STONE_TO_STOCKPILE;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             return;
@@ -242,23 +243,23 @@ namespace Map {
         if (state == OpenSHC::Map::Units::States::USQW_GOING_TO_WORKPLACE) {
             // walking to the quarry
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             // a ternary: the original picks the speed without a branch
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].currentIndexInPathPlan >= 8 ? 3 : 1;
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 1;
             }
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
-                if (OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk(DAT_CurrentUnitSlotID)) {
+                if (OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreak(DAT_CurrentUnitSlotID)) {
                     return;
                 }
                 if (!DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetX_2,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetY_2, 0)) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker
                         = DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState;
                     return;
                 }
@@ -268,13 +269,13 @@ namespace Map {
             if (DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker
-                    = OpenSHC::Map::Units::States::USQW_WAITING_1;
+                    = OpenSHC::Map::Units::States::USQW_WAITING_AT_OX_TETHER;
             }
             return;
         }
         if (state == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
             // walking to the stone pile, or back with a stone
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementSpeed = 3;
@@ -284,7 +285,7 @@ namespace Map {
             } else {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
             }
@@ -292,15 +293,15 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker
-                    = OpenSHC::Map::Units::States::USQW_AWAITING_STORE_SPACE;
+                    = OpenSHC::Map::Units::States::USQW_WAITING_FOR_STONE_AT_QUARRY;
                 return;
             }
             DAT_BuildingsState.buildings[workplace].resources[OpenSHC::Game::Resources::RT_STONE]++;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker
-                = OpenSHC::Map::Units::States::USQW_WAITING_1;
+                = OpenSHC::Map::Units::States::USQW_WAITING_AT_OX_TETHER;
             return;
         }
-        if (state == 102) {
+        if (state == OpenSHC::Map::Units::States::USQW_CARRYING_STONE_TO_STOCKPILE) {
             // carrying the stone to the stockpile
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
@@ -311,7 +312,7 @@ namespace Map {
             } else {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
             }
@@ -319,7 +320,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker
-                    = OpenSHC::Map::Units::States::USQW_WAITING_6;
+                    = OpenSHC::Map::Units::States::USQW_UNLOADING_OX;
                 return;
             }
             if (DAT_BuildingsState.canBuildingStoreTheAmount(
@@ -334,7 +335,7 @@ namespace Map {
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_DROP_PLANK);
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker
-                    = OpenSHC::Map::Units::States::USQW_TAKING_GOODS_TO_STORE;
+                    = OpenSHC::Map::Units::States::USQW_ESCORTING_OX_TO_STOCKPILE;
                 return;
             }
             int const stockpile = DAT_BuildingsState.getBuildingThatCanStoreThisResource(
@@ -350,27 +351,27 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.quarryWorker
-                = OpenSHC::Map::Units::States::USQW_TAKING_GOODS_TO_STORE;
+                = OpenSHC::Map::Units::States::USQW_ESCORTING_OX_TO_STOCKPILE;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_UNKNOWN_121) {
+        if (state == OpenSHC::Map::Units::States::US_TAKING_A_BREAK) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             OpenSHC::Map::Units::SetRestingForUnit(DAT_CurrentUnitSlotID);
             return;
         }
         if (state == OpenSHC::Map::Units::States::US_UNKNOWN_108) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::USQW_ATTACKING) {
+        if (state == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x41bc[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = DAT_UnitPropertiesDefinedData.animationFrames
+                      .quarryWorkerMelee[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 305;
@@ -389,10 +390,10 @@ namespace Map {
         if (state == OpenSHC::Map::Units::States::US_DEATH_01) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x4ab0[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = DAT_UnitPropertiesDefinedData.animationFrames
+                      .quarryWorkerDeath[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 280;
                 DAT_UnitHasBecomeIdle = 1;
@@ -408,10 +409,10 @@ namespace Map {
         if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(DAT_CurrentUnitSlotID)) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirection = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 3;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x4ab0[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = DAT_UnitPropertiesDefinedData.animationFrames
+                      .quarryWorkerDeath[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 304;
                 DAT_UnitHasBecomeIdle = 1;
@@ -434,13 +435,13 @@ namespace Map {
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
         if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker > 32) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].killedFlagUnk == 0) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].skipLossStatistic == 0) {
                 DAT_GameState.setLastEncounteredTroopUnit(
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner, DAT_CurrentUnitSlotID);
             }
         }
-        DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1].idleTimerUnk
-            = 4000;
+        DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
+            .workerLossCountdown = 4000;
     }
 
 }

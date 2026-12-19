@@ -38,8 +38,8 @@ namespace UI {
                 if (!DAT_00df5560) {
                     return;
                 }
-                if (DAT_00df5558 < DAT_00df555c - 1 && DAT_SoundSystemState.waveOutOpenUnk_0x8
-                    && DAT_SoundSystemState.soundActiveUnk_0x0) {
+                if (DAT_00df5558 < DAT_00df555c - 1 && DAT_SoundSystemState.isWaveOutOpen
+                    && DAT_SoundSystemState.isSoundEnabled) {
                     // "Skip"
                     buttonText = 5;
                 }

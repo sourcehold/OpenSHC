@@ -25,8 +25,8 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004DB600
             void MenuView_HistoricMissionPicture_DoEveryFrame()
             {
-                if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SFX_1Unk)) {
-                    DAT_SFXState.playAmbientSoundStreamUnk(Audio::SFX::ASFXT_WIND_0);
+                if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SFX_1)) {
+                    DAT_SFXState.playNextAmbientSoundOnSfxStream1(Audio::SFX::ASFXT_WIND_0);
                 }
                 if (DAT_MouseState.leftClickStart != 0) {
                     if (DAT_00ed2780 == 0) {
@@ -40,10 +40,10 @@ namespace UI {
                 if (OpenSHC::Util::Timing::TicksSinceCounterStart() == 0) {
                     return;
                 }
-                OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
-                OpenSHC::UI::MenuViews::Campaign::RenderHistoryBookEdgeUnk();
+                OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(0, 0, 0);
+                OpenSHC::UI::MenuViews::Campaign::RenderAnimatedHistoryBookEdge();
                 if (DAT_00ed2780 == 0) {
-                    OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(DAT_00eb0b20, 62, 103);
+                    OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(DAT_00eb0b20, 62, 103);
                 }
                 if (DAT_00ed2780 == 1) {
                     OpenSHC::UI::MenuViews::Campaign::RenderMenuGfxHelper(

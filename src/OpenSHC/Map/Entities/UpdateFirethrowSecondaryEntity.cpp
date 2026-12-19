@@ -11,13 +11,13 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00401D20
     void Entities::UpdateFirethrowSecondaryEntity()
     {
-        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated
-            >= DAT_EntityState.entityArray[DAT_CurrentEntityID].unkThree_1) {
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame
+            >= DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrameCount) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
         } else {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
-                = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset
-                + DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+                = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2Base
+                + DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame;
         }
         if (DAT_EntityState.entityArray[DAT_CurrentEntityID].gmLookupValue == 1) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = 16;

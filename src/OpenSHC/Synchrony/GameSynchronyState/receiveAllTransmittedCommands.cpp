@@ -50,7 +50,7 @@ namespace Synchrony {
                 if (messageType == DPSYS_DESTROYPLAYERORGROUP) {
                     // The leave reason removePlayerFromLobby sends on: 61, the player left (62 is a lag kick, 63 a
                     // missed resync).
-                    this->kickDueToLagStatusUnk = 61;
+                    this->leaveReason = 61;
                     this->removePlayerFromLobby(this->translateMultiplayerIDsIntoPlayerIDs(
                         ((DPMSG_DESTROYPLAYERORGROUP const*)systemMessage)->dpId));
                     continue;
@@ -98,7 +98,7 @@ namespace Synchrony {
                     this->DPLAY_ReceiveData.prefixedPacket.packet.payload, this->DPLAY_ReceiveData.packet.payload);
             }
             this->receivedCommandMapTimeInTicks = 0;
-            DAT_LowLevelMemory.moveLowerThreeBytesIntoParam2(
+            DAT_LowLevelMemory.copyThreeBytes(
                 &this->DPLAY_ReceiveData.packet.time, &this->receivedCommandMapTimeInTicks);
             if (this->DPLAY_ReceiveData.packet.commandProtocol >= 126) {
                 this->computeAndSetLatencyInformation();

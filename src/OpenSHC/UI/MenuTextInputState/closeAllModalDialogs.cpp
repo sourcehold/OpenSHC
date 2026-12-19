@@ -16,12 +16,12 @@ namespace UI {
     {
         this->currentModalDialog = OpenSHC::UI::Enums::MMT_NO_MENU;
         DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, TRUE);
-        this->clearModalDialog2to6();
-        if (this->field_0x9c != 0) {
+        this->clearPreviousModalDialogs();
+        if (this->redrawMenuOnDialogClose != 0) {
             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
-            DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
+            DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
         }
-        this->field_0x9c = 0;
+        this->redrawMenuOnDialogClose = 0;
     }
 
 }

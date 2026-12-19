@@ -59,39 +59,41 @@ namespace Map {
                 DAT_LandscapeState.trees[DAT_CurrentTreeID].state = 3;
             }
         }
-        if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
+        if (DAT_LandscapeState.trees[DAT_CurrentTreeID].isStrongWindAnimation) {
             if ((char)DAT_OrganismDefinedData.Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                 <= 0) {
                 DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex = 0;
-                DAT_LandscapeState.trees[DAT_CurrentTreeID].flag = DAT_LandscapeState.trees[DAT_CurrentTreeID].one == 2;
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].isStrongWindAnimation
+                    = DAT_LandscapeState.trees[DAT_CurrentTreeID].windLevel == 2;
             }
         } else if ((char)
                        DAT_OrganismDefinedData.Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
             <= 0) {
             DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex = 0;
-            DAT_LandscapeState.trees[DAT_CurrentTreeID].flag = DAT_LandscapeState.trees[DAT_CurrentTreeID].one == 2;
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].isStrongWindAnimation
+                = DAT_LandscapeState.trees[DAT_CurrentTreeID].windLevel == 2;
         }
         switch (DAT_LandscapeState.trees[DAT_CurrentTreeID].stage) {
         case 0:
         case 6:
-            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
-                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].isStrongWindAnimation) {
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame
                     = (char)DAT_OrganismDefinedData
                           .Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex];
             } else {
-                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame
                     = (char)DAT_OrganismDefinedData
                           .Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex];
             }
             break;
         case 1:
-            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
-                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].isStrongWindAnimation) {
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame
                     = (char)DAT_OrganismDefinedData
                           .Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 25;
             } else {
-                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame
                     = (char)DAT_OrganismDefinedData
                           .Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 25;
@@ -100,34 +102,34 @@ namespace Map {
         case 2:
         case 4:
         case 5:
-            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
-                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].isStrongWindAnimation) {
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame
                     = (char)DAT_OrganismDefinedData
                           .Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 75;
             } else {
-                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame
                     = (char)DAT_OrganismDefinedData
                           .Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 75;
             }
             break;
         case 3:
-            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
-                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].isStrongWindAnimation) {
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame
                     = (char)DAT_OrganismDefinedData
                           .Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 50;
             } else {
-                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame
                     = (char)DAT_OrganismDefinedData
                           .Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 50;
             }
             break;
         }
-        if (DAT_LandscapeState.field_0x0 != 0) {
-            DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk = 0;
+        if (DAT_LandscapeState.hideTrees != 0) {
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame = 0;
         }
     }
 

@@ -31,7 +31,7 @@ namespace UI {
         int slot; // 0x00000000 length: 4
         MenuModal modalMenu; // 0x00000004 length: 40
         MenuModalTypeInt activeModalDialogID; // 0x0000002C length: 4
-        dword modalDragDropUnk; // 0x00000030 length: 4
+        dword isDragging; // 0x00000030 length: 4
         dword mouseRelativeX; // 0x00000034 length: 4
         dword mouseRelativeY; // 0x00000038 length: 4
         int sliderMinimum; // 0x0000003C length: 4
@@ -43,12 +43,12 @@ namespace UI {
         int* destination; // 0x00000058 length: 4
         short* destination2; // 0x0000005C length: 4
         NoArgCallback* sliderCallbackFunction; // 0x00000060 length: 4
-        dword mbr_0x64; // 0x00000064 length: 4
+        dword optionCount; // 0x00000064 length: 4
         int disappearAfter; // 0x00000068 length: 4
         dword mbr_0x6c; // 0x0000006C length: 4
         dword timeItIsSet; // 0x00000070 length: 4
-        int minus1; // 0x00000074 length: 4
-        dword mbr_0x78; // 0x00000078 length: 4
+        int capturesInput; // 0x00000074 length: 4
+        dword isMouseOverPassThroughModal; // 0x00000078 length: 4
 
     private:
         MenuModalComposition(MenuModalComposition const&);
@@ -74,7 +74,7 @@ namespace UI {
         void setSliderParameters(
             int minimum, int maximum, int value, undefined* destination, NoArgCallback* callbackFunction);
 
-        void setSliderParameters2(
+        void setSliderParametersForShortDestination(
             dword minimum, dword maximum, dword value, dword destination, NoArgCallback* callbackFunction);
 
         void setModalSliderParameters(
@@ -82,7 +82,7 @@ namespace UI {
 
         void renderMenuModal();
 
-        void activateModalDialog2(MenuModalType modalDialogID);
+        void renderModalDialogOnceToScreen(MenuModalType modalDialogID);
     };
 
     static_assert_cpp98_obj(sizeof(MenuModalComposition) == 124, MenuModalComposition);

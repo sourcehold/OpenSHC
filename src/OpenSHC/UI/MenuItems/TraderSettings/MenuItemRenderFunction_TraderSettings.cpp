@@ -42,10 +42,10 @@ namespace UI {
                 int const row = -1 - button;
                 DAT_ButtonCurrentlyInteracting
                     = DAT_MapPropertiesState.SEC_Section1065
-                          .tradeabilityArray[DAT_MissionAestheticsDefinedData.field_0x345c[row]]
+                          .tradeabilityArray[DAT_MissionAestheticsDefinedData.editorResourceRowTypes[row]]
                     != FALSE;
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                int const resource = DAT_MissionAestheticsDefinedData.field_0x345c[row];
+                int const resource = DAT_MissionAestheticsDefinedData.editorResourceRowTypes[row];
                 // Two pictures per good from 141; partial pitch (157) shows the pitch picture (155)
                 int icon = resource * 2 + 141;
                 if (icon == 157) {
@@ -79,17 +79,19 @@ namespace UI {
                     DAT_PencilRenderCore.drawBoxWithRoundedEdges(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
                         DAT_ButtonH + DAT_ButtonY, OpenSHC::UI::Enums::RBERL_SLIGHT);
                     // "Trader 1"
-                    DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_TRADER_NAMES, 1,
-                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER,
-                        OpenSHC::Rendering::Colors::COL_00A2FF, OpenSHC::Rendering::Colors::COL_003E66, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                        OpenSHC::DE::SHCDE::TEXT_TRADER_NAMES, 1, DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 7,
+                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_00A2FF,
+                        OpenSHC::Rendering::Colors::COL_003E66, 18, FALSE);
                 } else {
                     DAT_PencilRenderCore.drawBoxWithRoundedEdgesAndColor(DAT_ButtonX, DAT_ButtonY,
                         DAT_ButtonW + DAT_ButtonX, DAT_ButtonH + DAT_ButtonY, COL_BLUE.shortValue,
                         OpenSHC::UI::Enums::RBERL_SLIGHT);
                     // "Trader 1"
-                    DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_TRADER_NAMES, 1,
-                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 7, OpenSHC::Text::TTA_CENTER,
-                        OpenSHC::Rendering::Colors::COL_FFFFFF, OpenSHC::Rendering::Colors::COL_000000, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                        OpenSHC::DE::SHCDE::TEXT_TRADER_NAMES, 1, DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 7,
+                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_FFFFFF,
+                        OpenSHC::Rendering::Colors::COL_000000, 18, FALSE);
                 }
             } else if (!DAT_ButtonCurrentlyInteracting) {
                 DAT_PencilRenderCore.drawBoxWithRoundedEdges(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,

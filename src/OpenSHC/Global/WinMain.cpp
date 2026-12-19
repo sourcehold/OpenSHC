@@ -120,7 +120,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
         }
     }
     DAT_ResourceManager.loadConfigPathTxt();
-    if (DAT_TextureRenderCoreObject.bufferAllocStateUnk_0x0) {
+    if (DAT_TextureRenderCoreObject.allocationFailure_0x0) {
         return -1;
     }
 
@@ -147,7 +147,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     DAT_WindowAndDirectDraw.createCrusaderWindow(hInstance, s_Crusader_005a22b8, 101);
     DAT_MouseState.waitCursorToggle = 1;
     OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState();
-    DAT_WindowAndDirectDraw.prepareWindowAndDDraw_2Unk(
+    DAT_WindowAndDirectDraw.setDisplayModeAndReinitializeDirectDraw(
         TRUE, (ScreenResolutionEnum)DAT_WindowAndDirectDraw.currentGameResolution);
     DAT_SoundSystemState.initMiles();
     DAT_BitMapState.loadFacesBMP();
@@ -231,7 +231,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                     || (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER))) {
                     OpenSHC::Global::PlayJokeVideoBasedOnCurrentTimeAndPlayTime();
-                    DAT_AICState.someChatMessageSelection();
+                    DAT_AICState.sendAITauntResponse();
                     DAT_GameLoopStopwatch.start();
                     DAT_ModifierKeyState.updateCtrlShiftAltKeyStateMemory();
                     DAT_GameCore.processMenuViewSwitch();
@@ -249,7 +249,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                     DAT_GameCore.gameTicksThisLoop = DAT_GameSynchronyState.determineGameTicksToPerform(
                         DAT_GameSynchronyState.currentPlayerSlotID);
                     DAT_GameSynchronyState.queueSynchronizedAutosaveProtocol();
-                    DAT_GameCore.viewportAndScrollingRelated();
+                    DAT_GameCore.updateMenuRedrawCountdown();
                     if (DAT_GameCore.gameTicksThisLoop) {
                         DAT_GameCore.timeBeforeRunningGameTicksThisLoop = timeGetTime();
                     }
@@ -280,14 +280,14 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                     if (!DAT_WindowAndDirectDraw.isNotProcessingInputEvents && DAT_WindowAndDirectDraw.gameFocused) {
                         DAT_ScrollingHandler.handleScrolling();
                         DAT_MenuModalComposition2.update();
-                        if (!DAT_MenuModalComposition2.minus1
-                            && (DAT_MenuModalComposition3.update(), !DAT_MenuModalComposition3.minus1)) {
+                        if (!DAT_MenuModalComposition2.capturesInput
+                            && (DAT_MenuModalComposition3.update(), !DAT_MenuModalComposition3.capturesInput)) {
                             DAT_MenuModalComposition1.update();
                         }
-                        if ((((!DAT_MenuModalComposition1.minus1 && !DAT_MenuModalComposition2.minus1)
-                                 && !DAT_MenuModalComposition3.minus1)
-                                && !DAT_GameCore.hasMenuRenderedUnk)
-                            || DAT_BinkControlState.unknown01_zero[1]) {
+                        if ((((!DAT_MenuModalComposition1.capturesInput && !DAT_MenuModalComposition2.capturesInput)
+                                 && !DAT_MenuModalComposition3.capturesInput)
+                                && !DAT_GameCore.isMenuFading)
+                            || DAT_BinkControlState.playbackFinished[1]) {
                             DAT_MenuHandlerState.currentMenu->updateMenuButtons();
                         }
                         DAT_HoveredState.calculateHoveredTile();
@@ -300,23 +300,23 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                                         == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU)) {
                                 DAT_WindowAndDirectDraw.pendingBltMode = 1;
                             }
-                            DAT_GameCore.currentlyInGameUnk_0xa4 = TRUE;
+                            DAT_GameCore.isInGame = TRUE;
                             DAT_ViewportRenderState.renderMap();
-                            OpenSHC::UI::DisplayElements::RenderDisplayElementsUnk();
+                            OpenSHC::UI::DisplayElements::RenderActiveDisplayElements();
                             DAT_ViewportRenderState.updateBuildingPreviewPosition(
                                 DAT_MouseState.screenSpaceX, ((DAT_MouseState.screenSpaceY)));
                             DAT_MouseState.drawMouseBasedBox();
                             DAT_MouseState.renderPreviewAtMouseLocation();
                         }
                         DAT_BinkControlState.processBinkFrames();
-                        DAT_GameCore.hasMenuRenderedUnk = 0;
+                        DAT_GameCore.isMenuFading = 0;
                         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL || DAT_GameCore.countdown
                             || DAT_UIDragDropDefinedData.MenuView_TriggerInitial
                             || !DAT_GameCore.getAreWeInAInGameMenu()
                             || DAT_MenuHandlerState.isBuildMenuTransitioning_0x18
                             || DAT_GameState.mapAndTime.weekChanged || DAT_GameCore.isInBuildingTab()) {
                             if (DAT_GameCore.getAreWeInAInGameMenu()) {
-                                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+                                DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
                             }
                             DAT_BinkControlState.copyBinkToVideoBuffer(2);
                             OpenSHC::UI::MenuViews::RenderCurrentMenuView();
@@ -327,7 +327,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                                 DAT_MinimapViewState.needsRedraw = 1;
                                 DAT_MinimapViewState.renderMinimapLandscaping(
                                     DAT_MenuHandlerState.x + 664, ((DAT_MenuHandlerState.y + 464)), ((128)), ((128)));
-                                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 4;
+                                DAT_WindowAndDirectDraw.menuOverlayBltMode = 4;
                             }
                         } else if (((DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILD_MENU)
                                        && (DAT_GameCore.activeMenuTab.tabType
@@ -341,11 +341,11 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                                 if (DAT_RenderMiniMapOrBinkFlag) {
                                     DAT_MinimapViewState.needsRedraw = 1;
                                     DAT_MinimapViewState.renderMinimapMain();
-                                    DAT_WindowAndDirectDraw.unk_resetViewportRelated = 3;
+                                    DAT_WindowAndDirectDraw.menuOverlayBltMode = 3;
                                 }
                             } else {
                                 DAT_BinkControlState.copyBinkToVideoBuffer(1);
-                                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 3;
+                                DAT_WindowAndDirectDraw.menuOverlayBltMode = 3;
                                 DAT_RenderMiniMapOrBinkFlag = FALSE;
                             }
                         }
@@ -360,7 +360,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                         DAT_MenuModalComposition2.renderMenuModal();
                         DAT_BinkControlState.copyBinkToVideoBuffer(0);
                         DAT_TextureRenderCoreObject.moveOverlappingMenuPartsToMapSurface();
-                        DAT_SFXState.soundRelatedMethod1();
+                        DAT_SFXState.updateAudioFrame();
                         DAT_WindowAndDirectDraw.renderBltAndFlip(0);
                     }
                     DAT_GameLoopStopwatch.stop();
@@ -380,7 +380,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                         TIME_Sum_1 += unfocusedDuration;
                     }
                 } else {
-                    DAT_SFXState.soundRelatedMethod1();
+                    DAT_SFXState.updateAudioFrame();
                     DAT_GameSynchronyState.receiveAllTransmittedCommands();
                     WaitMessage();
                     if (!TIME_ReceivedMessage_1) {

@@ -58,7 +58,7 @@ namespace Map {
         }
         this->buildingPlacementFail = BPFS_NONE;
         this->illegalBuild = TRUE;
-        this->field_0x554920 = 0;
+        this->wallPathStartValid = 0;
         if (!DAT_ViewportRenderState.xyAreValid(x1, y1)) {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
@@ -68,13 +68,13 @@ namespace Map {
             return;
         }
 
-        this->DAT_SomeTile = DAT_ViewportRenderState.translationMatrix[y1].addXgetTile + x1;
-        this->DAT_SomeY = y1;
+        this->scanTile = DAT_ViewportRenderState.translationMatrix[y1].addXgetTile + x1;
+        this->scanTileY = y1;
         if (command == OpenSHC::Map::M_MAPPER_STAIR) {
-            if (this->isTileEnclosedByWallsOrGates(this->DAT_SomeTile, y1) == FALSE) {
+            if (this->isTileEnclosedByWallsOrGates(this->scanTile, y1) == FALSE) {
                 return;
             }
-            int const height = this->getMaxWallHeightInBrushArea(this->DAT_SomeTile, y1);
+            int const height = this->getMaxWallHeightInBrushArea(this->scanTile, y1);
             this->maxWallHeightInPath = height;
             if (height <= 16) {
                 return;
@@ -82,12 +82,12 @@ namespace Map {
             budget = height;
             overshoot = 2;
         } else if (command == OpenSHC::Map::M_MAPPER_CRENAL
-            && this->isTileEnclosedByWalls(this->DAT_SomeTile, y1) == FALSE) {
-            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_19;
+            && this->isTileEnclosedByWalls(this->scanTile, y1) == FALSE) {
+            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_NOT_NEXT_TO_WALL;
             return;
         }
 
-        this->field_0x554920 = 1;
+        this->wallPathStartValid = 1;
         int upY = y1 - y2;
         int leftX = x1 - x2;
         int downY = y2 - y1;
@@ -142,46 +142,47 @@ namespace Map {
             }
             if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
                 && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-                && DAT_PathFindingState.isEnemyTooCloseUnk(playerID, x, y, enemyRange) != FALSE) {
-                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
+                && DAT_PathFindingState.isEnemyUnitWithinDistance(playerID, x, y, enemyRange) != FALSE) {
+                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                 return;
             }
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 if (DAT_PathFindingState.isOpponentBuildingInRange(playerID, x, y, searchRange, -1, -1, -1) != FALSE) {
-                    if (this->buildingPlacementFailReason == OpenSHC::Map::Buildings::BRE_UNKNOWN_18) {
+                    if (this->buildingPlacementFailReason == OpenSHC::Map::Buildings::BFRE_TOO_FAR_FROM_CASTLE) {
                         return;
                     }
-                    this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_19;
+                    this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_NOT_NEXT_TO_WALL;
                     return;
                 }
                 if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                     int buildRange = this->getCastleBuildRangeForMapSize();
                     if (DAT_PathFindingState.isTileInRangeOfKeepRange(playerID, x, y, buildRange) != FALSE) {
-                        if (this->buildingPlacementFailReason == OpenSHC::Map::Buildings::BRE_UNKNOWN_18) {
+                        if (this->buildingPlacementFailReason == OpenSHC::Map::Buildings::BFRE_TOO_FAR_FROM_CASTLE) {
                             return;
                         }
-                        this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_19;
+                        this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_NOT_NEXT_TO_WALL;
                         return;
                     }
                 }
             }
             if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                 && DAT_PathFindingState.isOpponentBuildingInRange(playerID, x, y, 7, -1, -1, -1) != FALSE) {
-                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
+                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                 return;
             }
-            if (DAT_PathFindingState.findSomeSuitableLocationUnk(playerID, x, y, 2) != FALSE) {
-                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
+            if (DAT_PathFindingState.isEnemyStructureWithinDistance(playerID, x, y, 2) != FALSE) {
+                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                 return;
             }
-            if (DAT_PathFindingState.isSignPostWithinDistance(x, y, DAT_GameState.mapAndTime.unk_signpostDistance + 5)
+            if (DAT_PathFindingState.isSignPostWithinDistance(
+                    x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + 5)
                 != FALSE) {
-                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_21;
+                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_SIGNPOST;
                 return;
             }
             if (command == OpenSHC::Map::M_MAPPER_CRENAL) {
                 if (this->isTileEnclosedByWalls(tile, y) == FALSE) {
-                    this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_19;
+                    this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_NOT_NEXT_TO_WALL;
                     return;
                 }
             } else if (command == OpenSHC::Map::M_MAPPER_STAIR

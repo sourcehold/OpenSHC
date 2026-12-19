@@ -56,39 +56,39 @@ namespace AI {
 
         void wipeAICMemory();
 
-        void setAICParameters_01(int aicID);
+        void setAICParametersRat(int aicID);
 
-        void setAICParameters_02(int param_1);
+        void setAICParametersSnake(int param_1);
 
-        void setAICParameters_03(int param_1);
+        void setAICParametersPig(int param_1);
 
-        void setAICParameters_04(int param_1);
+        void setAICParametersWolf(int param_1);
 
-        void setAICParameters_05(int param_1);
+        void setAICParametersSaladin(int param_1);
 
-        void setAICParameters_06(int param_1);
+        void setAICParametersCaliph(int param_1);
 
-        void setAICParameters_07(int param_1);
+        void setAICParametersSultan(int param_1);
 
-        void setAICParameters_08(int param_1);
+        void setAICParametersRichard(int param_1);
 
-        void setAICParameters_09(int param_1);
+        void setAICParametersFrederick(int param_1);
 
-        void setAICParameters_10(int param_1);
+        void setAICParametersPhilipp(int param_1);
 
-        void setAICParameters_11(int param_1);
+        void setAICParametersWazir(int param_1);
 
-        void setAICParameters_12(int param_1);
+        void setAICParametersEmir(int param_1);
 
-        void setAICParameters_13(int param_1);
+        void setAICParametersNizar(int param_1);
 
-        void setAICParameters_14(int param_1);
+        void setAICParametersSheriff(int param_1);
 
-        void setAICParameters_15(int param_1);
+        void setAICParametersMarshal(int param_1);
 
-        void setAICParameters_16(int param_1);
+        void setAICParametersAbbot(int param_1);
 
-        void clearPlayerDataInformationChunk();
+        void clearAIDataOfNonAIPlayers();
 
         void setTargetForTribeBasedOnTargetChoiceLogic(int owner, int tribe);
 
@@ -124,7 +124,7 @@ namespace AI {
 
         BOOLEnum destroyHouse(int playerID);
 
-        BOOLEnum shouldDestroyWoodCutterUnk(int playerID);
+        BOOLEnum tryDestroyWoodcutterHut(int playerID);
 
         BOOLEnum destroyBuildingIfNoWorker(int buildingID);
 
@@ -152,7 +152,7 @@ namespace AI {
 
         int addEngineersToSelection(int playerID, int unitCount);
 
-        void addUnitsToTribe166(int playerID);
+        void gatherSortieRangedUnitsIntoTribe(int playerID);
 
         void syncBehaviourType7UnitTribes(int param_1);
 
@@ -166,7 +166,7 @@ namespace AI {
 
         int getSmallestPatrolTribe(int playerID, int tribeCount);
 
-        int getDefensiveTribeForUnit(int playerID, int unitID);
+        int getRaidTribeForUnit(int playerID, int unitID);
 
         int addUnitToSmallestBehaviourTypeTribe(
             undefined4 playerID, undefined4 param_2, undefined4 aiUnitBehaviourType);
@@ -189,7 +189,7 @@ namespace AI {
 
         void aiRecruitSortieMeleeUnits(int playerID);
 
-        void instructTribe166ToMove(int playerID);
+        void commandSortieRangedTribe(int playerID);
 
         void giveMoveCommandToSortieUnits(int playerID);
 
@@ -233,7 +233,7 @@ namespace AI {
 
         void findAttackTribePositionAndPathToDefenses(int playerID);
 
-        void makeUnitsGoDefensiveAndBackToSomeLocation(int param_1);
+        void retreatAttackTribesToDefensePoint(int param_1);
 
         void giveMoveCommandToAttackTribes(int playerID);
 
@@ -271,7 +271,7 @@ namespace AI {
 
         void clearOutdatedAITribes(int playerID);
 
-        BOOLEnum giveSomeRaidCommand(int tribeIndex, int tribeType);
+        BOOLEnum assignBuildingAttackTargetToTribe(int tribeIndex, int tribeType);
 
         void addRallyPointForTribe(int tribeID);
 
@@ -346,7 +346,7 @@ namespace AI {
 
         void setTriggerForAITauntResponse();
 
-        void someChatMessageSelection();
+        void sendAITauntResponse();
 
         int getCurrentDesiredAttackRaidUnitCount(int aiType, int playerID);
 
@@ -370,7 +370,7 @@ namespace AI {
 
         void addUnitToSmallestPatrolTribe(int unitID);
 
-        void aiAssignUnitToDefensiveTribe(int unitID);
+        void aiAssignUnitToRaidTribe(int unitID);
 
         void addUnitToItsTribe(int unitID, int aiUnitBehaviourType);
 

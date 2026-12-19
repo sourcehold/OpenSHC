@@ -115,9 +115,9 @@ namespace Map {
         // Unit state 3 has no UnitState constant.
         int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[0];
         if (workerID != 0) {
-            if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+            if (DAT_UnitsState.units[workerID].state.baker == OpenSHC::Map::Units::States::USB_STARTING_TO_BAKE) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
-            } else if (DAT_UnitsState.units[workerID].state.generic == 3) {
+            } else if (DAT_UnitsState.units[workerID].state.baker == OpenSHC::Map::Units::States::USB_BAKING_BREAD) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;

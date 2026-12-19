@@ -18,7 +18,7 @@ namespace Map {
                     || DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_FLAG_4
                     || DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_FLAG_2
                     || DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_FLAG_3)) {
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].colorUnk
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].renderColorPlayerID
                     = DAT_EntityState.entityArray[DAT_CurrentEntityID].owner;
             }
         }

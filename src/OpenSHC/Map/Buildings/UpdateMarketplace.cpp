@@ -33,7 +33,7 @@ namespace Map {
         if (DAT_GameCore.gameMode_2 == Game::GM_SKIRMISH_AND_MULTIPLAYER) {
             DAT_BuildingsState.buildings[buildingID].buildingIsVisuallyActive = 1;
             DAT_BuildingsState.buildings[buildingID].renderAnimation = 1;
-        } else if (DAT_GameState.mapAndTime.traderRelated2 == 2) {
+        } else if (DAT_GameState.mapAndTime.traderState == 2) {
             // assignment via a local stack pointer is required for 100% match
             short* renderAnimationPtr = &DAT_BuildingsState.buildings[buildingID].renderAnimation;
             *renderAnimationPtr = 1;

@@ -21,7 +21,7 @@ namespace Input {
         int shift; // 0x00000008 length: 4
         int alt; // 0x0000000C length: 4
         int downArrow; // 0x00000010 length: 4
-        int v; // 0x00000014 length: 4
+        int isVKeyDown; // 0x00000014 length: 4
 
     private:
         ModifierKeyState(ModifierKeyState const&);

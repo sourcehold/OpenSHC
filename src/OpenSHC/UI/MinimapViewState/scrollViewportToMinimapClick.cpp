@@ -17,7 +17,7 @@ namespace UI {
     {
         if (DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILD_MENU
             && (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS
-                || DAT_TileMapState.shiftRelated0or3 == 1)
+                || DAT_TileMapState.unitSelectionMode == 1)
             && !DAT_MouseState.rightClickState) {
             return;
         }

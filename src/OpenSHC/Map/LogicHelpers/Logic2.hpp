@@ -21,7 +21,7 @@ namespace Map {
             L2_PLATEAU_HIGH = 8, // 0x00000008
             L2_OASIS_GRASS = 16, // 0x00000010
             L2_BEACH = 32, // 0x00000020
-            L2_STONES_OR_DRIVEN_SANDUnk = 64, // 0x00000040
+            L2_STONES_OR_DUNES = 64, // 0x00000040
             L2_THICK_SCRUB = 128 // 0x00000080
 
         } Logic2;

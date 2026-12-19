@@ -38,7 +38,7 @@ namespace Map {
                     tribeID, Map::Units::UIT_UNIT_ATTACK_UNIT, enemyUnitID, DAT_UnitsState.units[enemyUnitID].uid, 0);
                 return;
             }
-            DAT_TribesState.giveTribeAnInstruction(tribeID, Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk, 0, 0, 0);
+            DAT_TribesState.giveTribeAnInstruction(tribeID, Map::Units::UIT_NO_TARGET, 0, 0, 0);
             DAT_BuildingsState.updatePathLinkageTileMap(1);
             int targetTile = DAT_PathFindingState.findBestAttackTileByPathCost(DAT_UnitsState.units[targetUnitID].x,
                 DAT_UnitsState.units[targetUnitID].y, DAT_UnitsState.units[targetUnitID].owner, 6);

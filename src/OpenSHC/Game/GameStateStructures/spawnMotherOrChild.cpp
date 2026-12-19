@@ -38,22 +38,22 @@ namespace Game {
                 continue;
             }
             if (DAT_GameSynchronyState.currentGameMode == GM_SKIRMISH_SINGLE_PLAYER) {
-                if (DAT_GameState.playerDataArray[playerID].someCount46 != 0) {
+                if (DAT_GameState.playerDataArray[playerID].isSafeFromEnemyTroops != 0) {
                     if (DAT_GameState.playerDataArray[playerID].totalEnemyTroopValue > 100) {
-                        DAT_GameState.playerDataArray[playerID].someCount46 = 0;
+                        DAT_GameState.playerDataArray[playerID].isSafeFromEnemyTroops = 0;
                         continue;
                     }
                 } else {
                     if (DAT_GameState.playerDataArray[playerID].totalEnemyTroopValue > 40) {
                         continue;
                     }
-                    DAT_GameState.playerDataArray[playerID].someCount46 = 1;
+                    DAT_GameState.playerDataArray[playerID].isSafeFromEnemyTroops = 1;
                 }
             } else if (this->playerDataArray[playerID].sumOfTotalEnemyUnitsCount > 0) {
                 continue;
             }
             int spawnBudget
-                = (75 - this->playerDataArray[playerID].someCount03) - this->playerDataArray[playerID].someCount02;
+                = (75 - this->playerDataArray[playerID].childCount) - this->playerDataArray[playerID].motherCount;
             for (int buildingID = 0; buildingID < DAT_BuildingsState.maxBuildingsCount; ++buildingID) {
                 if (DAT_BuildingsState.buildings[buildingID].logicalState == Map::Buildings::BLS_NONE
                     || DAT_BuildingsState.buildings[buildingID].logicalState == Map::Buildings::BLS_REMOVE
@@ -84,7 +84,7 @@ namespace Game {
                                 DAT_UnitsState.units[motherUnitID].workplaceBuildingID_1 = buildingID;
                                 --spawnBudget;
                                 DAT_BuildingsState.buildings[buildingID].childSpawnCountdown
-                                    = (DAT_BuildingsState.buildings[buildingID].fireRelatedRNG1 >> 10) % 3 + 1;
+                                    = (DAT_BuildingsState.buildings[buildingID].randomSeed >> 10) % 3 + 1;
                             }
                         }
                     }
@@ -94,7 +94,7 @@ namespace Game {
                         && DAT_BuildingsState.buildings[buildingID].maxOccupants
                             != DAT_BuildingsState.buildings[buildingID].currentEmployeeCount) {
                         DAT_BuildingsState.buildings[buildingID].childSpawnCountdown
-                            = (DAT_BuildingsState.buildings[buildingID].fireRelatedRNG1 >> 10) % 3 + 1;
+                            = (DAT_BuildingsState.buildings[buildingID].randomSeed >> 10) % 3 + 1;
                         short childEntryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
                         if (childEntryX > 0) {
                             short childEntryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;

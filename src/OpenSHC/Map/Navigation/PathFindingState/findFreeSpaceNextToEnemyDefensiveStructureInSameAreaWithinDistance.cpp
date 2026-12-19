@@ -29,7 +29,7 @@ namespace Map {
         using OpenSHC::Map::Buildings::BT_STOCKPILE;
         using OpenSHC::Map::LogicHelpers::L_CRENEL;
         using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
-        using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+        using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
         using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
@@ -125,7 +125,7 @@ namespace Map {
                         if ((DAT_TileMapState.LogicLayer[_candidate2]
                                 & (L_WALL_OR_GATEHOUSE | L_CRENEL | L_KEEP_NON_MANOR_HOUSE))
                                 == 0
-                            || (DAT_TileMapState.LogicLayer[_candidate2] & L_STOCKPILEUnk) != 0) {
+                            || (DAT_TileMapState.LogicLayer[_candidate2] & L_STOCKPILE) != 0) {
                             continue;
                         }
                         // the team test is written in both arms as in the original: that gives _target its slot

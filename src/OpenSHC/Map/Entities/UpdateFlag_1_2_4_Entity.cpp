@@ -17,10 +17,10 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00402900
     void Entities::UpdateFlag_1_2_4_Entity()
     {
-        int nextTracker = DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker;
+        int nextTracker = DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState;
         int const owner = DAT_EntityState.entityArray[DAT_CurrentEntityID].owner;
         DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
-            = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset;
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2Base;
         if ((DAT_EntityState.entityArray[DAT_CurrentEntityID].yPosition & 0x1f) >= DAT_LandscapeState.wind.countdown) {
             nextTracker = DAT_LandscapeState.wind.value;
         }
@@ -40,15 +40,15 @@ namespace Map {
                 }
             }
         }
-        DAT_EntityState.entityArray[DAT_CurrentEntityID].unkOne_1 = 3;
-        switch (DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker) {
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].ticksPerAnimationFrame = 3;
+        switch (DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState) {
         case 0: {
             int const frame
-                = DAT_EntityDefinedData.FlagAnimationFrames1[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                        .unknownAnimationFrameRelated];
+                = DAT_EntityDefinedData
+                      .FlagAnimationFrames1[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
             if (frame <= 0) {
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 0;
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker = nextTracker;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame = 0;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState = nextTracker;
             } else {
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 += frame - 1;
             }
@@ -56,11 +56,11 @@ namespace Map {
         }
         case 1: {
             int const frame
-                = DAT_EntityDefinedData.FlagAnimationFrames2[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                        .unknownAnimationFrameRelated];
+                = DAT_EntityDefinedData
+                      .FlagAnimationFrames2[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
             if (frame <= 0) {
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 0;
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker = nextTracker;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame = 0;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState = nextTracker;
             } else {
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 += frame - 1;
             }
@@ -68,24 +68,24 @@ namespace Map {
         }
         case 2: {
             int const frame
-                = DAT_EntityDefinedData.FlagAnimationFrames3[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                        .unknownAnimationFrameRelated];
+                = DAT_EntityDefinedData
+                      .FlagAnimationFrames3[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
             if (frame <= 0) {
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 0;
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker = nextTracker;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame = 0;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState = nextTracker;
             } else {
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 += frame - 1;
             }
             break;
         }
         case 3: {
-            DAT_EntityState.entityArray[DAT_CurrentEntityID].unkOne_1 = 1;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].ticksPerAnimationFrame = 1;
             int const frame
-                = DAT_EntityDefinedData.FlagAnimationFrames3[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                        .unknownAnimationFrameRelated];
+                = DAT_EntityDefinedData
+                      .FlagAnimationFrames3[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
             if (frame <= 0) {
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 0;
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker = nextTracker;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame = 0;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState = nextTracker;
             } else {
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 += frame - 1;
             }

@@ -24,9 +24,9 @@ namespace UI {
                 return;
             }
             if (DAT_MinimapViewState.field_0xc == 0) {
-                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+                DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
             }
-            if (DAT_WindowAndDirectDraw.unk_resetViewportRelated == 2) {
+            if (DAT_WindowAndDirectDraw.menuOverlayBltMode == 2) {
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 DAT_TextureRenderCoreObject.renderGM(
                     OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 3, DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 434);

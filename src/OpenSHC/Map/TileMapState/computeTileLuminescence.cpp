@@ -96,7 +96,7 @@ namespace Map {
             }
             if ((this->LogicLayer[rayTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                 int building = this->BuildingLayer[rayTile];
-                if (DAT_BuildingsState.getBuildingFlag3(building) == 0) {
+                if (DAT_BuildingsState.getBuildingCastsNoShadow(building) == 0) {
                     high = this->HeightLayer[rayTile]
                         + max(16, DAT_BuildingsState.getBuildingHeightForBuildingID(building));
                 }
@@ -138,7 +138,7 @@ namespace Map {
             }
             if ((this->LogicLayer[alongTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                 int building = this->BuildingLayer[alongTile];
-                if (DAT_BuildingsState.getBuildingFlag3(building) == 0) {
+                if (DAT_BuildingsState.getBuildingCastsNoShadow(building) == 0) {
                     high = this->HeightLayer[alongTile]
                         + max(16, DAT_BuildingsState.getBuildingHeightForBuildingID(building));
                 }
@@ -178,7 +178,7 @@ namespace Map {
             }
             if ((this->LogicLayer[acrossTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                 int building = this->BuildingLayer[acrossTile];
-                if (DAT_BuildingsState.getBuildingFlag3(building) == 0) {
+                if (DAT_BuildingsState.getBuildingCastsNoShadow(building) == 0) {
                     high = this->HeightLayer[acrossTile]
                         + max(16, DAT_BuildingsState.getBuildingHeightForBuildingID(building));
                 }
@@ -221,7 +221,7 @@ namespace Map {
             } else {
                 if ((this->LogicLayer[diagonalTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                     int building = this->BuildingLayer[diagonalTile];
-                    if (DAT_BuildingsState.getBuildingFlag3(building) == 0) {
+                    if (DAT_BuildingsState.getBuildingCastsNoShadow(building) == 0) {
                         high = this->HeightLayer[diagonalTile]
                             + max(16, DAT_BuildingsState.getBuildingHeightForBuildingID(building));
                     }

@@ -25,10 +25,10 @@ namespace UI {
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].openOrCloseGateClick
                 = openOrClose;
             if (openOrClose == 10) {
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x8C);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_PORTCULLIS_DROP);
             }
             if (openOrClose == 11) {
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x8E);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_PORTCULLIS_LIFT);
             }
         }
 

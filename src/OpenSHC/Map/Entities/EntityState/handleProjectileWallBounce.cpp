@@ -315,7 +315,7 @@ namespace Map {
                 }
                 break;
             }
-            DAT_DirectionAlgorithmState.somethingWithProjectileDistance(microX, microY, targetX, targetY);
+            DAT_DirectionAlgorithmState.calculateProjectileOrientation(microX, microY, targetX, targetY);
             this->entityArray[param_1].orientation = DAT_DirectionAlgorithmState.orientation;
             if (microY > targetY) {
                 this->entityArray[param_1].pathDeltaY = (short)(microY - targetY);
@@ -328,9 +328,9 @@ namespace Map {
                 this->entityArray[param_1].pathDeltaX = (short)(targetX - microX);
             }
             this->entityArray[param_1].pathTargetX = (short)targetX;
-            this->entityArray[param_1].someMicroX = microX <= targetX ? 1 : -1;
+            this->entityArray[param_1].microStepX = microX <= targetX ? 1 : -1;
             this->entityArray[param_1].pathTargetY = (short)targetY;
-            this->entityArray[param_1].someMicroY = microY <= targetY ? 1 : -1;
+            this->entityArray[param_1].microStepY = microY <= targetY ? 1 : -1;
             if (this->entityArray[param_1].pathDeltaX == 0 && this->entityArray[param_1].pathDeltaY == 0) {
                 this->entityArray[param_1].pathAxisCase = 0;
             } else if (this->entityArray[param_1].pathDeltaX == 0) {
@@ -355,20 +355,20 @@ namespace Map {
                 this->entityArray[param_1].pathError
                     = this->entityArray[param_1].pathErrorStepStraight - this->entityArray[param_1].pathDeltaX;
             }
-            word const rotation = this->entityArray[param_1].graphicRotationUnk;
+            word const rotation = this->entityArray[param_1].currentAngle;
             this->entityArray[param_1].startingAngle = rotation;
             if ((short)rotation < -80) {
                 this->entityArray[param_1].startingAngle = -80;
             }
             int const angle = this->entityArray[param_1].startingAngle;
-            this->entityArray[param_1].speedUnk = 0;
+            this->entityArray[param_1].flightTime = 0;
             double const radians = angle * 3.1415926535 / 180.0;
-            short const velocity = (short)(this->entityArray[param_1].velocityUnk / 8);
-            this->entityArray[param_1].velocityUnk = velocity;
+            short const velocity = (short)(this->entityArray[param_1].launchVelocity / 8);
+            this->entityArray[param_1].launchVelocity = velocity;
             this->entityArray[param_1].startingHeight = this->entityArray[param_1].height;
             this->entityArray[param_1].travelledDistance = 0;
-            this->entityArray[param_1].vCos = (float)(this->entityArray[param_1].velocityUnk * cos(radians));
-            this->entityArray[param_1].vSin = (float)(this->entityArray[param_1].velocityUnk * sin(radians));
+            this->entityArray[param_1].vCos = (float)(this->entityArray[param_1].launchVelocity * cos(radians));
+            this->entityArray[param_1].vSin = (float)(this->entityArray[param_1].launchVelocity * sin(radians));
             this->entityArray[param_1].rotationFrameIndex = (short)this->angleToRotationFrameIndex(angle);
             this->entityArray[param_1].gmLookupValue = 0;
             DAT_SFXState.playSFXAtLocation(

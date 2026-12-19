@@ -27,17 +27,17 @@ namespace Map {
             for (int entityID = 1; entityID < this->maxEntityCount; entityID++) {
                 if (this->entityArray[entityID].logicalState != OpenSHC::Map::Entities::Enums::ELS_ACTIVE
                     || this->entityArray[entityID].entityType != OpenSHC::Map::Entities::ET_COW_POISON_CLOUD
-                    || this->entityArray[entityID].unknownAnimationFrameRelated > 1000
-                    || this->entityArray[entityID].unknownDistanceRelatedValue != 0) {
+                    || this->entityArray[entityID].animationFrame > 1000
+                    || this->entityArray[entityID].nearbyClaimedCloudID != 0) {
                     continue;
                 }
                 short claimingHealerID = this->entityArray[entityID].unitID_healer;
                 if (claimingHealerID != 0) {
                     if (this->entityArray[entityID].unitUID == DAT_UnitsState.units[claimingHealerID].uid
-                        && (DAT_UnitsState.units[claimingHealerID].state.generic
-                                == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk
-                            || DAT_UnitsState.units[claimingHealerID].state.generic
-                                == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk)) {
+                        && (DAT_UnitsState.units[claimingHealerID].state.healer
+                                == OpenSHC::Map::Units::States::USHL_GOING_TO_PLAGUE_CLOUD
+                            || DAT_UnitsState.units[claimingHealerID].state.healer
+                                == OpenSHC::Map::Units::States::USHL_CURING_PLAGUE)) {
                         continue;
                     }
                     this->entityArray[entityID].unitID_healer = 0;

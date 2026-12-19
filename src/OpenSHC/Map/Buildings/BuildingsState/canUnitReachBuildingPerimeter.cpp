@@ -36,7 +36,7 @@ namespace Map {
                 onlyAssassins = TRUE;
             }
             for (int i = 0; i < tileCount; ++i) {
-                this->setupNextCandidateLocationComputeOffsets2(size, 1, i, 0);
+                this->computePerimeterTileOffset(size, 1, i, 0);
                 int const tile
                     = DAT_ViewportRenderState.translationMatrix[this->buildings[buildingID].y + this->DAT_TempYOffset]
                           .addXgetTile

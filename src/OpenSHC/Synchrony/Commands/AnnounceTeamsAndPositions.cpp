@@ -18,9 +18,9 @@ namespace Synchrony {
         DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
         if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-                &DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID],
-                sizeof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[0]),
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+                &DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.currentPlayerSlotID],
+                sizeof(DAT_GameSynchronyState.isPlayerReady[0]), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
                 &DAT_GameSynchronyState.currentAIArray[DAT_GameSynchronyState.currentPlayerSlotID],
                 sizeof(DAT_GameSynchronyState.currentAIArray[0]), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
@@ -47,9 +47,9 @@ namespace Synchrony {
             return;
         }
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
-            &DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.protocolInvokerPlayerID],
-            sizeof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[0]),
-            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+            &DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.protocolInvokerPlayerID],
+            sizeof(DAT_GameSynchronyState.isPlayerReady[0]), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
             &DAT_GameSynchronyState.currentAIArray[DAT_GameSynchronyState.currentPlayerSlotID],
             sizeof(DAT_GameSynchronyState.currentAIArray[0]), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,

@@ -45,11 +45,11 @@ namespace Map {
             int const _spawnX = DAT_UnitsState.units[_unitID].x;
             int const _spawnY = DAT_UnitsState.units[_unitID].y;
             int const _spawnHeight = DAT_UnitsState.units[_unitID].terrainOrClimbHeight;
-            ++this->tribes[tribeID].field_0x288;
-            if (this->tribes[tribeID].field_0x288 < spawnIntervalTicks) {
+            ++this->tribes[tribeID].camelSpawnTimer;
+            if (this->tribes[tribeID].camelSpawnTimer < spawnIntervalTicks) {
                 return FALSE;
             }
-            this->tribes[tribeID].field_0x288 = 0;
+            this->tribes[tribeID].camelSpawnTimer = 0;
             if (_spawnRoll < 100) {
                 return FALSE;
             }

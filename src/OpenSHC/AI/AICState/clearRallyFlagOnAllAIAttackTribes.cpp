@@ -27,7 +27,7 @@ namespace AI {
                     != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[j + tribeType])
                     continue;
 
-                DAT_TribesState.unsetRallyRelatedFlagOnUnits(tribeID);
+                DAT_TribesState.clearTribeUnitsMoveExclusionFlag(tribeID);
             }
         }
     }

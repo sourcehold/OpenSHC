@@ -15,23 +15,21 @@ namespace UI {
             case 1:
                 *minValue = 0;
                 *maxValue = 5;
-                *currentValue = DAT_BuildingsState.buildings[buildingID].outpostRelatedUnk2;
+                *currentValue = DAT_BuildingsState.buildings[buildingID].sizeSetting;
                 return;
             case 2:
             case 3:
-                DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].outpostRelatedUnk2
+                DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].sizeSetting
                     = (short)*currentValue;
                 return;
             case 4:
-                *currentValue
-                    = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].outpostRelatedUnk2;
+                *currentValue = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].sizeSetting;
                 return;
             case 5: {
                 // through a pointer, as the original does (direct field writes: quick_diff 0.8723 -> 0.4719)
-                short const size
-                    = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].outpostRelatedUnk2;
+                short const size = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].sizeSetting;
                 short* const sizeField
-                    = &DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].outpostRelatedUnk2;
+                    = &DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].sizeSetting;
                 if (size > 0) {
                     *sizeField = size - 1;
                 }
@@ -39,10 +37,9 @@ namespace UI {
                 return;
             }
             case 6: {
-                short const size
-                    = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].outpostRelatedUnk2;
+                short const size = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].sizeSetting;
                 short* const sizeField
-                    = &DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].outpostRelatedUnk2;
+                    = &DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].sizeSetting;
                 if (size < 5) {
                     *sizeField = size + 1;
                 }

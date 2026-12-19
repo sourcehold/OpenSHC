@@ -44,14 +44,14 @@ namespace Map {
             --y;
             if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
             } else if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            } else if (DAT_ViewportRenderState.validTiles[y * MC_MAP_XY_LIMIT + x] == 0) {
                 DAT_TileMapState.buildingPlacementFail = TRUE;
                 return FALSE;
             } else {
                 if (DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x]
                     & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                         | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                        | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk | LogicHelpers::L_FARM_FIELD_HOP
+                        | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
                         | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT)) {
                     DAT_TileMapState.buildingPlacementFail = TRUE;
                     return FALSE;

@@ -63,7 +63,7 @@ namespace UI {
             BOOLEnum waitedLongEnough = FALSE;
             if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                 && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER
-                && DAT_BinkControlState.unknown02_zero[0] != 0) {
+                && DAT_BinkControlState.holdingLastFrame[0] != 0) {
                 if (DWORD_00ed27b4 == 0) {
                     DWORD_00ed27b4 = timeGetTime();
                 } else if (timeGetTime() - DWORD_00ed27b4 > 5000) {
@@ -77,8 +77,8 @@ namespace UI {
                 return;
             }
             // endSpeechStreamsAndResetLoopFlags, written out inline
-            DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
-            DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
+            DAT_SoundSystemState.streamFlagsAndLoopCount[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
+            DAT_SoundSystemState.streamFlagsAndLoopCount[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
             DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);
             DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2);
             DAT_BinkControlState.stopAllBinkPlayback();
@@ -118,7 +118,7 @@ namespace UI {
                                         < 0) {
                                     DAT_GameCore.extremeTrailMonthsTakenOrChicken[DAT_GameCore.extremeTrailProgress]
                                         = months - DAT_GameCore.extremeTrailStartDateMonths;
-                                    DAT_GameCore.setStartDateUnk(3);
+                                    DAT_GameCore.recomputeTrailMissionStartDates(3);
                                 }
                             } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
                                 if (months - DAT_GameCore.warchestTrailStartDateMonths < DAT_GameCore
@@ -128,7 +128,7 @@ namespace UI {
                                         < 0) {
                                     DAT_GameCore.warchestTrailMonthsTakenOrChicken[DAT_GameCore.warchestTrailProgress]
                                         = months - DAT_GameCore.warchestTrailStartDateMonths;
-                                    DAT_GameCore.setStartDateUnk(2);
+                                    DAT_GameCore.recomputeTrailMissionStartDates(2);
                                 }
                             } else {
                                 if (months - DAT_GameCore.skirmishTrailStartDateMonths < DAT_GameCore
@@ -138,7 +138,7 @@ namespace UI {
                                         < 0) {
                                     DAT_GameCore.skirmishTrailMonthsTakenOrChicken[DAT_GameCore.skirmishTrailProgress]
                                         = months - DAT_GameCore.skirmishTrailStartDateMonths;
-                                    DAT_GameCore.setStartDateUnk(1);
+                                    DAT_GameCore.recomputeTrailMissionStartDates(1);
                                 }
                             }
                         }
@@ -212,7 +212,7 @@ namespace UI {
                 } else {
                     DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                     OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                        MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                        MenuItemActionHandler_General_ConfirmationDialogAnswer(22);
                     if (DAT_GameSynchronyState.isHost) {
                         SEC_SkirmishLobbySetupStructure.restoreSkirmishLobbySetup();
                         DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);
@@ -232,7 +232,7 @@ namespace UI {
                 } else {
                     DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
                 }
-            } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+            } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
                 // a switch on the map type, as the original dispatches it
                 switch (DAT_MapPropertiesState.SEC_U3_MapType2_1) {
                 case OpenSHC::Map::MT_ECONOMIC:

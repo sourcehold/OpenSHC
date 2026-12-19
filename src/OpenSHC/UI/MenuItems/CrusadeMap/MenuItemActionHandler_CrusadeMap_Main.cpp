@@ -50,7 +50,7 @@ namespace UI {
                     ++DAT_GameCore.skirmishTrailProgress;
                     ++DAT_GameCore.furthestSkirmishTrailMission;
                     // this call and the code after it are repeated in each trail's branch, for the match
-                    DAT_GameCore.setStartDateUnk(1);
+                    DAT_GameCore.recomputeTrailMissionStartDates(1);
                     --DAT_SkirmishTrailRelated1;
                     DWORD_00ed311c = timeGetTime();
                     DAT_SFXState.setSoundWithVariation(258, 100);
@@ -72,7 +72,7 @@ namespace UI {
                     }
                     ++DAT_GameCore.warchestTrailProgress;
                     ++DAT_GameCore.furthestWarchestTrailMission;
-                    DAT_GameCore.setStartDateUnk(2);
+                    DAT_GameCore.recomputeTrailMissionStartDates(2);
                     --DAT_SkirmishTrailRelated1;
                     DWORD_00ed311c = timeGetTime();
                     DAT_SFXState.setSoundWithVariation(258, 100);
@@ -93,7 +93,7 @@ namespace UI {
                     }
                     ++DAT_GameCore.extremeTrailProgress;
                     ++DAT_GameCore.furthestExtremeTrailMission;
-                    DAT_GameCore.setStartDateUnk(3);
+                    DAT_GameCore.recomputeTrailMissionStartDates(3);
                     --DAT_SkirmishTrailRelated1;
                     DWORD_00ed311c = timeGetTime();
                     DAT_SFXState.setSoundWithVariation(258, 100);
@@ -104,7 +104,7 @@ namespace UI {
             if (button == 10) {
                 OpenSHC::OS::_memcpy(DAT_TextureRenderCoreObject.bitmapsFaces_0x94
                         + (DAT_GameSynchronyState.currentPlayerSlotID + 19) * 66 * 64,
-                    DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + (DAT_GameCore.lordIconUnk - 2) * 66 * 64,
+                    DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + (DAT_GameCore.lordIcon - 2) * 66 * 64,
                     66 * 64 * sizeof(ushort));
                 DAT_TextureRenderCoreObject.bitmapFaceSizes[DAT_GameSynchronyState.currentPlayerSlotID + 19]
                     = 66 * 64 * sizeof(ushort);
@@ -171,7 +171,7 @@ namespace UI {
             // the rankings
             if (button == 99) {
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_RANKING_GAMES, 0);
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFD);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_SKIRMISH_MASTER);
             }
         }
 

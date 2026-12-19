@@ -13,9 +13,9 @@ namespace Map {
         void UnitsState::upgradeMapFormatForUnits(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
-            OpenSHC::Map::Units::UpgradeMapUnitsTo_UnknownVersion1();
+            OpenSHC::Map::Units::UpgradeMapUnitsRefreshTypeProperties();
             OpenSHC::Map::Units::UpgradeMapUnitsTo_117();
-            OpenSHC::Map::Units::UpgradeMapUnitsTo_UnknownVersion2();
+            OpenSHC::Map::Units::UpgradeMapUnitsRefreshMeleeAndBaseHealth();
             if (receivedMapVersion == packagerMapVersion) {
                 return;
             }

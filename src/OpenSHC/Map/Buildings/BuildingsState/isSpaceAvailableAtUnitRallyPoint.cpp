@@ -30,14 +30,14 @@ namespace Map {
                 if (keepID == 0) {
                     return FALSE;
                 }
-                this->DAT_TempXOffset = DAT_BuildingsState.buildings[keepID].someX;
-                this->DAT_TempYOffset = DAT_BuildingsState.buildings[keepID].someY;
+                this->DAT_TempXOffset = DAT_BuildingsState.buildings[keepID].defensePointX;
+                this->DAT_TempYOffset = DAT_BuildingsState.buildings[keepID].defensePointY;
                 return TRUE;
             }
             if (group == 6) {
                 group = 5;
             }
-            int offset = DAT_GameState.playerDataArray[playerID].rallySearchOffsetsUnk[group];
+            int offset = DAT_GameState.playerDataArray[playerID].rallyingUnitCounts[group];
             if (DAT_GameState.playerDataArray[playerID].barracksAssemblyPoints[requestedGroup].x != 0) {
                 if (requestedGroup == 6) {
                     offset = DAT_GameState.playerDataArray[playerID].rallySearchOffset;
@@ -48,11 +48,11 @@ namespace Map {
                 int const assemblyX = DAT_GameState.playerDataArray[playerID].barracksAssemblyPoints[group].x;
                 int const assemblyY = DAT_GameState.playerDataArray[playerID].barracksAssemblyPoints[group].y;
                 for (int i = offset; i < 49; ++i) {
-                    int const x = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[i].x + assemblyX;
-                    int const y = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[i].y + assemblyY;
+                    int const x = DAT_BuildingDefinedData.NearbyTileSearchOffsets[i].x + assemblyX;
+                    int const y = DAT_BuildingDefinedData.NearbyTileSearchOffsets[i].y + assemblyY;
                     int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
                     int const occupantID = DAT_TileMapState.UnitLayer[tile];
-                    if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].movementRelated == 8) {
+                    if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].stepProgress == 8) {
                         continue;
                     }
                     if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(playerID,
@@ -87,13 +87,12 @@ namespace Map {
             for (int i = offset; i < 72; ++i) {
                 int const x = DAT_GameState.playerDataArray[playerID].barracksParadegroundLocations[group][i].x;
                 int const y = DAT_GameState.playerDataArray[playerID].barracksParadegroundLocations[group][i].y;
-                if ((uint)x > 399 || (uint)y > 399
-                    || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+                if ((uint)x > 399 || (uint)y > 399 || DAT_ViewportRenderState.validTiles[y * 400 + x] == 0) {
                     continue;
                 }
                 int const occupantID
                     = DAT_TileMapState.UnitLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x];
-                if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].movementRelated == 8) {
+                if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].stepProgress == 8) {
                     continue;
                 }
                 this->DAT_TempXOffset = x;

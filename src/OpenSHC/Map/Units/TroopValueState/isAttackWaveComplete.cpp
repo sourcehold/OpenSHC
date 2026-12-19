@@ -16,7 +16,7 @@ namespace Map {
         {
             for (int i = 0; i < countof(DAT_TroopValueState.attackInfo.nof_tribes); ++i) {
                 if (DAT_TroopValueState.attackInfo.nof_tribes[i] != 0
-                    && DAT_TroopValueState.attackInfo.value3Array01[i] != Map::Enums::AWS_ENDED) {
+                    && DAT_TroopValueState.attackInfo.attackWaveStates[i] != Map::Enums::AWS_ENDED) {
                     return FALSE;
                 }
             }

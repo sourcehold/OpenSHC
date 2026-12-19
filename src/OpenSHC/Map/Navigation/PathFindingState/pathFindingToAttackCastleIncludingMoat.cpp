@@ -56,7 +56,7 @@ namespace Map {
                 int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 if ((DAT_TileMapState.LogicLayer[_tile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0
-                    && (DAT_TileMapState.LogicLayer[_tile] & LogicHelpers::L_STOCKPILEUnk) == 0
+                    && (DAT_TileMapState.LogicLayer[_tile] & LogicHelpers::L_STOCKPILE) == 0
                     && wallOwnerPlayerID == (DAT_TileMapState.WallOwnerLayer[_tile] & 7) + 1) {
                     *out_reachedWall = 1;
                     *out_x = _x;

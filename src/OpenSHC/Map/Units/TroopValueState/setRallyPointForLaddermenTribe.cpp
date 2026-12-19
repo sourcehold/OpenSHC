@@ -24,10 +24,11 @@ namespace Map {
             int laddermenTribeCount = 0;
             for (int tribeID = 1; tribeID < countof(DAT_TribesState.tribes); ++tribeID) {
                 if (DAT_TribesState.tribes[tribeID].tribeState != 0) {
-                    if (DAT_GameState.isFullIDEqualsToMinus1(DAT_TribesState.tribes[tribeID].owner)
+                    if (DAT_GameState.isNonHumanPlayer(DAT_TribesState.tribes[tribeID].owner)
                         && DAT_TribesState.tribes[tribeID].tribeType == AI::Tribes::AITT_LADDERMEN) {
                         ++laddermenTribeCount;
-                        if (laddermenTribeCount == DAT_TribesState.tribes[laddermenTribeID].someCounter1 + 1) {
+                        if (laddermenTribeCount
+                            == DAT_TribesState.tribes[laddermenTribeID].behaviorAssignmentIndex + 1) {
                             int const _unitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
                             DAT_PathFindingState.computeNextRallyPointDestination(
                                 -1, DAT_UnitsState.units[_unitID].x, DAT_UnitsState.units[_unitID].y);

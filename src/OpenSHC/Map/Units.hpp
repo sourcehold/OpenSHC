@@ -23,13 +23,13 @@ namespace Map {
 
         void __cdecl UpdateSiegeTent();
 
-        void __cdecl UpdateBurningAnimal1();
+        void __cdecl UpdateBurningAnimalBig();
 
-        void __cdecl UpdateBurningAnimal2();
+        void __cdecl UpdateBurningAnimalSmall();
 
-        void __cdecl IncrementAndOptionalUpdateAVValueRelated(int unitID, BOOLEnum updateAV);
+        void __cdecl IncrementWorkTimerAndOptionallyUpdateAverage(int unitID, BOOLEnum updateAV);
 
-        BOOLEnum __cdecl ConsiderHavingABreakNowUnk(int unitID, UnitState nextUnitState);
+        BOOLEnum __cdecl ConsiderHavingABreakNow(int unitID, int nextUnitState);
 
         BOOLEnum __cdecl SetStateToFreetimeWalking(int unitID, int shouldFindNewGoodThing, int param_3);
 
@@ -47,7 +47,7 @@ namespace Map {
 
         void __cdecl UpgradeMapUnitsTo_117();
 
-        void __cdecl UpgradeMapUnitsTo_UnknownVersion2();
+        void __cdecl UpgradeMapUnitsRefreshMeleeAndBaseHealth();
 
         void __cdecl UpgradeMapUnitsTo_114();
 
@@ -55,7 +55,7 @@ namespace Map {
 
         void __cdecl UpgradeMapUnitsTo_100();
 
-        void __cdecl UpgradeMapUnitsTo_UnknownVersion1();
+        void __cdecl UpgradeMapUnitsRefreshTypeProperties();
 
         void __cdecl UpgradeMapUnitsAttackTileLogicTo_122();
 
@@ -77,7 +77,7 @@ namespace Map {
 
         void __cdecl UpdateShield();
 
-        BOOLEnum __cdecl UpdateWorker_ConsiderTakingABreakUnk(int unitID);
+        BOOLEnum __cdecl UpdateWorker_ConsiderTakingABreak(int unitID);
 
         void __cdecl UpdatePeasant();
 

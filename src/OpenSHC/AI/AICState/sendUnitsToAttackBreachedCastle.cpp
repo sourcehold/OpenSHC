@@ -57,7 +57,7 @@ namespace AI {
 
                 if (sentUnitsToAttackLord || defendingLordID == 0
                     || tribeType == OpenSHC::AI::Tribes::AITI_BREACH_08_01) {
-                    if (this->giveSomeRaidCommand(tribeID, tribeType) != 0) {
+                    if (this->assignBuildingAttackTargetToTribe(tribeID, tribeType) != 0) {
                         continue;
                     }
 

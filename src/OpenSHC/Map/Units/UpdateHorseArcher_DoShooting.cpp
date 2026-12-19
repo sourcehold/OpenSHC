@@ -30,7 +30,7 @@ namespace Map {
             return;
         }
         DAT_UnitsState.units[unitID].animationSpeed = 1;
-        DAT_UnitsState.units[unitID].field_0x58 = 0;
+        DAT_UnitsState.units[unitID].faceViewer = 0;
         if (variation == 4) {
             // both as int locals before the test: the original loads them before it branches
             int savedFacingDirection = DAT_UnitsState.units[unitID].facingDirection;
@@ -47,12 +47,12 @@ namespace Map {
                 DAT_UnitsState.setFacingDirectionTowardUnit(
                     DAT_CurrentUnitSlotID, DAT_UnitsState.units[unitID].shootTargetedUnit);
             }
-            DAT_UnitsState.units[unitID].assassinClimbingUpUnk_OR_previousFacingDirection
+            DAT_UnitsState.units[unitID].climbingUp_OR_shootFacingDirection
                 = DAT_UnitsState.units[unitID].facingDirection;
             DAT_UnitsState.units[unitID].facingDirection = savedFacingDirection;
         }
-        int direction = (DAT_UnitsState.units[unitID].assassinClimbingUpUnk_OR_previousFacingDirection
-                            - DAT_TileMapState.mapOrientation + 2)
+        int direction
+            = (DAT_UnitsState.units[unitID].climbingUp_OR_shootFacingDirection - DAT_TileMapState.mapOrientation + 2)
             % 8;
         if (DAT_UnitsState.units[unitID].animationCycleNumber >= 100) {
             DAT_UnitsState.units[unitID].animationCycleNumber = 0;
@@ -60,23 +60,24 @@ namespace Map {
         variation = DAT_UnitsState.units[unitID].horseArcherShootingVariation;
         if (variation == 4) {
             DAT_UnitsState.units[unitID].animationFrame
-                = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .ANIM_Frames_HorseArcher_Shooting_1[DAT_UnitsState.units[unitID].animationCycleNumber];
+                = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                      .horseArcherShootDraw[DAT_UnitsState.units[unitID].animationCycleNumber];
         } else if (variation == 5) {
             DAT_UnitsState.units[unitID].animationFrame
-                = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .ANIM_Frames_HorseArcher_Shooting_2[DAT_UnitsState.units[unitID].animationCycleNumber];
+                = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                      .horseArcherShootHold[DAT_UnitsState.units[unitID].animationCycleNumber];
         } else if (variation == 6) {
             DAT_UnitsState.units[unitID].animationFrame
-                = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .ANIM_Frames_HorseArcher_Shooting_3[DAT_UnitsState.units[unitID].animationCycleNumber];
+                = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                      .horseArcherShootRelease[DAT_UnitsState.units[unitID].animationCycleNumber];
         }
         if (DAT_UnitsState.units[unitID].animationFrame > 0) {
-            if (DAT_UnitsState.units[unitID].state.generic == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+            if (DAT_UnitsState.units[unitID].state.horseArcher == OpenSHC::Map::Units::States::USHA_SHOOTING_STANDING) {
                 DAT_UnitsState.units[unitID].gfxNumber
                     = DAT_UnitsState.units[unitID].facingDirectionMapOrientationCorrected + 337;
             }
-            DAT_UnitsState.units[unitID].imageIDUnk = direction + 329 + DAT_UnitsState.units[unitID].animationFrame * 8;
+            DAT_UnitsState.units[unitID].overlayImageID
+                = direction + 329 + DAT_UnitsState.units[unitID].animationFrame * 8;
         }
         if (variation == 4) {
             if (DAT_UnitsState.units[unitID].animationFrame > 0) {
@@ -119,11 +120,11 @@ namespace Map {
         if (DAT_UnitsState.units[unitID].animationFrame == 27
             && DAT_UnitsState.units[unitID].animationCycleNumberHasJustIncremented) {
             int target = DAT_UnitsState.units[unitID].shootTargetedUnit;
-            DAT_UnitsState.units[unitID].field_0x40e = false;
+            DAT_UnitsState.units[unitID].forceShotPending = false;
             // `> -1`, not `>= 0`: the original compares with -1
             if (target > -1) {
-                int distance = DAT_EntityState.arrowShootingRelated(DAT_UnitsState.units[unitID].microXPosition,
-                    DAT_UnitsState.units[unitID].microYPosition,
+                int distance = DAT_EntityState.computeLineOfSightDistanceEitherDirection(
+                    DAT_UnitsState.units[unitID].microXPosition, DAT_UnitsState.units[unitID].microYPosition,
                     DAT_UnitsState.units[unitID].terrainOrClimbHeight + 45
                         + DAT_UnitsState.units[unitID].buildingHeight,
                     DAT_UnitsState.units[target].microXPosition, DAT_UnitsState.units[target].microYPosition,
@@ -134,10 +135,10 @@ namespace Map {
                     || DAT_UnitsState.units[target].dying) {
                     // the failure arm first: the original falls through into it
                     if (!DAT_UnitsState.acquireShootTarget(unitID)) {
-                        if (DAT_UnitsState.units[unitID].state.generic
-                            == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+                        if (DAT_UnitsState.units[unitID].state.horseArcher
+                            == OpenSHC::Map::Units::States::USHA_SHOOTING_STANDING) {
                             DAT_UnitsState.units[unitID].state.generic
-                                = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                                = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                         }
                         DAT_UnitsState.units[unitID].horseArcherShootingVariation = 0;
                     } else {
@@ -154,7 +155,7 @@ namespace Map {
                 }
             } else {
                 DAT_UnitsState.prepareProjectileTarget(DAT_CurrentUnitSlotID, -1, 200);
-                DAT_UnitsState.shootProjectile(DAT_CurrentUnitSlotID, OpenSHC::Map::Entities::ET_UNKNOWN_24,
+                DAT_UnitsState.shootProjectile(DAT_CurrentUnitSlotID, OpenSHC::Map::Entities::ET_ARROW_UNTARGETED,
                     DAT_UnitsState.units[unitID].shootTargetMicroX, DAT_UnitsState.units[unitID].shootTargetMicroY,
                     DAT_UnitsState.units[unitID].shootTargetZ + 30);
                 DAT_SFXState.playSFXAtLocation(
@@ -167,8 +168,8 @@ namespace Map {
         }
         DAT_UnitsState.units[unitID].animationCycleNumber = 0;
     resetShooting:
-        if (DAT_UnitsState.units[unitID].state.generic == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
-            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+        if (DAT_UnitsState.units[unitID].state.horseArcher == OpenSHC::Map::Units::States::USHA_SHOOTING_STANDING) {
+            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
         }
         DAT_UnitsState.units[unitID].horseArcherShootingVariation = 0;
     }

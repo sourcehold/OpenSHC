@@ -13,15 +13,15 @@ namespace UI {
     {
         // item types and flags without a name yet, as in handleMenuItems
         int const optionGroupFlag = 1 << 29;
-        int const optionType = MIT_START_OF_INTERACTION_GROUPUnk | 1 << 28;
+        int const optionType = MIT_START_OF_INTERACTION_GROUP | 1 << 28;
         int const alternativeFlag = 1 << 26;
         int const alternativesFlag = 1 << 27;
         this->menuItemArray = menuItemArrayAddress;
         this->xPosition = 0;
         this->yPosition = 0;
-        this->thousand = 1000;
-        this->zero = 0;
-        this->someTimestampUnk = 0;
+        this->clickHighlightDuration = 1000;
+        this->tooltipState = 0;
+        this->tooltipHoverStartTime = 0;
         this->mouseXScreenSpace = -1000;
         for (MenuItem* item = menuItemArrayAddress; item->menuItemType != MIT_LAST_ENTRY; ++item) {
             item->menuPointer = this;
@@ -30,7 +30,7 @@ namespace UI {
             } else {
                 item->ucID = -1;
             }
-            item->unknownZero = 0;
+            item->isDisabled = 0;
             if (item->menuItemType == MIT_TAB_CONSIDER_ITEM_SKIP_BECAUSE_OTHER_MENU_TAB) {
                 // a tab's items reach up to the next tab, the end, or past a stop item
                 int count = 0;
@@ -45,13 +45,13 @@ namespace UI {
                     ++count;
                 }
                 item->firstItemTypeData.itemsToSkip = count;
-            } else if (item->menuItemType == MIT_START_OF_INTERACTION_GROUPUnk) {
+            } else if (item->menuItemType == MIT_START_OF_INTERACTION_GROUP) {
                 // the group's members take the group's callbacks where they have none
                 MenuItemActionHandlerUnion actionHandler = item->menuItemActionHandler;
                 MenuItemRenderFunctionUnion renderFunction = item->menuItemRenderFunction;
                 MenuItem* member = item + 1;
                 int count = 0;
-                for (; member->menuItemType & MIT_PART_OF_INTERACTION_GROUPUnk; ++member) {
+                for (; member->menuItemType & MIT_PART_OF_INTERACTION_GROUP; ++member) {
                     if (member->menuItemActionHandler.simple == NULL) {
                         member->menuItemActionHandler = actionHandler;
                     }
@@ -68,7 +68,7 @@ namespace UI {
                     renderFunction = member->menuItemRenderFunction;
                     MenuItem* const option = member;
                     count = 0;
-                    for (++member; member->menuItemType & MIT_PART_OF_INTERACTION_GROUPUnk; ++member) {
+                    for (++member; member->menuItemType & MIT_PART_OF_INTERACTION_GROUP; ++member) {
                         if (member->menuItemActionHandler.simple == NULL) {
                             member->menuItemActionHandler = actionHandler;
                         }

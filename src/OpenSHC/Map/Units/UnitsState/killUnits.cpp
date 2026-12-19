@@ -16,7 +16,7 @@ namespace Map {
                     this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_01;
                     this->units[unitID].animationCycleNumber = 0;
                     this->units[unitID].dying = 1;
-                    this->units[unitID].killedFlagUnk = 1;
+                    this->units[unitID].skipLossStatistic = 1;
                 }
             }
         }

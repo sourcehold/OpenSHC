@@ -15,8 +15,8 @@ namespace Text {
     // SIZE: 0x00000008
     typedef struct UnkHelpTextRelatedFontStruct {
 
-        char* text_0x0; // 0x00000000 length: 4
-        int unknown_0x4; // 0x00000004 length: 4
+        char* fontName; // 0x00000000 length: 4
+        int fontSize; // 0x00000004 length: 4
 
     } UnkHelpTextRelatedFontStruct;
 #pragma pack(pop)

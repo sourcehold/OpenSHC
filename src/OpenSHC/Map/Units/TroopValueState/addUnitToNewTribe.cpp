@@ -28,7 +28,7 @@ namespace Map {
                 if (!wavePlayerID) {
                     wavePlayerID = 2;
                 }
-                if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                     && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                     wavePlayerID = 2;
                 }
@@ -37,7 +37,7 @@ namespace Map {
             }
             DAT_TribesState.tribes[tribeID].tribeType = tribeType;
             DAT_TribesState.tribes[tribeID].attackWave = attackWave;
-            DAT_TribesState.tribes[tribeID].attackInfo_someCounter1 = 0;
+            DAT_TribesState.tribes[tribeID].assignedAttackStage = 0;
             DAT_TribesState.addUnitToTribe(unitID, tribeID);
         }
 

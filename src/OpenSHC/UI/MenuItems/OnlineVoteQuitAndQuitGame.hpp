@@ -15,7 +15,7 @@ namespace UI {
 
             void __cdecl MenuItemRenderFunction_OnlineVoteQuitAndQuitGame_Main(int param_1, ...);
 
-            void __cdecl MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(int param_1, ...);
+            void __cdecl MenuItemActionHandler_General_ConfirmationDialogAnswer(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_OnlineVoteQuitAndQuitGame_Main(int param_1, ...);
 

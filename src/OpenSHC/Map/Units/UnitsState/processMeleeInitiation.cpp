@@ -27,7 +27,7 @@ namespace Map {
             int _neighbourHeights[8];
             int _adjacentTiles[24];
             int _otherUnitID;
-            if (this->units[unitID].someUnitStat2_meleeDamageUnk != 0 && this->units[unitID].unknownTestAgainst0_2 == 0
+            if (this->units[unitID].canMelee != 0 && this->units[unitID].isHidden == 0
                 && this->units[unitID].movementCooldown == 0
                 && this->units[unitID].logicalState == OpenSHC::Map::Units::ULS_NORMAL && this->units[unitID].dying == 0
                 && this->units[unitID].moveRelatedFlag != 1) {
@@ -46,27 +46,27 @@ namespace Map {
                     || (this->units[unitID].isStalked != 0
                         && (((DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                                  || (100 < this->unitCount))
-                            && (((this->units[unitID].fixedRng ^ DAT_GameState.mapAndTime.totalGameTicksUnk) & 0xf)
+                            && (((this->units[unitID].fixedRng ^ DAT_GameState.mapAndTime.totalGameTicks) & 0xf)
                                 == 0))))) {
                     int _totalHeight = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
                     int _playerID = this->units[unitID].owner;
                     BOOLEnum _hasEnemyOnOwnTile = FALSE;
-                    DAT_TileMapState.DAT_SomeTile = this->units[unitID].tile;
-                    DAT_TileMapState.DAT_SomeY
-                        = (int)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[DAT_TileMapState.DAT_SomeTile];
-                    uint _teamBitFlags = DAT_GameState.teamToBitFlagsUnk(unitID);
+                    DAT_TileMapState.scanTile = this->units[unitID].tile;
+                    DAT_TileMapState.scanTileY
+                        = (int)DAT_ViewportRenderState.tileTranslationMatrix_YComponent[DAT_TileMapState.scanTile];
+                    uint _teamBitFlags = DAT_GameState.getEnemyPlayerMaskForUnit(unitID);
                     /* Handwritten assembly in the original: gathers a 24-bit mask of the surrounding tiles
                        (two rings) whose occupancy has a bit of another team set. It reads a dword at every
                        tile of the byte layer and parks the row centre with push/pop. */
                     __asm {
                         mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix
                         mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_OccupancyLayer
-                        mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile
+                        mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTile
                         add esi, eax
                         push esi
                         push esi
                         push esi
-                        mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY
+                        mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTileY
                         shl eax, 5
                         add edi, eax
                         mov edx, 0
@@ -147,7 +147,7 @@ namespace Map {
                     skip_0x40000:
                         mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix
                         pop esi
-                        mov ebx, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY
+                        mov ebx, dword ptr [DAT_TileMapState]TileMapState.scanTileY
                         shl ebx, 5
                         mov ecx, dword ptr [edi + ebx]
                         add esi, ecx
@@ -180,7 +180,7 @@ namespace Map {
                         or edx, 0x200000
                     skip_0x200000:
                         pop esi
-                        mov ebx, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY
+                        mov ebx, dword ptr [DAT_TileMapState]TileMapState.scanTileY
                         shl ebx, 5
                         mov ecx, dword ptr [edi + ebx + 0x10]
                         add esi, ecx
@@ -212,9 +212,9 @@ namespace Map {
                         je skip_0x20000
                         or edx, 0x20000
                     skip_0x20000:
-                        mov dword ptr [DAT_TileMapState]TileMapState.field_0x554a48, edx
+                        mov dword ptr [DAT_TileMapState]TileMapState.adjacentEnemyMask, edx
                     }
-                    _otherUnitID = DAT_TileMapState.UnitLayer[DAT_TileMapState.DAT_SomeTile];
+                    _otherUnitID = DAT_TileMapState.UnitLayer[DAT_TileMapState.scanTile];
                     if (_otherUnitID > 0) {
                         // a do loop behind its own test: a for loop loads `this` inside the loop, not in front of it
                         do {
@@ -233,179 +233,180 @@ namespace Map {
                             _otherUnitID = this->units[_otherUnitID].nextUnitOnTheSameTile;
                         } while (_otherUnitID > 0);
                     }
-                    if ((DAT_TileMapState.field_0x554a48 != 0) || (_hasEnemyOnOwnTile)) {
+                    if ((DAT_TileMapState.adjacentEnemyMask != 0) || (_hasEnemyOnOwnTile)) {
                         for (int i = 0; i < countof(_adjacentTiles); ++i) {
                             _adjacentTiles[i] = 0;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 0)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 0)) != 0) {
                             _adjacentTiles[0]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][7]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][7]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 1)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 1)) != 0) {
                             _adjacentTiles[1]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][6]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][6]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 2)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 2)) != 0) {
                             _adjacentTiles[2]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][5]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][5]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 3)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 3)) != 0) {
                             _adjacentTiles[3]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][4]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 4)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 4)) != 0) {
                             _adjacentTiles[4]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][3]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][3]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 5)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 5)) != 0) {
                             _adjacentTiles[5]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][2]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][2]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 6)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 6)) != 0) {
                             _adjacentTiles[6]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][1]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][1]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 7)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 7)) != 0) {
                             _adjacentTiles[7]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][0]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][0]
                                 + this->units[unitID].tile;
                         }
                         _neighbourHeights[0] = DAT_TileMapState.getTotalHeightAtTile(
-                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][7]
+                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][7]
                             + this->units[unitID].tile);
                         _neighbourHeights[1] = DAT_TileMapState.getTotalHeightAtTile(
-                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][6]
+                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][6]
                             + this->units[unitID].tile);
                         _neighbourHeights[2] = DAT_TileMapState.getTotalHeightAtTile(
-                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][5]
+                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][5]
                             + this->units[unitID].tile);
                         _neighbourHeights[3] = DAT_TileMapState.getTotalHeightAtTile(
-                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][4]
+                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][4]
                             + this->units[unitID].tile);
                         _neighbourHeights[4] = DAT_TileMapState.getTotalHeightAtTile(
-                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][3]
+                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][3]
                             + this->units[unitID].tile);
                         _neighbourHeights[5] = DAT_TileMapState.getTotalHeightAtTile(
-                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][2]
+                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][2]
                             + this->units[unitID].tile);
                         _neighbourHeights[6] = DAT_TileMapState.getTotalHeightAtTile(
-                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][1]
+                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][1]
                             + this->units[unitID].tile);
                         _neighbourHeights[7] = DAT_TileMapState.getTotalHeightAtTile(
-                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][0]
+                            DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][0]
                             + this->units[unitID].tile);
                         /* the row above is reached through negative columns of this row, as the original addresses it
                          */
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 8)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 8)) != 0) {
                             _adjacentTiles[8]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][-1]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][-1]
                                 + this->units[unitID].tile
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][0];
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][0];
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 9)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 9)) != 0) {
                             _adjacentTiles[9]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][-2]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][-1]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][-2]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][-1]
                                 + this->units[unitID].tile
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][0];
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][0];
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 10)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 10)) != 0) {
                             _adjacentTiles[10]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][6]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][7]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][6]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][7]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 11)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 11)) != 0) {
                             _adjacentTiles[11] = this->units[unitID].tile
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][6] * 2;
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][6] * 2;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 12)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 12)) != 0) {
                             _adjacentTiles[12]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][5]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][6]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][5]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][6]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 13)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 13)) != 0) {
                             _adjacentTiles[13]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY + 1][5]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY + 1][6]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][4]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY + 1][5]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY + 1][6]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 14)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 14)) != 0) {
                             _adjacentTiles[14]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY + 1][5]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][4]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY + 1][5]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 15)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 15)) != 0) {
                             _adjacentTiles[15]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY + 1][4]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][4]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY + 1][4]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 16)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 16)) != 0) {
                             _adjacentTiles[16]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY + 1][3]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][4]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY + 1][3]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 17)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 17)) != 0) {
                             _adjacentTiles[17]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY + 1][2]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY + 1][3]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][4]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY + 1][2]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY + 1][3]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 18)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 18)) != 0) {
                             _adjacentTiles[18]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][2]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][3]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][2]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][3]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 19)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 19)) != 0) {
                             _adjacentTiles[19] = this->units[unitID].tile
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][2] * 2;
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][2] * 2;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 20)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 20)) != 0) {
                             _adjacentTiles[20]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][1]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][2]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][1]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][2]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 21)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 21)) != 0) {
                             _adjacentTiles[21]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][-7]
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][-6]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][-7]
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][-6]
                                 + this->units[unitID].tile
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][0];
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][0];
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 22)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 22)) != 0) {
                             _adjacentTiles[22]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][-7]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][-7]
                                 + this->units[unitID].tile
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][0];
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][0];
                         }
-                        if ((DAT_TileMapState.field_0x554a48 & (1 << 23)) != 0) {
+                        if ((DAT_TileMapState.adjacentEnemyMask & (1 << 23)) != 0) {
                             _adjacentTiles[23]
-                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY - 1][0]
+                                = DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY - 1][0]
                                 + this->units[unitID].tile
-                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.DAT_SomeY][0];
+                                + DAT_TileMapState.directionTranslationMatrix[DAT_TileMapState.scanTileY][0];
                         }
                         if (this->units[unitID].attackedUnitID != 0) {
                             _otherUnitID = this->units[unitID].attackedUnitID;
-                            if (this->units[_otherUnitID].uid == this->units[unitID].field_0x340
+                            if (this->units[_otherUnitID].uid == this->units[unitID].attackedUnitUID
                                 && this->units[_otherUnitID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
                                 && this->units[_otherUnitID].dying == 0) {
                                 // look for the unit already fought on its own tile and the 24 around it
-                                for (int _slot = -1; _slot < countof(DAT_UnitPropertiesDefinedData.field_0x11cf4[0]);
+                                for (int _slot = -1;
+                                    _slot < countof(DAT_UnitPropertiesDefinedData.meleeSearchSlotsByFacing[0]);
                                     ++_slot) {
                                     int _candidateTile;
                                     if (_slot == -1) {
@@ -415,7 +416,7 @@ namespace Map {
                                         _candidateTile = this->units[unitID].tile;
                                     } else {
                                         _candidateTile = _adjacentTiles[DAT_UnitPropertiesDefinedData
-                                                .field_0x11cf4[this->units[unitID].facingDirection][_slot]];
+                                                .meleeSearchSlotsByFacing[this->units[unitID].facingDirection][_slot]];
                                     }
                                     if (_candidateTile == 0) {
                                         continue;
@@ -433,11 +434,12 @@ namespace Map {
                                 }
                             }
                             this->units[unitID].attackedUnitID = 0;
-                            this->units[unitID].field_0x340 = 0;
-                            this->units[unitID].field_0x3d2 = 0;
+                            this->units[unitID].attackedUnitUID = 0;
+                            this->units[unitID].meleeAttackPending = 0;
                         }
                         // look for someone new to fight on the 24 tiles around the unit
-                        for (int _slot = -1; _slot < countof(DAT_UnitPropertiesDefinedData.field_0x11cf4[0]); ++_slot) {
+                        for (int _slot = -1; _slot < countof(DAT_UnitPropertiesDefinedData.meleeSearchSlotsByFacing[0]);
+                            ++_slot) {
                             int _candidateTile;
                             int _tileSlot;
                             if (_slot == -1) {
@@ -448,7 +450,7 @@ namespace Map {
                                 _candidateTile = this->units[unitID].tile;
                             } else {
                                 _tileSlot = DAT_UnitPropertiesDefinedData
-                                                .field_0x11cf4[this->units[unitID].facingDirection][_slot];
+                                                .meleeSearchSlotsByFacing[this->units[unitID].facingDirection][_slot];
                                 _candidateTile = _adjacentTiles[_tileSlot];
                             }
                             if (_candidateTile == 0) {
@@ -456,11 +458,13 @@ namespace Map {
                             }
                             if (_tileSlot >= 8) {
                                 if (abs(_totalHeight
-                                        - _neighbourHeights[DAT_UnitPropertiesDefinedData.field_0x12054[_tileSlot].x])
+                                        - _neighbourHeights
+                                            [DAT_UnitPropertiesDefinedData.meleeSlotHeightNeighbours[_tileSlot].x])
                                     > 32) {
                                     continue;
                                 }
-                                int _secondHeightIndex = DAT_UnitPropertiesDefinedData.field_0x12054[_tileSlot].y;
+                                int _secondHeightIndex
+                                    = DAT_UnitPropertiesDefinedData.meleeSlotHeightNeighbours[_tileSlot].y;
                                 if (_secondHeightIndex != -1) {
                                     if (abs(_totalHeight - _neighbourHeights[_secondHeightIndex]) > 32) {
                                         continue;
@@ -488,7 +492,7 @@ namespace Map {
                                 continue;
                             }
                             this->units[unitID].attackedUnitID = _otherUnitID;
-                            this->units[unitID].field_0x340 = this->units[_otherUnitID].uid;
+                            this->units[unitID].attackedUnitUID = this->units[_otherUnitID].uid;
                             DAT_UnitsState.setFacingDirectionTowardUnitMicro(unitID, _otherUnitID);
                             break;
                         }
@@ -496,40 +500,39 @@ namespace Map {
                             // goto for the match: with the three stores written out here as well, both copies stay
                             goto noTarget;
                         }
-                        if (this->units[_otherUnitID].someUnitStat2_meleeDamageUnk != 0
-                            && this->units[_otherUnitID].attackedUnitID == 0
+                        if (this->units[_otherUnitID].canMelee != 0 && this->units[_otherUnitID].attackedUnitID == 0
                             && this->units[_otherUnitID].movementCooldown == 0) {
                             this->units[_otherUnitID].attackedUnitID = unitID;
-                            this->units[_otherUnitID].field_0x340 = this->units[unitID].uid;
+                            this->units[_otherUnitID].attackedUnitUID = this->units[unitID].uid;
                             DAT_UnitsState.setFacingDirectionTowardUnitMicro(_otherUnitID, unitID);
                         }
                     attack:
                         if (this->units[unitID].state.generic != OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
-                            if (this->units[unitID].movementRelated == 8) {
+                            if (this->units[unitID].stepProgress == 8) {
                                 this->saveUnitStateBeforeInterruption(unitID);
-                                this->units[unitID].movementRelated = 8;
+                                this->units[unitID].stepProgress = 8;
                                 this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MELEE_ATTACK;
                                 this->units[unitID].SA = 0;
                                 this->units[unitID].animationCycleNumber = 0;
                                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = 0;
                             } else {
-                                this->units[unitID].field_0x3d2 = 1;
+                                this->units[unitID].meleeAttackPending = 1;
                             }
                         }
                         this->processUnitAttackOtherUnit(DAT_CurrentUnitSlotID, this->units[unitID].attackedUnitID);
                         return;
                     }
                 noTarget:
-                    this->units[unitID].field_0x3d2 = 0;
+                    this->units[unitID].meleeAttackPending = 0;
                     this->units[unitID].attackedUnitID = 0;
-                    this->units[unitID].field_0x340 = 0;
+                    this->units[unitID].attackedUnitUID = 0;
                     return;
                 }
             }
             /* Not able to fight at all, or no reason to look for a fight this tick. */
-            this->units[unitID].field_0x340 = 0;
+            this->units[unitID].attackedUnitUID = 0;
             this->units[unitID].attackedUnitID = 0;
-            this->units[unitID].field_0x3d2 = 0;
+            this->units[unitID].meleeAttackPending = 0;
         }
 
     }

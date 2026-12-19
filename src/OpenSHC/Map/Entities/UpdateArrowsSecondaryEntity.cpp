@@ -11,8 +11,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00401D70
     void Entities::UpdateArrowsSecondaryEntity()
     {
-        short const animFrame = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
-        short const frameCount = DAT_EntityState.entityArray[DAT_CurrentEntityID].unkThree_1;
+        short const animFrame = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame;
+        short const frameCount = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrameCount;
         if (animFrame >= frameCount) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
             return;

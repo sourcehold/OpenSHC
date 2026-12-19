@@ -46,7 +46,7 @@ namespace UI {
             y = DAT_MenuHandlerState.y + 508;
             x = DAT_MenuHandlerState.x + 150;
             // "You do not have enough gold for monks"
-            DAT_TextManagerObject.renderMultilineText5Unk(
+            DAT_TextManagerObject.renderMultilineText(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_CATHEDRAL, 1), x, y,
                 fontSizeOrWidth, color2, blendStrengthOrFontSize, blendStrength);
         }

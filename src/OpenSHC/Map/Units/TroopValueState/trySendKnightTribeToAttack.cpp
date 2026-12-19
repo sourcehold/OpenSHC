@@ -19,7 +19,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D020
         void TroopValueState::trySendKnightTribeToAttack()
         {
-            int const playerID = DAT_TroopValueState.attackInfo.playerID_0x2c850;
+            int const playerID = DAT_TroopValueState.attackInfo.attackingPlayerID;
             if (DAT_TroopValueState.attackInfo.knightTribeCount <= 0
                 || DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < 10
                 || (DAT_TroopValueState.attackInfo.attackInfoTickWrapCount < 100

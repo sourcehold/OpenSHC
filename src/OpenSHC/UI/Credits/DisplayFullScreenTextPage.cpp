@@ -25,11 +25,11 @@ namespace UI {
         DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         DAT_PencilRenderCore.drawColorBox(0, 0, 600, 800, COL_BLACK.shortValue);
-        DAT_TextManagerObject.renderMultilineText5Unk(
+        DAT_TextManagerObject.renderMultilineText(
             DAT_ArrayOfStoredMenuStrings[stringIndex], 15, 205, 525, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, 0);
         DAT_TextManagerObject.textSurfaceTarget = previousTextTarget;
         DAT_PencilRenderCore.surfaceTarget = previousPencilTarget;
-        INT_00eb0e28 = DAT_TextManagerObject.field_0x4 + 215;
+        INT_00eb0e28 = DAT_TextManagerObject.lastMultilineTextHeight + 215;
         if (INT_00eb0e28 < 220) {
             INT_00eb0e28 = 220;
         }

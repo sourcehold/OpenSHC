@@ -278,10 +278,10 @@ namespace UI {
         } else {
             religionValue = 200;
         }
-        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ownsChurchUnk != 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].churchCount != 0) {
             religionValue += 25;
         }
-        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].ownsCathedralUnk != 0) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].cathedralCount != 0) {
             religionValue += 50;
         }
         if (DAT_GameCore.popularityMessagePage == 0) {
@@ -418,8 +418,8 @@ namespace UI {
             DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORTS, 4), monthX, monthY,
             OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         OpenSHC::UI::MenuViews::InGamePanel::TransformAndRenderPercentage(
-            DAT_TextManagerObject.currentXOffset_0x0 + 250 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 577,
-            total, TRUE);
+            DAT_TextManagerObject.currentXOffset + 250 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 577, total,
+            TRUE);
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }
 

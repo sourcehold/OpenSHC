@@ -53,17 +53,17 @@ namespace Map {
 
             BOOLEnum playerHasEntityOfType(int playerID, EntityType entityType);
 
-            void setProjectileEntityValues2(int entityID, EntityType entityType);
+            void setProjectileTypeParameters(int entityID, EntityType entityType);
 
             void setEntityParameters(int entityID, undefined4 entityType, int gmLookupValue);
 
-            void drawEntityEffect(int entityID, undefined4 entityType, int graphicType1, int graphicType2);
+            void setArrowTrailEntityParameters(int entityID, undefined4 entityType, int graphicType1, int graphicType2);
 
             void markEntityDestroyed(int param_1);
 
             void tickEntityDecayCounter(int param_1);
 
-            void doSomethingWithOtherEntitiesOnTile(uint entityID);
+            void unlinkEntityFromTile(uint entityID);
 
             int getFireEntityIDAtTile(int tile);
 
@@ -89,7 +89,7 @@ namespace Map {
 
             void swapEntityOwnership(int param_1, int param_2);
 
-            void destroyEntitiesPart2(int param_1);
+            void destroyEntitiesOfPlayer(int param_1);
 
             void updateEntityMicroMovement(int param_1);
 
@@ -117,7 +117,7 @@ namespace Map {
 
             void handleProjectileWallBounce(int param_1);
 
-            int arrowShootingRelated(
+            int computeLineOfSightDistanceEitherDirection(
                 int microX, int microY, int height, int destMicroX, int destMicroY, int destHeight);
 
             uint spawnProjectileEntity(int unitID, undefined4 ownerPlayerID, uint ownerColorUnk, int microX, int microY,
@@ -136,9 +136,10 @@ namespace Map {
 
             void updateProjectileHeightAndCollision(int entityID, int heightOffset, int angle, BOOLEnum skipCollision);
 
-            int spawnEntityEffect2(int microX, int microY, int height, EntityType entityType, int gmLookupValue);
+            int spawnProjectileTrailEntity(
+                int microX, int microY, int height, EntityType entityType, int gmLookupValue);
 
-            int spawnEntityEffect1(
+            int spawnArrowTrailEntity(
                 int microX, int microY, int height, EntityType entityType, int graphicType1, int graphicType2);
 
             BOOLEnum moveProjectileEntity(int entityID);

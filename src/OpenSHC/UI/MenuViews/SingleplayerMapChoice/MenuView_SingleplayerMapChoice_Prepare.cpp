@@ -36,16 +36,16 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00448D40
         void SingleplayerMapChoice::MenuView_SingleplayerMapChoice_Prepare()
         {
-            Menu_SingleplayerMapChoice.thousand = 0;
+            Menu_SingleplayerMapChoice.clickHighlightDuration = 0;
             DAT_MenuTextInputState.lastListClickTime = 0;
             DAT_MenuTextInputState.lastClickedListIndex = -1;
             DAT_GameSynchronyState.currentGameMode = Game::GM_SOLITARY;
-            DAT_GameCore.gameMode_2 = Game::GM_BUILDERUnk;
+            DAT_GameCore.gameMode_2 = Game::GM_CUSTOM_MAP;
             if (INT_00b95b64 != 0) {
                 DAT_MenuTextInputState.fileListSortOrder = 0;
                 DAT_GameSynchronyState.isHost = TRUE;
                 DAT_GameSynchronyState.currentPlayerSlotID = 1;
-                DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+                DAT_GameCore.isInGame = FALSE;
                 DAT_GameSynchronyState.skirmishRelated1 = -1;
                 DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected = -1;
                 DAT_GameSynchronyState.mapName[0] = '\0';
@@ -78,7 +78,7 @@ namespace UI {
             menu->yPosition = borderHeight;
             DAT_MenuHandlerState.x = borderWidth;
             DAT_MenuHandlerState.y = borderHeight;
-            DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_UNKNOWN);
+            DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_CHAT_MESSAGE);
             DAT_TileMapState.setupAllMapSections();
             INT_00b95b64 = 0;
             DAT_GameCore.activeMenuTab.tabType = DAT_MapMissionType != 0;

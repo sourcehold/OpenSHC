@@ -40,11 +40,11 @@ namespace UI {
                 if (DAT_EnoughGoldForRequestedUnit) {
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     Map::Units::EuroRecruitableState const permission
-                        = OpenSHC::UI::MenuItems::BuildingAndStatusMenu::IsEuroUnitRecruitableUnk(unitType);
+                        = OpenSHC::UI::MenuItems::BuildingAndStatusMenu::GetEuroUnitRecruitState(unitType);
                     if (DAT_ButtonCurrentlyInteracting) {
                         INT_00df3350 = unitType - Map::Units::UT_E_ARCHER;
                     }
-                    if (permission == Map::Units::ERS_CAN_RECRUITUnk) {
+                    if (permission == Map::Units::ERS_CAN_RECRUIT) {
                         if (DAT_ButtonCurrentlyInteracting) {
                             // The low bound returns on its own (one range test: quick_diff 0.8731 -> 0.7449)
                             if (unitType < Map::Units::UT_E_ARCHER) {
@@ -58,7 +58,7 @@ namespace UI {
                             if (unitType <= Map::Units::UT_E_KNIGHT) {
                                 // Store through the array (through the pointer: quick_diff 0.8731 -> 0.6425)
                                 DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
-                                    .stateTransitionTimeBaseUnk_0x18 = 0;
+                                    .animationStartTime_0x18 = 0;
                                 ButtonGmData* const buttonGmData
                                     = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                                 DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
@@ -67,7 +67,7 @@ namespace UI {
                             }
                         } else {
                             DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
-                                .stateTransitionTimeBaseUnk_0x18 = 0;
+                                .animationStartTime_0x18 = 0;
                             ButtonGmData* const buttonGmData
                                 = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                             DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,

@@ -16,8 +16,8 @@ namespace Map {
         // SIZE: 0x00000002
         typedef struct UnkBytePair {
 
-            byte unk1; // 0x00000000 length: 1
-            byte unk2; // 0x00000001 length: 1
+            byte neighbourMask; // 0x00000000 length: 1
+            byte frameOffset; // 0x00000001 length: 1
 
         } UnkBytePair;
 #pragma pack(pop)

@@ -88,9 +88,9 @@ namespace Synchrony {
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_INSULTS, taunt));
             DAT_ResourceManager.resolveResourceFileName(
                 OpenSHC::IO::FRT_GFX_SPEECH, DAT_ProtocolDefinedData.insultWavFiles[taunt]);
-            DAT_SoundSystemState.playSoundOnStream3Unk(DAT_ResourceManager.getFileNameOfCurrentActiveResource(),
-                OpenSHC::Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | OpenSHC::Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_2
-                    | OpenSHC::Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_1 | 1);
+            DAT_SoundSystemState.playSoundOnSpeechStream1(DAT_ResourceManager.getFileNameOfCurrentActiveResource(),
+                OpenSHC::Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | OpenSHC::Audio::MSS::FLAG_SOUND_INTERRUPT_CURRENT
+                    | OpenSHC::Audio::MSS::FLAG_SOUND_LOWER_MUSIC_VOLUME | 1);
             DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.DAT_GameCommandParam0, 0);
             return;
         }
@@ -100,9 +100,9 @@ namespace Synchrony {
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_INSULTS, taunt));
             DAT_ResourceManager.resolveResourceFileName(
                 OpenSHC::IO::FRT_GFX_SPEECH, DAT_ProtocolDefinedData.insultWavFiles[taunt]);
-            DAT_SoundSystemState.playSoundOnStream3Unk(DAT_ResourceManager.getFileNameOfCurrentActiveResource(),
-                OpenSHC::Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | OpenSHC::Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_2
-                    | OpenSHC::Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_1 | 1);
+            DAT_SoundSystemState.playSoundOnSpeechStream1(DAT_ResourceManager.getFileNameOfCurrentActiveResource(),
+                OpenSHC::Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | OpenSHC::Audio::MSS::FLAG_SOUND_INTERRUPT_CURRENT
+                    | OpenSHC::Audio::MSS::FLAG_SOUND_LOWER_MUSIC_VOLUME | 1);
         }
         DAT_GameSynchronyState.addChatMessageToDisplayList(DAT_GameSynchronyState.protocolInvokerPlayerID, 0);
     }

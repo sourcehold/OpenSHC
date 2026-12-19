@@ -47,7 +47,7 @@ namespace UI {
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // written in each arm: MSVC then hoists the calls' common pushes, as the original has them
                 if (number == DAT_GameCore.missionNumber1to20) {
-                    DAT_TextManagerObject.renderNumberToScreen2(number, DAT_ButtonX + 8, DAT_ButtonY + 5,
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(number, DAT_ButtonX + 8, DAT_ButtonY + 5,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
                     // read before the nested call, in the order the original loads them
                     int const nameY = DAT_ButtonY + 5;
@@ -57,16 +57,16 @@ namespace UI {
                                                                  OpenSHC::DE::SHCDE::TEXT_MISSION_NAMES, mission),
                         nameX, nameY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
                 } else if (DAT_ButtonCurrentlyInteracting) {
-                    DAT_TextManagerObject.renderNumberToScreen2(number, DAT_ButtonX + 8, DAT_ButtonY + 5,
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(number, DAT_ButtonX + 8, DAT_ButtonY + 5,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE, 0);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MISSION_NAMES, INT_00b96100 - row - 1,
-                        DAT_ButtonX + 30, DAT_ButtonY + 5, OpenSHC::Text::TTA_LEFT,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MISSION_NAMES,
+                        INT_00b96100 - row - 1, DAT_ButtonX + 30, DAT_ButtonY + 5, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 19, FALSE);
                 } else {
-                    DAT_TextManagerObject.renderNumberToScreen2(number, DAT_ButtonX + 8, DAT_ButtonY + 5,
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(number, DAT_ButtonX + 8, DAT_ButtonY + 5,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MISSION_NAMES, INT_00b96100 - row - 1,
-                        DAT_ButtonX + 30, DAT_ButtonY + 5, OpenSHC::Text::TTA_LEFT,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MISSION_NAMES,
+                        INT_00b96100 - row - 1, DAT_ButtonX + 30, DAT_ButtonY + 5, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE);
                 }
                 DAT_ButtonUnknownZero = FALSE;

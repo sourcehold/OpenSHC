@@ -27,8 +27,8 @@ namespace Rendering {
                     }
                 }
 
-                this->unknown01_zero[binkObjIndex] = 0;
-                this->unknown02_zero[binkObjIndex] = 0;
+                this->playbackFinished[binkObjIndex] = 0;
+                this->holdingLastFrame[binkObjIndex] = 0;
 
                 if (this->binkObjPtrArray[binkObjIndex] == (HBINK)0)
                     continue;
@@ -38,16 +38,16 @@ namespace Rendering {
                 BinkDoFrame(this->binkObjPtrArray[binkObjIndex]);
 
                 if ((this->binkObjPtrArray[binkObjIndex]->FrameNum == this->binkObjPtrArray[binkObjIndex]->Frames)
-                    && (this->unknownParam03[binkObjIndex] == 0)) {
+                    && (this->isLooping[binkObjIndex] == 0)) {
                     if (this->soundStreamIndex[binkObjIndex] == OpenSHC::Audio::MSS::enums::SND_STR_MUSIC) {
                         if (this->unknownParam07[binkObjIndex] != 2) {
-                            this->unknown01_zero[binkObjIndex] = 1;
+                            this->playbackFinished[binkObjIndex] = 1;
                             this->stopBinkPlayback(binkObjIndex);
                             continue;
                         }
-                        this->unknown02_zero[binkObjIndex] = 1;
+                        this->holdingLastFrame[binkObjIndex] = 1;
                     } else if (this->unknownParam07[binkObjIndex] == 2) {
-                        this->unknown02_zero[binkObjIndex] = 1;
+                        this->holdingLastFrame[binkObjIndex] = 1;
                     }
                 } else {
                     BinkNextFrame(this->binkObjPtrArray[binkObjIndex]);

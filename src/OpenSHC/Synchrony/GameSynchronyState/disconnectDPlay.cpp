@@ -49,10 +49,10 @@ namespace Synchrony {
         this->currentGameMode = Game::GM_SOLITARY;
         this->DAT_GameHalted = 0;
         this->syncStatus = 0;
-        this->flag_0xbec = 0;
+        this->isDesyncDetected = 0;
         this->useTCPIP = FALSE;
-        this->quitGameVoteRelated = 0;
-        this->saveRelated = 0;
+        this->quitGameVoteState = 0;
+        this->isSaveInProgress = 0;
         DAT_MouseState.waitCursorToggle = 0;
     }
 

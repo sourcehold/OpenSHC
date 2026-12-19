@@ -14,9 +14,8 @@ namespace Map {
         namespace States {
             typedef enum UnitState_QuarryMason {
 
-                USQM_WAITING = 0, // 0x00000000
-                USQM_AWAITING_STORE_SPACE = 2, // 0x00000002
-                USQM_ATTACKING = 106 // 0x0000006A
+                USQM_WORKING_AT_QUARRY = 1, // 0x00000001
+                USQM_GOING_TO_WORKPLACE = 2 // 0x00000002
 
             } UnitState_QuarryMason;
 

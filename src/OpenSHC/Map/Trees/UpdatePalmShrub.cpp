@@ -10,26 +10,28 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2640
     void Trees::UpdatePalmShrub()
     {
-        if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
+        if (DAT_LandscapeState.trees[DAT_CurrentTreeID].isStrongWindAnimation) {
             if (DAT_OrganismDefinedData.Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                 <= 0) {
                 DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex = 0;
-                DAT_LandscapeState.trees[DAT_CurrentTreeID].flag = DAT_LandscapeState.trees[DAT_CurrentTreeID].one == 2;
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].isStrongWindAnimation
+                    = DAT_LandscapeState.trees[DAT_CurrentTreeID].windLevel == 2;
             }
         } else if (DAT_OrganismDefinedData.Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
             <= 0) {
             DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex = 0;
-            DAT_LandscapeState.trees[DAT_CurrentTreeID].flag = DAT_LandscapeState.trees[DAT_CurrentTreeID].one == 2;
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].isStrongWindAnimation
+                = DAT_LandscapeState.trees[DAT_CurrentTreeID].windLevel == 2;
         }
-        if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
-            DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+        if (DAT_LandscapeState.trees[DAT_CurrentTreeID].isStrongWindAnimation) {
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame
                 = DAT_OrganismDefinedData.Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex];
         } else {
-            DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame
                 = DAT_OrganismDefinedData.Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex];
         }
-        if (DAT_LandscapeState.field_0x0 != 0) {
-            DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk = 0;
+        if (DAT_LandscapeState.hideTrees != 0) {
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].spriteFrame = 0;
         }
     }
 

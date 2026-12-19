@@ -30,7 +30,7 @@ namespace UI {
             // declared before the switch because both cases assign them; lineJump is from one row's end to the next
             int lineJump;
             int lineBytes;
-            switch (this->currentRenderSurfaceIdentifierUnk_0x8) {
+            switch (this->gfxRenderTarget_0x8) {
             case OpenSHC::Rendering::Enums::RT_MAP_GAME:
                 DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                 // the map surface is 4056 pixels wide

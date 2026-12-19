@@ -31,12 +31,12 @@ namespace Map {
         int const owner = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
         int const church = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
-        DAT_GameState.playerDataArray[owner].priestCountUnk++;
-        if (DAT_UnitsState.units[unitID].field_0x3f4 > 1) {
+        DAT_GameState.playerDataArray[owner].priestCount++;
+        if (DAT_UnitsState.units[unitID].blockedWaitCountdown > 1) {
             DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
         }
-        UnitStateShort const state = DAT_UnitsState.units[unitID].state.generic;
-        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
+        OpenSHC::Map::Units::States::UnitState_PriestShort const state = DAT_UnitsState.units[unitID].state.priest;
+        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             if (DAT_UnitsState.units[unitID].isDisappearingUnk != 0) {
                 DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown--;
                 if ((char)DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown >= 0) {
@@ -50,11 +50,11 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint = 0;
-            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+            DAT_UnitsState.units[unitID].state.priest = OpenSHC::Map::Units::States::USPR_GOING_TO_CHURCH;
             DAT_UnitsState.units[unitID].destinationNeeded = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-        } else if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USPR_GOING_TO_CHURCH) {
             // walking to the church
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_UnitsState.units[unitID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 DAT_UnitsState.setDestinationForUnit(
@@ -66,16 +66,16 @@ namespace Map {
             } else {
                 DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             }
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             if (!DAT_UnitsState.hasUnitReachedDestination(unitID)) {
                 return;
             }
             int const churchType = DAT_BuildingsState.buildings[church].buildingType;
             DAT_UnitsState.units[unitID].animationCycleNumber = 0;
-            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
             DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[unitID].engineerManningSiegeStateRef_checkType = 2;
-            DAT_UnitsState.units[unitID].cachedState = OpenSHC::Map::Units::States::US_STATE_2Unk;
+            DAT_UnitsState.units[unitID].cachedState.priest = OpenSHC::Map::Units::States::USPR_INSIDE_CHURCH;
             DAT_UnitsState.units[unitID].updateTickTracker = 0;
             switch (churchType) {
             case OpenSHC::Map::Buildings::BT_CHAPEL:
@@ -91,9 +91,9 @@ namespace Map {
                     DAT_BuildingsState.buildings[church].y, OpenSHC::DE::SHCDE::FX_CHURCH3);
                 break;
             }
-        } else if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
+        } else if (state == OpenSHC::Map::Units::States::USPR_INSIDE_CHURCH) {
             // inside the church
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker++;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker <= 300) {
@@ -101,7 +101,7 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = -2;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = 0;
@@ -110,56 +110,56 @@ namespace Map {
             int const random = SEC_RNG.currentNumber2 & 7;
             if (target != 0) {
                 if (random > 0 || inn == 0) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState
-                        = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.priest
+                        = OpenSHC::Map::Units::States::USPR_GOING_TO_BLESS;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef
                         = target;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                         = DAT_UnitsState.units[target].uid;
                 } else {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState
-                        = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.priest
+                        = OpenSHC::Map::Units::States::USPR_GOING_TO_INN;
                 }
             } else {
                 if (random > 1 || inn == 0) {
                     if (random <= 4) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState
-                            = OpenSHC::Map::Units::States::US_STATE_3Unk;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.priest
+                            = OpenSHC::Map::Units::States::USPR_GOING_TO_KEEP;
                     } else {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState
-                            = OpenSHC::Map::Units::States::US_SIT_DOWNUnk;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.priest
+                            = OpenSHC::Map::Units::States::USPR_PRAYING_OUTSIDE_CHURCH;
                     }
                 } else {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState
-                        = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.priest
+                        = OpenSHC::Map::Units::States::USPR_GOING_TO_INN;
                 }
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit = 0;
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, TRUE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, TRUE);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             DAT_UnitsState.resetUnitMovementState(DAT_CurrentUnitSlotID);
-        } else if (state == OpenSHC::Map::Units::States::US_SIT_DOWNUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USPR_PRAYING_OUTSIDE_CHURCH) {
             // praying in front of the church
             DAT_UnitsState.units[unitID].animationSpeed = 6;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             if (DAT_UnitsState.units[unitID].substate == 0) {
                 DAT_UnitsState.units[unitID].animationFrame
-                    = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                          .field_0x5de8[DAT_UnitsState.units[unitID].animationCycleNumber];
+                    = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                          .priestPray1[DAT_UnitsState.units[unitID].animationCycleNumber];
             } else if (DAT_UnitsState.units[unitID].substate == 1) {
                 DAT_UnitsState.units[unitID].animationFrame
-                    = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                          .field_0x5e0c[DAT_UnitsState.units[unitID].animationCycleNumber];
+                    = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                          .priestPray2[DAT_UnitsState.units[unitID].animationCycleNumber];
             } else if (DAT_UnitsState.units[unitID].substate == 2) {
                 DAT_UnitsState.units[unitID].animationFrame
-                    = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                          .field_0x5e38[DAT_UnitsState.units[unitID].animationCycleNumber];
+                    = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                          .priestPray3[DAT_UnitsState.units[unitID].animationCycleNumber];
             } else if (DAT_UnitsState.units[unitID].substate == 3) {
                 DAT_UnitsState.units[unitID].animationFrame
-                    = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                          .field_0x5e6c[DAT_UnitsState.units[unitID].animationCycleNumber];
+                    = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                          .priestPray4[DAT_UnitsState.units[unitID].animationCycleNumber];
             }
             if (DAT_UnitsState.units[unitID].animationFrame <= 0) {
                 DAT_UnitsState.units[unitID].gfxNumber = 257;
@@ -171,14 +171,14 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[unitID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
             DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 2;
-            DAT_UnitsState.units[unitID].cachedState = OpenSHC::Map::Units::States::US_STATE_2Unk;
+            DAT_UnitsState.units[unitID].cachedState.priest = OpenSHC::Map::Units::States::USPR_INSIDE_CHURCH;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
-        } else if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+        } else if (state == OpenSHC::Map::Units::States::USPR_GOING_TO_KEEP) {
             // walking to the campfire
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
@@ -196,37 +196,39 @@ namespace Map {
             } else {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 2;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.priest
+                = OpenSHC::Map::Units::States::USPR_VISITING_KEEP;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
-        } else if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USPR_VISITING_KEEP) {
             // preaching at the campfire
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(unitID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(unitID, FALSE);
             DAT_UnitsState.units[unitID].updateTickTracker++;
             if (DAT_UnitsState.units[unitID].updateTickTracker <= 200) {
                 return;
             }
             DAT_UnitsState.units[unitID].updateTickTracker = 0;
             DAT_UnitsState.units[unitID].animationCycleNumber = 0;
-            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
             DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown = 32;
             DAT_UnitsState.units[unitID].engineerManningSiegeStateRef_checkType = -2;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState = OpenSHC::Map::Units::States::US_IDLEUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.priest
+                = OpenSHC::Map::Units::States::USPR_GOING_TO_CHURCH;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             DAT_UnitsState.resetUnitMovementState(unitID);
-        } else if (state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USPR_GOING_TO_BLESS) {
             // walking to the unit to bless
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(DAT_CurrentUnitSlotID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 if (DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
@@ -243,15 +245,16 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
                 } else {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.priest
+                        = OpenSHC::Map::Units::States::USPR_GOING_TO_CHURCH;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 }
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             } else {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             }
             int const target
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef;
@@ -260,10 +263,11 @@ namespace Map {
                         .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                     != DAT_UnitsState.units[target].uid) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].movementRelated < 8) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].stepProgress < 8) {
                     return;
                 }
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.priest
+                    = OpenSHC::Map::Units::States::USPR_GOING_TO_CHURCH;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                 return;
@@ -273,7 +277,7 @@ namespace Map {
                 DAT_UnitsState.units[target].y);
             if (DAT_DirectionAlgorithmState.distanceHigh < 5) {
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_9Unk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.priest = OpenSHC::Map::Units::States::USPR_BLESSING;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[target].blessedAmount = 8000;
                 return;
@@ -283,34 +287,34 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-        } else if (state == OpenSHC::Map::Units::States::US_STATE_9Unk) {
+        } else if (state == OpenSHC::Map::Units::States::USPR_BLESSING) {
             // blessing
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(unitID, FALSE);
-            if (DAT_UnitsState.units[unitID].movementRelated < 8) {
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(unitID, FALSE);
+            if (DAT_UnitsState.units[unitID].stepProgress < 8) {
                 DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
-                DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+                DAT_UnitsState.units[unitID].loopAnimationType = 16;
                 return;
             }
             DAT_UnitsState.setUnitFacingDirectionTowardsTarget(
                 unitID, DAT_UnitsState.units[unitID].targetedUnitID__OR__engineerMannedSiegeEngineRef);
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 6;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate == 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                    = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                          .field_0x5d28[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                    = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                          .priestBless1[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate == 1) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                    = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                          .field_0x5d50[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                    = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                          .priestBless2[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate == 2) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                    = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                          .field_0x5d78[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                    = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                          .priestBless3[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             } else {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                    = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                          .field_0x5db0[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                    = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                          .priestBless4[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
@@ -333,8 +337,8 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit < 4) {
                 int const target = DAT_UnitsState.selectNewBlessingTarget(DAT_CurrentUnitSlotID);
                 if (target != 0) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.priest
+                        = OpenSHC::Map::Units::States::USPR_GOING_TO_BLESS;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetedUnitID__OR__engineerMannedSiegeEngineRef
                         = target;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID]
@@ -345,12 +349,13 @@ namespace Map {
                     return;
                 }
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.priest
+                = OpenSHC::Map::Units::States::USPR_GOING_TO_CHURCH;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-        } else if (state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USPR_GOING_TO_INN) {
             // walking to the inn
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(unitID, FALSE);
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(unitID, FALSE);
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
                 int const inn = DAT_BuildingsState.findClosestInnBuildingID(unitID);
@@ -361,14 +366,14 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                         = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
                 } else {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_SIT_DOWNUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.priest
+                        = OpenSHC::Map::Units::States::USPR_PRAYING_OUTSIDE_CHURCH;
                 }
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             } else {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (!DAT_UnitsState.hasUnitReachedDestination(DAT_CurrentUnitSlotID)) {
                 return;
             }
@@ -377,15 +382,16 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType = 2;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.priest
+                = OpenSHC::Map::Units::States::USPR_INSIDE_INN;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
-        } else if (state == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USPR_INSIDE_INN) {
             // inside the inn
-            OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated(unitID, FALSE);
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(unitID, FALSE);
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[unitID].updateTickTracker++;
             if (DAT_UnitsState.units[unitID].updateTickTracker <= 500) {
@@ -393,18 +399,19 @@ namespace Map {
             }
             DAT_UnitsState.units[unitID].updateTickTracker = 0;
             DAT_UnitsState.units[unitID].animationCycleNumber = 0;
-            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
             DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown = 32;
             DAT_UnitsState.units[unitID].engineerManningSiegeStateRef_checkType = -2;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState = OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.priest
+                = OpenSHC::Map::Units::States::USPR_PRAYING_AFTER_INN;
             DAT_UnitsState.units[unitID].destinationNeeded = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             DAT_UnitsState.resetUnitMovementState(unitID);
-        } else if (state == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk) {
+        } else if (state == OpenSHC::Map::Units::States::USPR_PRAYING_AFTER_INN) {
             DAT_UnitsState.units[unitID].animationSpeed = 8;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[unitID].animationFrame
-                = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x5e6c[DAT_UnitsState.units[unitID].animationCycleNumber];
+                = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                      .priestPray4[DAT_UnitsState.units[unitID].animationCycleNumber];
             if (DAT_UnitsState.units[unitID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 257;
                 DAT_UnitHasBecomeIdle = 1;
@@ -412,19 +419,19 @@ namespace Map {
                 DAT_UnitsState.units[unitID].gfxNumber = DAT_UnitsState.units[unitID].animationFrame + 256;
             }
             if (DAT_UnitHasBecomeIdle != 0) {
-                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[unitID].state.priest = OpenSHC::Map::Units::States::USPR_GOING_TO_CHURCH;
                 DAT_UnitsState.units[unitID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             }
-        } else if (state == OpenSHC::Map::Units::States::US_UNKNOWN_121) {
+        } else if (state == OpenSHC::Map::Units::States::US_TAKING_A_BREAK) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 16;
+            DAT_UnitsState.units[unitID].loopAnimationType = 16;
             OpenSHC::Map::Units::SetRestingForUnit(unitID);
         } else if (state == OpenSHC::Map::Units::States::US_UNKNOWN_108) {
             DAT_UnitsState.units[unitID].stateBasedSpeed = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
-        } else if (state == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+        } else if (state == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
             DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown
                 += DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType;
             if ((char)DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown < 0) {
@@ -439,7 +446,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState;
+                = DAT_UnitsState.units[DAT_CurrentUnitSlotID].cachedState.generic;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType > 0) {
                 DAT_UnitsState.commitUnitLocation(unitID);
             }
@@ -457,10 +464,10 @@ namespace Map {
         } else if (state == OpenSHC::Map::Units::States::US_DEATH_01) {
             DAT_UnitsState.units[unitID].facingDirection = 0;
             DAT_UnitsState.units[unitID].animationSpeed = 2;
-            DAT_UnitsState.units[unitID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[unitID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .ANIM_Frames_UnitDeath[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                      .death24Short[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[unitID].animationFrame <= 0) {
                 DAT_UnitsState.units[unitID].gfxNumber = 296;
                 DAT_UnitHasBecomeIdle = 1;
@@ -476,10 +483,10 @@ namespace Map {
             if (DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(unitID)) {
                 DAT_UnitsState.units[unitID].facingDirection = 0;
                 DAT_UnitsState.units[unitID].animationSpeed = 2;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 DAT_UnitsState.units[unitID].animationFrame
-                    = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                          .ANIM_Frames_UnitDeath[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                    = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                          .death24Short[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
                 if (DAT_UnitsState.units[unitID].animationFrame <= 0) {
                     DAT_UnitsState.units[unitID].gfxNumber = 320;
                     DAT_UnitHasBecomeIdle = 1;
@@ -491,7 +498,7 @@ namespace Map {
                     DAT_UnitsState.units[unitID].updateTickTracker = 0;
                 }
             } else {
-                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
+                DAT_UnitsState.units[unitID].state.priest = OpenSHC::Map::Units::States::USPR_GOING_TO_CHURCH;
                 DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(unitID);
             }
         }

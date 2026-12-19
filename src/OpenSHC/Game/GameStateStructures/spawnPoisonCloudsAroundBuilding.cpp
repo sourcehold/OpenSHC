@@ -35,7 +35,7 @@ namespace Game {
             }
             int const tile = DAT_ViewportRenderState.translationMatrix[yPosition].addXgetTile + xPosition;
             if (DAT_TileMapState.LogicLayer[tile]
-                & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER | L_CRENEL_VARIATIONUnk
+                & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER | L_CRENEL_MERLON
                     | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT)) {
                 attemptsLeft--;
                 continue;

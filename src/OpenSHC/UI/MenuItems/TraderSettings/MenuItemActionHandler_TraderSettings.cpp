@@ -20,7 +20,7 @@ namespace UI {
                     // The row in a local: -1 - button written into the index loses the match
                     int const row = -1 - button;
                     DAT_MapPropertiesState.SEC_Section1065
-                        .tradeabilityArray[DAT_MissionAestheticsDefinedData.field_0x345c[row]] ^= TRUE;
+                        .tradeabilityArray[DAT_MissionAestheticsDefinedData.editorResourceRowTypes[row]] ^= TRUE;
                     return;
                 }
                 switch (button) {
@@ -31,7 +31,7 @@ namespace UI {
                 case 1111:
                     // The goods selected in the list.
                     DAT_MapPropertiesState.SEC_Section1065.tradeabilityArray[DAT_MissionAestheticsDefinedData
-                            .field_0x345c[DAT_MapPropertiesState.indexStored]] ^= TRUE;
+                            .editorResourceRowTypes[DAT_MapPropertiesState.indexStored]] ^= TRUE;
                     break;
                 }
             }

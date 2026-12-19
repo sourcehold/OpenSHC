@@ -35,7 +35,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DD100
         void ScenarioDescription::MenuView_ScenarioDescription_Prepare()
         {
-            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_GameCore.isInGame = FALSE;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "briefing_screen_background.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_briefing_screen_background_tgx_005ab5b4);
@@ -84,7 +84,7 @@ namespace UI {
                 DAT_GameCore.missionNumber1to20 = 1;
             }
             if (!DAT_GameCore.gameSuspended) {
-                if (DAT_GameCore.gameMode_2 != Game::GM_BUILDERUnk) {
+                if (DAT_GameCore.gameMode_2 != Game::GM_CUSTOM_MAP) {
                     DAT_MapPropertiesState.loadMapSiegeHeaderForMissionIndex(DAT_GameCore.missionNumber1to20);
                 }
                 for (int event = 0; event < countof(DAT_MapPropertiesState.SEC_EventsExtra); event++) {
@@ -104,7 +104,7 @@ namespace UI {
                 }
             }
             DAT_MouseState.waitCursorToggle = FALSE;
-            OpenSHC::UI::MenuItems::ScenarioDescription::ResetEventStatusUnk();
+            OpenSHC::UI::MenuItems::ScenarioDescription::LoadMissionObjectivesFromWinEvent();
             INT_00eb0b24 = 0;
             INT_00ed27c4 = 1;
             DAT_ARRAY_00ed26d0[0].y = 0;

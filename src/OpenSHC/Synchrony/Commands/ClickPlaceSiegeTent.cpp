@@ -91,12 +91,13 @@ namespace Synchrony {
             DAT_GameSynchronyState.protocolInvokerPlayerID, DAT_GameSynchronyState.DAT_GameCommandParam0,
             DAT_GameSynchronyState.DAT_GameCommandParam1, DAT_GameSynchronyState.DAT_GameCommandParam2,
             (OpenSHC::Map::Units::UnitType)DAT_GameSynchronyState.DAT_GameCommandParam3);
+        // the tower mangonel's and tower ballista's prices are kept in the cost rows of the tower 1 and 2 ruins
         if (DAT_GameSynchronyState.DAT_GameCommandParam3 == OpenSHC::Map::Units::UT_S_MANGONEL) {
             DAT_BuildingsState.processPlacementResourceLossForBuildingType(
-                DAT_GameSynchronyState.protocolInvokerPlayerID, OpenSHC::Map::Buildings::BT_MANGONEL, 0);
+                DAT_GameSynchronyState.protocolInvokerPlayerID, OpenSHC::Map::Buildings::BT_TOWER1_DESTROYED, 0);
         } else if (DAT_GameSynchronyState.DAT_GameCommandParam3 == OpenSHC::Map::Units::UT_S_BALLISTA) {
             DAT_BuildingsState.processPlacementResourceLossForBuildingType(
-                DAT_GameSynchronyState.protocolInvokerPlayerID, OpenSHC::Map::Buildings::BT_BALLISTA, 0);
+                DAT_GameSynchronyState.protocolInvokerPlayerID, OpenSHC::Map::Buildings::BT_TOWER2_DESTROYED, 0);
         }
         // the tower under the new engine counts as occupied
         if (DAT_GameSynchronyState.DAT_GameCommandParam3 == OpenSHC::Map::Units::UT_S_MANGONEL

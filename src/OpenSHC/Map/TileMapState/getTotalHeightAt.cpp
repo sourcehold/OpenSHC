@@ -24,7 +24,7 @@ namespace Map {
     using OpenSHC::Map::Enums::OLC_ROCK_ID_OFFSET;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
     using OpenSHC::Map::LogicHelpers::L_ROCKY;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
@@ -109,7 +109,7 @@ namespace Map {
             if (playerID != 0 && (this->WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 != playerID) {
                 exposed = FALSE;
             }
-        } else if ((logic & L_CRENEL_VARIATIONUnk) != 0) {
+        } else if ((logic & L_CRENEL_MERLON) != 0) {
             extra = 20;
             exposed = TRUE;
             if (playerID != 0 && (this->WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 != playerID) {

@@ -55,15 +55,15 @@ namespace Map {
             }
 
             if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-                if (keepID <= 0 || DAT_GameState.playerDataArray[playerID].playerDeathRelated != 0) {
+                if (keepID <= 0 || DAT_GameState.playerDataArray[playerID].gameEndState != 0) {
                     // Without a keep the lord and his court die
-                    int ladyID = DAT_GameState.playerDataArray[playerID].ladyIDUnk;
+                    int ladyID = DAT_GameState.playerDataArray[playerID].ladyID;
                     if (ladyID != 0) {
                         DAT_UnitsState.units[ladyID].dying = 1;
                         DAT_UnitsState.units[ladyID].animationCycleNumber = 0;
                         DAT_UnitsState.units[ladyID].state.generic = OpenSHC::Map::Units::States::US_DEATH_03;
                         DAT_UnitsState.units[ladyID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
-                        DAT_GameState.playerDataArray[playerID].ladyIDUnk = 0;
+                        DAT_GameState.playerDataArray[playerID].ladyID = 0;
                     }
                     int lordID = DAT_GameState.playerDataArray[playerID].lordID;
                     if (lordID != 0) {
@@ -73,44 +73,44 @@ namespace Map {
                         DAT_UnitsState.units[lordID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
                         DAT_GameState.playerDataArray[playerID].lordID = 0;
                     }
-                    int jesterID = DAT_GameState.playerDataArray[playerID].jesterIDUnk;
+                    int jesterID = DAT_GameState.playerDataArray[playerID].jesterID;
                     if (jesterID != 0) {
                         DAT_UnitsState.units[jesterID].dying = 1;
                         DAT_UnitsState.units[jesterID].animationCycleNumber = 0;
                         DAT_UnitsState.units[jesterID].state.generic = OpenSHC::Map::Units::States::US_DEATH_03;
                         DAT_UnitsState.units[jesterID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
-                        DAT_GameState.playerDataArray[playerID].jesterIDUnk = 0;
+                        DAT_GameState.playerDataArray[playerID].jesterID = 0;
                     }
-                    int ghostID = DAT_GameState.playerDataArray[playerID].someUnitID01;
+                    int ghostID = DAT_GameState.playerDataArray[playerID].ghostID;
                     if (ghostID == 0) {
                         return;
                     }
-                    DAT_GameState.playerDataArray[playerID].someUnitID01 = 0;
+                    DAT_GameState.playerDataArray[playerID].ghostID = 0;
                     DAT_UnitsState.units[ghostID].animationCycleNumber = 0;
                     DAT_UnitsState.units[ghostID].dying = 1;
-                    DAT_UnitsState.units[ghostID].state.generic = (UnitState)2;
+                    DAT_UnitsState.units[ghostID].state.ghost = OpenSHC::Map::Units::States::USGH_VANISHING;
                     return;
                 }
-            } else if (DAT_GameCore.mapU4Int0 != 0 && playerID == DAT_GameState.mapAndTime.somePlayerID) {
+            } else if (DAT_GameCore.mapU4Int0 != 0 && playerID == DAT_GameState.mapAndTime.neutralKeepPlayerID) {
                 return;
             }
 
             // The lady, lord and jester stay at the keep
-            int ladyID = DAT_GameState.playerDataArray[playerID].ladyIDUnk;
-            if (ladyID == 0 && DAT_GameState.mapAndTime.unitLadyRelated != 0) {
+            int ladyID = DAT_GameState.playerDataArray[playerID].ladyID;
+            if (ladyID == 0 && DAT_GameState.mapAndTime.isLadyEnabled != 0) {
                 ladyID = DAT_UnitsState.spawnUnit(playerID, playerID, campgroundX * 8, campgroundY * 8,
-                    this->buildings[keepID].terrainHeightUnk, OpenSHC::Map::Units::UT_LADY);
+                    this->buildings[keepID].terrainHeight, OpenSHC::Map::Units::UT_LADY);
                 if (ladyID != 0) {
-                    DAT_GameState.playerDataArray[playerID].someUnitIDSelfRef = DAT_UnitsState.units[ladyID].uid;
-                    DAT_GameState.playerDataArray[playerID].ladyIDUnk = ladyID;
+                    DAT_GameState.playerDataArray[playerID].ladyUID = DAT_UnitsState.units[ladyID].uid;
+                    DAT_GameState.playerDataArray[playerID].ladyID = ladyID;
                     DAT_UnitsState.commitUnitLocation(ladyID);
-                    DAT_UnitsState.units[ladyID].state.generic = (UnitState)2;
+                    DAT_UnitsState.units[ladyID].state.lady = OpenSHC::Map::Units::States::USLA_RESTING_IN_KEEP;
                 }
             }
             if (ladyID != 0) {
-                if (DAT_GameState.playerDataArray[playerID].someUnitIDSelfRef != DAT_UnitsState.units[ladyID].uid) {
-                    DAT_GameState.playerDataArray[playerID].ladyIDUnk = 0;
-                    DAT_GameState.playerDataArray[playerID].someUnitIDSelfRef = 0;
+                if (DAT_GameState.playerDataArray[playerID].ladyUID != DAT_UnitsState.units[ladyID].uid) {
+                    DAT_GameState.playerDataArray[playerID].ladyID = 0;
+                    DAT_GameState.playerDataArray[playerID].ladyUID = 0;
                 } else {
                     DAT_UnitsState.units[ladyID].workplaceBuildingID_1 = keepID;
                     DAT_UnitsState.units[ladyID].targetX_2 = campgroundX;
@@ -121,15 +121,15 @@ namespace Map {
             int lordID = DAT_GameState.playerDataArray[playerID].lordID;
             if (lordID == 0) {
                 lordID = DAT_UnitsState.spawnUnit(playerID, playerID, campgroundX * 8, campgroundY * 8,
-                    this->buildings[keepID].terrainHeightUnk, OpenSHC::Map::Units::UT_LORD);
+                    this->buildings[keepID].terrainHeight, OpenSHC::Map::Units::UT_LORD);
                 if (lordID != 0) {
                     DAT_GameState.playerDataArray[playerID].lordUID = DAT_UnitsState.units[lordID].uid;
                     DAT_GameState.playerDataArray[playerID].lordID = lordID;
                     DAT_UnitsState.commitUnitLocation(lordID);
-                    DAT_UnitsState.units[lordID].state.generic = (UnitState)2;
+                    DAT_UnitsState.units[lordID].state.lord = OpenSHC::Map::Units::States::USLO_RESTING_AT_KEEP;
                     if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                         if (DAT_GameSynchronyState.getLordTypeForPlayer(playerID) == 1) {
-                            DAT_UnitsState.units[lordID].unknownLordTypeBasedMissionSpecificValue_01 = 1;
+                            DAT_UnitsState.units[lordID].isArabLord = 1;
                         }
                         if (DAT_GameSynchronyState.isAIPlayer(playerID) != FALSE) {
                             // The health of AI lords depends on the AI character
@@ -148,15 +148,15 @@ namespace Map {
                                       .maxHealthMultiplier
                                 / 100;
                         }
-                    } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
-                        && DAT_GameCore.selectedLordType_2Unk == 1) {
-                        DAT_UnitsState.units[lordID].unknownLordTypeBasedMissionSpecificValue_01 = 1;
+                    } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
+                        && DAT_GameCore.missionLordType == 1) {
+                        DAT_UnitsState.units[lordID].isArabLord = 1;
                     }
                 }
             }
             if (lordID != 0) {
                 if (DAT_GameState.playerDataArray[playerID].lordUID != DAT_UnitsState.units[lordID].uid) {
-                    if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+                    if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                         && DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_JUST_BUILD) {
                         DAT_GameState.playerDataArray[playerID].lordID = 0;
                         DAT_GameState.playerDataArray[playerID].lordUID = 0;
@@ -168,21 +168,21 @@ namespace Map {
                 }
             }
 
-            int jesterID = DAT_GameState.playerDataArray[playerID].jesterIDUnk;
-            if (jesterID == 0 && DAT_GameState.mapAndTime.unitJesterRelated != 0) {
+            int jesterID = DAT_GameState.playerDataArray[playerID].jesterID;
+            if (jesterID == 0 && DAT_GameState.mapAndTime.isJesterEnabled != 0) {
                 jesterID = DAT_UnitsState.spawnUnit(playerID, playerID, campgroundX * 8, campgroundY * 8,
-                    this->buildings[keepID].terrainHeightUnk, OpenSHC::Map::Units::UT_JESTER);
+                    this->buildings[keepID].terrainHeight, OpenSHC::Map::Units::UT_JESTER);
                 if (jesterID != 0) {
-                    DAT_GameState.playerDataArray[playerID].jesterIDUnk = jesterID;
-                    DAT_GameState.playerDataArray[playerID].someUnitIDSelfRef_2 = DAT_UnitsState.units[jesterID].uid;
+                    DAT_GameState.playerDataArray[playerID].jesterID = jesterID;
+                    DAT_GameState.playerDataArray[playerID].jesterUID = DAT_UnitsState.units[jesterID].uid;
                     DAT_UnitsState.commitUnitLocation(jesterID);
-                    DAT_UnitsState.units[jesterID].state.generic = (UnitState)2;
+                    DAT_UnitsState.units[jesterID].state.jester = OpenSHC::Map::Units::States::USJE_RESTING_IN_KEEP;
                 }
             }
             if (jesterID != 0) {
-                if (DAT_GameState.playerDataArray[playerID].someUnitIDSelfRef_2 != DAT_UnitsState.units[jesterID].uid) {
-                    DAT_GameState.playerDataArray[playerID].jesterIDUnk = 0;
-                    DAT_GameState.playerDataArray[playerID].someUnitIDSelfRef_2 = 0;
+                if (DAT_GameState.playerDataArray[playerID].jesterUID != DAT_UnitsState.units[jesterID].uid) {
+                    DAT_GameState.playerDataArray[playerID].jesterID = 0;
+                    DAT_GameState.playerDataArray[playerID].jesterUID = 0;
                 } else {
                     DAT_UnitsState.units[jesterID].workplaceBuildingID_1 = keepID;
                     DAT_UnitsState.units[jesterID].targetX_2 = campgroundX;
@@ -199,22 +199,22 @@ namespace Map {
             if (shrineID <= 0 || DAT_GameState.playerDataArray[playerID].currentPopulation < 40) {
                 return;
             }
-            int ghostID = DAT_GameState.playerDataArray[playerID].someUnitID01;
+            int ghostID = DAT_GameState.playerDataArray[playerID].ghostID;
             if (ghostID == 0) {
                 ghostID = DAT_UnitsState.spawnUnit(playerID, playerID, this->buildings[shrineID].buildingEntryX * 8,
-                    this->buildings[shrineID].buildingEntryY * 8, this->buildings[shrineID].terrainHeightUnk,
+                    this->buildings[shrineID].buildingEntryY * 8, this->buildings[shrineID].terrainHeight,
                     OpenSHC::Map::Units::UT_GHOST);
                 if (ghostID == 0) {
                     return;
                 }
-                DAT_GameState.playerDataArray[playerID].someUnitID01 = ghostID;
-                DAT_GameState.playerDataArray[playerID].field_0x22cc = DAT_UnitsState.units[ghostID].uid;
-                DAT_UnitsState.units[ghostID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                DAT_GameState.playerDataArray[playerID].ghostID = ghostID;
+                DAT_GameState.playerDataArray[playerID].ghostUID = DAT_UnitsState.units[ghostID].uid;
+                DAT_UnitsState.units[ghostID].state.ghost = OpenSHC::Map::Units::States::USGH_FADING_IN;
                 DAT_UnitsState.units[ghostID].disappearFadeAlphaCountdown = 32;
             }
-            if (DAT_GameState.playerDataArray[playerID].field_0x22cc != DAT_UnitsState.units[ghostID].uid) {
-                DAT_GameState.playerDataArray[playerID].someUnitID01 = 0;
-                DAT_GameState.playerDataArray[playerID].field_0x22cc = 0;
+            if (DAT_GameState.playerDataArray[playerID].ghostUID != DAT_UnitsState.units[ghostID].uid) {
+                DAT_GameState.playerDataArray[playerID].ghostID = 0;
+                DAT_GameState.playerDataArray[playerID].ghostUID = 0;
                 return;
             }
             DAT_UnitsState.units[ghostID].workplaceBuildingID_1 = shrineID;

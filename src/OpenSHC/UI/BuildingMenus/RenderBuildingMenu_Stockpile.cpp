@@ -87,7 +87,7 @@ namespace UI {
                 }
             }
             // Render textfields for resources
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 amount, x + 12, DAT_MenuHandlerState.y + 559, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
             x += 60;
         }

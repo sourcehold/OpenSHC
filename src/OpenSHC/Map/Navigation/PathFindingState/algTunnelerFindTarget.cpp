@@ -30,7 +30,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_RIVER;
         using OpenSHC::Map::LogicHelpers::L_ROCKY;
         using OpenSHC::Map::LogicHelpers::L_SEA;
-        using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+        using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
         using OpenSHC::Map::LogicHelpers::L_TREE;
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
         using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
@@ -78,7 +78,7 @@ namespace Map {
                 // an enemy wall, tower or gatehouse of the target player (any enemy with
                 // targetPlayerID 0)
                 if ((DAT_TileMapState.LogicLayer[_tile] & L_WALL_OR_GATEHOUSE) != 0
-                    && (DAT_TileMapState.LogicLayer[_tile] & L_STOCKPILEUnk) == 0) {
+                    && (DAT_TileMapState.LogicLayer[_tile] & L_STOCKPILE) == 0) {
                     uint const _wallOwner = (DAT_TileMapState.WallOwnerLayer[_tile] & WO_OWNER_MASK) + 1;
                     if ((targetPlayerID == 0 || targetPlayerID == _wallOwner)
                         && DAT_GameState.mapAndTime.playerTeams[playerID]

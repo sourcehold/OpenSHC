@@ -33,7 +33,7 @@ namespace AI {
         // One row of 24 pixels per player, starting one row below y
         y += 24;
         for (; playerID <= 8; playerID++, y += 24) {
-            if (DAT_GameState.playerDataArray[playerID].playerDeathRelated != 0) {
+            if (DAT_GameState.playerDataArray[playerID].gameEndState != 0) {
                 continue;
             }
             if (DAT_GameState.playerDataArray[playerID].lordKilledByPlayerID != 0) {
@@ -49,7 +49,7 @@ namespace AI {
             uint color = DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[playerID]];
 
             // Player number and name
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 playerID, x + 6, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
             // "-"
             DAT_TextManagerObject.renderTextToScreen(
@@ -76,8 +76,8 @@ namespace AI {
             // "P:"
             DAT_TextManagerObject.renderInGameTextWithShadow(
                 s_P__005aad64, x + 262, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
-            DAT_TextManagerObject.renderNumber2(DAT_GameState.playerDataArray[playerID].aivCurrentPause, x + 264, y,
-                OpenSHC::Text::TTA_LEFT, color, 0, 18, TRUE, 0);
+            DAT_TextManagerObject.renderNumberWithShadow(DAT_GameState.playerDataArray[playerID].aivCurrentPause,
+                x + 264, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, TRUE, 0);
 
             // Attack target and coordination level
             // "Atk:%d W:%d"
@@ -100,8 +100,10 @@ namespace AI {
 
             // Engineers
             // "E:%d/%d"
-            OpenSHC::OS::_sprintf(text, s_E_d_d_005aad40, DAT_GameState.playerDataArray[playerID].totalTroopsType6,
-                DAT_GameState.playerDataArray[playerID].unknownCounter_01 + this->aics[aiIndex].SortieUnitRangedMin);
+            OpenSHC::OS::_sprintf(text, s_E_d_d_005aad40,
+                DAT_GameState.playerDataArray[playerID].totalSortieRangedTroops,
+                DAT_GameState.playerDataArray[playerID].enemyEncounterCounter
+                    + this->aics[aiIndex].SortieUnitRangedMin);
             DAT_TextManagerObject.renderInGameTextWithShadow(
                 text, x + 452, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
 
@@ -128,16 +130,15 @@ namespace AI {
 
             // Raiding/harassing troops
             // "Hr:%d/%d"
-            OpenSHC::OS::_sprintf(text, s_Hr_d_d_005aad28,
-                DAT_GameState.playerDataArray[playerID].totalRaidingTroopsUnk,
+            OpenSHC::OS::_sprintf(text, s_Hr_d_d_005aad28, DAT_GameState.playerDataArray[playerID].totalRaidingTroops,
                 this->getCurrentDesiredAttackRaidUnitCount(aiIndex, playerID));
             DAT_TextManagerObject.renderInGameTextWithShadow(
                 text, x + 592, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
 
             // Defensive troops
             // "Df:%d/%d"
-            OpenSHC::OS::_sprintf(text, s_Df_d_d_005aad1c,
-                DAT_GameState.playerDataArray[playerID].totalDefensiveTroopsUnk, this->aics[aiIndex].DefWalls);
+            OpenSHC::OS::_sprintf(text, s_Df_d_d_005aad1c, DAT_GameState.playerDataArray[playerID].totalDefensiveTroops,
+                this->aics[aiIndex].DefWalls);
             DAT_TextManagerObject.renderInGameTextWithShadow(
                 text, x + 657, y, OpenSHC::Text::TTA_LEFT, color, 0, 18, FALSE, 0);
         }

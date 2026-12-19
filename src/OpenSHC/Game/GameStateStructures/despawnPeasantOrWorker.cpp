@@ -31,7 +31,7 @@ namespace Game {
             if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
                 && DAT_UnitsState.units[unitID].dying == 0 && DAT_UnitsState.units[unitID].owner == playerID
                 && DAT_UnitsState.units[unitID].isSelectable_OR_matchTime == 0
-                && DAT_UnitsState.units[unitID].field_0x90 == 0 && DAT_UnitsState.units[unitID].isStalked == 0) {
+                && DAT_UnitsState.units[unitID].isLargeUnit == 0 && DAT_UnitsState.units[unitID].isStalked == 0) {
                 int despawnPriority;
                 switch (DAT_UnitsState.units[unitID].unitType) {
                 case Map::Units::UT_WHEATFARMER:

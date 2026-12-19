@@ -17,7 +17,7 @@ namespace Map {
             if (_targetTile == 0) {
                 return 0;
             }
-            if (this->units[unitID].field_0x90 == 0) {
+            if (this->units[unitID].isLargeUnit == 0) {
                 return 0;
             }
             int _unitTile = this->units[unitID].tile;
@@ -59,7 +59,7 @@ namespace Map {
                 return -1;
             }
             this->makeUnitStopWalkingByClearingPathProgressState(unitID);
-            return this->units[unitID].movementRelated >= 8;
+            return this->units[unitID].stepProgress >= 8;
         }
 
     }

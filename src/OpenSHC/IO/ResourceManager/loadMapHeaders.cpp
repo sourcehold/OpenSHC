@@ -44,7 +44,7 @@ namespace IO {
 
             int _progress = mapIndex * 100;
             if (drawLoadingBar == TRUE) {
-                DAT_TextureRenderCoreObject.drawLoadingBarUnk(
+                DAT_TextureRenderCoreObject.drawLoadingProgressBar(
                     (Graphics::GmID)((_progress / this->mapFileCounter) + 80 + DAT_LoadingBarProgress),
                     DAT_LoadingBarProgress + 180);
             }

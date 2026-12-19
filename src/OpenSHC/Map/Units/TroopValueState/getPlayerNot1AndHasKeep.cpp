@@ -19,7 +19,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BDE0
         BOOLEnum TroopValueState::getPlayerNot1AndHasKeep(int playerID)
         {
-            if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+            if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                 && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                 if (playerID == 1) {
                     return TRUE;

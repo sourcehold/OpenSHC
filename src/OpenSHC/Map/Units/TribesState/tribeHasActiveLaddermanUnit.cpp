@@ -24,7 +24,7 @@ namespace Map {
                 if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
                     && !DAT_UnitsState.units[unitID].dying
                     && DAT_UnitsState.units[unitID].unitType == Map::Units::UT_E_LADDER
-                    && DAT_UnitsState.units[unitID].state.generic == 3) {
+                    && DAT_UnitsState.units[unitID].state.ladderman == Map::Units::States::USLD_HOLDING_LADDER) {
                     return TRUE;
                 }
             }

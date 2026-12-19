@@ -29,7 +29,7 @@ namespace UI {
                 }
                 // armySize first: the other order swaps the two loads.
                 if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].armySize
-                        + DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].count_2
+                        + DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].pendingRecruitCount
                     >= DAT_GameState.mapAndTime.armySizeLimit) {
                     return;
                 }
@@ -43,7 +43,7 @@ namespace UI {
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = unitType;
                     DAT_GameSynchronyState.queueCommand(Synchrony::GCT_RECRUIT_UNIT);
                     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForTunneler();
-                    DAT_SFXState.setUpSFXToPlayUnk(Audio::SFX::SEID_BUTTON_CLICK_01);
+                    DAT_SFXState.scheduleSFX(Audio::SFX::SEID_BUTTON_CLICK_01);
                     // The tunneler answers at most every eight seconds.
                     if (timeGetTime() - DWORD_00df336c > 8000) {
                         // "tunnel_s2.wav": "Yeeeess?"

@@ -36,8 +36,8 @@ namespace Map {
     // SIZE: 0x0006B700
     class LandscapeState {
     public:
-        undefined4 field_0x0; // 0x00000000 length: 4
-        undefined4 field_0x4; // 0x00000004 length: 4
+        undefined4 hideTrees; // 0x00000000 length: 4
+        undefined4 isTreeGrowthEnabled; // 0x00000004 length: 4
         undefined4 DAT_TotalOrganisms; // 0x00000008 length: 4
         int field_0xc; // 0x0000000C length: 4
         int maxTreeCount; // 0x00000010 length: 4
@@ -66,11 +66,11 @@ namespace Map {
 
         int createTree(int x, int y, TreeType treeType, short size, int stageRelatedValue, short param_6, int stage);
 
-        void setTreeStageRelatedValues(int treeID, int stage);
+        void resetTreeWoodAndHealthForStage(int treeID, int stage);
 
         void removeTree(int treeID);
 
-        void setCurrentTimeOnSomeTrees();
+        void resetTreeAnimationTimes();
 
         int createRock(int x, int y, RockType rockType, int size, int orientation);
 

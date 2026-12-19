@@ -67,8 +67,8 @@ namespace UI {
                                 .marketSelectedResourceType);
                     }
                     // The x is written out again in both branches: labelX + 20 loses the match.
-                    DAT_TextManagerObject.renderNumberToScreen2(price, (DAT_ButtonW - width) / 2 + DAT_ButtonX + 20,
-                        DAT_ButtonY + 10, Text::TTA_LEFT, 0, 17, TRUE, 0);
+                    DAT_TextManagerObject.renderNumberToScreenWithBlend(price,
+                        (DAT_ButtonW - width) / 2 + DAT_ButtonX + 20, DAT_ButtonY + 10, Text::TTA_LEFT, 0, 17, TRUE, 0);
                     return;
                 }
                 // Hovered: the same again (drawn once before the test, it loses the match), then the deal.
@@ -93,7 +93,7 @@ namespace UI {
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .marketSelectedResourceType);
                 }
-                DAT_TextManagerObject.renderNumberToScreen2(price, (DAT_ButtonW - width) / 2 + DAT_ButtonX + 20,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(price, (DAT_ButtonW - width) / 2 + DAT_ButtonX + 20,
                     DAT_ButtonY + 10, Text::TTA_LEFT, 0, 17, TRUE, 0);
                 // Before the fail test, as in the original; amount = 5 first and the call after it loses the match.
                 int amount;
@@ -109,7 +109,7 @@ namespace UI {
                 if (failState != Game::Player::Enums::SMFS_NONE) {
                     // Why the last deal failed, for a second: 9 "Not enough gold", 10 "Not enough goods", 13 to 18
                     // "No Granary built" to "No space in Armory".
-                    DAT_TextManagerObject.renderText2(DE::SHCDE::TEXT_IN_TRADEPOST, failState + 8,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(DE::SHCDE::TEXT_IN_TRADEPOST, failState + 8,
                         DAT_MenuHandlerState.x + 220, DAT_MenuHandlerState.y + 579, Text::TTA_LEFT, 0, 18, FALSE);
                     // The call comes before the field load, as in the original.
                     DWORD const now = timeGetTime();
@@ -123,18 +123,18 @@ namespace UI {
                     return;
                 }
                 // "Buy" or "Sell", the amount, the goods, the price, "gold"
-                DAT_TextManagerObject.renderText2(DE::SHCDE::TEXT_IN_TRADEPOST, button + 5,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(DE::SHCDE::TEXT_IN_TRADEPOST, button + 5,
                     DAT_MenuHandlerState.x + 220, DAT_MenuHandlerState.y + 579, Text::TTA_LEFT, 0, 18, FALSE);
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     amount, DAT_MenuHandlerState.x + 222, DAT_MenuHandlerState.y + 579, Text::TTA_LEFT, 0, 18, TRUE, 0);
-                DAT_TextManagerObject.renderText2(DE::SHCDE::TEXT_GOODS,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(DE::SHCDE::TEXT_GOODS,
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .marketSelectedResourceType,
                     DAT_MenuHandlerState.x + 224, DAT_MenuHandlerState.y + 579, Text::TTA_LEFT, 0, 18, TRUE);
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     price, DAT_MenuHandlerState.x + 240, DAT_MenuHandlerState.y + 579, Text::TTA_LEFT, 0, 18, TRUE, 0);
-                DAT_TextManagerObject.renderText2(DE::SHCDE::TEXT_IN_TRADEPOST, 12, DAT_MenuHandlerState.x + 244,
-                    DAT_MenuHandlerState.y + 579, Text::TTA_LEFT, 0, 18, TRUE);
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(DE::SHCDE::TEXT_IN_TRADEPOST, 12,
+                    DAT_MenuHandlerState.x + 244, DAT_MenuHandlerState.y + 579, Text::TTA_LEFT, 0, 18, TRUE);
             }
 
         }

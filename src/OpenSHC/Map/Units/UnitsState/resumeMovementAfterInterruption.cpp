@@ -20,8 +20,8 @@ namespace Map {
             if (this->units[unitID].logicalState == OpenSHC::Map::Units::ULS_REMOVE) {
                 return;
             }
-            short _destinationY = this->units[unitID].destinationY_2Unk;
-            short _destinationX = this->units[unitID].destinationX_2Unk;
+            short _destinationY = this->units[unitID].requestedDestinationY;
+            short _destinationX = this->units[unitID].requestedDestinationX;
             this->units[unitID].state = this->units[unitID].state_3;
             this->units[unitID].tunnelerFinishedDigging = 0;
             this->setDestinationForUnit(unitID, _destinationX, _destinationY, 0);

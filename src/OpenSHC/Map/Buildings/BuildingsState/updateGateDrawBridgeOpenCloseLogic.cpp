@@ -43,7 +43,7 @@ namespace Map {
             int const gateOwner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
 
             if (DAT_GameState.gameTicksLoadBalancer % 10
-                == (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 + 5) % 10) {
+                == (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed + 5) % 10) {
                 // Count the troops of every player on the gatehouse and look for its flag.
                 int strength[countof(DAT_GameState.playerDataArray)];
                 for (int p = 0; p < countof(strength); ++p) {
@@ -91,9 +91,9 @@ namespace Map {
                 int flagColor = 0;
                 int newController = 0;
                 if (defender != 0) {
-                    if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x2c6 == 0 || attacker == 0) {
+                    if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].capturingPlayerID == 0 || attacker == 0) {
                         // Defended, the owner keeps or regains control
-                        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x2c6 = 0;
+                        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].capturingPlayerID = 0;
                         flagColor = defender;
                         newController = 0;
                     }
@@ -145,7 +145,7 @@ namespace Map {
                                 || DAT_EntityState.entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_FLAG_2
                                 || DAT_EntityState.entityArray[entityID].entityType
                                     == OpenSHC::Map::Entities::ET_FLAG_3) {
-                                DAT_EntityState.entityArray[entityID].colorUnk = flagColor;
+                                DAT_EntityState.entityArray[entityID].renderColorPlayerID = flagColor;
                             }
                             if (entityID == DAT_EntityState.entityArray[entityID].nextEntityOnThisTileByID) {
                                 break;
@@ -156,23 +156,23 @@ namespace Map {
                     } while (t2 < DAT_TileMapState.constructionTileCount);
                 }
                 if (newController != 0) {
-                    if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x2c6 != newController
+                    if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].capturingPlayerID != newController
                         && DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner
                             == DAT_GameSynchronyState.currentPlayerSlotID) {
                         DAT_SFXState.playWAVSFX(SFX_WeLostControlOfAGatehouse);
                     }
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x2c6 = newController;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].capturingPlayerID = newController;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gateCommand
                         = OpenSHC::Map::Buildings::Enums::GC_OPEN;
                     this->applyGateOrDrawbridgeOpenCloseChange(DAT_CurrentBuildingID, TRUE, FALSE);
                 }
             }
 
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x2c6 != 0) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].capturingPlayerID != 0) {
                 // Captured gatehouses are released once the owner is back in control
-                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x2c6
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].capturingPlayerID
                     == DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner) {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x2c6 = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].capturingPlayerID = 0;
                 }
                 return;
             }
@@ -187,9 +187,9 @@ namespace Map {
             if (DAT_GameSynchronyState
                         .currentPlayerFullIDArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner]
                     == -1
-                && (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x2c6 == 0
-                    || DAT_GameSynchronyState
-                            .currentPlayerFullIDArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x2c6]
+                && (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].capturingPlayerID == 0
+                    || DAT_GameSynchronyState.currentPlayerFullIDArray
+                            [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].capturingPlayerID]
                         == -1)
                 && DAT_GameState.playerDataArray[gateOwner].aiPlayerState == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].gateCloseOpenTimer = 0;
@@ -202,7 +202,7 @@ namespace Map {
                 return;
             }
             if (DAT_GameState.gameTicksLoadBalancer % 50
-                != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 % 50) {
+                != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed % 50) {
                 return;
             }
 

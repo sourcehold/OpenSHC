@@ -16,28 +16,28 @@ namespace Map {
             case 0:
                 return;
             case 2:
-                this->entityArray[entityID].microX += this->entityArray[entityID].someMicroX;
+                this->entityArray[entityID].microX += this->entityArray[entityID].microStepX;
                 break;
             case 1:
-                this->entityArray[entityID].microY += this->entityArray[entityID].someMicroY;
+                this->entityArray[entityID].microY += this->entityArray[entityID].microStepY;
                 break;
             case 4:
                 if (this->entityArray[entityID].pathError > 0) {
-                    this->entityArray[entityID].microX += this->entityArray[entityID].someMicroX;
-                    this->entityArray[entityID].microY += this->entityArray[entityID].someMicroY;
+                    this->entityArray[entityID].microX += this->entityArray[entityID].microStepX;
+                    this->entityArray[entityID].microY += this->entityArray[entityID].microStepY;
                     this->entityArray[entityID].pathError += this->entityArray[entityID].pathErrorStepDiagonal;
                 } else {
-                    this->entityArray[entityID].microX += this->entityArray[entityID].someMicroX;
+                    this->entityArray[entityID].microX += this->entityArray[entityID].microStepX;
                     this->entityArray[entityID].pathError += this->entityArray[entityID].pathErrorStepStraight;
                 }
                 break;
             case 3:
                 if (this->entityArray[entityID].pathError > 0) {
-                    this->entityArray[entityID].microX += this->entityArray[entityID].someMicroX;
-                    this->entityArray[entityID].microY += this->entityArray[entityID].someMicroY;
+                    this->entityArray[entityID].microX += this->entityArray[entityID].microStepX;
+                    this->entityArray[entityID].microY += this->entityArray[entityID].microStepY;
                     this->entityArray[entityID].pathError += this->entityArray[entityID].pathErrorStepDiagonal;
                 } else {
-                    this->entityArray[entityID].microY += this->entityArray[entityID].someMicroY;
+                    this->entityArray[entityID].microY += this->entityArray[entityID].microStepY;
                     this->entityArray[entityID].pathError += this->entityArray[entityID].pathErrorStepStraight;
                 }
                 break;

@@ -122,13 +122,13 @@ namespace Map {
                     enemyRange = 30;
                     searchRange = 30;
                 }
-                if (DAT_PathFindingState.isEnemyTooCloseUnk(
+                if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                         DAT_GameSynchronyState.currentPlayerSlotID, x, y, enemyRange)
                     != FALSE) {
                     gfx = 62;
                 }
                 if (DAT_PathFindingState.isSignPostWithinDistance(
-                        x, y, DAT_GameState.mapAndTime.unk_signpostDistance + 5)
+                        x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + 5)
                     != FALSE) {
                     gfx = 62;
                 }

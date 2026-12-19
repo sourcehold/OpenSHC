@@ -18,17 +18,17 @@ namespace Map {
         }
         for (int y = 0; y < 40; y++) {
             for (int x = 0; x < 40; x++) {
-                this->grid[x][y].field_0x34 = 0;
-                this->grid[x][y].field_0x50 = 0;
-                this->grid[x][y].field_0x60 = 0;
-                this->grid[x][y].field_0x64 = 0;
-                this->grid[x][y].field_0x70 /= 100;
-                if (this->grid[x][y].chimps) {
+                this->grid[x][y].dangerProximity = 0;
+                this->grid[x][y].farmFieldProximity = 0;
+                this->grid[x][y].castleCoreLevel = 0;
+                this->grid[x][y].castleExtent = 0;
+                this->grid[x][y].averageHeight /= 100;
+                if (this->grid[x][y].campgroundAreaTiles) {
                     if (this->grid[x][y].keeps) {
-                        this->grid[x][y].field_0x60 = 1;
+                        this->grid[x][y].castleCoreLevel = 1;
                     }
                     if (this->grid[x][y].castlebuildings) {
-                        this->grid[x][y].field_0x60++;
+                        this->grid[x][y].castleCoreLevel++;
                     }
                 }
             }

@@ -75,9 +75,9 @@ namespace Game {
         char* field_0x120; // 0x00000120 length: 4
         char* field_0x124; // 0x00000124 length: 4
         char* field_0x128; // 0x00000128 length: 4
-        char* field_0x12c[17]; // 0x0000012C length: 68
+        char* aiMessageAnnouncementSounds[17]; // 0x0000012C length: 68
         int field_0x170[5]; // 0x00000170 length: 20
-        char* field_0x184[33][17]; // 0x00000184 length: 2244
+        char* aiMessageSpeechSounds[33][17]; // 0x00000184 length: 2244
         int field_0xa48; // 0x00000A48 length: 4
         int field_0xa4c; // 0x00000A4C length: 4
         int field_0xa50; // 0x00000A50 length: 4
@@ -85,7 +85,7 @@ namespace Game {
         int field_0xa58; // 0x00000A58 length: 4
         int field_0xa5c; // 0x00000A5C length: 4
         int field_0xa60; // 0x00000A60 length: 4
-        char* field_0xa64[33][17]; // 0x00000A64 length: 2244
+        char* aiMessageVideos[33][17]; // 0x00000A64 length: 2244
         int field_0x1328[7]; // 0x00001328 length: 28
         int unknown3[914]; // 0x00001344 length: 3656
         int field_0x218c[6]; // 0x0000218C length: 24
@@ -101,15 +101,15 @@ namespace Game {
         int BuildingAvailabilityRowOrder[174]; // 0x0000312C length: 696
         int EventConditionOptionTextOffsets[25]; // 0x000033E4 length: 100
         int field_0x3448[5]; // 0x00003448 length: 20
-        int field_0x345c[22]; // 0x0000345C length: 88
-        int field_0x34b4[40]; // 0x000034B4 length: 160
+        int editorResourceRowTypes[22]; // 0x0000345C length: 88
+        int startingGoodsSliderMaxValues[40]; // 0x000034B4 length: 160
         int field_0x3554[30]; // 0x00003554 length: 120
         int InvasionUnitLimits[24]; // 0x000035CC length: 96
         int field_0x362c[10]; // 0x0000362C length: 40
         BuildingNameRelatedStruct BuildingNameRelatedStructArray[67]; // 0x00003654 length: 2680
         int BuildingAvailabilityStructIndexForNameArray[69]; // 0x000040CC length: 276
         undefined1 padding_0x41e0[4]; // 0x000041E0 length: 4
-        char field_0x41e4[46][3][32]; // 0x000041E4 length: 4416
+        char tutorialSpeechFileNames[46][3][32]; // 0x000041E4 length: 4416
         int TutorialStepActionCount[40]; // 0x00005324 length: 160
         int TutorialStepShowsContinueButton[40]; // 0x000053C4 length: 160
         int TutorialStepSpeechTrigger[40]; // 0x00005464 length: 160

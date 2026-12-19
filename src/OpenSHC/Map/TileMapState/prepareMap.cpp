@@ -68,7 +68,7 @@ namespace Map {
             if (DAT_GameCore.missionNumber1to20 < 16) {
                 DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_SOLITARY;
             }
-        } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+        } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
             DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_SOLITARY;
         }
 
@@ -91,50 +91,46 @@ namespace Map {
         this->toggleFlatView(0);
         DAT_TileMapState.field_0x5548d0 = 0;
         DAT_TileMapState.flatViewToggleValue2 = 0;
-        this->setChangedLayerToThreeAndMapping0x40x40();
+        this->markAllTilesAndSectionsChanged();
         this->forceUpdateLogicalAndMiscDisplayLayers = 1;
         this->forceUpdateTextureTilemap = 1;
         this->forceUpdateGFXLayers = 1;
         this->forceUpdateMacroLayerFlag = 1;
         this->field_0x55487c = 500;
 
-        DAT_TribesState.upgradeTribeArrayLayoutForMapVersion(
-            (PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_TroopValueState.uselessFunction((PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_UnitsState.upgradeMapFormatForUnits((PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_TileMapState.upgradeMapFormatLogicLayer(
-            (PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_BuildingsState.upgradeBuildingsForMapVersion(FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_LandscapeState.upgradeTreesAndRocksForMapVersion(
-            (PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_TribesState.upgradeMapTribesState((PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_GameState.migrateGameStateForMapVersion(
-            (PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
-        DAT_EntityState.handleMapVersionUpgrade((PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
+        DAT_TribesState.upgradeTribeArrayLayoutForMapVersion((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_TroopValueState.uselessFunction((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_UnitsState.upgradeMapFormatForUnits((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_TileMapState.upgradeMapFormatLogicLayer((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_BuildingsState.upgradeBuildingsForMapVersion(
+            FilePackagerObj.loadedFileVersion, (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_LandscapeState.upgradeTreesAndRocksForMapVersion((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_TribesState.upgradeMapTribesState((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_GameState.migrateGameStateForMapVersion((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
+        DAT_EntityState.handleMapVersionUpgrade((PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
         this->recountTotalOwnedMoats();
         DAT_PathFindingState.updatePathLinkageLayerForEachBuildingAtEachTile();
         DAT_PathFindingState.updateSeparateAreaTileMap(1);
         DAT_BuildingsState.updatePathLinkageLayerForAllBuildings();
         DAT_PathFindingState.updateClimbData();
         DAT_BuildingsState.clearBuildingValueWhenStateIsTwo();
-        DAT_LandscapeState.setCurrentTimeOnSomeTrees();
+        DAT_LandscapeState.resetTreeAnimationTimes();
         DAT_LandscapeState.resetWind();
         this->collectCliffEdgeTilesForClimbData();
         this->clearInvalidMoatEntries();
         DAT_GameState.initializeGameStateAfterMapLoad();
         DAT_MapPropertiesState.sortEventsByDate();
         DAT_BuildingsState.applyVersionUpgradeAccessibilityRecompute(
-            (PackagedFileMagicNum)FilePackagerObj.versionNumOfCurrentFileTypeUnk,
-            (PackagedFileMagicNum)FilePackagerObj.packagerMapVersionNumUnk);
+            (PackagedFileMagicNum)FilePackagerObj.loadedFileVersion,
+            (PackagedFileMagicNum)FilePackagerObj.currentFileVersion);
         DAT_PathFindingState.updateSeparateAreaTileMap(1);
         DAT_BuildingsState.updatePathLinkageLayerForAllBuildings();
 
@@ -144,7 +140,7 @@ namespace Map {
         DAT_WildlifeState.updateWildlife();
         DAT_WildlifeState.updateSection1034Info();
         DAT_WildlifeState.updateNofFpoints();
-        OpenSHC::UI::MenuItems::General::ResetSomeValuesFunctionUnk();
+        OpenSHC::UI::MenuItems::General::ResetInGameInterfaceState();
         DAT_WallAndPitchState.countdown = 0;
         DAT_HoveredState.clearHoveredState();
         DAT_GameCore.gamePausedLogical = 0xffffffff;

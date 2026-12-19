@@ -20,24 +20,24 @@ namespace Rendering {
         int foundTile = 0;
         int orientationBase = 8;
 
-        this->viewportState.field_0x6c = 0;
+        this->viewportState.isCursorOnWallOrKeep = 0;
         this->viewportState.cursorTile = 0;
         this->viewportState.mouseX = 0;
         this->viewportState.mouseY = 0;
-        if (this->viewportState.field_0x0 == 0) {
+        if (this->viewportState.isMouseInViewport == 0) {
             return;
         }
 
         // Structurally closer (kind 0.995 -> 0.997, delta 1 -> 0, 306 instructions as the original) but only 95.6%
-        // instead of 96.1%: no zoomedOut local, every test reads this->viewportState.isZoomedOutUnk directly:
+        // instead of 96.1%: no zoomedOut local, every test reads this->viewportState.isZoomedOut directly:
         //
-        //   if (this->viewportState.isZoomedOutUnk == 0) { quadrantX = ...; } else { quadrantX = ...; }
+        //   if (this->viewportState.isZoomedOut == 0) { quadrantX = ...; } else { quadrantX = ...; }
         //   ...
         //   do {
         //       ...
-        //       if (this->viewportState.isZoomedOutUnk == 0) { ... } else { ... }
+        //       if (this->viewportState.isZoomedOut == 0) { ... } else { ... }
         //       ...
-        //       if (this->viewportState.isZoomedOutUnk != 0) {
+        //       if (this->viewportState.isZoomedOut != 0) {
         //           tileHeightOffset = tileHeightOffset / 2;
         //       }
         //       ...
@@ -48,7 +48,7 @@ namespace Rendering {
         // register naming from the first loop block on, and in the zoomed-out arm `(probeDoubledY - windowY) +
         // viewportY` starts from viewportY in edi instead of from the probeDoubledY stack slot (every spelling of that
         // sum compiles the same).
-        int zoomedOut = this->viewportState.isZoomedOutUnk;
+        int zoomedOut = this->viewportState.isZoomedOut;
         int quadrantX;
         if (zoomedOut == 0) {
             quadrantX = ((this->viewportState.viewportX % 32 - this->windowX) + screenX) >> 1 & 0xf;
@@ -89,7 +89,7 @@ namespace Rendering {
                 lookupIndex = (unclampedY / 16) * 401 + (unclampedX / 32) + orientationBase;
             }
 
-            int quadrant = DAT_MapRenderDefinedData.field_0xc24[tileRowY][quadrantX];
+            int quadrant = DAT_MapRenderDefinedData.screenPointQuadrants[tileRowY][quadrantX];
             if (quadrant == 1) {
                 lookupIndex += 200;
             } else if (quadrant == 2) {
@@ -109,7 +109,7 @@ namespace Rendering {
                 tileHeightOffset
                     += DAT_BuildingsState.getBuildingHeightForBuildingID(DAT_TileMapState.BuildingLayer[tile]);
             }
-            zoomedOut = this->viewportState.isZoomedOutUnk;
+            zoomedOut = this->viewportState.isZoomedOut;
             if (zoomedOut != 0) {
                 tileHeightOffset /= 2;
             }
@@ -169,43 +169,43 @@ namespace Rendering {
                 & (Map::LogicHelpers::L_WALL_OR_GATEHOUSE | Map::LogicHelpers::L_CRENEL
                     | Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                 != 0
-            && (DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_STOCKPILEUnk) == 0) {
-            this->viewportState.field_0x6c = 1;
+            && (DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_STOCKPILE) == 0) {
+            this->viewportState.isCursorOnWallOrKeep = 1;
         }
         this->viewportState.cursorTile = foundTile;
-        this->viewportState.somePitchDitchID = 0;
+        this->viewportState.cursorPitchDitchID = 0;
         if (foundTile != 0) {
             this->viewportState.mouseY = this->tileTranslationMatrix_YComponent[foundTile];
             this->viewportState.mouseX = foundTile - this->translationMatrix[this->viewportState.mouseY].addXgetTile;
             if (DAT_TileMapState.flatViewToggleValue1 != 0) {
                 foundTile = this->viewportState.mouseFlatTile;
             }
-            this->viewportState.field_0x38 = DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT;
-            this->viewportState.field_0x40
+            this->viewportState.enemyMoatAtCursor = DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT;
+            this->viewportState.diggableMoatAtCursor
                 = DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
             int moatID = DAT_TileMapState.returnOwnedMoatAtTile(foundTile);
             if (moatID == 0) {
-                this->viewportState.field_0x38 = 0;
-                this->viewportState.field_0x40 = 0;
+                this->viewportState.enemyMoatAtCursor = 0;
+                this->viewportState.diggableMoatAtCursor = 0;
             }
-            this->viewportState.field_0x3c = this->viewportState.field_0x38;
+            this->viewportState.ownMoatAtCursor = this->viewportState.enemyMoatAtCursor;
             if (DAT_GameState.mapAndTime.playerTeams[DAT_TileMapState.moats[moatID].owner]
                 == DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]) {
-                this->viewportState.field_0x38 = 0;
+                this->viewportState.enemyMoatAtCursor = 0;
             } else {
-                this->viewportState.field_0x40 = 0;
-                this->viewportState.field_0x3c = 0;
+                this->viewportState.diggableMoatAtCursor = 0;
+                this->viewportState.ownMoatAtCursor = 0;
             }
             if ((DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_PLAIN2_AND_PITCH) != 0) {
-                this->viewportState.somePitchDitchID = DAT_TileMapState.getPitchDitchIDForTile(foundTile);
+                this->viewportState.cursorPitchDitchID = DAT_TileMapState.getPitchDitchIDForTile(foundTile);
             }
         } else {
             this->viewportState.mouseY = 0;
             this->viewportState.mouseX = 0;
-            this->viewportState.field_0x6c = 0;
-            this->viewportState.field_0x38 = 0;
-            this->viewportState.field_0x40 = 0;
-            this->viewportState.field_0x3c = 0;
+            this->viewportState.isCursorOnWallOrKeep = 0;
+            this->viewportState.enemyMoatAtCursor = 0;
+            this->viewportState.diggableMoatAtCursor = 0;
+            this->viewportState.ownMoatAtCursor = 0;
         }
     }
 

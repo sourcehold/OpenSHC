@@ -30,7 +30,7 @@ namespace AI {
                 continue;
             if (DAT_UnitsState.units[unitID].tribeID != 0)
                 continue;
-            if (DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_STAND_UPUnk)
+            if (DAT_UnitsState.units[unitID].state.engineer == Map::Units::States::USEN_WALKING_TO_SIEGE_TENT)
                 continue;
 
             DAT_TribesState.addUnitToTribe(unitID, tribeID);

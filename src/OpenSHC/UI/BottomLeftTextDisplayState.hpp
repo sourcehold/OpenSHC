@@ -20,12 +20,12 @@ namespace UI {
     // SIZE: 0x00000024
     class BottomLeftTextDisplayState {
     public:
-        int currentlyDisplayedTextIsDisplayedUnk; // 0x00000000 length: 4
-        int currentlyDisplayedUnkTextGroupIndex_0x4; // 0x00000004 length: 4
-        int currentlyDisplayedUnkTextNumInGroup_0x8; // 0x00000008 length: 4
-        TextMessageBLLookupStructUnion currentlyDisplayedUnktextExtraObject; // 0x0000000C length: 4
-        int currentlyDisplayedTextImportanceUnk; // 0x00000010 length: 4
-        int textMessageDurationUnk; // 0x00000014 length: 4
+        int displayedMessageType; // 0x00000000 length: 4
+        int displayedTextGroupIndex_0x4; // 0x00000004 length: 4
+        int displayedTextNumInGroup_0x8; // 0x00000008 length: 4
+        TextMessageBLLookupStructUnion displayedTextSubject; // 0x0000000C length: 4
+        int displayedTextImportance; // 0x00000010 length: 4
+        int textMessageDuration; // 0x00000014 length: 4
         int textMessageTime; // 0x00000018 length: 4
         int unknownCountdown01; // 0x0000001C length: 4
         int countdown; // 0x00000020 length: 4
@@ -40,9 +40,9 @@ namespace UI {
         void setBottomLeftTextDisplayText(int messageTypeUnk, int textGroupIndex, int textNumInGroup,
             int associatedTypeUnk, int importanceUnk, int displayDurationUnk);
 
-        void hasPassedCountdownOrDuration();
+        void updateDisplayedTextTimers();
 
-        void renderCurrentlyDisplayedTextConstructionCost(int param_1);
+        void renderDisplayedText(int param_1);
     };
 
     static_assert_cpp98_obj(sizeof(BottomLeftTextDisplayState) == 36, BottomLeftTextDisplayState);

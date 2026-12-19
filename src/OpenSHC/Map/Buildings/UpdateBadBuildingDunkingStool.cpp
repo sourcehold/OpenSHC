@@ -26,7 +26,7 @@ namespace Map {
         int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].playerColorUnk = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderColorPlayerID = 0;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 0;
         DAT_BuildingsState.updateBuildingSignpostCounter(DAT_CurrentBuildingID, 1);

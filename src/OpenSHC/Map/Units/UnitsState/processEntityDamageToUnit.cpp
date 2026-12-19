@@ -44,7 +44,7 @@ namespace Map {
             BOOLEnum _unitIsSiegeEngine = FALSE;
             BOOLEnum _siegeProjectile = FALSE;
             int const _tribeID = this->units[unitID].tribeID;
-            int const _shooterID = DAT_EntityState.entityArray[entityID].unitID_OR_seaGullID;
+            int const _shooterID = DAT_EntityState.entityArray[entityID].shooterUnitID_OR_seagullID;
             BOOLEnum _usesFemaleDeathScream = FALSE;
             UnitTypeShort const _unitType = this->units[unitID].unitType;
             int const _victimType = _unitType;
@@ -220,8 +220,8 @@ namespace Map {
             }
             if (_entityPlayerID != 0 && _entityPlayerID != this->units[unitID].owner) {
                 this->units[unitID].lastEncounteredEnemyPlayerID = _entityPlayerID;
-                this->units[unitID].lastEncounteredEnemyUnitIDUnk
-                    = DAT_EntityState.entityArray[entityID].unitID_OR_seaGullID;
+                this->units[unitID].lastAttackerUnitID
+                    = DAT_EntityState.entityArray[entityID].shooterUnitID_OR_seagullID;
             }
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                 && _unitPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
@@ -233,7 +233,7 @@ namespace Map {
                     UnitTypeShort const _targetUnitType = this->units[unitID].unitType;
                     _damage = DAT_UnitPropertiesDefinedData.ARROW_DAMAGE[_targetUnitType];
                     if (_targetUnitType == OpenSHC::Map::Units::UT_E_LADDER
-                        && this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+                        && this->units[unitID].state.ladderman == OpenSHC::Map::Units::States::USLD_HOLDING_LADDER) {
                         _damage /= 4;
                     }
                 } else if (_projectileType == OpenSHC::Map::Entities::ET_SLINGER) {
@@ -246,7 +246,7 @@ namespace Map {
                     _damage /= 2;
                 }
                 if (this->units[unitID].isStalked == 0) {
-                    DAT_GameCore.cowPoisonTrackerUnk += 50;
+                    DAT_GameCore.battleIntensityAccumulator += 50;
                 }
             } else {
                 if (_projectileType == OpenSHC::Map::Entities::ET_COW_FLYING) {
@@ -306,7 +306,7 @@ namespace Map {
                     } else {
                         _damage = 10000;
                     }
-                    if (DAT_EntityState.entityArray[entityID].field_0xd0 != 0) {
+                    if (DAT_EntityState.entityArray[entityID].isFireBallistaBolt != 0) {
                         /*
                           if is fire ballista
                          */
@@ -317,7 +317,7 @@ namespace Map {
                     /* every other siege projectile: 50 against the lord, 30000 otherwise */
                     _damage = this->units[unitID].unitType == OpenSHC::Map::Units::UT_LORD ? 50 : 30000;
                 }
-                DAT_GameCore.cowPoisonTrackerUnk += 50;
+                DAT_GameCore.battleIntensityAccumulator += 50;
                 if (_damage > 20000) {
                     this->units[unitID].dying = 1;
                     if (_tribeID > 0) {
@@ -349,18 +349,18 @@ namespace Map {
                 this->units[unitID].health = 0;
             }
             if (_shooterID != 0) {
-                if (this->units[unitID].field_0xd0 < 1000) {
-                    this->units[unitID].field_0xd0 += 200;
+                if (this->units[unitID].underFireCounter < 1000) {
+                    this->units[unitID].underFireCounter += 200;
                 }
                 /* the tribe remembers the last ten units that shot at it */
-                ++DAT_TribesState.tribes[_tribeID].someUnitArrayIndex;
-                DAT_TribesState.tribes[_tribeID].countdown = 100;
-                if (DAT_TribesState.tribes[_tribeID].someUnitArrayIndex >= 10) {
-                    DAT_TribesState.tribes[_tribeID].someUnitArrayIndex = 0;
+                ++DAT_TribesState.tribes[_tribeID].attackerRingIndex;
+                DAT_TribesState.tribes[_tribeID].recentlyAttackedCountdown = 100;
+                if (DAT_TribesState.tribes[_tribeID].attackerRingIndex >= 10) {
+                    DAT_TribesState.tribes[_tribeID].attackerRingIndex = 0;
                 }
-                DAT_TribesState.tribes[_tribeID].someUnitArray[DAT_TribesState.tribes[_tribeID].someUnitArrayIndex]
+                DAT_TribesState.tribes[_tribeID].attackerUnitIDs[DAT_TribesState.tribes[_tribeID].attackerRingIndex]
                     = _shooterID;
-                DAT_TribesState.tribes[_tribeID].someUnitUIDArray[DAT_TribesState.tribes[_tribeID].someUnitArrayIndex]
+                DAT_TribesState.tribes[_tribeID].attackerUIDs[DAT_TribesState.tribes[_tribeID].attackerRingIndex]
                     = this->units[_shooterID].uid;
             }
             int const _unitHealth = this->units[unitID].health;

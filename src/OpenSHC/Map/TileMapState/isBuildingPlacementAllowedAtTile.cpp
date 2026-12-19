@@ -211,13 +211,13 @@ namespace Map {
         if ((logic & L_MOAT) != 0) {
             onMoat = TRUE;
         }
-        if (onRock && this->buildingPlacementProperty_4 == 0) {
+        if (onRock && this->allowedOnRock == 0) {
             return BTPR_BLOCKED;
         }
-        if (onMoat && this->buildingPlacementProperty_7 == 0) {
+        if (onMoat && this->allowedOnMoat == 0) {
             return BTPR_BLOCKED;
         }
-        if (this->buildingPlacementProperty_6 != 2 && onMarsh && this->buildingPlacementProperty_6 == 0) {
+        if (this->allowedOnMarsh != 2 && onMarsh && this->allowedOnMarsh == 0) {
             return BTPR_BLOCKED;
         }
         return BTPR_ALLOWED;

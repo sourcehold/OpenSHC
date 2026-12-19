@@ -38,11 +38,11 @@ namespace Map {
                         return;
                     }
                     this->budgetFloodFillOnCertainPathLayer(x, y, 10, 2);
-                    DAT_GameState.mapAndTime.somePairArray[pairIndex].x = x;
-                    DAT_GameState.mapAndTime.somePairArray[pairIndex].y = y;
+                    DAT_GameState.mapAndTime.spacedSearchLocations[pairIndex].x = x;
+                    DAT_GameState.mapAndTime.spacedSearchLocations[pairIndex].y = y;
                     pairIndex++;
                 }
-                if (pairIndex >= countof(DAT_GameState.mapAndTime.somePairArray)) {
+                if (pairIndex >= countof(DAT_GameState.mapAndTime.spacedSearchLocations)) {
                     break;
                 }
                 this->searchQueue.readIndex++;

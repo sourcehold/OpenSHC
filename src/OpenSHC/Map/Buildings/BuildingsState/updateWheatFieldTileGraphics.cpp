@@ -19,13 +19,13 @@ namespace Map {
             int start = 0;
             int frame = 0;
             int unchangedLeft = 3;
-            if (DAT_BuildingsState.field_0x18e024 == 0) {
+            if (DAT_BuildingsState.refreshAllFieldTiles == 0) {
                 start = DAT_BuildingsState.buildings[buildingID].wheatFieldIndexToGrow;
             }
-            for (int i = 0; i < countof(DAT_BuildingDefinedData.WheatFieldTile_Unknown); ++i) {
+            for (int i = 0; i < countof(DAT_BuildingDefinedData.WheatFieldTileGrowOrder); ++i) {
                 int const tile = this->buildings[buildingID]
-                                     .tileRefs[DAT_BuildingDefinedData.WheatFieldTile_Unknown[(i + start)
-                                                   % countof(DAT_BuildingDefinedData.WheatFieldTile_Unknown)]
+                                     .tileRefs[DAT_BuildingDefinedData.WheatFieldTileGrowOrder[(i + start)
+                                                   % countof(DAT_BuildingDefinedData.WheatFieldTileGrowOrder)]
                                          - 1];
                 char const stage = DAT_TileMapState.DamageLayer[tile];
                 // Stages above 121 keep the frame of the previous tile
@@ -63,16 +63,16 @@ namespace Map {
                     gfx = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_FARMLAND] + frame;
                 }
                 if (gfx == DAT_TileMapState.GfxLayer[tile]) {
-                    if (--unchangedLeft != 0 && DAT_BuildingsState.field_0x18e024 == 0) {
+                    if (--unchangedLeft != 0 && DAT_BuildingsState.refreshAllFieldTiles == 0) {
                         DAT_BuildingsState.buildings[buildingID].wheatFieldIndexToGrow
-                            = (i + 1 + start) % countof(DAT_BuildingDefinedData.WheatFieldTile_Unknown);
+                            = (i + 1 + start) % countof(DAT_BuildingDefinedData.WheatFieldTileGrowOrder);
                         return;
                     }
                 } else {
                     DAT_TileMapState.GfxLayer[tile] = gfx;
-                    if (DAT_BuildingsState.field_0x18e024 == 0) {
+                    if (DAT_BuildingsState.refreshAllFieldTiles == 0) {
                         DAT_BuildingsState.buildings[buildingID].wheatFieldIndexToGrow
-                            = (i + 1 + start) % countof(DAT_BuildingDefinedData.WheatFieldTile_Unknown);
+                            = (i + 1 + start) % countof(DAT_BuildingDefinedData.WheatFieldTileGrowOrder);
                         return;
                     }
                 }

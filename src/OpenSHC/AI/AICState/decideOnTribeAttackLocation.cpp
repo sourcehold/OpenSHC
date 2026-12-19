@@ -26,19 +26,20 @@ namespace AI {
     void AICState::decideOnTribeAttackLocation(uint tribeID)
     {
         if (this->checkTribeActivityPercentages(tribeID, FALSE, TRUE)) {
-            DAT_TribesState.tribes[tribeID].counter = 0;
+            DAT_TribesState.tribes[tribeID].castlePathCheckCounter = 0;
             return;
         }
 
-        int targetPlayer = DAT_TribesState.tribes[tribeID].targetPlayer_outpost;
-        if (DAT_TribesState.tribes[tribeID].randomNumber == 0) {
-            DAT_TribesState.tribes[tribeID].randomNumber = SEC_RNG.currentNumber2;
+        int targetPlayer = DAT_TribesState.tribes[tribeID].targetPlayerID;
+        if (DAT_TribesState.tribes[tribeID].castlePathCheckSeed == 0) {
+            DAT_TribesState.tribes[tribeID].castlePathCheckSeed = SEC_RNG.currentNumber2;
             SEC_RNG.nextRandomNumber2();
         }
 
-        DAT_TribesState.tribes[tribeID].counter++;
-        if (DAT_TribesState.tribes[tribeID].counter == DAT_TribesState.tribes[tribeID].randomNumber % 6 + 7) {
-            DAT_TribesState.tribes[tribeID].counter = 0;
+        DAT_TribesState.tribes[tribeID].castlePathCheckCounter++;
+        if (DAT_TribesState.tribes[tribeID].castlePathCheckCounter
+            == DAT_TribesState.tribes[tribeID].castlePathCheckSeed % 6 + 7) {
+            DAT_TribesState.tribes[tribeID].castlePathCheckCounter = 0;
             byte reachedWall = 0;
             int x = 0;
             int y = 0;
@@ -103,7 +104,7 @@ namespace AI {
         if (buildingID != 0) {
             int targetUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             if (targetUnitID != 0) {
-                DAT_PathFindingState.pathfindingForAttacksUnk(tribeID, buildingID, 1,
+                DAT_PathFindingState.collectBuildingAttackDestinations(tribeID, buildingID, 1,
                     (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile], targetPlayer);
                 if (DAT_PathFindingState.searchQueue.destinationsArray[0].tile2OrAHelper == 0)
                     destinationTile = DAT_ViewportRenderState

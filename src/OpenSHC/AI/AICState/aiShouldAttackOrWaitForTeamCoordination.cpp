@@ -19,7 +19,7 @@ namespace AI {
         int aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (aiType == OpenSHC::AI::AIT_NULL)
             return FALSE;
-        if (DAT_GameState.playerDataArray[playerID].requestStateUnk == 1)
+        if (DAT_GameState.playerDataArray[playerID].allyRequestType == 1)
             return TRUE;
         int aicIndex = aiType - 1;
         if (DAT_GameState.playerDataArray[DAT_GameState.playerDataArray[playerID].attackedPlayerID].totalTroopValue

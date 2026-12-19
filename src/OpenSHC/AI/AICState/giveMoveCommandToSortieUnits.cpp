@@ -29,7 +29,7 @@ namespace AI {
         if (DAT_TribesState.tribes[tribeID].uid != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[167])
             return;
 
-        if (DAT_TribesState.tribes[tribeID].size < DAT_GameState.playerDataArray[playerID].totalTroopsType7 - 1)
+        if (DAT_TribesState.tribes[tribeID].size < DAT_GameState.playerDataArray[playerID].totalSortieMeleeTroops - 1)
             this->syncBehaviourType7UnitTribes(playerID);
 
         int const targetUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
@@ -46,7 +46,7 @@ namespace AI {
                            (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile],
                            (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[unitID].tile], 0)
                         != 0) {
-                    DAT_TribesState.unsetRallyRelatedFlagOnUnits(tribeID);
+                    DAT_TribesState.clearTribeUnitsMoveExclusionFlag(tribeID);
                     DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_UnitsState.units[unitID].x,
                         DAT_UnitsState.units[unitID].y, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
                     sendToKeep = false;

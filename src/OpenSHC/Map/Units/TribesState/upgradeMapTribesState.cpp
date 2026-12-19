@@ -14,8 +14,8 @@ namespace Map {
         void TribesState::upgradeMapTribesState(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
-            OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateVersionTo_Unknown1();
-            OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateVersionTo_Unknown2();
+            OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateTrimHerdSizes();
+            OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateRefreshHasUnitsFlags();
             if (receivedMapVersion != packagerMapVersion && receivedMapVersion < 142) {
                 OpenSHC::Map::Units::Tribes::UpgradeMapTribesStateVersionTo_142();
             }

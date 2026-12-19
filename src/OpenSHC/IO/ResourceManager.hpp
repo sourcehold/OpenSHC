@@ -39,8 +39,8 @@ namespace IO {
         int mapHeaderMagicByte; // 0x00000014 length: 4
         byte unused_0x18[985]; // 0x00000018 length: 985
         char strFileTitle[1001]; // 0x000003F1 length: 1001
-        bool configPathLoadedUnk_0x7da; // 0x000007DA length: 1
-        char configPathUnk_0x7db[1001]; // 0x000007DB length: 1001
+        bool isConfigPathLoaded; // 0x000007DA length: 1
+        char configPath[1001]; // 0x000007DB length: 1001
         FileResourceTypeInt currentActiveResourceType; // 0x00000BC4 length: 4
         char loadedMapNames[500][1001]; // 0x00000BC8 length: 500500
         undefined1 padding_0x7aedc[4]; // 0x0007AEDC length: 4
@@ -89,7 +89,7 @@ namespace IO {
 
         void replaceMapNameWith(dword id1, dword id2);
 
-        char* getCurrentResourceCoreNameUnk();
+        char* getCurrentResourceBaseName();
 
         BOOLEnum doesFileOfActiveResourceExist();
 

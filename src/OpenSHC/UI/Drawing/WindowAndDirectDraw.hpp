@@ -60,13 +60,13 @@ namespace UI {
             dword windowMoveEventBlitCountdown; // 0x00000060 length: 4
             dword postWindowCloseMessage; // 0x00000064 length: 4
             ScreenResolutionUnion resolutionSupported_0x68; // 0x00000068 length: 64
-            HINSTANCE hInstanceUnk_0xa8; // 0x000000A8 length: 4
+            HINSTANCE hInstance_0xa8; // 0x000000A8 length: 4
             HWND windowHandle; // 0x000000AC length: 4
             RECT clientOnScreenCoords; // 0x000000B0 length: 16
-            dword unk_resetViewportRelated; // 0x000000C0 length: 4
+            dword menuOverlayBltMode; // 0x000000C0 length: 4
             BOOLEnum isNotProcessingInputEvents; // 0x000000C4 length: 4
             BOOLEnum gameFocused; // 0x000000C8 length: 4
-            dword mbr_0xcc; // 0x000000CC length: 4
+            dword menuBarBltCount_0xcc; // 0x000000CC length: 4
             dword pendingBltMode; // 0x000000D0 length: 4
             ushort* surfacePointer_screenMenu; // 0x000000D4 length: 4
             ushort* surfacePointer_mapGame; // 0x000000D8 length: 4
@@ -81,8 +81,8 @@ namespace UI {
             IDirectDrawSurface* directDrawOffscreenSurfacePointer_mapGame; // 0x00000100 length: 4
             DDSURFACEDESC surfDescBink_offSurfScreenMenu_0x104; // 0x00000104 length: 108
             DDSURFACEDESC surfDescBink_offSurfMapGame; // 0x00000170 length: 108
-            undefined* unknownSpecificPointer; // 0x000001DC length: 4
-            dword windowRenderTimeUnk_0x1e0; // 0x000001E0 length: 4
+            undefined* tileBlitDestination; // 0x000001DC length: 4
+            dword lastBltTime_0x1e0; // 0x000001E0 length: 4
 
         private:
             WindowAndDirectDraw(WindowAndDirectDraw const&);
@@ -99,7 +99,7 @@ namespace UI {
 
             void finalizeDirectDrawShutdown();
 
-            void adjustForNotExclusiveFullscreenUnk(LPRECT destinationRect, LPRECT sourceRect);
+            void clipBltRectsToScreenInWindowedMode(LPRECT destinationRect, LPRECT sourceRect);
 
             BOOLEnum restoreDXSurfaces();
 
@@ -113,7 +113,7 @@ namespace UI {
 
             void createCrusaderWindow(HINSTANCE hInstance, LPCSTR windowName, uint cursorResource);
 
-            void prepareWindowAndDDrawUnk();
+            void reinitializeDirectDrawWithFallback();
 
             void renderBltAndFlip(int request);
 
@@ -127,7 +127,8 @@ namespace UI {
 
             void reinitWindow();
 
-            void prepareWindowAndDDraw_2Unk(BOOLEnum runAsExclusiveFullscreen, ScreenResolutionEnum resEnum);
+            void setDisplayModeAndReinitializeDirectDraw(
+                BOOLEnum runAsExclusiveFullscreen, ScreenResolutionEnum resEnum);
 
             void takeScreenshot(int screenshotNumber);
         };

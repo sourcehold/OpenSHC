@@ -54,10 +54,10 @@ namespace IO {
 
         if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
             DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
-            DAT_SoundSystemState.setSomeSoundTime();
+            DAT_SoundSystemState.fadeOutMusic();
         }
 
-        DAT_SoundSystemState.mapLoadingAndLaunchGameRelated1();
+        DAT_SoundSystemState.resetBattleMusicState();
 
         DAT_LowLevelMemory.fillMemory_IntegerValue(sizeof(DAT_GameState.mapAndTime), 0, &DAT_GameState.mapAndTime);
 
@@ -74,7 +74,7 @@ namespace IO {
         DAT_GameCore.mapU4Int3_balanced = 0;
         DAT_GameState.mapAndTime.skirmishExtremeMode = 0;
         DAT_GameState.mapAndTime.skirmishExtremeMode2 = 0;
-        DAT_GameCore.isVictoryOrDefeatUnk = 0;
+        DAT_GameCore.isVictoryPending = 0;
         DAT_GameCore.altRToggleMinimapHideWildlife = 0;
 
         for (int i = 0; i < 8; ++i) {
@@ -200,14 +200,14 @@ namespace IO {
         {
             int _hardcodedMapTextAddressUnk;
             Global::GetStringBasedOnHardcodedMaps(
-                DAT_ResourceManager.getCurrentResourceCoreNameUnk(), &_hardcodedMapTextAddressUnk);
+                DAT_ResourceManager.getCurrentResourceBaseName(), &_hardcodedMapTextAddressUnk);
             if (_hardcodedMapTextAddressUnk) {
                 DAT_GameCore.descriptionUseStringTable = 1;
                 DAT_GameCore.descriptionStringTableIndex = _hardcodedMapTextAddressUnk;
             }
         }
 
-        this->versionNumOfCurrentFileTypeUnk = this->directory.magicNumOfFileType;
+        this->loadedFileVersion = this->directory.magicNumOfFileType;
         if (_loadAndSaveBarFunc) {
             (*_loadAndSaveBarFunc)(50);
         }
@@ -234,9 +234,8 @@ namespace IO {
                 ++mapSectionAddrArray;
             }
 
-            if (this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->unknown) {
-                if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex]
-                    || this->CRASHES_saveUncompressedUnk) {
+            if (this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->isSkipped) {
+                if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex] || this->isCompressionDisabled) {
 
                     if (mapSectionAddrArray->sectionId == 1124
                         && this->directory.uncompressedSize[this->currentlyReadFileSectionIndex]
@@ -270,10 +269,10 @@ namespace IO {
         OS::_free_base(_previewOrDescriptionUnk);
 
         this->tempMem = NULL;
-        DAT_SoundEffectsHelperData1.DAT_NegativeCountdownMin1ToMin4Becomes0 = 0;
-        DAT_SoundEffectsHelperData1.field_0x50 = 0;
-        DAT_SoundSystemState.currentSoundID_0x3278 = -1;
-        DAT_GameCore.field_0xa0 = DAT_GameCore.mapTimeInTicks;
+        DAT_SoundEffectsHelperData1.oudTracksRemaining = 0;
+        DAT_SoundEffectsHelperData1.fluteTracksRemaining = 0;
+        DAT_SoundSystemState.pendingMusicID = -1;
+        DAT_GameCore.mapTimeInTicksAtLoad = DAT_GameCore.mapTimeInTicks;
         if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
             DAT_GameCore.historicCampaignNumber = 4;
 

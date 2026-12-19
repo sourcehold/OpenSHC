@@ -7,10 +7,10 @@ namespace OpenSHC {
 
 // The original's initial values, taken from its .data.
 OpenSHC::Map::Units::Climbing::ClimbLogicDefinedData DAT_ClimbLogicDefinedData = {
-    { &OpenSHC::Global::DoNothing, &OpenSHC::Map::Navigation::UpdateClimbDataState01, &OpenSHC::Global::DoNothing,
-        &OpenSHC::Map::Navigation::UpdateClimbDataState03, &OpenSHC::Map::Navigation::UpdateClimbDataState04,
-        &OpenSHC::Map::Navigation::UpdateClimbDataState05, &OpenSHC::Global::DoNothing,
-        &OpenSHC::Map::Navigation::UpdateClimbDataState07, &OpenSHC::Global::DoNothing,
+    { &OpenSHC::Global::DoNothing, &OpenSHC::Map::Navigation::UpdateClimbDataLadder, &OpenSHC::Global::DoNothing,
+        &OpenSHC::Map::Navigation::UpdateClimbDataGatehouseLarge,
+        &OpenSHC::Map::Navigation::UpdateClimbDataGatehouseSmall, &OpenSHC::Map::Navigation::UpdateClimbDataState05,
+        &OpenSHC::Global::DoNothing, &OpenSHC::Map::Navigation::UpdateClimbDataState07, &OpenSHC::Global::DoNothing,
         &OpenSHC::Global::DoNothing }, // updateFunctions
     { 0 }, // padding_0x28
     { (OpenSHC::Map::Enums::CardinalDirection)0, (OpenSHC::Map::Enums::CardinalDirection)1,

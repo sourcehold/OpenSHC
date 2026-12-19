@@ -17,7 +17,7 @@ namespace UI {
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_StopBuildingOrPeasantBinkPlayback();
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_Unknown_Countdown();
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_ForceMenuRedraw();
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_BuildingHelpTextButton();
 
@@ -34,13 +34,13 @@ namespace UI {
 
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_StatusMainMenuButtons(int param_1, ...);
 
-            int __cdecl SomePopularityRelatedComputation();
+            int __cdecl GetPopularityDescriptionTextIndex();
 
-            int __cdecl SomeFearFactorComputation();
+            int __cdecl GetFearFactorDescriptionTextIndex();
 
-            int __cdecl SomeGoldRelatedComputation();
+            int __cdecl GetPlayerMottoTextIndex();
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_PopularityMenuSwitchButtonUnk();
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_PopularityMenuSwitchButton();
 
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_PopularityMenuSwitchButton(int param_1, ...);
 

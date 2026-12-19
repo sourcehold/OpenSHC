@@ -42,16 +42,15 @@ namespace AI {
             }
 
             if (DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID].resourceToDeposit != 0) {
-                DAT_TribesState.unsetRallyRelatedFlagOnUnits(tribeID);
+                DAT_TribesState.clearTribeUnitsMoveExclusionFlag(tribeID);
                 this->sendTribeToAIVLocationSlot(tribeID, OpenSHC::AI::AIVUT_ENGINEER, i - 1);
                 continue;
             }
 
             // Send for oil duty
             if (oilSmelterID != 0) {
-                DAT_UnitsState.relayTribeInstruction(tribeID,
-                    OpenSHC::Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED, oilSmelterID,
-                    DAT_BuildingsState.buildings[oilSmelterID].uid, 0);
+                DAT_UnitsState.relayTribeInstruction(tribeID, OpenSHC::Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING,
+                    oilSmelterID, DAT_BuildingsState.buildings[oilSmelterID].uid, 0);
             }
         }
     }

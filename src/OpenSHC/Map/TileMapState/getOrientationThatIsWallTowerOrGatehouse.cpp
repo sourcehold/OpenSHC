@@ -8,8 +8,8 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8B50
@@ -24,7 +24,7 @@ namespace Map {
             CardinalDirection const orientation = DAT_TerrainDefinedData.SomeOrientationOrderArray[index];
             int neighbour = this->directionTranslationMatrix[y][orientation] + rowTile;
             if ((this->LogicLayer[neighbour] & L_WALL_OR_GATEHOUSE) != 0
-                && (this->LogicLayer[neighbour] & (L_STOCKPILEUnk | L_CRENEL_VARIATIONUnk)) == 0) {
+                && (this->LogicLayer[neighbour] & (L_STOCKPILE | L_CRENEL_MERLON)) == 0) {
                 return orientation;
             }
         }

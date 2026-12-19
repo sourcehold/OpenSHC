@@ -23,11 +23,11 @@ namespace AI {
         DAT_TroopValueState.recomputeTargetedBuildingTilesArray(playerID);
         DAT_TroopValueState.recomputeAttackInfo(playerID, attackedPlayerID);
         DAT_TroopValueState.computeSiegeSpotScores(attackedPlayerID, playerID);
-        DAT_TroopValueState.setScale3(TRUE, playerID);
-        DAT_TroopValueState.setTown2(TRUE, playerID);
-        DAT_TroopValueState.setGate2(TRUE, playerID);
-        DAT_TroopValueState.setWide3(TRUE, playerID);
-        DAT_TroopValueState.setMoat3(TRUE, playerID);
+        DAT_TroopValueState.countAvailableScaleValueSlots(TRUE, playerID);
+        DAT_TroopValueState.countAvailableTownValueSlots(TRUE, playerID);
+        DAT_TroopValueState.countAvailableGateValueSlots(TRUE, playerID);
+        DAT_TroopValueState.countAvailableWideValueSlots(TRUE, playerID);
+        DAT_TroopValueState.countAvailableMoatValueSlots(TRUE, playerID);
         DAT_GameState.calculateAttackVectorsToCampFireOfPlayer(attackedPlayerID);
     }
 

@@ -57,7 +57,7 @@ namespace UI {
                             + DAT_GameCore.mapU2MiddleBytes[4]
                         == 0) {
                     AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
                         DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_7F7F7F, 17, FALSE);
                     return;
@@ -65,12 +65,12 @@ namespace UI {
                 AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // two calls, one per colour (one call with a colour local: 100.0% -> 73.3%)
                 if (DAT_ButtonCurrentlyInteracting) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
                         DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE);
                     return;
                 }
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
                     DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE);
                 return;
@@ -78,8 +78,9 @@ namespace UI {
             // 14 to 18 are the keeps' names, drawn as titles
             DAT_ButtonCurrentlyInteracting = FALSE;
             AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button, DAT_ButtonW / 2 + DAT_ButtonX,
-                DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE);
+            DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, button,
+                DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 10, OpenSHC::Text::TTA_CENTER,
+                OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE);
         }
 
     }

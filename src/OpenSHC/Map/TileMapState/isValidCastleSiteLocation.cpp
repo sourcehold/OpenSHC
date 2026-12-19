@@ -70,7 +70,7 @@ namespace Map {
             int const tileX = brushTile - DAT_ViewportRenderState.translationMatrix[brushY].addXgetTile;
             if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
                 && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-                && DAT_PathFindingState.isEnemyTooCloseUnk(
+                && DAT_PathFindingState.isEnemyUnitWithinDistance(
                     DAT_GameSynchronyState.currentPlayerSlotID, tileX, brushY, enemyRange)) {
                 continue;
             }

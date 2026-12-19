@@ -26,7 +26,7 @@ namespace Map {
             int const tribeID = DAT_UnitsState.units[unitID].tribeID;
             if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_NORMAL
                 || DAT_UnitsState.units[unitID].dying || DAT_UnitsState.units[unitID].usingTeleport != 0
-                || DAT_UnitsState.units[unitID].field_0x413 != 0
+                || DAT_UnitsState.units[unitID].isRopeClimbing != 0
                 || DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[unitID].owner] != -1) {
                 return FALSE;
             }
@@ -54,7 +54,7 @@ namespace Map {
                     if (this->tribes[tribeID].selectionTargetUnitID == unitID) {
                         DAT_TribesState.tribes[tribeID].tribeBehaviorType = Map::Units::STBT_0x3f2;
                     }
-                    DAT_UnitsState.units[unitID].unknownDigMoatOrWallAttackFlag1015 = Map::Units::STBT_0x3f2;
+                    DAT_UnitsState.units[unitID].behaviorTargetType = Map::Units::STBT_0x3f2;
                     x = DAT_TroopValueState.x;
                     y = DAT_TroopValueState.y;
                     tile = DAT_TroopValueState.tile;

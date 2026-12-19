@@ -10,8 +10,8 @@ namespace Map {
     void Entities::UpdateBrazierEntity()
     {
         DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
-            = ((byte)DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated & 7)
-            + DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset;
+            = ((byte)DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame & 7)
+            + DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2Base;
     }
 
 }

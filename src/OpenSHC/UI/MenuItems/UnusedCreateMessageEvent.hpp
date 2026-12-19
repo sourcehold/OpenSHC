@@ -13,11 +13,11 @@ namespace UI {
     namespace MenuItems {
         namespace UnusedCreateMessageEvent {
 
-            void __cdecl MenuItemActionHandler_UnusedCreateMessageEvent_Unknown(int index, ...);
+            void __cdecl MenuItemActionHandler_UnusedCreateMessageEvent_SelectListEntry(int index, ...);
 
             void __cdecl MenuItemRenderFunction_UnusedCreateMessageEvent_Buttons(int param_1, ...);
 
-            void __cdecl MenuItemActionHandler_UnusedCreateMessageEvent_SetTextUnk(int param_1, ...);
+            void __cdecl MenuItemActionHandler_UnusedCreateMessageEvent_MonthDeleteAndOkButtons(int param_1, ...);
 
         } // namespace UnusedCreateMessageEvent
     } // namespace MenuItems

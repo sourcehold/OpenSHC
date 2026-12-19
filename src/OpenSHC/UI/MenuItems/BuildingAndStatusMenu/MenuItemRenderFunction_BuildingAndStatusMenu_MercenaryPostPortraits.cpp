@@ -46,7 +46,7 @@ namespace UI {
                     if (DAT_ButtonCurrentlyInteracting) {
                         INT_00df3350 = unitType - Map::Units::UT_A_ARCHER;
                     }
-                    if (permission == Map::Units::ERS_CAN_RECRUITUnk) {
+                    if (permission == Map::Units::ERS_CAN_RECRUIT) {
                         if (DAT_ButtonCurrentlyInteracting) {
                             // The low bound returns on its own (one range test: quick_diff 0.8738 -> 0.7122)
                             if (unitType < Map::Units::UT_A_ARCHER) {
@@ -60,7 +60,7 @@ namespace UI {
                             if (unitType <= Map::Units::UT_A_FIRETHROWER) {
                                 // Store through the array (through the pointer: quick_diff 0.8738 -> 0.6400)
                                 DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
-                                    .stateTransitionTimeBaseUnk_0x18 = 0;
+                                    .animationStartTime_0x18 = 0;
                                 ButtonGmData* const buttonGmData
                                     = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                                 DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
@@ -69,7 +69,7 @@ namespace UI {
                             }
                         } else {
                             DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
-                                .stateTransitionTimeBaseUnk_0x18 = 0;
+                                .animationStartTime_0x18 = 0;
                             ButtonGmData* const buttonGmData
                                 = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
                             DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,

@@ -50,7 +50,7 @@ namespace UI {
         BOOLEnum canAfford = TRUE;
         uint blockingLogicMask = OpenSHC::Map::LogicHelpers::L_SEA | OpenSHC::Map::LogicHelpers::L_ROCKY
             | OpenSHC::Map::LogicHelpers::L_BUILDING | OpenSHC::Map::LogicHelpers::L_TREE
-            | OpenSHC::Map::LogicHelpers::L_RIVER | OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk
+            | OpenSHC::Map::LogicHelpers::L_RIVER | OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON
             | OpenSHC::Map::LogicHelpers::L_MOAT;
         // fixme: for a command outside the switch (the one caller sends none) the original leaves gmID unset and
         // still reads it below

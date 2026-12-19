@@ -17,7 +17,7 @@ namespace Map {
                     && (this->buildings[buildingID].buildingType == BT_WHEATFARM
                         || this->buildings[buildingID].buildingType == BT_APPLEFARM
                         || this->buildings[buildingID].buildingType == BT_DAIRYFARM)
-                    && (!excludeAIVPlaced || this->buildings[buildingID].field_0x2c8 == 0)) {
+                    && (!excludeAIVPlaced || this->buildings[buildingID].isAIVPlaced == 0)) {
                     ++count;
                 }
             }

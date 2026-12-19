@@ -31,7 +31,7 @@ namespace UI {
                         DAT_GMImageHeaders.imh[imageIndex].width, DAT_GMImageHeaders.imh[imageIndex].height, source);
                 } else if (this->gmFileHeaderColorpaletteArray[GmID].ImageType
                     == OpenSHC::IO::Graphics::GIT_Animation) {
-                    this->renderUnitAnimationUnk(drawX, drawY, DAT_GMImageHeaders.imh[imageIndex].width,
+                    this->renderUnitAnimation(drawX, drawY, DAT_GMImageHeaders.imh[imageIndex].width,
                         DAT_GMImageHeaders.imh[imageIndex].height, (byte*)source);
                 }
                 return;
@@ -44,7 +44,7 @@ namespace UI {
                 this->renderInterfaceOrBuildingOccupationArea(drawX, drawY, DAT_GMImageHeaders.imh[imageIndex].width,
                     DAT_GMImageHeaders.imh[imageIndex].height, source, blendStrengthUnk);
             } else if (this->gmFileHeaderColorpaletteArray[GmID].ImageType == OpenSHC::IO::Graphics::GIT_Animation) {
-                this->renderUnitAnimationWithBlendingUnk(drawX, drawY, DAT_GMImageHeaders.imh[imageIndex].width,
+                this->renderUnitAnimationWithBlending(drawX, drawY, DAT_GMImageHeaders.imh[imageIndex].width,
                     DAT_GMImageHeaders.imh[imageIndex].height, (byte*)source, blendStrengthUnk);
             }
         }

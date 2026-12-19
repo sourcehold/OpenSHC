@@ -19,25 +19,25 @@ namespace Map {
         for (int pass = 0; pass < 20; pass = *(int volatile*)&pass + 1) {
             for (int y = 0; y < countof(this->grid[0]); y++) {
                 for (int x = 0; x < countof(this->grid); x++) {
-                    this->grid[x][y].unknownNonZero01 = 0;
-                    this->grid[x][y].field_0x6c = 0;
-                    if (this->grid[x][y].castlebuildings != 0 && this->hasAdjacentCellWithField24Or25(x, y) != 0) {
-                        this->grid[x][y].field_0x64++;
+                    this->grid[x][y].castleProximity = 0;
+                    this->grid[x][y].isAttackStagingCandidate = 0;
+                    if (this->grid[x][y].castlebuildings != 0 && this->hasCardinalNeighbourInCastleArea(x, y) != 0) {
+                        this->grid[x][y].castleExtent++;
                     }
                 }
             }
         }
         for (int y = 0; y < countof(this->grid[0]); y++) {
             for (int x = 0; x < countof(this->grid); x++) {
-                if (this->grid[x][y].field_0x60 != 0 || this->grid[x][y].field_0x64 != 0) {
+                if (this->grid[x][y].castleCoreLevel != 0 || this->grid[x][y].castleExtent != 0) {
                     this->floodFillZoneProximityFromCell(x, y, 6);
                 }
             }
         }
         for (int y = 0; y < countof(this->grid[0]); y++) {
             for (int x = 0; x < countof(this->grid); x++) {
-                if (this->grid[x][y].unknownNonZero01 == 0 && this->isAttackStagingCandidateCell(x, y) != 0) {
-                    this->grid[x][y].field_0x6c++;
+                if (this->grid[x][y].castleProximity == 0 && this->isAttackStagingCandidateCell(x, y) != 0) {
+                    this->grid[x][y].isAttackStagingCandidate++;
                 }
             }
         }

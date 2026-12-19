@@ -22,18 +22,18 @@ namespace Map {
         BOOLEnum TroopValueState::moveTribeToNearbyGatehouse(int tribeID)
         {
             int const unitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
-            int gatehouseID = DAT_PathFindingState.getGatehouseNearSomethingUnk(DAT_TribesState.tribes[tribeID].owner,
+            int gatehouseID = DAT_PathFindingState.findNearestEnemyGatehouse(DAT_TribesState.tribes[tribeID].owner,
                 DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, 80);
             if (!gatehouseID) {
-                gatehouseID = DAT_PathFindingState.getGatehouseNearSomethingUnk(DAT_TribesState.tribes[tribeID].owner,
+                gatehouseID = DAT_PathFindingState.findNearestEnemyGatehouse(DAT_TribesState.tribes[tribeID].owner,
                     DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, 200);
                 if (!gatehouseID) {
                     return FALSE;
                 }
             }
-            DAT_TribesState.giveTribeAnInstruction(tribeID, Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk, 0, 0, 0);
-            DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_BuildingsState.buildings[gatehouseID].someX,
-                DAT_BuildingsState.buildings[gatehouseID].someY, 0, 0, Map::Units::Instructions::UMSE_0);
+            DAT_TribesState.giveTribeAnInstruction(tribeID, Map::Units::UIT_NO_TARGET, 0, 0, 0);
+            DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_BuildingsState.buildings[gatehouseID].defensePointX,
+                DAT_BuildingsState.buildings[gatehouseID].defensePointY, 0, 0, Map::Units::Instructions::UMSE_0);
             return TRUE;
         }
 

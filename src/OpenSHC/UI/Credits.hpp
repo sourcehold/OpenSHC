@@ -64,14 +64,14 @@ namespace UI {
 
         void __cdecl AppendCreditsTextEndCommand(int param_1, int param_2);
 
-        void __cdecl InsertElementIntoAnArrayAt_ec0348(int state, int xSpace, int param_3, int ySpace, int someX,
-            int someY, int param_7, int param_8, int param_9);
+        void __cdecl AddCreditsImageOrBoxElement(int state, int xSpace, int param_3, int ySpace, int someX, int someY,
+            int param_7, int param_8, int param_9);
 
-        void __cdecl InsertElementIntoArrayAt_ec0348_3(
+        void __cdecl AddCreditsHoverImageElement(
             int param_1, int param_2, int param_3, int param_4, int param_5, int param_6, int param_7, int param_8);
 
-        void __cdecl InsertElementIntoArrayAt_ec0348_2(int param_1, int xSpace, int param_3, int param_4, int ySpace,
-            int someX, int param_7, int someY, int param_9);
+        void __cdecl AddCreditsTextElement(int param_1, int xSpace, int param_3, int param_4, int ySpace, int someX,
+            int param_7, int someY, int param_9);
 
         void __cdecl RenderTextPageProgressBar();
 

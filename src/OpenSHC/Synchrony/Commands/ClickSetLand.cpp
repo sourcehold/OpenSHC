@@ -50,9 +50,8 @@ namespace Synchrony {
         if (((DAT_GameSynchronyState.DAT_GameCommandParam0 >= 0
                  && DAT_GameSynchronyState.DAT_GameCommandParam0 <= Map::MC_MAP_XY_LIMIT_INCLUSIVE)
                 && (DAT_GameSynchronyState.DAT_GameCommandParam1 <= Map::MC_MAP_XY_LIMIT_INCLUSIVE))
-            && (DAT_ViewportRenderState
-                    .DAT_BinaryTileMap400x400[DAT_GameSynchronyState.DAT_GameCommandParam1 * Map::MC_MAP_XY_LIMIT
-                        + DAT_GameSynchronyState.DAT_GameCommandParam0]
+            && (DAT_ViewportRenderState.validTiles[DAT_GameSynchronyState.DAT_GameCommandParam1 * Map::MC_MAP_XY_LIMIT
+                    + DAT_GameSynchronyState.DAT_GameCommandParam0]
                 != 0)) {
             DAT_TileMapState.setLand(
                 DAT_ViewportRenderState.translationMatrix[DAT_GameSynchronyState.DAT_GameCommandParam1].addXgetTile

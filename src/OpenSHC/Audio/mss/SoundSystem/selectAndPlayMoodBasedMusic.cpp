@@ -30,20 +30,18 @@ namespace Audio {
                 SEC_RNG.nextRandomNumber1();
                 if (SEC_RNG.currentNumber1 % 2 == 0) {
                     SEC_RNG.nextRandomNumber1();
-                    DAT_SoundEffectsHelperData1.DAT_NegativeCountdownMin1ToMin4Becomes0 = SEC_RNG.currentNumber1 % 4;
+                    DAT_SoundEffectsHelperData1.oudTracksRemaining = SEC_RNG.currentNumber1 % 4;
                     SEC_RNG.nextRandomNumber1();
-                    DAT_SoundEffectsHelperData1.DAT_RandomVariationCurrentPlayingMusic_01 = SEC_RNG.currentNumber1 % 24;
+                    DAT_SoundEffectsHelperData1.currentOudTrack = SEC_RNG.currentNumber1 % 24;
                     this->setupVolumeAndSoundID(
-                        (eMusicIDs)(DAT_SoundEffectsHelperData1.DAT_RandomVariationCurrentPlayingMusic_01
-                            + DE::SHCDE::MUSIC_OUD1));
+                        (eMusicIDs)(DAT_SoundEffectsHelperData1.currentOudTrack + DE::SHCDE::MUSIC_OUD1));
                 } else {
                     SEC_RNG.nextRandomNumber1();
-                    DAT_SoundEffectsHelperData1.field_0x50 = SEC_RNG.currentNumber1 % 4;
+                    DAT_SoundEffectsHelperData1.fluteTracksRemaining = SEC_RNG.currentNumber1 % 4;
                     SEC_RNG.nextRandomNumber1();
-                    DAT_SoundEffectsHelperData1.DAT_RandomVariationCurrentPlayingMusic_02 = SEC_RNG.currentNumber1 % 19;
+                    DAT_SoundEffectsHelperData1.currentFluteTrack = SEC_RNG.currentNumber1 % 19;
                     this->setupVolumeAndSoundID(
-                        (eMusicIDs)(DAT_SoundEffectsHelperData1.DAT_RandomVariationCurrentPlayingMusic_02
-                            + DE::SHCDE::MUSIC_FLUTE1));
+                        (eMusicIDs)(DAT_SoundEffectsHelperData1.currentFluteTrack + DE::SHCDE::MUSIC_FLUTE1));
                 }
                 this->lastMusicChangeTime = 0;
                 return;
@@ -56,7 +54,7 @@ namespace Audio {
                     this->setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_MAIN);
                     break;
                 case 1:
-                    if (DAT_SoundEffectsHelperData1.field_0x3c != 0) {
+                    if (DAT_SoundEffectsHelperData1.moodTracksPlayed != 0) {
                         this->setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_AVG2);
                         break;
                     }
@@ -71,22 +69,22 @@ namespace Audio {
                     break;
                 }
             } else {
-                if (DAT_SoundEffectsHelperData1.field_0x64 == 0) {
+                if (DAT_SoundEffectsHelperData1.happyTrackIndex == 0) {
                     this->setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_HAPPY);
                 }
-                if (DAT_SoundEffectsHelperData1.field_0x64 == 1) {
+                if (DAT_SoundEffectsHelperData1.happyTrackIndex == 1) {
                     this->setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_HAPPY2);
                 }
-                if (DAT_SoundEffectsHelperData1.field_0x64 == 2) {
+                if (DAT_SoundEffectsHelperData1.happyTrackIndex == 2) {
                     this->setupVolumeAndSoundID(DE::SHCDE::MUSIC_TUNE_HAPPY3);
                 }
-                DAT_SoundEffectsHelperData1.field_0x64++;
-                if (2 < DAT_SoundEffectsHelperData1.field_0x64) {
-                    DAT_SoundEffectsHelperData1.field_0x64 = 0;
+                DAT_SoundEffectsHelperData1.happyTrackIndex++;
+                if (2 < DAT_SoundEffectsHelperData1.happyTrackIndex) {
+                    DAT_SoundEffectsHelperData1.happyTrackIndex = 0;
                 }
             }
             this->lastMusicChangeTime = 0;
-            ++DAT_SoundEffectsHelperData1.field_0x3c;
+            ++DAT_SoundEffectsHelperData1.moodTracksPlayed;
             this->lastMusicChangeTime = 0;
         }
 

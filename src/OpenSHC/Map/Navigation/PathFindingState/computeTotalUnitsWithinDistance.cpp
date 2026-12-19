@@ -31,7 +31,7 @@ namespace Map {
             this->calculations++;
             this->ALGO_TotalTroopValue = 0;
             this->ALGO_TotalTroopCount = 0;
-            this->field_0x64 = 0;
+            this->firstFoundUnitID = 0;
             this->searchGeneration++;
             if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
@@ -73,8 +73,8 @@ namespace Map {
                         (OpenSHC::Map::Units::UnitType)(int)(short)DAT_UnitsState.units[unitID].unitType);
                     this->ALGO_TotalTroopValue += troopValue;
                     this->ALGO_TotalTroopCount++;
-                    if (this->field_0x64 == 0) {
-                        this->field_0x64 = unitID;
+                    if (this->firstFoundUnitID == 0) {
+                        this->firstFoundUnitID = unitID;
                     }
                 }
                 this->searchQueue.currentDistance = DAT_TileMapState.CertainPathLayer[tile];

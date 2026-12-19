@@ -36,7 +36,7 @@ namespace Map {
                 return FALSE;
             }
         }
-        return (BOOLEnum)this->buildingAvailabilityRelatedFlags[mapper];
+        return (BOOLEnum)this->mapperAvailability[mapper];
     }
 
 }

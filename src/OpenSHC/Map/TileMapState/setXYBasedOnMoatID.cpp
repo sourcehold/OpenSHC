@@ -38,7 +38,7 @@ namespace Map {
                 continue;
             }
 
-            this->someMoatTile = this->moats[moatID].tile;
+            this->moatResultTile = this->moats[moatID].tile;
             this->ALG_MoatXResult = this->moats[moatID].x
                 + DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset;
             this->ALG_MoatYResult = this->moats[moatID].y

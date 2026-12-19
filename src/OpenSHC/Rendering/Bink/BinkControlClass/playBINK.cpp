@@ -31,7 +31,7 @@ namespace Rendering {
             if (this->binkObjPtrArray[binkObjIndex] != (HBINK)0) {
                 this->stopBinkPlayback(binkObjIndex);
             }
-            if ((DAT_SoundSystemState.waveOutOpenUnk_0x8 == FALSE) || (DAT_SoundSystemState.soundActiveUnk_0x0 == 0)) {
+            if ((DAT_SoundSystemState.isWaveOutOpen == FALSE) || (DAT_SoundSystemState.isSoundEnabled == 0)) {
                 _videoFileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
                 _binkObjPtr = BinkOpen(_videoFileName, OpenSHC::Rendering::Bink::UBF_BINKNOSKIP);
                 this->binkObjPtrArray[binkObjIndex] = _binkObjPtr;
@@ -41,19 +41,19 @@ namespace Rendering {
                 _binkObjPtr = BinkOpen(_videoFileName, OpenSHC::Rendering::Bink::UBF_BINKNOSKIP);
                 this->binkObjPtrArray[binkObjIndex] = _binkObjPtr;
             }
-            if ((DAT_SoundSystemState.waveOutOpenUnk_0x8 != FALSE) && (DAT_SoundSystemState.soundActiveUnk_0x0 != 0)) {
+            if ((DAT_SoundSystemState.isWaveOutOpen != FALSE) && (DAT_SoundSystemState.isSoundEnabled != 0)) {
                 int const fileSoundVolume = DAT_SFXState.getSoundVolumeForFilename(binkFileName);
                 BinkSetVolume(this->binkObjPtrArray[binkObjIndex], 0, (long)((int)(fileSoundVolume * 250)));
             }
             this->xPos[binkObjIndex] = xPos;
             this->yPos[binkObjIndex] = yPos;
             this->frameReadyToDisplay[binkObjIndex] = FALSE;
-            this->unknown01_zero[binkObjIndex] = 0;
-            this->unknown02_zero[binkObjIndex] = 0;
+            this->playbackFinished[binkObjIndex] = 0;
+            this->holdingLastFrame[binkObjIndex] = 0;
             this->soundStreamIndex[binkObjIndex] = OpenSHC::Audio::MSS::enums::SND_STR_MUSIC;
             this->startTime[binkObjIndex] = 0;
-            this->unknownParam04[binkObjIndex] = param_4;
-            this->unknownParam03[binkObjIndex] = param_3;
+            this->drawToMapSurface[binkObjIndex] = param_4;
+            this->isLooping[binkObjIndex] = param_3;
             this->unknownParam07[binkObjIndex] = param_7;
         }
 

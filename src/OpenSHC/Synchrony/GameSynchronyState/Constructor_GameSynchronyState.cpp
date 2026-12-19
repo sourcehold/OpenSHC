@@ -23,7 +23,7 @@ namespace Synchrony {
         this->DPLAYX_PlayerHandle = -1;
         this->currentPlayerSlotID = 0;
         this->field_0x109ecc = GetTickCount();
-        this->now2 = GetTickCount();
+        this->lastSyncMessageTime = GetTickCount();
         this->field_0x109ed8 = timeGetTime();
         this->field_0x109ebc = 0;
         this->field_0x109ec0 = 0;

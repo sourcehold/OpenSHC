@@ -37,7 +37,7 @@ namespace AI {
         } else {
             // poor
             ++this->aivs[aivID].aivPoorCounter;
-            if (this->aivs[aivID].aivPoorCounter < this->aivs[aivID].aivPoorLimit_OR_AIC_buildInterval) {
+            if (this->aivs[aivID].aivPoorCounter < this->aivs[aivID].buildInterval) {
                 return;
             }
         }
@@ -48,7 +48,7 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].aiResourceBuildingFocusIndicator = 0;
         }
         if (DAT_GameState.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 0) {
-            if (!DAT_AICState.shouldDestroyWoodCutterUnk(playerID) && DAT_AICState.aiShouldBuildWoodcutter(playerID)) {
+            if (!DAT_AICState.tryDestroyWoodcutterHut(playerID) && DAT_AICState.aiShouldBuildWoodcutter(playerID)) {
                 this->aiPlaceWoodcuttershut(playerID);
             }
         } else if (DAT_GameState.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 1) {

@@ -77,7 +77,7 @@ namespace Map {
             if (y1 > MC_MAP_XY_LIMIT_MIN_1) {
                 return 0;
             }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1] == 0) {
+            if (DAT_ViewportRenderState.validTiles[y1 * MC_MAP_XY_LIMIT + x1] == 0) {
                 return 0;
             }
             Tribe& tribe = this->tribes[tribeID];
@@ -92,7 +92,7 @@ namespace Map {
             if (DAT_TileMapState.LogicLayer[tile] & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE)) {
                 return 0;
             }
-            DAT_PathFindingState.field_0x98 = 0;
+            DAT_PathFindingState.isReachedViaLadder = 0;
             ++this->fcn_mtribe;
             if (targetUnitID == this->getFirstUnitInTribeThatIsOnXTerrain(tribeID)) {
                 targetArea = DAT_PathFindingState.canNavigateFunctionReturnsArea(
@@ -115,7 +115,7 @@ namespace Map {
                 int const climbArea = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                     tribe.owner, targetArea, area, canClimb);
                 if (climbArea == 0) {
-                    if (!DAT_PathFindingState.someBinaryAlgFunctionPathFinding(targetUnitID)) {
+                    if (!DAT_PathFindingState.isUnitConfinedToWallsOrKeep(targetUnitID)) {
                         return 0;
                     }
                     if (!DAT_PathFindingState.findCrossAreaBridgeTileToTarget(targetUnitID, x1, y1)) {
@@ -129,14 +129,14 @@ namespace Map {
                 }
             }
             if (storeAsRallyPoint) {
-                tribe.isRallyingUnk = (short)rallyBool;
+                tribe.rallyMode = (short)rallyBool;
                 tribe.rallyPointArray[0][0] = DAT_UnitsState.units[targetUnitID].x;
                 tribe.rallyPointArray[0][1] = DAT_UnitsState.units[targetUnitID].y;
                 tribe.rallyPointArray[1][0] = (short)x1;
                 tribe.rallyPointArray[1][1] = (short)y1;
                 tribe.currentRallyPointIndex = 1;
                 tribe.rallyPointCount = 2;
-                tribe.containsRabbit = 0;
+                tribe.attackTargetIsRabbit = 0;
             }
             this->ALG_ResultTileIndex = 0;
             this->field_0x18 = 0;
@@ -161,7 +161,7 @@ namespace Map {
                 tribeID, DAT_PathFindingState.searchGeneration)) {
                 searchBudget += 500;
                 if (searchBudget >= MC_MAP_TILES_COUNT || ((climbing || defensive) && searchBudget >= 8000)) {
-                    if (!DAT_PathFindingState.field_0x98) {
+                    if (!DAT_PathFindingState.isReachedViaLadder) {
                         if (allAssassins) {
                             if (!DAT_PathFindingState.pathFindingWithBuildingsIncluded(
                                     x1, y1, targetUnitX, targetUnitY, 100000, 0)) {
@@ -198,11 +198,10 @@ namespace Map {
                 ++index;
                 if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
                     && DAT_UnitsState.units[unitID].dying == 0 && DAT_UnitsState.units[unitID].usingTeleport == 0
-                    && DAT_UnitsState.units[unitID].field_0x413 == 0
-                    && DAT_UnitsState.units[unitID].state.generic != Map::Units::States::US_UNKNOWN_207
+                    && DAT_UnitsState.units[unitID].isRopeClimbing == 0
+                    && DAT_UnitsState.units[unitID].state.generic != Map::Units::States::US_CHASE_PREY
                     && DAT_UnitsState.units[unitID].rallyRelatedFlag == 0
-                    && DAT_UnitsState.units[unitID].moveRelatedFlag != 1
-                    && DAT_UnitsState.units[unitID].moveableUnk != 0
+                    && DAT_UnitsState.units[unitID].moveRelatedFlag != 1 && DAT_UnitsState.units[unitID].isMovable != 0
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TREBUCHET
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_MANGONEL
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_BALLISTA
@@ -227,7 +226,7 @@ namespace Map {
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                             == 1)) {
                     if (DAT_UnitsState.units[unitID].unitType == Map::Units::UT_E_ENGINEER) {
-                        DAT_UnitsState.units[unitID].field_0x3c4 = 0;
+                        DAT_UnitsState.units[unitID].isHeatingOil = 0;
                     }
                     if (allAssassins) {
                         if (defensive) {
@@ -260,7 +259,7 @@ namespace Map {
                             DAT_PathFindingState.findNextTileInExistingSearchThatIsModuloDistanceAway(3, x1, y1);
                             ++this->ALG_ResultTileIndex;
                         }
-                    } else if (tribe.unkIsAnimalTribe) {
+                    } else if (tribe.isAnimalTribe) {
                         DAT_PathFindingState.findNextTileInExistingSearchThatIsModuloDistanceAway(3, x1, y1);
                         ++this->ALG_ResultTileIndex;
                     } else if (defensive || climbing) {
@@ -289,13 +288,12 @@ namespace Map {
                 ++index;
                 if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
                     && DAT_UnitsState.units[unitID].dying == 0 && DAT_UnitsState.units[unitID].usingTeleport == 0
-                    && DAT_UnitsState.units[unitID].field_0x413 == 0
+                    && DAT_UnitsState.units[unitID].isRopeClimbing == 0
                     // state kept from the test: a local declared before the if or in the body costs 0.1
                     && (unitState = DAT_UnitsState.units[unitID].state.generic,
-                        unitState != Map::Units::States::US_UNKNOWN_207)
+                        unitState != Map::Units::States::US_CHASE_PREY)
                     && DAT_UnitsState.units[unitID].rallyRelatedFlag == 0
-                    && DAT_UnitsState.units[unitID].moveRelatedFlag != 1
-                    && DAT_UnitsState.units[unitID].moveableUnk != 0
+                    && DAT_UnitsState.units[unitID].moveRelatedFlag != 1 && DAT_UnitsState.units[unitID].isMovable != 0
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TREBUCHET
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_MANGONEL
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_BALLISTA
@@ -323,17 +321,17 @@ namespace Map {
                         DAT_UnitsState.units[unitID].movementCooldown = DAT_UnitsState.units[unitID].movementSpeed * -4;
                     }
                     DAT_UnitsState.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
-                    DAT_UnitsState.units[unitID].movementType_OR_targetUnitID = 0;
+                    DAT_UnitsState.units[unitID].chasedEnemyUnitID = 0;
                     DAT_UnitsState.units[unitID].targetedBuildingTile = 0;
                     if (allAssassins) {
-                        DAT_PathFindingState.allAssassinsUnk = 1;
+                        DAT_PathFindingState.isAssassinMove = 1;
                     } else if (climbing) {
-                        DAT_PathFindingState.notAllAssassinsUnk = 0;
+                        DAT_PathFindingState.forceLinkagePathfinding = 0;
                     } else {
-                        DAT_PathFindingState.notAllAssassinsUnk = !DAT_EntityState.fireCount;
+                        DAT_PathFindingState.forceLinkagePathfinding = !DAT_EntityState.fireCount;
                     }
-                    DAT_UnitsState.units[unitID]._someX_2 = 0;
-                    DAT_UnitsState.units[unitID]._someY_2 = 0;
+                    DAT_UnitsState.units[unitID].savedDestinationX = 0;
+                    DAT_UnitsState.units[unitID].savedDestinationY = 0;
                     DAT_GameSynchronyState.throttledMultiplayerSyncUpdate();
                     if (unitState != Map::Units::States::US_MELEE_ATTACK
                         && DAT_UnitsState.units[unitID].plannedDestinationX
@@ -341,12 +339,12 @@ namespace Map {
                         && DAT_UnitsState.units[unitID].plannedDestinationY
                             == DAT_UnitsState.units[unitID].destinationYPosition
                         && DAT_UnitsState.units[unitID].tunnelerFinishedDigging == 2) {
-                        DAT_UnitsState.units[unitID].unitSpeedMatchingRelatedUnk = 16;
+                        DAT_UnitsState.units[unitID].destinationCursorCountdown = 16;
                     } else if (DAT_UnitsState.setDestinationForUnit(unitID,
                                    DAT_UnitsState.units[unitID].plannedDestinationX,
                                    DAT_UnitsState.units[unitID].plannedDestinationY, 0)) {
                         if (speedMatching != Map::Units::Instructions::UMSE_0) {
-                            DAT_UnitsState.units[unitID].unitSpeedMatchingRelatedUnk = 16;
+                            DAT_UnitsState.units[unitID].destinationCursorCountdown = 16;
                         }
                     } else if (crossArea
                         && (DAT_TileMapState.LogicLayer[DAT_UnitsState.units[unitID].tile]
@@ -367,11 +365,11 @@ namespace Map {
                             .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                             = crossAreaResultTile;
                         if (speedMatching != Map::Units::Instructions::UMSE_0) {
-                            DAT_UnitsState.units[unitID].unitSpeedMatchingRelatedUnk = 16;
+                            DAT_UnitsState.units[unitID].destinationCursorCountdown = 16;
                         }
                     }
-                    DAT_PathFindingState.notAllAssassinsUnk = 0;
-                    if (!DAT_PathFindingState.field_0x7c) {
+                    DAT_PathFindingState.forceLinkagePathfinding = 0;
+                    if (!DAT_PathFindingState.isDirectPath) {
                         ++this->field_0x18;
                     } else {
                         --this->field_0x18;
@@ -380,17 +378,16 @@ namespace Map {
             }
             this->applyUnitTopSpeedDelayBasedOnTribeSize(tribeID, FALSE);
             index = 0;
-            tribe.someUnitID = 0;
+            tribe.attackTargetUnitID = 0;
             while (index < tribe.size) {
                 int const unitID = this->getUnitIDForIndexInTribe(tribeID, index);
                 ++index;
                 if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
                     && DAT_UnitsState.units[unitID].dying == 0 && DAT_UnitsState.units[unitID].usingTeleport == 0
-                    && DAT_UnitsState.units[unitID].field_0x413 == 0
-                    && DAT_UnitsState.units[unitID].state.generic != Map::Units::States::US_UNKNOWN_207
+                    && DAT_UnitsState.units[unitID].isRopeClimbing == 0
+                    && DAT_UnitsState.units[unitID].state.generic != Map::Units::States::US_CHASE_PREY
                     && DAT_UnitsState.units[unitID].rallyRelatedFlag == 0
-                    && DAT_UnitsState.units[unitID].moveRelatedFlag != 1
-                    && DAT_UnitsState.units[unitID].moveableUnk != 0
+                    && DAT_UnitsState.units[unitID].moveRelatedFlag != 1 && DAT_UnitsState.units[unitID].isMovable != 0
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TREBUCHET
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_MANGONEL
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_BALLISTA
@@ -415,7 +412,7 @@ namespace Map {
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                             == 1)) {
                     int const delayIndex = DAT_UnitsState.units[unitID].topSpeedDelayIndex;
-                    if (tribe.unkIsAnimalTribe) {
+                    if (tribe.isAnimalTribe) {
                         DAT_UnitsState.units[unitID].moveInstructionSpeedDelayTracker
                             = (short)DAT_UnitSelectionDefinedData.UnitInstructionMoveDelay[delayIndex] * 3;
                     } else if ((int)this->field_0x18 >= 0) {
@@ -437,7 +434,7 @@ namespace Map {
                     DAT_UnitsState.units[unitID].moveInstructionSpeedDelayTracker = 0;
                     DAT_UnitsState.units[unitID].moveDelay = 0;
                     DAT_UnitsState.units[unitID].horseArcherShootingVariation = 0;
-                    DAT_UnitsState.units[unitID].targetingType = Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                    DAT_UnitsState.units[unitID].targetingType = Map::Units::UIT_NO_TARGET;
                 }
             }
             return 1;

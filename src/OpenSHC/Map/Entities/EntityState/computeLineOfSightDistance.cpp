@@ -76,7 +76,7 @@ namespace Map {
                             n = 4;
                         }
                         for (int i = 1; i < n; i++) {
-                            lastHeight = DAT_TileMapState.returnSomeHeight(
+                            lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(
                                 DAT_ViewportRenderState.translationMatrix[targetY / 8 - stepY * i].addXgetTile
                                     + targetX / 8,
                                 1);
@@ -100,7 +100,7 @@ namespace Map {
                         for (int i = 1; i < n; i++) {
                             int const tile = targetX / 8 - stepX * i
                                 + DAT_ViewportRenderState.translationMatrix[targetY / 8].addXgetTile;
-                            lastHeight = DAT_TileMapState.returnSomeHeight(tile, 1);
+                            lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
                             if (lastHeight > targetHeight) {
                                 clearance = 28;
                             }
@@ -126,7 +126,7 @@ namespace Map {
                         int const tile = curX / 8 + DAT_ViewportRenderState.translationMatrix[y / 8].addXgetTile;
                         if (!(DAT_TileMapState.LogicLayer[tile]
                                 & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL
-                                    | LogicHelpers::L_CRENEL_VARIATIONUnk))) {
+                                    | LogicHelpers::L_CRENEL_MERLON))) {
                             clear = FALSE;
                             this->lineOfSightClearanceSteps = steps;
                         }
@@ -138,10 +138,9 @@ namespace Map {
                             if ((flags & LogicHelpers::L_ROCKY) != 0
                                 || (building != DAT_TileMapState.BuildingLayer[tile]
                                     && (!clear
-                                        || !(
-                                            flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
+                                        || !(flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_MERLON))))) {
                                 blocked = TRUE;
-                                lastHeight = DAT_TileMapState.returnSomeHeight(tile, 1);
+                                lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
                                 if (abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
                                     return 0;
                                 }
@@ -162,7 +161,7 @@ namespace Map {
                         int const tile = DAT_ViewportRenderState.translationMatrix[curY / 8].addXgetTile + x / 8;
                         if (!(DAT_TileMapState.LogicLayer[tile]
                                 & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL
-                                    | LogicHelpers::L_CRENEL_VARIATIONUnk))) {
+                                    | LogicHelpers::L_CRENEL_MERLON))) {
                             clear = FALSE;
                             this->lineOfSightClearanceSteps = steps;
                         }
@@ -174,10 +173,9 @@ namespace Map {
                             if ((flags & LogicHelpers::L_ROCKY) != 0
                                 || (building != DAT_TileMapState.BuildingLayer[tile]
                                     && (!clear
-                                        || !(
-                                            flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
+                                        || !(flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_MERLON))))) {
                                 blocked = TRUE;
-                                lastHeight = DAT_TileMapState.returnSomeHeight(tile, 1);
+                                lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
                                 if (abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
                                     return 0;
                                 }
@@ -204,7 +202,7 @@ namespace Map {
                         int const tile = curX / 8 + DAT_ViewportRenderState.translationMatrix[curY / 8].addXgetTile;
                         if (!(DAT_TileMapState.LogicLayer[tile]
                                 & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL
-                                    | LogicHelpers::L_CRENEL_VARIATIONUnk))) {
+                                    | LogicHelpers::L_CRENEL_MERLON))) {
                             clear = FALSE;
                             this->lineOfSightClearanceSteps = steps;
                         }
@@ -216,10 +214,9 @@ namespace Map {
                             if ((flags & LogicHelpers::L_ROCKY) != 0
                                 || (building != DAT_TileMapState.BuildingLayer[tile]
                                     && (!clear
-                                        || !(
-                                            flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
+                                        || !(flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_MERLON))))) {
                                 blocked = TRUE;
-                                lastHeight = DAT_TileMapState.returnSomeHeight(tile, 1);
+                                lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
                                 if (abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
                                     return 0;
                                 }
@@ -246,7 +243,7 @@ namespace Map {
                         int const tile = curX / 8 + DAT_ViewportRenderState.translationMatrix[curY / 8].addXgetTile;
                         if (!(DAT_TileMapState.LogicLayer[tile]
                                 & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL
-                                    | LogicHelpers::L_CRENEL_VARIATIONUnk))) {
+                                    | LogicHelpers::L_CRENEL_MERLON))) {
                             clear = FALSE;
                             this->lineOfSightClearanceSteps = steps;
                         }
@@ -258,10 +255,9 @@ namespace Map {
                             if ((flags & LogicHelpers::L_ROCKY) != 0
                                 || (building != DAT_TileMapState.BuildingLayer[tile]
                                     && (!clear
-                                        || !(
-                                            flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
+                                        || !(flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_MERLON))))) {
                                 blocked = TRUE;
-                                lastHeight = DAT_TileMapState.returnSomeHeight(tile, 1);
+                                lastHeight = DAT_TileMapState.getTileHeightIncludingObstacles(tile, 1);
                                 if (abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
                                     return 0;
                                 }

@@ -24,7 +24,7 @@ namespace Map {
         // SIZE: 0x0001226C
         typedef struct UnitPropertiesDefinedData {
 
-            char Frames_Shared_UnitClimbingDown[20]; // 0x00000000 length: 20
+            char unitClimbingDown[20]; // 0x00000000 length: 20
             NoArgCallback* UpdateUnitFunctions[80]; // 0x00000014 length: 320
             int SPRITE_ID[80]; // 0x00000154 length: 320
             int GRAPHIC_SIZE[80]; // 0x00000294 length: 320
@@ -53,27 +53,27 @@ namespace Map {
             int FadeAlpha_Values_1_2[46]; // 0x000088F4 length: 184
             int FadeAlpha_Values_3[54]; // 0x000089AC length: 216
             int FadeAlpha_Values_4[61]; // 0x00008A84 length: 244
-            AnimationFrameData Frames_Shared_UnitClimbingUp; // 0x00008B78 length: 33748
-            int field_0x10f4c[328][2]; // 0x00010F4C length: 2624
+            AnimationFrameData animationFrames; // 0x00008B78 length: 33748
+            int microPositionOffsets[328][2]; // 0x00010F4C length: 2624
             int UnitOrientationRelatedOffset[8][2]; // 0x0001198C length: 64
             int field_0x119cc[22]; // 0x000119CC length: 88
             int field_0x11a24[18]; // 0x00011A24 length: 72
             int field_0x11a6c[110]; // 0x00011A6C length: 440
-            int field_0x11c24[20]; // 0x00011C24 length: 80
-            XYPair field_0x11c74[8]; // 0x00011C74 length: 64
+            int lordLootResourceTypes[20]; // 0x00011C24 length: 80
+            XYPair childPlayTileOffsets[8]; // 0x00011C74 length: 64
             int field_0x11cb4[8]; // 0x00011CB4 length: 32
             undefined1 padding_0x11cd4[32]; // 0x00011CD4 length: 32
-            int field_0x11cf4[9][24]; // 0x00011CF4 length: 864
-            XYPair field_0x12054[24]; // 0x00012054 length: 192
+            int meleeSearchSlotsByFacing[9][24]; // 0x00011CF4 length: 864
+            XYPair meleeSlotHeightNeighbours[24]; // 0x00012054 length: 192
             int UnitVisionBonus[10]; // 0x00012114 length: 40
-            XYPair field_0x1213c[9]; // 0x0001213C length: 72
-            XYPair field_0x12184[9]; // 0x00012184 length: 72
-            XYPair field_0x121cc[9]; // 0x000121CC length: 72
-            XYPair field_0x12214[9]; // 0x00012214 length: 72
-            int field_0x1225c; // 0x0001225C length: 4
-            int field_0x12260; // 0x00012260 length: 4
-            int field_0x12264; // 0x00012264 length: 4
-            int field_0x12268; // 0x00012268 length: 4
+            XYPair northTileCheckOffsets[9]; // 0x0001213C length: 72
+            XYPair eastTileCheckOffsets[9]; // 0x00012184 length: 72
+            XYPair southTileCheckOffsets[9]; // 0x000121CC length: 72
+            XYPair westTileCheckOffsets[9]; // 0x00012214 length: 72
+            int lastWorstPopularityReason; // 0x0001225C length: 4
+            int rationsSpeechWeightBonus; // 0x00012260 length: 4
+            int taxesSpeechWeightBonus; // 0x00012264 length: 4
+            int productivitySpeechWeightBonus; // 0x00012268 length: 4
 
         } UnitPropertiesDefinedData;
 #pragma pack(pop)

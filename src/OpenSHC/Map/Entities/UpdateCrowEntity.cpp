@@ -9,11 +9,11 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004023A0
     void Entities::UpdateCrowEntity()
     {
-        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated >= 12) {
-            DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 0;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame >= 12) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame = 0;
         }
         DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
-            = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated + 1
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame + 1
             + DAT_EntityState.entityArray[DAT_CurrentEntityID].screenDirection * 12;
         DAT_EntityState.entityArray[DAT_CurrentEntityID].imageID
             = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2;

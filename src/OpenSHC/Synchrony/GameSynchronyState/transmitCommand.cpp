@@ -20,19 +20,19 @@ namespace Synchrony {
             || this->DPLAYX_4A == NULL) {
             return;
         }
-        ++this->transmissionCounterUnk;
+        ++this->packetsTransmitted;
         // Small commands go as they are; larger ones are compressed behind the prefix 125.
         if (size <= 200 || commandCategory == Synchrony::GCT_SEND_RESYNC_LOGICALTILEMAP) {
             this->DAT_Packet.packet.commandProtocol = commandCategory;
-            DAT_LowLevelMemory.moveLowerThreeBytesIntoParam2(&time, &this->DAT_Packet.packet.time);
+            DAT_LowLevelMemory.copyThreeBytes(&time, &this->DAT_Packet.packet.time);
             DAT_LowLevelMemory.copyData(
                 size, addressOfFullCommandObjectOrCommandParameters, this->DAT_Packet.packet.payload);
         } else {
             this->DAT_Packet.prefixedPacket.prefix = 125;
             this->DAT_Packet.prefixedPacket.packet.commandProtocol = commandCategory;
-            DAT_LowLevelMemory.moveLowerThreeBytesIntoParam2(&time, &this->DAT_Packet.prefixedPacket.packet.time);
+            DAT_LowLevelMemory.copyThreeBytes(&time, &this->DAT_Packet.prefixedPacket.packet.time);
             int const uncompressedSize = size;
-            size = this->compressOrCreateLengthPrefixedPacketUnk(size, addressOfFullCommandObjectOrCommandParameters,
+            size = this->compressPacket(size, addressOfFullCommandObjectOrCommandParameters,
                        this->DAT_Packet.prefixedPacket.packet.payload)
                 + 1;
             if (size > uncompressedSize) {
@@ -44,7 +44,7 @@ namespace Synchrony {
             }
         }
         this->DAT_CurrentTransmitCommandPacketSize = size;
-        if (commandCategory == Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAPSPECIALTRANSMITLOGIC) {
+        if (commandCategory == Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAP) {
             if (DAT_GameCore.getAreWeInAInGameMenu()) {
                 this->DPLAYX_SendAndReceiveREsult = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, idTo,
                     DPSEND_GUARANTEED | DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG, &this->DAT_Packet,
@@ -54,7 +54,7 @@ namespace Synchrony {
                     = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, idTo, DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG,
                         &this->DAT_Packet, size + offsetof(Networking::Packet, payload), 65533, 0, NULL, NULL);
             }
-        } else if (commandCategory == Synchrony::GCT_ANNOUNCE_PLAYER_INFORMATION_AVAILABLE_AIVSSPECIALTRANSMITLOGIC) {
+        } else if (commandCategory == Synchrony::GCT_CHECK_SYNC) {
             this->DPLAYX_SendAndReceiveREsult
                 = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, idTo, DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG,
                     &this->DAT_Packet, size + offsetof(Networking::Packet, payload), 65534, 0, NULL, NULL);

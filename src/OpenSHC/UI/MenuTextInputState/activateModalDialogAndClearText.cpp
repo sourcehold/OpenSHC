@@ -17,7 +17,7 @@ namespace UI {
     {
         if (this->currentModalDialog == OpenSHC::UI::Enums::MMT_NO_MENU) {
             // Through the global, as the original (this->: quick_diff 1.0000 -> 0.9355)
-            DAT_MenuTextInputState.DAT_SomeTextArrayIndex = DAT_UserTextHandlerState.textArrayIndex;
+            DAT_MenuTextInputState.savedTextArrayIndex = DAT_UserTextHandlerState.textArrayIndex;
             DAT_UserTextHandlerState.allowUserTextInput = 1;
             if (DAT_UserTextHandlerState.textArrayIndex != OpenSHC::Text::TAIT_ZERO) {
                 DAT_UserTextHandlerState.clearTextAndCursor();

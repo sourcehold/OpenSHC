@@ -23,8 +23,8 @@ namespace Synchrony {
         // 1260 bytes the original clears. Needs the parameter block typed in Ghidra.
         DAT_LowLevelMemory.fillMemory_ByteValue(
             1260, '\0', &this->DAT_GameCommandArray[this->DAT_GameCommandArrayIndex].parameters);
-        this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].stateUnk = Synchrony::GCS_UNPROCESSED;
-        this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].playerUnk = this->DPLAYX_PlayerHandle;
+        this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].processingState = Synchrony::GCS_UNPROCESSED;
+        this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].senderPlayerHandle = this->DPLAYX_PlayerHandle;
         this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType = (undefined1)commandCategory;
         this->DAT_CommandActionPlan = Synchrony::GCS_SCHEDULE_AND_SEND;
         this->DAT_PlayerIDReceiver = 0;
@@ -36,11 +36,10 @@ namespace Synchrony {
         if (200 < this->DAT_CommandSize && (undefined1)commandCategory != Synchrony::GCT_SEND_RESYNC_LOGICALTILEMAP) {
             this->DAT_Packet.packet.commandProtocol = 125;
             this->DAT_Packet.prefixedPacket.packet.commandProtocol = (undefined1)commandCategory;
-            DAT_LowLevelMemory.moveLowerThreeBytesIntoParam2(
-                this->DAT_GameCommandArray + this->DAT_CurrentGameCommandID,
+            DAT_LowLevelMemory.copyThreeBytes(this->DAT_GameCommandArray + this->DAT_CurrentGameCommandID,
                 &this->DAT_Packet.prefixedPacket.packet.time);
-            _size = this->compressOrCreateLengthPrefixedPacketUnk(this->DAT_CommandSize,
-                (char*)this->DAT_GameCommandFixedParameterLocation, this->DAT_Packet.prefixedPacket.packet.payload);
+            _size = this->compressPacket(this->DAT_CommandSize, (char*)this->DAT_GameCommandFixedParameterLocation,
+                this->DAT_Packet.prefixedPacket.packet.payload);
             ++_size;
         }
         this->clearGameCommandEntry(this->DAT_CurrentGameCommandID);

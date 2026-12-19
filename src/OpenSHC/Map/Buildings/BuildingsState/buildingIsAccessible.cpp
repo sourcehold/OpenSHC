@@ -52,7 +52,7 @@ namespace Map {
                 }
                 if ((DAT_TileMapState.LogicLayer[entryTile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                            | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                            | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON
                             | LogicHelpers::L_KEEP_NON_MANOR_HOUSE | LogicHelpers::L_MOAT))
                     != 0) {
                     blocked = TRUE;
@@ -60,7 +60,8 @@ namespace Map {
                 if (campgroundArea != 0) {
                     int const entryArea = DAT_TileMapState.PathConnectionLayer[entryTile];
                     if (entryArea != campgroundArea
-                        && !DAT_BuildingDefinedData.ABuildingTypeValueArray[this->buildings[buildingID].buildingType]
+                        && !DAT_BuildingDefinedData
+                            .BuildingExemptFromReachabilityCheck[this->buildings[buildingID].buildingType]
                         && DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                this->buildings[buildingID].owner, campgroundArea, entryArea, 0)
                             == 0) {

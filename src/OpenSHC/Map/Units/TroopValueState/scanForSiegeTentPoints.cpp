@@ -74,17 +74,17 @@ namespace Map {
                 DAT_TileMapState.AIInfoLayer[_candidateTile] |= 0x80;
                 int const _sIndex = this->getSiegeIndexForTile(_candidateTile);
                 if (_sIndex) {
-                    DAT_TroopValueState.attackInfo.tentPointsValues[_sIndex].someCounter
-                        = DAT_TroopValueState.attackInfo.someCounter1;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_sIndex].lastSeenCounter
+                        = DAT_TroopValueState.attackInfo.attackStageCounter;
                 } else {
                     int const _index = DAT_TroopValueState.attackInfo.tentPointsNext;
                     DAT_TroopValueState.attackInfo.tentPointsValues[_index].x = _x;
                     DAT_TroopValueState.attackInfo.tentPointsValues[_index].y = _y;
                     DAT_TroopValueState.attackInfo.tentPointsValues[_index].tile = _candidateTile;
-                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].someCounter
-                        = DAT_TroopValueState.attackInfo.someCounter1;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].lastSeenCounter
+                        = DAT_TroopValueState.attackInfo.attackStageCounter;
                     DAT_TroopValueState.attackInfo.tentPointsValues[_index].zero = 0;
-                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].three = 0;
+                    DAT_TroopValueState.attackInfo.tentPointsValues[_index].claimCooldown = 0;
                     DAT_TroopValueState.attackInfo.tentPointsValues[_index].tribeUID = 0;
                     DAT_TroopValueState.attackInfo.tentPointsValues[_index].tribeID = 0;
                 }

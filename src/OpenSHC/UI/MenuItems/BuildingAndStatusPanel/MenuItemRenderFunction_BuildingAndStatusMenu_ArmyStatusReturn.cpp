@@ -23,13 +23,13 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0043FCB0
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusReturn(int unused, ...)
         {
-            if ((((DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+            if ((((DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                       || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL)
                      && DAT_GameSynchronyState.currentPlayerSlotID == 2)
                     || (DAT_GameSynchronyState.currentPlayerSlotID == 1
                         && DAT_GameState.singlePlayerHasKeepAndGranaryCheck() == 0
                         && DAT_UnitsState.getArmySize(DAT_GameSynchronyState.currentPlayerSlotID) != 0)
-                    || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+                    || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                         && DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE))
                 && !OpenSHC::UI::DisplayElements::GetIfDisplayElementStateNotZero(
                     OpenSHC::UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO)) {

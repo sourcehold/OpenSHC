@@ -16,7 +16,7 @@ namespace UI {
         void ProgressBarBox::ShowProgressBarSaveLoadDialog(int isSaving)
         {
             DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = (isSaving != 0 ? 14 : 0) + 32;
-            DAT_MenuModalComposition1.activateModalDialog2(OpenSHC::UI::Enums::MMT_PROGRESS_BAR_BOX);
+            DAT_MenuModalComposition1.renderModalDialogOnceToScreen(OpenSHC::UI::Enums::MMT_PROGRESS_BAR_BOX);
             DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_PROGRESS_BAR_BOX;
             OpenSHC::UI::MenuItems::ProgressBarBox::MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic(0);
         }

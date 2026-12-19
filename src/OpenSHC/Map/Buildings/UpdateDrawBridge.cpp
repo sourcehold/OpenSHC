@@ -41,7 +41,7 @@ namespace Map {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
                 DAT_TileMapState.floodMoatUnderRemovedBuilding(DAT_CurrentBuildingID);
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].drawbridgeState2 = 12;
-                DAT_GameState.playerDataArray[owner].someCount31 += 1;
+                DAT_GameState.playerDataArray[owner].raisedDrawbridgeCount += 1;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
             if (direction == 0) {
@@ -54,7 +54,7 @@ namespace Map {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4 = 78;
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].drawBridgeState1 == 2) {
-            DAT_GameState.playerDataArray[owner].someCount31 += 1;
+            DAT_GameState.playerDataArray[owner].raisedDrawbridgeCount += 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame
                 = DAT_BuildingDefinedData.DrawBridgeAnimationFrames[direction / 2] + 7;
@@ -64,7 +64,7 @@ namespace Map {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].drawbridgeState2 = 12;
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].drawBridgeState1 == 1) {
-            DAT_GameState.playerDataArray[owner].someCount31 += 1;
+            DAT_GameState.playerDataArray[owner].raisedDrawbridgeCount += 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             char const frame
                 = (char)DAT_BuildingDefinedData
@@ -89,7 +89,7 @@ namespace Map {
                 }
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].drawBridgeState1 == 3) {
-            DAT_GameState.playerDataArray[owner].someCount31 += 1;
+            DAT_GameState.playerDataArray[owner].raisedDrawbridgeCount += 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             char const frame
                 = (char)DAT_BuildingDefinedData

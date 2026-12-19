@@ -178,22 +178,22 @@ namespace Map {
             }
             int remaining = difficultyPercent * unitCount / 100;
             if (tribeType == 22) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][0]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][0]
                     += remaining;
             } else if (tribeType == 23) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][1]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][1]
                     += remaining;
             } else if (tribeType == 19) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][2]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][2]
                     += remaining;
             } else if (tribeType == 20) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][3]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][3]
                     += remaining;
             } else if (tribeType == 21) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][4]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][4]
                     += remaining;
             } else if (tribeType == 24) {
-                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][8]
+                DAT_TroopValueState.attackInfo.attackWaveSiegeEngineCounts[DAT_TroopValueState.attackInfo.inv_count][8]
                     += remaining;
             } else {
                 int groupSize = remaining / (remaining / groupSizeDivisor + 1);
@@ -205,13 +205,11 @@ namespace Map {
                     DAT_TribesState.spawnUnitsForAITribe((AI::Tribes::AITribeType)tribeType,
                         DAT_GameState.mapAndTime
                             .signpostsMapEdge[DAT_TroopValueState.attackInfo
-                                    .unknownSignpostRelatedArray[DAT_TroopValueState.attackInfo.inv_count]]
-                                             [signpostIndex]
+                                    .attackWaveSignposts[DAT_TroopValueState.attackInfo.inv_count]][signpostIndex]
                             .x,
                         DAT_GameState.mapAndTime
                             .signpostsMapEdge[DAT_TroopValueState.attackInfo
-                                    .unknownSignpostRelatedArray[DAT_TroopValueState.attackInfo.inv_count]]
-                                             [signpostIndex]
+                                    .attackWaveSignposts[DAT_TroopValueState.attackInfo.inv_count]][signpostIndex]
                             .y,
                         playerID, (UnitType)unitType, groupSize, spawnParameterUnk);
                     remaining -= groupSize;

@@ -23,7 +23,7 @@ namespace UI {
                 DAT_GameSynchronyState.disconnectDPlay();
                 DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_MAIN_MENU, 0);
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
             }
         }
 

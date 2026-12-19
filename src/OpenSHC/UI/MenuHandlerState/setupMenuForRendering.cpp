@@ -15,8 +15,8 @@ namespace UI {
             if (pair->menuID == menuID) {
                 Menu* const menu = pair->menuAddress;
                 this->currentMenu = menu;
-                menu->handleMenuItems(OpenSHC::UI::Enums::MIHS_RESET_MENU_ITEM_STATEUnk);
-                menu->zero = 0;
+                menu->handleMenuItems(OpenSHC::UI::Enums::MIHS_RESET_MENU_ITEM_STATE);
+                menu->tooltipState = 0;
                 // currentMenu is read again for these two, as the original does
                 this->currentMenu->one = 1;
                 this->currentMenu->loadMenuElements(0);

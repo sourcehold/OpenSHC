@@ -43,18 +43,18 @@ namespace UI {
         int const playerID = DAT_GameSynchronyState.currentPlayerSlotID;
         int const buildingID = DAT_BuildingsState.menuSelectedBuildingID;
         int const gold = DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD];
-        // 2 seconds after a tax change SetTaxesSetting_unknown gets 2 (bribe), 1 (low) or 3 (high taxes),
+        // 2 seconds after a tax change StartScribeAnimationSequence gets 2 (bribe), 1 (low) or 3 (high taxes),
         // after 2.5 seconds the adviser names the new rate
         if (DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange != 0) {
             DWORD now = timeGetTime();
             if (now - DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange > 2000) {
                 int const taxes = DAT_GameState.playerDataArray[playerID].taxesSliderUI;
                 if (taxes < 3) {
-                    OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(2);
+                    OpenSHC::UI::MenuItems::InGameMenu::StartScribeAnimationSequence(2);
                 } else if (taxes < 5) {
-                    OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(1);
+                    OpenSHC::UI::MenuItems::InGameMenu::StartScribeAnimationSequence(1);
                 } else {
-                    OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(3);
+                    OpenSHC::UI::MenuItems::InGameMenu::StartScribeAnimationSequence(3);
                 }
             }
             now = timeGetTime();
@@ -87,7 +87,7 @@ namespace UI {
             int const keepID = DAT_BuildingsState.buildings[buildingID].quarryStockpileID;
             if (keepID != 0
                 && DAT_BuildingsState.buildings[keepID].uid == DAT_BuildingsState.buildings[buildingID].uidWhenPlaced) {
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_KEEP,
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_KEEP,
                     (DAT_BuildingsState.buildings[keepID].buildingType - OpenSHC::Map::Buildings::BT_MANORHOUSE) * 2,
                     DAT_MenuHandlerState.x + 25, DAT_MenuHandlerState.y + 467, OpenSHC::Text::TTA_LEFT, 0, 16, FALSE);
             }
@@ -111,11 +111,12 @@ namespace UI {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, taxes + 7), rateX,
                 rateY, alignment, color, fontSize, keepOffsetX, blendStrength);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_GameState.playerDataArray[playerID].currentPopulation,
-                DAT_MenuHandlerState.x + 300, DAT_MenuHandlerState.y + 483, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
+                DAT_GameState.playerDataArray[playerID].currentPopulation, DAT_MenuHandlerState.x + 300,
+                DAT_MenuHandlerState.y + 483, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 127,
-                DAT_TextManagerObject.currentXOffset_0x0 + 310 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 475);
-            DAT_TextManagerObject.currentXOffset_0x0
+                DAT_TextManagerObject.currentXOffset + 310 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 475);
+            DAT_TextManagerObject.currentXOffset
                 += DAT_GMImageHeaders.imh[GMFirstPictureIndex[OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2] + 126]
                        .width;
             DAT_TextManagerObject.renderTextToScreen(" = ", DAT_MenuHandlerState.x + 320, DAT_MenuHandlerState.y + 483,
@@ -125,19 +126,20 @@ namespace UI {
             int const income = DAT_GameState.getNumberToDisplayPlayerTaxIncome(playerID,
                 DAT_GameState.playerDataArray[playerID].taxesSliderUI,
                 DAT_GameState.playerDataArray[playerID].currentPopulation);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 income, incomeX, incomeY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 124,
-                DAT_TextManagerObject.currentXOffset_0x0 + 340 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 481);
+                DAT_TextManagerObject.currentXOffset + 340 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 481);
         } else {
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, taxes + 7), rateX,
                 rateY, alignment, color, fontSize, keepOffsetX, blendStrength);
-            DAT_TextManagerObject.renderNumberToScreen2(DAT_GameState.playerDataArray[playerID].currentPopulation,
-                DAT_MenuHandlerState.x + 300, DAT_MenuHandlerState.y + 483, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
+                DAT_GameState.playerDataArray[playerID].currentPopulation, DAT_MenuHandlerState.x + 300,
+                DAT_MenuHandlerState.y + 483, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 127,
-                DAT_TextManagerObject.currentXOffset_0x0 + 310 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 475);
-            DAT_TextManagerObject.currentXOffset_0x0
+                DAT_TextManagerObject.currentXOffset + 310 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 475);
+            DAT_TextManagerObject.currentXOffset
                 += DAT_GMImageHeaders.imh[GMFirstPictureIndex[OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2] + 126]
                        .width;
             DAT_TextManagerObject.renderTextToScreen(" = ", DAT_MenuHandlerState.x + 320, DAT_MenuHandlerState.y + 483,
@@ -147,10 +149,10 @@ namespace UI {
             int const bribe = DAT_GameState.getNumberToDisplayBribeIncome(playerID,
                 DAT_GameState.playerDataArray[playerID].taxesSliderUI,
                 DAT_GameState.playerDataArray[playerID].currentPopulation);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 -bribe, bribeX, bribeY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 124,
-                DAT_TextManagerObject.currentXOffset_0x0 + 340 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 481);
+                DAT_TextManagerObject.currentXOffset + 340 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 481);
         }
         // the popularity effect, moved right when the rate's name is wider than 190 pixels
         int textFontSize = 18;

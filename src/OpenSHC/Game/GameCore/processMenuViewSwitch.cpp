@@ -42,9 +42,9 @@ namespace Game {
                 return;
             }
 
-            if (this->menuType7_MenuItemClickHandlerUnk != NULL) {
-                (*this->menuType7_MenuItemClickHandlerUnk)(0);
-                this->menuType7_MenuItemClickHandlerUnk = NULL;
+            if (this->menuSwitchHandler != NULL) {
+                (*this->menuSwitchHandler)(0);
+                this->menuSwitchHandler = NULL;
             }
             if (this->menuViewToSwitchTo == UI::Enums::MVT_MAIN_MENU
                 && DAT_GameSynchronyState.currentGameMode == GM_SKIRMISH_SINGLE_PLAYER) {
@@ -54,10 +54,10 @@ namespace Game {
             // this code is executed when changing menus
             this->currentMenuViewType = this->menuViewToSwitchTo;
             this->activeMenuTab = this->menuTabToSwitchTo;
-            DAT_ViewportRenderState.resetupViewportThunk();
+            DAT_ViewportRenderState.resetupViewportAtCurrentZoom();
             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
             DAT_MenuView_TriggerPrepare = TRUE;
-            DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+            DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
             DAT_MouseState.resetMouseCursorState();
             DAT_MenuHandlerState.setupMenuForRendering((MenuViewType)this->currentMenuViewType);
             UI::Menu* const currentMenu = DAT_MenuHandlerState.currentMenu;
@@ -71,7 +71,7 @@ namespace Game {
             DAT_TextureRenderCoreObject.setActiveMenuTabIndexToZero();
             this->menuSwitchDelay = -1;
             if (this->currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
-                DAT_GameCore.currentlyInGameUnk_0xa4 = TRUE;
+                DAT_GameCore.isInGame = TRUE;
             }
         }
 

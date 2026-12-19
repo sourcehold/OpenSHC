@@ -47,10 +47,10 @@ namespace UI {
             // The time since the last blit is taken before the mode test, and mode 1 overrides it instead of
             // skipping the test (written as `else if (now - last < 5)` the subtraction sinks into the else arm, which
             // the original does not do).
-            int elapsed = now - this->windowRenderTimeUnk_0x1e0;
+            int elapsed = now - this->lastBltTime_0x1e0;
             // unk_resetViewportRelated 1 is set when modal dialogs close, 2 by the build, status and editor menus
             // (also the menu bar); no writer stores 3 or 4 as a constant
-            if (this->unk_resetViewportRelated == 1) {
+            if (this->menuOverlayBltMode == 1) {
                 mapBltPending = FALSE;
                 this->pendingBltMode = 0;
                 elapsed = 5;
@@ -59,7 +59,7 @@ namespace UI {
             if (elapsed < 5) {
                 return;
             }
-            this->windowRenderTimeUnk_0x1e0 = now;
+            this->lastBltTime_0x1e0 = now;
             if (!mapBltPending) {
                 sourceRect.left = 0;
                 sourceRect.top = 0;
@@ -77,7 +77,7 @@ namespace UI {
                         DDBLTFAST_WAIT);
                 } else {
                     destinationRect = this->clientOnScreenCoords;
-                    this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
+                    this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
                 }
@@ -100,13 +100,13 @@ namespace UI {
                 destinationRect.right = this->clientOnScreenCoords.left + DAT_WindowAndDirectDraw.resolutionX;
                 destinationRect.bottom
                     = this->clientOnScreenCoords.top - menuBarHeight + DAT_WindowAndDirectDraw.resolutionY;
-                this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
+                this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
                 this->directDrawBackbufferSurfacePointer->Blt(
                     &destinationRect, this->directDrawOffscreenSurfacePointer_mapGame, &sourceRect, DDBLT_WAIT, NULL);
                 // the menu bar (mode 2) or one of the two menu panels (modes 3 and 4) from the screen menu surface
                 // over the map; the original has this block twice, word for word: here and after the flip
-                if (this->unk_resetViewportRelated == 2 && DAT_WindowAndDirectDraw.pendingBltMode != 2) {
-                    this->mbr_0xcc++;
+                if (this->menuOverlayBltMode == 2 && DAT_WindowAndDirectDraw.pendingBltMode != 2) {
+                    this->menuBarBltCount_0xcc++;
                     int const resolutionY = DAT_WindowAndDirectDraw.resolutionY;
                     int const resolutionX = DAT_WindowAndDirectDraw.resolutionX;
                     sourceRect.top = resolutionY - 128;
@@ -117,10 +117,10 @@ namespace UI {
                     sourceRect.right = resolutionX;
                     destinationRect.top = destinationRect.bottom - 128;
                     sourceRect.left = 0;
-                    this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
+                    this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
-                } else if (this->unk_resetViewportRelated == 3) {
+                } else if (this->menuOverlayBltMode == 3) {
                     sourceRect.left = DAT_MenuHandlerState.x + 571;
                     sourceRect.top = DAT_MenuHandlerState.y + 465;
                     sourceRect.right = DAT_MenuHandlerState.x + 697;
@@ -129,10 +129,10 @@ namespace UI {
                     destinationRect.top = DAT_MenuHandlerState.y + this->clientOnScreenCoords.top + 465;
                     destinationRect.right = DAT_MenuHandlerState.x + this->clientOnScreenCoords.left + 697;
                     destinationRect.bottom = DAT_MenuHandlerState.y + this->clientOnScreenCoords.top + 591;
-                    this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
+                    this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
-                } else if (this->unk_resetViewportRelated == 4) {
+                } else if (this->menuOverlayBltMode == 4) {
                     sourceRect.left = DAT_MenuHandlerState.x + 664;
                     sourceRect.top = DAT_MenuHandlerState.y + 464;
                     sourceRect.right = DAT_MenuHandlerState.x + 792;
@@ -141,7 +141,7 @@ namespace UI {
                     destinationRect.top = DAT_MenuHandlerState.y + this->clientOnScreenCoords.top + 464;
                     destinationRect.right = DAT_MenuHandlerState.x + this->clientOnScreenCoords.left + 792;
                     destinationRect.bottom = DAT_MenuHandlerState.y + this->clientOnScreenCoords.top + 592;
-                    this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
+                    this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
                 }
@@ -149,8 +149,8 @@ namespace UI {
             if (this->NOTSelfBufferOrWindowMode_0xf8 == TRUE) {
                 this->directDrawPrimarySurfacePointer->Flip(NULL, DDFLIP_WAIT);
                 // the menu bar or panel again, as after the map blit
-                if (this->unk_resetViewportRelated == 2 && DAT_WindowAndDirectDraw.pendingBltMode != 2) {
-                    this->mbr_0xcc++;
+                if (this->menuOverlayBltMode == 2 && DAT_WindowAndDirectDraw.pendingBltMode != 2) {
+                    this->menuBarBltCount_0xcc++;
                     int const resolutionY = DAT_WindowAndDirectDraw.resolutionY;
                     int const resolutionX = DAT_WindowAndDirectDraw.resolutionX;
                     sourceRect.top = resolutionY - 128;
@@ -161,10 +161,10 @@ namespace UI {
                     sourceRect.right = resolutionX;
                     destinationRect.top = destinationRect.bottom - 128;
                     sourceRect.left = 0;
-                    this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
+                    this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
-                } else if (this->unk_resetViewportRelated == 3) {
+                } else if (this->menuOverlayBltMode == 3) {
                     sourceRect.left = DAT_MenuHandlerState.x + 571;
                     sourceRect.top = DAT_MenuHandlerState.y + 465;
                     sourceRect.right = DAT_MenuHandlerState.x + 697;
@@ -173,10 +173,10 @@ namespace UI {
                     destinationRect.top = DAT_MenuHandlerState.y + this->clientOnScreenCoords.top + 465;
                     destinationRect.right = DAT_MenuHandlerState.x + this->clientOnScreenCoords.left + 697;
                     destinationRect.bottom = DAT_MenuHandlerState.y + this->clientOnScreenCoords.top + 591;
-                    this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
+                    this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
-                } else if (this->unk_resetViewportRelated == 4) {
+                } else if (this->menuOverlayBltMode == 4) {
                     sourceRect.left = DAT_MenuHandlerState.x + 664;
                     sourceRect.top = DAT_MenuHandlerState.y + 464;
                     sourceRect.right = DAT_MenuHandlerState.x + 792;
@@ -185,13 +185,13 @@ namespace UI {
                     destinationRect.top = DAT_MenuHandlerState.y + this->clientOnScreenCoords.top + 464;
                     destinationRect.right = DAT_MenuHandlerState.x + this->clientOnScreenCoords.left + 792;
                     destinationRect.bottom = DAT_MenuHandlerState.y + this->clientOnScreenCoords.top + 592;
-                    this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
+                    this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
                 }
             }
             DAT_WindowAndDirectDraw.pendingBltMode = 0;
-            this->unk_resetViewportRelated = 0;
+            this->menuOverlayBltMode = 0;
         }
 
     }

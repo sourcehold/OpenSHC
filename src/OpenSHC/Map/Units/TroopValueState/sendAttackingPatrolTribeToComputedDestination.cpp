@@ -21,14 +21,16 @@ namespace Map {
         {
             int const targetUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             DAT_BuildingsState.updatePathLinkageTileMap(1);
-            int destinationTile = DAT_PathFindingState.pathfindingRelated49ff20(DAT_UnitsState.units[targetUnitID].x,
-                DAT_UnitsState.units[targetUnitID].y, DAT_UnitsState.units[targetUnitID].owner, 12, 1);
+            int destinationTile
+                = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[targetUnitID].x,
+                    DAT_UnitsState.units[targetUnitID].y, DAT_UnitsState.units[targetUnitID].owner, 12, 1);
             if (destinationTile <= 0) {
-                destinationTile = DAT_PathFindingState.pathfindingRelated49ff20(DAT_UnitsState.units[targetUnitID].x,
-                    DAT_UnitsState.units[targetUnitID].y, DAT_UnitsState.units[targetUnitID].owner, 30, 1);
+                destinationTile
+                    = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[targetUnitID].x,
+                        DAT_UnitsState.units[targetUnitID].y, DAT_UnitsState.units[targetUnitID].owner, 30, 1);
                 if (destinationTile <= 0) {
                     destinationTile
-                        = DAT_PathFindingState.pathfindingRelated49ff20(DAT_UnitsState.units[targetUnitID].x,
+                        = DAT_PathFindingState.findReachableTileAtCastleDistance(DAT_UnitsState.units[targetUnitID].x,
                             DAT_UnitsState.units[targetUnitID].y, DAT_UnitsState.units[targetUnitID].owner, 50, 1);
                 }
             }

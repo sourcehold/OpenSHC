@@ -48,11 +48,11 @@ namespace UI {
             if (2000 < now - DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange) {
                 int rations = DAT_GameState.playerDataArray[playerID].rationsSetting3;
                 if (rations == 4) {
-                    OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(2);
+                    OpenSHC::UI::MenuItems::InGameMenu::StartScribeAnimationSequence(2);
                 } else if (rations == 0) {
-                    OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(3);
+                    OpenSHC::UI::MenuItems::InGameMenu::StartScribeAnimationSequence(3);
                 } else {
-                    OpenSHC::UI::MenuItems::InGameMenu::SetTaxesSetting_unknown(1);
+                    OpenSHC::UI::MenuItems::InGameMenu::StartScribeAnimationSequence(1);
                 }
             }
             now = timeGetTime();
@@ -126,7 +126,7 @@ namespace UI {
         DAT_TextureRenderCoreObject.setRenderingRectToGameResolution();
         DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 5, barX,
             barY - 1, OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 7, 0);
-        DAT_TextManagerObject.renderNumberToScreen2(DAT_GameState.playerDataArray[playerID].totalFood,
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameState.playerDataArray[playerID].totalFood,
             DAT_MenuHandlerState.x + 24, DAT_MenuHandlerState.y + 528, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         int foodY = DAT_MenuHandlerState.y + 528;
         int foodX = DAT_MenuHandlerState.x + 28;
@@ -185,7 +185,7 @@ namespace UI {
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 11),
                     monthsX, monthsY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             } else {
-                DAT_TextManagerObject.renderNumberToScreen2(months, DAT_MenuHandlerState.x + 24,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(months, DAT_MenuHandlerState.x + 24,
                     DAT_MenuHandlerState.y + 548, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
                 int monthsY = DAT_MenuHandlerState.y + 548;
                 int monthsX = DAT_MenuHandlerState.x + 28;
@@ -202,8 +202,9 @@ namespace UI {
                 }
             }
         }
-        DAT_TextManagerObject.renderNumberToScreen2(DAT_GameState.playerDataArray[playerID].foodTypesCurrentlyEaten,
-            DAT_MenuHandlerState.x + 24, DAT_MenuHandlerState.y + 568, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+        DAT_TextManagerObject.renderNumberToScreenWithBlend(
+            DAT_GameState.playerDataArray[playerID].foodTypesCurrentlyEaten, DAT_MenuHandlerState.x + 24,
+            DAT_MenuHandlerState.y + 568, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
         int eatenWidth;
         if (DAT_GameState.playerDataArray[playerID].foodTypesCurrentlyEaten != 1) {
             // "food types eaten."

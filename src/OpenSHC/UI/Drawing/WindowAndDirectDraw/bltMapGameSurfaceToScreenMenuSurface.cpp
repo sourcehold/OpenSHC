@@ -7,7 +7,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004706A0
         void WindowAndDirectDraw::bltMapGameSurfaceToScreenMenuSurface(RECT sourceRect, RECT destinationRect)
         {
-            this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
+            this->clipBltRectsToScreenInWindowedMode(&destinationRect, &sourceRect);
             this->directDrawOffscreenSurfacePointer_screenMenu->Blt(
                 &destinationRect, this->directDrawOffscreenSurfacePointer_mapGame, &sourceRect, DDBLT_WAIT, NULL);
         }

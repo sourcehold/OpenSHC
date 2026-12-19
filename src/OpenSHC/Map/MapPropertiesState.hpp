@@ -47,7 +47,7 @@ namespace Map {
         int SEC_StartingPopularity; // 0x00000158 length: 4
         short buildingAvailability[100]; // 0x0000015C length: 200
         int buildingAvailabilityRowCount; // 0x00000224 length: 4
-        short buildingAvailabilityRelatedFlags[380]; // 0x00000228 length: 760
+        short mapperAvailability[380]; // 0x00000228 length: 760
         short buildingAvailabilityArray2[49]; // 0x00000520 length: 98
         BarracksRecruitabilityShort barracksRecruitability; // 0x00000582 length: 14
         short SEC_MercRecruitable[7]; // 0x00000590 length: 14
@@ -157,7 +157,7 @@ namespace Map {
 
         int sumInvasionEventUnitCount();
 
-        void adjustEventMonthAndYearForSection1047();
+        void resetMilitaryCampaignMissionState();
 
         void spawnAttackWaveForPlayer(
             int param_1, int param_2, int param_3, int param_4, int param_5, undefined4 param_6);

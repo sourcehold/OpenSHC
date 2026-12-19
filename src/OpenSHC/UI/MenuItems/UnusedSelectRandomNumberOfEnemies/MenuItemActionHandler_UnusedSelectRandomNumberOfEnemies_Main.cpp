@@ -36,7 +36,7 @@ namespace UI {
             DAT_GameCore.menuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
             DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_LOBBY_MENU, 0);
             OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData();
-            Menu_LobbyMenu.thousand = 0;
+            Menu_LobbyMenu.clickHighlightDuration = 0;
             DAT_GameSynchronyState.setupSkirmishLobby();
             DAT_GameSynchronyState.isHost = TRUE;
             DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER;
@@ -48,16 +48,16 @@ namespace UI {
                 DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_ZERO));
             DAT_GameSynchronyState.currentPlayerSlotID = 0;
             DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
-            for (int slot = 0; slot < countof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue); ++slot) {
-                DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[slot] = 1;
+            for (int slot = 0; slot < countof(DAT_GameSynchronyState.isPlayerReady); ++slot) {
+                DAT_GameSynchronyState.isPlayerReady[slot] = 1;
             }
             // enemy + 1 written out each time (a slot local: quick_diff 0.9861 -> 0.6207)
             for (int enemy = 1; enemy <= enemyCount; ++enemy) {
                 DAT_GameSynchronyState.currentAIArray[enemy + 1]
-                    = SEC_RNG.currentNumber1 % DAT_GameCore.numOfAIsWithCastleUnk + 1;
+                    = SEC_RNG.currentNumber1 % DAT_GameCore.numberOfAIsWithAIV + 1;
                 SEC_RNG.nextRandomNumber1();
                 OpenSHC::UI::MenuItems::LobbyMenu::ResetAiVariationArrayValue(enemy + 1);
-                DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[enemy + 1] = 1;
+                DAT_GameSynchronyState.isPlayerReady[enemy + 1] = 1;
             }
         }
 

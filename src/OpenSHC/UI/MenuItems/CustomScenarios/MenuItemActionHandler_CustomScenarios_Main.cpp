@@ -25,7 +25,7 @@ namespace UI {
             switch (button) {
             case 1:
                 DAT_MenuTextInputState.dialogResult = 0;
-                DAT_MenuTextInputState.field_0x9c = 1;
+                DAT_MenuTextInputState.redrawMenuOnDialogClose = 1;
                 DAT_MenuTextInputState.activateLoadOrSaveMapUI(UI::Enums::MMT_LOAD_MAP);
                 return;
             case 2:
@@ -48,7 +48,7 @@ namespace UI {
                 return;
             case 4:
                 DAT_GameCore.missionNumber1to20 = 0;
-                DAT_GameCore.gameMode_2 = Game::GM_BUILDERUnk;
+                DAT_GameCore.gameMode_2 = Game::GM_CUSTOM_MAP;
                 DAT_GameCore.xbowProducible_logic = 1;
                 DAT_GameCore.pikeProducible_logic = 1;
                 DAT_GameCore.swordProducible_logic = 1;

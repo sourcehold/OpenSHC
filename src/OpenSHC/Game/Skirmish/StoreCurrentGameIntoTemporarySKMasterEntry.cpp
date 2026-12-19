@@ -36,7 +36,7 @@ namespace Game {
             for (int player = 1; player < countof(DAT_SkMasterDataEntry.aliveArray); ++player) {
                 DAT_SkMasterDataEntry.aliveArray[player] = DAT_GameState.mapAndTime.playerIsAlive[player];
             }
-            DAT_SkMasterDataEntry.lordType = DAT_GameCore.selectedLordTypeUnk;
+            DAT_SkMasterDataEntry.lordType = DAT_GameCore.selectedLordType;
             Skirmish::StoreLocalTime();
             DAT_SkMasterDataEntry.results = DAT_GameSynchronyState.finalResults;
             return TRUE;

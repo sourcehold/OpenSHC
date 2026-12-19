@@ -7,7 +7,7 @@ namespace Text {
     void TextManager::renderNumber(
         int number, int xPosition, int yPosition, uint color1, uint color2, int fontSize, BOOLEnum keepOffsetX)
     {
-        this->renderNumber2(number, xPosition, yPosition, TTA_LEFT, color1, color2, fontSize, keepOffsetX, 0);
+        this->renderNumberWithShadow(number, xPosition, yPosition, TTA_LEFT, color1, color2, fontSize, keepOffsetX, 0);
     }
 
 }

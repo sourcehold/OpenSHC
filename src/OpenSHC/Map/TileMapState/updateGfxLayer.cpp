@@ -67,14 +67,14 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_HIGH;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_MEDIUM;
     using OpenSHC::Map::LogicHelpers::L2_SCRUB;
-    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DUNES;
     using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_BOULDERS;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
     using OpenSHC::Map::LogicHelpers::L_DEFAULT_EARTH_OR_TEXTURE;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_APPLE;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_DAIRY;
@@ -92,19 +92,19 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_ROCKY;
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     using OpenSHC::Game::GameMode2;
     using OpenSHC::Map::LogicHelpers::MD_BATCHED_SPRITES;
     using OpenSHC::Map::LogicHelpers::MD_PILLAR_Y_OFFSETUnk;
-    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_EDGEUnk;
+    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_EDGE;
     using OpenSHC::Map::LogicHelpers::MD_SEA_CLIFF;
     using OpenSHC::Map::LogicHelpers::MD_SEA_EDGES;
     using OpenSHC::Map::LogicHelpers::MD_SEA_SHORE;
     using OpenSHC::Map::LogicHelpers::MD_SEA_SHORE_EDGE;
     using OpenSHC::Map::LogicHelpers::MD_SEA_UNNAMED_0x80;
-    using OpenSHC::Map::LogicHelpers::WO_DAMAGED_WALL_GFXUnk;
+    using OpenSHC::Map::LogicHelpers::WO_DAMAGED_WALL_GFX;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00509180
     void TileMapState::updateGfxLayer()
@@ -171,90 +171,90 @@ namespace Map {
             return;
         }
         this->forceUpdateTextureTilemap -= 1;
-        rotationNew = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
-        for (blockRowVal = this->someIndex; blockRowVal <= this->someLimit; blockRowVal++) {
-            for (blockColumnRef = this->someYLike; blockColumnRef <= this->someYLikeLimit; blockColumnRef++) {
+        rotationNew = DAT_PathFindingState.dirtyMinY % MC_MAP_SECTOR_SIZE;
+        for (blockRowVal = this->dirtySectionMinRow; blockRowVal <= this->dirtySectionMaxRow; blockRowVal++) {
+            for (blockColumnRef = this->dirtySectionMinColumn; blockColumnRef <= this->dirtySectionMaxColumn;
+                blockColumnRef++) {
                 if (DAT_TileMapState.mapping40x40[blockRowVal][blockColumnRef] != 0) {
                     for (subRow2 = rotationNew, rotationNew = 0; subRow2 < MC_MAP_SECTOR_SIZE; subRow2++) {
-                        for (subColumnId = 0, this->DAT_SomeY = blockRowVal * MC_MAP_SECTOR_SIZE + subRow2,
-                            this->DAT_SomeX = blockColumnRef * MC_MAP_SECTOR_SIZE;
-                            subColumnId < MC_MAP_SECTOR_SIZE; subColumnId++, this->DAT_SomeX++) {
-                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
+                        for (subColumnId = 0, this->scanTileY = blockRowVal * MC_MAP_SECTOR_SIZE + subRow2,
+                            this->scanTileX = blockColumnRef * MC_MAP_SECTOR_SIZE;
+                            subColumnId < MC_MAP_SECTOR_SIZE; subColumnId++, this->scanTileX++) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->scanTileX, this->scanTileY) == FALSE) {
                                 continue;
                             }
-                            this->DAT_SomeTile
-                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
-                            if (this->ChangedLayer[this->DAT_SomeTile] == 0) {
+                            this->scanTile
+                                = DAT_ViewportRenderState.translateXYToTile(this->scanTileX, this->scanTileY);
+                            if (this->ChangedLayer[this->scanTile] == 0) {
                                 continue;
                             }
-                            if (this->BuildingLayer[this->DAT_SomeTile] != 0) {
-                                buildingIDTmp = this->BuildingLayer[this->DAT_SomeTile];
+                            if (this->BuildingLayer[this->scanTile] != 0) {
+                                buildingIDTmp = this->BuildingLayer[this->scanTile];
                                 if (DAT_BuildingsState.buildings[buildingIDTmp].buildingType
                                     == OpenSHC::Map::Buildings::BT_DRAWBRIDGE) {
-                                    this->computeTileLuminescence(this->DAT_SomeTile, this->DAT_SomeY);
+                                    this->computeTileLuminescence(this->scanTile, this->scanTileY);
                                 }
                                 continue;
                             }
-                            this->computeTileLuminescence(this->DAT_SomeTile, this->DAT_SomeY);
-                            tileXTmp = this->DAT_SomeX;
-                            this->FloatingLayer[this->DAT_SomeTile] = 0;
-                            this->MiscDisplayLayer[this->DAT_SomeTile] &= ~MD_SEA_EDGES;
-                            this->MiscDisplayLayer[this->DAT_SomeTile] &= ~MD_PILLAR_Y_OFFSETUnk;
-                            if ((this->LogicLayer[this->DAT_SomeTile] & L_RIVER) != 0) {
-                                if (this->isTileSuitableForBrushPlacement(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY)
+                            this->computeTileLuminescence(this->scanTile, this->scanTileY);
+                            tileXTmp = this->scanTileX;
+                            this->FloatingLayer[this->scanTile] = 0;
+                            this->MiscDisplayLayer[this->scanTile] &= ~MD_SEA_EDGES;
+                            this->MiscDisplayLayer[this->scanTile] &= ~MD_PILLAR_Y_OFFSETUnk;
+                            if ((this->LogicLayer[this->scanTile] & L_RIVER) != 0) {
+                                if (this->isTileSuitableForBrushPlacement(this->scanTile, tileXTmp, this->scanTileY)
                                     != FALSE) {
-                                    this->PillarGFXLayer[this->DAT_SomeTile]
-                                        = (this->RandomLayer[this->DAT_SomeTile] & 0xf) + 35;
+                                    this->PillarGFXLayer[this->scanTile]
+                                        = (this->RandomLayer[this->scanTile] & 0xf) + 35;
                                 } else {
-                                    this->PillarGFXLayer[this->DAT_SomeTile] = 32;
+                                    this->PillarGFXLayer[this->scanTile] = 32;
                                 }
-                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 532;
+                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 532;
                                 continue;
                             }
-                            if ((this->LogicLayer[this->DAT_SomeTile] & L_FORD) != 0) {
-                                if (this->isTileSuitableForBrushPlacement(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY)
+                            if ((this->LogicLayer[this->scanTile] & L_FORD) != 0) {
+                                if (this->isTileSuitableForBrushPlacement(this->scanTile, tileXTmp, this->scanTileY)
                                     != FALSE) {
-                                    this->PillarGFXLayer[this->DAT_SomeTile]
-                                        = (this->RandomLayer[this->DAT_SomeTile] & 0xf) + 35;
+                                    this->PillarGFXLayer[this->scanTile]
+                                        = (this->RandomLayer[this->scanTile] & 0xf) + 35;
                                 } else {
-                                    this->PillarGFXLayer[this->DAT_SomeTile] = 32;
+                                    this->PillarGFXLayer[this->scanTile] = 32;
                                 }
-                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 668;
+                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 668;
                                 continue;
                             }
-                            if ((this->LogicLayer[this->DAT_SomeTile] & L_FARM_FIELD_WHEAT) != 0) {
+                            if ((this->LogicLayer[this->scanTile] & L_FARM_FIELD_WHEAT) != 0) {
                                 rampRotation
-                                    = this->computeClimbRampRotation(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
-                                this->PillarGFXLayer[this->DAT_SomeTile]
+                                    = this->computeClimbRampRotation(this->scanTile, tileXTmp, this->scanTileY);
+                                this->PillarGFXLayer[this->scanTile]
                                     = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
-                                this->GfxLayer[this->DAT_SomeTile]
-                                    = (this->RandomLayer[this->DAT_SomeTile] & 3) + GMFirstPictureIndex[14];
-                                DAT_BuildingsState.field_0x18e024 = 1;
+                                this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                this->GfxLayer[this->scanTile]
+                                    = (this->RandomLayer[this->scanTile] & 3) + GMFirstPictureIndex[14];
+                                DAT_BuildingsState.refreshAllFieldTiles = 1;
                                 continue;
                             }
-                            if ((this->LogicLayer[this->DAT_SomeTile] & L_FARM_FIELD_HOP) != 0) {
+                            if ((this->LogicLayer[this->scanTile] & L_FARM_FIELD_HOP) != 0) {
                                 rampRotation
-                                    = this->computeClimbRampRotation(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
-                                this->PillarGFXLayer[this->DAT_SomeTile]
+                                    = this->computeClimbRampRotation(this->scanTile, tileXTmp, this->scanTileY);
+                                this->PillarGFXLayer[this->scanTile]
                                     = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
-                                this->GfxLayer[this->DAT_SomeTile]
-                                    = GMFirstPictureIndex[14] + 37 + (this->RandomLayer[this->DAT_SomeTile] & 1) * 9;
-                                DAT_BuildingsState.field_0x18e024 = 1;
+                                this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                this->GfxLayer[this->scanTile]
+                                    = GMFirstPictureIndex[14] + 37 + (this->RandomLayer[this->scanTile] & 1) * 9;
+                                DAT_BuildingsState.refreshAllFieldTiles = 1;
                                 continue;
                             }
-                            if ((this->LogicLayer[this->DAT_SomeTile] & (L_FARM_FIELD_APPLE | L_FARM_FIELD_DAIRY))
-                                != 0) {
+                            if ((this->LogicLayer[this->scanTile] & (L_FARM_FIELD_APPLE | L_FARM_FIELD_DAIRY)) != 0) {
                                 continue;
                             }
-                            if ((this->LogicLayer[this->DAT_SomeTile]
+                            if ((this->LogicLayer[this->scanTile]
                                     & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_KEEP_NON_MANOR_HOUSE))
                                     == 0
-                                && this->BuildingWasLayer[this->DAT_SomeTile] != 0
-                                && (this->MiscDisplayLayer[this->DAT_SomeTile] & MD_BATCHED_SPRITES) != 0) {
+                                && this->BuildingWasLayer[this->scanTile] != 0
+                                && (this->MiscDisplayLayer[this->scanTile] & MD_BATCHED_SPRITES) != 0) {
                                 buildingWasOffsetOld = 0;
-                                switch (this->BuildingWasLayer[this->DAT_SomeTile]) {
+                                switch (this->BuildingWasLayer[this->scanTile]) {
                                 case OpenSHC::Map::Buildings::BT_BARRACKS:
                                 case OpenSHC::Map::Buildings::BT_STOCKPILE:
                                 case OpenSHC::Map::Buildings::BT_ARMORY:
@@ -277,171 +277,169 @@ namespace Map {
                                 case OpenSHC::Map::Buildings::BT_TOWER3:
                                 case OpenSHC::Map::Buildings::BT_TOWER4:
                                 case OpenSHC::Map::Buildings::BT_TOWER5:
-                                case OpenSHC::Map::Buildings::BT_UNKNOWN7:
+                                case OpenSHC::Map::Buildings::BT_WALL:
                                 case OpenSHC::Map::Buildings::BT_OUTPOST_EUROPEAN:
                                     buildingWasOffsetOld = 12;
                                 }
-                                if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_RUBBLE_EDGEUnk) != 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[149]
-                                        + (buildingWasOffsetOld + 1) + (this->RandomLayer[this->DAT_SomeTile] & 7) - 1;
+                                if ((this->MiscDisplayLayer[this->scanTile] & MD_RUBBLE_EDGE) != 0) {
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[149]
+                                        + (buildingWasOffsetOld + 1) + (this->RandomLayer[this->scanTile] & 7) - 1;
                                 } else {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[149]
-                                        + (buildingWasOffsetOld + 5) + (this->RandomLayer[this->DAT_SomeTile] & 7) - 1;
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[149]
+                                        + (buildingWasOffsetOld + 5) + (this->RandomLayer[this->scanTile] & 7) - 1;
                                 }
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_WALL_OR_GATEHOUSE) != 0) {
+                            } else if ((this->LogicLayer[this->scanTile] & L_WALL_OR_GATEHOUSE) != 0) {
                                 this->wallCornerRotation = this->computeWallCornerRenderRotation(tileXTmp);
-                                this->WallGFXLayer[this->DAT_SomeTile]
+                                this->WallGFXLayer[this->scanTile]
                                     = GMFirstPictureIndex[10] + this->wallCornerRotation - 1;
-                                if (this->DamageLayer[this->DAT_SomeTile] != 0) {
-                                    this->GfxLayer[this->DAT_SomeTile]
-                                        = GMFirstPictureIndex[12] + 138 + (this->RandomLayer[this->DAT_SomeTile] & 7);
-                                } else if ((this->LogicLayer[this->DAT_SomeTile] & L_CRENEL) != 0) {
-                                    if (this->isWallCornerForCardinalDirection(this->DAT_SomeTile, this->DAT_SomeY, 0)
+                                if (this->DamageLayer[this->scanTile] != 0) {
+                                    this->GfxLayer[this->scanTile]
+                                        = GMFirstPictureIndex[12] + 138 + (this->RandomLayer[this->scanTile] & 7);
+                                } else if ((this->LogicLayer[this->scanTile] & L_CRENEL) != 0) {
+                                    if (this->isWallCornerForCardinalDirection(this->scanTile, this->scanTileY, 0)
                                         != FALSE) {
                                         if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH
                                             || this->mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
-                                            if ((this->LogicLayer[this->DAT_SomeTile] & L_CRENEL_VARIATIONUnk) != 0) {
-                                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 124
-                                                    + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                            if ((this->LogicLayer[this->scanTile] & L_CRENEL_MERLON) != 0) {
+                                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 124
+                                                    + (this->RandomLayer[this->scanTile] & 3);
                                             } else {
-                                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 116
-                                                    + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 116
+                                                    + (this->RandomLayer[this->scanTile] & 3);
                                             }
-                                        } else if ((this->LogicLayer[this->DAT_SomeTile] & L_CRENEL_VARIATIONUnk)
-                                            != 0) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 120
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                        } else if ((this->LogicLayer[this->scanTile] & L_CRENEL_MERLON) != 0) {
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 120
+                                                + (this->RandomLayer[this->scanTile] & 3);
                                         } else {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 112
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 112
+                                                + (this->RandomLayer[this->scanTile] & 3);
                                         }
                                     } else if (this->isWallCornerForCardinalDirection(
-                                                   this->DAT_SomeTile, this->DAT_SomeY, 2)
+                                                   this->scanTile, this->scanTileY, 2)
                                         != FALSE) {
                                         if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH
                                             || this->mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
-                                            if ((this->LogicLayer[this->DAT_SomeTile] & L_CRENEL_VARIATIONUnk) != 0) {
-                                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 120
-                                                    + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                            if ((this->LogicLayer[this->scanTile] & L_CRENEL_MERLON) != 0) {
+                                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 120
+                                                    + (this->RandomLayer[this->scanTile] & 3);
                                             } else {
-                                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 112
-                                                    + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 112
+                                                    + (this->RandomLayer[this->scanTile] & 3);
                                             }
-                                        } else if ((this->LogicLayer[this->DAT_SomeTile] & L_CRENEL_VARIATIONUnk)
-                                            != 0) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 124
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                        } else if ((this->LogicLayer[this->scanTile] & L_CRENEL_MERLON) != 0) {
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 124
+                                                + (this->RandomLayer[this->scanTile] & 3);
                                         } else {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 116
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 116
+                                                + (this->RandomLayer[this->scanTile] & 3);
                                         }
                                     } else if (this->isWallCornerForDiagonalDirection(
-                                                   this->DAT_SomeTile, this->DAT_SomeY, 1)
+                                                   this->scanTile, this->scanTileY, 1)
                                         != FALSE) {
                                         if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 130;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 130;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_EAST) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 129;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 129;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 128;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 128;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 131;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 131;
                                         }
-                                        this->LogicLayer[this->DAT_SomeTile] |= L_CRENEL_VARIATIONUnk;
+                                        this->LogicLayer[this->scanTile] |= L_CRENEL_MERLON;
                                     } else if (this->isWallCornerForDiagonalDirection(
-                                                   this->DAT_SomeTile, this->DAT_SomeY, 3)
+                                                   this->scanTile, this->scanTileY, 3)
                                         != FALSE) {
                                         if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 131;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 131;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_EAST) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 130;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 130;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 129;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 129;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 128;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 128;
                                         }
-                                        this->LogicLayer[this->DAT_SomeTile] |= L_CRENEL_VARIATIONUnk;
+                                        this->LogicLayer[this->scanTile] |= L_CRENEL_MERLON;
                                     } else if (this->isWallCornerForDiagonalDirection(
-                                                   this->DAT_SomeTile, this->DAT_SomeY, 5)
+                                                   this->scanTile, this->scanTileY, 5)
                                         != FALSE) {
                                         if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 128;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 128;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_EAST) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 131;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 131;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 130;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 130;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 129;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 129;
                                         }
-                                        this->LogicLayer[this->DAT_SomeTile] |= L_CRENEL_VARIATIONUnk;
+                                        this->LogicLayer[this->scanTile] |= L_CRENEL_MERLON;
                                     } else if (this->isWallCornerForDiagonalDirection(
-                                                   this->DAT_SomeTile, this->DAT_SomeY, 7)
+                                                   this->scanTile, this->scanTileY, 7)
                                         != FALSE) {
                                         if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 129;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 129;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_EAST) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 128;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 128;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 131;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 131;
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 130;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 130;
                                         }
-                                        this->LogicLayer[this->DAT_SomeTile] |= L_CRENEL_VARIATIONUnk;
+                                        this->LogicLayer[this->scanTile] |= L_CRENEL_MERLON;
                                     } else {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 132;
-                                        this->LogicLayer[this->DAT_SomeTile] |= L_CRENEL_VARIATIONUnk;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 132;
+                                        this->LogicLayer[this->scanTile] |= L_CRENEL_MERLON;
                                     }
-                                } else if ((this->LogicLayer[this->DAT_SomeTile] & L_STAIRS) != 0) {
-                                    if (this->hasHigherNeighborWithStairs(this->DAT_SomeTile, this->DAT_SomeY, 0)
+                                } else if ((this->LogicLayer[this->scanTile] & L_STAIRS) != 0) {
+                                    if (this->hasHigherNeighborWithStairs(this->scanTile, this->scanTileY, 0)
                                         != FALSE) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 134;
-                                    } else if (this->hasHigherNeighborWithStairs(this->DAT_SomeTile, this->DAT_SomeY, 2)
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 134;
+                                    } else if (this->hasHigherNeighborWithStairs(this->scanTile, this->scanTileY, 2)
                                         != FALSE) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 135;
-                                    } else if (this->hasHigherNeighborWithStairs(this->DAT_SomeTile, this->DAT_SomeY, 4)
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 135;
+                                    } else if (this->hasHigherNeighborWithStairs(this->scanTile, this->scanTileY, 4)
                                         != FALSE) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 136;
-                                    } else if (this->hasHigherNeighborWithStairs(this->DAT_SomeTile, this->DAT_SomeY, 6)
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 136;
+                                    } else if (this->hasHigherNeighborWithStairs(this->scanTile, this->scanTileY, 6)
                                         != FALSE) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 133;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 133;
                                     } else if (this->hasHigherPlainNeighborWithWallOrGatehouse(
-                                                   this->DAT_SomeTile, this->DAT_SomeY, 0)
+                                                   this->scanTile, this->scanTileY, 0)
                                         != FALSE) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 134;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 134;
                                     } else if (this->hasHigherPlainNeighborWithWallOrGatehouse(
-                                                   this->DAT_SomeTile, this->DAT_SomeY, 2)
+                                                   this->scanTile, this->scanTileY, 2)
                                         != FALSE) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 135;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 135;
                                     } else if (this->hasHigherPlainNeighborWithWallOrGatehouse(
-                                                   this->DAT_SomeTile, this->DAT_SomeY, 4)
+                                                   this->scanTile, this->scanTileY, 4)
                                         != FALSE) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 136;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 136;
                                     } else if (this->hasHigherPlainNeighborWithWallOrGatehouse(
-                                                   this->DAT_SomeTile, this->DAT_SomeY, 6)
+                                                   this->scanTile, this->scanTileY, 6)
                                         != FALSE) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 133;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 133;
                                     } else {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 104;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 104;
                                     }
-                                } else if (this->LuminesenceLayer[this->DAT_SomeTile] >= 4) {
-                                    this->GfxLayer[this->DAT_SomeTile]
-                                        = GMFirstPictureIndex[12] + 104 + (this->RandomLayer[this->DAT_SomeTile] & 7);
+                                } else if (this->LuminesenceLayer[this->scanTile] >= 4) {
+                                    this->GfxLayer[this->scanTile]
+                                        = GMFirstPictureIndex[12] + 104 + (this->RandomLayer[this->scanTile] & 7);
                                 } else {
-                                    this->GfxLayer[this->DAT_SomeTile]
-                                        = GMFirstPictureIndex[12] + 96 + (this->RandomLayer[this->DAT_SomeTile] & 7);
+                                    this->GfxLayer[this->scanTile]
+                                        = GMFirstPictureIndex[12] + 96 + (this->RandomLayer[this->scanTile] & 7);
                                 }
                                 continue;
-                            } else if ((this->LogicLayer[this->DAT_SomeTile]
+                            } else if ((this->LogicLayer[this->scanTile]
                                            & (L_SEA | L_ROCKY | L_WALL_OR_GATEHOUSE | L_BUILDING | L_BOULDERS
                                                | L_PEBBLES | L_IRON | L_RIVER | L_FARM_FIELD_WHEAT | L_FARM_FIELD_HOP
                                                | L_FARM_FIELD_APPLE | L_FARM_FIELD_DAIRY | L_KEEP_NON_MANOR_HOUSE
                                                | L_MARSH | L_OIL))
                                 == 0) {
                                 cornerMain = WCT_NONE;
-                                this->WallOwnerLayer[this->DAT_SomeTile] &= ~WO_DAMAGED_WALL_GFXUnk;
+                                this->WallOwnerLayer[this->scanTile] &= ~WO_DAMAGED_WALL_GFX;
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(wall, L_WALL_OR_GATEHOUSE)
                                 wallNeighboursIndex = this->bitFlag;
-                                MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(m1, L_STOCKPILEUnk)
+                                MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(m1, L_STOCKPILE)
                                 wallNeighboursIndex = ~this->bitFlag & wallNeighboursIndex;
                                 if (wallNeighboursIndex != 0) {
                                     cornerBitsVal = wallNeighboursIndex & NM_CARDINALS;
@@ -483,47 +481,47 @@ namespace Map {
                                     if (cornerMain != WCT_NONE) {
                                         switch (cornerMain) {
                                         case WCT_SOUTHEAST:
-                                            firstTile3 = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            firstTile3 = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_EAST];
-                                            secondTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            secondTileTmp = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_SOUTH];
-                                            diagonalTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            diagonalTileTmp = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_SOUTHEAST];
                                             break;
                                         case WCT_SOUTHWEST:
-                                            firstTile3 = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            firstTile3 = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_WEST];
-                                            secondTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            secondTileTmp = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_SOUTH];
-                                            diagonalTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            diagonalTileTmp = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_SOUTHWEST];
                                             break;
                                         case WCT_NORTHWEST:
-                                            firstTile3 = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            firstTile3 = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_WEST];
-                                            secondTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            secondTileTmp = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_NORTH];
-                                            diagonalTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            diagonalTileTmp = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_NORTHWEST];
                                             break;
                                         case WCT_NORTHEAST:
-                                            firstTile3 = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            firstTile3 = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_EAST];
-                                            secondTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            secondTileTmp = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_NORTH];
-                                            diagonalTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            diagonalTileTmp = this->scanTile
+                                                + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                     + CD_NORTHEAST];
                                         }
                                         firstHeightVal = this->HeightLayer[firstTile3];
@@ -533,17 +531,17 @@ namespace Map {
                                             diagonalHeightG = secondHeightHere;
                                         }
                                         wallHeightIndex = min(min(firstHeightVal, secondHeightHere), diagonalHeightG);
-                                        if (this->HeightLayer[this->DAT_SomeTile] >= wallHeightIndex) {
+                                        if (this->HeightLayer[this->scanTile] >= wallHeightIndex) {
                                             cornerMain = WCT_NONE;
                                         } else {
-                                            this->WallGFXLayer[this->DAT_SomeTile] = (byte)wallHeightIndex;
+                                            this->WallGFXLayer[this->scanTile] = (byte)wallHeightIndex;
                                             if (DAT_TileMapState.DamageLayer[firstTile3] != 0
                                                 || DAT_TileMapState.DamageLayer[secondTileTmp] != 0
                                                 || (DAT_TileMapState.DamageLayer[diagonalTileTmp] != 0
                                                     && (DAT_TileMapState.LogicLayer[diagonalTileTmp]
                                                            & L_WALL_OR_GATEHOUSE)
                                                         != 0)) {
-                                                this->WallOwnerLayer[this->DAT_SomeTile] |= WO_DAMAGED_WALL_GFXUnk;
+                                                this->WallOwnerLayer[this->scanTile] |= WO_DAMAGED_WALL_GFX;
                                             }
                                         }
                                     }
@@ -551,20 +549,20 @@ namespace Map {
                                         cornerMain = ((cornerMain + 3) - this->mapOrientation / 2) % 4 + 1;
                                         switch (cornerMain) {
                                         case WCT_SOUTHEAST:
-                                            this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_CLIFF;
-                                            this->AlphaGFXLayer[this->DAT_SomeTile] = 47;
+                                            this->MiscDisplayLayer[this->scanTile] |= MD_SEA_CLIFF;
+                                            this->AlphaGFXLayer[this->scanTile] = 47;
                                             break;
                                         case WCT_SOUTHWEST:
-                                            this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_SHORE_EDGE;
-                                            this->AlphaGFXLayer[this->DAT_SomeTile] = 46;
+                                            this->MiscDisplayLayer[this->scanTile] |= MD_SEA_SHORE_EDGE;
+                                            this->AlphaGFXLayer[this->scanTile] = 46;
                                             break;
                                         case WCT_NORTHWEST:
-                                            this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_UNNAMED_0x80;
-                                            this->AlphaGFXLayer[this->DAT_SomeTile] = 49;
+                                            this->MiscDisplayLayer[this->scanTile] |= MD_SEA_UNNAMED_0x80;
+                                            this->AlphaGFXLayer[this->scanTile] = 49;
                                             break;
                                         case WCT_NORTHEAST:
-                                            this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_SHORE;
-                                            this->AlphaGFXLayer[this->DAT_SomeTile] = 48;
+                                            this->MiscDisplayLayer[this->scanTile] |= MD_SEA_SHORE;
+                                            this->AlphaGFXLayer[this->scanTile] = 48;
                                         }
                                     }
                                 }
@@ -574,38 +572,38 @@ namespace Map {
                 }
             }
         }
-        rotationNew = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
-        for (blockRowVal = this->someIndex; blockRowVal <= this->someLimit; blockRowVal++) {
-            for (blockColumnRef = this->someYLike; blockColumnRef <= this->someYLikeLimit; blockColumnRef++) {
+        rotationNew = DAT_PathFindingState.dirtyMinY % MC_MAP_SECTOR_SIZE;
+        for (blockRowVal = this->dirtySectionMinRow; blockRowVal <= this->dirtySectionMaxRow; blockRowVal++) {
+            for (blockColumnRef = this->dirtySectionMinColumn; blockColumnRef <= this->dirtySectionMaxColumn;
+                blockColumnRef++) {
                 if (DAT_TileMapState.mapping40x40[blockRowVal][blockColumnRef] != 0) {
                     for (subRow2 = rotationNew, rotationNew = 0; subRow2 < MC_MAP_SECTOR_SIZE; subRow2++) {
-                        for (subColumnId = 0, this->DAT_SomeY = blockRowVal * MC_MAP_SECTOR_SIZE + subRow2,
-                            this->DAT_SomeX = blockColumnRef * MC_MAP_SECTOR_SIZE;
-                            subColumnId < MC_MAP_SECTOR_SIZE; subColumnId++, this->DAT_SomeX++) {
-                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
+                        for (subColumnId = 0, this->scanTileY = blockRowVal * MC_MAP_SECTOR_SIZE + subRow2,
+                            this->scanTileX = blockColumnRef * MC_MAP_SECTOR_SIZE;
+                            subColumnId < MC_MAP_SECTOR_SIZE; subColumnId++, this->scanTileX++) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->scanTileX, this->scanTileY) == FALSE) {
                                 continue;
                             }
-                            this->DAT_SomeTile
-                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
-                            if ((this->LogicLayer[this->DAT_SomeTile] & (L_SEA | L_CRENEL | L_RIVER)) == 0) {
+                            this->scanTile
+                                = DAT_ViewportRenderState.translateXYToTile(this->scanTileX, this->scanTileY);
+                            if ((this->LogicLayer[this->scanTile] & (L_SEA | L_CRENEL | L_RIVER)) == 0) {
                                 continue;
                             }
-                            if (this->ChangedLayer[this->DAT_SomeTile] == 0) {
+                            if (this->ChangedLayer[this->scanTile] == 0) {
                                 continue;
                             }
-                            if (this->BuildingLayer[this->DAT_SomeTile] != 0) {
+                            if (this->BuildingLayer[this->scanTile] != 0) {
                                 continue;
                             }
-                            if ((this->LogicLayer[this->DAT_SomeTile]
-                                    & (L_BORDER | L_BORDER_EDGE | L_KEEP_NON_MANOR_HOUSE))
+                            if ((this->LogicLayer[this->scanTile] & (L_BORDER | L_BORDER_EDGE | L_KEEP_NON_MANOR_HOUSE))
                                 != 0) {
                                 continue;
                             }
-                            tileXTmp = this->DAT_SomeX;
-                            if ((this->LogicLayer[this->DAT_SomeTile] & L_SEA) != 0) {
-                                this->MiscDisplayLayer[this->DAT_SomeTile] &= (ushort)~MD_PILLAR_SIDESUnk;
-                                facingTile = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                            tileXTmp = this->scanTileX;
+                            if ((this->LogicLayer[this->scanTile] & L_SEA) != 0) {
+                                this->MiscDisplayLayer[this->scanTile] &= (ushort)~MD_PILLAR_SIDESUnk;
+                                facingTile = this->scanTile
+                                    + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                         + this->mapOrientation];
                                 this->gfxTileHeight = this->HeightLayer[facingTile];
                                 if ((this->LogicLayer[facingTile] & L_SEA) != 0) {
@@ -616,20 +614,20 @@ namespace Map {
                                 }
                                 if (this->gfxTileHeight >= 20) {
                                     if (this->gfxTileHeight > 90) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[166] + 1518;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[166] + 1518;
                                     } else if (this->gfxTileHeight > 40) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[166] + 1506;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[166] + 1506;
                                     } else {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[166] + 1500;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[166] + 1500;
                                     }
-                                    this->PillarGFXLayer[this->DAT_SomeTile] = GM_FIRST_PICTURE_INDEX(9);
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_CLIFF;
+                                    this->PillarGFXLayer[this->scanTile] = GM_FIRST_PICTURE_INDEX(9);
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_SEA_CLIFF;
                                 }
                                 shallowMaskMain = 0;
                                 this->bitFlag = 0;
                                 for (directionTmp = 0; directionTmp < CD_UPPER_LIMIT; directionTmp++) {
-                                    neighbourTilePos = this->DAT_SomeTile
-                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                    neighbourTilePos = this->scanTile
+                                        + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                             + directionTmp];
                                     if (DAT_TileMapState.HeightLayer[neighbourTilePos] < 20) {
                                         if ((this->LogicLayer[neighbourTilePos]
@@ -644,75 +642,75 @@ namespace Map {
                                     }
                                 }
                                 if (this->bitFlag != 0) {
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_SHORE;
-                                    this->CertainPathLayer[this->DAT_SomeTile]
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_SEA_SHORE;
+                                    this->CertainPathLayer[this->scanTile]
                                         = this->bitFlag | shallowMaskMain << CD_UPPER_LIMIT;
                                 }
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_RIVER) != 0) {
-                                this->computeTileCliffEdgeFlags(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
+                            } else if ((this->LogicLayer[this->scanTile] & L_RIVER) != 0) {
+                                this->computeTileCliffEdgeFlags(this->scanTile, tileXTmp, this->scanTileY);
                             }
-                            if ((this->LogicLayer[this->DAT_SomeTile] & L_CRENEL) != 0) {
-                                leftTile8 = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                            if ((this->LogicLayer[this->scanTile] & L_CRENEL) != 0) {
+                                leftTile8 = this->scanTile
+                                    + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                         + (this->screenSouthEastDirection + 7) % CD_UPPER_LIMIT];
-                                rightTileCalc = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                rightTileCalc = this->scanTile
+                                    + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                         + (this->screenSouthEastDirection + 1) % CD_UPPER_LIMIT];
                                 if (((this->LogicLayer[leftTile8] | this->LogicLayer[rightTileCalc]) & L_SEA) == 0
                                     && (this->MiscDisplayLayer[leftTile8] & MD_SEA_EDGES) != 0
                                     && (this->MiscDisplayLayer[rightTileCalc] & MD_SEA_EDGES) != 0) {
-                                    if (this->LuminesenceLayer[this->DAT_SomeTile] >= 4) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 104
-                                            + (this->RandomLayer[this->DAT_SomeTile] & 7);
+                                    if (this->LuminesenceLayer[this->scanTile] >= 4) {
+                                        this->GfxLayer[this->scanTile]
+                                            = GMFirstPictureIndex[12] + 104 + (this->RandomLayer[this->scanTile] & 7);
                                     } else {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 96
-                                            + (this->RandomLayer[this->DAT_SomeTile] & 7);
+                                        this->GfxLayer[this->scanTile]
+                                            = GMFirstPictureIndex[12] + 96 + (this->RandomLayer[this->scanTile] & 7);
                                     }
                                 }
-                                leftTile8 = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                leftTile8 = this->scanTile
+                                    + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                         + (this->screenSouthEastDirection + 1) % CD_UPPER_LIMIT];
-                                rightTileCalc = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                rightTileCalc = this->scanTile
+                                    + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                         + (this->screenSouthEastDirection + 3) % CD_UPPER_LIMIT];
                                 if (((this->LogicLayer[leftTile8] | this->LogicLayer[rightTileCalc]) & L_SEA) == 0
                                     && (this->MiscDisplayLayer[leftTile8] & MD_SEA_EDGES) != 0
                                     && (this->MiscDisplayLayer[rightTileCalc] & MD_SEA_EDGES) != 0) {
-                                    if ((this->DAT_SomeY & 1) != 0) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 311;
+                                    if ((this->scanTileY & 1) != 0) {
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 311;
                                     } else {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 312;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 312;
                                     }
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_EDGES;
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_SEA_EDGES;
                                 }
-                                leftTile8 = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                leftTile8 = this->scanTile
+                                    + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                         + (this->screenSouthEastDirection + 5) % CD_UPPER_LIMIT];
-                                rightTileCalc = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                rightTileCalc = this->scanTile
+                                    + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                         + (this->screenSouthEastDirection + 7) % CD_UPPER_LIMIT];
                                 if (((this->LogicLayer[leftTile8] | this->LogicLayer[rightTileCalc]) & L_SEA) == 0
                                     && (this->MiscDisplayLayer[leftTile8] & MD_SEA_EDGES) != 0
                                     && (this->MiscDisplayLayer[rightTileCalc] & MD_SEA_EDGES) != 0) {
-                                    if ((this->DAT_SomeY & 1) != 0) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 313;
+                                    if ((this->scanTileY & 1) != 0) {
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 313;
                                     } else {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[12] + 314;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 314;
                                     }
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_EDGES;
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_SEA_EDGES;
                                 }
-                                leftTile8 = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                leftTile8 = this->scanTile
+                                    + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                         + (this->screenSouthEastDirection + 3) % CD_UPPER_LIMIT];
-                                rightTileCalc = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                rightTileCalc = this->scanTile
+                                    + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                         + (this->screenSouthEastDirection + 5) % CD_UPPER_LIMIT];
                                 if (((this->LogicLayer[leftTile8] | this->LogicLayer[rightTileCalc]) & L_SEA) == 0
                                     && (this->MiscDisplayLayer[leftTile8] & MD_SEA_EDGES) != 0
                                     && (this->MiscDisplayLayer[rightTileCalc] & MD_SEA_EDGES) != 0) {
-                                    this->GfxLayer[this->DAT_SomeTile]
-                                        = GMFirstPictureIndex[12] + 303 + this->DAT_SomeY % 8;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_EDGES;
+                                    this->GfxLayer[this->scanTile]
+                                        = GMFirstPictureIndex[12] + 303 + this->scanTileY % 8;
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_SEA_EDGES;
                                 }
                             }
                         }
@@ -720,34 +718,34 @@ namespace Map {
                 }
             }
         }
-        rotationNew = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
-        for (blockRowVal = this->someIndex; blockRowVal <= this->someLimit; blockRowVal++) {
-            for (blockColumnRef = this->someYLike; blockColumnRef <= this->someYLikeLimit; blockColumnRef++) {
+        rotationNew = DAT_PathFindingState.dirtyMinY % MC_MAP_SECTOR_SIZE;
+        for (blockRowVal = this->dirtySectionMinRow; blockRowVal <= this->dirtySectionMaxRow; blockRowVal++) {
+            for (blockColumnRef = this->dirtySectionMinColumn; blockColumnRef <= this->dirtySectionMaxColumn;
+                blockColumnRef++) {
                 if (DAT_TileMapState.mapping40x40[blockRowVal][blockColumnRef] != 0) {
                     for (subRow2 = rotationNew, rotationNew = 0; subRow2 < MC_MAP_SECTOR_SIZE; subRow2++) {
-                        for (subColumnId = 0, this->DAT_SomeY = blockRowVal * MC_MAP_SECTOR_SIZE + subRow2,
-                            this->DAT_SomeX = blockColumnRef * MC_MAP_SECTOR_SIZE;
-                            subColumnId < MC_MAP_SECTOR_SIZE; subColumnId++, this->DAT_SomeX++) {
-                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
+                        for (subColumnId = 0, this->scanTileY = blockRowVal * MC_MAP_SECTOR_SIZE + subRow2,
+                            this->scanTileX = blockColumnRef * MC_MAP_SECTOR_SIZE;
+                            subColumnId < MC_MAP_SECTOR_SIZE; subColumnId++, this->scanTileX++) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->scanTileX, this->scanTileY) == FALSE) {
                                 continue;
                             }
-                            this->DAT_SomeTile
-                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
-                            if ((this->LogicLayer[this->DAT_SomeTile] & L_SEA) == 0) {
+                            this->scanTile
+                                = DAT_ViewportRenderState.translateXYToTile(this->scanTileX, this->scanTileY);
+                            if ((this->LogicLayer[this->scanTile] & L_SEA) == 0) {
                                 continue;
                             }
-                            if (this->ChangedLayer[this->DAT_SomeTile] == 0) {
+                            if (this->ChangedLayer[this->scanTile] == 0) {
                                 continue;
                             }
-                            if ((this->LogicLayer[this->DAT_SomeTile]
-                                    & (L_BORDER | L_BORDER_EDGE | L_KEEP_NON_MANOR_HOUSE))
+                            if ((this->LogicLayer[this->scanTile] & (L_BORDER | L_BORDER_EDGE | L_KEEP_NON_MANOR_HOUSE))
                                 != 0) {
                                 continue;
                             }
-                            if (this->BuildingLayer[this->DAT_SomeTile] != 0) {
+                            if (this->BuildingLayer[this->scanTile] != 0) {
                                 continue;
                             }
-                            if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_CLIFF) != 0) {
+                            if ((this->MiscDisplayLayer[this->scanTile] & MD_SEA_CLIFF) != 0) {
                             } else {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_MISC_8(m2, MD_SEA_UNNAMED_0x80)
                                 wallMaskId = this->bitFlag;
@@ -755,9 +753,9 @@ namespace Map {
                                 this->bitFlag &= ~wallMaskId;
                                 this->bitFlag &= NM_NORTH | NM_NORTHEAST | NM_EAST | NM_WEST | NM_NORTHWEST;
                                 if (this->bitFlag != 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[166] + 1488;
-                                    this->PillarGFXLayer[this->DAT_SomeTile] = GM_FIRST_PICTURE_INDEX(9);
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_UNNAMED_0x80;
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[166] + 1488;
+                                    this->PillarGFXLayer[this->scanTile] = GM_FIRST_PICTURE_INDEX(9);
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_SEA_UNNAMED_0x80;
                                 }
                             }
                         }
@@ -765,37 +763,38 @@ namespace Map {
                 }
             }
         }
-        rotationNew = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
-        for (blockRowVal = this->someIndex; blockRowVal <= this->someLimit; blockRowVal++) {
-            for (blockColumnRef = this->someYLike; blockColumnRef <= this->someYLikeLimit; blockColumnRef++) {
+        rotationNew = DAT_PathFindingState.dirtyMinY % MC_MAP_SECTOR_SIZE;
+        for (blockRowVal = this->dirtySectionMinRow; blockRowVal <= this->dirtySectionMaxRow; blockRowVal++) {
+            for (blockColumnRef = this->dirtySectionMinColumn; blockColumnRef <= this->dirtySectionMaxColumn;
+                blockColumnRef++) {
                 if (DAT_TileMapState.mapping40x40[blockRowVal][blockColumnRef] != 0) {
                     for (subRow2 = rotationNew, rotationNew = 0; subRow2 < MC_MAP_SECTOR_SIZE; subRow2++) {
-                        for (subColumnId = 0, this->DAT_SomeY = blockRowVal * MC_MAP_SECTOR_SIZE + subRow2,
-                            this->DAT_SomeX = blockColumnRef * MC_MAP_SECTOR_SIZE;
-                            subColumnId < MC_MAP_SECTOR_SIZE; subColumnId++, this->DAT_SomeX++) {
-                            if (DAT_ViewportRenderState.xyAreValid(this->DAT_SomeX, this->DAT_SomeY) == FALSE) {
+                        for (subColumnId = 0, this->scanTileY = blockRowVal * MC_MAP_SECTOR_SIZE + subRow2,
+                            this->scanTileX = blockColumnRef * MC_MAP_SECTOR_SIZE;
+                            subColumnId < MC_MAP_SECTOR_SIZE; subColumnId++, this->scanTileX++) {
+                            if (DAT_ViewportRenderState.xyAreValid(this->scanTileX, this->scanTileY) == FALSE) {
                                 continue;
                             }
-                            this->DAT_SomeTile
-                                = DAT_ViewportRenderState.translateXYToTile(this->DAT_SomeX, this->DAT_SomeY);
-                            if ((this->LogicLayer[this->DAT_SomeTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
+                            this->scanTile
+                                = DAT_ViewportRenderState.translateXYToTile(this->scanTileX, this->scanTileY);
+                            if ((this->LogicLayer[this->scanTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                                 continue;
                             }
-                            if (this->ChangedLayer[this->DAT_SomeTile] == 0) {
+                            if (this->ChangedLayer[this->scanTile] == 0) {
                                 continue;
                             }
                             // -= 1, not --: the decrement compiles to different code here
-                            this->ChangedLayer[this->DAT_SomeTile] -= 1;
-                            tileXTmp = this->DAT_SomeX;
-                            if ((this->LogicLayer[this->DAT_SomeTile] & L_SEA) != 0) {
-                                this->Logic2Layer[this->DAT_SomeTile] &= ~L2_PLATEAU_HIGH;
+                            this->ChangedLayer[this->scanTile] -= 1;
+                            tileXTmp = this->scanTileX;
+                            if ((this->LogicLayer[this->scanTile] & L_SEA) != 0) {
+                                this->Logic2Layer[this->scanTile] &= ~L2_PLATEAU_HIGH;
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_4(sea1, L_RIVER)
                                 if (this->bitFlag != 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 764;
-                                    this->Logic2Layer[this->DAT_SomeTile] |= L2_PLATEAU_HIGH;
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 764;
+                                    this->Logic2Layer[this->scanTile] |= L2_PLATEAU_HIGH;
                                     continue;
                                 }
-                                if ((this->MiscDisplayLayer[this->DAT_SomeTile] & (MD_SEA_CLIFF | MD_SEA_UNNAMED_0x80))
+                                if ((this->MiscDisplayLayer[this->scanTile] & (MD_SEA_CLIFF | MD_SEA_UNNAMED_0x80))
                                     != 0) {
                                 } else {
                                     MACRO_NEIGHBOUR_FLAGS_GLOBAL_MISC_8(sea2, MD_SEA_CLIFF)
@@ -804,27 +803,25 @@ namespace Map {
                                     this->bitFlag &= ~seaMask_;
                                     this->bitFlag &= NM_NORTH | NM_NORTHEAST | NM_EAST | NM_WEST | NM_NORTHWEST;
                                     if (this->bitFlag != 0) {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[166] + 1476;
-                                        this->PillarGFXLayer[this->DAT_SomeTile] = GM_FIRST_PICTURE_INDEX(9);
-                                        this->MiscDisplayLayer[this->DAT_SomeTile]
-                                            |= (MD_SEA_CLIFF | MD_SEA_UNNAMED_0x80);
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[166] + 1476;
+                                        this->PillarGFXLayer[this->scanTile] = GM_FIRST_PICTURE_INDEX(9);
+                                        this->MiscDisplayLayer[this->scanTile] |= (MD_SEA_CLIFF | MD_SEA_UNNAMED_0x80);
                                     }
                                 }
-                                if (this->LuminesenceLayer[this->DAT_SomeTile] > 2) {
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] &= ~MD_SEA_CLIFF;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] &= ~MD_SEA_UNNAMED_0x80;
+                                if (this->LuminesenceLayer[this->scanTile] > 2) {
+                                    this->MiscDisplayLayer[this->scanTile] &= ~MD_SEA_CLIFF;
+                                    this->MiscDisplayLayer[this->scanTile] &= ~MD_SEA_UNNAMED_0x80;
                                 }
-                                shadeLevelRef = this->LuminesenceLayer[this->DAT_SomeTile] - 2;
+                                shadeLevelRef = this->LuminesenceLayer[this->scanTile] - 2;
                                 if (shadeLevelRef < 0) {
                                     shadeLevelRef = 0;
                                 }
-                                if ((this->MiscDisplayLayer[this->DAT_SomeTile] & (MD_SEA_CLIFF | MD_SEA_UNNAMED_0x80))
+                                if ((this->MiscDisplayLayer[this->scanTile] & (MD_SEA_CLIFF | MD_SEA_UNNAMED_0x80))
                                     != 0) {
-                                } else if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_SHORE) != 0) {
+                                } else if ((this->MiscDisplayLayer[this->scanTile] & MD_SEA_SHORE) != 0) {
                                     pathModulusWork = 2;
-                                    pathLowPos = this->CertainPathLayer[this->DAT_SomeTile] & NM_ALL;
-                                    pathHighMaskCur
-                                        = this->CertainPathLayer[this->DAT_SomeTile] >> CD_UPPER_LIMIT & NM_ALL;
+                                    pathLowPos = this->CertainPathLayer[this->scanTile] & NM_ALL;
+                                    pathHighMaskCur = this->CertainPathLayer[this->scanTile] >> CD_UPPER_LIMIT & NM_ALL;
                                     pathSymmetricNow = FALSE;
                                     if (pathLowPos == pathHighMaskCur) {
                                         pathSymmetricNow = TRUE;
@@ -910,12 +907,11 @@ namespace Map {
                                         }
                                         pathModulusWork = 1;
                                     }
-                                    pathOffsetVal
-                                        = this->RandomLayer[this->DAT_SomeTile] % pathModulusWork + pathOffsetVal;
+                                    pathOffsetVal = this->RandomLayer[this->scanTile] % pathModulusWork + pathOffsetVal;
                                     if (!pathSymmetricNow) {
                                         pathOffsetVal += 102;
                                     }
-                                    this->GfxLayer[this->DAT_SomeTile]
+                                    this->GfxLayer[this->scanTile]
                                         = GMFirstPictureIndex[166] + (pathOffsetVal + 43) + shadeLevelRef * 246 - 1;
                                 } else {
                                     MACRO_NEIGHBOUR_FLAGS_GLOBAL_MISC_8(sea4, MD_SEA_SHORE)
@@ -1004,27 +1000,26 @@ namespace Map {
                                             edgeModulusWork = 1;
                                         }
                                         edgeOffsetId
-                                            = this->RandomLayer[this->DAT_SomeTile] % edgeModulusWork + edgeOffsetId;
-                                        this->GfxLayer[this->DAT_SomeTile]
+                                            = this->RandomLayer[this->scanTile] % edgeModulusWork + edgeOffsetId;
+                                        this->GfxLayer[this->scanTile]
                                             = GMFirstPictureIndex[166] + (edgeOffsetId + 9) + shadeLevelRef * 246 - 1;
-                                        this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_SHORE_EDGE;
+                                        this->MiscDisplayLayer[this->scanTile] |= MD_SEA_SHORE_EDGE;
                                     }
                                 }
-                                if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_EDGES) == 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = (this->RandomLayer[this->DAT_SomeTile] & 7)
+                                if ((this->MiscDisplayLayer[this->scanTile] & MD_SEA_EDGES) == 0) {
+                                    this->GfxLayer[this->scanTile] = (this->RandomLayer[this->scanTile] & 7)
                                         + GMFirstPictureIndex[166] + shadeLevelRef * 246;
-                                    this->PillarGFXLayer[this->DAT_SomeTile] = GM_FIRST_PICTURE_INDEX(9);
+                                    this->PillarGFXLayer[this->scanTile] = GM_FIRST_PICTURE_INDEX(9);
                                 }
                                 continue;
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_RIVER) != 0) {
-                                this->Logic2Layer[this->DAT_SomeTile] &= ~L2_PLATEAU_HIGH;
+                            } else if ((this->LogicLayer[this->scanTile] & L_RIVER) != 0) {
+                                this->Logic2Layer[this->scanTile] &= ~L2_PLATEAU_HIGH;
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_4(riv1, L_SEA)
                                 if (this->bitFlag != 0) {
-                                    this->Logic2Layer[this->DAT_SomeTile] |= L2_PLATEAU_HIGH;
-                                    if ((this->Logic2Layer[this->DAT_SomeTile] & L2_BEACH) != 0) {
-                                        this->Logic2Layer[this->DAT_SomeTile] &= ~L2_BEACH;
-                                        this->WallGFXLayer[this->DAT_SomeTile]
-                                            = this->RandomLayer[this->DAT_SomeTile] & 7;
+                                    this->Logic2Layer[this->scanTile] |= L2_PLATEAU_HIGH;
+                                    if ((this->Logic2Layer[this->scanTile] & L2_BEACH) != 0) {
+                                        this->Logic2Layer[this->scanTile] &= ~L2_BEACH;
+                                        this->WallGFXLayer[this->scanTile] = this->RandomLayer[this->scanTile] & 7;
                                     }
                                 }
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_4(
@@ -1046,89 +1041,86 @@ namespace Map {
                                 } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
                                     this->bitFlag = DAT_DirectionAlgorithmState.rotateByteLeft(this->bitFlag, 6);
                                 }
-                                this->propagateCliffEdgeFlagFromNeighbor(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
-                                if (this->Logic2Layer[this->DAT_SomeTile] == 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 532
-                                        + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                        + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                this->propagateCliffEdgeFlagFromNeighbor(this->scanTile, tileXTmp, this->scanTileY);
+                                if (this->Logic2Layer[this->scanTile] == 0) {
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 532
+                                        + this->LuminesenceLayer[this->scanTile] * 4
+                                        + (this->RandomLayer[this->scanTile] & 3);
                                     // the last TerrainFlagGraphicLookup entry is zero padding
                                     for (local_14_f = 0;
                                         local_14_f < countof(DAT_TerrainDefinedData.TerrainFlagGraphicLookup) - 1;
                                         local_14_f++) {
-                                        if (DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f].unk1
+                                        if (DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f].neighbourMask
                                             == this->bitFlag) {
                                             MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_4(riv4, L_FORD)
                                             if (local_14_f < 4) {
                                                 if (this->bitFlag == 0) {
-                                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 564
-                                                        + this->LuminesenceLayer[this->DAT_SomeTile] * 4
+                                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 564
+                                                        + this->LuminesenceLayer[this->scanTile] * 4
                                                         + DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f]
-                                                              .unk2;
+                                                              .frameOffset;
                                                 } else {
-                                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 732
-                                                        + this->LuminesenceLayer[this->DAT_SomeTile] * 4
+                                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 732
+                                                        + this->LuminesenceLayer[this->scanTile] * 4
                                                         + DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f]
-                                                              .unk2;
+                                                              .frameOffset;
                                                 }
                                             } else if (this->bitFlag != 0) {
                                             } else if (local_14_f == 4) {
-                                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 596
-                                                    + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                                    + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 596
+                                                    + this->LuminesenceLayer[this->scanTile] * 4
+                                                    + (this->RandomLayer[this->scanTile] & 3);
                                             } else if (local_14_f == 5) {
-                                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 628
-                                                    + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                                    + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 628
+                                                    + this->LuminesenceLayer[this->scanTile] * 4
+                                                    + (this->RandomLayer[this->scanTile] & 3);
                                             } else if (local_14_f == 6) {
-                                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 660
-                                                    + this->LuminesenceLayer[this->DAT_SomeTile];
+                                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 660
+                                                    + this->LuminesenceLayer[this->scanTile];
                                             }
                                             break;
                                         }
                                     }
                                 }
-                                if ((this->Logic2Layer[this->DAT_SomeTile] & L2_BEACH) != 0) {
-                                    bankBase_ = (this->WallGFXLayer[this->DAT_SomeTile] & 8) * 8 + 909;
+                                if ((this->Logic2Layer[this->scanTile] & L2_BEACH) != 0) {
+                                    bankBase_ = (this->WallGFXLayer[this->scanTile] & 8) * 8 + 909;
                                     switch (this->mapOrientation) {
                                     case OpenSHC::Map::Enums::MO_NORTH:
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + bankBase_
-                                            + ((this->WallGFXLayer[this->DAT_SomeTile] & 0x3e0) >> 5) * 8 - 1;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + bankBase_
+                                            + ((this->WallGFXLayer[this->scanTile] & 0x3e0) >> 5) * 8 - 1;
                                         break;
                                     case OpenSHC::Map::Enums::MO_EAST:
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + bankBase_
-                                            + (((this->WallGFXLayer[this->DAT_SomeTile] & 0x3e0) >> 5)
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + bankBase_
+                                            + (((this->WallGFXLayer[this->scanTile] & 0x3e0) >> 5)
                                                       - OpenSHC::Map::Enums::MO_EAST
                                                   & CD_UPPER_LIMIT - 1)
                                                 * 8
                                             - 1;
                                         break;
                                     case OpenSHC::Map::Enums::MO_SOUTH:
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + bankBase_
-                                            + (((this->WallGFXLayer[this->DAT_SomeTile] & 0x3e0) >> 5)
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + bankBase_
+                                            + (((this->WallGFXLayer[this->scanTile] & 0x3e0) >> 5)
                                                       - OpenSHC::Map::Enums::MO_SOUTH
                                                   & CD_UPPER_LIMIT - 1)
                                                 * 8
                                             - 1;
                                         break;
                                     default:
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + bankBase_
-                                            + (((this->WallGFXLayer[this->DAT_SomeTile] & 0x3e0) >> 5)
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + bankBase_
+                                            + (((this->WallGFXLayer[this->scanTile] & 0x3e0) >> 5)
                                                       - OpenSHC::Map::Enums::MO_WEST
                                                   & CD_UPPER_LIMIT - 1)
                                                 * 8
                                             - 1;
                                     }
                                 }
-                                if ((this->Logic2Layer[this->DAT_SomeTile]
-                                        & (L2_OASIS_GRASS | L2_STONES_OR_DRIVEN_SANDUnk))
-                                    != 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 764;
-                                } else if ((this->Logic2Layer[this->DAT_SomeTile] & (L2_PLATEAU_HIGH | L2_THICK_SCRUB))
+                                if ((this->Logic2Layer[this->scanTile] & (L2_OASIS_GRASS | L2_STONES_OR_DUNES)) != 0) {
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 764;
+                                } else if ((this->Logic2Layer[this->scanTile] & (L2_PLATEAU_HIGH | L2_THICK_SCRUB))
                                     != 0) {
                                     MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(riv5, L_SEA)
                                     riverMaskA = this->bitFlag;
-                                    MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_8(
-                                        riv6, L2_OASIS_GRASS OR L2_STONES_OR_DRIVEN_SANDUnk)
+                                    MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_8(riv6, L2_OASIS_GRASS OR L2_STONES_OR_DUNES)
                                     this->bitFlag |= riverMaskA;
                                     bankDirection = -1;
                                     if (this->bitFlag != 0) {
@@ -1194,26 +1186,26 @@ namespace Map {
                                             bankDirection = CD_EAST;
                                         }
                                         if (bankDirection == -1) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 532
-                                                + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 3);
-                                            this->Logic2Layer[this->DAT_SomeTile] &= ~L2_THICK_SCRUB;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 532
+                                                + this->LuminesenceLayer[this->scanTile] * 4
+                                                + (this->RandomLayer[this->scanTile] & 3);
+                                            this->Logic2Layer[this->scanTile] &= ~L2_THICK_SCRUB;
                                         } else {
                                             bankDirection = (bankDirection - this->mapOrientation + CD_UPPER_LIMIT)
                                                 % CD_UPPER_LIMIT;
-                                            this->GfxLayer[this->DAT_SomeTile]
+                                            this->GfxLayer[this->scanTile]
                                                 = GMFirstPictureIndex[5] + bankDirection * 16 + 780;
                                         }
                                     } else {
                                         MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(riv7, L_RIVER)
                                         if (this->bitFlag != 0) {
-                                            tileHeightAt = this->HeightLayer[this->DAT_SomeTile];
+                                            tileHeightAt = this->HeightLayer[this->scanTile];
                                             for (local_14_f = 0;
                                                 local_14_f < countof(DAT_TerrainDefinedData.field_0x370c);
                                                 local_14_f++) {
                                                 if ((this->bitFlag & 1 << local_14_f) != 0) {
-                                                    lowerTileIndex = this->DAT_SomeTile
-                                                        + this->directionTranslationMatrix[0][this->DAT_SomeY
+                                                    lowerTileIndex = this->scanTile
+                                                        + this->directionTranslationMatrix[0][this->scanTileY
                                                                 * CD_UPPER_LIMIT
                                                             + DAT_TerrainDefinedData.field_0x370c[local_14_f]];
                                                     if (this->HeightLayer[lowerTileIndex] <= tileHeightAt) {
@@ -1285,25 +1277,25 @@ namespace Map {
                                                 }
                                                 bankDirection = (bankDirection - this->mapOrientation + CD_UPPER_LIMIT)
                                                     % CD_UPPER_LIMIT;
-                                                this->GfxLayer[this->DAT_SomeTile]
+                                                this->GfxLayer[this->scanTile]
                                                     = GMFirstPictureIndex[5] + bankDirection * 16 + 780;
                                             }
                                         }
                                         if (bankDirection == -1) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 532
-                                                + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 3);
-                                            this->Logic2Layer[this->DAT_SomeTile] &= ~L2_THICK_SCRUB;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 532
+                                                + this->LuminesenceLayer[this->scanTile] * 4
+                                                + (this->RandomLayer[this->scanTile] & 3);
+                                            this->Logic2Layer[this->scanTile] &= ~L2_THICK_SCRUB;
                                         }
                                     }
-                                } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_SCRUB) != 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 1036;
-                                } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_EARTH_AND_STONES) != 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 1044;
-                                } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_PLATEAU_MEDIUM) != 0) {
-                                    this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 1052;
+                                } else if ((this->Logic2Layer[this->scanTile] & L2_SCRUB) != 0) {
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 1036;
+                                } else if ((this->Logic2Layer[this->scanTile] & L2_EARTH_AND_STONES) != 0) {
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 1044;
+                                } else if ((this->Logic2Layer[this->scanTile] & L2_PLATEAU_MEDIUM) != 0) {
+                                    this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 1052;
                                 }
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_FORD) != 0) {
+                            } else if ((this->LogicLayer[this->scanTile] & L_FORD) != 0) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_4(ford1, L_RIVER OR L_FORD)
                                 this->bitFlag = ~this->bitFlag;
                                 this->bitFlag &= NM_CARDINALS;
@@ -1321,92 +1313,93 @@ namespace Map {
                                 } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
                                     this->bitFlag = DAT_DirectionAlgorithmState.rotateByteLeft(this->bitFlag, 6);
                                 }
-                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 668
-                                    + this->LuminesenceLayer[this->DAT_SomeTile] * 8
-                                    + (this->RandomLayer[this->DAT_SomeTile] & 7);
+                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 668
+                                    + this->LuminesenceLayer[this->scanTile] * 8
+                                    + (this->RandomLayer[this->scanTile] & 7);
                                 // the last TerrainFlagGraphicLookup entry is zero padding
                                 for (local_14_f = 0;
                                     local_14_f < countof(DAT_TerrainDefinedData.TerrainFlagGraphicLookup) - 1;
                                     local_14_f++) {
-                                    if (DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f].unk1
+                                    if (DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f].neighbourMask
                                         == this->bitFlag) {
                                         if (local_14_f < 4) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 564
-                                                + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                                + DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f].unk2;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 564
+                                                + this->LuminesenceLayer[this->scanTile] * 4
+                                                + DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f]
+                                                      .frameOffset;
                                         } else if (local_14_f == 4) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 596
-                                                + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 596
+                                                + this->LuminesenceLayer[this->scanTile] * 4
+                                                + (this->RandomLayer[this->scanTile] & 3);
                                         } else if (local_14_f == 5) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 628
-                                                + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 628
+                                                + this->LuminesenceLayer[this->scanTile] * 4
+                                                + (this->RandomLayer[this->scanTile] & 3);
                                         } else if (local_14_f == 6) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 660
-                                                + this->LuminesenceLayer[this->DAT_SomeTile];
+                                            this->GfxLayer[this->scanTile]
+                                                = GMFirstPictureIndex[5] + 660 + this->LuminesenceLayer[this->scanTile];
                                         }
                                         break;
                                     }
                                 }
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_PLAIN2_AND_PITCH) != 0) {
-                                this->MiscDisplayLayer[this->DAT_SomeTile] &= ~MD_RUBBLE_EDGEUnk;
-                                ditchIDCur = this->getPitchDitchIDForTile(this->DAT_SomeTile);
+                            } else if ((this->LogicLayer[this->scanTile] & L_PLAIN2_AND_PITCH) != 0) {
+                                this->MiscDisplayLayer[this->scanTile] &= ~MD_RUBBLE_EDGE;
+                                ditchIDCur = this->getPitchDitchIDForTile(this->scanTile);
                                 if (ditchIDCur != 0) {
                                     if (this->pitchDitches[ditchIDCur].state < 2
                                         && DAT_GameState.isSameTeam(this->pitchDitches[ditchIDCur].owner,
                                                DAT_GameSynchronyState.currentPlayerSlotID)
                                             == FALSE
                                         && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR) {
-                                        if ((this->LogicLayer[this->DAT_SomeTile] & L_DEFAULT_EARTH_OR_TEXTURE) != 0) {
-                                            this->GfxLayer[this->DAT_SomeTile] = 0;
+                                        if ((this->LogicLayer[this->scanTile] & L_DEFAULT_EARTH_OR_TEXTURE) != 0) {
+                                            this->GfxLayer[this->scanTile] = 0;
                                             continue;
                                         } else {
                                             goto plainTerrain;
                                         }
                                     }
                                     rampRotation
-                                        = this->computeClimbRampRotation(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
-                                    this->PillarGFXLayer[this->DAT_SomeTile]
+                                        = this->computeClimbRampRotation(this->scanTile, tileXTmp, this->scanTileY);
+                                    this->PillarGFXLayer[this->scanTile]
                                         = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
-                                    this->GfxLayer[this->DAT_SomeTile]
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                    this->GfxLayer[this->scanTile]
                                         = (this->pitchDitches[ditchIDCur].rng & 7) + GMFirstPictureIndex[140];
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_RUBBLE_EDGEUnk;
-                                    if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_UNNAMED_0x80) != 0) {
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_RUBBLE_EDGE;
+                                    if ((this->MiscDisplayLayer[this->scanTile] & MD_SEA_UNNAMED_0x80) != 0) {
                                         goto wallAlpha;
                                     }
                                     continue;
                                 }
                                 goto plainTerrain;
-                            } else if (this->BuildingLayer[this->DAT_SomeTile] != 0) {
-                                buildingIDTmp = this->BuildingLayer[this->DAT_SomeTile];
+                            } else if (this->BuildingLayer[this->scanTile] != 0) {
+                                buildingIDTmp = this->BuildingLayer[this->scanTile];
                                 if (DAT_BuildingsState.buildings[buildingIDTmp].buildingType
                                     == OpenSHC::Map::Buildings::BT_STOCKPILE) {
                                     this->wallCornerRotation = this->computeWallCornerRenderRotation(tileXTmp);
-                                    this->WallGFXLayer[this->DAT_SomeTile]
+                                    this->WallGFXLayer[this->scanTile]
                                         = GMFirstPictureIndex[10] + this->wallCornerRotation - 1;
                                 }
                                 rampRotation
-                                    = this->computeClimbRampRotation(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
+                                    = this->computeClimbRampRotation(this->scanTile, tileXTmp, this->scanTileY);
                                 switch (DAT_BuildingsState.buildings[buildingIDTmp].buildingType) {
                                 case OpenSHC::Map::Buildings::BT_FIREBALLISTA:
                                 case OpenSHC::Map::Buildings::BT_CATAPULT:
                                 case OpenSHC::Map::Buildings::BT_TREBUCHET:
-                                case OpenSHC::Map::Buildings::BT_BATTERINGRAM:
-                                case OpenSHC::Map::Buildings::BT_SIEGETOWER:
+                                case OpenSHC::Map::Buildings::BT_SIEGE_TOWER:
+                                case OpenSHC::Map::Buildings::BT_BATTERING_RAM:
                                 case OpenSHC::Map::Buildings::BT_SHIELD:
                                     if (rampRotation == 0) {
-                                        heightPicture_ = (this->HeightLayer[this->DAT_SomeTile] / 8 - 1) * 64 + 1;
-                                        this->PillarGFXLayer[this->DAT_SomeTile] = (heightPicture_ - 1) / 2
-                                            + GMFirstPictureIndex[3] + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                            + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                        heightPicture_ = (this->HeightLayer[this->scanTile] / 8 - 1) * 64 + 1;
+                                        this->PillarGFXLayer[this->scanTile] = (heightPicture_ - 1) / 2
+                                            + GMFirstPictureIndex[3] + this->LuminesenceLayer[this->scanTile] * 4
+                                            + (this->RandomLayer[this->scanTile] & 3);
                                         break;
                                     }
                                 default:
-                                    this->PillarGFXLayer[this->DAT_SomeTile]
+                                    this->PillarGFXLayer[this->scanTile]
                                         = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 }
                                 if (DAT_BuildingsState.buildings[buildingIDTmp].buildingType
                                         == OpenSHC::Map::Buildings::BT_KILLINGPIT
@@ -1415,8 +1408,8 @@ namespace Map {
                                            DAT_GameSynchronyState.currentPlayerSlotID)
                                         == FALSE
                                     && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR) {
-                                    if ((this->LogicLayer[this->DAT_SomeTile] & L_DEFAULT_EARTH_OR_TEXTURE) != 0) {
-                                        this->GfxLayer[this->DAT_SomeTile] = 0;
+                                    if ((this->LogicLayer[this->scanTile] & L_DEFAULT_EARTH_OR_TEXTURE) != 0) {
+                                        this->GfxLayer[this->scanTile] = 0;
                                         continue;
                                     }
                                     goto plainTerrain;
@@ -1426,117 +1419,117 @@ namespace Map {
                                     goto plainTerrain;
                                 }
                                 if (DAT_BuildingsState.buildings[buildingIDTmp].currentTilePositionAdjusted
-                                    != this->DAT_SomeTile) {
+                                    != this->scanTile) {
                                     continue;
                                 }
                                 this->updateBuildingGraphicsLayer(buildingIDTmp);
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                                buildingIDTmp = this->BuildingLayer[this->DAT_SomeTile];
+                            } else if ((this->LogicLayer[this->scanTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+                                buildingIDTmp = this->BuildingLayer[this->scanTile];
                                 if (DAT_BuildingsState.buildings[buildingIDTmp].currentTilePositionAdjusted
-                                    != this->DAT_SomeTile) {
+                                    != this->scanTile) {
                                     continue;
                                 }
                                 this->updateBuildingGraphicsLayer(buildingIDTmp);
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_ROCKY) != 0
-                                && (this->LogicLayer[this->DAT_SomeTile] & L_WALL_OR_GATEHOUSE) == 0) {
+                            } else if ((this->LogicLayer[this->scanTile] & L_ROCKY) != 0
+                                && (this->LogicLayer[this->scanTile] & L_WALL_OR_GATEHOUSE) == 0) {
                                 rampRotation
-                                    = this->computeClimbRampRotation(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
-                                this->PillarGFXLayer[this->DAT_SomeTile]
+                                    = this->computeClimbRampRotation(this->scanTile, tileXTmp, this->scanTileY);
+                                this->PillarGFXLayer[this->scanTile]
                                     = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
-                                rockIndexId = this->OrganismLayer[this->DAT_SomeTile];
+                                this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                rockIndexId = this->OrganismLayer[this->scanTile];
                                 if (rockIndexId >= 2000) {
                                     rockIndexId -= 2000;
-                                    if (DAT_LandscapeState.rocks[rockIndexId].tile != this->DAT_SomeTile) {
+                                    if (DAT_LandscapeState.rocks[rockIndexId].tile != this->scanTile) {
                                         continue;
                                     }
                                     this->applyRockGraphicsToFootprint(rockIndexId);
                                     continue;
                                 }
-                                this->wallCornerRotation = this->RandomLayer[this->DAT_SomeTile] & 7;
-                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[56]
-                                    + this->LuminesenceLayer[this->DAT_SomeTile] * 8 + this->wallCornerRotation;
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_BOULDERS) != 0) {
+                                this->wallCornerRotation = this->RandomLayer[this->scanTile] & 7;
+                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[56]
+                                    + this->LuminesenceLayer[this->scanTile] * 8 + this->wallCornerRotation;
+                            } else if ((this->LogicLayer[this->scanTile] & L_BOULDERS) != 0) {
                                 rampRotation
-                                    = this->computeClimbRampRotation(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
-                                this->PillarGFXLayer[this->DAT_SomeTile]
+                                    = this->computeClimbRampRotation(this->scanTile, tileXTmp, this->scanTileY);
+                                this->PillarGFXLayer[this->scanTile]
                                     = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
-                                this->wallCornerRotation = this->RandomLayer[this->DAT_SomeTile] & 0xf;
-                                if (this->LuminesenceLayer[this->DAT_SomeTile] >= 6) {
-                                    this->GfxLayer[this->DAT_SomeTile]
+                                this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                this->wallCornerRotation = this->RandomLayer[this->scanTile] & 0xf;
+                                if (this->LuminesenceLayer[this->scanTile] >= 6) {
+                                    this->GfxLayer[this->scanTile]
                                         = GMFirstPictureIndex[12] + 80 + this->wallCornerRotation;
                                 } else {
-                                    this->GfxLayer[this->DAT_SomeTile]
+                                    this->GfxLayer[this->scanTile]
                                         = GMFirstPictureIndex[12] + 64 + this->wallCornerRotation;
                                 }
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_PEBBLES) != 0) {
+                            } else if ((this->LogicLayer[this->scanTile] & L_PEBBLES) != 0) {
                                 rampRotation
-                                    = this->computeClimbRampRotation(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
-                                this->PillarGFXLayer[this->DAT_SomeTile]
+                                    = this->computeClimbRampRotation(this->scanTile, tileXTmp, this->scanTileY);
+                                this->PillarGFXLayer[this->scanTile]
                                     = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
-                                this->wallCornerRotation = this->RandomLayer[this->DAT_SomeTile] & 0xf;
-                                if (this->LuminesenceLayer[this->DAT_SomeTile] >= 6) {
-                                    this->GfxLayer[this->DAT_SomeTile]
+                                this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                this->wallCornerRotation = this->RandomLayer[this->scanTile] & 0xf;
+                                if (this->LuminesenceLayer[this->scanTile] >= 6) {
+                                    this->GfxLayer[this->scanTile]
                                         = GMFirstPictureIndex[12] + 48 + this->wallCornerRotation;
                                 } else {
-                                    this->GfxLayer[this->DAT_SomeTile]
+                                    this->GfxLayer[this->scanTile]
                                         = GMFirstPictureIndex[12] + 32 + this->wallCornerRotation;
                                 }
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_IRON) != 0) {
+                            } else if ((this->LogicLayer[this->scanTile] & L_IRON) != 0) {
                                 rampRotation
-                                    = this->computeClimbRampRotation(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
-                                this->PillarGFXLayer[this->DAT_SomeTile]
+                                    = this->computeClimbRampRotation(this->scanTile, tileXTmp, this->scanTileY);
+                                this->PillarGFXLayer[this->scanTile]
                                     = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
-                                this->wallCornerRotation = this->RandomLayer[this->DAT_SomeTile] & 0xf;
-                                this->GfxLayer[this->DAT_SomeTile]
+                                this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                this->wallCornerRotation = this->RandomLayer[this->scanTile] & 0xf;
+                                this->GfxLayer[this->scanTile]
                                     = GMFirstPictureIndex[12] + 238 + this->wallCornerRotation;
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_OIL) != 0) {
-                                this->PillarGFXLayer[this->DAT_SomeTile] = GM_FIRST_PICTURE_INDEX(9);
-                                this->wallCornerRotation = this->RandomLayer[this->DAT_SomeTile] & 7;
-                                this->GfxLayer[this->DAT_SomeTile]
+                            } else if ((this->LogicLayer[this->scanTile] & L_OIL) != 0) {
+                                this->PillarGFXLayer[this->scanTile] = GM_FIRST_PICTURE_INDEX(9);
+                                this->wallCornerRotation = this->RandomLayer[this->scanTile] & 7;
+                                this->GfxLayer[this->scanTile]
                                     = GMFirstPictureIndex[55] + 1064 + this->wallCornerRotation * 16;
                                 if (this->wallCornerRotation == 0) {
-                                    this->WallGFXLayer[this->DAT_SomeTile]
-                                        = (this->RandomLayer[this->DAT_SomeTile] + this->DAT_SomeX + this->DAT_SomeY)
+                                    this->WallGFXLayer[this->scanTile]
+                                        = (this->RandomLayer[this->scanTile] + this->scanTileX + this->scanTileY)
                                         & 0x1ff;
                                 } else if (this->wallCornerRotation == 1) {
-                                    this->WallGFXLayer[this->DAT_SomeTile]
-                                        = (this->RandomLayer[this->DAT_SomeTile] + this->DAT_SomeX + this->DAT_SomeY)
+                                    this->WallGFXLayer[this->scanTile]
+                                        = (this->RandomLayer[this->scanTile] + this->scanTileX + this->scanTileY)
                                         & 0x1ff;
                                 } else if (this->wallCornerRotation == 2) {
-                                    this->WallGFXLayer[this->DAT_SomeTile]
-                                        = (this->RandomLayer[this->DAT_SomeTile] + this->DAT_SomeX + this->DAT_SomeY)
+                                    this->WallGFXLayer[this->scanTile]
+                                        = (this->RandomLayer[this->scanTile] + this->scanTileX + this->scanTileY)
                                         & 0x7f;
                                 } else if (this->wallCornerRotation == 3) {
-                                    this->WallGFXLayer[this->DAT_SomeTile]
-                                        = (this->RandomLayer[this->DAT_SomeTile] + this->DAT_SomeX + this->DAT_SomeY)
+                                    this->WallGFXLayer[this->scanTile]
+                                        = (this->RandomLayer[this->scanTile] + this->scanTileX + this->scanTileY)
                                         & 0x7f;
                                 } else if (this->wallCornerRotation == 4) {
-                                    this->WallGFXLayer[this->DAT_SomeTile]
-                                        = (this->RandomLayer[this->DAT_SomeTile] + this->DAT_SomeX + this->DAT_SomeY)
+                                    this->WallGFXLayer[this->scanTile]
+                                        = (this->RandomLayer[this->scanTile] + this->scanTileX + this->scanTileY)
                                         & 0xff;
                                 } else if (this->wallCornerRotation == 5) {
-                                    this->WallGFXLayer[this->DAT_SomeTile]
-                                        = (this->RandomLayer[this->DAT_SomeTile] + this->DAT_SomeX + this->DAT_SomeY)
+                                    this->WallGFXLayer[this->scanTile]
+                                        = (this->RandomLayer[this->scanTile] + this->scanTileX + this->scanTileY)
                                         & 0xff;
                                 } else if (this->wallCornerRotation == 6) {
-                                    this->WallGFXLayer[this->DAT_SomeTile]
-                                        = (this->RandomLayer[this->DAT_SomeTile] + this->DAT_SomeX + this->DAT_SomeY)
+                                    this->WallGFXLayer[this->scanTile]
+                                        = (this->RandomLayer[this->scanTile] + this->scanTileX + this->scanTileY)
                                         & 0x7f;
                                 } else if (this->wallCornerRotation == 7) {
-                                    this->WallGFXLayer[this->DAT_SomeTile]
-                                        = (this->RandomLayer[this->DAT_SomeTile] + this->DAT_SomeX + this->DAT_SomeY)
+                                    this->WallGFXLayer[this->scanTile]
+                                        = (this->RandomLayer[this->scanTile] + this->scanTileX + this->scanTileY)
                                         & 0x7f;
                                 }
-                            } else if ((this->LogicLayer[this->DAT_SomeTile] & L_MOAT) != 0) {
+                            } else if ((this->LogicLayer[this->scanTile] & L_MOAT) != 0) {
                                 this->bitFlag = 0;
                                 for (moatDirectionValue = 0; moatDirectionValue < CD_UPPER_LIMIT;
                                     moatDirectionValue += 2) {
-                                    moatTile6 = this->DAT_SomeTile
-                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                    moatTile6 = this->scanTile
+                                        + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                             + moatDirectionValue];
                                     if ((this->LogicLayer[moatTile6] & L_MOAT) != 0) {
                                         this->bitFlag |= NM_NORTH >> moatDirectionValue;
@@ -1555,8 +1548,8 @@ namespace Map {
                                     this->bitFlag = 0;
                                     for (moatDirectionValue = 1; moatDirectionValue < CD_UPPER_LIMIT;
                                         moatDirectionValue += 2) {
-                                        moatTile6 = this->DAT_SomeTile
-                                            + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                        moatTile6 = this->scanTile
+                                            + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                                 + moatDirectionValue];
                                         if ((this->LogicLayer[moatTile6] & L_MOAT) != 0) {
                                             this->bitFlag |= NM_NORTH >> moatDirectionValue;
@@ -1581,194 +1574,194 @@ namespace Map {
                                 } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
                                     this->bitFlag = DAT_DirectionAlgorithmState.rotateByteLeft(this->bitFlag, 6);
                                 }
-                                this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 204
-                                    + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                    + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 204
+                                    + this->LuminesenceLayer[this->scanTile] * 4
+                                    + (this->RandomLayer[this->scanTile] & 3);
                                 // the last TerrainFlagGraphicLookup entry is zero padding
                                 for (local_14_f = 0;
                                     local_14_f < countof(DAT_TerrainDefinedData.TerrainFlagGraphicLookup) - 1;
                                     local_14_f++) {
-                                    if (DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f].unk1
+                                    if (DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f].neighbourMask
                                         == this->bitFlag) {
                                         if (local_14_f < 4) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 236
-                                                + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                                + DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f].unk2;
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 236
+                                                + this->LuminesenceLayer[this->scanTile] * 4
+                                                + DAT_TerrainDefinedData.TerrainFlagGraphicLookup[local_14_f]
+                                                      .frameOffset;
                                         } else if (local_14_f == 4) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 268
-                                                + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 268
+                                                + this->LuminesenceLayer[this->scanTile] * 4
+                                                + (this->RandomLayer[this->scanTile] & 3);
                                         } else if (local_14_f == 5) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 300
-                                                + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 300
+                                                + this->LuminesenceLayer[this->scanTile] * 4
+                                                + (this->RandomLayer[this->scanTile] & 3);
                                         } else if (local_14_f == 6) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[5] + 332
-                                                + this->LuminesenceLayer[this->DAT_SomeTile];
+                                            this->GfxLayer[this->scanTile]
+                                                = GMFirstPictureIndex[5] + 332 + this->LuminesenceLayer[this->scanTile];
                                         }
                                         break;
                                     }
                                 }
-                                if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_UNNAMED_0x80) != 0) {
+                                if ((this->MiscDisplayLayer[this->scanTile] & MD_SEA_UNNAMED_0x80) != 0) {
                                     goto wallAlpha;
                                 }
-                            } else if ((this->LogicLayer[this->DAT_SomeTile]
+                            } else if ((this->LogicLayer[this->scanTile]
                                            & (L_WALL_OR_GATEHOUSE | L_FARM_FIELD_WHEAT | L_FARM_FIELD_HOP
                                                | L_FARM_FIELD_APPLE | L_FARM_FIELD_DAIRY))
                                     == 0
-                                || (this->LogicLayer[this->DAT_SomeTile] & L_FARM_FIELD_APPLE) != 0) {
+                                || (this->LogicLayer[this->scanTile] & L_FARM_FIELD_APPLE) != 0) {
                                 alphaBaseCur = 0;
-                                if ((this->WallOwnerLayer[this->DAT_SomeTile] & WO_DAMAGED_WALL_GFXUnk) != 0) {
+                                if ((this->WallOwnerLayer[this->scanTile] & WO_DAMAGED_WALL_GFX) != 0) {
                                     alphaBaseCur = 45;
                                 }
-                                if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_UNNAMED_0x80) != 0) {
+                                if ((this->MiscDisplayLayer[this->scanTile] & MD_SEA_UNNAMED_0x80) != 0) {
                                 // the other wall cases jump into this alpha setup inside the sea-cliff test, as in the
                                 // original
                                 wallAlpha:
-                                    leftAlphaTileRef = this->DAT_SomeTile
-                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                    leftAlphaTileRef = this->scanTile
+                                        + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                             + (CD_UPPER_LIMIT + CD_SOUTHWEST - this->mapOrientation) % CD_UPPER_LIMIT];
-                                    rightAlphaTile = this->DAT_SomeTile
-                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                    rightAlphaTile = this->scanTile
+                                        + this->directionTranslationMatrix[0][this->scanTileY * CD_UPPER_LIMIT
                                             + (CD_UPPER_LIMIT + CD_NORTHEAST - this->mapOrientation) % CD_UPPER_LIMIT];
                                     if ((this->MiscDisplayLayer[leftAlphaTileRef] & MD_SEA_UNNAMED_0x80) != 0) {
                                         if ((this->MiscDisplayLayer[rightAlphaTile] & MD_SEA_UNNAMED_0x80) != 0) {
                                             if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH
                                                 || this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
-                                                this->AlphaGFXLayer[this->DAT_SomeTile]
-                                                    = 62 - this->DAT_SomeY % 8 + alphaBaseCur;
+                                                this->AlphaGFXLayer[this->scanTile]
+                                                    = 62 - this->scanTileY % 8 + alphaBaseCur;
                                             } else {
-                                                this->AlphaGFXLayer[this->DAT_SomeTile]
-                                                    = this->DAT_SomeY % 8 + alphaBaseCur + 55;
+                                                this->AlphaGFXLayer[this->scanTile]
+                                                    = this->scanTileY % 8 + alphaBaseCur + 55;
                                             }
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH
                                             || this->mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
-                                            this->AlphaGFXLayer[this->DAT_SomeTile]
-                                                = ((tileXTmp ^ this->DAT_SomeY) & 1) + alphaBaseCur + 53;
+                                            this->AlphaGFXLayer[this->scanTile]
+                                                = ((tileXTmp ^ this->scanTileY) & 1) + alphaBaseCur + 53;
                                         } else {
-                                            this->AlphaGFXLayer[this->DAT_SomeTile]
-                                                = ((tileXTmp ^ this->DAT_SomeY) & 1) + alphaBaseCur + 51;
+                                            this->AlphaGFXLayer[this->scanTile]
+                                                = ((tileXTmp ^ this->scanTileY) & 1) + alphaBaseCur + 51;
                                         }
                                     } else if ((this->MiscDisplayLayer[rightAlphaTile] & MD_SEA_UNNAMED_0x80) != 0) {
                                         if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH
                                             || this->mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
-                                            this->AlphaGFXLayer[this->DAT_SomeTile]
-                                                = ((tileXTmp ^ this->DAT_SomeY) & 1) + alphaBaseCur + 51;
+                                            this->AlphaGFXLayer[this->scanTile]
+                                                = ((tileXTmp ^ this->scanTileY) & 1) + alphaBaseCur + 51;
                                         } else {
-                                            this->AlphaGFXLayer[this->DAT_SomeTile]
-                                                = ((tileXTmp ^ this->DAT_SomeY) & 1) + alphaBaseCur + 53;
+                                            this->AlphaGFXLayer[this->scanTile]
+                                                = ((tileXTmp ^ this->scanTileY) & 1) + alphaBaseCur + 53;
                                         }
                                     } else {
-                                        this->AlphaGFXLayer[this->DAT_SomeTile] += (tileXTmp ^ this->DAT_SomeY) & 1;
+                                        this->AlphaGFXLayer[this->scanTile] += (tileXTmp ^ this->scanTileY) & 1;
                                     }
                                     MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(alpha, L_CRENEL)
                                     if (this->bitFlag != 0) {
                                         switch (this->mapOrientation) {
                                         case OpenSHC::Map::Enums::MO_NORTH:
                                             if ((this->bitFlag & (NM_NORTH | NM_WEST)) == (NM_NORTH | NM_WEST)) {
-                                                this->AlphaGFXLayer[this->DAT_SomeTile] += 14;
+                                                this->AlphaGFXLayer[this->scanTile] += 14;
                                             }
                                             break;
                                         case OpenSHC::Map::Enums::MO_SOUTH:
                                             if ((this->bitFlag & (NM_EAST | NM_SOUTH)) == (NM_EAST | NM_SOUTH)) {
-                                                this->AlphaGFXLayer[this->DAT_SomeTile] += 14;
+                                                this->AlphaGFXLayer[this->scanTile] += 14;
                                             }
                                             break;
                                         case OpenSHC::Map::Enums::MO_WEST:
                                             if ((this->bitFlag & (NM_SOUTH | NM_WEST)) == (NM_SOUTH | NM_WEST)) {
-                                                this->AlphaGFXLayer[this->DAT_SomeTile] += 14;
+                                                this->AlphaGFXLayer[this->scanTile] += 14;
                                             }
                                             break;
                                         case OpenSHC::Map::Enums::MO_EAST:
                                             if ((this->bitFlag & (NM_NORTH | NM_EAST)) == (NM_NORTH | NM_EAST)) {
-                                                this->AlphaGFXLayer[this->DAT_SomeTile] += 14;
+                                                this->AlphaGFXLayer[this->scanTile] += 14;
                                             }
                                         }
                                     }
-                                    if ((this->LogicLayer[this->DAT_SomeTile] & (L_MOAT | L_PLAIN2_AND_PITCH)) == 0) {
+                                    if ((this->LogicLayer[this->scanTile] & (L_MOAT | L_PLAIN2_AND_PITCH)) == 0) {
                                         goto plainTerrain;
                                     }
-                                } else if ((this->LogicLayer[this->DAT_SomeTile]
+                                } else if ((this->LogicLayer[this->scanTile]
                                                & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_KEEP_NON_MANOR_HOUSE))
                                         == 0
-                                    && this->BuildingWasLayer[this->DAT_SomeTile] != 0
-                                    && (this->MiscDisplayLayer[this->DAT_SomeTile] & MD_BATCHED_SPRITES) != 0) {
+                                    && this->BuildingWasLayer[this->scanTile] != 0
+                                    && (this->MiscDisplayLayer[this->scanTile] & MD_BATCHED_SPRITES) != 0) {
                                 } else {
                                 // five checks above fall back to this plain terrain picture inside the else, as in the
                                 // original
                                 plainTerrain:
-                                    heightStepA = (this->HeightLayer[this->DAT_SomeTile] / 8 - 1) % 16;
+                                    heightStepA = (this->HeightLayer[this->scanTile] / 8 - 1) % 16;
                                     heightPicture_ = heightStepA * 64 + 1;
                                     rampRotation
-                                        = this->computeClimbRampRotation(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
-                                    if (this->HeightLayer[this->DAT_SomeTile] >= 136 || rampRotation != 0) {
-                                        this->PillarGFXLayer[this->DAT_SomeTile]
+                                        = this->computeClimbRampRotation(this->scanTile, tileXTmp, this->scanTileY);
+                                    if (this->HeightLayer[this->scanTile] >= 136 || rampRotation != 0) {
+                                        this->PillarGFXLayer[this->scanTile]
                                             = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                        this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                        this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
                                         cliffDropValue = 1;
                                     } else {
                                         if (heightPicture_ <= 0) {
                                             heightPicture_ = 1;
                                         }
-                                        this->PillarGFXLayer[this->DAT_SomeTile] = (heightPicture_ - 1) / 2
-                                            + GMFirstPictureIndex[3] + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                            + (this->RandomLayer[this->DAT_SomeTile] & 3);
-                                        if (this->isCliffDropInDirection(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY)
+                                        this->PillarGFXLayer[this->scanTile] = (heightPicture_ - 1) / 2
+                                            + GMFirstPictureIndex[3] + this->LuminesenceLayer[this->scanTile] * 4
+                                            + (this->RandomLayer[this->scanTile] & 3);
+                                        if (this->isCliffDropInDirection(this->scanTile, tileXTmp, this->scanTileY)
                                             != 0) {
                                             cliffDropValue = 1;
                                         } else {
                                             cliffDropValue = 0;
                                         }
                                     }
-                                    heightPicture_ = (this->HeightLayer[this->DAT_SomeTile] / 8 - 1) * 32 + 1;
-                                    if ((this->Logic2Layer[this->DAT_SomeTile] & L2_BEACH) != 0) {
-                                        this->GfxLayer[this->DAT_SomeTile] = 0;
-                                    } else if (this->HeightLayer[this->DAT_SomeTile] < 8) {
-                                        if ((this->Logic2Layer[this->DAT_SomeTile] & L2_EARTH_AND_STONES) != 0) {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[55] + 180
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 7);
+                                    heightPicture_ = (this->HeightLayer[this->scanTile] / 8 - 1) * 32 + 1;
+                                    if ((this->Logic2Layer[this->scanTile] & L2_BEACH) != 0) {
+                                        this->GfxLayer[this->scanTile] = 0;
+                                    } else if (this->HeightLayer[this->scanTile] < 8) {
+                                        if ((this->Logic2Layer[this->scanTile] & L2_EARTH_AND_STONES) != 0) {
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[55] + 180
+                                                + (this->RandomLayer[this->scanTile] & 7);
                                         } else {
-                                            this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[2]
-                                                + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                                + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                            this->GfxLayer[this->scanTile] = GMFirstPictureIndex[2]
+                                                + this->LuminesenceLayer[this->scanTile] * 4
+                                                + (this->RandomLayer[this->scanTile] & 3);
                                         }
-                                    } else if ((this->LogicLayer[this->DAT_SomeTile] & L_DEFAULT_EARTH_OR_TEXTURE)
-                                        != 0) {
-                                        this->GfxLayer[this->DAT_SomeTile] = 0;
+                                    } else if ((this->LogicLayer[this->scanTile] & L_DEFAULT_EARTH_OR_TEXTURE) != 0) {
+                                        this->GfxLayer[this->scanTile] = 0;
                                     } else if (cliffDropValue != 0
                                         && DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
-                                        this->LogicLayer[this->DAT_SomeTile] |= L_ROCKY;
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[56]
-                                            + this->LuminesenceLayer[this->DAT_SomeTile] * 8
-                                            + (this->RandomLayer[this->DAT_SomeTile] & 7);
+                                        this->LogicLayer[this->scanTile] |= L_ROCKY;
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[56]
+                                            + this->LuminesenceLayer[this->scanTile] * 8
+                                            + (this->RandomLayer[this->scanTile] & 7);
                                     } else {
-                                        this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex[2] + heightPicture_
-                                            + (this->LuminesenceLayer[this->DAT_SomeTile] * 4 - 1)
-                                            + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                        this->GfxLayer[this->scanTile] = GMFirstPictureIndex[2] + heightPicture_
+                                            + (this->LuminesenceLayer[this->scanTile] * 4 - 1)
+                                            + (this->RandomLayer[this->scanTile] & 3);
                                     }
                                 }
                             }
-                            if ((this->LogicLayer[this->DAT_SomeTile] & (L_WALL_OR_GATEHOUSE | L_KEEP_NON_MANOR_HOUSE))
+                            if ((this->LogicLayer[this->scanTile] & (L_WALL_OR_GATEHOUSE | L_KEEP_NON_MANOR_HOUSE))
                                 != 0) {
-                                heightPicture_ = (this->DefaultHeightLayer[this->DAT_SomeTile] / 8 - 1) * 64 + 1;
+                                heightPicture_ = (this->DefaultHeightLayer[this->scanTile] / 8 - 1) * 64 + 1;
                                 rampRotation
-                                    = this->computeClimbRampRotation(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
-                                if (this->DefaultHeightLayer[this->DAT_SomeTile] >= 136) {
-                                    this->PillarGFXLayer[this->DAT_SomeTile]
+                                    = this->computeClimbRampRotation(this->scanTile, tileXTmp, this->scanTileY);
+                                if (this->DefaultHeightLayer[this->scanTile] >= 136) {
+                                    this->PillarGFXLayer[this->scanTile]
                                         = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 } else if (rampRotation != 0) {
-                                    this->PillarGFXLayer[this->DAT_SomeTile]
+                                    this->PillarGFXLayer[this->scanTile]
                                         = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
-                                } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_EARTH_AND_STONES) != 0) {
-                                    this->PillarGFXLayer[this->DAT_SomeTile]
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                } else if ((this->Logic2Layer[this->scanTile] & L2_EARTH_AND_STONES) != 0) {
+                                    this->PillarGFXLayer[this->scanTile]
                                         = GMFirstPictureIndex[9] + this->wallCornerRotation - 1;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 } else {
-                                    this->PillarGFXLayer[this->DAT_SomeTile] = (heightPicture_ - 1) / 2
-                                        + GMFirstPictureIndex[3] + this->LuminesenceLayer[this->DAT_SomeTile] * 4
-                                        + (this->RandomLayer[this->DAT_SomeTile] & 3);
+                                    this->PillarGFXLayer[this->scanTile] = (heightPicture_ - 1) / 2
+                                        + GMFirstPictureIndex[3] + this->LuminesenceLayer[this->scanTile] * 4
+                                        + (this->RandomLayer[this->scanTile] & 3);
                                 }
                             }
                         }

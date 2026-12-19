@@ -56,16 +56,16 @@ namespace Map {
             } else if (unitType == OpenSHC::Map::Units::UT_CAGEDOG) {
                 this->units[_unitID].calculatedOwnerPlayerIndex = 0;
             }
-            this->units[_unitID].movementRelated = 8;
-            this->units[_unitID].field_0xe8 = FALSE;
+            this->units[_unitID].stepProgress = 8;
+            this->units[_unitID].enteredNextTile = FALSE;
             int _x = this->units[_unitID].microXPosition / 8;
             int _y = this->units[_unitID].microYPosition / 8;
             this->units[_unitID].mimicCurrentYPosition = _y;
             this->units[_unitID].y = _y;
-            this->units[_unitID].destinationY_2Unk = _y;
+            this->units[_unitID].requestedDestinationY = _y;
             this->units[_unitID].mimicCurrentXPosition = _x;
             this->units[_unitID].x = _x;
-            this->units[_unitID].destinationX_2Unk = _x;
+            this->units[_unitID].requestedDestinationX = _x;
             this->units[_unitID].tile = this->units[_unitID].x
                 + DAT_ViewportRenderState.translationMatrix[this->units[_unitID].y].addXgetTile;
             this->units[_unitID].targetingType = OpenSHC::Map::Units::UIT_NONE;

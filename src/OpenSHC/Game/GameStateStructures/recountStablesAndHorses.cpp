@@ -24,7 +24,7 @@ namespace Game {
                 this->playerDataArray[DAT_BuildingsState.buildings[buildingID].owner].availableHorses
                     = this->playerDataArray[DAT_BuildingsState.buildings[buildingID].owner].availableHorses
                     + (DAT_BuildingsState.buildings[buildingID].numberOfAnimals
-                        - DAT_BuildingsState.buildings[buildingID].randomOutpostField);
+                        - DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount);
             }
         }
     }

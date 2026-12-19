@@ -18,7 +18,7 @@ namespace UI {
             DAT_PencilRenderCore.drawColorBox(
                 0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
             OpenSHC::UI::MenuViews::General::DrawOuterMenuBorder();
-            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(0, 0, 0);
         }
 
     }

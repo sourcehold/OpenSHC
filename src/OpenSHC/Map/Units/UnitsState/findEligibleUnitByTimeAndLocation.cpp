@@ -34,17 +34,17 @@ namespace Map {
                     continue;
                 }
                 if (zero2 == 1) {
-                    if (this->units[_candidateUnitID].field_0x2ac != 1) {
+                    if (this->units[_candidateUnitID].idleActivityType != 1) {
                         continue;
                     }
                 } else if (zero2 == 10) {
-                    if (this->units[_candidateUnitID].field_0x2ac != 10) {
+                    if (this->units[_candidateUnitID].idleActivityType != 10) {
                         continue;
                     }
                 }
                 // signed shift in the original (0x00534636 sar)
                 int _score
-                    = (int)(DAT_GameCore.mapTimeInTicks - this->units[_candidateUnitID].someMatchTimeVariable) >> 5;
+                    = (int)(DAT_GameCore.mapTimeInTicks - this->units[_candidateUnitID].lastInteractionPickTick) >> 5;
                 if (zero1 != 0) {
                     int _distance = DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                         unitXPosition, unitYPosition, this->units[_candidateUnitID].x, this->units[_candidateUnitID].y);
@@ -56,7 +56,7 @@ namespace Map {
                 }
             }
             if (_bestUnitID != 0) {
-                this->units[_bestUnitID].someMatchTimeVariable = DAT_GameCore.mapTimeInTicks;
+                this->units[_bestUnitID].lastInteractionPickTick = DAT_GameCore.mapTimeInTicks;
                 return _bestUnitID;
             }
             return 0;

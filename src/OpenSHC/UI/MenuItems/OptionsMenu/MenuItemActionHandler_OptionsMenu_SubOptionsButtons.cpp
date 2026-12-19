@@ -30,14 +30,14 @@ namespace UI {
                 return;
             case 4:
                 DAT_MenuTextInputState.menuCurrentlySelectedResolution = DAT_WindowAndDirectDraw.currentGameResolution;
-                DAT_MenuTextInputState.unknownZoomRelatedFlag01 = DAT_ViewportRenderState.viewportState.isZoomedOutUnk;
+                DAT_MenuTextInputState.pendingZoomedOut = DAT_ViewportRenderState.viewportState.isZoomedOut;
                 DAT_MenuTextInputState.menuScrollSpeedSetting = DAT_ScrollingHandler.scrollSpeedSetting_0x38;
                 DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_VIDEO_OPTIONS);
                 DAT_MenuTextInputState.menuCursorType = DAT_MouseState.cursorType;
                 return;
             case 5:
                 DAT_MenuTextInputState.DAT_GenieVoiceActiveMenuVar = DAT_GameCore.genieVoiceActive;
-                DAT_MenuTextInputState.DAT_SoundActiveMenuVar = (BOOLEnum)DAT_SoundSystemState.soundActiveUnk_0x0;
+                DAT_MenuTextInputState.DAT_SoundActiveMenuVar = (BOOLEnum)DAT_SoundSystemState.isSoundEnabled;
                 DAT_MenuTextInputState.pendingStreamVolume0 = DAT_SoundSystemState.streamVolume[0];
                 DAT_MenuTextInputState.pendingStreamVolume1 = DAT_SoundSystemState.streamVolume[1];
                 DAT_MenuTextInputState.pendingStreamVolume3 = DAT_SoundSystemState.streamVolume[3];

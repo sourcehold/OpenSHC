@@ -15,8 +15,8 @@ namespace Map {
         void TroopValueState::pruneStaleSupportPoints()
         {
             for (int slot = 1; slot < countof(DAT_TroopValueState.attackInfo.supportPointsArray) - 1; ++slot) {
-                if (DAT_TroopValueState.attackInfo.supportPointsArray[slot].someCounter
-                    != DAT_TroopValueState.attackInfo.someCounter1) {
+                if (DAT_TroopValueState.attackInfo.supportPointsArray[slot].lastSeenCounter
+                    != DAT_TroopValueState.attackInfo.attackStageCounter) {
                     DAT_LowLevelMemory.fillMemory_ByteValue(
                         sizeof(DAT_TroopValueState.attackInfo.supportPointsArray[slot]), 0,
                         &DAT_TroopValueState.attackInfo.supportPointsArray[slot]);
@@ -31,8 +31,8 @@ namespace Map {
                                 &DAT_TroopValueState.attackInfo.supportPointsArray[slot]);
                         }
                     }
-                    if (DAT_TroopValueState.attackInfo.supportPointsArray[slot].three > 0) {
-                        DAT_TroopValueState.attackInfo.supportPointsArray[slot].three--;
+                    if (DAT_TroopValueState.attackInfo.supportPointsArray[slot].claimCooldown > 0) {
+                        DAT_TroopValueState.attackInfo.supportPointsArray[slot].claimCooldown--;
                     }
                 }
             }

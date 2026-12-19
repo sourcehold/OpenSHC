@@ -25,7 +25,7 @@ namespace Map {
     {
         // fireParameter_0xb6 is the fire strength (spreading passes it on one lower), someTracker the FirePhase
         // (negative while the fire is about to start)
-        short const fireStrength = DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6;
+        short const fireStrength = DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength;
         if (fireStrength == 5) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = 8;
         } else if (fireStrength == 4) {
@@ -38,84 +38,85 @@ namespace Map {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = 16;
         }
         DAT_EntityState.entityArray[DAT_CurrentEntityID].gmID = IO::Graphics::GID_BODY_FIRE;
-        short const firePhase = DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker;
+        short const firePhase = DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState;
         int frame = 0;
         if (firePhase < 0) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = 32;
-            DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker++;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState++;
             frame = 1;
         } else if (firePhase == Entities::Enums::FP_STARTING) {
-            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 >= 3) {
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength >= 3) {
                 if (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_1 & 0x80) {
-                    frame = DAT_EntityDefinedData.FireAnimationFrames3[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames3[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 } else {
                     DAT_EntityState.entityArray[DAT_CurrentEntityID].gmID = IO::Graphics::GID_BODY_FIRE_2;
-                    frame = DAT_EntityDefinedData.FireAnimationFrames5[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames5[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 }
             } else {
-                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 == 2) {
-                    frame = DAT_EntityDefinedData.FireAnimationFrames1[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength == 2) {
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames1[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 } else {
-                    frame = DAT_EntityDefinedData.FireAnimationFrames2[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames2[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 }
             }
         } else if (firePhase == Entities::Enums::FP_BURNING) {
-            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 >= 3) {
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength >= 3) {
                 if (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_1 & 0x80) {
-                    frame = DAT_EntityDefinedData.FireAnimationFrames7[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames7[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 } else {
                     DAT_EntityState.entityArray[DAT_CurrentEntityID].gmID = IO::Graphics::GID_BODY_FIRE_2;
-                    frame = DAT_EntityDefinedData.FireAnimationFrames8[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames8[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 }
             } else {
-                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 == 2) {
-                    frame = DAT_EntityDefinedData.FireAnimationFrames1[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength == 2) {
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames1[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 } else {
-                    frame = DAT_EntityDefinedData.FireAnimationFrames2[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames2[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 }
             }
         } else if (firePhase == Entities::Enums::FP_BURNT_OUT) {
-            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 >= 3) {
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength >= 3) {
                 if (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_1 & 0x80) {
-                    frame = DAT_EntityDefinedData.FireAnimationFrames4[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames4[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 } else {
                     DAT_EntityState.entityArray[DAT_CurrentEntityID].gmID = IO::Graphics::GID_BODY_FIRE_2;
-                    frame = DAT_EntityDefinedData.FireAnimationFrames6[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames6[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 }
             } else {
-                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 == 2) {
-                    frame = DAT_EntityDefinedData.FireAnimationFrames1[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength == 2) {
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames1[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 } else {
-                    frame = DAT_EntityDefinedData.FireAnimationFrames2[DAT_EntityState.entityArray[DAT_CurrentEntityID]
-                            .unknownAnimationFrameRelated];
+                    frame = DAT_EntityDefinedData
+                                .FireAnimationFrames2[DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame];
                 }
             }
         }
         if (frame <= 0) {
-            DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 0;
-            short const phase = DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame = 0;
+            short const phase = DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState;
             if (phase == Entities::Enums::FP_STARTING) {
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker = Entities::Enums::FP_BURNING;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState = Entities::Enums::FP_BURNING;
             } else if (phase == Entities::Enums::FP_BURNING) {
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround++;
-                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround == 6
-                    && DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 > 2) {
-                    DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 = 2;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter++;
+                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter == 6
+                    && DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength > 2) {
+                    DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength = 2;
                 }
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround++;
-                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround > 8) {
-                    DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker = Entities::Enums::FP_BURNT_OUT;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter++;
+                if (DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter > 8) {
+                    DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState
+                        = Entities::Enums::FP_BURNT_OUT;
                 }
                 if (DAT_TileMapState.BuildingLayer[DAT_EntityState.entityArray[DAT_CurrentEntityID].tile] != 0
                     && DAT_BuildingsState.getBuildingFlammabilityFactor(
@@ -125,13 +126,15 @@ namespace Map {
                                     .BuildingLayer[DAT_EntityState.entityArray[DAT_CurrentEntityID].tile]]
                             .fireDuration
                         != 0) {
-                        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 < 3) {
-                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 = 3;
+                        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength < 3) {
+                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength = 3;
                         }
-                        DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker = Entities::Enums::FP_BURNING;
-                        DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround = 0;
+                        DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState
+                            = Entities::Enums::FP_BURNING;
+                        DAT_EntityState.entityArray[DAT_CurrentEntityID].impactCountdown_OR_burnCounter = 0;
                     } else {
-                        DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker = Entities::Enums::FP_BURNT_OUT;
+                        DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState
+                            = Entities::Enums::FP_BURNT_OUT;
                     }
                 }
             } else if (phase == Entities::Enums::FP_BURNT_OUT) {
@@ -140,20 +143,20 @@ namespace Map {
         } else {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = frame;
         }
-        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker == Entities::Enums::FP_STARTING
-            && DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated == 1) {
-            short const neighbour = DAT_EntityState.entityArray[DAT_CurrentEntityID].field_0xb8;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].firePhase_OR_flagState == Entities::Enums::FP_STARTING
+            && DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame == 1) {
+            short const neighbour = DAT_EntityState.entityArray[DAT_CurrentEntityID].spreadNeighbourIndex;
             int const tile = DAT_EntityState.entityArray[DAT_CurrentEntityID].tile;
             int const height = DAT_TileMapState.HeightLayer[tile];
             // field_0xb8 walks the neighbours to spread to (not a Direction): x - 1, x + 1, y + 1, y - 1
-            if (neighbour < 4 && DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 > 1) {
+            if (neighbour < 4 && DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength > 1) {
                 if (neighbour == 0) {
                     if (abs(height - DAT_TileMapState.getTotalHeightAtTile(tile - 1)) < 25) {
                         Map::Entities::IgniteFireAtMiniTile(DAT_EntityState.entityArray[DAT_CurrentEntityID].owner,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microX - 8,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microY,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].height,
-                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 - 1,
+                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength - 1,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].fireIntensity);
                     }
                 } else if (neighbour == 1) {
@@ -162,7 +165,7 @@ namespace Map {
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microX + 8,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microY,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].height,
-                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 - 1,
+                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength - 1,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].fireIntensity);
                     }
                 } else if (neighbour == 2) {
@@ -175,7 +178,7 @@ namespace Map {
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microX,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microY + 8,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].height,
-                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 - 1,
+                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength - 1,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].fireIntensity);
                     }
                 } else if (neighbour == 3) {
@@ -188,17 +191,17 @@ namespace Map {
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microX,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].microY - 8,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].height,
-                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireParameter_0xb6 - 1,
+                            DAT_EntityState.entityArray[DAT_CurrentEntityID].fireStrength - 1,
                             DAT_EntityState.entityArray[DAT_CurrentEntityID].fireIntensity);
                     }
                 }
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].field_0xb8++;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].spreadNeighbourIndex++;
             }
         }
         if (!(DAT_TileMapState.LogicLayer[DAT_EntityState.entityArray[DAT_CurrentEntityID].tile]
                 & (Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE
                     | Map::LogicHelpers::L_ROCKY | Map::LogicHelpers::L_WALL_OR_GATEHOUSE | Map::LogicHelpers::L_RIVER
-                    | Map::LogicHelpers::L_FORD | Map::LogicHelpers::L_CRENEL_VARIATIONUnk
+                    | Map::LogicHelpers::L_FORD | Map::LogicHelpers::L_CRENEL_MERLON
                     | Map::LogicHelpers::L_FARM_FIELD_HOP | Map::LogicHelpers::L_FARM_FIELD_DAIRY
                     | Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE | Map::LogicHelpers::L_MARSH
                     | Map::LogicHelpers::L_OIL))) {

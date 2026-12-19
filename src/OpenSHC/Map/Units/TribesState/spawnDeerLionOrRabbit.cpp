@@ -43,11 +43,11 @@ namespace Map {
             if (size <= herdMinSize) {
                 spawnInterval /= 4;
             }
-            ++this->tribes[tribeID].field_0x284;
-            if (this->tribes[tribeID].field_0x284 < spawnInterval) {
+            ++this->tribes[tribeID].herdSpawnTimer;
+            if (this->tribes[tribeID].herdSpawnTimer < spawnInterval) {
                 return FALSE;
             }
-            this->tribes[tribeID].field_0x284 = 0;
+            this->tribes[tribeID].herdSpawnTimer = 0;
             if (size >= this->tribes[tribeID].herdMaxSize) {
                 return FALSE;
             }

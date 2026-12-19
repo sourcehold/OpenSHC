@@ -17,7 +17,7 @@ namespace Input {
         this->previousSelectionBox.bottom
             = this->screenSpaceY + DAT_ViewportRenderState.viewportState.currentCameraOffsetY;
 
-        if (DAT_ViewportRenderState.viewportState.isZoomedOutUnk) {
+        if (DAT_ViewportRenderState.viewportState.isZoomedOut) {
             this->selectionBox.right
                 = (DAT_ViewportRenderState.viewportState.currentCameraOffsetX + this->screenSpaceX) * 2 + 2;
             this->selectionBox.bottom

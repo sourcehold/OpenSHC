@@ -47,9 +47,9 @@ namespace Map {
                 }
             } else {
                 this->makeUnitStopWalkingByClearingPathProgressState(unitID);
-                if (this->units[unitID].movementRelated >= 8) {
-                    this->units[unitID].destinationX_2Unk = this->units[unitID].x;
-                    this->units[unitID].destinationY_2Unk = this->units[unitID].y;
+                if (this->units[unitID].stepProgress >= 8) {
+                    this->units[unitID].requestedDestinationX = this->units[unitID].x;
+                    this->units[unitID].requestedDestinationY = this->units[unitID].y;
                     return 1;
                 }
             }

@@ -62,7 +62,8 @@ namespace UI {
                 }
                 DAT_ButtonUnknownZero = 0;
                 // The weapon the workshop makes now shows its pressed picture.
-                if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].weaponRelated == weapon) {
+                if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].workshopSelectedWeapon
+                    == weapon) {
                     pictureOffset = 1;
                 }
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;

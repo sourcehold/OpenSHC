@@ -36,18 +36,20 @@ namespace Map {
                 return FALSE;
             }
             if ((DAT_BuildingsState.buildings[originBuildingID].tunnelerCounter & 1) != 0) {
-                DAT_BuildingsState.buildings[originBuildingID].someX
+                DAT_BuildingsState.buildings[originBuildingID].defensePointX
                     = DAT_BuildingsState.buildings[originBuildingID].x - 1;
-                DAT_BuildingsState.buildings[originBuildingID].someY = DAT_BuildingsState.buildings[originBuildingID].y;
+                DAT_BuildingsState.buildings[originBuildingID].defensePointY
+                    = DAT_BuildingsState.buildings[originBuildingID].y;
             } else {
-                DAT_BuildingsState.buildings[originBuildingID].someX = DAT_BuildingsState.buildings[originBuildingID].x;
-                DAT_BuildingsState.buildings[originBuildingID].someY
+                DAT_BuildingsState.buildings[originBuildingID].defensePointX
+                    = DAT_BuildingsState.buildings[originBuildingID].x;
+                DAT_BuildingsState.buildings[originBuildingID].defensePointY
                     = DAT_BuildingsState.buildings[originBuildingID].y - 1;
             }
             ++DAT_BuildingsState.buildings[originBuildingID].tunnelerCounter;
             DAT_PathFindingState.algTunnelerFindTarget(DAT_BuildingsState.buildings[originBuildingID].owner,
-                targetPlayer, _distance, DAT_BuildingsState.buildings[originBuildingID].someX,
-                DAT_BuildingsState.buildings[originBuildingID].someY);
+                targetPlayer, _distance, DAT_BuildingsState.buildings[originBuildingID].defensePointX,
+                DAT_BuildingsState.buildings[originBuildingID].defensePointY);
             if (DAT_PathFindingState.ALG_TargetTile == 0) {
                 return FALSE;
             }

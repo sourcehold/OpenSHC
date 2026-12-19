@@ -38,10 +38,9 @@ namespace UI {
             if (buttonID > -10) {
                 if (DAT_GameSynchronyState.DAT_RoundTableOrderArray[-buttonID]
                         == DAT_GameSynchronyState.currentPlayerSlotID
-                    && DAT_GameSynchronyState.flag_0x7aad8
+                    && DAT_GameSynchronyState.gameVersionsMatch
                     && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                    DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID]
-                        ^= 1;
+                    DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.currentPlayerSlotID] ^= 1;
                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
                 }
                 return;
@@ -51,7 +50,7 @@ namespace UI {
                     return;
                 }
                 OpenSHC::UI::MenuItems::AiLordSelect::ClearLobbyHoveredAI();
-                if (DAT_GameCore.numOfAIsWithCastleUnk <= 8) {
+                if (DAT_GameCore.numberOfAIsWithAIV <= 8) {
                     DAT_MenuModalComposition1.setExtraActiveModalDialog(OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 4,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 205);
@@ -97,11 +96,11 @@ namespace UI {
                 if (DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                     return;
                 }
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFC);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_DICE);
                 DAT_MenuModalComposition1.activateModalDialog(
                     OpenSHC::UI::Enums::MMT_CHOOSE_RANDOM_NUMBER_OF_ENEMIES, FALSE);
                 DAT_MenuHandlerState.currentMenu->hoveredItem = NULL;
-                DAT_BottomLeftTextDisplayState.currentlyDisplayedTextIsDisplayedUnk = 0;
+                DAT_BottomLeftTextDisplayState.displayedMessageType = 0;
                 return;
             }
             // -201 down: the buttons beside each slot of the round table
@@ -121,8 +120,8 @@ namespace UI {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                 if (!DAT_GameSynchronyState.slotActionPending[playerID]) {
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = playerID;
-                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_85);
-                    DAT_SFXState.scheduleSFXVariation(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x60, 2);
+                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_KICK_PLAYER);
+                    DAT_SFXState.scheduleSFXVariation(OpenSHC::Audio::SFX::SEID_ARMOUR_HIT, 2);
                     DAT_GameSynchronyState.slotActionPending[playerID] = 1;
                 }
                 return;

@@ -37,27 +37,27 @@ namespace Map {
         void TroopValueState::updateTribeBehaviorBasedOnBehaviorType(int tribeID)
         {
             short const tribeWave = DAT_TribesState.tribes[tribeID].attackWave;
-            if (tribeWave && tribeWave < DAT_TroopValueState.attackInfo.index) {
-                DAT_TribesState.tribes[tribeID].attackWave = (short)DAT_TroopValueState.attackInfo.index;
+            if (tribeWave && tribeWave < DAT_TroopValueState.attackInfo.currentAttackWave) {
+                DAT_TribesState.tribes[tribeID].attackWave = (short)DAT_TroopValueState.attackInfo.currentAttackWave;
             }
             int const attackWave = DAT_TribesState.tribes[tribeID].attackWave;
             DAT_TroopValueState.attackInfo.nof_tribes[attackWave]++;
-            if (DAT_TribesState.tribes[tribeID].percentageMovingUnk <= 0) {
-                DAT_TroopValueState.attackInfo.unknownByteArray02[attackWave]++;
+            if (DAT_TribesState.tribes[tribeID].percentageMoving <= 0) {
+                DAT_TroopValueState.attackInfo.idleTribeCounts[attackWave]++;
             }
             int const behaviorType = DAT_TribesState.tribes[tribeID].tribeBehaviorType;
-            DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter++;
+            DAT_TribesState.tribes[tribeID].behaviorTickCounter++;
             // through a reference: read directly, the counter is reused from the increment instead of read back
             Tribe const& tribe = DAT_TribesState.tribes[tribeID];
-            short const updateCounter = tribe.unknownAttackRelatedUpdateCounter;
+            short const updateCounter = tribe.behaviorTickCounter;
             DAT_TribesState.tribes[tribeID].field_0x2ae = 0;
             switch (behaviorType) {
             case Map::Units::STBT_3:
                 if (DAT_TribesState.stopTribeMovementAndCheckIdle(tribeID)) {
                     int const signpost = DAT_TroopValueState.attackInfo
-                                             .unknownSignpostRelatedArray[DAT_TribesState.tribes[tribeID].attackWave];
+                                             .attackWaveSignposts[DAT_TribesState.tribes[tribeID].attackWave];
                     // a reference as well: as a copy, the index and the signpost trade registers
-                    short const& destinationIndex = tribe.someIndex;
+                    short const& destinationIndex = tribe.destinationIndex;
                     DAT_TribesState.giveTribeMoveInstruction(tribeID,
                         DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[signpost][destinationIndex].x,
                         DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[signpost][destinationIndex].y, 0, 0,
@@ -69,18 +69,20 @@ namespace Map {
             case Map::Units::STBT_6:
                 return;
             case Map::Units::STBT_5:
-                if (updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                if (updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
                     DAT_TribesState.giveTribeMoveInstruction(tribeID,
-                        DAT_GameState.mapAndTime.somePairArray[DAT_TribesState.tribes[tribeID].someIndex].x,
-                        DAT_GameState.mapAndTime.somePairArray[DAT_TribesState.tribes[tribeID].someIndex].y, 0, 0,
-                        Map::Units::Instructions::UMSE_0);
+                        DAT_GameState.mapAndTime.spacedSearchLocations[DAT_TribesState.tribes[tribeID].destinationIndex]
+                            .x,
+                        DAT_GameState.mapAndTime.spacedSearchLocations[DAT_TribesState.tribes[tribeID].destinationIndex]
+                            .y,
+                        0, 0, Map::Units::Instructions::UMSE_0);
                     DAT_TribesState.tribes[tribeID].tribeBehaviorType = Map::Units::STBT_6;
                 }
                 return;
             case Map::Units::STBT_7:
-                if (updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                if (updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
                     int vector = 0;
                     for (; vector < 49; ++vector) {
                         if (DAT_GameState.mapAndTime.attackVectors[DAT_GameSynchronyState.currentPlayerSlotID][vector]
@@ -106,7 +108,7 @@ namespace Map {
                 return;
             case Map::Units::STBT_1:
                 if (updateCounter >= 30) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
                     if (DAT_TribesState.isTribeUnitBlockedByOtherUnit(tribeID)) {
                         DAT_TribesState.moveTribeToNearbyClearTile(tribeID);
                     }
@@ -114,17 +116,17 @@ namespace Map {
                 return;
             case Map::Units::STBT_0x3f2:
                 DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_STAND_GROUND;
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     DAT_TribesState.assignAttackTargetsForTribe(tribeID, Map::Units::STBT_0x3f2);
                 }
                 return;
             case Map::Units::STBT_0x3ff:
-                if (updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    int const signpost = DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[attackWave];
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                if (updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    int const signpost = DAT_TroopValueState.attackInfo.attackWaveSignposts[attackWave];
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
                     DAT_TribesState.giveTribeMoveInstruction(tribeID,
                         DAT_GameState.mapAndTime.signpostsMapEdge[signpost][0].x,
                         DAT_GameState.mapAndTime.signpostsMapEdge[signpost][0].y, 0, 0,
@@ -134,45 +136,45 @@ namespace Map {
                 return;
             case Map::Units::STBT_0x3f6:
                 DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_STAND_GROUND;
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     DAT_TribesState.assignAttackTargetsForTribe(tribeID, Map::Units::STBT_0x3f6);
                 }
                 return;
             case Map::Units::STBT_0x413:
                 DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_STAND_GROUND;
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     DAT_TribesState.assignAttackTargetsForTribe(tribeID, Map::Units::STBT_0x413);
                 }
                 return;
             case Map::Units::STBT_0x414:
                 DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_STAND_GROUND;
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     DAT_TribesState.assignAttackTargetsForTribe(tribeID, Map::Units::STBT_0x414);
                 }
                 return;
             case Map::Units::STBT_0x3f5:
                 DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_STAND_GROUND;
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     DAT_TribesState.assignAttackTargetsForTribe(tribeID, Map::Units::STBT_0x3f5);
                 }
                 return;
             case Map::Units::STBT_0x3fb:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
                     DAT_TribesState.assignAttackTargetsForTribe(tribeID, Map::Units::STBT_0x3fb);
                 }
@@ -180,7 +182,7 @@ namespace Map {
             case Map::Units::STBT_0x401:
                 DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
                 if (DAT_TribesState.allUnitsReachedTheirDestination(tribeID)) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
                     this->buildRallyPointsFromSiegeUnits(tribeID);
                     short const rallyPointCount = DAT_TribesState.tribes[tribeID].rallyPointCount;
                     int rallyPoint = DAT_TribesState.tribes[tribeID].currentRallyPointIndex + 1;
@@ -200,27 +202,27 @@ namespace Map {
                 }
                 return;
             case Map::Units::STBT_0x3fe:
-                DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                 DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
                 return;
             case Map::Units::STBT_0x3fd:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     DAT_TribesState.assignAttackTargetsForTribe(tribeID, Map::Units::STBT_0x3fd);
                 }
                 return;
             case Map::Units::STBT_0x416:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks
                     && DAT_TribesState.stopTribeMovementAndCheckIdle(tribeID)) {
                     int const keep = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                          .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
                                          .id;
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     if (keep <= 0) {
                         return;
                     }
@@ -250,89 +252,89 @@ namespace Map {
                 }
                 return;
             case Map::Units::STBT_0x3f8:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     this->calculateHigh2ClostestToTribeTargetUnit(tribeID);
                     DAT_TribesState.giveTribeMoveInstruction(
                         tribeID, this->x, this->y, 0, 0, Map::Units::Instructions::UMSE_0);
                 }
                 return;
             case Map::Units::STBT_0x3f9:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     this->calculateArch2ClosestToTribeTargetUnit(tribeID);
                     DAT_TribesState.giveTribeMoveInstruction(
                         tribeID, this->x, this->y, 0, 0, Map::Units::Instructions::UMSE_0);
                 }
                 return;
             case Map::Units::STBT_0x3f7:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     DAT_TribesState.assignAttackTargetsForTribe(tribeID, Map::Units::STBT_0x3f7);
                 }
                 return;
             case Map::Units::STBT_0x418:
-                if (updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                if (updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
                     this->sendAttackingPatrolTribeToComputedDestination(tribeID);
                 }
                 return;
             case Map::Units::STBT_0x41e:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     this->moveTribeToReachableNearbyTile(tribeID);
                 }
                 return;
             case Map::Units::STBT_0x419:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     this->decideAndExecuteTribeAttackAction(tribeID);
                 }
                 return;
             case Map::Units::STBT_0x41a:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     this->moveTribeToNearbyGatehouse(tribeID);
                 }
                 return;
             case Map::Units::STBT_0x41b:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     this->moveTowardsParticularUnits(tribeID);
                 }
                 return;
             case Map::Units::STBT_0x3fc:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     DAT_TribesState.tribes[tribeID].unitStance
                         = (UnitStanceEnum)(DAT_TroopValueState.attackInfo.attackWaveRetargetCount > 2);
-                    if (DAT_TribesState.tribes[tribeID].countdown2 <= 0) {
+                    if (DAT_TribesState.tribes[tribeID].shotFiredCountdown <= 0) {
                         this->claimArcherAttackPoint(tribeID);
                     }
                 }
                 return;
             case Map::Units::STBT_0x412:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
-                    if (DAT_TribesState.tribes[tribeID].countdown2 <= 0) {
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
+                    if (DAT_TribesState.tribes[tribeID].shotFiredCountdown <= 0) {
                         if (!this->findTribeWithMoatAttackBehavior()) {
                             this->claimArcherAttackPoint(tribeID);
                             return;
@@ -342,10 +344,10 @@ namespace Map {
                 }
                 return;
             case Map::Units::STBT_0x406:
-                if (updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                if (updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
                     this->setRallyPointForLaddermenTribe(tribeID);
-                    if (DAT_TribesState.tribes[tribeID].countdown2 <= 0) {
+                    if (DAT_TribesState.tribes[tribeID].shotFiredCountdown <= 0) {
                         DAT_TribesState.giveTribeMoveInstruction(tribeID,
                             DAT_TribesState.tribes[tribeID].rallyPointArray[0][0],
                             DAT_TribesState.tribes[tribeID].rallyPointArray[0][1], 0, 0,
@@ -354,17 +356,17 @@ namespace Map {
                 }
                 return;
             case Map::Units::STBT_0x3f3:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                 }
                 return;
             case Map::Units::STBT_0x3f4:
-                if (DAT_TribesState.tribes[tribeID].someUpdateUpperLimit
-                    && updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    DAT_TribesState.tribes[tribeID].someUpdateUpperLimit = 0;
+                if (DAT_TribesState.tribes[tribeID].behaviorDelayTicks
+                    && updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
+                    DAT_TribesState.tribes[tribeID].behaviorDelayTicks = 0;
                     DAT_TribesState.assignAttackTargetsForTribe(tribeID, Map::Units::STBT_0x3f4);
                 }
                 return;
@@ -372,15 +374,16 @@ namespace Map {
                 // The original falls back to the plain behaviour and stops here when the support tribe is gone.
                 int const supportTribeID = DAT_TribesState.tribes[tribeID].supportTribeID;
                 if (!supportTribeID
-                    || DAT_TribesState.tribes[tribeID].uid2 != DAT_TribesState.tribes[supportTribeID].uid) {
+                    || DAT_TribesState.tribes[tribeID].supportTribeUID != DAT_TribesState.tribes[supportTribeID].uid) {
                     DAT_TribesState.tribes[tribeID].tribeBehaviorType = Map::Units::STBT_1;
                     return;
                 }
-                if (updateCounter >= DAT_TribesState.tribes[tribeID].someUpdateUpperLimit) {
-                    DAT_TribesState.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
+                if (updateCounter >= DAT_TribesState.tribes[tribeID].behaviorDelayTicks) {
+                    DAT_TribesState.tribes[tribeID].behaviorTickCounter = 0;
                     int const unitID = DAT_TribesState.tribes[supportTribeID].selectionTargetUnitID;
-                    int const targetTile = DAT_PathFindingState.pathFindingRelated(2, DAT_UnitsState.units[unitID].x,
-                        DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].siegeTargetPlayerID);
+                    int const targetTile
+                        = DAT_PathFindingState.findNearbyTileWithLowestPathCost(2, DAT_UnitsState.units[unitID].x,
+                            DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].siegeTargetPlayerID);
                     if (targetTile > 0) {
                         int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[targetTile];
                         int const x = targetTile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;

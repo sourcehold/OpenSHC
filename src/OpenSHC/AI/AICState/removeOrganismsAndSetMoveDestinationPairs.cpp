@@ -42,7 +42,7 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].shortestDistanceY, -1, -1, 10000, FALSE);
         DAT_PathFindingState.setMoveDestinationPairs(playerID - 1,
             DAT_GameState.playerDataArray[playerID].attackedPlayerID,
-            DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].someMinimumDistance + extraDistance);
+            DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].minHackPathCost + extraDistance);
     }
 
 }

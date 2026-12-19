@@ -16,19 +16,20 @@ namespace Map {
     {
         for (int buildingID = 0; buildingID < 2000; ++buildingID) {
             if (DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_STABLES) {
-                DAT_BuildingsState.buildings[buildingID].randomOutpostField = 0;
+                DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount = 0;
                 for (int unitID = 0; unitID < 2500; ++unitID) {
                     if (DAT_UnitsState.units[unitID].unitType == Units::UT_E_KNIGHT
-                        && DAT_UnitsState.units[unitID].horseOriginStablesBuildingIndexUnk == buildingID
-                        && DAT_UnitsState.units[unitID].horseOriginStableIDUnk
+                        && DAT_UnitsState.units[unitID].supplyBuildingID == buildingID
+                        && DAT_UnitsState.units[unitID].supplyBuildingUID
                             == DAT_BuildingsState.buildings[buildingID].uid) {
                         DAT_BuildingsState.buildings[buildingID]
-                            .insideUnitID[DAT_BuildingsState.buildings[buildingID].randomOutpostField] = unitID;
+                            .insideUnitID[DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount]
+                            = unitID;
                         DAT_BuildingsState.buildings[buildingID]
-                            .insideUnitUID[DAT_BuildingsState.buildings[buildingID].randomOutpostField]
+                            .insideUnitUID[DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount]
                             = DAT_UnitsState.units[unitID].uid;
-                        DAT_BuildingsState.buildings[buildingID].randomOutpostField += 1;
-                        if (DAT_BuildingsState.buildings[buildingID].randomOutpostField >= 4) {
+                        DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount += 1;
+                        if (DAT_BuildingsState.buildings[buildingID].garrisonTarget_OR_tetheredUnitCount >= 4) {
                             break;
                         }
                     }

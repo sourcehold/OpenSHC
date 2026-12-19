@@ -49,7 +49,7 @@ namespace UI {
                 startSelectedMission:
                     --DAT_GameCore.missionNumber1to20;
                     DAT_GameCore.gameMode_2 = OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1;
-                    DAT_GameCore.field_0x74 = 1;
+                    DAT_GameCore.isMissionSelectedFromMenu = 1;
                     DAT_GameCore.incrementMission();
                     return;
                 }

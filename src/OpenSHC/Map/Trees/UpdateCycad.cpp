@@ -11,11 +11,11 @@ namespace Map {
     {
         int const treeID = DAT_CurrentTreeID;
         int const frame = (DAT_LandscapeState.trees[treeID].rng1 & 3) + 4;
-        DAT_LandscapeState.trees[treeID].animationFrameUnk = frame;
+        DAT_LandscapeState.trees[treeID].spriteFrame = frame;
         if (frame == 7) {
-            DAT_LandscapeState.trees[treeID].animationFrameUnk = 6;
+            DAT_LandscapeState.trees[treeID].spriteFrame = 6;
         }
-        DAT_LandscapeState.trees[treeID].animationFrame2Unk = DAT_LandscapeState.trees[treeID].animationFrameUnk;
+        DAT_LandscapeState.trees[treeID].animationFrame2Unk = DAT_LandscapeState.trees[treeID].spriteFrame;
     }
 
 }

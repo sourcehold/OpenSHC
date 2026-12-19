@@ -133,7 +133,7 @@ OpenSHC::Map::MapDefinedData DAT_MapDefinedData = {
         { &OpenSHC::DAT_GameCore.section1076, 0, 4, 0, 1076 },
         { &OpenSHC::DAT_GameSynchronyState.currentPlayerSlotID, 0, 4, 0, 1051 },
         { &OpenSHC::DAT_GameSynchronyState.skirmishPoints, 0, 4, 0, 1093 },
-        { &OpenSHC::DAT_SoundSystemState.sec_Section1055_0x3274, 0, 4, 0, 1055 },
+        { &OpenSHC::DAT_SoundSystemState.playingMusicID, 0, 4, 0, 1055 },
         { &OpenSHC::DAT_BlendingDefinedData.PlayerSlotUnitColor, 0, 32, 0, 1078 },
         { &OpenSHC::DAT_MapPropertiesState.SEC_Section1080, 0, 4, 0, 1080 },
         { &OpenSHC::DAT_MapPropertiesState.SEC_Section1081, 0, 4, 0, 1081 },
@@ -166,7 +166,7 @@ OpenSHC::Map::MapDefinedData DAT_MapDefinedData = {
         { &OpenSHC::DAT_GameCore.isSkirmishTrail, 0, 4, 0, 1119 },
         { &OpenSHC::DAT_GameCore.skirmishTrailProgress, 0, 4, 0, 1120 },
         { &OpenSHC::DAT_GameCore.selectedLordTypes, 0, 36, 0, 1121 },
-        { &OpenSHC::DAT_GameCore.selectedLordType_2Unk, 0, 4, 0, 1122 },
+        { &OpenSHC::DAT_GameCore.missionLordType, 0, 4, 0, 1122 },
         { &OpenSHC::DAT_GameCore.skirmishTrailStartDateMonths, 0, 4, 0, 1123 },
         { &OpenSHC::SEC_SkirmishLobbySetupStructure, 0, 264, 0, 1124 },
         { &OpenSHC::DAT_GameCore.gameDuration, 0, 4, 0, 1126 }, { &OpenSHC::DAT_GameCore.section1127, 0, 4, 0, 1127 },
@@ -177,7 +177,7 @@ OpenSHC::Map::MapDefinedData DAT_MapDefinedData = {
         { &OpenSHC::DAT_GameCore.extremeTrailStartDateMonths, 0, 4, 0, 1133 },
         { &OpenSHC::DAT_AICState.tribeIDArray, 0, 2000, 1, 1134 },
         { &OpenSHC::DAT_AICState.tribeUIDArray, 0, 4000, 1, 1135 },
-        { &OpenSHC::DAT_GameCore.isVictoryOrDefeatUnk, 0, 1, 0, 1136 } }, // MapSectionAddressArray
+        { &OpenSHC::DAT_GameCore.isVictoryPending, 0, 1, 0, 1136 } }, // MapSectionAddressArray
 };
 
 } // namespace OpenSHC

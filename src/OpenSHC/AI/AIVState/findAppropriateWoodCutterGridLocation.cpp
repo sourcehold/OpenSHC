@@ -31,18 +31,18 @@ namespace AI {
         this->heatMapYArray[0] = campY;
         this->buildingApproriateGridXPosition = -1;
         this->buildingAppropriateGridYPosition = -1;
-        if (DAT_GameState.playerDataArray[playerID].algoTreeCooldownUnk > 0) {
-            --DAT_GameState.playerDataArray[playerID].algoTreeCooldownUnk;
+        if (DAT_GameState.playerDataArray[playerID].algoTreeCooldown > 0) {
+            --DAT_GameState.playerDataArray[playerID].algoTreeCooldown;
             return;
         }
         ++this->mapExtraInfo.algorithmIterationNumber;
         this->heatMaps[campX][campY].algorithmIterationNumber = this->mapExtraInfo.algorithmIterationNumber;
-        this->heatMaps[campX][campY].algorithmVisitCountUnk = this->visitCount;
+        this->heatMaps[campX][campY].searchDistance = this->visitCount;
 
         while (this->algAIndex != this->algBIndex) {
             int const x = this->heatMapXArray[this->algAIndex];
             int const y = this->heatMapYArray[this->algAIndex];
-            this->visitCount = this->heatMaps[x][y].algorithmVisitCountUnk;
+            this->visitCount = this->heatMaps[x][y].searchDistance;
             if (this->visitCount > 40) {
                 break;
             }
@@ -52,7 +52,7 @@ namespace AI {
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
                 uint const gridY
                     = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
-                if (this->heatMaps[x][y].isNotNearEdgeUnk && (gridX > 79 || gridY > 79)) {
+                if (this->heatMaps[x][y].isOutsideMap && (gridX > 79 || gridY > 79)) {
                     continue;
                 }
                 if (this->heatMaps[gridX][gridY].algorithmIterationNumber
@@ -85,7 +85,7 @@ namespace AI {
                         break;
                     }
                 }
-                this->heatMaps[gridX][gridY].algorithmVisitCountUnk = this->visitCount + 1;
+                this->heatMaps[gridX][gridY].searchDistance = this->visitCount + 1;
                 this->heatMapXArray[this->algBIndex] = gridX;
                 this->heatMapYArray[this->algBIndex] = gridY;
                 ++this->algBIndex;
@@ -103,7 +103,7 @@ namespace AI {
             this->buildingAppropriateGridYPosition = bestY;
             return;
         }
-        DAT_GameState.playerDataArray[playerID].algoTreeCooldownUnk = 5;
+        DAT_GameState.playerDataArray[playerID].algoTreeCooldown = 5;
     }
 
 }

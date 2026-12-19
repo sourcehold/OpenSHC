@@ -23,7 +23,7 @@ namespace Map {
                     this->buildings[buildingID].owner = toPlayerID;
                     found = TRUE;
                     if (DAT_GameSynchronyState.currentGameMode != 0) {
-                        this->buildings[buildingID].playerColorUnk = toPlayerID;
+                        this->buildings[buildingID].renderColorPlayerID = toPlayerID;
                     }
                 }
             }

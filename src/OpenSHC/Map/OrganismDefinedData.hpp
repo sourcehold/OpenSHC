@@ -25,7 +25,7 @@ namespace Map {
         NoArgCallback* UpdateTree[20]; // 0x00000004 length: 80
         NoArgCallback* RockTypeFunctions[20]; // 0x00000054 length: 80
         int TreeRelated1[20][7]; // 0x000000A4 length: 560
-        int TreeRelated2[20][7]; // 0x000002D4 length: 560
+        int TreeStageHealth[20][7]; // 0x000002D4 length: 560
         int TreeStageLevels[20][7]; // 0x00000504 length: 560
         int TreeTypeBasedValueMapping[20]; // 0x00000734 length: 80
         int Rock_field0xe[20]; // 0x00000784 length: 80

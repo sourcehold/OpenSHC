@@ -20,7 +20,7 @@ namespace Map {
         FilePackagerObj.readMapHeaderSectionByID(DAT_MapDefinedData.MapSectionAddressArray, 1064);
         FilePackagerObj.readMapHeaderSectionByID(DAT_MapDefinedData.MapSectionAddressArray, 1056);
         FilePackagerObj.readMapHeaderSectionByID(DAT_MapDefinedData.MapSectionAddressArray, 1057);
-        if (FilePackagerObj.versionNumOfCurrentFileTypeUnk < 154) {
+        if (FilePackagerObj.loadedFileVersion < 154) {
             DAT_MapPropertiesState.removeProcessedInvasionEvents();
         }
     }

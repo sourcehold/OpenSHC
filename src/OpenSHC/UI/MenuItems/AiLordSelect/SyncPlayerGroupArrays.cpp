@@ -15,8 +15,8 @@ namespace UI {
         {
             DAT_00df423c = 0;
             DAT_00df4288 = 0;
-            memcpy(DAT_GameSynchronyState.playerGroupArray2Unk, DAT_GameSynchronyState.DAT_PlayerGroupArray,
-                sizeof(DAT_GameSynchronyState.playerGroupArray2Unk));
+            memcpy(DAT_GameSynchronyState.savedPlayerGroupArray, DAT_GameSynchronyState.DAT_PlayerGroupArray,
+                sizeof(DAT_GameSynchronyState.savedPlayerGroupArray));
             DAT_00df4240 = 0;
             DAT_00df4298 = 0;
         }

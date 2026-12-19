@@ -18,7 +18,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00430690
         void UnusedCreateSiege::MenuView_UnusedCreateSiege_Prepare()
         {
-            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_GameCore.isInGame = FALSE;
             DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_builder2.tgx"

@@ -16,9 +16,9 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
+    using OpenSHC::Map::LogicHelpers::L_LOW_WALL;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
-    using OpenSHC::Map::LogicHelpers::L_UNKNOWN_WALL_RELATED;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::MD_DESTROY_PENDING;
 
@@ -36,8 +36,7 @@ namespace Map {
 
         this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
         DAT_EntityState.destroyEntitiesOnTile(tile);
-        this->LogicLayer[tile]
-            &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_UNKNOWN_WALL_RELATED | L_CRENEL_VARIATIONUnk);
+        this->LogicLayer[tile] &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_LOW_WALL | L_CRENEL_MERLON);
         int microX = (tile
                          - DAT_ViewportRenderState
                              .translationMatrix[DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile]]
@@ -45,14 +44,14 @@ namespace Map {
             * 8;
         int microY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile] * 8;
         DAT_EntityState.spawnProjectileEntity(0, 0, 0, microX, microY, DAT_TileMapState.DefaultHeightLayer[tile],
-            microX + 1, microY + 1, DAT_TileMapState.DefaultHeightLayer[tile], Entities::ET_UNKNOWN_30, 0);
+            microX + 1, microY + 1, DAT_TileMapState.DefaultHeightLayer[tile], Entities::ET_SMOKE_PUFF, 0);
         this->BuildingWasLayer[tile] = 0;
         this->DamageLayer[tile] = 0;
         DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, tile);
         DAT_PathFindingState.updateWalkAndPathLayer(9, x, y);
         DAT_MinimapViewState.triggerMinimapRedraw(1);
         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-        DAT_TileMapState.field_0x554a30 = 1;
+        DAT_TileMapState.mapLayoutChanged = 1;
     }
 
 }

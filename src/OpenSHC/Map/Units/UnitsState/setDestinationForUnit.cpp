@@ -26,7 +26,7 @@ namespace Map {
             // a flag, not the whole test in the if (inline, the exit moves out of line and loses the match)
             bool const _onMap = DAT_ViewportRenderState.xyAreValid(x, y);
             if (!_onMap) {
-                DAT_PathFindingState.allAssassinsUnk = 0;
+                DAT_PathFindingState.isAssassinMove = 0;
                 return FALSE;
             }
             this->teleportUnitToUnitXAndY(unitID);
@@ -35,9 +35,9 @@ namespace Map {
             }
             int _unitX = this->units[unitID].x;
             this->units[unitID].climbDataID = 0;
-            this->units[unitID].destinationX_2Unk = x;
-            this->units[unitID].destinationY_2Unk = y;
-            this->units[unitID].field_0x3f4 = 0;
+            this->units[unitID].requestedDestinationX = x;
+            this->units[unitID].requestedDestinationY = y;
+            this->units[unitID].blockedWaitCountdown = 0;
             if (_unitX == x && this->units[unitID].y == y) {
                 this->units[unitID].destinationYPosition = y;
                 this->units[unitID].totalSizeOfPathPlan = 0;
@@ -51,7 +51,7 @@ namespace Map {
                 this->units[unitID].previousTilePosition
                     = DAT_ViewportRenderState.translationMatrix[this->units[unitID].y].addXgetTile + _unitX;
                 DAT_PathFindingState.climbIsIllegal = 0;
-                DAT_PathFindingState.allAssassinsUnk = 0;
+                DAT_PathFindingState.isAssassinMove = 0;
                 return TRUE;
             }
             dword _fromArea
@@ -62,15 +62,15 @@ namespace Map {
             dword _toArea = DAT_TileMapState.PathConnectionLayer[_destinationTile];
             if ((DAT_TileMapState.LogicLayer[_destinationTile] & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
                 != 0) {
-                DAT_PathFindingState.allAssassinsUnk = 0;
+                DAT_PathFindingState.isAssassinMove = 0;
                 return FALSE;
             }
-            this->units[unitID].field_0x2a8 = _toArea;
+            this->units[unitID].destinationArea = _toArea;
             if (_ableToClimbTowers == 0
                 && (DAT_TileMapState.LogicLayer[_destinationTile]
                        & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                     != 0) {
-                DAT_PathFindingState.allAssassinsUnk = 0;
+                DAT_PathFindingState.isAssassinMove = 0;
                 return FALSE;
             }
             if (_fromArea != _toArea) {
@@ -78,18 +78,18 @@ namespace Map {
                     _fromArea = DAT_PathFindingState.canNavigateFunctionReturnsArea(
                         this->units[unitID].owner, _toArea, this->units[unitID].x, this->units[unitID].y);
                     if (_fromArea != _toArea) {
-                        this->units[unitID].field_0x2a8
+                        this->units[unitID].destinationArea
                             = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                 this->units[unitID].owner, _fromArea, _toArea, this->units[unitID].unitCanClimb);
-                        if (this->units[unitID].field_0x2a8 == 0) {
+                        if (this->units[unitID].destinationArea == 0) {
                             DAT_PathFindingState.climbIsIllegal = 0;
-                            DAT_PathFindingState.allAssassinsUnk = 0;
+                            DAT_PathFindingState.isAssassinMove = 0;
                             this->units[unitID].movementCooldown = 0;
                             this->despawnUnreachableUnit(unitID);
                             return FALSE;
                         }
                         this->units[unitID].climbDataID = DAT_PathFindingState.setClimbBasedOnClosestClimbData(
-                            unitID, _fromArea, this->units[unitID].field_0x2a8);
+                            unitID, _fromArea, this->units[unitID].destinationArea);
                         // the no-climb exit as the else (written first, the shared despawn exit moves to the end)
                         if (this->units[unitID].climbDataID != 0) {
                             int const _registerResult
@@ -100,32 +100,32 @@ namespace Map {
                                 y = DAT_PathFindingState.climbY;
                             } else if (_registerResult == -1) {
                                 DAT_PathFindingState.climbIsIllegal = 0;
-                                DAT_PathFindingState.allAssassinsUnk = 0;
+                                DAT_PathFindingState.isAssassinMove = 0;
                                 this->units[unitID].movementCooldown = 0;
                                 this->despawnUnreachableUnit(unitID);
                                 return FALSE;
                             }
                         } else {
                             DAT_PathFindingState.climbIsIllegal = 0;
-                            DAT_PathFindingState.allAssassinsUnk = 0;
+                            DAT_PathFindingState.isAssassinMove = 0;
                             this->units[unitID].movementCooldown = 0;
                             this->despawnUnreachableUnit(unitID);
                             return FALSE;
                         }
                     }
-                } else if (DAT_PathFindingState.allAssassinsUnk == 0 && reusePathingInfo == 0) {
-                    this->units[unitID].field_0x2a8
+                } else if (DAT_PathFindingState.isAssassinMove == 0 && reusePathingInfo == 0) {
+                    this->units[unitID].destinationArea
                         = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                             this->units[unitID].owner, _fromArea, _toArea, this->units[unitID].unitCanClimb);
-                    if (this->units[unitID].field_0x2a8 == 0) {
+                    if (this->units[unitID].destinationArea == 0) {
                         DAT_PathFindingState.climbIsIllegal = 0;
-                        DAT_PathFindingState.allAssassinsUnk = 0;
+                        DAT_PathFindingState.isAssassinMove = 0;
                         this->units[unitID].movementCooldown = 0;
                         this->despawnUnreachableUnit(unitID);
                         return FALSE;
                     }
                     this->units[unitID].climbDataID = DAT_PathFindingState.setClimbBasedOnClosestClimbData(
-                        unitID, _fromArea, this->units[unitID].field_0x2a8);
+                        unitID, _fromArea, this->units[unitID].destinationArea);
                     // the no-climb exit as the else (written first, the shared despawn exit moves to the end)
                     if (this->units[unitID].climbDataID != 0) {
                         int const _registerResult
@@ -136,14 +136,14 @@ namespace Map {
                             y = DAT_PathFindingState.climbY;
                         } else if (_registerResult == -1) {
                             DAT_PathFindingState.climbIsIllegal = 0;
-                            DAT_PathFindingState.allAssassinsUnk = 0;
+                            DAT_PathFindingState.isAssassinMove = 0;
                             this->units[unitID].movementCooldown = 0;
                             this->despawnUnreachableUnit(unitID);
                             return FALSE;
                         }
                     } else {
                         DAT_PathFindingState.climbIsIllegal = 0;
-                        DAT_PathFindingState.allAssassinsUnk = 0;
+                        DAT_PathFindingState.isAssassinMove = 0;
                         this->units[unitID].movementCooldown = 0;
                         this->despawnUnreachableUnit(unitID);
                         return FALSE;
@@ -159,10 +159,10 @@ namespace Map {
             DAT_PathFindingState.destinationX = x;
             DAT_PathFindingState.destinationY = y;
             if (this->units[unitID].isSelectable_OR_matchTime == 0) {
-                DAT_PathFindingState.notAllAssassinsUnk = 1;
+                DAT_PathFindingState.forceLinkagePathfinding = 1;
             }
-            if (this->units[unitID].field_0x90 != 0) {
-                DAT_PathFindingState.notAllAssassinsUnk = 1;
+            if (this->units[unitID].isLargeUnit != 0) {
+                DAT_PathFindingState.forceLinkagePathfinding = 1;
             }
             int _pathPlanSize;
             if (reusePathingInfo != 0) {
@@ -170,7 +170,7 @@ namespace Map {
             } else {
                 _pathPlanSize = DAT_PathFindingState.doPathfinding(this->units[unitID].owner, _ableToClimbTowers);
             }
-            DAT_PathFindingState.notAllAssassinsUnk = 0;
+            DAT_PathFindingState.forceLinkagePathfinding = 0;
             // the success path first (with the early exit first, its despawn exit is a copy, not the shared one)
             if (_pathPlanSize > 0) {
                 this->units[unitID].totalSizeOfPathPlan = _pathPlanSize;
@@ -186,11 +186,11 @@ namespace Map {
                     + DAT_ViewportRenderState.translationMatrix[this->units[unitID].y].addXgetTile;
                 this->units[unitID].cannotClimb = DAT_PathFindingState.climbIsIllegal != 0;
                 DAT_PathFindingState.climbIsIllegal = 0;
-                DAT_PathFindingState.allAssassinsUnk = 0;
+                DAT_PathFindingState.isAssassinMove = 0;
                 return TRUE;
             }
             DAT_PathFindingState.climbIsIllegal = 0;
-            DAT_PathFindingState.allAssassinsUnk = 0;
+            DAT_PathFindingState.isAssassinMove = 0;
             this->units[unitID].movementCooldown = 0;
             this->despawnUnreachableUnit(unitID);
             return FALSE;

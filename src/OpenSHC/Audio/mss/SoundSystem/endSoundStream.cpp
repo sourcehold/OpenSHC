@@ -12,39 +12,39 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x004799A0
         void SoundSystem::endSoundStream(SHC_SoundStream sndStreamIndex)
         {
-            if (!this->waveOutOpenUnk_0x8) {
+            if (!this->isWaveOutOpen) {
                 return;
             }
 
             if (sndStreamIndex == enums::SND_STR_MUSIC) {
-                this->streamActiveUnk_0x20[0] = 0;
-                DAT_SoundEffectsHelperData1.field_0x54 = true;
-                if (this->musicSampleFileHandleUnk_0x174 != -1) {
-                    AIL_end_sample(this->musicSampleUnk_0x170);
-                    OS::_ucrt_close(this->musicSampleFileHandleUnk_0x174);
+                this->isStreamActive[0] = 0;
+                DAT_SoundEffectsHelperData1.isMusicFileLocked = true;
+                if (this->currentMusicFileHandle != -1) {
+                    AIL_end_sample(this->musicSample);
+                    OS::_ucrt_close(this->currentMusicFileHandle);
                 }
-                if (this->musicFileHandle_0x178 != -1) {
-                    OS::_ucrt_close(this->musicFileHandle_0x178);
+                if (this->nextMusicFileHandle != -1) {
+                    OS::_ucrt_close(this->nextMusicFileHandle);
                 }
-                this->musicFileHandle_0x178 = -1;
-                this->musicSampleFileHandleUnk_0x174 = -1;
-                this->mbr_0x188 = 1;
-                DAT_SoundEffectsHelperData1.field_0x54 = false;
-                this->sec_Section1055_0x3274 = 0;
+                this->nextMusicFileHandle = -1;
+                this->currentMusicFileHandle = -1;
+                this->isMusicStopped = 1;
+                DAT_SoundEffectsHelperData1.isMusicFileLocked = false;
+                this->playingMusicID = 0;
                 return;
             }
 
-            if (!this->streamActiveUnk_0x20[sndStreamIndex]) {
+            if (!this->isStreamActive[sndStreamIndex]) {
                 return;
             }
 
-            if (this->streamFlagsUnkAndLoopCount_0x34[sndStreamIndex] & FLAG_SOUND_UNINTERRUPTABLE
-                && AIL_stream_status(this->stream_0xc[sndStreamIndex]) == SMP_PLAYING) {
+            if (this->streamFlagsAndLoopCount[sndStreamIndex] & FLAG_SOUND_UNINTERRUPTABLE
+                && AIL_stream_status(this->streams[sndStreamIndex]) == SMP_PLAYING) {
                 return;
             }
-            AIL_close_stream(this->stream_0xc[sndStreamIndex]);
-            this->streamActiveUnk_0x20[sndStreamIndex] = 0;
-            this->stream_0xc[sndStreamIndex] = 0;
+            AIL_close_stream(this->streams[sndStreamIndex]);
+            this->isStreamActive[sndStreamIndex] = 0;
+            this->streams[sndStreamIndex] = 0;
         }
 
     }

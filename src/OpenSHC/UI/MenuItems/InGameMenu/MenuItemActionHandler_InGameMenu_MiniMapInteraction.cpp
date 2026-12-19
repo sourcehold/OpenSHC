@@ -24,7 +24,7 @@ namespace UI {
         {
             if (mouseButtonUnk == 2
                 && (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS
-                    || DAT_TileMapState.shiftRelated0or3 != 1)) {
+                    || DAT_TileMapState.unitSelectionMode != 1)) {
                 DAT_StopHandlingMenuItems = 0;
                 return;
             }

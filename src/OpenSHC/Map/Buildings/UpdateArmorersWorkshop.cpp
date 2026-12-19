@@ -100,11 +100,12 @@ namespace Map {
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
         int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[0];
         if (workerID != 0) {
-            if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+            if (DAT_UnitsState.units[workerID].state.armorer == OpenSHC::Map::Units::States::USAR_LOADING_IRON) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
-            } else if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+            } else if (DAT_UnitsState.units[workerID].state.armorer
+                == OpenSHC::Map::Units::States::USAR_FORGING_ARMOR) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
-            } else if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+            } else if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;

@@ -107,19 +107,22 @@ namespace UI {
                     // a call in each arm (with the text's number in a local the match is lost)
                     if (slot == DAT_GameSynchronyState.currentPlayerSlotID) {
                         // "This is you!"
-                        DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 403,
+                        DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                            OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 403,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 135,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 192, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, FALSE);
                     } else if (DAT_GameSynchronyState.currentPlayerFullIDArray[slot] != -1) {
                         // "Human Opponent"
-                        DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 404,
+                        DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                            OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 404,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 135,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 192, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, FALSE);
                     } else {
                         // "Computer Opponent"
-                        DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 405,
+                        DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                            OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 405,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 135,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 192, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, FALSE);
@@ -127,7 +130,8 @@ namespace UI {
                     // read again after the call, as the original does (a local loses the match)
                     if (DAT_GameSynchronyState.DAT_PlayerGroupArray[slot] > 0) {
                         // "(In Team 1)" to "(In Team 4)"
-                        DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
+                        DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                            OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
                             DAT_GameSynchronyState.DAT_PlayerGroupArray[slot] + 405,
                             DAT_WindowAndDirectDraw.mainMenuBorderWidth + 145,
                             DAT_WindowAndDirectDraw.mainMenuBorderHeight + 192, OpenSHC::Text::TTA_LEFT,
@@ -138,13 +142,15 @@ namespace UI {
                     // a call in each arm (with the colour in a local the match is lost)
                     if (slot == DAT_GameSynchronyState.currentPlayerSlotID) {
                         // "Human"
-                        DAT_TextManagerObject.renderMultilineText4Unk(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 402,
-                            DAT_ButtonX + 10, DAT_ButtonY + 5, 60, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
+                        DAT_TextManagerObject.renderSingleLineTextFromTextGroup(
+                            OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 402, DAT_ButtonX + 10, DAT_ButtonY + 5, 60,
+                            OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
                             (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                     } else {
                         // "Human"
-                        DAT_TextManagerObject.renderMultilineText4Unk(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 402,
-                            DAT_ButtonX + 10, DAT_ButtonY + 5, 60, OpenSHC::Rendering::Colors::COL_7CAAAF, 19,
+                        DAT_TextManagerObject.renderSingleLineTextFromTextGroup(
+                            OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 402, DAT_ButtonX + 10, DAT_ButtonY + 5, 60,
+                            OpenSHC::Rendering::Colors::COL_7CAAAF, 19,
                             (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                     }
                     return;
@@ -153,7 +159,7 @@ namespace UI {
                     return;
                 }
                 // the AI lord's kind, "Rat" (239) to "Abbot" (374)
-                DAT_TextManagerObject.renderMultilineText4Unk(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
+                DAT_TextManagerObject.renderSingleLineTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
                     DAT_GameSynchronyState.currentAIArray[slot] * 9 + 230, DAT_ButtonX + 10, DAT_ButtonY + 5, 70,
                     OpenSHC::Rendering::Colors::COL_7CAAAF, 19,
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
@@ -179,14 +185,14 @@ namespace UI {
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[slot] != -1) {
-                    DAT_TextManagerObject.field_0x30 = 1;
+                    DAT_TextManagerObject.isSingleLineMode = 1;
                     // a call in each arm (with the colour in a local the match is lost)
                     if (slot == DAT_GameSynchronyState.currentPlayerSlotID) {
-                        DAT_TextManagerObject.renderMultilineText5Unk(DAT_GameSynchronyState.DAT_PlayerNames[slot],
+                        DAT_TextManagerObject.renderMultilineText(DAT_GameSynchronyState.DAT_PlayerNames[slot],
                             DAT_ButtonX + 20, DAT_ButtonY + 5, 280, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
                             (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                     } else {
-                        DAT_TextManagerObject.renderMultilineText5Unk(DAT_GameSynchronyState.DAT_PlayerNames[slot],
+                        DAT_TextManagerObject.renderMultilineText(DAT_GameSynchronyState.DAT_PlayerNames[slot],
                             DAT_ButtonX + 20, DAT_ButtonY + 5, 280, OpenSHC::Rendering::Colors::COL_7CAAAF, 19,
                             (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                     }
@@ -196,7 +202,7 @@ namespace UI {
                     return;
                 }
                 // the AI lord's own name, "Duc de Puce" for the first rat
-                DAT_TextManagerObject.renderMultilineText4Unk(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
+                DAT_TextManagerObject.renderSingleLineTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
                     DAT_GameSynchronyState.aiVariationArray[slot] + 231
                         + DAT_GameSynchronyState.currentAIArray[slot] * 9,
                     DAT_ButtonX + 20, DAT_ButtonY + 5, 280, OpenSHC::Rendering::Colors::COL_7CAAAF, 19,
@@ -217,12 +223,12 @@ namespace UI {
                     if (slot != DAT_GameSynchronyState.currentPlayerSlotID) {
                         DAT_ButtonCurrentlyInteracting = FALSE;
                     }
-                    if (DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[slot] != 0) {
+                    if (DAT_GameSynchronyState.isPlayerReady[slot] != 0) {
                         DAT_CurrentButtonGmDataIndex = OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_206_PIC_260;
                     } else {
                         DAT_CurrentButtonGmDataIndex = OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_207_PIC_262;
                     }
-                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                         (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                     return;
                 }
@@ -247,7 +253,7 @@ namespace UI {
                 }
                 DAT_ButtonX -= 6;
                 DAT_ButtonY -= 3;
-                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 return;
             }
@@ -291,7 +297,7 @@ namespace UI {
                 if (!DAT_GameSynchronyState.isHost) {
                     return;
                 }
-                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 return;
             }
@@ -310,7 +316,7 @@ namespace UI {
                     if (DAT_GameSynchronyState.slotActionPending[slot] != 0) {
                         return;
                     }
-                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                         (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                     return;
                 }
@@ -321,7 +327,7 @@ namespace UI {
                 if (!DAT_GameSynchronyState.isAIPlayer(slot)) {
                     return;
                 }
-                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlending(
                     (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 return;
             }

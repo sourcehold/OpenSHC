@@ -36,15 +36,15 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_APPLE;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_DAIRY;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_HOP;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_WHEAT;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
+    using OpenSHC::Map::LogicHelpers::L_LOW_WALL;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
-    using OpenSHC::Map::LogicHelpers::L_UNKNOWN_WALL_RELATED;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     using OpenSHC::DE::SHCDE::eSFX;
@@ -71,7 +71,7 @@ namespace Map {
             int const brushTile = *(int volatile*)&tile;
             int const logic = this->LogicLayer[brushTile];
             if ((logic & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) == 0 && this->BuildingLayer[brushTile] == 0) {
-                if ((logic & L_WALL_OR_GATEHOUSE) == 0 || (logic & L_STOCKPILEUnk) != 0) {
+                if ((logic & L_WALL_OR_GATEHOUSE) == 0 || (logic & L_STOCKPILE) != 0) {
                     continue;
                 }
                 int wallOwner = (this->WallOwnerLayer[brushTile] & OpenSHC::Map::LogicHelpers::WO_OWNER_MASK) + 1;
@@ -84,23 +84,23 @@ namespace Map {
                 if (unitID != 0) {
                     if (DAT_GameState.mapAndTime.playerTeams[wallOwner]
                         == DAT_GameState.mapAndTime.playerTeams[playerID]) {
-                        DAT_UnitsState.units[unitID].friendlyFireCounterUnk += 1;
+                        DAT_UnitsState.units[unitID].friendlyFireCounter += 1;
                     } else {
-                        DAT_UnitsState.units[unitID].friendlyFireCounterUnk = 0;
+                        DAT_UnitsState.units[unitID].friendlyFireCounter = 0;
                     }
                 }
-                DAT_GameCore.cowPoisonTrackerUnk += damage * 10;
+                DAT_GameCore.battleIntensityAccumulator += damage * 10;
                 for (int hit = 0; hit < damage; hit++) {
                     if (*(byte volatile*)&this->HeightLayer[brushTile] <= this->DefaultHeightLayer[brushTile]) {
                         DAT_EntityState.destroyEntitiesOnTile(brushTile);
-                        this->LogicLayer[brushTile] &= ~(
-                            L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_UNKNOWN_WALL_RELATED | L_CRENEL_VARIATIONUnk);
+                        this->LogicLayer[brushTile]
+                            &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_LOW_WALL | L_CRENEL_MERLON);
                         byte& height = this->HeightLayer[brushTile];
                         height = this->DefaultHeightLayer[brushTile];
                         this->DamageLayer[brushTile] = 0;
                         DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, brushTile);
                         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-                        DAT_TileMapState.field_0x554a30 = 1;
+                        DAT_TileMapState.mapLayoutChanged = 1;
                         break;
                     }
                     this->HeightLayer[brushTile] -= 1;
@@ -125,7 +125,7 @@ namespace Map {
                 continue;
             }
             if ((logic & (L_FARM_FIELD_WHEAT | L_FARM_FIELD_HOP | L_FARM_FIELD_APPLE | L_FARM_FIELD_DAIRY)) != 0
-                || (logic & L_STOCKPILEUnk) != 0) {
+                || (logic & L_STOCKPILE) != 0) {
                 continue;
             }
             if (spareOwnTeam != FALSE
@@ -135,7 +135,7 @@ namespace Map {
             }
 
             DAT_BuildingsState.buildings[buildingID].currentHealth -= damage;
-            DAT_GameCore.cowPoisonTrackerUnk += damage * 10;
+            DAT_GameCore.battleIntensityAccumulator += damage * 10;
             switch (buildingType) {
             case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
             case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
@@ -150,18 +150,18 @@ namespace Map {
             if (unitID != 0) {
                 if (DAT_GameState.mapAndTime.playerTeams[DAT_BuildingsState.buildings[buildingID].owner]
                     == DAT_GameState.mapAndTime.playerTeams[playerID]) {
-                    DAT_UnitsState.units[unitID].friendlyFireCounterUnk += 1;
+                    DAT_UnitsState.units[unitID].friendlyFireCounter += 1;
                 } else {
-                    DAT_UnitsState.units[unitID].friendlyFireCounterUnk = 0;
+                    DAT_UnitsState.units[unitID].friendlyFireCounter = 0;
                 }
             }
             if (DAT_BuildingsState.buildings[buildingID].currentHealth > 0) {
                 continue;
             }
 
-            if (buildingType != OpenSHC::Map::Buildings::BT_UNKNOWN3
-                && (buildingType <= OpenSHC::Map::Buildings::BT_UNKNOWN4
-                    || buildingType > OpenSHC::Map::Buildings::BT_UNKNOWN6)) {
+            if (buildingType != OpenSHC::Map::Buildings::BT_TOWER5_DESTROYED
+                && (buildingType <= OpenSHC::Map::Buildings::BT_TUNNEL_CONSTRUCTION
+                    || buildingType > OpenSHC::Map::Buildings::BT_TOWER4_DESTROYED)) {
                 int owner = DAT_BuildingsState.buildings[buildingID].owner;
                 DAT_GameSynchronyState.finalResults.finalBuildingsBurned[playerID] += 1;
                 DAT_GameSynchronyState.finalResults.finalBuidingsDestroyed[owner] += 1;
@@ -255,8 +255,7 @@ namespace Map {
                     OpenSHC::Map::Entities::SetPlaceOnFire(smelterOwner, destroyedX * 8 + 16, destroyedY * 8 + 16,
                         DAT_TileMapState.HeightLayer[smelterTile], 5);
                     DAT_EntityState.spawnProjectileEntity(0, smelterOwner, 0, destroyedX * 8 + 16, destroyedY * 8 + 16,
-                        DAT_TileMapState.HeightLayer[smelterTile], 0, 0, 0,
-                        OpenSHC::Map::Entities::EntityTypeInt__ET_EXPLOSION, 0);
+                        DAT_TileMapState.HeightLayer[smelterTile], 0, 0, 0, OpenSHC::Map::Entities::ET_EXPLOSION, 0);
                 }
                 DAT_SFXState.playSFXAtLocation(destroyedX, destroyedY, OpenSHC::DE::SHCDE::FX_IGNITE_PITCH);
                 destroyNormally = FALSE;
@@ -301,8 +300,8 @@ namespace Map {
             } break;
             case OpenSHC::Map::Buildings::BT_TUNNEL: {
                 int tunneller = DAT_BuildingsState.buildings[buildingID].unitRefID;
-                if (DAT_UnitsState.units[tunneller].state.generic
-                    != (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk)) {
+                if (DAT_UnitsState.units[tunneller].state.tunneler
+                    != OpenSHC::Map::Units::States::UST_ENTERING_TUNNEL) {
                     DAT_UnitsState.units[tunneller].totalSizeOfPathPlan
                         = DAT_UnitsState.units[tunneller].currentIndexInPathPlan;
                     DAT_UnitsState.applyTunnelDamageAlongPathPlan(tunneller);

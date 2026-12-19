@@ -13,7 +13,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
@@ -26,8 +26,8 @@ namespace Map {
         do {
             this->getBuildingSizeIndexMappingData(tileIndex, size);
             int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
-            this->LogicLayer[tile] &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_BUILDING | L_STAIRS | L_CRENEL_VARIATIONUnk
-                | L_KEEP_NON_MANOR_HOUSE);
+            this->LogicLayer[tile]
+                &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_BUILDING | L_STAIRS | L_CRENEL_MERLON | L_KEEP_NON_MANOR_HOUSE);
             this->BuildingLayer[tile] = 0;
             this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
             DAT_PathFindingState.updatePathLinkagesInAllEightDirections(

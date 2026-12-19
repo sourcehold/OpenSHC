@@ -14,7 +14,7 @@ namespace Map {
                 Tribe& _tribe = this->tribes[_tribeID];
                 if (_tribe.tribeState != 0 && _tribe.tribeType == tribeType && _tribe.unknownBool02 != 0) {
                     _tribe.unknownBool02 = 0;
-                    _tribe.unknownBool01 = 1;
+                    _tribe.isEnraged = 1;
                     --maxTribesToConsume;
                 }
             }

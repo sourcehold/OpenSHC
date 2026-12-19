@@ -13,9 +13,9 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
+    using OpenSHC::Map::LogicHelpers::L_LOW_WALL;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
-    using OpenSHC::Map::LogicHelpers::L_UNKNOWN_WALL_RELATED;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
@@ -31,13 +31,12 @@ namespace Map {
             }
 
             DAT_EntityState.destroyEntitiesOnTile(tile);
-            this->LogicLayer[tile]
-                &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_UNKNOWN_WALL_RELATED | L_CRENEL_VARIATIONUnk);
+            this->LogicLayer[tile] &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_LOW_WALL | L_CRENEL_MERLON);
             this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
             this->DamageLayer[tile] = 0;
             int y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
             DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
-            DAT_TileMapState.field_0x554a30 = 1;
+            DAT_TileMapState.mapLayoutChanged = 1;
             int x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
             DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, tile);
             DAT_PathFindingState.updateWalkAndPathLayer(7, x, y);

@@ -18,7 +18,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB940
     BOOLEnum AICState::destroyBuildingIfNoWorker(int buildingID)
     {
-        short const countdown = DAT_BuildingsState.buildings[buildingID].unknownTickRelatedValue;
+        short const countdown = DAT_BuildingsState.buildings[buildingID].lostWorkerPenalty;
         int const owner = DAT_BuildingsState.buildings[buildingID].owner;
         if (countdown <= 0)
             return FALSE;
@@ -31,7 +31,7 @@ namespace AI {
 
         if (DAT_BuildingsState.buildings[buildingID].workers[0] != 0) {
             if (DAT_GameState.mapAndTime.monthTicks == owner)
-                DAT_BuildingsState.buildings[buildingID].unknownTickRelatedValue = countdown - 1;
+                DAT_BuildingsState.buildings[buildingID].lostWorkerPenalty = countdown - 1;
             return FALSE;
         }
         if (countdown < 20)

@@ -40,12 +40,12 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004387D0
             void MenuItemActionHandler_BuildMenu_DeleteAction(int param_1, ...)
             {
-                if (DAT_GameSynchronyState.syncStatus != 0 || DAT_GameSynchronyState.saveRelated != 0
+                if (DAT_GameSynchronyState.syncStatus != 0 || DAT_GameSynchronyState.isSaveInProgress != 0
                     || DAT_TileMapState.currentMapperCommand != OpenSHC::Map::M_MAPPER_DELETE) {
                     return;
                 }
                 DAT_TileMapState.demolishBlocked = 0;
-                if (!DAT_ViewportRenderState.viewportState.field_0x0) {
+                if (!DAT_ViewportRenderState.viewportState.isMouseInViewport) {
                     return;
                 }
                 DAT_ViewportRenderState.setupMouseTileXY();
@@ -62,7 +62,7 @@ namespace UI {
                     } else {
                         requiredDistance = 30;
                     }
-                    if (DAT_PathFindingState.isEnemyTooCloseUnk(
+                    if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                             DAT_GameSynchronyState.currentPlayerSlotID, tileX, tileY, requiredDistance)) {
                         DAT_TileMapState.demolishBlocked = 1;
                     }
@@ -97,7 +97,7 @@ namespace UI {
                                 DAT_UnitsState.units[unitID].microYPosition,
                                 DAT_UnitsState.units[unitID].buildingHeight
                                     + DAT_UnitsState.units[unitID].terrainOrClimbHeight,
-                                0, 0, 0, OpenSHC::Map::Entities::EntityTypeInt__ET_EXPLOSION, 0);
+                                0, 0, 0, OpenSHC::Map::Entities::ET_EXPLOSION, 0);
                         }
                         DAT_UnitsState.units[unitID].dying = 1;
                         DAT_UnitsState.units[unitID].tunnelerFinishedDigging = 1;
@@ -119,7 +119,7 @@ namespace UI {
                     }
                 }
                 DAT_TileMapState.buildingPlacementFailReason = Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE;
-                if (DAT_TileMapState.spreadFlagPlacementAlgorithm(DAT_GameSynchronyState.currentPlayerSlotID,
+                if (DAT_TileMapState.hasOwnFlagOrBrazierNearby(DAT_GameSynchronyState.currentPlayerSlotID,
                         DAT_TileMapState.DAT_ClickedTileX, DAT_TileMapState.DAT_ClickedTileY)) {
                     DAT_WallAndPitchState.countdown = 0;
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_TileMapState.DAT_ClickedTileX;
@@ -167,7 +167,7 @@ namespace UI {
                 // DisplayMapDescriptionAndAllocatePlayersToSlots, a later member of this unit: 96.5% -> 94.8%
                 DAT_TileMapState.MiscDisplayLayer[tile] |= 0x400;
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = tile;
-                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_DESTROY2Unk);
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_DESTROY);
             }
 
         }

@@ -13,7 +13,7 @@ namespace UI {
         for (MenuItem* item = this->menuItemArray; item->menuItemType != 102; ++item) {
             if (item->ucID >= 0) {
                 DAT_MenuHandlerState.ucPtrStruct.loadMenuElement(item->ucID, &item->position.position.x,
-                    &item->position.position.y, &item->iconDeactivatedUnk_0x36, ucPositionIndex);
+                    &item->position.position.y, &item->isDeactivated_0x36, ucPositionIndex);
             }
         }
     }

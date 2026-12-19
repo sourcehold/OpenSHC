@@ -38,18 +38,18 @@ namespace AI {
                 break;
         }
 
-        DAT_GameState.playerDataArray[playerID].someTile = 0;
+        DAT_GameState.playerDataArray[playerID].defenseRetreatTile = 0;
         if (x == 0)
             return;
 
-        int const tile = DAT_PathFindingState.tracePathToFriendlyDefensesAndReturnTileUnk(playerID, x, y);
+        int const tile = DAT_PathFindingState.findReachableTileNextToFriendlyDefense(playerID, x, y);
         if (tile <= 0)
             return;
 
         int const tileY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
-        DAT_GameState.playerDataArray[playerID].someTile = tile;
-        DAT_GameState.playerDataArray[playerID].someY = tileY;
-        DAT_GameState.playerDataArray[playerID].someX
+        DAT_GameState.playerDataArray[playerID].defenseRetreatTile = tile;
+        DAT_GameState.playerDataArray[playerID].defenseRetreatY = tileY;
+        DAT_GameState.playerDataArray[playerID].defenseRetreatX
             = tile - DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile;
     }
 }

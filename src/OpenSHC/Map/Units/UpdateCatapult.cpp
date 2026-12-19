@@ -45,45 +45,48 @@ namespace Map {
         DAT_GameState.playerDataArray[owner].currentSiegeWeaponCount++;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime = 1;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex = owner;
-        UnitStateShort const state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
+        OpenSHC::Map::Units::States::UnitState_CatapultShort const state
+            = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult;
         // counted by the unmanned state only (declared in its block, it loses the match)
         int engineersInPlace = 0;
-        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
+        if (state == OpenSHC::Map::Units::States::USCP_CHOOSING_TARGET) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = -1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageIDUnk
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].overlayImageID
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 225;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                 != 2) {
                 // not fully manned
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                    = OpenSHC::Map::Units::States::USCP_WAITING_FOR_CREW;
                 return;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc < 0) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc++;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown < 0) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown++;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                    = OpenSHC::Map::Units::States::USCP_CHOOSING_TARGET;
                 return;
             }
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
                 == -1) {
                 if (DAT_UnitsState.harassBuildingsWithSiegeAI(DAT_CurrentUnitSlotID)) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_STATE_2Unk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                        = OpenSHC::Map::Units::States::USCP_LOADING;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                     return;
                 }
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc = -40;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
             } else {
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3c5 == OpenSHC::Map::Units::UIT_ATTACK_LAND
-                    || DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3c5 == OpenSHC::Map::Units::UIT_THROW_COW) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].queuedInstructionType
+                        == OpenSHC::Map::Units::UIT_ATTACK_LAND
+                    || DAT_UnitsState.units[DAT_CurrentUnitSlotID].queuedInstructionType
+                        == OpenSHC::Map::Units::UIT_THROW_COW) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
-                        = (char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3c5;
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3c5 = 0;
+                        = (char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].queuedInstructionType;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].queuedInstructionType = 0;
                 }
                 if (DAT_UnitsState.acquireShootTarget(DAT_CurrentUnitSlotID)) {
                     if (DAT_UnitsState.checkTargetBuildingPossibilityOrState(DAT_CurrentUnitSlotID)) {
@@ -91,28 +94,28 @@ namespace Map {
                     } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop > 0) {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop--;
                     } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootBeforeStop == 0) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc = -80;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -80;
                         return;
                     }
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                         == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION) {
                         return;
                     }
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                        = OpenSHC::Map::Units::States::USCP_AIMING;
                     return;
                 }
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc = -40;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
             }
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+        if (state == OpenSHC::Map::Units::States::USCP_WAITING_FOR_CREW) {
             // waiting for engineers to man the catapult
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x58 = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageIDUnk = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].overlayImageID = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner] == -1
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID]
@@ -158,23 +161,24 @@ namespace Map {
                     for (int i = 0; i < 2; ++i) {
                         int const engineer = DAT_UnitsState.units[DAT_CurrentUnitSlotID].manningEngineerRef[i];
                         DAT_UnitsState.units[engineer].animationCycleNumber = 0;
-                        DAT_UnitsState.units[engineer].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                        DAT_UnitsState.units[engineer].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                         DAT_UnitsState.units[engineer].disappearFadeAlphaCountdown = 0;
                         DAT_UnitsState.units[engineer].engineerManningSiegeStateRef_checkType = 2;
-                        DAT_UnitsState.units[engineer].cachedState = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
+                        DAT_UnitsState.units[engineer].cachedState.engineer
+                            = OpenSHC::Map::Units::States::USEN_CREWING_SIEGE_ENGINE;
                         DAT_UnitsState.units[engineer].updateTickTracker = 0;
                     }
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                        = OpenSHC::Map::Units::States::USCP_CHOOSING_TARGET;
                 }
             }
-            if (((DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng ^ DAT_GameState.mapAndTime.totalGameTicksUnk ^ 8)
+            if (((DAT_UnitsState.units[DAT_CurrentUnitSlotID].fixedRng ^ DAT_GameState.mapAndTime.totalGameTicks ^ 8)
                     & 15)
                 != 0) {
                 return;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                != OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                != OpenSHC::Map::Units::States::USCP_WAITING_FOR_CREW) {
                 return;
             }
             // look for two engineers of the same player next to the catapult
@@ -259,10 +263,11 @@ namespace Map {
                 DAT_UnitsState.units[engineer].animationCycleNumber = 0;
                 DAT_UnitsState.units[engineer].disappearFadeAlphaCountdown = 0;
                 DAT_UnitsState.units[engineer].updateTickTracker = 0;
-                DAT_UnitsState.units[engineer].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                DAT_UnitsState.units[engineer].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[engineer].engineerManningSiegeStateRef_checkType = 2;
-                DAT_UnitsState.units[engineer].cachedState = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
-                DAT_UnitsState.units[engineer].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                DAT_UnitsState.units[engineer].cachedState.engineer
+                    = OpenSHC::Map::Units::States::USEN_CREWING_SIEGE_ENGINE;
+                DAT_UnitsState.units[engineer].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].manningEngineerRef[i] = engineer;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].manningEngineerUIDRef[i]
                     = DAT_UnitsState.units[engineer].uid;
@@ -275,20 +280,20 @@ namespace Map {
                 DAT_UnitsState.clearOrDeselectUnitFromSelection(
                     DAT_UnitsState.units[engineer].owner, engineer, OpenSHC::Map::Units::UT_NONE);
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                = OpenSHC::Map::Units::States::USCP_CHOOSING_TARGET;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 = 2;
             return;
         }
         if (state == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
-            || state == OpenSHC::Map::Units::States::US_IDLEUnk) {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 21;
+            || state == OpenSHC::Map::Units::States::USCP_MOVING) {
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 21;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 449;
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
                 }
@@ -304,12 +309,12 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                = OpenSHC::Map::Units::States::USCP_CHOOSING_TARGET;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = 0;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STATE_9Unk) {
+        if (state == OpenSHC::Map::Units::States::USCP_REPOSITIONING) {
             // moving towards the enemy
             if (DAT_TileMapState.SEC_PathfindingCostTileMap1105[DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                         .siegeTargetPlayerID][DAT_UnitsState.units[DAT_CurrentUnitSlotID].tile]
@@ -317,39 +322,39 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                     = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 21;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 21;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 449;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].unknownSiegeTentRelated02 != 3) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc = 0;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                    = OpenSHC::Map::Units::States::USCP_CHOOSING_TARGET;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = 0;
                 return;
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
-                int tile = DAT_PathFindingState.pathFindingRelated(5, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
+                int tile = DAT_PathFindingState.findNearbyTileWithLowestPathCost(5,
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].siegeTargetPlayerID);
-                if (DAT_PathFindingState.field_0x9c <= 2) {
-                    tile = DAT_PathFindingState.pathFindingRelated(10, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
+                if (DAT_PathFindingState.bestCostGain <= 2) {
+                    tile = DAT_PathFindingState.findNearbyTileWithLowestPathCost(10,
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].siegeTargetPlayerID);
                 }
-                if (DAT_PathFindingState.field_0x9c <= 2) {
-                    tile = DAT_PathFindingState.pathFindingRelated(20, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
+                if (DAT_PathFindingState.bestCostGain <= 2) {
+                    tile = DAT_PathFindingState.findNearbyTileWithLowestPathCost(20,
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].siegeTargetPlayerID);
                 }
-                if (DAT_PathFindingState.field_0x9c <= 2) {
-                    tile = DAT_PathFindingState.pathFindingRelated(60, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
+                if (DAT_PathFindingState.bestCostGain <= 2) {
+                    tile = DAT_PathFindingState.findNearbyTileWithLowestPathCost(60,
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].siegeTargetPlayerID);
                 }
-                if (DAT_PathFindingState.field_0x9c <= 2) {
-                    tile = DAT_PathFindingState.pathFindingRelated(120, DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
+                if (DAT_PathFindingState.bestCostGain <= 2) {
+                    tile = DAT_PathFindingState.findNearbyTileWithLowestPathCost(120,
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].x, DAT_UnitsState.units[DAT_CurrentUnitSlotID].y,
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].siegeTargetPlayerID);
                 }
                 if (tile > 0) {
@@ -369,26 +374,26 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                = OpenSHC::Map::Units::States::USCP_CHOOSING_TARGET;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = 0;
             DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
             return;
         }
         if (state == OpenSHC::Map::Units::States::US_UNKNOWN_108) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+        if (state == OpenSHC::Map::Units::States::USCP_AIMING) {
             // aiming
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x58 = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 1;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageIDUnk
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].overlayImageID
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 225;
             if (!DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented) {
                 return;
@@ -421,23 +426,23 @@ namespace Map {
                     + (targetY - DAT_UnitsState.units[DAT_CurrentUnitSlotID].y)
                         * (targetY - DAT_UnitsState.units[DAT_CurrentUnitSlotID].y)
                 > 5625) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3bc = -40;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetSearchCooldown = -40;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                    = OpenSHC::Map::Units::States::USCP_CHOOSING_TARGET;
                 return;
             }
             if (DAT_UnitsState.setUnitFacingDirectionForTargetXandY(DAT_CurrentUnitSlotID, targetX, targetY)) {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult = OpenSHC::Map::Units::States::USCP_LOADING;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_STATE_2Unk) {
+        if (state == OpenSHC::Map::Units::States::USCP_LOADING) {
             // loading
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 5;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x58 = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].faceViewer = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber == 1) {
                 DAT_SFXState.playSFXAtLocation(DAT_UnitsState.units[DAT_CurrentUnitSlotID].x,
@@ -449,28 +454,27 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileY);
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x1784[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                      .catapultLoad[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult = OpenSHC::Map::Units::States::USCP_FIRING;
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected - 7
                 + DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame * 8;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageIDUnk
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].overlayImageID
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected - 7
-                + (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                        .field_0x17ac[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber]
+                + (char)DAT_UnitPropertiesDefinedData.animationFrames
+                        .catapultLoadOverlay[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber]
                     * 8;
             return;
         }
-        if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+        if (state == OpenSHC::Map::Units::States::USCP_FIRING) {
             // firing
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType == OpenSHC::Map::Units::UIT_THROW_COW) {
                 DAT_UnitsState.setUnitFacingDirectionForTargetXandY(DAT_CurrentUnitSlotID,
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].attackAtTileX,
@@ -482,33 +486,33 @@ namespace Map {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].y, OpenSHC::DE::SHCDE::FX_CA_FIRE);
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame
-                = (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                      .field_0x17d4[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
+                = (char)DAT_UnitPropertiesDefinedData.animationFrames
+                      .catapultFire[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber];
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame > 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected - 7
                     + DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame * 8;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageIDUnk
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].overlayImageID
                     = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected - 7
-                    + (char)DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                            .field_0x17fc[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber]
+                    + (char)DAT_UnitPropertiesDefinedData.animationFrames
+                            .catapultFireOverlay[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber]
                         * 8;
             }
-            if (DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
-                        .field_0x17d4[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber]
+            if (DAT_UnitPropertiesDefinedData.animationFrames
+                        .catapultFire[DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber]
                     == 23
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
                     != -1) {
                     DAT_UnitsState.prepareProjectileTarget(DAT_CurrentUnitSlotID, -1, 200);
                 } else if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3b0 = 0;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].isThrowingCow = 0;
                     if (DAT_AICState.yieldCowThrow(DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner)) {
-                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3b0 = 1;
+                        DAT_UnitsState.units[DAT_CurrentUnitSlotID].isThrowingCow = 1;
                     }
                 }
                 if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType != OpenSHC::Map::Units::UIT_THROW_COW
-                    && DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3b0 == 0) {
+                    && DAT_UnitsState.units[DAT_CurrentUnitSlotID].isThrowingCow == 0) {
                     if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].stoneAmmunition > 0) {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].stoneAmmunition--;
                         DAT_UnitsState.shootProjectile(DAT_CurrentUnitSlotID, OpenSHC::Map::Entities::ET_CATAPULT,
@@ -522,7 +526,7 @@ namespace Map {
                     }
                 } else {
                     // throwing a diseased cow
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3b0 = 1;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].isThrowingCow = 1;
                     if (DAT_GameSynchronyState
                             .currentPlayerFullIDArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
                         != -1) {
@@ -536,12 +540,12 @@ namespace Map {
                             }
                             DAT_GameState.playerDataArray[owner].availableCows--;
                         } else {
-                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3b0 = 0;
+                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].isThrowingCow = 0;
                         }
                     }
                     // a flag, so that the shot is written once: written in each arm it loses the match
                     BOOLEnum shoot = TRUE;
-                    if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3b0 == 0) {
+                    if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isThrowingCow == 0) {
                         if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].stoneAmmunition > 0) {
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stoneAmmunition--;
                         } else if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
@@ -558,20 +562,19 @@ namespace Map {
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetMicroY,
                             DAT_UnitsState.units[DAT_CurrentUnitSlotID].shootTargetZ);
                     }
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3b0 = 0;
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x3c5
-                        = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
-                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType
-                        = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].isThrowingCow = 0;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].queuedInstructionType
+                        = OpenSHC::Map::Units::UIT_NO_TARGET;
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                 }
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame == 0
                 && DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumberHasJustIncremented) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                    = OpenSHC::Map::Units::States::USCP_CHOOSING_TARGET;
                 // AI catapults hitting their own troops move somewhere else
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0xd2 <= 5
-                    && DAT_UnitsState.units[DAT_CurrentUnitSlotID].friendlyFireCounterUnk <= 4) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].missedShotCounter <= 5
+                    && DAT_UnitsState.units[DAT_CurrentUnitSlotID].friendlyFireCounter <= 4) {
                     return;
                 }
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
@@ -583,10 +586,10 @@ namespace Map {
                     return;
                 }
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0xd2 <= 5
-                    && DAT_UnitsState.units[DAT_CurrentUnitSlotID].friendlyFireCounterUnk <= 4) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                    = OpenSHC::Map::Units::States::USCP_CHOOSING_TARGET;
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].missedShotCounter <= 5
+                    && DAT_UnitsState.units[DAT_CurrentUnitSlotID].friendlyFireCounter <= 4) {
                     return;
                 }
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner]
@@ -594,22 +597,23 @@ namespace Map {
                     return;
                 }
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_9Unk;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.catapult
+                = OpenSHC::Map::Units::States::USCP_REPOSITIONING;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0xd2 = 0;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].friendlyFireCounterUnk = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].missedShotCounter = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].friendlyFireCounter = 0;
             return;
         }
         if (state == OpenSHC::Map::Units::States::US_DEATH_01 || state == OpenSHC::Map::Units::States::US_DEATH_03
             || state == OpenSHC::Map::Units::States::US_STONE_DEATH_01) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 10000;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x30_animRelated = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].facingDirectionMapOrientationCorrected + 705;
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].imageIDUnk = 0;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].overlayImageID = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber == 0
-                && DAT_UnitsState.units[DAT_CurrentUnitSlotID].killedFlagUnk == 0) {
+                && DAT_UnitsState.units[DAT_CurrentUnitSlotID].skipLossStatistic == 0) {
                 // the crew dies with the catapult
                 for (int i = 0; i < DAT_UnitsState.units[DAT_CurrentUnitSlotID]
                                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
@@ -637,7 +641,7 @@ namespace Map {
             return;
         }
         if (state == OpenSHC::Map::Units::States::US_DISAPPEAR
-            || state == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+            || state == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown++;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown > 32) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown = 32;
@@ -646,7 +650,7 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker > 32) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             }
-            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].killedFlagUnk != 0) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].skipLossStatistic != 0) {
                 return;
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID]

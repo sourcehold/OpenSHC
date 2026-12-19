@@ -47,7 +47,7 @@ namespace UI {
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month),
                 DAT_ButtonX + 8, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                 FALSE, 0);
-            DAT_TextManagerObject.renderNumberToScreen2(
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row].header.year,
                 DAT_ButtonX + 40, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                 FALSE, 0);
@@ -60,7 +60,7 @@ namespace UI {
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 46),
                     DAT_ButtonX + 80, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, FALSE, 0);
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row]
                         .data.invasion.totalUnitCount,
                     DAT_ButtonX + 250, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, FALSE, 0);
@@ -72,7 +72,7 @@ namespace UI {
                 // "(x"
                 DAT_TextManagerObject.renderTextToScreen(
                     s__x_005aa7f4, DAT_ButtonX + 340, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, FALSE, 0);
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row]
                         .data.invasion.repeatMonths,
                     DAT_ButtonX + 340, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE, 0);
@@ -80,12 +80,12 @@ namespace UI {
                         .data.invasion.repeatMonths
                     == 1) {
                     // "Month"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 210, DAT_ButtonX + 346,
-                        DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 210,
+                        DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
                 } else {
                     // "Months"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 211, DAT_ButtonX + 346,
-                        DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 211,
+                        DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
                 }
                 break;
             }
@@ -130,7 +130,7 @@ namespace UI {
                 // "x"
                 DAT_TextManagerObject.renderTextToScreen(
                     s_x_005aa7f8, DAT_ButtonX + 340, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE, 0);
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.eventListScrollOffset + row]
                         .data.scenario.repeat,
                     DAT_ButtonX + 340, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE, 0);
@@ -138,12 +138,12 @@ namespace UI {
                         .data.scenario.repeat
                     == 1) {
                     // "Month"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 210, DAT_ButtonX + 346,
-                        DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 210,
+                        DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
                 } else {
                     // "Months"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 211, DAT_ButtonX + 346,
-                        DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 211,
+                        DAT_ButtonX + 346, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, TRUE);
                 }
                 break;
             }

@@ -221,16 +221,16 @@ namespace Rendering {
         int field_0x4d0; // 0x000004D0 length: 4
         int field_0x4d4; // 0x000004D4 length: 4
         int field_0x4d8; // 0x000004D8 length: 4
-        int field_0x4dc[12]; // 0x000004DC length: 48
+        int waveFrameOffsets[12]; // 0x000004DC length: 48
         undefined1 padding_0x50c[408]; // 0x0000050C length: 408
-        int field_0x6a4[32]; // 0x000006A4 length: 128
-        byte field_0x724[512]; // 0x00000724 length: 512
-        byte field_0x924[512]; // 0x00000924 length: 512
-        byte field_0xb24[256]; // 0x00000B24 length: 256
-        int field_0xc24[16][16]; // 0x00000C24 length: 1024
-        int field_0x1024[16][16]; // 0x00001024 length: 1024
-        int field_0x1424[16][16]; // 0x00001424 length: 1024
-        XYPair BuildingPreviewPositionRelatedOffsets[11][10][2]; // 0x00001824 length: 1760
+        int seaShoreFrameOffsets[32]; // 0x000006A4 length: 128
+        byte marshFrameOffsetsA[512]; // 0x00000724 length: 512
+        byte marshFrameOffsetsB[512]; // 0x00000924 length: 512
+        byte marshFrameOffsetsC[256]; // 0x00000B24 length: 256
+        int screenPointQuadrants[16][16]; // 0x00000C24 length: 1024
+        int pixelMicroX[16][16]; // 0x00001024 length: 1024
+        int pixelMicroY[16][16]; // 0x00001424 length: 1024
+        XYPair menuTabPanelRects[11][10][2]; // 0x00001824 length: 1760
 
     } MapRenderDefinedData;
 #pragma pack(pop)

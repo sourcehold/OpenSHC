@@ -42,10 +42,10 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DD7B0
         void CrusadeMissionIntro::MenuView_CrusadeMissionIntro_DoEveryFrame()
         {
-            if (!DAT_MissionDefinedData.field_0xaf8) {
+            if (!DAT_MissionDefinedData.isCrusadeMissionIntroPrepared) {
                 return;
             }
-            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(0, 0, 0);
             // the four are read before the tests, as the original does; the campaign data is loaded with them
             int const trailType = DAT_GameCore.currentTrailType;
             int const extremeProgress = DAT_GameCore.extremeTrailProgress;
@@ -156,7 +156,7 @@ namespace UI {
             if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
                 multiplier = 3;
             }
-            DAT_TextManagerObject.renderNumber2(
+            DAT_TextManagerObject.renderNumberWithShadow(
                 DAT_RenderingDefinedData.field_0x53bb4[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
                                                            + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
                         * 2
@@ -164,7 +164,7 @@ namespace UI {
                     * multiplier,
                 DAT_WindowAndDirectDraw.mainMenuBorderWidth + 280, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100,
                 OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, FALSE, 0);
-            DAT_TextManagerObject.renderNumber2(
+            DAT_TextManagerObject.renderNumberWithShadow(
                 DAT_RenderingDefinedData.field_0x53bb4[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
                                                            + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
                         * 2
@@ -195,7 +195,7 @@ namespace UI {
                                                                OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, nameIndex),
                         15)
                     > 445) {
-                    DAT_TextManagerObject.renderNumber2(DAT_GameCore.extremeTrailProgress + 1,
+                    DAT_TextManagerObject.renderNumberWithShadow(DAT_GameCore.extremeTrailProgress + 1,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, FALSE, 0);
@@ -214,7 +214,7 @@ namespace UI {
                         titleX, titleY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, TRUE,
                         0);
                 } else {
-                    DAT_TextManagerObject.renderNumber2(DAT_GameCore.extremeTrailProgress + 1,
+                    DAT_TextManagerObject.renderNumberWithShadow(DAT_GameCore.extremeTrailProgress + 1,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 15, FALSE, 0);
@@ -240,7 +240,7 @@ namespace UI {
                         15)
                     > 445) {
                     // the war chest's missions go on from the first edition's 50: they are numbered 51 to 80
-                    DAT_TextManagerObject.renderNumber2(DAT_GameCore.warchestTrailProgress + 51,
+                    DAT_TextManagerObject.renderNumberWithShadow(DAT_GameCore.warchestTrailProgress + 51,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, FALSE, 0);
@@ -258,7 +258,7 @@ namespace UI {
                         titleX, titleY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, TRUE,
                         0);
                 } else {
-                    DAT_TextManagerObject.renderNumber2(DAT_GameCore.warchestTrailProgress + 51,
+                    DAT_TextManagerObject.renderNumberWithShadow(DAT_GameCore.warchestTrailProgress + 51,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 15, FALSE, 0);
@@ -283,7 +283,7 @@ namespace UI {
                                                                OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, nameIndex),
                         15)
                     > 445) {
-                    DAT_TextManagerObject.renderNumber2(DAT_GameCore.skirmishTrailProgress + 1,
+                    DAT_TextManagerObject.renderNumberWithShadow(DAT_GameCore.skirmishTrailProgress + 1,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, FALSE, 0);
@@ -301,7 +301,7 @@ namespace UI {
                         titleX, titleY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 16, TRUE,
                         0);
                 } else {
-                    DAT_TextManagerObject.renderNumber2(DAT_GameCore.skirmishTrailProgress + 1,
+                    DAT_TextManagerObject.renderNumberWithShadow(DAT_GameCore.skirmishTrailProgress + 1,
                         DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30,
                         DAT_WindowAndDirectDraw.mainMenuBorderHeight + 30, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 15, FALSE, 0);

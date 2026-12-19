@@ -42,7 +42,7 @@ namespace UI {
         void TutorialBox::MenuItemActionHandler_TutorialBox_Main(int button, ...)
         {
             if (button == 2) {
-                DAT_MouseState.resetMouseState2();
+                DAT_MouseState.resetMouseButtonStates();
                 DAT_VideoBikQueue.storedMessages_0x924 = 0;
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 DAT_MenuModalComposition2.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
@@ -81,7 +81,7 @@ namespace UI {
                 char speechPath[32];
                 // "%s%s", "fx\\speech\\"
                 OpenSHC::OS::_sprintf(speechPath, s__s_s_005aa800, s_fx_speech__005a64cc,
-                    DAT_MissionAestheticsDefinedData.field_0x41e4[DAT_00df556c++][0]);
+                    DAT_MissionAestheticsDefinedData.tutorialSpeechFileNames[DAT_00df556c++][0]);
                 DAT_SoundSystemState.playAmbientStreamWithLoop(speechPath);
                 // after the last speech, 39, it plays 36 to 39 again
                 if (DAT_00df556c > 39) {

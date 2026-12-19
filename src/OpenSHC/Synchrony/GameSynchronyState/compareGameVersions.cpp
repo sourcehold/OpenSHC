@@ -22,28 +22,28 @@ namespace Synchrony {
     void GameSynchronyState::compareGameVersions()
     {
         // the original reads some fields through the global instance rather than this, so they stay that way
-        BOOLEnum const wasMatching = this->flag_0x7aad8;
+        BOOLEnum const wasMatching = this->gameVersionsMatch;
         int firstVersion = -1;
         int lowestVersion = INT_MAX;
-        this->flag_0x7aad8 = TRUE;
+        this->gameVersionsMatch = TRUE;
         int player;
         for (player = 1; player < 9; ++player) {
             if (this->currentPlayerFullIDArray[player] != -1) {
                 if (!this->isIncludedPlayer[player]) {
-                    this->flag_0x7aad8 = TRUE;
+                    this->gameVersionsMatch = TRUE;
                     break;
                 }
                 if (firstVersion == -1) {
                     firstVersion = this->DAT_MultiplayerGameVersions[player];
                 } else if (firstVersion != this->DAT_MultiplayerGameVersions[player]) {
-                    this->flag_0x7aad8 = FALSE;
+                    this->gameVersionsMatch = FALSE;
                 }
                 if (lowestVersion > this->DAT_MultiplayerGameVersions[player]) {
                     lowestVersion = this->DAT_MultiplayerGameVersions[player];
                 }
             }
         }
-        if (!this->flag_0x7aad8) {
+        if (!this->gameVersionsMatch) {
             if (wasMatching
                 && (this->DAT_MultiplayerGameVersions[DAT_GameSynchronyState.currentPlayerSlotID] > lowestVersion)) {
                 // "Someone has an old version, please get him or her to upgrade"
@@ -75,8 +75,8 @@ namespace Synchrony {
                     this->DAT_ChatMessageReceiverArray[receiver] = savedReceivers[receiver];
                 }
             }
-            if (DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID] != 0) {
-                DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID] = 0;
+            if (DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.currentPlayerSlotID] != 0) {
+                DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.currentPlayerSlotID] = 0;
                 DAT_GameSynchronyState.queueCommand(Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
             }
         }

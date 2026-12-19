@@ -67,12 +67,12 @@ namespace UI {
                 }
                 for (int player = 1; player < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++player) {
                     if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] != -1
-                        && DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[player] == 0) {
+                        && DAT_GameSynchronyState.isPlayerReady[player] == 0) {
                         return;
                     }
                 }
                 if (DAT_GameSynchronyState.checkPlayerSetValid() >= 2) {
-                    DAT_MenuTextInputState.field_0x9c = 1;
+                    DAT_MenuTextInputState.redrawMenuOnDialogClose = 1;
                     DAT_MenuTextInputState.loadOrSaveGame(9);
                     DAT_GameSynchronyState.reparseMaps = TRUE;
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -95,7 +95,7 @@ namespace UI {
                     DAT_UserTextHandlerState.resetToTextIndex(9);
                     DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                     OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                        MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
+                        MenuItemActionHandler_General_ConfirmationDialogAnswer(22);
                     if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE
                         || DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT
                         || DAT_MenuModalComposition1.activeModalDialogID
@@ -108,14 +108,12 @@ namespace UI {
             case -20:
             case 3:
                 // ready button
-                if (DAT_GameSynchronyState.flag_0x7aad8 && DAT_GameSynchronyState.DAT_TwoIfNotHost == 2) {
-                    DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID]
-                        ^= 1;
+                if (DAT_GameSynchronyState.gameVersionsMatch && DAT_GameSynchronyState.DAT_TwoIfNotHost == 2) {
+                    DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.currentPlayerSlotID] ^= 1;
                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
                 }
                 if (DAT_GameSynchronyState.isHost
-                    && DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID]
-                        != 0) {
+                    && DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.currentPlayerSlotID] != 0) {
                     DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
                 }
                 break;
@@ -126,7 +124,7 @@ namespace UI {
                 }
                 for (int player = 1; player < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++player) {
                     if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] != -1
-                        && DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[player] == 0) {
+                        && DAT_GameSynchronyState.isPlayerReady[player] == 0) {
                         return;
                     }
                 }
@@ -134,7 +132,7 @@ namespace UI {
                     && DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                             + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
                         >= 0
-                    && DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[DAT_MenuTextInputState
+                    && DAT_GameSynchronyState.mapAvailabilityArray[DAT_MenuTextInputState
                                .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                                    + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]]
                         > 0) {
@@ -245,10 +243,10 @@ namespace UI {
                 mapIndex = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                     + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected;
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_MenuTextInputState.DAT_ArrayOfMapIndices[mapIndex];
-                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_103);
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_MAP_HASH_FOR_MAP_NAME);
                 break;
             case 413:
-                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFD);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_SKIRMISH_MASTER);
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_RANKING_GAMES, 0);
                 break;
             }

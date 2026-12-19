@@ -21,7 +21,7 @@ namespace Synchrony {
         }
         this->DAT_GameHalted = 0;
         for (int _playerID = 1; _playerID < 9; ++_playerID) {
-            if ((this->currentPlayerFullIDArray[_playerID] != -1) && (this->unknownPlayerInfo_03[_playerID] == 0)) {
+            if ((this->currentPlayerFullIDArray[_playerID] != -1) && (this->isLeavingGame[_playerID] == 0)) {
                 _currentHash = this->HASH_HashTotal[_playerID];
                 _currentMatchTime = this->DAT_PlayerMatchTimes[_playerID];
                 break;
@@ -30,11 +30,11 @@ namespace Synchrony {
         if (!DAT_GameSynchronyState.isHost) {
             return;
         }
-        if (this->flag_0xbec) {
+        if (this->isDesyncDetected) {
             return;
         }
         for (int _playerID = 1; _playerID < 9; ++_playerID) {
-            if ((this->currentPlayerFullIDArray[_playerID] != -1) && (this->unknownPlayerInfo_03[_playerID] == 0)) {
+            if ((this->currentPlayerFullIDArray[_playerID] != -1) && (this->isLeavingGame[_playerID] == 0)) {
                 if (this->HASH_HashTotal[_playerID] == 0) {
                     return;
                 }
@@ -44,7 +44,7 @@ namespace Synchrony {
             }
         }
         for (int _playerID = 1; _playerID < 9; ++_playerID) {
-            if ((this->currentPlayerFullIDArray[_playerID] != -1) && (this->unknownPlayerInfo_03[_playerID] == 0)) {
+            if ((this->currentPlayerFullIDArray[_playerID] != -1) && (this->isLeavingGame[_playerID] == 0)) {
                 if (this->HASH_HashTotal[_playerID] == 0) {
                     return;
                 }
@@ -55,11 +55,11 @@ namespace Synchrony {
                         this->syncRelatedCountdown = 0;
                         this->commandDelay = 30;
                     }
-                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_GAME_DESYNCUnk);
-                    this->flag_0xbec = 1;
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_RESYNC_START);
+                    this->isDesyncDetected = 1;
                     for (int _slot = 1; _slot < 9; ++_slot) {
-                        this->receivedSyncStatusByPlayerUnk[_slot] = 0;
-                        this->syncStatus10Related[_slot] = 0;
+                        this->resyncStagePerPlayer[_slot] = 0;
+                        this->partialHashesReceived[_slot] = 0;
                     }
                     return;
                 }

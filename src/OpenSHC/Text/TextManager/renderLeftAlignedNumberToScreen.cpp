@@ -7,7 +7,7 @@ namespace Text {
     void TextManager::renderLeftAlignedNumberToScreen(
         int number, int xParam, int yParam, uint color, int fontSize, BOOL keepOffsetX)
     {
-        this->renderNumberToScreen2(number, xParam, yParam, TTA_LEFT, color, fontSize, keepOffsetX, 0);
+        this->renderNumberToScreenWithBlend(number, xParam, yParam, TTA_LEFT, color, fontSize, keepOffsetX, 0);
     }
 
 }

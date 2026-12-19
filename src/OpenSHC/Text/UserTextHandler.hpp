@@ -23,7 +23,7 @@ namespace Text {
     class UserTextHandler {
     public:
         TextArrayIndexTypeInt textArrayIndex; // 0x00000000 length: 4
-        dword unknown01; // 0x00000004 length: 4
+        dword isTextEntryActive; // 0x00000004 length: 4
         dword returnPressed; // 0x00000008 length: 4
         dword allowUserTextInput; // 0x0000000C length: 4
         int textArrayFontSizes[16]; // 0x00000010 length: 64

@@ -24,8 +24,8 @@ namespace Map {
     void Buildings::UpdateGoodBuildingMaypole()
     {
         int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
-        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].playerColorUnk
-            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 % 9;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderColorPlayerID
+            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].randomSeed % 9;
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         int const buildingID = DAT_CurrentBuildingID;
@@ -40,7 +40,7 @@ namespace Map {
         short* spriteOffetYPtr = &DAT_BuildingsState.buildings[buildingID].spriteOffetY;
         *spriteOffetYPtr = -79;
         if (DAT_GameState.playerDataArray[owner].popularity
-            < (DAT_BuildingsState.buildings[buildingID].fireRelatedRNG1 & 0xff) + 5000) {
+            < (DAT_BuildingsState.buildings[buildingID].randomSeed & 0xff) + 5000) {
             DAT_BuildingsState.buildings[buildingID].animationFrame
                 = (char)DAT_BuildingDefinedData
                       .GoodBuildingMaypoleAnimationFrames2[DAT_BuildingsState.buildings[buildingID].animationIndex]

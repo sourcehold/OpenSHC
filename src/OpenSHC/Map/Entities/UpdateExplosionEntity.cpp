@@ -11,7 +11,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00402260
     void Entities::UpdateExplosionEntity()
     {
-        short const animTick = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+        short const animTick = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame;
         if (animTick < 20) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = 20 - animTick;
         } else if (animTick < 40) {
@@ -27,7 +27,7 @@ namespace Map {
         if (DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength < 0) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = 0;
         }
-        int const nextFrame = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated + 1;
+        int const nextFrame = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame + 1;
         if (nextFrame > 71) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
         } else {

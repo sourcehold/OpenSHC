@@ -15,19 +15,19 @@ namespace Map {
     {
         DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = -1;
         DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2++;
-        short const animFrame = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+        short const animFrame = DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame;
         if (animFrame < 8) {
             DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
-                = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset - animFrame + 15;
+                = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2Base - animFrame + 15;
         } else if (animFrame > 1016) {
             if (animFrame == 1024) {
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState
                     = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
             } else {
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
-                    = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset + animFrame - 1008;
+                    = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2Base + animFrame - 1008;
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength
-                    = (DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated - 1016) * 4;
+                    = (DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame - 1016) * 4;
                 if (DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength > 31) {
                     DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = 31;
                 }
@@ -36,20 +36,20 @@ namespace Map {
             }
         } else {
             if (animFrame >= 16) {
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 8;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame = 8;
             }
             DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
                 = (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_1
-                      + DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated - 8)
+                      + DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame - 8)
                     % 8
-                + DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset;
+                + DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2Base;
             if (DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2 >= 800) {
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 1016;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].animationFrame = 1016;
             }
         }
         DAT_EntityState.entityArray[DAT_CurrentEntityID].imageID
             = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 + 16;
-        short const linkedID = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownDistanceRelatedValue;
+        short const linkedID = DAT_EntityState.entityArray[DAT_CurrentEntityID].nearbyClaimedCloudID;
         if (linkedID != 0) {
             if (DAT_EntityState.entityArray[DAT_CurrentEntityID].uidRef == DAT_EntityState.entityArray[linkedID].uid) {
                 DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(DAT_EntityState.entityArray[linkedID].xPosition,
@@ -57,10 +57,10 @@ namespace Map {
                     DAT_EntityState.entityArray[DAT_CurrentEntityID].xPosition,
                     DAT_EntityState.entityArray[DAT_CurrentEntityID].yPosition);
                 if (DAT_DirectionAlgorithmState.distanceHigh >= 7) {
-                    DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownDistanceRelatedValue = 0;
+                    DAT_EntityState.entityArray[DAT_CurrentEntityID].nearbyClaimedCloudID = 0;
                 }
             } else {
-                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownDistanceRelatedValue = 0;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].nearbyClaimedCloudID = 0;
             }
         }
     }

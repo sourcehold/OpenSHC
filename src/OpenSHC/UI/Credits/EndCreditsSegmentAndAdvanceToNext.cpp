@@ -24,9 +24,9 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA200
         void EndCreditsSegmentAndAdvanceToNext()
         {
-            DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SFX_1Unk);
-            DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[4] = 0;
-            DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[3] = 0;
+            DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SFX_1);
+            DAT_SoundSystemState.streamFlagsAndLoopCount[4] = 0;
+            DAT_SoundSystemState.streamFlagsAndLoopCount[3] = 0;
             DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);
             DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2);
             if (INT_00ed27a4 != 2) {
@@ -42,7 +42,7 @@ namespace UI {
             }
             for (DAT_UnknownBinkIndex += 1; DAT_UnknownBinkIndex < DAT_UnknownBinkCount; DAT_UnknownBinkIndex += 1) {
                 if (DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].commandType == 39) {
-                    DAT_SoundSystemState.setSomeSoundTime();
+                    DAT_SoundSystemState.fadeOutMusic();
                     DAT_SoundSystemState.setupVolumeAndSoundID(
                         (eMusicIDs)DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream);
                 }

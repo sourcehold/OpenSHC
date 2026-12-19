@@ -26,20 +26,20 @@ namespace UI {
         MenuItem* menuItemArray; // 0x00000000 length: 4
         int xPosition; // 0x00000004 length: 4
         int yPosition; // 0x00000008 length: 4
-        int thousand; // 0x0000000C length: 4
+        int clickHighlightDuration; // 0x0000000C length: 4
         int one; // 0x00000010 length: 4
-        int currentBuildMenuButtonShiftUnk_0x14; // 0x00000014 length: 4
-        int zero; // 0x00000018 length: 4
+        int itemsLeftShift_0x14; // 0x00000014 length: 4
+        int tooltipState; // 0x00000018 length: 4
         int mouseXScreenSpace; // 0x0000001C length: 4
         int mouseYScreenSpace; // 0x00000020 length: 4
         int hoverTextX; // 0x00000024 length: 4
         int hoverTextY; // 0x00000028 length: 4
         int textIndexInGroup; // 0x0000002C length: 4
         int textGroupIndex; // 0x00000030 length: 4
-        int someTimestampUnk; // 0x00000034 length: 4
+        int tooltipHoverStartTime; // 0x00000034 length: 4
         MenuItem* hoveredItem; // 0x00000038 length: 4
-        MenuItem* someMenuItemPtr_0x3c; // 0x0000003C length: 4
-        int field_0x40; // 0x00000040 length: 4
+        MenuItem* lastHoveredItem_0x3c; // 0x0000003C length: 4
+        int hoverSoundPlayed; // 0x00000040 length: 4
 
     private:
         Menu(Menu const&);

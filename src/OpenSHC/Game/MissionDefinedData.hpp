@@ -31,7 +31,7 @@ namespace Game {
         char* field_0x1c; // 0x0000001C length: 4
         char* field_0x20; // 0x00000020 length: 4
         undefined1 padding_0x24[4]; // 0x00000024 length: 4
-        CampaignInfoStruct1 field_0x28; // 0x00000028 length: 88
+        CampaignInfoStruct1 campaignMapRegionStates; // 0x00000028 length: 88
         int field_0x80[461]; // 0x00000080 length: 1844
         char* field_0x7b4; // 0x000007B4 length: 4
         char* field_0x7b8; // 0x000007B8 length: 4
@@ -43,8 +43,8 @@ namespace Game {
         char* field_0x7d0; // 0x000007D0 length: 4
         int GreatestLordTextEntries[18][2]; // 0x000007D4 length: 144
         char MissionSpeechFileNames[20][32]; // 0x00000864 length: 640
-        int field_0xae4[5]; // 0x00000AE4 length: 20
-        bool field_0xaf8; // 0x00000AF8 length: 1
+        int economicMissionHintCounts[5]; // 0x00000AE4 length: 20
+        bool isCrusadeMissionIntroPrepared; // 0x00000AF8 length: 1
         byte field_0xaf9[3]; // 0x00000AF9 length: 3
         int MissionHintCounts[21]; // 0x00000AFC length: 84
         int sortColumn; // 0x00000B50 length: 4
@@ -54,9 +54,9 @@ namespace Game {
         int ExtremeTrailMissionPositions[30][2]; // 0x00000E3C length: 240
         int SkirmishTrailIconOffsets[50]; // 0x00000F2C length: 200
         int SkirmishTrailMissionRenderData[50][4]; // 0x00000FF4 length: 800
-        int field37_0x1314[22]; // 0x00001314 length: 88
+        int crusadeMapLordAnimationFrames[22]; // 0x00001314 length: 88
         BOOLEnum descending; // 0x0000136C length: 4
-        int field39_0x1370; // 0x00001370 length: 4
+        int tacticalPowersHelpTextCountdown; // 0x00001370 length: 4
         undefined1 padding_0x1374[8]; // 0x00001374 length: 8
         int HistoryBookEdgeSpriteIDs[50]; // 0x0000137C length: 200
         char HistoricMissionIntroSoundNames[20][32]; // 0x00001444 length: 640

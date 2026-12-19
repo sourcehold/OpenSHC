@@ -63,7 +63,7 @@ namespace UI {
             BOOLEnum_00ed279c = FALSE;
             DAT_FinalResultsOrderByColumn = 0;
             DAT_00eb9af8 = 0;
-            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_GameCore.isInGame = FALSE;
             if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                 DAT_GameCore.activeMenuTab.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
                 INT_00ec082c = 0;
@@ -136,7 +136,7 @@ namespace UI {
                 }
                 DAT_SoundSystemState.playWinMusicVariation();
             }
-            DAT_MenuTextInputState.DAT_SomeTextArrayIndex = OpenSHC::Text::TAIT_NINE__FILTER_B;
+            DAT_MenuTextInputState.savedTextArrayIndex = OpenSHC::Text::TAIT_NINE__FILTER_B;
             DAT_MenuTextInputState.clearAnyOtherModalDialogs();
             // outside skirmish and multiplayer, the mission's score goes into its .sco file
             if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {

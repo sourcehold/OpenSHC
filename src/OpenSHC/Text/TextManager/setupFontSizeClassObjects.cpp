@@ -11,15 +11,15 @@ namespace Text {
     void TextManager::setupFontSizeClassObjects()
     {
         this->fontSizeClassArray[15].setupFontSizeClassObject(
-            IO::Graphics::GID_FONT_STRONGHOLD_AA, this->sizeOfOneFontSet_0x3c * 0, FRT_BLENDED_COLOR, 32, 46, 1, 5);
+            IO::Graphics::GID_FONT_STRONGHOLD_AA, this->imagesPerFontSet * 0, FRT_BLENDED_COLOR, 32, 46, 1, 5);
         this->fontSizeClassArray[16].setupFontSizeClassObject(
-            IO::Graphics::GID_FONT_STRONGHOLD_AA, this->sizeOfOneFontSet_0x3c * 1, FRT_BLENDED_COLOR, 22, 32, 1, 5);
+            IO::Graphics::GID_FONT_STRONGHOLD_AA, this->imagesPerFontSet * 1, FRT_BLENDED_COLOR, 22, 32, 1, 5);
         this->fontSizeClassArray[17].setupFontSizeClassObject(
-            IO::Graphics::GID_FONT_STRONGHOLD_AA, this->sizeOfOneFontSet_0x3c * 2, FRT_BLENDED_COLOR, 18, 27, 1, 4);
+            IO::Graphics::GID_FONT_STRONGHOLD_AA, this->imagesPerFontSet * 2, FRT_BLENDED_COLOR, 18, 27, 1, 4);
         this->fontSizeClassArray[18].setupFontSizeClassObject(
-            IO::Graphics::GID_FONT_STRONGHOLD_AA, this->sizeOfOneFontSet_0x3c * 3, FRT_BLENDED_COLOR, 13, 20, 1, 3);
+            IO::Graphics::GID_FONT_STRONGHOLD_AA, this->imagesPerFontSet * 3, FRT_BLENDED_COLOR, 13, 20, 1, 3);
         this->fontSizeClassArray[19].setupFontSizeClassObject(
-            IO::Graphics::GID_FONT_STRONGHOLD_AA, this->sizeOfOneFontSet_0x3c * 4, FRT_BLENDED_COLOR, 10, 16, 1, 3);
+            IO::Graphics::GID_FONT_STRONGHOLD_AA, this->imagesPerFontSet * 4, FRT_BLENDED_COLOR, 10, 16, 1, 3);
     }
 
 }

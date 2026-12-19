@@ -18,8 +18,8 @@ namespace Map {
         {
             uint const entryX = this->buildings[buildingID].buildingEntryX;
             uint const entryY = this->buildings[buildingID].buildingEntryY;
-            bool const onMap = entryX <= 399 && entryY <= 399
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[entryY * 400 + entryX] != 0;
+            bool const onMap
+                = entryX <= 399 && entryY <= 399 && DAT_ViewportRenderState.validTiles[entryY * 400 + entryX] != 0;
             if (!onMap) {
                 return FALSE;
             }
@@ -27,14 +27,14 @@ namespace Map {
                 = (short)DAT_TileMapState
                       .PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[entryY].addXgetTile + entryX];
             // The header has no field for the short at 0x26e.
-            int direction = this->buildings[buildingID].someFarmRelatedState == 81 ? 4 : 2;
+            int direction = this->buildings[buildingID].hopFarmLayoutCode == 81 ? 4 : 2;
             for (int i = 0; i < 24; ++i) {
                 int const tile = this->buildings[buildingID].tileRefs[i];
                 int const row = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
                 int const damage = (char)DAT_TileMapState.DamageLayer[tile];
                 DAT_BuildingsState.farmerDestinationTile = tile;
                 int const height = DAT_TileMapState.getTotalHeightAtTile(tile);
-                if (this->buildings[buildingID].farmGrowState == 5) {
+                if (this->buildings[buildingID].farmerNextState == 5) {
                     if (damage < 14 || damage > 27) {
                         continue;
                     }
@@ -53,7 +53,7 @@ namespace Map {
                             direction = 0;
                         }
                     }
-                } else if (this->buildings[buildingID].farmGrowState == 3) {
+                } else if (this->buildings[buildingID].farmerNextState == 3) {
                     if (damage < 0 || damage > 1) {
                         continue;
                     }

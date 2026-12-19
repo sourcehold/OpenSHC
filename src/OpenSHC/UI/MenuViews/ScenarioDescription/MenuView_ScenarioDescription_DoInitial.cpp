@@ -24,7 +24,7 @@ namespace UI {
             DAT_MenuHandlerState.y = borderHeight;
             OpenSHC::UI::MenuViews::Campaign::ColorEntireScreen(COL_BLACK.shortValue);
             OpenSHC::UI::MenuViews::General::DrawOuterMenuBorder();
-            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(0, 0, 0);
         }
 
     }

@@ -18,7 +18,7 @@ namespace Rendering {
         this->slowAnimationPreviousTime = now;
         this->animationFrame36PreviousTime = now;
 
-        this->viewportState.isZoomedOutUnk = 0;
+        this->viewportState.isZoomedOut = 0;
         this->DAT_MapEditorDisplayLayer = 0;
         this->animationFrame32 = 0;
         this->animationFrame512 = 0;

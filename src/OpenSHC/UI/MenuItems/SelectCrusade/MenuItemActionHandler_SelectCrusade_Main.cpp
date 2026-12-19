@@ -42,7 +42,7 @@ namespace UI {
                 DAT_GameCore.menuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_LOBBY_MENU, 0);
                 OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData();
-                Menu_LobbyMenu.thousand = 0;
+                Menu_LobbyMenu.clickHighlightDuration = 0;
                 DAT_GameSynchronyState.setupSkirmishLobby();
                 DAT_GameSynchronyState.isHost = TRUE;
                 DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER;
@@ -54,8 +54,8 @@ namespace UI {
                 strcpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
                 DAT_GameSynchronyState.currentPlayerSlotID = 0;
                 DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
-                for (int slot = 0; slot < countof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue); ++slot) {
-                    DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[slot] = 1;
+                for (int slot = 0; slot < countof(DAT_GameSynchronyState.isPlayerReady); ++slot) {
+                    DAT_GameSynchronyState.isPlayerReady[slot] = 1;
                 }
                 return;
             }

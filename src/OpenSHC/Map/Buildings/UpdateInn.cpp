@@ -32,7 +32,7 @@ namespace Map {
         if (workerID == 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagonsOfAleOrCheeseOrReleaseDogs != 0
-            || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x28a != 0) {
+            || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].drunkardSpawnCountdown != 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
         } else {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;
@@ -49,17 +49,17 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
                 = (char)DAT_BuildingDefinedData
-                      .InnAnimationFrames4[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock];
+                      .InnAnimationFrames4[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame];
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 == 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
                     = (char)DAT_BuildingDefinedData.InnAnimationFrames4[0];
             } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame += 1;
             }
             // The original clears the sprite it just animated
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x28a != 0) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].drunkardSpawnCountdown != 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2
                     = (char)DAT_BuildingDefinedData.InnAnimationFrames3
                           [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1];
@@ -75,7 +75,7 @@ namespace Map {
             } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 += 1;
             }
-            if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+            if (DAT_UnitsState.units[workerID].state.innkeeper == OpenSHC::Map::Units::States::USIK_SERVING_IN_INN) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3
                     = (char)DAT_BuildingDefinedData.InnAnimationFrames1
                           [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2];
@@ -87,9 +87,9 @@ namespace Map {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 += 1;
                 }
             }
-            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x28a != 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x28a -= 1;
-                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x28a == 0) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].drunkardSpawnCountdown != 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].drunkardSpawnCountdown -= 1;
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].drunkardSpawnCountdown == 0) {
                     DAT_GameState.spawnDrunkard(DAT_CurrentBuildingID);
                 }
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4
@@ -106,7 +106,7 @@ namespace Map {
         } else {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].stateAnimationFrame = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 = 0;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 = 0;

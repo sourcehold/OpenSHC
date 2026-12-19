@@ -41,7 +41,7 @@ namespace Synchrony {
         DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
             DAT_GameSynchronyState.aiVariationArray + DAT_GameSynchronyState.DAT_GameCommandParam0, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.DAT_GameCommandParam0]
+        DAT_GameSynchronyState.isPlayerReady[DAT_GameSynchronyState.DAT_GameCommandParam0]
             = DAT_GameSynchronyState.currentAIArray[DAT_GameSynchronyState.DAT_GameCommandParam0] > 0;
         OpenSHC::UI::MenuItems::LobbyMenu::PutPlayerIntoRandomSlot(DAT_GameSynchronyState.DAT_GameCommandParam0);
     }

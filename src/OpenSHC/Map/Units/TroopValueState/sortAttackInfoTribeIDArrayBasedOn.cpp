@@ -22,65 +22,65 @@ namespace Map {
             AI::Tribes::AITribeTypeInt const* _pPriority;
             AI::Tribes::AITribeTypeInt const* _tribeTypePriority;
             if (someTribeTypeIdentifier == 1010) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x21c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1010;
             } else if (someTribeTypeIdentifier == 1011) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x44c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1011;
             } else if (someTribeTypeIdentifier == 1012) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x35c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1012;
             } else if (someTribeTypeIdentifier == 1018) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x4ec;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1018;
             } else if (someTribeTypeIdentifier == 1040) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x3ac;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1040;
             } else if (someTribeTypeIdentifier == 1045) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x3fc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1045;
             } else if (someTribeTypeIdentifier == 7) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x12c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor7;
             } else if (someTribeTypeIdentifier == 5) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x17c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityDefault;
             } else if (someTribeTypeIdentifier == 1014) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x26c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1014;
             } else if (someTribeTypeIdentifier == 1047) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x99c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1047;
             } else if (someTribeTypeIdentifier == 1043) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x2bc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1043;
             } else if (someTribeTypeIdentifier == 1044) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x30c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1044;
             } else if (someTribeTypeIdentifier == 1013) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x53c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1013;
             } else if (someTribeTypeIdentifier == 1019) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x58c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1019;
             } else if (someTribeTypeIdentifier == 1025) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x5dc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1025;
             } else if (someTribeTypeIdentifier == 1021) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x62c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1021;
             } else if (someTribeTypeIdentifier == 1046) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x67c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1046;
             } else if (someTribeTypeIdentifier == 1020) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x7bc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1020;
             } else if (someTribeTypeIdentifier == 1049) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x80c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1049;
             } else if (someTribeTypeIdentifier == 1050) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x71c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1050;
             } else if (someTribeTypeIdentifier == 1051) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x71c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1050;
             } else if (someTribeTypeIdentifier == 1048) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x85c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1048;
             } else if (someTribeTypeIdentifier == 1054) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x8fc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1054;
             } else if (someTribeTypeIdentifier == 1042) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x8ac;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1042;
             } else if (someTribeTypeIdentifier == 1016) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x6cc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1016;
             } else if (someTribeTypeIdentifier == 1017) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x76c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1017;
             } else if (someTribeTypeIdentifier == 1015) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x49c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1015;
             } else if (someTribeTypeIdentifier == 1041) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x94c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1041;
             } else if (someTribeTypeIdentifier == 1023) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x1cc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityFor1023;
             } else {
-                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x17c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.tribeTypePriorityDefault;
             }
             for (int i = 0; i < 50; ++i) {
                 DAT_TroopValueState.attackInfo.tribeIDArray[i] = 0;
@@ -92,8 +92,8 @@ namespace Map {
                 if (DAT_TribesState.tribes[tribeID].tribeState && DAT_TribesState.tribes[tribeID].tribeState != 3
                     && DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_TribesState.tribes[tribeID].owner] == -1
                     && DAT_TribesState.tribes[tribeID].attackWave == attackWave
-                    && DAT_TribesState.tribes[tribeID].attackInfo_someCounter1
-                        != DAT_TroopValueState.attackInfo.someCounter1
+                    && DAT_TribesState.tribes[tribeID].assignedAttackStage
+                        != DAT_TroopValueState.attackInfo.attackStageCounter
                     && DAT_TribesState.tribes[tribeID].tribeBehaviorType != 1040
                     && DAT_TribesState.tribes[tribeID].tribeBehaviorType != 1045) {
                     DAT_TroopValueState.attackInfo.tribeIDArray[DAT_TroopValueState.attackInfo.tribeIDArraySize]

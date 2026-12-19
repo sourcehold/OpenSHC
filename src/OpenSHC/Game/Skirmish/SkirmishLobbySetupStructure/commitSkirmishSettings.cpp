@@ -36,7 +36,7 @@ namespace Game {
                 this->playerLordTypeArray[player] = DAT_GameCore.selectedLordTypes[player];
             }
             this->mbr_0xf0 = DAT_GameCore.field_0x2340;
-            this->selectedLordType = DAT_GameCore.selectedLordTypeUnk;
+            this->selectedLordType = DAT_GameCore.selectedLordType;
             this->popularity = DAT_GameSynchronyState.skirmishDefaultPopularity;
             this->mapSelectionRelativeSelected = DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected;
             this->mapSelectionScrollOffset = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset;

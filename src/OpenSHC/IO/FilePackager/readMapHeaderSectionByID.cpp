@@ -53,7 +53,7 @@ namespace IO {
 
         OS::_ucrt_read(_fileDescriptor, this->tempMem, this->directory.filePayloadSize);
         OS::_ucrt_close(_fileDescriptor);
-        this->versionNumOfCurrentFileTypeUnk = this->directory.magicNumOfFileType;
+        this->loadedFileVersion = this->directory.magicNumOfFileType;
 
         if (_loadAndSaveBarFunc) {
             (*_loadAndSaveBarFunc)(50);
@@ -77,9 +77,8 @@ namespace IO {
             }
 
             if (this->currentlyReadFileSectionMemory > NULL && mapSectionAddrArray->sectionId == sectionID
-                && !mapSectionAddrArray->unknown) {
-                if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex]
-                    || this->CRASHES_saveUncompressedUnk) {
+                && !mapSectionAddrArray->isSkipped) {
+                if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex] || this->isCompressionDisabled) {
                     DAT_LowLevelMemory.copyData(this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
                         (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                         this->currentlyReadFileSectionMemory);

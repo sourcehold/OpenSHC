@@ -20,20 +20,20 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F7E0
         void UnitsState::calculateUnitMovementSpeed(int unitID)
         {
-            ++this->units[unitID].field_0x440;
+            ++this->units[unitID].speedRecalcCounter;
             int _tile = this->units[unitID].tile;
             int _buildingID = DAT_TileMapState.BuildingLayer[_tile];
             uint _logicFlags = DAT_TileMapState.LogicLayer[_tile];
-            if (this->units[unitID].unknownCountdown_0x402 == 0) {
+            if (this->units[unitID].gatePassageCountdown == 0) {
                 if (_buildingID != 0
                     || (_logicFlags
                            & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_BUILDING
                                | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                         != 0) {
-                    if ((this->units[unitID].field_0x440 + unitID & 3) != 0) {
+                    if ((this->units[unitID].speedRecalcCounter + unitID & 3) != 0) {
                         return;
                     }
-                } else if ((this->units[unitID].field_0x440 + unitID & 7) != 0) {
+                } else if ((this->units[unitID].speedRecalcCounter + unitID & 7) != 0) {
                     return;
                 }
             }
@@ -140,7 +140,7 @@ namespace Map {
                 }
                 this->units[unitID].calculatedMovementSpeed += 3;
             }
-            this->units[unitID].field_0x3ff = 0;
+            this->units[unitID].isOnKeep = 0;
             if ((DAT_TileMapState.LogicLayer[_tile] & LogicHelpers::L_PLAIN2_AND_PITCH) != 0) {
                 DAT_TroopValueState.registerSpottedEnemyTile(_tile);
             }
@@ -154,7 +154,7 @@ namespace Map {
                 return;
             }
             int _owner = this->units[unitID].owner;
-            this->units[unitID].field_0x3ff = 1;
+            this->units[unitID].isOnKeep = 1;
             if (DAT_BuildingsState.buildings[_buildingID].owner == _owner) {
                 return;
             }

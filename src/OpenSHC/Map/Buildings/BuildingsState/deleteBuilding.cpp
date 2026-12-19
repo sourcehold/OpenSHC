@@ -43,9 +43,9 @@ namespace Map {
                 DAT_UnitsState.removeUnitFromItsTribe(this->buildings[buildingID].oxTetherRelatedUnitID,
                     this->buildings[buildingID].oxTetherRelatedUnitUID);
             } else if (this->buildings[buildingID].buildingType == BT_CATHEDRAL) {
-                DAT_GameState.mapAndTime.cathedralRelated1 = 1;
+                DAT_GameState.mapAndTime.wasCathedralDestroyed = 1;
             }
-            this->spawnCrowForBuilding(buildingID);
+            this->spawnDemolitionSmokeForBuilding(buildingID);
             DAT_TileMapState.clearBuildingFromTerrain(buildingID);
             DAT_GameState.updatePrimaryBuildingPlayerDataReferences(buildingID);
             DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(Building), 0, &this->buildings[buildingID]);

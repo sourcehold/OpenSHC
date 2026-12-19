@@ -40,12 +40,12 @@ namespace Map {
                     this->pitchDitches[id].state += 1;
                     this->pitchDitches[id].burnTimer = 0;
                     int height = DAT_TileMapState.HeightLayer[tile];
-                    for (int i = 0; i < countof(DAT_TerrainDefinedData.field_0x376c); i++) {
+                    for (int i = 0; i < countof(DAT_TerrainDefinedData.PitchDitchSpreadOffsets); i++) {
                         int neighbour = DAT_ViewportRenderState
                                             .translationMatrix[this->pitchDitches[id].y
-                                                + DAT_TerrainDefinedData.field_0x376c[i].y]
+                                                + DAT_TerrainDefinedData.PitchDitchSpreadOffsets[i].y]
                                             .addXgetTile
-                            + this->pitchDitches[id].x + DAT_TerrainDefinedData.field_0x376c[i].x;
+                            + this->pitchDitches[id].x + DAT_TerrainDefinedData.PitchDitchSpreadOffsets[i].x;
                         if ((this->LogicLayer[neighbour] & L_PLAIN2_AND_PITCH) == 0) {
                             continue;
                         }

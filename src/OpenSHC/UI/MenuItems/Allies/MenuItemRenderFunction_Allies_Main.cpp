@@ -54,12 +54,13 @@ namespace UI {
             if (button == 110 || button == 111) {
                 // 110 and 111: the selected ally's button, shown while it needs help or has asked you to attack
                 int const player = DAT_SomeTeamMemberPlayerIDArray[DAT_LastTeamMemberIndex];
-                if ((DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].requestStateUnk == 1
+                if ((DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].allyRequestType == 1
                         && DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_GameState
                                    .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                   .playerID_askerUnk]
+                                   .allyRequesterPlayerID]
                             != -1
-                        && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerID_askerUnk
+                        && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                .allyRequesterPlayerID
                             == player)
                     || DAT_GameState.playerDataArray[player].isNotNervousByEnemyTroopValue) {
                     DAT_ButtonUnknownZero = FALSE;
@@ -75,8 +76,9 @@ namespace UI {
                     return;
                 }
                 DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_ALLIES, DAT_00df51f0, DAT_ButtonX,
-                    DAT_ButtonY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(OpenSHC::DE::SHCDE::TEXT_ALLIES,
+                    DAT_00df51f0, DAT_ButtonX, DAT_ButtonY, OpenSHC::Text::TTA_LEFT,
+                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
                 DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 return;
             }
@@ -130,7 +132,7 @@ namespace UI {
                         } else if (DAT_TextureRenderCoreObject.bitmapFaceSizes[button + 19] > 0) {
                             DAT_TextureRenderCoreObject.renderGMWithBlending(
                                 OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 541, DAT_ButtonX, DAT_ButtonY, 12);
-                            DAT_TextureRenderCoreObject.drawBitmapFaceWithBlendUnk(
+                            DAT_TextureRenderCoreObject.drawBitmapFaceWithBlend(
                                 button + 19, DAT_ButtonX + 4, DAT_ButtonY + 4, 12);
                         }
                     } else {
@@ -164,12 +166,12 @@ namespace UI {
                             DAT_00df42b0 + 578, DAT_ButtonX + 60, DAT_ButtonY + 60,
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 603, blend);
                     }
-                    if (DAT_GameState.playerDataArray[button].requestStateUnk == 1) {
+                    if (DAT_GameState.playerDataArray[button].allyRequestType == 1) {
                         DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
                             576, DAT_ButtonX - 15, DAT_ButtonY + 57, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 577,
                             blend);
                     }
-                    if (DAT_GameState.playerDataArray[button].requestStateUnk == 2) {
+                    if (DAT_GameState.playerDataArray[button].allyRequestType == 2) {
                         DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
                             604, DAT_ButtonX - 15, DAT_ButtonY + 57, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 605,
                             blend);
@@ -226,7 +228,8 @@ namespace UI {
                         DAT_RenderingDefinedData.ColorTable1[DAT_BlendingDefinedData.PlayerSlotUnitColor[button]], 0,
                         17, FALSE);
                 } else {
-                    DAT_TextManagerObject.renderText(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
+                    DAT_TextManagerObject.renderTextFromTextGroupWithShadowNoBlend(
+                        OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
                         DAT_GameSynchronyState.aiVariationArray[button] + 103
                             + DAT_GameSynchronyState.currentAIArray[button] * 8,
                         x, y, OpenSHC::Text::TTA_LEFT,
@@ -244,62 +247,62 @@ namespace UI {
                 // tested this way round (the other way, the match is lost)
                 if (resource < 0) {
                     // "No Goods Requested"
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_ALLIES, 1, x, y, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_ALLIES, 1, x, y,
+                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 } else {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_ALLIES, 12, x, y,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_ALLIES, 12, x, y,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                     DAT_TextManagerObject.renderLeftAlignedNumberToScreen(
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .goodsRequestAmountByPlayer[button],
                         x + 5, y, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE);
                     DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
-                        resource + 580, DAT_TextManagerObject.currentXOffset_0x0 + x + 10, y - 8,
+                        resource + 580, DAT_TextManagerObject.currentXOffset + x + 10, y - 8,
                         OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 603, 0);
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_GOODS,
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_GOODS,
                         resource + OpenSHC::Game::Resources::RT_WOOD, x + 45, y, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE);
                 }
                 // its orders: "No Orders", or "Orders:", "Attack" or "Defend", and the target: "You" or a picture
                 y += 32;
-                if (DAT_GameState.playerDataArray[button].requestStateUnk == 0) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_ALLIES, 2, x, y, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
-                } else {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_ALLIES, 16, x, y,
+                if (DAT_GameState.playerDataArray[button].allyRequestType == 0) {
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_ALLIES, 2, x, y,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
-                    if (DAT_GameState.playerDataArray[button].requestStateUnk == 1) {
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_ALLIES, 10, x + 5, y,
-                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE);
+                } else {
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_ALLIES, 16, x, y,
+                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                    if (DAT_GameState.playerDataArray[button].allyRequestType == 1) {
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_ALLIES, 10, x + 5,
+                            y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE);
                     }
-                    if (DAT_GameState.playerDataArray[button].requestStateUnk == 2) {
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_ALLIES, 17, x + 5, y,
-                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE);
-                    } else if (DAT_GameState.playerDataArray[button].requestedAttackTargetUnk
+                    if (DAT_GameState.playerDataArray[button].allyRequestType == 2) {
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_ALLIES, 17, x + 5,
+                            y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE);
+                    } else if (DAT_GameState.playerDataArray[button].allyRequestTargetPlayerID
                         == DAT_GameSynchronyState.currentPlayerSlotID) {
-                        DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_ALLIES, 18, x + 10, y,
-                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE);
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_ALLIES, 18,
+                            x + 10, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE);
                     } else {
                         // a face in a frame, or an AI lord's picture; x before y (the other order loses the match)
-                        int const iconX = DAT_TextManagerObject.currentXOffset_0x0 + x + 10;
+                        int const iconX = DAT_TextManagerObject.currentXOffset + x + 10;
                         int const iconY = y - 12;
                         // the picture in each arm (called once before the test, the match is lost)
                         if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_GameState.playerDataArray[button]
-                                    .requestedAttackTargetUnk]
+                                    .allyRequestTargetPlayerID]
                             != -1) {
                             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                                DAT_GameState.playerDataArray[button].requestedAttackTargetUnk + 718, iconX, iconY);
-                            DAT_TextureRenderCoreObject.renderFacesSmallUnk(
-                                DAT_GameState.playerDataArray[button].requestedAttackTargetUnk + 19, iconX + 2,
+                                DAT_GameState.playerDataArray[button].allyRequestTargetPlayerID + 718, iconX, iconY);
+                            DAT_TextureRenderCoreObject.drawBitmapFaceHalfSize(
+                                DAT_GameState.playerDataArray[button].allyRequestTargetPlayerID + 19, iconX + 2,
                                 iconY + 2);
                             DAT_PencilRenderCore.drawBorderBox(
                                 iconX, iconY, iconX + 35, iconY + 35, COL_BLACK.shortValue);
                         } else {
                             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                                DAT_GameState.playerDataArray[button].requestedAttackTargetUnk + 718, iconX, iconY);
+                                DAT_GameState.playerDataArray[button].allyRequestTargetPlayerID + 718, iconX, iconY);
                             DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                                 DAT_GameSynchronyState
-                                        .currentAIArray[DAT_GameState.playerDataArray[button].requestedAttackTargetUnk]
+                                        .currentAIArray[DAT_GameState.playerDataArray[button].allyRequestTargetPlayerID]
                                     + 700,
                                 iconX, iconY);
                         }
@@ -308,42 +311,42 @@ namespace UI {
                 // "Help Needed!"
                 y += 32;
                 if (DAT_GameState.playerDataArray[button].isNotNervousByEnemyTroopValue) {
-                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_ALLIES, 4, x, y, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_ALLIES, 4, x, y,
+                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 }
                 // this ally's request that you attack: "Attack" and the target's picture
                 int const own = DAT_GameSynchronyState.currentPlayerSlotID;
-                if (DAT_GameState.playerDataArray[own].requestStateUnk != 1) {
+                if (DAT_GameState.playerDataArray[own].allyRequestType != 1) {
                     return;
                 }
                 if (DAT_GameSynchronyState
-                        .currentPlayerFullIDArray[DAT_GameState.playerDataArray[own].playerID_askerUnk]
+                        .currentPlayerFullIDArray[DAT_GameState.playerDataArray[own].allyRequesterPlayerID]
                     == -1) {
                     return;
                 }
-                if (DAT_GameState.playerDataArray[own].playerID_askerUnk != button) {
+                if (DAT_GameState.playerDataArray[own].allyRequesterPlayerID != button) {
                     return;
                 }
-                DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_ALLIES, 10, x, y, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_ALLIES, 10, x, y,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 // new variables (changing x and y loses the match)
-                int const iconX = DAT_TextManagerObject.currentXOffset_0x0 + x + 10;
+                int const iconX = DAT_TextManagerObject.currentXOffset + x + 10;
                 int const iconY = y - 5;
                 // the picture in each arm, as above
                 if (DAT_GameSynchronyState
-                        .currentPlayerFullIDArray[DAT_GameState.playerDataArray[own].requestedAttackTargetUnk]
+                        .currentPlayerFullIDArray[DAT_GameState.playerDataArray[own].allyRequestTargetPlayerID]
                     != -1) {
                     DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                        DAT_GameState.playerDataArray[own].requestedAttackTargetUnk + 718, iconX, iconY);
-                    DAT_TextureRenderCoreObject.renderFacesSmallUnk(
-                        DAT_GameState.playerDataArray[own].requestedAttackTargetUnk + 19, iconX + 2, iconY + 2);
+                        DAT_GameState.playerDataArray[own].allyRequestTargetPlayerID + 718, iconX, iconY);
+                    DAT_TextureRenderCoreObject.drawBitmapFaceHalfSize(
+                        DAT_GameState.playerDataArray[own].allyRequestTargetPlayerID + 19, iconX + 2, iconY + 2);
                     DAT_PencilRenderCore.drawBorderBox(iconX, iconY, iconX + 35, iconY + 35, COL_BLACK.shortValue);
                     return;
                 }
                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                    DAT_GameState.playerDataArray[own].requestedAttackTargetUnk + 718, iconX, iconY);
+                    DAT_GameState.playerDataArray[own].allyRequestTargetPlayerID + 718, iconX, iconY);
                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                    DAT_GameSynchronyState.currentAIArray[DAT_GameState.playerDataArray[own].requestedAttackTargetUnk]
+                    DAT_GameSynchronyState.currentAIArray[DAT_GameState.playerDataArray[own].allyRequestTargetPlayerID]
                         + 700,
                     iconX, iconY);
                 return;

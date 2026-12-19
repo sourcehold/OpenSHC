@@ -54,7 +54,7 @@ namespace Game {
         strcpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
         DAT_GameSynchronyState.queueCommand(Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
         for (i = 0; i < 9; i++) {
-            DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[i] = 1;
+            DAT_GameSynchronyState.isPlayerReady[i] = 1;
         }
         DAT_GameSynchronyState.skirmishRelated1 = -1;
         DAT_GameCore.mapU4Int0 = 0;

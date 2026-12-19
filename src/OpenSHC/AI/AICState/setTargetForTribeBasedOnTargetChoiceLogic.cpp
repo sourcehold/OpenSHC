@@ -108,7 +108,7 @@ namespace AI {
             }
         }
 
-        DAT_TribesState.tribes[tribe].targetPlayer_outpost = targetPlayer;
+        DAT_TribesState.tribes[tribe].targetPlayerID = targetPlayer;
     }
 
 }

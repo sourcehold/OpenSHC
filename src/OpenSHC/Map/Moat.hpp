@@ -27,7 +27,7 @@ namespace Map {
         char owner; // 0x0000000C length: 1
         char fillProgress; // 0x0000000D length: 1
         MoatStageByte stage; // 0x0000000E length: 1
-        char someCountDown; // 0x0000000F length: 1
+        char diggerCrowding; // 0x0000000F length: 1
 
     } Moat;
 #pragma pack(pop)

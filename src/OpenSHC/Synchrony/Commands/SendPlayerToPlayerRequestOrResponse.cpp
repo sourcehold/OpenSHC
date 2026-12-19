@@ -77,7 +77,7 @@ namespace Synchrony {
                 DAT_GameSynchronyState.DAT_GameCommandParam1, DAT_GameSynchronyState.DAT_GameCommandParam4);
             break;
         case 5:
-            OpenSHC::UI::MenuItems::Allies::ProcessAllyDeniesRequest2(
+            OpenSHC::UI::MenuItems::Allies::ProcessAllyDeniesAttackOrAidRequest(
                 DAT_GameSynchronyState.DAT_GameCommandParam1, DAT_GameSynchronyState.DAT_GameCommandParam4);
             break;
         }

@@ -12,7 +12,7 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004565A0
     void GameStateStructures::setLastEncounteredTroopUnit(int playerID, int unitID)
     {
-        int const enemyUnitID = DAT_UnitsState.units[unitID].lastEncounteredEnemyUnitIDUnk;
+        int const enemyUnitID = DAT_UnitsState.units[unitID].lastAttackerUnitID;
         if (playerID < 1 || playerID > 8) {
             return;
         }
@@ -22,9 +22,9 @@ namespace Game {
         if (DAT_GameSynchronyState.currentGameMode == GM_SOLITARY) {
             return;
         }
-        DAT_GameState.playerDataArray[playerID].unknownCounter_01++;
-        DAT_GameState.playerDataArray[playerID].someXPosition = DAT_UnitsState.units[unitID].x;
-        DAT_GameState.playerDataArray[playerID].someYPosition = DAT_UnitsState.units[unitID].y;
+        DAT_GameState.playerDataArray[playerID].enemyEncounterCounter++;
+        DAT_GameState.playerDataArray[playerID].lastEnemyEncounterX = DAT_UnitsState.units[unitID].x;
+        DAT_GameState.playerDataArray[playerID].lastEnemyEncounterY = DAT_UnitsState.units[unitID].y;
         if (DAT_UnitsState.units[enemyUnitID].isSelectable_OR_matchTime == 0
             || DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[enemyUnitID].owner]
                 == DAT_GameState.mapAndTime.playerTeams[playerID]) {

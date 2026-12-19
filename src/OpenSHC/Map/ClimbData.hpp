@@ -21,7 +21,7 @@ namespace Map {
 
         BOOLEnum canBeUsed; // 0x00000000 length: 4
         int type; // 0x00000004 length: 4
-        int climbDataRelated; // 0x00000008 length: 4
+        int uid; // 0x00000008 length: 4
         int buildingID; // 0x0000000C length: 4
         int unitID; // 0x00000010 length: 4
         int sourceUID; // 0x00000014 length: 4
@@ -31,7 +31,7 @@ namespace Map {
         int bottomTilePosition; // 0x00000024 length: 4
         int topXPosition; // 0x00000028 length: 4
         int topYPosition; // 0x0000002C length: 4
-        int topTilePositionUnk; // 0x00000030 length: 4
+        int topTilePosition; // 0x00000030 length: 4
         int area; // 0x00000034 length: 4
         int wallGroupAreaID; // 0x00000038 length: 4
         int numberOfUnitsUsing; // 0x0000003C length: 4

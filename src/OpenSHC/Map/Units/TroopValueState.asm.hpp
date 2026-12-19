@@ -28,8 +28,8 @@ namespace Map {
 
         // Offsets into DAT_TileMapState. Unqualified on purpose: __asm cannot parse `::`.
         enum {
-            ASM_TileMapState_DAT_SomeY = offsetof(TileMapState, DAT_SomeY),
-            ASM_TileMapState_DAT_SomeTile = offsetof(TileMapState, DAT_SomeTile),
+            ASM_TileMapState_scanTileY = offsetof(TileMapState, scanTileY),
+            ASM_TileMapState_scanTile = offsetof(TileMapState, scanTile),
             ASM_TileMapState_ptr_MovementDirectionTranslationMatrix
             = offsetof(TileMapState, ptr_MovementDirectionTranslationMatrix),
             ASM_TileMapState_ptr_PathConnectionLayer = offsetof(TileMapState, ptr_PathConnectionLayer),
@@ -57,8 +57,8 @@ namespace Map {
     __asm mov edi, dword ptr DAT_TileMapState[ASM_TileMapState_ptr_MovementDirectionTranslationMatrix] __asm mov esi,  \
         dword ptr DAT_TileMapState[ASM_TileMapState_ptr_PathConnectionLayer] __asm mov edx,                            \
         dword ptr DAT_TileMapState[ASM_TileMapState_ptr_SpecialAreasArray] __asm mov eax,                              \
-        dword ptr DAT_TileMapState[ASM_TileMapState_DAT_SomeTile] __asm shl eax, 1 __asm add esi,                      \
-        eax __asm push esi __asm mov eax, dword ptr DAT_TileMapState[ASM_TileMapState_DAT_SomeY] __asm shl eax,        \
+        dword ptr DAT_TileMapState[ASM_TileMapState_scanTile] __asm shl eax, 1 __asm add esi,                          \
+        eax __asm push esi __asm mov eax, dword ptr DAT_TileMapState[ASM_TileMapState_scanTileY] __asm shl eax,        \
         5 __asm add edi, eax
 
 /**
@@ -127,8 +127,8 @@ namespace Map {
     __asm mov edi, dword ptr DAT_TileMapState[ASM_TileMapState_ptr_MovementDirectionTranslationMatrix] __asm mov esi,  \
         dword ptr DAT_TileMapState[ASM_TileMapState_ptr_AIZoneLayer] __asm mov edx,                                    \
         dword ptr DAT_TileMapState[ASM_TileMapState_ptr_SpecialAreasArray] __asm mov eax,                              \
-        dword ptr DAT_TileMapState[ASM_TileMapState_DAT_SomeTile] __asm add esi, eax __asm push esi __asm mov eax,     \
-        dword ptr DAT_TileMapState[ASM_TileMapState_DAT_SomeY] __asm shl eax, 4 __asm add edi, eax __asm mov bx,       \
+        dword ptr DAT_TileMapState[ASM_TileMapState_scanTile] __asm add esi, eax __asm push esi __asm mov eax,         \
+        dword ptr DAT_TileMapState[ASM_TileMapState_scanTileY] __asm shl eax, 4 __asm add edi, eax __asm mov bx,       \
         word ptr[esi + 1] __asm mov ax, word ptr[esi - 1] __asm mov word ptr[edx + 2], bx __asm mov word ptr[edx + 6], \
         ax __asm mov ecx, dword ptr[edi] __asm add esi, ecx __asm mov bx, word ptr[esi] __asm mov ecx,                 \
         dword ptr[edi + 0x10] __asm pop esi __asm add esi, ecx __asm mov ax, word ptr[esi] __asm mov word ptr[edx],    \

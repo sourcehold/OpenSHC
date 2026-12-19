@@ -30,7 +30,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042F010
         void NewMapMaptype::InitializeBasicMap()
         {
-            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_GameCore.isInGame = FALSE;
             DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_builder2.tgx"
             DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_builder2_tgx_005a206c);
@@ -51,7 +51,7 @@ namespace UI {
             DAT_GameCore.temporaryTextBufferOfSize1000[0] = '\0';
             DAT_TileMapState.unitPlacementCount = 1;
             DAT_MapPropertiesState.setStartingYearAndStartingResources();
-            DAT_TribesState.clearAnimalSpawnLocationsUnk();
+            DAT_TribesState.clearAnimalSpawnLocations();
             DAT_GameCore.mapU4Int3_balanced = 0;
             for (int i = 0; i < 7; ++i) {
                 DAT_MapPropertiesState.barracksRecruitability.array.barracksRecruitability[i] = 1;

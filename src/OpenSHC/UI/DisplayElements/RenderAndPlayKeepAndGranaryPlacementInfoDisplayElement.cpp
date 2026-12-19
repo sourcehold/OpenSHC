@@ -33,11 +33,11 @@ namespace UI {
             char* text
                 = DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_FEEDBACK, numInGroup);
             int const textHeight
-                = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineTextUnk(text, 0, 0, 580, 0, 0, 1);
+                = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(text, 0, 0, 580, 0, 0, 1);
             text = DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_FEEDBACK, numInGroup);
             int const textWidth
-                = DAT_TextManagerObject.fontSizeClassArray[18].renderMultilineTextUnk(text, 0, 0, 580, 0, 0, 2);
-            DAT_TextManagerObject.renderMultilineText6Unk(
+                = DAT_TextManagerObject.fontSizeClassArray[18].renderOrMeasureMultilineText(text, 0, 0, 580, 0, 0, 2);
+            DAT_TextManagerObject.renderMultilineTextWithShadow(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_FEEDBACK, numInGroup),
                 posX - textWidth, posY - textHeight, 580, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, 0);
             if (whichBuildingIsMissing == 1 && !BOOL_RelatedToInitialGranaryAndKeepPlacement) {

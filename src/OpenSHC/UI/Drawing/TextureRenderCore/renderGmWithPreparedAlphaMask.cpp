@@ -40,7 +40,7 @@ namespace UI {
             }
             // The last filter entry is still zero until the filter arrays are built
             if (DAT_BlendFilterArrays[32][31][0] == 0) {
-                OpenSHC::Rendering::InitBlendFilterArraysUnk();
+                OpenSHC::Rendering::InitBlendFilterArrays();
             }
             // Both at the table's base; the asm adds each one's row (one pointer: quick_diff 0.8258 -> 0.8231)
             short* const dstFilter = DAT_BlendFilterArrays[0][0];

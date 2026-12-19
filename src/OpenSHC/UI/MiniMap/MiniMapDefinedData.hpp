@@ -26,7 +26,7 @@ namespace UI {
             ushort RiverMinimapColors[8]; // 0x00000044 length: 16
             ushort FordMinimapColors[8]; // 0x00000054 length: 16
             ushort field_0x64[8]; // 0x00000064 length: 16
-            ushort field_0x74[8]; // 0x00000074 length: 16
+            ushort MoatMinimapColors[8]; // 0x00000074 length: 16
             ushort BouldersMinimapColors[16]; // 0x00000084 length: 32
             ushort MinimapColorArray[8]; // 0x000000A4 length: 16
             ushort PebblesMinimapColors[8]; // 0x000000B4 length: 16
@@ -36,7 +36,7 @@ namespace UI {
             ushort MarshOrOilMinimapColors[8]; // 0x000000F4 length: 16
             ushort EarthMinimapColors[16]; // 0x00000104 length: 32
             ushort EarthAndStonesMinimapColors[16]; // 0x00000124 length: 32
-            ushort field_0x144[8]; // 0x00000144 length: 16
+            ushort TreesMinimapColors[8]; // 0x00000144 length: 16
             ushort StonesOrDrivenSandMinimapColors[8]; // 0x00000154 length: 16
             ushort ScrubMinimapColors[8]; // 0x00000164 length: 16
             ushort ThickScrubMinimapColors[8]; // 0x00000174 length: 16

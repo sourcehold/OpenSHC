@@ -18,7 +18,7 @@ namespace UI {
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].y = y;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].binkObjIndex = binkObjIndex;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].flagLoopCount = flagLoopCount;
-                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x28 = 0;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].layer = 0;
                 DAT_UnknownBinkCount += 1;
             }
         }

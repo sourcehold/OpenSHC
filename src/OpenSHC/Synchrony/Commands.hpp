@@ -49,7 +49,7 @@ namespace Synchrony {
 
         void __cdecl ClickPlaceRockOrTree();
 
-        void __cdecl ClickRaiseLand2Unk();
+        void __cdecl ClickRaiseHillOrMountain();
 
         void __cdecl ClickPlaceBuilding();
 
@@ -67,7 +67,7 @@ namespace Synchrony {
 
         void __cdecl ClickGiveUnitsInstruction();
 
-        void __cdecl ClickSomethingWithDrawBridgeUnk();
+        void __cdecl ClickOpenOrCloseDrawbridge();
 
         void __cdecl ClickBuyOrSell();
 
@@ -97,9 +97,9 @@ namespace Synchrony {
 
         void __cdecl ResyncShortLayer();
 
-        void __cdecl ResyncStatus2();
+        void __cdecl ReportResyncFinished();
 
-        void __cdecl ResetSyncStatusUnk();
+        void __cdecl ResetSyncStatus();
 
         void __cdecl ClickRepairTower();
 
@@ -109,9 +109,9 @@ namespace Synchrony {
 
         void __cdecl ClickExtendRallyPoint();
 
-        void __cdecl SiegeEngineRelated();
+        void __cdecl ClickSelectSiegeEngine();
 
-        void __cdecl TribeRelated1();
+        void __cdecl SelectTribeUnits();
 
         void __cdecl ReleaseDogs();
 
@@ -125,11 +125,11 @@ namespace Synchrony {
 
         void __cdecl ResyncZone();
 
-        void __cdecl KickPlayerUnk();
+        void __cdecl KickPlayer();
 
         void __cdecl CommandSelectionReplenishAmmo();
 
-        void __cdecl BroadCastSyncRelatedStatus();
+        void __cdecl AcknowledgeResyncBatch();
 
         void __cdecl VoteKick_K_D_B_G_J();
 
@@ -139,13 +139,13 @@ namespace Synchrony {
 
         void __cdecl CloseModalDialogForEveryone();
 
-        void __cdecl SomePlayerNameUpdateCommand();
+        void __cdecl SharePlayerNameChange();
 
-        void __cdecl FlagsAndBraziersCommandUnk();
+        void __cdecl ClickRemoveFlagsAndBraziers();
 
         void __cdecl NotifyLaggingPlayer();
 
-        void __cdecl SomeKindOfMultiplayerPingUnk();
+        void __cdecl ShareLagNotification();
 
         void __cdecl ShareGameStatePartialHashes();
 
@@ -157,7 +157,7 @@ namespace Synchrony {
 
         void __cdecl StartReceivingMapFile();
 
-        void __cdecl MapSendingRelated();
+        void __cdecl AcknowledgeOrCancelMapPart();
 
         void __cdecl HostAnnounceRoundTable();
 
@@ -183,7 +183,7 @@ namespace Synchrony {
 
         void __cdecl AutoSaveTriggered();
 
-        void __cdecl SetPlayerNameUnk();
+        void __cdecl ShareMultiplayerSaveToLoad();
 
         void __cdecl CommandLoadMapHeader();
 
@@ -199,7 +199,7 @@ namespace Synchrony {
 
         void __cdecl SendResyncPlayerData();
 
-        void __cdecl SendResyncUnknown();
+        void __cdecl SendResyncMapAndTimeState();
 
         void __cdecl SendResyncEntity();
 
@@ -215,7 +215,7 @@ namespace Synchrony {
 
         void __cdecl CommandSwitchTeams();
 
-        void __cdecl SyncRelatedSomething();
+        void __cdecl AnnounceResyncBatch();
 
         void __cdecl SendQuitGameQuestion();
 

@@ -59,7 +59,7 @@ namespace UI {
                 if (actionParam + 1 == OpenSHC::Game::Resources::RT_PARTIALPITCH) {
                     --actionParam;
                 }
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .currentResources[actionParam + 1],
                     DAT_ButtonX + 21, DAT_ButtonY + 40, OpenSHC::Text::TTA_CENTER,
@@ -73,7 +73,7 @@ namespace UI {
                     DAT_TextureRenderCoreObject.renderGM(
                         OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 646, DAT_ButtonX, DAT_ButtonY);
                 }
-                DAT_TextManagerObject.renderNumber2(
+                DAT_TextManagerObject.renderNumberWithShadow(
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .currentResources[OpenSHC::Game::Resources::RT_GOLD],
                     DAT_ButtonX + 21, DAT_ButtonY + 20, OpenSHC::Text::TTA_CENTER,
@@ -133,10 +133,10 @@ namespace UI {
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                     return;
                 }
-                DAT_TextManagerObject.renderNumber2(amount, goodsX, goodsY + 36, OpenSHC::Text::TTA_LEFT,
+                DAT_TextManagerObject.renderNumberWithShadow(amount, goodsX, goodsY + 36, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, FALSE, 0);
                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, goods * 2 + 618,
-                    DAT_TextManagerObject.currentXOffset_0x0 + 46 + DAT_ButtonX, DAT_ButtonY + 24);
+                    DAT_TextManagerObject.currentXOffset + 46 + DAT_ButtonX, DAT_ButtonY + 24);
                 DAT_TextManagerObject.renderTextToScreen(
                     DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         OpenSHC::DE::SHCDE::TEXT_GOODS, DAT_RequestedGoodsByWhoArray[0] + 1),
@@ -155,28 +155,28 @@ namespace UI {
             OpenSHC::UI::MenuItems::ButtonRenderers::
                 RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
             if (actionParam == 50) {
-                DAT_TextManagerObject.renderNumber2(10, DAT_ButtonX + 18, DAT_ButtonY + 16, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
+                DAT_TextManagerObject.renderNumberWithShadow(10, DAT_ButtonX + 18, DAT_ButtonY + 16,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
                 return;
             }
             if (actionParam == 51) {
-                DAT_TextManagerObject.renderNumber2(25, DAT_ButtonX + 15, DAT_ButtonY + 16, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
+                DAT_TextManagerObject.renderNumberWithShadow(25, DAT_ButtonX + 15, DAT_ButtonY + 16,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
                 return;
             }
             if (actionParam == 52) {
-                DAT_TextManagerObject.renderNumber2(100, DAT_ButtonX + 12, DAT_ButtonY + 16, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
+                DAT_TextManagerObject.renderNumberWithShadow(100, DAT_ButtonX + 12, DAT_ButtonY + 16,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
                 return;
             }
             if (actionParam == 53) {
-                DAT_TextManagerObject.renderNumber2(5, DAT_ButtonX + 21, DAT_ButtonY + 16, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
+                DAT_TextManagerObject.renderNumberWithShadow(5, DAT_ButtonX + 21, DAT_ButtonY + 16,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
                 return;
             }
             if (actionParam == 54) {
-                DAT_TextManagerObject.renderNumber2(500, DAT_ButtonX + 11, DAT_ButtonY + 16, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
+                DAT_TextManagerObject.renderNumberWithShadow(500, DAT_ButtonX + 11, DAT_ButtonY + 16,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
             }
         }
 

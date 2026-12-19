@@ -83,7 +83,7 @@ namespace UI {
                     DAT_TextManagerObject.renderTextToScreen(s_brace_open_005a2774, optionX, rowY,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                             .data.scenario.conditions[conditionIndex]
                             .value

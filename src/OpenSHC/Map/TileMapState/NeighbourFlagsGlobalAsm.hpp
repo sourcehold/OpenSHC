@@ -45,11 +45,11 @@
     (void)&DAT_TileMapState;                                                                        \
     __asm mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
     __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_LogicLayer                          \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTile                            \
     __asm shl eax, 0x2                                                                                        \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTileY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edi, eax                                                                                        \
     __asm mov edx, 0x0                                                                                        \
@@ -90,11 +90,11 @@
     (void)&DAT_TileMapState;                                                                        \
     __asm mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
     __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_LogicLayer                          \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTile                            \
     __asm shl eax, 0x2                                                                                        \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTileY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edi, eax                                                                                        \
     __asm mov edx, 0x0                                                                                        \
@@ -155,11 +155,11 @@
     (void)&DAT_TileMapState;                                                                        \
     __asm mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
     __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_MiscDisplayLayer                    \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTile                            \
     __asm shl eax, 0x1                                                                                        \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTileY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edi, eax                                                                                        \
     __asm mov edx, 0x0                                                                                        \
@@ -216,10 +216,10 @@
     (void)&DAT_TileMapState;                                                                        \
     __asm mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
     __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_TerrainTypeTileMap                  \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTile                            \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTileY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edi, eax                                                                                        \
     __asm mov edx, 0x0                                                                                        \
@@ -254,10 +254,10 @@
     (void)&DAT_TileMapState;                                                                        \
     __asm mov edi, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
     __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_TerrainTypeTileMap                  \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTile                            \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTileY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edi, eax                                                                                        \
     __asm mov edx, 0x0                                                                                        \
@@ -311,11 +311,11 @@
 #define MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL()                                                                \
     (void)&DAT_TileMapState;                                                                        \
     __asm mov esi, dword ptr [DAT_TileMapState]TileMapState.ptr_ChangedLayer                        \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeTile                            \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTile                            \
     __asm add esi, eax                                                                                        \
     __asm push esi                                                                                            \
     __asm mov edx, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix  \
-    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.DAT_SomeY                               \
+    __asm mov eax, dword ptr [DAT_TileMapState]TileMapState.scanTileY                               \
     __asm shl eax, 0x5                                                                                        \
     __asm add edx, eax                                                                                        \
     __asm mov byte ptr [esi + 0x1], 0x2                                                                       \

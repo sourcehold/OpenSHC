@@ -14,14 +14,14 @@ namespace UI {
             + DAT_ViewportRenderState.viewportState.viewportX / 32;
         int const yOffset = DAT_ViewportRenderState.viewportState.viewportY / 8
             + DAT_ViewportRenderState.viewportState.viewportWidth / 2;
-        this->someMiniMapCounterTill4 = 0;
+        this->blinkFrame = 0;
         if (this->needsRedraw != 0 || xOffset != this->lastRenderedXOffset || yOffset != this->lastRenderedYOffset) {
             if (200 < DAT_TileMapState.mapSize) {
                 this->drawMinimap(xPos, yPos, width, height, 5, xOffset, yOffset, 2, 1, -1);
             } else {
                 this->drawMinimap(xPos, yPos, width, height, 5, xOffset, yOffset, 4, 2, -1);
             }
-            DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+            DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
         }
         this->lastRenderedXOffset = xOffset;
         this->lastRenderedYOffset = yOffset;

@@ -33,16 +33,16 @@ namespace Map {
                 }
                 int _supportTribeID = (int)DAT_TribesState.tribes[_tribeID].supportTribeID;
                 if (_supportTribeID
-                    && DAT_TribesState.tribes[_tribeID].uid2 == DAT_TribesState.tribes[_supportTribeID].uid) {
+                    && DAT_TribesState.tribes[_tribeID].supportTribeUID
+                        == DAT_TribesState.tribes[_supportTribeID].uid) {
                     return;
                 }
                 // The original stores the update limit first.
-                DAT_TribesState.tribes[_tribeID].someUpdateUpperLimit
-                    = ((short)i + 1) * (short)param_5 + (short)param_4;
+                DAT_TribesState.tribes[_tribeID].behaviorDelayTicks = ((short)i + 1) * (short)param_5 + (short)param_4;
                 DAT_TribesState.tribes[_tribeID].tribeBehaviorType = (undefined2)param_3;
-                DAT_TribesState.tribes[_tribeID].attackInfo_someCounter1
-                    = (short)DAT_TroopValueState.attackInfo.someCounter1;
-                DAT_TribesState.tribes[_tribeID].unknownAttackRelatedUpdateCounter = 0;
+                DAT_TribesState.tribes[_tribeID].assignedAttackStage
+                    = (short)DAT_TroopValueState.attackInfo.attackStageCounter;
+                DAT_TribesState.tribes[_tribeID].behaviorTickCounter = 0;
                 bool linked = false;
                 for (_supportTribeID = 1; _supportTribeID < 1250; ++_supportTribeID) {
                     if (DAT_TribesState.tribes[_supportTribeID].tribeState != 0
@@ -57,7 +57,7 @@ namespace Map {
                 }
                 if (!linked) {
                     for (_supportTribeID = 1; _supportTribeID < 1250; ++_supportTribeID) {
-                        if (DAT_TroopValueState.attackInfo.value3Array01[param_1]
+                        if (DAT_TroopValueState.attackInfo.attackWaveStates[param_1]
                             == Map::Enums::AWS_DELAYED_TARGET_ASSIGNMENT) {
                             break;
                         }
@@ -77,7 +77,7 @@ namespace Map {
                     continue;
                 }
                 DAT_TribesState.tribes[_tribeID].supportTribeID = (short)_supportTribeID;
-                DAT_TribesState.tribes[_tribeID].uid2 = DAT_TribesState.tribes[_supportTribeID].uid;
+                DAT_TribesState.tribes[_tribeID].supportTribeUID = DAT_TribesState.tribes[_supportTribeID].uid;
                 DAT_TribesState.tribes[_supportTribeID].tribeID = (short)_tribeID;
             }
         }

@@ -49,7 +49,7 @@ namespace UI {
                 color = OpenSHC::Rendering::Colors::COL_B8EEFB;
             }
             DAT_TextManagerObject.renderPlusSignForNumbers = TRUE;
-            DAT_TextManagerObject.renderNumber2(
+            DAT_TextManagerObject.renderNumberWithShadow(
                 displayedValue, xPos - 2, yPos + 1, OpenSHC::Text::TTA_RIGHT, color, 0, 18, FALSE, 0);
             DAT_TextureRenderCoreObject.renderGM(
                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, imageID, xPos, yOffset + yPos);

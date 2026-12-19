@@ -17,8 +17,8 @@ namespace Map {
             // The original walks slots 1..1999 (end 0x17A52B4): the tent point table really has 2000 entries,
             // tentPointsValues is declared with only 216.
             for (int slot = 1; slot < countof(DAT_TroopValueState.attackInfo.tentPointsValues) - 1; ++slot) {
-                if (DAT_TroopValueState.attackInfo.tentPointsValues[slot].someCounter
-                    != DAT_TroopValueState.attackInfo.someCounter1) {
+                if (DAT_TroopValueState.attackInfo.tentPointsValues[slot].lastSeenCounter
+                    != DAT_TroopValueState.attackInfo.attackStageCounter) {
                     DAT_LowLevelMemory.fillMemory_ByteValue(
                         sizeof(DAT_TroopValueState.attackInfo.tentPointsValues[slot]), 0,
                         &DAT_TroopValueState.attackInfo.tentPointsValues[slot]);
@@ -33,8 +33,8 @@ namespace Map {
                                 &DAT_TroopValueState.attackInfo.tentPointsValues[slot]);
                         }
                     }
-                    if (DAT_TroopValueState.attackInfo.tentPointsValues[slot].three > 0) {
-                        DAT_TroopValueState.attackInfo.tentPointsValues[slot].three--;
+                    if (DAT_TroopValueState.attackInfo.tentPointsValues[slot].claimCooldown > 0) {
+                        DAT_TroopValueState.attackInfo.tentPointsValues[slot].claimCooldown--;
                     }
                 }
             }

@@ -32,7 +32,7 @@ namespace Map {
                 int generation = DAT_TileMapState.WalkLayer[tileUnk];
                 int distance = DAT_TileMapState.CertainPathLayer[tileUnk];
                 int start = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + ySpace;
-                DAT_PathFindingState.field_0x94 = 0;
+                DAT_PathFindingState.pathWallTileCount = 0;
                 if (tileUnk != start) {
                     do {
                         uint logic = DAT_TileMapState.LogicLayer[tileUnk];
@@ -55,7 +55,7 @@ namespace Map {
                                                 & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER
                                                     | LogicHelpers::L_BORDER_EDGE | LogicHelpers::L_ROCKY
                                                     | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                                    | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                                                    | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON
                                                     | LogicHelpers::L_FARM_FIELD_HOP
                                                     | LogicHelpers::L_FARM_FIELD_DAIRY))
                                             != 0)
@@ -110,7 +110,7 @@ namespace Map {
                             this->updatePathLinkageLayerForEachBuildingAtEachTile();
                             this->updateSeparateAreaTileMap(1);
                             DAT_BuildingsState.updatePathLinkageLayerForAllBuildings();
-                            this->updatePathLinkageLayerAtTileForSomeLogicalReason(tileUnk, curY);
+                            this->mirrorPathLinkageToNeighbours(tileUnk, curY);
                             return;
                         }
                         tileUnk = next;
@@ -119,12 +119,12 @@ namespace Map {
                         if ((DAT_TileMapState.LogicLayer[tileUnk]
                                 & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                                 != 0
-                            && (DAT_TileMapState.LogicLayer[tileUnk] & LogicHelpers::L_STOCKPILEUnk) == 0
+                            && (DAT_TileMapState.LogicLayer[tileUnk] & LogicHelpers::L_STOCKPILE) == 0
                             && (building == 0
                                 || DAT_BuildingDefinedData.BuildingIsGateHouseArray
                                         [(short)DAT_BuildingsState.buildings[building].buildingType]
                                     == 0)) {
-                            DAT_PathFindingState.field_0x94++;
+                            DAT_PathFindingState.pathWallTileCount++;
                         }
                         best += 4;
                         if (best > 7) {

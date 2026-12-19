@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace UnusedSetName {
 
-            void __cdecl MenuItemRenderFunction_UnusedSetName_ButtonsUnk(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_UnusedSetName_OkAndChangeTitleButtons(int param_1, ...);
 
-            void __cdecl MenuItemActionHandler_UnusedSetName_ButtonsUnk(int param_1, ...);
+            void __cdecl MenuItemActionHandler_UnusedSetName_OkAndChangeTitleButtons(int param_1, ...);
 
         } // namespace UnusedSetName
     } // namespace MenuItems

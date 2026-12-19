@@ -65,13 +65,13 @@ namespace Map {
                 if (this->units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }
-                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+                if (this->units[unitID].state.peasant == OpenSHC::Map::Units::States::USP_WALKING_TO_CAMPFIRE) {
                     continue;
                 }
-                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+                if (this->units[unitID].state.peasant == OpenSHC::Map::Units::States::USP_SWEARING_LOYALTY) {
                     continue;
                 }
-                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
                     continue;
                 }
                 if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
@@ -81,11 +81,11 @@ namespace Map {
                     return 1;
                 }
                 this->units[unitID].unitTypeToChangeInto = unitType;
-                this->units[unitID].state_2 = 0;
-                this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                this->units[unitID].stateAfterTypeChange.generic = 0;
+                this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 this->units[unitID].disappearFadeAlphaCountdown = 0;
                 this->units[unitID].engineerManningSiegeStateRef_checkType = 1;
-                this->units[unitID].cachedState = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                this->units[unitID].cachedState.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 this->units[unitID].isDisappearingUnk = 1;
                 this->units[unitID].workplaceBuildingID_1 = recruitmentBuildingID;
                 this->units[unitID].resourceToDeposit = 0;

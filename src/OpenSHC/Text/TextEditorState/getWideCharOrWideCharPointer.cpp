@@ -10,18 +10,18 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045D3C0
     uint TextEditorState::getWideCharOrWideCharPointer(int* param_1)
     {
-        int result = this->DAT_PointerToTemporaryTextMemory[*param_1];
+        int result = this->helpTextBuffer[*param_1];
         *param_1 += 1;
 
         if (result >= L' ') {
             DAT_ARRAY_00df2b78[0] = result;
 
             int length = 1;
-            while (this->DAT_PointerToTemporaryTextMemory[*param_1] >= L' ') {
-                DAT_ARRAY_00df2b78[length] = this->DAT_PointerToTemporaryTextMemory[*param_1];
+            while (this->helpTextBuffer[*param_1] >= L' ') {
+                DAT_ARRAY_00df2b78[length] = this->helpTextBuffer[*param_1];
                 *param_1 += 1;
                 ++length;
-                if (this->DAT_PointerToTemporaryTextMemory[*param_1 - 1] == L' ') {
+                if (this->helpTextBuffer[*param_1 - 1] == L' ') {
                     break;
                 }
             }

@@ -20,7 +20,7 @@ namespace UI {
             if (OpenSHC::Util::Timing::TicksSinceCounterStart()) {
                 OpenSHC::UI::Credits::ProcessCreditsScriptCommands();
                 if (DAT_UnknownBinkIndex >= 59 && !INT_00ed27b8) {
-                    DAT_SoundSystemState.setSomeSoundTime();
+                    DAT_SoundSystemState.fadeOutMusic();
                     DAT_SoundSystemState.setupVolumeAndSoundID(DE::SHCDE::MUSIC_GERMAN_EGG);
                     INT_00ed27b8 = TRUE;
                 }

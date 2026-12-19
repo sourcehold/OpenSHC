@@ -13,12 +13,12 @@ namespace Map {
             int receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
             OpenSHC::Map::Buildings::VersionUpgradeSetUndamagedBuildingHealthToValue();
-            OpenSHC::Map::Buildings::VersionUpgradeBuildingProperties1(receivedMapVersion);
+            OpenSHC::Map::Buildings::VersionUpgradeRefreshBuildingTypeProperties(receivedMapVersion);
             OpenSHC::Map::Buildings::VersionUpgradeFirst9Buildings();
             OpenSHC::Map::Buildings::VersionUpgradeKillingPitField();
             this->rebuildTileLogicLayerForGatesAndWalls();
             this->rebuildTileLogicLayerForKeeps();
-            this->pathLinkageKeepWasUpdatedUnk = 1;
+            this->gatePathLinkageUpdatePending = 1;
             this->updatePathLinkageForGatesKeepsSiegeTowers();
             if (receivedMapVersion == packagerMapVersion) {
                 return;
@@ -26,16 +26,16 @@ namespace Map {
 
             // Upgrades of maps saved with older versions
             if (receivedMapVersion < 103) {
-                OpenSHC::Map::Buildings::VersionUpgradeBuildingFlag1();
+                OpenSHC::Map::Buildings::VersionUpgradeResetBuildingFlagDefaults();
             }
             if (receivedMapVersion < 116) {
                 DAT_BuildingsState.updatePathLinkageLayerForAllBuildings();
             }
             if (receivedMapVersion < 119) {
-                OpenSHC::Map::Buildings::VersionUpgradeBuildingFlag1();
+                OpenSHC::Map::Buildings::VersionUpgradeResetBuildingFlagDefaults();
             }
             if (receivedMapVersion < 121) {
-                OpenSHC::Map::Buildings::VersionUpgradeBuildingField1();
+                OpenSHC::Map::Buildings::VersionUpgradeSetBuildingUidWhenPlaced();
             }
             if (receivedMapVersion < 130) {
                 OpenSHC::Map::Buildings::VersionUpgradeSetDairyCheeseToZero();
@@ -50,10 +50,10 @@ namespace Map {
                 OpenSHC::Map::Buildings::VersionUpgradeSetBuildingsEmployeeCountToValue();
             }
             if (receivedMapVersion < 146) {
-                OpenSHC::Map::Buildings::VersionUpgradeUpgradeBuildingField2();
+                OpenSHC::Map::Buildings::VersionUpgradeClearBuildingRefundAndBurnCountdown();
             }
             if (receivedMapVersion < 149) {
-                OpenSHC::Map::Buildings::VersionUpgradeSolitaryMapBuildingField3();
+                OpenSHC::Map::Buildings::VersionUpgradeSolitaryResetBuildingRenderColor();
             }
             if (receivedMapVersion < 150) {
                 OpenSHC::Map::Buildings::VersionUpgradeLogicAndDisplayLayerForDairyFarms();
@@ -65,7 +65,7 @@ namespace Map {
                 OpenSHC::Map::Buildings::VersionUpgradePitchDitchBuildingIntoPitchDitchObject();
             }
             if (receivedMapVersion < 156) {
-                OpenSHC::Map::Buildings::VersionUpgradeBuildingField4();
+                OpenSHC::Map::Buildings::VersionUpgradeClearBuildingCapturingPlayer();
             }
             if (receivedMapVersion < 161) {
                 OpenSHC::Map::Buildings::VersionUpgradeClearBuildings1000AndHigher();

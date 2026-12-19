@@ -13,7 +13,7 @@ namespace UI {
             // pixels after the 8-byte header, named before the target switch (inline: quick_diff 1.0000 -> 0.7500)
             ushort* const source
                 = (ushort*)(this->gmAndGfxImageDataBuffer + this->loadedGfxArray[loadedGfxIndex].offsetInBuffer + 8);
-            this->drawBufferChoiceValue = this->currentRenderSurfaceIdentifierUnk_0x8;
+            this->drawBufferChoiceValue = this->gfxRenderTarget_0x8;
             this->renderFunctionResponsibleForManyGameObjects(xPos, yPos, this->loadedGfxArray[loadedGfxIndex].width,
                 this->loadedGfxArray[loadedGfxIndex].height, source);
             this->drawBufferChoiceValue = savedTarget;

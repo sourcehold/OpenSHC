@@ -35,8 +35,8 @@ namespace UI {
                 DAT_PencilRenderCore.drawColorBox(
                     x + 25 + cursorX, y + 193, x + 26 + cursorX, y + 213, COL_DARK_LIME.shortValue);
             }
-            if (DAT_UserTextHandlerState.textArrayIndex != OpenSHC::Text::TAIT_UNKNOWN) {
-                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_UNKNOWN);
+            if (DAT_UserTextHandlerState.textArrayIndex != OpenSHC::Text::TAIT_CHAT_MESSAGE) {
+                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_CHAT_MESSAGE);
             }
             if (DAT_GameSynchronyState.DAT_InsultTextIndex != 0) {
                 int const fontSize = DAT_UserTextHandlerState.getCurrentFontSize();

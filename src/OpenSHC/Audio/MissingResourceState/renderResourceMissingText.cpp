@@ -31,11 +31,11 @@ namespace Audio {
             }
         }
 
-        int const textHeight = DAT_TextManagerObject.fontSizeClassArray[17].renderMultilineTextUnk(
+        int const textHeight = DAT_TextManagerObject.fontSizeClassArray[17].renderOrMeasureMultilineText(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_FEEDBACK, textGroup), 0, 0, 520, 0, 0,
             1);
 
-        DAT_TextManagerObject.renderMultilineText6Unk(
+        DAT_TextManagerObject.renderMultilineTextWithShadow(
             DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_FEEDBACK, textGroup), posX,
             (posY - textHeight) + 32, 520, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, 0);
     }

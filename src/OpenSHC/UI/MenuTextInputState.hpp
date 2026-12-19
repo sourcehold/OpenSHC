@@ -41,7 +41,7 @@ namespace UI {
         undefined4 savedListSelection3; // 0x00000020 length: 4
         int savedListSortOrder3; // 0x00000024 length: 4
         ScreenResolutionEnumInt menuCurrentlySelectedResolution; // 0x00000028 length: 4
-        undefined4 unknownZoomRelatedFlag01; // 0x0000002C length: 4
+        undefined4 pendingZoomedOut; // 0x0000002C length: 4
         undefined4 pendingGameSpeedLevel; // 0x00000030 length: 4
         ScrollSpeedInt menuScrollSpeedSetting; // 0x00000034 length: 4
         undefined4 pendingSettingBubbleHelp; // 0x00000038 length: 4
@@ -61,12 +61,12 @@ namespace UI {
         int menuLoadGameRelativeSelectionIndex; // 0x0000007C length: 4
         int menuLoadGameRelativeSelectionOffset; // 0x00000080 length: 4
         int fileListVisibleRowCount; // 0x00000084 length: 4
-        undefined4 DAT_SomeTextArrayIndex; // 0x00000088 length: 4
+        undefined4 savedTextArrayIndex; // 0x00000088 length: 4
         int lastClickedListIndex; // 0x0000008C length: 4
         undefined4 lastListClickTime; // 0x00000090 length: 4
         undefined4 progressBarX; // 0x00000094 length: 4
         undefined4 progressBarY; // 0x00000098 length: 4
-        undefined4 field_0x9c; // 0x0000009C length: 4
+        undefined4 redrawMenuOnDialogClose; // 0x0000009C length: 4
         int previewedListIndex; // 0x000000A0 length: 4
         int field_0xa4; // 0x000000A4 length: 4
         int dialogResult; // 0x000000A8 length: 4
@@ -86,7 +86,7 @@ namespace UI {
 
         void activateModalDialogAndClearText(MenuModalType dialogID);
 
-        void clearModalDialog2to6();
+        void clearPreviousModalDialogs();
 
         void clearAnyOtherModalDialogs();
 

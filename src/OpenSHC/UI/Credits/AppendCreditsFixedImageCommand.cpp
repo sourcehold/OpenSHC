@@ -16,8 +16,8 @@ namespace UI {
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].soundStream = gfxIndex;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].x = x;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].y = y;
-                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x28 = 7;
-                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x1c = 0;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].layer = 7;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].fadeMode = 0;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].width
                     = DAT_TextureRenderCoreObject.loadedGfxArray[gfxIndex].width;
                 DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].height

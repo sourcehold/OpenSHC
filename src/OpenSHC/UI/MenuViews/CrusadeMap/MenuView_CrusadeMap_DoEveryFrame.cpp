@@ -72,7 +72,7 @@ namespace UI {
                     index = 0;
                     DWORD_00ed27a8 = timeGetTime();
                 }
-                lordFrame = DAT_MissionDefinedData.field37_0x1314[index];
+                lordFrame = DAT_MissionDefinedData.crusadeMapLordAnimationFrames[index];
             }
             if (INT_00eb9b48 > 0) {
                 lordFrame = (now - DWORD_00ed27a8) / 40;
@@ -84,7 +84,7 @@ namespace UI {
                     lordFrame = 36;
                 }
             }
-            OpenSHC::UI::MenuViews::Campaign::RenderGfxHelperUnk(0, 0, 0);
+            OpenSHC::UI::MenuViews::Campaign::RenderLoadedGfxInMenuArea(0, 0, 0);
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             int const left = DAT_WindowAndDirectDraw.mainMenuBorderWidth
                 - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[204].originX - 11;
@@ -180,7 +180,7 @@ namespace UI {
                     DAT_MissionDefinedData.SkirmishTrailMissionPositions[next][1] + mapY);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // "<number>. <trail name>"
-                DAT_TextManagerObject.renderNumberToScreen2(DAT_GameCore.skirmishTrailProgress + 1,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.skirmishTrailProgress + 1,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
                 DAT_TextManagerObject.renderTextToScreen(".", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 11,
@@ -192,7 +192,7 @@ namespace UI {
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 // the year the mission starts in
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameCore.skirmishTrailStartDateInMonths[DAT_GameCore.skirmishTrailProgress] / 12,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
@@ -207,7 +207,7 @@ namespace UI {
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
                 // the date reached so far
-                DAT_TextManagerObject.renderNumberToScreen2((int)DAT_GameCore.skirmishTrailYearReached / 12,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend((int)DAT_GameCore.skirmishTrailYearReached / 12,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 695,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
                     Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
@@ -303,7 +303,7 @@ namespace UI {
                     DAT_MissionDefinedData.WarchestTrailMissionPositions[next][1] + mapY);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // "<number>. <trail name>"
-                DAT_TextManagerObject.renderNumberToScreen2(DAT_GameCore.warchestTrailProgress + 51,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.warchestTrailProgress + 51,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
                 DAT_TextManagerObject.renderTextToScreen(".", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 11,
@@ -315,7 +315,7 @@ namespace UI {
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 // the year the mission starts in
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameCore.warchestTrailStartDatesInMonths[DAT_GameCore.warchestTrailProgress] / 12,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
@@ -330,7 +330,7 @@ namespace UI {
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
                 // the date reached so far
-                DAT_TextManagerObject.renderNumberToScreen2((int)DAT_GameCore.warchestTrailYearReached / 12,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend((int)DAT_GameCore.warchestTrailYearReached / 12,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 695,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
                     Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
@@ -426,7 +426,7 @@ namespace UI {
                     DAT_MissionDefinedData.ExtremeTrailMissionPositions[next][1] + mapY);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // "<number>. <trail name>"
-                DAT_TextManagerObject.renderNumberToScreen2(DAT_GameCore.extremeTrailProgress + 1,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.extremeTrailProgress + 1,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
                 DAT_TextManagerObject.renderTextToScreen(".", DAT_WindowAndDirectDraw.mainMenuBorderWidth + 11,
@@ -438,7 +438,7 @@ namespace UI {
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 // the year the mission starts in
-                DAT_TextManagerObject.renderNumberToScreen2(
+                DAT_TextManagerObject.renderNumberToScreenWithBlend(
                     DAT_GameCore.extremeTrailStartDatesInMonths[DAT_GameCore.extremeTrailProgress] / 12,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 16, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 48,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
@@ -453,7 +453,7 @@ namespace UI {
                         Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
                 // the date reached so far
-                DAT_TextManagerObject.renderNumberToScreen2((int)DAT_GameCore.extremeTrailYearReached / 12,
+                DAT_TextManagerObject.renderNumberToScreenWithBlend((int)DAT_GameCore.extremeTrailYearReached / 12,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 695,
                     DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
                     Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
