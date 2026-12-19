@@ -33,7 +33,7 @@ namespace Map {
         }
         UnitStateShort const state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
         // one chain whose arms fall out of it: with a block per state that returns, the match is lost
-        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
+        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
@@ -47,7 +47,7 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
-                    = OpenSHC::Map::Units::Pathfinding::DNE_UNKNOWN_2;
+                    = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED_NO_BREAK;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
             }
         } else if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
@@ -201,7 +201,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_IDLEUnk;
             }
-        } else if (state == OpenSHC::Map::Units::States::US_UNKNOWN_121) {
+        } else if (state == OpenSHC::Map::Units::States::US_TAKING_A_BREAK) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             OpenSHC::Map::Units::SetRestingForUnit(DAT_CurrentUnitSlotID);

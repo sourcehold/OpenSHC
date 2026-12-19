@@ -51,7 +51,7 @@ namespace Synchrony {
                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_GameCommandParam0]));
             // ".msv"
             strcat(saveName, S__MSV_005A7498);
-            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, saveName);
+            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, saveName);
             FilePackagerObj.readMapHeader(FALSE);
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.savedMapTimeInTicks,
                 sizeof(DAT_GameSynchronyState.savedMapTimeInTicks), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
@@ -86,13 +86,13 @@ namespace Synchrony {
         }
         // ".msv"
         strcat(saveName, S__MSV_005A7498);
-        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, saveName);
+        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, saveName);
         // a client without the save, or with a save of another time or with other units, answers with the map's
         // index; the answer is written in both places (written once, it loses the match)
         if (!DAT_ResourceManager.doesFileOfActiveResourceExist()) {
             DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
             DAT_GameSynchronyState.DAT_GameCommandParam1 = mapIndex;
-            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_51);
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_MSV_MAP_INDEX);
             return;
         }
         FilePackagerObj.readMapHeader(FALSE);
@@ -100,7 +100,7 @@ namespace Synchrony {
             || DAT_GameSynchronyState.savedUnitsCRC32Hash != unitsHash) {
             DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
             DAT_GameSynchronyState.DAT_GameCommandParam1 = mapIndex;
-            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_51);
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_MSV_MAP_INDEX);
         }
     }
 

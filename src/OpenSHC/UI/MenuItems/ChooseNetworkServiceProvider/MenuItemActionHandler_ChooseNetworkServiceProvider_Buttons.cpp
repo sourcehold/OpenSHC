@@ -35,7 +35,7 @@ namespace UI {
         {
             // the cases in the original's block order
             switch (action) {
-            case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_NEXT_IP_ADDRESSUnk:
+            case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_NEXT_RECENT_IP_ADDRESS:
                 DAT_UserTextHandlerState.setTextEntryAndUpdateCursor(
                     5, DAT_GameSynchronyState.recentIPAddresses[DAT_GameSynchronyState.ipArrayIndex]);
                 ++DAT_GameSynchronyState.ipArrayIndex;
@@ -43,18 +43,18 @@ namespace UI {
                     DAT_GameSynchronyState.ipArrayIndex = 0;
                 }
                 return;
-            case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_GAMESPY_ARCADEUnk:
+            case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_GAMESPY_ARCADE:
                 if (DAT_GameSynchronyState.gameSpyArcadeAvailable != 0) {
                     DAT_WindowAndDirectDraw.postWindowCloseMessage = 1;
                     DAT_GameSynchronyState.openOnClose = TRUE;
                 }
                 return;
-            case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_SCROLL_DOWNUnk:
+            case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_SCROLL_DOWN:
                 if (DAT_GameSynchronyState.scrollBarItemOffset < DAT_GameSynchronyState.scrollBarItemCount - 4) {
                     ++DAT_GameSynchronyState.scrollBarItemOffset;
                 }
                 return;
-            case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_SCROLL_UPUnk:
+            case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_SCROLL_UP:
                 if (DAT_GameSynchronyState.scrollBarItemOffset > 0) {
                     --DAT_GameSynchronyState.scrollBarItemOffset;
                 }
@@ -131,7 +131,7 @@ namespace UI {
                 DAT_MouseState.resetMouseButtonStates();
                 return;
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_EXIT:
-            case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_EXIT_ALTUnk:
+            case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_EXIT_ICON:
                 DAT_GameSynchronyState.disconnectDPlay();
                 DAT_GameSynchronyState.kickedAtTime = 0;
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);

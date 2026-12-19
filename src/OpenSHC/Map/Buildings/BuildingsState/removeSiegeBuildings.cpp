@@ -20,8 +20,8 @@ namespace Map {
                         && (this->buildings[buildingID].buildingType == BT_CATAPULT
                             || this->buildings[buildingID].buildingType == BT_FIREBALLISTA
                             || this->buildings[buildingID].buildingType == BT_TREBUCHET
-                            || this->buildings[buildingID].buildingType == BT_BATTERINGRAM
-                            || this->buildings[buildingID].buildingType == BT_SIEGETOWER
+                            || this->buildings[buildingID].buildingType == BT_SIEGE_TOWER
+                            || this->buildings[buildingID].buildingType == BT_BATTERING_RAM
                             || this->buildings[buildingID].buildingType == BT_SHIELD)) {
                         this->buildings[buildingID].logicalState = BLS_REMOVE;
                     }

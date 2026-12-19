@@ -201,7 +201,7 @@ namespace UI {
                 DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_DUNGEON);
                 break;
             case OpenSHC::UI::Enums::BASMTT_OILSMELTER:
-                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x3D);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_CAULDRON);
                 break;
             case OpenSHC::UI::Enums::BASMTT_DAIRYFARM:
                 DAT_SFXState.scheduleSFX((SoundEffectID)76);

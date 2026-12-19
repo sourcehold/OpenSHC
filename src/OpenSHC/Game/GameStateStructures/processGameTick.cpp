@@ -85,7 +85,7 @@ namespace Game {
                 }
                 if (DAT_GameSynchronyState.syncStatus == 3) {
                     DAT_GameSynchronyState.syncStatus = 4;
-                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SEND_KEEP_ALIVE);
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_REPORT_RESYNC_FINISHED);
                     return;
                 }
             }

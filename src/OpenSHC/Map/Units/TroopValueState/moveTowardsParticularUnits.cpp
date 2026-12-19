@@ -29,7 +29,7 @@ namespace Map {
                     return;
                 }
             }
-            DAT_TribesState.giveTribeAnInstruction(tribeID, Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk, 0, 0, 0);
+            DAT_TribesState.giveTribeAnInstruction(tribeID, Map::Units::UIT_NO_TARGET, 0, 0, 0);
             DAT_TribesState.giveTribeMoveInstruction(tribeID, DAT_UnitsState.units[targetUnitID].x,
                 DAT_UnitsState.units[targetUnitID].y, 0, 0, Map::Units::Instructions::UMSE_0);
         }

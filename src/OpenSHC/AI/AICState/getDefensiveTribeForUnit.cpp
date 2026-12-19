@@ -24,17 +24,17 @@ namespace AI {
 
         int tribeIndex;
         if (index < 1)
-            tribeIndex = OpenSHC::AI::Tribes::AITI_DEF_KNIGHTS;
+            tribeIndex = OpenSHC::AI::Tribes::AITI_RAID_KNIGHTS;
         else if (index < 2)
-            tribeIndex = OpenSHC::AI::Tribes::AITI_DEF_HORSE_ARCHERS;
+            tribeIndex = OpenSHC::AI::Tribes::AITI_RAID_HORSE_ARCHERS;
         else if (index < 7)
-            tribeIndex = OpenSHC::AI::Tribes::AITI_DEF_WALKING_RANGED;
+            tribeIndex = OpenSHC::AI::Tribes::AITI_RAID_WALKING_RANGED;
         else if (index < 12)
-            tribeIndex = OpenSHC::AI::Tribes::AITI_DEF_ASSASSIN_MACE_MONK_SLAVE_SPEAR;
+            tribeIndex = OpenSHC::AI::Tribes::AITI_RAID_ASSASSIN_MACE_MONK_SLAVE_SPEAR;
         else if (index < 15)
-            tribeIndex = OpenSHC::AI::Tribes::AITI_DEF_ARAB_SWORDSMAN_SWORDSMAN_PIKEMAN;
+            tribeIndex = OpenSHC::AI::Tribes::AITI_RAID_ARAB_SWORDSMAN_SWORDSMAN_PIKEMAN;
         else if (index < 20)
-            tribeIndex = OpenSHC::AI::Tribes::AITI_DEF_SIEGE;
+            tribeIndex = OpenSHC::AI::Tribes::AITI_RAID_SIEGE;
         else
             return 0;
 

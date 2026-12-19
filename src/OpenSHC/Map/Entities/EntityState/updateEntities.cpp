@@ -119,7 +119,7 @@ namespace Map {
                             }
                         }
                         break;
-                    case Map::Entities::EntityTypeInt__ET_EXPLOSION:
+                    case Map::Entities::ET_EXPLOSION:
                     case Map::Entities::ET_GOLD_POPUP:
                     case Map::Entities::ET_POPULARITY_POPUP:
                     case Map::Entities::ET_TRADE_BUY_POPUP:
@@ -218,7 +218,7 @@ namespace Map {
                 }
                 ((void (*)())
                         DAT_EntityDefinedData.EntityCallbacks[this->entityArray[DAT_CurrentEntityID].entityType])();
-                if (this->entityArray[DAT_CurrentEntityID].entityType == Map::Entities::ET_SEAGULLUnk) {
+                if (this->entityArray[DAT_CurrentEntityID].entityType == Map::Entities::ET_SEAGULL) {
                     this->processSeaGulls(this->entityArray[DAT_CurrentEntityID].shooterUnitID_OR_seagullID);
                 }
             }

@@ -38,7 +38,7 @@ namespace UI {
                 }
                 if (playerCount > 1) {
                     DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_91);
+                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SEND_QUIT_GAME_QUESTION);
                     DAT_GameSynchronyState.quitGameVoteState = 2;
                     // the empty slots count as yes votes, and so does the player asking
                     for (int slot = 1; slot < countof(DAT_GameSynchronyState.quitGameVoteArray); ++slot) {

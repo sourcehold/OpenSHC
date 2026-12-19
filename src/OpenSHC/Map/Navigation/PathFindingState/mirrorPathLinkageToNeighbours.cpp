@@ -33,7 +33,7 @@ namespace Map {
                 if ((DAT_TileMapState.LogicLayer[neighbour] & (L_BORDER | L_BORDER_EDGE)) == 0
                     && (DAT_TileMapState.LogicLayer[neighbour]
                            & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
-                               | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
+                               | L_CRENEL_MERLON | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
                         == 0) {
                     if ((linkage & (char)DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[backIndex - 4]) == 0) {
                         backDirection = backIndex % 8;
@@ -49,7 +49,7 @@ namespace Map {
                 if ((DAT_TileMapState.LogicLayer[neighbour] & (L_BORDER | L_BORDER_EDGE)) == 0
                     && (DAT_TileMapState.LogicLayer[neighbour]
                            & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
-                               | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
+                               | L_CRENEL_MERLON | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
                         == 0) {
                     if ((linkage & (char)DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[backIndex - 3]) == 0) {
                         backDirection = (backIndex + 1) % 8;
@@ -65,7 +65,7 @@ namespace Map {
                 if ((DAT_TileMapState.LogicLayer[neighbour] & (L_BORDER | L_BORDER_EDGE)) == 0
                     && (DAT_TileMapState.LogicLayer[neighbour]
                            & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
-                               | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
+                               | L_CRENEL_MERLON | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
                         == 0) {
                     if ((linkage & (char)DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[backIndex - 2]) == 0) {
                         backDirection = (backIndex + 2) % 8;
@@ -81,7 +81,7 @@ namespace Map {
                 if ((DAT_TileMapState.LogicLayer[neighbour] & (L_BORDER | L_BORDER_EDGE)) == 0
                     && (DAT_TileMapState.LogicLayer[neighbour]
                            & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
-                               | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
+                               | L_CRENEL_MERLON | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
                         == 0) {
                     if ((linkage & (char)DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[backIndex - 1]) == 0) {
                         backDirection = (backIndex + 3) % 8;

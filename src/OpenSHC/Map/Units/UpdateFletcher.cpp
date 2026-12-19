@@ -51,7 +51,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.fletcher
                     = OpenSHC::Map::Units::States::USF_GOING_TO_WORKPLACE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
-                    = OpenSHC::Map::Units::Pathfinding::DNE_UNKNOWN_2;
+                    = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED_NO_BREAK;
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
@@ -382,7 +382,7 @@ namespace Map {
                 return;
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
-        } else if (state == OpenSHC::Map::Units::States::US_UNKNOWN_121) {
+        } else if (state == OpenSHC::Map::Units::States::US_TAKING_A_BREAK) {
             // a ternary: the original picks the offset without a branch
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset
                 = DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit != 0 ? 129 : 1;

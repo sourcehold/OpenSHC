@@ -314,9 +314,8 @@ namespace Map {
             int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile
                 + this->buildingX + originX;
             if (DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(buildingCommand)
-                == OpenSHC::Map::Buildings::BT_UNKNOWN1) {
-                sprite
-                    += DAT_BuildingDefinedData.UnknownVariations[buildingCommand - OpenSHC::Map::M_MAPPER_UNKNOWN_248];
+                == OpenSHC::Map::Buildings::BT_RUINS) {
+                sprite += DAT_BuildingDefinedData.UnknownVariations[buildingCommand - OpenSHC::Map::M_MAPPER_RUINS1];
             } else if (DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(buildingCommand)
                 == OpenSHC::Map::Buildings::BT_HOVEL) {
                 sprite = DAT_BuildingDefinedData

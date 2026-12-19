@@ -27,7 +27,7 @@ namespace Map {
         DAT_BuildingsState.buildings[workplace].workers[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workerIndex]
             = (short)DAT_CurrentUnitSlotID;
         // one chain whose arms fall out of it: with a block per state that returns, the match is lost
-        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
+        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 395;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
@@ -263,7 +263,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
-        } else if (state == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+        } else if (state == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown
                 += DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown < 0) {

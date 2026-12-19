@@ -46,13 +46,13 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_BORDER;
         using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
         using OpenSHC::Map::LogicHelpers::L_CRENEL;
-        using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+        using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
+        using OpenSHC::Map::LogicHelpers::L_LOW_WALL;
         using OpenSHC::Map::LogicHelpers::L_MOAT;
         using OpenSHC::Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
         using OpenSHC::Map::LogicHelpers::L_PLAIN2_AND_PITCH;
         using OpenSHC::Map::LogicHelpers::L_STAIRS;
-        using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
-        using OpenSHC::Map::LogicHelpers::L_UNKNOWN_WALL_RELATED;
+        using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A8AB0
@@ -142,10 +142,10 @@ namespace Map {
                         }
                     }
                     // remove walls, towers and gatehouses
-                    if ((_logic & L_WALL_OR_GATEHOUSE) != 0 && (_logic & L_STOCKPILEUnk) == 0) {
+                    if ((_logic & L_WALL_OR_GATEHOUSE) != 0 && (_logic & L_STOCKPILE) == 0) {
                         DAT_EntityState.destroyEntitiesOnTile(_next);
-                        DAT_TileMapState.LogicLayer[_next] &= ~(
-                            L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_UNKNOWN_WALL_RELATED | L_CRENEL_VARIATIONUnk);
+                        DAT_TileMapState.LogicLayer[_next]
+                            &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_LOW_WALL | L_CRENEL_MERLON);
                         DAT_TileMapState.HeightLayer[_next] = DAT_TileMapState.DefaultHeightLayer[_next];
                         DAT_TileMapState.DamageLayer[_next] = 0;
                         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;

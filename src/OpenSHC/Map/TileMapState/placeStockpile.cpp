@@ -17,7 +17,7 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
@@ -44,7 +44,7 @@ namespace Map {
                                      .addXgetTile
                     + DAT_TerrainDefinedData.Stockpile_BuildingPartsOffsets[part].x + x + this->buildingX;
                 this->HeightLayer[tile] = averageHeight + 10;
-                this->LogicLayer[tile] |= L_STOCKPILEUnk | L_WALL_OR_GATEHOUSE | L_BUILDING;
+                this->LogicLayer[tile] |= L_STOCKPILE | L_WALL_OR_GATEHOUSE | L_BUILDING;
                 this->WallOwnerLayer[tile] = this->WallOwnerLayer[tile] & ~WO_OWNER_MASK | (playerID - 1);
                 this->BuildingLayer[tile] = buildingID;
                 this->BuildingWasLayer[tile] = buildingType;
@@ -60,7 +60,7 @@ namespace Map {
             // through a reference: indexed directly, the offsets are added in a different order
             Navigation::Algorithms::XYPair const& offset = DAT_TerrainDefinedData.StockpilePathableOffsets[slot];
             int const tile = DAT_ViewportRenderState.translationMatrix[offset.y + y].addXgetTile + offset.x + x;
-            this->LogicLayer[tile] |= L_STOCKPILEUnk | L_WALL_OR_GATEHOUSE;
+            this->LogicLayer[tile] |= L_STOCKPILE | L_WALL_OR_GATEHOUSE;
             this->HeightLayer[tile] = averageHeight + 10;
             this->AlphaGFXLayer[tile] = buildingID;
             this->BuildingWasLayer[tile] = buildingType;

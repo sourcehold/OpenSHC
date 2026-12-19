@@ -30,7 +30,7 @@ namespace Game {
     void GameStateStructures::processPeasantSpawnAndDespawnCycle()
     {
         // handle peasant (de)spawning
-        if (DAT_GameCore.gameMode_2 == GM_BUILDERUnk && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
+        if (DAT_GameCore.gameMode_2 == GM_CUSTOM_MAP && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
             return;
         }
         for (int playerID = 1; playerID < countof(this->playerDataArray); ++playerID) {

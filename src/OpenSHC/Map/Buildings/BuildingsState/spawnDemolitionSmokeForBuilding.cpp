@@ -32,10 +32,10 @@ namespace Map {
             case BT_KILLINGPIT:
             case BT_CATAPULT:
             case BT_TREBUCHET:
-            case BT_BATTERINGRAM:
-            case BT_SIEGETOWER:
+            case BT_SIEGE_TOWER:
+            case BT_BATTERING_RAM:
             case BT_SHIELD:
-            case BT_UNKNOWN4:
+            case BT_TUNNEL_CONSTRUCTION:
             case BT_DANCINGBEAR:
                 break;
             default: {
@@ -47,7 +47,7 @@ namespace Map {
                     DAT_TileMapState.DefaultHeightLayer[this->buildings[buildingID].currentTilePositionAdjusted],
                     microX + 1, microY + 1,
                     DAT_TileMapState.DefaultHeightLayer[this->buildings[buildingID].currentTilePositionAdjusted],
-                    OpenSHC::Map::Entities::ET_UNKNOWN_30, 0);
+                    OpenSHC::Map::Entities::ET_SMOKE_PUFF, 0);
 
                 int t = 0;
                 do {
@@ -66,7 +66,7 @@ namespace Map {
                             (this->buildings[buildingID].y + DAT_TileMapState.buildingY) * 8 + 1,
                             DAT_TileMapState
                                 .DefaultHeightLayer[this->buildings[buildingID].currentTilePositionAdjusted],
-                            OpenSHC::Map::Entities::ET_UNKNOWN_30, -((DAT_TileMapState.RandomLayer[tile] >> 4) % 20));
+                            OpenSHC::Map::Entities::ET_SMOKE_PUFF, -((DAT_TileMapState.RandomLayer[tile] >> 4) % 20));
                     }
                     ++t;
                 } while (t < DAT_TileMapState.constructionTileCount);

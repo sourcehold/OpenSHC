@@ -138,7 +138,7 @@ namespace Map {
                         if (DAT_UnitsState.units[unitID].state.generic
                             == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
                             DAT_UnitsState.units[unitID].state.generic
-                                = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                                = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                         }
                         DAT_UnitsState.units[unitID].horseArcherShootingVariation = 0;
                     } else {
@@ -155,7 +155,7 @@ namespace Map {
                 }
             } else {
                 DAT_UnitsState.prepareProjectileTarget(DAT_CurrentUnitSlotID, -1, 200);
-                DAT_UnitsState.shootProjectile(DAT_CurrentUnitSlotID, OpenSHC::Map::Entities::ET_UNKNOWN_24,
+                DAT_UnitsState.shootProjectile(DAT_CurrentUnitSlotID, OpenSHC::Map::Entities::ET_ARROW_UNTARGETED,
                     DAT_UnitsState.units[unitID].shootTargetMicroX, DAT_UnitsState.units[unitID].shootTargetMicroY,
                     DAT_UnitsState.units[unitID].shootTargetZ + 30);
                 DAT_SFXState.playSFXAtLocation(
@@ -169,7 +169,7 @@ namespace Map {
         DAT_UnitsState.units[unitID].animationCycleNumber = 0;
     resetShooting:
         if (DAT_UnitsState.units[unitID].state.generic == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
-            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
         }
         DAT_UnitsState.units[unitID].horseArcherShootingVariation = 0;
     }

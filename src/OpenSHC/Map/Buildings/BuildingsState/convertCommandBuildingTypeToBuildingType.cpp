@@ -107,7 +107,7 @@ namespace Map {
             case Map::M_MAPPER_TUNNELERS_GUILD:
                 return BT_TUNNELERSGUILD;
             case Map::M_MAPPER_TUNNEL_CONSTRUCTION:
-                return BT_UNKNOWN4;
+                return BT_TUNNEL_CONSTRUCTION;
             case Map::M_MAPPER_TUNNEL:
                 return BT_TUNNEL;
             case Map::M_MAPPER_SIGNPOST:
@@ -135,11 +135,11 @@ namespace Map {
             case Map::M_MAPPER_BALLISTA:
                 return BT_BALLISTA;
             case Map::M_MAPPER_TOWER3_DESTROYED:
-                return BT_UNKNOWN5;
+                return BT_TOWER3_DESTROYED;
             case Map::M_MAPPER_TOWER4_DESTROYED:
-                return BT_UNKNOWN6;
+                return BT_TOWER4_DESTROYED;
             case Map::M_MAPPER_TOWER5_DESTROYED:
-                return BT_UNKNOWN3;
+                return BT_TOWER5_DESTROYED;
             case Map::M_MAPPER_GARDEN1:
             case Map::M_MAPPER_GARDEN2:
             case Map::M_MAPPER_GARDEN3:
@@ -166,7 +166,7 @@ namespace Map {
             case 258:
             case 259:
             case 260:
-                return BT_UNKNOWN1;
+                return BT_RUINS;
             case Map::M_MAPPER_MAYPOLE:
                 return BT_MAYPOLE;
             case Map::M_MAPPER_GALLOWS:
@@ -181,9 +181,9 @@ namespace Map {
             case Map::M_MAPPER_TREBUCHET:
                 return BT_TREBUCHET;
             case Map::M_MAPPER_SIEGE_TOWER:
-                return BT_BATTERINGRAM;
+                return BT_SIEGE_TOWER;
             case Map::M_MAPPER_BATTERING_RAM:
-                return BT_SIEGETOWER;
+                return BT_BATTERING_RAM;
             case Map::M_MAPPER_PORTABLE_SHIELD:
                 return BT_SHIELD;
             case Map::M_MAPPER_KILLING_PIT:

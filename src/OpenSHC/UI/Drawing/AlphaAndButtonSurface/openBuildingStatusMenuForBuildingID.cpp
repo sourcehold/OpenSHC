@@ -362,10 +362,10 @@ namespace UI {
                 case OpenSHC::Map::Buildings::BT_TREBUCHET:
                     menuTab = OpenSHC::UI::Enums::BASMTT_SIEGETENT_TREBUCHET;
                     break;
-                case OpenSHC::Map::Buildings::BT_BATTERINGRAM:
+                case OpenSHC::Map::Buildings::BT_SIEGE_TOWER:
                     menuTab = OpenSHC::UI::Enums::BASMTT_SIEGETENT_SIEGETOWER;
                     break;
-                case OpenSHC::Map::Buildings::BT_SIEGETOWER:
+                case OpenSHC::Map::Buildings::BT_BATTERING_RAM:
                     menuTab = OpenSHC::UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM;
                     break;
                 case OpenSHC::Map::Buildings::BT_SHIELD:

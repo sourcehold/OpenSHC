@@ -14,7 +14,7 @@ namespace Map {
         typedef enum WallOwner {
 
             WO_OWNER_MASK = 7, // 0x00000007
-            WO_DAMAGED_WALL_GFXUnk = 8 // 0x00000008
+            WO_DAMAGED_WALL_GFX = 8 // 0x00000008
 
         } WallOwner;
 

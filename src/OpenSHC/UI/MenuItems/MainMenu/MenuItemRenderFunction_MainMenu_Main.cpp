@@ -53,7 +53,7 @@ namespace UI {
             } else {
                 if (button == 5) {
                     if (DAT_ButtonCurrentlyInteracting && !BOOL_WasInteracting) {
-                        DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFB);
+                        DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_EXIT_ROLLOVER);
                     }
                     BOOL_WasInteracting = DAT_ButtonCurrentlyInteracting;
                 }
@@ -72,7 +72,7 @@ namespace UI {
                 // the hover sound plays once, when the pointer moves onto another button
                 if ((button < 5 || button == 9) && DAT_ButtonCurrentlyInteracting) {
                     if (INT_00b95abc != button) {
-                        DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x92);
+                        DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_SHIELD_ROLLOVER);
                     }
                     INT_00b95abc = button;
                 }

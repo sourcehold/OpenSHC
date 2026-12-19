@@ -78,7 +78,7 @@ namespace Map {
                             break;
                         }
                     }
-                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                 }
             } else if (this->units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_LAND) {
                 switch (this->units[unitID].unitType) {

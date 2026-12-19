@@ -12,7 +12,7 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A1B0
         void SFXState::playNextAmbientSoundOnSfxStream2(int ambientSoundIndexUnk)
         {
-            if (DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SFX_2Unk)) {
+            if (DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SFX_2)) {
                 return;
             }
             DAT_SoundSystemState.streamTargetVolume[2]

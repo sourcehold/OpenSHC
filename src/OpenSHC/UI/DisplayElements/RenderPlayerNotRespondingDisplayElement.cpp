@@ -43,21 +43,21 @@ namespace UI {
                         DAT_GameSynchronyState.lagNotificationTime = currentTime;
                         // "Timed Out"
                         DAT_GameSynchronyState.lagNotificationCode = 65;
-                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_99);
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_LAG_NOTIFICATION);
                     } else if (currentTime
                             - DAT_GameSynchronyState.connectionLagInfoArray[DAT_GameSynchronyState.laggingPlayerID].time
                         <= 10000) {
                         DAT_GameSynchronyState.lagNotificationTime = currentTime;
                         // "Back in the Game!"
                         DAT_GameSynchronyState.lagNotificationCode = 67;
-                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_99);
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_LAG_NOTIFICATION);
                     }
                 }
             } else if (currentTime - DAT_GameSynchronyState.lagNotificationTime > 2000) {
                 DAT_GameSynchronyState.lagNotificationTime = 0;
                 DAT_GameSynchronyState.laggingPlayerID = 0;
                 OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
-                    OpenSHC::UI::Enums::DEID_SOME_MULTIPLAYER_INFO_Unk_28, 0);
+                    OpenSHC::UI::Enums::DEID_PLAYER_NOT_RESPONDING, 0);
                 return;
             }
             DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -108,7 +108,7 @@ namespace UI {
                         DAT_GameSynchronyState.lagNotificationTime = timeGetTime();
                         // "Ejected"
                         DAT_GameSynchronyState.lagNotificationCode = 66;
-                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_99);
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_LAG_NOTIFICATION);
                         return;
                     }
                     DAT_ButtonCurrentlyInteracting = FALSE;

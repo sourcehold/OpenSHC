@@ -33,7 +33,7 @@ namespace Game {
                 || this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id <= 0) {
                 continue;
             }
-            if (DAT_GameCore.gameMode_2 == GM_BUILDERUnk && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
+            if (DAT_GameCore.gameMode_2 == GM_CUSTOM_MAP && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                 this->playerDataArray[playerID].popularity
                     = DAT_GameSynchronyState.currentPlayerSlotID != 2 ? 10000 : 0;
                 continue;

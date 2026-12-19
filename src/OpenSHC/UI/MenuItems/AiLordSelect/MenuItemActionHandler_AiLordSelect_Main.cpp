@@ -47,7 +47,7 @@ namespace UI {
             OpenSHC::UI::MenuItems::LobbyMenu::ResetAiVariationArrayValue(slot);
             DAT_GameSynchronyState.isPlayerReady[slot] = 1;
             DAT_GameSynchronyState.DAT_GameCommandParam0 = slot;
-            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_112);
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ADD_AI_PLAYER);
             DAT_GameSynchronyState.reparseMaps = TRUE;
             // message 22: the lord's line when he is added to the lobby
             OpenSHC::Rendering::Bink::PlayAMessageFromAI(DAT_GameSynchronyState.currentAIArray[slot], 22);

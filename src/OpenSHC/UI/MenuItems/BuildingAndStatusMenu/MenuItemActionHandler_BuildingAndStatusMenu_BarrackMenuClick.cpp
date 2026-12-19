@@ -37,7 +37,7 @@ namespace UI {
         {
             EuroRecruitableState const permission
                 = OpenSHC::UI::MenuItems::BuildingAndStatusMenu::GetEuroUnitRecruitState(unitType);
-            if (permission == OpenSHC::Map::Units::ERS_CAN_RECRUITUnk) {
+            if (permission == OpenSHC::Map::Units::ERS_CAN_RECRUIT) {
                 if (DAT_UnitsState.euroRecruit(unitType,
                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]

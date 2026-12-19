@@ -19,7 +19,7 @@ namespace IO {
             GIT_Font = 4, // 0x00000004
             GIT_UncompressedImage = 5, // 0x00000005
             GIT_CompressedImage = 6, // 0x00000006
-            GIT_UncompressedImageUnk = 7 // 0x00000007
+            GIT_UncompressedImageWithTransparency = 7 // 0x00000007
 
         } GmImageType;
 

@@ -35,7 +35,7 @@ namespace Map {
             if (!owner) {
                 owner = 2;
             }
-            if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+            if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                 && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                 owner = 2;
             }
@@ -129,7 +129,7 @@ namespace Map {
                 } else {
                     this->placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers(newTribeID,
                         DAT_TroopValueState.attackInfo.engineerBuildQueue[q].engineerBuildingType, 0,
-                        Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED);
+                        Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING);
                 }
             }
         }

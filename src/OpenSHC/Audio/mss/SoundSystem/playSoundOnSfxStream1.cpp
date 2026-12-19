@@ -12,7 +12,7 @@ namespace Audio {
         void SoundSystem::playSoundOnSfxStream1(char* soundFileName, SoundFlagsAndLoopCount flagsAndLoopCount)
         {
             this->streamTargetVolume[1] = DAT_SFXState.getSoundVolumeForFilename(soundFileName);
-            this->playSoundStream(enums::SND_STR_SFX_1Unk, soundFileName, flagsAndLoopCount);
+            this->playSoundStream(enums::SND_STR_SFX_1, soundFileName, flagsAndLoopCount);
         }
     }
 

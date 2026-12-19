@@ -54,7 +54,7 @@ namespace Map {
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].displayColorPlayerID = owner;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].calculatedOwnerPlayerIndex = DAT_CurrentUnitSlotID & 7;
         switch (DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic) {
-        case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk:
+        case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown--;
@@ -153,7 +153,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].horseArcherShootingVariation = 0;
                 if (DAT_TribesState.tribes[DAT_UnitsState.units[DAT_CurrentUnitSlotID].tribeID].tribeBehaviorType
                     == OpenSHC::Map::Units::STBT_0x400) {
@@ -268,7 +268,7 @@ namespace Map {
                 building = DAT_TileMapState.BuildingLayer[tile];
                 if (building <= 0) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                        = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                     return;
                 }
                 if (DAT_BuildingDefinedData.IsGateOrTowerArray[DAT_BuildingsState.buildings[building].buildingType]) {
@@ -290,7 +290,7 @@ namespace Map {
                 if (!DAT_TribesState.moveUnitToBehaviorTarget(
                         DAT_CurrentUnitSlotID, DAT_UnitsState.units[DAT_CurrentUnitSlotID].behaviorTargetType)) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                        = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 }
             } else {
                 int const attacker = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
@@ -315,7 +315,7 @@ namespace Map {
                         && !DAT_TribesState.moveUnitToBehaviorTarget(
                             DAT_CurrentUnitSlotID, DAT_UnitsState.units[DAT_CurrentUnitSlotID].behaviorTargetType)) {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                            = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                            = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                     }
                 }
             }
@@ -423,7 +423,7 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             DAT_UnitsState.moveToFreeTileNearby(DAT_CurrentUnitSlotID);
             break;
         case OpenSHC::Map::Units::States::US_UNKNOWN_108:
@@ -431,7 +431,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             break;
-        case OpenSHC::Map::Units::States::US_JESTER_ROAM_TO:
+        case OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown
                 += DAT_UnitsState.units[DAT_CurrentUnitSlotID].engineerManningSiegeStateRef_checkType;
             if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown < 0) {

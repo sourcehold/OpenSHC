@@ -98,9 +98,8 @@ namespace Map {
                     if ((DAT_TileMapState.LogicLayer[_checkTile]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                 | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
-                                | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
-                                | LogicHelpers::L_MOAT))
+                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
+                                | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
                             != 0
                         || (DAT_TileMapState.BuildingLayer[_checkTile] != 0
                             && DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[_checkTile]].buildingType
@@ -129,9 +128,8 @@ namespace Map {
                     if ((DAT_TileMapState.LogicLayer[_checkTile]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                 | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
-                                | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
-                                | LogicHelpers::L_MOAT))
+                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
+                                | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
                             != 0
                         || (DAT_TileMapState.BuildingLayer[_checkTile] != 0
                             && DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[_checkTile]].buildingType
@@ -160,9 +158,8 @@ namespace Map {
                     if ((DAT_TileMapState.LogicLayer[_checkTile]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                 | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
-                                | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
-                                | LogicHelpers::L_MOAT))
+                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
+                                | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
                             != 0
                         || (DAT_TileMapState.BuildingLayer[_checkTile] != 0
                             && DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[_checkTile]].buildingType
@@ -191,9 +188,8 @@ namespace Map {
                     if ((DAT_TileMapState.LogicLayer[_checkTile]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                 | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
-                                | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
-                                | LogicHelpers::L_MOAT))
+                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
+                                | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
                             != 0
                         || (DAT_TileMapState.BuildingLayer[_checkTile] != 0
                             && DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[_checkTile]].buildingType

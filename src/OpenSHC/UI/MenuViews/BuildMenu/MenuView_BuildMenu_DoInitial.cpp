@@ -348,7 +348,7 @@ namespace UI {
             } else {
                 // no picture for a hidden menu or tab 62
                 if (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_MENU_HIDDEN
-                    || DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_UNKNOWN_62) {
+                    || DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS_MENU_HIDDEN) {
                     return;
                 }
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {

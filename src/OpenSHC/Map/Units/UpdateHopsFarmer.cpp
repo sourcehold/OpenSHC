@@ -35,7 +35,7 @@ namespace Map {
         int const farm = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitTypeSpecificRestingState = 1;
         UnitStateShort const state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
-        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
+        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isDisappearingUnk != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown--;
                 if ((char)DAT_UnitsState.units[DAT_CurrentUnitSlotID].disappearFadeAlphaCountdown < 0) {
@@ -48,7 +48,7 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].goToRallyPoint = 0;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
-                    = OpenSHC::Map::Units::Pathfinding::DNE_UNKNOWN_2;
+                    = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED_NO_BREAK;
             }
         } else if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
@@ -190,7 +190,7 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
-                = OpenSHC::Map::Units::Pathfinding::DNE_UNKNOWN_2;
+                = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED_NO_BREAK;
         } else if (state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
             // walking to a field to harvest
             OpenSHC::Map::Units::IncrementWorkTimerAndOptionallyUpdateAverage(DAT_CurrentUnitSlotID, FALSE);
@@ -366,7 +366,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_STATE_2Unk;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
-        } else if (state == OpenSHC::Map::Units::States::US_UNKNOWN_121) {
+        } else if (state == OpenSHC::Map::Units::States::US_TAKING_A_BREAK) {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             OpenSHC::Map::Units::SetRestingForUnit(DAT_CurrentUnitSlotID);

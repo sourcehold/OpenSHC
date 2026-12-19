@@ -55,12 +55,12 @@ namespace Game {
             if (UI::DisplayElements::GetIfDisplayElementStateNotZero(UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER)) {
                 this->buildmenuMenuTabToSwitchTo.buildMenuTab = 48;
                 this->menuTabToSwitchTo.buildMenuTab = 48;
-            } else if (((DAT_GameCore.gameMode_2 == GM_BUILDERUnk || DAT_GameCore.gameMode_2 == GM_CRUSADER_TUTORIAL)
+            } else if (((DAT_GameCore.gameMode_2 == GM_CUSTOM_MAP || DAT_GameCore.gameMode_2 == GM_CRUSADER_TUTORIAL)
                            && DAT_GameSynchronyState.currentPlayerSlotID == 2)
                 || (DAT_GameSynchronyState.currentPlayerSlotID == 1
                     && DAT_GameState.singlePlayerHasKeepAndGranaryCheck() == 0
                     && DAT_UnitsState.getArmySize(DAT_GameSynchronyState.currentPlayerSlotID) != 0)
-                || (DAT_GameCore.gameMode_2 == GM_BUILDERUnk
+                || (DAT_GameCore.gameMode_2 == GM_CUSTOM_MAP
                     && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE)
                 || (DAT_GameCore.gameMode_2 == GM_SKIRMISH_AND_MULTIPLAYER
                     && DAT_GameSynchronyState.currentGameMode == GM_SKIRMISH_SINGLE_PLAYER
@@ -224,7 +224,7 @@ namespace Game {
             }
             return;
         case UI::Enums::MVT_MISSION_FINISHED_TRANSITION:
-        case UI::Enums::MVT_GAME_LOSTUnk:
+        case UI::Enums::MVT_GAME_LOST:
             if (this->currentMenuViewType == UI::Enums::MVT_RANKING_GAMES) {
                 return;
             }
@@ -259,17 +259,17 @@ namespace Game {
         case UI::Enums::MVT_UNUSED_HELP_TEXT_EDITOR:
         case 23:
         case 24:
-        case UI::Enums::MVT_UNKNOWN_26_CAMPAIGN_RELATEDUnk:
-        case UI::Enums::MVT_UNKNOWN_27_CAMPAIGNUnk:
+        case UI::Enums::MVT_SCRIPTED_SEQUENCE:
+        case UI::Enums::MVT_CAMPAIGN_MAP_ENGLAND:
         case UI::Enums::MVT_SCENARIO_DESCRIPTION:
         case UI::Enums::MVT_NEW_MAP_MAPSIZE:
         case UI::Enums::MVT_UNUSED_CHOOSE_AVAILABLE_KEEPS:
-        case UI::Enums::MVT_UNKNOWN_33:
+        case UI::Enums::MVT_WAIT_FOR_PLAYERS_AFTER_LOAD:
         case UI::Enums::MVT_SINGLEPLAYER_MAP_CHOICE:
         case 36:
         case UI::Enums::MVT_UNUSED_CHOOSE_GAME_TYPE:
         case UI::Enums::MVT_HISTORIC_MISSION_SELECT:
-        case UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECTUnk:
+        case UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECT:
         case UI::Enums::MVT_INTRO_VIDEO:
         case UI::Enums::MVT_HISTORIC_MISSION_INTRO:
         case UI::Enums::MVT_SELECT_CRUSADE:

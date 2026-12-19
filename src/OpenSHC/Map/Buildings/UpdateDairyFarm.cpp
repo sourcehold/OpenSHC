@@ -92,7 +92,7 @@ namespace Map {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].actionTimer = 0;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].dairyProductionStage = 3;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 32;
-                    DAT_UnitsState.units[cowID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                    DAT_UnitsState.units[cowID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                     DAT_UnitsState.units[cowID].animationCycleNumber = 0;
                     DAT_UnitsState.units[cowID].engineerManningSiegeStateRef_checkType = 1;
                 }
@@ -149,7 +149,7 @@ namespace Map {
                         DAT_UnitsState.units[cowID].substate = -1;
                         DAT_UnitsState.units[cowID].workplaceBuildingID_1 = DAT_CurrentBuildingID;
                         DAT_UnitsState.units[cowID].idInTribe = slot;
-                        DAT_UnitsState.units[cowID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                        DAT_UnitsState.units[cowID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                         DAT_UnitsState.units[cowID].disappearFadeAlphaCountdown = 32;
                         DAT_UnitsState.units[cowID].facingDirection = DAT_UnitsState.units[cowID].fixedRng & 7;
                         DAT_UnitsState.units[cowID].animationCycleNumber = 0;

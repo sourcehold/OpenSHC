@@ -30,7 +30,7 @@ namespace UI {
         void BuildMenu::MenuView_BuildMenu_DoEveryFrame()
         {
             if (DAT_GameCore.activeMenuTab.buildMenuTab != OpenSHC::UI::Enums::BMTT_MENU_HIDDEN
-                && DAT_GameCore.activeMenuTab.buildMenuTab != OpenSHC::UI::Enums::BMTT_UNKNOWN_62) {
+                && DAT_GameCore.activeMenuTab.buildMenuTab != OpenSHC::UI::Enums::BMTT_SOLDIERS_MENU_HIDDEN) {
                 if (DAT_MinimapViewState.field_0xc == 0) {
                     DAT_WindowAndDirectDraw.menuOverlayBltMode = 2;
                 }

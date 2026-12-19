@@ -17,8 +17,8 @@ namespace UI {
     void Menu::handleMenuItems(MenuItemHandleState funcIndex)
     {
         // item types without a name yet: two kinds of option group, and flags in the high bits
-        int const optionGroupType = MIT_START_OF_INTERACTION_GROUPUnk | 1 << 29;
-        int const optionType = MIT_START_OF_INTERACTION_GROUPUnk | 1 << 28;
+        int const optionGroupType = MIT_START_OF_INTERACTION_GROUP | 1 << 29;
+        int const optionType = MIT_START_OF_INTERACTION_GROUP | 1 << 28;
         int const clickHandlerType = 7;
         int const alternativeFlag = 1 << 26;
         int const alternativesFlag = 1 << 27;
@@ -29,18 +29,18 @@ namespace UI {
             MenuItemTypeInt const type = item->menuItemType;
             if (type == MIT_TAB_CONSIDER_ITEM_SKIP_BECAUSE_OTHER_MENU_TAB) {
                 if (item->callbackParameter.activeMenuTab.tabType != DAT_GameCore.activeMenuTab.tabType
-                    && funcIndex != MIHS_RESET_MENU_ITEM_STATEUnk) {
+                    && funcIndex != MIHS_RESET_MENU_ITEM_STATE) {
                     item += item->firstItemTypeData.itemsToSkip;
                 }
             } else if (type == MIT_TAB_CONSIDER_STOP_BECAUSE_IS_CURRENT_MENU_TAB) {
                 if (item->callbackParameter.activeMenuTab.tabType == DAT_GameCore.activeMenuTab.tabType
-                    && funcIndex != MIHS_RESET_MENU_ITEM_STATEUnk) {
+                    && funcIndex != MIHS_RESET_MENU_ITEM_STATE) {
                     return;
                 }
             } else if (type == MIT_STOP_HANDLING) {
                 return;
             } else if (type == MIT_ENABLE_OR_WRAP_BUILD_MENU_TRANSITION_OFFSET) {
-                if (DAT_MenuHandlerState.isBuildMenuTransitioning_0x18 && funcIndex == MIHS_HANDLE_INPUT_CALLBACKSUnk) {
+                if (DAT_MenuHandlerState.isBuildMenuTransitioning_0x18 && funcIndex == MIHS_HANDLE_INPUT_CALLBACKS) {
                     return;
                 }
                 if (this->itemsLeftShift_0x14 != 0) {
@@ -48,7 +48,7 @@ namespace UI {
                 } else {
                     this->itemsLeftShift_0x14 = DAT_MenuHandlerState.buildMenuItemsLeftShift_0x28;
                 }
-            } else if (type == MIT_MENU_MODALUnk) {
+            } else if (type == MIT_STOP_WHILE_MODAL_ACTIVE) {
                 if (DAT_MenuModalComposition1.activeModalDialogID != MMT_NONE) {
                     return;
                 }
@@ -64,7 +64,7 @@ namespace UI {
                 item += item->firstItemTypeData.itemsToSkip;
             } else if (type == clickHandlerType) {
                 DAT_GameCore.menuSwitchHandler = item->menuItemActionHandler.simple;
-            } else if (type != MIT_START_OF_INTERACTION_GROUPUnk && (type & alternativeFlag) == 0) {
+            } else if (type != MIT_START_OF_INTERACTION_GROUP && (type & alternativeFlag) == 0) {
                 if (type & alternativesFlag) {
                     for (MenuItem* alternative = item + 1; alternative->menuItemType & alternativeFlag; ++alternative) {
                         if (alternative->testNotEqualZero == DAT_GameCore.activeMenuOptionValue) {
@@ -80,11 +80,11 @@ namespace UI {
                 if (!(((item->menuItemType & renderSeparatelyFlag) != 0
                           && funcIndex == MIHS_PREPARE_AND_RENDER_FOR_FLAG_0X800000)
                         || ((item->menuItemType & renderSeparatelyFlag) == 0 && funcIndex == MIHS_PREPARE_AND_RENDER)
-                        || funcIndex == MIHS_HANDLE_INPUT_CALLBACKSUnk || funcIndex == MIHS_RESET_MENU_ITEM_STATEUnk)) {
+                        || funcIndex == MIHS_HANDLE_INPUT_CALLBACKS || funcIndex == MIHS_RESET_MENU_ITEM_STATE)) {
                     continue;
                 }
                 switch (funcIndex) {
-                case MIHS_HANDLE_INPUT_CALLBACKSUnk:
+                case MIHS_HANDLE_INPUT_CALLBACKS:
                     if (item->handleMenuElementsCallbacks()) {
                         return;
                     }
@@ -93,7 +93,7 @@ namespace UI {
                 case MIHS_PREPARE_AND_RENDER_FOR_FLAG_0X800000:
                     item->prepareAndRenderMenuItems();
                     break;
-                case MIHS_RESET_MENU_ITEM_STATEUnk:
+                case MIHS_RESET_MENU_ITEM_STATE:
                     item->resetMenuItemState();
                     break;
                 }

@@ -24,7 +24,7 @@ namespace UI {
                 DAT_UserTextHandlerState.allowUserTextInput = 1;
                 DAT_MenuTextInputState.popModalDialog();
                 if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
-                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_UNKNOWN_96);
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SHARE_PLAYER_NAME_CHANGE);
                 }
             }
         }

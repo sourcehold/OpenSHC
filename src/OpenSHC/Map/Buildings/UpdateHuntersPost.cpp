@@ -74,8 +74,7 @@ namespace Map {
                         = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].uid;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[1] = unitID;
                     DAT_UnitsState.units[unitID].workplaceBuildingID_1 = DAT_CurrentBuildingID;
-                    DAT_UnitsState.units[unitID].state.generic
-                        = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                    DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                     DAT_UnitsState.units[unitID].substate = -1;
                     DAT_UnitsState.units[unitID].facingDirection = 4;
                     DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown = 32;

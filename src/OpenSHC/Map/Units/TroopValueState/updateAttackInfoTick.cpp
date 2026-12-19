@@ -22,7 +22,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051FE80
         void TroopValueState::updateAttackInfoTick()
         {
-            if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+            if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                 && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                 DAT_TroopValueState.attackInfo.defendingPlayerID = 1;
                 DAT_TroopValueState.attackInfo.attackingPlayerID = 2;

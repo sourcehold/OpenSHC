@@ -91,10 +91,10 @@ namespace UI {
         } else {
             this->capturesInput = 0;
         }
-        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_UNNAMED_0x800) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_CAPTURE_INPUT_ONLY_OVER_ITEMS) != 0) {
             this->capturesInput = DAT_MenuHandlerState.isMouseOverMenuItem_0x3c != 0;
         }
-        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_UNNAMED_0x1000) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_PASS_THROUGH_INPUT) != 0) {
             if (this->capturesInput != 0
                 && this->activeModalDialogID != OpenSHC::UI::Enums::MMT_DISPLAY_SCENARIO_HELP_TEXT) {
                 this->isMouseOverPassThroughModal = 1;

@@ -94,7 +94,7 @@ namespace Map {
                         this->entityArray[entityID].microStepY = 0;
                         this->entityArray[entityID].microStepX = 0;
                         this->entityArray[entityID].height = 0;
-                        this->spawnProjectileEntity(0, 0, 0, microX, microY, 0, microX, microY, 0, ET_UNKNOWN_31, 0);
+                        this->spawnProjectileEntity(0, 0, 0, microX, microY, 0, microX, microY, 0, ET_SPLASH, 0);
                         DAT_SFXState.playSFXAtLocation(this->entityArray[entityID].xPosition,
                             this->entityArray[entityID].yPosition, DE::SHCDE::FX_GULL_DIVE);
                     }

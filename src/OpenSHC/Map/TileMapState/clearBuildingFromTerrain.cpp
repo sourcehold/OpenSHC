@@ -66,8 +66,8 @@ namespace Map {
             this->updateAreaBasedOnSurrounding(x, y, size);
         } else if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_CATAPULT
             || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_TREBUCHET
-            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_BATTERINGRAM
-            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_SIEGETOWER
+            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_SIEGE_TOWER
+            || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_BATTERING_RAM
             || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_SHIELD
             || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_FIREBALLISTA) {
             this->clearBuildingFootprintWithEdgeRubble(x, y, size);

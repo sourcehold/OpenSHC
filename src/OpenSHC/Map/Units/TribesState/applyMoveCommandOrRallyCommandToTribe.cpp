@@ -43,7 +43,7 @@ namespace Map {
                     && DAT_UnitsState.units[_unitID].moveRelatedFlag != 1) {
                     DAT_UnitsState.units[_unitID].plannedDestinationX = x1;
                     DAT_UnitsState.units[_unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
-                    DAT_UnitsState.units[_unitID].targetingType = Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                    DAT_UnitsState.units[_unitID].targetingType = Map::Units::UIT_NO_TARGET;
                     DAT_UnitsState.units[_unitID].savedDestinationX = 0;
                     DAT_UnitsState.units[_unitID].savedDestinationY = 0;
                     DAT_UnitsState.units[_unitID].plannedDestinationY = y1;

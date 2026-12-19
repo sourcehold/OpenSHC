@@ -163,8 +163,7 @@ namespace UI {
                 INT_00b960f0 = now;
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_00b960f8;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_GameSynchronyState.currentPlayerSlotID;
-                DAT_GameSynchronyState.queueCommand(
-                    OpenSHC::Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAPSPECIALTRANSMITLOGIC);
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAP);
                 DAT_00b960f8++;
                 if ((int)DAT_00b960f8 >= 66) {
                     DAT_00b960f8 = 0;

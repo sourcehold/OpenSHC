@@ -21,7 +21,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
         using OpenSHC::Map::LogicHelpers::L_BUILDING;
         using OpenSHC::Map::LogicHelpers::L_CLIMBABLE;
-        using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+        using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
         using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_DAIRY;
         using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_HOP;
         using OpenSHC::Map::LogicHelpers::L_FORD;
@@ -31,14 +31,14 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_ROCKY;
         using OpenSHC::Map::LogicHelpers::L_SEA;
         using OpenSHC::Map::LogicHelpers::L_STAIRS;
-        using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+        using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
         using OpenSHC::Map::LogicHelpers::L_TREE;
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // tiles that never link to their neighbours
         static uint const IMPASSABLE_LOGIC = L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
-            | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT;
+            | L_CRENEL_MERLON | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004999C0
         BOOLEnum PathFindingState::computePathLinkageAtTile(int yUnk, int tile)
@@ -80,13 +80,13 @@ namespace Map {
                 if ((_logic & L_KEEP_NON_MANOR_HOUSE) != 0) {
                     _onKeep = TRUE;
                     _kind = 1;
-                } else if ((_logic & L_STOCKPILEUnk) != 0) {
+                } else if ((_logic & L_STOCKPILE) != 0) {
                     _onOpenGround = TRUE;
                 } else if ((_logic & L_FORD) != 0) {
                     _onOpenGround = TRUE;
                 } else if ((_logic & L_STAIRS) != 0) {
                     _onStairs = TRUE;
-                } else if ((_logic & L_CRENEL_VARIATIONUnk) != 0) {
+                } else if ((_logic & L_CRENEL_MERLON) != 0) {
                     return _result;
                 } else if ((_logic & L_WALL_OR_GATEHOUSE) != 0) {
                     _onWall = TRUE;
@@ -113,7 +113,7 @@ namespace Map {
                         if ((char)DAT_TileMapState.DamageLayer[_tile] > 20) {
                             continue;
                         }
-                    } else if ((_logic & L_STOCKPILEUnk) != 0) {
+                    } else if ((_logic & L_STOCKPILE) != 0) {
                         if (_onKeep) {
                             continue;
                         }
@@ -130,7 +130,7 @@ namespace Map {
                         continue;
                     } else if ((_logic & L_KEEP_NON_MANOR_HOUSE) != 0) {
                         _blocked += DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[_direction];
-                    } else if ((_logic & L_CRENEL_VARIATIONUnk) != 0) {
+                    } else if ((_logic & L_CRENEL_MERLON) != 0) {
                         _blocked += DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[_direction];
                         continue;
                     } else if ((_logic & L_WALL_OR_GATEHOUSE) != 0) {
@@ -195,28 +195,28 @@ namespace Map {
                 if ((_neighbourLogic[0] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) != 0
                     && (_neighbourLogic[2] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) != 0
                     && (_neighbourLogic[1] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) == 0
-                    && (_neighbourLogic[1] & L_STOCKPILEUnk) == 0 && (_neighbourLogic[0] & L_STAIRS) == 0
+                    && (_neighbourLogic[1] & L_STOCKPILE) == 0 && (_neighbourLogic[0] & L_STAIRS) == 0
                     && (_neighbourLogic[2] & L_STAIRS) == 0) {
                     _linkageResult &= 0xfd;
                 }
                 if ((_neighbourLogic[0] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) != 0
                     && (_neighbourLogic[6] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) != 0
                     && (_neighbourLogic[7] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) == 0
-                    && (_neighbourLogic[7] & L_STOCKPILEUnk) == 0 && (_neighbourLogic[0] & L_STAIRS) == 0
+                    && (_neighbourLogic[7] & L_STOCKPILE) == 0 && (_neighbourLogic[0] & L_STAIRS) == 0
                     && (_neighbourLogic[6] & L_STAIRS) == 0) {
                     _linkageResult &= 0x7f;
                 }
                 if ((_neighbourLogic[4] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) != 0
                     && (_neighbourLogic[2] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) != 0
                     && (_neighbourLogic[3] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) == 0
-                    && (_neighbourLogic[3] & L_STOCKPILEUnk) == 0 && (_neighbourLogic[4] & L_STAIRS) == 0
+                    && (_neighbourLogic[3] & L_STOCKPILE) == 0 && (_neighbourLogic[4] & L_STAIRS) == 0
                     && (_neighbourLogic[2] & L_STAIRS) == 0) {
                     _linkageResult &= 0xf7;
                 }
                 if ((_neighbourLogic[4] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) != 0
                     && (_neighbourLogic[6] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) != 0
                     && (_neighbourLogic[5] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) == 0
-                    && (_neighbourLogic[5] & L_STOCKPILEUnk) == 0 && (_neighbourLogic[4] & L_STAIRS) == 0
+                    && (_neighbourLogic[5] & L_STOCKPILE) == 0 && (_neighbourLogic[4] & L_STAIRS) == 0
                     && (_neighbourLogic[6] & L_STAIRS) == 0) {
                     _linkageResult &= 0xdf;
                 }

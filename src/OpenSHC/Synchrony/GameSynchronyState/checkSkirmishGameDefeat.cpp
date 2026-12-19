@@ -125,7 +125,7 @@ namespace Synchrony {
             DAT_GameCore.skipStoreSKMasters = 0;
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(UI::Enums::DEID_WIN_DEFEAT_WINDOW, 1);
             if (DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab == UI::Enums::BMTT_SOLDIERS
-                || DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab == UI::Enums::BMTT_UNKNOWN_62) {
+                || DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab == UI::Enums::BMTT_SOLDIERS_MENU_HIDDEN) {
                 DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = DAT_GameCore.tabTypeSiegeSubset;
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILD_MENU, 0);
             }

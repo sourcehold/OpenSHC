@@ -40,7 +40,7 @@ namespace UI {
             DAT_MenuTextInputState.lastListClickTime = 0;
             DAT_MenuTextInputState.lastClickedListIndex = -1;
             DAT_GameSynchronyState.currentGameMode = Game::GM_SOLITARY;
-            DAT_GameCore.gameMode_2 = Game::GM_BUILDERUnk;
+            DAT_GameCore.gameMode_2 = Game::GM_CUSTOM_MAP;
             if (INT_00b95b64 != 0) {
                 DAT_MenuTextInputState.fileListSortOrder = 0;
                 DAT_GameSynchronyState.isHost = TRUE;
@@ -78,7 +78,7 @@ namespace UI {
             menu->yPosition = borderHeight;
             DAT_MenuHandlerState.x = borderWidth;
             DAT_MenuHandlerState.y = borderHeight;
-            DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_UNKNOWN);
+            DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_CHAT_MESSAGE);
             DAT_TileMapState.setupAllMapSections();
             INT_00b95b64 = 0;
             DAT_GameCore.activeMenuTab.tabType = DAT_MapMissionType != 0;

@@ -77,11 +77,11 @@ namespace UI {
                             && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                             // ".msv"
                             strcat(fileName, S__MSV_005A7498);
-                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         } else {
                             // ".sav"
                             strcat(fileName, S__SAV_005A75A0);
-                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         }
                     } else {
                         // ".map"
@@ -95,7 +95,7 @@ namespace UI {
                             strcpy(DAT_GameSynchronyState.shortMapName,
                                 DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
                                     DAT_MenuTextInputState.DAT_ArrayOfMapIndices[listIndex]));
-                            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_40);
+                            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_MULTIPLAYER_SAVE_TO_LOAD);
                         } else {
                             DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 31;
                             DAT_MenuTextInputState.activateModalDialogAndClearText(
@@ -127,12 +127,12 @@ namespace UI {
                             strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                             // ".msv"
                             strcat(fileName, S__MSV_005A7498);
-                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         } else {
                             strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                             // ".sav"
                             strcat(fileName, S__SAV_005A75A0);
-                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                         }
                     } else {
                         strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());

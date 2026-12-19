@@ -43,7 +43,7 @@ namespace Map {
         if (buildingID != 0) {
             int const buildingType = DAT_BuildingsState.buildings[buildingID].buildingType;
             if (buildingType != Buildings::BT_TUNNEL && buildingType != Buildings::BT_KILLINGPIT
-                && buildingType != Buildings::BT_UNKNOWN4) {
+                && buildingType != Buildings::BT_TUNNEL_CONSTRUCTION) {
                 DAT_BuildingsState.lightUpBuilding(buildingID, playerID, 0);
                 return 0;
             }
@@ -63,8 +63,7 @@ namespace Map {
         uint const newFireID
             = DAT_EntityState.spawnProjectileEntity(0, playerID, 0, x, y, height, 0, 0, 0, Entities::ET_FIRE, 0);
         if (fireStrength >= 3 && (DAT_TileMapState.RandomLayer[tile] & 3) == 0) {
-            DAT_EntityState.spawnProjectileEntity(
-                0, playerID, 0, x, y, height, 0, 0, 0, Entities::EntityTypeInt__ET_EXPLOSION, 0);
+            DAT_EntityState.spawnProjectileEntity(0, playerID, 0, x, y, height, 0, 0, 0, Entities::ET_EXPLOSION, 0);
         }
         if (newFireID != 0) {
             DAT_EntityState.entityArray[newFireID].fireStrength = fireStrength;

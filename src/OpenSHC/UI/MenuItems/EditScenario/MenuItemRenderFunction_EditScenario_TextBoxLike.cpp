@@ -58,41 +58,43 @@ namespace UI {
                 break;
             }
             case 1: {
-                if (DAT_UserTextHandlerState.textArrayIndex == OpenSHC::Text::TAIT_UNKNOWN_10) {
+                if (DAT_UserTextHandlerState.textArrayIndex == OpenSHC::Text::TAIT_SCENARIO_START_YEAR) {
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 8 + cursorOffset, DAT_ButtonY + 2,
                         DAT_ButtonX + 9 + cursorOffset, DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
                 }
                 int const textY = DAT_ButtonY + 6;
                 int const textX = DAT_ButtonX + 10;
-                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_10);
+                char* const text
+                    = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_START_YEAR);
                 DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                 break;
             }
             case 2: {
-                if (DAT_UserTextHandlerState.textArrayIndex == OpenSHC::Text::TAIT_UNKNOWN_11) {
+                if (DAT_UserTextHandlerState.textArrayIndex == OpenSHC::Text::TAIT_SCENARIO_EVENT_YEAR) {
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 8 + cursorOffset, DAT_ButtonY + 2,
                         DAT_ButtonX + 9 + cursorOffset, DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
                 }
                 int const textY = DAT_ButtonY + 6;
                 int const textX = DAT_ButtonX + 10;
-                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_11);
+                char* const text
+                    = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_EVENT_YEAR);
                 DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                 break;
             }
             case 3: {
-                if (DAT_UserTextHandlerState.textArrayIndex == OpenSHC::Text::TAIT_UNKNOWN_12) {
+                if (DAT_UserTextHandlerState.textArrayIndex == OpenSHC::Text::TAIT_SCENARIO_VALUE) {
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 9 + cursorOffset, DAT_ButtonY + 2,
                         DAT_ButtonX + 10 + cursorOffset, DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
                     // the typed value goes to the starting good, unit or popularity being edited
                     if (DAT_MapPropertiesState.indexStored < 20) {
                         DAT_MapPropertiesState.SEC_StartingResources[DAT_MissionAestheticsDefinedData
                                 .editorResourceRowTypes[DAT_MapPropertiesState.indexStored]]
-                            = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_12));
+                            = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE));
                     } else if (DAT_MapPropertiesState.indexStored < 30) {
                         DAT_MapPropertiesState.SEC_SiegeInformation[DAT_MapPropertiesState.indexStored - 20]
-                            = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_12));
+                            = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE));
                         int const unitPoints = DAT_MapPropertiesState.sumUnitPoints();
                         // the starting units may cost 500 points at most
                         if (unitPoints > 500) {
@@ -101,12 +103,12 @@ namespace UI {
                         }
                     } else if (DAT_MapPropertiesState.indexStored == 30) {
                         DAT_MapPropertiesState.SEC_StartingPopularity
-                            = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_12));
+                            = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE));
                     }
                 }
                 int const textY = DAT_ButtonY + 6;
                 int const textX = DAT_ButtonX + 11;
-                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_12);
+                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE);
                 DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                 break;
@@ -124,19 +126,19 @@ namespace UI {
                 break;
             }
             case 7: {
-                if (DAT_UserTextHandlerState.textArrayIndex == OpenSHC::Text::TAIT_UNKNOWN_12) {
+                if (DAT_UserTextHandlerState.textArrayIndex == OpenSHC::Text::TAIT_SCENARIO_VALUE) {
                     DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 9 + cursorOffset, DAT_ButtonY + 2,
                         DAT_ButtonX + 10 + cursorOffset, DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
                     // the typed value, in the condition's unit
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[DAT_MapPropertiesState.invasionTroopIndex]
-                        .value = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_12))
+                        .value = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE))
                         / DAT_MissionAestheticsDefinedData
                               .EventConditionValueScale[DAT_MapPropertiesState.invasionTroopIndex];
                 }
                 int const textY = DAT_ButtonY + 6;
                 int const textX = DAT_ButtonX + 11;
-                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_12);
+                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_VALUE);
                 DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                 break;

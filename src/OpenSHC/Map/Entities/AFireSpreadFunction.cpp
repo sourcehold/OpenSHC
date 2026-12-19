@@ -42,8 +42,8 @@ namespace Map {
         if (DAT_TileMapState.LogicLayer[tile]
             & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE | LogicHelpers::L_ROCKY
                 | LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_RIVER | LogicHelpers::L_FORD
-                | LogicHelpers::L_CRENEL_VARIATIONUnk | LogicHelpers::L_FARM_FIELD_HOP
-                | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_KEEP_NON_MANOR_HOUSE)) {
+                | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
+                | LogicHelpers::L_KEEP_NON_MANOR_HOUSE)) {
             return;
         }
         short const buildingID = DAT_TileMapState.BuildingLayer[tile];
@@ -61,8 +61,7 @@ namespace Map {
             DAT_EntityState.entityArray[newFireID].fireIntensity = fireIntensity;
         }
         if (fireStrength >= 3 && (DAT_TileMapState.RandomLayer[tile] & 3) == 0) {
-            DAT_EntityState.spawnProjectileEntity(
-                0, playerID, 0, x, y, height, 0, 0, 0, Entities::EntityTypeInt__ET_EXPLOSION, 0);
+            DAT_EntityState.spawnProjectileEntity(0, playerID, 0, x, y, height, 0, 0, 0, Entities::ET_EXPLOSION, 0);
         }
     }
 

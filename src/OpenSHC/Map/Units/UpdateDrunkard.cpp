@@ -26,7 +26,7 @@ namespace Map {
             DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
         }
         UnitStateShort const state = DAT_UnitsState.units[unitID].state.generic;
-        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
+        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             return;
         }
         if (state == OpenSHC::Map::Units::States::US_IDLEUnk) {
@@ -143,7 +143,7 @@ namespace Map {
             }
             return;
         }
-        DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+        DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
         DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(unitID);
     }
 

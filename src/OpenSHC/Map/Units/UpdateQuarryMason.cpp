@@ -26,7 +26,7 @@ namespace Map {
             DAT_UnitsState.units[unitID].movementSpeed = 1;
         }
         UnitStateShort const state = DAT_UnitsState.units[unitID].state.generic;
-        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
+        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             DAT_UnitsState.units[unitID].animationSheetFrameOffset = 1;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_UnitsState.units[unitID].isDisappearingUnk != 0) {
@@ -135,7 +135,7 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                 .workerLossCountdown = 4000;
         } else {
-            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(unitID);
         }
     }

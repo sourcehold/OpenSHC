@@ -17,7 +17,7 @@ namespace Map {
     {
         for (DAT_CurrentEntityID = 1; (int)DAT_CurrentEntityID < 3000; ++DAT_CurrentEntityID) {
             if (DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState == 2
-                && DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_SEAGULLUnk) {
+                && DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_SEAGULL) {
                 DAT_EntityState.deleteEntity(DAT_CurrentEntityID);
             }
         }

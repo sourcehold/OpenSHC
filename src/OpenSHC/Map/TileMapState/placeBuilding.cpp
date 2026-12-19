@@ -36,14 +36,14 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
+    using OpenSHC::Map::LogicHelpers::L_LOW_WALL;
     using OpenSHC::Map::LogicHelpers::L_MOAT;
     using OpenSHC::Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
     using OpenSHC::Map::LogicHelpers::L_PLAIN2_AND_PITCH;
     using OpenSHC::Map::LogicHelpers::L_ROCKY;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
     using OpenSHC::Map::LogicHelpers::L_TREE;
-    using OpenSHC::Map::LogicHelpers::L_UNKNOWN_WALL_RELATED;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     using OpenSHC::Game::GameMode;
@@ -98,8 +98,8 @@ namespace Map {
                     DAT_PathFindingState.updateWalkAndPathLayer(8, this->buildingX + x, this->buildingY + y);
                 }
             }
-            this->LogicLayer[tile] &= ~(L_CRENEL_VARIATIONUnk | L_UNKNOWN_WALL_RELATED | L_STAIRS | L_CRENEL
-                | L_WALL_OR_GATEHOUSE | L_PLAIN2_AND_PITCH);
+            this->LogicLayer[tile]
+                &= ~(L_CRENEL_MERLON | L_LOW_WALL | L_STAIRS | L_CRENEL | L_WALL_OR_GATEHOUSE | L_PLAIN2_AND_PITCH);
             this->HeightLayer[tile] = DAT_TileMapState.DefaultHeightLayer[tile];
             this->DamageLayer[tile] = 0;
             if ((this->LogicLayer[tile] & L_TREE) != 0) {
@@ -191,8 +191,8 @@ namespace Map {
         }
 
         switch (shortType) {
-        case OpenSHC::Map::Buildings::BT_UNKNOWN1:
-            this->stampBuildingOntoTileMap(playerID, x, y, buildingType, command - OpenSHC::Map::M_MAPPER_UNKNOWN_248,
+        case OpenSHC::Map::Buildings::BT_RUINS:
+            this->stampBuildingOntoTileMap(playerID, x, y, buildingType, command - OpenSHC::Map::M_MAPPER_RUINS1,
                 buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_GARDEN:
@@ -272,8 +272,8 @@ namespace Map {
         case OpenSHC::Map::Buildings::BT_FIREBALLISTA:
         case OpenSHC::Map::Buildings::BT_CATAPULT:
         case OpenSHC::Map::Buildings::BT_TREBUCHET:
-        case OpenSHC::Map::Buildings::BT_BATTERINGRAM:
-        case OpenSHC::Map::Buildings::BT_SIEGETOWER:
+        case OpenSHC::Map::Buildings::BT_SIEGE_TOWER:
+        case OpenSHC::Map::Buildings::BT_BATTERING_RAM:
         case OpenSHC::Map::Buildings::BT_SHIELD:
             this->placeSiegeTent(playerID, x, y, buildingType, buildingSize, buildingOrientation, averageHeight);
             break;

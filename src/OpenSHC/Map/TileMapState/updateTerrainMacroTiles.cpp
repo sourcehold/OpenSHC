@@ -22,7 +22,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_HIGH;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_MEDIUM;
     using OpenSHC::Map::LogicHelpers::L2_SCRUB;
-    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DUNES;
     using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
@@ -102,8 +102,8 @@ namespace Map {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_8(5, L2_SCRUB)
                             } else if (logic2 == L2_THICK_SCRUB) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_8(6, L2_THICK_SCRUB)
-                            } else if (logic2 == L2_STONES_OR_DRIVEN_SANDUnk) {
-                                MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_8(7, L2_STONES_OR_DRIVEN_SANDUnk)
+                            } else if (logic2 == L2_STONES_OR_DUNES) {
+                                MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_8(7, L2_STONES_OR_DUNES)
                             } else if (logic2 == L2_BEACH) {
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_8(8, L2_BEACH)
                                 savedBitFlag = this->bitFlag;

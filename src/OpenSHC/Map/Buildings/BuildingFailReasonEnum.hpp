@@ -26,14 +26,14 @@ namespace Map {
             BFRE_NOT_OIL_MARSH = 6, // 0x00000006
             BFRE_NOT_ADJ_GRANARY = 7, // 0x00000007
             BFRE_TOO_FAR = 15, // 0x0000000F
-            BRE_UNKNOWN_17 = 17, // 0x00000011
-            BRE_UNKNOWN_18 = 18, // 0x00000012
-            BRE_UNKNOWN_19 = 19, // 0x00000013
-            BRE_UNKNOWN_20 = 20, // 0x00000014
-            BRE_UNKNOWN_21 = 21, // 0x00000015
-            BRE_UNKNOWN_22 = 22, // 0x00000016
-            BRE_UNKNOWN_23 = 23, // 0x00000017
-            BRE_UNKNOWN_1000 = 1000 // 0x000003E8
+            BFRE_TOO_CLOSE_TO_ENEMY = 17, // 0x00000011
+            BFRE_TOO_FAR_FROM_CASTLE = 18, // 0x00000012
+            BFRE_NOT_NEXT_TO_WALL = 19, // 0x00000013
+            BFRE_TOO_CLOSE_TO_ENEMY_TO_DELETE = 20, // 0x00000014
+            BFRE_TOO_CLOSE_TO_SIGNPOST = 21, // 0x00000015
+            BFRE_FARM_NOT_ON_OASIS = 22, // 0x00000016
+            BFRE_NOT_FERTILE_ENOUGH = 23, // 0x00000017
+            BFRE_TOO_MANY_DOG_CAGES = 1000 // 0x000003E8
 
         } BuildingFailReasonEnum;
 

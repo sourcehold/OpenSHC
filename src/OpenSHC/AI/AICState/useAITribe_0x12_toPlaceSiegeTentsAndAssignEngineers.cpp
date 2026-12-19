@@ -86,8 +86,8 @@ namespace AI {
                 = OpenSHC::Map::Units::STBT_0x410_SIEGE_EQUIPMENT_CONSTRUCTION;
             DAT_TribesState.tribes[tribeID].attackWave = DAT_GameState.playerDataArray[playerID].currentAttackWave;
 
-            DAT_TroopValueState.placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers(tribeID, siegeEngineType, 60,
-                OpenSHC::Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED);
+            DAT_TroopValueState.placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers(
+                tribeID, siegeEngineType, 60, OpenSHC::Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING);
         }
     }
 

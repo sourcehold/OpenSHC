@@ -19,7 +19,7 @@ namespace UI {
         {
             // constants in the genie arm and one 8-byte min/max local per reset arm (a shared local adds a store)
             switch (clickType) {
-            case OpenSHC::UI::Enums::SMCT_TOGGLE_SOUND_ACTIVEUnk:
+            case OpenSHC::UI::Enums::SMCT_TOGGLE_SOUND:
                 if (DAT_MenuTextInputState.DAT_SoundActiveMenuVar) {
                     DAT_MenuTextInputState.DAT_SoundActiveMenuVar = FALSE;
                     DAT_SoundSystemState.disableSound();
@@ -37,7 +37,7 @@ namespace UI {
                     DAT_GameCore.genieVoiceActive = FALSE;
                 }
                 return;
-            case OpenSHC::UI::Enums::SMCT_SOUND_MENU_RETURNUnk:
+            case OpenSHC::UI::Enums::SMCT_BACK:
                 DAT_MenuTextInputState.popModalDialog();
                 return;
             case OpenSHC::UI::Enums::SMCT_RESET_MUSIC_VOLUME: {

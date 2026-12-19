@@ -25,7 +25,7 @@ namespace UI {
         {
             // A newly hovered button plays its own variation of the sound, once.
             if (DAT_ButtonCurrentlyInteracting && enemyCount != INT_00df3360) {
-                DAT_SFXState.scheduleSFXVariation(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x79, enemyCount);
+                DAT_SFXState.scheduleSFXVariation(OpenSHC::Audio::SFX::SEID_SHIELD_ROLL, enemyCount);
                 INT_00df3360 = enemyCount;
             }
             ButtonGmData* const buttonGmData = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];

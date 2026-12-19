@@ -63,7 +63,7 @@ namespace Map {
                     return TRUE;
                 }
                 if ((DAT_TileMapState.LogicLayer[_tile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0
-                    && (DAT_TileMapState.LogicLayer[_tile] & LogicHelpers::L_STOCKPILEUnk) == 0
+                    && (DAT_TileMapState.LogicLayer[_tile] & LogicHelpers::L_STOCKPILE) == 0
                     && DAT_GameState.mapAndTime.playerTeams[(DAT_TileMapState.WallOwnerLayer[_tile] & 7) + 1]
                         != DAT_GameState.mapAndTime.playerTeams[playerID]) {
                     return TRUE;

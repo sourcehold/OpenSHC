@@ -55,7 +55,7 @@ namespace Synchrony {
                         this->syncRelatedCountdown = 0;
                         this->commandDelay = 30;
                     }
-                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_GAME_DESYNCUnk);
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_RESYNC_START);
                     this->isDesyncDetected = 1;
                     for (int _slot = 1; _slot < 9; ++_slot) {
                         this->resyncStagePerPlayer[_slot] = 0;

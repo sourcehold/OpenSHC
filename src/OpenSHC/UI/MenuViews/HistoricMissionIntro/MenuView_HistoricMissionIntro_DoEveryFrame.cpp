@@ -43,7 +43,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB8B0
         void HistoricMissionIntro::MenuView_HistoricMissionIntro_DoEveryFrame()
         {
-            if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SFX_1Unk)) {
+            if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SFX_1)) {
                 DAT_SFXState.playNextAmbientSoundOnSfxStream1(Audio::SFX::ASFXT_WIND_0);
             }
             // DAT_00ed2780 is the intro's MenuFadePhase: fading in, showing the scrolling text, fading out
@@ -97,7 +97,7 @@ namespace UI {
                 if (DAT_00ed2780 == UI::Enums::MFP_FADING_OUT) {
                     DAT_GameCore.switchToMenuView(UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
                     FLOAT_00ec0834 = 31.0f;
-                    DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SFX_1Unk);
+                    DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SFX_1);
                     return;
                 }
                 DAT_00ed2780 = UI::Enums::MFP_SHOWING;

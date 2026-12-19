@@ -25,5 +25,16 @@ Apply with `tools/mcp/ghidra_scripts/applyfieldrenames.py`.
 
 Apply with `tools/mcp/ghidra_scripts/applyfunctionrenames.py`.
 
-Both scripts run from the Script Manager and ask for the TSV. They rename an item only while it still has `oldName`
+## Enum values (`enums-*.tsv`)
+
+| column | meaning |
+|---|---|
+| `header` | header below `src/OpenSHC` that declares the enum |
+| `enum` | the root enum; its Int/Short/Byte variants in Ghidra hold the same values and are renamed with it |
+| `value` | the enumerator's value |
+| `oldName` / `newName`, `confidence`, `evidence` | as for fields |
+
+Apply with `tools/mcp/ghidra_scripts/applyenumrenames.py`.
+
+The scripts run from the Script Manager and ask for the TSV. They rename an item only while it still has `oldName`
 and skip items that already have `newName`, so running them twice is harmless.

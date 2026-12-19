@@ -107,7 +107,7 @@ namespace Synchrony {
         }
         if (answerExpected) {
             DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
-            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_107);
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ACKNOWLEDGE_OR_CANCEL_MAP_PART);
         }
     }
 

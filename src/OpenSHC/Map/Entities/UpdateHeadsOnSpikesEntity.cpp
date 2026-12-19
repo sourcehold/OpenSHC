@@ -28,7 +28,7 @@ namespace Map {
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].microX,
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].microY,
                 DAT_EntityState.entityArray[DAT_CurrentEntityID].height + 50, targetTileX * 8, targetTileY * 8, 250,
-                OpenSHC::Map::Entities::EntityTypeInt__ET_CROW, 0);
+                OpenSHC::Map::Entities::ET_CROW, 0);
         }
     }
 

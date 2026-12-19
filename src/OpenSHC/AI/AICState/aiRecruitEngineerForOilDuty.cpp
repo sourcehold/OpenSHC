@@ -70,8 +70,8 @@ namespace AI {
         DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_DEFENSIVE;
         DAT_TribesState.tribes[tribeID].tribeType = Tribes::AITT_ENGINEERS;
         DAT_TribesState.tribes[tribeID].tribeBehaviorType = Map::Units::STBT_0x41d;
-        DAT_UnitsState.relayTribeInstruction(tribeID, Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED,
-            smelterID, DAT_BuildingsState.buildings[smelterID].uid, 0);
+        DAT_UnitsState.relayTribeInstruction(tribeID, Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING, smelterID,
+            DAT_BuildingsState.buildings[smelterID].uid, 0);
     }
 }
 }

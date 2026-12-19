@@ -315,7 +315,7 @@ namespace Map {
             }
             int const height = this->entityArray[param_1].height;
             this->spawnProjectileEntity(
-                0, 0, 0, microX, microY, height, microX + 1, microY + 1, height, Map::Entities::ET_UNKNOWN_30, 0);
+                0, 0, 0, microX, microY, height, microX + 1, microY + 1, height, Map::Entities::ET_SMOKE_PUFF, 0);
         }
 
     }

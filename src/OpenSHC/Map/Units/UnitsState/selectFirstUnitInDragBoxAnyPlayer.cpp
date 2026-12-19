@@ -47,7 +47,7 @@ namespace Map {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].state.generic
-                    == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+                    == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
                     continue;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime == 0) {

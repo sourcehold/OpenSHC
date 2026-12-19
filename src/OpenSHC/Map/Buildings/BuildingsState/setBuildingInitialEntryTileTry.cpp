@@ -14,7 +14,7 @@ namespace Map {
             if (this->buildings[buildingID].buildingVariation == 15) {
                 entrySide = 4;
                 if (this->buildings[buildingID].buildingType == BT_TUNNEL
-                    || this->buildings[buildingID].buildingType == BT_UNKNOWN4) {
+                    || this->buildings[buildingID].buildingType == BT_TUNNEL_CONSTRUCTION) {
                     entrySide = 2;
                 }
                 if (this->buildings[buildingID].buildingType == BT_OXTETHER) {

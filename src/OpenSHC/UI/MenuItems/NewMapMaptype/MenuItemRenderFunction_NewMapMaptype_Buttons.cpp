@@ -50,7 +50,7 @@ namespace UI {
                 DAT_CurrentButtonPictureInGm
                     = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
                 if (INT_00b95abc != buttonID) {
-                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x92);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_SHIELD_ROLLOVER);
                 }
                 INT_00b95abc = buttonID;
             } else {

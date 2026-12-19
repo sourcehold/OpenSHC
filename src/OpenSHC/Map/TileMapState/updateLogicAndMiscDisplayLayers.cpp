@@ -21,7 +21,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_HIGH;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_MEDIUM;
     using OpenSHC::Map::LogicHelpers::L2_SCRUB;
-    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DUNES;
     using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
@@ -35,7 +35,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_RIVER;
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_TREE_VARIATION;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::MD_BATCHED_SPRITES;
@@ -82,7 +82,7 @@ namespace Map {
                     this->LogicLayer[tile] |= L_DEFAULT_EARTH_OR_TEXTURE;
                 } else if ((this->Logic2Layer[tile] & L2_THICK_SCRUB) != 0) {
                     this->LogicLayer[tile] |= L_DEFAULT_EARTH_OR_TEXTURE;
-                } else if ((this->Logic2Layer[tile] & L2_STONES_OR_DRIVEN_SANDUnk) != 0) {
+                } else if ((this->Logic2Layer[tile] & L2_STONES_OR_DUNES) != 0) {
                     this->LogicLayer[tile] |= L_DEFAULT_EARTH_OR_TEXTURE;
                 } else {
                     this->LogicLayer[tile] &= ~L_DEFAULT_EARTH_OR_TEXTURE;
@@ -196,14 +196,14 @@ namespace Map {
                     if (((this->LogicLayer[southTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && DAT_BuildingsState.getBuildingFlag1(this->BuildingLayer[southTile]) != 0)
                         || ((this->LogicLayer[southTile] & L_WALL_OR_GATEHOUSE) != 0
-                            && (this->LogicLayer[southTile] & L_STOCKPILEUnk) == 0)) {
+                            && (this->LogicLayer[southTile] & L_STOCKPILE) == 0)) {
                         occluded = TRUE;
                     }
                     int const eastTile = this->directionTranslationMatrix[row][this->screenEastDirection] + tile;
                     if (((this->LogicLayer[eastTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && DAT_BuildingsState.getBuildingFlag1(this->BuildingLayer[eastTile]) != 0)
                         || ((this->LogicLayer[eastTile] & L_WALL_OR_GATEHOUSE) != 0
-                            && (this->LogicLayer[eastTile] & L_STOCKPILEUnk) == 0)) {
+                            && (this->LogicLayer[eastTile] & L_STOCKPILE) == 0)) {
                         occluded = TRUE;
                     }
                     int const southTile2
@@ -212,7 +212,7 @@ namespace Map {
                     if (((this->LogicLayer[southTile2] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && DAT_BuildingsState.getBuildingFlag1(this->BuildingLayer[southTile2]) != 0)
                         || ((this->LogicLayer[southTile2] & L_WALL_OR_GATEHOUSE) != 0
-                            && (this->LogicLayer[southTile2] & L_STOCKPILEUnk) == 0)) {
+                            && (this->LogicLayer[southTile2] & L_STOCKPILE) == 0)) {
                         occluded = TRUE;
                     }
                     int const eastTile2
@@ -221,7 +221,7 @@ namespace Map {
                     if (((this->LogicLayer[eastTile2] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && DAT_BuildingsState.getBuildingFlag1(this->BuildingLayer[eastTile2]) != 0)
                         || ((this->LogicLayer[eastTile2] & L_WALL_OR_GATEHOUSE) != 0
-                            && (this->LogicLayer[eastTile2] & L_STOCKPILEUnk) == 0)) {
+                            && (this->LogicLayer[eastTile2] & L_STOCKPILE) == 0)) {
                         occluded = TRUE;
                     }
                     shadowTile += this->directionTranslationMatrix[this->orientedRowStep + row]
@@ -236,7 +236,7 @@ namespace Map {
                     if (((this->LogicLayer[southTile3] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && DAT_BuildingsState.getBuildingFlag1(this->BuildingLayer[southTile3]) != 0)
                         || ((this->LogicLayer[southTile3] & L_WALL_OR_GATEHOUSE) != 0
-                            && (this->LogicLayer[southTile3] & L_STOCKPILEUnk) == 0)) {
+                            && (this->LogicLayer[southTile3] & L_STOCKPILE) == 0)) {
                         occluded = TRUE;
                     }
                     int const eastTile3
@@ -245,7 +245,7 @@ namespace Map {
                     if (((this->LogicLayer[eastTile3] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && DAT_BuildingsState.getBuildingFlag1(this->BuildingLayer[eastTile3]) != 0)
                         || ((this->LogicLayer[eastTile3] & L_WALL_OR_GATEHOUSE) != 0
-                            && (this->LogicLayer[eastTile3] & L_STOCKPILEUnk) == 0)) {
+                            && (this->LogicLayer[eastTile3] & L_STOCKPILE) == 0)) {
                         occluded = TRUE;
                     }
                     shadowTile += this->directionTranslationMatrix[row + this->orientedRowStep * 2]

@@ -92,18 +92,18 @@ namespace UI {
                     strcpy(fileName, DAT_UserTextHandlerState.getCurrentText());
                     // ".sav"
                     strcat(fileName, S__SAV_005A75A0);
-                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 } else if (DAT_GameSynchronyState.isHost) {
                     // host and client save under the same name
                     strcpy(fileName, DAT_GameSynchronyState.shortMapName);
                     // ".msv"
                     strcat(fileName, S__MSV_005A7498);
-                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 } else {
                     strcpy(fileName, DAT_GameSynchronyState.shortMapName);
                     // ".msv"
                     strcat(fileName, S__MSV_005A7498);
-                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                    DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                 }
                 DAT_UserTextHandlerState.allowUserTextInput = 0;
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
@@ -153,7 +153,7 @@ namespace UI {
                             strcat(fileName, S__MSV_005A7498);
                         }
                         DAT_TileMapState.setupAllMapSections();
-                        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                     } else {
                         strcpy(fileName,
                             DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
@@ -162,7 +162,7 @@ namespace UI {
                             OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                         // ".sav"
                         strcat(fileName, S__SAV_005A75A0);
-                        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, fileName);
+                        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_SAVES, fileName);
                     }
                 } else {
                     strcpy(fileName,
@@ -215,7 +215,7 @@ namespace UI {
                         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                             && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                             DAT_GameCore.gameMode_2 = OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER;
-                            DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_UNKNOWN_33, 0);
+                            DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_WAIT_FOR_PLAYERS_AFTER_LOAD, 0);
                         } else {
                             int const soundID = DAT_SoundSystemState.pendingMusicID;
                             DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_HUNTERSHUT;

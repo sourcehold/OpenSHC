@@ -35,7 +35,7 @@ namespace UI {
                 <= 0) {
                 return Map::Units::ERS_UNABLE_MISSING_PEASANTS;
             }
-            return Map::Units::ERS_CAN_RECRUITUnk;
+            return Map::Units::ERS_CAN_RECRUIT;
         }
 
     }

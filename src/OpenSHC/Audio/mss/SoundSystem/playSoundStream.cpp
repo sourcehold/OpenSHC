@@ -17,7 +17,7 @@ namespace Audio {
                 return;
             }
 
-            if (flagsAndLoopCount & FLAG_SOUND_UNKNOWN_FLAG_2) {
+            if (flagsAndLoopCount & FLAG_SOUND_INTERRUPT_CURRENT) {
                 this->streamFlagsAndLoopCount[sndStreamIndex] = 1;
             }
             this->endSoundStream(sndStreamIndex);
@@ -58,12 +58,12 @@ namespace Audio {
             // directly to refer to the first/music stream, the just negate the given stream index, which is always 0.
             // It might be a coincidence or the current re-implementation of this method lacks some other pattern, but
             // it works for now and could be something to consider should other behaviors like this show up.
-            if ((flagsAndLoopCount & FLAG_SOUND_UNKNOWN_FLAG_1) && this->isStreamActive[!sndStreamIndex]) {
+            if ((flagsAndLoopCount & FLAG_SOUND_LOWER_MUSIC_VOLUME) && this->isStreamActive[!sndStreamIndex]) {
                 AIL_set_sample_volume(this->musicSample,
                     this->streamVolume[!sndStreamIndex] * (this->streamTargetVolume[!sndStreamIndex] / 2) / 100);
                 this->streamAppliedVolume[!sndStreamIndex] = this->streamTargetVolume[!sndStreamIndex] / 2;
             }
-            if (flagsAndLoopCount & (FLAG_SOUND_UNKNOWN_FLAG_2 | FLAG_SOUND_UNINTERRUPTABLE)) {
+            if (flagsAndLoopCount & (FLAG_SOUND_INTERRUPT_CURRENT | FLAG_SOUND_UNINTERRUPTABLE)) {
                 flagsAndLoopCount = 1;
             }
             AIL_set_stream_volume(this->streams[sndStreamIndex],

@@ -37,12 +37,13 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].raidCooldown--;
 
         for (; i < countof(DAT_SkirmishDefinedData.TribeTypeID); ++i) {
-            int tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_DEF_KNIGHTS + i];
+            int tribeID
+                = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_RAID_KNIGHTS + i];
             DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
             if (tribeID == 0)
                 continue;
             if (DAT_TribesState.tribes[tribeID].uid
-                != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_DEF_KNIGHTS])
+                != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_RAID_KNIGHTS])
                 continue;
 
             int buildingID = 0;
@@ -92,8 +93,8 @@ namespace AI {
                               .translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
                               .addXgetTile;
                 }
-            } else if (DAT_SkirmishDefinedData.TribeTypeID[i] == OpenSHC::AI::Tribes::AITI_DEF_WALKING_RANGED
-                || DAT_SkirmishDefinedData.TribeTypeID[i] == OpenSHC::AI::Tribes::AITI_DEF_HORSE_ARCHERS) {
+            } else if (DAT_SkirmishDefinedData.TribeTypeID[i] == OpenSHC::AI::Tribes::AITI_RAID_WALKING_RANGED
+                || DAT_SkirmishDefinedData.TribeTypeID[i] == OpenSHC::AI::Tribes::AITI_RAID_HORSE_ARCHERS) {
                 if (DAT_GameState.playerDataArray[playerID].raidRetargetDelayCounter != 0)
                     continue;
                 if (this->checkTribeActivityPercentages(tribeID, i, FALSE))

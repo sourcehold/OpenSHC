@@ -201,7 +201,7 @@ namespace Map {
         if (!(DAT_TileMapState.LogicLayer[DAT_EntityState.entityArray[DAT_CurrentEntityID].tile]
                 & (Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE
                     | Map::LogicHelpers::L_ROCKY | Map::LogicHelpers::L_WALL_OR_GATEHOUSE | Map::LogicHelpers::L_RIVER
-                    | Map::LogicHelpers::L_FORD | Map::LogicHelpers::L_CRENEL_VARIATIONUnk
+                    | Map::LogicHelpers::L_FORD | Map::LogicHelpers::L_CRENEL_MERLON
                     | Map::LogicHelpers::L_FARM_FIELD_HOP | Map::LogicHelpers::L_FARM_FIELD_DAIRY
                     | Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE | Map::LogicHelpers::L_MARSH
                     | Map::LogicHelpers::L_OIL))) {

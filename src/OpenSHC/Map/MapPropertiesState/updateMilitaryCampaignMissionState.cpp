@@ -48,7 +48,7 @@ namespace Map {
                         DAT_GameCore.section1066 = 2;
                     }
                     if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState == 2) {
-                        DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOSTUnk, 0);
+                        DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOST, 0);
                         DAT_GameCore.section1066 = 0;
                     }
                     UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(

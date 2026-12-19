@@ -76,7 +76,7 @@ namespace Map {
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != 2) {
             for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
                 int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
-                DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[workerID].disappearFadeAlphaCountdown = 32;
                 DAT_UnitsState.units[workerID].engineerManningSiegeStateRef_checkType = 254;
                 DAT_UnitsState.units[workerID].cachedState = 0;

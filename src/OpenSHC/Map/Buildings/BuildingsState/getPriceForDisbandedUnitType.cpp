@@ -64,10 +64,10 @@ namespace Map {
                 return;
             // the original pairs the tower with the battering ram's cost and vice versa
             case Units::UT_S_TOWER:
-                *outPrice = this->buildingCosts[BT_BATTERINGRAM].requiredGold;
+                *outPrice = this->buildingCosts[BT_SIEGE_TOWER].requiredGold;
                 return;
             case Units::UT_S_BATTERINGRAM:
-                *outPrice = this->buildingCosts[BT_SIEGETOWER].requiredGold;
+                *outPrice = this->buildingCosts[BT_BATTERING_RAM].requiredGold;
                 return;
             }
         }

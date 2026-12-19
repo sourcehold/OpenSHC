@@ -32,7 +32,7 @@ namespace Synchrony {
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState.laggingPlayerID = readBuffer;
         OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
-            OpenSHC::UI::Enums::DEID_SOME_MULTIPLAYER_INFO_Unk_28, 1);
+            OpenSHC::UI::Enums::DEID_PLAYER_NOT_RESPONDING, 1);
         DAT_GameSynchronyState.lagNotificationCode = 0;
     }
 

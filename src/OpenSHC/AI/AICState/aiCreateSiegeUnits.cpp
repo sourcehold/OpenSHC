@@ -166,7 +166,7 @@ namespace AI {
                         DAT_TribesState.tribes[tribeID].tribeBehaviorType
                             = OpenSHC::Map::Units::STBT_0x410_SIEGE_EQUIPMENT_CONSTRUCTION;
                         DAT_TribesState.giveTribeAnInstruction(tribeID,
-                            OpenSHC::Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED, buildingID,
+                            OpenSHC::Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING, buildingID,
                             DAT_BuildingsState.buildings[buildingID].uid, 0);
                         return;
                     }

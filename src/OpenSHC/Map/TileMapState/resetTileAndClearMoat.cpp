@@ -11,13 +11,13 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
+    using OpenSHC::Map::LogicHelpers::L_LOW_WALL;
     using OpenSHC::Map::LogicHelpers::L_MOAT;
     using OpenSHC::Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
     using OpenSHC::Map::LogicHelpers::L_PLAIN2_AND_PITCH;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
     using OpenSHC::Map::LogicHelpers::L_TREE;
-    using OpenSHC::Map::LogicHelpers::L_UNKNOWN_WALL_RELATED;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::MD_SEA_EDGES;
 
@@ -26,8 +26,8 @@ namespace Map {
     {
         int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
         int const x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
-        this->LogicLayer[tile] &= ~(L_PLAIN2_AND_PITCH | L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS
-            | L_UNKNOWN_WALL_RELATED | L_CRENEL_VARIATIONUnk);
+        this->LogicLayer[tile]
+            &= ~(L_PLAIN2_AND_PITCH | L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_LOW_WALL | L_CRENEL_MERLON);
         this->HeightLayer[tile] = DAT_TileMapState.DefaultHeightLayer[tile];
         this->DamageLayer[tile] = 0;
         if ((this->LogicLayer[tile] & L_TREE) != 0) {

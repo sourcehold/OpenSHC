@@ -36,13 +36,13 @@ namespace UI {
                 DAT_GameSynchronyState.skirmishCurrentAdvantageBalance = button - 9;
                 // 256 at either end, 255 one step from even, 254 at even
                 if (button == 10 || button == 14) {
-                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x100);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_GOLD_PLUS_8K);
                 }
                 if (button == 11 || button == 13) {
-                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFF);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_GOLD_PLUS_4K);
                 }
                 if (button == 12) {
-                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFE);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_GOLD_PLUS_2K);
                 }
             }
             DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);

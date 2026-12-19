@@ -27,7 +27,7 @@ namespace Map {
         void TribesState::respawnDeer()
         {
             if (DAT_GameCore.gameMode_2 == Game::GM_EDITOR || DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT
-                || (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                || (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                     && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE)
                 || DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
                 || !DAT_GameState.mapAndTime.aliveDeerCount || 6 <= DAT_GameState.mapAndTime.deerCount) {
@@ -51,7 +51,7 @@ namespace Map {
                 if (DAT_TileMapState.LogicLayer[tile]
                     & (LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_WALL_OR_GATEHOUSE
                         | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE | LogicHelpers::L_RIVER
-                        | LogicHelpers::L_CRENEL_VARIATIONUnk | LogicHelpers::L_KEEP_NON_MANOR_HOUSE
+                        | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_KEEP_NON_MANOR_HOUSE
                         | LogicHelpers::L_MOAT)) {
                     int const organismID = DAT_TileMapState.OrganismLayer[tile];
                     if (organismID == 0) {

@@ -39,7 +39,7 @@ namespace UI {
         }
         this->isDragging = 0;
         if ((this->modalMenu.borderStyle
-                & (OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAMEUnk | OpenSHC::UI::Enums::MMBS_TILED_FRAME))
+                & (OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAME | OpenSHC::UI::Enums::MMBS_TILED_FRAME))
             != 0) {
             // tiled frames come in whole 24x24 tiles
             this->modalMenu.width = ((this->modalMenu.width - 1) / 24 + 1) * 24;

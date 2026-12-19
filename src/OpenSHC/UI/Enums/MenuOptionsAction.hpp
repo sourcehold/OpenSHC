@@ -13,7 +13,7 @@ namespace UI {
     namespace Enums {
         typedef enum MenuOptionsAction {
 
-            MOA_UNKNOWN_MINUS_7 = -7, // 0x-0000007
+            MOA_QUIT_MISSION_TO_MAP_CHOICE = -7, // 0x-0000007
             MOA_QUIT_MISSION = 7, // 0x00000007
             MOA_EXIT_CRUSADER = 9, // 0x00000009
             MOA_OVERWRITE_FILE = 30, // 0x0000001E
@@ -24,7 +24,7 @@ namespace UI {
             MOA_AUTO_SAVING = 46, // 0x0000002E
             MOA_LEAVE_THE_CASTLE = 47, // 0x0000002F
             MOA_INVASION = 49, // 0x00000031
-            MOA_UNKNOWN_1000 = 1000, // 0x000003E8
+            MOA_QUIT_MISSION_TO_MISSION_SELECT = 1000, // 0x000003E8
             MOA_RECEIVING_MAP = 2000 // 0x000007D0
 
         } MenuOptionsAction;

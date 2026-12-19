@@ -13,7 +13,7 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A0F0
         void SFXState::playNextAmbientSoundOnSfxStream1(AmbientSFXType ambientSoundIndexUnk)
         {
-            if (DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SFX_1Unk)) {
+            if (DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SFX_1)) {
                 return;
             }
             DAT_SoundSystemState.streamTargetVolume[1]
@@ -24,7 +24,7 @@ namespace Audio {
                 || DAT_GameCore.currentMenuViewType == UI::Enums::MVT_HISTORIC_CAMPAIGN_INTRO) {
                 DAT_SoundSystemState.streamTargetVolume[1] = 127;
             }
-            if (ambientSoundIndexUnk == ASFXT_BATTLE_OR_INTENSE || ambientSoundIndexUnk == ASFXT_HEAVY) {
+            if (ambientSoundIndexUnk == ASFXT_WATERFALL || ambientSoundIndexUnk == ASFXT_FIRE) {
                 DAT_SoundSystemState.playSoundOnSfxStream1(
                     DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk]
                         .ambientWavs[DAT_SpeechDefinedData.AmbientSounds[ambientSoundIndexUnk].variationIndex],

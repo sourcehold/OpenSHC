@@ -44,11 +44,11 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
+    using OpenSHC::Map::LogicHelpers::L_LOW_WALL;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
-    using OpenSHC::Map::LogicHelpers::L_UNKNOWN_WALL_RELATED;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     using OpenSHC::DE::SHCDE::eSFX;
@@ -171,9 +171,9 @@ namespace Map {
                 }
                 int owner = DAT_BuildingsState.buildings[buildingID].owner;
                 int destroyedType = DAT_BuildingsState.buildings[buildingID].buildingType;
-                if (destroyedType != OpenSHC::Map::Buildings::BT_UNKNOWN3
-                    && (destroyedType <= OpenSHC::Map::Buildings::BT_UNKNOWN4
-                        || destroyedType > OpenSHC::Map::Buildings::BT_UNKNOWN6)) {
+                if (destroyedType != OpenSHC::Map::Buildings::BT_TOWER5_DESTROYED
+                    && (destroyedType <= OpenSHC::Map::Buildings::BT_TUNNEL_CONSTRUCTION
+                        || destroyedType > OpenSHC::Map::Buildings::BT_TOWER4_DESTROYED)) {
                     DAT_GameSynchronyState.finalResults.finalBuildingsBurned[playerID] += 1;
                     DAT_GameSynchronyState.finalResults.finalBuildingsDestroyedWeighted[playerID]
                         += DAT_BuildingDefinedData.BuildingDestroyedScoreWeight[destroyedType];
@@ -298,8 +298,8 @@ namespace Map {
                         OpenSHC::Map::Entities::SetPlaceOnFire(smelterOwner, smelterX * 8 + 16, smelterY * 8 + 16,
                             DAT_TileMapState.HeightLayer[smelterTile], 5);
                         DAT_EntityState.spawnProjectileEntity(0, smelterOwner, 0, smelterX * 8 + 16, smelterY * 8 + 16,
-                            DAT_TileMapState.HeightLayer[smelterTile], 0, 0, 0,
-                            OpenSHC::Map::Entities::EntityTypeInt__ET_EXPLOSION, 0);
+                            DAT_TileMapState.HeightLayer[smelterTile], 0, 0, 0, OpenSHC::Map::Entities::ET_EXPLOSION,
+                            0);
                     }
                     DAT_SFXState.playSFXAtLocation(smelterX, smelterY, OpenSHC::DE::SHCDE::FX_IGNITE_PITCH);
                     destroyed = TRUE;
@@ -410,7 +410,7 @@ namespace Map {
             if ((logic & L_WALL_OR_GATEHOUSE) == 0) {
                 destroyed = TRUE;
             } else {
-                if ((logic & L_STOCKPILEUnk) != 0) {
+                if ((logic & L_STOCKPILE) != 0) {
                     return FALSE;
                 }
                 int wallOwner = (this->WallOwnerLayer[tile] & OpenSHC::Map::LogicHelpers::WO_OWNER_MASK) + 1;
@@ -440,15 +440,15 @@ namespace Map {
                 }
                 DAT_TroopValueState.attackInfo.buildingDamageEventCount += 1;
                 DAT_GameCore.battleIntensityAccumulator += damageUnk * 10;
-                if (suppressDamage == 0 && (this->LogicLayer[tile] & L_UNKNOWN_WALL_RELATED) == 0
-                    && this->DamageLayer[tile] == 0 && this->HeightLayer[tile] > this->DefaultHeightLayer[tile] + 60) {
+                if (suppressDamage == 0 && (this->LogicLayer[tile] & L_LOW_WALL) == 0 && this->DamageLayer[tile] == 0
+                    && this->HeightLayer[tile] > this->DefaultHeightLayer[tile] + 60) {
                     this->HeightLayer[tile] -= 20;
                 }
                 for (int hit = 0; hit < damageUnk; hit++) {
                     if (this->HeightLayer[tile] <= this->DefaultHeightLayer[tile]) {
                         DAT_EntityState.destroyEntitiesOnTile(tile);
-                        this->LogicLayer[tile] &= ~(
-                            L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_UNKNOWN_WALL_RELATED | L_CRENEL_VARIATIONUnk);
+                        this->LogicLayer[tile]
+                            &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_LOW_WALL | L_CRENEL_MERLON);
                         this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
                         this->DamageLayer[tile] = 0;
                         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;

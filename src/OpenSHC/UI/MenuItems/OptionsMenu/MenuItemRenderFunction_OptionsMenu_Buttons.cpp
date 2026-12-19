@@ -40,7 +40,7 @@ namespace UI {
                             ? (button == 39
                                   && !(DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                                       || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
-                                      || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+                                      || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                                           && DAT_MapPropertiesState.scenarionMissionType != 0)))
                             : ((button == 2
                                    && DAT_GameSynchronyState.currentGameMode
@@ -65,7 +65,7 @@ namespace UI {
                 if (button == 44
                     && !(DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
-                        || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+                        || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                             && DAT_GameCore.isTestingEditorMap == 0)
                         || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER)) {
                     AlphaAndButtonSurfaceObj.renderNonInteractingButtonBackground(0);

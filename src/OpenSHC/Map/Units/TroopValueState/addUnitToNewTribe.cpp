@@ -28,7 +28,7 @@ namespace Map {
                 if (!wavePlayerID) {
                     wavePlayerID = 2;
                 }
-                if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                     && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                     wavePlayerID = 2;
                 }

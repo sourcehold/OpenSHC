@@ -11,7 +11,7 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::LogicHelpers::MD_BUILDING_MAIN_TILE;
-    using OpenSHC::Map::LogicHelpers::MD_BUILDING_SECOND_TILEUnk;
+    using OpenSHC::Map::LogicHelpers::MD_BUILDING_OVERLAY_TILE;
     using OpenSHC::Map::LogicHelpers::MD_BUILDING_TILES;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB0C0
@@ -46,10 +46,10 @@ namespace Map {
         case OpenSHC::Map::Buildings::BT_MAYPOLE:
         case OpenSHC::Map::Buildings::BT_CATAPULT:
         case OpenSHC::Map::Buildings::BT_TREBUCHET:
-        case OpenSHC::Map::Buildings::BT_BATTERINGRAM:
-        case OpenSHC::Map::Buildings::BT_SIEGETOWER:
+        case OpenSHC::Map::Buildings::BT_SIEGE_TOWER:
+        case OpenSHC::Map::Buildings::BT_BATTERING_RAM:
         case OpenSHC::Map::Buildings::BT_SHIELD:
-        case OpenSHC::Map::Buildings::BT_UNKNOWN4:
+        case OpenSHC::Map::Buildings::BT_TUNNEL_CONSTRUCTION:
             displayTile = workerTile;
             workerTile = DAT_TerrainDefinedData.orientationRelativeBuildingTileOffset2[size][rotation];
             break;
@@ -99,11 +99,11 @@ namespace Map {
             int const tile
                 = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + x + this->buildingX;
             if (typeInt == OpenSHC::Map::Buildings::BT_GRANARY) {
-                this->MiscDisplayLayer[tile] |= MD_BUILDING_SECOND_TILEUnk;
+                this->MiscDisplayLayer[tile] |= MD_BUILDING_OVERLAY_TILE;
             } else if (typeInt == OpenSHC::Map::Buildings::BT_ARMORY) {
-                this->MiscDisplayLayer[tile] |= MD_BUILDING_SECOND_TILEUnk;
+                this->MiscDisplayLayer[tile] |= MD_BUILDING_OVERLAY_TILE;
             } else if (index == workerTile) {
-                this->MiscDisplayLayer[tile] |= MD_BUILDING_SECOND_TILEUnk;
+                this->MiscDisplayLayer[tile] |= MD_BUILDING_OVERLAY_TILE;
                 DAT_BuildingsState.buildings[buildingID].gmOverlayTile = tile;
             }
             if (index == displayTile) {

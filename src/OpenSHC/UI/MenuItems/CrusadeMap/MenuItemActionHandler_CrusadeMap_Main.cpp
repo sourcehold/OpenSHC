@@ -171,7 +171,7 @@ namespace UI {
             // the rankings
             if (button == 99) {
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_RANKING_GAMES, 0);
-                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFD);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_SKIRMISH_MASTER);
             }
         }
 

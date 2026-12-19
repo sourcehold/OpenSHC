@@ -28,7 +28,7 @@ namespace Map {
             ushort const countdown = this->tribes[tribeID].recentlyAttackedCountdown;
             if (countdown != 0) {
                 if (countdown == 100) {
-                    this->setStateForAllTribeUnits(tribeID, Map::Units::States::US_UNKNOWN_208);
+                    this->setStateForAllTribeUnits(tribeID, Map::Units::States::US_STOP_WALKING);
                     this->tribes[tribeID].isEnraged = TRUE;
                 }
                 return;

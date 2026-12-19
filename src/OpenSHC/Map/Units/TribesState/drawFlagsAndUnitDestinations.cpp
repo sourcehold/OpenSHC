@@ -18,7 +18,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using Map::LogicHelpers::MD_RUBBLE_INNERUnk;
+        using Map::LogicHelpers::MD_RUBBLE_INNER;
 
         /*
           The `short` local stays narrow: widening it costs 3.9 points
@@ -172,7 +172,7 @@ namespace Map {
                                 == DAT_UnitsState.units[unitID]
                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
                             DAT_TileMapState.MiscDisplayLayer[DAT_TileMapState.pitchDitches[pitchDitchIndex].tile]
-                                |= MD_RUBBLE_INNERUnk;
+                                |= MD_RUBBLE_INNER;
                         }
                     } else {
                         uint buildingTile = DAT_UnitsState.units[unitID].targetedBuildingTile;

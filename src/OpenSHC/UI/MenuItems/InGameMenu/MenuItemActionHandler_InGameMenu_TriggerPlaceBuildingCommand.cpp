@@ -936,7 +936,7 @@ namespace UI {
                     return;
                 }
                 if (DAT_TileMapState.buildingPlacementFail != Map::Buildings::Enums::BPFS_NONE) {
-                    if (DAT_TileMapState.buildingPlacementFailReason == Map::Buildings::BRE_UNKNOWN_1000) {
+                    if (DAT_TileMapState.buildingPlacementFailReason == Map::Buildings::BFRE_TOO_MANY_DOG_CAGES) {
                         DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(
                             1, DE::SHCDE::TEXT_MISC2, 2, 0, 100, 6000);
                         return;

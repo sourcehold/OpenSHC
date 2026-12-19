@@ -55,7 +55,7 @@ namespace Map {
             int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             int result = 1;
             this->entityArray[entityID].tile = tile;
-            if (this->entityArray[entityID].entityType == Map::Entities::ET_SEAGULLUnk) {
+            if (this->entityArray[entityID].entityType == Map::Entities::ET_SEAGULL) {
                 if (DAT_ViewportRenderState.xyAreValid(x, y)
                     && !(DAT_TileMapState.LogicLayer[tile] & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
                     && this->entityArray[entityID].height > 0) {
@@ -88,7 +88,7 @@ namespace Map {
                     uint const flags = DAT_TileMapState.LogicLayer[flagTile];
                     if (flags != 0) {
                         if (DAT_TileMapState.DamageLayer[flagTile] != 0) {
-                            if (flags & LogicHelpers::L_CRENEL_VARIATIONUnk) {
+                            if (flags & LogicHelpers::L_CRENEL_MERLON) {
                                 this->entityArray[entityID].height = DAT_TileMapState.HeightLayer[flagTile] + 20;
                             } else if (flags & LogicHelpers::L_CRENEL) {
                                 this->entityArray[entityID].height = DAT_TileMapState.HeightLayer[flagTile] + 10;
@@ -235,7 +235,7 @@ namespace Map {
                     goto linkEntity;
                 }
                 short const hitType = this->entityArray[entityID].entityType;
-                if (hitType == Map::Entities::ET_UNKNOWN_32) {
+                if (hitType == Map::Entities::ET_FIRE_EMBER) {
                     if (height < DAT_TileMapState.DefaultHeightLayer[tile]) {
                         this->entityArray[entityID].impactCountdown_OR_burnCounter = 1;
                         if (!(DAT_TileMapState.LogicLayer[tile]
@@ -271,12 +271,12 @@ namespace Map {
                             int const microX = this->entityArray[entityID].microX;
                             int const splashHeight = DAT_TileMapState.HeightLayer[this->entityArray[entityID].tile] + 2;
                             this->spawnProjectileEntity(1, 0, 0, microX, microY, splashHeight, microX, microY,
-                                splashHeight, Map::Entities::ET_UNKNOWN_31, 0);
+                                splashHeight, Map::Entities::ET_SPLASH, 0);
                             DAT_SFXState.playSFXAtLocation(this->entityArray[entityID].xPosition,
                                 this->entityArray[entityID].yPosition, DE::SHCDE::FX_MED_PLOP);
                         }
                     }
-                } else if (hitType == Map::Entities::ET_UNKNOWN_8) {
+                } else if (hitType == Map::Entities::ET_BOILING_OIL) {
                     if (abs(height - this->entityArray[entityID].targetZ) < 20 || height <= 8) {
                         this->entityArray[entityID].impactCountdown_OR_burnCounter = 1;
                     }
@@ -309,7 +309,7 @@ namespace Map {
                             int const microX = this->entityArray[entityID].microX;
                             int const splashHeight = DAT_TileMapState.HeightLayer[this->entityArray[entityID].tile] + 2;
                             this->spawnProjectileEntity(1, 0, 0, microX, microY, splashHeight, microX, microY,
-                                splashHeight, Map::Entities::ET_UNKNOWN_31, 0);
+                                splashHeight, Map::Entities::ET_SPLASH, 0);
                             this->entityArray[entityID].logicalState = Enums::ELS_REMOVE;
                             result = 0;
                             DAT_SFXState.playSFXAtLocation(this->entityArray[entityID].xPosition,
@@ -408,9 +408,8 @@ namespace Map {
                         if (flags
                             & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                 | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
-                                | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
-                                | LogicHelpers::L_MOAT)) {
+                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
+                                | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT)) {
                             if (flags & (LogicHelpers::L_SEA | LogicHelpers::L_RIVER | LogicHelpers::L_MOAT)) {
                                 for (int i = 0; i < this->entityArray[entityID].rng_1 % 16 + 10; i++) {
                                     int const microY = this->entityArray[entityID].microY;
@@ -427,7 +426,7 @@ namespace Map {
                                     int const microY = this->entityArray[entityID].microY;
                                     int const microX = this->entityArray[entityID].microX;
                                     this->spawnProjectileEntity(0, 0, 0, microX, microY, splashHeight, microX, microY,
-                                        splashHeight, Map::Entities::ET_UNKNOWN_31, 0);
+                                        splashHeight, Map::Entities::ET_SPLASH, 0);
                                 }
                             }
                         } else {

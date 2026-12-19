@@ -21,7 +21,7 @@ namespace Game {
         if (DAT_GameCore.gameMode_2 == GM_SIEGE_THAT) {
             return 1;
         }
-        if ((DAT_GameCore.gameMode_2 == GM_BUILDERUnk || DAT_GameCore.gameMode_2 == GM_CRUSADER_TUTORIAL)
+        if ((DAT_GameCore.gameMode_2 == GM_CUSTOM_MAP || DAT_GameCore.gameMode_2 == GM_CRUSADER_TUTORIAL)
             && currentPlayerSlotID == 2) {
             return 1;
         }

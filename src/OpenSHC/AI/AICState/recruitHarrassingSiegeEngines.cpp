@@ -137,9 +137,8 @@ namespace AI {
             int buildingID = DAT_TileMapState.placedBuildingID;
             DAT_BuildingsState.buildings[buildingID].attackWave = 0;
             DAT_BuildingsState.buildings[buildingID].unknownSiegeTentRelated01 = 2;
-            DAT_TribesState.giveTribeAnInstruction(tribeID,
-                OpenSHC::Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED, buildingID,
-                DAT_BuildingsState.buildings[buildingID].uid, 0);
+            DAT_TribesState.giveTribeAnInstruction(tribeID, OpenSHC::Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING,
+                buildingID, DAT_BuildingsState.buildings[buildingID].uid, 0);
         }
 
         // Point all harassing siege engines at the currently attacked player

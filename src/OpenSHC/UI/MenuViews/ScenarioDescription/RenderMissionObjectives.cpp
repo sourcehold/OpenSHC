@@ -69,7 +69,7 @@ namespace UI {
                     }
                     if ((objective == OpenSHC::Game::ScenarioEvents::Enums::SECI_4_CATTLE_FARMS
                             || objective == OpenSHC::Game::ScenarioEvents::Enums::SECI_2_INNS)
-                        && DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+                        && DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
                         continue;
                     }
                     // the text of an objective is its condition index, one further from SECI_PERCENT_BLESSED on (text
@@ -176,7 +176,7 @@ namespace UI {
                     }
                     if ((objective == OpenSHC::Game::ScenarioEvents::Enums::SECI_4_CATTLE_FARMS
                             || objective == OpenSHC::Game::ScenarioEvents::Enums::SECI_2_INNS)
-                        && DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+                        && DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
                         continue;
                     }
                     int textIndex = objective;
@@ -419,7 +419,7 @@ namespace UI {
                 }
             }
 
-            if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk) {
+            if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP) {
                 return y;
             }
             // builder mode: the map name and its description, scrolled by pages

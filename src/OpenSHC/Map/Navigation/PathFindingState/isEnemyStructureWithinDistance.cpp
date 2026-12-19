@@ -25,7 +25,7 @@ namespace Map {
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
         using OpenSHC::Map::LogicHelpers::L_BORDER;
         using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
-        using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+        using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
         using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
@@ -79,7 +79,7 @@ namespace Map {
                 }
                 // or an enemy wall, tower or gatehouse
                 if ((DAT_TileMapState.LogicLayer[_tile] & L_WALL_OR_GATEHOUSE) != 0
-                    && (DAT_TileMapState.LogicLayer[_tile] & L_STOCKPILEUnk) == 0
+                    && (DAT_TileMapState.LogicLayer[_tile] & L_STOCKPILE) == 0
                     && DAT_GameState.mapAndTime
                             .playerTeams[(DAT_TileMapState.WallOwnerLayer[_tile] & WO_OWNER_MASK) + 1]
                         != DAT_GameState.mapAndTime.playerTeams[playerID]) {

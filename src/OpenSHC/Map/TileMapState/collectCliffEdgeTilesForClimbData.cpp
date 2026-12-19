@@ -8,7 +8,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L2_OASIS_GRASS;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_HIGH;
-    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DUNES;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_RIVER;
@@ -23,8 +23,7 @@ namespace Map {
                 continue;
             }
 
-            if ((this->LogicLayer[tile] & L_RIVER) != 0
-                && (this->Logic2Layer[tile] & L2_STONES_OR_DRIVEN_SANDUnk) != 0) {
+            if ((this->LogicLayer[tile] & L_RIVER) != 0 && (this->Logic2Layer[tile] & L2_STONES_OR_DUNES) != 0) {
                 this->temporaryTerrainTypeBinaryArray[this->temporaryTerrainTypeIndex] = 1;
                 this->temporaryTerrainTypeArray[this->temporaryTerrainTypeIndex] = tile;
                 int const row = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];

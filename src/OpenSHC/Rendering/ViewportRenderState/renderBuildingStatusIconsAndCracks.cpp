@@ -73,7 +73,7 @@ namespace Rendering {
                             - healthBarYOffset - 12);
                 }
             }
-            if ((DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk)
+            if ((DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP)
                 || (DAT_MapPropertiesState.SEC_U3_MapType2_1 != OpenSHC::Map::MT_SIEGE)) {
                 if (DAT_BuildingsState.buildings[buildingID].sleeping) {
                     int const animationTick = (DAT_TileMapState.cursorOverlayAnimationFrame - 1) % 8;

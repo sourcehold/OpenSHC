@@ -5,7 +5,7 @@ namespace Audio {
     namespace MSS {
 
         // NOTE:
-        // Quick test showed usage for SND_STR_MUSIC (0) and SND_STR_SFX_2Unk (2), but this might be coincidental
+        // Quick test showed usage for SND_STR_MUSIC (0) and SND_STR_SFX_2 (2), but this might be coincidental
         // Test showed usage mostly for fading music out, during gameplay or during menu switches
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00479AF0

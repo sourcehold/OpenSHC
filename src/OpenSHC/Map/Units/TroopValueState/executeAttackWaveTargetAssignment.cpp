@@ -33,7 +33,7 @@ namespace Map {
             int _siegeArcherBudget = 0;
             int _siegeHackBudget = 0;
             int _playerID = DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[param_1];
-            if ((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)
+            if ((DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP)
                 && (DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE)) {
                 _playerID = 2;
                 _siegeArcherBudget = 5;

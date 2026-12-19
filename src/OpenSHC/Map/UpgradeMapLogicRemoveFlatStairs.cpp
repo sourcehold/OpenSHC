@@ -17,8 +17,8 @@ void Map::UpgradeMapLogicRemoveFlatStairs()
             DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_WALL_OR_GATEHOUSE;
             DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_CRENEL;
             DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_STAIRS;
-            DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_UNKNOWN_WALL_RELATED;
-            DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_CRENEL_VARIATIONUnk;
+            DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_LOW_WALL;
+            DAT_TileMapState.LogicLayer[tile] &= ~LogicHelpers::L_CRENEL_MERLON;
         }
     }
 }

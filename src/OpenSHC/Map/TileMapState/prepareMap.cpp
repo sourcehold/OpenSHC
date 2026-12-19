@@ -68,7 +68,7 @@ namespace Map {
             if (DAT_GameCore.missionNumber1to20 < 16) {
                 DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_SOLITARY;
             }
-        } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+        } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
             DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_SOLITARY;
         }
 

@@ -101,8 +101,8 @@ namespace Map {
                 }
                 if (DAT_PathFindingState.climbData[_climbDataID].type != OpenSHC::Map::Enums::CDT_6Unk
                     && DAT_PathFindingState.climbData[_climbDataID].type != OpenSHC::Map::Enums::CDT_BUILDING_5Unk
-                    && DAT_PathFindingState.climbData[_climbDataID].type != OpenSHC::Map::Enums::CDT_BUILDING_4Unk
-                    && DAT_PathFindingState.climbData[_climbDataID].type != OpenSHC::Map::Enums::CDT_BUILDING_3Unk
+                    && DAT_PathFindingState.climbData[_climbDataID].type != OpenSHC::Map::Enums::CDT_GATEHOUSE_SMALL
+                    && DAT_PathFindingState.climbData[_climbDataID].type != OpenSHC::Map::Enums::CDT_GATEHOUSE_LARGE
                     && DAT_PathFindingState.climbData[_climbDataID].type != OpenSHC::Map::Enums::CDT_BUILDING_7Unk) {
                     return;
                 }
@@ -128,7 +128,7 @@ namespace Map {
                     this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_DEATH_02;
                     return;
                 }
-                this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 return;
             }
             this->exitLadder(unitID);

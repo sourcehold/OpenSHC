@@ -203,7 +203,7 @@ namespace Map {
                         }
                         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                             == 2) {
-                            DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOSTUnk, 0);
+                            DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOST, 0);
                             DAT_GameCore.section1066 = 0;
                         }
                         UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
@@ -215,11 +215,11 @@ namespace Map {
                         }
                         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                             == 2) {
-                            DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOSTUnk, 0);
+                            DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOST, 0);
                         }
                         UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                             UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
-                    } else if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk) {
+                    } else if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP) {
                         if (DAT_GameCore.isTestingEditorMap) {
                             DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
                             OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
@@ -237,7 +237,7 @@ namespace Map {
                             }
                             if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState
                                 == 2) {
-                                DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOSTUnk, 0);
+                                DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_LOST, 0);
                             }
                             DAT_GameCore.section1066 = 2;
                         }
@@ -597,7 +597,7 @@ namespace Map {
                                             *_pConditionIsMet = 1;
                                             savedCounter++;
                                         } else {
-                                            if (((DAT_GameCore.gameMode_2 != Game::GM_BUILDERUnk)
+                                            if (((DAT_GameCore.gameMode_2 != Game::GM_CUSTOM_MAP)
                                                     || (DAT_MapPropertiesState.SEC_U3_MapType2_1 != Map::MT_SIEGE))
                                                 || ((DAT_GameSynchronyState.currentPlayerSlotID != 1
                                                     || (callResult = DAT_TroopValueState.isAttackWaveComplete(),
@@ -862,7 +862,7 @@ namespace Map {
                                         }
                                         break;
                                     case 18:
-                                        if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk) {
+                                        if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP) {
                                             break;
                                         }
                                         valueUnk = 0;
@@ -884,7 +884,7 @@ namespace Map {
                                         }
                                         break;
                                     case 19:
-                                        if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk) {
+                                        if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP) {
                                             break;
                                         }
                                         valueUnk = 0;
@@ -971,7 +971,7 @@ namespace Map {
                                         }
                                         if (((DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION)
                                                 || (DAT_GameCore.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1))
-                                            || (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)) {
+                                            || (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP)) {
                                             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                                 .gameEndState = 1;
                                             DAT_GameState.mapAndTime.gameEndCountdown = 240;
@@ -1047,12 +1047,12 @@ namespace Map {
                                             == 0)
                                         && (((DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION
                                                  || (DAT_GameCore.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1))
-                                            || (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)))) {
+                                            || (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP)))) {
                                         DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                             .gameEndState = 2;
                                         DAT_UnitsState.holdBackAllAIPlayers();
                                         DAT_GameState.mapAndTime.gameEndCountdown = 240;
-                                        if ((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)
+                                        if ((DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP)
                                             && (DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE)) {
                                             DAT_GameState.mapAndTime.gameEndCountdown = 640;
                                         }

@@ -24,7 +24,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA200
         void EndCreditsSegmentAndAdvanceToNext()
         {
-            DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SFX_1Unk);
+            DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SFX_1);
             DAT_SoundSystemState.streamFlagsAndLoopCount[4] = 0;
             DAT_SoundSystemState.streamFlagsAndLoopCount[3] = 0;
             DAT_SoundSystemState.endSoundStream(OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);

@@ -128,7 +128,7 @@ namespace UI {
                     DAT_GameCore.switchToScenarioDescriptionMenuView();
                 } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1) {
                     DAT_GameCore.exitToScenarioDescriptionMenu();
-                } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+                } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
                     // a switch, as the original's sub / je (if / else: quick_diff 0.9221 -> 0.9121)
                     switch (DAT_MapPropertiesState.SEC_U3_MapType2_1) {
                     case OpenSHC::Map::MT_ECONOMIC:

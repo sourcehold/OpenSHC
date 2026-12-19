@@ -40,7 +40,7 @@ namespace Synchrony {
         if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_BROADCAST_SYNC_RELATED_STATUS_1);
+        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ACKNOWLEDGE_RESYNC_BATCH);
         if (!DAT_GameSynchronyState.isHost) {
             DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
                 &DAT_GameSynchronyState.currentPacketTotalSize, 4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,

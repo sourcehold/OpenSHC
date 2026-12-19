@@ -66,8 +66,8 @@ namespace Map {
                     unitID, this->units[unitID].requestedDestinationX, this->units[unitID].requestedDestinationY, 0);
                 this->changeDestinationByLeftover(unitID);
             } else if (DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_5Unk
-                || DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_4Unk
-                || DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_3Unk) {
+                || DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_GATEHOUSE_SMALL
+                || DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_GATEHOUSE_LARGE) {
                 this->exitLadder(unitID);
                 this->setDestinationForUnit(
                     unitID, this->units[unitID].requestedDestinationX, this->units[unitID].requestedDestinationY, 0);

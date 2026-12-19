@@ -62,15 +62,14 @@ namespace UI {
                         INT_00b960f0 = now;
                         DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_00b960f8;
                         DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_GameSynchronyState.currentPlayerSlotID;
-                        DAT_GameSynchronyState.queueCommand(
-                            OpenSHC::Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAPSPECIALTRANSMITLOGIC);
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAP);
                         DAT_00b960f8++;
                     }
                 }
             }
             if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
                 && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-                && (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk
+                && (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP
                     || DAT_MapPropertiesState.SEC_U3_MapType2_1 != OpenSHC::Map::MT_SIEGE)
                 && DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILD_MENU) {
                 if (DAT_UnitsState.getArmySize(DAT_GameSynchronyState.currentPlayerSlotID) == 0) {
@@ -91,7 +90,7 @@ namespace UI {
                             OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                                 OpenSHC::UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO, 0);
                         }
-                    } else if (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_UNKNOWN_49) {
+                    } else if (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_GRANARY_PLACEMENT) {
                         OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                             OpenSHC::UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO, 2);
                         DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
@@ -100,7 +99,7 @@ namespace UI {
                         OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                             OpenSHC::UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO, 0);
                     }
-                } else if (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_UNKNOWN_49) {
+                } else if (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_GRANARY_PLACEMENT) {
                     OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                         OpenSHC::UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO, 2);
                     DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;

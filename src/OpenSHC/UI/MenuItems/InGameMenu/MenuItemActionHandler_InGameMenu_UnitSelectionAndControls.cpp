@@ -63,13 +63,13 @@ namespace UI {
         using Map::Buildings::BuildingTypeShort;
         using Map::LogicHelpers::L_BUILDING;
         using Map::LogicHelpers::L_CRENEL;
-        using Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+        using Map::LogicHelpers::L_CRENEL_MERLON;
         using Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
         using Map::LogicHelpers::L_MOAT;
         using Map::LogicHelpers::L_RIVER;
         using Map::LogicHelpers::L_ROCKY;
         using Map::LogicHelpers::L_SEA;
-        using Map::LogicHelpers::L_STOCKPILEUnk;
+        using Map::LogicHelpers::L_STOCKPILE;
         using Map::LogicHelpers::L_TREE;
         using Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
         using Map::Units::UnitTypeShort;
@@ -407,7 +407,7 @@ namespace UI {
                 if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID == 0
                     && !outOfRange
                     && ((!(DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
-                             & (L_MOAT | L_CRENEL_VARIATIONUnk | L_RIVER | L_TREE | L_BUILDING | L_ROCKY | L_SEA))
+                             & (L_MOAT | L_CRENEL_MERLON | L_RIVER | L_TREE | L_BUILDING | L_ROCKY | L_SEA))
                             && DAT_TileMapState
                                     .PathConnectionLayer[DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
                                 != 0)
@@ -666,7 +666,7 @@ namespace UI {
                                             if (DAT_UnitsState
                                                     .units[DAT_UnitsState.units[targetUnitID].manningEngineerRef[i]]
                                                     .state.generic
-                                                == Map::Units::States::US_JESTER_ROAM_TO) {
+                                                == Map::Units::States::US_FADE_IN_OR_OUT) {
                                                 noneArriving = FALSE;
                                             }
                                         }
@@ -779,9 +779,9 @@ namespace UI {
                                                                            || (buildingType
                                                                                == Map::Buildings::BT_TREBUCHET))
                                                                           || (buildingType
-                                                                              == Map::Buildings::BT_BATTERINGRAM))
+                                                                              == Map::Buildings::BT_SIEGE_TOWER))
                                                                          || ((buildingType
-                                                                                 == Map::Buildings::BT_SIEGETOWER
+                                                                                 == Map::Buildings::BT_BATTERING_RAM
                                                                              || (buildingType
                                                                                  == Map::Buildings::BT_SHIELD))))
                                                                     || (buildingType
@@ -1048,7 +1048,7 @@ namespace UI {
                                         && (!DAT_UnitsState.selectionContainsEngineersOnly()
                                             && (!(DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState
                                                           .mouseAtomRefFloorTile]
-                                                & L_STOCKPILEUnk)))) {
+                                                & L_STOCKPILE)))) {
                                         targetArea = DAT_TileMapState.PathConnectionLayer[DAT_ViewportRenderState
                                                 .viewportState.mouseAtomRefFloorTile];
                                         combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
@@ -1470,7 +1470,7 @@ namespace UI {
                                         && (!(
                                             DAT_TileMapState
                                                 .LogicLayer[DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
-                                            & L_STOCKPILEUnk)))) {
+                                            & L_STOCKPILE)))) {
                                 // the original has this block once; the unit attack checks above jump here for a wall
                             wallAttackRange:
                                 unitType = DAT_UnitsState.units[combatUnitID].unitType;
@@ -1752,8 +1752,8 @@ namespace UI {
                                                 = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
                                             DAT_UnitsState.queueDisbandAndAttackCommand4Params(
                                                 DAT_TribesState.DAT_CurrentTribeID,
-                                                Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED,
-                                                buildingID, DAT_BuildingsState.buildings[buildingID].uid);
+                                                Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING, buildingID,
+                                                DAT_BuildingsState.buildings[buildingID].uid);
                                             if ((DAT_BuildingsState.buildings[buildingID].buildingType
                                                     != Map::Buildings::BT_OILSMELTER)
                                                 || (DAT_UnitsState.returnFirstSelectedEngineer() == 0))

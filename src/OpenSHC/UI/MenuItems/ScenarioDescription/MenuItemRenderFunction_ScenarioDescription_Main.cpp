@@ -34,7 +34,7 @@ namespace UI {
         {
             DAT_ButtonUnknownZero = TRUE;
             DAT_StopHandlingMenuItems = 0;
-            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk && button != 10 && button != 12 && button != 13
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP && button != 10 && button != 12 && button != 13
                 && button != -3 && button != -4 && button != -1) {
                 return;
             }
@@ -49,13 +49,13 @@ namespace UI {
                 if ((DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CAMPAIGN_MISSION
                         || DAT_GameCore.missionNumber1to20 <= 3)
                     && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
-                    && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk) {
+                    && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP) {
                     return;
                 }
                 if (DAT_GameCore.mapU4Int1) {
                     return;
                 }
-                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
                     return;
                 }
                 if (DAT_GameCore.gameSuspended == 1) {
@@ -103,7 +103,7 @@ namespace UI {
                 return;
             }
             if (button == -3) {
-                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk) {
+                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP) {
                     return;
                 }
                 if (DAT_GameCore.gameSuspended != 1) {
@@ -123,7 +123,7 @@ namespace UI {
                 return;
             }
             if (button == -4) {
-                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk) {
+                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP) {
                     return;
                 }
                 if (INT_00ed27c4 <= 1) {
@@ -149,7 +149,7 @@ namespace UI {
                 if (button == 11) {
                     return;
                 }
-                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk && DAT_GameCore.gameSuspended == 1) {
+                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP && DAT_GameCore.gameSuspended == 1) {
                     if (button == 12) {
                         return;
                     }

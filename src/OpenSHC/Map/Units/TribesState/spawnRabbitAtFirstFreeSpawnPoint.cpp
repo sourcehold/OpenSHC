@@ -41,7 +41,7 @@ namespace Map {
                     if ((DAT_TileMapState.LogicLayer[_tile]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_WALL_OR_GATEHOUSE
                                 | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE | LogicHelpers::L_RIVER
-                                | LogicHelpers::L_CRENEL_VARIATIONUnk | LogicHelpers::L_KEEP_NON_MANOR_HOUSE
+                                | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_KEEP_NON_MANOR_HOUSE
                                 | LogicHelpers::L_MOAT))
                         == 0) {
                         this->createAnimal(Map::M_MAPPER_RABBIT, x, y, DAT_TileMapState.HeightLayer[_tile]);

@@ -51,7 +51,7 @@ namespace Map {
             BT_CHAPEL = 36, // 0x00000024
             BT_CHURCH = 37, // 0x00000025
             BT_CATHEDRAL = 38, // 0x00000026
-            BT_UNKNOWN1 = 39, // 0x00000027
+            BT_RUINS = 39, // 0x00000027
             BT_KEEP1 = 40, // 0x00000028
             BT_KEEP2 = 41, // 0x00000029
             BT_KEEP3 = 42, // 0x0000002A

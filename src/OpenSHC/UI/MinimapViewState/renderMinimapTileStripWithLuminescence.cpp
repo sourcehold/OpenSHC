@@ -123,7 +123,7 @@ namespace UI {
                 } else if (logic & (L_TREE | L_TREE_VARIATION)) {
                     color = DAT_MiniMapDefinedData.TreesMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if (logic & L_PLAIN2_AND_PITCH) {
-                    if (DAT_TileMapState.MiscDisplayLayer[tile] & MD_RUBBLE_EDGEUnk) {
+                    if (DAT_TileMapState.MiscDisplayLayer[tile] & MD_RUBBLE_EDGE) {
                         color = DAT_MiniMapDefinedData.field_0x20[isRGB565];
                     } else {
                         color = 0;
@@ -152,7 +152,7 @@ namespace UI {
                     }
                 }
                 // brightness entry 2 is 100%: the colour as it is
-                if (luminescence != 2 && color != 0 && !(logic & L_STOCKPILEUnk)) {
+                if (luminescence != 2 && color != 0 && !(logic & L_STOCKPILE)) {
                     int const brightness = DAT_MiniMapDefinedData.LuminescenceBrightnessPercent[luminescence];
                     // Set in this order (the mix takes green and red in the order they are first set).
                     int blue = 0;

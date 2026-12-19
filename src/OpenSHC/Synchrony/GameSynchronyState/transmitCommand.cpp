@@ -44,7 +44,7 @@ namespace Synchrony {
             }
         }
         this->DAT_CurrentTransmitCommandPacketSize = size;
-        if (commandCategory == Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAPSPECIALTRANSMITLOGIC) {
+        if (commandCategory == Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAP) {
             if (DAT_GameCore.getAreWeInAInGameMenu()) {
                 this->DPLAYX_SendAndReceiveREsult = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, idTo,
                     DPSEND_GUARANTEED | DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG, &this->DAT_Packet,
@@ -54,7 +54,7 @@ namespace Synchrony {
                     = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, idTo, DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG,
                         &this->DAT_Packet, size + offsetof(Networking::Packet, payload), 65533, 0, NULL, NULL);
             }
-        } else if (commandCategory == Synchrony::GCT_ANNOUNCE_PLAYER_INFORMATION_AVAILABLE_AIVSSPECIALTRANSMITLOGIC) {
+        } else if (commandCategory == Synchrony::GCT_CHECK_SYNC) {
             this->DPLAYX_SendAndReceiveREsult
                 = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, idTo, DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG,
                     &this->DAT_Packet, size + offsetof(Networking::Packet, payload), 65534, 0, NULL, NULL);

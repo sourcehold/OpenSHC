@@ -26,7 +26,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00431A90
         void BuildMenu::MenuView_BuildMenu_Prepare()
         {
-            DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_UNKNOWN);
+            DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_CHAT_MESSAGE);
             if (DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
                 && DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_SIEGETENT_SHIELD
                 && DAT_GameCore.menuTabToSwitchTo.tabType != OpenSHC::UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
@@ -44,7 +44,7 @@ namespace UI {
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 if (DAT_GameCore.mapU4Int0 != 0) {
                     OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
-                        OpenSHC::UI::Enums::DEID_UNKNOWN_25, 1);
+                        OpenSHC::UI::Enums::DEID_KING_OF_THE_HILL_POINTS, 1);
                 }
                 // the original tests the game mode again after each call
                 if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {

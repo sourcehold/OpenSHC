@@ -20,7 +20,7 @@ namespace Map {
             int _tile = this->units[unitID].tile;
             uint _logicFlags = DAT_TileMapState.LogicLayer[_tile]
                 & (LogicHelpers::L_STAIRS | LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_BUILDING
-                    | LogicHelpers::L_KEEP_NON_MANOR_HOUSE | LogicHelpers::L_UNKNOWN_WALL_RELATED);
+                    | LogicHelpers::L_KEEP_NON_MANOR_HOUSE | LogicHelpers::L_LOW_WALL);
             int _buildingID = DAT_TileMapState.BuildingLayer[_tile];
             this->units[unitID].buildingHeight = 0;
             this->units[unitID].offsetGraphicsHeight = 0;

@@ -68,7 +68,7 @@ namespace Map {
                         && (DAT_TileMapState.LogicLayer[_tile]
                                & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                    | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                   | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                                   | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON
                                    | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
                                    | LogicHelpers::L_MARSH | LogicHelpers::L_MOAT))
                             != 0) {

@@ -84,7 +84,7 @@ namespace UI {
                 DAT_GameCore.missionNumber1to20 = 1;
             }
             if (!DAT_GameCore.gameSuspended) {
-                if (DAT_GameCore.gameMode_2 != Game::GM_BUILDERUnk) {
+                if (DAT_GameCore.gameMode_2 != Game::GM_CUSTOM_MAP) {
                     DAT_MapPropertiesState.loadMapSiegeHeaderForMissionIndex(DAT_GameCore.missionNumber1to20);
                 }
                 for (int event = 0; event < countof(DAT_MapPropertiesState.SEC_EventsExtra); event++) {

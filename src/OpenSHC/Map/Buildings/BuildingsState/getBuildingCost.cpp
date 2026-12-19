@@ -64,10 +64,10 @@ namespace Map {
             case Map::M_MAPPER_PEOPLE_SIEGE_TOWERS:
                 // The original reads entry 82 here and entry 83 for battering rams, so one of the two enums
                 // probably has these names swapped.
-                *pGold = this->buildingCosts[BT_BATTERINGRAM].requiredGold;
+                *pGold = this->buildingCosts[BT_SIEGE_TOWER].requiredGold;
                 break;
             case Map::M_MAPPER_PEOPLE_BATTERING_RAMS:
-                *pGold = this->buildingCosts[BT_SIEGETOWER].requiredGold;
+                *pGold = this->buildingCosts[BT_BATTERING_RAM].requiredGold;
                 break;
             case Map::M_MAPPER_PEOPLE_ARAB_BALLISTA:
                 *pGold = this->buildingCosts[BT_FIREBALLISTA].requiredGold;

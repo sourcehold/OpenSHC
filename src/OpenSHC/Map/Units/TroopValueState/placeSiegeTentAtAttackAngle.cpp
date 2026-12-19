@@ -40,9 +40,8 @@ namespace Map {
                 int const buildingID = DAT_TileMapState.placedBuildingID;
                 DAT_BuildingsState.buildings[DAT_TileMapState.placedBuildingID].attackWave
                     = DAT_TribesState.tribes[tribeID].attackWave;
-                DAT_TribesState.giveTribeAnInstruction(tribeID,
-                    Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED, buildingID,
-                    DAT_BuildingsState.buildings[buildingID].uid, 0);
+                DAT_TribesState.giveTribeAnInstruction(tribeID, Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING,
+                    buildingID, DAT_BuildingsState.buildings[buildingID].uid, 0);
                 return attackLocationIndex;
             }
             return 0;

@@ -201,7 +201,7 @@ namespace UI {
                 break;
             case 17:
                 INT_00ed27a4 = DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].soundStream;
-                if (INT_00ed27a4 == Audio::MSS::enums::SND_STR_SFX_1Unk) {
+                if (INT_00ed27a4 == Audio::MSS::enums::SND_STR_SFX_1) {
                     DAT_00eb9af4 = DAT_ARRAY_00eb9b68[DAT_UnknownBinkIndex].x;
                 }
                 DAT_UnknownBinkIndex++;

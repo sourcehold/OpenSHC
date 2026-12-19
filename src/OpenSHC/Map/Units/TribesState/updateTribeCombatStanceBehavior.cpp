@@ -134,7 +134,7 @@ namespace Map {
             } while (index < this->tribes[tribeID].size);
         // the tails the range test and the idle check share, as in the original
         attackEnemyUnit:
-            // instruction 32 is handled like UIT_SHOOT_TARGETUnk by giveTribeAnInstruction
+            // instruction 32 is handled like UIT_RANGED_SHOOT_UNIT by giveTribeAnInstruction
             this->giveTribeAnInstruction(
                 tribeID, Map::Units::UIT_UNKNOWN_32, enemyUnitID, DAT_UnitsState.units[enemyUnitID].uid, 0);
         updateCounters:

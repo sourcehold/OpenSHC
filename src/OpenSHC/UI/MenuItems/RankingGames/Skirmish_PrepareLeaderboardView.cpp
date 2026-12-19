@@ -45,7 +45,7 @@ namespace UI {
                 }
             }
             // columns 0 and 1 keep the stored order, forwards or backwards
-            if (DAT_MissionDefinedData.sortColumn <= OpenSHC::Game::Skirmish::Enums::LBSC_UNKNOWN_1) {
+            if (DAT_MissionDefinedData.sortColumn <= OpenSHC::Game::Skirmish::Enums::LBSC_SCORE) {
                 INT_00eb9b60 = 0;
                 if (DAT_MissionDefinedData.descending == TRUE) {
                     for (int i = 0; i < DAT_SkMasters2Data.count; i++) {

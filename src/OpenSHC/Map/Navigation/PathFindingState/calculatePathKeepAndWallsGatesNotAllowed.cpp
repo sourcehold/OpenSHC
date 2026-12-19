@@ -80,7 +80,7 @@ namespace Map {
                         continue;
                     }
                     // a wall, gatehouse or keep tile only through a gatehouse
-                    if ((DAT_TileMapState.LogicLayer[_candidate] & LogicHelpers::L_STOCKPILEUnk) == 0
+                    if ((DAT_TileMapState.LogicLayer[_candidate] & LogicHelpers::L_STOCKPILE) == 0
                         && (DAT_TileMapState.LogicLayer[_candidate]
                                & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                             != 0) {

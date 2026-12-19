@@ -200,7 +200,7 @@ namespace Map {
               forcing source order on them just fights the compiler. Do not re-run these.
              */
             switch (unitInstructionType) {
-            case Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk:
+            case Map::Units::UIT_NO_TARGET:
                 _unitSelectionIndex = 0;
                 if (0 < _tribeSize) {
                     do {
@@ -209,8 +209,7 @@ namespace Map {
                         if ((DAT_UnitsState.units[_unitID_0x03].logicalState == Map::Units::ULS_NORMAL)
                             && (DAT_UnitsState.units[_unitID_0x03].dying == 0)) {
                             DAT_UnitsState.units[_unitID_0x03].queuedInstructionType = 3;
-                            DAT_UnitsState.units[_unitID_0x03].targetingType
-                                = Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                            DAT_UnitsState.units[_unitID_0x03].targetingType = Map::Units::UIT_NO_TARGET;
                             DAT_UnitsState.units[_unitID_0x03].isThrowingCow = 0;
                         }
                     } while (_unitSelectionIndex < this->tribes[tribeID].size);
@@ -229,8 +228,7 @@ namespace Map {
                             && DAT_UnitsState.units[unitIndexUnk].dying == 0
                             && DAT_UnitsState.units[unitIndexUnk].isRopeClimbing == 0) {
                             DAT_UnitsState.units[unitIndexUnk].queuedInstructionType = 3;
-                            DAT_UnitsState.units[unitIndexUnk].targetingType
-                                = Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                            DAT_UnitsState.units[unitIndexUnk].targetingType = Map::Units::UIT_NO_TARGET;
                             DAT_UnitsState.units[unitIndexUnk].isThrowingCow = 0;
                             DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(unitIndexUnk);
                             DAT_UnitsState.units[unitIndexUnk].targetedBuildingTile = 0;
@@ -486,7 +484,7 @@ namespace Map {
                 }
                 break;
             case ((UnitInstructionType)32):
-            case Map::Units::UIT_SHOOT_TARGETUnk:
+            case Map::Units::UIT_RANGED_SHOOT_UNIT:
                 // declared ahead of their first assignment: folding them in changes the code (each one measured)
                 int _unitID_0x20;
                 savedValueUnk = id * 1168;
@@ -518,7 +516,7 @@ namespace Map {
                             case Map::Units::UT_S_MANGONEL:
                             case Map::Units::UT_S_BALLISTA:
                             case Map::Units::UT_S_FBALLISTA:
-                                if (unitInstructionType == Map::Units::UIT_SHOOT_TARGETUnk) {
+                                if (unitInstructionType == Map::Units::UIT_RANGED_SHOOT_UNIT) {
                                     break;
                                 }
                                 DAT_UnitsState.units[unitIndexUnk].shootBeforeStop = 10;
@@ -566,13 +564,13 @@ namespace Map {
                             case Map::Units::UT_A_SLAVE:
                             case Map::Units::UT_A_ASSASSIN:
                             case Map::Units::UT_A_SWORDSMAN:
-                                if (unitInstructionType != Map::Units::UIT_SHOOT_TARGETUnk) {
+                                if (unitInstructionType != Map::Units::UIT_RANGED_SHOOT_UNIT) {
                                     id++;
                                 }
                                 break;
                             case Map::Units::UT_S_CATAPULT:
                             case Map::Units::UT_S_TREBUCHET:
-                                if (unitInstructionType != Map::Units::UIT_SHOOT_TARGETUnk) {
+                                if (unitInstructionType != Map::Units::UIT_RANGED_SHOOT_UNIT) {
                                     coordinateUnk = DAT_UnitsState.units[unitIndexUnk].savedDestinationX;
                                     DAT_UnitsState.units[unitIndexUnk].queuedInstructionType = 5;
                                     DAT_UnitsState.units[unitIndexUnk].targetingType = Map::Units::UIT_ATTACK_LAND;
@@ -1584,7 +1582,7 @@ namespace Map {
                     return TRUE;
                 }
                 break;
-            case Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED:
+            case Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING:
                 int _buildingUID;
                 this->tribes[tribeID].rallyMode = 0;
                 _y = DAT_BuildingsState.buildings[id].buildingEntryY;
@@ -1772,7 +1770,7 @@ namespace Map {
                             DAT_UnitsState.units[_unitID_0x11].field_0x3c0 = 0;
                             DAT_UnitsState.units[_unitID_0x11].targetSearchCooldown = 0;
                             DAT_UnitsState.units[_unitID_0x11].animationCycleNumber = 0;
-                            DAT_UnitsState.units[_unitID_0x11].state.generic = Map::Units::States::US_JESTER_ROAM_TO;
+                            DAT_UnitsState.units[_unitID_0x11].state.generic = Map::Units::States::US_FADE_IN_OR_OUT;
                             DAT_UnitsState.units[_unitID_0x11].disappearFadeAlphaCountdown = 32;
                             DAT_UnitsState.units[_unitID_0x11].engineerManningSiegeStateRef_checkType = 254;
                             DAT_UnitsState.units[_unitID_0x11].cachedState = (UnitStateShort)_param_4_unitUID_Y_copy;

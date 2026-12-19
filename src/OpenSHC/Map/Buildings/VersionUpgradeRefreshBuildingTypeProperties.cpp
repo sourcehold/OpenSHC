@@ -29,7 +29,7 @@ namespace Map {
                     DAT_BuildingsState.buildings[buildingID].spriteID
                         = DAT_BuildingDefinedData.Building_Sprite_ID_Array_1[buildingType];
                     break;
-                case Buildings::BT_UNKNOWN1:
+                case Buildings::BT_RUINS:
                 case Buildings::BT_GARDEN:
                 case Buildings::BT_CESSPIT:
                 case Buildings::BT_STATUE:

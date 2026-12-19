@@ -62,14 +62,14 @@ namespace Map {
             BOOLEnum goodsSpawned = FALSE;
             if (DAT_GameCore.gameMode_2 != Game::GM_EDITOR && DAT_GameCore.gameMode_2 != Game::GM_SIEGE_THAT
                 && (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
-                    || (((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                    || (((DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                              || (DAT_GameCore.gameMode_2 == Game::GM_CRUSADER_TUTORIAL))
                         || (0 < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                 .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
                                 .id))))
                 && 0 <= DAT_GameState.mapAndTime.countUpTo201) {
                 this->updateTribeUnitAssignments();
-                if ((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)
+                if ((DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP)
                     || (DAT_GameCore.gameMode_2 == Game::GM_CRUSADER_TUTORIAL)) {
                     siegeCountField = &DAT_GameState.mapAndTime.siegeInformation;
                     do {

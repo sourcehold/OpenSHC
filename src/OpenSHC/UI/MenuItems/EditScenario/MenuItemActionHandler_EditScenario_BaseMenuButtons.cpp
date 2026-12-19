@@ -43,7 +43,7 @@ namespace UI {
             case 3:
                 // back to the map's properties with the typed start year
                 DAT_MapPropertiesState.SEC_StartingYear
-                    = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_10));
+                    = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_START_YEAR));
                 if (DAT_MapPropertiesState.year_copy != DAT_MapPropertiesState.SEC_StartingYear) {
                     DAT_GameState.mapAndTime.month = DAT_MapPropertiesState.SEC_StartingMonth;
                     DAT_GameState.mapAndTime.year = DAT_MapPropertiesState.SEC_StartingYear;
@@ -66,7 +66,7 @@ namespace UI {
                 if (DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE) {
                     // The attacking force's rows start at 20
                     DAT_MapPropertiesState.indexStored = 20;
-                    DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_UNKNOWN_12);
+                    DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_SCENARIO_VALUE);
                     // "%d"
                     OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
                         DAT_MapPropertiesState.SEC_SiegeInformation[DAT_MapPropertiesState.indexStored - 20]);
@@ -74,11 +74,11 @@ namespace UI {
                     DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
                     DAT_MapPropertiesState.DAT_MapEditorUnitPointsSum = DAT_MapPropertiesState.sumUnitPoints();
                     DAT_MenuModalComposition1.activateModalDialog(
-                        OpenSHC::UI::Enums::MMT_UNUSED_SIEGE_ATTACKING_FORCEUnk, FALSE);
+                        OpenSHC::UI::Enums::MMT_UNUSED_SIEGE_ATTACKING_FORCE, FALSE);
                     return;
                 }
                 DAT_MapPropertiesState.indexStored = 0;
-                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_UNKNOWN_12);
+                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_SCENARIO_VALUE);
                 // "%d"
                 OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
                     DAT_MapPropertiesState.SEC_StartingResources[DAT_MissionAestheticsDefinedData
@@ -123,7 +123,7 @@ namespace UI {
                 DAT_MapPropertiesState.editedEventType = 1;
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].resetEvent();
                 DAT_MapPropertiesState.SEC_StartingYear
-                    = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_10));
+                    = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_START_YEAR));
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year
                     = DAT_MapPropertiesState.SEC_StartingYear;
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.month
@@ -131,7 +131,7 @@ namespace UI {
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_UNKNOWN_14);
                 // ""
                 DAT_UserTextHandlerState.copyIntoTextArray(s__005a5339);
-                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_UNKNOWN_11);
+                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_SCENARIO_EVENT_YEAR);
                 // "%d"
                 OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year);
@@ -175,7 +175,7 @@ namespace UI {
                     .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_MAXIMUM_PLEASANTNESS]
                     .value = 5;
                 DAT_MapPropertiesState.SEC_StartingYear
-                    = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_10));
+                    = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_START_YEAR));
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year
                     = DAT_MapPropertiesState.SEC_StartingYear;
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.month

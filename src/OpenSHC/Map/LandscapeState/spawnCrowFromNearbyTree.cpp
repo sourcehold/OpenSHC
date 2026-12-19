@@ -79,7 +79,7 @@ namespace Map {
             DAT_EntityState.spawnProjectileEntity(unitID, DAT_UnitsState.units[unitID].owner, 0,
                 this->trees[treeID].xPosition * 8, this->trees[treeID].yPosition * 8,
                 DAT_TileMapState.HeightLayer[this->trees[treeID].tile] + 30, targetX * 8, targetY * 8, 250,
-                Map::Entities::EntityTypeInt__ET_CROW, 0);
+                Map::Entities::ET_CROW, 0);
             this->trees[treeID].crowCooldown = SEC_RNG.currentNumber2 % 100 + 200;
             if (!playedSound) {
                 DAT_SFXState.playSFXAtLocation(

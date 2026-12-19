@@ -15,9 +15,9 @@ namespace Audio {
 
             ASFXT_WIND_0 = 0, // 0x00000000
             ASFXT_WIND_1 = 1, // 0x00000001
-            ASFXT_UNKNOWN = 2, // 0x00000002
-            ASFXT_HEAVY = 3, // 0x00000003
-            ASFXT_BATTLE_OR_INTENSE = 4 // 0x00000004
+            ASFXT_OCEAN = 2, // 0x00000002
+            ASFXT_FIRE = 3, // 0x00000003
+            ASFXT_WATERFALL = 4 // 0x00000004
 
         } AmbientSFXType;
 

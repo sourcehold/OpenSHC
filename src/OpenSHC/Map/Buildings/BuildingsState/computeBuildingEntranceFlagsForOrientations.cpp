@@ -47,7 +47,7 @@ namespace Map {
                                           .translationMatrix[this->buildings[buildingID].y + this->DAT_TempYOffset]
                                           .addXgetTile
                               + this->buildings[buildingID].x + this->DAT_TempXOffset];
-                if ((logic & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0 && (logic & LogicHelpers::L_STOCKPILEUnk) == 0
+                if ((logic & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0 && (logic & LogicHelpers::L_STOCKPILE) == 0
                     && (logic & LogicHelpers::L_CRENEL) == 0) {
                     this->buildings[buildingID].sideBordersWall[i / sideLength] = true;
                 }

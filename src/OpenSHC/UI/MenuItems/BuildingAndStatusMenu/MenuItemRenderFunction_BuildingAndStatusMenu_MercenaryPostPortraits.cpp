@@ -46,7 +46,7 @@ namespace UI {
                     if (DAT_ButtonCurrentlyInteracting) {
                         INT_00df3350 = unitType - Map::Units::UT_A_ARCHER;
                     }
-                    if (permission == Map::Units::ERS_CAN_RECRUITUnk) {
+                    if (permission == Map::Units::ERS_CAN_RECRUIT) {
                         if (DAT_ButtonCurrentlyInteracting) {
                             // The low bound returns on its own (one range test: quick_diff 0.8738 -> 0.7122)
                             if (unitType < Map::Units::UT_A_ARCHER) {

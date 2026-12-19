@@ -31,7 +31,7 @@ namespace UI {
                 case 37:
                     // OK: take the year typed in, close the dialog and keep the events in date order.
                     DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.year
-                        = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_UNKNOWN_11));
+                        = atol(DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SCENARIO_EVENT_YEAR));
                     DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                     DAT_MapPropertiesState.sortEventsByDate();
                     DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_UNKNOWN_15);

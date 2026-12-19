@@ -122,7 +122,7 @@ namespace UI {
             DAT_PencilRenderCore.drawBoxWithRoundedEdges(
                 left, top, left + width, top + height, OpenSHC::UI::Enums::RBERL_STRONG);
         }
-        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAMEUnk) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAME) != 0) {
             DAT_TextEditorState.setDialogFrameRect(left, top, width, height);
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_ROUNDED_BORDER_COLORED) != 0) {
@@ -136,7 +136,7 @@ namespace UI {
                 left + 3, top + 3, left + width - 3, top + height - 3, (ushort)color, OpenSHC::UI::Enums::RBERL_STRONG);
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TILED_FRAME) != 0
-            || (this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAMEUnk) != 0) {
+            || (this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAME) != 0) {
             // a frame of 24x24 tiles: corners and edges, the inside is left empty
             for (int y = 0; y < this->modalMenu.height; y += 24) {
                 int rowImage;

@@ -134,7 +134,7 @@ namespace UI {
                     color = DAT_MiniMapDefinedData.MinimapColorArray[isRGB565 + (random & 3) * 2];
                 } else if (logic & L_PEBBLES) {
                     color = DAT_MiniMapDefinedData.PebblesMinimapColors[isRGB565 + (random & 3) * 2];
-                } else if (logic2 & L2_STONES_OR_DRIVEN_SANDUnk) {
+                } else if (logic2 & L2_STONES_OR_DUNES) {
                     color = DAT_MiniMapDefinedData.StonesOrDrivenSandMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if (logic2 & L2_BEACH) {
                     color = DAT_MiniMapDefinedData.BeachMinimapColors[isRGB565 + (random & 3) * 2];

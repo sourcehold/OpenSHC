@@ -122,7 +122,7 @@ namespace Map {
                 this->buildings[buildingID].ffBuildingVariation
                     = DAT_BuildingDefinedData.GardenVariations[variationIndex];
                 variation = 15;
-            } else if (buildingType == BT_UNKNOWN1) {
+            } else if (buildingType == BT_RUINS) {
                 this->buildings[buildingID].ffBuildingVariation
                     = DAT_BuildingDefinedData.UnknownVariations[variationIndex];
                 variation = 15;
@@ -298,17 +298,17 @@ namespace Map {
             case BT_FIREBALLISTA:
             case BT_CATAPULT:
             case BT_TREBUCHET:
-            case BT_BATTERINGRAM:
-            case BT_SIEGETOWER:
+            case BT_SIEGE_TOWER:
+            case BT_BATTERING_RAM:
             case BT_SHIELD:
                 this->buildings[buildingID].renderColorPlayerID = playerID;
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                     DAT_UnitsState.relayTribeInstruction(this->DAT_DraggedTileCountVerified,
-                        OpenSHC::Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED, buildingID,
+                        OpenSHC::Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING, buildingID,
                         this->buildings[buildingID].uid, 0);
                 }
                 break;
-            case BT_UNKNOWN4:
+            case BT_TUNNEL_CONSTRUCTION:
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                     DAT_UnitsState.relayTribeInstruction(this->DAT_DraggedTileCountVerified, (UnitInstructionType)21,
                         buildingID, this->buildings[buildingID].uid, 0);

@@ -77,7 +77,7 @@ namespace Map {
                 uint const destinationFlags
                     = DAT_TileMapState.LogicLayer[DAT_UnitsState.units[unitID].destinationTilePosition];
                 if ((destinationFlags & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0
-                    && (destinationFlags & LogicHelpers::L_STOCKPILEUnk) == 0) {
+                    && (destinationFlags & LogicHelpers::L_STOCKPILE) == 0) {
                     DAT_UnitsState.units[unitID].gatePassageCountdown = 0;
                 } else if (DAT_BuildingDefinedData
                                .IsGateOrTowerArray[DAT_BuildingsState.buildings[destinationBuildingID].buildingType]) {

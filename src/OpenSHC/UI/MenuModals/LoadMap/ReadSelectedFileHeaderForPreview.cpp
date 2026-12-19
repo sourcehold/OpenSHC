@@ -48,7 +48,7 @@ namespace UI {
                     // ".msv"
                     strcat(fileName, S__MSV_005A7498);
                 }
-                DAT_ResourceManager.resolveResourceFileName(IO::FRT_UNKNOWN, fileName);
+                DAT_ResourceManager.resolveResourceFileName(IO::FRT_SAVES, fileName);
             } else {
                 // ".map"
                 strcat(fileName, S__MAP_005A2294);

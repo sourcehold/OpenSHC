@@ -520,7 +520,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
              */
             if ((lParam & 0x40000000U))
                 break;
-            if ((DAT_GameCore.currentMenuViewType == UI::Enums::MVT_UNKNOWN_26_CAMPAIGN_RELATEDUnk)
+            if ((DAT_GameCore.currentMenuViewType == UI::Enums::MVT_SCRIPTED_SEQUENCE)
                 || (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_INTRO_VIDEO)) {
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_GAME_START_ENTER_NAME, 0);
                 goto handledReturn;
@@ -551,7 +551,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 if (DAT_MenuModalComposition1.activeModalDialogID == UI::Enums::MMT_QUIT_DIALOG) {
                     if (DAT_MenuTextInputState.DAT_MenuOptionsActionParameter == 2000) {
                         DAT_GameSynchronyState.DAT_GameCommandParam0 = 1;
-                        DAT_GameSynchronyState.queueCommand(Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
+                        DAT_GameSynchronyState.queueCommand(Synchrony::GCT_START_SENDING_MAP_FILE);
                     }
                 } else if (DAT_MenuModalComposition1.activeModalDialogID == UI::Enums::MMT_IDENTITY_OPTIONS) {
                     UI::MenuItems::IdentityOptions::MenuItemActionHandler_IdentityOptions_Confirm(17);
@@ -666,7 +666,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             return result;
                         }
                         if ((DAT_GameCore.currentMenuViewType != UI::Enums::MVT_HISTORIC_MISSION_SELECT)
-                            && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECTUnk)) {
+                            && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECT)) {
                             if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_NEW_MAP_MAPTYPE) {
                                 DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
                                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_CUSTOM_SCENARIOS, 0);
@@ -688,14 +688,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                                 ;
                                 return result;
                             }
-                            if ((((((DAT_GameCore.currentMenuViewType != UI::Enums::MVT_UNUSED_SOME_MISSION_STARTUnk)
-                                       && (DAT_GameCore.currentMenuViewType
-                                           != UI::Enums::MVT_UNKNOWN_26_CAMPAIGN_RELATEDUnk))
-                                      && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_UNKNOWN_27_CAMPAIGNUnk))
+                            if ((((((DAT_GameCore.currentMenuViewType != UI::Enums::MVT_UNUSED_START_MISSION)
+                                       && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_SCRIPTED_SEQUENCE))
+                                      && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_CAMPAIGN_MAP_ENGLAND))
                                      && ((DAT_GameCore.currentMenuViewType != UI::Enums::MVT_SCENARIO_DESCRIPTION
                                          && (DAT_GameCore.currentMenuViewType
                                              != UI::Enums::MVT_MISSION_FINISHED_TRANSITION))))
-                                    && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_GAME_LOSTUnk))
+                                    && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_GAME_LOST))
                                 && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_EDIT_SCENARIO)) {
                                 if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_HISTORIC_CAMPAIGN_INTRO) {
                                     DAT_GameCore.switchToMenuView(UI::Enums::MVT_HISTORIC_MISSION_PICTURE, 0);
@@ -1445,7 +1444,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         case 'T':
             if ((DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY)
                 && (DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER)) {
-                UI::DisplayElements::ToggleDisplayElementUnlimited(UI::Enums::DEID_PLAYER_PING_Unk_19, 1);
+                UI::DisplayElements::ToggleDisplayElementUnlimited(UI::Enums::DEID_PLAYER_PING, 1);
             }
             break;
         case 'E':
@@ -1628,7 +1627,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     DAT_AICState.setTriggerForAITauntResponse();
                 }
             } else if (((wParam <= VK_F1)
-                           && (((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                           && (((DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP
                                     && (DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_JUST_BUILD))
                                && (_fkeyIngameMenuCheck = DAT_GameCore.getAreWeInAInGameMenu(), _fkeyIngameMenuCheck))))
                 && (!DAT_ModifierKeyState.shift)) {

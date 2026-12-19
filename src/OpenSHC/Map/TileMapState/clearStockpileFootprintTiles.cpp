@@ -10,9 +10,9 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
-    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_INNERUnk;
+    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_INNER;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FAF70
     void TileMapState::clearStockpileFootprintTiles(int x, int y)
@@ -22,12 +22,12 @@ namespace Map {
                 = DAT_ViewportRenderState.translationMatrix[y + DAT_TerrainDefinedData.StockpilePathableOffsets[i].y]
                       .addXgetTile
                 + x + DAT_TerrainDefinedData.StockpilePathableOffsets[i].x;
-            this->LogicLayer[tile] &= ~(L_STOCKPILEUnk | L_WALL_OR_GATEHOUSE);
+            this->LogicLayer[tile] &= ~(L_STOCKPILE | L_WALL_OR_GATEHOUSE);
             this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
             if (DAT_BuildingsState.buildings[this->AlphaGFXLayer[tile]].noRubble == 0) {
                 this->BuildingWasLayer[tile] = 0;
             } else {
-                this->MiscDisplayLayer[tile] |= MD_RUBBLE_INNERUnk;
+                this->MiscDisplayLayer[tile] |= MD_RUBBLE_INNER;
             }
             this->AlphaGFXLayer[tile] = 0;
         }

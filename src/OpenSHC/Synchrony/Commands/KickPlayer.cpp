@@ -43,8 +43,8 @@ namespace Synchrony {
             // "insult1.wav"
             DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_GFX_SPEECH, s_insult1_wav_005a6e14);
             DAT_SoundSystemState.playSoundOnSpeechStream1(DAT_ResourceManager.getFileNameOfCurrentActiveResource(),
-                OpenSHC::Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | OpenSHC::Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_2
-                    | OpenSHC::Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_1 | 1);
+                OpenSHC::Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | OpenSHC::Audio::MSS::FLAG_SOUND_INTERRUPT_CURRENT
+                    | OpenSHC::Audio::MSS::FLAG_SOUND_LOWER_MUSIC_VOLUME | 1);
             DAT_GameSynchronyState.kickedAtTime = timeGetTime();
             DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
             DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;

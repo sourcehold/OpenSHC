@@ -24,7 +24,7 @@ namespace Map {
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
         using OpenSHC::Map::Location::Point8ShortXY;
         using OpenSHC::Map::LogicHelpers::L_CRENEL;
-        using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+        using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
         using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
         using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
@@ -125,7 +125,7 @@ namespace Map {
                                 + tileX;
                             // an enemy wall, tower, gatehouse or crenel
                             if ((DAT_TileMapState.LogicLayer[wallTile] & (L_WALL_OR_GATEHOUSE | L_CRENEL)) != 0
-                                && (DAT_TileMapState.LogicLayer[wallTile] & L_CRENEL_VARIATIONUnk) == 0
+                                && (DAT_TileMapState.LogicLayer[wallTile] & L_CRENEL_MERLON) == 0
                                 && (DAT_TileMapState.WallOwnerLayer[wallTile] & WO_OWNER_MASK) + 1 != playerID) {
                                 if (wallTile != 0) {
                                     *pDestination = wallTile;

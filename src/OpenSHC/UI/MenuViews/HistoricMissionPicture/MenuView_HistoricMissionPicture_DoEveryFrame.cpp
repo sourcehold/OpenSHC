@@ -25,7 +25,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004DB600
             void MenuView_HistoricMissionPicture_DoEveryFrame()
             {
-                if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SFX_1Unk)) {
+                if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SFX_1)) {
                     DAT_SFXState.playNextAmbientSoundOnSfxStream1(Audio::SFX::ASFXT_WIND_0);
                 }
                 if (DAT_MouseState.leftClickStart != 0) {

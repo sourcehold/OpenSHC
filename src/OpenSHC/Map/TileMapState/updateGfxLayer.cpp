@@ -67,14 +67,14 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_HIGH;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_MEDIUM;
     using OpenSHC::Map::LogicHelpers::L2_SCRUB;
-    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DUNES;
     using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_BOULDERS;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
-    using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+    using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
     using OpenSHC::Map::LogicHelpers::L_DEFAULT_EARTH_OR_TEXTURE;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_APPLE;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_DAIRY;
@@ -92,19 +92,19 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_ROCKY;
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     using OpenSHC::Game::GameMode2;
     using OpenSHC::Map::LogicHelpers::MD_BATCHED_SPRITES;
     using OpenSHC::Map::LogicHelpers::MD_PILLAR_Y_OFFSETUnk;
-    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_EDGEUnk;
+    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_EDGE;
     using OpenSHC::Map::LogicHelpers::MD_SEA_CLIFF;
     using OpenSHC::Map::LogicHelpers::MD_SEA_EDGES;
     using OpenSHC::Map::LogicHelpers::MD_SEA_SHORE;
     using OpenSHC::Map::LogicHelpers::MD_SEA_SHORE_EDGE;
     using OpenSHC::Map::LogicHelpers::MD_SEA_UNNAMED_0x80;
-    using OpenSHC::Map::LogicHelpers::WO_DAMAGED_WALL_GFXUnk;
+    using OpenSHC::Map::LogicHelpers::WO_DAMAGED_WALL_GFX;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00509180
     void TileMapState::updateGfxLayer()
@@ -277,11 +277,11 @@ namespace Map {
                                 case OpenSHC::Map::Buildings::BT_TOWER3:
                                 case OpenSHC::Map::Buildings::BT_TOWER4:
                                 case OpenSHC::Map::Buildings::BT_TOWER5:
-                                case OpenSHC::Map::Buildings::BT_UNKNOWN7:
+                                case OpenSHC::Map::Buildings::BT_WALL:
                                 case OpenSHC::Map::Buildings::BT_OUTPOST_EUROPEAN:
                                     buildingWasOffsetOld = 12;
                                 }
-                                if ((this->MiscDisplayLayer[this->scanTile] & MD_RUBBLE_EDGEUnk) != 0) {
+                                if ((this->MiscDisplayLayer[this->scanTile] & MD_RUBBLE_EDGE) != 0) {
                                     this->GfxLayer[this->scanTile] = GMFirstPictureIndex[149]
                                         + (buildingWasOffsetOld + 1) + (this->RandomLayer[this->scanTile] & 7) - 1;
                                 } else {
@@ -300,14 +300,14 @@ namespace Map {
                                         != FALSE) {
                                         if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH
                                             || this->mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
-                                            if ((this->LogicLayer[this->scanTile] & L_CRENEL_VARIATIONUnk) != 0) {
+                                            if ((this->LogicLayer[this->scanTile] & L_CRENEL_MERLON) != 0) {
                                                 this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 124
                                                     + (this->RandomLayer[this->scanTile] & 3);
                                             } else {
                                                 this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 116
                                                     + (this->RandomLayer[this->scanTile] & 3);
                                             }
-                                        } else if ((this->LogicLayer[this->scanTile] & L_CRENEL_VARIATIONUnk) != 0) {
+                                        } else if ((this->LogicLayer[this->scanTile] & L_CRENEL_MERLON) != 0) {
                                             this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 120
                                                 + (this->RandomLayer[this->scanTile] & 3);
                                         } else {
@@ -319,14 +319,14 @@ namespace Map {
                                         != FALSE) {
                                         if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH
                                             || this->mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
-                                            if ((this->LogicLayer[this->scanTile] & L_CRENEL_VARIATIONUnk) != 0) {
+                                            if ((this->LogicLayer[this->scanTile] & L_CRENEL_MERLON) != 0) {
                                                 this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 120
                                                     + (this->RandomLayer[this->scanTile] & 3);
                                             } else {
                                                 this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 112
                                                     + (this->RandomLayer[this->scanTile] & 3);
                                             }
-                                        } else if ((this->LogicLayer[this->scanTile] & L_CRENEL_VARIATIONUnk) != 0) {
+                                        } else if ((this->LogicLayer[this->scanTile] & L_CRENEL_MERLON) != 0) {
                                             this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 124
                                                 + (this->RandomLayer[this->scanTile] & 3);
                                         } else {
@@ -345,7 +345,7 @@ namespace Map {
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
                                             this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 131;
                                         }
-                                        this->LogicLayer[this->scanTile] |= L_CRENEL_VARIATIONUnk;
+                                        this->LogicLayer[this->scanTile] |= L_CRENEL_MERLON;
                                     } else if (this->isWallCornerForDiagonalDirection(
                                                    this->scanTile, this->scanTileY, 3)
                                         != FALSE) {
@@ -358,7 +358,7 @@ namespace Map {
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
                                             this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 128;
                                         }
-                                        this->LogicLayer[this->scanTile] |= L_CRENEL_VARIATIONUnk;
+                                        this->LogicLayer[this->scanTile] |= L_CRENEL_MERLON;
                                     } else if (this->isWallCornerForDiagonalDirection(
                                                    this->scanTile, this->scanTileY, 5)
                                         != FALSE) {
@@ -371,7 +371,7 @@ namespace Map {
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
                                             this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 129;
                                         }
-                                        this->LogicLayer[this->scanTile] |= L_CRENEL_VARIATIONUnk;
+                                        this->LogicLayer[this->scanTile] |= L_CRENEL_MERLON;
                                     } else if (this->isWallCornerForDiagonalDirection(
                                                    this->scanTile, this->scanTileY, 7)
                                         != FALSE) {
@@ -384,10 +384,10 @@ namespace Map {
                                         } else if (this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
                                             this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 130;
                                         }
-                                        this->LogicLayer[this->scanTile] |= L_CRENEL_VARIATIONUnk;
+                                        this->LogicLayer[this->scanTile] |= L_CRENEL_MERLON;
                                     } else {
                                         this->GfxLayer[this->scanTile] = GMFirstPictureIndex[12] + 132;
-                                        this->LogicLayer[this->scanTile] |= L_CRENEL_VARIATIONUnk;
+                                        this->LogicLayer[this->scanTile] |= L_CRENEL_MERLON;
                                     }
                                 } else if ((this->LogicLayer[this->scanTile] & L_STAIRS) != 0) {
                                     if (this->hasHigherNeighborWithStairs(this->scanTile, this->scanTileY, 0)
@@ -436,10 +436,10 @@ namespace Map {
                                                | L_MARSH | L_OIL))
                                 == 0) {
                                 cornerMain = WCT_NONE;
-                                this->WallOwnerLayer[this->scanTile] &= ~WO_DAMAGED_WALL_GFXUnk;
+                                this->WallOwnerLayer[this->scanTile] &= ~WO_DAMAGED_WALL_GFX;
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(wall, L_WALL_OR_GATEHOUSE)
                                 wallNeighboursIndex = this->bitFlag;
-                                MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(m1, L_STOCKPILEUnk)
+                                MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(m1, L_STOCKPILE)
                                 wallNeighboursIndex = ~this->bitFlag & wallNeighboursIndex;
                                 if (wallNeighboursIndex != 0) {
                                     cornerBitsVal = wallNeighboursIndex & NM_CARDINALS;
@@ -541,7 +541,7 @@ namespace Map {
                                                     && (DAT_TileMapState.LogicLayer[diagonalTileTmp]
                                                            & L_WALL_OR_GATEHOUSE)
                                                         != 0)) {
-                                                this->WallOwnerLayer[this->scanTile] |= WO_DAMAGED_WALL_GFXUnk;
+                                                this->WallOwnerLayer[this->scanTile] |= WO_DAMAGED_WALL_GFX;
                                             }
                                         }
                                     }
@@ -1114,15 +1114,13 @@ namespace Map {
                                             - 1;
                                     }
                                 }
-                                if ((this->Logic2Layer[this->scanTile] & (L2_OASIS_GRASS | L2_STONES_OR_DRIVEN_SANDUnk))
-                                    != 0) {
+                                if ((this->Logic2Layer[this->scanTile] & (L2_OASIS_GRASS | L2_STONES_OR_DUNES)) != 0) {
                                     this->GfxLayer[this->scanTile] = GMFirstPictureIndex[5] + 764;
                                 } else if ((this->Logic2Layer[this->scanTile] & (L2_PLATEAU_HIGH | L2_THICK_SCRUB))
                                     != 0) {
                                     MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(riv5, L_SEA)
                                     riverMaskA = this->bitFlag;
-                                    MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_8(
-                                        riv6, L2_OASIS_GRASS OR L2_STONES_OR_DRIVEN_SANDUnk)
+                                    MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_8(riv6, L2_OASIS_GRASS OR L2_STONES_OR_DUNES)
                                     this->bitFlag |= riverMaskA;
                                     bankDirection = -1;
                                     if (this->bitFlag != 0) {
@@ -1345,7 +1343,7 @@ namespace Map {
                                     }
                                 }
                             } else if ((this->LogicLayer[this->scanTile] & L_PLAIN2_AND_PITCH) != 0) {
-                                this->MiscDisplayLayer[this->scanTile] &= ~MD_RUBBLE_EDGEUnk;
+                                this->MiscDisplayLayer[this->scanTile] &= ~MD_RUBBLE_EDGE;
                                 ditchIDCur = this->getPitchDitchIDForTile(this->scanTile);
                                 if (ditchIDCur != 0) {
                                     if (this->pitchDitches[ditchIDCur].state < 2
@@ -1367,7 +1365,7 @@ namespace Map {
                                     this->MiscDisplayLayer[this->scanTile] |= MD_PILLAR_Y_OFFSETUnk;
                                     this->GfxLayer[this->scanTile]
                                         = (this->pitchDitches[ditchIDCur].rng & 7) + GMFirstPictureIndex[140];
-                                    this->MiscDisplayLayer[this->scanTile] |= MD_RUBBLE_EDGEUnk;
+                                    this->MiscDisplayLayer[this->scanTile] |= MD_RUBBLE_EDGE;
                                     if ((this->MiscDisplayLayer[this->scanTile] & MD_SEA_UNNAMED_0x80) != 0) {
                                         goto wallAlpha;
                                     }
@@ -1388,8 +1386,8 @@ namespace Map {
                                 case OpenSHC::Map::Buildings::BT_FIREBALLISTA:
                                 case OpenSHC::Map::Buildings::BT_CATAPULT:
                                 case OpenSHC::Map::Buildings::BT_TREBUCHET:
-                                case OpenSHC::Map::Buildings::BT_BATTERINGRAM:
-                                case OpenSHC::Map::Buildings::BT_SIEGETOWER:
+                                case OpenSHC::Map::Buildings::BT_SIEGE_TOWER:
+                                case OpenSHC::Map::Buildings::BT_BATTERING_RAM:
                                 case OpenSHC::Map::Buildings::BT_SHIELD:
                                     if (rampRotation == 0) {
                                         heightPicture_ = (this->HeightLayer[this->scanTile] / 8 - 1) * 64 + 1;
@@ -1614,7 +1612,7 @@ namespace Map {
                                     == 0
                                 || (this->LogicLayer[this->scanTile] & L_FARM_FIELD_APPLE) != 0) {
                                 alphaBaseCur = 0;
-                                if ((this->WallOwnerLayer[this->scanTile] & WO_DAMAGED_WALL_GFXUnk) != 0) {
+                                if ((this->WallOwnerLayer[this->scanTile] & WO_DAMAGED_WALL_GFX) != 0) {
                                     alphaBaseCur = 45;
                                 }
                                 if ((this->MiscDisplayLayer[this->scanTile] & MD_SEA_UNNAMED_0x80) != 0) {

@@ -44,7 +44,7 @@ namespace UI {
                 int const index = *(int*)&item->textMessageLookupIndex & indexMask;
                 // each case stores and returns on its own: a shared store after a break loses the match
                 switch (DAT_RenderingDefinedData.TextMessageLookupTable[index].messageType) {
-                case TMBLLSTE_UNKNOWN_0:
+                case TMBLLSTE_NONE:
                     return;
                 case TMBLLSTE_BUTTON_TEXT:
                     if (DAT_GameCore.settingBubbleHelp) {
@@ -55,7 +55,7 @@ namespace UI {
                     }
                     this->tooltipState = 0;
                     return;
-                case TMBLLSTE_UNKNOWN_13:
+                case TMBLLSTE_MULTILINE_BUTTON_TEXT:
                     if (DAT_GameCore.settingBubbleHelp) {
                         DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(13,
                             DAT_RenderingDefinedData.TextMessageLookupTable[index].textGroupIndex,
@@ -64,7 +64,7 @@ namespace UI {
                     }
                     this->tooltipState = 0;
                     return;
-                case TMBLLSTE_UNKNOWN_7:
+                case TMBLLSTE_MENU_DESCRIPTION_TEXT:
                     DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(7,
                         DAT_RenderingDefinedData.TextMessageLookupTable[index].textGroupIndex,
                         DAT_RenderingDefinedData.TextMessageLookupTable[index].textIndexInGroup,
@@ -115,14 +115,14 @@ namespace UI {
                         -1);
                     this->tooltipState = 0;
                     return;
-                case TMBLLSTE_UNKNOWN_12:
+                case TMBLLSTE_MERCENARY_UNIT_TEXT:
                     DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(12,
                         DAT_RenderingDefinedData.TextMessageLookupTable[index].textGroupIndex,
                         DAT_RenderingDefinedData.TextMessageLookupTable[index].textIndexInGroup,
                         DAT_RenderingDefinedData.TextMessageLookupTable[index].associatedType.buildingType, 50, -1);
                     this->tooltipState = 0;
                     return;
-                case TMBLLSTE_UNKNOWN_8:
+                case TMBLLSTE_REPAIR_COST_TEXT:
                     if (DAT_GameCore.settingBubbleHelp) {
                         DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(8,
                             DAT_RenderingDefinedData.TextMessageLookupTable[index].textGroupIndex,
@@ -131,7 +131,7 @@ namespace UI {
                     }
                     this->tooltipState = 0;
                     return;
-                case TMBLLSTE_UNKNOWN_10:
+                case TMBLLSTE_SELECTION_SLOT_TEXT:
                     if (DAT_GameCore.settingBubbleHelp) {
                         DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(10,
                             DAT_RenderingDefinedData.TextMessageLookupTable[index].textGroupIndex,
@@ -140,7 +140,7 @@ namespace UI {
                     }
                     this->tooltipState = 0;
                     return;
-                case TMBLLSTE_UNKNOWN_11:
+                case TMBLLSTE_GUILD_AND_MONK_UNIT_TEXT:
                     if (DAT_GameCore.settingBubbleHelp) {
                         DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(11,
                             DAT_RenderingDefinedData.TextMessageLookupTable[index].textGroupIndex,
@@ -193,7 +193,7 @@ namespace UI {
                         int const width = DAT_TextManagerObject.computeTextWidth(text, 17);
                         // hoverTextX in both branches (one store before the test: quick_diff 0.9559 -> 0.9046)
                         if (DAT_GameCore.currentMenuViewType != MVT_MISSION_FINISHED_TRANSITION
-                            && DAT_GameCore.currentMenuViewType != MVT_GAME_LOSTUnk) {
+                            && DAT_GameCore.currentMenuViewType != MVT_GAME_LOST) {
                             this->hoverTextX = DAT_MouseState.screenSpaceX - width / 2 + 8;
                             this->hoverTextY = DAT_MouseState.screenSpaceY - 68;
                         } else {

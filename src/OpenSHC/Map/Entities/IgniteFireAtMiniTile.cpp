@@ -66,8 +66,8 @@ namespace Map {
             uint const entityID = DAT_EntityState.spawnProjectileEntity(
                 0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0, Map::Entities::ET_FIRE, 0);
             if (two >= 3 && !(DAT_TileMapState.RandomLayer[tile] & 3)) {
-                DAT_EntityState.spawnProjectileEntity(0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0,
-                    Map::Entities::EntityTypeInt__ET_EXPLOSION, 0);
+                DAT_EntityState.spawnProjectileEntity(
+                    0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0, Map::Entities::ET_EXPLOSION, 0);
             }
             if (entityID) {
                 DAT_EntityState.entityArray[entityID].fireStrength = (short)two;

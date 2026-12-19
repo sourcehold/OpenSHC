@@ -30,7 +30,7 @@ namespace Map {
         DAT_UnitsState.units[unitID].isSelectable_OR_matchTime = 0;
         DAT_UnitsState.units[unitID].calculatedOwnerPlayerIndex = 0;
         UnitStateShort const state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic;
-        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
+        if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
             DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown--;
             if ((char)DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown < 22) {
                 DAT_UnitsState.units[unitID].destinationNeeded
@@ -100,7 +100,7 @@ namespace Map {
             }
             return;
         }
-        DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+        DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
         DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
     }
 

@@ -9,7 +9,7 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L2_OASIS_GRASS;
-    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DUNES;
     using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
     using OpenSHC::Map::LogicHelpers::L_RIVER;
 
@@ -34,7 +34,7 @@ namespace Map {
             if ((this->LogicLayer[neighbour] & L_RIVER) == 0) {
                 continue;
             }
-            if ((this->Logic2Layer[neighbour] & (L2_OASIS_GRASS | L2_STONES_OR_DRIVEN_SANDUnk)) == 0) {
+            if ((this->Logic2Layer[neighbour] & (L2_OASIS_GRASS | L2_STONES_OR_DUNES)) == 0) {
                 continue;
             }
             if (this->HeightLayer[neighbour] < height) {

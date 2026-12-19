@@ -24,7 +24,7 @@ namespace UI {
             if ((DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY)
                 || (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER)) {
                 OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
-                    OpenSHC::UI::Enums::DEID_PLAYER_PING_Unk_19, 0);
+                    OpenSHC::UI::Enums::DEID_PLAYER_PING, 0);
                 return;
             }
             // the original calls timeGetTime here and drops the result

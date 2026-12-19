@@ -70,8 +70,8 @@ namespace Map {
             this->initializeSeagullMovementVector(seagullID, this->seagullArray[seagullID].x,
                 this->seagullArray[seagullID].y, this->seagullArray[seagullID].x_3, this->seagullArray[seagullID].y_3);
             this->seagullArray[seagullID].pathStepDelay = 5;
-            this->seagullArray[seagullID].entityID = this->spawnProjectileEntity(
-                seagullID, 0, 0, x, y, 250, x + offsetX, y + offsetY, 250, ET_SEAGULLUnk, 0);
+            this->seagullArray[seagullID].entityID
+                = this->spawnProjectileEntity(seagullID, 0, 0, x, y, 250, x + offsetX, y + offsetY, 250, ET_SEAGULL, 0);
             this->seagullArray[seagullID].entityUID = this->entityArray[this->seagullArray[seagullID].entityID].uid;
             this->seagullArray[seagullID].randomNumber = SEC_RNG.currentNumber2;
             SEC_RNG.nextRandomNumber2();

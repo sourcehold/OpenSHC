@@ -59,7 +59,7 @@ namespace UI {
             case 3:
                 // castle builder; the tail in each case (one copy after the switch: quick_diff 0.9500 -> 0.7756)
                 DAT_GameCore.missionNumber1to20 = 0;
-                DAT_GameCore.gameMode_2 = OpenSHC::Game::GM_BUILDERUnk;
+                DAT_GameCore.gameMode_2 = OpenSHC::Game::GM_CUSTOM_MAP;
                 DAT_GameCore.xbowProducible_logic = 1;
                 DAT_GameCore.pikeProducible_logic = 1;
                 DAT_GameCore.swordProducible_logic = 1;
@@ -133,7 +133,7 @@ namespace UI {
                 DAT_GameSynchronyState.currentPlayerSlotID = 0;
                 DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
                 DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_MAIN_MENU_OPTIONS);
-                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x101);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_KEY);
                 return;
             case 5:
                 // quit

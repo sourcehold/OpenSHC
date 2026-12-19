@@ -39,7 +39,7 @@ namespace UI {
         DAT_ButtonY = this->menuPointer->yPosition + this->position.position.y;
         DAT_ButtonW = this->itemWidth;
         DAT_ButtonH = this->itemHeight;
-        // the low 23 bits are the index (the same mask as MIT_MENU_ITEM_TYPE_ID_PARTUnk)
+        // the low 23 bits are the index (the same mask as MIT_MENU_ITEM_TYPE_ID_MASK)
         int const gmDataIndexMask = 0x7fffff;
         DAT_CurrentButtonGmDataIndex = this->firstItemTypeData.gmDataIndex & gmDataIndexMask;
         DAT_ButtonCurrentlyInteracting = this->clicked | this->hovering;
@@ -90,8 +90,8 @@ namespace UI {
             BOOLEnum isDragged = FALSE;
             int thumbPos = 0;
             int length = this->itemWidth;
-            if ((this->menuItemType & OpenSHC::UI::Enums::MIT_MENU_ITEM_TYPE_ID_PARTUnk)
-                == OpenSHC::UI::Enums::MIT_SCROLLBARUnk) {
+            if ((this->menuItemType & OpenSHC::UI::Enums::MIT_MENU_ITEM_TYPE_ID_MASK)
+                == OpenSHC::UI::Enums::MIT_SCROLLBAR) {
                 length = this->itemHeight;
             }
             int thumbLength = length;
@@ -117,7 +117,7 @@ namespace UI {
             }
             (*this->menuItemRenderFunction.slider)(this->callbackParameter.parameter, thumbPos,
                 this->secondItemTypeData.scrollbarOrSliderState.currentValue, thumbLength, isDragged);
-        } else if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_SIMPLE_RENDERUnk) {
+        } else if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_SIMPLE_RENDER) {
             (*this->menuItemRenderFunction.simple)(this->callbackParameter.parameter);
         } else if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_GM_DATA_IMAGE) {
             (*this->menuItemRenderFunction.gmDataImage)(this->callbackParameter.parameter);

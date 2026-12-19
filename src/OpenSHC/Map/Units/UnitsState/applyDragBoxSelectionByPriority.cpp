@@ -54,7 +54,7 @@ namespace Map {
                     || this->units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime == 0
                     || this->units[DAT_CurrentUnitSlotID].isHidden
                     || this->units[DAT_CurrentUnitSlotID].state.generic
-                        == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO
+                        == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT
                     || (this->units[DAT_CurrentUnitSlotID].drawX == 0 && this->units[DAT_CurrentUnitSlotID].drawY == 0)
                     || this->units[DAT_CurrentUnitSlotID].drawX + this->units[DAT_CurrentUnitSlotID].drawXOffset
                         >= _boxRight
@@ -123,7 +123,7 @@ namespace Map {
                     || this->units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime == 0
                     || this->units[DAT_CurrentUnitSlotID].isHidden
                     || this->units[DAT_CurrentUnitSlotID].state.generic
-                        == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO
+                        == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT
                     || (this->units[DAT_CurrentUnitSlotID].drawX == 0 && this->units[DAT_CurrentUnitSlotID].drawY == 0)
                     || this->units[DAT_CurrentUnitSlotID].drawX + this->units[DAT_CurrentUnitSlotID].drawXOffset
                         >= _boxRight

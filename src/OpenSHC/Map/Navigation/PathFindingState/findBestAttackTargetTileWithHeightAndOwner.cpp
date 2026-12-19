@@ -87,8 +87,8 @@ namespace Map {
                     zoneDistance = 1;
                 }
                 int buildingID;
-                if ((logic & L_STOCKPILEUnk) == 0) {
-                    if ((logic & (L_WALL_OR_GATEHOUSE | L_UNKNOWN_WALL_RELATED)) != 0 && zoneDistance != 0
+                if ((logic & L_STOCKPILE) == 0) {
+                    if ((logic & (L_WALL_OR_GATEHOUSE | L_LOW_WALL)) != 0 && zoneDistance != 0
                         && zoneDistance < maxZoneDistance) {
                         // enemy wall: scored by its height above the default terrain
                         if ((DAT_TileMapState.WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 == targetPlayerID

@@ -169,7 +169,7 @@ namespace Rendering {
                 & (Map::LogicHelpers::L_WALL_OR_GATEHOUSE | Map::LogicHelpers::L_CRENEL
                     | Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                 != 0
-            && (DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_STOCKPILEUnk) == 0) {
+            && (DAT_TileMapState.LogicLayer[foundTile] & Map::LogicHelpers::L_STOCKPILE) == 0) {
             this->viewportState.isCursorOnWallOrKeep = 1;
         }
         this->viewportState.cursorTile = foundTile;

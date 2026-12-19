@@ -199,7 +199,7 @@ namespace Map {
                 if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
                     && DAT_UnitsState.units[unitID].dying == 0 && DAT_UnitsState.units[unitID].usingTeleport == 0
                     && DAT_UnitsState.units[unitID].isRopeClimbing == 0
-                    && DAT_UnitsState.units[unitID].state.generic != Map::Units::States::US_UNKNOWN_207
+                    && DAT_UnitsState.units[unitID].state.generic != Map::Units::States::US_CHASE_PREY
                     && DAT_UnitsState.units[unitID].rallyRelatedFlag == 0
                     && DAT_UnitsState.units[unitID].moveRelatedFlag != 1 && DAT_UnitsState.units[unitID].isMovable != 0
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TREBUCHET
@@ -291,7 +291,7 @@ namespace Map {
                     && DAT_UnitsState.units[unitID].isRopeClimbing == 0
                     // state kept from the test: a local declared before the if or in the body costs 0.1
                     && (unitState = DAT_UnitsState.units[unitID].state.generic,
-                        unitState != Map::Units::States::US_UNKNOWN_207)
+                        unitState != Map::Units::States::US_CHASE_PREY)
                     && DAT_UnitsState.units[unitID].rallyRelatedFlag == 0
                     && DAT_UnitsState.units[unitID].moveRelatedFlag != 1 && DAT_UnitsState.units[unitID].isMovable != 0
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TREBUCHET
@@ -385,7 +385,7 @@ namespace Map {
                 if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
                     && DAT_UnitsState.units[unitID].dying == 0 && DAT_UnitsState.units[unitID].usingTeleport == 0
                     && DAT_UnitsState.units[unitID].isRopeClimbing == 0
-                    && DAT_UnitsState.units[unitID].state.generic != Map::Units::States::US_UNKNOWN_207
+                    && DAT_UnitsState.units[unitID].state.generic != Map::Units::States::US_CHASE_PREY
                     && DAT_UnitsState.units[unitID].rallyRelatedFlag == 0
                     && DAT_UnitsState.units[unitID].moveRelatedFlag != 1 && DAT_UnitsState.units[unitID].isMovable != 0
                     && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_S_TREBUCHET
@@ -434,7 +434,7 @@ namespace Map {
                     DAT_UnitsState.units[unitID].moveInstructionSpeedDelayTracker = 0;
                     DAT_UnitsState.units[unitID].moveDelay = 0;
                     DAT_UnitsState.units[unitID].horseArcherShootingVariation = 0;
-                    DAT_UnitsState.units[unitID].targetingType = Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                    DAT_UnitsState.units[unitID].targetingType = Map::Units::UIT_NO_TARGET;
                 }
             }
             return 1;

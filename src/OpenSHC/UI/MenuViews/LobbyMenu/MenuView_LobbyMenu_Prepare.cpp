@@ -85,7 +85,7 @@ namespace UI {
             DAT_MenuHandlerState.x = borderWidth;
             DAT_MenuHandlerState.y = borderHeight;
             DAT_UserTextHandlerState.allowUserTextInput = 0;
-            DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_UNKNOWN);
+            DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_CHAT_MESSAGE);
             DAT_UserTextHandlerState.clearTextAndCursor();
             INT_00b960fc = timeGetTime();
             INT_00b95f6c = 0;

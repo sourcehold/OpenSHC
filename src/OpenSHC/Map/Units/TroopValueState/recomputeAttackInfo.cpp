@@ -231,7 +231,7 @@ namespace Map {
                     if ((!_buildingID)
                         || (DAT_BuildingsState.buildings[(short)_buildingID].owner != attackedPlayerID)) {
                         if (!(_logic & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL))
-                            || (_logic & LogicHelpers::L_STOCKPILEUnk)) {
+                            || (_logic & LogicHelpers::L_STOCKPILE)) {
                             if ((_logic & LogicHelpers::L_MOAT)
                                 && 0 < DAT_TileMapState.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]) {
                                 _tileDefaultHeight = DAT_TileMapState.DefaultHeightLayer[_tile];
@@ -416,7 +416,7 @@ namespace Map {
                                 }
                             }
                             DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].hack1++;
-                            if (!(_logic & LogicHelpers::L_CRENEL_VARIATIONUnk)) {
+                            if (!(_logic & LogicHelpers::L_CRENEL_MERLON)) {
                                 _directionStep = (int)(char)DAT_TileMapState.AIZoneLayer[_tile];
                                 DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].scale1++;
                                 if ((_directionStep) && (_directionStep < DAT_TroopValueState.attackInfo.scaleZone)) {

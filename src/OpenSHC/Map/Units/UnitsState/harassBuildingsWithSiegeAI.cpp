@@ -31,7 +31,7 @@ namespace Map {
         BOOLEnum UnitsState::harassBuildingsWithSiegeAI(int unitID)
         {
             int _playerID = this->units[unitID].owner;
-            int _siegeKind = OpenSHC::Map::Entities::ET_UNKNOWN;
+            int _siegeKind = OpenSHC::Map::Entities::ET_NONE;
             int _searchRange = 200;
             BOOLEnum _isFireBallista = FALSE;
             switch (this->units[unitID].unitType) {
@@ -91,7 +91,7 @@ namespace Map {
                     _shootAtZ
                         = DAT_BuildingsState.buildings[this->units[unitID].targetID_OR_targetBuildingID].terrainHeight;
                 } else {
-                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                     return FALSE;
                 }
             } else if (this->units[unitID].targetSearchCooldown > 0

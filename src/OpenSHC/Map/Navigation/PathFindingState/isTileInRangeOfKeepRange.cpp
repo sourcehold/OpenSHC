@@ -42,7 +42,7 @@ namespace Map {
                     }
                 }
             }
-            DAT_TileMapState.buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_18;
+            DAT_TileMapState.buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_FAR_FROM_CASTLE;
             return TRUE;
         }
 

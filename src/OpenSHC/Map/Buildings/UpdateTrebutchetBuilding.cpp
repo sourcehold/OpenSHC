@@ -89,7 +89,7 @@ namespace Map {
                 int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
                 int const y = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[position][1]
                     + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y;
-                DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 DAT_UnitsState.units[workerID].disappearFadeAlphaCountdown = 32;
                 DAT_UnitsState.units[workerID].engineerManningSiegeStateRef_checkType = 254;
                 DAT_UnitsState.units[workerID].cachedState = 0;

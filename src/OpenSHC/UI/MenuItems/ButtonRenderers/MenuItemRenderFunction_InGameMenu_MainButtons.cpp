@@ -78,7 +78,7 @@ namespace UI {
                     } else if ((DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                                    && (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL
                                        || (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CAMPAIGN_MISSION
-                                           && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_BUILDERUnk)))
+                                           && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CUSTOM_MAP)))
                         || (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                             && (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
                                 || (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CAMPAIGN_MISSION
@@ -156,7 +156,8 @@ namespace UI {
                 }
                 // the build menu's buttons: without a keep and a granary (or in the stocks tab) they are drawn greyed
                 if (button == -90 || button == -91
-                    || (button >= OpenSHC::UI::Enums::BMTT_CASTLE && button <= OpenSHC::UI::Enums::BMTT_UNKNOWN_49)) {
+                    || (button >= OpenSHC::UI::Enums::BMTT_CASTLE
+                        && button <= OpenSHC::UI::Enums::BMTT_GRANARY_PLACEMENT)) {
                     if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                         if (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS) {

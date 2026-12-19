@@ -28,9 +28,9 @@ namespace Map {
         case OpenSHC::Map::M_MAPPER_GARDEN11:
         case OpenSHC::Map::M_MAPPER_GARDEN12:
         case OpenSHC::Map::M_MAPPER_OIL_SMELTER:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_258:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_259:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_260:
+        case OpenSHC::Map::M_MAPPER_RUINS11:
+        case OpenSHC::Map::M_MAPPER_RUINS12:
+        case OpenSHC::Map::M_MAPPER_RUINS13:
         case OpenSHC::Map::M_MAPPER_WATERPOT:
             return 4;
         case OpenSHC::Map::M_MAPPER_STORES:
@@ -102,10 +102,10 @@ namespace Map {
         case OpenSHC::Map::M_MAPPER_CAMP_FIRE:
         case OpenSHC::Map::M_MAPPER_KILLING_PIT:
         case OpenSHC::Map::M_MAPPER_PITCH_DITCH:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_248:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_249:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_250:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_251:
+        case OpenSHC::Map::M_MAPPER_RUINS1:
+        case OpenSHC::Map::M_MAPPER_RUINS2:
+        case OpenSHC::Map::M_MAPPER_RUINS3:
+        case OpenSHC::Map::M_MAPPER_RUINS4:
         case OpenSHC::Map::M_MAPPER_SHRINE5:
             return 1;
         case OpenSHC::Map::M_MAPPER_KEEP3:
@@ -135,12 +135,12 @@ namespace Map {
         case OpenSHC::Map::M_MAPPER_GARDEN5:
         case OpenSHC::Map::M_MAPPER_GARDEN6:
         case OpenSHC::Map::M_MAPPER_GALLOWS:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_252:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_253:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_254:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_255:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_256:
-        case OpenSHC::Map::M_MAPPER_UNKNOWN_257:
+        case OpenSHC::Map::M_MAPPER_RUINS5:
+        case OpenSHC::Map::M_MAPPER_RUINS6:
+        case OpenSHC::Map::M_MAPPER_RUINS7:
+        case OpenSHC::Map::M_MAPPER_RUINS8:
+        case OpenSHC::Map::M_MAPPER_RUINS9:
+        case OpenSHC::Map::M_MAPPER_RUINS10:
         case OpenSHC::Map::M_MAPPER_GIBBET:
         case OpenSHC::Map::M_MAPPER_STATUE1:
         case OpenSHC::Map::M_MAPPER_STATUE2:

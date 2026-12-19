@@ -27,7 +27,7 @@ namespace Map {
                     switch (this->buildings[buildingID].buildingType) {
                     case BT_STOCKPILE:
                     case BT_QUARRYSTOCKPILE:
-                    case BT_UNKNOWN1:
+                    case BT_RUINS:
                     case BT_MANORHOUSE:
                     case BT_STONEKEEP:
                     case BT_STRONGHOLD:
@@ -50,10 +50,10 @@ namespace Map {
                     case BT_KEEPDOOR:
                     case BT_CATAPULT:
                     case BT_TREBUCHET:
-                    case BT_BATTERINGRAM:
-                    case BT_SIEGETOWER:
+                    case BT_SIEGE_TOWER:
+                    case BT_BATTERING_RAM:
                     case BT_SHIELD:
-                    case BT_UNKNOWN4:
+                    case BT_TUNNEL_CONSTRUCTION:
                     case BT_POND:
                         break;
                     default:

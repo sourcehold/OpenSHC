@@ -243,10 +243,10 @@ namespace UI {
                 mapIndex = DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                     + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected;
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_MenuTextInputState.DAT_ArrayOfMapIndices[mapIndex];
-                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_103);
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_MAP_HASH_FOR_MAP_NAME);
                 break;
             case 413:
-                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFD);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_SKIRMISH_MASTER);
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_RANKING_GAMES, 0);
                 break;
             }

@@ -22,7 +22,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_BORDER;
         using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
         using OpenSHC::Map::LogicHelpers::L_BUILDING;
-        using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+        using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
         using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_DAIRY;
         using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_HOP;
         using OpenSHC::Map::LogicHelpers::L_MOAT;
@@ -99,7 +99,7 @@ namespace Map {
                     int const _next = DAT_TileMapState.directionTranslationMatrix[_y][_direction] + _tile;
                     if ((DAT_TileMapState.LogicLayer[_next]
                             & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
-                                | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
+                                | L_CRENEL_MERLON | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
                             != 0
                         || DAT_TileMapState.WalkLayer[_next] == this->searchGeneration) {
                         continue;

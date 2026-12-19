@@ -26,7 +26,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_HIGH;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_MEDIUM;
     using OpenSHC::Map::LogicHelpers::L2_SCRUB;
-    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
+    using OpenSHC::Map::LogicHelpers::L2_STONES_OR_DUNES;
     using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
     using OpenSHC::Map::LogicHelpers::L_DEFAULT_EARTH_OR_TEXTURE;
     using OpenSHC::Map::LogicHelpers::L_MARSH;
@@ -133,8 +133,8 @@ namespace Map {
                                 macroBase = 493;
                                 perLevel = 4;
                                 drawMode = 0;
-                            } else if ((this->Logic2Layer[this->scanTile] & L2_STONES_OR_DRIVEN_SANDUnk) != 0) {
-                                MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(4, L2_STONES_OR_DRIVEN_SANDUnk)
+                            } else if ((this->Logic2Layer[this->scanTile] & L2_STONES_OR_DUNES) != 0) {
+                                MACRO_NEIGHBOUR_FLAGS_GLOBAL_TERRAIN_4(4, L2_STONES_OR_DUNES)
                                 edgeBase = 609;
                                 cornerFrame = 611;
                                 flatFrame = 629;

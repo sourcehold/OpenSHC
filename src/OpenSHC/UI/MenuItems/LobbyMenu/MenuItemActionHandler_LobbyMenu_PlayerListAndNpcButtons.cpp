@@ -96,7 +96,7 @@ namespace UI {
                 if (DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                     return;
                 }
-                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0xFC);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_DICE);
                 DAT_MenuModalComposition1.activateModalDialog(
                     OpenSHC::UI::Enums::MMT_CHOOSE_RANDOM_NUMBER_OF_ENEMIES, FALSE);
                 DAT_MenuHandlerState.currentMenu->hoveredItem = NULL;
@@ -120,8 +120,8 @@ namespace UI {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                 if (!DAT_GameSynchronyState.slotActionPending[playerID]) {
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = playerID;
-                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_85);
-                    DAT_SFXState.scheduleSFXVariation(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x60, 2);
+                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_KICK_PLAYER);
+                    DAT_SFXState.scheduleSFXVariation(OpenSHC::Audio::SFX::SEID_ARMOUR_HIT, 2);
                     DAT_GameSynchronyState.slotActionPending[playerID] = 1;
                 }
                 return;

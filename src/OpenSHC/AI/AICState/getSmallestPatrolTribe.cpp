@@ -25,10 +25,11 @@ namespace AI {
             }
 
             int const tribeID
-                = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_PAT_Unk + i];
+                = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_PATROL_FIRST + i];
             if (tribeID == 0
                 || DAT_TribesState.tribes[tribeID].uid
-                    != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_PAT_Unk]) {
+                    != DAT_GameState.playerDataArray[playerID]
+                        .aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_PATROL_FIRST]) {
                 selectedTribeID = DAT_TribesState.createTribeForPlayer(playerID);
                 selectedIndex = i;
                 break;
@@ -41,9 +42,9 @@ namespace AI {
             }
         }
 
-        DAT_GameState.playerDataArray[playerID].aiTribeIDs[selectedIndex + OpenSHC::AI::Tribes::AITI_PAT_Unk]
+        DAT_GameState.playerDataArray[playerID].aiTribeIDs[selectedIndex + OpenSHC::AI::Tribes::AITI_PATROL_FIRST]
             = selectedTribeID;
-        DAT_GameState.playerDataArray[playerID].aiTribeUIDs[selectedIndex + OpenSHC::AI::Tribes::AITI_PAT_Unk]
+        DAT_GameState.playerDataArray[playerID].aiTribeUIDs[selectedIndex + OpenSHC::AI::Tribes::AITI_PATROL_FIRST]
             = DAT_TribesState.tribes[selectedTribeID].uid;
         return selectedTribeID;
     }

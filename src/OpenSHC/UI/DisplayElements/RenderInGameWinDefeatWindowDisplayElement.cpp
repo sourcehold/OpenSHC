@@ -34,7 +34,7 @@ namespace UI {
                 DAT_GameCore.isVictoryPending = 0;
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
             } else {
-                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_GAME_LOSTUnk, 0);
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_GAME_LOST, 0);
             }
         }
         // the window is as high as the list of the players still alive, in whole steps of 30

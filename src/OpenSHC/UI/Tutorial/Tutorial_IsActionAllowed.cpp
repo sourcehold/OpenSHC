@@ -18,8 +18,8 @@ namespace UI {
 
     using Game::Enums::TAT_CHANGE_RATIONS;
     using Game::Enums::TAT_CHANGE_TAXES;
+    using Game::Enums::TAT_PLACE_BUILDING;
     using Game::Enums::TAT_SELECT_BUILDING;
-    using Game::Enums::TAT_UNKNOWN_2;
     using Map::Buildings::BT_GRANARY;
     using Map::Buildings::BT_HOVEL;
     using Map::Buildings::BT_HUNTERSHUT;
@@ -58,7 +58,7 @@ namespace UI {
                 }
             }
             return FALSE;
-        case TAT_UNKNOWN_2:
+        case TAT_PLACE_BUILDING:
             if (DAT_TutorialCurrentStep == 2) {
                 if (DAT_00df5558 < 2 && actionParam == BT_MANORHOUSE) {
                     return TRUE;

@@ -20,7 +20,7 @@ namespace Map {
             AIF_RING_4 = 8, // 0x00000008
             AIF_ANY_RING = 15, // 0x0000000F
             AIF_ARCHER_POINT = 16, // 0x00000010
-            AIF_FLOOD_FILL_0x20Unk = 32, // 0x00000020
+            AIF_NEAR_WIDE_ATTACK_SPOT = 32, // 0x00000020
             AIF_SUPPORT_POINT = 64, // 0x00000040
             AIF_SIEGE_TENT_POINT = 128 // 0x00000080
 

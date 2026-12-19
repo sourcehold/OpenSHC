@@ -750,8 +750,7 @@ namespace Rendering {
                             = ((byte)DAT_UnitsState.units[unitID].moveDelay & 0x3f) + GMFirstPictureIndex[38];
                     }
                     if ((DAT_00ed3148 & Map::LogicHelpers::L_PLAIN2_AND_PITCH) != 0
-                        && (DAT_TileMapState.MiscDisplayLayer[layerTileIndex] & Map::LogicHelpers::MD_RUBBLE_EDGEUnk)
-                            == 0
+                        && (DAT_TileMapState.MiscDisplayLayer[layerTileIndex] & Map::LogicHelpers::MD_RUBBLE_EDGE) == 0
                         && !_flatView) {
                         DAT_RenderMap_YOffset
                             = DAT_TileMapState
@@ -939,8 +938,8 @@ namespace Rendering {
                             _yOffset_01 < 10 && (DAT_EntityState.entityArray[entityID].logicalState != 0))) {
                             if (DAT_EntityState.entityArray[entityID].graphicType2 != 0
                                 && ((currentEntityType = DAT_EntityState.entityArray[entityID].entityType,
-                                        currentEntityType == OpenSHC::Map::Entities::EntityTypeInt__ET_CROW
-                                            || (currentEntityType == OpenSHC::Map::Entities::ET_SEAGULLUnk))
+                                        currentEntityType == OpenSHC::Map::Entities::ET_CROW
+                                            || (currentEntityType == OpenSHC::Map::Entities::ET_SEAGULL))
                                     || (currentEntityType == OpenSHC::Map::Entities::ET_COW_FLYING))
                                 && DAT_EntityState.entityArray[entityID].imageID != 0) {
                                 DAT_RenderedUnitOwner = DAT_EntityState.entityArray[entityID].renderColorPlayerID;
@@ -1805,7 +1804,7 @@ namespace Rendering {
                                     scratchUnk
                                         += 7 + (_yOffset_01 - (uint)DAT_TileMapState.HeightLayer[layerTileIndex]);
                                     idUnk = DAT_TileMapState.LogicLayer[layerTileIndex]
-                                        & Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+                                        & Map::LogicHelpers::L_CRENEL_MERLON;
                                     if (idUnk != 0) {
                                         scratchUnk += 18;
                                     }
@@ -2215,7 +2214,7 @@ namespace Rendering {
                                             this->renderBuildingAnimation(indexUnk, DAT_RenderMap_DrawSomeX + 16,
                                                 INT_00ed3154 + 40 + DAT_RenderMap_DrawSomeY,
                                                 (undefined4)((int)(_yOffset_01)), 0);
-                                        } else if ((miscDisplay & Map::LogicHelpers::MD_BUILDING_SECOND_TILEUnk) != 0) {
+                                        } else if ((miscDisplay & Map::LogicHelpers::MD_BUILDING_OVERLAY_TILE) != 0) {
                                             this->renderGmOverlayBuilding(indexUnk, DAT_RenderMap_DrawSomeX,
                                                 (INT_00ed3154 - DAT_RenderMap_YOffset) + DAT_RenderMap_DrawSomeY,
                                                 _yOffset_01);
@@ -2223,7 +2222,7 @@ namespace Rendering {
                                     }
                                 } else {
                                     valueUnk = (INT_00ed3154 - DAT_RenderMap_YOffset) + DAT_RenderMap_DrawSomeY;
-                                    if ((miscDisplay & Map::LogicHelpers::MD_BUILDING_SECOND_TILEUnk) != 0) {
+                                    if ((miscDisplay & Map::LogicHelpers::MD_BUILDING_OVERLAY_TILE) != 0) {
                                         this->renderGmOverlayBuilding(
                                             indexUnk, DAT_RenderMap_DrawSomeX, valueUnk, _yOffset_01);
                                     } else {
@@ -2247,7 +2246,7 @@ namespace Rendering {
                             (INT_00ed3154 - DAT_RenderMap_YOffset) - 74 + DAT_RenderMap_DrawSomeY,
                             OpenSHC::IO::Graphics::GID_FLOATS_NEW, DAT_TileMapState.cursorOverlayAnimationFrame + 16,
                             0);
-                        *miscDisplayTile &= ~Map::LogicHelpers::MD_RUBBLE_INNERUnk;
+                        *miscDisplayTile &= ~Map::LogicHelpers::MD_RUBBLE_INNER;
                     }
                     valueUnk = DAT_RenderMap_YOffset;
                     if (idUnk != 0) {

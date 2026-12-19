@@ -44,7 +44,7 @@ namespace UI {
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = 5;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = 0;
                 DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ACTIVATE_TACTICAL_POWERS);
-                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x100);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_GOLD_PLUS_8K);
                 return;
             }
             DAT_TileMapState.activeTacticalPower = tacticalPower;
@@ -56,13 +56,13 @@ namespace UI {
             case 6:
             case 13:
             case 16:
-                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x104);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_ARMY_CHARGE);
                 return;
             case 1:
                 DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_CHAPEL_BELL);
                 return;
             case 7:
-                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x105);
+                DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_TOWER_SMASH);
             }
         }
 

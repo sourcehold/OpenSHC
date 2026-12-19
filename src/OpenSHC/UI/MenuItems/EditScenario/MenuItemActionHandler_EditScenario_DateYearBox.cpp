@@ -19,20 +19,20 @@ namespace UI {
                 }
                 break;
             case 1:
-                if (DAT_UserTextHandlerState.textArrayIndex != Text::TAIT_UNKNOWN_10) {
-                    DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_UNKNOWN_10);
+                if (DAT_UserTextHandlerState.textArrayIndex != Text::TAIT_SCENARIO_START_YEAR) {
+                    DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_SCENARIO_START_YEAR);
                 }
                 break;
             case 2:
-                if (DAT_UserTextHandlerState.textArrayIndex != Text::TAIT_UNKNOWN_11) {
-                    DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_UNKNOWN_11);
+                if (DAT_UserTextHandlerState.textArrayIndex != Text::TAIT_SCENARIO_EVENT_YEAR) {
+                    DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_SCENARIO_EVENT_YEAR);
                 }
                 break;
             case 3:
             case 4:
             case 7:
-                if (DAT_UserTextHandlerState.textArrayIndex != Text::TAIT_UNKNOWN_12) {
-                    DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_UNKNOWN_12);
+                if (DAT_UserTextHandlerState.textArrayIndex != Text::TAIT_SCENARIO_VALUE) {
+                    DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_SCENARIO_VALUE);
                 }
                 break;
             case 5:

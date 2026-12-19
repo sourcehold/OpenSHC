@@ -38,7 +38,7 @@ namespace UI {
             // the text is looked up by the type of message and the object it is about
             // the index is declared before messageType: in the for it loses the match
             int i = 0;
-            TextMessageBLLookupStructTypeEnumInt messageType = OpenSHC::UI::Enums::TMBLLSTE_UNKNOWN_0;
+            TextMessageBLLookupStructTypeEnumInt messageType = OpenSHC::UI::Enums::TMBLLSTE_NONE;
             if (messageTypeUnk == 2) {
                 messageType = OpenSHC::UI::Enums::TMBLLSTE_BUILDING_TEXT;
             }

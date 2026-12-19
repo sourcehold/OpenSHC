@@ -18,7 +18,7 @@ namespace Audio {
         void SFXState::tweakVolume(int param_1, float param_2, int currentStreamID)
         {
             if (!DAT_GameCore.getAreWeInAInGameMenu()) {
-                DAT_SoundSystemState.endSoundStream(MSS::enums::SND_STR_SFX_2Unk);
+                DAT_SoundSystemState.endSoundStream(MSS::enums::SND_STR_SFX_2);
                 DAT_00b986f0 = 0;
                 DAT_SpeechDefinedData.currentStream2ID = -1;
                 return;
@@ -37,14 +37,14 @@ namespace Audio {
                         DAT_00b986f0 = 100;
                     }
                     if (DAT_SpeechDefinedData.currentStream2ID == 7) {
-                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_2Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_2,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[5]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[5].variationIndex]
                                       * FLOAT_00b986e8)
                                 / 100.0));
                     }
                     if (DAT_SpeechDefinedData.currentStream2ID == 8) {
-                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_2Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_2,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[6]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[6].variationIndex]
                                       * FLOAT_00b986e8)
@@ -62,14 +62,14 @@ namespace Audio {
                         FLOAT_00b986e8 = 1.0;
                     }
                     if (DAT_SpeechDefinedData.currentStream2ID == 7) {
-                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_2Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_2,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[5]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[5].variationIndex]
                                       * FLOAT_00b986e8)
                                 / 100.0));
                     }
                     if (DAT_SpeechDefinedData.currentStream2ID == 8) {
-                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_2Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_2,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[6]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[6].variationIndex]
                                       * FLOAT_00b986e8)
@@ -77,12 +77,12 @@ namespace Audio {
                     }
                     if (FLOAT_00b986e8 <= 1.0) {
                         DAT_00b986f0 = 0;
-                        DAT_SoundSystemState.endSoundStream(MSS::enums::SND_STR_SFX_2Unk);
+                        DAT_SoundSystemState.endSoundStream(MSS::enums::SND_STR_SFX_2);
                         DAT_SpeechDefinedData.currentStream2ID = -1;
                     }
                 }
                 if (DAT_SpeechDefinedData.currentStream2ID == -1
-                    || DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SFX_2Unk)) {
+                    || DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SFX_2)) {
                     if (0 < DAT_SpeechDefinedData.currentStream2ID
                         && DAT_SpeechDefinedData.currentStream2ID != param_1) {
                         if (DAT_00b986f0 == 2) {

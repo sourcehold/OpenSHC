@@ -75,7 +75,7 @@ namespace Synchrony {
         DAT_GameSynchronyState.setSessionDescription();
         OpenSHC::UI::MenuItems::ProgressBarBox::LoadGameWithProgressBar();
         DAT_GameSynchronyState.lobbyStateReceived = 0;
-        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_53);
+        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SHARE_PLAYER_NAME);
     }
 
 }

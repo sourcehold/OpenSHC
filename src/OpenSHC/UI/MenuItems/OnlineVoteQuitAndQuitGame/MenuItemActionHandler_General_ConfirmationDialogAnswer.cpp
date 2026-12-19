@@ -114,11 +114,11 @@ namespace UI {
                         if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
                             DAT_GameCore.switchToMenuView(UI::Enums::MVT_HISTORIC_MISSION_SELECT, 0);
                         } else {
-                            DAT_GameCore.switchToMenuView(UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECTUnk, 0);
+                            DAT_GameCore.switchToMenuView(UI::Enums::MVT_UNUSED_ECONOMIC_MISSION_SELECT, 0);
                         }
                     } else if (DAT_MenuTextInputState.DAT_MenuOptionsActionParameter == 7) {
                         if (gameMode == Game::GM_SOLITARY) {
-                            if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk) {
+                            if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP) {
                                 if (DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_INVASION) {
                                     UI::MenuItems::CustomScenarios::MenuItemActionHandler_CustomScenarios_Main(4);
                                 } else {
@@ -132,7 +132,7 @@ namespace UI {
                                 UI::MenuItems::HistoricCampaignSelect::
                                     MenuItemActionHandler_HistoricCampaignSelect_Main(4);
                             } else if (!DAT_GameCore.isSkirmishTrail) {
-                                DAT_GameCore.switchToMenuView(UI::Enums::MVT_UNKNOWN_61_RETURN_TO_SKIRMISH_MENUUnk, 0);
+                                DAT_GameCore.switchToMenuView(UI::Enums::MVT_RETURN_TO_SKIRMISH_SETUP, 0);
                             } else {
                                 DAT_GameCore.gameSuspended = 0;
                                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_CRUSADE_MAP, 0);
@@ -221,8 +221,8 @@ namespace UI {
                             break;
                         }
                     } else {
-                        if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk) {
-                            DAT_GameCore.currentMenuViewType = UI::Enums::MVT_UNKNOWN_49_DOES_NOTHINGUnk;
+                        if (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP) {
+                            DAT_GameCore.currentMenuViewType = UI::Enums::MVT_RESTARTING_MAP;
                             OpenSHC::UI::MenuItems::General::ResetInGameInterfaceState();
                             DAT_PencilRenderCore.drawColorBox(0, 0, DAT_WindowAndDirectDraw.resolutionX,
                                 DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
@@ -253,7 +253,7 @@ namespace UI {
                     strcat(DAT_GameSynchronyState.mapNameToReceive, S__MAP_005A2294);
                     DAT_ResourceManager.resolveResourceFileName(IO::FRT_MAPS, DAT_GameSynchronyState.mapNameToReceive);
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
-                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_START_SENDING_MAP_FILE);
                     DAT_MenuTextInputState.popModalDialog();
                     break;
                 default:
@@ -264,7 +264,7 @@ namespace UI {
             case 23:
                 if (DAT_MenuTextInputState.DAT_MenuOptionsActionParameter == 2000) {
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = 1;
-                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_START_SENDING_MAP_FILE);
                 }
                 if (DAT_MenuTextInputState.DAT_MenuOptionsActionParameter == 47) {
                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState = 0;

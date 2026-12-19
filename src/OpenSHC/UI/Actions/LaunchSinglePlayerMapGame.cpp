@@ -378,7 +378,7 @@ namespace UI {
         } else {
             DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = UI::Enums::BMTT_CASTLE;
             // a call in each arm (one call with a ? : argument computes the number without a jump)
-            if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_UNKNOWN_49_DOES_NOTHINGUnk) {
+            if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_RESTARTING_MAP) {
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILD_MENU, 0);
             } else {
                 DAT_GameCore.switchToMenuView(UI::Enums::MVT_BUILD_MENU, 10000);

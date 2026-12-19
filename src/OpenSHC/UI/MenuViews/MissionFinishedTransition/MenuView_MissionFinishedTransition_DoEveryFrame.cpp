@@ -232,7 +232,7 @@ namespace UI {
                 } else {
                     DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
                 }
-            } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
+            } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP) {
                 // a switch on the map type, as the original dispatches it
                 switch (DAT_MapPropertiesState.SEC_U3_MapType2_1) {
                 case OpenSHC::Map::MT_ECONOMIC:

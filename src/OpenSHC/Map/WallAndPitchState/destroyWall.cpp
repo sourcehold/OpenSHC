@@ -31,8 +31,8 @@ namespace Map {
             DAT_TileMapState.DamageLayer[_tile] = this->receivedWallPlacementInfoArray[i].damage;
             DAT_TileMapState.HeightLayer[_tile] = this->receivedWallPlacementInfoArray[i].height;
             DAT_TileMapState.LogicLayer[_tile] &= ~(LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL
-                | LogicHelpers::L_STAIRS | LogicHelpers::L_UNKNOWN_WALL_RELATED | LogicHelpers::L_BOULDERS
-                | LogicHelpers::L_PEBBLES | LogicHelpers::L_CRENEL_VARIATIONUnk);
+                | LogicHelpers::L_STAIRS | LogicHelpers::L_LOW_WALL | LogicHelpers::L_BOULDERS | LogicHelpers::L_PEBBLES
+                | LogicHelpers::L_CRENEL_MERLON);
             DAT_TileMapState.LogicLayer[_tile] |= this->receivedWallPlacementInfoArray[i].logic;
             int const _tileDelta = _tile - DAT_ViewportRenderState.translationMatrix[_y].addXgetTile;
             DAT_PathFindingState.updatePathLinkagesInAllEightDirections(_y, _tile);

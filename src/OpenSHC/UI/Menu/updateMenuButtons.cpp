@@ -20,7 +20,7 @@ namespace UI {
         this->hoveredItem = NULL;
         this->hoverSoundPlayed = 0;
         DAT_MenuHandlerState.isMouseOverMenuItem_0x3c = 0;
-        this->handleMenuItems(OpenSHC::UI::Enums::MIHS_HANDLE_INPUT_CALLBACKSUnk);
+        this->handleMenuItems(OpenSHC::UI::Enums::MIHS_HANDLE_INPUT_CALLBACKS);
         this->one = 0;
     }
 

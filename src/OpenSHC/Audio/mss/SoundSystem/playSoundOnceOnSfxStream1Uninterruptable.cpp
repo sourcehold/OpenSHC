@@ -13,7 +13,7 @@ namespace Audio {
         void SoundSystem::playSoundOnceOnSfxStream1Uninterruptable(char* filename)
         {
             this->streamTargetVolume[1] = DAT_SFXState.getSoundVolumeForFilename(filename);
-            this->playSoundStream(enums::SND_STR_SFX_1Unk, filename, FLAG_SOUND_UNINTERRUPTABLE | 1);
+            this->playSoundStream(enums::SND_STR_SFX_1, filename, FLAG_SOUND_UNINTERRUPTABLE | 1);
         }
 
     }

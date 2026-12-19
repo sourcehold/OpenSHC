@@ -93,7 +93,7 @@ namespace Map {
                 return Map::M_MAPPER_ENGINEERS_GUILD;
             case BT_TUNNELERSGUILD:
                 return Map::M_MAPPER_TUNNELERS_GUILD;
-            case BT_UNKNOWN4:
+            case BT_TUNNEL_CONSTRUCTION:
                 return Map::M_MAPPER_TUNNEL_CONSTRUCTION;
             case BT_TUNNEL:
                 return Map::M_MAPPER_TUNNEL;
@@ -119,15 +119,15 @@ namespace Map {
                 return Map::M_MAPPER_TOWER1_DESTROYED;
             case BT_BALLISTA:
                 return Map::M_MAPPER_TOWER2_DESTROYED;
-            case BT_UNKNOWN5:
+            case BT_TOWER3_DESTROYED:
                 return Map::M_MAPPER_TOWER3_DESTROYED;
-            case BT_UNKNOWN6:
+            case BT_TOWER4_DESTROYED:
                 return Map::M_MAPPER_TOWER4_DESTROYED;
-            case BT_UNKNOWN3:
+            case BT_TOWER5_DESTROYED:
                 return Map::M_MAPPER_TOWER5_DESTROYED;
             case BT_GARDEN:
                 return Map::M_MAPPER_GARDEN1;
-            case BT_UNKNOWN1:
+            case BT_RUINS:
                 return (MappersEnum)248; // no MappersEnum constant for 248
             case BT_MAYPOLE:
                 return Map::M_MAPPER_MAYPOLE;
@@ -141,9 +141,9 @@ namespace Map {
                 return Map::M_MAPPER_ARAB_BALLISTA;
             case BT_TREBUCHET:
                 return Map::M_MAPPER_TREBUCHET;
-            case BT_BATTERINGRAM:
+            case BT_SIEGE_TOWER:
                 return Map::M_MAPPER_SIEGE_TOWER;
-            case BT_SIEGETOWER:
+            case BT_BATTERING_RAM:
                 return Map::M_MAPPER_BATTERING_RAM;
             case BT_SHIELD:
                 return Map::M_MAPPER_PORTABLE_SHIELD;

@@ -36,8 +36,7 @@ namespace Game {
             RTM_MACE = 20, // 0x00000014
             RTM_SWORD = 21, // 0x00000015
             RTM_LEATHERARMOR = 22, // 0x00000016
-            RTM_IRONARMOR = 23, // 0x00000017
-            ResourceTypeMin1Byte__RTM_PITCH_REFINED = 7 // 0x00000007
+            RTM_IRONARMOR = 23 // 0x00000017
 
         } ResourceTypeMin1;
 

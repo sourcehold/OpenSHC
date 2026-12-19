@@ -130,7 +130,7 @@ namespace Map {
                         this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
                         if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                                 playerID, this->buildingX + x, this->buildingY + y, 3)) {
-                            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
+                            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                             this->buildingPlacementFail = BPFS_BLOCKED;
                             break;
                         }
@@ -141,7 +141,7 @@ namespace Map {
             case OpenSHC::Map::M_MAPPER_DOG_CAGE:
                 if (DAT_GameState.playerDataArray[playerID].dogCageCount >= 10) {
                     this->buildingPlacementFail = BPFS_BLOCKED;
-                    this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_1000;
+                    this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_MANY_DOG_CAGES;
                     return;
                 }
             case OpenSHC::Map::M_MAPPER_KILLING_PIT:
@@ -192,20 +192,20 @@ namespace Map {
                         this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
                         if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                                 playerID, this->buildingX + x, this->buildingY + y, distance)) {
-                            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
+                            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                             siteClear = FALSE;
                             break;
                         }
                         if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                             if (DAT_PathFindingState.isOpponentBuildingInRange(
                                     playerID, this->buildingX + x, this->buildingY + y, range, -1, -1, -1)) {
-                                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
+                                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                                 siteClear = FALSE;
                                 break;
                             }
                             if (DAT_PathFindingState.isTileInRangeOfKeepRange(playerID, this->buildingX + x,
                                     this->buildingY + y, this->getCastleBuildRangeForMapSize() + keepRangeBonus)) {
-                                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_18;
+                                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_FAR_FROM_CASTLE;
                                 siteClear = FALSE;
                                 break;
                             }
@@ -217,14 +217,14 @@ namespace Map {
                     } while (tileIndex < this->constructionTileCount);
                     if (DAT_PathFindingState.isSignPostWithinDistance(
                             x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + 5)) {
-                        this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_21;
+                        this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_SIGNPOST;
                     } else if (siteClear) {
                         break;
                     }
                     this->buildingPlacementFail = BPFS_BLOCKED;
                     if (this->buildingPlacementFailReason
                         == OpenSHC::Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE) {
-                        this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_18;
+                        this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_FAR_FROM_CASTLE;
                     }
                 } else {
                     tileIndex = 0;
@@ -232,7 +232,7 @@ namespace Map {
                         this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
                         if (DAT_PathFindingState.isOpponentBuildingInRange(
                                 playerID, this->buildingX + x, this->buildingY + y, 7, -1, -1, -1)) {
-                            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
+                            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                             this->buildingPlacementFail = BPFS_BLOCKED;
                             break;
                         }
@@ -253,7 +253,7 @@ namespace Map {
                         this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
                         if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                                 playerID, this->buildingX + x, this->buildingY + y, 3)) {
-                            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
+                            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                             this->buildingPlacementFail = BPFS_BLOCKED;
                             break;
                         }
@@ -271,7 +271,7 @@ namespace Map {
                         this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
                         if (DAT_PathFindingState.isEnemyUnitWithinDistance(
                                 playerID, this->buildingX + x, this->buildingY + y, distance)) {
-                            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
+                            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                             noEnemyNearby = FALSE;
                             break;
                         }
@@ -279,7 +279,7 @@ namespace Map {
                     } while (tileIndex < this->constructionTileCount);
                     if (DAT_PathFindingState.isSignPostWithinDistance(
                             x, y, DAT_GameState.mapAndTime.signpostNoBuildDistance + 5)) {
-                        this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_21;
+                        this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_SIGNPOST;
                         this->buildingPlacementFail = BPFS_BLOCKED;
                     } else if (!noEnemyNearby) {
                         this->buildingPlacementFail = BPFS_BLOCKED;
@@ -293,7 +293,7 @@ namespace Map {
                     this->getBuildingSizeIndexMappingData(tileIndex, buildingSize);
                     if (DAT_PathFindingState.isEnemyStructureWithinDistance(
                             playerID, this->buildingX + x, this->buildingY + y, 2)) {
-                        this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
+                        this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY;
                         this->buildingPlacementFail = BPFS_BLOCKED;
                         break;
                     }
@@ -351,12 +351,12 @@ namespace Map {
         if (commandShort == OpenSHC::Map::M_MAPPER_CATTLEFARM || commandShort == OpenSHC::Map::M_MAPPER_WHEATFARM
             || commandShort == OpenSHC::Map::M_MAPPER_HOPSFARM || commandShort == OpenSHC::Map::M_MAPPER_APPLEFARM) {
             if (fertileCount < this->constructionTileCount) {
-                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_22;
+                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_FARM_NOT_ON_OASIS;
                 this->buildingPlacementFail = BPFS_BLOCKED;
                 return;
             }
             if (grassCount < 50) {
-                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_23;
+                this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_NOT_FERTILE_ENOUGH;
                 this->buildingPlacementFail = BPFS_BLOCKED;
             }
             return;

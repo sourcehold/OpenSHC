@@ -56,7 +56,7 @@ namespace UI {
                                       + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected];
                         DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_GameSynchronyState.mapSendingFileSize;
                         DAT_GameSynchronyState.DAT_GameCommandParam1 = player;
-                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_RECEIVE_SENT_MAPPARTUnk);
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_START_RECEIVING_MAP_FILE);
                     }
                 }
                 return;
@@ -75,7 +75,7 @@ namespace UI {
                     OpenSHC::OS::_fclose(DAT_GameSynchronyState.FILEPTR_ReceivedMapFile);
                     DAT_GameSynchronyState.FILEPTR_ReceivedMapFile = NULL;
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = 1;
-                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_107);
+                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ACKNOWLEDGE_OR_CANCEL_MAP_PART);
                 }
                 DAT_GameSynchronyState.DAT_MapFileReceivingState = 0;
             }

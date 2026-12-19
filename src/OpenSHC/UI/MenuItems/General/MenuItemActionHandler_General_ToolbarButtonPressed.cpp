@@ -311,13 +311,13 @@ namespace UI {
                         }
                         DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_UnitsState.unitIDSelectedCatapultOrTrebuchet;
                         DAT_GameSynchronyState.DAT_GameCommandParam1 = 0;
-                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_86);
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SELECTION_REPLENISH_AMMO);
                         return;
                     }
                     if (siegeEngines == 2) {
                         DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_TribesState.DAT_CurrentTribeID;
                         DAT_GameSynchronyState.DAT_GameCommandParam1 = 1;
-                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_86);
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SELECTION_REPLENISH_AMMO);
                         return;
                     }
                 }
@@ -335,7 +335,7 @@ namespace UI {
             }
             DAT_TileMapState.currentMapperCommand = buttonID;
             DAT_TileMapState.unitPlacementCount = 1;
-            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x87);
+            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_WOOD_BUTTON_PUSH);
             if (buttonID != OpenSHC::Map::M_MAPPER_CATAPULT && buttonID != OpenSHC::Map::M_MAPPER_ARAB_BALLISTA
                 && buttonID != OpenSHC::Map::M_MAPPER_TREBUCHET && buttonID != OpenSHC::Map::M_MAPPER_SIEGE_TOWER
                 && buttonID != OpenSHC::Map::M_MAPPER_BATTERING_RAM

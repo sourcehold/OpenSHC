@@ -19,7 +19,7 @@ namespace Map {
     namespace Navigation {
 
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
-        using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+        using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
         using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
@@ -73,7 +73,7 @@ namespace Map {
                     int const _next = DAT_TileMapState.directionTranslationMatrix[_y][_direction] + _tile;
                     uint const _logic = DAT_TileMapState.LogicLayer[_next];
                     if (DAT_TileMapState.WalkLayer[_next] == this->searchGeneration
-                        || (_logic & L_CRENEL_VARIATIONUnk) != 0) {
+                        || (_logic & L_CRENEL_MERLON) != 0) {
                         continue;
                     }
                     // walk the unit's own area and its walls and keep

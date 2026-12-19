@@ -33,7 +33,7 @@ namespace Map {
             DAT_UnitsState.units[unitID].cachedState = nextUnitState;
             DAT_UnitsState.units[unitID].idle = DAT_UnitsState.units[unitID].banked;
             DAT_UnitsState.units[unitID].isResting = 0;
-            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_UNKNOWN_121;
+            DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_TAKING_A_BREAK;
             return TRUE;
         }
         return FALSE;

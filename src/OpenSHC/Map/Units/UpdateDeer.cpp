@@ -42,26 +42,28 @@ namespace Map {
             DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown--;
         }
         switch (DAT_UnitsState.units[unitID].state.generic) {
-        case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk:
+        case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             if (DAT_UnitsState.units[unitID].closestEnemyMicroDistance > 200) {
                 DAT_UnitsState.setUnitFacingDirectionTowardsTarget(
                     unitID, DAT_TribesState.tribes[tribe].selectionTargetUnitID);
                 if (DAT_TribesState.tribes[tribe].tribeBehaviorType == OpenSHC::Map::Units::STBT_1) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
-                        = OpenSHC::Map::Units::States::US_UNKNOWN_205;
+                        = OpenSHC::Map::Units::States::US_LIE_DOWN;
                     return;
                 }
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_UNKNOWN_203;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+                    = OpenSHC::Map::Units::States::US_ANIMAL_IDLE_RELAXED;
                 return;
             }
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_UNKNOWN_204;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
+                = OpenSHC::Map::Units::States::US_ANIMAL_IDLE_ALERT;
             DAT_UnitsState.units[unitID].field_0x3f2++;
             if (DAT_UnitsState.units[unitID].field_0x3f2 > 10) {
                 DAT_TribesState.scatterTribeUnitsRandomly(DAT_UnitsState.units[unitID].tribeID);
             }
             return;
-        case OpenSHC::Map::Units::States::US_UNKNOWN_209:
+        case OpenSHC::Map::Units::States::US_WAIT_TO_SCATTER:
             DAT_UnitsState.units[unitID].field_0x3f2 = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 1;
@@ -132,7 +134,7 @@ namespace Map {
                 Unit* const unit = &DAT_UnitsState.units[unitID];
                 unit->animationCycleNumber = 0;
                 unit->substate = 0;
-                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             }
             return;
         case OpenSHC::Map::Units::States::US_UNKNOWN_202:
@@ -140,7 +142,7 @@ namespace Map {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 129;
             DAT_UnitsState.units[unitID].loopAnimationType = 16;
             return;
-        case OpenSHC::Map::Units::States::US_UNKNOWN_203:
+        case OpenSHC::Map::Units::States::US_ANIMAL_IDLE_RELAXED:
             DAT_UnitsState.units[unitID].field_0x3f2 = 0;
             DAT_UnitsState.units[unitID].loopAnimationType = 0;
             DAT_UnitsState.units[unitID].animationSpeed = 2;
@@ -177,10 +179,10 @@ namespace Map {
                 if (DAT_UnitsState.units[unitID].substate > 3) {
                     DAT_UnitsState.units[unitID].substate = 0;
                 }
-                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             }
             return;
-        case OpenSHC::Map::Units::States::US_UNKNOWN_204:
+        case OpenSHC::Map::Units::States::US_ANIMAL_IDLE_ALERT:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSpeed = 2;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate == 0) {
@@ -215,10 +217,10 @@ namespace Map {
                 if (DAT_UnitsState.units[unitID].substate > 3) {
                     DAT_UnitsState.units[unitID].substate = 0;
                 }
-                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
             }
             return;
-        case OpenSHC::Map::Units::States::US_UNKNOWN_205:
+        case OpenSHC::Map::Units::States::US_LIE_DOWN:
             DAT_UnitsState.units[unitID].field_0x3f2 = 0;
             DAT_UnitsState.units[unitID].loopAnimationType = 0;
             DAT_UnitsState.units[unitID].animationSpeed = 4;
@@ -269,7 +271,7 @@ namespace Map {
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationFrame <= 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].gfxNumber = 480;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_UNKNOWN_117;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_CORPSE;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].updateTickTracker = 0;
                 return;
             }
@@ -288,13 +290,13 @@ namespace Map {
                 = (char)DAT_UnitPropertiesDefinedData.animationFrames
                       .deerDeath2[DAT_UnitsState.units[unitID].animationCycleNumber];
             if (DAT_UnitsState.units[unitID].animationFrame <= 0) {
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_UNKNOWN_117;
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_CORPSE;
                 DAT_UnitsState.units[unitID].updateTickTracker = 0;
                 return;
             }
             DAT_UnitsState.units[unitID].gfxNumber = DAT_UnitsState.units[unitID].animationFrame + 448;
             return;
-        case OpenSHC::Map::Units::States::US_UNKNOWN_117:
+        case OpenSHC::Map::Units::States::US_CORPSE:
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
             DAT_UnitsState.units[unitID].updateTickTracker++;
             if (DAT_UnitsState.units[unitID].updateTickTracker > 500) {

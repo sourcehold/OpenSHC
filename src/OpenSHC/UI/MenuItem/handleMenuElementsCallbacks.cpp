@@ -37,7 +37,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4290
     int MenuItem::handleMenuElementsCallbacks()
     {
-        MenuItemTypeInt const type = this->menuItemType & OpenSHC::UI::Enums::MIT_MENU_ITEM_TYPE_ID_PARTUnk;
+        MenuItemTypeInt const type = this->menuItemType & OpenSHC::UI::Enums::MIT_MENU_ITEM_TYPE_ID_MASK;
         if (this->isDeactivated_0x36 || this->isDisabled) {
             return 0;
         }
@@ -55,7 +55,7 @@ namespace UI {
                 > this->menuPointer->clickHighlightDuration) {
             this->clicked = 0;
         }
-        if (type != OpenSHC::UI::Enums::MIT_SLIDERUnk && type != OpenSHC::UI::Enums::MIT_SCROLLBARUnk) {
+        if (type != OpenSHC::UI::Enums::MIT_SLIDER && type != OpenSHC::UI::Enums::MIT_SCROLLBAR) {
             DAT_StopHandlingMenuItems = 1;
             if (!DAT_MouseState.isMouseInsideBox(this->menuPointer->xPosition + this->position.position.x,
                     this->menuPointer->yPosition + this->position.position.y, this->itemWidth, this->itemHeight)) {
@@ -66,7 +66,7 @@ namespace UI {
             DAT_ButtonY = this->menuPointer->yPosition + this->position.position.y;
             BOOL_CurrentMenuClickState = (BOOLEnum)this->clicked;
             if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_GM_DATA_IMAGE
-                && (this->firstItemTypeData.gmDataIndex & OpenSHC::Rendering::Enums::GDI_USE_PIXEL_MOUSE_HIT_CHECKUnk)
+                && (this->firstItemTypeData.gmDataIndex & OpenSHC::Rendering::Enums::GDI_USE_PIXEL_MOUSE_HIT_CHECK)
                     != OpenSHC::Rendering::Enums::GDI_NONE_0) {
                 DAT_CurrentButtonGmDataIndex = this->firstItemTypeData.gmDataIndex & 0x7fffff;
                 DAT_ButtonCurrentlyInteracting = (BOOLEnum)(this->hovering | this->clicked);
@@ -93,7 +93,7 @@ namespace UI {
                 }
             }
             this->hovering = 1;
-            if (type == OpenSHC::UI::Enums::MIT_TEXT_OR_STATE_OR_PLAYER_DEPENDENTUnk) {
+            if (type == OpenSHC::UI::Enums::MIT_RIGHT_CLICK_BUTTON) {
                 if (DAT_MouseState.rightClickStart) {
                     DWORD const now = timeGetTime();
                     this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
@@ -250,7 +250,7 @@ namespace UI {
         int size = this->itemWidth;
         int left = this->menuPointer->xPosition + this->position.position.x;
         int start = left;
-        if (type == OpenSHC::UI::Enums::MIT_SCROLLBARUnk) {
+        if (type == OpenSHC::UI::Enums::MIT_SCROLLBAR) {
             mouse = DAT_MouseState.screenSpaceY;
             start = this->menuPointer->yPosition + this->position.position.y;
             size = this->itemHeight;
@@ -269,7 +269,7 @@ namespace UI {
                 left, this->menuPointer->yPosition + this->position.position.y, this->itemWidth, this->itemHeight)) {
             this->hovering = 1;
         }
-        if (type == OpenSHC::UI::Enums::MIT_SLIDERUnk) {
+        if (type == OpenSHC::UI::Enums::MIT_SLIDER) {
             if (DAT_MouseState.isMouseInsideBox(this->menuPointer->xPosition + this->position.position.x + offset,
                     this->menuPointer->yPosition + this->position.position.y, thumb, this->itemHeight)) {
                 insideThumb = 1;

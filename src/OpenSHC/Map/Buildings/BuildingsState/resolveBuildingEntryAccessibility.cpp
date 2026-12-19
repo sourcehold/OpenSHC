@@ -46,7 +46,7 @@ namespace Map {
                 }
                 if ((DAT_TileMapState.LogicLayer[entryTile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                            | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                            | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON
                             | LogicHelpers::L_KEEP_NON_MANOR_HOUSE | LogicHelpers::L_MOAT))
                     != 0) {
                     blocked = TRUE;

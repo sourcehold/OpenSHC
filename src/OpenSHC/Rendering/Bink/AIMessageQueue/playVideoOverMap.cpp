@@ -60,8 +60,8 @@ namespace Rendering {
                 DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SPEECH_1);
                 DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SPEECH_2);
                 DAT_SoundSystemState.playSoundOnSpeechStream1(DAT_ResourceManager.getFileNameOfCurrentActiveResource(),
-                    Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_2
-                        | Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_1 | 1);
+                    Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | Audio::MSS::FLAG_SOUND_INTERRUPT_CURRENT
+                        | Audio::MSS::FLAG_SOUND_LOWER_MUSIC_VOLUME | 1);
                 this->speechFinished_0x92c = 0;
                 if (this->currentMessageVfxFile_0xc[0] != '\0'
                     && DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SPEECH_1)) {

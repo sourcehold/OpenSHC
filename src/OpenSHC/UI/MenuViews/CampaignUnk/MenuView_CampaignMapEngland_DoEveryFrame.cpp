@@ -23,7 +23,7 @@ namespace UI {
                     DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
                     return;
                 }
-                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_UNKNOWN_26_CAMPAIGN_RELATEDUnk, 0);
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_SCRIPTED_SEQUENCE, 0);
             }
 
         }

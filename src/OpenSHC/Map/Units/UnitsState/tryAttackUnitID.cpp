@@ -28,7 +28,7 @@ namespace Map {
             if (DAT_UnitsState.units[unitID_2].dying) {
                 return FALSE;
             }
-            if (DAT_UnitsState.units[unitID_1].state.generic == OpenSHC::Map::Units::States::US_UNKNOWN_207) {
+            if (DAT_UnitsState.units[unitID_1].state.generic == OpenSHC::Map::Units::States::US_CHASE_PREY) {
                 return FALSE;
             }
             if (DAT_UnitsState.units[unitID_1].state.generic == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
@@ -40,7 +40,7 @@ namespace Map {
                 .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                 = DAT_UnitsState.units[unitID_2].uid;
             ++DAT_UnitsState.units[unitID_2].huntedBy;
-            DAT_UnitsState.units[unitID_1].state.generic = OpenSHC::Map::Units::States::US_UNKNOWN_207;
+            DAT_UnitsState.units[unitID_1].state.generic = OpenSHC::Map::Units::States::US_CHASE_PREY;
             DAT_UnitsState.units[unitID_1].destinationNeeded = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
             return TRUE;
         }

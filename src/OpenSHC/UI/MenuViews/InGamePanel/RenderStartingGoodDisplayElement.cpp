@@ -39,7 +39,7 @@ namespace UI {
             if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
                 return;
             }
-            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                 && DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE
                 && DAT_GameSynchronyState.currentPlayerSlotID == 2) {
                 return;

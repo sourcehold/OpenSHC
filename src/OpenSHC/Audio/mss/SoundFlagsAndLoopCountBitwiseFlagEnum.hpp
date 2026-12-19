@@ -14,8 +14,8 @@ namespace Audio {
         typedef enum SoundFlagsAndLoopCountBitwiseFlagEnum {
 
             FLAG_SOUND_LOOP_COUNT_FIELD = 0x0000FFFF, // 0x0000FFFF
-            FLAG_SOUND_UNKNOWN_FLAG_1 = 0x20000000, // 0x20000000
-            FLAG_SOUND_UNKNOWN_FLAG_2 = 0x40000000, // 0x40000000
+            FLAG_SOUND_LOWER_MUSIC_VOLUME = 0x20000000, // 0x20000000
+            FLAG_SOUND_INTERRUPT_CURRENT = 0x40000000, // 0x40000000
             FLAG_SOUND_UNINTERRUPTABLE = 0x80000000 // 0x80000000
 
         } SoundFlagsAndLoopCountBitwiseFlagEnum;

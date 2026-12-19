@@ -50,7 +50,7 @@ namespace UI {
                     // past mission 21 first (<= 21 first: quick_diff 0.9057 -> 0.8113)
                     if (DAT_GameCore.missionNumber1to20 > 21) {
                         if (INT_00ed3114 != 0) {
-                            DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_UNKNOWN_27_CAMPAIGNUnk, 0);
+                            DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_CAMPAIGN_MAP_ENGLAND, 0);
                             return;
                         }
                         // the end credits (switchToMenuView then plays music 38 instead of 15)
@@ -58,12 +58,12 @@ namespace UI {
                         DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_CREDITS, 0);
                         return;
                     }
-                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_UNKNOWN_27_CAMPAIGNUnk, 0);
+                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_CAMPAIGN_MAP_ENGLAND, 0);
                     DAT_GameCore.section1066 = 0;
                     return;
                 }
                 if (DAT_GameCore.missionNumber1to20 == 1) {
-                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_UNKNOWN_27_CAMPAIGNUnk, 0);
+                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_CAMPAIGN_MAP_ENGLAND, 0);
                     return;
                 }
                 DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);

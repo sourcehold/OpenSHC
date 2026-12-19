@@ -76,7 +76,7 @@ namespace Synchrony {
         }
         // parameter 0 is the flag StartSendingMapFile reads: this machine has the map
         DAT_GameSynchronyState.DAT_GameCommandParam0 = 1;
-        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
+        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_START_SENDING_MAP_FILE);
     }
 
 }

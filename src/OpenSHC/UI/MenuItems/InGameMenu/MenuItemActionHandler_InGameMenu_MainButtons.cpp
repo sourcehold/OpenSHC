@@ -73,7 +73,7 @@ namespace UI {
                             && DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_MERCENARYPOST))
                     && DAT_MenuTextInputState.currentModalDialog == OpenSHC::UI::Enums::MMT_NO_MENU) {
                     DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_PAUSE_MENU);
-                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x101);
+                    DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_KEY);
                 }
                 return;
             }
@@ -185,13 +185,13 @@ namespace UI {
                             DAT_TextEditorState.closeHelpDialogAndReturnToMenu();
                         }
                         int statusTab = buttonID;
-                        if ((((DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+                        if ((((DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                                   || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL)
                                  && DAT_GameSynchronyState.currentPlayerSlotID == 2)
                                 || (DAT_GameSynchronyState.currentPlayerSlotID == 1
                                     && DAT_GameState.singlePlayerHasKeepAndGranaryCheck() == 0
                                     && DAT_UnitsState.getArmySize(DAT_GameSynchronyState.currentPlayerSlotID) != 0)
-                                || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+                                || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                                     && DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE))
                             && !OpenSHC::UI::DisplayElements::GetIfDisplayElementStateNotZero(
                                 OpenSHC::UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO)) {
@@ -232,22 +232,22 @@ namespace UI {
                         DAT_WindowAndDirectDraw.menuOverlayBltMode = 1;
                         switch (buttonID) {
                         case OpenSHC::UI::Enums::BMTT_CASTLE:
-                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7B);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_BUILD_MENU_CASTLE_TAB);
                             break;
                         case OpenSHC::UI::Enums::BMTT_INDUSTRY:
-                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7c);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_BUILD_MENU_INDUSTRY_TAB);
                             break;
                         case OpenSHC::UI::Enums::BMTT_TOWN:
-                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7d);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_BUILD_MENU_TOWN_TAB);
                             break;
                         case OpenSHC::UI::Enums::BMTT_FARMS:
-                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7e);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_BUILD_MENU_FARMS_TAB);
                             break;
                         case OpenSHC::UI::Enums::BMTT_FOOD:
-                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x7f);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_BUILD_MENU_FOOD_TAB);
                             break;
                         case OpenSHC::UI::Enums::BMTT_WEAPONS:
-                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x80);
+                            DAT_SFXState.scheduleSFX(OpenSHC::Audio::SFX::SEID_BUILD_MENU_WEAPONS_TAB);
                             break;
                         }
                     }

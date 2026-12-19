@@ -24,7 +24,7 @@ namespace Audio {
             if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_UNUSED_EXTREME_AD) {
                 this->playSoundStream(soundStream, param_1, 1);
             } else {
-                this->playSoundStream(soundStream, param_1, FLAG_SOUND_UNKNOWN_FLAG_1 | 1);
+                this->playSoundStream(soundStream, param_1, FLAG_SOUND_LOWER_MUSIC_VOLUME | 1);
             }
         }
     }

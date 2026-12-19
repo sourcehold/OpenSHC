@@ -116,7 +116,7 @@ namespace Map {
             } else if (projectileType != OpenSHC::Map::Entities::ET_BALLISTA
                 && projectileType != OpenSHC::Map::Entities::ET_FIREBALLISTA) {
                 /* -1 has no name yet */
-                if (projectileType != OpenSHC::Map::Entities::ET_UNKNOWN_8 && projectileType != (EntityType)-1) {
+                if (projectileType != OpenSHC::Map::Entities::ET_BOILING_OIL && projectileType != (EntityType)-1) {
                     if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_A_HARCHER) {
                         DAT_EntityState.spawnProjectileEntity(unitID, this->units[unitID].owner,
                             this->units[unitID].calculatedOwnerPlayerIndex, this->units[unitID].microXPosition,

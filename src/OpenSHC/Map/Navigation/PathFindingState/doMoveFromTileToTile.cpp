@@ -20,7 +20,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_BORDER;
         using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
         using OpenSHC::Map::LogicHelpers::L_BUILDING;
-        using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+        using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
         using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_DAIRY;
         using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_HOP;
         using OpenSHC::Map::LogicHelpers::L_MOAT;
@@ -41,7 +41,7 @@ namespace Map {
             int unitID, int tileUnk, int y, int direction, int moveRelatedFlag, int ignoreAssassinClimbing)
         {
             uint const _blocked = L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
-                | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT;
+                | L_CRENEL_MERLON | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT;
             // moveRelatedFlag is the unit's moveRelatedFlag: 0 checks the full walk rules, 1 only borders and sea
             if (moveRelatedFlag == 0) {
                 // no path linkage in that direction: only assassins climb and moat tiles are entered

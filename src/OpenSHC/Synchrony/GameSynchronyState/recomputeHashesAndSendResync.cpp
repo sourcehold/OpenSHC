@@ -333,8 +333,7 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[13] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] += subTotal;
         if (!dontSendSyncCommand) {
-            DAT_GameSynchronyState.queueCommand(
-                Synchrony::GCT_ANNOUNCE_PLAYER_INFORMATION_AVAILABLE_AIVSSPECIALTRANSMITLOGIC);
+            DAT_GameSynchronyState.queueCommand(Synchrony::GCT_CHECK_SYNC);
         }
     }
 

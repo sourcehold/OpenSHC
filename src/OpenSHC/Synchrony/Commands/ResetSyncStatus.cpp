@@ -24,7 +24,7 @@ namespace Synchrony {
         DAT_GameSynchronyState.syncStatus = 0;
         DAT_GameSynchronyState.isDesyncDetected = 0;
         OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
-            OpenSHC::UI::Enums::DEID_SOME_MULTIPLAYER_INFO_Unk_19, 0);
+            OpenSHC::UI::Enums::DEID_CONNECTION_LOST_RESYNC, 0);
     }
 
 }

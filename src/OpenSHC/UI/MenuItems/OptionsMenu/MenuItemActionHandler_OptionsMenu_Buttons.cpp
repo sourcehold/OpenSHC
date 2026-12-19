@@ -37,7 +37,7 @@ namespace UI {
                     && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_CRUSADER_TUTORIAL
                     && (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                         || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
-                        || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+                        || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                             && DAT_MapPropertiesState.scenarionMissionType != 0))) {
                     DAT_MenuTextInputState.clearAnyOtherModalDialogs();
                     DAT_GameCore.gameSuspended = 1;
@@ -115,7 +115,7 @@ namespace UI {
                 // "Restart Mission", for campaign missions, plain scenarios and skirmishes
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
                     || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
-                    || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk && DAT_GameCore.isTestingEditorMap == 0)
+                    || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP && DAT_GameCore.isTestingEditorMap == 0)
                     || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = button;
                     DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_YES_NO_DIALOG);

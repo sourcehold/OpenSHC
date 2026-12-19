@@ -148,7 +148,7 @@ namespace Map {
                                       .maxHealthMultiplier
                                 / 100;
                         }
-                    } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+                    } else if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                         && DAT_GameCore.missionLordType == 1) {
                         DAT_UnitsState.units[lordID].isArabLord = 1;
                     }
@@ -156,7 +156,7 @@ namespace Map {
             }
             if (lordID != 0) {
                 if (DAT_GameState.playerDataArray[playerID].lordUID != DAT_UnitsState.units[lordID].uid) {
-                    if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+                    if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                         && DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_JUST_BUILD) {
                         DAT_GameState.playerDataArray[playerID].lordID = 0;
                         DAT_GameState.playerDataArray[playerID].lordUID = 0;
@@ -209,7 +209,7 @@ namespace Map {
                 }
                 DAT_GameState.playerDataArray[playerID].ghostID = ghostID;
                 DAT_GameState.playerDataArray[playerID].ghostUID = DAT_UnitsState.units[ghostID].uid;
-                DAT_UnitsState.units[ghostID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                DAT_UnitsState.units[ghostID].state.generic = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 DAT_UnitsState.units[ghostID].disappearFadeAlphaCountdown = 32;
             }
             if (DAT_GameState.playerDataArray[playerID].ghostUID != DAT_UnitsState.units[ghostID].uid) {

@@ -23,10 +23,10 @@ namespace Map {
             ++this->climbData[climbDataID].numberOfUnitsUsing;
             DAT_UnitsState.units[unitID].climbDataUID = this->climbData[climbDataID].uid;
             // three tests and stores: one || test makes one store and loses the match
-            if (this->climbData[climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_3Unk) {
+            if (this->climbData[climbDataID].type == OpenSHC::Map::Enums::CDT_GATEHOUSE_LARGE) {
                 DAT_UnitsState.units[unitID].climbDataUID = 0;
             }
-            if (this->climbData[climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_4Unk) {
+            if (this->climbData[climbDataID].type == OpenSHC::Map::Enums::CDT_GATEHOUSE_SMALL) {
                 DAT_UnitsState.units[unitID].climbDataUID = 0;
             }
             if (this->climbData[climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_5Unk) {

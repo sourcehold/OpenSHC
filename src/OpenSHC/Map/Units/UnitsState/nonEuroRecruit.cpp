@@ -71,7 +71,7 @@ namespace Map {
                 if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
                     continue;
                 }
-                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
                     continue;
                 }
                 if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
@@ -82,10 +82,10 @@ namespace Map {
                 }
                 this->units[unitID].unitTypeToChangeInto = unitType;
                 this->units[unitID].state_2 = 0;
-                this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 this->units[unitID].disappearFadeAlphaCountdown = 0;
                 this->units[unitID].engineerManningSiegeStateRef_checkType = 1;
-                this->units[unitID].cachedState = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                this->units[unitID].cachedState = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 this->units[unitID].isDisappearingUnk = 1;
                 this->units[unitID].workplaceBuildingID_1 = recruitmentBuildingID;
                 this->units[unitID].resourceToDeposit = 0;

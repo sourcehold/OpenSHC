@@ -14,8 +14,8 @@ namespace Map {
         typedef enum ClimbDataType {
 
             CDT_LADDER = 1, // 0x00000001
-            CDT_BUILDING_3Unk = 3, // 0x00000003
-            CDT_BUILDING_4Unk = 4, // 0x00000004
+            CDT_GATEHOUSE_LARGE = 3, // 0x00000003
+            CDT_GATEHOUSE_SMALL = 4, // 0x00000004
             CDT_BUILDING_5Unk = 5, // 0x00000005
             CDT_6Unk = 6, // 0x00000006
             CDT_BUILDING_7Unk = 7 // 0x00000007

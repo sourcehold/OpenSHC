@@ -28,7 +28,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
     using OpenSHC::Map::LogicHelpers::L_MOAT;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     using OpenSHC::Map::Buildings::BuildingFailReasonEnum;
@@ -59,7 +59,7 @@ namespace Map {
             wallTile = 0;
             if ((DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseFlatTile] & L_WALL_OR_GATEHOUSE)
                     != 0
-                && ((DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseFlatTile] & L_STOCKPILEUnk)
+                && ((DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseFlatTile] & L_STOCKPILE)
                         == 0
                     || buildingID == 0)) {
                 wallTile = DAT_ViewportRenderState.viewportState.mouseFlatTile;
@@ -79,7 +79,7 @@ namespace Map {
             && DAT_PathFindingState.isEnemyUnitWithinDistance(playerID, anchorX, anchorY, enemyDistance)) {
             this->demolishBlocked = 1;
             this->buildingPlacementFail = BPFS_BLOCKED;
-            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_20;
+            this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_TOO_CLOSE_TO_ENEMY_TO_DELETE;
             if (buildingID != 0) {
                 if (DAT_BuildingsState.buildings[buildingID].owner == playerID || playerID == 0) {
                     return;
@@ -126,7 +126,7 @@ namespace Map {
         bool checkMoat = true;
         if (wallTile > 0) {
             if ((this->LogicLayer[wallTile] & L_WALL_OR_GATEHOUSE) != 0
-                && (this->LogicLayer[wallTile] & L_STOCKPILEUnk) != 0) {
+                && (this->LogicLayer[wallTile] & L_STOCKPILE) != 0) {
                 this->buildingPlacementFail = BPFS_BLOCKED;
                 return;
             }
@@ -176,7 +176,7 @@ namespace Map {
                 && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT;
             if (isRegularGame) {
                 switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
-                case OpenSHC::Map::Buildings::BT_UNKNOWN1:
+                case OpenSHC::Map::Buildings::BT_RUINS:
                 case OpenSHC::Map::Buildings::BT_MANORHOUSE:
                 case OpenSHC::Map::Buildings::BT_STONEKEEP:
                 case OpenSHC::Map::Buildings::BT_STRONGHOLD:

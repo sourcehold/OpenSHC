@@ -115,7 +115,7 @@ namespace Synchrony {
                         && this->HASH_Section1023[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Section1023[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_UNKNOWN);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_MAP_AND_TIME_STATE);
                         break;
                     }
                 }
@@ -180,7 +180,7 @@ namespace Synchrony {
                         && this->HASH_Unknown2[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Unknown2[player][index]) {
                         this->DAT_GameCommandParam0 = index;
-                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_UNKNOWN2);
+                        resyncSize += this->sendLongerDataSuchAsResync(Synchrony::GCT_SEND_RESYNC_ZONE);
                         break;
                     }
                 }
@@ -286,7 +286,7 @@ namespace Synchrony {
         this->resyncTransferTotalSize = resyncSize;
         this->currentPacketTotalSize = 0;
         this->syncStatus = 2;
-        this->queueCommand(Synchrony::GCT_UNKNOWN_90);
+        this->queueCommand(Synchrony::GCT_ANNOUNCE_SYNC_PACKET_SIZE);
     }
 
 }

@@ -16,7 +16,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
-        using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+        using OpenSHC::Map::LogicHelpers::L_CRENEL_MERLON;
         using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
@@ -59,7 +59,7 @@ namespace Map {
                     if (DAT_TileMapState.WalkLayer[_nextTile] != this->searchGeneration
                         && DAT_TileMapState.PathConnectionLayer[_nextTile] == _area) {
                         if ((_logic & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) == 0
-                            || (_logic & L_CRENEL_VARIATIONUnk) != 0) {
+                            || (_logic & L_CRENEL_MERLON) != 0) {
                             return FALSE;
                         }
                         DAT_TileMapState.CertainPathLayer[_nextTile] = this->searchQueue.currentDistance + 1;

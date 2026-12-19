@@ -57,7 +57,7 @@ namespace Map {
                 _entityType = OpenSHC::Map::Entities::ET_CATAPULT;
                 if ((this->units[unitID].stoneAmmunition <= 0)
                     && (this->units[unitID].targetingType != OpenSHC::Map::Units::UIT_THROW_COW)) {
-                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                     return FALSE;
                 }
                 break;
@@ -65,7 +65,7 @@ namespace Map {
                 _entityType = OpenSHC::Map::Entities::ET_TREBUCHET;
                 if ((this->units[unitID].stoneAmmunition <= 0)
                     && (this->units[unitID].targetingType != OpenSHC::Map::Units::UIT_THROW_COW)) {
-                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                     return FALSE;
                 }
                 break;
@@ -100,7 +100,7 @@ namespace Map {
                     && this->units[_targetID].dying == 0
                     && this->units[_targetID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
                     && !DAT_UnitsState.checkIfCitizenUnitIsAliveBasedOnState(_targetID)
-                    && DAT_UnitsState.units[_targetID].state.generic != OpenSHC::Map::Units::States::US_UNKNOWN_117
+                    && DAT_UnitsState.units[_targetID].state.generic != OpenSHC::Map::Units::States::US_CORPSE
                     && DAT_GameState.mapAndTime.playerTeams[this->units[_targetID].owner]
                         != DAT_GameState.mapAndTime.playerTeams[_unitPlayerID]) {
                     int const _yDifference = _microYUnit / 8 - this->units[_targetID].microYPosition / 8;
@@ -156,7 +156,7 @@ namespace Map {
                 short const _savedDestinationX = this->units[unitID].savedDestinationX;
                 this->units[unitID].targetedUnitID__OR__engineerMannedSiegeEngineRef = 0;
                 this->units[unitID].shootTargetedUnit = 0;
-                this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
                 if (_savedDestinationX != 0) {
                     this->setDestinationForUnit(unitID, _savedDestinationX, this->units[unitID].savedDestinationY, 0);
                     this->units[unitID].savedDestinationX = 0;
@@ -263,7 +263,7 @@ namespace Map {
                             }
                             if (DAT_TribesState.tribes[_enemyTribeID].isEnraged == 0) {
                                 if (this->units[_targetID].state.generic
-                                    != OpenSHC::Map::Units::States::US_UNKNOWN_207) {
+                                    != OpenSHC::Map::Units::States::US_CHASE_PREY) {
                                     continue;
                                 }
                                 if (this->units[this->units[_targetID].targetedUnitID__OR__engineerMannedSiegeEngineRef]
@@ -547,7 +547,7 @@ namespace Map {
                     return TRUE;
                 }
             }
-            this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+            this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
             return FALSE;
         }
 

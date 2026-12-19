@@ -24,7 +24,7 @@ namespace Synchrony {
             return;
         }
         if (this->isAnnouncementPending) {
-            this->queueCommand(Synchrony::GCT_UNKNOWN_93);
+            this->queueCommand(Synchrony::GCT_SHARE_ANNOUNCEMENT_WITH_HOST);
             this->isAnnouncementPending = FALSE;
         }
         if ((!this->syncStatus) && (!this->isSaveInProgress)) {
@@ -48,7 +48,7 @@ namespace Synchrony {
                                 && this->laggingPlayerID == 0) {
                                 this->DAT_GameCommandParam0 = player;
                                 this->laggingPlayerID = player;
-                                this->queueCommand(Synchrony::GCT_UNKNOWN_98);
+                                this->queueCommand(Synchrony::GCT_NOTIFY_LAGGING_PLAYER);
                             }
                             if (60000 < (int)(now - this->connectionLagInfoArray[player].time)) {
                                 this->leaveReason = 62;

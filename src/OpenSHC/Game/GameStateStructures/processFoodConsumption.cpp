@@ -51,7 +51,7 @@ namespace Game {
         if (DAT_GameCore.gameMode_2 == GM_SIEGE_THAT) {
             return;
         }
-        if (DAT_GameCore.gameMode_2 == GM_BUILDERUnk && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
+        if (DAT_GameCore.gameMode_2 == GM_CUSTOM_MAP && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
             return;
         }
         this->updateFoodTypesInStockForAllPlayers();

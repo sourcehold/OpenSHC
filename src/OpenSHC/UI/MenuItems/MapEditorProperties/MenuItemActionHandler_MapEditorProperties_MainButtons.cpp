@@ -143,7 +143,7 @@ namespace UI {
                 DAT_GameSynchronyState.currentPlayerSlotID = 1;
                 DAT_GameSynchronyState.currentPlayerFullIDArray[1] = 1;
                 DAT_TileMapState.currentMapperCommand = Map::M_MAPPER_NULL;
-                DAT_GameCore.gameMode_2 = Game::GM_BUILDERUnk;
+                DAT_GameCore.gameMode_2 = Game::GM_CUSTOM_MAP;
                 DAT_GameCore.isTestingEditorMap = 1;
                 DAT_GameState.mapAndTime.difficulty = 1;
                 DAT_GameCore.section1095 = 0;

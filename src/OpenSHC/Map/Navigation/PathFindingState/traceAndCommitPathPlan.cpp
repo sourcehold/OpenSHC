@@ -55,7 +55,7 @@ namespace Map {
                                                 & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER
                                                     | LogicHelpers::L_BORDER_EDGE | LogicHelpers::L_ROCKY
                                                     | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
-                                                    | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                                                    | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON
                                                     | LogicHelpers::L_FARM_FIELD_HOP
                                                     | LogicHelpers::L_FARM_FIELD_DAIRY))
                                             != 0)
@@ -119,7 +119,7 @@ namespace Map {
                         if ((DAT_TileMapState.LogicLayer[tileUnk]
                                 & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                                 != 0
-                            && (DAT_TileMapState.LogicLayer[tileUnk] & LogicHelpers::L_STOCKPILEUnk) == 0
+                            && (DAT_TileMapState.LogicLayer[tileUnk] & LogicHelpers::L_STOCKPILE) == 0
                             && (building == 0
                                 || DAT_BuildingDefinedData.BuildingIsGateHouseArray
                                         [(short)DAT_BuildingsState.buildings[building].buildingType]

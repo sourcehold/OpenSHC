@@ -33,7 +33,7 @@ namespace Map {
             int _weaponResource = DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[troopIndex][EURCS_WEAPON];
             int _armourResource = DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[troopIndex][EURCS_ARMOUR];
             /* fixme: always 0 strange */
-            int _unknownResource = DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[troopIndex][EURCS_UNKNOWN];
+            int _unknownResource = DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[troopIndex][EURCS_UNUSED];
             int _horseResource = DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[troopIndex][EURCS_HORSE];
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                 && DAT_GameSynchronyState.skirmishTroopsCostGold == 0) {
@@ -89,13 +89,13 @@ namespace Map {
                 if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
                     continue;
                 }
-                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT) {
                     continue;
                 }
                 if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
                     continue;
                 }
-                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk
+                if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE
                     && this->units[unitID].isDisappearingUnk != 0) {
                     continue;
                 }
@@ -106,9 +106,9 @@ namespace Map {
                 this->units[unitID].engineerManningSiegeStateRef_checkType = 1;
                 this->units[unitID].isDisappearingUnk = 1;
                 this->units[unitID].state_2 = 0;
-                this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
+                this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                 this->units[unitID].disappearFadeAlphaCountdown = 0;
-                this->units[unitID].cachedState = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                this->units[unitID].cachedState = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                 DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
                     -= _unitCost;
                 DAT_BuildingsState.processResourceLoss(playerID, (ResourceType)_weaponResource, 1, 0);

@@ -49,9 +49,8 @@ namespace AI {
 
             // Send for oil duty
             if (oilSmelterID != 0) {
-                DAT_UnitsState.relayTribeInstruction(tribeID,
-                    OpenSHC::Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED, oilSmelterID,
-                    DAT_BuildingsState.buildings[oilSmelterID].uid, 0);
+                DAT_UnitsState.relayTribeInstruction(tribeID, OpenSHC::Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING,
+                    oilSmelterID, DAT_BuildingsState.buildings[oilSmelterID].uid, 0);
             }
         }
     }

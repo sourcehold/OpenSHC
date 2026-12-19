@@ -27,7 +27,8 @@ namespace Map {
         {
             // set for the burning variants: the fire throwers, the fire ballista and the types 91 to 94
             BOOLEnum isBurningUnk = FALSE;
-            if ((entityType > ET_TRADE_SELL_POPUP && entityType < ET_UNKNOWN_91) || entityType > ET_UNKNOWN_94) {
+            if ((entityType > ET_TRADE_SELL_POPUP && entityType < ET_FIRE_ARROW)
+                || entityType > ET_FIRE_ARROW_LIGHT_PITCH_UNTARGETED) {
                 return 0;
             }
             int entityID;
@@ -57,21 +58,21 @@ namespace Map {
                             case ET_TREBUCHET:
                             case ET_MANGONEL:
                             case ET_CROSSBOWARROW:
-                            case ET_UNKNOWN_8:
+                            case ET_BOILING_OIL:
                             case ET_COW_POISON_CLOUD:
                             case ET_COW_FLYING:
-                            case ET_UNKNOWN_24:
-                            case ET_UNKNOWN_25:
-                            case EntityTypeInt__ET_EXPLOSION:
+                            case ET_ARROW_UNTARGETED:
+                            case ET_CROSSBOWARROW_UNTARGETED:
+                            case ET_EXPLOSION:
                             case ET_SLINGER:
                             case ET_FIRETHROWER:
-                            case ET_UNKNOWN_35:
+                            case ET_SLINGER_UNTARGETED:
                             case ET_FIRETHROWER_UNTARGETED:
                             case ET_FIREBALLISTA:
-                            case ET_UNKNOWN_91:
-                            case ET_UNKNOWN_92:
-                            case ET_UNKNOWN_93:
-                            case ET_UNKNOWN_94:
+                            case ET_FIRE_ARROW:
+                            case ET_FIRE_ARROW_UNTARGETED:
+                            case ET_FIRE_ARROW_LIGHT_PITCH:
+                            case ET_FIRE_ARROW_LIGHT_PITCH_UNTARGETED:
                                 this->maxEntityCount = countof(this->entityArray);
                                 for (entityID = Enums::EC_POPUP_RESERVED; entityID < countof(this->entityArray);
                                     entityID++) {
@@ -83,8 +84,8 @@ namespace Map {
                                     case ET_FIRE:
                                     case ET_DUST_CLOUD:
                                     case ET_IMPACT_DEBRIS:
-                                    case ET_UNKNOWN_30:
-                                    case ET_UNKNOWN_31:
+                                    case ET_SMOKE_PUFF:
+                                    case ET_SPLASH:
                                         this->deleteEntity(entityID);
                                         recycled = TRUE;
                                     }
@@ -111,10 +112,10 @@ namespace Map {
             } else {
                 // -1 spawns into slot 0 as type 8
                 entityID = 0;
-                entityType = ET_UNKNOWN_8;
+                entityType = ET_BOILING_OIL;
             }
             this->entityArray[entityID].rng_2 = 0;
-            if (entityType == ET_UNKNOWN_91) {
+            if (entityType == ET_FIRE_ARROW) {
                 isBurningUnk = TRUE;
                 this->entityArray[entityID].rng_2 = 1;
                 entityType = ET_ARROW_AND_DEFAULT;
@@ -126,23 +127,23 @@ namespace Map {
                 if (entityType == ET_FIRETHROWER || entityType == ET_FIRETHROWER_UNTARGETED) {
                     isBurningUnk = TRUE;
                 }
-                if (entityType == ET_UNKNOWN_92) {
+                if (entityType == ET_FIRE_ARROW_UNTARGETED) {
                     isBurningUnk = TRUE;
                     this->entityArray[entityID].rng_2 = 1;
-                    entityType = ET_UNKNOWN_24;
-                } else if (entityType == ET_UNKNOWN_93) {
+                    entityType = ET_ARROW_UNTARGETED;
+                } else if (entityType == ET_FIRE_ARROW_LIGHT_PITCH) {
                     isBurningUnk = TRUE;
                     this->entityArray[entityID].rng_2 = 2;
                     entityType = ET_ARROW_AND_DEFAULT;
-                } else if (entityType == ET_UNKNOWN_94) {
+                } else if (entityType == ET_FIRE_ARROW_LIGHT_PITCH_UNTARGETED) {
                     isBurningUnk = TRUE;
                     this->entityArray[entityID].rng_2 = 2;
-                    entityType = ET_UNKNOWN_24;
+                    entityType = ET_ARROW_UNTARGETED;
                 } else if (entityType == ET_IMPACT_DEBRIS) {
                     // scatter the target by up to 160 micro units
                     targetX = targetX - 160 + (SEC_RNG.currentNumber2 % 80) * 4;
                     targetY = targetY - 160 + ((SEC_RNG.currentNumber2 >> 8) % 80) * 4;
-                } else if (entityType == ET_UNKNOWN_32) {
+                } else if (entityType == ET_FIRE_EMBER) {
                     // scatter the target by up to 24 micro units
                     targetX = targetX - 24 + SEC_RNG.currentNumber2 % 48;
                     targetY = targetY - 24 + (SEC_RNG.currentNumber2 >> 8) % 48;
@@ -156,19 +157,19 @@ namespace Map {
             case ET_CROSSBOWARROW:
             case ET_BALLISTA:
             case ET_COW_FLYING:
-            case ET_UNKNOWN_24:
-            case ET_UNKNOWN_25:
+            case ET_ARROW_UNTARGETED:
+            case ET_CROSSBOWARROW_UNTARGETED:
             case ET_IMPACT_DEBRIS:
-            case ET_UNKNOWN_32:
+            case ET_FIRE_EMBER:
             case ET_SLINGER:
             case ET_FIRETHROWER:
-            case ET_UNKNOWN_35:
+            case ET_SLINGER_UNTARGETED:
             case ET_FIRETHROWER_UNTARGETED:
             case ET_FIREBALLISTA:
-            case ET_UNKNOWN_91:
-            case ET_UNKNOWN_92:
-            case ET_UNKNOWN_93:
-            case ET_UNKNOWN_94:
+            case ET_FIRE_ARROW:
+            case ET_FIRE_ARROW_UNTARGETED:
+            case ET_FIRE_ARROW_LIGHT_PITCH:
+            case ET_FIRE_ARROW_LIGHT_PITCH_UNTARGETED:
                 // projectiles need a start and a target tile on the map
                 uint tileY = microY / 8;
                 uint tileX = microX / 8;
@@ -231,16 +232,16 @@ namespace Map {
                     this->entityArray[entityID].animationFrame = 200;
                 }
             }
-            if (entityType == ET_UNKNOWN_8) {
+            if (entityType == ET_BOILING_OIL) {
                 this->entityArray[entityID].rng_1 = DAT_UnitsState.units[unitID].fixedRng;
             } else {
                 this->entityArray[entityID].rng_1 = SEC_RNG.currentNumber2;
                 if (entityID >= Enums::EC_POPUP_RESERVED) {
                     SEC_RNG.nextRandomNumber2();
                 }
-                if (entityType == ET_SEAGULLUnk) {
+                if (entityType == ET_SEAGULL) {
                     this->entityArray[entityID].rng_2 = SEC_RNG.currentNumber2 % 100 + 120;
-                } else if (entityType == ET_UNKNOWN_31) {
+                } else if (entityType == ET_SPLASH) {
                     if (unitID != 0) {
                         this->entityArray[entityID].ticksPerAnimationFrame = 2;
                     }
@@ -250,13 +251,13 @@ namespace Map {
                 }
             }
             this->initializeProjectileVelocities(entityID, microX, microY, totalHeight, targetX, targetY, targetZUnk);
-            if (this->entityArray[entityID].entityType == ET_UNKNOWN_24) {
+            if (this->entityArray[entityID].entityType == ET_ARROW_UNTARGETED) {
                 this->entityArray[entityID].entityType = ET_ARROW_AND_DEFAULT;
             }
-            if (this->entityArray[entityID].entityType == ET_UNKNOWN_25) {
+            if (this->entityArray[entityID].entityType == ET_CROSSBOWARROW_UNTARGETED) {
                 this->entityArray[entityID].entityType = ET_CROSSBOWARROW;
             }
-            if (this->entityArray[entityID].entityType == ET_UNKNOWN_35) {
+            if (this->entityArray[entityID].entityType == ET_SLINGER_UNTARGETED) {
                 this->entityArray[entityID].entityType = ET_SLINGER;
             }
             if (this->entityArray[entityID].entityType == ET_FIRETHROWER_UNTARGETED) {

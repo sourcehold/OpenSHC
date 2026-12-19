@@ -29,7 +29,7 @@ namespace Map {
         }
 
         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
-            || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+            || (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CUSTOM_MAP
                 && DAT_MapPropertiesState.SEC_U3_MapType2_1 >= OpenSHC::Map::MT_ECONOMIC)) {
             DAT_GameState.mapAndTime.signpostNoBuildDistance = 7;
         }

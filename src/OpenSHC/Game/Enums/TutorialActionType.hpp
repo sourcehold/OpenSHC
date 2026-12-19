@@ -14,7 +14,7 @@ namespace Game {
         typedef enum TutorialActionType {
 
             TAT_SELECT_BUILDING = 1, // 0x00000001
-            TAT_UNKNOWN_2 = 2, // 0x00000002
+            TAT_PLACE_BUILDING = 2, // 0x00000002
             TAT_CHANGE_RATIONS = 3, // 0x00000003
             TAT_CHANGE_TAXES = 4 // 0x00000004
 

@@ -11,7 +11,7 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
-    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     using OpenSHC::Map::Enums::CD_EAST;
@@ -51,7 +51,7 @@ namespace Map {
                         != 0
                     && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
                             + DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].x + x]
-                           & (L_STOCKPILEUnk | L_STAIRS))
+                           & (L_STOCKPILE | L_STAIRS))
                         == 0) {
                     wallTileCount++;
                     *wall = 1;
@@ -70,7 +70,7 @@ namespace Map {
                         != 0
                     && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
                             + DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].x + x]
-                           & (L_STOCKPILEUnk | L_STAIRS))
+                           & (L_STOCKPILE | L_STAIRS))
                         == 0) {
                     *wall += 1;
                     wallTileCount++;
@@ -89,7 +89,7 @@ namespace Map {
                         != 0
                     && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
                             + DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].x + x]
-                           & (L_STOCKPILEUnk | L_STAIRS))
+                           & (L_STOCKPILE | L_STAIRS))
                         == 0) {
                     *wall += 1;
                     wallTileCount++;
@@ -108,7 +108,7 @@ namespace Map {
                         != 0
                     && (this->LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile
                             + DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].x + x]
-                           & (L_STOCKPILEUnk | L_STAIRS))
+                           & (L_STOCKPILE | L_STAIRS))
                         == 0) {
                     *wall += 1;
                     wallTileCount++;

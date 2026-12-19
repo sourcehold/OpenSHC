@@ -19,7 +19,7 @@ namespace UI {
             DAT_GameSynchronyState.DAT_GameCommandParam1 = openOrClose;
             DAT_GameSynchronyState.DAT_GameCommandParam2
                 = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].uid;
-            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_37);
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_OPEN_OR_CLOSE_DRAWBRIDGE);
             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gateOpenOrCloseClick
                 = openOrClose;
         }

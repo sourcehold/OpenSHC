@@ -262,7 +262,7 @@ namespace Map {
         this->troopSurvivalScore = 0;
         // the original reads the global instance here rather than this
         if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION
-            || (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk && (int)DAT_MapPropertiesState.SEC_U3_MapType2_1 < 2)) {
+            || (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP && (int)DAT_MapPropertiesState.SEC_U3_MapType2_1 < 2)) {
             int surviving = 0;
             for (int i = 1; i < 2500; i++) {
                 if (DAT_UnitsState.units[i].logicalState != Map::Units::ULS_INVISIBLE

@@ -17,7 +17,7 @@ namespace Map {
                 if (this->units[DAT_CurrentUnitSlotID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
                     && !this->units[DAT_CurrentUnitSlotID].dying && !this->units[DAT_CurrentUnitSlotID].isHidden
                     && this->units[DAT_CurrentUnitSlotID].state.generic
-                        != OpenSHC::Map::Units::States::US_JESTER_ROAM_TO
+                        != OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT
                     && this->units[DAT_CurrentUnitSlotID].unitType == unitType
                     && this->units[DAT_CurrentUnitSlotID].drawX != 0
                     && this->units[DAT_CurrentUnitSlotID].owner == playerID) {

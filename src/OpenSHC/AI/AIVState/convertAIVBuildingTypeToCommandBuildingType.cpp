@@ -27,7 +27,7 @@ namespace AI {
             return Map::M_MAPPER_STAIR4;
         case AIV::AIVBT_STAIRS_5:
             return Map::M_MAPPER_STAIR5;
-        case AIV::AIVBT_STAIRS_6Unk:
+        case AIV::AIVBT_STAIRS_6:
             return Map::M_MAPPER_STAIR6;
         case AIV::AIVBT_MOAT_A:
         case AIV::AIVBT_MOAT_B:

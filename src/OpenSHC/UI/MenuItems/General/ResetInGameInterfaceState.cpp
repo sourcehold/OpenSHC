@@ -32,14 +32,15 @@ namespace UI {
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                 UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(UI::Enums::DEID_WIN_DEFEAT_WINDOW, 0);
-            UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(UI::Enums::DEID_UNKNOWN_25, 0);
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
-                UI::Enums::DEID_SOME_MULTIPLAYER_INFO_Unk_19, 0);
+                UI::Enums::DEID_KING_OF_THE_HILL_POINTS, 0);
+            UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
+                UI::Enums::DEID_CONNECTION_LOST_RESYNC, 0);
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                 UI::Enums::DEID_TIME_UNTIL_VICTORY, 0);
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(UI::Enums::DEID_TIME_UNTIL_DEFEAT, 0);
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
-                UI::Enums::DEID_SOME_MULTIPLAYER_INFO_Unk_28, 0);
+                UI::Enums::DEID_PLAYER_NOT_RESPONDING, 0);
             UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                 UI::Enums::DEID_PEOPLE_LEFT_TO_PLACE, 0);
             if (DAT_MenuModalComposition2.activeModalDialogID == UI::Enums::MMT_DISPLAY_AI_LORD_MESSAGE) {

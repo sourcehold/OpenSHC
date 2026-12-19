@@ -31,7 +31,7 @@ namespace Map {
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                 && DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
                 && DAT_GameSynchronyState.currentAIArray[playerID] != 0
-                && DAT_UnitsState.units[unitID].aiUnitBehaviourType != OpenSHC::AI::AIUBT_DEFENSE) {
+                && DAT_UnitsState.units[unitID].aiUnitBehaviourType != OpenSHC::AI::AIUBT_RAID) {
                 int const keepID = DAT_GameState.playerDataArray[playerID]
                                        .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                                        .id;

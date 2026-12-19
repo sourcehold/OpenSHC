@@ -118,7 +118,7 @@ namespace UI {
                             status = 3;
                         }
                         break;
-                    case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk:
+                    case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
                     case ((UnitState)2):
                     case OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk:
                     case OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk:

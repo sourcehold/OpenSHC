@@ -26,7 +26,7 @@ namespace Map {
             DAT_UnitsState.units[unitID].substate = 0;
         }
         // resting
-        DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_UNKNOWN_121;
+        DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_TAKING_A_BREAK;
         return TRUE;
     }
 

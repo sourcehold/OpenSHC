@@ -79,7 +79,7 @@ namespace Map {
                     --this->units[DAT_CurrentUnitSlotID].targetedCountdown;
                 }
                 if (this->units[DAT_CurrentUnitSlotID].state.generic
-                        == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk
+                        == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE
                     && !this->isUnitRegisteredOnItsOwnTile(DAT_CurrentUnitSlotID)) {
                     ++this->lostChimps;
                     this->units[DAT_CurrentUnitSlotID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
@@ -429,7 +429,7 @@ namespace Map {
                         && _dyingType != OpenSHC::Map::Units::UT_BURNING_ANIMAL_SMALL
                         && (this->units[DAT_CurrentUnitSlotID].state.generic < OpenSHC::Map::Units::States::US_DEATH_01
                             || this->units[DAT_CurrentUnitSlotID].state.generic
-                                > OpenSHC::Map::Units::States::US_UNKNOWN_117)) {
+                                > OpenSHC::Map::Units::States::US_CORPSE)) {
                         this->units[DAT_CurrentUnitSlotID].state.generic = OpenSHC::Map::Units::States::US_DEATH_01;
                         this->units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
                     }

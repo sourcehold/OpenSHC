@@ -49,7 +49,7 @@ namespace Audio {
                     DAT_SFXAmbientEventCountersRescaled[i] = 0;
                     this->ambientEventCounters[i][0] = 0;
                 }
-                DAT_SoundSystemState.endSoundStream(MSS::enums::SND_STR_SFX_1Unk);
+                DAT_SoundSystemState.endSoundStream(MSS::enums::SND_STR_SFX_1);
                 DAT_SFXFadeState = SFXFS_IDLE;
                 DAT_SpeechDefinedData.currentStreamID = -1;
             } else {
@@ -107,14 +107,14 @@ namespace Audio {
                         DAT_SFXFadeState = 100;
                     }
                     if (DAT_SpeechDefinedData.currentStreamID == 6) {
-                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[4]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[4].variationIndex]
                                       * FLOAT_00b986f8)
                                 / 100.0));
                     }
                     if (DAT_SpeechDefinedData.currentStreamID == 5) {
-                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[3]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[3].variationIndex]
                                       * FLOAT_00b986f8)
@@ -132,14 +132,14 @@ namespace Audio {
                         FLOAT_00b986f8 = 1.0;
                     }
                     if (DAT_SpeechDefinedData.currentStreamID == 6) {
-                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[4]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[4].variationIndex]
                                       * FLOAT_00b986f8)
                                 / 100.0));
                     }
                     if (DAT_SpeechDefinedData.currentStreamID == 5) {
-                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1Unk,
+                        DAT_SoundSystemState.setStreamPlaybackVolume(MSS::enums::SND_STR_SFX_1,
                             (int)((DAT_SpeechDefinedData.AmbientSounds[3]
                                           .wavVolumes[DAT_SpeechDefinedData.AmbientSounds[3].variationIndex]
                                       * FLOAT_00b986f8)
@@ -148,12 +148,12 @@ namespace Audio {
                     if (FLOAT_00b986f8 <= 1.0) {
                         DAT_SFXFadeState = SFXFS_IDLE;
                         forcedAmbientEventUnk = DAT_SpeechDefinedData.nextAmbientEventID;
-                        DAT_SoundSystemState.endSoundStream(MSS::enums::SND_STR_SFX_1Unk);
+                        DAT_SoundSystemState.endSoundStream(MSS::enums::SND_STR_SFX_1);
                         DAT_SpeechDefinedData.currentStreamID = -1;
                     }
                 }
                 if (DAT_SpeechDefinedData.currentStreamID != -1) {
-                    if (!DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SFX_1Unk)) {
+                    if (!DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SFX_1)) {
                         DAT_SpeechDefinedData.currentStreamID = -1;
                     } else if (DAT_SpeechDefinedData.currentStreamID != -1 && DAT_SpeechDefinedData.currentStreamID != 6
                         && DAT_SpeechDefinedData.currentStreamID != 5) {
@@ -268,18 +268,18 @@ namespace Audio {
                     DAT_SpeechDefinedData.currentStreamID = 4;
                     return;
                 case 2:
-                    this->playNextAmbientSoundOnSfxStream1(ASFXT_UNKNOWN);
+                    this->playNextAmbientSoundOnSfxStream1(ASFXT_OCEAN);
                     DAT_SpeechDefinedData.currentStreamID = 2;
                     return;
                 case 5:
-                    this->playNextAmbientSoundOnSfxStream1(ASFXT_HEAVY);
+                    this->playNextAmbientSoundOnSfxStream1(ASFXT_FIRE);
                     DAT_SpeechDefinedData.currentStreamID = 5;
                     FLOAT_00b986f8 = 1.0;
                     DAT_SFXFadeState = SFXFS_FADE_IN;
                     DAT_SoundSystemState.streamTargetVolume[1] = 1;
                     return;
                 case 6:
-                    this->playNextAmbientSoundOnSfxStream1(ASFXT_BATTLE_OR_INTENSE);
+                    this->playNextAmbientSoundOnSfxStream1(ASFXT_WATERFALL);
                     DAT_SpeechDefinedData.currentStreamID = 6;
                     FLOAT_00b986f8 = 1.0;
                     DAT_SFXFadeState = SFXFS_FADE_IN;
