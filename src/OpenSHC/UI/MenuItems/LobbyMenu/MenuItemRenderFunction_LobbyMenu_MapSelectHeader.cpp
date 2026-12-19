@@ -20,7 +20,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00427740
-        void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectHeader(int column, ...)
+        void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectHeader(int column)
         {
             // both set before the dialog tests, for the match: set after them, the two swap registers
             int textNumInGroup = -1;

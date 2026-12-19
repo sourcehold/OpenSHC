@@ -26,7 +26,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00493E20
-        void VideoOptions::MenuItemActionHandler_VideoOptions_Main(int button, ...)
+        void VideoOptions::MenuItemActionHandler_VideoOptions_Main(int button)
         {
             switch (button) {
             case 11: { // resolution: the next one that the screen supports, in the menu's order

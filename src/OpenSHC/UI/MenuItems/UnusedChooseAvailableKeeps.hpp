@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace UnusedChooseAvailableKeeps {
 
-            void __cdecl MenuItemRenderFunction_UnusedChooseAvailableKeeps_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_UnusedChooseAvailableKeeps_Main(int param_1);
 
-            void __cdecl MenuItemActionHandler_UnusedChooseAvailableKeeps_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_UnusedChooseAvailableKeeps_Main(int param_1);
 
         } // namespace UnusedChooseAvailableKeeps
     } // namespace MenuItems

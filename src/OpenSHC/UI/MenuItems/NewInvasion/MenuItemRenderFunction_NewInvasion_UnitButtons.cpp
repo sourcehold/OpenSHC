@@ -24,7 +24,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B92D0
-        void NewInvasion::MenuItemRenderFunction_NewInvasion_UnitButtons(int unitType, ...)
+        void NewInvasion::MenuItemRenderFunction_NewInvasion_UnitButtons(int unitType)
         {
             // the unit's picture in army_units.gm1, counted from 1
             int imageID = 0;

@@ -21,7 +21,7 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0047CB30
         void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_ProviderTableRows(
-            int row, ...)
+            int row)
         {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             DAT_PencilRenderCore.drawTableCellBackground(row == DAT_GameSynchronyState.selectedProviderIndex, row, 0);

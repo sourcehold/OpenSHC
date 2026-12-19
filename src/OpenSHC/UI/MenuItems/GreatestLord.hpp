@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace GreatestLord {
 
-            void __cdecl MenuItemRenderFunction_GreatestLord_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_GreatestLord_Main(int param_1);
 
-            void __cdecl MenuItemActionHandler_GreatestLord_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_GreatestLord_Main(int param_1);
 
         } // namespace GreatestLord
     } // namespace MenuItems

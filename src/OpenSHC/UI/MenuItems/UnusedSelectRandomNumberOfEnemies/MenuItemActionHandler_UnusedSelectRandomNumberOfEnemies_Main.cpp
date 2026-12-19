@@ -29,7 +29,7 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042BA50
         void UnusedSelectRandomNumberOfEnemies::MenuItemActionHandler_UnusedSelectRandomNumberOfEnemies_Main(
-            int enemyCount, ...)
+            int enemyCount)
         {
             // a single-player skirmish lobby with the player in slot 1 and enemyCount random AI lords after it
             DAT_GameSynchronyState.field_0x106ee4 = 1;

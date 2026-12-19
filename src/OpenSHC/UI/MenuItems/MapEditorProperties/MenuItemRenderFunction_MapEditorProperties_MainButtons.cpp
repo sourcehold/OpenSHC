@@ -39,7 +39,7 @@ namespace UI {
         namespace MapEditorProperties {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x0042E900
-            void MenuItemRenderFunction_MapEditorProperties_MainButtons(int button, ...)
+            void MenuItemRenderFunction_MapEditorProperties_MainButtons(int button)
             {
                 // before the guards, as the original loads them (after them: quick_diff 0.9612 -> 0.9078)
                 int fontSize = 17;

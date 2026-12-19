@@ -9,7 +9,7 @@ namespace UI {
         namespace InGameMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00433230
-            void MenuItemActionHandler_InGameMenu_RedrawMenuWhileBinkPlays(int param_1, ...)
+            void MenuItemActionHandler_InGameMenu_RedrawMenuWhileBinkPlays(int param_1)
             {
                 if (DAT_GameCore.isBinkVideoPlaying == 0) {
                     return;

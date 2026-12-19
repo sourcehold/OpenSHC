@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace HistoricAndEconomicMissionSelect {
 
-            void __cdecl MenuItemRenderFunction_HistoricAndEconomicMissionSelect_NextAndBackHands(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_HistoricAndEconomicMissionSelect_NextAndBackHands(int param_1);
 
         } // namespace HistoricAndEconomicMissionSelect
     } // namespace MenuItems

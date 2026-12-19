@@ -16,9 +16,9 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-            void __cdecl MenuItemActionHandler_NewInvasion_UnitButtons(int unitTypeMenuID, ...);
+            void __cdecl MenuItemActionHandler_NewInvasion_UnitButtons(int unitTypeMenuID);
 
-            void __cdecl MenuItemRenderFunction_NewInvasion_UnitButtons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_NewInvasion_UnitButtons(int param_1);
 
             void __cdecl MenuItemActionHandler_NewInvasion_RepeatSlider(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
@@ -26,9 +26,9 @@ namespace UI {
             void __cdecl MenuItemRenderFunction_NewInvasion_RepeatSlider(
                 int param_1, int thumbXPos, int sliderValue, int thumbWidth, BOOLEnum isDragged);
 
-            void __cdecl MenuItemActionHandler_NewInvasion_Buttons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_NewInvasion_Buttons(int param_1);
 
-            void __cdecl MenuItemRenderFunction_NewInvasion_Buttons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_NewInvasion_Buttons(int param_1);
 
         } // namespace NewInvasion
     } // namespace MenuItems

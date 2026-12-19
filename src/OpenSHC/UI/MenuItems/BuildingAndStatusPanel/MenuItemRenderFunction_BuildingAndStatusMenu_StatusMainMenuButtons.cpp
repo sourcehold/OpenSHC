@@ -20,8 +20,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0043E4E0
-        void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_StatusMainMenuButtons(
-            int tabType, ...)
+        void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_StatusMainMenuButtons(int tabType)
         {
             if (DAT_MenuTextInputState.currentModalDialog == OpenSHC::UI::Enums::MMT_NO_MENU) {
                 OpenSHC::UI::MenuItems::ButtonRenderers::

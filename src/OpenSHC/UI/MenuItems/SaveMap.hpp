@@ -13,11 +13,11 @@ namespace UI {
     namespace MenuItems {
         namespace SaveMap {
 
-            void __cdecl MenuItemActionHandler_SaveMap_TableContent(int param_1, ...);
+            void __cdecl MenuItemActionHandler_SaveMap_TableContent(int param_1);
 
-            void __cdecl MenuItemRenderFunction_SaveMap_InputTextDisplay(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_SaveMap_InputTextDisplay(int param_1);
 
-            void __cdecl MenuItemActionHandler_SaveMap_ReturnKeySave(int param_1, ...);
+            void __cdecl MenuItemActionHandler_SaveMap_ReturnKeySave(int param_1);
 
         } // namespace SaveMap
     } // namespace MenuItems

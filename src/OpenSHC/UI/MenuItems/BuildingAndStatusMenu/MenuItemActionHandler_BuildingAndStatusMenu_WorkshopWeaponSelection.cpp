@@ -17,7 +17,7 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00465200
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_WorkshopWeaponSelection(
-            ResourceType weapon, ...)
+            ResourceType weapon)
         {
             if (weapon == OpenSHC::Game::Resources::RT_CROSSBOW) {
                 if (DAT_GameCore.xbowProducible_logic == 0) {

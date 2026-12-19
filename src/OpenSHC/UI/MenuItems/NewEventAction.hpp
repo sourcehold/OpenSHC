@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace NewEventAction {
 
-            void __cdecl MenuItemActionHandler_NewEventAction_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_NewEventAction_Main(int param_1);
 
-            void __cdecl MenuItemRenderFunction_NewEventAction_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_NewEventAction_Main(int param_1);
 
         } // namespace NewEventAction
     } // namespace MenuItems

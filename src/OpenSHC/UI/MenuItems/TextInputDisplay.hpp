@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace TextInputDisplay {
 
-            void __cdecl MenuItemActionHandler_General_TextInputDisplay(int param_1, ...);
+            void __cdecl MenuItemActionHandler_General_TextInputDisplay(int param_1);
 
-            void __cdecl MenuItemRenderFunction_General_TextInputDisplay(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_General_TextInputDisplay(int param_1);
 
         } // namespace TextInputDisplay
     } // namespace MenuItems

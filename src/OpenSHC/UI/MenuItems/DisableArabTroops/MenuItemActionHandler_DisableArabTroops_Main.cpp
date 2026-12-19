@@ -16,7 +16,7 @@ namespace UI {
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004BB650
-            void MenuItemActionHandler_DisableArabTroops_Main(int troopIndex, ...)
+            void MenuItemActionHandler_DisableArabTroops_Main(int troopIndex)
             {
                 if ((uint)troopIndex <= 7) {
                     DAT_MapPropertiesState.SEC_MercRecruitable[troopIndex] ^= 1;

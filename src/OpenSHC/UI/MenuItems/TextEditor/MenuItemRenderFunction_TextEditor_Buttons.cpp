@@ -30,7 +30,7 @@ namespace UI {
         using OpenSHC::Text::TextAlignment;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0045DE40
-        void TextEditor::MenuItemRenderFunction_TextEditor_Buttons(int button, ...)
+        void TextEditor::MenuItemRenderFunction_TextEditor_Buttons(int button)
         {
             switch (button) {
             case -1:

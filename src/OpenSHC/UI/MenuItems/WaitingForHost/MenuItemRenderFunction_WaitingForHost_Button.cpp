@@ -19,7 +19,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0047E420
-        void WaitingForHost::MenuItemRenderFunction_WaitingForHost_Button(int button, ...)
+        void WaitingForHost::MenuItemRenderFunction_WaitingForHost_Button(int button)
         {
             AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             // the label, centred 6 pixels below the button's top

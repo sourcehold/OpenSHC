@@ -11,7 +11,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BB740
-        void DisableWeapon::MenuItemActionHandler_DisableWeapon_Main(int button, ...)
+        void DisableWeapon::MenuItemActionHandler_DisableWeapon_Main(int button)
         {
             if (button == 0) {
                 DAT_MapPropertiesState.SEC_XbowProducible_save ^= 1;

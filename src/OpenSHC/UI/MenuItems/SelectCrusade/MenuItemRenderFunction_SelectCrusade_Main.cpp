@@ -15,7 +15,7 @@ namespace UI {
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
             // FUNCTION: STRONGHOLDCRUSADER 0x0042C060
-            void MenuItemRenderFunction_SelectCrusade_Main(int skirmishType, ...)
+            void MenuItemRenderFunction_SelectCrusade_Main(int skirmishType)
             {
                 if (skirmishType == -1) {
                     DAT_HighlightedSkirmishType = 0;

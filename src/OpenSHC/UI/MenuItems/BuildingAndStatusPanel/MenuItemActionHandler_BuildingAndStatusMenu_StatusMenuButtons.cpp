@@ -17,7 +17,7 @@ namespace UI {
         using Map::Buildings::BuildingType;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0043E490
-        void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons(int tabType, ...)
+        void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons(int tabType)
         {
             if (tabType == UI::Enums::BASMTT_STATUS_OVERVIEW
                 && DAT_GameCore.buildingandstatusmenuMenuTabToSwitchTo == UI::Enums::BASMTT_STATUS_FOOD

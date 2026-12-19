@@ -21,7 +21,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004932E0
-        void SaveMap::MenuItemRenderFunction_SaveMap_InputTextDisplay(int unused, ...)
+        void SaveMap::MenuItemRenderFunction_SaveMap_InputTextDisplay(int unused)
         {
             DAT_PencilRenderCore.drawBoxWithRoundedEdges(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
                 DAT_ButtonY + DAT_ButtonH, OpenSHC::UI::Enums::RBERL_SLIGHT);

@@ -16,7 +16,7 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-            void __cdecl MenuItemRenderFunction_TextEditor_Buttons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_TextEditor_Buttons(int param_1);
 
             void __cdecl MenuItemActionHandler_TextEditor_Scrollbar(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
@@ -26,7 +26,7 @@ namespace UI {
 
             void __cdecl MenuItemActionHandler_TextEditor_ProcessKeyboardInput();
 
-            void __cdecl MenuItemActionHandler_TextEditor_Buttons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_TextEditor_Buttons(int param_1);
 
         } // namespace TextEditor
     } // namespace MenuItems

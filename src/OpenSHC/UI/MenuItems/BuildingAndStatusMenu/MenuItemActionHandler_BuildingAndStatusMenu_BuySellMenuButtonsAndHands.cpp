@@ -24,7 +24,7 @@ namespace UI {
             using Game::Resources::ResourceType;
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00467040
-            void MenuItemActionHandler_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int button, ...)
+            void MenuItemActionHandler_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int button)
             {
                 // Buttons 2 and 3 step through the goods (partial pitch shows as pitch), 0 buys and 1 sells.
                 if (button == 2) {

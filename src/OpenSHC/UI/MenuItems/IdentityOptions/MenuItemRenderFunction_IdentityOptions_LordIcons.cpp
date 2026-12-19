@@ -18,7 +18,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00491D70
-        void IdentityOptions::MenuItemRenderFunction_IdentityOptions_LordIcons(int button, ...)
+        void IdentityOptions::MenuItemRenderFunction_IdentityOptions_LordIcons(int button)
         {
             // 40 and 41 are the two image buttons beside the face; inside a game they are drawn inactive
             if (button >= 40) {

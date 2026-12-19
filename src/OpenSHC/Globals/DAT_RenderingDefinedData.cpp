@@ -2588,29 +2588,16 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                 1, 1, 1, 1, 1 } },
         { { -1 } } }, // UCArray
     { { 102 } }, // MenuItems_Unknown_ManyThings
-    { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::IntroLogos::
-                  MenuItemActionHandler_IntroLogos_General },
-          { 40 } },
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::IntroLogos::MenuItemActionHandler_IntroLogos_General }, { 40 } },
         { 102 } }, // MenuItems_IntroLogos
     { { 102 } }, // MenuItems_IntroVideo
     { { 102 } }, // MenuItems_StartEnterName
-    { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::
-                  MenuItemActionHandler_General_ExpireConditionalText } },
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 155, 490 } }, 335, 85,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MainMenu::
-                    MenuItemActionHandler_MainMenu_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::MainMenu::
-                    MenuItemRenderFunction_MainMenu_Main } },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MainMenu::MenuItemActionHandler_MainMenu_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::MainMenu::MenuItemRenderFunction_MainMenu_Main } },
         { 33554435, { { 141, 117 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073742175 }, 3, 0, { 229 } },
         { 33554435, { { 141, 187 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 1073742174 }, 3, 0, { 228 } },
         { 33554435, { { 141, 257 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 1073742176 }, 3, 0, { 230 } },
@@ -2621,92 +2608,65 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 698, 519 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 1073742349 }, 3, 0, { 319 } },
         { 33554435, { { 509, 507 } }, 0, 0, { 0 }, { 8 }, { 0 }, { 1073742348 }, 3, 0, { 355 } },
         { 102 } }, // MenuItems_MainMenu
-    { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::
-                  MenuItemActionHandler_General_ExpireConditionalText } },
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 155, 414 } }, 500, 85,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::HistoricCampaignSelect::
-                    MenuItemActionHandler_HistoricCampaignSelect_Main },
+            { &OpenSHC::UI::MenuItems::HistoricCampaignSelect::MenuItemActionHandler_HistoricCampaignSelect_Main },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::HistoricCampaignSelect::
-                    MenuItemRenderFunction_HistoricCampaignSelect_Main } },
+            { &OpenSHC::UI::MenuItems::HistoricCampaignSelect::MenuItemRenderFunction_HistoricCampaignSelect_Main } },
         { 33554435, { { 141, 117 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 1073742174 }, 3, 0, { 356 } },
         { 33554435, { { 141, 187 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073742175 }, 3, 0, { 357 } },
         { 33554435, { { 141, 257 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 1073742176 }, 3, 0, { 358 } },
         { 33554435, { { 141, 327 } }, 0, 0, { 0 }, { 4 }, { 0 }, { 1073742177 }, 3, 0, { 359 } },
         { 33554435, { { 0, 470 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 1073742192 }, 3, 0, { 277 } },
         { 102 } }, // MenuItems_HistoricCampaignSelect
-    { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::
-                  MenuItemActionHandler_General_ExpireConditionalText } },
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 200, 320 } }, 400, 100,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedEconomicGametypeSelect::
+            { &OpenSHC::UI::MenuItems::UnusedEconomicGametypeSelect::
                     MenuItemActionHandler_UnusedEconomicGametypeSelect_Main },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedEconomicGametypeSelect::
+            { &OpenSHC::UI::MenuItems::UnusedEconomicGametypeSelect::
                     MenuItemRenderFunction_UnusedEconomicGametypeSelect_Main } },
         { 33554435, { { 155, 128 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 1073742184 }, 3, 0, { 269 } },
         { 33554435, { { 314, 128 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073742185 }, 3, 0, { 270 } },
         { 33554435, { { 472, 128 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 1073742186 }, 3, 0, { 271 } },
         { 33554435, { { 10, 430 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 1073742193 }, 3, 0, { 277 } },
         { 102 } }, // MenuItems_UnusedEconomicGametypeSelect
-    { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::
-                  MenuItemActionHandler_General_ExpireConditionalText } },
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 155, 414 } }, 500, 85,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::CustomScenarios::
-                    MenuItemActionHandler_CustomScenarios_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::CustomScenarios::
-                    MenuItemRenderFunction_CustomScenarios_Main } },
+            { &OpenSHC::UI::MenuItems::CustomScenarios::MenuItemActionHandler_CustomScenarios_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::CustomScenarios::MenuItemRenderFunction_CustomScenarios_Main } },
         { 33554435, { { 141, 77 } }, 0, 0, { 0 }, { 4 }, { 0 }, { 1073742174 }, 3, 0, { 276 } },
         { 33554435, { { 141, 147 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 1073742175 }, 3, 0, { 273 } },
         { 33554435, { { 141, 217 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073742176 }, 3, 0, { 274 } },
         { 33554435, { { 0, 450 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 1073742173 }, 3, 0, { 277 } },
         { 102 } }, // MenuItems_CustomScenarios
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedSomeMissionStartUnk::
-                  MenuItemActionHandler_UnusedStartMission_Buttons },
+          { &OpenSHC::UI::MenuItems::UnusedSomeMissionStartUnk::MenuItemActionHandler_UnusedStartMission_Buttons },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedSomeMissionStartUnk::
-                  MenuItemRenderFunction_UnusedStartMission_Buttons } },
+          { &OpenSHC::UI::MenuItems::UnusedSomeMissionStartUnk::MenuItemRenderFunction_UnusedStartMission_Buttons } },
         { 33554435, { { 550, 520 } }, 200, 35, { 0 }, { 13 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 520 } }, 200, 35, { 0 }, { 14 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_UnusedSomeMissionStartUnk
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::HistoricMissionSelect::
-                  MenuItemActionHandler_HistoricMissionSelect_General },
+          { &OpenSHC::UI::MenuItems::HistoricMissionSelect::MenuItemActionHandler_HistoricMissionSelect_General },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::HistoricAndEconomicMissionSelect::
+          { &OpenSHC::UI::MenuItems::HistoricAndEconomicMissionSelect::
                   MenuItemRenderFunction_HistoricAndEconomicMissionSelect_NextAndBackHands } },
         { 33554435, { { 10, 470 } }, 0, 0, { 0 }, { 18 }, { 0 }, { 1073742192 }, 3, 0, { 325 } },
         { 33554435, { { 620, 470 } }, 0, 0, { 0 }, { 13 }, { 0 }, { 1073742202 }, 3, 0, { 328 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::HistoricMissionSelect::
-                    MenuItemActionHandler_HistoricMissionSelect_General },
+            { &OpenSHC::UI::MenuItems::HistoricMissionSelect::MenuItemActionHandler_HistoricMissionSelect_General },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::HistoricMissionSelect::
+            { &OpenSHC::UI::MenuItems::HistoricMissionSelect::
                     MenuItemRenderFunction_HistoricMissionSelect_MissionRows } },
         { 33554435, { { 230, 190 } }, 340, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 230, 210 } }, 340, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
@@ -2715,19 +2675,19 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 230, 270 } }, 340, 20, { 0 }, { -5 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_HistoricMissionSelect
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedEconomicMissionSelect::
+          { &OpenSHC::UI::MenuItems::UnusedEconomicMissionSelect::
                   MenuItemActionHandler_UnusedEconomicMissionSelect_General },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::HistoricAndEconomicMissionSelect::
+          { &OpenSHC::UI::MenuItems::HistoricAndEconomicMissionSelect::
                   MenuItemRenderFunction_HistoricAndEconomicMissionSelect_NextAndBackHands } },
         { 33554435, { { 450, 520 } }, 300, 35, { 0 }, { 13 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 10, 470 } }, 0, 0, { 0 }, { 18 }, { 0 }, { 1073742192 }, 3, 0, { 325 } },
         { 33554435, { { 620, 470 } }, 0, 0, { 0 }, { 13 }, { 0 }, { 1073742202 }, 3, 0, { 328 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedEconomicMissionSelect::
+            { &OpenSHC::UI::MenuItems::UnusedEconomicMissionSelect::
                     MenuItemActionHandler_UnusedEconomicMissionSelect_General },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedEconomicMissionSelect::
+            { &OpenSHC::UI::MenuItems::UnusedEconomicMissionSelect::
                     MenuItemRenderFunction_UnusedEconomicMissionSelect_MissionSelect } },
         { 33554435, { { 230, 190 } }, 340, 20, { 0 }, { -33 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 230, 210 } }, 340, 20, { 0 }, { -34 }, { 0 }, { 0 }, 1 },
@@ -2736,53 +2696,34 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 230, 270 } }, 340, 20, { 0 }, { -37 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_UnusedEconomicMissionSelect
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedSetName::
-                  MenuItemActionHandler_UnusedSetName_OkAndChangeTitleButtons },
+          { &OpenSHC::UI::MenuItems::UnusedSetName::MenuItemActionHandler_UnusedSetName_OkAndChangeTitleButtons },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedSetName::
-                  MenuItemRenderFunction_UnusedSetName_OkAndChangeTitleButtons } },
+          { &OpenSHC::UI::MenuItems::UnusedSetName::MenuItemRenderFunction_UnusedSetName_OkAndChangeTitleButtons } },
         { 33554435, { { 320, 120 } }, 120, 27, { 0 }, { 8 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextInputDisplay::
-                    MenuItemActionHandler_General_TextInputDisplay },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextInputDisplay::
-                    MenuItemRenderFunction_General_TextInputDisplay } },
+            { &OpenSHC::UI::MenuItems::TextInputDisplay::MenuItemActionHandler_General_TextInputDisplay }, { 0 },
+            { &OpenSHC::UI::MenuItems::TextInputDisplay::MenuItemRenderFunction_General_TextInputDisplay } },
         { 33554435, { { 50, 80 } }, 400, 34, { 0 }, { 3 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_UnusedSetName
     { { 3, { { 480, 440 } }, 200, 25,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedOldTitleMenu::
-                  MenuItemActionHandler_UnusedOldTitleMenu_General },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedOldTitleMenu::
-                  MenuItemRenderFunction_UnusedOldTitleMenu_ExitButton },
-          { 0 }, 1 },
+          { &OpenSHC::UI::MenuItems::UnusedOldTitleMenu::MenuItemActionHandler_UnusedOldTitleMenu_General }, { 0 },
+          { &OpenSHC::UI::MenuItems::UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_ExitButton }, { 0 },
+          1 },
         { 3, { { 480, 380 } }, 200, 25, { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::Global::DoNothing },
             { 10 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedOldTitleMenu::
-                    MenuItemRenderFunction_UnusedOldTitleMenu_ContinueButton },
+            { &OpenSHC::UI::MenuItems::UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_ContinueButton },
             { 0 }, 1 },
         { 3, { { 480, 410 } }, 200, 25, { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::Global::DoNothing },
             { 12 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedOldTitleMenu::
-                    MenuItemRenderFunction_UnusedOldTitleMenu_TestMapButton },
+            { &OpenSHC::UI::MenuItems::UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_TestMapButton },
             { 0 }, 1 },
         { 102 } }, // MenuItems_UnusedOldTitleMenu
-    { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::
-                  MenuItemActionHandler_General_ExpireConditionalText } },
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 135, 192 } }, 300, 30,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemRenderFunction_LobbyMenu_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_DisplayConditionalText }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemRenderFunction_LobbyMenu_NonBoxedButtons } },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick }, { 0 },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_NonBoxedButtons } },
         { 33554435, { { 300, 540 } }, 0, 0, { 0 }, { -20 }, { 0 }, { 1073742252 }, 3, 0, { 330 } },
         { 33554435, { { 444, 540 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 1073742251 }, 3, 0, { 329 } },
         { 33554435, { { 520, 552 } }, 120, 24, { 0 }, { 105 }, { 0 }, { 0 }, 1 },
@@ -2794,36 +2735,23 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554442, { { 578, 13 } }, 200, 200, { 0 }, { -201 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 409, 452 } }, 0, 0, { 0 }, { 413 }, { 0 }, { 1073742321 }, 3, 0, { 391 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough } },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick }, { 0 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough } },
         { 33554434, { { 522, 440 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1, 0, { -1, -1 } },
         { 33554434, { { 522, 491 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1, 0, { -1, -1 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemRenderFunction_LobbyMenu_ChatBox } },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_ChatBox } },
         { 33554435, { { 10, 428 } }, 530, 107, { 0 }, { -3 }, { 0 }, { 0 }, 1, 0, { -1, -1 } },
         { 33554435, { { 14, 519 } }, 520, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1, 0, { -1, -1 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemRenderFunction_LobbyMenu_NonBoxedButtons } },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_NonBoxedButtons } },
         { 33554434, { { 522, 440 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1, 0, { -1, -1 } },
         { 33554434, { { 522, 491 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1, 0, { -1, -1 } },
         { 3, { { 678, 113 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemRenderFunction_General_MenuMiniMap },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemRenderFunction_General_MenuMiniMap }, { 0 }, 1 },
         { 6, { { 765, 248 } }, 20, 74,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::LobbyMenu::
                     MenuItemActionHandler_LobbyMenu_MapDescScrollbar },
@@ -2832,18 +2760,11 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_LobbyMenu_MapDescScrollbar },
             { 20 }, 4 },
         { 3, { { 498, 225 } }, 185, -4,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemRenderFunction_LobbyMenu_MapDesc },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapDesc }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemRenderFunction_LobbyMenu_PlayerListAndNpcButtons } },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_PlayerListAndNpcButtons } },
         { 33554435, { { 50, 22 } }, 70, 18, { 0 }, { 11 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 42 } }, 70, 18, { 0 }, { 12 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 62 } }, 70, 18, { 0 }, { 13 }, { 0 }, { 0 }, 1 },
@@ -2887,28 +2808,19 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_LobbyMenu_MapSelectScrollbar },
             { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemRenderFunction_LobbyMenu_NonBoxedButtons } },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick }, { 0 },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_NonBoxedButtons } },
         { 33554434, { { 765, 351 } }, 20, 20, { 0 }, { -10 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 765, 512 } }, 20, 20, { 0 }, { -11 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemActionHandler_LobbyMenu_MapSelectHeader },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemRenderFunction_LobbyMenu_MapSelectHeader } },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectHeader }, { 0 },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectHeader } },
         { 33554435, { { 564, 351 } }, 20, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 584, 351 } }, 20, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 604, 351 } }, 160, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemActionHandler_LobbyMenu_MapSelectTable },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemRenderFunction_LobbyMenu_MapSelectTable } },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectTable }, { 0 },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectTable } },
         { 33554435, { { 564, 372 } }, 200, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 564, 392 } }, 200, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 564, 412 } }, 200, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -2918,19 +2830,13 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 564, 492 } }, 200, 20, { 0 }, { 6 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 564, 512 } }, 200, 20, { 0 }, { 7 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_AdvancedGameOptions },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemRenderFunction_General_AdvancedGameOptions } },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_AdvancedGameOptions }, { 0 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemRenderFunction_General_AdvancedGameOptions } },
         { 33554435, { { 342, 378 } }, 0, 0, { 0 }, { 103 }, { 0 }, { 1073742020 }, 3, 0, { 405 } },
         { 33554435, { { 383, 356 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742255 }, 3, 0, { 331 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemActionHandler_LobbyMenu_SkirmishTypeAndBalance },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::LobbyMenu::
-                    MenuItemRenderFunction_LobbyMenu_SkirmishTypeAndBalance } },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_SkirmishTypeAndBalance }, { 0 },
+            { &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_SkirmishTypeAndBalance } },
         { 33554435, { { 20, 243 } }, 60, 27, { 0 }, { 10 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 90, 243 } }, 60, 27, { 0 }, { 11 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 160, 243 } }, 60, 27, { 0 }, { 12 }, { 0 }, { 0 }, 1 },
@@ -2942,21 +2848,15 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 255, 274 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 517 }, 3, 0, { 404 } },
         { 33554435, { { 10, 327 } }, 250, 1, { 0 }, { 20 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_LobbyMenu
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                  MenuItemActionHandler_General_AdvancedGameOptions },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                  MenuItemRenderFunction_General_AdvancedGameOptions } },
+          { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_AdvancedGameOptions }, { 0 },
+          { &OpenSHC::UI::MenuItems::General::MenuItemRenderFunction_General_AdvancedGameOptions } },
         { 33554435, { { 29, 90 } }, 350, 30, { 0 }, { 82 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 29, 120 } }, 350, 30, { 0 }, { 94 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 99, 160 } }, 210, 27, { 0 }, { -1000 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_SkirmishConnectionOptions
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                  MenuItemActionHandler_General_AdvancedGameOptions },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                  MenuItemRenderFunction_General_AdvancedGameOptions } },
+          { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_AdvancedGameOptions }, { 0 },
+          { &OpenSHC::UI::MenuItems::General::MenuItemRenderFunction_General_AdvancedGameOptions } },
         { 33554435, { { 29, 90 } }, 350, 30, { 0 }, { 99 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 29, 120 } }, 350, 30, { 0 }, { -10 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 29, 150 } }, 350, 30, { 0 }, { -11 }, { 0 }, { 0 }, 1 },
@@ -2966,26 +2866,19 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 99, 340 } }, 210, 27, { 0 }, { -1000 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_SkirmishPlayOptions
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SendReceiveMap::
-                  MenuItemActionHandler_SendReceiveMap_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SendReceiveMap::
-                  MenuItemRenderFunction_SendReceiveMap_Main } },
+          { &OpenSHC::UI::MenuItems::SendReceiveMap::MenuItemActionHandler_SendReceiveMap_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::SendReceiveMap::MenuItemRenderFunction_SendReceiveMap_Main } },
         { 33554435, { { 50, 305 } }, 150, 30, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 308, 305 } }, 150, 30, { 0 }, { 68 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_SendMapTo
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SendReceiveMap::
-                  MenuItemActionHandler_SendReceiveMap_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SendReceiveMap::
-                  MenuItemRenderFunction_SendReceiveMap_Main } },
+          { &OpenSHC::UI::MenuItems::SendReceiveMap::MenuItemActionHandler_SendReceiveMap_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::SendReceiveMap::MenuItemRenderFunction_SendReceiveMap_Main } },
         { 33554435, { { 50, 165 } }, 150, 30, { 0 }, { 3 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_ReceiveMapFrom
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedSelectRandomNumberOfEnemies::
+          { &OpenSHC::UI::MenuItems::UnusedSelectRandomNumberOfEnemies::
                   MenuItemActionHandler_UnusedSelectRandomNumberOfEnemies_Main },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                  MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main } },
+          { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main } },
         { 33554435, { { 195, 300 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 591 }, 3 },
         { 33554435, { { 255, 300 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 592 }, 3 },
         { 33554435, { { 315, 300 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 593 }, 3 },
@@ -2995,11 +2888,10 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 555, 300 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 597 }, 3 },
         { 102 } }, // MenuItems_UnusedSelectRandomNumberOfEnemies
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ChooseRandomNumberOfEnemies::
+          { &OpenSHC::UI::MenuItems::ChooseRandomNumberOfEnemies::
                   MenuItemActionHandler_ChooseRandomNumberOfEnemies_Main },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                  MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main } },
+          { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main } },
         { 33554435, { { 95, 180 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 591 }, 3 },
         { 33554435, { { 155, 180 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 592 }, 3 },
         { 33554435, { { 215, 180 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 593 }, 3 },
@@ -3008,29 +2900,21 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 395, 180 } }, 0, 0, { 0 }, { 6 }, { 0 }, { 596 }, 3 },
         { 33554435, { { 455, 180 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 597 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ChooseRandomNumberOfEnemies::
+            { &OpenSHC::UI::MenuItems::ChooseRandomNumberOfEnemies::
                     MenuItemActionHandler_ChooseRandomNumberOfEnemies_Main },
             { 0 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface } },
         { 33554435, { { 550, 25 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 570 }, 3 },
         { 102 } }, // MenuItems_ChooseRandomNumberOfEnemies
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SelectCrusade::
-                  MenuItemActionHandler_SelectCrusade_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SelectCrusade::
-                  MenuItemRenderFunction_SelectCrusade_Main } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main },
+          { 0 }, { &OpenSHC::UI::MenuItems::SelectCrusade::MenuItemRenderFunction_SelectCrusade_Main } },
         { 33554435, { { 10, 484 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742192 }, 3, 0, { 325 } },
         { 33554435, { { 140, 243 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 526 }, 3 },
         { 33554435, { { 193, 302 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 538 }, 3 },
         { 33554435, { { 416, 201 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 527 }, 3 }, { 102 } }, // MenuItems_SelectCrusade
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::AiLordSelect::
-                  MenuItemActionHandler_AiLordSelect_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::AiLordSelect::
-                  MenuItemRenderFunction_AiLordSelect_Main } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::AiLordSelect::MenuItemActionHandler_AiLordSelect_Main },
+          { 0 }, { &OpenSHC::UI::MenuItems::AiLordSelect::MenuItemRenderFunction_AiLordSelect_Main } },
         { 33554435, { { 22, 22 } }, 72, 72, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 98, 22 } }, 72, 72, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 174, 22 } }, 72, 72, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
@@ -3041,12 +2925,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 554, 22 } }, 72, 72, { 0 }, { 8 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 600, 240 } }, 0, 0, { 0 }, { 100 }, { 0 }, { 569 }, 3 },
         { 102 } }, // MenuItems_BasicAiLordSelect
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::AiLordSelect::
-                  MenuItemActionHandler_AiLordSelect_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::AiLordSelect::
-                  MenuItemRenderFunction_AiLordSelect_Main } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::AiLordSelect::MenuItemActionHandler_AiLordSelect_Main },
+          { 0 }, { &OpenSHC::UI::MenuItems::AiLordSelect::MenuItemRenderFunction_AiLordSelect_Main } },
         { 33554435, { { 22, 22 } }, 72, 72, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 98, 22 } }, 72, 72, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 174, 22 } }, 72, 72, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
@@ -3065,12 +2945,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 554, 98 } }, 72, 72, { 0 }, { 16 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 600, 316 } }, 0, 0, { 0 }, { 100 }, { 0 }, { 569 }, 3 },
         { 102 } }, // MenuItems_ExtendedAiLordSelect
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::Roundtable::
-                  MenuItemActionHandler_Roundtable_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::Roundtable::
-                  MenuItemRenderFunction_Roundtable_Main } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::Roundtable::MenuItemActionHandler_Roundtable_Main },
+          { 0 }, { &OpenSHC::UI::MenuItems::Roundtable::MenuItemRenderFunction_Roundtable_Main } },
         { 33554435, { { 700, 380 } }, 0, 0, { 0 }, { 100 }, { 0 }, { 569 }, 3, 0, { 376 } },
         { 33554435, { { 740, 380 } }, 0, 0, { 0 }, { 101 }, { 0 }, { 570 }, 3, 0, { 377 } },
         { 33554435, { { 136, 32 } }, 72, 72, { 0 }, { 1 }, { 0 }, { 0 }, 1, 0, { 378 } },
@@ -3095,9 +2971,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554436, { { -150, -100 } }, 1100, 800, { 0 }, { 201 }, { 0 }, { 0 }, 1, 0, { -1, -1 } },
         { 33554442, { { -150, -100 } }, 1100, 800, { 0 }, { 202 }, { 0 }, { 0 }, 1, 0, { -1, -1 } },
         { 102 } }, // MenuItems_Roundtable
-    { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::OverlaySlider::
-                  MenuItemActionHandler_OverlaySlider_Deselect } },
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::OverlaySlider::MenuItemActionHandler_OverlaySlider_Deselect } },
         { 5, { { 2, 2 } }, 200, 15,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::OverlaySlider::
                     MenuItemActionHandler_OverlaySlider_Slider },
@@ -3107,14 +2981,11 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { 10 }, 4 },
         { 102 } }, // MenuItems_OverlaySlider
     { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedWinCondition::
+          { &OpenSHC::UI::MenuItems::UnusedWinCondition::
                   MenuItemActionHandler_UnusedWinCondition_CloseOnClickOutside } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedWinCondition::
-                    MenuItemActionHandler_UnusedWinCondition_Options },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedWinCondition::
-                    MenuItemRenderFunction_UnusedWinCondition_Options } },
+            { &OpenSHC::UI::MenuItems::UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_Options }, { 0 },
+            { &OpenSHC::UI::MenuItems::UnusedWinCondition::MenuItemRenderFunction_UnusedWinCondition_Options } },
         { 33554435, { { 0 } }, 240, 25, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 0, 25 } }, 240, 25, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 0, 50 } }, 240, 25, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -3126,20 +2997,16 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 0, 200 } }, 240, 25, { 0 }, { 8 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 0, 225 } }, 240, 25, { 0 }, { 9 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_UnusedWinCondition
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
+          { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
                   MenuItemActionHandler_SingleplayerMapChoice_ButtonsAndHands },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
+          { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
                   MenuItemRenderFunction_SingleplayerMapChoice_ButtonsAndHands } },
         { 33554435, { { 10, 484 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073742192 }, 3, 0, { 325 } },
         { 33554435, { { 620, 484 } }, 0, 0, { 0 }, { 65 }, { 0 }, { 1073742202 }, 3, 0, { 326 } },
         { 3, { { 400, 122 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemRenderFunction_General_MenuMiniMap },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemRenderFunction_General_MenuMiniMap }, { 0 }, 1 },
         { 6, { { 641, 274 } }, 20, 240,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
                     MenuItemActionHandler_SingleplayerMapChoice_Scrollbar },
@@ -3148,19 +3015,17 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_SingleplayerMapChoice_Scrollbar },
             { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
+            { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
                     MenuItemActionHandler_SingleplayerMapChoice_ButtonsAndHands },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
+            { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
                     MenuItemRenderFunction_SingleplayerMapChoice_ButtonsAndHands } },
         { 33554434, { { 641, 253 } }, 20, 20, { 0 }, { -10 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 641, 514 } }, 20, 20, { 0 }, { -11 }, { 0 }, { 0 }, 1 }, { 100 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
-                    MenuItemActionHandler_SingleplayerMapChoice_MapTable },
+            { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::MenuItemActionHandler_SingleplayerMapChoice_MapTable },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
-                    MenuItemRenderFunction_SingleplayerMapChoice_MapTable } },
+            { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::MenuItemRenderFunction_SingleplayerMapChoice_MapTable } },
         { 33554435, { { 140, 274 } }, 500, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 140, 294 } }, 500, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 140, 314 } }, 500, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -3175,19 +3040,17 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 140, 494 } }, 500, 20, { 0 }, { 11 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 140, 514 } }, 500, 20, { 0 }, { 12 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
+            { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
                     MenuItemActionHandler_SingleplayerMapChoice_MapTableHeader },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
+            { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
                     MenuItemRenderFunction_SingleplayerMapChoice_MapTableHeader } },
         { 33554435, { { 140, 253 } }, 300, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 440, 253 } }, 200, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 }, { 100, { { 0 } }, 0, 0, { 0 }, { 1 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
-                    MenuItemActionHandler_SingleplayerMapChoice_MapTable },
+            { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::MenuItemActionHandler_SingleplayerMapChoice_MapTable },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
-                    MenuItemRenderFunction_SingleplayerMapChoice_MapTable } },
+            { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::MenuItemRenderFunction_SingleplayerMapChoice_MapTable } },
         { 33554435, { { 140, 274 } }, 500, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 140, 294 } }, 500, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 140, 314 } }, 500, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -3202,10 +3065,10 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 140, 494 } }, 500, 20, { 0 }, { 11 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 140, 514 } }, 500, 20, { 0 }, { 12 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
+            { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
                     MenuItemActionHandler_SingleplayerMapChoice_MapTableHeader },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
+            { &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
                     MenuItemRenderFunction_SingleplayerMapChoice_MapTableHeader } },
         { 33554435, { { 140, 253 } }, 20, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 160, 253 } }, 280, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
@@ -3219,18 +3082,16 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                   MenuItemRenderFunction_MapEditorProperties_MapDescriptionScrollbar },
           { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorProperties::
+            { &OpenSHC::UI::MenuItems::MapEditorProperties::
                     MenuItemActionHandler_MapEditorProperties_MapDescriptionBox },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::MapEditorProperties::
+            { &OpenSHC::UI::MenuItems::MapEditorProperties::
                     MenuItemRenderFunction_MapEditorProperties_MapDescriptionBox } },
         { 33554435, { { 50, 100 } }, 365, 280, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorProperties::
-                    MenuItemActionHandler_MapEditorProperties_MainButtons },
+            { &OpenSHC::UI::MenuItems::MapEditorProperties::MenuItemActionHandler_MapEditorProperties_MainButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::MapEditorProperties::
-                    MenuItemRenderFunction_MapEditorProperties_MainButtons } },
+            { &OpenSHC::UI::MenuItems::MapEditorProperties::MenuItemRenderFunction_MapEditorProperties_MainButtons } },
         { 33554434, { { 420, 105 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 420, 320 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 420 } }, 300, 35, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
@@ -3243,33 +3104,21 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 310, 490 } }, 0, 0, { 0 }, { -6 }, { 0 }, { 1073742430 }, 3 },
         { 33554435, { { 0, 450 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 1073742173 }, 3 },
         { 102 } }, // MenuItems_MapEditorProperties
-    { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::
-                  MenuItemActionHandler_General_ExpireConditionalText } },
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 155, 414 } }, 500, 85,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::NewMapMaptype::
-                    MenuItemActionHandler_NewMapMaptype_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::NewMapMaptype::
-                    MenuItemRenderFunction_NewMapMaptype_Buttons } },
+            { &OpenSHC::UI::MenuItems::NewMapMaptype::MenuItemActionHandler_NewMapMaptype_Buttons }, { 0 },
+            { &OpenSHC::UI::MenuItems::NewMapMaptype::MenuItemRenderFunction_NewMapMaptype_Buttons } },
         { 33554435, { { 141, 77 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 1073742175 }, 3, 0, { 398 } },
         { 33554435, { { 141, 147 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073742176 }, 3, 0, { 399 } },
         { 33554435, { { 141, 217 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 1073742177 }, 3, 0, { 275 } },
         { 33554435, { { 0, 450 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 1073742173 }, 3 },
         { 102 } }, // MenuItems_NewMapMaptype
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::NewMapMapsize::
-                  MenuItemActionHandler_NewMapMapsize_Buttons },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::NewMapMapsize::
-                  MenuItemRenderFunction_NewMapMapsize_Buttons } },
+          { &OpenSHC::UI::MenuItems::NewMapMapsize::MenuItemActionHandler_NewMapMapsize_Buttons }, { 0 },
+          { &OpenSHC::UI::MenuItems::NewMapMapsize::MenuItemRenderFunction_NewMapMapsize_Buttons } },
         { 33554435, { { 75, 167 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 1073742174 }, 3 },
         { 33554435, { { 75, 237 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073742175 }, 3 },
         { 33554435, { { 75, 307 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 1073742176 }, 3 },
@@ -3277,10 +3126,10 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 0, 450 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 1073742173 }, 3 },
         { 102 } }, // MenuItems_NewMapMapsize
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedChooseAvailableKeeps::
+          { &OpenSHC::UI::MenuItems::UnusedChooseAvailableKeeps::
                   MenuItemActionHandler_UnusedChooseAvailableKeeps_Main },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedChooseAvailableKeeps::
+          { &OpenSHC::UI::MenuItems::UnusedChooseAvailableKeeps::
                   MenuItemRenderFunction_UnusedChooseAvailableKeeps_Main } },
         { 33554435, { { 50, 160 } }, 300, 35, { 0 }, { 14 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 220 } }, 300, 35, { 0 }, { 15 }, { 0 }, { 0 }, 1 },
@@ -3295,44 +3144,26 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 0, 450 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 1073742173 }, 3 },
         { 33554435, { { 500, 520 } }, 200, 40, { 0 }, { 11 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_UnusedChooseAvailableKeeps
-    { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::
-                  MenuItemActionHandler_General_ExpireConditionalText } },
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 200, 430 } }, 550, 100,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedChooseGameType::
-                    MenuItemActionHandler_UnusedChooseGameType_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedChooseGameType::
-                    MenuItemRenderFunction_UnusedChooseGameType_Main } },
+            { &OpenSHC::UI::MenuItems::UnusedChooseGameType::MenuItemActionHandler_UnusedChooseGameType_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::UnusedChooseGameType::MenuItemRenderFunction_UnusedChooseGameType_Main } },
         { 33554435, { { 75, 210 } }, 300, 35, { 0 }, { 28 }, { 0 }, { 0 }, 1, 0, { 314 } },
         { 33554435, { { 75, 255 } }, 300, 35, { 0 }, { 29 }, { 0 }, { 0 }, 1, 0, { 315 } },
         { 33554435, { { 75, 300 } }, 300, 35, { 0 }, { 30 }, { 0 }, { 0 }, 1, 0, { 316 } },
         { 33554435, { { 75, 345 } }, 300, 35, { 0 }, { 33 }, { 0 }, { 0 }, 1, 0, { 317 } },
         { 33554435, { { 0, 450 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 1073742173 }, 3 },
         { 102 } }, // MenuItems_UnusedChooseGameType
-    { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::
-                  MenuItemActionHandler_General_ExpireConditionalText } },
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 18, 118 } }, 456, 378,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedCreateSiege::
-                    MenuItemActionHandler_UnusedCreateSiege_SiegeThat },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedCreateSiege::
-                    MenuItemRenderFunction_UnusedCreateSiege_SiegeThat } },
+            { &OpenSHC::UI::MenuItems::UnusedCreateSiege::MenuItemActionHandler_UnusedCreateSiege_SiegeThat }, { 0 },
+            { &OpenSHC::UI::MenuItems::UnusedCreateSiege::MenuItemRenderFunction_UnusedCreateSiege_SiegeThat } },
         { 33554435, { { 10, 460 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 1073742173 }, 3, 0, { 348 } },
         { 33554435, { { 100, 420 } }, 300, 35, { 0 }, { 4 }, { 0 }, { 0 }, 1, 0, { 344 } },
         { 33554435, { { 100, 470 } }, 300, 35, { 0 }, { 2 }, { 0 }, { 0 }, 1, 0, { 345 } },
@@ -3342,9 +3173,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 102 } }, // MenuItems_UnusedCreateSiege
     { { 102 } }, // MenuItems_Unknown26CampaignRelatedUnk
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::Unknown27CampaignUnk::
-                  MenuItemActionHandler_CampaignMapEngland_Main },
-          { 0 },
+          { &OpenSHC::UI::MenuItems::Unknown27CampaignUnk::MenuItemActionHandler_CampaignMapEngland_Main }, { 0 },
           { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                   MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface } },
         { 33554435, { { 690, 540 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 330 }, 3 },
@@ -3353,11 +3182,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
     { { 102 } }, // MenuItems_HistoricCampaignIntroAndMissionPicture
     { { 102 } }, // MenuItems_HistoricCampaignOutroAndMissionIntro
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ScenarioDescription::
-                  MenuItemActionHandler_ScenarioDescription_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ScenarioDescription::
-                  MenuItemRenderFunction_ScenarioDescription_Main } },
+          { &OpenSHC::UI::MenuItems::ScenarioDescription::MenuItemActionHandler_ScenarioDescription_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::ScenarioDescription::MenuItemRenderFunction_ScenarioDescription_Main } },
         { 33554435, { { 675, 495 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 330 }, 3, 0, { 320 } },
         { 33554435, { { 20, 492 } }, 0, 0, { 0 }, { 11 }, { 0 }, { 334 }, 3, 0, { 332 } },
         { 33554435, { { 20, 492 } }, 0, 0, { 0 }, { 12 }, { 0 }, { 334 }, 3, 0, { 325 } },
@@ -3366,42 +3192,26 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 336, 474 } }, 0, 0, { 0 }, { 8 }, { 0 }, { 336 }, 3, 0, { 322 } },
         { 33554435, { { 435, 470 } }, 0, 0, { 0 }, { 9 }, { 0 }, { 337 }, 3, 0, { 321 } },
         { 3, { { 250, 397 } }, 300, 28,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ScenarioDescription::
-                    MenuItemActionHandler_ScenarioDescription_Main },
-            { -2 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ScenarioDescription::
-                    MenuItemRenderFunction_ScenarioDescription_Main },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::ScenarioDescription::MenuItemActionHandler_ScenarioDescription_Main }, { -2 },
+            { &OpenSHC::UI::MenuItems::ScenarioDescription::MenuItemRenderFunction_ScenarioDescription_Main }, { 0 },
+            1 },
         { 3, { { 250, 517 } }, 300, 28,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ScenarioDescription::
-                    MenuItemActionHandler_ScenarioDescription_Main },
-            { -3 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ScenarioDescription::
-                    MenuItemRenderFunction_ScenarioDescription_Main },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::ScenarioDescription::MenuItemActionHandler_ScenarioDescription_Main }, { -3 },
+            { &OpenSHC::UI::MenuItems::ScenarioDescription::MenuItemRenderFunction_ScenarioDescription_Main }, { 0 },
+            1 },
         { 3, { { 630, 452 } }, 150, 28,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ScenarioDescription::
-                    MenuItemActionHandler_ScenarioDescription_Main },
-            { -4 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ScenarioDescription::
-                    MenuItemRenderFunction_ScenarioDescription_Main },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::ScenarioDescription::MenuItemActionHandler_ScenarioDescription_Main }, { -4 },
+            { &OpenSHC::UI::MenuItems::ScenarioDescription::MenuItemRenderFunction_ScenarioDescription_Main }, { 0 },
+            1 },
         { 102 } }, // MenuItems_ScenarioDescription
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::CrusadeMissionIntro::
-                  MenuItemActionHandler_CrusadeMissionIntro_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::CrusadeMissionIntro::
-                  MenuItemRenderFunction_CrusadeMissionIntro_Main } },
+          { &OpenSHC::UI::MenuItems::CrusadeMissionIntro::MenuItemActionHandler_CrusadeMissionIntro_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::CrusadeMissionIntro::MenuItemRenderFunction_CrusadeMissionIntro_Main } },
         { 33554435, { { 620, 470 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 1073742202 }, 3, 0, { 320 } },
         { 33554435, { { 10, 470 } }, 0, 0, { 0 }, { 11 }, { 0 }, { 1073742192 }, 3, 0, { 325 } },
         { 102 } }, // MenuItems_CrusadeMissionIntro
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::CrusadeMap::
-                  MenuItemActionHandler_CrusadeMap_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::CrusadeMap::
-                  MenuItemRenderFunction_General_CrusadeMapAndEndscreen } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::CrusadeMap::MenuItemActionHandler_CrusadeMap_Main },
+          { 0 }, { &OpenSHC::UI::MenuItems::CrusadeMap::MenuItemRenderFunction_General_CrusadeMapAndEndscreen } },
         { 33554435, { { 665, 425 } }, 0, 0, { 0 }, { 99 }, { 0 }, { 1073742460 }, 3, 0, { 391 } },
         { 33554435, { { 620, 470 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 1073742202 }, 3, 0, { 320 } },
         { 33554435, { { 363, 425 } }, 0, 0, { 0 }, { 1000 }, { 0 }, { 1073742443 }, 3 },
@@ -3415,12 +3225,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
           { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::RankingGames::
                   MenuItemRenderFunction_RankingGames_Scrollbar },
           { 20 }, 4 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::RankingGames::
-                    MenuItemActionHandler_RankingGames_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::RankingGames::
-                    MenuItemRenderFunction_RankingGames_Main } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::RankingGames::MenuItemActionHandler_RankingGames_Main },
+            { 0 }, { &OpenSHC::UI::MenuItems::RankingGames::MenuItemRenderFunction_RankingGames_Main } },
         { 33554435, { { 10, 460 } }, 0, 0, { 0 }, { 11 }, { 0 }, { 1073742192 }, 3, 0, { 325 } },
         { 33554434, { { 755, 85 } }, 20, 20, { 0 }, { -10 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 755, 559 } }, 20, 20, { 0 }, { -11 }, { 0 }, { 0 }, 1 },
@@ -3447,20 +3253,14 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 657, 82 } }, 0, 0, { 0 }, { 30 }, { 0 }, { 635 }, 3 },
         { 33554435, { { 693, 82 } }, 0, 0, { 0 }, { 31 }, { 0 }, { 630 }, 3 }, { 102 } }, // MenuItems_RankingGames
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::CrusadeEndscreen::
-                  MenuItemActionHandler_CrusadeEndscreen_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::CrusadeMap::
-                  MenuItemRenderFunction_General_CrusadeMapAndEndscreen } },
+          { &OpenSHC::UI::MenuItems::CrusadeEndscreen::MenuItemActionHandler_CrusadeEndscreen_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::CrusadeMap::MenuItemRenderFunction_General_CrusadeMapAndEndscreen } },
         { 33554435, { { 625, 465 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 1073742202 }, 3 },
         { 102 } }, // MenuItems_CrusadeEndscreen
     { { 100 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemActionHandler_MissionEndscreen_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemRenderFunction_MissionEndscreen_Main } },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemActionHandler_MissionEndscreen_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main } },
         { 33554435, { { 625, 483 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742202 }, 3 },
         { 33554435, { { 70, 100 } }, 180, 400, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 10, 85 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 602 }, 3 },
@@ -3476,11 +3276,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 673, 85 } }, 0, 0, { 0 }, { 9 }, { 0 }, { 452 }, 3 },
         { 33554435, { { 731, 85 } }, 0, 0, { 0 }, { 11 }, { 0 }, { 601 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 1 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemActionHandler_MissionEndscreen_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemRenderFunction_MissionEndscreen_Main } },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemActionHandler_MissionEndscreen_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main } },
         { 33554435, { { 625, 483 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742202 }, 3 },
         { 33554435, { { 70, 100 } }, 180, 400, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 10, 85 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 602 }, 3 },
@@ -3494,11 +3291,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 615, 85 } }, 0, 0, { 0 }, { 14 }, { 0 }, { 621 }, 3 },
         { 33554435, { { 673, 85 } }, 0, 0, { 0 }, { 15 }, { 0 }, { 622 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 2 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemActionHandler_MissionEndscreen_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemRenderFunction_MissionEndscreen_Main } },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemActionHandler_MissionEndscreen_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main } },
         { 33554435, { { 725, 543 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742202 }, 3 },
         { 33554435, { { -42, 100 } }, 180, 400, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { -102, 85 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 602 }, 3 },
@@ -3518,11 +3312,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 793, 85 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 437 }, 3 },
         { 33554435, { { 851, 85 } }, 0, 0, { 0 }, { 12 }, { 0 }, { 600 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 3 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemActionHandler_MissionEndscreen_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemRenderFunction_MissionEndscreen_Main } },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemActionHandler_MissionEndscreen_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main } },
         { 33554435, { { 725, 543 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742202 }, 3 },
         { 33554435, { { -42, 100 } }, 180, 400, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { -102, 85 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 602 }, 3 },
@@ -3534,11 +3325,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 102 } }, // MenuItems_MissionFinishedTransition
     { { 100 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemActionHandler_MissionEndscreen_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemRenderFunction_MissionEndscreen_Main } },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemActionHandler_MissionEndscreen_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main } },
         { 33554435, { { 625, 483 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742202 }, 3 },
         { 33554435, { { 70, 100 } }, 180, 400, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 10, 85 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 602 }, 3 },
@@ -3554,11 +3342,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 673, 85 } }, 0, 0, { 0 }, { 9 }, { 0 }, { 452 }, 3 },
         { 33554435, { { 731, 85 } }, 0, 0, { 0 }, { 11 }, { 0 }, { 601 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 1 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemActionHandler_MissionEndscreen_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemRenderFunction_MissionEndscreen_Main } },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemActionHandler_MissionEndscreen_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main } },
         { 33554435, { { 625, 483 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742202 }, 3 },
         { 33554435, { { 70, 100 } }, 180, 400, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 10, 85 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 602 }, 3 },
@@ -3572,11 +3357,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 615, 85 } }, 0, 0, { 0 }, { 14 }, { 0 }, { 621 }, 3 },
         { 33554435, { { 673, 85 } }, 0, 0, { 0 }, { 15 }, { 0 }, { 622 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 2 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemActionHandler_MissionEndscreen_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemRenderFunction_MissionEndscreen_Main } },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemActionHandler_MissionEndscreen_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main } },
         { 33554435, { { 725, 543 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742202 }, 3 },
         { 33554435, { { -42, 100 } }, 180, 400, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { -102, 85 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 602 }, 3 },
@@ -3596,11 +3378,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 793, 85 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 437 }, 3 },
         { 33554435, { { 851, 85 } }, 0, 0, { 0 }, { 12 }, { 0 }, { 600 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 3 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemActionHandler_MissionEndscreen_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::MissionEndscreen::
-                    MenuItemRenderFunction_MissionEndscreen_Main } },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemActionHandler_MissionEndscreen_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main } },
         { 33554435, { { 725, 543 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 1073742202 }, 3 },
         { 33554435, { { -42, 100 } }, 180, 400, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { -102, 85 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 602 }, 3 },
@@ -3619,38 +3398,30 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
                     MenuItemActionHandler_ChooseNetworkServiceProvider_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::NetworkSessions::
-                    MenuItemRenderFunction_NetworkSessions_Buttons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::NetworkSessions::MenuItemRenderFunction_NetworkSessions_Buttons } },
         { 33554435, { { 60, 360 } }, 120, 27, { 0 }, { 7 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 190, 360 } }, 120, 27, { 0 }, { 8 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 320, 360 } }, 120, 27, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
         { 33554435, { { -140, 374 } }, 0, 0, { 0 }, { -10000 }, { 0 }, { 1073742192 }, 3 },
         { 33554435, { { 172, 420 } }, 0, 0, { 0 }, { -10 }, { 0 }, { 430 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
+            { &OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
                     MenuItemActionHandler_ChooseNetworkServiceProvider_ProviderTableRows },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
+            { &OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
                     MenuItemRenderFunction_ChooseNetworkServiceProvider_ProviderTableRows } },
         { 33554435, { { 40, 85 } }, 400, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 40, 105 } }, 400, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 40, 125 } }, 400, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 40, 145 } }, 400, 20, { 0 }, { 3 }, { 0 }, { 0 }, 1 }, { 100, { { 0 } }, 0, 0, { 0 }, { 1 } },
         { 3, { { 55, 200 } }, 400, 27,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 14 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 14 },
+            { &OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
                     MenuItemRenderFunction_ChooseNetworkServiceProvider_InputLabels },
             { 0 }, 1 },
         { 3, { { 50, 220 } }, 400, 34,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextInputDisplay::
-                    MenuItemActionHandler_General_TextInputDisplay },
-            { 2 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextInputDisplay::
-                    MenuItemRenderFunction_General_TextInputDisplay },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::TextInputDisplay::MenuItemActionHandler_General_TextInputDisplay }, { 2 },
+            { &OpenSHC::UI::MenuItems::TextInputDisplay::MenuItemRenderFunction_General_TextInputDisplay }, { 0 }, 1 },
         { 6, { { 441, 265 } }, 20, 80,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
                     MenuItemActionHandler_ChooseNetworkServiceProvider_ModemScrollbar },
@@ -3659,64 +3430,47 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_General_Scrollbar },
             { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
+            { &OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
                     MenuItemActionHandler_ChooseNetworkServiceProvider_ModemTableRows },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
+            { &OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
                     MenuItemRenderFunction_ChooseNetworkServiceProvider_ModemTableRows } },
         { 33554435, { { 40, 265 } }, 400, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 40, 285 } }, 400, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 40, 305 } }, 400, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 40, 325 } }, 400, 20, { 0 }, { 3 }, { 0 }, { 0 }, 1 }, { 100, { { 0 } }, 0, 0, { 0 }, { 3 } },
         { 3, { { 50, 220 } }, 400, 27,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 9 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::NetworkSessions::
-                    MenuItemRenderFunction_NetworkSessions_Buttons },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 9 },
+            { &OpenSHC::UI::MenuItems::NetworkSessions::MenuItemRenderFunction_NetworkSessions_Buttons }, { 0 }, 1 },
         { 100, { { 0 } }, 0, 0, { 0 }, { 4 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextInputDisplay::
-                    MenuItemActionHandler_General_TextInputDisplay },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextInputDisplay::
-                    MenuItemRenderFunction_General_TextInputDisplay } },
+            { &OpenSHC::UI::MenuItems::TextInputDisplay::MenuItemActionHandler_General_TextInputDisplay }, { 0 },
+            { &OpenSHC::UI::MenuItems::TextInputDisplay::MenuItemRenderFunction_General_TextInputDisplay } },
         { 33554435, { { 50, 215 } }, 400, 34, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 315 } }, 400, 34, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
                     MenuItemRenderFunction_ChooseNetworkServiceProvider_InputLabels } },
         { 33554435, { { 55, 195 } }, 400, 27, { 0 }, { 12 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 55, 295 } }, 400, 27, { 0 }, { 13 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
                     MenuItemRenderFunction_ChooseNetworkServiceProvider_YourIpDisplay } },
         { 33554435, { { 55, 251 } }, 400, 27, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ChooseNetworkServiceProvider::
                     MenuItemActionHandler_ChooseNetworkServiceProvider_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::NetworkSessions::
-                    MenuItemRenderFunction_NetworkSessions_Buttons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::NetworkSessions::MenuItemRenderFunction_NetworkSessions_Buttons } },
         { 33554435, { { 460, 215 } }, 20, 27, { 0 }, { -1000 }, { 0 }, { 0 }, 1 },
         { 100, { { 0 } }, 0, 0, { 0 }, { 2 } },
         { 3, { { 50, 220 } }, 400, 27,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 10 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::NetworkSessions::
-                    MenuItemRenderFunction_NetworkSessions_Buttons },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 10 },
+            { &OpenSHC::UI::MenuItems::NetworkSessions::MenuItemRenderFunction_NetworkSessions_Buttons }, { 0 }, 1 },
         { 102 } }, // MenuItems_ChooseNetworkServiceProvider
     { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::FindingNetworkSessions::
+          { &OpenSHC::UI::MenuItems::FindingNetworkSessions::
                   MenuItemActionHandler_FindingNetworkSessions_EnumerateDPlaySessions },
           { 1 } },
         { 6, { { 441, 106 } }, 20, 158,
@@ -3729,19 +3483,16 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::FindingNetworkSessions::
                     MenuItemActionHandler_FindingNetworkSessions_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::NetworkSessions::
-                    MenuItemRenderFunction_NetworkSessions_Buttons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::NetworkSessions::MenuItemRenderFunction_NetworkSessions_Buttons } },
         { 33554434, { { 441, 85 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 441, 265 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 310 } }, 180, 27, { 0 }, { 10000 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 270, 310 } }, 180, 27, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
         { 33554435, { { -140, 334 } }, 0, 0, { 0 }, { -10000 }, { 0 }, { 1073742192 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::FindingNetworkSessions::
-                    MenuItemActionHandler_FindingNetworkSessions_TableRows },
+            { &OpenSHC::UI::MenuItems::FindingNetworkSessions::MenuItemActionHandler_FindingNetworkSessions_TableRows },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::FindingNetworkSessions::
+            { &OpenSHC::UI::MenuItems::FindingNetworkSessions::
                     MenuItemRenderFunction_FindingNetworkSessions_TableRows } },
         { 33554435, { { 40, 85 } }, 400, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 40, 105 } }, 400, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
@@ -3758,94 +3509,58 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
           { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::WaitingForHost::
                   MenuItemActionHandler_WaitingForHost_ConnectToLobby } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::WaitingForHost::
-                    MenuItemActionHandler_WaitingForHost_Button },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::WaitingForHost::
-                    MenuItemRenderFunction_WaitingForHost_Button } },
+            { &OpenSHC::UI::MenuItems::WaitingForHost::MenuItemActionHandler_WaitingForHost_Button }, { 0 },
+            { &OpenSHC::UI::MenuItems::WaitingForHost::MenuItemRenderFunction_WaitingForHost_Button } },
         { 33554435, { { 320, 60 } }, 120, 27, { 0 }, { 3 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_WaitingForHost
     { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                  MenuItemActionHandler_InGameMenu_RightDragCameraGestures } },
+          { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_RightDragCameraGestures } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_UnitSelectionAndControls } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControls } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
+            { &OpenSHC::UI::MenuItems::InGameMenu::
                     MenuItemActionHandler_InGameMenu_PeasantBuildAndRightClickMenuSelection } },
         { 0, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
                     MenuItemActionHandler_InGameMenu_TriggerPlaceWallCommand } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_DeleteAction } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildMenu::
-                    MenuItemActionHandler_BuildMenu_DeleteAction } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_ViewToKeeps } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange } },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_ViewToKeeps } },
         { 1, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
                     MenuItemActionHandler_InGameMenu_Scrolling } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_RedrawMenuWhileBinkPlays } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_RedrawMenuWhileBinkPlays } },
         { 101, { { 0 } }, 0, 0, { 0 }, { 60 } }, { 101, { { 0 } }, 0, 0, { 0 }, { 62 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::
-                    MenuItemActionHandler_General_ExpireConditionalText } },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 8388611, { { 20, 452 } }, 400, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
         { 8388611, { { 624, 455 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::InGameMenuIcons::
-                    MenuItemRenderFunction_InGameMenu_BikMessagePlayerShield },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::InGameMenuIcons::MenuItemRenderFunction_InGameMenu_BikMessagePlayerShield },
             { 0 }, 3 },
         { 8388611, { { 581, 455 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::InGameMenuIcons::
-                    MenuItemRenderFunction_InGameMenu_KeepEnclosedSymbol },
-            { 339 }, 3, 0, { 394 } },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::InGameMenuIcons::MenuItemRenderFunction_InGameMenu_KeepEnclosedSymbol }, { 339 },
+            3, 0, { 394 } },
         { 8388611, { { 561, 455 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenuIcons::
-                    MenuItemActionHandler_InGameMenu_MapEventIcon },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::InGameMenuIcons::
-                    MenuItemRenderFunction_InGameMenu_MapEventIcon },
+            { &OpenSHC::UI::MenuItems::InGameMenuIcons::MenuItemActionHandler_InGameMenu_MapEventIcon }, { 0 },
+            { &OpenSHC::UI::MenuItems::InGameMenuIcons::MenuItemRenderFunction_InGameMenu_MapEventIcon },
             { 1073742346 }, 3 },
         { 8388610, { { 571, 465 } }, 126, 126,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MiniMapInteraction },
-            { 12345 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildMenu::
-                    MenuItemRenderFunction_BuildMenu_MiniMapInteraction },
-            { 0 }, 1, 0, { -1, -1 } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MiniMapInteraction }, { 12345 },
+            { &OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_MiniMapInteraction }, { 0 }, 1, 0,
+            { -1, -1 } },
         { 4, { { 571, 465 } }, 126, 126,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MiniMapInteraction },
-            { 2 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 }, 1, 0, { -1, -1 } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MiniMapInteraction }, { 2 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 }, 1, 0,
+            { -1, -1 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_InGameMenu_MainButtons } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_InGameMenu_MainButtons } },
         { 33554435, { { 22, 565 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 161 }, 3, 0, { 1, 2 } },
         { 33554435, { { 58, 565 } }, 0, 0, { 0 }, { 20 }, { 0 }, { 160 }, 3, 0, { 2, 3 } },
         { 33554435, { { 130, 565 } }, 0, 0, { 0 }, { 30 }, { 0 }, { 163 }, 3, 0, { 3, 4 } },
@@ -3876,18 +3591,11 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 752, 410 } }, 0, 0, { 0 }, { -102 }, { 0 }, { 348 }, 3, 0, { 400 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 61 } },
         { 4, { { 571, 465 } }, 126, 126,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MiniMapInteraction },
-            { 1 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildMenu::
-                    MenuItemRenderFunction_BuildMenu_MiniMapInteraction },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MiniMapInteraction }, { 1 },
+            { &OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_MiniMapInteraction }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildMenu::
-                    MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildMenu::
-                    MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroops } },
+            { &OpenSHC::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops }, { 0 },
+            { &OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroops } },
         { 33554435, { { 142, 500 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 380 }, 3, 0, { 236 } },
         { 33554435, { { 193, 500 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 380 }, 3, 0, { 237 } },
         { 33554435, { { 245, 500 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 380 }, 3, 0, { 238 } },
@@ -3897,10 +3605,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 452, 500 } }, 0, 0, { 0 }, { 6 }, { 0 }, { 380 }, 3, 0, { 242 } },
         { 33554435, { { 504, 500 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 380 }, 3, 0, { 243 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildMenu::
-                    MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildMenu::
+            { &OpenSHC::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops }, { 0 },
+            { &OpenSHC::UI::MenuItems::BuildMenu::
                     MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroopsDeselectHelper } },
         { 33554436, { { 142, 500 } }, 0, 0, { 0 }, { 20 }, { 0 }, { 380 }, 3, 0, { 236 } },
         { 33554436, { { 193, 500 } }, 0, 0, { 0 }, { 21 }, { 0 }, { 380 }, 3, 0, { 237 } },
@@ -3911,11 +3617,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554436, { { 452, 500 } }, 0, 0, { 0 }, { 26 }, { 0 }, { 380 }, 3, 0, { 242 } },
         { 33554436, { { 504, 500 } }, 0, 0, { 0 }, { 27 }, { 0 }, { 380 }, 3, 0, { 243 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildMenu::
-                    MenuItemActionHandler_BuildMenu_UnitActionButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildMenu::
-                    MenuItemRenderFunction_BuildMenu_UnitActionButtons } },
+            { &OpenSHC::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_UnitActionButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_UnitActionButtons } },
         { 33554435, { { -2147483648, 202 } }, 0, 0, { 0 }, { 30 }, { 0 }, { 217 }, 3, 0, { 202, 1 } },
         { 33554435, { { -2147483648, 204 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 219 }, 3, 0, { 204, 1 } },
         { 33554435, { { -2147483648, 205 } }, 0, 0, { 0 }, { 22 }, { 0 }, { 220 }, 3, 0, { 205, 1 } },
@@ -3923,9 +3626,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildMenu::
-                    MenuItemRenderFunction_BuildMenu_UnitActionButtons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_UnitActionButtons } },
         { 33554435, { { -2147483648, 201 } }, 0, 0, { 0 }, { 34 }, { 0 }, { 216 }, 3, 0, { 201, 1 } },
         { 33554435, { { -2147483648, 267 } }, 0, 0, { 0 }, { 291 }, { 0 }, { 374 }, 3, 0, { 283, 1 } },
         { 33554435, { { -2147483648, 268 } }, 0, 0, { 0 }, { 292 }, { 0 }, { 376 }, 3, 0, { 284, 1 } },
@@ -3939,17 +3640,13 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 264 } }, 0, 0, { 0 }, { 288 }, { 0 }, { 371 }, 3, 0, { 280, 1 } },
         { 33554435, { { -2147483648, 265 } }, 0, 0, { 0 }, { 289 }, { 0 }, { 372 }, 3, 0, { 281, 1 } }, { 103 }, { 8 },
         { 100, { { 0 } }, 0, 0, { 0 }, { 48 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 48 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 49 } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildMenu::
+            { &OpenSHC::UI::MenuItems::BuildMenu::
                     MenuItemActionHandler_BuildMenu_ExitKeepPlacementTabWhenKeepAndGranaryPlaced } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 49 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
@@ -3959,16 +3656,12 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface } },
         { 33554435, { { -2147483648, 234 } }, 0, 0, { 0 }, { 80 }, { 0 }, { 1073741828 }, 3, 0, { 46, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 10 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 10 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 8 } }, 0, 0, { 0 }, { 25 }, { 0 }, { 1073741874 }, 3, 0, { 12, 1 } },
         { 33554435, { { -2147483648, 9 } }, 0, 0, { 0 }, { 26 }, { 0 }, { 1073741876 }, 3, 0, { 13, 1 } },
         { 33554435, { { -2147483648, 10 } }, 0, 0, { 0 }, { 27 }, { 0 }, { 1073741875 }, 3, 0, { 14, 1 } },
@@ -3977,101 +3670,63 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 5 } }, 0, 0, { 0 }, { 87 }, { 0 }, { 1073741830 }, 3, 0, { 9, 1 } },
         { 33554435, { { -2147483648, 6 } }, 0, 0, { 0 }, { 86 }, { 0 }, { 1073741831 }, 3, 0, { 10, 1 } },
         { 33554435, { { -2147483648, 1 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 11 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 11 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
             { 1073741884 }, 3, 0, { 5, 1 } },
         { 33554435, { { -2147483648, 2 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 12 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 12 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
             { 1073741894 }, 3, 0, { 6, 1 } },
         { 33554435, { { -2147483648, 3 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 13 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildMenu::
-                    MenuItemRenderFunction_BuildMenu_BuildingKeepSubcategoryButton },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 13 },
+            { &OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_BuildingKeepSubcategoryButton },
             { 1073741904 }, 3, 0, { 7, 1 } },
         { 33554435, { { -2147483648, 75 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 14 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 14 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
             { 1073741892 }, 3, 0, { 123, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 11 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 11 } },
         { 4, { { 17, 475 } }, 500, 102,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 10 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 10 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 }, 1 },
         { 3, { { -2147483648, 108 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 10 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 10 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface },
             { 110 }, 3, 0, { 129, 1 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 17 } }, 0, 0, { 0 }, { 110 }, { 0 }, { 1073741885 }, 3, 0, { 21, 1 } },
         { 33554435, { { -2147483648, 18 } }, 0, 0, { 0 }, { 111 }, { 0 }, { 1073741886 }, 3, 0, { 22, 1 } },
         { 33554435, { { -2147483648, 19 } }, 0, 0, { 0 }, { 112 }, { 0 }, { 1073741887 }, 3, 0, { 23, 1 } },
         { 33554435, { { -2147483648, 20 } }, 0, 0, { 0 }, { 113 }, { 0 }, { 1073741888 }, 3, 0, { 24, 1 } },
         { 33554435, { { -2147483648, 21 } }, 0, 0, { 0 }, { 114 }, { 0 }, { 1073741889 }, 3, 0, { 25, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 12 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 12 } },
         { 4, { { 17, 475 } }, 500, 102,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 10 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 10 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 }, 1 },
         { 3, { { -2147483648, 110 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 10 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 10 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface },
             { 110 }, 3, 0, { 129, 1 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 25 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 18 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 18 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
             { 1073741897 }, 3, 0, { 29, 1 } },
         { 33554435, { { -2147483648, 72 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 19 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 19 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
             { 1073741900 }, 3, 0, { 91, 1 } },
         { 33554435, { { -2147483648, 119 } }, 0, 0, { 0 }, { 106 }, { 0 }, { 1073741899 }, 3, 0, { 31, 1 } },
         { 33554435, { { -2147483648, 73 } }, 0, 0, { 0 }, { 107 }, { 0 }, { 1073741901 }, 3, 0, { 92, 1 } },
@@ -4081,100 +3736,63 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 206 } }, 0, 0, { 0 }, { 99 }, { 0 }, { 1073741878 }, 3, 0, { 206, 1 } },
         { 33554435, { { -2147483648, 277 } }, 0, 0, { 0 }, { 312 }, { 0 }, { 1073742232 }, 3, 0, { 293, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 18 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 12 } },
         { 4, { { 17, 475 } }, 500, 102,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 12 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 12 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { 50, 486 } }, 0, 0, { 0 }, { 144 }, { 0 }, { 1073741897 }, 3, 0, { 29, 1 } },
         { 33554435, { { 168, 486 } }, 0, 0, { 0 }, { 145 }, { 0 }, { 1073742353 }, 3, 0, { 29, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 19 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 12 } },
         { 4, { { 17, 475 } }, 500, 102,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 12 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 12 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { 50, 477 } }, 0, 0, { 0 }, { 146 }, { 0 }, { 1073741900 }, 3, 0, { 91, 1 } },
         { 33554435, { { 168, 477 } }, 0, 0, { 0 }, { 147 }, { 0 }, { 1073742352 }, 3, 0, { 91, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 13 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 13 } },
         { 4, { { 17, 475 } }, 500, 102,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 10 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 10 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 }, 1 },
         { 3, { { -2147483648, 109 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 10 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildMenu::
-                    MenuItemRenderFunction_BuildMenu_BuildingKeepSubcategoryButton },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 10 },
+            { &OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_BuildingKeepSubcategoryButton },
             { 110 }, 3, 0, { 129, 1 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 28 } }, 0, 0, { 0 }, { 60 }, { 0 }, { 1073741905 }, 3, 0, { 32, 1 } },
         { 33554435, { { -2147483648, 29 } }, 0, 0, { 0 }, { 61 }, { 0 }, { 1073741906 }, 3, 0, { 34, 1 } },
         { 33554435, { { -2147483648, 30 } }, 0, 0, { 0 }, { 62 }, { 0 }, { 1073741907 }, 3, 0, { 36, 1 } },
         { 33554435, { { -2147483648, 297 } }, 0, 0, { 0 }, { 179 }, { 0 }, { 1073741831 }, 3, 0, { 406, 1 } },
         { 33554435, { { -2147483648, 296 } }, 0, 0, { 0 }, { 178 }, { 0 }, { 1073741830 }, 3, 0, { 143, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 14 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 14 } },
         { 4, { { 17, 475 } }, 500, 102,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 10 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 10 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 }, 1 },
         { 3, { { -2147483648, 111 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 10 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 10 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface },
             { 110 }, 3, 0, { 129, 1 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 7 } }, 0, 0, { 0 }, { 65 }, { 0 }, { 1073741855 }, 3, 0, { 11, 1 } },
         { 33554435, { { -2147483648, 61 } }, 0, 0, { 0 }, { 88 }, { 0 }, { 1073741859 }, 3, 0, { 66, 1 } },
         { 33554435, { { -2147483648, 62 } }, 0, 0, { 0 }, { 89 }, { 0 }, { 1073741860 }, 3, 0, { 67, 1 } },
@@ -4182,30 +3800,20 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 121 } }, 0, 0, { 0 }, { 210 }, { 0 }, { 1073741871 }, 3, 0, { 133, 1 } },
         { 33554435, { { -2147483648, 199 } }, 0, 0, { 0 }, { 211 }, { 0 }, { 1073741872 }, 3, 0, { 199, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 15 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 15 } },
         { 4, { { 17, 475 } }, 500, 102,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 30 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 30 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 }, 1 },
         { 3, { { -2147483648, 112 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 30 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 30 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface },
             { 110 }, 3, 0, { 131, 1 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 78 } }, 0, 0, { 0 }, { 120 }, { 0 }, { 1073741996 }, 3, 0, { 95, 1 } },
         { 33554435, { { -2147483648, 76 } }, 0, 0, { 0 }, { 122 }, { 0 }, { 1073741994 }, 3, 0, { 96, 1 } },
         { 33554435, { { -2147483648, 77 } }, 0, 0, { 0 }, { 123 }, { 0 }, { 1073741995 }, 3, 0, { 97, 1 } },
@@ -4218,16 +3826,12 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 279 } }, 0, 0, { 0 }, { 318 }, { 0 }, { 1073742234 }, 3, 0, { 295, 1 } },
         { 33554435, { { -2147483648, 281 } }, 0, 0, { 0 }, { 324 }, { 0 }, { 1073742236 }, 3, 0, { 297, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 20 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 20 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 44 } }, 0, 0, { 0 }, { 77 }, { 0 }, { 1073741854 }, 3, 0, { 49, 1 } },
         { 33554435, { { -2147483648, 38 } }, 0, 0, { 0 }, { 51 }, { 0 }, { 1073741826 }, 3, 0, { 42, 1 } },
         { 33554435, { { -2147483648, 40 } }, 0, 0, { 0 }, { 52 }, { 0 }, { 1073741827 }, 3, 0, { 45, 1 } },
@@ -4236,29 +3840,19 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 71 } }, 0, 0, { 0 }, { 90 }, { 0 }, { 1073741850 }, 3, 0, { 43, 1 } },
         { 33554435, { { -2147483648, 39 } }, 0, 0, { 0 }, { 91 }, { 0 }, { 1073741852 }, 3, 0, { 44, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 30 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 30 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 83 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 33 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 33 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
             { 78 }, 3, 0, { 125, 1 } },
         { 33554435, { { -2147483648, 74 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 15 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 15 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton },
             { 1073741891 }, 3, 0, { 93, 1 } },
         { 33554435, { { -2147483648, 35 } }, 0, 0, { 0 }, { 54 }, { 0 }, { 1073741851 }, 3, 0, { 39, 1 } },
         { 33554435, { { -2147483648, 60 } }, 0, 0, { 0 }, { 93 }, { 0 }, { 1073741858 }, 3, 0, { 65, 1 } },
@@ -4268,37 +3862,24 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 42 } }, 0, 0, { 0 }, { 330 }, { 0 }, { 1073742239 }, 3, 0, { 47, 1 } },
         { 33554435, { { -2147483648, 294 } }, 0, 0, { 0 }, { 342 }, { 0 }, { 1073742241 }, 3, 0, { 142, 1 } }, { 8 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_InGameMenu_MainButtons } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_InGameMenu_MainButtons } },
         { 33554435, { { 441, 564 } }, 0, 0, { 0 }, { -90 }, { 0 }, { 534 }, 3, 0, { 386 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 33 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 33 } },
         { 4, { { 17, 475 } }, 500, 102,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 30 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 30 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 }, 1 },
         { 3, { { -2147483648, 115 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 30 },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 30 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface },
             { 110 }, 3, 0, { 131, 1 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 70 } }, 0, 0, { 0 }, { 177 }, { 0 }, { 1073741868 }, 3, 0, { 75, 1 } },
         { 33554435, { { -2147483648, 66 } }, 0, 0, { 0 }, { 176 }, { 0 }, { 1073741864 }, 3, 0, { 71, 1 } },
         { 33554435, { { -2147483648, 269 } }, 0, 0, { 0 }, { 301 }, { 0 }, { 1073742224 }, 3, 0, { 285, 1 } },
@@ -4310,64 +3891,47 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 276 } }, 0, 0, { 0 }, { 311 }, { 0 }, { 1073742231 }, 3, 0, { 292, 1 } },
         { 33554435, { { -2147483648, 285 } }, 0, 0, { 0 }, { 129 }, { 0 }, { 1073741910 }, 3, 0, { 354, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 40 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 40 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 56 } }, 0, 0, { 0 }, { 78 }, { 0 }, { 1073741846 }, 3, 0, { 62, 1 } },
         { 33554435, { { -2147483648, 52 } }, 0, 0, { 0 }, { 70 }, { 0 }, { 1073741842 }, 3, 0, { 58, 1 } },
         { 33554435, { { -2147483648, 53 } }, 0, 0, { 0 }, { 72 }, { 0 }, { 1073741843 }, 3, 0, { 59, 1 } },
         { 33554435, { { -2147483648, 54 } }, 0, 0, { 0 }, { 71 }, { 0 }, { 1073741844 }, 3, 0, { 60, 1 } },
         { 33554435, { { -2147483648, 55 } }, 0, 0, { 0 }, { 73 }, { 0 }, { 1073741845 }, 3, 0, { 61, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 25 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 25 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 41 } }, 0, 0, { 0 }, { 80 }, { 0 }, { 1073741828 }, 3, 0, { 46, 1 } },
         { 33554435, { { -2147483648, 43 } }, 0, 0, { 0 }, { 74 }, { 0 }, { 1073741847 }, 3, 0, { 48, 1 } },
         { 33554435, { { -2147483648, 50 } }, 0, 0, { 0 }, { 75 }, { 0 }, { 1073741839 }, 3, 0, { 56, 1 } },
         { 33554435, { { -2147483648, 51 } }, 0, 0, { 0 }, { 76 }, { 0 }, { 1073741840 }, 3, 0, { 57, 1 } },
         { 33554435, { { -2147483648, 59 } }, 0, 0, { 0 }, { 92 }, { 0 }, { 1073741857 }, 3, 0, { 64, 1 } }, { 8 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_InGameMenu_MainButtons } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_InGameMenu_MainButtons } },
         { 33554435, { { 441, 564 } }, 0, 0, { 0 }, { -90 }, { 0 }, { 534 }, 3, 0, { 386 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 28 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 28 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
                     MenuItemActionHandler_General_ToolbarButtonPressed },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_BuildMenu_BuildingIcons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons } },
         { 33554435, { { -2147483648, 45 } }, 0, 0, { 0 }, { 83 }, { 0 }, { 1073741836 }, 3, 0, { 51, 1 } },
         { 33554435, { { -2147483648, 46 } }, 0, 0, { 0 }, { 84 }, { 0 }, { 1073741838 }, 3, 0, { 52, 1 } },
         { 33554435, { { -2147483648, 47 } }, 0, 0, { 0 }, { 85 }, { 0 }, { 1073741837 }, 3, 0, { 53, 1 } },
         { 33554435, { { -2147483648, 48 } }, 0, 0, { 0 }, { 50 }, { 0 }, { 1073741834 }, 3, 0, { 54, 1 } },
         { 33554435, { { -2147483648, 49 } }, 0, 0, { 0 }, { 82 }, { 0 }, { 1073741835 }, 3, 0, { 55, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 26 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 26 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
@@ -4393,9 +3957,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 260 } }, 0, 0, { 0 }, { 285 }, { 0 }, { 1073742318 }, 3, 0, { 261, 1 } },
         { 33554435, { { -2147483648, 261 } }, 0, 0, { 0 }, { 286 }, { 0 }, { 1073742319 }, 3, 0, { 262, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 29 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 29 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
@@ -4412,9 +3974,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 292 } }, 0, 0, { 0 }, { 356 }, { 0 }, { 1073742380 }, 3, 0, { 367, 1 } },
         { 33554435, { { -2147483648, 293 } }, 0, 0, { 0 }, { 357 }, { 0 }, { 1073742381 }, 3, 0, { 368, 1 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 27 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 27 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
@@ -4437,23 +3997,18 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 232 } }, 0, 0, { 0 }, { 260 }, { 0 }, { 1073742336 }, 3, 0, { 233, 1 } },
         { 102 } }, // MenuItems_BuildMenu
     { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+          { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                   MenuItemActionHandler_BuildingAndStatusMenu_ReturnToBuildMenu } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_UnitSelectionAndControls } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControls } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_RightDragCameraGestures } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_RightDragCameraGestures } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
+            { &OpenSHC::UI::MenuItems::InGameMenu::
                     MenuItemActionHandler_InGameMenu_PeasantBuildAndRightClickMenuSelection } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_ViewToKeeps } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange } },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_ViewToKeeps } },
         { 1, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
                     MenuItemActionHandler_InGameMenu_Scrolling } },
@@ -4464,59 +4019,35 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_ForceMenuRedraw } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_RedrawMenuWhileBinkPlays } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::
-                    MenuItemActionHandler_General_ExpireConditionalText } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_RedrawMenuWhileBinkPlays } },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 20, 415 } }, 400, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
         { 3, { { 25, 570 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus },
             { 0 }, 1 },
         { 8388611, { { 624, 455 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::InGameMenuIcons::
-                    MenuItemRenderFunction_InGameMenu_BikMessagePlayerShield },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::InGameMenuIcons::MenuItemRenderFunction_InGameMenu_BikMessagePlayerShield },
             { 0 }, 3 },
         { 8388611, { { 581, 455 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::InGameMenuIcons::
-                    MenuItemRenderFunction_InGameMenu_KeepEnclosedSymbol },
-            { 339 }, 3, 0, { 394 } },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::InGameMenuIcons::MenuItemRenderFunction_InGameMenu_KeepEnclosedSymbol }, { 339 },
+            3, 0, { 394 } },
         { 8388611, { { 561, 455 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenuIcons::
-                    MenuItemActionHandler_InGameMenu_MapEventIcon },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::InGameMenuIcons::
-                    MenuItemRenderFunction_InGameMenu_MapEventIcon },
+            { &OpenSHC::UI::MenuItems::InGameMenuIcons::MenuItemActionHandler_InGameMenu_MapEventIcon }, { 0 },
+            { &OpenSHC::UI::MenuItems::InGameMenuIcons::MenuItemRenderFunction_InGameMenu_MapEventIcon },
             { 1073742346 }, 3 },
         { 2, { { 571, 465 } }, 126, 126,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MiniMapInteraction },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 }, 1, 0, { -1, -1 } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MiniMapInteraction }, { 0 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 }, 1, 0,
+            { -1, -1 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_InGameMenu_MainButtons } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_InGameMenu_MainButtons } },
         { 33554435, { { 686, 503 } }, 0, 0, { 0 }, { 71 }, { 0 }, { 49 }, 3, 0, { 4 } },
         { 33554435, { { 706, 456 } }, 0, 0, { 0 }, { -4 }, { 0 }, { 342 }, 3 },
         { 33554435, { { 719, 462 } }, 0, 0, { 0 }, { -10 }, { 0 }, { 443 }, 3 },
@@ -4533,21 +4064,20 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingHelpTextButton },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_BuildingHelpTextButton },
             { 168 }, 3 },
         { 100, { { 0 } }, 0, 0, { 0 }, { 1 } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
         { 0, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_ResetHoveredRecruitUnit } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BarrackMenuClick },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BarrackUnitPortraits } },
         { 33554435, { { 86, 433 } }, 0, 0, { 0 }, { 24 }, { 0 }, { 91 }, 3, 0, { 76 } },
         { 33554435, { { 330, 433 } }, 0, 0, { 0 }, { 25 }, { 0 }, { 92 }, 3, 0, { 77 } },
@@ -4558,7 +4088,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 476, 433 } }, 0, 0, { 0 }, { 28 }, { 0 }, { 97 }, 3, 0, { 82 } },
         { 16777216, { { 0 } }, 0, 0, { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::Global::DoNothing },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_BarracksWeaponAvailability } },
         { 33554435, { { 14, 546 } }, 0, 0, { 0 }, { 17 }, { 0 }, { 103 }, 3, 0, { 85 } },
         { 33554435, { { 73, 546 } }, 0, 0, { 0 }, { 19 }, { 0 }, { 101 }, 3, 0, { 83 } },
@@ -4570,38 +4100,31 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 427, 546 } }, 0, 0, { 0 }, { 24 }, { 0 }, { 108 }, 3, 0, { 90 } },
         { 33554435, { { 486, 546 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 109 }, 3, 0, { 226 } },
         { 3, { { 20, 424 } }, 400, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 1 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 1 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
         { 3, { { 510, 424 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 1 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 1 },
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextUpperRight },
             { 0 }, 1 },
         { 3, { { 545, 563 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingHelpTextButton },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_BarracksAndMercenaryPostHelpText },
             { 1073742020 }, 3 },
         { 100, { { 0 } }, 0, 0, { 0 }, { 44 } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
         { 0, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_UnknownMin1Unk } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_MercenaryPostPortraits },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_MercenaryPostPortraits } },
         { 33554435, { { 15, 442 } }, 0, 0, { 0 }, { 70 }, { 0 }, { 559 }, 3, 0, { 369 } },
         { 33554435, { { 84, 442 } }, 0, 0, { 0 }, { 71 }, { 0 }, { 560 }, 3, 0, { 370 } },
@@ -4611,24 +4134,18 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 405, 442 } }, 0, 0, { 0 }, { 75 }, { 0 }, { 563 }, 3, 0, { 374 } },
         { 33554435, { { 481, 442 } }, 0, 0, { 0 }, { 76 }, { 0 }, { 565 }, 3, 0, { 375 } },
         { 3, { { 20, 424 } }, 400, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 1 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 1 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
         { 3, { { 510, 424 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 1 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 1 },
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextDownRight },
             { 0 }, 1 },
         { 3, { { 545, 563 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingHelpTextButton },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_BarracksAndMercenaryPostHelpText },
             { 1073742020 }, 3 },
         { 100, { { 0 } }, 0, 0, { 0 }, { 3 } },
@@ -4636,7 +4153,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 14 } },
         { 16777216, { { 0 } }, 0, 0,
@@ -4651,7 +4168,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 13 } },
         { 16777216, { { 0 } }, 0, 0,
@@ -4666,7 +4183,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 15 } },
         { 16777216, { { 0 } }, 0, 0,
@@ -4681,42 +4198,42 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 16 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 17 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 18 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 19 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 45 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_OutpostUnitSelection },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_OutpostUnitSelection } },
         { 33554435, { { 280, 465 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 332 }, 3, 0, { 218 } },
         { 33554435, { { 280, 498 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 332 }, 3, 0, { 218 } },
@@ -4742,10 +4259,10 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { 15 }, 4 },
         { 100, { { 0 } }, 0, 0, { 0 }, { 37 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_DrawbridgeOpenClose },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_DrawbridgeOpenClose } },
         { 33554435, { { 200, 535 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 126 }, 3 },
         { 33554435, { { 250, 535 } }, 0, 0, { 0 }, { 11 }, { 0 }, { 127 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 36 } },
@@ -4753,14 +4270,14 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_RepairBuildingButton },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_RepairBuildingButton },
             { 0 }, 1, 0, { 264 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_GatehouseOpenClose },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GatehouseOpenClose } },
         { 33554435, { { 200, 535 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 128 }, 3 },
         { 33554435, { { 250, 535 } }, 0, 0, { 0 }, { 11 }, { 0 }, { 129 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 2 } },
@@ -4772,18 +4289,18 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_BuildingAndStatusMenu_HorizontalSlider },
             { 15 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_TaxArrowButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_TaxArrowButtons } },
         { 33554434, { { 254, 520 } }, 0, 0, { 0 }, { -1 }, { 0 }, { 340 }, 3 },
         { 33554434, { { 436, 520 } }, 0, 0, { 0 }, { -2 }, { 0 }, { 341 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 4 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_ChangeRations },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 312, 564 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 200 }, 3 },
         { 33554435, { { 280, 513 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 201 }, 3 },
@@ -4791,48 +4308,45 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 400, 511 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 198 }, 3 },
         { 33554435, { { 375, 560 } }, 0, 0, { 0 }, { 4 }, { 0 }, { 203 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 471, 560 } }, 0, 0, { 0 }, { 75 }, { 0 }, { 204 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_InGameMenu_MainButtons } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_InGameMenu_MainButtons } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 25 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_MarketMenuChangeButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 135, 517 } }, 0, 0, { 0 }, { 54 }, { 0 }, { 131 }, 3 },
         { 33554435, { { 215, 517 } }, 0, 0, { 0 }, { 55 }, { 0 }, { 132 }, 3 },
         { 33554435, { { 295, 515 } }, 0, 0, { 0 }, { 56 }, { 0 }, { 133 }, 3 },
         { 33554435, { { 375, 511 } }, 0, 0, { 0 }, { 53 }, { 0 }, { 130 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 53 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_MarketMenuChangeButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 21, 520 } }, 0, 0, { 0 }, { 25 }, { 0 }, { 110 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 54 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_MarketMenuChangeButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 30, 560 } }, 0, 0, { 0 }, { 25 }, { 0 }, { 110 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_SelectBuySellGoods },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_SelectBuySellGoods } },
         { 33554435, { { 100, 507 } }, 0, 0, { 0 }, { 12 }, { 0 }, { 1073741966 }, 3 },
         { 33554435, { { 154, 507 } }, 0, 0, { 0 }, { 11 }, { 0 }, { 1073741965 }, 3 },
@@ -4844,17 +4358,17 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 464, 507 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 1073741964 }, 3 },
         { 100, { { 0 } }, 0, 0, { 0 }, { 56 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_MarketMenuChangeButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 30, 560 } }, 0, 0, { 0 }, { 25 }, { 0 }, { 110 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_SelectBuySellGoods },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_SelectBuySellGoods } },
         { 33554435, { { 100, 507 } }, 0, 0, { 0 }, { 19 }, { 0 }, { 1073741971 }, 3 },
         { 33554435, { { 150, 507 } }, 0, 0, { 0 }, { 17 }, { 0 }, { 1073741969 }, 3 },
@@ -4866,17 +4380,17 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 464, 507 } }, 0, 0, { 0 }, { 24 }, { 0 }, { 1073741976 }, 3 },
         { 100, { { 0 } }, 0, 0, { 0 }, { 55 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_MarketMenuChangeButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 30, 560 } }, 0, 0, { 0 }, { 25 }, { 0 }, { 110 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_SelectBuySellGoods },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_SelectBuySellGoods } },
         { 33554435, { { 126, 507 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 1073741958 }, 3 },
         { 33554435, { { 230, 507 } }, 0, 0, { 0 }, { 4 }, { 0 }, { 1073741960 }, 3 },
@@ -4884,17 +4398,17 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 438, 507 } }, 0, 0, { 0 }, { 7 }, { 0 }, { 1073741962 }, 3 },
         { 100, { { 0 } }, 0, 0, { 0 }, { 57 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_MarketMenuChangeButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 30, 560 } }, 0, 0, { 0 }, { 25 }, { 0 }, { 110 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuySellMenuButtonsAndHands },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_BuySellMenuButtonsAndHands } },
         { 33554435, { { 205, 480 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 333 }, 3 },
         { 33554435, { { 205, 530 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 333 }, 3 },
@@ -4904,153 +4418,144 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 7 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 20 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 8 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 9 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 10 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 22 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 29 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 30 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 31 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 32 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 33 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 23 } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
         { 3, { { 510, 450 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 1 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 1 },
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextUpperRight },
             { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_EngineerAndMonkPortraits },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_EngineerAndMonkPortraits } },
         { 33554435, { { 260, 491 } }, 0, 0, { 0 }, { 30 }, { 0 }, { 1073741942 }, 3, 0, { 351 } },
         { 33554435, { { 340, 480 } }, 0, 0, { 0 }, { 29 }, { 0 }, { 1073741943 }, 3, 0, { 352 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 96 } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 },
         { 3, { { 510, 450 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 1 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 1 },
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextUpperRight },
             { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_EngineerAndMonkPortraits },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_EngineerAndMonkPortraits } },
         { 33554435, { { 260, 481 } }, 0, 0, { 0 }, { 37 }, { 0 }, { 1073741978 }, 3, 0, { 388 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 24 } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
         { 3, { { 510, 450 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 1 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 1 },
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextUpperRight },
             { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_TunnelerPortrait },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_TunnelerPortrait } },
         { 33554435, { { 260, 486 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 1073741941 }, 3, 0, { 353 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 71 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_StatusMainMenuButtons } },
         { 33554435, { { 280, 465 } }, 0, 0, { 0 }, { 72 }, { 0 }, { 332 }, 3, 0, { 218 } },
         { 33554435, { { 280, 498 } }, 0, 0, { 0 }, { 73 }, { 0 }, { 332 }, 3, 0, { 219 } },
@@ -5065,42 +4570,42 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_PopularityMenuSwitchButton },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_PopularityMenuSwitchButton },
             { 114 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons },
             { 0 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface } },
         { 33554435, { { 22, 560 } }, 0, 0, { 0 }, { 71 }, { 0 }, { 110 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 73 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons },
             { 0 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface } },
         { 33554435, { { 22, 560 } }, 0, 0, { 0 }, { 71 }, { 0 }, { 110 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 74 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons },
             { 0 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface } },
         { 33554435, { { 22, 560 } }, 0, 0, { 0 }, { 71 }, { 0 }, { 110 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 75 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons },
             { 0 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface } },
         { 33554435, { { 22, 560 } }, 0, 0, { 0 }, { 71 }, { 0 }, { 110 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_DisableFoodType },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_DisableFoodType } },
         { 33554435, { { 180, 512 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 142 }, 3 },
         { 33554435, { { 258, 512 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 141 }, 3 },
@@ -5114,28 +4619,28 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusSwitchButton },
             { 114 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusReturn } },
         { 33554435, { { 22, 560 } }, 0, 0, { 0 }, { 71 }, { 0 }, { 110 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 77 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons },
             { 0 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface } },
         { 33554435, { { 22, 560 } }, 0, 0, { 0 }, { 71 }, { 0 }, { 110 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 79 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons },
             { 0 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface } },
         { 33554435, { { 22, 560 } }, 0, 0, { 0 }, { 71 }, { 0 }, { 110 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 78 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusPanel::
                     MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons },
             { 0 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
@@ -5145,7 +4650,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_RepairBuildingButton },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_RepairBuildingButton },
             { 0 }, 1, 0, { 264 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 88 } }, { 100, { { 0 } }, 0, 0, { 0 }, { 26 } },
@@ -5153,30 +4658,26 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 40 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 }, { 100, { { 0 } }, 0, 0, { 0 }, { 35 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
+            { &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender } },
         { 33554435, { { 512, 466 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 205 }, 3 },
         { 102 } }, // MenuItems_BuildingAndStatusMenu
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                  MenuItemActionHandler_OptionsMenu_Buttons },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                  MenuItemRenderFunction_OptionsMenu_Buttons } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemActionHandler_OptionsMenu_Buttons },
+          { 0 }, { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemRenderFunction_OptionsMenu_Buttons } },
         { 33554435, { { 100, 78 } }, 300, 27, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 110 } }, 300, 27, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 142 } }, 300, 27, { 0 }, { 24 }, { 0 }, { 0 }, 1 },
@@ -5186,33 +4687,24 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 100, 270 } }, 300, 27, { 0 }, { 9 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 302 } }, 300, 27, { 0 }, { 10 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_PauseMenu
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                  MenuItemActionHandler_OptionsMenu_SubOptionsButtons },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                  MenuItemRenderFunction_OptionsMenu_SubOptionsButtons } },
+          { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemActionHandler_OptionsMenu_SubOptionsButtons }, { 0 },
+          { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemRenderFunction_OptionsMenu_SubOptionsButtons } },
         { 33554435, { { 100, 100 } }, 300, 27, { 0 }, { 25 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 135 } }, 300, 27, { 0 }, { 4 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 170 } }, 300, 27, { 0 }, { 5 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 215 } }, 300, 27, { 0 }, { 17 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_PauseMenuOptions
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                  MenuItemActionHandler_OptionsMenu_SubOptionsButtons },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                  MenuItemRenderFunction_OptionsMenu_SubOptionsButtons } },
+          { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemActionHandler_OptionsMenu_SubOptionsButtons }, { 0 },
+          { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemRenderFunction_OptionsMenu_SubOptionsButtons } },
         { 33554435, { { 100, 130 } }, 300, 27, { 0 }, { 25 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 162 } }, 300, 27, { 0 }, { 4 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 194 } }, 300, 27, { 0 }, { 5 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 226 } }, 300, 27, { 0 }, { 45 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 268 } }, 300, 27, { 0 }, { 17 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                    MenuItemActionHandler_OptionsMenu_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                    MenuItemRenderFunction_OptionsMenu_Buttons } },
+            { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemActionHandler_OptionsMenu_Buttons }, { 0 },
+            { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemRenderFunction_OptionsMenu_Buttons } },
         { 33554435, { { 100, 88 } }, 300, 27, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 300 } }, 300, 27, { 0 }, { 9 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_MainMenuOptions
     { { 5, { { 260, 130 } }, 200, 27,
@@ -5223,22 +4715,15 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                   MenuItemRenderFunction_GameplayOptions_SpeedSlider },
           { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::GameplayOptions::
-                    MenuItemActionHandler_GameplayOptions_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::GameplayOptions::
-                    MenuItemRenderFunction_GameplayOptions_Buttons } },
+            { &OpenSHC::UI::MenuItems::GameplayOptions::MenuItemActionHandler_GameplayOptions_Buttons }, { 0 },
+            { &OpenSHC::UI::MenuItems::GameplayOptions::MenuItemRenderFunction_GameplayOptions_Buttons } },
         { 33554435, { { 40, 130 } }, 200, 27, { 0 }, { 15 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 40, 165 } }, 200, 27, { 0 }, { 33 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 260, 165 } }, 200, 27, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 40, 255 } }, 200, 27, { 0 }, { 18 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 260, 255 } }, 200, 27, { 0 }, { 17 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_GameplayOptions
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::VideoOptions::
-                  MenuItemActionHandler_VideoOptions_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::VideoOptions::
-                  MenuItemRenderFunction_VideoOptions_Main } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::VideoOptions::MenuItemActionHandler_VideoOptions_Main },
+          { 0 }, { &OpenSHC::UI::MenuItems::VideoOptions::MenuItemRenderFunction_VideoOptions_Main } },
         { 33554435, { { 50, 130 } }, 180, 27, { 0 }, { 11 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 270, 130 } }, 180, 27, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 165 } }, 180, 27, { 0 }, { 16 }, { 0 }, { 0 }, 1 },
@@ -5271,9 +4756,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SoundOptions::
                     MenuItemActionHandler_SoundOptions_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SoundOptions::
-                    MenuItemRenderFunction_SoundOptions_Buttons } },
+            { 0 }, { &OpenSHC::UI::MenuItems::SoundOptions::MenuItemRenderFunction_SoundOptions_Buttons } },
         { 33554435, { { 40, 110 } }, 200, 27, { 0 }, { 34 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 270, 110 } }, 180, 27, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 40, 145 } }, 200, 27, { 0 }, { 35 }, { 0 }, { 0 }, 1 },
@@ -5286,51 +4769,34 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 245, 180 } }, 20, 27, { 0 }, { -3 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 245, 215 } }, 20, 27, { 0 }, { -4 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_SoundOptions
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::IdentityOptions::
-                  MenuItemActionHandler_IdentityOptions_LordIcons },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::IdentityOptions::
-                  MenuItemRenderFunction_IdentityOptions_LordIcons } },
+          { &OpenSHC::UI::MenuItems::IdentityOptions::MenuItemActionHandler_IdentityOptions_LordIcons }, { 0 },
+          { &OpenSHC::UI::MenuItems::IdentityOptions::MenuItemRenderFunction_IdentityOptions_LordIcons } },
         { 33554435, { { 80, 95 } }, 72, 72, { 0 }, { 21 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 218, 95 } }, 72, 72, { 0 }, { 22 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 80, 185 } }, 72, 72, { 0 }, { 23 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 153, 185 } }, 0, 0, { 0 }, { 40 }, { 0 }, { 498 }, 3 },
         { 33554435, { { 153, 214 } }, 0, 0, { 0 }, { 41 }, { 0 }, { 499 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::IdentityOptions::
-                    MenuItemActionHandler_IdentityOptions_Confirm },
-            { 0 },
+            { &OpenSHC::UI::MenuItems::IdentityOptions::MenuItemActionHandler_IdentityOptions_Confirm }, { 0 },
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface } },
         { 33554435, { { 40, 275 } }, 0, 0, { 0 }, { 17 }, { 0 }, { 1073742192 }, 3, 0, { 325 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextInputDisplay::
-                    MenuItemActionHandler_General_TextInputDisplay },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextInputDisplay::
-                    MenuItemRenderFunction_General_TextInputDisplay } },
+            { &OpenSHC::UI::MenuItems::TextInputDisplay::MenuItemActionHandler_General_TextInputDisplay }, { 0 },
+            { &OpenSHC::UI::MenuItems::TextInputDisplay::MenuItemRenderFunction_General_TextInputDisplay } },
         { 33554435, { { 80, 275 } }, 340, 34, { 0 }, { 4 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_IdentityOptions
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EnterTitleOnGameStart::
-                  MenuItemActionHandler_EnterTitleOnGameStart_Button },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EnterTitleOnGameStart::
-                  MenuItemRenderFunction_EnterTitleOnGameStart_Button } },
+          { &OpenSHC::UI::MenuItems::EnterTitleOnGameStart::MenuItemActionHandler_EnterTitleOnGameStart_Button }, { 0 },
+          { &OpenSHC::UI::MenuItems::EnterTitleOnGameStart::MenuItemRenderFunction_EnterTitleOnGameStart_Button } },
         { 33554435, { { 100, 160 } }, 300, 27, { 0 }, { 302 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextInputDisplay::
-                    MenuItemActionHandler_General_TextInputDisplay },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextInputDisplay::
-                    MenuItemRenderFunction_General_TextInputDisplay } },
+            { &OpenSHC::UI::MenuItems::TextInputDisplay::MenuItemActionHandler_General_TextInputDisplay }, { 0 },
+            { &OpenSHC::UI::MenuItems::TextInputDisplay::MenuItemRenderFunction_General_TextInputDisplay } },
         { 33554435, { { 80, 100 } }, 340, 34, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_EnterTitleOnGameStart
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::NetworkOptions::
-                  MenuItemActionHandler_NetworkOptions_BackButton },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                  MenuItemRenderFunction_General_GameOptionsTextButton } },
+          { &OpenSHC::UI::MenuItems::NetworkOptions::MenuItemActionHandler_NetworkOptions_BackButton }, { 0 },
+          { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemRenderFunction_General_GameOptionsTextButton } },
         { 33554435, { { 100, 85 } }, 300, 27, { 0 }, { 17 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_NetworkOptions
     { { 6, { { 651, 55 } }, 20, 300,
           { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SaveLoadMap::
@@ -5340,21 +4806,14 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                   MenuItemRenderFunction_SaveLoadMap_Scrollbar },
           { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SaveLoadMap::
-                    MenuItemActionHandler_SaveLoadMap_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SaveLoadMap::
-                    MenuItemRenderFunction_SaveLoadMap_Buttons } },
+            { &OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemActionHandler_SaveLoadMap_Buttons }, { 0 },
+            { &OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_Buttons } },
         { 33554434, { { 651, 34 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 651, 357 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 310 } }, 210, 27, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 350 } }, 210, 27, { 0 }, { 17 }, { 0 }, { 0 }, 1 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::LoadMap::
-                    MenuItemActionHandler_LoadMap_TableContent },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SaveLoadMap::
-                    MenuItemRenderFunction_SaveLoadMap_TableContent } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::LoadMap::MenuItemActionHandler_LoadMap_TableContent },
+            { 0 }, { &OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableContent } },
         { 33554435, { { 310, 55 } }, 340, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 310, 75 } }, 340, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 310, 95 } }, 340, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -5372,16 +4831,11 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 310, 335 } }, 340, 20, { 0 }, { 14 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 310, 355 } }, 340, 20, { 0 }, { 15 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SaveLoadMap::
-                    MenuItemActionHandler_SaveLoadMap_TableHeader },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SaveLoadMap::
-                    MenuItemRenderFunction_SaveLoadMap_TableHeader } },
+            { &OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemActionHandler_SaveLoadMap_TableHeader }, { 0 },
+            { &OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableHeader } },
         { 33554435, { { 310, 34 } }, 200, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 510, 34 } }, 140, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_LoadMap
-    { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SaveMap::
-                  MenuItemActionHandler_SaveMap_ReturnKeySave } },
+    { { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::SaveMap::MenuItemActionHandler_SaveMap_ReturnKeySave } },
         { 6, { { 651, 55 } }, 20, 300,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SaveLoadMap::
                     MenuItemActionHandler_SaveLoadMap_Scrollbar },
@@ -5390,21 +4844,14 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_SaveLoadMap_Scrollbar },
             { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SaveLoadMap::
-                    MenuItemActionHandler_SaveLoadMap_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SaveLoadMap::
-                    MenuItemRenderFunction_SaveLoadMap_Buttons } },
+            { &OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemActionHandler_SaveLoadMap_Buttons }, { 0 },
+            { &OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_Buttons } },
         { 33554434, { { 651, 34 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 651, 357 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 310 } }, 210, 27, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 350 } }, 210, 27, { 0 }, { 17 }, { 0 }, { 0 }, 1 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SaveMap::
-                    MenuItemActionHandler_SaveMap_TableContent },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SaveLoadMap::
-                    MenuItemRenderFunction_SaveLoadMap_TableContent } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::SaveMap::MenuItemActionHandler_SaveMap_TableContent },
+            { 0 }, { &OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableContent } },
         { 33554435, { { 310, 55 } }, 340, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 310, 75 } }, 340, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 310, 95 } }, 340, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -5422,60 +4869,40 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 310, 335 } }, 340, 20, { 0 }, { 14 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 310, 355 } }, 340, 20, { 0 }, { 15 }, { 0 }, { 0 }, 1 },
         { 3, { { 55, 170 } }, 200, 27, { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::Global::DoNothing },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SaveMap::
-                    MenuItemRenderFunction_SaveMap_InputTextDisplay },
-            { 0 }, 1 },
+            { 0 }, { &OpenSHC::UI::MenuItems::SaveMap::MenuItemRenderFunction_SaveMap_InputTextDisplay }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SaveLoadMap::
-                    MenuItemActionHandler_SaveLoadMap_TableHeader },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SaveLoadMap::
-                    MenuItemRenderFunction_SaveLoadMap_TableHeader } },
+            { &OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemActionHandler_SaveLoadMap_TableHeader }, { 0 },
+            { &OpenSHC::UI::MenuItems::SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableHeader } },
         { 33554435, { { 310, 34 } }, 200, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 510, 34 } }, 140, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_SaveMap
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
+          { &OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
                   MenuItemActionHandler_General_ConfirmationDialogAnswer },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                  MenuItemRenderFunction_General_GameOptionsTextButton } },
+          { 0 }, { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemRenderFunction_General_GameOptionsTextButton } },
         { 33554435, { { 105, 103 } }, 100, 27, { 0 }, { 22 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 245, 103 } }, 100, 27, { 0 }, { 23 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItem_YesNoDialog
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
+          { &OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
                   MenuItemActionHandler_General_ConfirmationDialogAnswer },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                  MenuItemRenderFunction_General_GameOptionsTextButton } },
+          { 0 }, { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemRenderFunction_General_GameOptionsTextButton } },
         { 33554435, { { 80, 103 } }, 100, 27, { 0 }, { 22 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 320, 103 } }, 100, 27, { 0 }, { 23 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_QuitDialog
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::DeleteGameRecord::
-                  MenuItemActionHandler_DeleteGameRecord_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::OptionsMenu::
-                  MenuItemRenderFunction_General_GameOptionsTextButton } },
+          { &OpenSHC::UI::MenuItems::DeleteGameRecord::MenuItemActionHandler_DeleteGameRecord_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemRenderFunction_General_GameOptionsTextButton } },
         { 33554435, { { 80, 103 } }, 100, 27, { 0 }, { 22 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 320, 103 } }, 100, 27, { 0 }, { 23 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_DeleteGameRecord
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TacticalPowerBar::
-                  MenuItemActionHandler_TacticalPowerBar_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TacticalPowerBar::
-                  MenuItemRenderFunction_TacticalPowerBar_Main } },
+          { &OpenSHC::UI::MenuItems::TacticalPowerBar::MenuItemActionHandler_TacticalPowerBar_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::TacticalPowerBar::MenuItemRenderFunction_TacticalPowerBar_Main } },
         { 102 } }, // MenuItems_TacticalPowerBar
     { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::ProgressBarBox::
+          { &OpenSHC::UI::MenuItems::ProgressBarBox::
                   MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic } },
         { 102 } }, // MenuItems_ProgressBarBox
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::Chat::
-                  MenuItemActionHandler_Chat_MostButtons },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::Chat::
-                  MenuItemRenderFunction_Chat_MostButtons } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::Chat::MenuItemActionHandler_Chat_MostButtons }, { 0 },
+          { &OpenSHC::UI::MenuItems::Chat::MenuItemRenderFunction_Chat_MostButtons } },
         { 33554435, { { 12, 85 } }, 180, 28, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 197, 85 } }, 180, 28, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 383, 85 } }, 180, 28, { 0 }, { -3 }, { 0 }, { 0 }, 1 },
@@ -5489,12 +4916,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 600, 48 } }, 140, 28, { 0 }, { 35 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 450, 190 } }, 140, 28, { 0 }, { 33 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 600, 190 } }, 140, 28, { 0 }, { 34 }, { 0 }, { 0 }, 1 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::Chat::
-                    MenuItemActionHandler_Chat_SendMessageToPlayer },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::Chat::MenuItemActionHandler_Chat_SendMessageToPlayer },
+            { 0 }, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough } },
         { 33554436, { { 12, 85 } }, 180, 28, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554436, { { 197, 85 } }, 180, 28, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554436, { { 383, 85 } }, 180, 28, { 0 }, { -3 }, { 0 }, { 0 }, 1 },
@@ -5503,12 +4926,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554436, { { 197, 120 } }, 180, 28, { 0 }, { -6 }, { 0 }, { 0 }, 1 },
         { 33554436, { { 383, 120 } }, 180, 28, { 0 }, { -7 }, { 0 }, { 0 }, 1 },
         { 33554436, { { 568, 120 } }, 180, 28, { 0 }, { -8 }, { 0 }, { 0 }, 1 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::Chat::
-                    MenuItemActionHandler_Chat_TauntButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::Chat::
-                    MenuItemRenderFunction_Chat_TauntButtons } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::Chat::MenuItemActionHandler_Chat_TauntButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::Chat::MenuItemRenderFunction_Chat_TauntButtons } },
         { 33554435, { { 24, 155 } }, 30, 28, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 60, 155 } }, 30, 28, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 96, 155 } }, 30, 28, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
@@ -5529,12 +4948,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 636, 155 } }, 30, 28, { 0 }, { 18 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 672, 155 } }, 30, 28, { 0 }, { 19 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 708, 155 } }, 30, 28, { 0 }, { 20 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_Chat
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::Allies::
-                  MenuItemActionHandler_Allies_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::Allies::
-                  MenuItemRenderFunction_Allies_Main } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::Allies::MenuItemActionHandler_Allies_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::Allies::MenuItemRenderFunction_Allies_Main } },
         { 33554435, { { 37, 85 } }, 72, 72, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 147, 85 } }, 72, 72, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 257, 85 } }, 72, 72, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
@@ -5550,12 +4965,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 235, 306 } }, 0, 0, { 0 }, { 111 }, { 0 }, { 629 }, 3 },
         { 33554435, { { 400, 225 } }, 1, 1, { 0 }, { 200 }, { 0 }, { 0 }, 1 },
         { 33554436, { { 0 } }, 696, 384, { 0 }, { 100 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_Allies
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::AlliesOrder::
-                  MenuItemActionHandler_AlliesOrder_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::AlliesOrder::
-                  MenuItemRenderFunction_AlliesOrder_Main } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::AlliesOrder::MenuItemActionHandler_AlliesOrder_Main },
+          { 0 }, { &OpenSHC::UI::MenuItems::AlliesOrder::MenuItemRenderFunction_AlliesOrder_Main } },
         { 33554435, { { 34, 95 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 574 }, 3 },
         { 33554435, { { 124, 97 } }, 0, 0, { 0 }, { 11 }, { 0 }, { 575 }, 3 },
         { 33554435, { { 210, 90 } }, 72, 72, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
@@ -5567,10 +4978,9 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 34, 190 } }, 72, 72, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 722, 18 } }, 0, 0, { 0 }, { -2 }, { 0 }, { 570 }, 3 }, { 102 } }, // MenuItem_AlliesOrder
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::AlliesSendAndRequestGoods::
-                  MenuItemActionHandler_AlliesSendAndRequestGoods_Main },
+          { &OpenSHC::UI::MenuItems::AlliesSendAndRequestGoods::MenuItemActionHandler_AlliesSendAndRequestGoods_Main },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::AlliesSendAndRequestGoods::
+          { &OpenSHC::UI::MenuItems::AlliesSendAndRequestGoods::
                   MenuItemRenderFunction_AlliesSendAndRequestGoods_Main } },
         { 33554435, { { 21, 90 } }, 50, 50, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 77, 90 } }, 50, 50, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -5604,10 +5014,9 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 554, 18 } }, 0, 0, { 0 }, { 101 }, { 0 }, { 570 }, 3 },
         { 102 } }, // MenuItems_AlliesRequestGoods
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::AlliesSendAndRequestGoods::
-                  MenuItemActionHandler_AlliesSendAndRequestGoods_Main },
+          { &OpenSHC::UI::MenuItems::AlliesSendAndRequestGoods::MenuItemActionHandler_AlliesSendAndRequestGoods_Main },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::AlliesSendAndRequestGoods::
+          { &OpenSHC::UI::MenuItems::AlliesSendAndRequestGoods::
                   MenuItemRenderFunction_AlliesSendAndRequestGoods_Main } },
         { 33554435, { { 21, 90 } }, 50, 50, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 77, 90 } }, 50, 50, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -5639,12 +5048,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 450, 318 } }, 0, 0, { 0 }, { 100 }, { 0 }, { 628 }, 3 },
         { 33554435, { { 500, 318 } }, 0, 0, { 0 }, { 102 }, { 0 }, { 629 }, 3 },
         { 33554435, { { 554, 18 } }, 0, 0, { 0 }, { 101 }, { 0 }, { 570 }, 3 }, { 102 } }, // MenuItems_AlliesSendGoods
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::GreatestLord::
-                  MenuItemActionHandler_GreatestLord_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::GreatestLord::
-                  MenuItemRenderFunction_GreatestLord_Main } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::GreatestLord::MenuItemActionHandler_GreatestLord_Main },
+          { 0 }, { &OpenSHC::UI::MenuItems::GreatestLord::MenuItemRenderFunction_GreatestLord_Main } },
         { 33554435, { { 546, 356 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 569 }, 3 },
         { 33554435, { { 42, 42 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 602 }, 3 },
         { 33554435, { { 360, 42 } }, 0, 0, { 0 }, { 11 }, { 0 }, { 434 }, 3 },
@@ -5652,19 +5057,17 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554436, { { 0 } }, 600, 408, { 0 }, { 100 }, { 0 }, { 0 }, 1, 0, { -1, -1 } },
         { 102 } }, // MenuItems_GreatestLord
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                  MenuItemActionHandler_OnlineVoteQuitAndQuitGame_Main },
+          { &OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::MenuItemActionHandler_OnlineVoteQuitAndQuitGame_Main },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
+          { &OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
                   MenuItemRenderFunction_OnlineVoteQuitAndQuitGame_Main } },
         { 33554435, { { 50, 90 } }, 300, 27, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 140 } }, 300, 27, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 190 } }, 300, 27, { 0 }, { 3 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_OnlineQuitGame
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
-                  MenuItemActionHandler_OnlineVoteQuitAndQuitGame_Main },
+          { &OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::MenuItemActionHandler_OnlineVoteQuitAndQuitGame_Main },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
+          { &OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
                   MenuItemRenderFunction_OnlineVoteQuitAndQuitGame_Main } },
         { 33554435, { { 50, 95 } }, 300, 27, { 0 }, { 4 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 146 } }, 300, 27, { 0 }, { 5 }, { 0 }, { 0 }, 1 },
@@ -5677,22 +5080,14 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
     { { 1, { { 0 } }, 0, 0,
           { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
                   MenuItemActionHandler_InGameMenu_Scrolling } },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TutorialBox::
-                    MenuItemActionHandler_TutorialBox_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TutorialBox::
-                    MenuItemRenderFunction_TutorialBox_Main } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::TutorialBox::MenuItemActionHandler_TutorialBox_Main },
+            { 0 }, { &OpenSHC::UI::MenuItems::TutorialBox::MenuItemRenderFunction_TutorialBox_Main } },
         { 33554435, { { 240, 118 } }, 120, 30, { 0 }, { 1 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_TutorialBox
     { { 1, { { 0 } }, 0, 0,
           { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
                   MenuItemActionHandler_InGameMenu_Scrolling } },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TutorialBox::
-                    MenuItemActionHandler_TutorialBox_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TutorialBox::
-                    MenuItemRenderFunction_TutorialBox_Main } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::TutorialBox::MenuItemActionHandler_TutorialBox_Main },
+            { 0 }, { &OpenSHC::UI::MenuItems::TutorialBox::MenuItemRenderFunction_TutorialBox_Main } },
         { 33554435, { { 160, 118 } }, 120, 30, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 320, 118 } }, 120, 30, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_TutorialBoxWithLeave
@@ -5706,23 +5101,15 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextEditor::
                     MenuItemRenderFunction_TextEditor_Scrollbar },
             { 20 }, 4 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemActionHandler_TextEditor_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemRenderFunction_TextEditor_Buttons } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemActionHandler_TextEditor_Buttons },
+            { 0 }, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemRenderFunction_TextEditor_Buttons } },
         { 33554434, { { 695, 70 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 695, 485 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 90, 70 } }, 600, 435, { 0 }, { -3 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 90, 513 } }, 80, 20, { 0 }, { -4 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 630, 513 } }, 80, 20, { 0 }, { -5 }, { 0 }, { 0 }, 1 }, { 100, { { 0 } }, 0, 0, { 0 }, { 1 } },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemActionHandler_TextEditor_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemRenderFunction_TextEditor_Buttons } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemActionHandler_TextEditor_Buttons },
+            { 0 }, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemRenderFunction_TextEditor_Buttons } },
         { 33554435, { { 180, 513 } }, 60, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 250, 513 } }, 60, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 320, 513 } }, 60, 20, { 0 }, { 3 }, { 0 }, { 0 }, 1 },
@@ -5756,12 +5143,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextEditor::
                     MenuItemRenderFunction_TextEditor_Scrollbar },
             { 20 }, 4 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemActionHandler_TextEditor_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemRenderFunction_TextEditor_Buttons } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemActionHandler_TextEditor_Buttons },
+            { 0 }, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemRenderFunction_TextEditor_Buttons } },
         { 33554434, { { 669, 17 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 669, 265 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 10, 10 } }, 664, 281, { 0 }, { -3 }, { 0 }, { 0 }, 1 },
@@ -5778,12 +5161,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextEditor::
                     MenuItemRenderFunction_TextEditor_Scrollbar },
             { 20 }, 4 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemActionHandler_TextEditor_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemRenderFunction_TextEditor_Buttons } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemActionHandler_TextEditor_Buttons },
+            { 0 }, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemRenderFunction_TextEditor_Buttons } },
         { 33554434, { { 733, 17 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 733, 361 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 10, 10 } }, 728, 377, { 0 }, { -3 }, { 0 }, { 0 }, 1 },
@@ -5799,20 +5178,14 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextEditor::
                     MenuItemRenderFunction_TextEditor_Scrollbar },
             { 20 }, 4 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemActionHandler_TextEditor_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemRenderFunction_TextEditor_Buttons } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemActionHandler_TextEditor_Buttons },
+            { 0 }, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemRenderFunction_TextEditor_Buttons } },
         { 33554434, { { 667, 11 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 667, 381 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 10, 10 } }, 656, 378, { 0 }, { -3 }, { 0 }, { 0 }, 1 },
-        { 3, { { 10, 410 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemActionHandler_TextEditor_Buttons },
+        { 3, { { 10, 410 } }, 0, 0, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemActionHandler_TextEditor_Buttons },
             { -4 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::DisplayScenarioHelpText::
+            { &OpenSHC::UI::MenuItems::DisplayScenarioHelpText::
                     MenuItemRenderFunction_DisplayScenarioHelpText_BackButton },
             { 116 }, 3 },
         { 102 } }, // MenuItems_DisplayScenarioHelpText
@@ -5842,12 +5215,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextEditor::
                     MenuItemRenderFunction_TextEditor_Scrollbar },
             { 20 }, 4 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemActionHandler_TextEditor_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TextEditor::
-                    MenuItemRenderFunction_TextEditor_Buttons } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemActionHandler_TextEditor_Buttons },
+            { 0 }, { &OpenSHC::UI::MenuItems::TextEditor::MenuItemRenderFunction_TextEditor_Buttons } },
         { 33554434, { { 375, 15 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 375, 171 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 270, 200 } }, 120, 27, { 0 }, { -5 }, { 0 }, { 0 }, 1 },
@@ -5863,11 +5232,9 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 0, { { 0 } }, 0, 0, { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::Global::DoNothing }, { -1 } },
         { 102 } }, // MenuItems_UnusedDemoBuyItScreen
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditorMapTypeQuickChange::
-                  MenuItemActionHandler_EditorMapTypeQuickChange_Main },
+          { &OpenSHC::UI::MenuItems::EditorMapTypeQuickChange::MenuItemActionHandler_EditorMapTypeQuickChange_Main },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditorMapTypeQuickChange::
-                  MenuItemRenderFunction_EditorMapTypeQuickChange_Main } },
+          { &OpenSHC::UI::MenuItems::EditorMapTypeQuickChange::MenuItemRenderFunction_EditorMapTypeQuickChange_Main } },
         { 33554435, { { 25, 20 } }, 150, 27, { 0 }, { 10 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 225, 20 } }, 150, 27, { 0 }, { 11 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 100, 90 } }, 200, 27, { 0 }, { 20 }, { 0 }, { 0 }, 1 },
@@ -5878,8 +5245,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
     { { 102 } }, // MenuItems_Empty10
     { { 102 } }, // MenuItems_Empty11
     { { 0, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                  MenuItemActionHandler_InGameMenu_RightDragCameraGestures } },
+          { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_RightDragCameraGestures } },
         { 0, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorLandscaping::
                     MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback } },
@@ -5887,46 +5253,33 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
                     MenuItemActionHandler_InGameMenu_TriggerPlaceWallCommand } },
         { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand } },
         { 1, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
                     MenuItemActionHandler_InGameMenu_Scrolling } },
         { 101, { { 0 } }, 0, 0, { 0 }, { 60 } }, { 101, { { 0 } }, 0, 0, { 0 }, { 62 } },
         { 2, { { 664, 465 } }, 127, 127,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MiniMapInteraction },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 }, 1 },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::
-                    MenuItemActionHandler_General_ExpireConditionalText } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MiniMapInteraction }, { 0 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 }, 1 },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::MenuItemActionHandler_General_ExpireConditionalText } },
         { 3, { { 20, 422 } }, 400, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::
-                    MenuItemRenderFunction_General_DisplayConditionalText },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::MenuItemRenderFunction_General_DisplayConditionalText }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorLandscaping::
                     MenuItemActionHandler_MapEditorLandscaping_GeneralButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
         { 33554435, { { -2147483648, 146 } }, 0, 0, { 0 }, { 152 }, { 0 }, { 246 }, 3, 0, { 144 } },
         { 33554435, { { -2147483648, 147 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 247 }, 3, 0, { 145 } },
         { 33554435, { { -2147483648, 148 } }, 0, 0, { 0 }, { 204 }, { 0 }, { 248 }, 3, 0, { 146 } },
         { 33554435, { { -2147483648, 149 } }, 0, 0, { 0 }, { 39 }, { 0 }, { 249 }, 3, 0, { 147 } },
         { 33554436, { { -2147483648, 147 } }, 0, 0, { 0 }, { 331 }, { 0 }, { 247 }, 3 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorLandscaping::
+            { &OpenSHC::UI::MenuItems::MapEditorLandscaping::
                     MenuItemActionHandler_MapEditorLandscaping_CategoryButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
         { 33554435, { { -2147483648, 140 } }, 0, 0, { 0 }, { 231 }, { 0 }, { 240 }, 3, 0, { 148 } },
         { 33554435, { { -2147483648, 141 } }, 0, 0, { 0 }, { 232 }, { 0 }, { 241 }, 3, 0, { 149 } },
         { 33554435, { { -2147483648, 142 } }, 0, 0, { 0 }, { 234 }, { 0 }, { 242 }, 3, 0, { 150 } },
@@ -5934,24 +5287,18 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 144 } }, 0, 0, { 0 }, { 236 }, { 0 }, { 244 }, 3, 0, { 152 } },
         { 33554435, { { -2147483648, 145 } }, 0, 0, { 0 }, { 237 }, { 0 }, { 245 }, 3, 0, { 153 } },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::InGameMenu::
-                    MenuItemActionHandler_InGameMenu_MainButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_InGameMenu_MainButtons } },
+            { &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_InGameMenu_MainButtons } },
         { 33554435, { { 706, 410 } }, 0, 0, { 0 }, { -101 }, { 0 }, { 347 }, 3, 0, { 401 } },
         { 33554435, { { 752, 410 } }, 0, 0, { 0 }, { -100 }, { 0 }, { 346 }, 3, 0, { 400 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 231 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 231 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorLandscaping::
                     MenuItemActionHandler_MapEditorLandscaping_GeneralButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
         { 33554435, { { -2147483648, 150 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 250 }, 3, 0, { 154 } },
         { 33554435, { { -2147483648, 151 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 251 }, 3, 0, { 155 } },
         { 33554435, { { -2147483648, 152 } }, 0, 0, { 0 }, { 21 }, { 0 }, { 252 }, 3, 0, { 156 } },
@@ -5962,16 +5309,13 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 157 } }, 0, 0, { 0 }, { 47 }, { 0 }, { 257 }, 3, 0, { 161 } },
         { 33554435, { { -2147483648, 158 } }, 0, 0, { 0 }, { 48 }, { 0 }, { 258 }, 3, 0, { 162 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 232 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 232 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorLandscaping::
                     MenuItemActionHandler_MapEditorLandscaping_GeneralButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
         { 33554435, { { -2147483648, 162 } }, 0, 0, { 0 }, { 18 }, { 0 }, { 262 }, 3, 0, { 166 } },
         { 33554435, { { -2147483648, 166 } }, 0, 0, { 0 }, { 340 }, { 0 }, { 266 }, 3, 0, { 170 } },
         { 33554435, { { -2147483648, 161 } }, 0, 0, { 0 }, { 10 }, { 0 }, { 261 }, 3, 0, { 165 } },
@@ -5981,16 +5325,13 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 159 } }, 0, 0, { 0 }, { 19 }, { 0 }, { 259 }, 3, 0, { 163 } },
         { 33554435, { { -2147483648, 164 } }, 0, 0, { 0 }, { 341 }, { 0 }, { 194 }, 3, 0, { 157 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 234 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 234 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorLandscaping::
                     MenuItemActionHandler_MapEditorLandscaping_GeneralButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
         { 33554435, { { -2147483648, 167 } }, 0, 0, { 0 }, { 40 }, { 0 }, { 267 }, 3, 0, { 171 } },
         { 33554435, { { -2147483648, 168 } }, 0, 0, { 0 }, { 41 }, { 0 }, { 268 }, 3, 0, { 172 } },
         { 33554435, { { -2147483648, 169 } }, 0, 0, { 0 }, { 42 }, { 0 }, { 269 }, 3, 0, { 173 } },
@@ -6002,16 +5343,13 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 175 } }, 0, 0, { 0 }, { 156 }, { 0 }, { 299 }, 3, 0, { 175 } },
         { 33554435, { { -2147483648, 176 } }, 0, 0, { 0 }, { 135 }, { 0 }, { 272 }, 3, 0, { 175 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 235 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 235 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorLandscaping::
                     MenuItemActionHandler_MapEditorLandscaping_GeneralButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
         { 33554435, { { -2147483648, 177 } }, 0, 0, { 0 }, { 220 }, { 0 }, { 273 }, 3, 0, { 176 } },
         { 33554435, { { -2147483648, 178 } }, 0, 0, { 0 }, { 221 }, { 0 }, { 274 }, 3, 0, { 177 } },
         { 33554435, { { -2147483648, 179 } }, 0, 0, { 0 }, { 222 }, { 0 }, { 275 }, 3, 0, { 178 } },
@@ -6019,16 +5357,13 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 181 } }, 0, 0, { 0 }, { 225 }, { 0 }, { 277 }, 3, 0, { 180 } },
         { 33554435, { { -2147483648, 182 } }, 0, 0, { 0 }, { 224 }, { 0 }, { 278 }, 3, 0, { 181 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 236 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 236 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorLandscaping::
                     MenuItemActionHandler_MapEditorLandscaping_GeneralButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
         { 33554435, { { -2147483648, 183 } }, 0, 0, { 0 }, { 4 }, { 0 }, { 279 }, 3, 0, { 182 } },
         { 33554435, { { -2147483648, 185 } }, 0, 0, { 0 }, { 8 }, { 0 }, { 281 }, 3, 0, { 184 } },
         { 33554435, { { -2147483648, 186 } }, 0, 0, { 0 }, { 17 }, { 0 }, { 282 }, 3, 0, { 185 } },
@@ -6038,16 +5373,13 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 282 } }, 0, 0, { 0 }, { 325 }, { 0 }, { 328 }, 3, 0, { 298 } },
         { 33554435, { { -2147483648, 284 } }, 0, 0, { 0 }, { 327 }, { 0 }, { 329 }, 3, 0, { 312 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 237 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 237 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorLandscaping::
                     MenuItemActionHandler_MapEditorLandscaping_GeneralButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
         { 33554435, { { -2147483648, 192 } }, 0, 0, { 0 }, { 205 }, { 0 }, { 288 }, 3, 0, { 191 } },
         { 33554435, { { -2147483648, 193 } }, 0, 0, { 0 }, { 206 }, { 0 }, { 289 }, 3, 0, { 192 } },
         { 33554435, { { -2147483648, 194 } }, 0, 0, { 0 }, { 207 }, { 0 }, { 290 }, 3, 0, { 193 } },
@@ -6055,16 +5387,13 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { -2147483648, 196 } }, 0, 0, { 0 }, { 209 }, { 0 }, { 292 }, 3, 0, { 195 } },
         { 33554435, { { -2147483648, 197 } }, 0, 0, { 0 }, { 59 }, { 0 }, { 293 }, 3, 0, { 196 } },
         { 100, { { 0 } }, 0, 0, { 0 }, { 239 } },
-        { 0, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_SetBuildMenuReturnTab },
+        { 0, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_SetBuildMenuReturnTab },
             { 239 } },
         { 16777216, { { 0 } }, 0, 0,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::MapEditorLandscaping::
                     MenuItemActionHandler_MapEditorLandscaping_GeneralButtons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::ButtonRenderers::
-                    MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
+            { &OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons } },
         { 33554435, { { -2147483648, 192 } }, 0, 0, { 0 }, { 205 }, { 0 }, { 288 }, 3, 0, { 191 } },
         { 33554435, { { -2147483648, 193 } }, 0, 0, { 0 }, { 206 }, { 0 }, { 289 }, 3, 0, { 192 } },
         { 33554435, { { -2147483648, 194 } }, 0, 0, { 0 }, { 207 }, { 0 }, { 290 }, 3, 0, { 193 } },
@@ -6073,18 +5402,12 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 102 } }, // MenuItems_Menu_MapEditorLandscaping
     { { 9 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemActionHandler_EditScenario_DateYearBox },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_EditScenario_TextBoxLike } },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_EditScenario_DateYearBox }, { 0 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_TextBoxLike } },
         { 33554435, { { 180, 110 } }, 50, 27, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemActionHandler_EditScenario_BaseMenuButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_EditScenario_BaseMenuButtons } },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_EditScenario_BaseMenuButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_BaseMenuButtons } },
         { 33554435, { { 0, 450 } }, 0, 0, { 0 }, { 3 }, { 0 }, { 1073742173 }, 3 },
         { 33554435, { { 20, 155 } }, 210, 27, { 0 }, { 41 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 20, 195 } }, 210, 27, { 0 }, { 38 }, { 0 }, { 0 }, 1 },
@@ -6098,19 +5421,11 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 320, 510 } }, 160, 27, { 0 }, { 42 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 560, 510 } }, 160, 27, { 0 }, { 43 }, { 0 }, { 0 }, 1 },
         { 3, { { 20, 80 } }, 210, 27,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { -5 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_EditScenario_StartDate },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { -5 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_StartDate }, { 0 }, 1 },
         { 3, { { 20, 110 } }, 140, 27,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemActionHandler_EditScenario_BaseMenuButtons },
-            { -1 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_EditScenario_StartDateMonth },
-            { 0 }, 1 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_EditScenario_BaseMenuButtons }, { -1 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_StartDateMonth }, { 0 }, 1 },
         { 6, { { 751, 111 } }, 20, 358,
             { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
                     MenuItemActionHandler_EditScenario_Scrollbar },
@@ -6119,19 +5434,13 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_General_Scrollbar },
             { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemActionHandler_EditScenario_UpDownButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_EditScenario_UpDownButtons } },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_EditScenario_UpDownButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_UpDownButtons } },
         { 33554434, { { 751, 90 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 751, 470 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemActionHandler_EditScenario_EventAndInvasionList },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_EditScenario_EventAndInvasionList } },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_EditScenario_EventAndInvasionList }, { 0 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_EventAndInvasionList } },
         { 33554435, { { 270, 90 } }, 480, 18, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 270, 110 } }, 480, 18, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 270, 130 } }, 480, 18, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -6160,15 +5469,13 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                   MenuItemRenderFunction_General_Scrollbar },
           { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0, { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::Global::DoNothing },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_General_MessageScrollbarUpDown } },
+            { 0 }, { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_MessageScrollbarUpDown } },
         { 33554434, { { 600, 100 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 600, 350 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 63, 380 } }, 100, 25, { 0 }, { 36 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 500, 380 } }, 100, 25, { 0 }, { 37 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedChooseMessageBox::
+            { &OpenSHC::UI::MenuItems::UnusedChooseMessageBox::
                     MenuItemActionHandler_UnusedChooseMessageBox_SelectListEntry },
             { 0 }, { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::Global::DoNothing } },
         { 33554435, { { 25, 105 } }, 570, 18, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
@@ -6185,12 +5492,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 25, 325 } }, 570, 18, { 0 }, { 11 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 25, 345 } }, 570, 18, { 0 }, { 12 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_UnusedChooseMessageBox
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TraderSettings::
-                  MenuItemActionHandler_TraderSettings },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TraderSettings::
-                  MenuItemRenderFunction_TraderSettings } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::TraderSettings::MenuItemActionHandler_TraderSettings },
+          { 0 }, { &OpenSHC::UI::MenuItems::TraderSettings::MenuItemRenderFunction_TraderSettings } },
         { 33554435, { { 25, 90 } }, 130, 31, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 165, 90 } }, 130, 31, { 0 }, { -3 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 305, 90 } }, 130, 31, { 0 }, { -5 }, { 0 }, { 0 }, 1 },
@@ -6213,10 +5516,10 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 445, 290 } }, 130, 31, { 0 }, { -20 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 470, 350 } }, 100, 27, { 0 }, { 37 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_TraderSettings
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SiegeAttackingForceAndStartGoods::
+          { &OpenSHC::UI::MenuItems::SiegeAttackingForceAndStartGoods::
                   MenuItemActionHandler_SiegeAttackingForceAndStartGoods_Main },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SiegeAttackingForceAndStartGoods::
+          { &OpenSHC::UI::MenuItems::SiegeAttackingForceAndStartGoods::
                   MenuItemRenderFunction_SiegeAttackingForceAndStartGoods_Main } },
         { 33554435, { { 25, 90 } }, 130, 31, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 165, 90 } }, 130, 31, { 0 }, { -3 }, { 0 }, { 0 }, 1 },
@@ -6240,10 +5543,10 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 445, 290 } }, 130, 31, { 0 }, { -20 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 470, 350 } }, 100, 27, { 0 }, { 37 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_StartGoods
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::SiegeAttackingForceAndStartGoods::
+          { &OpenSHC::UI::MenuItems::SiegeAttackingForceAndStartGoods::
                   MenuItemActionHandler_SiegeAttackingForceAndStartGoods_Main },
           { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::SiegeAttackingForceAndStartGoods::
+          { &OpenSHC::UI::MenuItems::SiegeAttackingForceAndStartGoods::
                   MenuItemRenderFunction_SiegeAttackingForceAndStartGoods_Main } },
         { 33554435, { { 25, 90 } }, 130, 27, { 0 }, { -21 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 165, 90 } }, 130, 27, { 0 }, { -22 }, { 0 }, { 0 }, 1 },
@@ -6263,37 +5566,25 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 25, 290 } }, 130, 27, { 0 }, { -45 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 470, 400 } }, 100, 27, { 0 }, { 37 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_EditScenario_TextBoxLike } },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_TextBoxLike } },
         { 33554435, { { 165, 345 } }, 270, 27, { 0 }, { 100 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_UnusedSiegeAttackingForceUnk
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemActionHandler_EditScenario_DateYearBox },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemRenderFunction_EditScenario_TextBoxLike } },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_EditScenario_DateYearBox }, { 0 },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_TextBoxLike } },
         { 33554435, { { 610, 90 } }, 50, 27, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::NewInvasion::
-                    MenuItemActionHandler_NewInvasion_Buttons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::NewInvasion::
-                    MenuItemRenderFunction_NewInvasion_Buttons } },
+            { &OpenSHC::UI::MenuItems::NewInvasion::MenuItemActionHandler_NewInvasion_Buttons }, { 0 },
+            { &OpenSHC::UI::MenuItems::NewInvasion::MenuItemRenderFunction_NewInvasion_Buttons } },
         { 33554435, { { 440, 90 } }, 160, 27, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 400 } }, 120, 27, { 0 }, { 19 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 530, 400 } }, 120, 27, { 0 }, { 37 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 20, 90 } }, 140, 25, { 0 }, { 221 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 180, 90 } }, 140, 25, { 0 }, { 222 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::NewInvasion::
-                    MenuItemActionHandler_NewInvasion_UnitButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::NewInvasion::
-                    MenuItemRenderFunction_NewInvasion_UnitButtons } },
+            { &OpenSHC::UI::MenuItems::NewInvasion::MenuItemActionHandler_NewInvasion_UnitButtons }, { 0 },
+            { &OpenSHC::UI::MenuItems::NewInvasion::MenuItemRenderFunction_NewInvasion_UnitButtons } },
         { 33554435, { { 70, 140 } }, 110, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 190, 140 } }, 110, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 310, 140 } }, 110, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -6326,31 +5617,23 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_NewInvasion_RepeatSlider },
             { 10 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_EditScenario_TextBoxLike } },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_TextBoxLike } },
         { 33554435, { { 420, 360 } }, 230, 27, { 0 }, { 101 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_NewInvasion
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemActionHandler_EditScenario_DateYearBox },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemRenderFunction_EditScenario_TextBoxLike } },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_EditScenario_DateYearBox }, { 0 },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_TextBoxLike } },
         { 33554435, { { 410, 90 } }, 50, 27, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
+            { &OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
                     MenuItemActionHandler_UnusedCreateMessageEvent_MonthDeleteAndOkButtons },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_General_EventButtonAndData } },
+            { 0 }, { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_EventButtonAndData } },
         { 33554435, { { 240, 90 } }, 160, 27, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 470 } }, 120, 27, { 0 }, { 19 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 530, 470 } }, 120, 27, { 0 }, { 37 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0, { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::Global::DoNothing },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
+            { &OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
                     MenuItemRenderFunction_UnusedCreateMessageEvent_Buttons } },
         { 33554435, { { 20, 200 } }, 150, 25, { 0 }, { 7 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 20, 230 } }, 150, 25, { 0 }, { 8 }, { 0 }, { 0 }, 1 },
@@ -6374,13 +5657,11 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_General_Scrollbar },
             { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0, { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::Global::DoNothing },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_General_MessageScrollbarUpDown } },
+            { 0 }, { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_MessageScrollbarUpDown } },
         { 33554434, { { 671, 265 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 671, 425 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
+            { &OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
                     MenuItemActionHandler_UnusedCreateMessageEvent_SelectListEntry },
             { 0 }, { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::Global::DoNothing } },
         { 33554435, { { 190, 265 } }, 480, 18, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
@@ -6394,29 +5675,19 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 190, 425 } }, 480, 18, { 0 }, { 8 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_UnusedCreateTimedMessageEvent
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemActionHandler_EditScenario_DateYearBox },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemRenderFunction_EditScenario_TextBoxLike } },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_EditScenario_DateYearBox }, { 0 },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_TextBoxLike } },
         { 33554435, { { 360, 90 } }, 50, 27, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
-        { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::NewEvent::
-                    MenuItemActionHandler_NewEvent_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_General_EventButtonAndData } },
+        { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::NewEvent::MenuItemActionHandler_NewEvent_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_EventButtonAndData } },
         { 33554435, { { 190, 90 } }, 160, 27, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 430 } }, 120, 27, { 0 }, { 19 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 430, 430 } }, 120, 27, { 0 }, { 37 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 125 } }, 200, 27, { 0 }, { 100 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 340 } }, 200, 27, { 0 }, { 101 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_NewEvent
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::NewEventCondition::
-                  MenuItemActionHandler_NewEventCondition_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::NewEventCondition::
-                  MenuItemRenderFunction_NewEventCondition_Main } },
+          { &OpenSHC::UI::MenuItems::NewEventCondition::MenuItemActionHandler_NewEventCondition_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::NewEventCondition::MenuItemRenderFunction_NewEventCondition_Main } },
         { 33554435, { { 540, 500 } }, 120, 27, { 0 }, { 37 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 90, 80 } }, 200, 27, { 0 }, { 104 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 60, 500 } }, 120, 27, { 0 }, { 19 }, { 0 }, { 0 }, 1 },
@@ -6481,11 +5752,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_General_EventSlider },
             { 10 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::NewEventAction::
-                    MenuItemActionHandler_NewEventAction_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::NewEventAction::
-                    MenuItemRenderFunction_NewEventAction_Main } },
+            { &OpenSHC::UI::MenuItems::NewEventAction::MenuItemActionHandler_NewEventAction_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::NewEventAction::MenuItemRenderFunction_NewEventAction_Main } },
         { 33554435, { { 50, 90 } }, 320, 28, { 0 }, { 128 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 50, 123 } }, 320, 28, { 0 }, { 129 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 390, 123 } }, 320, 28, { 0 }, { 133 }, { 0 }, { 0 }, 1 },
@@ -6511,15 +5779,13 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 575, 123 } }, 130, 28, { 0 }, { 38 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 150, 505 } }, 120, 27, { 0 }, { 37 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_NewEventAction
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
+          { &OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
                   MenuItemActionHandler_UnusedCreateMessageEvent_MonthDeleteAndOkButtons },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemRenderFunction_General_EventButtonAndData } },
+          { 0 }, { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_EventButtonAndData } },
         { 33554435, { { 530, 420 } }, 120, 27, { 0 }, { 37 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0, { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::Global::DoNothing },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
+            { &OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
                     MenuItemRenderFunction_UnusedCreateMessageEvent_Buttons } },
         { 33554435, { { 20, 150 } }, 150, 25, { 0 }, { 7 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 20, 180 } }, 150, 25, { 0 }, { 8 }, { 0 }, { 0 }, 1 },
@@ -6543,13 +5809,11 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                     MenuItemRenderFunction_General_Scrollbar },
             { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0, { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::Global::DoNothing },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_General_MessageScrollbarUpDown } },
+            { 0 }, { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_MessageScrollbarUpDown } },
         { 33554434, { { 671, 215 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 671, 375 } }, 20, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
+            { &OpenSHC::UI::MenuItems::UnusedCreateMessageEvent::
                     MenuItemActionHandler_UnusedCreateMessageEvent_SelectListEntry },
             { 0 }, { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::Global::DoNothing } },
         { 33554435, { { 190, 215 } }, 480, 18, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
@@ -6570,20 +5834,15 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                   MenuItemRenderFunction_General_Scrollbar },
           { 20 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAvailability::
-                    MenuItemActionHandler_BuildingAvailability_Buttons },
+            { &OpenSHC::UI::MenuItems::BuildingAvailability::MenuItemActionHandler_BuildingAvailability_Buttons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAvailability::
-                    MenuItemRenderFunction_BuildingAvailability_Buttons } },
+            { &OpenSHC::UI::MenuItems::BuildingAvailability::MenuItemRenderFunction_BuildingAvailability_Buttons } },
         { 33554435, { { 566, 500 } }, 120, 27, { 0 }, { 37 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 579, 82 } }, 20, 20, { 0 }, { -1 }, { 0 }, { 0 }, 1 },
         { 33554434, { { 579, 441 } }, 28, 20, { 0 }, { -2 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAvailability::
-                    MenuItemRenderFunction_BuildingAvailability_TableRows } },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::BuildingAvailability::MenuItemRenderFunction_BuildingAvailability_TableRows } },
         { 33554435, { { 118, 82 } }, 460, 18, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 118, 102 } }, 460, 18, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 118, 122 } }, 460, 18, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -6604,11 +5863,9 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 118, 422 } }, 460, 18, { 0 }, { 17 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 118, 442 } }, 460, 18, { 0 }, { 18 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAvailability::
-                    MenuItemActionHandler_BuildingAvailability_Buttons },
+            { &OpenSHC::UI::MenuItems::BuildingAvailability::MenuItemActionHandler_BuildingAvailability_Buttons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAvailability::
-                    MenuItemRenderFunction_BuildingAvailability_Buttons } },
+            { &OpenSHC::UI::MenuItems::BuildingAvailability::MenuItemRenderFunction_BuildingAvailability_Buttons } },
         { 33554435, { { 486, 82 } }, 80, 18, { 0 }, { 1000 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 486, 102 } }, 80, 18, { 0 }, { 1001 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 486, 122 } }, 80, 18, { 0 }, { 1002 }, { 0 }, { 0 }, 1 },
@@ -6629,11 +5886,9 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 486, 422 } }, 80, 18, { 0 }, { 1017 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 486, 442 } }, 80, 18, { 0 }, { 1018 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::BuildingAvailability::
-                    MenuItemActionHandler_BuildingAvailability_Buttons },
+            { &OpenSHC::UI::MenuItems::BuildingAvailability::MenuItemActionHandler_BuildingAvailability_Buttons },
             { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::BuildingAvailability::
-                    MenuItemRenderFunction_BuildingAvailability_Buttons } },
+            { &OpenSHC::UI::MenuItems::BuildingAvailability::MenuItemRenderFunction_BuildingAvailability_Buttons } },
         { 33554435, { { 461, 82 } }, 20, 18, { 0 }, { 2000 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 461, 102 } }, 20, 18, { 0 }, { 2001 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 461, 122 } }, 20, 18, { 0 }, { 2002 }, { 0 }, { 0 }, 1 },
@@ -6655,11 +5910,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 461, 442 } }, 20, 18, { 0 }, { 2018 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_BuildingAvailability
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::DisableEuroTroops::
-                  MenuItemActionHandler_DisableEuroTroops_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::DisableEuroTroops::
-                  MenuItemRenderFunction_DisableEuroTroops_Main } },
+          { &OpenSHC::UI::MenuItems::DisableEuroTroops::MenuItemActionHandler_DisableEuroTroops_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::DisableEuroTroops::MenuItemRenderFunction_DisableEuroTroops_Main } },
         { 33554435, { { 40, 110 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 460 }, 3 },
         { 33554435, { { 181, 110 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 461 }, 3 },
         { 33554435, { { 87, 110 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 462 }, 3 },
@@ -6670,11 +5922,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 300, 180 } }, 80, 27, { 0 }, { -3 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_DisableEuroTroops
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::DisableArabTroops::
-                  MenuItemActionHandler_DisableArabTroops_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::DisableArabTroops::
-                  MenuItemRenderFunction_DisableArabTroops_Main } },
+          { &OpenSHC::UI::MenuItems::DisableArabTroops::MenuItemActionHandler_DisableArabTroops_Main }, { 0 },
+          { &OpenSHC::UI::MenuItems::DisableArabTroops::MenuItemRenderFunction_DisableArabTroops_Main } },
         { 33554435, { { 40, 110 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 610 }, 3 },
         { 33554435, { { 87, 110 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 611 }, 3 },
         { 33554435, { { 134, 110 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 612 }, 3 },
@@ -6684,12 +5933,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 322, 110 } }, 0, 0, { 0 }, { 6 }, { 0 }, { 616 }, 3 },
         { 33554435, { { 300, 180 } }, 80, 27, { 0 }, { -3 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_DisableArabTroops
-    { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::DisableWeapon::
-                  MenuItemActionHandler_DisableWeapon_Main },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::DisableWeapon::
-                  MenuItemRenderFunction_DisableWeapon_Main } },
+    { { 16777216, { { 0 } }, 0, 0, { &OpenSHC::UI::MenuItems::DisableWeapon::MenuItemActionHandler_DisableWeapon_Main },
+          { 0 }, { &OpenSHC::UI::MenuItems::DisableWeapon::MenuItemRenderFunction_DisableWeapon_Main } },
         { 33554435, { { 42, 110 } }, 0, 0, { 0 }, { 0 }, { 0 }, { 457 }, 3 },
         { 33554435, { { 92, 110 } }, 0, 0, { 0 }, { 1 }, { 0 }, { 458 }, 3 },
         { 33554435, { { 142, 110 } }, 0, 0, { 0 }, { 2 }, { 0 }, { 459 }, 3 },
@@ -6698,21 +5943,15 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 292, 110 } }, 0, 0, { 0 }, { 5 }, { 0 }, { 590 }, 3 },
         { 33554435, { { 300, 180 } }, 80, 27, { 0 }, { -3 }, { 0 }, { 0 }, 1 }, { 102 } }, // MenuItems_DisableWeapon
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemActionHandler_General_CreateEventCallbackFunction },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemRenderFunction_General_CreateEventCallbackFunction } },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_General_CreateEventCallbackFunction }, { 0 },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_CreateEventCallbackFunction } },
         { 33554435, { { 50, 400 } }, 120, 27, { 0 }, { 36 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 530, 400 } }, 120, 27, { 0 }, { 212 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 30, 180 } }, 140, 25, { 0 }, { 221 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 30, 220 } }, 140, 25, { 0 }, { 222 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::TriggerInvasion::
-                    MenuItemActionHandler_TriggerInvasion_Main },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::TriggerInvasion::
-                    MenuItemRenderFunction_TriggerInvasion_Main } },
+            { &OpenSHC::UI::MenuItems::TriggerInvasion::MenuItemActionHandler_TriggerInvasion_Main }, { 0 },
+            { &OpenSHC::UI::MenuItems::TriggerInvasion::MenuItemRenderFunction_TriggerInvasion_Main } },
         { 33554435, { { 210, 90 } }, 110, 20, { 0 }, { 0 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 330, 90 } }, 110, 20, { 0 }, { 1 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 450, 90 } }, 110, 20, { 0 }, { 2 }, { 0 }, { 0 }, 1 },
@@ -6738,29 +5977,20 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         { 33554435, { { 570, 290 } }, 110, 20, { 0 }, { 12 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 210, 330 } }, 110, 20, { 0 }, { 13 }, { 0 }, { 0 }, 1 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::General::
-                    MenuItemActionHandler_General_PassClickThrough },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_EditScenario_TextBoxLike } },
+            { &OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_PassClickThrough }, { 0 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_EditScenario_TextBoxLike } },
         { 33554435, { { 420, 350 } }, 230, 27, { 0 }, { 102 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_TriggerInvasion
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemActionHandler_General_CreateEventCallbackFunction },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemRenderFunction_General_CreateEventCallbackFunction } },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_General_CreateEventCallbackFunction }, { 0 },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_CreateEventCallbackFunction } },
         { 33554435, { { 129, 90 } }, 150, 27, { 0 }, { 36 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 29, 40 } }, 150, 27, { 0 }, { 23 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 229, 40 } }, 150, 27, { 0 }, { 46 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_TriggerEventOrInvasion
     { { 16777216, { { 0 } }, 0, 0,
-          { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemActionHandler_General_CreateEventCallbackFunction },
-          { 0 },
-          { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                  MenuItemRenderFunction_General_CreateEventCallbackFunction } },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_General_CreateEventCallbackFunction }, { 0 },
+          { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_CreateEventCallbackFunction } },
         { 33554435, { { 129, 415 } }, 150, 27, { 0 }, { 36 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 44, 85 } }, 320, 28, { 0 }, { 133 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 44, 118 } }, 320, 28, { 0 }, { 139 }, { 0 }, { 0 }, 1 },
@@ -6780,11 +6010,8 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
                   MenuItemRenderFunction_General_EventSlider },
           { 10 }, 4 },
         { 16777216, { { 0 } }, 0, 0,
-            { (OpenSHC::UI::Callbacks::SimpleActionHandler*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemActionHandler_General_CreateEventCallbackFunction },
-            { 0 },
-            { (OpenSHC::UI::Callbacks::SimpleRenderFunction*)&OpenSHC::UI::MenuItems::EditScenario::
-                    MenuItemRenderFunction_General_CreateEventCallbackFunction } },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemActionHandler_General_CreateEventCallbackFunction }, { 0 },
+            { &OpenSHC::UI::MenuItems::EditScenario::MenuItemRenderFunction_General_CreateEventCallbackFunction } },
         { 33554435, { { 44, 114 } }, 150, 27, { 0 }, { 36 }, { 0 }, { 0 }, 1 },
         { 33554435, { { 214, 114 } }, 150, 27, { 0 }, { 37 }, { 0 }, { 0 }, 1 },
         { 102 } }, // MenuItems_TriggerEventSlider

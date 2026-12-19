@@ -13,15 +13,15 @@ namespace UI {
     namespace MenuItems {
         namespace Chat {
 
-            void __cdecl MenuItemRenderFunction_Chat_MostButtons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_Chat_MostButtons(int param_1);
 
-            void __cdecl MenuItemActionHandler_Chat_SendMessageToPlayer(int param_1, ...);
+            void __cdecl MenuItemActionHandler_Chat_SendMessageToPlayer(int param_1);
 
-            void __cdecl MenuItemRenderFunction_Chat_TauntButtons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_Chat_TauntButtons(int param_1);
 
-            void __cdecl MenuItemActionHandler_Chat_MostButtons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_Chat_MostButtons(int param_1);
 
-            void __cdecl MenuItemActionHandler_Chat_TauntButtons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_Chat_TauntButtons(int param_1);
 
         } // namespace Chat
     } // namespace MenuItems

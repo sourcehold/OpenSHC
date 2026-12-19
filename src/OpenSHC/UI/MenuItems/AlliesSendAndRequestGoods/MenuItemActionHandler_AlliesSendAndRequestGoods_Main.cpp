@@ -30,7 +30,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B14C0
-        void AlliesSendAndRequestGoods::MenuItemActionHandler_AlliesSendAndRequestGoods_Main(int button, ...)
+        void AlliesSendAndRequestGoods::MenuItemActionHandler_AlliesSendAndRequestGoods_Main(int button)
         {
             int const playerID = DAT_SomeTeamMemberPlayerIDArray[DAT_LastTeamMemberIndex];
             if (button == 40) {

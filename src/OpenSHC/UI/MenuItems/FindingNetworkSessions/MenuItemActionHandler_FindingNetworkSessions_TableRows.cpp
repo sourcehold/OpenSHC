@@ -8,7 +8,7 @@ namespace UI {
         namespace FindingNetworkSessions {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x0047D3F0
-            void MenuItemActionHandler_FindingNetworkSessions_TableRows(int row, ...)
+            void MenuItemActionHandler_FindingNetworkSessions_TableRows(int row)
             {
                 if (DAT_GameSynchronyState.scrollBarItemOffset + row < DAT_GameSynchronyState.DPLAY_SessionsCount) {
                     DAT_GameSynchronyState.scrollBarIndex = row;

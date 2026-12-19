@@ -36,7 +36,7 @@ namespace UI {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00427810
-        void LobbyMenu::MenuItemRenderFunction_LobbyMenu_PlayerListAndNpcButtons(int button, ...)
+        void LobbyMenu::MenuItemRenderFunction_LobbyMenu_PlayerListAndNpcButtons(int button)
         {
             if (OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                 return;

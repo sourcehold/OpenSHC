@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D6F20
-        void Unknown27CampaignUnk::MenuItemActionHandler_CampaignMapEngland_Main(int button, ...)
+        void Unknown27CampaignUnk::MenuItemActionHandler_CampaignMapEngland_Main(int button)
         {
             if (DAT_MenuTextInputState.currentModalDialog == OpenSHC::UI::Enums::MMT_NO_MENU
                 && DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE && button == 10) {

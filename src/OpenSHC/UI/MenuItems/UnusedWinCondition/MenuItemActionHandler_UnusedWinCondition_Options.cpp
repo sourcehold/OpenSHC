@@ -10,7 +10,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1090
-        void UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_Options(int value, ...)
+        void UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_Options(int value)
         {
             if (value >= (int)DAT_MenuModalComposition1.optionCount) {
                 return;

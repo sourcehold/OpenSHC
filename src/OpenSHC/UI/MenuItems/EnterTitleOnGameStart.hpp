@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace EnterTitleOnGameStart {
 
-            void __cdecl MenuItemActionHandler_EnterTitleOnGameStart_Button(int param_1, ...);
+            void __cdecl MenuItemActionHandler_EnterTitleOnGameStart_Button(int param_1);
 
-            void __cdecl MenuItemRenderFunction_EnterTitleOnGameStart_Button(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_EnterTitleOnGameStart_Button(int param_1);
 
         } // namespace EnterTitleOnGameStart
     } // namespace MenuItems

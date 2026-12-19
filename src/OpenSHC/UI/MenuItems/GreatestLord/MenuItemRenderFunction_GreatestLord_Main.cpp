@@ -19,7 +19,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004AE720
-        void GreatestLord::MenuItemRenderFunction_GreatestLord_Main(int button, ...)
+        void GreatestLord::MenuItemRenderFunction_GreatestLord_Main(int button)
         {
             // the header of the column the table is sorted by (11 for 1, 12 for 0, 10 for -1) gets its own picture
             if ((button == 11 && DAT_GreatestLordDefinedData.tableSortBy == 1)

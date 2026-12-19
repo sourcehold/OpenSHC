@@ -10,7 +10,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00492DE0
-        void SaveLoadMap::MenuItemActionHandler_SaveLoadMap_TableHeader(int button, ...)
+        void SaveLoadMap::MenuItemActionHandler_SaveLoadMap_TableHeader(int button)
         {
             // the arrows, -1 to -4: -1 - button is the order the sort ends in, so its opposite is set first
             if (button < 0) {

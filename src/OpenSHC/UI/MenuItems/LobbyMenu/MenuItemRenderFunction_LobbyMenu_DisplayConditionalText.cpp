@@ -14,7 +14,7 @@ namespace UI {
             using OpenSHC::UI::Enums::MenuModalType;
 
             // FUNCTION: STRONGHOLDCRUSADER 0x0042AC40
-            void MenuItemRenderFunction_LobbyMenu_DisplayConditionalText(int textID, ...)
+            void MenuItemRenderFunction_LobbyMenu_DisplayConditionalText(int textID)
             {
                 if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
                     DAT_BottomLeftTextDisplayState.renderDisplayedText(textID);

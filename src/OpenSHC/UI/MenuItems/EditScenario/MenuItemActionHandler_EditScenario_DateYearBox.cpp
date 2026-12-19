@@ -10,7 +10,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8990
-        void EditScenario::MenuItemActionHandler_EditScenario_DateYearBox(int box, ...)
+        void EditScenario::MenuItemActionHandler_EditScenario_DateYearBox(int box)
         {
             switch (box) {
             case 0:

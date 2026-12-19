@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace HistoricMissionSelect {
 
-            void __cdecl MenuItemRenderFunction_HistoricMissionSelect_MissionRows(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_HistoricMissionSelect_MissionRows(int param_1);
 
-            void __cdecl MenuItemActionHandler_HistoricMissionSelect_General(int param_1, ...);
+            void __cdecl MenuItemActionHandler_HistoricMissionSelect_General(int param_1);
 
         } // namespace HistoricMissionSelect
     } // namespace MenuItems

@@ -11,7 +11,7 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0043A8C0
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BarracksAndMercenaryPostHelpText(
-            int param_1, ...)
+            int param_1)
         {
             if (DAT_BuildingsState.menuBuildingHelpName != 0) {
                 OpenSHC::UI::MenuItems::ButtonRenderers::

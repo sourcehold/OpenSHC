@@ -21,7 +21,7 @@ namespace UI {
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00491C20
-            void MenuItemActionHandler_EnterTitleOnGameStart_Button(int param_1, ...)
+            void MenuItemActionHandler_EnterTitleOnGameStart_Button(int param_1)
             {
                 DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 DAT_UserTextHandlerState.resetToTextIndex(9);

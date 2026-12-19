@@ -16,7 +16,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00438B60
-        void InGameMenu::MenuItemActionHandler_InGameMenu_RightDragCameraGestures(int unused, ...)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_RightDragCameraGestures(int unused)
         {
             DAT_MouseState.rightDragAction = 0;
             if (!DAT_ViewportRenderState.viewportState.isMouseInViewport) {

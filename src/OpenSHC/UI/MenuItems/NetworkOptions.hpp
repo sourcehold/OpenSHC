@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace NetworkOptions {
 
-            void __cdecl MenuItemActionHandler_NetworkOptions_BackButton(int param_1, ...);
+            void __cdecl MenuItemActionHandler_NetworkOptions_BackButton(int param_1);
 
         } // namespace NetworkOptions
     } // namespace MenuItems

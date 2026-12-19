@@ -21,7 +21,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00464260
-        void ButtonRenderers::MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main(int enemyCount, ...)
+        void ButtonRenderers::MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main(int enemyCount)
         {
             // A newly hovered button plays its own variation of the sound, once.
             if (DAT_ButtonCurrentlyInteracting && enemyCount != INT_00df3360) {

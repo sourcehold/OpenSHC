@@ -17,7 +17,7 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0043A960
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextDownRight(
-            int param_1, ...)
+            int param_1)
         {
             // y before x, and the number call reads the button position again: other forms swap the registers.
             int const y = DAT_ButtonY + 152;

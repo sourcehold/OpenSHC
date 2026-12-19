@@ -23,7 +23,7 @@ namespace UI {
         namespace EditScenario {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004B9060
-            void MenuItemRenderFunction_EditScenario_UpDownButtons(int button, ...)
+            void MenuItemRenderFunction_EditScenario_UpDownButtons(int button)
             {
                 // -1 is the event list's up arrow, the other negative buttons its down arrow.
                 if (button < 0) {

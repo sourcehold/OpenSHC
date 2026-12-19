@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace LoadMap {
 
-            void __cdecl MenuItemActionHandler_LoadMap_TableContent(int param_1, ...);
+            void __cdecl MenuItemActionHandler_LoadMap_TableContent(int param_1);
 
         } // namespace LoadMap
     } // namespace MenuItems

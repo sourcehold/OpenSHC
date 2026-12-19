@@ -12,7 +12,7 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0043F2C0
         void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_PopularityMenuSwitchButton(
-            int param_1, ...)
+            int param_1)
         {
             if (DAT_GameCore.popularityMessagePageCount == 1) {
                 return;

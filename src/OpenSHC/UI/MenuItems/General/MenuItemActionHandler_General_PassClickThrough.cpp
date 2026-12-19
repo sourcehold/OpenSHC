@@ -8,7 +8,7 @@ namespace UI {
         namespace General {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00440410
-            void MenuItemActionHandler_General_PassClickThrough(int param_1, ...) { DAT_StopHandlingMenuItems = 0; }
+            void MenuItemActionHandler_General_PassClickThrough(int param_1) { DAT_StopHandlingMenuItems = 0; }
 
         }
     }

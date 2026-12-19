@@ -32,7 +32,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BEC40
-        void EditScenario::MenuItemRenderFunction_EditScenario_BaseMenuButtons(int button, ...)
+        void EditScenario::MenuItemRenderFunction_EditScenario_BaseMenuButtons(int button)
         {
             // 3 is "Exit"
             if (button == 3) {

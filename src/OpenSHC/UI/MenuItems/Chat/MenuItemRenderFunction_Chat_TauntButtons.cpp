@@ -18,7 +18,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0047FFE0
-        void Chat::MenuItemRenderFunction_Chat_TauntButtons(int taunt, ...)
+        void Chat::MenuItemRenderFunction_Chat_TauntButtons(int taunt)
         {
             AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             if (taunt < 10) {

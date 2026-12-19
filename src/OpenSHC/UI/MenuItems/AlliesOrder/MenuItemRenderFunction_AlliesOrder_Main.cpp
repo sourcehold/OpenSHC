@@ -32,7 +32,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004AD480
-        void AlliesOrder::MenuItemRenderFunction_AlliesOrder_Main(int button, ...)
+        void AlliesOrder::MenuItemRenderFunction_AlliesOrder_Main(int button)
         {
             if (button == -2) {
                 OpenSHC::UI::MenuItems::ButtonRenderers::

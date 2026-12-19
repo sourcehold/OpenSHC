@@ -23,7 +23,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00492C90
-        void SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableContent(int row, ...)
+        void SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableContent(int row)
         {
             DAT_PencilRenderCore.drawTableCellBackground(
                 row == DAT_MenuTextInputState.menuLoadGameRelativeSelectionIndex, row, 0);

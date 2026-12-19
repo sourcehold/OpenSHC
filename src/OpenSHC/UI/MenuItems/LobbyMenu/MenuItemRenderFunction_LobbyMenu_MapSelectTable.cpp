@@ -30,7 +30,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042B4C0
-        void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectTable(int row, ...)
+        void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectTable(int row)
         {
             if (OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting()) {
                 return;

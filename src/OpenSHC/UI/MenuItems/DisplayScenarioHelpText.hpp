@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace DisplayScenarioHelpText {
 
-            void __cdecl MenuItemRenderFunction_DisplayScenarioHelpText_BackButton(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_DisplayScenarioHelpText_BackButton(int param_1);
 
         } // namespace DisplayScenarioHelpText
     } // namespace MenuItems

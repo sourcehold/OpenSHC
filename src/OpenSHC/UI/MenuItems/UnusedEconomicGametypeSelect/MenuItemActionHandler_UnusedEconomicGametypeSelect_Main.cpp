@@ -16,7 +16,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00425C20
-        void UnusedEconomicGametypeSelect::MenuItemActionHandler_UnusedEconomicGametypeSelect_Main(int button, ...)
+        void UnusedEconomicGametypeSelect::MenuItemActionHandler_UnusedEconomicGametypeSelect_Main(int button)
         {
             switch (button) {
             case 1:

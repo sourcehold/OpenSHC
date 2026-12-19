@@ -21,7 +21,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00426750
-        void UnusedSetName::MenuItemRenderFunction_UnusedSetName_OkAndChangeTitleButtons(int button, ...)
+        void UnusedSetName::MenuItemRenderFunction_UnusedSetName_OkAndChangeTitleButtons(int button)
         {
             DAT_ButtonUnknownZero = TRUE;
             // == TRUE: the original tests for 1 and then for 0 (a truthiness test: 100.0% -> 85.4%)

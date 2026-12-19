@@ -15,8 +15,7 @@ namespace UI {
         using OpenSHC::UI::Enums::BuildingsAndStatusMenuTabType;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0043A880
-        void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingHelpTextButton(
-            int param_1, ...)
+        void BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingHelpTextButton(int param_1)
         {
             DAT_ButtonUnknownZero = 0;
             if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM

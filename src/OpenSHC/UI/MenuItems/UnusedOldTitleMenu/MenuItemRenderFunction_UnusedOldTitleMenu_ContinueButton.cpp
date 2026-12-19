@@ -23,7 +23,7 @@ namespace UI {
         using OpenSHC::Text::TextAlignment;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042DEB0
-        void UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_ContinueButton(int unused, ...)
+        void UnusedOldTitleMenu::MenuItemRenderFunction_UnusedOldTitleMenu_ContinueButton(int unused)
         {
             if (DAT_ButtonCurrentlyInteracting) {
                 DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;

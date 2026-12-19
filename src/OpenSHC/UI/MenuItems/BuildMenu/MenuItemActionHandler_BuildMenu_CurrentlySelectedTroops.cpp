@@ -12,7 +12,7 @@ namespace UI {
         using OpenSHC::Map::Units::UnitTypeInt;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004393C0
-        void BuildMenu::MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops(int slotID, ...)
+        void BuildMenu::MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops(int slotID)
         {
             DAT_UnitsState.unitControlMode = 1;
             // 20 selection slots: slotID 0-19 keeps only a slot's unit type selected, 20-39 drops it

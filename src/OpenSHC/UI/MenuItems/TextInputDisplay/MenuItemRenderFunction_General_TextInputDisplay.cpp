@@ -26,7 +26,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0047CCA0
-        void TextInputDisplay::MenuItemRenderFunction_General_TextInputDisplay(int field, ...)
+        void TextInputDisplay::MenuItemRenderFunction_General_TextInputDisplay(int field)
         {
             // == TRUE: the original compares with 1 (a truthiness test: quick_diff 0.9664 -> 0.9365); field 3, the
             // title box, is hidden while a title is set

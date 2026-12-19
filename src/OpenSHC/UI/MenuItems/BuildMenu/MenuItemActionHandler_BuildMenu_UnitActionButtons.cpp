@@ -24,7 +24,7 @@ namespace UI {
             using Map::Units::UnitType;
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00446920
-            void MenuItemActionHandler_BuildMenu_UnitActionButtons(int button, ...)
+            void MenuItemActionHandler_BuildMenu_UnitActionButtons(int button)
             {
                 if (DAT_GameSynchronyState.syncStatus != 0) {
                     return;

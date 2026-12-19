@@ -18,7 +18,7 @@ namespace UI {
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004D9D60
-            void MenuItemActionHandler_DeleteGameRecord_Main(int action, ...)
+            void MenuItemActionHandler_DeleteGameRecord_Main(int action)
             {
                 if (action == 22) {
                     OpenSHC::Game::Skirmish::SkirmishLeaderboard_DeleteEntry(DAT_00ed2788);

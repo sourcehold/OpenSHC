@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace AlliesSendAndRequestGoods {
 
-            void __cdecl MenuItemRenderFunction_AlliesSendAndRequestGoods_Main(int actionParam, ...);
+            void __cdecl MenuItemRenderFunction_AlliesSendAndRequestGoods_Main(int actionParam);
 
-            void __cdecl MenuItemActionHandler_AlliesSendAndRequestGoods_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_AlliesSendAndRequestGoods_Main(int param_1);
 
         } // namespace AlliesSendAndRequestGoods
     } // namespace MenuItems

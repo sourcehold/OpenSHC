@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace CrusadeEndscreen {
 
-            void __cdecl MenuItemActionHandler_CrusadeEndscreen_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_CrusadeEndscreen_Main(int param_1);
 
         } // namespace CrusadeEndscreen
     } // namespace MenuItems

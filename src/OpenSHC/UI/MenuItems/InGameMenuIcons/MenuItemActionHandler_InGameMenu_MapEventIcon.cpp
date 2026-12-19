@@ -10,7 +10,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B6530
-        void InGameMenuIcons::MenuItemActionHandler_InGameMenu_MapEventIcon(int unused, ...)
+        void InGameMenuIcons::MenuItemActionHandler_InGameMenu_MapEventIcon(int unused)
         {
             DAT_ViewportRenderState.focusOnCoordinate(
                 DAT_MinimapViewState.spawnMomentX[0], DAT_MinimapViewState.spawnMomentY[0]);

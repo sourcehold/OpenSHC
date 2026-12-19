@@ -30,7 +30,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D8250
-        void ScenarioDescription::MenuItemRenderFunction_ScenarioDescription_Main(int button, ...)
+        void ScenarioDescription::MenuItemRenderFunction_ScenarioDescription_Main(int button)
         {
             DAT_ButtonUnknownZero = TRUE;
             DAT_StopHandlingMenuItems = 0;

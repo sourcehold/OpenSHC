@@ -16,11 +16,11 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-            void __cdecl MenuItemRenderFunction_MapEditorProperties_MainButtons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_MapEditorProperties_MainButtons(int param_1);
 
-            void __cdecl MenuItemRenderFunction_MapEditorProperties_MapDescriptionBox(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_MapEditorProperties_MapDescriptionBox(int param_1);
 
-            void __cdecl MenuItemActionHandler_MapEditorProperties_MapDescriptionBox(int param_1, ...);
+            void __cdecl MenuItemActionHandler_MapEditorProperties_MapDescriptionBox(int param_1);
 
             void __cdecl MenuItemActionHandler_MapEditorProperties_MapDescriptionScrollbar(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
@@ -28,7 +28,7 @@ namespace UI {
             void __cdecl MenuItemRenderFunction_MapEditorProperties_MapDescriptionScrollbar(
                 int param_1, int thumbYPos, int param_3, int thumbHeight, BOOLEnum isDragged);
 
-            void __cdecl MenuItemActionHandler_MapEditorProperties_MainButtons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_MapEditorProperties_MainButtons(int param_1);
 
         } // namespace MapEditorProperties
     } // namespace MenuItems

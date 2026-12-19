@@ -25,7 +25,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D99F0
-        void RankingGames::MenuItemRenderFunction_RankingGames_Main(int button, ...)
+        void RankingGames::MenuItemRenderFunction_RankingGames_Main(int button)
         {
             // buttons -10 and -11 scroll the list up and down: pictures 85 and 81, the next one when hovered
             if (button == -10 || button == -11) {

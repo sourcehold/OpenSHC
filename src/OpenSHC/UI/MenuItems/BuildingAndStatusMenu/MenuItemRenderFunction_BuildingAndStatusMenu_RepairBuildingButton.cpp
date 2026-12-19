@@ -30,7 +30,7 @@ namespace UI {
             using WindowsHelper::Enums::BOOLEnum;
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00466320
-            void MenuItemRenderFunction_BuildingAndStatusMenu_RepairBuildingButton(int unused, ...)
+            void MenuItemRenderFunction_BuildingAndStatusMenu_RepairBuildingButton(int unused)
             {
                 int const buildingID = DAT_BuildingsState.menuSelectedBuildingID;
                 BOOLEnum notDamaged = FALSE;

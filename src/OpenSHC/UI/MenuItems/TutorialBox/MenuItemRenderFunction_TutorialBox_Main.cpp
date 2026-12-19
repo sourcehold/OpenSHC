@@ -24,7 +24,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BD0F0
-        void TutorialBox::MenuItemRenderFunction_TutorialBox_Main(int button, ...)
+        void TutorialBox::MenuItemRenderFunction_TutorialBox_Main(int button)
         {
             // "Continue"
             int buttonText = 1;

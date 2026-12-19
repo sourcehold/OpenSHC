@@ -19,7 +19,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004934F0
-        void OptionsMenu::MenuItemRenderFunction_General_GameOptionsTextButton(int textIndex, ...)
+        void OptionsMenu::MenuItemRenderFunction_General_GameOptionsTextButton(int textIndex)
         {
             AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             // one call and position per path, which MSVC merges (colour local: 100.0% -> 62.5%; x, y above: 97.2%)

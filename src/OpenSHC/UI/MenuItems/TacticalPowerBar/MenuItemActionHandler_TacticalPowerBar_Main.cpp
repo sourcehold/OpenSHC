@@ -20,7 +20,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA050
-        void TacticalPowerBar::MenuItemActionHandler_TacticalPowerBar_Main(int tacticalPower, ...)
+        void TacticalPowerBar::MenuItemActionHandler_TacticalPowerBar_Main(int tacticalPower)
         {
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
                 && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER

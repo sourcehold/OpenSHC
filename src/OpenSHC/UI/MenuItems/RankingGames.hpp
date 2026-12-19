@@ -22,9 +22,9 @@ namespace UI {
 
             void __cdecl Skirmish_PrepareLeaderboardView();
 
-            void __cdecl MenuItemActionHandler_RankingGames_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_RankingGames_Main(int param_1);
 
-            void __cdecl MenuItemRenderFunction_RankingGames_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_RankingGames_Main(int param_1);
 
             void __cdecl MenuItemActionHandler_RankingGames_Scrollbar(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);

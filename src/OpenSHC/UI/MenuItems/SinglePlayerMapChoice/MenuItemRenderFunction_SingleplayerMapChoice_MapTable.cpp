@@ -29,7 +29,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042D9A0
-        void SinglePlayerMapChoice::MenuItemRenderFunction_SingleplayerMapChoice_MapTable(int row, ...)
+        void SinglePlayerMapChoice::MenuItemRenderFunction_SingleplayerMapChoice_MapTable(int row)
         {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             DAT_PencilRenderCore.drawTableCellBackground(

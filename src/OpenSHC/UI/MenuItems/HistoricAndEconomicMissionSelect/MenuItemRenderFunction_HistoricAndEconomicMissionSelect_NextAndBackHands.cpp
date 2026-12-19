@@ -25,7 +25,7 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00426CA0
         void HistoricAndEconomicMissionSelect::MenuItemRenderFunction_HistoricAndEconomicMissionSelect_NextAndBackHands(
-            int buttonID, ...)
+            int buttonID)
         {
             if (DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
                 || DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {

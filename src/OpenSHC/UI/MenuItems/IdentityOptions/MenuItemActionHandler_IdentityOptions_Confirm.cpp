@@ -16,7 +16,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00493D30
-        void IdentityOptions::MenuItemActionHandler_IdentityOptions_Confirm(int button, ...)
+        void IdentityOptions::MenuItemActionHandler_IdentityOptions_Confirm(int button)
         {
             if (button == 17) {
                 DAT_UserTextHandlerState.allowUserTextInput = 0;

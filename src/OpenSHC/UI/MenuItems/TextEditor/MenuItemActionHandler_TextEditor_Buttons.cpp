@@ -19,7 +19,7 @@ namespace UI {
         using OpenSHC::Text::Enums::HelpTextToken;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00462340
-        void TextEditor::MenuItemActionHandler_TextEditor_Buttons(int buttonID, ...)
+        void TextEditor::MenuItemActionHandler_TextEditor_Buttons(int buttonID)
         {
             switch (buttonID) {
             case -1: {

@@ -28,7 +28,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004943B0
-        void SaveLoadMap::MenuItemActionHandler_SaveLoadMap_Buttons(int action, ...)
+        void SaveLoadMap::MenuItemActionHandler_SaveLoadMap_Buttons(int action)
         {
             switch (action) {
             case -1:

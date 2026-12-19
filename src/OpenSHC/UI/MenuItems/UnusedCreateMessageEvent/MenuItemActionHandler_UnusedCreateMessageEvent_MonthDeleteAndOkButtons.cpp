@@ -23,7 +23,7 @@ namespace UI {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BFE20
         void UnusedCreateMessageEvent::MenuItemActionHandler_UnusedCreateMessageEvent_MonthDeleteAndOkButtons(
-            int param_1, ...)
+            int param_1)
         {
             switch (param_1) {
             case 37:

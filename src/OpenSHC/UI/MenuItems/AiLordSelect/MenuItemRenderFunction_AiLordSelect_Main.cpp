@@ -19,7 +19,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004AE950
-        void AiLordSelect::MenuItemRenderFunction_AiLordSelect_Main(int buttonID, ...)
+        void AiLordSelect::MenuItemRenderFunction_AiLordSelect_Main(int buttonID)
         {
             if (buttonID == 100) {
                 OpenSHC::UI::MenuItems::ButtonRenderers::

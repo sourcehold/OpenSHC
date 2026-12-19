@@ -20,7 +20,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004AC440
-        void SendReceiveMap::MenuItemRenderFunction_SendReceiveMap_Main(int buttonID, ...)
+        void SendReceiveMap::MenuItemRenderFunction_SendReceiveMap_Main(int buttonID)
         {
             // "Send" is hidden while a map is being transferred
             if (DAT_GameSynchronyState.DAT_MapFileReceivingState != 0 && buttonID == 68) {

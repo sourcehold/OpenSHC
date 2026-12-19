@@ -18,25 +18,25 @@ namespace UI {
             using OpenSHC::Map::Buildings::BuildingFailReasonEnum;
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-            void __cdecl MenuItemActionHandler_InGameMenu_RedrawMenuWhileBinkPlays(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_RedrawMenuWhileBinkPlays(int param_1);
 
-            void __cdecl MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange(int param_1);
 
             void __cdecl StartScribeAnimationSequence(int taxesSettingUnk);
 
-            void __cdecl MenuItemActionHandler_InGameMenu_ViewToKeeps(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_ViewToKeeps(int param_1);
 
             void __cdecl MenuItemActionHandler_InGameMenu_Scrolling();
 
-            void __cdecl MenuItemActionHandler_InGameMenu_MiniMapInteraction(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_MiniMapInteraction(int param_1);
 
             void __cdecl SetTribesPatrolButtonPressed(BOOLEnum param_1);
 
-            void __cdecl MenuItemActionHandler_InGameMenu_PeasantBuildAndRightClickMenuSelection(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_PeasantBuildAndRightClickMenuSelection(int param_1);
 
             BOOLEnum __cdecl IsUnitNotBehindHoveredWallTile(int unitID);
 
-            void __cdecl MenuItemActionHandler_InGameMenu_UnitSelectionAndControls(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_UnitSelectionAndControls(int param_1);
 
             void __cdecl HandleWallTerrainMouseDrag();
 
@@ -44,11 +44,11 @@ namespace UI {
 
             void __cdecl PlayPlacementWarning(BuildingFailReasonEnum param_1);
 
-            void __cdecl MenuItemActionHandler_InGameMenu_RightDragCameraGestures(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_RightDragCameraGestures(int param_1);
 
-            void __cdecl MenuItemActionHandler_InGameMenu_MainButtons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_MainButtons(int param_1);
 
-            void __cdecl MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand(int param_1, ...);
+            void __cdecl MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand(int param_1);
 
         } // namespace InGameMenu
     } // namespace MenuItems

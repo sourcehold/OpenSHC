@@ -18,7 +18,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00440280
-        void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_ReturnToBuildMenu(int param_1, ...)
+        void BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_ReturnToBuildMenu(int param_1)
         {
             DAT_BuildingsState.extendResourceCountdownForPlayerBuildingsOfType(
                 (Map::Buildings::BuildingType)DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]

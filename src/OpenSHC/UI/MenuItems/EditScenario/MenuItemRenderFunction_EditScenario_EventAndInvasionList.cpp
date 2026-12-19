@@ -21,7 +21,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8BF0
-        void EditScenario::MenuItemRenderFunction_EditScenario_EventAndInvasionList(int row, ...)
+        void EditScenario::MenuItemRenderFunction_EditScenario_EventAndInvasionList(int row)
         {
             if (DAT_MapPropertiesState.eventListSelection >= DAT_MapPropertiesState.eventsCount) {
                 DAT_MapPropertiesState.eventListSelection = DAT_MapPropertiesState.eventsCount - 1;

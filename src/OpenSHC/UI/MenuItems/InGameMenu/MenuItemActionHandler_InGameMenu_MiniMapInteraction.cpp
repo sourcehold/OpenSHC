@@ -20,7 +20,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00434270
-        void InGameMenu::MenuItemActionHandler_InGameMenu_MiniMapInteraction(int mouseButtonUnk, ...)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_MiniMapInteraction(int mouseButtonUnk)
         {
             if (mouseButtonUnk == 2
                 && (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS

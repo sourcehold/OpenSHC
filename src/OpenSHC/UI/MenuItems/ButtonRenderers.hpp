@@ -19,19 +19,19 @@ namespace UI {
 
             void __cdecl RenderButtonImageWithBlending();
 
-            void __cdecl MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main(int param_1);
 
             void __cdecl RenderCurrentButtonOnScreenMenu();
 
             void __cdecl RenderCurrentButtonToScreenMenuWithBlending(int blendStrengthUnk);
 
-            void __cdecl MenuItemRenderFunction_InGameMenu_MainButtons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_InGameMenu_MainButtons(int param_1);
 
-            void __cdecl MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons(int param_1);
 
-            void __cdecl MenuItemRenderFunction_BuildMenu_BuildingIcons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildMenu_BuildingIcons(int param_1);
 
-            void __cdecl MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton(int param_1);
 
         } // namespace ButtonRenderers
     } // namespace MenuItems

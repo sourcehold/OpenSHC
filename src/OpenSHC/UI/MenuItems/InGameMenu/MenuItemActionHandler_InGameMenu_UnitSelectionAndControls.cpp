@@ -76,7 +76,7 @@ namespace UI {
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004348D0
-        void InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControls(int unused, ...)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControls(int unused)
         {
             // declared ahead of their first assignment: folding them in changes the code (each one measured)
             dword targetArea;

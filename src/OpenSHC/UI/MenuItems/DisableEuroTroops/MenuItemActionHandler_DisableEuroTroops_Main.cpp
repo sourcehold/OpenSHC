@@ -16,7 +16,7 @@ namespace UI {
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004BB540
-            void MenuItemActionHandler_DisableEuroTroops_Main(int troopIndex, ...)
+            void MenuItemActionHandler_DisableEuroTroops_Main(int troopIndex)
             {
                 // indexes the seven barracks troop flags that directly precede SEC_MercRecruitable
                 if ((uint)troopIndex <= 7) {

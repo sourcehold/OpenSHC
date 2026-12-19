@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace WaitingForHost {
 
-            void __cdecl MenuItemActionHandler_WaitingForHost_Button(int param_1, ...);
+            void __cdecl MenuItemActionHandler_WaitingForHost_Button(int param_1);
 
-            void __cdecl MenuItemRenderFunction_WaitingForHost_Button(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_WaitingForHost_Button(int param_1);
 
             void __cdecl MenuItemActionHandler_WaitingForHost_ConnectToLobby();
 

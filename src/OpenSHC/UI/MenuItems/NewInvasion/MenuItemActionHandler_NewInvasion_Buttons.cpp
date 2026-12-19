@@ -17,7 +17,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BF760
-        void NewInvasion::MenuItemActionHandler_NewInvasion_Buttons(int button, ...)
+        void NewInvasion::MenuItemActionHandler_NewInvasion_Buttons(int button)
         {
             switch (button) {
             case 19:

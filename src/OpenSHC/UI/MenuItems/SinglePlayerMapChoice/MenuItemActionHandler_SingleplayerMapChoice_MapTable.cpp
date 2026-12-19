@@ -37,7 +37,7 @@ namespace UI {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00442C30
-        void SinglePlayerMapChoice::MenuItemActionHandler_SingleplayerMapChoice_MapTable(int row, ...)
+        void SinglePlayerMapChoice::MenuItemActionHandler_SingleplayerMapChoice_MapTable(int row)
         {
             if (DAT_GameSynchronyState.DAT_MapSelectionScrollOffset + row
                 >= DAT_GameSynchronyState.DAT_MapSelectionTotalNumber) {

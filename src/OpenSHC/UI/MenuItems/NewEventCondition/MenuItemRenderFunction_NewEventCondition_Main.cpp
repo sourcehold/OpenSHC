@@ -33,7 +33,7 @@ namespace UI {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004C01B0
-        void NewEventCondition::MenuItemRenderFunction_NewEventCondition_Main(int button, ...)
+        void NewEventCondition::MenuItemRenderFunction_NewEventCondition_Main(int button)
         {
             // The condition's text, copied at the start (copied after the check: quick_diff 0.9440 -> 0.8940)
             int textNumber = button;

@@ -13,23 +13,23 @@ namespace UI {
     namespace MenuItems {
         namespace BuildMenu {
 
-            void __cdecl MenuItemActionHandler_BuildMenu_ExitKeepPlacementTabWhenKeepAndGranaryPlaced(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildMenu_ExitKeepPlacementTabWhenKeepAndGranaryPlaced(int param_1);
 
-            void __cdecl MenuItemRenderFunction_BuildMenu_BuildingKeepSubcategoryButton(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildMenu_BuildingKeepSubcategoryButton(int param_1);
 
-            void __cdecl MenuItemRenderFunction_BuildMenu_MiniMapInteraction(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildMenu_MiniMapInteraction(int param_1);
 
-            void __cdecl MenuItemActionHandler_BuildMenu_DeleteAction(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildMenu_DeleteAction(int param_1);
 
-            void __cdecl MenuItemRenderFunction_BuildMenu_UnitActionButtons(int mapperValue, ...);
+            void __cdecl MenuItemRenderFunction_BuildMenu_UnitActionButtons(int mapperValue);
 
-            void __cdecl MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroops(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroops(int param_1);
 
-            void __cdecl MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroopsDeselectHelper(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroopsDeselectHelper(int param_1);
 
-            void __cdecl MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops(int slotID, ...);
+            void __cdecl MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops(int slotID);
 
-            void __cdecl MenuItemActionHandler_BuildMenu_UnitActionButtons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildMenu_UnitActionButtons(int param_1);
 
         } // namespace BuildMenu
     } // namespace MenuItems

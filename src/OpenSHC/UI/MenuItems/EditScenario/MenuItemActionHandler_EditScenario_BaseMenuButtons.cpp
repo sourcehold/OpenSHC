@@ -34,7 +34,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B8220
-        void EditScenario::MenuItemActionHandler_EditScenario_BaseMenuButtons(int button, ...)
+        void EditScenario::MenuItemActionHandler_EditScenario_BaseMenuButtons(int button)
         {
             if (DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                 return;

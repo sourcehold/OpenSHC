@@ -39,7 +39,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D8570
-        void ScenarioDescription::MenuItemActionHandler_ScenarioDescription_Main(int button, ...)
+        void ScenarioDescription::MenuItemActionHandler_ScenarioDescription_Main(int button)
         {
             if (DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU) {
                 return;

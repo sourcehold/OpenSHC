@@ -50,7 +50,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00443070
-        void MapEditorProperties::MenuItemActionHandler_MapEditorProperties_MainButtons(int button, ...)
+        void MapEditorProperties::MenuItemActionHandler_MapEditorProperties_MainButtons(int button)
         {
             // nothing while a dialog is open
             if (DAT_MenuTextInputState.currentModalDialog != UI::Enums::MMT_NO_MENU) {

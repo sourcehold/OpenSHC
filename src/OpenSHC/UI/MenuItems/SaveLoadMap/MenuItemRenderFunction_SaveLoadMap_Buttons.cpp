@@ -24,7 +24,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00492A90
-        void SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_Buttons(int button, ...)
+        void SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_Buttons(int button)
         {
             // online, "Load" (2) reads "Launch" (38)
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY

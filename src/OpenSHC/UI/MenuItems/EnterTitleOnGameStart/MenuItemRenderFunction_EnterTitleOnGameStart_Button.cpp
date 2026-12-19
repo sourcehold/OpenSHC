@@ -19,7 +19,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00491C50
-        void EnterTitleOnGameStart::MenuItemRenderFunction_EnterTitleOnGameStart_Button(int textIndex, ...)
+        void EnterTitleOnGameStart::MenuItemRenderFunction_EnterTitleOnGameStart_Button(int textIndex)
         {
             AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             // the position in each path, which MSVC hoists the way the original does (above the if: 100.0% -> 97.7%)

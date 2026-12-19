@@ -32,7 +32,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00429a40
-        void __cdecl General::MenuItemActionHandler_General_AdvancedGameOptions(int param_1, ...)
+        void __cdecl General::MenuItemActionHandler_General_AdvancedGameOptions(int param_1)
         {
             if (DAT_GameSynchronyState.isHost == 0) {
                 return;

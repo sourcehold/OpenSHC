@@ -30,7 +30,7 @@ namespace UI {
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_ResetHoveredRecruitUnit();
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_BarracksWeaponAvailability(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_BarracksWeaponAvailability(int param_1);
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_UnknownMin1Unk();
 
@@ -50,23 +50,22 @@ namespace UI {
 
             void __cdecl CheckIfEnoughGoldForTunneler();
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_WorkshopWeaponSelection(
-                ResourceType _weapon, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_WorkshopWeaponSelection(ResourceType _weapon);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_WorkshopWeaponSelection(ResourceType weapon, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_WorkshopWeaponSelection(ResourceType weapon);
 
             void __cdecl ActionSetBuildingProductionType(
                 undefined4 playerID, int buildingID, int producedItemType, int buildingUID);
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_DrawbridgeOpenClose(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_DrawbridgeOpenClose(int param_1);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_DrawbridgeOpenClose(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_DrawbridgeOpenClose(int param_1);
 
             void __cdecl ActionOpenOrCloseDrawbridge(undefined4 param_1, int buildingID, int value, int buildingUID);
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_GatehouseOpenClose(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_GatehouseOpenClose(int param_1);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_GatehouseOpenClose(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_GatehouseOpenClose(int param_1);
 
             void __cdecl ActionGateOpenOrClose(
                 undefined4 playerID, int buildingID, GateCommand newGateState, int buildingUID);
@@ -77,27 +76,27 @@ namespace UI {
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_HorizontalSlider(
                 int param_1, int thumbYPos, int param_3, int thumbHeight, BOOL isDragged);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_TaxArrowButtons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_TaxArrowButtons(int param_1);
 
             void __cdecl ActionQueueChangeTaxes();
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_TaxArrowButtons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_TaxArrowButtons(int param_1);
 
             void __cdecl ActionChangeTaxes(int playerID, int taxesSetting);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_ChangeRations(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_ChangeRations(int param_1);
 
             void __cdecl ActionChangeRations(int playerID, int rationsSetting);
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender(int param_1);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_MarketMenuChangeButtons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_MarketMenuChangeButtons(int param_1);
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_SelectBuySellGoods(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_SelectBuySellGoods(int param_1);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_SelectBuySellGoods(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_SelectBuySellGoods(int param_1);
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int param_1);
 
             void __cdecl SetStorageMarketFailState(StorageMarketFailStateEnum state, ResourceType resource);
 
@@ -116,13 +115,13 @@ namespace UI {
             void __cdecl ActionRepairTower(
                 int playerID, int buildingID, int requiredWood, int requiredStone, int gameObjectID);
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_RepairBuildingButton(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_RepairBuildingButton(int param_1);
 
             void __cdecl ActionReleaseDogs(int displayColor, int buildingID, int buildingUID);
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_OutpostUnitSelection(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_OutpostUnitSelection(int param_1);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_OutpostUnitSelection(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_OutpostUnitSelection(int param_1);
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_OutpostSliderSize(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
@@ -130,27 +129,27 @@ namespace UI {
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_OutpostSliderDelay(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_BarrackUnitPortraits(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_BarrackUnitPortraits(int param_1);
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_MercenaryPostPortraits(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_MercenaryPostPortraits(int param_1);
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_EngineerAndMonkPortraits(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_EngineerAndMonkPortraits(int param_1);
 
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_TunnelerPortrait(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_TunnelerPortrait(int param_1);
 
             void __cdecl SetEnoughGoldForRequestedUnitToTrue();
 
             void __cdecl DisableMercPostPortraits();
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_EngineerAndMonkPortraits(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_EngineerAndMonkPortraits(int param_1);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_TunnelerPortrait(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_TunnelerPortrait(int param_1);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int param_1);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_BarrackMenuClick(int barrackUnitIdUnk, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_BarrackMenuClick(int barrackUnitIdUnk);
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_MercenaryPostPortraits(int param_1, ...);
+            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_MercenaryPostPortraits(int param_1);
 
         } // namespace BuildingAndStatusMenu
     } // namespace MenuItems

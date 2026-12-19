@@ -22,7 +22,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B10D0
-        void SendReceiveMap::MenuItemActionHandler_SendReceiveMap_Main(int action, ...)
+        void SendReceiveMap::MenuItemActionHandler_SendReceiveMap_Main(int action)
         {
             if (action != 3) {
                 if (action != 68 || DAT_GameSynchronyState.DAT_MapFileReceivingState != 0) {

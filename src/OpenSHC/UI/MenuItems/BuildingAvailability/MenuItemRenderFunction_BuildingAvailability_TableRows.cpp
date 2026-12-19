@@ -22,7 +22,7 @@ namespace UI {
         namespace BuildingAvailability {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004BB3E0
-            void MenuItemRenderFunction_BuildingAvailability_TableRows(int row, ...)
+            void MenuItemRenderFunction_BuildingAvailability_TableRows(int row)
             {
                 int const buildingIndex = DAT_MissionAestheticsDefinedData.BuildingAvailabilityStructIndexForNameArray
                                               [DAT_MapPropertiesState.DAT_BuildingAvailabilityScrollbarOffset + row];

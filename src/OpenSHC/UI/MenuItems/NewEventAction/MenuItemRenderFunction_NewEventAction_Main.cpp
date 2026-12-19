@@ -31,7 +31,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004C0860
-        void NewEventAction::MenuItemRenderFunction_NewEventAction_Main(int button, ...)
+        void NewEventAction::MenuItemRenderFunction_NewEventAction_Main(int button)
         {
             DAT_ButtonUnknownZero = FALSE;
             // The row's text, and the button for the value (selectedButton first: quick_diff 0.9184 -> 0.9143)

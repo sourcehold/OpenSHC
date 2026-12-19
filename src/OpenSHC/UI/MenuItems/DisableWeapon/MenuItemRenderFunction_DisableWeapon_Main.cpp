@@ -26,7 +26,7 @@ namespace UI {
         namespace DisableWeapon {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004BB7B0
-            void MenuItemRenderFunction_DisableWeapon_Main(int button, ...)
+            void MenuItemRenderFunction_DisableWeapon_Main(int button)
             {
                 // Before the range test: the Exit block reuses its zero (inside the if: quick_diff 0.8889 -> 0.7273)
                 int iconOffsetY = 0;

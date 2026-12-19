@@ -11,7 +11,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00466920
-        void ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton(int buildingType, ...)
+        void ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton(int buildingType)
         {
             if (DAT_MapPropertiesState.isMercRecruitableForBuildingType(buildingType) != 0) {
                 OpenSHC::UI::MenuItems::ButtonRenderers::

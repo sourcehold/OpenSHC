@@ -42,7 +42,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004437E0
-        void UnusedCreateSiege::MenuItemActionHandler_UnusedCreateSiege_SiegeThat(int button, ...)
+        void UnusedCreateSiege::MenuItemActionHandler_UnusedCreateSiege_SiegeThat(int button)
         {
             switch (button) {
             case 5:

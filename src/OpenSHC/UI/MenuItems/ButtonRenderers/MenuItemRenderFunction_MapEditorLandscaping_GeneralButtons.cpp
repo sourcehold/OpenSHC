@@ -23,7 +23,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00464860
-        void ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons(int mapper, ...)
+        void ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons(int mapper)
         {
             // The picture is the button's first one plus this frame.
             int frame = 0;

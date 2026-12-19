@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace AlliesOrder {
 
-            void __cdecl MenuItemRenderFunction_AlliesOrder_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_AlliesOrder_Main(int param_1);
 
-            void __cdecl MenuItemActionHandler_AlliesOrder_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_AlliesOrder_Main(int param_1);
 
         } // namespace AlliesOrder
     } // namespace MenuItems

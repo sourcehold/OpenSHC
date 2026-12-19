@@ -13,7 +13,7 @@ namespace UI {
     namespace MenuItems {
         namespace Unknown27CampaignUnk {
 
-            void __cdecl MenuItemActionHandler_CampaignMapEngland_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_CampaignMapEngland_Main(int param_1);
 
             void __cdecl ParseCampaignMapHotspotBitmap();
 

@@ -13,9 +13,9 @@ namespace UI {
     namespace MenuItems {
         namespace NewMapMapsize {
 
-            void __cdecl MenuItemRenderFunction_NewMapMapsize_Buttons(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_NewMapMapsize_Buttons(int param_1);
 
-            void __cdecl MenuItemActionHandler_NewMapMapsize_Buttons(int param_1, ...);
+            void __cdecl MenuItemActionHandler_NewMapMapsize_Buttons(int param_1);
 
         } // namespace NewMapMapsize
     } // namespace MenuItems

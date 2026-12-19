@@ -17,7 +17,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B9C00
-        void NewEventAction::MenuItemActionHandler_NewEventAction_Main(int button, ...)
+        void NewEventAction::MenuItemActionHandler_NewEventAction_Main(int button)
         {
             int const pressed = button;
             DAT_StopHandlingMenuItems = 0;

@@ -12,7 +12,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B6500
-        void InGameMenuIcons::MenuItemRenderFunction_InGameMenu_MapEventIcon(int param_1, ...)
+        void InGameMenuIcons::MenuItemRenderFunction_InGameMenu_MapEventIcon(int param_1)
         {
             DAT_ButtonUnknownZero = 1;
             if (DAT_MinimapViewState.spawnMomentCount != 0 && DAT_GameCore.isBinkVideoPlaying == 0) {

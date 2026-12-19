@@ -11,7 +11,7 @@ namespace UI {
         namespace EditScenario {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004B9020
-            void MenuItemActionHandler_EditScenario_UpDownButtons(int action, ...)
+            void MenuItemActionHandler_EditScenario_UpDownButtons(int action)
             {
                 // the arrows do nothing while a dialog is open
                 if (DAT_MenuModalComposition1.activeModalDialogID != Enums::MMT_NONE) {

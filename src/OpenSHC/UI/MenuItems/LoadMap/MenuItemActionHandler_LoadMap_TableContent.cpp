@@ -9,7 +9,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004948C0
-        void LoadMap::MenuItemActionHandler_LoadMap_TableContent(int row, ...)
+        void LoadMap::MenuItemActionHandler_LoadMap_TableContent(int row)
         {
             DWORD const clickTime = timeGetTime();
             if (DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset + row

@@ -32,7 +32,7 @@ namespace UI {
         namespace Chat {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x0047FD50
-            void MenuItemRenderFunction_Chat_MostButtons(int buttonID, ...)
+            void MenuItemRenderFunction_Chat_MostButtons(int buttonID)
             {
                 DAT_ButtonUnknownZero = FALSE;
                 // a negative button ID is the button of player -buttonID

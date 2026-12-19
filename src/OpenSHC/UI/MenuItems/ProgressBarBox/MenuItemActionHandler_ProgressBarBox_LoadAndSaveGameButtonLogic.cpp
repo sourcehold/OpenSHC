@@ -60,7 +60,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004950B0
-        void ProgressBarBox::MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic(int button, ...)
+        void ProgressBarBox::MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic(int button)
         {
             // in multiplayer only while saveRelated is not set
             if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY

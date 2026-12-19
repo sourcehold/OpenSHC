@@ -17,7 +17,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0047E3E0
-        void WaitingForHost::MenuItemActionHandler_WaitingForHost_Button(int button, ...)
+        void WaitingForHost::MenuItemActionHandler_WaitingForHost_Button(int button)
         {
             if (button == 3) {
                 DAT_GameSynchronyState.disconnectDPlay();

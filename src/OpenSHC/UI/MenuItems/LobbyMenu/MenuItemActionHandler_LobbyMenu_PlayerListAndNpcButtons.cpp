@@ -27,7 +27,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00440E50
-        void LobbyMenu::MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons(int buttonID, ...)
+        void LobbyMenu::MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons(int buttonID)
         {
             if (DAT_00b960dc != 0 || DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE
                 || buttonID >= 0) {

@@ -19,7 +19,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004335A0
-        void InGameMenu::MenuItemActionHandler_InGameMenu_ViewToKeeps(int unused, ...)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_ViewToKeeps(int unused)
         {
             if (DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {
                 return;

@@ -15,9 +15,9 @@ namespace UI {
 
             void __cdecl LoadMissionObjectivesFromWinEvent();
 
-            void __cdecl MenuItemRenderFunction_ScenarioDescription_Main(int param_1, ...);
+            void __cdecl MenuItemRenderFunction_ScenarioDescription_Main(int param_1);
 
-            void __cdecl MenuItemActionHandler_ScenarioDescription_Main(int param_1, ...);
+            void __cdecl MenuItemActionHandler_ScenarioDescription_Main(int param_1);
 
         } // namespace ScenarioDescription
     } // namespace MenuItems

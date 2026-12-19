@@ -17,7 +17,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00440A50
-        void LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectHeader(int param_1, ...)
+        void LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectHeader(int param_1)
         {
             // 0, 1 or 2 for a click on the name, players or balance column; negative to sort by a stored order again
             int const request = param_1;

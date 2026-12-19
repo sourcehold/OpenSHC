@@ -12,7 +12,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00425720
-        void HistoricCampaignSelect::MenuItemActionHandler_HistoricCampaignSelect_Main(int button, ...)
+        void HistoricCampaignSelect::MenuItemActionHandler_HistoricCampaignSelect_Main(int button)
         {
             switch (button) {
             case 1:

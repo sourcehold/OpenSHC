@@ -26,7 +26,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00491840
-        void OptionsMenu::MenuItemRenderFunction_OptionsMenu_Buttons(int button, ...)
+        void OptionsMenu::MenuItemRenderFunction_OptionsMenu_Buttons(int button)
         {
             // "Load" from the main menu skips the tests: it is always drawn enabled
             if (!(button == 2 && DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_MAIN_MENU)) {

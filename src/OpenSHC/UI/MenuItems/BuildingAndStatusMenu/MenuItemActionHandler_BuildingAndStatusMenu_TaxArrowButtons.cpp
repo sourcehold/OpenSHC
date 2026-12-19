@@ -9,7 +9,7 @@ namespace UI {
         namespace BuildingAndStatusMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004656A0
-            void MenuItemActionHandler_BuildingAndStatusMenu_TaxArrowButtons(int action, ...)
+            void MenuItemActionHandler_BuildingAndStatusMenu_TaxArrowButtons(int action)
             {
                 // -2 raises the tax slider and -1 lowers it, within 0 to 11.
                 switch (action) {

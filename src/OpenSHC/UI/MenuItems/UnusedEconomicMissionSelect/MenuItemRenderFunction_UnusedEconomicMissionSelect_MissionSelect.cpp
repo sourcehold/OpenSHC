@@ -24,8 +24,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00426D30
-        void UnusedEconomicMissionSelect::MenuItemRenderFunction_UnusedEconomicMissionSelect_MissionSelect(
-            int button, ...)
+        void UnusedEconomicMissionSelect::MenuItemRenderFunction_UnusedEconomicMissionSelect_MissionSelect(int button)
         {
             // nothing while a dialog is open
             if (DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU

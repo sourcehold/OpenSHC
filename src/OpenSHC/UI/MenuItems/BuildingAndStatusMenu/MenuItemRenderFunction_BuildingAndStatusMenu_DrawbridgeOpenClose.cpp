@@ -20,7 +20,7 @@ namespace UI {
         namespace BuildingAndStatusMenu {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004652D0
-            void MenuItemRenderFunction_BuildingAndStatusMenu_DrawbridgeOpenClose(int openOrClose, ...)
+            void MenuItemRenderFunction_BuildingAndStatusMenu_DrawbridgeOpenClose(int openOrClose)
             {
                 // The button shows its second picture while the player's gate click is on this button.
                 int pictureOffset = 0;

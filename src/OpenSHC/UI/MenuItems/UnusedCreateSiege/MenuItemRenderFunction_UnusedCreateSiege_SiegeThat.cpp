@@ -25,7 +25,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00430BF0
-        void UnusedCreateSiege::MenuItemRenderFunction_UnusedCreateSiege_SiegeThat(int button, ...)
+        void UnusedCreateSiege::MenuItemRenderFunction_UnusedCreateSiege_SiegeThat(int button)
         {
             if (button == -1 || DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU
                 || DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE) {

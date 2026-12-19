@@ -16,7 +16,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0042F2B0
-        void NewMapMaptype::MenuItemActionHandler_NewMapMaptype_Buttons(int button, ...)
+        void NewMapMaptype::MenuItemActionHandler_NewMapMaptype_Buttons(int button)
         {
             if (DAT_MenuTextInputState.currentModalDialog == UI::Enums::MMT_NO_MENU
                 && DAT_MenuModalComposition1.activeModalDialogID == UI::Enums::MMT_NONE) {

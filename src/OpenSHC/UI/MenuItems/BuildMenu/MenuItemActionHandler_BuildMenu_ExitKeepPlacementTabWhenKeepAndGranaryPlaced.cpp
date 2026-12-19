@@ -19,7 +19,7 @@ namespace UI {
             using OpenSHC::UI::Enums::MenuViewType;
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00433200
-            void MenuItemActionHandler_BuildMenu_ExitKeepPlacementTabWhenKeepAndGranaryPlaced(int param_1, ...)
+            void MenuItemActionHandler_BuildMenu_ExitKeepPlacementTabWhenKeepAndGranaryPlaced(int param_1)
             {
                 if (DAT_GameCore.activeMenuTab.buildMenuTab != (BuildMenuTabType)49) {
                     return;
