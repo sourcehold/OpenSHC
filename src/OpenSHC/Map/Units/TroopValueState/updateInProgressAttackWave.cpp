@@ -23,8 +23,8 @@ namespace Map {
         {
             // The original reads the wave's player here, before any of the calls below.
             int const playerID = (char)DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[attackID];
-            BOOLEnum isAttackMostlyAlive = this->isLessThanPercentageOfTribesInAttackDying(attackID, (int)(50));
-            if (isAttackMostlyAlive && !DAT_TroopValueState.attackInfo.attackAlarmPlayed) {
+            BOOLEnum hasWaveGathered = this->haveAttackTribesArrived(attackID, (int)(50));
+            if (hasWaveGathered && !DAT_TroopValueState.attackInfo.attackAlarmPlayed) {
                 this->playAttackAlarmSound();
             }
             if (!DAT_TroopValueState.attackInfo.attackAlarmPlayed) {

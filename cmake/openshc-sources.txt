@@ -2657,7 +2657,7 @@ src/OpenSHC/Map/Units/TroopValueState/sortAttackInfoTribeIDArrayBasedOn.cpp
 src/OpenSHC/Map/Units/TroopValueState/applyTribeBehaviorTypes.cpp
 src/OpenSHC/Map/Units/TroopValueState/assignBehaviorTypeToNearbyTribes.cpp
 src/OpenSHC/Map/Units/TroopValueState/assignBehaviorTypeAndLinkSupportTribe.cpp
-src/OpenSHC/Map/Units/TroopValueState/isLessThanPercentageOfTribesInAttackDying.cpp
+src/OpenSHC/Map/Units/TroopValueState/haveAttackTribesArrived.cpp
 src/OpenSHC/Map/Units/TroopValueState/renderAttackInfoDebugOverlay.cpp
 src/OpenSHC/Map/Units/TroopValueState/computeAttackWaveTroopComposition.cpp
 src/OpenSHC/Map/Units/TroopValueState/buildRallyPointsFromSiegeUnits.cpp
@@ -2825,7 +2825,7 @@ src/OpenSHC/Map/Units/TribesState/assignAttackTargetsForTribe.cpp
 src/OpenSHC/Map/Units/TribesState/stopTribeMovementAndCheckIdle.cpp
 src/OpenSHC/Map/Units/TribesState/sortTribePathDestinationsByCost.cpp
 src/OpenSHC/Map/Units/TribesState/isTribeUnitBlockedByOtherUnit.cpp
-src/OpenSHC/Map/Units/TribesState/getTribeAliveStatus.cpp
+src/OpenSHC/Map/Units/TribesState/getTribeArrivalStatus.cpp
 src/OpenSHC/Map/Units/TribesState/isTribePathToDestinationClear.cpp
 src/OpenSHC/Map/Units/TribesState/applyLadderDestructionToTribeUnits.cpp
 src/OpenSHC/Map/Units/TribesState/applyUnitTopSpeedDelayBasedOnTribeSize.cpp

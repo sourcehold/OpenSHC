@@ -11,30 +11,30 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00518BB0
-        BOOLEnum TroopValueState::isLessThanPercentageOfTribesInAttackDying(int attackID, int leDyingPerc)
+        BOOLEnum TroopValueState::haveAttackTribesArrived(int attackID, int minArrivedPercentage)
         {
-            int dying = 0;
-            int living = 0;
+            int arrived = 0;
+            int underway = 0;
             for (int tribeID = 1; tribeID < countof(DAT_TribesState.tribes); ++tribeID) {
                 if (!DAT_TribesState.tribes[tribeID].tribeState || DAT_TribesState.tribes[tribeID].tribeState == 3
                     || DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_TribesState.tribes[tribeID].owner] != -1
                     || DAT_TribesState.tribes[tribeID].attackWave != attackID) {
                     continue;
                 }
-                int const aliveStatus = DAT_TribesState.getTribeAliveStatus(tribeID);
-                if (aliveStatus < 50) {
-                    ++living;
+                int const arrivalStatus = DAT_TribesState.getTribeArrivalStatus(tribeID);
+                if (arrivalStatus < 50) {
+                    ++underway;
                 } else {
-                    ++dying;
+                    ++arrived;
                 }
             }
-            int dyingPercentage;
-            if (dying + living == 0) {
-                dyingPercentage = 100;
+            int arrivedPercentage;
+            if (arrived + underway == 0) {
+                arrivedPercentage = 100;
             } else {
-                dyingPercentage = (dying * 100) / (dying + living);
+                arrivedPercentage = (arrived * 100) / (arrived + underway);
             }
-            return dyingPercentage >= leDyingPerc;
+            return arrivedPercentage >= minArrivedPercentage;
         }
 
     }

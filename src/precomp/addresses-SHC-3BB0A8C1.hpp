@@ -51538,7 +51538,7 @@ enum {
     // location: OpenSHC/Map/Units/TroopValueState
     // type: function
     SHC_3BB0A8C1_0x00518A10 = 0x00518A10,
-    // label: isLessThanPercentageOfTribesInAttackDying
+    // label: haveAttackTribesArrived
     // location: OpenSHC/Map/Units/TroopValueState
     // type: function
     SHC_3BB0A8C1_0x00518BB0 = 0x00518BB0,
@@ -53025,7 +53025,7 @@ enum {
     // location: OpenSHC/Map/Units/TribesState
     // type: function
     SHC_3BB0A8C1_0x00524B30 = 0x00524B30,
-    // label: getTribeAliveStatus
+    // label: getTribeArrivalStatus
     // location: OpenSHC/Map/Units/TribesState
     // type: function
     SHC_3BB0A8C1_0x00524BF0 = 0x00524BF0,

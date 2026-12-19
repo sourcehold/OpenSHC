@@ -225,7 +225,7 @@ namespace Map {
 
             BOOLEnum isTribeUnitBlockedByOtherUnit(int param_1);
 
-            int getTribeAliveStatus(int tribeID);
+            int getTribeArrivalStatus(int tribeID);
 
             BOOLEnum isTribePathToDestinationClear(int param_1, uint param_2, uint param_3, uint param_4, uint param_5);
 

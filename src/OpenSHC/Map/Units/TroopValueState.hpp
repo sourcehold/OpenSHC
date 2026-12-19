@@ -69,7 +69,7 @@ namespace Map {
             void assignBehaviorTypeAndLinkSupportTribe(
                 int param_1, int param_2, SomeTribeBehaviorType param_3, undefined4 param_4, undefined4 param_5);
 
-            BOOLEnum isLessThanPercentageOfTribesInAttackDying(int attackID, int leDyingPerc);
+            BOOLEnum haveAttackTribesArrived(int attackID, int minArrivedPercentage);
 
             void renderAttackInfoDebugOverlay(int x, int y, int width, int height);
 

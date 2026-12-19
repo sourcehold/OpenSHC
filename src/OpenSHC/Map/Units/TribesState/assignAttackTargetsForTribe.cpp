@@ -59,6 +59,9 @@ namespace Map {
                     }
                     // `state` serves every unit type below; each test names that unit's own constant
                     UnitTypeShort const unitType = DAT_UnitsState.units[unitID].unitType;
+                    // fixme: no unit is ever in the spearman's 5 or the engineer's 4: their Update functions turn
+                    // fixme: both into the shared US_FILL_MOAT (125), and dig with US_DIG_MOAT (124). These tests
+                    // fixme: never skip anyone, so a spearman or engineer working on the moat gets a new target here.
                     if (unitType == Map::Units::UT_E_SPEAR) {
                         if (state == Map::Units::States::USSP_FILLING_MOAT_LEGACY) {
                             continue;
