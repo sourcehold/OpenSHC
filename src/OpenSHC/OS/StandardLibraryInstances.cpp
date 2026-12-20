@@ -2,7 +2,14 @@
 // (std::string, std::ofstream and the locale facets they use): the linker keeps one copy of each, from the first
 // object that emits it, so in both images they sit between game functions. These LIBRARY entries pair each with
 // the same instantiation in our image. The pairs were found where the original calls an unnamed address and ours
-// calls the instantiation, and every one was checked instruction by instruction against our copy.
+// calls the instantiation, and every one was checked instruction by instruction against our copy. Where the linker
+// folds identical functions (/OPT:ICF) into one address, the entry names the alias of that address that reccmp pairs.
+
+// LIBRARY: STRONGHOLDCRUSADER 0x00467670 SYMBOL
+// ??1bad_alloc@std@@UAE@XZ
+
+// LIBRARY: STRONGHOLDCRUSADER 0x00467680 SYMBOL
+// ??_Ebad_alloc@std@@UAEPAXI@Z
 
 // LIBRARY: STRONGHOLDCRUSADER 0x004676B0 SYMBOL
 // ?_Incref@facet@locale@std@@QAEXXZ
@@ -10,11 +17,32 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x004676E0 SYMBOL
 // ?_Decref@facet@locale@std@@QAEPAV123@XZ
 
+// LIBRARY: STRONGHOLDCRUSADER 0x00467720 SYMBOL
+// ??1codecvt_base@std@@UAE@XZ
+
 // LIBRARY: STRONGHOLDCRUSADER 0x00467730 SYMBOL
 // ??1locale@std@@QAE@XZ
 
+// LIBRARY: STRONGHOLDCRUSADER 0x00467780 SYMBOL
+// ?do_always_noconv@codecvt_base@std@@MBE_NXZ
+
+// LIBRARY: STRONGHOLDCRUSADER 0x00467790 SYMBOL
+// ?do_encoding@codecvt_base@std@@MBEHXZ
+
 // LIBRARY: STRONGHOLDCRUSADER 0x004677A0 SYMBOL
 // ?getloc@ios_base@std@@QBE?AVlocale@2@XZ
+
+// LIBRARY: STRONGHOLDCRUSADER 0x004677E0 SYMBOL
+// ??_G?$basic_ios@DU?$char_traits@D@std@@@std@@UAEPAXI@Z
+
+// LIBRARY: STRONGHOLDCRUSADER 0x0046F610 SYMBOL
+// ??1?$basic_ostream@DU?$char_traits@D@std@@@std@@UAE@XZ
+
+// LIBRARY: STRONGHOLDCRUSADER 0x0046F620 SYMBOL
+// ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UAE@XZ
+
+// LIBRARY: STRONGHOLDCRUSADER 0x0046F630 SYMBOL
+// ?_Pnavail@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IBEHXZ
 
 // LIBRARY: STRONGHOLDCRUSADER 0x0046F650 SYMBOL
 // ?getloc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QBE?AVlocale@2@XZ
@@ -24,6 +52,9 @@
 
 // LIBRARY: STRONGHOLDCRUSADER 0x00472680 SYMBOL
 // ??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UAE@XZ
+
+// LIBRARY: STRONGHOLDCRUSADER 0x004727F0 SYMBOL
+// ??_E?$basic_ostream@DU?$char_traits@D@std@@@std@@UAEPAXI@Z
 
 // LIBRARY: STRONGHOLDCRUSADER 0x00472890 SYMBOL
 // ?_Chassign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXIID@Z
@@ -109,6 +140,9 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x00477DD0 SYMBOL
 // ??0?$codecvt@DDH@std@@QAE@I@Z
 
+// LIBRARY: STRONGHOLDCRUSADER 0x00477EC0 SYMBOL
+// ??_E?$codecvt@DDH@std@@MAEPAXI@Z
+
 // LIBRARY: STRONGHOLDCRUSADER 0x00478920 SYMBOL
 // ??1?$basic_ofstream@DU?$char_traits@D@std@@@std@@UAE@XZ
 
@@ -138,3 +172,20 @@
 
 // LIBRARY: STRONGHOLDCRUSADER 0x00479400 SYMBOL
 // ??0?$basic_ofstream@DU?$char_traits@D@std@@@std@@QAE@PBDHH@Z
+
+// The vtables of the standard library classes whose functions are paired above.
+
+// VTABLE: STRONGHOLDCRUSADER 0x005A59B0
+// class std::bad_alloc
+
+// VTABLE: STRONGHOLDCRUSADER 0x005A59BC
+// class std::locale::facet
+
+// VTABLE: STRONGHOLDCRUSADER 0x005A59C4
+// class std::ios_base
+
+// VTABLE: STRONGHOLDCRUSADER 0x005A61FC
+// class std::basic_ostream<char, struct std::char_traits<char>>
+
+// VTABLE: STRONGHOLDCRUSADER 0x005A6204
+// class std::basic_ios<char, struct std::char_traits<char>>
