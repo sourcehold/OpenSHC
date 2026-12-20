@@ -1793,8 +1793,47 @@ OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlac
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Units::UnitsState::updateUnits
     OpenSHC::Map::Units::UnitsState::isUnitRegisteredOnItsOwnTile
+# UpdateUnitLossSpeechFeedback sees playWAVSFX of span 4, so the original compiled them in one unit, and a unit is
+# one contiguous run of the image: the sound functions from setUpSFXToPlayUnk (0x00449C40, unit-bounds.tsv) to
+# soundRelatedMethod1, before the TextureRenderCore code that leads into span 5
 OpenSHC::Audio::SFX::UpdateUnitLossSpeechFeedback
+    OpenSHC::Audio::SFX::SFXState::scheduleSFX
+    OpenSHC::Audio::SFX::SFXState::setSoundWithVariation
+    OpenSHC::Audio::SFX::SFXState::scheduleSFXVariation
+    OpenSHC::Audio::SFX::SFXState::playSFXAtLocation
+    OpenSHC::Audio::SFX::SFXState::playSFXAtLocationFullVolume
+    OpenSHC::Audio::SFX::SFXState::resetScheduledSoundRequests
+    OpenSHC::Audio::SFX::SFXState::Constructor_SFXState_resetAmbientEventCounters
+    OpenSHC::Audio::SFX::SFXState::notifyAmbientSoundEvent
+    OpenSHC::Audio::SFX::SFXState::playNextAmbientSoundOnSfxStream1
+    OpenSHC::Audio::SFX::SFXState::playNextAmbientSoundOnSfxStream2
+    OpenSHC::Audio::SFX::SFXState::getSoundVolumeForFilename
+    OpenSHC::Audio::SFX::SFXState::playUnitSpeechEffect
+    OpenSHC::Audio::SFX::SFXState::playSpeechSFX
     OpenSHC::Audio::SFX::SFXState::playWAVSFX
+    OpenSHC::Audio::SFX::SFXState::playOnSpeechSfxStream
+    OpenSHC::Audio::SFX::SFXState::playSpeechSFXFile
+    OpenSHC::Audio::SFX::SFXState::playNextVictoryFanfare
+    OpenSHC::Audio::SFX::SFXState::playSFXWeAreUnderAttack
+    OpenSHC::Audio::ResetGreatestLordGenieSpeechState
+    OpenSHC::Audio::SFX::ComputePlayerRankingPoints
+    OpenSHC::Audio::SFX::ProcessUnitValueLoss
+    OpenSHC::Audio::SFX::ProcessUnitLossData
+    OpenSHC::Audio::SFX::VersionUpgradeDestroyedBuildingCountData
+    OpenSHC::Audio::SFX::UpdateUnitLossSpeechFeedback_RelativeValueForGenie
+    OpenSHC::Audio::SFX::SFXState::SFXState
+    OpenSHC::Audio::SFX::SFXState::tweakVolume
+    OpenSHC::Audio::SFX::SFXState::readVolumeFileAndSetupSoundVolumes
+    OpenSHC::Audio::SFX::SFXState::playUnitSpeech
+    OpenSHC::Audio::SFX::ComputePlayerRanking
+    OpenSHC::UI::GreatestLord::GetPlayerAtRank
+    OpenSHC::UI::GreatestLord::IfAiGreatestLordGetAiType
+    OpenSHC::UI::GreatestLord::GetLowestRankedAlivePlayer
+    OpenSHC::Audio::SFX::SFXState::loadSFX
+    OpenSHC::Audio::SFX::SFXState::updateAmbientSoundStream
+    OpenSHC::Audio::SFX::ComputeCurrentPlayerRanking
+    OpenSHC::Audio::SFX::SFXState::playSFXVoices
+    OpenSHC::Audio::SFX::SFXState::updateAudioFrame
 OpenSHC::Text::TextManager::setupFontSizeClassObjects
     OpenSHC::Text::FontSizeClass::setupFontSizeClassObject
 OpenSHC::Map::TileMapState::placeTree
