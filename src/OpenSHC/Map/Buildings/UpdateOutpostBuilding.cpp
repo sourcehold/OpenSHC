@@ -181,7 +181,11 @@ namespace Map {
                             DAT_UnitsState.setDestinationForUnit(unitID, destinationX, destinationY, 0);
                         }
                         {
-                            // a do loop: as a for it compiles differently (97.9% -> 94.5%)
+                            // find the first free inside or worker slot, then fill it: storing inside the loop lays
+                            // the two stores out the other way round (93.0% and 16 bytes short)
+                            int const SLOT_INSIDE = 1;
+                            int const SLOT_WORKER = 2;
+                            int freeSlot = 0;
                             int i = 0;
                             do {
                                 if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitID[i] <= 0
@@ -189,9 +193,7 @@ namespace Map {
                                             .units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitID[i]]
                                             .uid
                                         != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitUID[i]) {
-                                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitID[i] = unitID;
-                                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitUID[i]
-                                        = DAT_UnitsState.units[unitID].uid;
+                                    freeSlot = SLOT_INSIDE;
                                     break;
                                 }
                                 if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i] <= 0
@@ -199,13 +201,20 @@ namespace Map {
                                             .units[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i]]
                                             .uid
                                         != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerUID[i]) {
-                                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i] = unitID;
-                                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerUID[i]
-                                        = DAT_UnitsState.units[unitID].uid;
+                                    freeSlot = SLOT_WORKER;
                                     break;
                                 }
                                 ++i;
                             } while (i < 4);
+                            if (freeSlot == SLOT_INSIDE) {
+                                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitID[i] = unitID;
+                                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].insideUnitUID[i]
+                                    = DAT_UnitsState.units[unitID].uid;
+                            } else if (freeSlot == SLOT_WORKER) {
+                                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i] = unitID;
+                                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerUID[i]
+                                    = DAT_UnitsState.units[unitID].uid;
+                            }
                         }
                     }
                 }
