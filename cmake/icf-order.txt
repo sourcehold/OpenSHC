@@ -1,0 +1,27 @@
+# Where the original keeps the code of functions that /OPT:ICF folds with an identical one: each line says that a
+# symbol of the map lies after or before another, which only holds when the linker keeps the right copy. Checked by
+# cmake/check-icf-order.py after the link. Syntax: SYMBOL after|before SYMBOL. A line whose symbols are not both in
+# the map (a partial build) is skipped.
+
+# ios_base's scalar deleting destructor (0x004677E0) is folded with basic_ios's; the original keeps ios_base's copy,
+# among the header functions in front of stopMusicPlayback.
+??_Gios_base@std@@UAEPAXI@Z after ?do_encoding@codecvt_base@std@@MBEHXZ
+??_Gios_base@std@@UAEPAXI@Z before ?stopMusicPlayback@SoundSystem@MSS@Audio@OpenSHC@@QAEXXZ
+
+# codecvt<char,char,int>'s scalar deleting destructor (0x00477EC0) is folded with locale::facet's; the original keeps
+# codecvt's copy, after its do_length.
+??_G?$codecvt@DDH@std@@MAEPAXI@Z after ?do_length@?$codecvt@DDH@std@@MBEHABHPBD1I@Z
+??_G?$codecvt@DDH@std@@MAEPAXI@Z before ?discoverMapFiles@ResourceManager@IO@OpenSHC@@QAEXPBD@Z
+
+# basic_streambuf::sync (0x00472750) is folded with showmanyc; the original keeps sync's copy, after setbuf.
+?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEHXZ after ?setbuf@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MAEPAV12@PADH@Z
+
+# The destructors of locale::facet, codecvt_base and ctype_base are one function (0x00467720); the original keeps a
+# copy between facet::_Decref and locale::~locale.
+??1ctype_base@std@@UAE@XZ after ?_Decref@facet@locale@std@@QAEPAV123@XZ
+??1ctype_base@std@@UAE@XZ before ??1locale@std@@QAE@XZ
+
+# The scalar deleting destructors of runtime_error and ios_base::failure are one function (0x00475B90); the original
+# keeps runtime_error's copy, after its what.
+??_Gruntime_error@std@@UAEPAXI@Z after ?what@runtime_error@std@@UBEPBDXZ
+??_Gruntime_error@std@@UAEPAXI@Z before ??1_Locinfo@std@@QAE@XZ

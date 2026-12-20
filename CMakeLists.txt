@@ -251,6 +251,25 @@ add_custom_command(TARGET OpenSHC.exe POST_BUILD
         "${CMAKE_SOURCE_DIR}" "${EXE_MAP}" "$<TARGET_FILE:OpenSHC.exe>"
     VERBATIM)
 
+# Which of two identical functions /OPT:ICF keeps, and so where their code lies, depends on how many symbols the link
+# has. cmake/icf-padding.txt gives a number of unreferenced functions (/OPT:REF drops them again) that makes the
+# linker keep the copies cmake/icf-order.txt asks for. cmake/check-icf-order.py checks those after the link, and when
+# one is wrong it relinks with other numbers, writes the first that works into cmake/icf-padding.txt and fails the
+# build, so the next one links with it.
+file_add_depends("${CMAKE_SOURCE_DIR}/cmake/icf-padding.txt")
+file(STRINGS "${CMAKE_SOURCE_DIR}/cmake/icf-padding.txt" ICF_PADDING REGEX "^[0-9]+$" LIMIT_COUNT 1)
+set(ICF_PADDING_SOURCE "${CMAKE_BINARY_DIR}/icf-padding.cpp")
+execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py" --write-source
+    "${ICF_PADDING_SOURCE}" "${ICF_PADDING}")
+target_sources(OpenSHC.exe PRIVATE "${ICF_PADDING_SOURCE}")
+set_source_files_properties("${ICF_PADDING_SOURCE}" PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+set_property(TARGET OpenSHC.exe APPEND PROPERTY LINK_DEPENDS
+    "${CMAKE_SOURCE_DIR}/cmake/icf-order.txt" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py")
+add_custom_command(TARGET OpenSHC.exe POST_BUILD
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/check-icf-order.py"
+        "${CMAKE_SOURCE_DIR}" "${CMAKE_BINARY_DIR}" "${EXE_MAP}" "$<TARGET_FILE:OpenSHC.exe>"
+    VERBATIM)
+
 # The exe's resources. cmake/make-exe-resources.py writes src/resources/OpenSHC.ico as the icon group 101, which
 # Explorer shows for the exe and WinMain gives the game window, into a .res file the linker takes as an object. The
 # exe also needs the original's other resources: MouseState::loadAndSetCursor loads the static cursors 104, 105 and 114
