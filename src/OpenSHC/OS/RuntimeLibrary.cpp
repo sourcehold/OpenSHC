@@ -498,6 +498,10 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x005834CB SYMBOL
 // __strnicmp_l
 
+// atox.obj (in the original one jump into its conversion helper; called by the game directly)
+// LIBRARY: STRONGHOLDCRUSADER 0x00583628 SYMBOL
+// _atol
+
 // strncpy.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x00583630 SYMBOL
 // _strncpy
