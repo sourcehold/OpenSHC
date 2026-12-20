@@ -11,20 +11,18 @@ The files may not contain a mapping for all functions available. The goal is to 
 
 ### Library Files
 
-It is possible to create import LIB-files using the DLLs. However, it is not easily possible to provide the needed files by hand.
-Instead, utilities are used:
+The import libraries are Microsoft short-format libraries, made with `make-import-lib.py` from an export list:
 
-* [gendef](https://www.mingw-w64.org/tools/gendef/) to generate the .def-file
-* [dlltool](https://sourceware.org/binutils/docs/binutils/dlltool.html) to create the .lib-file
+`python make-import-lib.py binkw32.exports binkw32.dll lib/binkw32.lib`  
+`python make-import-lib.py Mss32.exports mss32.dll lib/Mss32.lib`
 
-Both can for example be obtained via MinGW. **The x86 version needs to be present, since the 32bit version of libtool is required.**
+An export list has one line per export, `<hint> <name>`, with the name as the DLL exports it. The hint is the name's
+index in the DLL's export name table; the original's import table holds the same hints. `Mss32.exports` is the export
+name table of the game's Mss32.dll (`dumpbin /exports`). The binkw32.dll in a game folder with UCP installed is UCP's
+loader, so `binkw32.exports` lists the exports of the original binkw32.dll in name order.
 
-To create a lib from a dll, perform the following steps:
+The script runs the toolchain's lib.exe, so `MSVC1400-SP1` needs to be present.
 
-1.  Create the .def-file:  
-`gendef MyLib.dll`
-    - This will generate `MyLib.def`.
-2. Create the .lib-file:  
-`dlltool -m i386 -k -d binkw32.def -l binkw32.lib`  
-    - Make sure that the correct version of dlltool is used. If both the x86 and the x64 version are present, the PATH is most likely set to the x64 version. In this case, the path to the x86 version needs to be explicitly specified.
-    - `-k` is used based on the info in the generated .def.
+Earlier versions were made with MinGW's gendef and dlltool. dlltool writes long-format members, in which each import
+carries its jmp thunk and its address table entry in one object: the exe got a thunk for every import, and the
+linker's /OPT:REF dropped the address tables while the import descriptors stayed.
