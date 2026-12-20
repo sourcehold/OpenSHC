@@ -1776,11 +1776,6 @@ OpenSHC::Map::Units::UpdateHorseArcher
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Buildings::UpdateQuarry
     inline OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
-OpenSHC::Map::Units::TroopValueState::recomputeAttackInfo
-    OpenSHC::Map::Navigation::PathFindingState::markWideAttackSpotSurroundings
-    OpenSHC::Map::Units::TroopValueState::attackInfoHasArch2Building
-    OpenSHC::Map::Units::TroopValueState::attackInfoHasHigh2Building
-    OpenSHC::Map::Units::TroopValueState::getTileInTargetedBuildingTiles
 OpenSHC::Map::Entities::IgniteFireAtMiniTile
     OpenSHC::Map::Entities::EntityState::getFireEntityIDAtTile
 OpenSHC::UI::Credits::ProcessCreditsScriptCommands
