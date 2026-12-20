@@ -66,11 +66,7 @@ If CMake is installed and not in PATH, for example if installed via Visual Studi
 
 Note that any code needs to be formatted properly using the provided `clang-format` file. The way to do so it up to the developer. Many IDEs support it out of the box. Should issues occur, please note that we target clang-format 22. So if your local version or IDE seems to not produce the right format, switch to a fixed version installed on your system.
 
-If any `.cpp` or `.c` files are added to the source code, the ones outside `src/OpenSHC` should be listed in a txt file in `cmake/`:
-
-- `cmake/pklib-sources.txt` containing the source files for compiling the pklib dependency.
-
-Every `.cpp` file under `src/OpenSHC` is compiled without being listed.
+Every `.cpp` file under `src/OpenSHC` is compiled without being listed. The pklib dependency is not compiled: the build links the prebuilt `dependencies/recreated/lib/pklib.lib` (see `dependencies/recreated/README.md`).
 
 You can also create a local only `cmake/openshc-sources.txt.local` file, which will be used instead of all of `src/OpenSHC` if it exists, to allow faster tests.
 Extending this files name in any way, like `openshc-sources.txt.local.bak`, will prevent it from being used, but it is still ignored by git. This allows to keep small local file lists.

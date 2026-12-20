@@ -93,9 +93,11 @@ link_directories(${CMAKE_SOURCE_DIR}/dependencies/recreated/lib)
 include_directories(${CMAKE_SOURCE_DIR}/dependencies/DXSDK_Aug2007/include)
 link_directories(${CMAKE_SOURCE_DIR}/dependencies/DXSDK_Aug2007/lib)
 
-# Handle pklib
-file_dependent_read_list("${CMAKE_SOURCE_DIR}/cmake/pklib-sources.txt" PKLIB_SOURCES)
-add_library(pklib ${PKLIB_SOURCES})
+# Handle pklib: the game includes dependencies/pklib/pklib.h and links the prebuilt dependencies/recreated/lib/pklib.lib,
+# which Visual C++ 2.0 builds from dependencies/recreated/pklib (dependencies/recreated/README.md). An imported target
+# names the file by its path, so a pklib.lib that an earlier build left in the build folder is not linked instead.
+add_library(pklib STATIC IMPORTED)
+set_target_properties(pklib PROPERTIES IMPORTED_LOCATION ${CMAKE_SOURCE_DIR}/dependencies/recreated/lib/pklib.lib)
 include_directories(${CMAKE_SOURCE_DIR}/dependencies/pklib)
 
 # Make src/ a valid include directory
