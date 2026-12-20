@@ -58,14 +58,11 @@ namespace UI {
         using namespace OpenSHC::Map;
         using namespace OpenSHC::Synchrony;
 
+        // No argument, as in the original: MSVC tail-calls a one-argument call by reusing the caller's own argument
+        // slot, so with one the warning and scribe calls became jumps; the argument-free calls stay tail calls.
         // FUNCTION: STRONGHOLDCRUSADER 0x004451C0
-        void InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand(int unused)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand()
         {
-            // The flag arm and the brazier arm share these two locals: the original keeps the flag's frame, animation
-            // and height in the brazier's cost slots. getBuildingCost takes their addresses, so in scope here they
-            // keep MSVC from tail-calling PlayPlacementWarning and StartScribeAnimationSequence, as in the original.
-            int first;
-            int second;
             if (DAT_GameSynchronyState.syncStatus != 0) {
                 return;
             }
@@ -227,6 +224,9 @@ namespace UI {
                     || DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE1
                     || DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE2
                     || DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE3) {
+                    // the flag's frame, animation and height share the brazier's cost slots in the original
+                    int first;
+                    int second;
                     int const tile
                         = DAT_ViewportRenderState.translationMatrix[DAT_ViewportRenderState.viewportState.mouseTileY]
                               .addXgetTile
@@ -370,6 +370,10 @@ namespace UI {
                 }
 
                 if (DAT_TileMapState.currentMapperCommand == M_MAPPER_BRAZIER) {
+                    // getBuildingCost takes these addresses: scoped to this arm, they keep MSVC from tail-calling the
+                    // heads arm's nextRandomNumber1, which the original tail-calls
+                    int first;
+                    int second;
                     int const tile
                         = DAT_ViewportRenderState.translationMatrix[DAT_ViewportRenderState.viewportState.mouseTileY]
                               .addXgetTile
