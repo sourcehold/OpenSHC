@@ -309,7 +309,7 @@ These do not change the binary. They change what the status file says the match 
 
 | Convention | What it records | Why | Why it should go |
 |---|---|---|---|
-| `reccmp/float-literals.csv` (32 rows) | Pairs our float constants and CRT helpers with the original's labels | reccmp otherwise reports differing addresses for identical constants | It belongs in reccmp's symbol matching, not a hand-kept list |
+| `reccmp/float-literals.csv` (45 rows) | Pairs our float constants and CRT helpers with the original's labels | reccmp otherwise reports differing addresses for identical constants | It belongs in reccmp's symbol matching, not a hand-kept list |
 | `100% \| Reimplemented` at 100% *normalized* only | "Only call targets differ" | A call goes to a forwarder or proxy (3, 10) | The binary does not match call-for-call; it should go once the callee is direct |
 | `100% (counted)` / "reccmp symbol artefact" | Raw below 100 because of a label or jump-target naming difference | reccmp names one side's label differently | It should be fixed in reccmp's label pairing |
 | `100.0% \| 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (X% without)` | The visibility figure first (since 2026-12-07, #501, #527, #556, #396) | The regression check reads only the first number | The default build is X%, see (2) |
