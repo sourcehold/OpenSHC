@@ -46,8 +46,8 @@ namespace UI {
                 for (int i = 0; i < 10; ++i) {
                     isDead[i] = FALSE;
                 }
-                int const frameHeight = height - 96;
                 int const frameWidth = width - 48;
+                int const frameHeight = height - 96;
                 for (int row = 0; row < frameHeight; row += 24) {
                     int frame;
                     if (row == 0) {

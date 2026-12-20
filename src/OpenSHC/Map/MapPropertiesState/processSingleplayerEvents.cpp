@@ -168,8 +168,8 @@ namespace Map {
         int _eventType;
         int* _pConditionIsMet;
         signpostIndexUnk = 0;
-        int const signpostCount = DAT_GameState.mapAndTime.signpostsMapEdgeDataCounter;
         _previousScenarioEventIndex = -1;
+        int const signpostCount = DAT_GameState.mapAndTime.signpostsMapEdgeDataCounter;
         if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
             if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
                 this->updateMilitaryCampaignMissionState();
@@ -595,8 +595,8 @@ namespace Map {
                                         if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                                 .totalEnemyUnitsCount
                                             == 0) {
-                                            *_pConditionIsMet = 1;
                                             savedCounter++;
+                                            *_pConditionIsMet = 1;
                                         } else {
                                             if (((DAT_GameCore.gameMode_2 != Game::GM_CUSTOM_MAP)
                                                     || (DAT_MapPropertiesState.SEC_U3_MapType2_1 != Map::MT_SIEGE))
@@ -604,8 +604,8 @@ namespace Map {
                                                     || (callResult = DAT_TroopValueState.isAttackWaveComplete(),
                                                         !callResult))))
                                                 goto conditionNotMet;
-                                            *_pConditionIsMet = 1;
                                             savedCounter++;
+                                            *_pConditionIsMet = 1;
                                         }
                                         break;
                                     case 8:

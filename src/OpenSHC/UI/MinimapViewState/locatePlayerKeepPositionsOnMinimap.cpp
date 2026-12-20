@@ -76,10 +76,11 @@ namespace UI {
                     int const lastColumn = columns / divisor - firstColumn;
                     // the start recomputed from firstRow, not firstColumn: the original subtracts the two copies
                     for (int column = firstRow / 2; column < lastColumn; ++column) {
-                        int const x = (column - firstColumn) * widthFactor + rowX;
                         int const buildingID
                             = DAT_TileMapState
                                   .BuildingLayer[DAT_ViewportRenderState.screenPointToTileNumber[column + rowBase]];
+                        // after the building lookup: computed first, the column start is reloaded for all three uses
+                        int const x = (column - firstColumn) * widthFactor + rowX;
                         if (buildingID != 0) {
                             int const type = DAT_BuildingsState.buildings[buildingID].buildingType;
                             if (OpenSHC::Map::Buildings::BT_MANORHOUSE <= type
