@@ -221,12 +221,16 @@ target_precompile_headers(mssauto PRIVATE ${PCH_FILE})
 
 # The libraries in the original's link order. It gives the order of the import descriptors (shfolder, wsock32, winmm,
 # ddraw, dplayx, Visual C++ 2005's default libraries in its order, binkw32, mss32) and of the library code in front of
-# the runtime's (the import thunks of wsock32, ddraw and dplayx, pklib, the AIL_shutdown thunk, MSS_auto_cleanup).
-# The original imports SHGetFolderPathW from shfolder.dll, so shfolder comes before shell32, which also exports it.
+# the runtime's (the Microsoft Layer for Unicode, the import thunks of wsock32, ddraw and dplayx, pklib, the
+# AIL_shutdown thunk, MSS_auto_cleanup). The original imports SHGetFolderPathW from shfolder.dll, so shfolder comes
+# before shell32, which also exports it. The original links the Microsoft Layer for Unicode (unicows.lib) in front of
+# the system libraries, as its documentation asks: it defines the __imp__ pointers of the 15 kernel32 and user32
+# functions that the game and the runtime call and unicows.dll covers, so they are not imported but resolved on the
+# first call, and its code comes first, right after the game's (src/OpenSHC/OS/RuntimeLibrary.cpp).
 set(CMAKE_C_STANDARD_LIBRARIES "")
 set(CMAKE_CXX_STANDARD_LIBRARIES "")
-target_link_libraries(OpenSHC.exe PRIVATE shfolder wsock32 winmm ddraw dplayx pklib kernel32 user32 gdi32 winspool
-    comdlg32 advapi32 shell32 ole32 oleaut32 uuid binkw32 Mss32 mssauto)
+target_link_libraries(OpenSHC.exe PRIVATE unicows shfolder wsock32 winmm ddraw dplayx pklib kernel32 user32 gdi32
+    winspool comdlg32 advapi32 shell32 ole32 oleaut32 uuid binkw32 Mss32 mssauto)
 
 # The dynamic initializers of the globals must run in the original's order, which only the link order gives
 # (docs/wiki/initialization-order.md). The map file names the functions in the exe's initializer table, and

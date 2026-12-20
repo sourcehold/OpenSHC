@@ -6,6 +6,119 @@
 // exactly one place. The others, and the variables at the end, were inferred from the functions already paired: where
 // the original calls or reads an address and ours names a library function or variable at the same place.
 
+// The Microsoft Layer for Unicode (unicows.lib, first in the exe's libraries), right after the game code in both
+// images. The callers of these functions call through a pointer in .data (the __imp__ name, *_Ptr), which
+// starts at the thunk: on the first call the thunk asks ResolveThunk for the function, from unicows.dll on Windows 9x
+// and from the system DLL otherwise, stores it in the pointer and jumps there. The runtime calls ten more of them;
+// their thunks follow the runtime (0x0059979E). The linker folds identical failure stubs (/OPT:ICF) and keeps the
+// one at CompareStringW's and GetStringTypeW's place in failurestub.obj where the original keeps LCMapStringW's and
+// GetLocaleInfoW's, so in our image the stubs between them sit 0xD bytes from their place. A folded stub has the
+// names of both functions; its entry has the one reccmp takes from our PDB.
+
+// thunk_kernel32_WideCharToMultiByte.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057C815 SYMBOL
+// _kernel32_WideCharToMultiByte_Thunk@0
+
+// thunk_kernel32_MultiByteToWideChar.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057C83A SYMBOL
+// _kernel32_MultiByteToWideChar_Thunk@0
+
+// thunk_kernel32_GetProcAddress.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057C85F SYMBOL
+// _kernel32_GetProcAddress_Thunk@0
+
+// thunk_user32_SetWindowLongA.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057C884 SYMBOL
+// _user32_SetWindowLongA_Thunk@0
+
+// thunk_kernel32_GetShortPathNameW.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057C8A9 SYMBOL
+// _kernel32_GetShortPathNameW_Thunk@0
+
+// resolve.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057C8CE SYMBOL
+// _GetOrdinal@20
+
+// resolve.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057C94B SYMBOL
+// _ImageEntryToDataC@12
+
+// resolve.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057C987 SYMBOL
+// _strcmpiC@8
+
+// resolve.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057C9AE SYMBOL
+// _strncpyC@12
+
+// resolve.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057C9F0 SYMBOL
+// _GetProcAddressInternal@8
+
+// resolve.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CA56 SYMBOL
+// _driveandpathC@12
+
+// resolve.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CAF3 SYMBOL
+// _LoadGodot@0
+
+// resolve.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CCC0 SYMBOL
+// _ResolveThunk@20
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CE07 SYMBOL
+// _GodotFailCreateFileW@28
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CE15 SYMBOL
+// _GodotFailFreeEnvironmentStringsW@4
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CE22 SYMBOL
+// _GodotFailGetCPInfo@8
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CE52 SYMBOL
+// _GodotFailGetEnvironmentStringsW@0
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CE5D SYMBOL
+// _GodotFailGetStringTypeW@16
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CE6A SYMBOL
+// _GodotFailGetProcAddress@8
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CEA9 SYMBOL
+// _GodotFailGetShortPathNameW@12
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CEB6 SYMBOL
+// _GodotFailIsValidCodePage@4
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CEE6 SYMBOL
+// _GodotFailCompareStringW@24
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CEF3 SYMBOL
+// _GodotFailMultiByteToWideChar@24
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CF23 SYMBOL
+// _GodotFailWideCharToMultiByte@32
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CF53 SYMBOL
+// _GodotFailWriteConsoleW@20
+
+// failurestub.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CF60 SYMBOL
+// _GodotFailSetWindowLongA@12
+
 // The import thunks (jmp through the import table) of the DLL functions the game calls without dllimport:
 // wsock32.dll, ddraw.dll and dplayx.dll, in front of pklib in both images.
 // LIBRARY: STRONGHOLDCRUSADER 0x0057CF90 SYMBOL
@@ -2087,6 +2200,48 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x005996E0 SYMBOL
 // _strchr
 
+// The thunks of the Microsoft Layer for Unicode functions that only the runtime calls (see the top of the file).
+// thunk_kernel32_LCMapStringW.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0059979E SYMBOL
+// _kernel32_LCMapStringW_Thunk@0
+
+// thunk_kernel32_GetCPInfo.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x005997C3 SYMBOL
+// _kernel32_GetCPInfo_Thunk@0
+
+// thunk_kernel32_IsValidCodePage.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x005997E8 SYMBOL
+// _kernel32_IsValidCodePage_Thunk@0
+
+// thunk_kernel32_CreateFileW.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0059980D SYMBOL
+// _kernel32_CreateFileW_Thunk@0
+
+// thunk_kernel32_WriteConsoleW.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x00599832 SYMBOL
+// _kernel32_WriteConsoleW_Thunk@0
+
+// thunk_kernel32_FreeEnvironmentStringsW.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x00599857 SYMBOL
+// _kernel32_FreeEnvironmentStringsW_Thunk@0
+
+// thunk_kernel32_GetEnvironmentStringsW.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0059987C SYMBOL
+// _kernel32_GetEnvironmentStringsW_Thunk@0
+
+// thunk_kernel32_GetStringTypeW.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x005998A1 SYMBOL
+// _kernel32_GetStringTypeW_Thunk@0
+
+// thunk_kernel32_GetLocaleInfoW.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x005998C6 SYMBOL
+// _kernel32_GetLocaleInfoW_Thunk@0
+
+// thunk_kernel32_CompareStringW.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x005998EB SYMBOL
+// _kernel32_CompareStringW_Thunk@0
+
+
 // locale0.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0059A076 SYMBOL
 // __unwindfunclet$??1_Locimp@locale@std@@MAE@XZ$1
@@ -2230,6 +2385,9 @@
 // GLOBAL: STRONGHOLDCRUSADER 0x005AF670
 // ALL_ONES
 
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93208
+// m_rgDLLMap
+
 // GLOBAL: STRONGHOLDCRUSADER 0x00B94154
 // atcount_cdecl
 
@@ -2328,6 +2486,54 @@
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B95460
 // FloatFormat
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95740
+// kernel32_CompareStringW_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95744
+// kernel32_CreateFileW_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95748
+// kernel32_FreeEnvironmentStringsW_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B9574C
+// kernel32_GetCPInfo_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95750
+// kernel32_GetEnvironmentStringsW_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95754
+// kernel32_GetLocaleInfoW_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95758
+// kernel32_GetProcAddress_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B9575C
+// kernel32_GetShortPathNameW_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95760
+// kernel32_GetStringTypeW_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95764
+// kernel32_IsValidCodePage_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95768
+// kernel32_LCMapStringW_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B9576C
+// kernel32_MultiByteToWideChar_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95770
+// kernel32_WideCharToMultiByte_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95774
+// kernel32_WriteConsoleW_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B95778
+// user32_SetWindowLongA_Ptr
+
+// GLOBAL: STRONGHOLDCRUSADER 0x02427478
+// UniPlatform
 
 // GLOBAL: STRONGHOLDCRUSADER 0x024274E4
 // _Fac_head
@@ -2493,6 +2699,54 @@
 
 // GLOBAL: STRONGHOLDCRUSADER 0x0242802C
 // _commode
+
+// GLOBAL: STRONGHOLDCRUSADER 0x02428084
+// Unicows_CompareStringW
+
+// GLOBAL: STRONGHOLDCRUSADER 0x02428088
+// Unicows_GetLocaleInfoW
+
+// GLOBAL: STRONGHOLDCRUSADER 0x0242808C
+// Unicows_GetStringTypeW
+
+// GLOBAL: STRONGHOLDCRUSADER 0x02428090
+// Unicows_GetEnvironmentStringsW
+
+// GLOBAL: STRONGHOLDCRUSADER 0x02428094
+// Unicows_FreeEnvironmentStringsW
+
+// GLOBAL: STRONGHOLDCRUSADER 0x02428098
+// Unicows_WriteConsoleW
+
+// GLOBAL: STRONGHOLDCRUSADER 0x0242809C
+// Unicows_CreateFileW
+
+// GLOBAL: STRONGHOLDCRUSADER 0x024280A0
+// Unicows_IsValidCodePage
+
+// GLOBAL: STRONGHOLDCRUSADER 0x024280A4
+// Unicows_GetCPInfo
+
+// GLOBAL: STRONGHOLDCRUSADER 0x024280A8
+// Unicows_LCMapStringW
+
+// GLOBAL: STRONGHOLDCRUSADER 0x024280AC
+// _PfnLoadUnicows
+
+// GLOBAL: STRONGHOLDCRUSADER 0x024280B0
+// Unicows_GetShortPathNameW
+
+// GLOBAL: STRONGHOLDCRUSADER 0x024280B4
+// Unicows_SetWindowLongA
+
+// GLOBAL: STRONGHOLDCRUSADER 0x024280B8
+// Unicows_GetProcAddress
+
+// GLOBAL: STRONGHOLDCRUSADER 0x024280BC
+// Unicows_MultiByteToWideChar
+
+// GLOBAL: STRONGHOLDCRUSADER 0x024280C0
+// Unicows_WideCharToMultiByte
 
 // GLOBAL: STRONGHOLDCRUSADER 0x024280C4
 // _pmatherr
