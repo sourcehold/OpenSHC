@@ -1014,6 +1014,7 @@ src/OpenSHC/UI/MenuItems/BuildingAndStatusMenu/MenuItemActionHandler_BuildingAnd
 src/OpenSHC/UI/MenuItems/BuildingAndStatusMenu/MenuItemActionHandler_BuildingAndStatusMenu_BuySellMenuButtonsAndHands.cpp
 src/OpenSHC/UI/MenuItems/BuildingAndStatusMenu/MenuItemActionHandler_BuildingAndStatusMenu_BarrackMenuClick.cpp
 src/OpenSHC/UI/MenuItems/BuildingAndStatusMenu/MenuItemActionHandler_BuildingAndStatusMenu_MercenaryPostPortraits.cpp
+src/OpenSHC/OS/StandardLibraryInstances.cpp
 src/OpenSHC/Audio/mss/SoundSystem/stopMusicPlayback.cpp
 src/OpenSHC/Audio/mss/SoundSystem/endSpeechStreams.cpp
 src/OpenSHC/UI/Drawing/TransformToCurrentModeColor.cpp
