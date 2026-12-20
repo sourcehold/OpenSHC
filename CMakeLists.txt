@@ -213,8 +213,9 @@ target_precompile_headers(OpenSHC.exe PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${PCH_FI
 # thunk, behind pklib, and the atexit function jumps to that thunk (no __declspec(dllimport)). In the library the
 # linker takes MSS_auto_cleanup's object first and the other when resolving its reference, which gives the original's
 # order; in one object the compiler would put the atexit function first. cmake/generate-openshc-sources.py leaves both
-# files out of the exe's sources.
-add_library(mssauto src/OpenSHC/Audio/mss/RegisterMilesAILShutdown.cpp src/OpenSHC/Audio/mss/AIL_shutdown_proxy.cpp)
+# files out of the exe's sources; the DLL builds them in.
+set(MSSAUTO_SOURCES src/OpenSHC/Audio/mss/RegisterMilesAILShutdown.cpp src/OpenSHC/Audio/mss/AIL_shutdown_proxy.cpp)
+add_library(mssauto ${MSSAUTO_SOURCES})
 target_compile_definitions(mssauto PRIVATE OPEN_SHC_EXE)
 target_precompile_headers(mssauto PRIVATE ${PCH_FILE})
 
@@ -280,7 +281,7 @@ endif()
 
 
 # Create the OpenSHC.dll target, should not require the game
-add_library(OpenSHC.dll SHARED src/entry.cpp ${OPENSHC_SOURCES})
+add_library(OpenSHC.dll SHARED src/entry.cpp ${OPENSHC_SOURCES} ${MSSAUTO_SOURCES})
 set_target_properties(OpenSHC.dll PROPERTIES OUTPUT_NAME ${OPEN_SHC_NAME})
 set_target_properties(OpenSHC.dll PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/DLL")
 target_compile_definitions(OpenSHC.dll PRIVATE OPEN_SHC_DLL)
@@ -296,6 +297,10 @@ target_link_directories(OpenSHC.dll PRIVATE
     ${CMAKE_SOURCE_DIR}/dependencies/lua/lib
 )
 target_link_libraries(OpenSHC.dll PRIVATE ucp3 lua)
+
+# The libraries the game's code needs, as the exe has them; the standard libraries are not added by default (see the exe)
+target_link_libraries(OpenSHC.dll PRIVATE shfolder wsock32 winmm ddraw dplayx pklib kernel32 user32 gdi32 winspool
+    comdlg32 advapi32 shell32 ole32 oleaut32 uuid binkw32 Mss32)
 
 # Create custom target that deploys the DLL and the required UCP files to the modules folder
 add_custom_target(OpenSHC.dll.deploy DEPENDS OpenSHC.dll)
