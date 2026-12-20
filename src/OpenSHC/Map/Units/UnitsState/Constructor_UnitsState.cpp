@@ -17,7 +17,7 @@ namespace Map {
             this->lastSelectedUnitID = 0;
             this->blockedMoveCounter = 0;
             this->lostChimps = 0;
-            this->maxUnitCount = 2500;
+            this->maxUnitCount = OPENSHC_MAX_UNITS;
         }
 
     }

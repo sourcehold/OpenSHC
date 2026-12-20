@@ -231,6 +231,21 @@ if(OPENSHC_EXTREME)
     add_compile_definitions(OPENSHC_EXTREME)
 endif()
 
+# The unit limit: the unit slots, 2500 in the original. src/precomp/CompileMacros.h derives the tribes, the enemies a
+# player notices and every other count and size that depends on it (docs/wiki/unit-limit.md); the tribes and the
+# enemies can be set on their own as well. A build with other values converts the original's maps and saves when it
+# reads them, writes files the original cannot read, and reccmp only compares a build with the original's.
+set(OPENSHC_MAX_UNITS 2500 CACHE STRING "Unit slots (at least 2500, at most 32767)")
+set(OPENSHC_MAX_TRIBES "" CACHE STRING "Tribes (at least 1250; empty for half the unit slots)")
+set(OPENSHC_MAX_NOTICED_ENEMIES "" CACHE STRING "Enemy units each player notices (at least 2500; empty for the unit slots)")
+add_compile_definitions(OPENSHC_MAX_UNITS=${OPENSHC_MAX_UNITS})
+if(NOT OPENSHC_MAX_TRIBES STREQUAL "")
+    add_compile_definitions(OPENSHC_MAX_TRIBES=${OPENSHC_MAX_TRIBES})
+endif()
+if(NOT OPENSHC_MAX_NOTICED_ENEMIES STREQUAL "")
+    add_compile_definitions(OPENSHC_MAX_NOTICED_ENEMIES=${OPENSHC_MAX_NOTICED_ENEMIES})
+endif()
+
 
 
 # Create the OpenSHC.exe target, should not require the game

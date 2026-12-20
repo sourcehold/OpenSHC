@@ -23,9 +23,147 @@
 #include "OpenSHC/Globals/DAT_SoundEffectsHelperData1.hpp"
 #include "OpenSHC/Globals/DAT_SoundSystemState.hpp"
 #include "OpenSHC/Globals/TIME_ReceivedMessage_2.hpp"
+#if !OPENSHC_UNIT_LIMIT_IS_ORIGINAL
+#include "OpenSHC/Globals/DAT_TribesState.hpp"
+#include "OpenSHC/Globals/DAT_UnitsState.hpp"
+#endif
 
 namespace OpenSHC {
 namespace IO {
+
+#if !OPENSHC_UNIT_LIMIT_IS_ORIGINAL
+    // With another unit limit the sections that hold the units, the tribes and the enemy lists are larger (see
+    // docs/wiki/unit-limit.md). A map or saved game of the original's limit holds them in the original's layout, and
+    // they are converted as they are read. A file of a higher limit is not read.
+    namespace {
+        // Such a section is a row of records, each a head, one or more lists of units, unit IDs or enemies, and a tail.
+        // With another limit each list is longer, its new entries empty, and there can be more records, all empty.
+        struct UnitLimitSection {
+            int sectionId;
+            int originalRecords;
+            int records;
+            int headBytes;
+            int lists;
+            int originalListBytes;
+            int listBytes;
+            int tailBytes;
+            char emptyEntryByte;
+        };
+
+        UnitLimitSection const unitLimitSections[] = {
+            // the units
+            { 1015, 1, 1, 0, 1, OPENSHC_MAX_UNITS_ORIGINAL * sizeof(DAT_UnitsState.units[0]),
+                sizeof(DAT_UnitsState.units), 0, 0 },
+            // the tribes and the bitmasks of their units
+            { 1016, OPENSHC_MAX_TRIBES_ORIGINAL, OPENSHC_MAX_TRIBES,
+                offsetof(Map::Units::Tribe, unitSelectionBitMasked), 1,
+                OPENSHC_UNIT_BITMASK_WORDS_ORIGINAL * sizeof(DAT_TribesState.tribes[0].unitSelectionBitMasked[0]),
+                sizeof(DAT_TribesState.tribes[0].unitSelectionBitMasked),
+                sizeof(Map::Units::Tribe) - offsetof(Map::Units::Tribe, unitSelectionBitMasked)
+                    - sizeof(DAT_TribesState.tribes[0].unitSelectionBitMasked),
+                0 },
+            // the players and the enemies each noticed
+            { 1022, countof(DAT_GameState.playerDataArray), countof(DAT_GameState.playerDataArray),
+                offsetof(Game::Player::PlayerData, enemyIDArray), 1,
+                OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL * sizeof(DAT_GameState.playerDataArray[0].enemyIDArray[0]),
+                sizeof(DAT_GameState.playerDataArray[0].enemyIDArray),
+                sizeof(Game::Player::PlayerData) - offsetof(Game::Player::PlayerData, enemyIDArray)
+                    - sizeof(DAT_GameState.playerDataArray[0].enemyIDArray),
+                0 },
+            // the map and time state, with the UIDs of those enemies
+            { 1023, 1, 1, offsetof(Game::State::MapAndTimeState, playerEnemenyUnitUIDShortList),
+                countof(DAT_GameState.mapAndTime.playerEnemenyUnitUIDShortList),
+                OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL
+                    * sizeof(DAT_GameState.mapAndTime.playerEnemenyUnitUIDShortList[0][0]),
+                sizeof(DAT_GameState.mapAndTime.playerEnemenyUnitUIDShortList[0]),
+                sizeof(Game::State::MapAndTimeState)
+                    - offsetof(Game::State::MapAndTimeState, playerEnemenyUnitUIDShortList)
+                    - sizeof(DAT_GameState.mapAndTime.playerEnemenyUnitUIDShortList),
+                0 },
+            // the hotkey groups, whose empty slots are -1
+            { 1099, countof(DAT_GameState.hotkeyTribes), countof(DAT_GameState.hotkeyTribes), 0, 1,
+                OPENSHC_MAX_UNITS_ORIGINAL * sizeof(DAT_GameState.hotkeyTribes[0].units[0]),
+                sizeof(DAT_GameState.hotkeyTribes[0]), 0, (char)0xFF },
+        };
+
+        UnitLimitSection const* findUnitLimitSection(int sectionId)
+        {
+            for (int i = 0; i < countof(unitLimitSections); ++i) {
+                if (unitLimitSections[i].sectionId == sectionId) {
+                    return &unitLimitSections[i];
+                }
+            }
+            return NULL;
+        }
+
+        int originalSectionBytes(UnitLimitSection const& section)
+        {
+            return section.originalRecords
+                * (section.headBytes + section.lists * section.originalListBytes + section.tailBytes);
+        }
+
+        int sectionBytes(UnitLimitSection const& section)
+        {
+            return section.records * (section.headBytes + section.lists * section.listBytes + section.tailBytes);
+        }
+
+        // Whether each of these sections a file holds fits this build's. One that does not is from a file of a higher
+        // limit. A smaller one that is not the original's size is read as it is, as the original reads it: the maps of
+        // versions below 169 hold smaller tribes, which upgradeTribeArrayLayoutForMapVersion widens after reading.
+        bool fitsUnitLimit(DirectoryStructNew const& directory)
+        {
+            for (int i = 0; i < directory.sectionCount; ++i) {
+                UnitLimitSection const* const section = findUnitLimitSection(directory.id[i]);
+                if (section != NULL && directory.uncompressedSize[i] > sectionBytes(*section)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Spreads the original's records, read to the start of memory, out to this build's layout. Every piece moves
+        // to an address at or after its own, so working back from the end overwrites nothing that has yet to move.
+        void expandOriginalUnitLimitSection(UnitLimitSection const& section, char* memory)
+        {
+            int const originalRecordBytes
+                = section.headBytes + section.lists * section.originalListBytes + section.tailBytes;
+            int const recordBytes = section.headBytes + section.lists * section.listBytes + section.tailBytes;
+            for (int record = section.originalRecords - 1; record >= 0; --record) {
+                char* const source = memory + record * originalRecordBytes;
+                char* const destination = memory + record * recordBytes;
+                OS::_memmove(destination + section.headBytes + section.lists * section.listBytes,
+                    source + section.headBytes + section.lists * section.originalListBytes, section.tailBytes);
+                for (int list = section.lists - 1; list >= 0; --list) {
+                    char* const listDestination = destination + section.headBytes + list * section.listBytes;
+                    OS::_memmove(listDestination, source + section.headBytes + list * section.originalListBytes,
+                        section.originalListBytes);
+                    DAT_LowLevelMemory.fillMemory_ByteValue(section.listBytes - section.originalListBytes,
+                        section.emptyEntryByte, listDestination + section.originalListBytes);
+                }
+                OS::_memmove(destination, source, section.headBytes);
+            }
+            int const convertedBytes = section.originalRecords * recordBytes;
+            DAT_LowLevelMemory.fillMemory_ByteValue(sectionBytes(section) - convertedBytes, 0, memory + convertedBytes);
+        }
+
+        // Reads a section of the original's unit limit that is larger in this build. Returns false for any other
+        // section, which is read as it is.
+        bool readOriginalUnitLimitSection(int sectionId, void* memory, void* data, int dataSize, bool isCompressed)
+        {
+            UnitLimitSection const* const section = findUnitLimitSection(sectionId);
+            if (section == NULL || dataSize == sectionBytes(*section) || dataSize != originalSectionBytes(*section)) {
+                return false;
+            }
+            if (isCompressed) {
+                DAT_DecoderState.decodeData(data, memory);
+            } else {
+                DAT_LowLevelMemory.copyData(dataSize, data, memory);
+            }
+            expandOriginalUnitLimitSection(*section, (char*)memory);
+            return true;
+        }
+    }
+#endif
 
     // FUNCTION: STRONGHOLDCRUSADEREXTREME 0x00474C50
     // FUNCTION: STRONGHOLDCRUSADER 0x00474A20
@@ -34,7 +172,7 @@ namespace IO {
         RenderLoadAndSaveBar* _loadAndSaveBarFunc = this->loadAndSaveBarFunc;
         this->loadAndSaveBarFunc = NULL;
 
-        this->tempMem = OS::_malloc(6000000);
+        this->tempMem = OS::_malloc(OPENSHC_FILE_BUFFER_SIZE);
         if (!this->tempMem) {
             return;
         }
@@ -192,6 +330,17 @@ namespace IO {
             OS::_ucrt_read(_fileDescriptor, &this->directory, this->directorySize - sizeof(this->directorySize));
         }
 
+#if !OPENSHC_UNIT_LIMIT_IS_ORIGINAL
+        // a file of a higher unit limit is not read, as one that cannot be opened
+        if (!fitsUnitLimit(this->directory)) {
+            OS::_ucrt_close(_fileDescriptor);
+            OS::_free_base(_previewOrDescriptionUnk);
+            OS::_free_base(this->tempMem);
+            this->tempMem = NULL;
+            return;
+        }
+#endif
+
         OS::_ucrt_read(_fileDescriptor, this->tempMem, this->directory.filePayloadSize);
         OS::_ucrt_close(_fileDescriptor);
 
@@ -235,7 +384,16 @@ namespace IO {
                 ++mapSectionAddrArray;
             }
 
+#if !OPENSHC_UNIT_LIMIT_IS_ORIGINAL
+            if (this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->isSkipped
+                && !readOriginalUnitLimitSection(mapSectionAddrArray->sectionId, this->currentlyReadFileSectionMemory,
+                    (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
+                    this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
+                    this->directory.isCompressed[this->currentlyReadFileSectionIndex]
+                        && !this->isCompressionDisabled)) {
+#else
             if (this->currentlyReadFileSectionMemory > NULL && !mapSectionAddrArray->isSkipped) {
+#endif
                 if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex] || this->isCompressionDisabled) {
 
                     if (mapSectionAddrArray->sectionId == 1124

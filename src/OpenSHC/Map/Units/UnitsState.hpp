@@ -38,7 +38,8 @@ namespace Map {
 
 #pragma pack(push, 1)
 
-        // SIZE: 0x002CA7E4
+        // SIZE: 0x002CA7E4 with the original's unit limit (OPENSHC_UNIT_LIMIT_IS_ORIGINAL); the offsets below are that
+        // limit's too
         class UnitsState {
         public:
             int maxUnitCount; // 0x00000000 length: 4
@@ -52,7 +53,7 @@ namespace Map {
             int totalUnitsInSelection; // 0x00000020 length: 4
             int unitCountOfSelection[9]; // 0x00000024 length: 36
             byte unusedBytes01[44]; // 0x00000048 length: 44
-            short selectedUnitsBitFlags[200]; // 0x00000074 length: 400
+            short selectedUnitsBitFlags[OPENSHC_UNIT_BITMASK_WORDS]; // 0x00000074 length: 400
             byte unusedBytes02[852]; // 0x00000204 length: 852
             BOOLEnum hasEngineerSelected; // 0x00000558 length: 4
             int selectedForeignUnitOwner; // 0x0000055C length: 4
@@ -67,8 +68,8 @@ namespace Map {
             int doubleClickCandidateUnitID; // 0x00000608 length: 4
             int euroUnitAcquisitionFailReason; // 0x0000060C length: 4
             int euroUnitRequiredResource; // 0x00000610 length: 4
-            Unit units[2500]; // 0x00000614 length: 2920000
-            short unusedUnitIDArray[2500]; // 0x002C9454 length: 5000
+            Unit units[OPENSHC_MAX_UNITS]; // 0x00000614 length: 2920000
+            short unusedUnitIDArray[OPENSHC_MAX_UNITS]; // 0x002C9454 length: 5000
             int unusedUnitIDArrayIndex; // 0x002CA7DC length: 4
             DWORD creationTime; // 0x002CA7E0 length: 4
 
@@ -468,7 +469,7 @@ namespace Map {
             void updateUnits();
         };
 
-        static_assert_cpp98_obj(sizeof(UnitsState) == 2926564, UnitsState);
+        static_assert_cpp98_obj(!OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(UnitsState) == 2926564, UnitsState);
 
 #pragma pack(pop)
 

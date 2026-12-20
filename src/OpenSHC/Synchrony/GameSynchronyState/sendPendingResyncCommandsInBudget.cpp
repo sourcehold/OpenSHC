@@ -43,7 +43,7 @@ namespace Synchrony {
             index = 0;
         case 0:
             if (this->sharedDesyncFlags[0]) {
-                for (; index < 2500; ++index) {
+                for (; index < OPENSHC_MAX_UNITS; ++index) {
                     for (int player = 1; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
                             && this->HASH_Units[DAT_GameSynchronyState.currentPlayerSlotID][index]
@@ -112,7 +112,7 @@ namespace Synchrony {
             index = 0;
         case 3:
             if (this->sharedDesyncFlags[3]) {
-                for (; index < 1250; ++index) {
+                for (; index < OPENSHC_MAX_TRIBES; ++index) {
                     for (int player = 1; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
                             && this->HASH_Tribes[DAT_GameSynchronyState.currentPlayerSlotID][index]
@@ -158,7 +158,7 @@ namespace Synchrony {
             index = 0;
         case 5:
             if (this->sharedDesyncFlags[5]) {
-                for (; index < 20; ++index) {
+                for (; index < OPENSHC_MAP_AND_TIME_SYNC_PARTS + 2; ++index) {
                     for (int player = 1; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
                             && this->HASH_Section1023[DAT_GameSynchronyState.currentPlayerSlotID][index]

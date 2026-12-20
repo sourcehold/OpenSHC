@@ -15,6 +15,7 @@ About the OpenSHC Project
 - :doc:`The order of the global constructors <wiki/initialization-order>`
 - :doc:`The order of the imports <wiki/import-order>`
 - :doc:`Stronghold Crusader Extreme <wiki/extreme>`
+- :doc:`The unit limit <wiki/unit-limit>`
 
 Tutorials
 -------------

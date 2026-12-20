@@ -31,7 +31,8 @@ namespace Game {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
 #pragma pack(push, 1)
-        // SIZE: 0x000401D0
+        // SIZE: 0x000401D0 with the original's unit limit (OPENSHC_UNIT_LIMIT_IS_ORIGINAL); the offsets below are that
+        // limit's too
         typedef struct MapAndTimeState {
 
             int field_0x0; // 0x00000000 length: 4
@@ -165,7 +166,7 @@ namespace Game {
             int playerBuildingInfoIndex[9]; // 0x00006CC0 length: 36
             int playerEnemyBuildingIDs[9][2000]; // 0x00006CE4 length: 72000
             int playerEnemyBuildingUID[9][2000]; // 0x00018624 length: 72000
-            int playerEnemenyUnitUIDShortList[9][2500]; // 0x00029F64 length: 90000
+            int playerEnemenyUnitUIDShortList[9][OPENSHC_MAX_NOTICED_ENEMIES]; // 0x00029F64 length: 90000
             int dayTicks; // 0x0003FEF4 length: 4
             int weekTicks; // 0x0003FEF8 length: 4
             int monthTicks; // 0x0003FEFC length: 4
@@ -175,7 +176,7 @@ namespace Game {
         } MapAndTimeState;
 #pragma pack(pop)
 
-        static_assert_cpp98_obj(sizeof(MapAndTimeState) == 262608, MapAndTimeState);
+        static_assert_cpp98_obj(!OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(MapAndTimeState) == 262608, MapAndTimeState);
     } // namespace State
 } // namespace Game
 } // namespace OpenSHC

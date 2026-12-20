@@ -31,7 +31,8 @@ namespace Game {
 
 #pragma pack(push, 1)
 
-    // SIZE: 0x00093BF4
+    // SIZE: 0x00093BF4 with the original's unit limit (OPENSHC_UNIT_LIMIT_IS_ORIGINAL); the offsets below are that
+    // limit's too
     class GameStateStructures {
     public:
         UnitSelectionHotKeyEntry hotkeyTribes[10]; // 0x00000000 length: 200000
@@ -255,7 +256,8 @@ namespace Game {
         void processGameTick();
     };
 
-    static_assert_cpp98_obj(sizeof(GameStateStructures) == 605172, GameStateStructures);
+    static_assert_cpp98_obj(
+        !OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(GameStateStructures) == 605172, GameStateStructures);
 
 #pragma pack(pop)
 

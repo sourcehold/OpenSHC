@@ -27,4 +27,105 @@
 #define UNUSED_CONSTANTS_SECTION ".edata$z"
 #endif
 
+// The unit limit, and everything derived from it: see docs/wiki/unit-limit.md.
+//
+// These are macros, not enumerators, and they are here rather than in a header of their own, on purpose. Every
+// enumerator or typedef a translation unit declares moves the numbers MSVC gives the symbols after it, and those
+// numbers reach its register allocator (see "The TU symbol count decides some register choices" in
+// tools/compiler-internals/msvc-backend.md). A #define declares nothing, but a header file a translation unit did not
+// open before changes code as well, so the macros live in this header, which every translation unit already has
+// through the precompiled header.
+
+// The unit slots. The original has 2500, slot 0 unused; CMakeLists.txt sets it from the OPENSHC_MAX_UNITS option.
+#ifndef OPENSHC_MAX_UNITS
+#define OPENSHC_MAX_UNITS 2500
+#endif
+#define OPENSHC_MAX_UNITS_ORIGINAL 2500
+
+// The tribes, the groups the units move and fight in. The original has one per two unit slots, 1250.
+#ifndef OPENSHC_MAX_TRIBES
+#define OPENSHC_MAX_TRIBES (OPENSHC_MAX_UNITS / 2)
+#endif
+#define OPENSHC_MAX_TRIBES_ORIGINAL 1250
+
+// The enemy units a player notices: recomputeTroopValuesForPlayer lists them, and the units look for a target among
+// them. Once the list is full, further enemies replace random entries. The original lists 2500, one per unit slot.
+#ifndef OPENSHC_MAX_NOTICED_ENEMIES
+#define OPENSHC_MAX_NOTICED_ENEMIES OPENSHC_MAX_UNITS
+#endif
+#define OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL 2500
+
+// Whether all three are the original's. The sizes asserted for the structures that hold units, tribes and enemies,
+// and the offsets in their comments, are the original's, so those asserts only apply then.
+#define OPENSHC_UNIT_LIMIT_IS_ORIGINAL                                                                                 \
+    (OPENSHC_MAX_UNITS == OPENSHC_MAX_UNITS_ORIGINAL && OPENSHC_MAX_TRIBES == OPENSHC_MAX_TRIBES_ORIGINAL              \
+        && OPENSHC_MAX_NOTICED_ENEMIES == OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL)
+
+// A selection, and the units of a tribe, are a bitmask of one bit per unit slot in words of 16 bits. The original's
+// 200 words hold 3200 bits, more than its 2500 slots.
+#define OPENSHC_UNIT_BITMASK_WORDS_ORIGINAL 200
+#if (OPENSHC_MAX_UNITS + 15) / 16 > OPENSHC_UNIT_BITMASK_WORDS_ORIGINAL
+#define OPENSHC_UNIT_BITMASK_WORDS ((OPENSHC_MAX_UNITS + 15) / 16)
+#else
+#define OPENSHC_UNIT_BITMASK_WORDS OPENSHC_UNIT_BITMASK_WORDS_ORIGINAL
+#endif
+
+// A command for a later tick keeps its parameters in its GameCommand, which has 1260 bytes for them. The largest is
+// the selection command: the selection's bitmask and two bytes more.
+#if OPENSHC_UNIT_BITMASK_WORDS * 2 + 2 > 1260
+#define OPENSHC_GAME_COMMAND_PARAMETERS_SIZE (OPENSHC_UNIT_BITMASK_WORDS * 2 + 2)
+#else
+#define OPENSHC_GAME_COMMAND_PARAMETERS_SIZE 1260
+#endif
+
+// The desync check hashes the map and time state from its syncedStateBase on in parts of 14566 bytes, 18 of them and a
+// last one of 16 bytes in the original. The enemy lists in it make it larger.
+#define OPENSHC_MAP_AND_TIME_SYNCED_BYTES                                                                              \
+    (262204 + 9 * 4 * (OPENSHC_MAX_NOTICED_ENEMIES - OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL))
+#define OPENSHC_MAP_AND_TIME_SYNC_PART_BYTES 14566
+#define OPENSHC_MAP_AND_TIME_SYNC_PARTS (OPENSHC_MAP_AND_TIME_SYNCED_BYTES / OPENSHC_MAP_AND_TIME_SYNC_PART_BYTES)
+#define OPENSHC_MAP_AND_TIME_SYNC_LAST_PART_BYTES                                                                      \
+    (OPENSHC_MAP_AND_TIME_SYNCED_BYTES % OPENSHC_MAP_AND_TIME_SYNC_PART_BYTES)
+
+// An immediate command keeps its parameters in GameSynchronyState's buffer of 61000 bytes, and goes out in a packet
+// of the same size. The largest are the hashes a player shares after a desync, 60592 bytes in the original, which
+// hold one for every unit slot, every tribe and every part of the map and time state; the next largest is a resync of
+// one player's data, which holds the enemy list.
+#define OPENSHC_SHARED_HASHES_GROWTH                                                                                   \
+    (4 * (OPENSHC_MAX_UNITS - OPENSHC_MAX_UNITS_ORIGINAL) + 4 * (OPENSHC_MAX_TRIBES - OPENSHC_MAX_TRIBES_ORIGINAL)     \
+        + 4 * (OPENSHC_MAP_AND_TIME_SYNC_PARTS - 18))
+#define OPENSHC_PLAYER_DATA_RESYNC_BYTES                                                                               \
+    (14840 + 2 * (OPENSHC_MAX_NOTICED_ENEMIES - OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL))
+#if OPENSHC_PLAYER_DATA_RESYNC_BYTES > 61000 + OPENSHC_SHARED_HASHES_GROWTH
+#define OPENSHC_COMMAND_BUFFER_SIZE OPENSHC_PLAYER_DATA_RESYNC_BYTES
+#else
+#define OPENSHC_COMMAND_BUFFER_SIZE (61000 + OPENSHC_SHARED_HASHES_GROWTH)
+#endif
+
+// Maps and saves are read and written through a buffer that holds every section of the file, 6000000 bytes in the
+// original. Each section that holds units, tribes or enemies adds what it grows by, uncompressed: the units (1168
+// bytes each) and the hotkey groups (ten of 8 bytes a unit slot), the tribes (820 bytes and two per bitmask word
+// above 200), the players' enemy lists (nine of 2 bytes an enemy) and the map and time state's (nine of 4 bytes).
+#define OPENSHC_FILE_BUFFER_SIZE                                                                                       \
+    (6000000 + (1168 + 80) * (OPENSHC_MAX_UNITS - OPENSHC_MAX_UNITS_ORIGINAL)                                          \
+        + OPENSHC_MAX_TRIBES * (820 + 2 * (OPENSHC_UNIT_BITMASK_WORDS - OPENSHC_UNIT_BITMASK_WORDS_ORIGINAL))          \
+        - OPENSHC_MAX_TRIBES_ORIGINAL * 820                                                                            \
+        + (18 + 36) * (OPENSHC_MAX_NOTICED_ENEMIES - OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL))
+
+// The original's maps and saves are converted when they are read, so none of the three can be smaller than the
+// original's.
+#if OPENSHC_MAX_UNITS < OPENSHC_MAX_UNITS_ORIGINAL
+#error "OPENSHC_MAX_UNITS has to be at least 2500"
+#endif
+#if OPENSHC_MAX_TRIBES < OPENSHC_MAX_TRIBES_ORIGINAL
+#error "OPENSHC_MAX_TRIBES has to be at least 1250"
+#endif
+#if OPENSHC_MAX_NOTICED_ENEMIES < OPENSHC_MAX_NOTICED_ENEMIES_ORIGINAL
+#error "OPENSHC_MAX_NOTICED_ENEMIES has to be at least 2500"
+#endif
+// unit and tribe IDs are kept in shorts
+#if OPENSHC_MAX_UNITS > 32767 || OPENSHC_MAX_TRIBES > 32767
+#error "OPENSHC_MAX_UNITS and OPENSHC_MAX_TRIBES have to be at most 32767"
+#endif
+
 #endif // COMPILE_MACROS

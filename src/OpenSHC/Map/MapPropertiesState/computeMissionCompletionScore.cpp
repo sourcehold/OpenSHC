@@ -279,7 +279,7 @@ namespace Map {
         if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION
             || (DAT_GameCore.gameMode_2 == Game::GM_CUSTOM_MAP && (int)DAT_MapPropertiesState.SEC_U3_MapType2_1 < 2)) {
             int surviving = 0;
-            for (int i = 1; i < 2500; i++) {
+            for (int i = 1; i < OPENSHC_MAX_UNITS; i++) {
                 if (DAT_UnitsState.units[i].logicalState != Map::Units::ULS_INVISIBLE
                     && DAT_UnitsState.units[i].owner == DAT_GameSynchronyState.currentPlayerSlotID
                     && DAT_UnitsState.units[i].isSelectable_OR_matchTime != 0) {
@@ -297,7 +297,7 @@ namespace Map {
         }
         if (DAT_GameCore.mapU4Int1) {
             int surviving = 0;
-            for (int i = 1; i < 2500; i++) {
+            for (int i = 1; i < OPENSHC_MAX_UNITS; i++) {
                 if (DAT_UnitsState.units[i].logicalState != Map::Units::ULS_INVISIBLE
                     && DAT_UnitsState.units[i].owner == 1 && DAT_UnitsState.units[i].isSelectable_OR_matchTime != 0) {
                     surviving += DAT_TroopValueState.getValueOfTroopType(

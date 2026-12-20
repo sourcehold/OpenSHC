@@ -85,7 +85,9 @@ namespace Synchrony {
         this->HASH_HashTotal[this->currentPlayerSlotID] += subTotal;
         subTotal = 0;
         for (int tribe = 0; tribe < countof(DAT_TribesState.tribes); tribe = tribe + 1) {
-            hash = DAT_DirectionAlgorithmState.computeHash(816, &DAT_TribesState.tribes[tribe].owner);
+            hash = DAT_DirectionAlgorithmState.computeHash(
+                sizeof(DAT_TribesState.tribes[tribe]) - offsetof(Map::Units::Tribe, owner),
+                &DAT_TribesState.tribes[tribe].owner);
             subTotal += hash;
             this->HASH_Tribes[this->currentPlayerSlotID][tribe] = hash;
         }
@@ -105,7 +107,8 @@ namespace Synchrony {
             DAT_GameState.playerDataArray[player].victory2BikCooldown = 0;
             DAT_GameState.playerDataArray[player].anger2BikCooldown = 0;
             hash = DAT_DirectionAlgorithmState.computeHash(
-                14748, (int*)DAT_GameState.playerDataArray[player].padding_0x58);
+                sizeof(DAT_GameState.playerDataArray[player]) - offsetof(Game::Player::PlayerData, padding_0x58),
+                (int*)DAT_GameState.playerDataArray[player].padding_0x58);
             subTotal += hash;
             this->HASH_PlayerDatas[this->currentPlayerSlotID][player] = hash;
             DAT_GameState.playerDataArray[player].anger2BikCooldown = countdown3;
@@ -118,20 +121,21 @@ namespace Synchrony {
         this->HASH_HashTotal[this->currentPlayerSlotID] += subTotal;
         subTotal = 0;
         int section;
-        for (section = 0; section < 18; section = section + 1) {
-            hash = DAT_DirectionAlgorithmState.computeHash(
-                14566, (int*)((int)&DAT_GameState.mapAndTime.syncedStateBase + section * 14566));
+        for (section = 0; section < OPENSHC_MAP_AND_TIME_SYNC_PARTS; section = section + 1) {
+            hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_AND_TIME_SYNC_PART_BYTES,
+                (int*)((int)&DAT_GameState.mapAndTime.syncedStateBase
+                    + section * OPENSHC_MAP_AND_TIME_SYNC_PART_BYTES));
             subTotal += hash;
             this->HASH_Section1023[this->currentPlayerSlotID][section] = hash;
         }
-        // the 16 bytes behind the last block
-        hash = DAT_DirectionAlgorithmState.computeHash(
-            16, (int*)((int)&DAT_GameState.mapAndTime.syncedStateBase + section * 14566));
+        // the bytes behind the last block, 16 with the original's unit limit
+        hash = DAT_DirectionAlgorithmState.computeHash(OPENSHC_MAP_AND_TIME_SYNC_LAST_PART_BYTES,
+            (int*)((int)&DAT_GameState.mapAndTime.syncedStateBase + section * OPENSHC_MAP_AND_TIME_SYNC_PART_BYTES));
         subTotal += hash;
         this->HASH_Section1023[this->currentPlayerSlotID][section] = hash;
         hash = DAT_DirectionAlgorithmState.computeHash(816, (int*)&DAT_AIVState.mapExtraInfo.totalWoodAvailable);
         subTotal += hash;
-        this->HASH_Section1023[this->currentPlayerSlotID][19] = hash;
+        this->HASH_Section1023[this->currentPlayerSlotID][OPENSHC_MAP_AND_TIME_SYNC_PARTS + 1] = hash;
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[5] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] += subTotal;
         subTotal = 0;

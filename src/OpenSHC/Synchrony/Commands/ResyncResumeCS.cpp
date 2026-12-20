@@ -94,7 +94,7 @@ namespace Synchrony {
         DAT_EntityState.maxEntityCount = 3000;
         DAT_BuildingsState.maxBuildingsCount = 2000;
         DAT_LandscapeState.maxTreeCount = 2000;
-        DAT_UnitsState.maxUnitCount = 2500;
+        DAT_UnitsState.maxUnitCount = OPENSHC_MAX_UNITS;
         DAT_TileMapState.currentMoatCount = 16000;
         DAT_TileMapState.maxPitchDitchCount = 4000;
         DAT_GameState.processPeasantsForBuildings();

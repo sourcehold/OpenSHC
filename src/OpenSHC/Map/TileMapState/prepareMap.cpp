@@ -82,7 +82,7 @@ namespace Map {
         DAT_ViewportRenderState.setTileSystemMemoryLookupArrays();
         DAT_ViewportRenderState.tweakValidTilesToExcludeMapBorders();
         DAT_BuildingsState.maxBuildingsCount = 2000;
-        DAT_UnitsState.maxUnitCount = 2500;
+        DAT_UnitsState.maxUnitCount = OPENSHC_MAX_UNITS;
         DAT_PathFindingState.maxClimbDataCount = 200;
         DAT_EntityState.maxEntityCount = 3000;
         this->currentMoatCount = 16000;

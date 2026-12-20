@@ -55,7 +55,8 @@ namespace Synchrony {
 
 #pragma pack(push, 1)
 
-    // SIZE: 0x0010A218
+    // SIZE: 0x0010A218 with the original's unit limit (OPENSHC_UNIT_LIMIT_IS_ORIGINAL); the offsets below are that
+    // limit's too
     class GameSynchronyState {
     public:
         int scrollBarItemCount; // 0x00000000 length: 4
@@ -180,7 +181,7 @@ namespace Synchrony {
         GameCommandSchedulingInt DAT_CommandActionPlan; // 0x0002D828 length: 4
         undefined4 DAT_PlayerIDReceiver; // 0x0002D82C length: 4
         int DAT_CommandSize; // 0x0002D830 length: 4
-        byte DAT_GameCommandFixedParameterLocation[61000]; // 0x0002D834 length: 61000
+        byte DAT_GameCommandFixedParameterLocation[OPENSHC_COMMAND_BUFFER_SIZE]; // 0x0002D834 length: 61000
         GameCommand DAT_GameCommandArray[200]; // 0x0003C67C length: 254400
         short DAT_LagIndicatorPerPlayer[9]; // 0x0007A83C length: 18
         undefined1 padding_0x7a84e[2]; // 0x0007A84E length: 2
@@ -210,12 +211,12 @@ namespace Synchrony {
         int historicalLagInfoPerPlayer[9][100][2]; // 0x0007AC34 length: 7200
         int latencyHistoryIndex; // 0x0007C854 length: 4
         int latencyHistoryLength; // 0x0007C858 length: 4
-        int HASH_Units[9][2500]; // 0x0007C85C length: 90000
+        int HASH_Units[9][OPENSHC_MAX_UNITS]; // 0x0007C85C length: 90000
         int HASH_Buildings[9][2000]; // 0x000927EC length: 72000
         int HASH_Trees[9][2000]; // 0x000A412C length: 72000
-        int HASH_Tribes[9][1250]; // 0x000B5A6C length: 45000
+        int HASH_Tribes[9][OPENSHC_MAX_TRIBES]; // 0x000B5A6C length: 45000
         int HASH_PlayerDatas[9][9]; // 0x000C0A34 length: 324
-        int HASH_Section1023[9][20]; // 0x000C0B78 length: 720
+        int HASH_Section1023[9][OPENSHC_MAP_AND_TIME_SYNC_PARTS + 2]; // 0x000C0B78 length: 720
         int HASH_Entities[9][3000]; // 0x000C0E48 length: 108000
         HashDataContainer HASH_LogicalTileMap[9]; // 0x000DB428 length: 138240
         int HASH_Moats[9][160]; // 0x000FD028 length: 5760
@@ -511,7 +512,8 @@ namespace Synchrony {
         void handleCommandLineArguments(char* arguments);
     };
 
-    static_assert_cpp98_obj(sizeof(GameSynchronyState) == 1090072, GameSynchronyState);
+    static_assert_cpp98_obj(
+        !OPENSHC_UNIT_LIMIT_IS_ORIGINAL || sizeof(GameSynchronyState) == 1090072, GameSynchronyState);
 
 #pragma pack(pop)
 

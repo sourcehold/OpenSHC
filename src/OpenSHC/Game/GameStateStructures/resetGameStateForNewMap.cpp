@@ -44,7 +44,7 @@ namespace Game {
                 this->mapAndTime.playerEnemyBuildingIDs[playerID][buildingSlot] = 0;
                 this->mapAndTime.playerEnemyBuildingUID[playerID][buildingSlot] = 0;
             }
-            for (int unitSlot = 0; unitSlot < 2500; ++unitSlot) {
+            for (int unitSlot = 0; unitSlot < OPENSHC_MAX_UNITS; ++unitSlot) {
                 this->mapAndTime.playerEnemenyUnitUIDShortList[playerID][unitSlot] = 0;
             }
         }
