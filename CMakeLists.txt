@@ -83,8 +83,9 @@ message(STATUS "CMAKE_CXX_FLAGS_RELWITHDEBINFO is ${CMAKE_CXX_FLAGS_RELWITHDEBIN
 # Handled by path, but explicitly included to support IntelliSense
 include_directories(${CMAKE_SOURCE_DIR}/MSVC1400-SP1/VC/include ${CMAKE_SOURCE_DIR}/MSVC1400-SP1/VC/PlatformSDK/Include)
 
-# Handle Windows dependencies that need explicit linking
-link_libraries(winmm ws2_32)
+# Handle Windows dependencies that need explicit linking. The original imports its socket functions from wsock32.dll
+# and SHGetFolderPathW from shfolder.dll; shfolder comes before the default shell32, which also exports it.
+link_libraries(winmm wsock32 shfolder)
 
 # Handle dependencies without source files
 include_directories(${CMAKE_SOURCE_DIR}/dependencies/recreated/include)
