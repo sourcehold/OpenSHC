@@ -41,8 +41,8 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BOW] > 0
                 && DAT_BuildingsState.getArmoryIDIfSpaceLeft(
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_BOW, owner, 1)) {
-                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BOW] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BOW] -= 1;
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BOW] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BOW] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 resourceGiven = TRUE;
@@ -50,8 +50,8 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CROSSBOW] > 0
                 && DAT_BuildingsState.getArmoryIDIfSpaceLeft(
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_CROSSBOW, owner, 1)) {
-                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_CROSSBOW] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CROSSBOW] -= 1;
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_CROSSBOW] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CROSSBOW]
                     += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
@@ -60,8 +60,8 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_SPEAR] > 0
                 && DAT_BuildingsState.getArmoryIDIfSpaceLeft(
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_SPEAR, owner, 1)) {
-                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_SPEAR] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_SPEAR] -= 1;
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_SPEAR] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_SPEAR] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 resourceGiven = TRUE;
@@ -69,8 +69,8 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_PIKE] > 0
                 && DAT_BuildingsState.getArmoryIDIfSpaceLeft(
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_PIKE, owner, 1)) {
-                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_PIKE] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_PIKE] -= 1;
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_PIKE] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_PIKE] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 resourceGiven = TRUE;
@@ -78,8 +78,8 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MACE] > 0
                 && DAT_BuildingsState.getArmoryIDIfSpaceLeft(
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_MACE, owner, 1)) {
-                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_MACE] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MACE] -= 1;
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_MACE] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_MACE] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 resourceGiven = TRUE;
@@ -87,8 +87,8 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_SWORD] > 0
                 && DAT_BuildingsState.getArmoryIDIfSpaceLeft(
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_SWORD, owner, 1)) {
-                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_SWORD] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_SWORD] -= 1;
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_SWORD] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_SWORD] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 resourceGiven = TRUE;
@@ -96,8 +96,8 @@ namespace Map {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_LEATHERARMOR] > 0
                 && DAT_BuildingsState.getArmoryIDIfSpaceLeft(
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_LEATHERARMOR, owner, 1)) {
-                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_LEATHERARMOR] += 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_LEATHERARMOR] -= 1;
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_LEATHERARMOR] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_LEATHERARMOR]
                     += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
@@ -107,8 +107,8 @@ namespace Map {
                 && DAT_BuildingsState.getArmoryIDIfSpaceLeft(
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_IRONARMOR, owner, 1)) {
                 // The original sets the iron armour count to 1 instead of adding 1
-                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_IRONARMOR] = 1;
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_IRONARMOR] -= 1;
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_IRONARMOR] = 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_IRONARMOR]
                     += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
