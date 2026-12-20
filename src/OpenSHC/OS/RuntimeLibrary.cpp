@@ -221,6 +221,10 @@
 // ??1_Locimp@locale@std@@MAE@XZ
 
 // locale0.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E580 SYMBOL
+// ??_G_Locimp@locale@std@@MAEPAXI@Z
+
+// locale0.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057E59C SYMBOL
 // ?_Init@locale@std@@CAPAV_Locimp@12@XZ
 
@@ -512,6 +516,10 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x00580CF5 SYMBOL
 // ?what@exception@std@@UBEPBDXZ
 
+// stdexcpt.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x00580D3E SYMBOL
+// ??_Gexception@std@@UAEPAXI@Z
+
 // typinfo.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x00580DA6 SYMBOL
 // ??8type_info@@QBE_NABV0@@Z
@@ -631,6 +639,14 @@
 // llmul.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x00582CE0 SYMBOL
 // __allmul
+
+// fgetc.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x00582D14 SYMBOL
+// _fgetc
+
+// fputc.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x00582E4B SYMBOL
+// _fputc
 
 // ungetc.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x00582F8A SYMBOL
@@ -2310,6 +2326,9 @@
 
 // The runtime's data, paired the same way: an address the original uses where our runtime function uses the variable.
 
+// GLOBAL: STRONGHOLDCRUSADER 0x005AC148
+// std::_BADOFF
+
 // GLOBAL: STRONGHOLDCRUSADER 0x005AC228
 // _FPinit
 
@@ -2856,7 +2875,7 @@
 // GLOBAL: STRONGHOLDCRUSADER 0x0242923C
 // __dyn_tls_init_callback
 
-// The vtables of the runtime's exception classes whose functions are paired above (string.obj).
+// The vtables of the runtime's classes whose functions are paired above.
 
 // VTABLE: STRONGHOLDCRUSADER 0x005AC150
 // class std::logic_error
@@ -2866,3 +2885,9 @@
 
 // VTABLE: STRONGHOLDCRUSADER 0x005AC168
 // class std::out_of_range
+
+// VTABLE: STRONGHOLDCRUSADER 0x005AC140
+// class std::locale::_Locimp
+
+// VTABLE: STRONGHOLDCRUSADER 0x005AC238
+// class std::exception
