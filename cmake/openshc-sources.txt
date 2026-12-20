@@ -3178,6 +3178,7 @@ src/OpenSHC/Map/Units/UnitsState/updateUnits.cpp
 src/OpenSHC/Map/Units/UpdateHorseArcher.cpp
 src/OpenSHC/Global/PlayJokeVideoBasedOnCurrentTimeAndPlayTime.cpp
 src/OpenSHC/Global/WinMain.cpp
+src/OpenSHC/OS/RuntimeLibrary.cpp
 src/OpenSHC/Audio/mss/RegisterMilesAILShutdown.cpp
 src/OpenSHC/OS/OS.cpp
 src/OpenSHC/OS/_wcsncpy.cpp
