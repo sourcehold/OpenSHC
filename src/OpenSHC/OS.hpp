@@ -103,7 +103,7 @@ namespace OS {
 
     void* __cdecl _memmove(void* _Dst, void* _Src, size_t _Size);
 
-    void __cdecl _exit(int _Code);
+    __declspec(noreturn) void __cdecl _exit(int _Code);
 
 } // namespace OS
 } // namespace OpenSHC
