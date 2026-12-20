@@ -4419,7 +4419,9 @@ char const* const s_Stronghold_16_aa_005a5314 = S_STRONGHOLD_16_AA_005A5314;
 char const* const s_Stronghold_14_aa_005a5328 = S_STRONGHOLD_14_AA_005A5328;
 
 // 0x005a5339
-char const* const s__005a5339 = S__005A5339;
+// a macro, not a pointer constant: a namespace-scope pointer initialised with a 1-, 2- or 4-byte literal makes MSVC
+// load the literal for an inline strcpy where the original stores it as an immediate (resolveResourceFileName)
+#define s__005a5339 S__005A5339
 
 // 0x005a5510
 char const* const s_wb_005a5510 = S_WB_005A5510;
@@ -4599,7 +4601,9 @@ char const* const s_gfx__005a5a1c = S_GFX__005A5A1C;
 char const* const s_help__005a5a24 = S_HELP__005A5A24;
 
 // 0x005a5a2c
-char const* const s_fx__005a5a2c = S_FX__005A5A2C;
+// a macro, not a pointer constant: a namespace-scope pointer initialised with a 1-, 2- or 4-byte literal makes MSVC
+// load the literal for an inline strcpy where the original stores it as an immediate (resolveResourceFileName)
+#define s_fx__005a5a2c S_FX__005A5A2C
 
 // 0x005a5a48
 char const* const s_Wide_Open_Plain_005a5a48 = S_WIDE_OPEN_PLAIN_005A5A48;
