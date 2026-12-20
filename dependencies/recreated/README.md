@@ -40,13 +40,13 @@ original's copy was built with Visual C++ 2.0 (cl 9.00) and `/O2`:
 - Each object has its functions 16-byte aligned and in definition order, the public function first, which is what
   Visual C++ 2.0 gives: every function gets its own 16-byte aligned section.
 
-`pklib/` holds the sources, which are Ladislav Zezula's pklib (`dependencies/pklib`, MIT license) rewritten so that
-Visual C++ 2.0 gives the original's code. Each object has its own tables and copyright string, as in the original's
+`dependencies/pklib` holds the sources, Ladislav Zezula's pklib (MIT license) rewritten so that Visual C++ 2.0 gives
+the original's code. Each object has its own tables and copyright string, as in the original's
 data; the tables are public, with the file's name in front (`implode_DistBits`), so that reccmp can pair them. The
 helper functions are public too, because the objects carry no debug information and reccmp pairs only public symbols.
 Visual C++ 2.0 chooses registers, operand order and the stack layout partly by how many symbols the file has declared
-before a function, so the files declare unused `padN_*` externs in front of some functions. `pklib/pklib.h` is
-`dependencies/pklib/pklib.h` without the table declarations; the game itself includes `dependencies/pklib/pklib.h`.
+before a function, so the files declare unused `padN_*` externs in front of some functions. The game
+includes the same `pklib.h`, which declares no tables.
 
 Every function has the original's size and offset. Three still differ in a few instructions: `WriteCmpData` and
 `FindRep` compare some operands the other way round, and `SortBuffer` places a `lea` and its last loop compare

@@ -142,7 +142,7 @@
 // pklib: the original's was built by Visual C++ 2.0 (cl 9.00) with /O2. Its three objects carry no @comp.id, which the
 // Rich header counts as id 0 (three of them), and of the compilers from 2.0 to 8.0 only 2.0 gives crc32_pklib, explode,
 // DecodeDist and GenDecodeTabs as the original has them. dependencies/recreated/lib/pklib.lib is built from
-// dependencies/recreated/pklib by that compiler (dependencies/recreated/README.md). Each object has its functions in
+// dependencies/pklib by that compiler (dependencies/recreated/README.md). Each object has its functions in
 // definition order, the public one first; implode.obj calls explode.obj's pk_memcpy.
 // crc32.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057CFC0 SYMBOL
@@ -2440,7 +2440,7 @@
 // GLOBAL: STRONGHOLDCRUSADER 0x00B93208
 // m_rgDLLMap
 
-// pklib's tables: crc32.obj, implode.obj and explode.obj each have their own (dependencies/recreated/pklib).
+// pklib's tables: crc32.obj, implode.obj and explode.obj each have their own (dependencies/pklib).
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B93368
 // _crc_table
