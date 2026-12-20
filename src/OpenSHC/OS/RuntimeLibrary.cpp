@@ -2241,7 +2241,6 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x005998EB SYMBOL
 // _kernel32_CompareStringW_Thunk@0
 
-
 // locale0.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0059A076 SYMBOL
 // __unwindfunclet$??1_Locimp@locale@std@@MAE@XZ$1
