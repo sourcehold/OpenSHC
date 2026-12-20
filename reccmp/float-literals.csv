@@ -3,6 +3,8 @@
 # address in the original and the symbol MSVC gives the same item in the recompiled binary:
 # float/double constants are __real@<IEEE-754 hex>, CRT functions their decorated name.
 # CRT functions are stubs: reccmp pairs them for labels but does not score their bodies.
+# The original calls some imports through pointers in .data (0xB95748-0xB95778) that lead to thunks of its
+# copy protection, not through its import table; those slots are named by our __imp__ symbol.
 address|type|size|symbol
 0x0059e840|float|8|__real@3fdffe5ca0000000
 0x0059e848|float|8|__real@400921fb54411744
@@ -49,3 +51,13 @@ address|type|size|symbol
 0x0057f660|stub||_memset
 0x0057f6da|stub||_sprintf
 0x0057f8ee|stub||__stricmp
+0x00b95748|global|4|__imp__FreeEnvironmentStringsW@4
+0x00b9574c|global|4|__imp__GetCPInfo@8
+0x00b95750|global|4|__imp__GetEnvironmentStringsW@0
+0x00b95758|global|4|__imp__GetProcAddress@8
+0x00b9575c|global|4|__imp__GetShortPathNameW@12
+0x00b95764|global|4|__imp__IsValidCodePage@4
+0x00b9576c|global|4|__imp__MultiByteToWideChar@24
+0x00b95770|global|4|__imp__WideCharToMultiByte@32
+0x00b95774|global|4|__imp__WriteConsoleW@20
+0x00b95778|global|4|__imp__SetWindowLongA@12
