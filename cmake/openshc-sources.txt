@@ -3486,8 +3486,6 @@ src/OpenSHC/Global/Init/Constructor_Empty2.cpp
 src/OpenSHC/Global/Init/Constructor_HoveredState.cpp
 src/OpenSHC/Global/Init/Constructor_MapPropertiesState.cpp
 src/OpenSHC/Global/Init/Constructor_GameSynchronyState.cpp
-src/OpenSHC/Globals/COL_DARK_LIME.cpp
-src/OpenSHC/Globals/COL_GREYISH_YELLOW.cpp
 src/OpenSHC/Globals/COL_MAGENTA.cpp
 src/OpenSHC/Globals/DAT_AIVDefinedData.cpp
 src/OpenSHC/Globals/DAT_AttackInfoDefinedData.cpp

@@ -24,7 +24,9 @@
 #include "OpenSHC/Globals/COL_DARK_CYAN_GREY.hpp"
 #include "OpenSHC/Globals/COL_DARK_GRAYISH_GREEN.hpp"
 #include "OpenSHC/Globals/COL_DARK_GREEN.hpp"
+#include "OpenSHC/Globals/COL_DARK_LIME.hpp"
 #include "OpenSHC/Globals/COL_DARK_RED.hpp"
+#include "OpenSHC/Globals/COL_GREYISH_YELLOW.hpp"
 #include "OpenSHC/Globals/COL_LIGHT_GREY.hpp"
 #include "OpenSHC/Globals/COL_LIME.hpp"
 #include "OpenSHC/Globals/COL_MODERATE_GREEN.hpp"
@@ -848,12 +850,14 @@ OpenSHC::IO::Helpers::ColorUnion COL_LIGHT_GREY;
 _LARGE_INTEGER DAT_PerformanceCounterFrequency;
 OpenSHC::IO::Helpers::ColorUnion COL_DARK_GREEN;
 OpenSHC::IO::Helpers::ColorUnion COL_VERY_DARK_GREY;
+OpenSHC::IO::Helpers::ColorUnion COL_GREYISH_YELLOW;
 OpenSHC::IO::Helpers::ColorUnion COL_BRIGHT_YELLOW;
 OpenSHC::IO::Helpers::ColorUnion COL_BLACK;
 OpenSHC::IO::Helpers::ColorUnion COL_LIME;
 undefined4 TIME_QueryMargin;
 OpenSHC::IO::Helpers::ColorUnion COL_RED;
 OpenSHC::IO::Helpers::ColorUnion COL_DARK_RED;
+OpenSHC::IO::Helpers::ColorUnion COL_DARK_LIME;
 float FLOAT_Between1and0dot2;
 OpenSHC::IO::Helpers::ColorUnion COL_VERY_SOFT_YELLOW;
 OpenSHC::IO::Helpers::ColorUnion COL_DARK_CYAN_GREY;

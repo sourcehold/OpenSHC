@@ -36,9 +36,9 @@ namespace UI {
                 // the thumb: x and y before its colour; in the call they lose the match
                 int const thumbX = thumbXPos + DAT_ButtonX;
                 int const buttonY = DAT_ButtonY;
-                ushort color = COL_GREYISH_YELLOW.shortValue;
+                int color = (ushort)COL_GREYISH_YELLOW.shortValue;
                 if (isDragged) {
-                    color = COL_DARK_LIME.shortValue;
+                    color = (ushort)COL_DARK_LIME.shortValue;
                 }
                 DAT_PencilRenderCore.drawColorBox(
                     thumbX + 1, buttonY + 2, thumbX + thumbWidth - 2, buttonY + DAT_ButtonH - 4, color);
