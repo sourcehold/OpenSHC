@@ -20117,7 +20117,7 @@ SHC_3BB0A8C1_0x004690E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00469290 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004692E0 | 95.2% | One instruction: the original reads the stripe index as a sign-extended byte (movsx edi, byte ptr [esp + 0x10])
+SHC_3BB0A8C1_0x004692E0 | 95.2% | One instruction: the original reads the stripe index as a sign-extended byte (movsx edi, byte ptr [esp + 0x10]); a char parameter, a char cast, char/short locals and a char stripe picture all load the byte above the pushes instead (movzx or mov al), so int stays
 
 SHC_3BB0A8C1_0x004694A0 | 100% | Reimplemented
 
@@ -24391,7 +24391,7 @@ SHC_3BB0A8C1_0x00499970 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004999C0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00499DC0 | 67.1% | signed modulo and signed byte
+SHC_3BB0A8C1_0x00499DC0 | 67.1% | the original keeps one induction variable (esi = the back index) and four loop-invariant flag bases (BitFlagHelperForPathLinkage + k - 4, built as mov imm; sub esi) with the modulo arguments as lea [esi + k]; ours (and a plain eight-direction loop, a separate direction counter, or a direction-only counter) folds the flag reads into [reg + disp] and makes induction variables for back index + 1..3
 
 SHC_3BB0A8C1_0x00499FA0 | 92.9% | the original reloads the translation row of the gate for the second tile pair in the horizontal-gate arm (row kept live); ours keeps the loaded row start
 
@@ -28251,7 +28251,7 @@ SHC_3BB0A8C1_0x004B9BF2 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004B9BF3 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004B9C00 | 97.4% | One instruction differs: the current event's address is formed with add where the original has lea, which moves the jump table's targets by a byte
+SHC_3BB0A8C1_0x004B9C00 | 97.4% | One instruction differs: the current event's address is formed with add where the original has lea, which moves the jump table's targets by a byte; the lea comes from the direct form (the compare and store through the CSE'd address), but that form swaps eax/ecx for the id and the address through the whole block (also with the compare reversed, == with else, or button -= 128)
 
 SHC_3BB0A8C1_0x004B9D68 | 0.0% | Pending
 
