@@ -6211,7 +6211,7 @@ SHC_3BB0A8C1_0x0041F110 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0041F290 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0041F3B0 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x0041F3B0 | 100.0% | Reimplemented; the reload of the employee count is scheduled after DAT_CurrentBuildingID's load, before it in the original; an int employeeCount measured 91.1
 
 SHC_3BB0A8C1_0x0041F7C0 | 69.0% | Register allocation differs
 
@@ -18133,7 +18133,7 @@ SHC_3BB0A8C1_0x0045C1B8 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0045C1B9 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0045C1C0 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x0045C1C0 | 100.0% | Reimplemented; the isLadyEnabled/isJesterEnabled loads before the unit loop are in the other order (the original loads isJesterEnabled first); hoisting both into locals, in either order, makes a movzx and swaps the compares (99.2)
 
 SHC_3BB0A8C1_0x0045C2B0 | 0.0% | Pending
 
@@ -42165,7 +42165,7 @@ SHC_3BB0A8C1_0x00508870 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00508910 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00508A00 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00508A00 | 100.0% | Reimplemented; the second switch's branches land on the volatile reload of x where the original's skip it (ecx still holds x on those paths, only the moat path reloads); a plain read moves x into edi for the whole function (83.0)
 
 SHC_3BB0A8C1_0x00508C7C | 0.0% | Pending
 
