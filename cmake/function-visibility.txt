@@ -2055,3 +2055,53 @@ OpenSHC::Map::Entities::EntityState::clearEntityArrayAndSeagullArray
     inline OpenSHC::Map::TileMapState::processEntityDamageToBuildingCollateralWithoutUnit
     inline OpenSHC::Game::GameStateStructures::isSameTeam
     inline OpenSHC::Synchrony::GameSynchronyState::isAIPlayer
+# Unit-mates by position: the original places these functions between members of the unit of setupFontSizeClassObject
+# (0x469A30-0x469E70), and a unit is contiguous in the image.
+OpenSHC::Text::FontSizeClass::setupFontSizeClassObject
+    OpenSHC::Text::FontSizeClass::getWidthOfText
+    OpenSHC::Text::FontSizeClass::getWordStartingFromPos
+    OpenSHC::Text::FontSizeClass::wrapTextIntoLines
+    OpenSHC::Text::FontSizeClass::getCharAdvanceWidth
+# Unit-mates by position: the original places these functions between members of the unit of AddCreditsImageOrBoxElement
+# (0x4DAD40-0x4E0A50), and a unit is contiguous in the image.
+OpenSHC::UI::Credits::AddCreditsImageOrBoxElement
+    OpenSHC::UI::MenuItems::Campaign::LoadScoresFileToMemory
+    OpenSHC::UI::Credits::RenderTextPageProgressBar
+    OpenSHC::UI::Credits::DisplayFullScreenTextPage
+    OpenSHC::UI::MenuItems::Campaign::BuildIntroLogoSequence
+    OpenSHC::UI::MenuItems::Campaign::PrepareHistoryBook
+    OpenSHC::UI::MenuItems::Campaign::TrimStoredMenuString
+    OpenSHC::UI::Credits::RenderScrollingCreditsTextFrame
+    OpenSHC::UI::MenuViews::Campaign::RenderAnimatedHistoryBookEdge
+    OpenSHC::UI::MenuViews::HistoricMissionPicture::MenuView_HistoricMissionPicture_Prepare
+    OpenSHC::UI::MenuViews::Campaign::MenuView_General_DoInitial_BlackBorderAndGfx
+    OpenSHC::UI::MenuViews::HistoricMissionPicture::MenuView_HistoricMissionPicture_DoEveryFrame
+    OpenSHC::UI::MenuViews::HistoricMissionIntro::MenuView_HistoricMissionIntro_Prepare
+    OpenSHC::UI::MenuViews::HistoricMissionIntro::MenuView_HistoricMissionIntro_DoEveryFrame
+    OpenSHC::UI::MenuViews::HistoricCampaignIntro::MenuView_HistoricCampaignIntro_Prepare
+    OpenSHC::UI::MenuViews::HistoricCampaignIntro::MenuView_HistoricCampaignIntro_DoEveryFrame
+    OpenSHC::UI::MenuViews::HistoricCampaignOutro::MenuView_HistoricCampaignOutro_Prepare
+    OpenSHC::UI::MenuViews::HistoricCampaignOutro::MenuView_HistoricCampaignOutro_DoEveryFrame
+    OpenSHC::UI::MenuItems::UnusedExtremeAd::FindCampaignMapHotspotAtMouse
+    OpenSHC::UI::MenuItems::UnusedExtremeAd::BuildExtremeDemoIntroScript
+    OpenSHC::UI::MenuViews::MissionFinishedTransition::MenuView_MissionFinishedTransition_DoEveryFrame
+    OpenSHC::UI::MenuViews::GameLost::MenuView_GameLost_DoEveryFrame
+    OpenSHC::UI::MenuViews::Unknown26::MenuView_ScriptedSequence_Prepare
+    OpenSHC::UI::MenuViews::CampaignUnk::MenuView_CampaignMapEngland_Prepare
+    OpenSHC::UI::MenuViews::CampaignUnk::MenuView_CampaignMapEngland_DoInitial
+    OpenSHC::UI::MenuViews::ScenarioDescription::MenuView_ScenarioDescription_Prepare
+    OpenSHC::UI::MenuViews::ScenarioDescription::MenuView_ScenarioDescription_DoInitial
+    OpenSHC::UI::MenuViews::ScenarioDescription::MenuView_ScenarioDescription_DoEveryFrame
+    OpenSHC::UI::MenuViews::Campaign::MenuView_General_DoInitial_CrusadeAndRankMenu
+    OpenSHC::UI::MenuViews::CrusadeMissionIntro::MenuView_CrusadeMissionIntro_DoEveryFrame
+    OpenSHC::UI::MenuViews::CrusadeMap::MenuView_CrusadeMap_DoEveryFrame
+    OpenSHC::UI::MenuViews::CrusadeEndscreen::MenuView_CrusadeEndscreen_Prepare
+    OpenSHC::UI::MenuViews::RankingGames::MenuView_RankingGames_DoEveryFrame
+# Unit-mates by position: the original places these functions between members of the unit of setupLogicalMapBorders
+# (0x4F6C60-0x515DA0), and a unit is contiguous in the image.
+OpenSHC::Map::TileMapState::setupLogicalMapBorders
+    OpenSHC::Map::TileMapState::createWaterForDrawBridge
+# Unit-mates by position: the original places these functions between members of the unit of makeUnitStopWalkingByClearingPathProgressState
+# (0x52F070-0x57AB50), and a unit is contiguous in the image.
+OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
+    OpenSHC::Map::Units::UnitsState::processUnitMove
