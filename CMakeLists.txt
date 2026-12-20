@@ -55,15 +55,17 @@ set(CMAKE_CXX_FLAGS_RELEASE "/O2 /Ob1 /D \"NDEBUG\"")
 set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "/Zi /O2 /Ob1 /D \"NDEBUG\"")
 set(CMAKE_CXX_FLAGS_MINSIZEREL "/Os /D \"NDEBUG\"")
 
-# Without /debug the linker defaults to /OPT:REF and /OPT:ICF, which break the import tables of the dlltool-made
+# Without /debug the linker defaults to /OPT:REF and /OPT:ICF. /OPT:REF breaks the import tables of the dlltool-made
 # binkw32.lib and Mss32.lib (dependencies/recreated): their .idata pieces are not COMDATs, so the address tables are
-# dropped or folded while the descriptors stay, and the exe imports comdlg32's functions from binkw32.dll. Release and
-# MinSizeRel therefore spell out what /debug implies for the other two.
+# dropped while the descriptors stay, and the exe imports comdlg32's functions from binkw32.dll. So no build drops
+# anything (/OPT:NOREF; /debug implies it). /OPT:ICF leaves the import tables as they are, and the original was linked
+# with it: its identical functions share one address (every empty destructor, DoNothing and the empty constructors),
+# and the dynamic initializers and atexit destructors that use them only match when ours do too.
 set(CMAKE_EXE_LINKER_FLAGS "/machine:I386")
 set(CMAKE_EXE_LINKER_FLAGS_DEBUG "/incremental:yes /debug")
-set(CMAKE_EXE_LINKER_FLAGS_RELEASE "/incremental:no /OPT:NOREF /OPT:NOICF")
-set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug")
-set(CMAKE_EXE_LINKER_FLAGS_MINSIZEREL "/incremental:no /OPT:NOREF /OPT:NOICF")
+set(CMAKE_EXE_LINKER_FLAGS_RELEASE "/incremental:no /OPT:NOREF /OPT:ICF")
+set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug /OPT:ICF")
+set(CMAKE_EXE_LINKER_FLAGS_MINSIZEREL "/incremental:no /OPT:NOREF /OPT:ICF")
 
 set(CMAKE_STATIC_LINKER_FLAGS "/machine:I386")
 
