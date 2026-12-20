@@ -6,7 +6,9 @@ expected = set(open(os.path.join(SCRATCH, 'expected_cpp.txt'), encoding='utf-8')
 lower = {p.lower(): p for p in expected}
 
 extras = [
+    'src/OpenSHC/IO/LowLevelMemory/copyData_fixedSize.cpp',
     'src/OpenSHC/IO/LowLevelMemory/fillMemory.cpp',
+    'src/OpenSHC/IO/LowLevelMemory/fillMemory_setMemoryToValue.cpp',
     'src/OpenSHC/IO/ResourceManager/mapNames.cpp',
     'src/OpenSHC/IO/ResourceManager/paths.cpp',
     'src/OpenSHC/IO/ReadSkMasters2.cpp',

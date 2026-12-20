@@ -1102,8 +1102,8 @@ src/OpenSHC/Random/RNG/seedAndFillRandomNumberTable.cpp
 src/OpenSHC/Random/RNG/nextRandomNumber2.cpp
 src/OpenSHC/Random/RNG/nextRandomNumber1.cpp
 src/OpenSHC/IO/LowLevelMemory/copyThreeBytes.cpp
-src/OpenSHC/IO/LowLevelMemory/fillMemory.cpp
-src/OpenSHC/IO/LowLevelMemory/copyData.cpp
+src/OpenSHC/IO/LowLevelMemory/fillMemory_setMemoryToValue.cpp
+src/OpenSHC/IO/LowLevelMemory/copyData_fixedSize.cpp
 src/OpenSHC/IO/LowLevelMemory/copyStringUntilFirstDot.cpp
 src/OpenSHC/IO/LowLevelMemory/putFileNameAndAppendFileExtension.cpp
 src/OpenSHC/IO/LowLevelMemory/isLordNameCallable.cpp
@@ -1200,6 +1200,8 @@ src/OpenSHC/Text/TextManager/computeTextWidth.cpp
 src/OpenSHC/Text/TextManager/computeNumberTextWidth.cpp
 src/OpenSHC/Audio/MissingResourceState/playResourceLackSFX.cpp
 src/OpenSHC/Random/RNG/Constructor_RNG.cpp
+src/OpenSHC/IO/LowLevelMemory/copyData.cpp
+src/OpenSHC/IO/LowLevelMemory/fillMemory.cpp
 src/OpenSHC/Game/GameCore/incrementMissionProgress.cpp
 src/OpenSHC/Game/GameCore/switchToScenarioDescriptionMenuView.cpp
 src/OpenSHC/Game/GameCore/incrementMission.cpp
