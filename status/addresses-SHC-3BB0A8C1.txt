@@ -9581,7 +9581,7 @@ SHC_3BB0A8C1_0x0042FEB4 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0042FEC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00430050 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00430050 | 100.0% | Reimplemented; 89.5 as built: the keep sum's first pair is added into edx where the original adds into eax (b[4] in eax, b[3] in edx); the sum in either order, paired, in a local or down a loop compiles the same, a tie on the DAT_GameCore address constants (matching-tricks.md 14)
 
 SHC_3BB0A8C1_0x004300D4 | 0.0% | Pending
 
