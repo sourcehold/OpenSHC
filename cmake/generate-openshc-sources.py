@@ -33,7 +33,18 @@ LIBRARY_SOURCES = {'src/OpenSHC/Audio/mss/RegisterMilesAILShutdown.cpp', 'src/Op
 # Listed at the original's first caller of one of them (MenuView_MainMenu_DoEveryFrame), the runtime takes them in
 # that order after the maths helpers the code before needs, as the original has them. By its LIBRARY markers it would
 # come after all the game's code, and the runtime would take them later and among the rest.
-LINK_ADDRESS = {'src/OpenSHC/OS/OS.cpp': 0x00424DA0}
+# The five functions of unit_009 that use std::string and the file streams go right after TestOSVersion, where the
+# unit's std code starts in the original (0x0046F650). cl emits the std code they instantiate after the own functions
+# of each call-depth level, in an order that follows these users; of their 120 orders this one (an address each)
+# puts the most of unit_009 in the original's order.
+LINK_ADDRESS = {
+    'src/OpenSHC/OS/OS.cpp': 0x00424DA0,
+    'src/OpenSHC/IO/ResourceManager/discoverMapFiles.cpp': 0x0046F650,
+    'src/OpenSHC/IO/ResourceManager/resolveResourceFileName.cpp': 0x0046F651,
+    'src/OpenSHC/IO/ResourceManager/paths.cpp': 0x0046F652,
+    'src/OpenSHC/UI/Drawing/WindowAndDirectDraw/takeScreenshot.cpp': 0x0046F653,
+    'src/OpenSHC/IO/FilePackager/unpackAIVFile.cpp': 0x0046F654,
+}
 
 
 def find_sources():
