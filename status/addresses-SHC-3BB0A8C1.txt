@@ -5597,7 +5597,7 @@ SHC_3BB0A8C1_0x00419670 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004196D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00419780 | 100.0% | Reimplemented (counted: only the loop-end address 0x5C2A6C, one past BuildingCost, is labelled differently in ours)
+SHC_3BB0A8C1_0x00419780 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00419790 | 0.0% | Pending
 
@@ -16961,7 +16961,7 @@ SHC_3BB0A8C1_0x0044F6F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0044F850 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0044FBF0 | 100.0% | Reimplemented (counted: identical code, 100 normalized; one of our handler addresses equals one of the original's, which reccmp prints raw, and that shifts its placeholder numbering)
+SHC_3BB0A8C1_0x0044FBF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00451E00 | 100.0% | Reimplemented
 
@@ -26919,7 +26919,7 @@ SHC_3BB0A8C1_0x004B6640 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B6680 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B66C0 | 98.3% | The siege engines' colour index folds the original's -8 into the table base, and two reloads at the first unit loop's back edge are swapped (a tie that moves with the declaration count)
+SHC_3BB0A8C1_0x004B66C0 | 98.5% | The siege engines' colour index folds the original's -8 into the table base, and two reloads at the first unit loop's back edge are swapped (a tie that moves with the declaration count)
 
 SHC_3BB0A8C1_0x004B6C20 | 0.0% | Pending
 
@@ -35837,7 +35837,7 @@ SHC_3BB0A8C1_0x004D6EF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D6F20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D6F60 | 97.1% | Instructions and registers match (quick_diff 1.0, 211/211). Left: two stack slots swapped (the file handle's home and the row start pointer), and the two loop end addresses resolve to other symbols
+SHC_3BB0A8C1_0x004D6F60 | 97.6% | Instructions and registers match (quick_diff 1.0, 211/211). Left: two stack slots swapped (the file handle's home and the row start pointer), and the two loop end addresses resolve to other symbols
 
 SHC_3BB0A8C1_0x004D7200 | 100.0% | Reimplemented
 
@@ -36023,7 +36023,7 @@ SHC_3BB0A8C1_0x004D9270 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D9290 | 100.0% | Reimplemented (counted: only the instance[i - 1] address label differs)
 
-SHC_3BB0A8C1_0x004D9400 | 100.0% | Reimplemented (counted: only the labels of two array[-1] addresses differ)
+SHC_3BB0A8C1_0x004D9400 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D9520 | 0.0% | Pending
 
@@ -36123,11 +36123,11 @@ SHC_3BB0A8C1_0x004DA17F | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004DA180 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DA200 | 100.0% | Reimplemented (counted: only the loop-end symbol differs)
+SHC_3BB0A8C1_0x004DA200 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DA2A0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004DA300 | 100.0% | Reimplemented (counted: only the loop-end symbol differs)
+SHC_3BB0A8C1_0x004DA300 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DA310 | 0.0% | Pending
 
@@ -36177,11 +36177,11 @@ SHC_3BB0A8C1_0x004DAC30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DACF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DAD40 | 100.0% | Reimplemented (counted: only the loop-end symbol differs)
+SHC_3BB0A8C1_0x004DAD40 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DAE00 | 100.0% | Reimplemented (counted: only the loop-end symbol differs)
+SHC_3BB0A8C1_0x004DAE00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DAE90 | 100.0% | Reimplemented (counted: only the 31.0f float constant name and the array-end data label differ)
+SHC_3BB0A8C1_0x004DAE90 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DAF50 | 100.0% | Reimplemented, only the loop's end address resolves to the next symbol
 
@@ -36191,7 +36191,7 @@ SHC_3BB0A8C1_0x004DB0D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DB180 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DB210 | 100.0% | Reimplemented, only the loop's end address resolves to the next symbol
+SHC_3BB0A8C1_0x004DB210 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DB300 | 100.0% | Reimplemented, only the float constant's address differs (same value)
 
@@ -36249,7 +36249,7 @@ SHC_3BB0A8C1_0x004DC134 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004DC138 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004DC140 | 100.0% | Reimplemented, only the loop's end address resolves to the next symbol
+SHC_3BB0A8C1_0x004DC140 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DC1C0 | 100.0% | Reimplemented
 
@@ -48875,9 +48875,9 @@ SHC_3BB0A8C1_0x0052A637 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052A638 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052A640 | 98.4% | Reimplemented, one instruction off: MSVC anchors the strength-reduced loop pointer on XYPair::x where the original anchors on ::y, so the loop sentinel immediate differs
+SHC_3BB0A8C1_0x0052A640 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052A700 | 98.6% | loop end is a relocation (&field_0xcc4[40].y) where the original has the absolute 0xb4df44
+SHC_3BB0A8C1_0x0052A700 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052A7D0 | 83.7% | Asm differs: in the aggressive-stance scan the slot address and the tribe offset are hoisted differently (round-4 search: 50 variants, best quick_diff 0.8795); seeing getUnitIDForIndexInTribe in the same unit makes it worse (0.72)
 
@@ -61409,7 +61409,7 @@ SHC_3BB0A8C1_0x00549B24 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00549B30 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00549C70 | 100.0% | Reimplemented (counted: only the address labels of the seven directionTranslationMatrix[SomeY - 1] operands differ)
+SHC_3BB0A8C1_0x00549C70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0054A770 | 100.0% | Reimplemented
 
