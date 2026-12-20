@@ -80,7 +80,6 @@ SHC_3BB0A8C1_0x004AF860 | 80.6% | 97.1% | 72.0% | MIX, RET - 156/157 instruction
 
 SHC_3BB0A8C1_0x004140B0 | 81.2% | 87.2% | 67.0% | MIX - 372/369 instructions, 17 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; tried: states 2 and 4 as one `||` arm (the original shares that block) 81.2 -> 74.0; int index local for the state-0 table read (head then matches) 77.6; arms of the blend test swapped 74.9; status note: Register allocation differs
 
-SHC_3BB0A8C1_0x0047D5B0 | 81.8% | 94.9% | 81.3% | MIX, RET - 80/78 instructions, 2 of mismatched kind; status note: register allocation: the original keeps the provider count and the slot in two registers
 
 SHC_3BB0A8C1_0x004706E0 | 82.1% | 90.5% | 76.9% | MIX - 83/85 instructions, 2 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: The destination's right and bottom are stored in each branch; the original stores them once after both
 
