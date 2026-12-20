@@ -2086,6 +2086,25 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x0059A0AE SYMBOL
 // __ehhandler$?_Init@locale@std@@CAPAV_Locimp@12@XZ
 
+// The dynamic initializers of two of the C++ library's static objects, among the game's own, and the atexit
+// destructors they register. Both images place them 0xCF0 apart. (Each of xlock.obj and iosptrs.obj also has a
+// ??__Einitlocks@std@@YAXXZ, at 0x0059CCE6 and 0x0059CD08 in the original: one name for two functions.)
+// locale0.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0059CCFC SYMBOL
+// ??__Eclassic_locale@std@@YAXXZ
+
+// iosptrs.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0059CD1E SYMBOL
+// ??__Einit_atexit@@YAXXZ
+
+// locale0.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0059D7D4 SYMBOL
+// ??__Fclassic_locale@std@@YAXXZ
+
+// iosptrs.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0059D7E8 SYMBOL
+// ??__Finit_atexit@@YAXXZ
+
 // The runtime's data, paired the same way: an address the original uses where our runtime function uses the variable.
 
 // GLOBAL: STRONGHOLDCRUSADER 0x005AC228

@@ -3488,9 +3488,6 @@ src/OpenSHC/Global/Init/Constructor_Empty2.cpp
 src/OpenSHC/Global/Init/Constructor_HoveredState.cpp
 src/OpenSHC/Global/Init/Constructor_MapPropertiesState.cpp
 src/OpenSHC/Global/Init/Constructor_GameSynchronyState.cpp
-src/OpenSHC/Global/Init/Constructor_CreateLocaleMemoryRelated.cpp
-src/OpenSHC/Global/Init/Constructor_CRelated.cpp
-src/OpenSHC/Meta/Meta.cpp
 src/OpenSHC/Globals/COL_DARK_LIME.cpp
 src/OpenSHC/Globals/COL_GREYISH_YELLOW.cpp
 src/OpenSHC/Globals/COL_MAGENTA.cpp

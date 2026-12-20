@@ -18399,7 +18399,7 @@ SHC_3BB0A8C1_0x0045DE34 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0045DE38 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0045DE40 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x0045DE40 | 100.0% | Reimplemented; 99.7 as built with /OPT:REF: one of our jump tables lies at 0x45ECF0, the address of the original's first, and reccmp prints that operand raw (identical code)
 
 SHC_3BB0A8C1_0x0045EC94 | 0.0% | Pending
 
@@ -70185,11 +70185,11 @@ SHC_3BB0A8C1_0x0059CCD0 | 100.0% | Reimplemented (counted: only the pushed callb
 
 SHC_3BB0A8C1_0x0059CCE6 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0059CCFC | 100.0% | Reimplemented (counted: only the pushed callback address is unnamed in the original)
+SHC_3BB0A8C1_0x0059CCFC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0059CD08 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0059CD1E | 100.0% | Reimplemented (counted: only the pushed callback address is unnamed in the original)
+SHC_3BB0A8C1_0x0059CD1E | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0059CD30 | 100.0% | Reimplemented
 
