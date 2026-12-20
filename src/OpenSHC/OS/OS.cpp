@@ -80,6 +80,10 @@
 // fwrite
 #pragma comment(linker, "/alternatename:?_fwrite@OS@OpenSHC@@YAIPAXIIPAU_iobuf@@@Z=_fwrite")
 
+// LIBRARY: STRONGHOLDCRUSADER 0x00580A1D
+// wcsncpy
+#pragma comment(linker, "/alternatename:?_wcsncpy@OS@OpenSHC@@YAPA_WPA_W0I@Z=_wcsncpy")
+
 // LIBRARY: STRONGHOLDCRUSADER 0x00580B69
 // _wcsicmp
 #pragma comment(linker, "/alternatename:?__wcsicmp@OS@OpenSHC@@YAHPB_W0@Z=__wcsicmp")

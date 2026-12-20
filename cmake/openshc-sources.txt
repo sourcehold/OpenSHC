@@ -3182,7 +3182,6 @@ src/OpenSHC/Global/WinMain.cpp
 src/OpenSHC/OS/RuntimeLibrary.cpp
 src/OpenSHC/Audio/mss/RegisterMilesAILShutdown.cpp
 src/OpenSHC/OS/OS.cpp
-src/OpenSHC/OS/_wcsncpy.cpp
 src/OpenSHC/Global/Init/Constructor_MenuView_Reduced.cpp
 src/OpenSHC/Global/Init/Constructor_MenuView_IntroLogos.cpp
 src/OpenSHC/Global/Init/Constructor_MenuView_HistoricMissionSelect.cpp
