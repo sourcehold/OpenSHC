@@ -52,18 +52,28 @@ namespace Map {
         } else if (command == OpenSHC::Map::M_MAPPER_CRENAL) {
             this->LogicLayer[tile] |= L_CRENEL;
             this->HeightLayer[tile] += WALL_HIGH_CRENAL_HEIGHT;
-            if ((x & 1) == 1 && (y & 1) == 0) {
-                this->LogicLayer[tile] |= L_CRENEL_MERLON;
-            } else if ((x & 1) == 0 && (y & 1) == 1) {
-                this->LogicLayer[tile] |= L_CRENEL_MERLON;
+            // a merlon where x and y differ in parity; nested, both crenel arms compile to one shared test as in the
+            // original (as an else-if chain each arm keeps its own copy, though the original re-tests x & 1 there)
+            if ((x & 1) == 1) {
+                if ((y & 1) == 0) {
+                    this->LogicLayer[tile] |= L_CRENEL_MERLON;
+                }
+            } else {
+                if ((y & 1) == 1) {
+                    this->LogicLayer[tile] |= L_CRENEL_MERLON;
+                }
             }
         } else if (command == OpenSHC::Map::M_MAPPER_CRENAL2) {
             this->LogicLayer[tile] |= L_CRENEL;
             this->HeightLayer[tile] += WALL_LOW_CRENAL_HEIGHT;
-            if ((x & 1) == 1 && (y & 1) == 0) {
-                this->LogicLayer[tile] |= L_CRENEL_MERLON;
-            } else if ((x & 1) == 0 && (y & 1) == 1) {
-                this->LogicLayer[tile] |= L_CRENEL_MERLON;
+            if ((x & 1) == 1) {
+                if ((y & 1) == 0) {
+                    this->LogicLayer[tile] |= L_CRENEL_MERLON;
+                }
+            } else {
+                if ((y & 1) == 1) {
+                    this->LogicLayer[tile] |= L_CRENEL_MERLON;
+                }
             }
         } else if (command == OpenSHC::Map::M_MAPPER_STAIR1) {
             this->LogicLayer[tile] |= L_STAIRS;
