@@ -1,161 +1,165 @@
-// disable deprecation warnings, since we use the old calls on purpose
-#pragma warning(disable : 4996)
+// The OS functions are the C runtime's own: the original links the static runtime of Visual C++ 2005 (LIBCMT), the
+// same one this project builds with, and calls its functions directly. So none of them is defined here. Each name the
+// game calls through OpenSHC::OS is an alternate name for the runtime function at that address (the linker uses an
+// /alternatename only for a symbol nothing defines), and each address is a LIBRARY entry that reccmp pairs with the
+// runtime function in our image. The C functions are paired by name: reccmp takes the alternate name as the linker
+// symbol of a runtime function it is set for, so `_atexit` would not be found. The pairs were found by searching the original for the bytes of our image's runtime
+// functions, with the addresses in their operands masked.
 
-#include "../OS.func.hpp"
+// localtime() is an inline function of time.h that calls _localtime64
+// LIBRARY: STRONGHOLDCRUSADER 0x0057F5FE
+// _localtime64
+#pragma comment(linker, "/alternatename:?_localtime@OS@OpenSHC@@YAPAUtm@@PA_J@Z=__localtime64")
 
-#include "float.h"
-#include "io.h"
+// LIBRARY: STRONGHOLDCRUSADER 0x0057F622
+// _time64
+#pragma comment(linker, "/alternatename:?__time64@OS@OpenSHC@@YA_JPA_J@Z=__time64")
 
-// NOTE: Activating them in DLL mode currently results in heap corruption
+// LIBRARY: STRONGHOLDCRUSADER 0x0057F660
+// memset
+#pragma comment(linker, "/alternatename:?_memset@OS@OpenSHC@@YAPAXPAXHI@Z=_memset")
 
-namespace OpenSHC {
-namespace OS {
+// LIBRARY: STRONGHOLDCRUSADER 0x0057F6DA
+// sprintf
+#pragma comment(linker, "/alternatename:?_sprintf@OS@OpenSHC@@YAHPADPBDZZ=_sprintf")
 
-    // Very likely just default function call, using time64_t and localtime64 behind
-    // STUB: STRONGHOLDCRUSADER 0x0057F5FE
-    tm* _localtime(time_t* _Time) { return localtime(_Time); }
+// LIBRARY: STRONGHOLDCRUSADER 0x0057F8EE
+// _stricmp
+#pragma comment(linker, "/alternatename:?__stricmp@OS@OpenSHC@@YAHPBD0@Z=__stricmp")
 
-    // STUB: STRONGHOLDCRUSADER 0x0057F622
-    __time64_t __time64(__time64_t* _Time) { return _time64(_Time); }
+// LIBRARY: STRONGHOLDCRUSADER 0x0057FA62
+// atexit
+#pragma comment(linker, "/alternatename:?_atexit@OS@OpenSHC@@YAHP6AXXZ@Z=_atexit")
 
-    // STUB: STRONGHOLDCRUSADER 0x0057F660
-    void* _memset(void* _Dst, int _Val, size_t _Size) { return memset(_Dst, _Val, _Size); }
+// free(); operator delete jumps to it
+// LIBRARY: STRONGHOLDCRUSADER 0x0057FA74
+// free
+#pragma comment(linker, "/alternatename:?_free_base@OS@OpenSHC@@YAXPAX@Z=_free")
 
-    // STUB: STRONGHOLDCRUSADER 0x0057F6DA
-    int _sprintf(char* _Dest, char const* _Format, ...)
-    {
-        // needed for proxy
-        va_list args;
-        va_start(args, _Format);
-        int result = vsprintf(_Dest, _Format, args);
-        va_end(args);
-        return result;
-    }
+// LIBRARY: STRONGHOLDCRUSADER 0x0057FC19
+// tolower
+#pragma comment(linker, "/alternatename:?__tolower@OS@OpenSHC@@YAHH@Z=_tolower")
 
-    // STUB: STRONGHOLDCRUSADER 0x0057F8EE
-    int __stricmp(char const* _Str1, char const* _Str2) { return _stricmp(_Str1, _Str2); }
+// LIBRARY: STRONGHOLDCRUSADER 0x0057FCB2
+// fclose
+#pragma comment(linker, "/alternatename:?_fclose@OS@OpenSHC@@YAHPAU_iobuf@@@Z=_fclose")
 
-    // STUB: STRONGHOLDCRUSADER 0x0057FA62
-    int _atexit(_atexit_t* param_1) { return atexit(param_1); }
+// LIBRARY: STRONGHOLDCRUSADER 0x0057FFCA
+// fread
+#pragma comment(linker, "/alternatename:?_fread@OS@OpenSHC@@YAIPAXIIPAU_iobuf@@@Z=_fread")
 
-    // This seems to be the games main free function
-    // STUB: STRONGHOLDCRUSADER 0x0057FA74
-    void _free_base(void* _Memory) { free(_Memory); }
+// LIBRARY: STRONGHOLDCRUSADER 0x00580034
+// malloc
+#pragma comment(linker, "/alternatename:?_malloc@OS@OpenSHC@@YAPAXI@Z=_malloc")
 
-    // STUB: STRONGHOLDCRUSADER 0x0057FC19
-    int __tolower(int _C) { return tolower(_C); };
+// LIBRARY: STRONGHOLDCRUSADER 0x0058028F
+// ftell
+#pragma comment(linker, "/alternatename:?_ftell@OS@OpenSHC@@YAJPAU_iobuf@@@Z=_ftell")
 
-    // STUB: STRONGHOLDCRUSADER 0x0057FCB2
-    int _fclose(FILE* _File) { return fclose(_File); }
+// LIBRARY: STRONGHOLDCRUSADER 0x00580384
+// fseek
+#pragma comment(linker, "/alternatename:?_fseek@OS@OpenSHC@@YAHPAU_iobuf@@JK@Z=_fseek")
 
-    // STUB: STRONGHOLDCRUSADER 0x0057FFCA
-    size_t _fread(void* dstBuffer, size_t elSize, size_t count, FILE* file)
-    {
-        return fread(dstBuffer, elSize, count, file);
-    }
+// LIBRARY: STRONGHOLDCRUSADER 0x005804CD
+// fopen
+#pragma comment(linker, "/alternatename:?_fopen@OS@OpenSHC@@YAPAU_iobuf@@PBD0@Z=_fopen")
 
-    // STUB: STRONGHOLDCRUSADER 0x00580034
-    void* _malloc(size_t _Size) { return malloc(_Size); }
+// LIBRARY: STRONGHOLDCRUSADER 0x00580577
+// _vswprintf
+#pragma comment(linker, "/alternatename:?__vswprintf@OS@OpenSHC@@YAHPA_W0PAD@Z=__vswprintf")
 
-    // STUB: STRONGHOLDCRUSADER 0x0058028F
-    long _ftell(FILE* _File) { return ftell(_File); }
+// LIBRARY: STRONGHOLDCRUSADER 0x00580735
+// fgetwc
+#pragma comment(linker, "/alternatename:?_fgetwc@OS@OpenSHC@@YAGPAU_iobuf@@@Z=_fgetwc")
 
-    // STUB: STRONGHOLDCRUSADER 0x00580384
-    int _fseek(FILE* _File, long _Offset, DWORD _Origin) { return fseek(_File, _Offset, _Origin); }
+// LIBRARY: STRONGHOLDCRUSADER 0x005807A8
+// fwprintf
+#pragma comment(linker, "/alternatename:?_fwprintf@OS@OpenSHC@@YAHPAU_iobuf@@PB_WZZ=_fwprintf")
 
-    // STUB: STRONGHOLDCRUSADER 0x005804CD
-    FILE* _fopen(char const* _Filename, char const* _Mode) { return fopen(_Filename, _Mode); }
+// LIBRARY: STRONGHOLDCRUSADER 0x0058099B
+// fwrite
+#pragma comment(linker, "/alternatename:?_fwrite@OS@OpenSHC@@YAIPAXIIPAU_iobuf@@@Z=_fwrite")
 
-    // STUB: STRONGHOLDCRUSADER 0x00580577
-    int __vswprintf(wchar_t* _Dest, wchar_t* _Format, va_list _Args) { return _vswprintf(_Dest, _Format, _Args); }
+// LIBRARY: STRONGHOLDCRUSADER 0x00580B69
+// _wcsicmp
+#pragma comment(linker, "/alternatename:?__wcsicmp@OS@OpenSHC@@YAHPB_W0@Z=__wcsicmp")
 
-    // STUB: STRONGHOLDCRUSADER 0x00580735
-    wint_t _fgetwc(FILE* _File) { return fgetwc(_File); }
+// _wtol(), which _wtoi() below jumps to; the game calls only _wtoi()
+// LIBRARY: STRONGHOLDCRUSADER 0x00580BFA
+// _wtol
 
-    // STUB: STRONGHOLDCRUSADER 0x0058099B
-    size_t _fwrite(void* _Str, size_t _Size, size_t _Count, FILE* _File) { return fwrite(_Str, _Size, _Count, _File); }
+// _wtoi()
+// LIBRARY: STRONGHOLDCRUSADER 0x00580C0B
+// _wtoi
+#pragma comment(linker, "/alternatename:?__wtol@OS@OpenSHC@@YAJPB_W@Z=__wtoi")
 
-    // STUB: STRONGHOLDCRUSADER 0x00580B69
-    int __wcsicmp(wchar_t const* _Str1, wchar_t const* _Str2) { return _wcsicmp(_Str1, _Str2); }
+// operator delete, which jumps to free()
+// LIBRARY: STRONGHOLDCRUSADER 0x00580DC1 SYMBOL
+// ??3@YAXPAX@Z
+#pragma comment(linker, "/alternatename:?_free@OS@OpenSHC@@YAXPAX@Z=??3@YAXPAX@Z")
 
-    // Only jumps to _free in game version
-    // STUB: STRONGHOLDCRUSADER 0x00580DC1
-    void _free(void* _Memory) { free(_Memory); }
+// LIBRARY: STRONGHOLDCRUSADER 0x00580DC6
+// memcpy_s
+#pragma comment(linker, "/alternatename:?_memcpy_s@OS@OpenSHC@@YAHPAXI0I@Z=_memcpy_s")
 
-    // STUB: STRONGHOLDCRUSADER 0x00580DC6
-    errno_t _memcpy_s(void* _Dst, rsize_t _DstSize, void* _Src, rsize_t _MaxCount)
-    {
-        return memcpy_s(_Dst, _DstSize, _Src, _MaxCount);
-    }
+// operator delete[], which jumps to operator delete
+// LIBRARY: STRONGHOLDCRUSADER 0x00580E9C SYMBOL
+// ??_V@YAXPAX@Z
+#pragma comment(linker, "/alternatename:?_free_cpp@OS@OpenSHC@@YAXPAX@Z=??_V@YAXPAX@Z")
 
-    // Only jumps to _free
-    // STUB: STRONGHOLDCRUSADER 0x00580E9C
-    void _free_cpp(void* _Memory) { free(_Memory); }
+// LIBRARY: STRONGHOLDCRUSADER 0x00580F38
+// _close
+#pragma comment(linker, "/alternatename:?_ucrt_close@OS@OpenSHC@@YAHH@Z=__close")
 
-    // STUB: STRONGHOLDCRUSADER 0x00580F38
-    int _ucrt_close(int fileDescriptor) { return _close(fileDescriptor); }
+// LIBRARY: STRONGHOLDCRUSADER 0x005815C6
+// _read
+#pragma comment(linker, "/alternatename:?_ucrt_read@OS@OpenSHC@@YAHHPAXI@Z=__read")
 
-    // STUB: STRONGHOLDCRUSADER 0x005815C6
-    int _ucrt_read(int fileDescriptor, void* destination, size_t size)
-    {
-        return _read(fileDescriptor, destination, size);
-    }
+// io.h's C++ overload _open(char const*, int, int)
+// LIBRARY: STRONGHOLDCRUSADER 0x005816C3
+// _open(char const *, int, int)
+#pragma comment(linker, "/alternatename:?_ucrt_open@OS@OpenSHC@@YAHPBDHH@Z=?_open@@YAHPBDHH@Z")
 
-    // STUB: STRONGHOLDCRUSADER 0x005816C3
-    int _ucrt_open(char const* _Filename, int _OpenFlag, int _PMode) { return _open(_Filename, _OpenFlag, _PMode); }
+// LIBRARY: STRONGHOLDCRUSADER 0x005816EE
+// srand
+#pragma comment(linker, "/alternatename:?_srand@OS@OpenSHC@@YAXK@Z=_srand")
 
-    // STUB: STRONGHOLDCRUSADER 0x005816EE
-    void _srand(ulong param_1) { srand(param_1); }
+// LIBRARY: STRONGHOLDCRUSADER 0x005816FB
+// rand
+#pragma comment(linker, "/alternatename:?_rand@OS@OpenSHC@@YAHXZ=_rand")
 
-    // STUB: STRONGHOLDCRUSADER 0x005816FB
-    int _rand() { return rand(); }
+// LIBRARY: STRONGHOLDCRUSADER 0x005818EB
+// _strlwr
+#pragma comment(linker, "/alternatename:?__strlwr@OS@OpenSHC@@YAPADPAD@Z=__strlwr")
 
-    // STUB: STRONGHOLDCRUSADER 0x005818EB
-    char* __strlwr(char* string) { return _strlwr(string); }
+// LIBRARY: STRONGHOLDCRUSADER 0x00581F6F
+// _write
+#pragma comment(linker, "/alternatename:?_ucrt_write@OS@OpenSHC@@YAHHPBXI@Z=__write")
 
-    // STUB: STRONGHOLDCRUSADER 0x00581F6F
-    int _ucrt_write(int fileDescriptor, void const* src, uint size) { return _write(fileDescriptor, src, size); }
+// LIBRARY: STRONGHOLDCRUSADER 0x00582050
+// memcpy
+#pragma comment(linker, "/alternatename:?_memcpy@OS@OpenSHC@@YAPAXPAX0I@Z=_memcpy")
 
-    // STUB: STRONGHOLDCRUSADER 0x00582050
-    void* _memcpy(void* _Dst, void* _Src, size_t _Size) { return memcpy(_Dst, _Src, _Size); }
+// LIBRARY: STRONGHOLDCRUSADER 0x005824CD
+// toupper
+#pragma comment(linker, "/alternatename:?__toupper@OS@OpenSHC@@YAHH@Z=_toupper")
 
-    // STUB: STRONGHOLDCRUSADER 0x005824CD
-    int __toupper(int _C) { return toupper(_C); }
+// LIBRARY: STRONGHOLDCRUSADER 0x005826FB
+// _tell
+#pragma comment(linker, "/alternatename:?_ucrt_tell@OS@OpenSHC@@YAHH@Z=__tell")
 
-    // STUB: STRONGHOLDCRUSADER 0x005826FB
-    int _ucrt_tell(int handle) { return _tell(handle); }
+// LIBRARY: STRONGHOLDCRUSADER 0x0058277E
+// _lseek
+#pragma comment(linker, "/alternatename:?_ucrt_lseek@OS@OpenSHC@@YAHHJK@Z=__lseek")
 
-    // STUB: STRONGHOLDCRUSADER 0x0058277E
-    int _ucrt_lseek(int fileDescriptor, long lDistanceToMove, DWORD moveMethod)
-    {
-        return _lseek(fileDescriptor, lDistanceToMove, moveMethod);
-    }
+// LIBRARY: STRONGHOLDCRUSADER 0x005835BB
+// _strnicmp
+#pragma comment(linker, "/alternatename:?__strnicmp@OS@OpenSHC@@YAHPBD0I@Z=__strnicmp")
 
-    // STUB: STRONGHOLDCRUSADER 0x005835BB
-    int __strnicmp(char const* _Str1, char const* _Str2, size_t _MaxCount)
-    {
-        return _strnicmp(_Str1, _Str2, _MaxCount);
-    }
+// LIBRARY: STRONGHOLDCRUSADER 0x00583760
+// memmove
+#pragma comment(linker, "/alternatename:?_memmove@OS@OpenSHC@@YAPAXPAX0I@Z=_memmove")
 
-    // STUB: STRONGHOLDCRUSADER 0x00583760
-    void* _memmove(void* _Dst, void* _Src, size_t _Size) { return memmove(_Dst, _Src, _Size); }
-
-    // STUB: STRONGHOLDCRUSADER 0x00583D55
-    void _exit(int _Code) { exit(_Code); }
-
-    // STUB: STRONGHOLDCRUSADER 0x005807A8
-    int _fwprintf(FILE* stream, wchar_t const* format, ...)
-    {
-        // needed for proxy
-        va_list args;
-        va_start(args, format);
-        int result = vfwprintf(stream, format, args);
-        va_end(args);
-        return result;
-    }
-
-    // STUB: STRONGHOLDCRUSADER 0x00580C0B
-    long __wtol(wchar_t const* str) { return _wtol(str); }
-
-}
-}
+// LIBRARY: STRONGHOLDCRUSADER 0x00583D55
+// exit
+#pragma comment(linker, "/alternatename:?_exit@OS@OpenSHC@@YAXH@Z=_exit")
