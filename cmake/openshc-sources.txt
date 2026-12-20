@@ -1128,7 +1128,7 @@ src/OpenSHC/Game/GameCore/isGameHaltingMenuOpen.cpp
 src/OpenSHC/Game/GameCore/recomputeTrailMissionStartDates.cpp
 src/OpenSHC/IO/ResourceManager/loadMapMetaByID.cpp
 src/OpenSHC/IO/ResourceManager/getChecksumOfMapByName.cpp
-src/OpenSHC/IO/ResourceManager/mapNames.cpp
+src/OpenSHC/IO/ResourceManager/mapNames_getLoadedMapNameForIndex.cpp
 src/OpenSHC/IO/ResourceManager/getFileNameOfCurrentActiveResource.cpp
 src/OpenSHC/IO/ResourceManager/loadConfigPathTxt.cpp
 src/OpenSHC/IO/ResourceManager/doesFileExist.cpp
@@ -1208,6 +1208,7 @@ src/OpenSHC/Game/GameCore/incrementMission.cpp
 src/OpenSHC/Game/GameCore/exitToScenarioDescriptionMenu.cpp
 src/OpenSHC/Game/GameCore/hideOrUnhideUI.cpp
 src/OpenSHC/IO/ResourceManager/Constructor_ResourceManager.cpp
+src/OpenSHC/IO/ResourceManager/mapNames_syncLoadedMapNames.cpp
 src/OpenSHC/IO/ResourceManager/swapMapDataWithNextMap.cpp
 src/OpenSHC/IO/ResourceManager/replaceMapNameWith.cpp
 src/OpenSHC/IO/ResourceManager/getCurrentResourceBaseName.cpp
@@ -1267,6 +1268,7 @@ src/OpenSHC/IO/ResourceManager/discoverMapFiles.cpp
 src/OpenSHC/IO/ResourceManager/resolveResourceFileName.cpp
 src/OpenSHC/IO/BitMapState/loadFacesBMP.cpp
 src/OpenSHC/IO/ResourceManager/loadMapHeaders.cpp
+src/OpenSHC/IO/ResourceManager/mapNames_filterMapsIfMapLock.cpp
 src/OpenSHC/UI/Drawing/WindowAndDirectDraw/takeScreenshot.cpp
 src/OpenSHC/Audio/mss/SoundSystem/endSoundStream.cpp
 src/OpenSHC/Audio/mss/SoundSystem/isSampleOrStreamPlaying.cpp
