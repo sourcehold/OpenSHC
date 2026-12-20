@@ -890,7 +890,6 @@ src/OpenSHC/Game/GameStateStructures/processSingleTimeTick.cpp
 src/OpenSHC/Game/GameStateStructures/processGameTick.cpp
 src/OpenSHC/Global/PrintToDestination.cpp
 src/OpenSHC/Text/TextEditorState/setHelpWindowBounds.cpp
-src/OpenSHC/Text/TextEditorState/Constructor_TextEditorState.cpp
 src/OpenSHC/UI/Drawing/AlphaAndButtonSurface/Destructor_AlphaAndButtonSurface.cpp
 src/OpenSHC/Text/TextEditorState/resetHelpStateFields.cpp
 src/OpenSHC/Text/TextEditorState/findHelpSectionIndexByName.cpp
@@ -917,6 +916,7 @@ src/OpenSHC/UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_Scrollbar.c
 src/OpenSHC/UI/MenuItems/TextEditor/MenuItemRenderFunction_TextEditor_Scrollbar.cpp
 src/OpenSHC/Text/TextEditorState/helpToken.cpp
 src/OpenSHC/UI/MenuItems/DisplayScenarioHelpText/MenuItemRenderFunction_DisplayScenarioHelpText_BackButton.cpp
+src/OpenSHC/Text/TextEditorState/Constructor_TextEditorState.cpp
 src/OpenSHC/Text/TextEditorState/closeHelpDialogAndReturnToMenu.cpp
 src/OpenSHC/Text/TextEditorState/readCrusaderHelpHlp.cpp
 src/OpenSHC/Text/TextEditorState/loadAndParseHelpFile.cpp
@@ -1085,31 +1085,9 @@ src/OpenSHC/Text/FontSizeClass/getWordStartingFromPos.cpp
 src/OpenSHC/Text/FontSizeClass/wrapTextIntoLines.cpp
 src/OpenSHC/Text/FontSizeClass/getCharAdvanceWidth.cpp
 src/OpenSHC/Text/TextManager/setupFontSizeClassObjects.cpp
-src/OpenSHC/AI/AICState/Constructor_AICState.cpp
-src/OpenSHC/AI/AIVState/Constructor_AIVState.cpp
 src/OpenSHC/Audio/mss/SoundSystem/Destructor_SoundSystem.cpp
 src/OpenSHC/Global/DoNothing.cpp
-src/OpenSHC/IO/BitMapState/Constructor_BitMapState.cpp
-src/OpenSHC/IO/DecoderState/Constructor_DecoderState.cpp
-src/OpenSHC/IO/FilePackager/Constructor_FilePackager.cpp
-src/OpenSHC/IO/ResourceManager/Constructor_ResourceManager.cpp
-src/OpenSHC/Input/MouseState/Constructor_MouseState.cpp
-src/OpenSHC/Map/LandscapeState/Constructor_LandscapeState.cpp
-src/OpenSHC/Map/Navigation/PathFindingState/Constructor_PathFindingState.cpp
-src/OpenSHC/Map/TileMapState/Constructor_TileMapState.cpp
-src/OpenSHC/Map/Units/TribesState/Constructor_TribesState.cpp
-src/OpenSHC/Map/Units/TroopValueState/Constructor_TroopValueState.cpp
-src/OpenSHC/Map/Units/UnitsState/Constructor_UnitsState.cpp
-src/OpenSHC/Map/WildlifeState/Constructor_WildlifeState.cpp
-src/OpenSHC/Random/RNG/Constructor_RNG.cpp
-src/OpenSHC/Rendering/ViewportRenderState/ViewportRenderState.cpp
-src/OpenSHC/Synchrony/GameSynchronyState/Constructor_GameSynchronyState.cpp
 src/OpenSHC/UI/MenuHandlerState/Destructor_MenuHandlerState.cpp
-src/OpenSHC/UI/MenuModalComposition/Constructor_MenuModalComposition.cpp
-src/OpenSHC/UI/MenuTextInputState/Constructor_MenuTextInputState.cpp
-src/OpenSHC/UI/MenuView/Constructor_MenuView.cpp
-src/OpenSHC/UI/MinimapViewState/Constructor_MinimapViewState.cpp
-src/OpenSHC/Util/Timing/Stopwatch/Constructor_Stopwatch.cpp
 src/OpenSHC/Text/TextManager/setTextClipRange.cpp
 src/OpenSHC/Text/TextManager/resetTextClipRange.cpp
 src/OpenSHC/Text/TextManager/trimText.cpp
@@ -1158,6 +1136,7 @@ src/OpenSHC/IO/ResourceManager/setGfxFileFilter.cpp
 src/OpenSHC/IO/ResourceManager/setHelpFileFilter.cpp
 src/OpenSHC/IO/ResourceManager/setSoundFileFilter.cpp
 src/OpenSHC/IO/ResourceManager/getSimpleFirst1024ByteSumOfFile.cpp
+src/OpenSHC/IO/BitMapState/Constructor_BitMapState.cpp
 src/OpenSHC/IO/BitMapState/readBitmapFace.cpp
 src/OpenSHC/IO/BitMapState/blitBitmap24BitToSurface565.cpp
 src/OpenSHC/IO/BitMapState/blitPalettedBitmapToSurface565.cpp
@@ -1171,11 +1150,14 @@ src/OpenSHC/Map/Navigation/DirectionAlgorithmState/getMouseVectorLengthBasedOnDi
 src/OpenSHC/Map/Navigation/DirectionAlgorithmState/computeHash.cpp
 src/OpenSHC/Map/Navigation/DirectionAlgorithmState/computeMaskedBitAccumulator.cpp
 src/OpenSHC/Map/Navigation/DirectionAlgorithmState/rotateByteLeft.cpp
+src/OpenSHC/Util/Timing/Stopwatch/Constructor_Stopwatch.cpp
 src/OpenSHC/Util/Timing/Stopwatch/start.cpp
 src/OpenSHC/Util/Timing/Stopwatch/stop.cpp
 src/OpenSHC/Util/Timing/TicksStartCounter.cpp
 src/OpenSHC/Util/Timing/TicksSinceCounterStart.cpp
+src/OpenSHC/IO/FilePackager/Constructor_FilePackager.cpp
 src/OpenSHC/IO/FilePackager/copyFromOldToNewMapDirectory.cpp
+src/OpenSHC/IO/DecoderState/Constructor_DecoderState.cpp
 src/OpenSHC/IO/DecoderState/compressRLE.cpp
 src/OpenSHC/IO/DecoderState/decompressRLE.cpp
 src/OpenSHC/IO/DecoderBuffer/ReadBufferAndComputeHash.cpp
@@ -1195,6 +1177,7 @@ src/OpenSHC/UI/Drawing/WindowAndDirectDraw/bltMapGameSurfaceToScreenMenuSurface.
 src/OpenSHC/UI/Drawing/WindowAndDirectDraw/bltMapGameSurfaceToScreen.cpp
 src/OpenSHC/UI/Drawing/WindowAndDirectDraw/bltScreenMenuSurfaceToScreen.cpp
 src/OpenSHC/UI/Drawing/WindowAndDirectDraw/reinitWindow.cpp
+src/OpenSHC/Input/MouseState/Constructor_MouseState.cpp
 src/OpenSHC/Input/MouseState/loadAndSetCursor.cpp
 src/OpenSHC/Input/MouseState/extendSelectionBoxToMouse.cpp
 src/OpenSHC/Input/MouseState/updateRightDragCameraControl.cpp
@@ -1216,11 +1199,13 @@ src/OpenSHC/Text/FontSizeClass/getWideCharWidth.cpp
 src/OpenSHC/Text/TextManager/computeTextWidth.cpp
 src/OpenSHC/Text/TextManager/computeNumberTextWidth.cpp
 src/OpenSHC/Audio/MissingResourceState/playResourceLackSFX.cpp
+src/OpenSHC/Random/RNG/Constructor_RNG.cpp
 src/OpenSHC/Game/GameCore/incrementMissionProgress.cpp
 src/OpenSHC/Game/GameCore/switchToScenarioDescriptionMenuView.cpp
 src/OpenSHC/Game/GameCore/incrementMission.cpp
 src/OpenSHC/Game/GameCore/exitToScenarioDescriptionMenu.cpp
 src/OpenSHC/Game/GameCore/hideOrUnhideUI.cpp
+src/OpenSHC/IO/ResourceManager/Constructor_ResourceManager.cpp
 src/OpenSHC/IO/ResourceManager/swapMapDataWithNextMap.cpp
 src/OpenSHC/IO/ResourceManager/replaceMapNameWith.cpp
 src/OpenSHC/IO/ResourceManager/getCurrentResourceBaseName.cpp
@@ -1527,6 +1512,7 @@ src/OpenSHC/Synchrony/Commands/ResyncAIZone.cpp
 src/OpenSHC/Synchrony/GameSynchronyState/compareGameVersions.cpp
 src/OpenSHC/UI/MenuItems/FindingNetworkSessions/MenuItemActionHandler_FindingNetworkSessions_EnumerateDPlaySessions.cpp
 src/OpenSHC/Synchrony/GameSynchronyState/initializeMultiplayerLobby.cpp
+src/OpenSHC/Synchrony/GameSynchronyState/Constructor_GameSynchronyState.cpp
 src/OpenSHC/Synchrony/GameSynchronyState/initMultiplayerLobbyState.cpp
 src/OpenSHC/Synchrony/GameSynchronyState/queueSynchronizedAutosaveProtocol.cpp
 src/OpenSHC/Synchrony/GameSynchronyState/sendPeriodicSyncMessages.cpp
@@ -1555,6 +1541,7 @@ src/OpenSHC/UI/MenuItems/ChooseNetworkServiceProvider/MenuItemActionHandler_Choo
 src/OpenSHC/UI/MenuItems/FindingNetworkSessions/MenuItemActionHandler_FindingNetworkSessions_Buttons.cpp
 src/OpenSHC/Synchrony/GameSynchronyState/handleCommandLineArguments.cpp
 src/OpenSHC/UI/MenuItems/WaitingForHost/MenuItemActionHandler_WaitingForHost_ConnectToLobby.cpp
+src/OpenSHC/UI/MenuTextInputState/Constructor_MenuTextInputState.cpp
 src/OpenSHC/UI/MenuTextInputState/activateModalDialogAndClearText.cpp
 src/OpenSHC/UI/MenuTextInputState/clearPreviousModalDialogs.cpp
 src/OpenSHC/UI/MenuTextInputState/clearAnyOtherModalDialogs.cpp
@@ -1735,10 +1722,12 @@ src/OpenSHC/Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp
 src/OpenSHC/Map/Navigation/PathFindingState/clearAllClimbData.cpp
 src/OpenSHC/Map/Navigation/PathFindingState/createClimbData.cpp
 src/OpenSHC/Map/Navigation/PathFindingState/updateClimbData.cpp
+src/OpenSHC/Map/Navigation/PathFindingState/Constructor_PathFindingState.cpp
 src/OpenSHC/Map/Navigation/PathFindingState/traceAndCommitPathPlan.cpp
 src/OpenSHC/Map/Navigation/PathFindingState/doPathfinding.cpp
 src/OpenSHC/Map/Navigation/PathFindingState/retraceAndCommitPathPlan.cpp
 src/OpenSHC/UI/MenuModal/Constructor_MenuModal.cpp
+src/OpenSHC/UI/MenuModalComposition/Constructor_MenuModalComposition.cpp
 src/OpenSHC/UI/MenuModalComposition/loadAllMenuElementsOfMenuModals.cpp
 src/OpenSHC/UI/MenuModalComposition/findModalMenu.cpp
 src/OpenSHC/UI/MenuModalComposition/activateModalDialog.cpp
@@ -1855,6 +1844,7 @@ src/OpenSHC/UI/DisplayElements/RenderPlayerNotRespondingDisplayElement.cpp
 src/OpenSHC/UI/MenuModalComposition/renderModalDialogOnceToScreen.cpp
 src/OpenSHC/Global/ViewportBasedTileNumber.cpp
 src/OpenSHC/Global/WindowMsgProcessingFunc.cpp
+src/OpenSHC/UI/MinimapViewState/Constructor_MinimapViewState.cpp
 src/OpenSHC/UI/MinimapViewState/scrollViewportToMinimapClick.cpp
 src/OpenSHC/UI/MinimapViewState/convertMinimapClickToTileXY.cpp
 src/OpenSHC/UI/MinimapViewState/renderMinimapPreview.cpp
@@ -2168,6 +2158,7 @@ src/OpenSHC/AI/AICState/updateAIStrengthState.cpp
 src/OpenSHC/AI/AICState/computeNervousness.cpp
 src/OpenSHC/AI/AICState/determineAIPlayerHelp.cpp
 src/OpenSHC/AI/AICState/determineAIPlayerAttackRequestResponse.cpp
+src/OpenSHC/AI/AICState/Constructor_AICState.cpp
 src/OpenSHC/AI/AICState/makeOutpostTribesAttack.cpp
 src/OpenSHC/AI/AICState/buyRequiredGoods.cpp
 src/OpenSHC/AI/AICState/aiRecruitUnits.cpp
@@ -2294,6 +2285,7 @@ src/OpenSHC/UI/MenuViews/MissionFinishedTransition/MenuView_MissionFinishedTrans
 src/OpenSHC/UI/MenuViews/Unknown26/MenuView_ScriptedSequence_DoInitial.cpp
 src/OpenSHC/UI/MenuViews/Unknown26/MenuView_ScriptedSequence_DoEveryFrame.cpp
 src/OpenSHC/UI/MenuViews/CrusadeEndscreen/MenuView_CrusadeEndscreen_DoEveryFrame.cpp
+src/OpenSHC/Rendering/ViewportRenderState/ViewportRenderState.cpp
 src/OpenSHC/Rendering/ViewportRenderState/setTileSystemMemoryLookupArrays.cpp
 src/OpenSHC/Rendering/ViewportRenderState/tweakValidTilesToExcludeMapBorders.cpp
 src/OpenSHC/Rendering/ViewportRenderState/resetBatchedRender.cpp
@@ -2359,6 +2351,7 @@ src/OpenSHC/AI/AIVState/aiPlaceIronMine.cpp
 src/OpenSHC/AI/AIVState/aiPlaceQuarryAndOxtether.cpp
 src/OpenSHC/AI/AIVState/executeDefaultCastleAIV.cpp
 src/OpenSHC/AI/AIVState/recomputeHeatmaps.cpp
+src/OpenSHC/AI/AIVState/Constructor_AIVState.cpp
 src/OpenSHC/AI/AIVState/selectBestAIVwithRandomStart.cpp
 src/OpenSHC/AI/AIVState/tryPlaceAIVAndReturnFitPercentage.cpp
 src/OpenSHC/AI/AIVState/aiDecideOnNewBuildings.cpp
@@ -2415,10 +2408,12 @@ src/OpenSHC/Map/Trees/VersionUpgradeFixFruitTreeOriginsAndSpacing.cpp
 src/OpenSHC/Map/Rocks/VersionUpgradeRemoveOrphanedRocks.cpp
 src/OpenSHC/Map/Trees/VersionUpgradeOfCertainTypes.cpp
 src/OpenSHC/Map/Rocks/VersionUpgradeClearRocks2000To3999.cpp
+src/OpenSHC/Map/LandscapeState/Constructor_LandscapeState.cpp
 src/OpenSHC/Map/LandscapeState/updateTreeStage.cpp
 src/OpenSHC/Map/LandscapeState/findTree.cpp
 src/OpenSHC/Map/LandscapeState/upgradeTreesAndRocksForMapVersion.cpp
 src/OpenSHC/Map/LandscapeState/updateTrees.cpp
+src/OpenSHC/UI/MenuView/Constructor_MenuView.cpp
 src/OpenSHC/UI/MenuView/Constructor_MenuView_Reduced.cpp
 src/OpenSHC/UI/MenuViews/RenderNoViewsFoundWarning.cpp
 src/OpenSHC/UI/Menu/Constructor_Menu.cpp
@@ -2645,6 +2640,7 @@ src/OpenSHC/Map/TileMapState/placeApplefarm.cpp
 src/OpenSHC/Map/TileMapState/clearBuildingFromTerrain.cpp
 src/OpenSHC/Map/TileMapState/createWaterForDrawBridge.cpp
 src/OpenSHC/Map/TileMapState/placeTree.cpp
+src/OpenSHC/Map/TileMapState/Constructor_TileMapState.cpp
 src/OpenSHC/Map/TileMapState/prepareAreaForBuildingPlacement.cpp
 src/OpenSHC/Map/TileMapState/placeBuilding.cpp
 src/OpenSHC/Map/TileMapState/processDamageToBuilding.cpp
@@ -2731,6 +2727,7 @@ src/OpenSHC/Map/Units/TroopValueState/decideAndExecuteTribeAttackAction.cpp
 src/OpenSHC/Map/Units/TroopValueState/moveTribeToNearbyGatehouse.cpp
 src/OpenSHC/Map/Units/TroopValueState/moveTowardsParticularUnits.cpp
 src/OpenSHC/Map/Units/TroopValueState/decayTileMap1104Slice.cpp
+src/OpenSHC/Map/Units/TroopValueState/Constructor_TroopValueState.cpp
 src/OpenSHC/Map/Units/TroopValueState/advanceAttackWaveStaging.cpp
 src/OpenSHC/Map/Units/TroopValueState/updateActiveAttackWaveState.cpp
 src/OpenSHC/Map/Units/TroopValueState/updateTribeBehaviorBasedOnBehaviorType.cpp
@@ -2751,6 +2748,7 @@ src/OpenSHC/Map/Units/TroopValueState/updateInProgressAttackWave.cpp
 src/OpenSHC/Map/Units/TroopValueState/executeAttackWaveTargetAssignment.cpp
 src/OpenSHC/Map/Units/TroopValueState/executeDelayedAttackWaveTargetAssignment.cpp
 src/OpenSHC/Map/Units/TroopValueState/aiControlNonSkirmishUnitMovement.cpp
+src/OpenSHC/Map/Units/TribesState/Constructor_TribesState.cpp
 src/OpenSHC/Map/Units/TribesState/clearAllTribes.cpp
 src/OpenSHC/Map/Units/TribesState/reassignActiveTribesOwner.cpp
 src/OpenSHC/Map/Units/TribesState/swapTribeOwnership.cpp
@@ -2877,6 +2875,7 @@ src/OpenSHC/Map/WildlifeState/isAttackStagingCandidateCell.cpp
 src/OpenSHC/Map/WildlifeState/floodFillZoneProximityFromCell.cpp
 src/OpenSHC/Map/WildlifeState/floodFillCasDisFromSignpost.cpp
 src/OpenSHC/Map/WildlifeState/getDistanceFromAttackSignpostToZoneProximity.cpp
+src/OpenSHC/Map/WildlifeState/Constructor_WildlifeState.cpp
 src/OpenSHC/Map/WildlifeState/updateWildlife.cpp
 src/OpenSHC/Map/WildlifeState/updateSection1034Info.cpp
 src/OpenSHC/Map/WildlifeState/updateNofFpoints.cpp
@@ -3063,6 +3062,7 @@ src/OpenSHC/Map/Units/UpgradeMapUnitsTo_154.cpp
 src/OpenSHC/Map/Units/UpgradeMapUnitsTo_155.cpp
 src/OpenSHC/Map/Units/VersionUpgradeMapUnitsLordHealthTo_169.cpp
 src/OpenSHC/Map/Units/UpgradeMapUnitsTo_170.cpp
+src/OpenSHC/Map/Units/UnitsState/Constructor_UnitsState.cpp
 src/OpenSHC/Map/Units/UnitsState/setUnitValues.cpp
 src/OpenSHC/Map/Units/UnitsState/commitPendingUnitPosition.cpp
 src/OpenSHC/Map/Units/UnitsState/setupUnitSharingCurrentTilePosition.cpp
