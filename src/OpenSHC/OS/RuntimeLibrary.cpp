@@ -26,6 +26,10 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x0057CFAE SYMBOL
 // _DirectPlayCreate@12
 
+// pklib: the original's was built by an older compiler, so the code differs from ours (dependencies/pklib, built by
+// Visual C++ 2005). It loads a byte with xor ecx, ecx / mov cl, [edx] where ours has movzx, counts with inc/dec, and
+// keeps a copy of size for size-- != 0. It also has each file's functions in definition order (implode right after
+// crc32_pklib), where Visual C++ 2005 puts the static functions implode calls in front of it.
 // crc32.c.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057CFC0 SYMBOL
 // _crc32_pklib
