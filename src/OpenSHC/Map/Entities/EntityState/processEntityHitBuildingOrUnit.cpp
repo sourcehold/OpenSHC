@@ -461,15 +461,14 @@ namespace Map {
                         }
                         int const building = DAT_TileMapState.BuildingLayer[tile];
                         if (building != 0) {
-                            if (DAT_GameState.mapAndTime.playerTeams[DAT_BuildingsState.buildings[building].owner]
-                                == DAT_GameState.mapAndTime.playerTeams[this->entityArray[entityID].owner]) {
+                            if (DAT_GameState.isSameTeam(
+                                    DAT_BuildingsState.buildings[building].owner, this->entityArray[entityID].owner)) {
                                 damage = 0;
                                 collateral = 0;
                             }
                         } else if ((flags & LogicHelpers::L_WALL_OR_GATEHOUSE)
-                            && DAT_GameState.mapAndTime.playerTeams[this->entityArray[entityID].owner]
-                                == DAT_GameState.mapAndTime
-                                    .playerTeams[(DAT_TileMapState.WallOwnerLayer[tile] & 7) + 1]) {
+                            && DAT_GameState.isSameTeam(
+                                this->entityArray[entityID].owner, (DAT_TileMapState.WallOwnerLayer[tile] & 7) + 1)) {
                             damage = 0;
                             collateral = 0;
                         }

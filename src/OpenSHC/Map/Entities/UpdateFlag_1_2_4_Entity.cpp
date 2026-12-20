@@ -24,9 +24,7 @@ namespace Map {
         if ((DAT_EntityState.entityArray[DAT_CurrentEntityID].yPosition & 0x1f) >= DAT_LandscapeState.wind.countdown) {
             nextTracker = DAT_LandscapeState.wind.value;
         }
-        if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
-            && DAT_GameSynchronyState.currentPlayerFullIDArray[owner] == -1
-            && DAT_GameSynchronyState.currentAIArray[owner] != 0) {
+        if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY && DAT_GameSynchronyState.isAIPlayer(owner)) {
             if (DAT_GameState.playerDataArray[owner].aiBuildingDestroyChoiceTracker != 0) {
                 nextTracker = 3;
             } else if (DAT_GameState.playerDataArray[owner].aiNervousActionsTracker != 0) {

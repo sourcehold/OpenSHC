@@ -13,7 +13,12 @@ namespace Synchrony {
         if (this->currentPlayerFullIDArray[playerID] != -1) {
             return FALSE;
         }
-        return this->currentAIArray[playerID] != 0;
+        // An explicit TRUE: `return this->currentAIArray[playerID] != 0;` compiles to the same function, but where
+        // it is inlined into a condition the result is materialized with setne and tested again.
+        if (this->currentAIArray[playerID] != 0) {
+            return TRUE;
+        }
+        return FALSE;
     }
 
 }

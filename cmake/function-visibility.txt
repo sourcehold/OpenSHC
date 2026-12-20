@@ -5,6 +5,9 @@
 
 # == header functions (defined inline; a caller that lists one sees its body without joining its unit)
 inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+inline OpenSHC::Rendering::ViewportRenderState::translateXYToTile
+inline OpenSHC::Map::TileMapState::processEntityDamageToBuildingCollateralWithoutUnit
+inline OpenSHC::Game::GameStateStructures::isSameTeam
 inline OpenSHC::Synchrony::GameSynchronyState::isAIPlayer
 inline OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
 
@@ -1993,3 +1996,62 @@ OpenSHC::AI::AIVState::applyAIV
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::AI::AIVState::computeAIVPlacementFit
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+# unit 1 of the original (discussion #570): the Entities code from 0x4010E0 to 0x4087C0, span 1 and the functions
+# around it, which the image places in one unit. It is also the first unit that uses the header functions, so
+# their bodies, emitted in front of its own functions, open the image at 0x401000 as in the original.
+OpenSHC::Map::Entities::EntityState::clearEntityArrayAndSeagullArray
+    OpenSHC::Map::Entities::EntityState::playerHasEntityOfType
+    OpenSHC::Map::Entities::EntityState::setProjectileTypeParameters
+    OpenSHC::Map::Entities::EntityState::setEntityParameters
+    OpenSHC::Map::Entities::EntityState::setArrowTrailEntityParameters
+    OpenSHC::Map::Entities::EntityState::markEntityDestroyed
+    OpenSHC::Map::Entities::EntityState::tickEntityDecayCounter
+    OpenSHC::Map::Entities::EntityState::unlinkEntityFromTile
+    OpenSHC::Map::Entities::EntityState::updateAllFireEntitiesAtTile
+    OpenSHC::Map::Entities::EntityState::processFireDamageToUnitsAtTile
+    OpenSHC::Map::Entities::EntityState::recountActiveFires
+    OpenSHC::Map::Entities::EntityState::flagUnitsWithActiveEntity
+    OpenSHC::Map::Entities::EntityState::findNearestDiseaseCloudForHealer
+    OpenSHC::Map::Entities::EntityState::refreshPoisonCloudNearUnit
+    OpenSHC::Map::Entities::EntityState::assignPoisonCloudTargetEntity
+    OpenSHC::Map::Entities::EntityState::destroyEntitiesOnTile
+    OpenSHC::Map::Entities::EntityState::isBrazierNearby
+    OpenSHC::Map::Entities::EntityState::reassignEntitiesOwner
+    OpenSHC::Map::Entities::EntityState::swapEntityOwnership
+    OpenSHC::Map::Entities::EntityState::destroyEntitiesOfPlayer
+    OpenSHC::Map::Entities::UpdateArrowEntity
+    OpenSHC::Map::Entities::UpdateCatapultProjectileEntity
+    OpenSHC::Map::Entities::UpdatePebbleEntity
+    OpenSHC::Map::Entities::UpdateFirethrowSecondaryEntity
+    OpenSHC::Map::Entities::UpdateArrowsSecondaryEntity
+    OpenSHC::Map::Entities::UpdateCrossbowArrowEntity
+    OpenSHC::Map::Entities::UpdateBallistaBoltEntity
+    OpenSHC::Map::Entities::UpdateDustCloudEntity
+    OpenSHC::Map::Entities::UpdateEntity_PoisonCloud
+    OpenSHC::Map::Entities::UpdateEntity_CowFlying
+    OpenSHC::Map::Entities::UpdateExplosionEntity
+    OpenSHC::Map::Entities::UpdateImpactDebrisEntity
+    OpenSHC::Map::Entities::UpdateCrowEntity
+    OpenSHC::Map::Entities::UpdateSeagullEntity
+    OpenSHC::Map::Entities::UpdateSmokePuffEntity
+    OpenSHC::Map::Entities::UpdateSplashEntity
+    OpenSHC::Map::Entities::UpdateFireEmberEntity
+    OpenSHC::Map::Entities::UpdateGoldPopupEntity
+    OpenSHC::Map::Entities::UpdatePopularityPopupEntity
+    OpenSHC::Map::Entities::UpdateTradePopupEntity
+    OpenSHC::Map::Entities::UpdateFlag_1_2_4_Entity
+    OpenSHC::Map::Entities::UpdateFlag3Entity
+    OpenSHC::Map::Entities::UpdateBrazierEntity
+    OpenSHC::Map::Entities::EntityState::updateEntityMicroMovement
+    OpenSHC::Map::Entities::VersionUpgradeFirst25Entities
+    OpenSHC::Map::Entities::EntityState::spawnProjectileTrailEntity
+    OpenSHC::Map::Entities::EntityState::spawnArrowTrailEntity
+    OpenSHC::Map::Entities::EntityState::moveProjectileEntity
+    OpenSHC::Map::Entities::EntityState::handleMapVersionUpgrade
+    OpenSHC::Map::Entities::EntityState::updateEntities
+    OpenSHC::Map::Entities::EntityState::angleToRotationFrameIndex
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+    inline OpenSHC::Rendering::ViewportRenderState::translateXYToTile
+    inline OpenSHC::Map::TileMapState::processEntityDamageToBuildingCollateralWithoutUnit
+    inline OpenSHC::Game::GameStateStructures::isSameTeam
+    inline OpenSHC::Synchrony::GameSynchronyState::isAIPlayer
