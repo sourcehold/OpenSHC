@@ -23449,7 +23449,7 @@ SHC_3BB0A8C1_0x0049206C | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00492070 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00492080 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00492080 | 100.0% | Reimplemented; the same load pair as the volume slider (0x004929C0): DAT_ButtonX into ecx and the thumb position into eax in the original, the reverse in ours, whichever way the sum is written
 
 SHC_3BB0A8C1_0x00492120 | 100.0% | Reimplemented
 
@@ -23499,7 +23499,7 @@ SHC_3BB0A8C1_0x004929B8 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004929BC | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004929C0 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x004929C0 | 100.0% | Reimplemented; one load pair differs: the original loads DAT_ButtonX into ecx and the thumb position into eax (the sum's destination), ours the reverse; the operand order, a copy then +=, and an in-place add on the parameter all compile the same
 
 SHC_3BB0A8C1_0x00492A60 | 100.0% | Reimplemented
 
@@ -35273,7 +35273,7 @@ SHC_3BB0A8C1_0x004CD160 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004CD250 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004CD2A0 | 85.0% | tribe stores after addUnit
+SHC_3BB0A8C1_0x004CD2A0 | 85.0% | the original stores the tribe ID and UID before addUnitToTribe; written that way (also with the UID read into a local first) tribeID and unitID swap edi/ebx through the function, which scores lower
 
 SHC_3BB0A8C1_0x004CD560 | 100.0% | Reimplemented
 
