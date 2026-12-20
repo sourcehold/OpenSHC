@@ -696,7 +696,7 @@ src/OpenSHC/Audio/SFX/SFXState/scheduleSFXVariation.cpp
 src/OpenSHC/Audio/SFX/SFXState/playSFXAtLocation.cpp
 src/OpenSHC/Audio/SFX/SFXState/playSFXAtLocationFullVolume.cpp
 src/OpenSHC/Audio/SFX/SFXState/resetScheduledSoundRequests.cpp
-src/OpenSHC/Audio/SFX/SFXState/Constructor_SFXState.cpp
+src/OpenSHC/Audio/SFX/SFXState/Constructor_SFXState_resetAmbientEventCounters.cpp
 src/OpenSHC/Audio/SFX/SFXState/notifyAmbientSoundEvent.cpp
 src/OpenSHC/Audio/SFX/SFXState/playNextAmbientSoundOnSfxStream1.cpp
 src/OpenSHC/Audio/SFX/SFXState/playNextAmbientSoundOnSfxStream2.cpp
@@ -713,7 +713,8 @@ src/OpenSHC/Audio/SFX/ComputePlayerRankingPoints.cpp
 src/OpenSHC/Audio/SFX/ProcessUnitValueLoss.cpp
 src/OpenSHC/Audio/SFX/ProcessUnitLossData.cpp
 src/OpenSHC/Audio/SFX/VersionUpgradeDestroyedBuildingCountData.cpp
-src/OpenSHC/Audio/SFX/UpdateUnitLossSpeechFeedback.cpp
+src/OpenSHC/Audio/SFX/UpdateUnitLossSpeechFeedback_RelativeValueForGenie.cpp
+src/OpenSHC/Audio/SFX/SFXState/Constructor_SFXState.cpp
 src/OpenSHC/Audio/SFX/SFXState/tweakVolume.cpp
 src/OpenSHC/Audio/SFX/SFXState/readVolumeFileAndSetupSoundVolumes.cpp
 src/OpenSHC/Audio/SFX/SFXState/playUnitSpeech.cpp
@@ -721,6 +722,7 @@ src/OpenSHC/Audio/SFX/ComputePlayerRanking.cpp
 src/OpenSHC/UI/GreatestLord/GetPlayerAtRank.cpp
 src/OpenSHC/UI/GreatestLord/IfAiGreatestLordGetAiType.cpp
 src/OpenSHC/UI/GreatestLord/GetLowestRankedAlivePlayer.cpp
+src/OpenSHC/Audio/SFX/UpdateUnitLossSpeechFeedback.cpp
 src/OpenSHC/Audio/SFX/SFXState/loadSFX.cpp
 src/OpenSHC/Audio/SFX/SFXState/updateAmbientSoundStream.cpp
 src/OpenSHC/Audio/SFX/ComputeCurrentPlayerRanking.cpp
