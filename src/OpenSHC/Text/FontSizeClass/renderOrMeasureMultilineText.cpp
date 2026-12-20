@@ -12,20 +12,19 @@ namespace Text {
         int _textLength = strlen(text);
         int _widthOfWholeText = this->getWidthOfText(text, _textLength);
 
-        int _runXPos = xPos;
-        int _runYPos = yPos;
-
-        int maxXPosition = xPos + maxWidth;
-
-        int finalTextWidth = 0;
+        // the order of these decides which registers hold what after getWidthOfText (measured with the FontSizeClass
+        // functions in the same translation unit, as in the original)
         int _nextWordCutStartIndex = 0;
-        int writtenWords = 0;
-        BOOLEnum stopRenderingUnk = FALSE;
         int _wordWidth = 0;
-
+        int _runYPos = yPos;
+        int maxXPosition = xPos + maxWidth;
+        int finalTextWidth = 0;
+        int whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
         int singleLineHeight = (this->lineHeight_0x14 * 38) >> 5;
         int yLineOffset = singleLineHeight;
-        int whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
+        BOOLEnum stopRenderingUnk = FALSE;
+        int writtenWords = 0;
+        int _runXPos = xPos;
 
         int alternateLineHeight = DAT_TextManagerObject.lineHeightOverride;
         if (alternateLineHeight) {
