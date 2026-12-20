@@ -5495,7 +5495,7 @@ SHC_3BB0A8C1_0x004138D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00413DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004140B0 | 81.2% | Register allocation differs; the same at all 64 TU symbol counts (real_shift_sweep), so not the binning
+SHC_3BB0A8C1_0x004140B0 | 81.6% | 56 bytes long: the original handles states 2 and 4 in one branch and shares the blend tail of states 6, 8 and 10 after the chain; written that way it gets the size but scores 71.9%
 
 SHC_3BB0A8C1_0x00414720 | 100.0% | Reimplemented
 

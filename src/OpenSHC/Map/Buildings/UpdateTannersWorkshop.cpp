@@ -73,10 +73,7 @@ namespace Map {
             if (index == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
             } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
-                // assignment via a local stack pointer is required for a closer match
-                short* renderBlendStrengthPtr
-                    = &DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength;
-                *renderBlendStrengthPtr -= 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 1
             || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 3
