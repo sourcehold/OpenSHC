@@ -893,6 +893,7 @@ src/OpenSHC/Game/GameStateStructures/processSingleTimeTick.cpp
 src/OpenSHC/Game/GameStateStructures/processGameTick.cpp
 src/OpenSHC/Global/PrintToDestination.cpp
 src/OpenSHC/Text/TextEditorState/setHelpWindowBounds.cpp
+src/OpenSHC/Text/TextEditorState/Destructor_TextEditorState.cpp
 src/OpenSHC/UI/Drawing/AlphaAndButtonSurface/Destructor_AlphaAndButtonSurface.cpp
 src/OpenSHC/Text/TextEditorState/resetHelpStateFields.cpp
 src/OpenSHC/Text/TextEditorState/findHelpSectionIndexByName.cpp
@@ -1091,6 +1092,7 @@ src/OpenSHC/Text/FontSizeClass/getCharAdvanceWidth.cpp
 src/OpenSHC/Text/TextManager/setupFontSizeClassObjects.cpp
 src/OpenSHC/Audio/mss/SoundSystem/Destructor_SoundSystem.cpp
 src/OpenSHC/Global/DoNothing.cpp
+src/OpenSHC/Rendering/WindowInformation/Destructor_WindowInformation.cpp
 src/OpenSHC/UI/MenuHandlerState/Destructor_MenuHandlerState.cpp
 src/OpenSHC/Text/TextManager/setTextClipRange.cpp
 src/OpenSHC/Text/TextManager/resetTextClipRange.cpp
