@@ -253,12 +253,52 @@
 // ??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
 
 // string.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E79A SYMBOL
+// ?what@logic_error@std@@UBEPBDXZ
+
+// string.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057E7A8 SYMBOL
 // ??1logic_error@std@@UAE@XZ
 
 // string.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E7C5 SYMBOL
+// ??_Elogic_error@std@@UAEPAXI@Z
+
+// string.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E7E1 SYMBOL
+// ??1length_error@std@@UAE@XZ
+
+// string.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E7EC SYMBOL
+// ??_Elength_error@std@@UAEPAXI@Z
+
+// string.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E80E SYMBOL
+// ??1out_of_range@std@@UAE@XZ
+
+// string.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E819 SYMBOL
+// ??_Eout_of_range@std@@UAEPAXI@Z
+
+// string.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E83B SYMBOL
+// ?_Xlen@_String_base@std@@SAXXZ
+
+// string.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057E87A SYMBOL
 // ??0logic_error@std@@QAE@ABV01@@Z
+
+// string.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E8B4 SYMBOL
+// ??0length_error@std@@QAE@ABV01@@Z
+
+// string.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E8CC SYMBOL
+// ?_Xran@_String_base@std@@SAXXZ
+
+// string.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E90B SYMBOL
+// ??0out_of_range@std@@QAE@ABV01@@Z
 
 // _toupper.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057E923 SYMBOL
@@ -2384,6 +2424,12 @@
 // GLOBAL: STRONGHOLDCRUSADER 0x005AF670
 // ALL_ONES
 
+// GLOBAL: STRONGHOLDCRUSADER 0x005B3844
+// __TI3?AVlength_error@std@@
+
+// GLOBAL: STRONGHOLDCRUSADER 0x005B38F4
+// __TI3?AVout_of_range@std@@
+
 // GLOBAL: STRONGHOLDCRUSADER 0x00B93208
 // m_rgDLLMap
 
@@ -2809,3 +2855,14 @@
 
 // GLOBAL: STRONGHOLDCRUSADER 0x0242923C
 // __dyn_tls_init_callback
+
+// The vtables of the runtime's exception classes whose functions are paired above (string.obj).
+
+// VTABLE: STRONGHOLDCRUSADER 0x005AC150
+// class std::logic_error
+
+// VTABLE: STRONGHOLDCRUSADER 0x005AC15C
+// class std::length_error
+
+// VTABLE: STRONGHOLDCRUSADER 0x005AC168
+// class std::out_of_range
