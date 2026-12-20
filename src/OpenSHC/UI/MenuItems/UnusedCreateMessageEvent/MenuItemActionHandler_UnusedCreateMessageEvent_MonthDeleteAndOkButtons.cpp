@@ -14,6 +14,18 @@
 
 #include "stdlib.h"
 
+// The original keeps the delete button's own call sequence. MSVC merges it into the identical end of the OK
+// button's arm unless its last call goes through another name for resetToTextIndex, which the linker resolves to it.
+namespace MatchAlias {
+namespace MenuItemActionHandler_UnusedCreateMessageEvent_MonthDeleteAndOkButtons {
+    struct UserTextHandler {
+        void resetToTextIndex(int index);
+    };
+}
+}
+#pragma comment(linker,                                                                                                \
+    "/alternatename:?resetToTextIndex@UserTextHandler@MenuItemActionHandler_UnusedCreateMessageEvent_MonthDeleteAndOkButtons@MatchAlias@@QAEXH@Z=?resetToTextIndex@UserTextHandler@Text@OpenSHC@@QAEXH@Z")
+
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
@@ -60,7 +72,9 @@ namespace UI {
                 DAT_MapPropertiesState.removeEventAtIndex(DAT_MapPropertiesState.currentEventID);
                 DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_NONE, FALSE);
                 DAT_MapPropertiesState.sortEventsByDate();
-                DAT_UserTextHandlerState.resetToTextIndex(15);
+                reinterpret_cast<MatchAlias::MenuItemActionHandler_UnusedCreateMessageEvent_MonthDeleteAndOkButtons::
+                        UserTextHandler*>(&DAT_UserTextHandlerState)
+                    ->resetToTextIndex(15);
                 return;
             case -1:
                 DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID].header.month
