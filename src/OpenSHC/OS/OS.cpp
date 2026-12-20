@@ -3,12 +3,14 @@
 // game calls through OpenSHC::OS is an alternate name for the runtime function at that address (the linker uses an
 // /alternatename only for a symbol nothing defines), and each address is a LIBRARY entry that reccmp pairs with the
 // runtime function in our image. The C functions are paired by name: reccmp takes the alternate name as the linker
-// symbol of a runtime function it is set for, so `_atexit` would not be found. The pairs were found by searching the original for the bytes of our image's runtime
-// functions, with the addresses in their operands masked.
+// symbol of a runtime function it is set for, so `_atexit` would not be found. The pairs were found by searching the
+// original for the bytes of our image's runtime functions, with the addresses in their operands masked.
+//
 // The linker turns to an alternate name only when nothing else is left unresolved, so the runtime function would be
 // taken from the library after all the others and lie at the end of the runtime's code. The original calls these
 // functions by their own names and has them among the others, so each is also an /include: an ordinary reference of
 // this object, resolved with the rest.
+//
 // The linker takes the runtime functions in the order of these /include directives, which follows the original's
 // addresses. The runtime functions the game reaches through the compiler's code or the C++ library's inline code (the
 // cookie check, operator new, the exception handler, the 64-bit division, the stream functions) have a bare /include

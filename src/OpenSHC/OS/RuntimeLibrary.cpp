@@ -1,10 +1,10 @@
 // The rest of the libraries linked into the image: the functions of the static runtime libraries (LIBCMT, LIBCPMT) of
 // Visual C++ 2005 that the game reaches only through other runtime functions, and pklib's crc32, implode and explode.
 // The original links the same libraries, so these are LIBRARY entries that pair each one with the same function in our
-// image (OS.cpp has the runtime functions the game calls). Most pairs were found by searching the original for the bytes
-// of our image's library functions, with the addresses in their operands masked, keeping the functions found at exactly
-// one place. The others, and the variables at the end, were inferred from the functions already paired: where the
-// original calls or reads an address and ours names a library function or variable at the same place.
+// image (OS.cpp has the runtime functions the game calls). Most pairs were found by searching the original for the
+// bytes of our image's library functions, with the addresses in their operands masked, keeping the functions found at
+// exactly one place. The others, and the variables at the end, were inferred from the functions already paired: where
+// the original calls or reads an address and ours names a library function or variable at the same place.
 
 // The import thunks (jmp through the import table) of the DLL functions the game calls without dllimport:
 // wsock32.dll, ddraw.dll and dplayx.dll, in front of pklib in both images.
