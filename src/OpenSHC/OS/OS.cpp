@@ -16,6 +16,13 @@
 // cookie check, operator new, the exception handler, the 64-bit division, the stream functions) have a bare /include
 // at their place among them, so that they are taken in the original's order too.
 
+// The DLL build runs inside the original exe, whose runtime holds the heap, the open files and the locks, so its OS
+// functions are the exe's: each jumps to the runtime function at the address of its LIBRARY entry above, which passes
+// the arguments on as they came (also those of `...`). operator new and delete are the exe's too, so that memory taken
+// on one side can be given back on the other.
+
+#ifdef OPEN_SHC_EXE
+
 // localtime() is an inline function of time.h that calls _localtime64
 // LIBRARY: STRONGHOLDCRUSADER 0x0057F5FE
 // _localtime64
@@ -255,3 +262,200 @@
 // exit
 #pragma comment(linker, "/alternatename:?_exit@OS@OpenSHC@@YAXH@Z=_exit")
 #pragma comment(linker, "/include:_exit")
+
+#endif
+
+#ifdef OPEN_SHC_DLL
+
+#include "OpenSHC/OS.hpp"
+
+// The inline assembler takes no qualified name, so the Address enumerators are named unqualified
+using namespace Address;
+
+// The body of a __declspec(naked) function that jumps to the exe's runtime function at ADDRESS
+#define OS_EXE_JUMP(ADDRESS) __asm mov eax, ADDRESS __asm jmp eax
+
+namespace OpenSHC {
+namespace OS {
+
+    // _localtime64
+    __declspec(naked) tm* __cdecl _localtime(time_t* _Time) { OS_EXE_JUMP(SHC_3BB0A8C1_0x0057F5FE) }
+
+    // _time64
+    __declspec(naked) __time64_t __cdecl __time64(__time64_t* _Time) { OS_EXE_JUMP(SHC_3BB0A8C1_0x0057F622) }
+
+    // memset
+    __declspec(naked) void* __cdecl _memset(void* _Dst, int _Val, size_t _Size) { OS_EXE_JUMP(SHC_3BB0A8C1_0x0057F660) }
+
+    // sprintf
+    __declspec(naked) int __cdecl _sprintf(char* _Dest, char const* _Format, ...)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x0057F6DA)
+    }
+
+    // _stricmp
+    __declspec(naked) int __cdecl __stricmp(char const* _Str1, char const* _Str2)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x0057F8EE)
+    }
+
+    // atexit
+    __declspec(naked) int __cdecl _atexit(_atexit_t* param_1) { OS_EXE_JUMP(SHC_3BB0A8C1_0x0057FA62) }
+
+    // free
+    __declspec(naked) void __cdecl _free_base(void* _Memory) { OS_EXE_JUMP(SHC_3BB0A8C1_0x0057FA74) }
+
+    // tolower
+    __declspec(naked) int __cdecl __tolower(int _C) { OS_EXE_JUMP(SHC_3BB0A8C1_0x0057FC19) }
+
+    // fclose
+    __declspec(naked) int __cdecl _fclose(FILE* _File) { OS_EXE_JUMP(SHC_3BB0A8C1_0x0057FCB2) }
+
+    // fread
+    __declspec(naked) size_t __cdecl _fread(void* dstBuffer, size_t elSize, size_t count, FILE* file)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x0057FFCA)
+    }
+
+    // malloc
+    __declspec(naked) void* __cdecl _malloc(size_t _Size) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00580034) }
+
+    // ftell
+    __declspec(naked) long __cdecl _ftell(FILE* _File) { OS_EXE_JUMP(SHC_3BB0A8C1_0x0058028F) }
+
+    // fseek
+    __declspec(naked) int __cdecl _fseek(FILE* _File, long _Offset, DWORD _Origin)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x00580384)
+    }
+
+    // fopen
+    __declspec(naked) FILE* __cdecl _fopen(char const* _Filename, char const* _Mode)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x005804CD)
+    }
+
+    // _vswprintf
+    __declspec(naked) int __cdecl __vswprintf(wchar_t* _Dest, wchar_t* _Format, va_list _Args)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x00580577)
+    }
+
+    // fgetwc
+    __declspec(naked) wint_t __cdecl _fgetwc(FILE* _File) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00580735) }
+
+    // fwprintf
+    __declspec(naked) int __cdecl _fwprintf(FILE* param_1, wchar_t const* param_2, ...)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x005807A8)
+    }
+
+    // fwrite
+    __declspec(naked) size_t __cdecl _fwrite(void* _Str, size_t _Size, size_t _Count, FILE* _File)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x0058099B)
+    }
+
+    // wcsncpy
+    __declspec(naked) wchar_t* __cdecl _wcsncpy(wchar_t* _Dest, wchar_t* _Source, size_t _Count)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x00580A1D)
+    }
+
+    // _wcsicmp
+    __declspec(naked) int __cdecl __wcsicmp(wchar_t const* _Str1, wchar_t const* _Str2)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x00580B69)
+    }
+
+    // _wtoi
+    __declspec(naked) long __cdecl __wtol(wchar_t const* wideStr) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00580C0B) }
+
+    // ??3@YAXPAX@Z
+    __declspec(naked) void __cdecl _free(void* _Memory) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00580DC1) }
+
+    // memcpy_s
+    __declspec(naked) errno_t __cdecl _memcpy_s(void* _Dst, rsize_t _DstSize, void* _Src, rsize_t _MaxCount)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x00580DC6)
+    }
+
+    // ??_V@YAXPAX@Z
+    __declspec(naked) void __cdecl _free_cpp(void* _Memory) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00580E9C) }
+
+    // _close
+    __declspec(naked) int __cdecl _ucrt_close(int fileDescriptor) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00580F38) }
+
+    // _read
+    __declspec(naked) int __cdecl _ucrt_read(int fileDescriptor, void* destination, size_t size)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x005815C6)
+    }
+
+    // _open
+    __declspec(naked) int __cdecl _ucrt_open(char const* _Filename, int _OpenFlag, int _PMode)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x005816C3)
+    }
+
+    // srand
+    __declspec(naked) void __cdecl _srand(ulong param_1) { OS_EXE_JUMP(SHC_3BB0A8C1_0x005816EE) }
+
+    // rand
+    __declspec(naked) int __cdecl _rand() { OS_EXE_JUMP(SHC_3BB0A8C1_0x005816FB) }
+
+    // _strlwr
+    __declspec(naked) char* __cdecl __strlwr(char* string) { OS_EXE_JUMP(SHC_3BB0A8C1_0x005818EB) }
+
+    // _write
+    __declspec(naked) int __cdecl _ucrt_write(int fileDescriptor, void const* src, uint size)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x00581F6F)
+    }
+
+    // memcpy
+    __declspec(naked) void* __cdecl _memcpy(void* _Dst, void* _Src, size_t _Size)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x00582050)
+    }
+
+    // toupper
+    __declspec(naked) int __cdecl __toupper(int _C) { OS_EXE_JUMP(SHC_3BB0A8C1_0x005824CD) }
+
+    // _tell
+    __declspec(naked) int __cdecl _ucrt_tell(int handle) { OS_EXE_JUMP(SHC_3BB0A8C1_0x005826FB) }
+
+    // _lseek
+    __declspec(naked) int __cdecl _ucrt_lseek(int fileDescriptor, long lDistanceToMove, DWORD moveMethod)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x0058277E)
+    }
+
+    // _strnicmp
+    __declspec(naked) int __cdecl __strnicmp(char const* _Str1, char const* _Str2, size_t _MaxCount)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x005835BB)
+    }
+
+    // memmove
+    __declspec(naked) void* __cdecl _memmove(void* _Dst, void* _Src, size_t _Size)
+    {
+        OS_EXE_JUMP(SHC_3BB0A8C1_0x00583760)
+    }
+
+    // exit
+    __declspec(naked) __declspec(noreturn) void __cdecl _exit(int _Code) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00583D55) }
+
+} // namespace OS
+} // namespace OpenSHC
+
+// operator new
+__declspec(naked) void* __cdecl operator new(size_t _Size) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00582647) }
+
+// operator delete
+__declspec(naked) void __cdecl operator delete(void* _Memory) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00580DC1) }
+
+// operator delete[]
+__declspec(naked) void __cdecl operator delete[](void* _Memory) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00580E9C) }
+
+#endif
