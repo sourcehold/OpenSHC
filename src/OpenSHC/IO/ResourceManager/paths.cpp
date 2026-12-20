@@ -37,7 +37,7 @@ namespace IO {
             DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(
                 _multiByteStr, _wideCharStr, sizeof(_multiByteStr) - 1);
 
-            out.append(_multiByteStr);
+            out = _multiByteStr;
             out.append(path);
         }
         if (GetFileAttributesA(out.c_str()) == INVALID_FILE_ATTRIBUTES && !CreateDirectoryA(out.c_str(), NULL)) {
