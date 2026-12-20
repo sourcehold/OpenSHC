@@ -1649,6 +1649,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         DAT_UserTextHandlerState.handleCharacterCode(wParam);
         DAT_UserTextHandlerState.handleCharacterIntoInputBuffer(wParam);
         break;
+    // a case of its own in the original, which makes WM_KEYUP..WM_SYSKEYUP one jump table
+    case WM_SYSKEYUP:
+        goto defaultProc;
     case WM_KEYUP:
         /*
           WM_KEYUP
