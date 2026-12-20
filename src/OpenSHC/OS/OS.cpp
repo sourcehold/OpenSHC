@@ -115,9 +115,9 @@
 // _read
 #pragma comment(linker, "/alternatename:?_ucrt_read@OS@OpenSHC@@YAHHPAXI@Z=__read")
 
-// io.h's C++ overload _open(char const*, int, int)
+// io.h's C++ overload _open(char const*, int, int); the C _open is not linked (/OPT:REF), so it has the name alone
 // LIBRARY: STRONGHOLDCRUSADER 0x005816C3
-// _open(char const *, int, int)
+// _open
 #pragma comment(linker, "/alternatename:?_ucrt_open@OS@OpenSHC@@YAHPBDHH@Z=?_open@@YAHPBDHH@Z")
 
 // LIBRARY: STRONGHOLDCRUSADER 0x005816EE
