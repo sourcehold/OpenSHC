@@ -9,6 +9,10 @@
 // taken from the library after all the others and lie at the end of the runtime's code. The original calls these
 // functions by their own names and has them among the others, so each is also an /include: an ordinary reference of
 // this object, resolved with the rest.
+// The linker takes the runtime functions in the order of these /include directives, which follows the original's
+// addresses. The runtime functions the game reaches through the compiler's code or the C++ library's inline code (the
+// cookie check, operator new, the exception handler, the 64-bit division, the stream functions) have a bare /include
+// at their place among them, so that they are taken in the original's order too.
 
 // localtime() is an inline function of time.h that calls _localtime64
 // LIBRARY: STRONGHOLDCRUSADER 0x0057F5FE
@@ -30,6 +34,8 @@
 // sprintf
 #pragma comment(linker, "/alternatename:?_sprintf@OS@OpenSHC@@YAHPADPBDZZ=_sprintf")
 #pragma comment(linker, "/include:_sprintf")
+
+#pragma comment(linker, "/include:@__security_check_cookie@4")
 
 // LIBRARY: STRONGHOLDCRUSADER 0x0057F8EE
 // _stricmp
@@ -122,6 +128,10 @@
 #pragma comment(linker, "/alternatename:?__wtol@OS@OpenSHC@@YAJPB_W@Z=__wtoi")
 #pragma comment(linker, "/include:__wtoi")
 
+#pragma comment(linker, "/include:??0exception@std@@QAE@XZ")
+
+#pragma comment(linker, "/include:??_7type_info@@6B@")
+
 // operator delete, which jumps to free()
 // LIBRARY: STRONGHOLDCRUSADER 0x00580DC1 SYMBOL
 // ??3@YAXPAX@Z
@@ -132,6 +142,8 @@
 // memcpy_s
 #pragma comment(linker, "/alternatename:?_memcpy_s@OS@OpenSHC@@YAHPAXI0I@Z=_memcpy_s")
 #pragma comment(linker, "/include:_memcpy_s")
+
+#pragma comment(linker, "/include:_memmove_s")
 
 // operator delete[], which jumps to operator delete
 // LIBRARY: STRONGHOLDCRUSADER 0x00580E9C SYMBOL
@@ -185,6 +197,12 @@
 #pragma comment(linker, "/alternatename:?__toupper@OS@OpenSHC@@YAHH@Z=_toupper")
 #pragma comment(linker, "/include:_toupper")
 
+#pragma comment(linker, "/include:__invalid_parameter_noinfo")
+
+#pragma comment(linker, "/include:??2@YAPAXI@Z")
+
+#pragma comment(linker, "/include:__CxxThrowException@8")
+
 // LIBRARY: STRONGHOLDCRUSADER 0x005826FB
 // _tell
 #pragma comment(linker, "/alternatename:?_ucrt_tell@OS@OpenSHC@@YAHH@Z=__tell")
@@ -195,10 +213,36 @@
 #pragma comment(linker, "/alternatename:?_ucrt_lseek@OS@OpenSHC@@YAHHJK@Z=__lseek")
 #pragma comment(linker, "/include:__lseek")
 
+#pragma comment(linker, "/include:___CxxFrameHandler3")
+
+#pragma comment(linker, "/include:__alldiv")
+
+#pragma comment(linker, "/include:__allmul")
+
+#pragma comment(linker, "/include:_fgetc")
+
+#pragma comment(linker, "/include:_fputc")
+
+#pragma comment(linker, "/include:_ungetc")
+
+#pragma comment(linker, "/include:_fflush")
+
+#pragma comment(linker, "/include:_setvbuf")
+
+#pragma comment(linker, "/include:_fgetpos")
+
+#pragma comment(linker, "/include:_fsetpos")
+
+#pragma comment(linker, "/include:__chkstk")
+
 // LIBRARY: STRONGHOLDCRUSADER 0x005835BB
 // _strnicmp
 #pragma comment(linker, "/alternatename:?__strnicmp@OS@OpenSHC@@YAHPBD0I@Z=__strnicmp")
 #pragma comment(linker, "/include:__strnicmp")
+
+#pragma comment(linker, "/include:_atol")
+
+#pragma comment(linker, "/include:_strncpy")
 
 // LIBRARY: STRONGHOLDCRUSADER 0x00583760
 // memmove
