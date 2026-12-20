@@ -6,6 +6,26 @@
 // one place. The others, and the variables at the end, were inferred from the functions already paired: where the
 // original calls or reads an address and ours names a library function or variable at the same place.
 
+// The import thunks (jmp through the import table) of the DLL functions the game calls without dllimport:
+// wsock32.dll, ddraw.dll and dplayx.dll, in front of pklib in both images.
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CF90 SYMBOL
+// _WSACleanup@0
+
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CF96 SYMBOL
+// _gethostbyname@4
+
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CF9C SYMBOL
+// _gethostname@8
+
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CFA2 SYMBOL
+// _WSAStartup@8
+
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CFA8 SYMBOL
+// _DirectDrawCreate@12
+
+// LIBRARY: STRONGHOLDCRUSADER 0x0057CFAE SYMBOL
+// _DirectPlayCreate@12
+
 // crc32.c.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057CFC0 SYMBOL
 // _crc32_pklib
