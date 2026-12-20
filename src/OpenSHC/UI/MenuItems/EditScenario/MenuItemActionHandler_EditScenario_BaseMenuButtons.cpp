@@ -130,7 +130,7 @@ namespace UI {
                     = DAT_MapPropertiesState.SEC_StartingMonth;
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_UNKNOWN_14);
                 // ""
-                DAT_UserTextHandlerState.copyIntoTextArray(s__005a5339);
+                DAT_UserTextHandlerState.copyIntoTextArray(S__005A5339);
                 DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_SCENARIO_EVENT_YEAR);
                 // "%d"
                 OpenSHC::OS::_sprintf(text, s__d_005aa7f0,
