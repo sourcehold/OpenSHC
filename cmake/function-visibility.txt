@@ -1833,8 +1833,6 @@ OpenSHC::Text::TextManager::setupFontSizeClassObjects
     OpenSHC::Text::FontSizeClass::setupFontSizeClassObject
 OpenSHC::Map::TileMapState::placeTree
     OpenSHC::Map::TileMapState::getTileForBrush
-OpenSHC::UI::Actions::LaunchSkirmishGame
-    OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition
 # xyAreValid calls that replace hand-written copies of its body
 OpenSHC::Game::GameStateStructures::spawnDrunkard
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
