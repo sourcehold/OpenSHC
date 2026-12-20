@@ -30,6 +30,7 @@ KEYWORDS = {'if', 'else', 'for', 'while', 'do', 'switch', 'case', 'default', 're
             'goto', 'int', 'short', 'char', 'long', 'unsigned', 'signed', 'const', 'uint', 'ushort', 'uchar',
             'byte', 'dword', 'word', 'bool', 'void', 'float', 'double', 'sizeof', 'true', 'false', 'this'}
 CONTROL = re.compile(r'^\s*(if|else|for|while|do|switch|case|default|return|break|continue|goto|\{|\})\b')
+LABEL = re.compile(r'(?:^|\n)\s*[A-Za-z_]\w*\s*:(?!:)')
 ASSIGN = re.compile(r'(?<![=!<>])=(?!=)|\+\+|--|[-+*/%&|^]=|<<=|>>=')
 CALL = re.compile(r'\b(?!if\b|for\b|while\b|switch\b|return\b|sizeof\b)[A-Za-z_]\w*\s*\(|MACRO_CALL')
 TYPE = r'(?:unsigned\s+|signed\s+)?(?:int|short|char|long|uint|ushort|uchar|byte|dword|word|bool|[A-Z]\w*)'
@@ -176,6 +177,9 @@ def _swap(text, sts):
     for k in range(len(sts) - 1):
         (s1, e1, t1, b1), (s2, e2, t2, b2) = sts[k], sts[k + 1]
         if b1 != b2 or text[e1:s2].strip():
+            continue
+        # a statement that carries a goto label: moving it moves the jump target with it
+        if LABEL.search(t1) or LABEL.search(t2):
             continue
         if not independent(t1, t2):
             continue
