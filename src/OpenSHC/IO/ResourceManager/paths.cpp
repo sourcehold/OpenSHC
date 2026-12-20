@@ -22,7 +22,7 @@ namespace IO {
         if (DAT_ResourceManager.isConfigPathLoaded) {
             std::string localStr(DAT_ResourceManager.configPath);
             out = localStr;
-            out.append(path);
+            out += path;
         } else {
             // apparently, SHGetFolderPathW only returns a maximum of MAX_PATH, which is 260, so they overdid it
             WCHAR pszPath[2000];
@@ -38,7 +38,7 @@ namespace IO {
                 _multiByteStr, _wideCharStr, sizeof(_multiByteStr) - 1);
 
             out = _multiByteStr;
-            out.append(path);
+            out += path;
         }
         if (GetFileAttributesA(out.c_str()) == INVALID_FILE_ATTRIBUTES && !CreateDirectoryA(out.c_str(), NULL)) {
             return false;
@@ -65,7 +65,7 @@ namespace IO {
     std::string ResourceManager::paths_getSavesPath(bool param_2)
     {
         std::string suffix(this->paths_getDocumentsFolderString(false));
-        suffix.append(S_SAVES__005A644C);
+        suffix += S_SAVES__005A644C;
         std::string userPath;
         string_prependUserPathToString(userPath, suffix.c_str(), CSIDL_PERSONAL);
         if (param_2) {
@@ -79,7 +79,7 @@ namespace IO {
     std::string ResourceManager::paths_getDocumentsMapsFolderString(bool prependUserPath)
     {
         std::string suffix(this->paths_getDocumentsFolderString(false));
-        suffix.append(S_MAPS__005A6454);
+        suffix += S_MAPS__005A6454;
         std::string userPath;
         string_prependUserPathToString(userPath, suffix.c_str(), CSIDL_PERSONAL);
         if (prependUserPath) {

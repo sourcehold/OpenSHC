@@ -134,7 +134,7 @@ namespace IO {
 
             // required, otherwise copy elision will not work
             std::string path(this->paths_getDocumentsMapsFolderString(TRUE));
-            path.append(s__map_005a648c);
+            path += s__map_005a648c;
 
             // FIXME: Assuming it did not get lost in the recomp process, since the func does not perfectly match, then
             //   this is a resource leak here. The older handle does not get closed properly
