@@ -158,10 +158,12 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|Rel
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt")
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py")
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt")
+    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/unit-order.txt")
     execute_process(
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py"
             "${CMAKE_SOURCE_DIR}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt"
             "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_DIR}" "${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt"
+            "${CMAKE_SOURCE_DIR}/cmake/unit-order.txt"
         RESULT_VARIABLE VISIBILITY_RESULT
     )
     if(NOT VISIBILITY_RESULT EQUAL 0)
@@ -178,6 +180,12 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|Rel
     # object file format, not the code.
     if(OPENSHC_VISIBILITY_UNIT_FILES)
         set_source_files_properties(${OPENSHC_VISIBILITY_UNIT_FILES} PROPERTIES COMPILE_OPTIONS /bigobj)
+    endif()
+    # The units of cmake/unit-order.txt that the original compiled without the precompiled header: the compiler
+    # numbers the functions of the header before those of the source, which changes the order it emits them in.
+    # These wrappers include pch.h themselves.
+    if(OPENSHC_VISIBILITY_UNITS_WITHOUT_PCH)
+        set_source_files_properties(${OPENSHC_VISIBILITY_UNITS_WITHOUT_PCH} PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
     endif()
 endif()
 

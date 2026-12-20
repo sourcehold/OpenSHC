@@ -1,6 +1,6 @@
 """Generate the translation units that cmake/function-visibility.txt asks for.
 
-    python cmake/function-visibility-units.py ROOT MANIFEST SOURCES_LIST OUT_DIR [DATA_MANIFEST]
+    python cmake/function-visibility-units.py ROOT MANIFEST SOURCES_LIST OUT_DIR [DATA_MANIFEST [ORDER_MANIFEST]]
 
 Called by CMakeLists.txt when OPENSHC_FUNCTION_VISIBILITY_UNITS is ON. The manifest lists, per caller, the callees
 whose bodies the caller must see when it is compiled. A function can be defined only once, so every caller and callee
@@ -12,6 +12,7 @@ MANIFEST      cmake/function-visibility.txt
 SOURCES_LIST  a file with the build's OpenSHC sources, one per line, as CMake has them
 OUT_DIR       where the wrappers and units.cmake are written (in the build tree)
 DATA_MANIFEST cmake/data-visibility.txt (optional)
+ORDER_MANIFEST cmake/unit-order.txt (optional)
 
 Manifest syntax, one name per line (fully qualified, as the definition in the .cpp spells it):
 
@@ -72,6 +73,20 @@ The .cpp that defines the global joins the group of each listed function, like a
 plain C++ and is compiled once. Every global, function and group of one entry therefore becomes one unit, and the
 whole .cpp joins it: a global listed here should have a .cpp of its own (src/OpenSHC/Globals/NAME.cpp), not share
 Globals.cpp with the others. Globals and functions that are not in the build are skipped and printed, as above.
+
+ORDER_MANIFEST gives units of the original whose functions the compiler only emits in the original's order when it
+reads the members in one particular order (the manifest says why). Each entry is a `unit` line followed by the
+unit's .cpp files, indented, in the order the wrapper includes them:
+
+    # a comment; blank lines are ignored
+    unit without-pch                                            starts an entry; `without-pch` is optional
+        src/OpenSHC/Audio/mss/SoundSystem/stopMusicPlayback.cpp a member, spelled as in cmake/openshc-sources.txt
+
+The listed files join one group, like unit-mates. The wrapper includes them in the listed order, before any other
+member of the group (those keep the usual order and are printed), and the unit is linked in the place of the member
+that comes first in SOURCES_LIST rather than its median one: it is the whole unit of the original. `without-pch` builds the wrapper without the precompiled header: the
+wrapper includes src/precomp/pch.h itself, and units.cmake lists it in OPENSHC_VISIBILITY_UNITS_WITHOUT_PCH. Files
+that are not in the build are skipped and printed.
 """
 import io
 import os
@@ -188,6 +203,25 @@ def internal_names(text):
     return names
 
 
+def parse_order_manifest(manifest):
+    """[(set of options, [file])] in file order."""
+    entries = []
+    for number, line in enumerate(io.open(manifest, encoding='utf-8'), 1):
+        text = line.strip()
+        if not text or text.startswith('#'):
+            continue
+        if line.startswith((' ', '\t')):
+            if not entries:
+                sys.exit('%s:%d: an indented file before any `unit` line' % (manifest, number))
+            entries[-1][1].append(text)
+            continue
+        words = text.split()
+        if words[0] != 'unit' or any(w != 'without-pch' for w in words[1:]):
+            sys.exit('%s:%d: expected `unit` or `unit without-pch`' % (manifest, number))
+        entries.append((set(words[1:]), []))
+    return entries
+
+
 def parse_manifest(manifest):
     """(entries, headers): entries is [(caller, [(callee, marked inline)])] in file order, headers the set of names
     marked `inline` anywhere."""
@@ -219,6 +253,7 @@ def parse_manifest(manifest):
 def main(argv):
     root, manifest, sources_list, out_dir = argv[:4]
     data_manifest = argv[4] if len(argv) > 4 else None
+    order_manifest = argv[5] if len(argv) > 5 else None
     root = os.path.abspath(root)
     sources = [l.strip() for l in io.open(sources_list, encoding='utf-8') if l.strip()]
 
@@ -292,6 +327,18 @@ def main(argv):
                 missing.add(f)
                 continue
             parent[find(where[f])] = find(data)
+    order_entries = parse_order_manifest(order_manifest) if order_manifest else []
+    listed_order, without_pch = {}, set()  # member -> (entry, position); the members of `without-pch` entries
+    for e, (options, files) in enumerate(order_entries):
+        missing.update(f for f in files if key(f) not in in_build)
+        files = [in_build[key(f)] for f in files if key(f) in in_build]
+        for i, f in enumerate(files):
+            if f in listed_order:
+                sys.exit('function-visibility: %s is listed twice in %s' % (f, order_manifest))
+            listed_order[f] = (e, i)
+            parent[find(f)] = find(files[0])
+            if 'without-pch' in options:
+                without_pch.add(f)
     if missing:
         print('function-visibility: %d names have no .cpp in this build and are skipped: %s'
               % (len(missing), ', '.join(sorted(missing))))
@@ -305,10 +352,11 @@ def main(argv):
 
     if not os.path.isdir(out_dir):
         os.makedirs(out_dir)
-    units, members, unit_groups = [], [], []
+    units, members, unit_groups, units_without_pch = [], [], [], []
     order = dict((s, i) for i, s in enumerate(sources))
     with_headers = with_data = 0
-    for g in sorted((sorted(g, key=lambda f: (f not in data_files, order[f])) for g in groups.values()),
+    for g in sorted((sorted(g, key=lambda f: (f not in listed_order, listed_order.get(f), f not in data_files,
+                                              order[f])) for g in groups.values()),
                     key=lambda g: min(order[f] for f in g)):
         included = sorted(set(h for f in g for h in sees.get(f, ())), key=order.get)
         seen, clash = {}, []
@@ -322,6 +370,14 @@ def main(argv):
             continue
         path = os.path.join(out_dir, 'unit_%03d.cpp' % len(units)).replace(os.sep, '/')
         text = '// Generated from cmake/function-visibility.txt by cmake/function-visibility-units.py. Do not edit.\n'
+        if g[0] in listed_order:
+            unlisted = [f for f in g if f not in listed_order]
+            if unlisted:
+                print('function-visibility: %s: %d members are not in %s, included after the listed ones: %s'
+                      % (os.path.basename(path), len(unlisted), os.path.basename(order_manifest), ', '.join(unlisted)))
+        if g[0] in without_pch:
+            text += '#include "%s"\n' % os.path.join(root, 'src', 'precomp', 'pch.h').replace(os.sep, '/')
+            units_without_pch.append(path)
         if included:
             text += '// Header functions (defined inline), seen by members of this unit:\n'
             text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in included)
@@ -337,6 +393,7 @@ def main(argv):
     with io.open(os.path.join(out_dir, 'units.cmake'), 'w', encoding='utf-8', newline='\n') as o:
         o.write('set(OPENSHC_VISIBILITY_UNIT_FILES\n%s)\n' % ''.join('    "%s"\n' % u for u in units))
         o.write('set(OPENSHC_VISIBILITY_MEMBER_FILES\n%s)\n' % ''.join('    "%s"\n' % m for m in members))
+        o.write('set(OPENSHC_VISIBILITY_UNITS_WITHOUT_PCH\n%s)\n' % ''.join('    "%s"\n' % u for u in units_without_pch))
         unit_of = {}
         for u, g in zip(units, unit_groups):
             for f in g:
@@ -344,8 +401,10 @@ def main(argv):
         # A unit is linked in the place of its median member, so one member the original defines elsewhere (a callee
         # whose body a caller must see) does not move the whole unit to that member's address.
         anchor = {}
+        # A unit of cmake/unit-order.txt lists the whole unit of the original, so it goes where its first member is.
         for u, g in zip(units, unit_groups):
-            anchor[sorted(g, key=order.get)[(len(g) - 1) // 2]] = u
+            by_order = sorted(g, key=order.get)
+            anchor[by_order[0] if g[0] in listed_order else by_order[(len(g) - 1) // 2]] = u
         in_order = []
         for s in sources:
             u = unit_of.get(s)
