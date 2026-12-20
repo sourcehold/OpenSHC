@@ -16961,7 +16961,7 @@ SHC_3BB0A8C1_0x0044F6F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0044F850 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0044FBF0 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x0044FBF0 | 98.8% | Reimplemented, identical code (100 normalized): the original's repeat_7 handler address 0x451656 equals our repeat_15 one, and reccmp prints a coincident address raw, which misaligns the placeholder numbering
 
 SHC_3BB0A8C1_0x00451E00 | 100.0% | Reimplemented
 
@@ -35479,7 +35479,7 @@ SHC_3BB0A8C1_0x004D1D60 | 66.9% | register names only: ebp/ebx and edi/esi swapp
 
 SHC_3BB0A8C1_0x004D1F00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D2000 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x004D2000 | 99.7% | Reimplemented; 100.0 in some unit contexts (symbol binning): otherwise the loop-end reload of [esp+0x28] (ecx) is scheduled before esi's, after it in the original
 
 SHC_3BB0A8C1_0x004D2080 | 0.0% | Pending
 
