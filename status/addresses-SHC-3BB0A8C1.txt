@@ -13681,7 +13681,7 @@ SHC_3BB0A8C1_0x00440DD0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00440E50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004410D0 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x004410D0 | 100.0% | Reimplemented; 96.5 as built: the map index sum (DAT_GameSynchronyState+1078012/+1078020) takes its two loads in the other order, a tie that moves with the TU symbol count (matching-tricks.md 14)
 
 SHC_3BB0A8C1_0x00441140 | 0.0% | Pending
 
@@ -36207,7 +36207,7 @@ SHC_3BB0A8C1_0x004DB600 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DB7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DB8B0 | 100.0% | Reimplemented (counted: only float constant names and _ftol2_sse differ)
+SHC_3BB0A8C1_0x004DB8B0 | 100.0% | Reimplemented (counted: only float constant names and _ftol2_sse differ); 100.0 at best TU symbol count, 96.9 as built since the string-literals macros (a4414e940) moved its unit's symbol count (matching-tricks.md 14)
 
 SHC_3BB0A8C1_0x004DBAF0 | 100.0% | Reimplemented
 
