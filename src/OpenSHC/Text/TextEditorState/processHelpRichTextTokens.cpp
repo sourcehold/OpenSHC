@@ -46,6 +46,8 @@ namespace Text {
         wchar_t wideTextBuffer[100];
 
         int centeringXOffset;
+        int i;
+        int wordLength;
 
         int currentLinkId = -1;
         int textMemIndex = 0;
@@ -142,35 +144,25 @@ namespace Text {
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(wideTextBuffer, u__PIC__d__S__005a583c,
                         this->helpTextBuffer[textMemIndex], this->graphicFileNames[this->helpTextBuffer[textMemIndex]]);
-                    Enums::HelpTextPicturePositionToken positionToken
-                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex + 1];
                     ++textMemIndex;
+                    Enums::HelpTextPicturePositionToken positionToken
+                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex];
                     switch (positionToken) {
                     case Enums::HTPPT_LEFT:
                         wcscat(wideTextBuffer, u_LEFT__005a5494);
-                        textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
                         break;
                     case Enums::HTPPT_RIGHT:
                         wcscat(wideTextBuffer, u_RIGHT__005a5484);
-                        textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
                         break;
                     case Enums::HTPPT_CENTRE:
                         wcscat(wideTextBuffer, u_CENTRE__005a5474);
-                        textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
                         break;
                     case Enums::HTPPT_HERE:
                         wcscat(wideTextBuffer, u_HERE__005a5468);
-                        textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
-                        break;
-                    default:
-                        textMemIndex += 2;
-                        textToRender.text = wideTextBuffer;
                         break;
                     }
+                    textMemIndex += 2;
+                    textToRender.text = wideTextBuffer;
                     break;
                 }
                 ++imageCount;
@@ -192,9 +184,9 @@ namespace Text {
                     validImageIndex = true;
                 }
                 if (validImageIndex) {
-                    Enums::HelpTextPicturePositionToken positionToken
-                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex + 1];
                     ++textMemIndex;
+                    Enums::HelpTextPicturePositionToken positionToken
+                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex];
                     int imageWidth = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].width;
                     int imageHeight = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].height;
                     switch (positionToken) {
@@ -284,16 +276,16 @@ namespace Text {
                         wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[textMemIndex]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
-                    break;
-                }
-                int fontSize = this->helpTextBuffer[textMemIndex];
-                if (fontSize < 15) {
-                    fontSize += 5;
-                }
-                textMemIndex += 2;
-                currentFontClass = &DAT_TextManagerObject.fontSizeClassArray[fontSize];
-                if (currentFontClass->lineHeight_0x14 > currentFontLineHeight || !lineHasGlyphsUnk) {
-                    currentFontLineHeight = currentFontClass->lineHeight_0x14;
+                } else {
+                    int fontSize = this->helpTextBuffer[textMemIndex];
+                    if (fontSize < 15) {
+                        fontSize += 5;
+                    }
+                    textMemIndex += 2;
+                    currentFontClass = &DAT_TextManagerObject.fontSizeClassArray[fontSize];
+                    if (currentFontClass->lineHeight_0x14 > currentFontLineHeight || !lineHasGlyphsUnk) {
+                        currentFontLineHeight = currentFontClass->lineHeight_0x14;
+                    }
                 }
                 break;
             }
@@ -381,23 +373,23 @@ namespace Text {
                 break;
             }
             case Enums::HTT_SOUND: {
-                if (this->helpDialogSubMode == 1) {
+                if (this->helpDialogSubMode != 1) {
+                    if (interactionModeUnk == 1) {
+                        int const visibleY = lineY - this->helpContentScrollOffsetY;
+                        if (0 <= visibleY && visibleY < this->dialogContentHeight
+                            && !this->soundFilePlayedFlags[this->helpTextBuffer[textMemIndex]]) {
+                            this->soundFilePlayedFlags[this->helpTextBuffer[textMemIndex]] = 1;
+                        }
+                    }
+                    textMemIndex += 2;
+                } else {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(
                         wideTextBuffer, u__SOUND_S__005a57b0, this->soundFileNames[this->helpTextBuffer[textMemIndex]]);
                     textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
-                    break;
                 }
-                if (interactionModeUnk == 1) {
-                    int const visibleY = lineY - this->helpContentScrollOffsetY;
-                    if (0 <= visibleY && visibleY < this->dialogContentHeight
-                        && !this->soundFilePlayedFlags[this->helpTextBuffer[textMemIndex]]) {
-                        this->soundFilePlayedFlags[this->helpTextBuffer[textMemIndex]] = 1;
-                    }
-                }
-                textMemIndex += 2;
                 break;
             }
             case Enums::HTT_ENDLINK: {
@@ -635,8 +627,8 @@ namespace Text {
                     if (centerCurrentLine) {
                         centeringXOffset = this->lineLayoutTable[lineY].widthForCentering / 2;
                     }
-                    int wordLength = wcslen(textToRender.text);
-                    for (int i = 0; i < wordLength; ++i) {
+                    wordLength = wcslen(textToRender.text);
+                    for (i = 0; i < wordLength; ++i) {
                         int wideCharWidth = currentFontClass->getWideCharWidth(textToRender.text[i]);
                         while (leftPosition + wideCharWidth > this->lineLayoutTable[lineY].rightBorder) {
 
@@ -722,8 +714,8 @@ namespace Text {
             if (centerCurrentLine) {
                 charXPos += this->lineLayoutTable[lineY].widthForCentering / 2;
             }
-            int wordLength = wcslen(textToRender.text);
-            for (int i = 0; i < wordLength; ++i) {
+            wordLength = wcslen(textToRender.text);
+            for (i = 0; i < wordLength; ++i) {
                 if (this->useAlternateHelpTab && i + tokenStartIndex == this->activeHelpHotspotIndex) {
                     if (interactionModeUnk == 1 && isPlainTextTokenUnk) {
                         DAT_PencilRenderCore.drawLine(charXPos - 1, charYPos - 1, charXPos - 1,
@@ -769,5 +761,6 @@ namespace Text {
         } while (!abortProcessing);
         return FALSE;
     }
+
 }
 }

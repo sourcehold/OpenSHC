@@ -735,8 +735,8 @@ namespace Rendering {
                             break;
                         }
                     }
-                    image1Slot = 0;
                     image3Slot = 0;
+                    image1Slot = 0;
                     mineOffsetXOrImage9Slot = 0;
                     mineOffsetYOrOverlaySlot = 0;
                     flagSlot = 0;
@@ -772,7 +772,7 @@ namespace Rendering {
                     int shownImage = 0;
                     if (slot == image1Slot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1;
-                    } else if (image3Slot == slot) {
+                    } else if (slot == image3Slot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3;
                     } else if (slot == mineOffsetXOrImage9Slot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage9;
@@ -787,8 +787,8 @@ namespace Rendering {
                         offsetY = DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[104].originY;
                     } else {
                         offsetY = 0;
-                        overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_GOODS;
                         offsetX = 0;
+                        overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_GOODS;
                     }
                     DAT_CurrentlyRenderedSpriteID = overlayGmID;
                     int blendFrame = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1;
@@ -801,7 +801,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 15 + offsetY, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3;
-                    if ((image != 0) && (slot == image3Slot)) {
+                    if ((image != 0) && (image3Slot == slot)) {
                         int const imageIndex = image + GMFirstPictureIndex[overlayGmID] - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(overlayGmID,
                             DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3,

@@ -24,16 +24,6 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F0060
     BOOLEnum AIVState::executeDefaultCastleAIV(int playerID, int isPausing)
     {
-        // The remaining gap is one register permutation, not wrong code: canonicalising register names in the
-        // diff collapses it from 439/445 differing instructions to 187/193. The original keeps ebp = 1 and ebx
-        // as the per-arm scratch and leaves the playerDataArray[playerID] base and this spilled; we hold those
-        // two in ebx/esi, so 1 lands in edx and the scratch in ebp. reg_scores.py --invocation 2016 shows why:
-        // the top candidate of all is the unnamed temporary holding that base, at key 628 against mapper's 510,
-        // so it takes ebx first and no source expression can outbid it. Declaration order and the first arm's
-        // statement order already match the original store for store, and the arms' `= 0` assignments are not
-        // redundant - the original emits them too. Measured worse (quick_diff, baseline 0.7033): sinking the
-        // aivID read to the loop 0.5445, an AIVSpec& reference 0.5238, a PlayerData& 0.7023, dropping the
-        // AIVBuildingStep& below 0.6387, binding it after the goal test 0.6625.
         int const aivID = DAT_GameState.playerDataArray[playerID].aivID;
         int stockpiles = 0;
         int hovels = 0;
@@ -380,115 +370,116 @@ namespace AI {
         }
 
         for (int step = 0; step < 50; ++step) {
-            // taken before the step goal test on purpose: binding it after the test (or not at all) measured worse
-            AIVBuildingStep& buildingStep = this->aivs[aivID].aivBuildingSteps[step];
+            // no reference to the step: the original reaches it after the goal test, each field from the same base
             if (step > this->aivs[aivID].currentStepGoal) {
                 return FALSE;
             }
-            if (buildingStep.buildStatus == AIVBSS_disabled) {
+            if (this->aivs[aivID].aivBuildingSteps[step].buildStatus == AIVBSS_disabled) {
                 // use the step for the next building that is still missing
                 if (stockpiles > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_STORES;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_STORES;
                 } else if (hovels > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_HOVEL;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_HOVEL;
                 } else if (granaries > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_GRANARY;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_GRANARY;
                 } else if (marketplaces > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_TRADEPOST;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_TRADEPOST;
                 } else if (barracks > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_BARRACKS_ARAB;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_BARRACKS_ARAB;
                 } else if (mercenaryPosts > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_BARRACKS_EURO;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_BARRACKS_EURO;
                 } else if (armories > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_ARMOURY;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_ARMOURY;
                 } else if (breweries > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_BREWER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_BREWER;
                 } else if (bakeries > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_BAKER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_BAKER;
                 } else if (mills > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_MILL;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_MILL;
                 } else if (poleturners > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_POLETURNER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_POLETURNER;
                 } else if (fletchers > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_FLETCHER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_FLETCHER;
                 } else if (tanners > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_TANNER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_TANNER;
                 } else if (blacksmiths > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_BLACKSMITH;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_BLACKSMITH;
                 } else if (armourers > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_ARMOURER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_ARMOURER;
                 } else if (chapels > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_CHURCH1;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_CHURCH1;
                 } else if (inns > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_INN;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_INN;
                 } else if (engineersGuilds > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_ENGINEERS_GUILD;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_ENGINEERS_GUILD;
                 } else if (tunnelersGuilds > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_TUNNELERS_GUILD;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_TUNNELERS_GUILD;
                 } else if (stables > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_STABLES;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_STABLES;
                 } else if (cathedrals > 0) {
-                    buildingStep.buildingType = Map::M_MAPPER_CHURCH3;
+                    this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_CHURCH3;
                 } else {
                     continue;
                 }
-                buildingStep.buildStatus = AIVBSS_unbuilt;
+                this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
             }
 
-            AIVBuildingStepStatusByte const buildStatus = buildingStep.buildStatus;
+            AIVBuildingStepStatusByte const buildStatus = this->aivs[aivID].aivBuildingSteps[step].buildStatus;
             if (buildStatus != AIVBSS_disabled) {
-                if (buildingStep.buildingType == Map::M_MAPPER_HOVEL) {
+                if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_HOVEL) {
                     --hovels;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_STORES) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_STORES) {
                     --stockpiles;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_GRANARY) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_GRANARY) {
                     --granaries;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_TRADEPOST) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_TRADEPOST) {
                     --marketplaces;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_BARRACKS_ARAB) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_BARRACKS_ARAB) {
                     --barracks;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_BARRACKS_EURO) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_BARRACKS_EURO) {
                     --mercenaryPosts;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_ARMOURY) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_ARMOURY) {
                     --armories;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_BREWER) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_BREWER) {
                     --breweries;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_BAKER) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_BAKER) {
                     --bakeries;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_MILL) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_MILL) {
                     --mills;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_POLETURNER) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_POLETURNER) {
                     --poleturners;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_FLETCHER) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_FLETCHER) {
                     --fletchers;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_TANNER) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_TANNER) {
                     --tanners;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_BLACKSMITH) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_BLACKSMITH) {
                     --blacksmiths;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_ARMOURER) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_ARMOURER) {
                     --armourers;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_CHURCH1) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_CHURCH1) {
                     --chapels;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_INN) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_INN) {
                     --inns;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_ENGINEERS_GUILD) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_ENGINEERS_GUILD) {
                     --engineersGuilds;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_TUNNELERS_GUILD) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_TUNNELERS_GUILD) {
                     --tunnelersGuilds;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_STABLES) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_STABLES) {
                     --stables;
-                } else if (buildingStep.buildingType == Map::M_MAPPER_CHURCH3) {
+                } else if (this->aivs[aivID].aivBuildingSteps[step].buildingType == Map::M_MAPPER_CHURCH3) {
                     --cathedrals;
                 }
             }
 
-            MappersEnum const mapper = (MappersEnum)buildingStep.buildingType;
+            MappersEnum const mapper = (MappersEnum)this->aivs[aivID].aivBuildingSteps[step].buildingType;
             if (isPausing && mapper != Map::M_MAPPER_HOVEL) {
                 continue;
             }
             if (buildStatus == AIVBSS_built) {
                 // only rebuild buildings that were destroyed
-                int const buildingID = (short)DAT_TileMapState.BuildingLayer[buildingStep.location.tile.tile];
+                int const buildingID
+                    = (short)
+                          DAT_TileMapState.BuildingLayer[this->aivs[aivID].aivBuildingSteps[step].location.tile.tile];
                 if (buildingID != 0
                     && (short)DAT_BuildingsState.buildings[buildingID].buildingType
                         == DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(mapper)) {
@@ -608,8 +599,8 @@ namespace AI {
                 if (this->buildingAppropriateGridYPosition == -1) {
                     continue;
                 }
-                x = this->buildingApproriateGridXPosition * 5;
                 y = this->buildingAppropriateGridYPosition * 5;
+                x = this->buildingApproriateGridXPosition * 5;
             }
 
             int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
@@ -648,12 +639,14 @@ namespace AI {
             if (!DAT_TileMapState.buildingPlacementFail) {
                 DAT_BuildingsState.buildings[placedID].isAIVPlaced = 1;
                 DAT_AICState.setupWorkshopProductionType(playerID, placedID);
-                buildingStep.location.tile.tile = tile;
+                this->aivs[aivID].aivBuildingSteps[step].location.tile.tile = tile;
                 if (!DAT_TileMapState.buildingPlacementFail) {
-                    buildingStep.buildStatus = AIVBSS_built;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_built;
                 }
             }
-            buildingStep.wait = buildingStep.buildStatus == AIVBSS_built ? AIVSW_BUILDING_BUILT : AIVSW_BUILDING_FAILED;
+            this->aivs[aivID].aivBuildingSteps[step].wait
+                = this->aivs[aivID].aivBuildingSteps[step].buildStatus == AIVBSS_built ? AIVSW_BUILDING_BUILT
+                                                                                       : AIVSW_BUILDING_FAILED;
             if (!DAT_TileMapState.buildingPlacementFail) {
                 return TRUE;
             }

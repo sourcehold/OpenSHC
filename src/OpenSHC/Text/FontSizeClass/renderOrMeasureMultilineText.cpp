@@ -10,58 +10,53 @@ namespace Text {
         char* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk)
     {
         int _textLength = strlen(text);
-        int _widthOfWholeText = this->getWidthOfText(text, _textLength);
+        int _textWidthOrWordLength = this->getWidthOfText(text, _textLength);
 
-        // the order of these decides which registers hold what after getWidthOfText (measured with the FontSizeClass
-        // functions in the same translation unit, as in the original)
-        int _nextWordCutStartIndex = 0;
-        int _wordWidth = 0;
-        int _runYPos = yPos;
         int maxXPosition = xPos + maxWidth;
-        int finalTextWidth = 0;
-        int whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
-        int singleLineHeight = (this->lineHeight_0x14 * 38) >> 5;
-        int yLineOffset = singleLineHeight;
-        BOOLEnum stopRenderingUnk = FALSE;
-        int writtenWords = 0;
         int _runXPos = xPos;
-
-        int alternateLineHeight = DAT_TextManagerObject.lineHeightOverride;
-        if (alternateLineHeight) {
-            singleLineHeight = alternateLineHeight;
+        int _runYPos = yPos;
+        int _nextWordCutStartIndex = 0;
+        int writtenWords = 0;
+        int finalTextWidth = 0;
+        BOOLEnum stopRenderingUnk = FALSE;
+        int singleLineHeight = (this->lineHeight_0x14 * 38) >> 5;
+        int whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
+        int yLineOffset = singleLineHeight;
+        if (DAT_TextManagerObject.lineHeightOverride) {
+            singleLineHeight = DAT_TextManagerObject.lineHeightOverride;
         }
-
         if (DAT_TextManagerObject.isSingleLineMode) {
             whiteSpaceWidth = 0;
         }
-
         DAT_TextManagerObject.lastMultilineTextHeight = 0;
         if (_textLength <= 0) {
             return 0;
         }
 
-        if (_widthOfWholeText <= maxWidth) {
+        if (_textWidthOrWordLength <= maxWidth) {
             DAT_TextManagerObject.lastMultilineTextHeight += singleLineHeight;
             if (modeUnk == 0) {
                 this->renderText(text, _textLength, _runXPos, _runYPos, color, blendStrength);
-                return _widthOfWholeText;
+                return _textWidthOrWordLength;
             } else if (modeUnk == 1) {
                 return yLineOffset;
             } else if (modeUnk == 2) {
-                return _widthOfWholeText;
+                return _textWidthOrWordLength;
             }
         }
 
         do {
             char _wordReceiver[64];
             int _wordStartIndex;
-            int wordLength = this->getWordStartingFromPos(
+            // from here on the variable holds the length of the current word: the original keeps both values
+            // in one stack slot, and with a variable of its own the word length moves six other locals
+            _textWidthOrWordLength = this->getWordStartingFromPos(
                 text, _nextWordCutStartIndex, _wordReceiver, sizeof(_wordReceiver) - 1, &_wordStartIndex);
-            if (!wordLength) {
+            if (!_textWidthOrWordLength) {
                 break;
             }
-            _nextWordCutStartIndex += _wordStartIndex + wordLength;
-            int _wordWidth = this->getWidthOfText(_wordReceiver, wordLength);
+            _nextWordCutStartIndex += _wordStartIndex + _textWidthOrWordLength;
+            int _wordWidth = this->getWidthOfText(_wordReceiver, _textWidthOrWordLength);
             if (_wordWidth > maxWidth) {
                 int charWidth = this->getCharAdvanceWidth('-');
 
@@ -95,7 +90,7 @@ namespace Text {
                         renderedChars += length;
                         _runXPos += measuredWordWidth;
 
-                        if (renderedChars >= wordLength) {
+                        if (renderedChars >= _textWidthOrWordLength) {
                             break;
                         }
 
@@ -124,7 +119,7 @@ namespace Text {
                     if (DAT_TextManagerObject.isSingleLineMode) {
                         stopRenderingUnk = TRUE;
                     }
-                } while (renderedChars < wordLength && !stopRenderingUnk);
+                } while (renderedChars < _textWidthOrWordLength && !stopRenderingUnk);
                 ++writtenWords;
                 _runXPos += whiteSpaceWidth;
                 continue;
@@ -148,7 +143,7 @@ namespace Text {
             }
 
             if (modeUnk == 0) {
-                this->renderText(_wordReceiver, wordLength, _runXPos, _runYPos, color, blendStrength);
+                this->renderText(_wordReceiver, _textWidthOrWordLength, _runXPos, _runYPos, color, blendStrength);
             }
 
             ++writtenWords;

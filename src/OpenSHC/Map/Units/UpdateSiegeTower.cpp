@@ -160,7 +160,7 @@ namespace Map {
                         dy = DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition
                             - DAT_UnitsState.units[engineer].microYPosition;
                     }
-                    if (max(dx, dy) < OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE) {
+                    if (max(dx, dy) < 30) {
                         engineersInPlace++;
                     }
                 }
@@ -216,8 +216,7 @@ namespace Map {
                         - DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition
                     : DAT_UnitsState.units[DAT_CurrentUnitSlotID].microYPosition
                         - DAT_UnitsState.units[i].microYPosition;
-                if ((dx > dy ? dx : dy) < OpenSHC::Map::Units::SCRW_ENGINEER_DISTANCE
-                    && crewCount[DAT_UnitsState.units[i].owner] < 4) {
+                if ((dx > dy ? dx : dy) < 30 && crewCount[DAT_UnitsState.units[i].owner] < 4) {
                     crew[DAT_UnitsState.units[i].owner][crewCount[DAT_UnitsState.units[i].owner]] = i;
                     crewCount[DAT_UnitsState.units[i].owner] += 1;
                 }
@@ -295,8 +294,7 @@ namespace Map {
             }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationSheetFrameOffset = 9;
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker != 0) {
-                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker
-                    > OpenSHC::Map::Units::GMSD_STAND_STILL_ABOVE) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].moveInstructionSpeedDelayTracker > 70) {
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = -1;
                     DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 0;
                 } else {
@@ -518,8 +516,8 @@ namespace Map {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].y - 1, OpenSHC::Map::M_MAPPER_SIEGE_TOWER_BASE, 3, 15);
             int towerBase = DAT_TileMapState.placedBuildingID;
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1 = (short)towerBase;
-            DAT_BuildingsState.buildings[towerBase].unitRefID = (short)DAT_CurrentUnitSlotID;
             DAT_BuildingsState.buildings[towerBase].unitRefUID = DAT_UnitsState.units[DAT_CurrentUnitSlotID].uid;
+            DAT_BuildingsState.buildings[towerBase].unitRefID = (short)DAT_CurrentUnitSlotID;
         } else if (state == OpenSHC::Map::Units::States::USTW_DOCKED) {
             // docked
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].renderBatchMode = 2;

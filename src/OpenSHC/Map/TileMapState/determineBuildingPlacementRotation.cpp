@@ -27,17 +27,21 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004FA000
     void TileMapState::determineBuildingPlacementRotation(int x, int y)
     {
-        int volatile wallTileCount = 0;
+        struct {
+            int wallTileCount;
+            int* wall;
+            int walls[countof(DAT_TerrainDefinedData.footprintSideOffsets)];
+        } sides;
+        sides.wallTileCount = 0;
         this->field_0x554944 = 128;
         this->uiBuildingRotation = CD_UPPER_LIMIT;
         if (this->buildingPlacementFail) {
             return;
         }
 
-        int walls[countof(DAT_TerrainDefinedData.footprintSideOffsets)];
-        int* volatile wall = walls;
-        for (int rotation = 0; rotation < countof(walls); rotation++, wall++) {
-            *wall = 0;
+        sides.wall = sides.walls;
+        for (int rotation = 0; rotation < countof(sides.walls); ++rotation, ++sides.wall) {
+            *sides.wall = 0;
             {
                 int const tileY = DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].y + y;
                 if ((uint)(DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].x + x) <= MC_MAP_XY_LIMIT_INCLUSIVE
@@ -53,8 +57,8 @@ namespace Map {
                             + DAT_TerrainDefinedData.footprintSideOffsets[rotation][0].x + x]
                            & (L_STOCKPILE | L_STAIRS))
                         == 0) {
-                    wallTileCount++;
-                    *wall = 1;
+                    sides.wallTileCount++;
+                    *sides.wall = 1;
                 }
             }
             {
@@ -72,8 +76,8 @@ namespace Map {
                             + DAT_TerrainDefinedData.footprintSideOffsets[rotation][1].x + x]
                            & (L_STOCKPILE | L_STAIRS))
                         == 0) {
-                    *wall += 1;
-                    wallTileCount++;
+                    *sides.wall += 1;
+                    sides.wallTileCount++;
                 }
             }
             {
@@ -91,8 +95,8 @@ namespace Map {
                             + DAT_TerrainDefinedData.footprintSideOffsets[rotation][2].x + x]
                            & (L_STOCKPILE | L_STAIRS))
                         == 0) {
-                    *wall += 1;
-                    wallTileCount++;
+                    *sides.wall += 1;
+                    sides.wallTileCount++;
                 }
             }
             {
@@ -110,28 +114,28 @@ namespace Map {
                             + DAT_TerrainDefinedData.footprintSideOffsets[rotation][3].x + x]
                            & (L_STOCKPILE | L_STAIRS))
                         == 0) {
-                    *wall += 1;
-                    wallTileCount++;
+                    *sides.wall += 1;
+                    sides.wallTileCount++;
                 }
             }
         }
 
         this->uiBuildingRotation = CD_UPPER_LIMIT;
-        if (walls[0] == 4 && walls[3] == 4) {
+        if (sides.walls[0] == 4 && sides.walls[3] == 4) {
             this->uiBuildingRotation = CD_NORTHWEST;
-        } else if (walls[0] == 4 && walls[1] == 4) {
+        } else if (sides.walls[0] == 4 && sides.walls[1] == 4) {
             this->uiBuildingRotation = CD_NORTHEAST;
-        } else if (walls[2] == 4 && walls[3] == 4) {
+        } else if (sides.walls[2] == 4 && sides.walls[3] == 4) {
             this->uiBuildingRotation = CD_SOUTHWEST;
-        } else if (walls[2] == 4 && walls[1] == 4) {
+        } else if (sides.walls[2] == 4 && sides.walls[1] == 4) {
             this->uiBuildingRotation = CD_SOUTHEAST;
-        } else if (walls[0] == 4) {
+        } else if (sides.walls[0] == 4) {
             this->uiBuildingRotation = CD_NORTH;
-        } else if (walls[1] == 4) {
+        } else if (sides.walls[1] == 4) {
             this->uiBuildingRotation = CD_EAST;
-        } else if (walls[2] == 4) {
+        } else if (sides.walls[2] == 4) {
             this->uiBuildingRotation = CD_SOUTH;
-        } else if (walls[3] == 4) {
+        } else if (sides.walls[3] == 4) {
             this->uiBuildingRotation = CD_WEST;
         }
 

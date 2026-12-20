@@ -176,12 +176,15 @@ namespace UI {
                 }
                 // the couple's portraits and names
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                DAT_CurrentlyRenderedSpriteID = DAT_UnitsState.getPeasantGmID(DAT_HusbandID);
+                // each sprite ID waits in a local: the original stores the owner first
+                int const husbandGm = DAT_UnitsState.getPeasantGmID(DAT_HusbandID);
                 DAT_RenderedUnitOwner = 0;
+                DAT_CurrentlyRenderedSpriteID = husbandGm;
                 DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID, 3,
                     DAT_MenuHandlerState.x + 130, DAT_MenuHandlerState.y + 452);
-                DAT_CurrentlyRenderedSpriteID = DAT_UnitsState.getPeasantGmID(DAT_WifeID);
+                int const wifeGm = DAT_UnitsState.getPeasantGmID(DAT_WifeID);
                 DAT_RenderedUnitOwner = 0;
+                DAT_CurrentlyRenderedSpriteID = wifeGm;
                 DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID, 3,
                     DAT_MenuHandlerState.x + 145, DAT_MenuHandlerState.y + 477);
                 int unitID = DAT_HusbandID;

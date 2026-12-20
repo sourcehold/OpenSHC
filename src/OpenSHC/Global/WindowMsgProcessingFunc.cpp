@@ -1336,13 +1336,14 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
                         }
                     } else {
-                        int unitID;
                         int i = 0;
-                        while ((unitID = DAT_GameState.hotkeyTribes[shortcutKey].units[i].id) == -1) {
+                        int unitID = DAT_GameState.hotkeyTribes[shortcutKey].units[0].id;
+                        while (unitID == -1) {
                             i++;
                             if (i >= 2500) {
                                 break;
                             }
+                            unitID = DAT_GameState.hotkeyTribes[shortcutKey].units[i].id;
                         }
                         if (0 < unitID) {
                             DAT_ViewportRenderState.focusOnCoordinate(
@@ -1398,6 +1399,10 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         DAT_ModifierKeyState.keyDownUnk = 1;
         switch (wParam) {
         case VK_RETURN:
+        case VK_SHIFT:
+        case VK_CONTROL:
+        case 'A':
+        case 'S':
             goto defaultProc;
         case VK_MENU:
             result = 1;
@@ -1649,9 +1654,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         DAT_UserTextHandlerState.handleCharacterCode(wParam);
         DAT_UserTextHandlerState.handleCharacterIntoInputBuffer(wParam);
         break;
-    // a case of its own in the original, which makes WM_KEYUP..WM_SYSKEYUP one jump table
-    case WM_SYSKEYUP:
-        goto defaultProc;
     case WM_KEYUP:
         /*
           WM_KEYUP
@@ -1683,6 +1685,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             DAT_ScrollingHandler.downKeyDown_0x20 = FALSE;
         }
         break;
+    case WM_SYSKEYUP:
+        // its own entry in the original's WM_KEYUP..WM_SYSKEYUP jump table; a bare `break` case is dropped
+        result = 0;
         break;
     case WM_MOUSEMOVE:
         DAT_MouseState.updateMousePositionAndClicks(
