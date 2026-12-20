@@ -61,6 +61,11 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004451C0
         void InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand(int unused)
         {
+            // The flag arm and the brazier arm share these two locals: the original keeps the flag's frame, animation
+            // and height in the brazier's cost slots. getBuildingCost takes their addresses, so in scope here they
+            // keep MSVC from tail-calling PlayPlacementWarning and StartScribeAnimationSequence, as in the original.
+            int first;
+            int second;
             if (DAT_GameSynchronyState.syncStatus != 0) {
                 return;
             }
@@ -218,11 +223,6 @@ namespace UI {
             }
 
             {
-                // The flag arm and the brazier arm share these two locals: the original keeps the flag's frame,
-                // animation and height in the brazier's cost slots. The block keeps them out of the scope of the
-                // tail calls further down.
-                int first;
-                int second;
                 if (DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE0
                     || DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE1
                     || DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE2

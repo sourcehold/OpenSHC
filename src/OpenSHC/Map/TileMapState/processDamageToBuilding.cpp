@@ -38,6 +38,18 @@
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/SEC_RNG.hpp"
 
+// The gatehouses' tower-smash call has its own copy in the original. MSVC merges it into the towers' identical
+// one, so it goes through another name for playSFXAtLocation, which the linker resolves to it.
+namespace MatchAlias {
+namespace processDamageToBuilding {
+    struct SFXState {
+        void playSFXAtLocation(int x, int y, OpenSHC::DE::SHCDE::eSFX sfx);
+    };
+}
+}
+#pragma comment(linker,                                                                                                \
+    "/alternatename:?playSFXAtLocation@SFXState@processDamageToBuilding@MatchAlias@@QAEXHHW4eSFX@SHCDE@DE@OpenSHC@@@Z=?playSFXAtLocation@SFXState@SFX@Audio@OpenSHC@@QAEXHHW4eSFX@SHCDE@DE@4@@Z")
+
 namespace OpenSHC {
 namespace Map {
 
@@ -343,7 +355,8 @@ namespace Map {
                               .BuildingShowRubbleWhenDestroyed[DAT_BuildingsState.buildings[buildingID].buildingType]
                         == 0;
                     DAT_BuildingsState.destroyBuilding(buildingID);
-                    DAT_SFXState.playSFXAtLocation(gateX, gateY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
+                    reinterpret_cast<MatchAlias::processDamageToBuilding::SFXState*>(&DAT_SFXState)
+                        ->playSFXAtLocation(gateX, gateY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     destroyed = TRUE;
                     destroyNormally = FALSE;
                 } break;
