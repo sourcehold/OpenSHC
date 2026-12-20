@@ -82,25 +82,21 @@ message(STATUS "CMAKE_CXX_FLAGS_RELWITHDEBINFO is ${CMAKE_CXX_FLAGS_RELWITHDEBIN
 # Handled by path, but explicitly included to support IntelliSense
 include_directories(${CMAKE_SOURCE_DIR}/MSVC1400-SP1/VC/include ${CMAKE_SOURCE_DIR}/MSVC1400-SP1/VC/PlatformSDK/Include)
 
-# Handle Windows dependencies that need explicit linking. The original imports its socket functions from wsock32.dll
-# and SHGetFolderPathW from shfolder.dll; shfolder comes before the default shell32, which also exports it.
-link_libraries(winmm wsock32 shfolder)
+# The libraries the exe links (the Windows ones, binkw32 and Mss32 from dependencies/recreated, ddraw and dplayx from
+# the DirectX SDK, pklib) are listed in the original's order below, at the exe target.
 
 # Handle dependencies without source files
 include_directories(${CMAKE_SOURCE_DIR}/dependencies/recreated/include)
 link_directories(${CMAKE_SOURCE_DIR}/dependencies/recreated/lib)
-link_libraries(binkw32 Mss32)
 
 # Handle DirectDraw and DirectPlay
 include_directories(${CMAKE_SOURCE_DIR}/dependencies/DXSDK_Aug2007/include)
 link_directories(${CMAKE_SOURCE_DIR}/dependencies/DXSDK_Aug2007/lib)
-link_libraries(ddraw dplayx)
 
 # Handle pklib
 file_dependent_read_list("${CMAKE_SOURCE_DIR}/cmake/pklib-sources.txt" PKLIB_SOURCES)
 add_library(pklib ${PKLIB_SOURCES})
 include_directories(${CMAKE_SOURCE_DIR}/dependencies/pklib)
-link_libraries(pklib)
 
 # Make src/ a valid include directory
 include_directories(
@@ -211,6 +207,25 @@ set_target_properties(OpenSHC.exe PROPERTIES OUTPUT_NAME ${OPEN_SHC_NAME})
 set_target_properties(OpenSHC.exe PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/EXE")
 target_compile_definitions(OpenSHC.exe PRIVATE OPEN_SHC_EXE)
 target_precompile_headers(OpenSHC.exe PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${PCH_FILE}>)
+
+# Miles' MSS_auto_cleanup (RegisterMilesAILShutdown), which mss.h's AIL_startup runs, and the atexit function it
+# registers (AIL_shutdown_proxy). The original takes them from mss32.lib: they lie right after the AIL_shutdown import
+# thunk, behind pklib, and the atexit function jumps to that thunk (no __declspec(dllimport)). In the library the
+# linker takes MSS_auto_cleanup's object first and the other when resolving its reference, which gives the original's
+# order; in one object the compiler would put the atexit function first. cmake/generate-openshc-sources.py leaves both
+# files out of the exe's sources.
+add_library(mssauto src/OpenSHC/Audio/mss/RegisterMilesAILShutdown.cpp src/OpenSHC/Audio/mss/AIL_shutdown_proxy.cpp)
+target_compile_definitions(mssauto PRIVATE OPEN_SHC_EXE)
+target_precompile_headers(mssauto PRIVATE ${PCH_FILE})
+
+# The libraries in the original's link order. It gives the order of the import descriptors (shfolder, wsock32, winmm,
+# ddraw, dplayx, Visual C++ 2005's default libraries in its order, binkw32, mss32) and of the library code in front of
+# the runtime's (the import thunks of wsock32, ddraw and dplayx, pklib, the AIL_shutdown thunk, MSS_auto_cleanup).
+# The original imports SHGetFolderPathW from shfolder.dll, so shfolder comes before shell32, which also exports it.
+set(CMAKE_C_STANDARD_LIBRARIES "")
+set(CMAKE_CXX_STANDARD_LIBRARIES "")
+target_link_libraries(OpenSHC.exe PRIVATE shfolder wsock32 winmm ddraw dplayx pklib kernel32 user32 gdi32 winspool
+    comdlg32 advapi32 shell32 ole32 oleaut32 uuid binkw32 Mss32 mssauto)
 
 # The dynamic initializers of the globals must run in the original's order, which only the link order gives
 # (docs/wiki/initialization-order.md). The map file names the functions in the exe's initializer table, and

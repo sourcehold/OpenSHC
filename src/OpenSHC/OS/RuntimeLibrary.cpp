@@ -38,6 +38,11 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x0057DAA0 SYMBOL
 // _explode
 
+// The import thunk of mss32.dll's AIL_shutdown, which MSS_auto_cleanup's atexit function jumps to (Audio/mss), between
+// pklib and MSS_auto_cleanup in both images.
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E158 SYMBOL
+// _AIL_shutdown@0
+
 // _tolower.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057E180 SYMBOL
 // __Tolower

@@ -2,14 +2,12 @@
 
 #include "OpenSHC/OS.func.hpp"
 
-#include "Mss32.h"
-
 namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
-        // FUNCTION: STRONGHOLDCRUSADER 0x0057E170
-        void AIL_shutdown_proxy() { AIL_shutdown(); }
+        // AIL_shutdown_proxy.cpp; a function of its own object, which the linker takes from the library after this one
+        void AIL_shutdown_proxy();
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0057E160
         int RegisterMilesAILShutdown()

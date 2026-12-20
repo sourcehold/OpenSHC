@@ -18399,7 +18399,7 @@ SHC_3BB0A8C1_0x0045DE34 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0045DE38 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0045DE40 | 100.0% | Reimplemented; 99.7 as built with /OPT:REF: one of our jump tables lies at 0x45ECF0, the address of the original's first, and reccmp prints that operand raw (identical code)
+SHC_3BB0A8C1_0x0045DE40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045EC94 | 0.0% | Pending
 
@@ -67649,7 +67649,7 @@ SHC_3BB0A8C1_0x0057E158 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0057E160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0057E170 | 0.0% | Pending
+SHC_3BB0A8C1_0x0057E170 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0057E180 | 0.0% | Pending
 

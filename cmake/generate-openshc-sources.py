@@ -10,7 +10,8 @@ the lowest address among each file's markers (FUNCTION, SYNTHETIC, STUB, ...), s
 in the original's order. A FOLDED marker names the one address the original's linker kept for several identical
 functions (an empty destructor beside a constructor is folded into Global::DoNothing), which says nothing about where
 the rest of the file lies, so it only counts in a file that has no other marker. Files without a marker, the
-definitions of globals, go last in path order.
+definitions of globals, go last in path order. LIBRARY_SOURCES are not listed: CMakeLists.txt builds them into
+libraries, as the original's code from a library comes after the game's.
 
 The order also keeps the dynamic initializers of the globals in the original's order, which matters: initializers
 run in link order, and later ones use what earlier ones set up (GameSynchronyState's constructor fills the face
@@ -26,6 +27,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_DIR = 'src/OpenSHC'
 MARKER = re.compile(r'^\s*// [A-Z]+: STRONGHOLDCRUSADER 0x([0-9A-Fa-f]+)( FOLDED)?', re.M)
+# Miles' MSS_auto_cleanup and its atexit function, which the original takes from mss32.lib (CMakeLists.txt: mssauto)
+LIBRARY_SOURCES = {'src/OpenSHC/Audio/mss/RegisterMilesAILShutdown.cpp', 'src/OpenSHC/Audio/mss/AIL_shutdown_proxy.cpp'}
 
 
 def find_sources():
@@ -34,7 +37,7 @@ def find_sources():
         for name in files:
             if name.endswith('.cpp'):
                 sources.append(os.path.relpath(os.path.join(directory, name), ROOT).replace(os.sep, '/'))
-    return sorted(sources)
+    return sorted(source for source in sources if source not in LIBRARY_SOURCES)
 
 
 def address_key(source):
