@@ -149,7 +149,7 @@ file_dependent_read_list("${CMAKE_SOURCE_DIR}/cmake/compiler-flags-gl.txt" COMPI
 # On by default in release builds: compile each caller of cmake/function-visibility.txt in one translation unit
 # with the callees whose bodies it must see, instead of relying on /GL. cmake/function-visibility-units.py groups
 # the listed functions and writes one wrapper .cpp per group that #includes its members. The wrappers replace their
-# members in the build, each in the place of its first member, and the members leave the /GL list; the wrappers
+# members in the build, each in the place of its median member, and the members leave the /GL list; the wrappers
 # themselves are built without /GL.
 # cmake/data-visibility.txt does the same for globals: a global's .cpp joins the unit of the functions listed under it.
 # Debug builds keep one file per function, so breakpoints and edits stay on the members' own files.

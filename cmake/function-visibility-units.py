@@ -41,7 +41,7 @@ same wrappers and units.cmake.
 
 units.cmake sets OPENSHC_VISIBILITY_UNIT_FILES (the wrappers), OPENSHC_VISIBILITY_MEMBER_FILES (the sources they
 replace, spelled as in SOURCES_LIST) and OPENSHC_VISIBILITY_SOURCES_IN_ORDER (SOURCES_LIST with each wrapper in the
-place of its first member, so the link order stays that of the list). Only sources in the build are grouped; an
+place of its median member, so the link order stays that of the list where most of each unit's members are). Only sources in the build are grouped; an
 entry whose caller or callee is not in the build simply has no effect.
 
 A wrapper includes its members in the order of SOURCES_LIST, which is the original's address order, except that the
@@ -341,14 +341,18 @@ def main(argv):
         for u, g in zip(units, unit_groups):
             for f in g:
                 unit_of[f] = u
-        in_order, placed = [], set()
+        # A unit is linked in the place of its median member, so one member the original defines elsewhere (a callee
+        # whose body a caller must see) does not move the whole unit to that member's address.
+        anchor = {}
+        for u, g in zip(units, unit_groups):
+            anchor[sorted(g, key=order.get)[(len(g) - 1) // 2]] = u
+        in_order = []
         for s in sources:
             u = unit_of.get(s)
             if u is None:
                 in_order.append(s)
-            elif u not in placed:
-                in_order.append(u)
-                placed.add(u)
+            elif s in anchor:
+                in_order.append(anchor[s])
         o.write('set(OPENSHC_VISIBILITY_SOURCES_IN_ORDER\n%s)\n' % ''.join('    "%s"\n' % s for s in in_order))
     print('function-visibility: %d units holding %d source files' % (len(units), len(members)))
     if headers:
