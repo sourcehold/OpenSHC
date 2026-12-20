@@ -29,6 +29,11 @@ SOURCE_DIR = 'src/OpenSHC'
 MARKER = re.compile(r'^\s*// [A-Z]+: STRONGHOLDCRUSADER 0x([0-9A-Fa-f]+)( FOLDED)?', re.M)
 # Miles' MSS_auto_cleanup and its atexit function, which the original takes from mss32.lib (CMakeLists.txt: mssauto)
 LIBRARY_SOURCES = {'src/OpenSHC/Audio/mss/RegisterMilesAILShutdown.cpp', 'src/OpenSHC/Audio/mss/AIL_shutdown_proxy.cpp'}
+# OS.cpp has no code, only the runtime functions the game calls, each an /include: in the original's address order.
+# Listed at the original's first caller of one of them (MenuView_MainMenu_DoEveryFrame), the runtime takes them in
+# that order after the maths helpers the code before needs, as the original has them. By its LIBRARY markers it would
+# come after all the game's code, and the runtime would take them later and among the rest.
+LINK_ADDRESS = {'src/OpenSHC/OS/OS.cpp': 0x00424DA0}
 
 
 def find_sources():
@@ -41,7 +46,10 @@ def find_sources():
 
 
 def address_key(source):
-    """The lowest marker address of the file, after every address when it has none; ties in path order."""
+    """The lowest marker address of the file (its LINK_ADDRESS if it has one), after every address when it has none;
+    ties in path order."""
+    if source in LINK_ADDRESS:
+        return (LINK_ADDRESS[source], source)
     with open(os.path.join(ROOT, source), encoding='utf-8') as f:
         markers = MARKER.findall(f.read())
     addresses = [int(a, 16) for a, folded in markers if not folded] or [int(a, 16) for a, folded in markers]
