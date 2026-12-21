@@ -168,8 +168,9 @@ namespace Map {
             DAT_TileMapState.mapLayoutChanged = 1;
         } while (index < this->constructionTileCount);
 
-        int highest = 0;
+        // lowest first: the two stores tie in the scheduler, which then keeps this order (the original's)
         int lowest = 1000;
+        int highest = 0;
         index = 0;
         do {
             this->getBuildingSizeIndexMappingData(index, buildingSize);

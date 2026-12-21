@@ -3832,6 +3832,26 @@ What the first cases showed:
 | `createAnimal` | the original loads `x` and `y` before the `herdMaxSize` store, ours loads `x` after it | `reg ecx`: ours loads `x` into ecx, which the store still reads; the original uses eax | no: it follows from the register choice |
 | `playUnitSelectSpeech` | the original pops esi before the last call's pushes | ours: `_epop esi` waits for the call (`stack/call`); no source form found | open |
 
+The other functions `regmatch.py` lists as `(order only)`, each read against its probe output (for a member of
+a unit, run the probe on the unit wrapper `build-RelWithDebInfo/function-visibility-units/unit_NNN.cpp`: the
+standalone compile can pick other registers):
+
+| function | what differs | cause |
+| --- | --- | --- |
+| `placeBuilding` | `lowest = 1000` and `highest = 0` stores swapped | the two stores tie on priority, so IL order decides; fixed by declaring `lowest` first (the slot number on that line still differs) |
+| `spawnCrowFromNearbyTree` | a stack store before `mov eax, 3` | `reg eax`: ours loads the value into eax, the original into ecx |
+| `MenuItemRenderFunction_Chat_MostButtons` | push/pop positions | ebx and ebp swapped; a callee-saved register is loaded after its own push |
+| `findNextTileInExistingSearchThatIsModuloDistanceAway` | a load one line later | same: ebx and ebp swapped, with that swap the two sides are equal |
+| `playAiLordMessage` | the text pointer loaded right after the measure call in the original, late in ours | `reg eax`: ours loads it into eax, which still holds the call's result; the original uses edx |
+| `spawnQueuedReinforcementWaves` | `xor esi, esi` before `push edi` | ours zeroes both stack locals from esi, the original from esi and ebx, which changes that xor's height |
+| `predictUnitInterceptPosition` | loads and pushes around the two speed lookups | follows the esi/edx swap |
+| `UpdateMaceman` | `pop edi` before the first of two closing stores | not registers (the same on both sides): ours gives `_epop edi` height 7 against the store's 5; what raises the store in the original is open |
+| `MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback` | orientation loaded last of four loads, second in the original | the four loads tie, IL order decides; reading the orientation right after `snap` gives that IL order but 99.5 -> 94.7 in the build (the zero register and the arms change), so the original read it in both arms and something else orders it |
+| `rotateAIV` | order of the four loop-pointer `lea`s | they tie, IL order decides, and that order is the strength reduction's: statement order in the original, both sources first in ours; references, four index forms and swapped statements change nothing |
+| `determineBuildingEntranceFromCustomArea`, `MenuItemActionHandler_UnusedChooseAvailableKeeps_Main` | order of the terms of a sum | not the scheduler: c2 reassociates the sum; five (four) source orders compile to the same code |
+| `smallestTribeOfUnitType` | the zero store of `smallestTribeID` sits before the early return | not the scheduler: the store is in another block; declaring it after the return is far worse (0.96 -> 0.49..0.58) |
+| `renderOrMeasureMultilineText` | loads in the function head | inside the known frame difference; not traced |
+
 Two rules follow. A `mem` edge from a store to a later load is the alias rule above, and the source decides
 it (pointer, reference or address-taken local against a plain member). A `reg` edge where the later
 instruction overwrites a register the earlier one still reads exists only because of the register

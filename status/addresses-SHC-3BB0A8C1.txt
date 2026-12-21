@@ -44777,7 +44777,7 @@ SHC_3BB0A8C1_0x00515F40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005160C0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005162D0 | 97.3% | Style pass, asm differs
+SHC_3BB0A8C1_0x005162D0 | 97.3% | Style pass, asm differs; lowest is declared before highest: their two initial stores tie in the scheduler, which then keeps the IL order, the original's (sched_probe.py); the slot of that store and the position of one zero store before the first test are left
 
 SHC_3BB0A8C1_0x00516A64 | 0.0% | Pending
 
