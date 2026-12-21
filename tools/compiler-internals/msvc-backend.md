@@ -1649,6 +1649,47 @@ Two takeaways for other functions:
 
 Probe: `color_probe.py FILE --name FUNC` prints `V=<constant>` on the `G` line of each constant's candidate.
 
+#### What moves the zero's key: measured
+
+Measured with `color_probe` at stage 4 (after `Spillcosts`) on `UpdateShieldBuilding`. Each variant changes
+only the listed statements. The extra stores change behaviour, so they are probes, not fixes:
+
+| variant | zero refs | zero benefit (`c40`) | zero key | `i` key |
+| --- | --- | --- | --- | --- |
+| committed | 15 | 9 | 94 | 258 |
+| two in-loop `= 0` stores removed | 13 | 5 | **10** | 258 |
+| two in-loop `= 0` stores added | 17 | 13 | **178** | 258 |
+| the one `= 0` store after the loop removed | 14 | 8 | 92 | 258 |
+| two `= 0` stores added after the loop | 17 | 11 | 101 | 258 |
+| `(char)` compare on `nof_tribes` written `(int)` | 15 | 9 | 94 | 258 |
+
+The rule:
+
+- **A literal-0 use inside the loop is worth about 42 key units. A use outside any loop is worth 1-4.**
+  The benefit grows by 2 per in-loop use and by 1 per use outside, so the key is the loop-weighted
+  reference count. It is the same weighting the named locals get (`i`, five in-loop references, 258).
+  To outrank `i` the zero needs about four more in-loop uses than ours has. No spelling of the existing
+  ones provides that, because they are all one symbol.
+- **The zero's key does not depend on the competitor.** In every row `i` stays at 258, and the other
+  constants (`V=1` at -34) stay put as well. The two keys move independently, so a lever has to raise one
+  or lower the other on its own uses.
+- **Removing one byte use changes nothing** while another byte use remains: the `f4` flags stay `8d02` and
+  the key stays the same. The byte constraint sets the legal set (`ebx` only, across calls). It does not
+  change the key.
+
+The same probe on `UpdateCow` (no loops) found a second lever, one that applies to the *other* constants.
+There the zero (`V=0`, 44 refs, key -10) wins `ebx` in round 1, where the original loses it. The original's
+`ebx` later holds -1 (`or ebx, -1`, `add [..], ebx` for each `-= 1`). It also stores the byte field
+`engineerManningSiegeStateRef_checkType = 255` as `mov byte ptr [..], bl`, which means its byte store
+used the **-1 constant**, not 255: `GrgRewriteImmedAsReg` matches on value, and the value of an
+unsigned-byte 255 is `0xff` (its own candidate, `V=ff`), not `0xffffffff`. Written
+`(char&)field = -1`, the store joins the -1 candidate (`V=ffffffff`: refs 4 -> 5, `f4` `d02` -> `8d02`,
+key -32 -> -35). That reproduces the original's constant sharing. The field is also read as `(char)` in
+the same function, so the original declared it signed. It is not enough on its own, though: -1 at -35
+still ranks below the zero at -10, and the function measured worse (kind 0.9580 -> 0.9529), so it is not
+committed. When a byte store of `0xff` / `0xfe` in the original uses a register that also holds -1 / -2,
+check the field's signedness first.
+
 ## Two slot-layout leads that were not source defects
 
 Both functions whose frames still disagreed after the jump-table fix turned out not to be
