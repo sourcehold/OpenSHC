@@ -511,549 +511,606 @@ namespace UI {
                 // a shift-click on a unit only (de)selects it: the original goes straight to the cursor switch
                 if (!clickedUnitID) {
                     DAT_TileMapState.showMoatOverlay = 1;
-                    // unit control 4 skips the attack checks: the original has the move-to-tile block once, after them
-                    if (DAT_UnitsState.unitControlMode == 4)
-                        goto moveToTile;
-                    if (DAT_UnitsState.unitControlMode == 1) {
-                        lordMayAct = DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY;
-                        DAT_TileMapState.pendingUnitCommand = 0;
-                        DAT_TileMapState.cursorOverlayImageBase = 0;
-                        DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                        DAT_TileMapState.DAT_SelectionIconType = 1;
-                        DAT_UnitsState.getFirstSelectedSiegeEngineID();
-                        if (((DAT_ViewportRenderState.viewportState.enemyMoatAtCursor)
-                                && (DAT_UnitsState.selectionHasFootSoldiers()))
-                            || (DAT_ViewportRenderState.viewportState.diggableMoatAtCursor
-                                && (DAT_UnitsState.selectionHasFootSoldiers()))) {
-                            moatCommand = TRUE;
-                            cursorState = 1;
-                            DAT_TileMapState.DAT_SelectionIconType = 25;
-                            DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS;
-                            DAT_TileMapState.cursorOverlayImageBase = 91;
-                            DAT_TileMapState.pendingUnitCommand = -1;
-                        }
-                        id = DAT_ViewportRenderState.viewportState.cursorPitchDitchID;
-                        if (DAT_ViewportRenderState.viewportState.cursorPitchDitchID
-                            && DAT_GameState.mapAndTime.playerTeams[DAT_TileMapState
-                                       .pitchDitches[DAT_ViewportRenderState.viewportState.cursorPitchDitchID]
-                                       .owner]
-                                == DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
-                            && (DAT_UnitsState.selectionHasArchers())) {
-                            int const archerID = DAT_UnitsState.selectionContainsCombatUnit(1);
-                            if (DAT_EntityState.isBrazierNearby(DAT_UnitsState.units[archerID].x,
-                                    DAT_UnitsState.units[archerID].y,
-                                    DAT_UnitsState.units[archerID].buildingHeight
-                                        + DAT_UnitsState.units[archerID].terrainOrClimbHeight)) {
-                                int const ditchDy
-                                    = DAT_TileMapState.pitchDitches[id].y - DAT_UnitsState.units[archerID].y;
-                                int const ditchDx
-                                    = DAT_TileMapState.pitchDitches[id].x - DAT_UnitsState.units[archerID].x;
-                                if (ditchDx * ditchDx + ditchDy * ditchDy <= 2401) {
-                                    DAT_TileMapState.pendingUnitCommand = 12;
-                                    DAT_TileMapState.DAT_SelectionIconType = 9;
-                                    DAT_TileMapState.cursorOverlayImageBase = 32;
-                                    cursorState = 2;
-                                    DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                                    // in range of a pitch ditch: the original leaves the attack checks here
-                                    goto checkLordCursor;
+                    // unit control 4 skips the cursor checks for the move-to-tile block after them: a block around the
+                    // checks, not a goto, so that the original's layout puts that block after them
+                    if (DAT_UnitsState.unitControlMode != 4) {
+                        if (DAT_UnitsState.unitControlMode == 1) {
+                            lordMayAct = DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY;
+                            DAT_TileMapState.pendingUnitCommand = 0;
+                            DAT_TileMapState.cursorOverlayImageBase = 0;
+                            DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                            DAT_TileMapState.DAT_SelectionIconType = 1;
+                            DAT_UnitsState.getFirstSelectedSiegeEngineID();
+                            if (((DAT_ViewportRenderState.viewportState.enemyMoatAtCursor)
+                                    && (DAT_UnitsState.selectionHasFootSoldiers()))
+                                || (DAT_ViewportRenderState.viewportState.diggableMoatAtCursor
+                                    && (DAT_UnitsState.selectionHasFootSoldiers()))) {
+                                moatCommand = TRUE;
+                                cursorState = 1;
+                                DAT_TileMapState.DAT_SelectionIconType = 25;
+                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS;
+                                DAT_TileMapState.cursorOverlayImageBase = 91;
+                                DAT_TileMapState.pendingUnitCommand = -1;
+                            }
+                            id = DAT_ViewportRenderState.viewportState.cursorPitchDitchID;
+                            if (DAT_ViewportRenderState.viewportState.cursorPitchDitchID
+                                && DAT_GameState.mapAndTime.playerTeams[DAT_TileMapState
+                                           .pitchDitches[DAT_ViewportRenderState.viewportState.cursorPitchDitchID]
+                                           .owner]
+                                    == DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
+                                && (DAT_UnitsState.selectionHasArchers())) {
+                                int const archerID = DAT_UnitsState.selectionContainsCombatUnit(1);
+                                if (DAT_EntityState.isBrazierNearby(DAT_UnitsState.units[archerID].x,
+                                        DAT_UnitsState.units[archerID].y,
+                                        DAT_UnitsState.units[archerID].buildingHeight
+                                            + DAT_UnitsState.units[archerID].terrainOrClimbHeight)) {
+                                    int const ditchDy
+                                        = DAT_TileMapState.pitchDitches[id].y - DAT_UnitsState.units[archerID].y;
+                                    int const ditchDx
+                                        = DAT_TileMapState.pitchDitches[id].x - DAT_UnitsState.units[archerID].x;
+                                    if (ditchDx * ditchDx + ditchDy * ditchDy <= 2401) {
+                                        DAT_TileMapState.pendingUnitCommand = 12;
+                                        DAT_TileMapState.DAT_SelectionIconType = 9;
+                                        DAT_TileMapState.cursorOverlayImageBase = 32;
+                                        cursorState = 2;
+                                        DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                        // in range of a pitch ditch: the original leaves the attack checks here
+                                        goto checkLordCursor;
+                                    }
                                 }
                             }
-                        }
-                        DAT_MouseState.setupHitBox(4, 4);
-                        targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_ENEMY_TEAM);
-                        // negated, with the arms swapped: the original lays the not-a-target arm out first
-                        if (!(targetUnitID
-                            && OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile(targetUnitID)
-                            && (!DAT_UnitsState.selectionContainsEngineersOnly()
-                                || DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)))) {
-                            targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_OWN_SIEGE_ENGINE);
-                            if (targetUnitID && !DAT_MinimapViewState.minimapClickEnabled
-                                && OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile(targetUnitID)) {
-                                DAT_TileMapState.instructionTargetUnitID = targetUnitID;
-                                if (DAT_UnitsState.getRemainingRequiredEngineers(targetUnitID)
-                                    && DAT_UnitsState.returnFirstSelectedEngineer()) {
-                                    targetArea
-                                        = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile];
-                                    id = DAT_UnitsState.selectionContainsCombatUnit(1);
-                                    id = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                        DAT_GameSynchronyState.currentPlayerSlotID, targetArea,
-                                        DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile], 1);
-                                    if (id) {
-                                        DAT_TileMapState.pendingUnitCommand = 3;
-                                        DAT_TileMapState.cursorOverlayImageBase = -3;
-                                        DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
-                                        cursorState = -1;
-                                    }
-                                } else {
-                                    int const manningCount
-                                        = DAT_UnitsState.units[targetUnitID]
-                                              .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
-                                    if ((manningCount) && (DAT_UnitsState.units[targetUnitID].isSelected != 0)) {
-                                        BOOLEnum noneArriving = TRUE;
-                                        for (int i = 0; i < manningCount; ++i) {
-                                            // 109 for an engineer; UnitState names it only for the jester
-                                            if (DAT_UnitsState
-                                                    .units[DAT_UnitsState.units[targetUnitID].manningEngineerRef[i]]
-                                                    .state.generic
-                                                == Map::Units::States::US_FADE_IN_OR_OUT) {
-                                                noneArriving = FALSE;
-                                            }
-                                        }
-                                        if (noneArriving) {
-                                            DAT_TileMapState.pendingUnitCommand = 4;
-                                            DAT_TileMapState.cursorOverlayImageBase = -4;
-                                            DAT_UnitsState.units[targetUnitID].cursorOverlayType = 3;
-                                            cursorState = -1;
-                                        }
-                                    }
-                                }
-                            } else {
-                                if ((DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY)
-                                    && (DAT_ViewportRenderState.viewportState.mouseRayBuildingID)) {
-                                    switch (DAT_BuildingsState
-                                            .buildings[DAT_ViewportRenderState.viewportState.mouseRayBuildingID]
-                                            .buildingType) {
-                                    case Map::Buildings::BT_MANORHOUSE:
-                                    case Map::Buildings::BT_STONEKEEP:
-                                    case Map::Buildings::BT_STRONGHOLD:
-                                    case Map::Buildings::BT_KEEPFOUR:
-                                    case Map::Buildings::BT_KEEPFIVE:
-                                    case Map::Buildings::BT_GATEHOUSELARGE:
-                                    case Map::Buildings::BT_GATEHOUSESMALL:
-                                    case Map::Buildings::BT_WOODGATE1:
-                                    case Map::Buildings::BT_TOWER1:
-                                    case Map::Buildings::BT_TOWER2:
-                                    case Map::Buildings::BT_TOWER3:
-                                    case Map::Buildings::BT_TOWER4:
-                                    case Map::Buildings::BT_TOWER5:
-                                        break;
-                                    default:
-                                        buildingTarget = TRUE;
-                                        // any other building: the original enters the hit-box loop at its building test
-                                        goto buildingUnderMouse;
-                                    }
-                                }
-                                // a do loop, at most two rounds: the goto above enters it at its building test, and the
-                                // original tests the cursor state at its end
-                                do {
-                                    if (DAT_UnitsState.getSelectedEngineerCarryingResource()) {
-                                        DAT_MouseState.setupHitBox(50, 50);
-                                    } else {
-                                        DAT_MouseState.setupHitBox(30, 30);
-                                    }
-                                    targetUnitID
-                                        = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_ENEMY_TEAM);
-                                    if (!targetUnitID
-                                        || !OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile(
-                                            targetUnitID)
-                                        || (DAT_UnitsState.selectionContainsEngineersOnly()
-                                            && !DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID))) {
-                                        if ((!DAT_ViewportRenderState.viewportState.mouseRayBuildingID)
-                                            || (buildingTarget)) {
-                                            // the original has these two tests once, shared with the end of the loop
-                                        hitBoxLoopDone:
-                                            if (cursorState == -2)
-                                                goto wallTarget;
-                                            break;
-                                        }
-                                    buildingUnderMouse:
-                                        id = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
-                                        combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
-                                        targetUnitID = DAT_UnitsState.getFirstSelectedSiegeEngineID();
-                                        if (targetUnitID
-                                            || (DAT_BuildingsState.isBuildingPathBlockerOrDamageable(
-                                                id, DAT_UnitsState.units[combatUnitID].tile))
-                                            || (DAT_BuildingsState.getBuildingHasHealthProperty(
-                                                    id, DAT_UnitsState.units[combatUnitID].tile)
-                                                && (DAT_UnitsState.selectionHasMixedAssaultAndInfantry()))) {
-                                            if ((DAT_BuildingsState.buildings[id].buildingType
-                                                    != Map::Buildings::BT_KILLINGPIT)
-                                                && (!DAT_UnitsState.selectionHasShieldOrSiegeTower())) {
-                                                check = DAT_UnitsState.selectionContainsOnlyArabAssassins();
-                                                if (check) {
-                                                    switch (DAT_BuildingsState.buildings[id].buildingType) {
-                                                    case Map::Buildings::BT_GATEHOUSELARGE:
-                                                    case Map::Buildings::BT_GATEHOUSESMALL:
-                                                    case Map::Buildings::BT_WOODGATE1:
-                                                    case Map::Buildings::BT_WOODGATE2:
-                                                    case Map::Buildings::BT_TOWER1:
-                                                    case Map::Buildings::BT_TOWER2:
-                                                    case Map::Buildings::BT_TOWER3:
-                                                    case Map::Buildings::BT_TOWER4:
-                                                    case Map::Buildings::BT_TOWER5:
-                                                        check
-                                                            = DAT_PathFindingState
-                                                                  .calculateCanReachUsingCachedAreaLogic(
-                                                                      DAT_ViewportRenderState.viewportState.cursorTile,
-                                                                      DAT_UnitsState.units[combatUnitID].tile);
-                                                        // a gate or tower the units can reach: the original moves there
-                                                        if (check)
-                                                            goto moveToTile;
-                                                    }
-                                                }
-                                                if ((DAT_GameState.mapAndTime
-                                                            .playerTeams[DAT_BuildingsState.buildings[id].owner]
-                                                        == DAT_GameState.mapAndTime
-                                                            .playerTeams[DAT_GameSynchronyState.currentPlayerSlotID])
-                                                    || (DAT_UnitsState.selectionContainsEngineersOnly())) {
-                                                    check = DAT_UnitsState.selectionHasEngineers();
-                                                    if (check
-                                                        && DAT_BuildingsState.buildings[id].owner
-                                                            == DAT_GameSynchronyState.currentPlayerSlotID
-                                                        && !DAT_MinimapViewState.minimapClickEnabled
-                                                        && (buildingType
-                                                            = DAT_BuildingsState.buildings[id].buildingType,
-                                                            buildingType == Map::Buildings::BT_CATAPULT
-                                                                || (((((buildingType == Map::Buildings::BT_FIREBALLISTA
-                                                                           || (buildingType
-                                                                               == Map::Buildings::BT_TREBUCHET))
-                                                                          || (buildingType
-                                                                              == Map::Buildings::BT_SIEGE_TOWER))
-                                                                         || ((buildingType
-                                                                                 == Map::Buildings::BT_BATTERING_RAM
-                                                                             || (buildingType
-                                                                                 == Map::Buildings::BT_SHIELD))))
-                                                                    || (buildingType
-                                                                        == Map::Buildings::BT_OILSMELTER))))) {
-                                                        DAT_BuildingsState.buildings[id].targetMarker
-                                                            = OpenSHC::Map::Buildings::Enums::BTM_ENGINEER_TARGET;
-                                                        DAT_TileMapState.pendingUnitCommand = 2;
-                                                        DAT_TileMapState.cursorOverlayImageBase = -2;
-                                                        cursorState = -1;
-                                                    }
-                                                } else {
-                                                buildingAttackRange:
-                                                    unitType = DAT_UnitsState.units[combatUnitID].unitType;
-                                                    attackRange = 0;
-                                                    switch (unitType) {
-                                                    case Map::Units::UT_E_ARCHER:
-                                                    case Map::Units::UT_E_XBOW:
-                                                    case Map::Units::UT_A_ARCHER:
-                                                    case Map::Units::UT_A_HARCHER:
-                                                        attackRange = 2916;
-                                                        switch (DAT_BuildingsState.buildings[id].buildingType) {
-                                                        case Map::Buildings::BT_GATEHOUSELARGE:
-                                                        case Map::Buildings::BT_GATEHOUSESMALL:
-                                                        case Map::Buildings::BT_WOODGATE1:
-                                                        case Map::Buildings::BT_WOODGATE2:
-                                                        case Map::Buildings::BT_TOWER1:
-                                                        case Map::Buildings::BT_TOWER2:
-                                                        case Map::Buildings::BT_TOWER3:
-                                                        case Map::Buildings::BT_TOWER4:
-                                                        case Map::Buildings::BT_TOWER5:
-                                                            attackRange = -1;
-                                                            if (DAT_UnitsState.unitControlMode == 5)
-                                                                goto buildingRangeDefault;
-                                                        }
-                                                        break;
-                                                    default:
-                                                        // the original's jump table sends the gate and tower cases
-                                                        // above here after their test
-                                                    buildingRangeDefault:
-                                                        if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY
-                                                            || !DAT_GameState.mapAndTime.skirmishStrongWalls
-                                                            || unitType == Map::Units::UT_S_BATTERINGRAM
-                                                            // BT_TOWER1 to BT_TOWER5 as one unsigned compare: as two
-                                                            // compares the code differs
-                                                            || (uint)(DAT_BuildingsState.buildings[id].buildingType
-                                                                   - Map::Buildings::BT_TOWER1)
-                                                                > Map::Buildings::BT_TOWER5
-                                                                    - Map::Buildings::BT_TOWER1) {
-                                                            if (attackRange != -1) {
-                                                                attackRange = 100000000;
-                                                                dy = DAT_BuildingsState.canUnitReachBuildingPerimeter(
-                                                                    id, combatUnitID);
-                                                                if (!dy) {
-                                                                    attackRange
-                                                                        = DAT_UnitsState.selectionHasNoRangedUnits();
-                                                                    // -1 or 2916, the mask explained above
-                                                                    attackRange
-                                                                        = (-(uint)(attackRange) & 0xfffff49b) + 2916;
-                                                                }
-                                                            }
-                                                        } else {
-                                                            attackRange = -1;
-                                                            siegeUnitSelectedUnk = TRUE;
-                                                        }
-                                                        break;
-                                                    case Map::Units::UT_S_CATAPULT:
-                                                        attackRange = 5625;
-                                                        break;
-                                                    case Map::Units::UT_S_TREBUCHET:
-                                                        attackRange = 7225;
-                                                        break;
-                                                    case Map::Units::UT_S_MANGONEL:
-                                                        attackRange = 4900;
-                                                        break;
-                                                    case Map::Units::UT_S_BALLISTA:
-                                                        attackRange = 7225;
-                                                        switch (DAT_BuildingsState.buildings[id].buildingType) {
-                                                        case Map::Buildings::BT_GATEHOUSELARGE:
-                                                        case Map::Buildings::BT_GATEHOUSESMALL:
-                                                        case Map::Buildings::BT_WOODGATE1:
-                                                        case Map::Buildings::BT_WOODGATE2:
-                                                        case Map::Buildings::BT_TOWER1:
-                                                        case Map::Buildings::BT_TOWER2:
-                                                        case Map::Buildings::BT_TOWER3:
-                                                        case Map::Buildings::BT_TOWER4:
-                                                        case Map::Buildings::BT_TOWER5:
-                                                            attackRange = -1;
-                                                        }
-                                                        break;
-                                                    case Map::Units::UT_A_SLINGER:
-                                                        attackRange = 484;
-                                                        switch (DAT_BuildingsState.buildings[id].buildingType) {
-                                                        case Map::Buildings::BT_GATEHOUSELARGE:
-                                                        case Map::Buildings::BT_GATEHOUSESMALL:
-                                                        case Map::Buildings::BT_WOODGATE1:
-                                                        case Map::Buildings::BT_WOODGATE2:
-                                                        case Map::Buildings::BT_TOWER1:
-                                                        case Map::Buildings::BT_TOWER2:
-                                                        case Map::Buildings::BT_TOWER3:
-                                                        case Map::Buildings::BT_TOWER4:
-                                                        case Map::Buildings::BT_TOWER5:
-                                                            attackRange = -1;
-                                                            if (DAT_UnitsState.unitControlMode == 5)
-                                                                goto buildingRangeDefault;
-                                                        }
-                                                        break;
-                                                    case Map::Units::UT_A_FIRETHROWER:
-                                                        attackRange = 121;
-                                                        switch (DAT_BuildingsState.buildings[id].buildingType) {
-                                                        case Map::Buildings::BT_GATEHOUSELARGE:
-                                                        case Map::Buildings::BT_GATEHOUSESMALL:
-                                                        case Map::Buildings::BT_WOODGATE1:
-                                                        case Map::Buildings::BT_WOODGATE2:
-                                                        case Map::Buildings::BT_TOWER1:
-                                                        case Map::Buildings::BT_TOWER2:
-                                                        case Map::Buildings::BT_TOWER3:
-                                                        case Map::Buildings::BT_TOWER4:
-                                                        case Map::Buildings::BT_TOWER5:
-                                                            attackRange = -1;
-                                                            if (DAT_UnitsState.unitControlMode == 5)
-                                                                goto buildingRangeDefault;
-                                                        }
-                                                        break;
-                                                    case Map::Units::UT_S_FBALLISTA:
-                                                        attackRange = 2916;
-                                                        switch (DAT_BuildingsState.buildings[id].buildingType) {
-                                                        case Map::Buildings::BT_GATEHOUSELARGE:
-                                                        case Map::Buildings::BT_GATEHOUSESMALL:
-                                                        case Map::Buildings::BT_WOODGATE1:
-                                                        case Map::Buildings::BT_WOODGATE2:
-                                                        case Map::Buildings::BT_TOWER1:
-                                                        case Map::Buildings::BT_TOWER2:
-                                                        case Map::Buildings::BT_TOWER3:
-                                                        case Map::Buildings::BT_TOWER4:
-                                                        case Map::Buildings::BT_TOWER5:
-                                                            attackRange = -1;
-                                                        }
-                                                    }
-                                                    if ((DAT_BuildingsState.buildings[id].buildingType
-                                                            == Map::Buildings::BT_PITCHDITCH)
-                                                        && (!DAT_UnitsState.selectionHasArchers())) {
-                                                        attackRange = -1;
-                                                    }
-                                                    if (DAT_GameState.mapAndTime.skirmishNoRushTicks
-                                                        && DAT_GameSynchronyState.currentGameMode
-                                                            != Game::GM_SKIRMISH_SINGLE_PLAYER
-                                                        && DAT_GameSynchronyState.currentGameMode
-                                                            != Game::GM_SOLITARY) {
-                                                        attackRange = -1;
-                                                    }
-                                                    dy = DAT_BuildingsState.buildings[id].y
-                                                        - DAT_UnitsState.units[combatUnitID].y;
-                                                    id = DAT_BuildingsState.buildings[id].x
-                                                        - DAT_UnitsState.units[combatUnitID].x;
-                                                    // in-range arm first, as the original lays it out
-                                                    if (attackRange >= id * id + dy * dy) {
-                                                        lordMayAct = TRUE;
-                                                        DAT_TileMapState.pendingUnitCommand = 1;
-                                                        DAT_TileMapState.DAT_SelectionIconType = 9;
-                                                        DAT_TileMapState.cursorOverlayImageBase = 32;
-                                                        cursorState = 2;
-                                                        DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                                                    } else {
-                                                        // attack-ground out of range of the building: the original has
-                                                        // the ground range check once, below
-                                                        if (attackGround)
-                                                            goto groundAttackRange;
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    } else {
+                            DAT_MouseState.setupHitBox(4, 4);
+                            targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_ENEMY_TEAM);
+                            // negated, with the arms swapped: the original lays the not-a-target arm out first
+                            if (!(targetUnitID
+                                && OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile(targetUnitID)
+                                && (!DAT_UnitsState.selectionContainsEngineersOnly()
+                                    || DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)))) {
+                                targetUnitID
+                                    = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_OWN_SIEGE_ENGINE);
+                                if (targetUnitID && !DAT_MinimapViewState.minimapClickEnabled
+                                    && OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile(
+                                        targetUnitID)) {
+                                    DAT_TileMapState.instructionTargetUnitID = targetUnitID;
+                                    if (DAT_UnitsState.getRemainingRequiredEngineers(targetUnitID)
+                                        && DAT_UnitsState.returnFirstSelectedEngineer()) {
                                         targetArea = DAT_TileMapState
                                                          .PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile];
                                         id = DAT_UnitsState.selectionContainsCombatUnit(1);
-                                        selectionArea
-                                            = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile];
-                                        check = DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID);
-                                        if (check) {
-                                            id = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                                DAT_GameSynchronyState.currentPlayerSlotID, targetArea, selectionArea,
-                                                1);
-                                            if (!id)
-                                                break;
+                                        id = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                            DAT_GameSynchronyState.currentPlayerSlotID, targetArea,
+                                            DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile], 1);
+                                        if (id) {
                                             DAT_TileMapState.pendingUnitCommand = 3;
                                             DAT_TileMapState.cursorOverlayImageBase = -3;
                                             DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
-                                            DAT_TileMapState.instructionTargetUnitID = targetUnitID;
                                             cursorState = -1;
-                                            // a break would run the moat test after the loop, which the original skips
-                                            // here
-                                            goto checkLordCursor;
                                         }
-                                        attackRange = DAT_UnitsState.selectionHasShieldOrSiegeMobileUnits();
-                                        if (attackRange)
-                                            break;
-                                        switch (DAT_UnitsState.units[id].unitType) {
-                                        case Map::Units::UT_E_ARCHER:
-                                        case Map::Units::UT_E_XBOW:
-                                        case Map::Units::UT_A_ARCHER:
-                                        case Map::Units::UT_A_HARCHER:
-                                        case Map::Units::UT_S_FBALLISTA:
-                                            attackRange = 2916;
+                                    } else {
+                                        int const manningCount
+                                            = DAT_UnitsState.units[targetUnitID]
+                                                  .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
+                                        if ((manningCount) && (DAT_UnitsState.units[targetUnitID].isSelected != 0)) {
+                                            BOOLEnum noneArriving = TRUE;
+                                            for (int i = 0; i < manningCount; ++i) {
+                                                // 109 for an engineer; UnitState names it only for the jester
+                                                if (DAT_UnitsState
+                                                        .units[DAT_UnitsState.units[targetUnitID].manningEngineerRef[i]]
+                                                        .state.generic
+                                                    == Map::Units::States::US_FADE_IN_OR_OUT) {
+                                                    noneArriving = FALSE;
+                                                }
+                                            }
+                                            if (noneArriving) {
+                                                DAT_TileMapState.pendingUnitCommand = 4;
+                                                DAT_TileMapState.cursorOverlayImageBase = -4;
+                                                DAT_UnitsState.units[targetUnitID].cursorOverlayType = 3;
+                                                cursorState = -1;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if ((DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY)
+                                        && (DAT_ViewportRenderState.viewportState.mouseRayBuildingID)) {
+                                        switch (DAT_BuildingsState
+                                                .buildings[DAT_ViewportRenderState.viewportState.mouseRayBuildingID]
+                                                .buildingType) {
+                                        case Map::Buildings::BT_MANORHOUSE:
+                                        case Map::Buildings::BT_STONEKEEP:
+                                        case Map::Buildings::BT_STRONGHOLD:
+                                        case Map::Buildings::BT_KEEPFOUR:
+                                        case Map::Buildings::BT_KEEPFIVE:
+                                        case Map::Buildings::BT_GATEHOUSELARGE:
+                                        case Map::Buildings::BT_GATEHOUSESMALL:
+                                        case Map::Buildings::BT_WOODGATE1:
+                                        case Map::Buildings::BT_TOWER1:
+                                        case Map::Buildings::BT_TOWER2:
+                                        case Map::Buildings::BT_TOWER3:
+                                        case Map::Buildings::BT_TOWER4:
+                                        case Map::Buildings::BT_TOWER5:
                                             break;
                                         default:
-                                            attackRange = 100000000;
-                                            dy = DAT_UnitsState.canAUnitClimb();
-                                            dy = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                                DAT_UnitsState.units[id].owner, targetArea, selectionArea, dy);
-                                            if (!dy
-                                                && (!DAT_UnitsState.selectionContainsOnlyArabAssassins()
-                                                    || (!DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
-                                                        DAT_UnitsState.units[targetUnitID].tile,
-                                                        DAT_UnitsState.units[id].tile)))) {
-                                                attackRange = DAT_UnitsState.selectionHasNoRangedUnits();
-                                                // -1 or 2916, the mask explained above
-                                                attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
-                                            }
-                                            break;
-                                        case Map::Units::UT_S_CATAPULT:
-                                            attackRange = 5625;
-                                            break;
-                                        case Map::Units::UT_S_TREBUCHET:
-                                        case Map::Units::UT_S_BALLISTA:
-                                            attackRange = 7225;
-                                            break;
-                                        case Map::Units::UT_S_MANGONEL:
-                                            attackRange = 4900;
-                                            break;
-                                        case Map::Units::UT_A_SLINGER:
-                                            attackRange = 484;
-                                            break;
-                                        case Map::Units::UT_A_FIRETHROWER:
-                                            attackRange = 121;
+                                            buildingTarget = TRUE;
+                                            // any other building: the original enters the hit-box loop at its building
+                                            // test
+                                            goto buildingUnderMouse;
                                         }
-                                        dy = DAT_UnitsState.units[id].y - DAT_UnitsState.units[targetUnitID].y;
-                                        int const dx
-                                            = DAT_UnitsState.units[id].x - DAT_UnitsState.units[targetUnitID].x;
-                                        if (attackRange < dx * dx + dy * dy)
-                                            break;
-                                        if (DAT_UnitsState.getSelectedEngineerCarryingResource()) {
-                                            DAT_TileMapState.pendingUnitCommand = 11;
-                                        } else {
-                                            lordMayAct = TRUE;
-                                            DAT_TileMapState.pendingUnitCommand = 10;
-                                        }
-                                        DAT_TileMapState.cursorOverlayImageBase = 32;
-                                        DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                                        DAT_TileMapState.DAT_SelectionIconType = 9;
-                                        DAT_TileMapState.attackTargetUnitID = targetUnitID;
-                                        DAT_TileMapState.attackTargetUnitUID = DAT_UnitsState.units[targetUnitID].uid;
-                                        cursorState = 2;
-                                        break;
                                     }
-                                    if (!buildingTarget)
-                                        goto hitBoxLoopDone;
-                                } while (cursorState == -2);
-                                if (cursorState == -1 && moatCommand) {
-                                    // also entered from the loop when it ends with the cursor unset, as in the original
-                                wallTarget:
-                                    if (DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
-                                        && (DAT_TileMapState
-                                                .LogicLayer[DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
-                                            & (L_KEEP_NON_MANOR_HOUSE | L_CRENEL | L_WALL_OR_GATEHOUSE))
-                                        && (!DAT_UnitsState.selectionContainsEngineersOnly()
-                                            && (!(DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState
-                                                          .mouseAtomRefFloorTile]
-                                                & L_STOCKPILE)))) {
-                                        targetArea = DAT_TileMapState.PathConnectionLayer[DAT_ViewportRenderState
-                                                .viewportState.mouseAtomRefFloorTile];
-                                        combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
-                                        selectionArea
-                                            = DAT_TileMapState
-                                                  .PathConnectionLayer[DAT_UnitsState.units[combatUnitID].tile];
-                                        targetUnitID = DAT_UnitsState.getFirstSelectedLadderUnitID();
-                                        // ladder, then siege tower, then the climb check, as in the original
-                                        if (targetUnitID) {
-                                            if ((DAT_TileMapState.WallOwnerLayer[DAT_ViewportRenderState.viewportState
-                                                         .mouseAtomRefFloorTile]
-                                                    & 7)
-                                                    + 1
-                                                != DAT_GameSynchronyState.currentPlayerSlotID) {
-                                                DAT_TileMapState.pendingUnitCommand = 5;
-                                                DAT_TileMapState.cursorOverlayImageBase = 32;
-                                                cursorState = 2;
-                                                DAT_TileMapState.DAT_SelectionIconType = 9;
+                                    // a do loop, at most two rounds: the goto above enters it at its building test, and
+                                    // the original tests the cursor state at its end
+                                    do {
+                                        if (DAT_UnitsState.getSelectedEngineerCarryingResource()) {
+                                            DAT_MouseState.setupHitBox(50, 50);
+                                        } else {
+                                            DAT_MouseState.setupHitBox(30, 30);
+                                        }
+                                        targetUnitID
+                                            = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_ENEMY_TEAM);
+                                        if (!targetUnitID
+                                            || !OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile(
+                                                targetUnitID)
+                                            || (DAT_UnitsState.selectionContainsEngineersOnly()
+                                                && !DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID))) {
+                                            if ((!DAT_ViewportRenderState.viewportState.mouseRayBuildingID)
+                                                || (buildingTarget)) {
+                                                // the original has these two tests once, shared with the end of the
+                                                // loop
+                                            hitBoxLoopDone:
+                                                if (cursorState == -2)
+                                                    goto wallTarget;
+                                                break;
                                             }
-                                        } else if (DAT_UnitsState.units[combatUnitID].unitType
-                                            == Map::Units::UT_S_TOWER) {
-                                            targetUnitID = DAT_UnitsState.findFreeTileNearby(combatUnitID,
-                                                DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile);
-                                            // no free tile: the refusal arm first, as the original lays it out
-                                            if (!targetUnitID) {
-                                                DAT_TileMapState.pendingUnitCommand = -1;
-                                                DAT_TileMapState.cursorOverlayImageBase = 65;
-                                                DAT_TileMapState.flagAnimationDivisor = 16;
-                                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
-                                                DAT_TileMapState.DAT_SelectionIconType = 17;
-                                                cursorState = 4;
-                                            } else {
-                                                DAT_TileMapState.pendingUnitCommand = 6;
-                                                DAT_TileMapState.cursorOverlayImageBase = 32;
-                                                DAT_TileMapState.DAT_SelectionIconType = 9;
-                                                cursorState = 2;
-                                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                        buildingUnderMouse:
+                                            id = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
+                                            combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
+                                            targetUnitID = DAT_UnitsState.getFirstSelectedSiegeEngineID();
+                                            if (targetUnitID
+                                                || (DAT_BuildingsState.isBuildingPathBlockerOrDamageable(
+                                                    id, DAT_UnitsState.units[combatUnitID].tile))
+                                                || (DAT_BuildingsState.getBuildingHasHealthProperty(
+                                                        id, DAT_UnitsState.units[combatUnitID].tile)
+                                                    && (DAT_UnitsState.selectionHasMixedAssaultAndInfantry()))) {
+                                                if ((DAT_BuildingsState.buildings[id].buildingType
+                                                        != Map::Buildings::BT_KILLINGPIT)
+                                                    && (!DAT_UnitsState.selectionHasShieldOrSiegeTower())) {
+                                                    check = DAT_UnitsState.selectionContainsOnlyArabAssassins();
+                                                    if (check) {
+                                                        switch (DAT_BuildingsState.buildings[id].buildingType) {
+                                                        case Map::Buildings::BT_GATEHOUSELARGE:
+                                                        case Map::Buildings::BT_GATEHOUSESMALL:
+                                                        case Map::Buildings::BT_WOODGATE1:
+                                                        case Map::Buildings::BT_WOODGATE2:
+                                                        case Map::Buildings::BT_TOWER1:
+                                                        case Map::Buildings::BT_TOWER2:
+                                                        case Map::Buildings::BT_TOWER3:
+                                                        case Map::Buildings::BT_TOWER4:
+                                                        case Map::Buildings::BT_TOWER5:
+                                                            check = DAT_PathFindingState
+                                                                        .calculateCanReachUsingCachedAreaLogic(
+                                                                            DAT_ViewportRenderState.viewportState
+                                                                                .cursorTile,
+                                                                            DAT_UnitsState.units[combatUnitID].tile);
+                                                            // a gate or tower the units can reach: the original moves
+                                                            // there
+                                                            if (check)
+                                                                goto moveToTile;
+                                                        }
+                                                    }
+                                                    if ((DAT_GameState.mapAndTime
+                                                                .playerTeams[DAT_BuildingsState.buildings[id].owner]
+                                                            == DAT_GameState.mapAndTime.playerTeams
+                                                                [DAT_GameSynchronyState.currentPlayerSlotID])
+                                                        || (DAT_UnitsState.selectionContainsEngineersOnly())) {
+                                                        check = DAT_UnitsState.selectionHasEngineers();
+                                                        if (check
+                                                            && DAT_BuildingsState.buildings[id].owner
+                                                                == DAT_GameSynchronyState.currentPlayerSlotID
+                                                            && !DAT_MinimapViewState.minimapClickEnabled
+                                                            && (buildingType
+                                                                = DAT_BuildingsState.buildings[id].buildingType,
+                                                                buildingType == Map::Buildings::BT_CATAPULT
+                                                                    || (((((buildingType
+                                                                                   == Map::Buildings::BT_FIREBALLISTA
+                                                                               || (buildingType
+                                                                                   == Map::Buildings::BT_TREBUCHET))
+                                                                              || (buildingType
+                                                                                  == Map::Buildings::BT_SIEGE_TOWER))
+                                                                             || ((buildingType
+                                                                                     == Map::Buildings::BT_BATTERING_RAM
+                                                                                 || (buildingType
+                                                                                     == Map::Buildings::BT_SHIELD))))
+                                                                        || (buildingType
+                                                                            == Map::Buildings::BT_OILSMELTER))))) {
+                                                            DAT_BuildingsState.buildings[id].targetMarker
+                                                                = OpenSHC::Map::Buildings::Enums::BTM_ENGINEER_TARGET;
+                                                            DAT_TileMapState.pendingUnitCommand = 2;
+                                                            DAT_TileMapState.cursorOverlayImageBase = -2;
+                                                            cursorState = -1;
+                                                        }
+                                                    } else {
+                                                    buildingAttackRange:
+                                                        unitType = DAT_UnitsState.units[combatUnitID].unitType;
+                                                        attackRange = 0;
+                                                        switch (unitType) {
+                                                        case Map::Units::UT_E_ARCHER:
+                                                        case Map::Units::UT_E_XBOW:
+                                                        case Map::Units::UT_A_ARCHER:
+                                                        case Map::Units::UT_A_HARCHER:
+                                                            attackRange = 2916;
+                                                            switch (DAT_BuildingsState.buildings[id].buildingType) {
+                                                            case Map::Buildings::BT_GATEHOUSELARGE:
+                                                            case Map::Buildings::BT_GATEHOUSESMALL:
+                                                            case Map::Buildings::BT_WOODGATE1:
+                                                            case Map::Buildings::BT_WOODGATE2:
+                                                            case Map::Buildings::BT_TOWER1:
+                                                            case Map::Buildings::BT_TOWER2:
+                                                            case Map::Buildings::BT_TOWER3:
+                                                            case Map::Buildings::BT_TOWER4:
+                                                            case Map::Buildings::BT_TOWER5:
+                                                                attackRange = -1;
+                                                                if (DAT_UnitsState.unitControlMode == 5)
+                                                                    goto buildingRangeDefault;
+                                                            }
+                                                            break;
+                                                        default:
+                                                            // the original's jump table sends the gate and tower cases
+                                                            // above here after their test
+                                                        buildingRangeDefault:
+                                                            if (DAT_GameSynchronyState.currentGameMode
+                                                                    == Game::GM_SOLITARY
+                                                                || !DAT_GameState.mapAndTime.skirmishStrongWalls
+                                                                || unitType == Map::Units::UT_S_BATTERINGRAM
+                                                                // BT_TOWER1 to BT_TOWER5 as one unsigned compare: as
+                                                                // two compares the code differs
+                                                                || (uint)(DAT_BuildingsState.buildings[id].buildingType
+                                                                       - Map::Buildings::BT_TOWER1)
+                                                                    > Map::Buildings::BT_TOWER5
+                                                                        - Map::Buildings::BT_TOWER1) {
+                                                                if (attackRange != -1) {
+                                                                    attackRange = 100000000;
+                                                                    dy = DAT_BuildingsState
+                                                                             .canUnitReachBuildingPerimeter(
+                                                                                 id, combatUnitID);
+                                                                    if (!dy) {
+                                                                        attackRange = DAT_UnitsState
+                                                                                          .selectionHasNoRangedUnits();
+                                                                        // -1 or 2916, the mask explained above
+                                                                        attackRange
+                                                                            = (-(uint)(attackRange) & 0xfffff49b)
+                                                                            + 2916;
+                                                                    }
+                                                                }
+                                                            } else {
+                                                                attackRange = -1;
+                                                                siegeUnitSelectedUnk = TRUE;
+                                                            }
+                                                            break;
+                                                        case Map::Units::UT_S_CATAPULT:
+                                                            attackRange = 5625;
+                                                            break;
+                                                        case Map::Units::UT_S_TREBUCHET:
+                                                            attackRange = 7225;
+                                                            break;
+                                                        case Map::Units::UT_S_MANGONEL:
+                                                            attackRange = 4900;
+                                                            break;
+                                                        case Map::Units::UT_S_BALLISTA:
+                                                            attackRange = 7225;
+                                                            switch (DAT_BuildingsState.buildings[id].buildingType) {
+                                                            case Map::Buildings::BT_GATEHOUSELARGE:
+                                                            case Map::Buildings::BT_GATEHOUSESMALL:
+                                                            case Map::Buildings::BT_WOODGATE1:
+                                                            case Map::Buildings::BT_WOODGATE2:
+                                                            case Map::Buildings::BT_TOWER1:
+                                                            case Map::Buildings::BT_TOWER2:
+                                                            case Map::Buildings::BT_TOWER3:
+                                                            case Map::Buildings::BT_TOWER4:
+                                                            case Map::Buildings::BT_TOWER5:
+                                                                attackRange = -1;
+                                                            }
+                                                            break;
+                                                        case Map::Units::UT_A_SLINGER:
+                                                            attackRange = 484;
+                                                            switch (DAT_BuildingsState.buildings[id].buildingType) {
+                                                            case Map::Buildings::BT_GATEHOUSELARGE:
+                                                            case Map::Buildings::BT_GATEHOUSESMALL:
+                                                            case Map::Buildings::BT_WOODGATE1:
+                                                            case Map::Buildings::BT_WOODGATE2:
+                                                            case Map::Buildings::BT_TOWER1:
+                                                            case Map::Buildings::BT_TOWER2:
+                                                            case Map::Buildings::BT_TOWER3:
+                                                            case Map::Buildings::BT_TOWER4:
+                                                            case Map::Buildings::BT_TOWER5:
+                                                                attackRange = -1;
+                                                                if (DAT_UnitsState.unitControlMode == 5)
+                                                                    goto buildingRangeDefault;
+                                                            }
+                                                            break;
+                                                        case Map::Units::UT_A_FIRETHROWER:
+                                                            attackRange = 121;
+                                                            switch (DAT_BuildingsState.buildings[id].buildingType) {
+                                                            case Map::Buildings::BT_GATEHOUSELARGE:
+                                                            case Map::Buildings::BT_GATEHOUSESMALL:
+                                                            case Map::Buildings::BT_WOODGATE1:
+                                                            case Map::Buildings::BT_WOODGATE2:
+                                                            case Map::Buildings::BT_TOWER1:
+                                                            case Map::Buildings::BT_TOWER2:
+                                                            case Map::Buildings::BT_TOWER3:
+                                                            case Map::Buildings::BT_TOWER4:
+                                                            case Map::Buildings::BT_TOWER5:
+                                                                attackRange = -1;
+                                                                if (DAT_UnitsState.unitControlMode == 5)
+                                                                    goto buildingRangeDefault;
+                                                            }
+                                                            break;
+                                                        case Map::Units::UT_S_FBALLISTA:
+                                                            attackRange = 2916;
+                                                            switch (DAT_BuildingsState.buildings[id].buildingType) {
+                                                            case Map::Buildings::BT_GATEHOUSELARGE:
+                                                            case Map::Buildings::BT_GATEHOUSESMALL:
+                                                            case Map::Buildings::BT_WOODGATE1:
+                                                            case Map::Buildings::BT_WOODGATE2:
+                                                            case Map::Buildings::BT_TOWER1:
+                                                            case Map::Buildings::BT_TOWER2:
+                                                            case Map::Buildings::BT_TOWER3:
+                                                            case Map::Buildings::BT_TOWER4:
+                                                            case Map::Buildings::BT_TOWER5:
+                                                                attackRange = -1;
+                                                            }
+                                                        }
+                                                        if ((DAT_BuildingsState.buildings[id].buildingType
+                                                                == Map::Buildings::BT_PITCHDITCH)
+                                                            && (!DAT_UnitsState.selectionHasArchers())) {
+                                                            attackRange = -1;
+                                                        }
+                                                        if (DAT_GameState.mapAndTime.skirmishNoRushTicks
+                                                            && DAT_GameSynchronyState.currentGameMode
+                                                                != Game::GM_SKIRMISH_SINGLE_PLAYER
+                                                            && DAT_GameSynchronyState.currentGameMode
+                                                                != Game::GM_SOLITARY) {
+                                                            attackRange = -1;
+                                                        }
+                                                        dy = DAT_BuildingsState.buildings[id].y
+                                                            - DAT_UnitsState.units[combatUnitID].y;
+                                                        id = DAT_BuildingsState.buildings[id].x
+                                                            - DAT_UnitsState.units[combatUnitID].x;
+                                                        // in-range arm first, as the original lays it out
+                                                        if (attackRange >= id * id + dy * dy) {
+                                                            lordMayAct = TRUE;
+                                                            DAT_TileMapState.pendingUnitCommand = 1;
+                                                            DAT_TileMapState.DAT_SelectionIconType = 9;
+                                                            DAT_TileMapState.cursorOverlayImageBase = 32;
+                                                            cursorState = 2;
+                                                            DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                                        } else {
+                                                            // attack-ground out of range of the building: the original
+                                                            // has the ground range check once, below
+                                                            if (attackGround)
+                                                                goto groundAttackRange;
+                                                        }
+                                                    }
+                                                }
                                             }
                                         } else {
-                                            id = DAT_UnitsState.checkAnySelectedUnitCannotClimb();
-                                            if (!id) {
-                                                unitType = DAT_UnitsState.units[combatUnitID].unitType;
-                                                if ((((unitType == Map::Units::UT_S_BATTERINGRAM)
-                                                         || (unitType == Map::Units::UT_S_CATAPULT))
-                                                        || ((unitType == Map::Units::UT_S_TREBUCHET
-                                                            || (((unitType == Map::Units::UT_E_KNIGHT
-                                                                     || (unitType == Map::Units::UT_S_TOWER))
-                                                                || (DAT_PathFindingState
-                                                                        .calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                                                            DAT_GameSynchronyState.currentPlayerSlotID,
-                                                                            targetArea, selectionArea, 0)
-                                                                    == 0))))))
-                                                    && (id = DAT_UnitsState.selectionContainsShieldmenOnly(),
-                                                        id == 0
-                                                            && ((DAT_TileMapState.WallOwnerLayer[DAT_ViewportRenderState
-                                                                         .viewportState.mouseAtomRefFloorTile]
-                                                                    & 7)
-                                                                    + 1
-                                                                != DAT_GameSynchronyState.currentPlayerSlotID))) {
+                                            targetArea
+                                                = DAT_TileMapState
+                                                      .PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile];
+                                            id = DAT_UnitsState.selectionContainsCombatUnit(1);
+                                            selectionArea
+                                                = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile];
+                                            check = DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID);
+                                            if (check) {
+                                                id = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                                    DAT_GameSynchronyState.currentPlayerSlotID, targetArea,
+                                                    selectionArea, 1);
+                                                if (!id)
+                                                    break;
+                                                DAT_TileMapState.pendingUnitCommand = 3;
+                                                DAT_TileMapState.cursorOverlayImageBase = -3;
+                                                DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
+                                                DAT_TileMapState.instructionTargetUnitID = targetUnitID;
+                                                cursorState = -1;
+                                                // a break would run the moat test after the loop, which the original
+                                                // skips here
+                                                goto checkLordCursor;
+                                            }
+                                            attackRange = DAT_UnitsState.selectionHasShieldOrSiegeMobileUnits();
+                                            if (attackRange)
+                                                break;
+                                            switch (DAT_UnitsState.units[id].unitType) {
+                                            case Map::Units::UT_E_ARCHER:
+                                            case Map::Units::UT_E_XBOW:
+                                            case Map::Units::UT_A_ARCHER:
+                                            case Map::Units::UT_A_HARCHER:
+                                            case Map::Units::UT_S_FBALLISTA:
+                                                attackRange = 2916;
+                                                break;
+                                            default:
+                                                attackRange = 100000000;
+                                                dy = DAT_UnitsState.canAUnitClimb();
+                                                dy = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                                    DAT_UnitsState.units[id].owner, targetArea, selectionArea, dy);
+                                                if (!dy
+                                                    && (!DAT_UnitsState.selectionContainsOnlyArabAssassins()
+                                                        || (!DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
+                                                            DAT_UnitsState.units[targetUnitID].tile,
+                                                            DAT_UnitsState.units[id].tile)))) {
+                                                    attackRange = DAT_UnitsState.selectionHasNoRangedUnits();
+                                                    // -1 or 2916, the mask explained above
+                                                    attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
+                                                }
+                                                break;
+                                            case Map::Units::UT_S_CATAPULT:
+                                                attackRange = 5625;
+                                                break;
+                                            case Map::Units::UT_S_TREBUCHET:
+                                            case Map::Units::UT_S_BALLISTA:
+                                                attackRange = 7225;
+                                                break;
+                                            case Map::Units::UT_S_MANGONEL:
+                                                attackRange = 4900;
+                                                break;
+                                            case Map::Units::UT_A_SLINGER:
+                                                attackRange = 484;
+                                                break;
+                                            case Map::Units::UT_A_FIRETHROWER:
+                                                attackRange = 121;
+                                            }
+                                            dy = DAT_UnitsState.units[id].y - DAT_UnitsState.units[targetUnitID].y;
+                                            int const dx
+                                                = DAT_UnitsState.units[id].x - DAT_UnitsState.units[targetUnitID].x;
+                                            if (attackRange < dx * dx + dy * dy)
+                                                break;
+                                            if (DAT_UnitsState.getSelectedEngineerCarryingResource()) {
+                                                DAT_TileMapState.pendingUnitCommand = 11;
+                                            } else {
+                                                lordMayAct = TRUE;
+                                                DAT_TileMapState.pendingUnitCommand = 10;
+                                            }
+                                            DAT_TileMapState.cursorOverlayImageBase = 32;
+                                            DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                            DAT_TileMapState.DAT_SelectionIconType = 9;
+                                            DAT_TileMapState.attackTargetUnitID = targetUnitID;
+                                            DAT_TileMapState.attackTargetUnitUID
+                                                = DAT_UnitsState.units[targetUnitID].uid;
+                                            cursorState = 2;
+                                            break;
+                                        }
+                                        if (!buildingTarget)
+                                            goto hitBoxLoopDone;
+                                    } while (cursorState == -2);
+                                    if (cursorState == -1 && moatCommand) {
+                                        // also entered from the loop when it ends with the cursor unset, as in the
+                                        // original
+                                    wallTarget:
+                                        if (DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
+                                            && (DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState
+                                                        .mouseAtomRefFloorTile]
+                                                & (L_KEEP_NON_MANOR_HOUSE | L_CRENEL | L_WALL_OR_GATEHOUSE))
+                                            && (!DAT_UnitsState.selectionContainsEngineersOnly()
+                                                && (!(DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState
+                                                              .mouseAtomRefFloorTile]
+                                                    & L_STOCKPILE)))) {
+                                            targetArea = DAT_TileMapState.PathConnectionLayer[DAT_ViewportRenderState
+                                                    .viewportState.mouseAtomRefFloorTile];
+                                            combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
+                                            selectionArea
+                                                = DAT_TileMapState
+                                                      .PathConnectionLayer[DAT_UnitsState.units[combatUnitID].tile];
+                                            targetUnitID = DAT_UnitsState.getFirstSelectedLadderUnitID();
+                                            // ladder, then siege tower, then the climb check, as in the original
+                                            if (targetUnitID) {
+                                                if ((DAT_TileMapState.WallOwnerLayer[DAT_ViewportRenderState
+                                                             .viewportState.mouseAtomRefFloorTile]
+                                                        & 7)
+                                                        + 1
+                                                    != DAT_GameSynchronyState.currentPlayerSlotID) {
+                                                    DAT_TileMapState.pendingUnitCommand = 5;
+                                                    DAT_TileMapState.cursorOverlayImageBase = 32;
+                                                    cursorState = 2;
+                                                    DAT_TileMapState.DAT_SelectionIconType = 9;
+                                                }
+                                            } else if (DAT_UnitsState.units[combatUnitID].unitType
+                                                == Map::Units::UT_S_TOWER) {
+                                                targetUnitID = DAT_UnitsState.findFreeTileNearby(combatUnitID,
+                                                    DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile);
+                                                // no free tile: the refusal arm first, as the original lays it out
+                                                if (!targetUnitID) {
+                                                    DAT_TileMapState.pendingUnitCommand = -1;
+                                                    DAT_TileMapState.cursorOverlayImageBase = 65;
+                                                    DAT_TileMapState.flagAnimationDivisor = 16;
+                                                    DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
+                                                    DAT_TileMapState.DAT_SelectionIconType = 17;
+                                                    cursorState = 4;
+                                                } else {
+                                                    DAT_TileMapState.pendingUnitCommand = 6;
+                                                    DAT_TileMapState.cursorOverlayImageBase = 32;
+                                                    DAT_TileMapState.DAT_SelectionIconType = 9;
+                                                    cursorState = 2;
+                                                    DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                                }
+                                            } else {
+                                                id = DAT_UnitsState.checkAnySelectedUnitCannotClimb();
+                                                // the cannot-climb arm first, as the original lays it out
+                                                if (id) {
+                                                    id = DAT_PathFindingState
+                                                             .calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                                                 DAT_GameSynchronyState.currentPlayerSlotID, targetArea,
+                                                                 selectionArea, 1);
+                                                    if (!id
+                                                        && (DAT_TileMapState.WallOwnerLayer[DAT_ViewportRenderState
+                                                                    .viewportState.mouseAtomRefFloorTile]
+                                                               & 7)
+                                                                + 1
+                                                            != DAT_GameSynchronyState.currentPlayerSlotID) {
+                                                        // the original has the wall range check once, in the
+                                                        // attack-ground branch below
+                                                        goto wallAttackRange;
+                                                    }
+                                                } else {
                                                     unitType = DAT_UnitsState.units[combatUnitID].unitType;
-                                                    switch (unitType) {
-                                                    case Map::Units::UT_E_ARCHER:
-                                                    case Map::Units::UT_E_XBOW:
-                                                    case Map::Units::UT_A_ARCHER:
-                                                    case Map::Units::UT_A_SLINGER:
-                                                    case Map::Units::UT_A_HARCHER:
-                                                    case Map::Units::UT_A_FIRETHROWER:
-                                                        id = -1;
-                                                        // unit control 5 goes on to the default's test
-                                                        if (DAT_UnitsState.unitControlMode != 5)
+                                                    if ((((unitType == Map::Units::UT_S_BATTERINGRAM)
+                                                             || (unitType == Map::Units::UT_S_CATAPULT))
+                                                            || ((unitType == Map::Units::UT_S_TREBUCHET
+                                                                || (((unitType == Map::Units::UT_E_KNIGHT
+                                                                         || (unitType == Map::Units::UT_S_TOWER))
+                                                                    || (DAT_PathFindingState
+                                                                            .calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                                                                DAT_GameSynchronyState
+                                                                                    .currentPlayerSlotID,
+                                                                                targetArea, selectionArea, 0)
+                                                                        == 0))))))
+                                                        && (id = DAT_UnitsState.selectionContainsShieldmenOnly(),
+                                                            id == 0
+                                                                && ((DAT_TileMapState.WallOwnerLayer
+                                                                            [DAT_ViewportRenderState.viewportState
+                                                                                    .mouseAtomRefFloorTile]
+                                                                        & 7)
+                                                                        + 1
+                                                                    != DAT_GameSynchronyState.currentPlayerSlotID))) {
+                                                        unitType = DAT_UnitsState.units[combatUnitID].unitType;
+                                                        switch (unitType) {
+                                                        case Map::Units::UT_E_ARCHER:
+                                                        case Map::Units::UT_E_XBOW:
+                                                        case Map::Units::UT_A_ARCHER:
+                                                        case Map::Units::UT_A_SLINGER:
+                                                        case Map::Units::UT_A_HARCHER:
+                                                        case Map::Units::UT_A_FIRETHROWER:
+                                                            id = -1;
+                                                            // unit control 5 goes on to the default's test
+                                                            if (DAT_UnitsState.unitControlMode != 5)
+                                                                break;
+                                                        default:
+                                                            if (DAT_GameSynchronyState.currentGameMode
+                                                                    == Game::GM_SOLITARY
+                                                                || DAT_GameState.mapAndTime.skirmishStrongWalls == 0
+                                                                || unitType == Map::Units::UT_S_BATTERINGRAM) {
+                                                                id = 100000000;
+                                                                attackRange
+                                                                    = DAT_BuildingsState.canUnitReachAdjacentTile(
+                                                                        DAT_ViewportRenderState.viewportState
+                                                                            .mouseAtomRefFloorTile,
+                                                                        combatUnitID);
+                                                                if (!attackRange) {
+                                                                    id = DAT_UnitsState.selectionHasNoRangedUnits();
+                                                                    // -1 or 2916, the mask explained above
+                                                                    id = (-(uint)(id) & 0xfffff49b) + 2916;
+                                                                }
+                                                            } else {
+                                                                id = -1;
+                                                                siegeUnitSelectedUnk = TRUE;
+                                                            }
                                                             break;
-                                                    default:
-                                                        if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY
-                                                            || DAT_GameState.mapAndTime.skirmishStrongWalls == 0
-                                                            || unitType == Map::Units::UT_S_BATTERINGRAM) {
+                                                        case Map::Units::UT_S_CATAPULT:
+                                                            id = 5625;
+                                                            break;
+                                                        case Map::Units::UT_S_TREBUCHET:
+                                                            id = 7225;
+                                                            break;
+                                                        case Map::Units::UT_S_MANGONEL:
+                                                            id = 4900;
+                                                            break;
+                                                        case Map::Units::UT_S_TOWER:
                                                             id = 100000000;
                                                             attackRange = DAT_BuildingsState.canUnitReachAdjacentTile(
                                                                 DAT_ViewportRenderState.viewportState
@@ -1064,97 +1121,319 @@ namespace UI {
                                                                 // -1 or 2916, the mask explained above
                                                                 id = (-(uint)(id) & 0xfffff49b) + 2916;
                                                             }
-                                                        } else {
+                                                            break;
+                                                        case Map::Units::UT_S_BALLISTA:
+                                                        case Map::Units::UT_S_FBALLISTA:
                                                             id = -1;
-                                                            siegeUnitSelectedUnk = TRUE;
                                                         }
-                                                        break;
-                                                    case Map::Units::UT_S_CATAPULT:
-                                                        id = 5625;
-                                                        break;
-                                                    case Map::Units::UT_S_TREBUCHET:
-                                                        id = 7225;
-                                                        break;
-                                                    case Map::Units::UT_S_MANGONEL:
-                                                        id = 4900;
-                                                        break;
-                                                    case Map::Units::UT_S_TOWER:
-                                                        id = 100000000;
-                                                        attackRange = DAT_BuildingsState.canUnitReachAdjacentTile(
-                                                            DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile,
-                                                            combatUnitID);
-                                                        if (!attackRange) {
-                                                            id = DAT_UnitsState.selectionHasNoRangedUnits();
-                                                            // -1 or 2916, the mask explained above
-                                                            id = (-(uint)(id) & 0xfffff49b) + 2916;
+                                                        if (DAT_GameState.mapAndTime.skirmishNoRushTicks
+                                                            && DAT_GameSynchronyState.currentGameMode
+                                                                != Game::GM_SKIRMISH_SINGLE_PLAYER
+                                                            && DAT_GameSynchronyState.currentGameMode
+                                                                != Game::GM_SOLITARY) {
+                                                            id = -1;
                                                         }
-                                                        break;
-                                                    case Map::Units::UT_S_BALLISTA:
-                                                    case Map::Units::UT_S_FBALLISTA:
-                                                        id = -1;
+                                                        dy = (DAT_ViewportRenderState.viewportState
+                                                                     .mouseAtomRefFloorTile
+                                                                 - DAT_ViewportRenderState
+                                                                     .translationMatrix[DAT_ViewportRenderState
+                                                                             .tileTranslationMatrix_YComponent
+                                                                                 [DAT_ViewportRenderState.viewportState
+                                                                                         .mouseAtomRefFloorTile]]
+                                                                     .addXgetTile)
+                                                            - DAT_UnitsState.units[combatUnitID].x;
+                                                        attackRange
+                                                            = DAT_ViewportRenderState.tileTranslationMatrix_YComponent
+                                                                  [DAT_ViewportRenderState.viewportState
+                                                                          .mouseAtomRefFloorTile]
+                                                            - DAT_UnitsState.units[combatUnitID].y;
+                                                        if (attackRange * attackRange + dy * dy <= id) {
+                                                            lordMayAct = TRUE;
+                                                            DAT_TileMapState.pendingUnitCommand = 6;
+                                                            DAT_TileMapState.cursorOverlayImageBase = 32;
+                                                            DAT_TileMapState.DAT_SelectionIconType = 9;
+                                                            cursorState = 2;
+                                                            DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                                        }
                                                     }
-                                                    if (DAT_GameState.mapAndTime.skirmishNoRushTicks
-                                                        && DAT_GameSynchronyState.currentGameMode
-                                                            != Game::GM_SKIRMISH_SINGLE_PLAYER
-                                                        && DAT_GameSynchronyState.currentGameMode
-                                                            != Game::GM_SOLITARY) {
-                                                        id = -1;
-                                                    }
-                                                    dy = (DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
-                                                             - DAT_ViewportRenderState
-                                                                 .translationMatrix[DAT_ViewportRenderState
-                                                                         .tileTranslationMatrix_YComponent
-                                                                             [DAT_ViewportRenderState.viewportState
-                                                                                     .mouseAtomRefFloorTile]]
-                                                                 .addXgetTile)
-                                                        - DAT_UnitsState.units[combatUnitID].x;
-                                                    attackRange
-                                                        = DAT_ViewportRenderState
-                                                              .tileTranslationMatrix_YComponent[DAT_ViewportRenderState
-                                                                      .viewportState.mouseAtomRefFloorTile]
-                                                        - DAT_UnitsState.units[combatUnitID].y;
-                                                    if (attackRange * attackRange + dy * dy <= id) {
-                                                        lordMayAct = TRUE;
-                                                        DAT_TileMapState.pendingUnitCommand = 6;
-                                                        DAT_TileMapState.cursorOverlayImageBase = 32;
-                                                        DAT_TileMapState.DAT_SelectionIconType = 9;
-                                                        cursorState = 2;
-                                                        DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                                                    }
-                                                }
-                                            } else {
-                                                id = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                                    DAT_GameSynchronyState.currentPlayerSlotID, targetArea,
-                                                    selectionArea, 1);
-                                                if (!id
-                                                    && (DAT_TileMapState.WallOwnerLayer[DAT_ViewportRenderState
-                                                                .viewportState.mouseAtomRefFloorTile]
-                                                           & 7)
-                                                            + 1
-                                                        != DAT_GameSynchronyState.currentPlayerSlotID) {
-                                                    // the original has the wall range check once, in the
-                                                    // attack-ground branch below
-                                                    goto wallAttackRange;
                                                 }
                                             }
                                         }
                                     }
                                 }
-                            }
-                        } else {
-                            targetArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile];
-                            id = DAT_UnitsState.selectionContainsCombatUnit(1);
-                            selectionArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile];
-                            if (DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)) {
-                                if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                        DAT_GameSynchronyState.currentPlayerSlotID, targetArea, selectionArea, 1)) {
-                                    DAT_TileMapState.pendingUnitCommand = 3;
-                                    DAT_TileMapState.cursorOverlayImageBase = -3;
-                                    DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
-                                    DAT_TileMapState.instructionTargetUnitID = targetUnitID;
-                                    cursorState = -1;
+                            } else {
+                                targetArea
+                                    = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile];
+                                id = DAT_UnitsState.selectionContainsCombatUnit(1);
+                                selectionArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile];
+                                if (DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)) {
+                                    if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                            DAT_GameSynchronyState.currentPlayerSlotID, targetArea, selectionArea, 1)) {
+                                        DAT_TileMapState.pendingUnitCommand = 3;
+                                        DAT_TileMapState.cursorOverlayImageBase = -3;
+                                        DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
+                                        DAT_TileMapState.instructionTargetUnitID = targetUnitID;
+                                        cursorState = -1;
+                                    }
+                                } else if (!DAT_UnitsState.selectionHasShieldOrSiegeMobileUnits()) {
+                                    switch (DAT_UnitsState.units[id].unitType) {
+                                    case Map::Units::UT_E_ARCHER:
+                                    case Map::Units::UT_E_XBOW:
+                                    case Map::Units::UT_A_ARCHER:
+                                    case Map::Units::UT_A_HARCHER:
+                                    case Map::Units::UT_S_FBALLISTA:
+                                        attackRange = 2916;
+                                        break;
+                                    default:
+                                        attackRange = 100000000;
+                                        dy = DAT_UnitsState.canAUnitClimb();
+                                        dy = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                            DAT_UnitsState.units[id].owner, targetArea, selectionArea, dy);
+                                        if (!dy
+                                            && (!DAT_UnitsState.selectionContainsOnlyArabAssassins()
+                                                || (!DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
+                                                    DAT_UnitsState.units[targetUnitID].tile,
+                                                    DAT_UnitsState.units[id].tile)))) {
+                                            attackRange = DAT_UnitsState.selectionHasNoRangedUnits();
+                                            // -1 when no selected unit has a ranged attack, else 2916, as a mask (here
+                                            // and six times below): as a conditional it loses the match
+                                            attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
+                                        }
+                                        break;
+                                    case Map::Units::UT_S_CATAPULT:
+                                        attackRange = 5625;
+                                        break;
+                                    case Map::Units::UT_S_TREBUCHET:
+                                    case Map::Units::UT_S_BALLISTA:
+                                        attackRange = 7225;
+                                        break;
+                                    case Map::Units::UT_S_MANGONEL:
+                                        attackRange = 4900;
+                                        break;
+                                    case Map::Units::UT_A_SLINGER:
+                                        attackRange = 484;
+                                        break;
+                                    case Map::Units::UT_A_FIRETHROWER:
+                                        attackRange = 121;
+                                    }
+                                    dy = DAT_UnitsState.units[id].y - DAT_UnitsState.units[targetUnitID].y;
+                                    int const dx = DAT_UnitsState.units[id].x - DAT_UnitsState.units[targetUnitID].x;
+                                    // in range of the unit under the mouse
+                                    if (dx * dx + dy * dy <= attackRange) {
+                                        if (DAT_UnitsState.getSelectedEngineerCarryingResource()) {
+                                            DAT_TileMapState.pendingUnitCommand = 11;
+                                        } else {
+                                            lordMayAct = TRUE;
+                                            DAT_TileMapState.pendingUnitCommand = 10;
+                                        }
+                                        DAT_TileMapState.cursorOverlayImageBase = 32;
+                                        DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                        DAT_TileMapState.attackTargetUnitID = targetUnitID;
+                                        DAT_TileMapState.attackTargetUnitUID = DAT_UnitsState.units[targetUnitID].uid;
+                                        DAT_TileMapState.DAT_SelectionIconType = 9;
+                                        cursorState = 2;
+                                    }
                                 }
-                            } else if (!DAT_UnitsState.selectionHasShieldOrSiegeMobileUnits()) {
+                            }
+                        } else if (DAT_UnitsState.unitControlMode == 20) {
+                            targetUnitID = DAT_UnitsState.getSelectedEngineerCarryingResource();
+                            DAT_TileMapState.pendingUnitCommand = 0;
+                            DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                            DAT_TileMapState.cursorOverlayImageBase = 32;
+                            DAT_TileMapState.attackTargetUnitID = 0;
+                            DAT_TileMapState.attackTargetUnitUID = 0;
+                            cursorState = -1;
+                            DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(
+                                DAT_UnitsState.units[targetUnitID].x, DAT_UnitsState.units[targetUnitID].y,
+                                DAT_ViewportRenderState.viewportState.mouseX,
+                                DAT_ViewportRenderState.viewportState.mouseY);
+                            if (DAT_DirectionAlgorithmState.orientation == 15
+                                || (!DAT_ViewportRenderState.viewportState.mouseX
+                                    && (!DAT_ViewportRenderState.viewportState.mouseY))) {
+                                DAT_TileMapState.pendingUnitCommand = -1;
+                                DAT_TileMapState.cursorOverlayImageBase = 65;
+                                DAT_TileMapState.flagAnimationDivisor = 16;
+                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
+                                cursorState = 4;
+                            } else {
+                                int const direction
+                                    = (int)((DAT_DirectionAlgorithmState.orientation - DAT_TileMapState.mapOrientation)
+                                          + 12)
+                                    % 8;
+                                DAT_UnitsState.units[targetUnitID].cursorDirectionOverlay = (short)direction + 1;
+                            }
+                        } else if (DAT_UnitsState.unitControlMode == 5) {
+                            // the attack-ground arm before the other modes, as the original lays it out
+                            attackGround = TRUE;
+                            combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
+                            id = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
+                            // the building arm first, as the original lays it out
+                            if (DAT_ViewportRenderState.viewportState.mouseRayBuildingID) {
+                                targetUnitID = DAT_UnitsState.getFirstSelectedSiegeEngineID();
+                                BOOLEnum attackable = TRUE;
+                                if (!targetUnitID) {
+                                    check = DAT_BuildingsState.getBuildingHasHealthProperty(
+                                        id, DAT_UnitsState.units[combatUnitID].tile);
+                                    // fixme: the original asks getBuildingHasHealthProperty a second time
+                                    if (!check
+                                        && (!DAT_BuildingsState.getBuildingHasHealthProperty(
+                                                id, DAT_UnitsState.units[combatUnitID].tile)
+                                            || (!DAT_UnitsState.selectionHasMixedAssaultAndInfantry()))) {
+                                        // not attackable: on to the ground range check below
+                                        attackable = FALSE;
+                                    }
+                                }
+                                if (attackable
+                                    && DAT_BuildingsState.buildings[id].buildingType != Map::Buildings::BT_KILLINGPIT
+                                    && (!DAT_UnitsState.selectionHasShieldOrSiegeTower()
+                                        && (!DAT_UnitsState.selectionContainsEngineersOnly()))) {
+                                    // the original has the building range check once, in the unit attack checks above
+                                    goto buildingAttackRange;
+                                }
+                            } else {
+                                if (DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
+                                    && (DAT_TileMapState
+                                            .LogicLayer[DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
+                                        & (L_KEEP_NON_MANOR_HOUSE | L_CRENEL | L_WALL_OR_GATEHOUSE))
+                                    && (check = DAT_UnitsState.selectionContainsEngineersOnly(),
+                                        !check
+                                            && (!(DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState
+                                                          .mouseAtomRefFloorTile]
+                                                & L_STOCKPILE)))) {
+                                    // the original has this block once; the unit attack checks above jump here for a
+                                    // wall
+                                wallAttackRange:
+                                    unitType = DAT_UnitsState.units[combatUnitID].unitType;
+                                    switch (unitType) {
+                                    case Map::Units::UT_E_ARCHER:
+                                    case Map::Units::UT_E_XBOW:
+                                    case Map::Units::UT_A_ARCHER:
+                                    case Map::Units::UT_A_SLINGER:
+                                    case Map::Units::UT_A_HARCHER:
+                                        id = -1;
+                                        // unit control 5 goes on to the default's test
+                                        if (DAT_UnitsState.unitControlMode != 5)
+                                            break;
+                                    default:
+                                        if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY
+                                            || !DAT_GameState.mapAndTime.skirmishStrongWalls
+                                            || unitType == Map::Units::UT_S_BATTERINGRAM) {
+                                            id = 100000000;
+                                            attackRange = DAT_BuildingsState.canUnitReachAdjacentTile(
+                                                DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile,
+                                                combatUnitID);
+                                            if (!attackRange) {
+                                                id = DAT_UnitsState.selectionHasNoRangedUnits();
+                                                // -1 or 2916, the mask explained above
+                                                id = (-(uint)(id) & 0xfffff49b) + 2916;
+                                            }
+                                        } else {
+                                            id = -1;
+                                            siegeUnitSelectedUnk = TRUE;
+                                        }
+                                        break;
+                                    case Map::Units::UT_S_CATAPULT:
+                                        id = 5625;
+                                        break;
+                                    case Map::Units::UT_S_TREBUCHET:
+                                        id = 7225;
+                                        break;
+                                    case Map::Units::UT_S_MANGONEL:
+                                        id = 4900;
+                                        break;
+                                    case Map::Units::UT_S_TOWER:
+                                        id = 100000000;
+                                        attackRange = DAT_BuildingsState.canUnitReachAdjacentTile(
+                                            DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile, combatUnitID);
+                                        if (!attackRange) {
+                                            id = DAT_UnitsState.selectionHasNoRangedUnits();
+                                            // -1 or 2916, the mask explained above
+                                            id = (-(uint)(id) & 0xfffff49b) + 2916;
+                                        }
+                                        break;
+                                    case Map::Units::UT_S_BALLISTA:
+                                    case Map::Units::UT_A_FIRETHROWER:
+                                    case Map::Units::UT_S_FBALLISTA:
+                                        id = -1;
+                                    }
+                                    if (DAT_GameState.mapAndTime.skirmishNoRushTicks
+                                        && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
+                                        && DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
+                                        id = -1;
+                                    }
+                                    dy = (DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
+                                             - DAT_ViewportRenderState
+                                                 .translationMatrix[DAT_ViewportRenderState
+                                                         .tileTranslationMatrix_YComponent[DAT_ViewportRenderState
+                                                                 .viewportState.mouseAtomRefFloorTile]]
+                                                 .addXgetTile)
+                                        - DAT_UnitsState.units[combatUnitID].x;
+                                    attackRange = DAT_ViewportRenderState.tileTranslationMatrix_YComponent
+                                                      [DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
+                                        - DAT_UnitsState.units[combatUnitID].y;
+                                    if (attackRange * attackRange + dy * dy <= id) {
+                                        lordMayAct = TRUE;
+                                        DAT_TileMapState.pendingUnitCommand = 6;
+                                        DAT_TileMapState.cursorOverlayImageBase = 32;
+                                        DAT_TileMapState.DAT_SelectionIconType = 9;
+                                        cursorState = 2;
+                                        DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                        // in range: the original leaves the checks here, whichever branch jumped in
+                                        goto checkLordCursor;
+                                    }
+                                    // out of range, entered from the unit attack checks: back to the move-to-tile block
+                                    if (!attackGround)
+                                        goto moveToTile;
+                                }
+                            }
+                        groundAttackRange:
+                            switch (DAT_UnitsState.units[combatUnitID].unitType) {
+                            case Map::Units::UT_E_ARCHER:
+                            case Map::Units::UT_E_XBOW:
+                            case Map::Units::UT_A_ARCHER:
+                            case Map::Units::UT_A_HARCHER:
+                            case Map::Units::UT_S_FBALLISTA:
+                                attackRange2 = 2916;
+                                break;
+                            default:
+                                attackRange2 = 0;
+                                break;
+                            case Map::Units::UT_S_CATAPULT:
+                                attackRange2 = 5625;
+                                break;
+                            case Map::Units::UT_S_TREBUCHET:
+                            case Map::Units::UT_S_BALLISTA:
+                                attackRange2 = 7225;
+                                break;
+                            case Map::Units::UT_S_MANGONEL:
+                                attackRange2 = 4900;
+                                break;
+                            case Map::Units::UT_A_SLINGER:
+                                attackRange2 = 484;
+                                break;
+                            case Map::Units::UT_A_FIRETHROWER:
+                                attackRange2 = 121;
+                            }
+                            attackRange
+                                = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[combatUnitID].x;
+                            id = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[combatUnitID].y;
+                            if (id * id + attackRange * attackRange <= attackRange2)
+                                goto groundAttackCursor;
+                            DAT_TileMapState.pendingUnitCommand = -1;
+                            DAT_TileMapState.cursorOverlayImageBase = 65;
+                            DAT_TileMapState.flagAnimationDivisor = 16;
+                            DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
+                            DAT_TileMapState.DAT_SelectionIconType = 17;
+                            cursorState = 4;
+                        } else {
+                            if (DAT_UnitsState.unitControlMode == 22) {
+                                DAT_TileMapState.pendingUnitCommand = -1;
+                                DAT_TileMapState.cursorOverlayImageBase = 65;
+                                DAT_TileMapState.flagAnimationDivisor = 16;
+                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
+                                DAT_TileMapState.DAT_SelectionIconType = 17;
+                                cursorState = 4;
+                                id = DAT_UnitsState.selectionContainsCombatUnit(1);
                                 switch (DAT_UnitsState.units[id].unitType) {
                                 case Map::Units::UT_E_ARCHER:
                                 case Map::Units::UT_E_XBOW:
@@ -1164,20 +1443,7 @@ namespace UI {
                                     attackRange = 2916;
                                     break;
                                 default:
-                                    attackRange = 100000000;
-                                    dy = DAT_UnitsState.canAUnitClimb();
-                                    dy = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                        DAT_UnitsState.units[id].owner, targetArea, selectionArea, dy);
-                                    if (!dy
-                                        && (!DAT_UnitsState.selectionContainsOnlyArabAssassins()
-                                            || (!DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
-                                                DAT_UnitsState.units[targetUnitID].tile,
-                                                DAT_UnitsState.units[id].tile)))) {
-                                        attackRange = DAT_UnitsState.selectionHasNoRangedUnits();
-                                        // -1 when no selected unit has a ranged attack, else 2916, as a mask (here and
-                                        // six times below): as a conditional it loses the match
-                                        attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
-                                    }
+                                    attackRange = 0;
                                     break;
                                 case Map::Units::UT_S_CATAPULT:
                                     attackRange = 5625;
@@ -1195,430 +1461,186 @@ namespace UI {
                                 case Map::Units::UT_A_FIRETHROWER:
                                     attackRange = 121;
                                 }
-                                dy = DAT_UnitsState.units[id].y - DAT_UnitsState.units[targetUnitID].y;
-                                int const dx = DAT_UnitsState.units[id].x - DAT_UnitsState.units[targetUnitID].x;
-                                // in range of the unit under the mouse
-                                if (dx * dx + dy * dy <= attackRange) {
-                                    if (DAT_UnitsState.getSelectedEngineerCarryingResource()) {
-                                        DAT_TileMapState.pendingUnitCommand = 11;
-                                    } else {
-                                        lordMayAct = TRUE;
-                                        DAT_TileMapState.pendingUnitCommand = 10;
-                                    }
-                                    DAT_TileMapState.cursorOverlayImageBase = 32;
-                                    DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                                    DAT_TileMapState.attackTargetUnitID = targetUnitID;
-                                    DAT_TileMapState.attackTargetUnitUID = DAT_UnitsState.units[targetUnitID].uid;
-                                    DAT_TileMapState.DAT_SelectionIconType = 9;
-                                    cursorState = 2;
-                                }
+                                dy = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[id].x;
+                                id = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[id].y;
+                                // out of range: the no-entry cursor stays
+                                if (attackRange < id * id + dy * dy)
+                                    goto checkLordCursor;
                             }
+                            // the original has this block once; attack-ground in range jumps here
+                        groundAttackCursor:
+                            DAT_TileMapState.pendingUnitCommand = 0;
+                            DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                            DAT_TileMapState.cursorOverlayImageBase = 32;
+                            DAT_TileMapState.DAT_SelectionIconType = 9;
+                            DAT_TileMapState.attackTargetUnitID = 0;
+                            DAT_TileMapState.attackTargetUnitUID = 0;
+                            cursorState = 2;
                         }
-                        // the attack checks above end here when they set no cursor
-                    moveToTile:
-                        if (cursorState == -2 && !DAT_MouseState.selectionBoxMode) {
-                            DAT_MouseState.setupHitBox(4, 4);
-                            targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_OWN_SELECTABLE);
-                            if (targetUnitID && DAT_UnitsState.units[targetUnitID].isSelected == 0) {
-                                cursorState = 0;
-                            } else if (targetUnitID && targetUnitID == DAT_UnitsState.doubleClickCandidateUnitID
-                                && (timeGetTime() - DAT_UnitsState.timePreviousDoubleClick < 500)
-                                && DAT_MouseState.leftClickStart) {
-                                DAT_00b98424 = 0;
-                                DAT_UnitsState.deselectAllUnitsOneByOne();
-                                DAT_UnitsState.queueEscapeCommand();
-                                DAT_UnitsState.selectAllUnitsOfTypeForPlayer(DAT_UnitsState.units[targetUnitID].owner,
-                                    DAT_UnitsState.units[targetUnitID].unitType);
-                                DAT_UnitsState.createTribeFromSelectedUnits();
-                                DAT_UnitsState.doubleClickCandidateUnitID = 0;
-                                return;
-                            } else if (!DAT_ViewportRenderState.viewportState.cursorTile) {
-                                DAT_TileMapState.pendingUnitCommand = -1;
-                                DAT_TileMapState.cursorOverlayImageBase = 65;
-                                DAT_TileMapState.flagAnimationDivisor = 16;
-                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
-                                DAT_TileMapState.DAT_SelectionIconType = 17;
-                                cursorState = 4;
-                            } else {
-                                // at most two passes: the second moves the cursor to the campground, when a lord is
-                                // selected, nothing can reach the cursor tile and that tile is a manor house
-                                BOOLEnum secondPass = FALSE;
-                                // a while loop: secondPass is set before the pass's last exit test (and read after the
-                                // loop), which a for loop's increment would not do
-                                for (;;) {
-                                    int const blocked
-                                        = DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.cursorTile]
-                                        & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE);
-                                    targetArea
-                                        = DAT_TileMapState
-                                              .PathConnectionLayer[DAT_ViewportRenderState.viewportState.cursorTile];
-                                    canReach = FALSE;
-                                    canMove = TRUE;
-                                    id = DAT_UnitsState.selectionContainsCombatUnit(1);
-                                    if (id > 0) {
-                                        attackRange = DAT_UnitsState.units[id].tile;
-                                        dword toArea = DAT_TileMapState.PathConnectionLayer[attackRange];
-                                        if ((DAT_TileMapState.LogicLayer[attackRange] & L_MOAT)) {
-                                            toArea = DAT_PathFindingState.canNavigateFunctionReturnsArea(
-                                                DAT_UnitsState.units[id].owner, targetArea, DAT_UnitsState.units[id].x,
-                                                DAT_UnitsState.units[id].y);
-                                        }
-                                        attackRange = DAT_UnitsState.canAUnitClimb();
-                                        if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                                DAT_GameSynchronyState.currentPlayerSlotID, targetArea, toArea,
-                                                attackRange)) {
-                                            canReach = TRUE;
-                                        }
-                                    }
-                                    if (DAT_UnitsState.isTowerTileOvercrowdedByCurrentPlayer(
-                                            DAT_ViewportRenderState.viewportState.cursorTile)) {
-                                        canReach = FALSE;
-                                        canMove = FALSE;
-                                    }
-                                    if (!DAT_UnitsState.selectionHasMovableNonSiegeUnit()) {
-                                        canReach = FALSE;
-                                        canMove = FALSE;
-                                    }
-                                    if (DAT_UnitsState.selectionHasMixedAssaultAndInfantry()) {
-                                        int const mouseTileY
-                                            = DAT_ViewportRenderState.tileTranslationMatrix_YComponent
-                                                  [DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile];
-                                        int const mouseTileX
-                                            = DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
-                                            - DAT_ViewportRenderState.translationMatrix[mouseTileY].addXgetTile;
-                                        if (blocked
-                                            || !DAT_PathFindingState.calculatePathKeepAndWallsGatesNotAllowed(
-                                                DAT_UnitsState.units[id].x, DAT_UnitsState.units[id].y, mouseTileX,
-                                                mouseTileY, 100000)) {
-                                            canReach = FALSE;
-                                        }
-                                    }
-                                    if (!DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer() || canReach
-                                        || lordMayAct || secondPass)
-                                        break;
-                                    secondPass = TRUE;
-                                    if ((DAT_TileMapState
-                                                .BuildingLayer[DAT_ViewportRenderState.viewportState.cursorTile]
-                                            == 0)
-                                        || (DAT_BuildingsState
-                                                .buildings[DAT_TileMapState.BuildingLayer[DAT_ViewportRenderState
-                                                        .viewportState.cursorTile]]
-                                                .buildingType
-                                            != Map::Buildings::BT_MANORHOUSE))
-                                        break;
-                                    DAT_ViewportRenderState.viewportState.cursorTile
-                                        = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
-                                              .tileEntry;
-                                    DAT_ViewportRenderState.viewportState.mouseX
-                                        = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
-                                              .xEntry;
-                                    DAT_ViewportRenderState.viewportState.mouseY
-                                        = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
-                                              .yEntry;
-                                }
-                                if (DAT_UnitsState.selectionContainsOnlyArabAssassins()
-                                    && DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
-                                        DAT_ViewportRenderState.viewportState.cursorTile,
-                                        DAT_UnitsState.units[id].tile)) {
-                                    canReach = TRUE;
-                                }
-                                if (canReach) {
-                                    if (DAT_ViewportRenderState.viewportState.isCursorOnWallOrKeep == 1) {
-                                        DAT_TileMapState.pendingUnitCommand = -1;
-                                        DAT_TileMapState.cursorOverlayImageBase = 181;
-                                        DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
-                                        DAT_TileMapState.flagAnimationDivisor = 16;
-                                        // MoveTo-Icon under mouse
-                                        DAT_TileMapState.DAT_SelectionIconType = 1;
-                                        cursorState = 4;
-                                    } else {
-                                        cursorState = 2;
-                                    }
-                                } else if (canMove
-                                    && (DAT_TileMapState.LogicLayer[DAT_UnitsState.units[id].tile]
-                                        & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE))
-                                    && DAT_PathFindingState.isUnitConfinedToWallsOrKeep(id)
-                                    && DAT_PathFindingState.findCrossAreaBridgeTileToTarget(id,
-                                        DAT_ViewportRenderState.viewportState.mouseX,
-                                        DAT_ViewportRenderState.viewportState.mouseY)) {
-                                    cursorState = 2;
-                                    // a bridge path: the original skips the lord check
-                                    goto handleMouseButtons;
-                                } else {
-                                    DAT_TileMapState.pendingUnitCommand = -10;
-                                    DAT_TileMapState.cursorOverlayImageBase = 65;
-                                    DAT_TileMapState.flagAnimationDivisor = 16;
-                                    DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
-                                    // NoEntry-Icon under mouse
-                                    DAT_TileMapState.DAT_SelectionIconType = 17;
-                                    cursorState = 4;
-                                }
-                                targetUnitID = DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer();
-                                if (targetUnitID && canReach && !lordMayAct) {
-                                    id = DAT_TileMapState
-                                             .BuildingLayer[DAT_ViewportRenderState.viewportState.cursorTile];
-                                    if (id != 0) {
-                                        buildingType = DAT_BuildingsState.buildings[id].buildingType;
-                                        if (buildingType >= Map::Buildings::BT_MANORHOUSE) {
-                                            if (buildingType < Map::Buildings::BT_KEEPFIVE + 1) {
-                                                if (DAT_BuildingsState.buildings[id].owner
-                                                    == DAT_GameSynchronyState.currentPlayerSlotID) {
-                                                    lordMayAct = TRUE;
-                                                }
-                                            } else if (buildingType == Map::Buildings::BT_CAMPGROUND && secondPass
-                                                && DAT_BuildingsState.buildings[id].owner
-                                                    == DAT_GameSynchronyState.currentPlayerSlotID) {
-                                                lordMayAct = TRUE;
-                                                // the lord sent to his own campground: no lord check, the command at
-                                                // once
-                                                if (DAT_MouseState.leftClickStart)
-                                                    goto issueCommand;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    } else if (DAT_UnitsState.unitControlMode == 20) {
-                        targetUnitID = DAT_UnitsState.getSelectedEngineerCarryingResource();
-                        DAT_TileMapState.pendingUnitCommand = 0;
-                        DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                        DAT_TileMapState.cursorOverlayImageBase = 32;
-                        DAT_TileMapState.attackTargetUnitID = 0;
-                        DAT_TileMapState.attackTargetUnitUID = 0;
-                        cursorState = -1;
-                        DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(
-                            DAT_UnitsState.units[targetUnitID].x, DAT_UnitsState.units[targetUnitID].y,
-                            DAT_ViewportRenderState.viewportState.mouseX, DAT_ViewportRenderState.viewportState.mouseY);
-                        if (DAT_DirectionAlgorithmState.orientation == 15
-                            || (!DAT_ViewportRenderState.viewportState.mouseX
-                                && (!DAT_ViewportRenderState.viewportState.mouseY))) {
-                            DAT_TileMapState.pendingUnitCommand = -1;
-                            DAT_TileMapState.cursorOverlayImageBase = 65;
-                            DAT_TileMapState.flagAnimationDivisor = 16;
-                            DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
-                            cursorState = 4;
-                        } else {
-                            int const direction
-                                = (int)((DAT_DirectionAlgorithmState.orientation - DAT_TileMapState.mapOrientation)
-                                      + 12)
-                                % 8;
-                            DAT_UnitsState.units[targetUnitID].cursorDirectionOverlay = (short)direction + 1;
-                        }
-                    } else if (DAT_UnitsState.unitControlMode != 5) {
-                        if (DAT_UnitsState.unitControlMode == 22) {
+                    }
+                    // every cursor check ends here; only the attack checks (and unit control 4) can leave the cursor
+                    // unset, the other modes always set it, so the block runs for those two alone
+                moveToTile:
+                    if (cursorState == -2 && !DAT_MouseState.selectionBoxMode) {
+                        DAT_MouseState.setupHitBox(4, 4);
+                        targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_OWN_SELECTABLE);
+                        if (targetUnitID && DAT_UnitsState.units[targetUnitID].isSelected == 0) {
+                            cursorState = 0;
+                        } else if (targetUnitID && targetUnitID == DAT_UnitsState.doubleClickCandidateUnitID
+                            && (timeGetTime() - DAT_UnitsState.timePreviousDoubleClick < 500)
+                            && DAT_MouseState.leftClickStart) {
+                            DAT_00b98424 = 0;
+                            DAT_UnitsState.deselectAllUnitsOneByOne();
+                            DAT_UnitsState.queueEscapeCommand();
+                            DAT_UnitsState.selectAllUnitsOfTypeForPlayer(
+                                DAT_UnitsState.units[targetUnitID].owner, DAT_UnitsState.units[targetUnitID].unitType);
+                            DAT_UnitsState.createTribeFromSelectedUnits();
+                            DAT_UnitsState.doubleClickCandidateUnitID = 0;
+                            return;
+                        } else if (!DAT_ViewportRenderState.viewportState.cursorTile) {
                             DAT_TileMapState.pendingUnitCommand = -1;
                             DAT_TileMapState.cursorOverlayImageBase = 65;
                             DAT_TileMapState.flagAnimationDivisor = 16;
                             DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                             DAT_TileMapState.DAT_SelectionIconType = 17;
                             cursorState = 4;
-                            id = DAT_UnitsState.selectionContainsCombatUnit(1);
-                            switch (DAT_UnitsState.units[id].unitType) {
-                            case Map::Units::UT_E_ARCHER:
-                            case Map::Units::UT_E_XBOW:
-                            case Map::Units::UT_A_ARCHER:
-                            case Map::Units::UT_A_HARCHER:
-                            case Map::Units::UT_S_FBALLISTA:
-                                attackRange = 2916;
-                                break;
-                            default:
-                                attackRange = 0;
-                                break;
-                            case Map::Units::UT_S_CATAPULT:
-                                attackRange = 5625;
-                                break;
-                            case Map::Units::UT_S_TREBUCHET:
-                            case Map::Units::UT_S_BALLISTA:
-                                attackRange = 7225;
-                                break;
-                            case Map::Units::UT_S_MANGONEL:
-                                attackRange = 4900;
-                                break;
-                            case Map::Units::UT_A_SLINGER:
-                                attackRange = 484;
-                                break;
-                            case Map::Units::UT_A_FIRETHROWER:
-                                attackRange = 121;
-                            }
-                            dy = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[id].x;
-                            id = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[id].y;
-                            // out of range: the no-entry cursor stays
-                            if (attackRange < id * id + dy * dy)
-                                goto checkLordCursor;
-                        }
-                        // the original has this block once; attack-ground in range jumps here
-                    groundAttackCursor:
-                        DAT_TileMapState.pendingUnitCommand = 0;
-                        DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                        DAT_TileMapState.cursorOverlayImageBase = 32;
-                        DAT_TileMapState.DAT_SelectionIconType = 9;
-                        DAT_TileMapState.attackTargetUnitID = 0;
-                        DAT_TileMapState.attackTargetUnitUID = 0;
-                        cursorState = 2;
-                    } else {
-                        attackGround = TRUE;
-                        combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
-                        id = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
-                        if (!DAT_ViewportRenderState.viewportState.mouseRayBuildingID) {
-                            if (DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
-                                && (DAT_TileMapState
-                                        .LogicLayer[DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
-                                    & (L_KEEP_NON_MANOR_HOUSE | L_CRENEL | L_WALL_OR_GATEHOUSE))
-                                && (check = DAT_UnitsState.selectionContainsEngineersOnly(),
-                                    !check
-                                        && (!(
-                                            DAT_TileMapState
-                                                .LogicLayer[DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
-                                            & L_STOCKPILE)))) {
-                                // the original has this block once; the unit attack checks above jump here for a wall
-                            wallAttackRange:
-                                unitType = DAT_UnitsState.units[combatUnitID].unitType;
-                                switch (unitType) {
-                                case Map::Units::UT_E_ARCHER:
-                                case Map::Units::UT_E_XBOW:
-                                case Map::Units::UT_A_ARCHER:
-                                case Map::Units::UT_A_SLINGER:
-                                case Map::Units::UT_A_HARCHER:
-                                    id = -1;
-                                    // unit control 5 goes on to the default's test
-                                    if (DAT_UnitsState.unitControlMode != 5)
-                                        break;
-                                default:
-                                    if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY
-                                        || !DAT_GameState.mapAndTime.skirmishStrongWalls
-                                        || unitType == Map::Units::UT_S_BATTERINGRAM) {
-                                        id = 100000000;
-                                        attackRange = DAT_BuildingsState.canUnitReachAdjacentTile(
-                                            DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile, combatUnitID);
-                                        if (!attackRange) {
-                                            id = DAT_UnitsState.selectionHasNoRangedUnits();
-                                            // -1 or 2916, the mask explained above
-                                            id = (-(uint)(id) & 0xfffff49b) + 2916;
-                                        }
-                                    } else {
-                                        id = -1;
-                                        siegeUnitSelectedUnk = TRUE;
-                                    }
-                                    break;
-                                case Map::Units::UT_S_CATAPULT:
-                                    id = 5625;
-                                    break;
-                                case Map::Units::UT_S_TREBUCHET:
-                                    id = 7225;
-                                    break;
-                                case Map::Units::UT_S_MANGONEL:
-                                    id = 4900;
-                                    break;
-                                case Map::Units::UT_S_TOWER:
-                                    id = 100000000;
-                                    attackRange = DAT_BuildingsState.canUnitReachAdjacentTile(
-                                        DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile, combatUnitID);
-                                    if (!attackRange) {
-                                        id = DAT_UnitsState.selectionHasNoRangedUnits();
-                                        // -1 or 2916, the mask explained above
-                                        id = (-(uint)(id) & 0xfffff49b) + 2916;
-                                    }
-                                    break;
-                                case Map::Units::UT_S_BALLISTA:
-                                case Map::Units::UT_A_FIRETHROWER:
-                                case Map::Units::UT_S_FBALLISTA:
-                                    id = -1;
-                                }
-                                if (DAT_GameState.mapAndTime.skirmishNoRushTicks
-                                    && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
-                                    && DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
-                                    id = -1;
-                                }
-                                dy = (DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
-                                         - DAT_ViewportRenderState
-                                             .translationMatrix[DAT_ViewportRenderState.tileTranslationMatrix_YComponent
-                                                     [DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]]
-                                             .addXgetTile)
-                                    - DAT_UnitsState.units[combatUnitID].x;
-                                attackRange
-                                    = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[DAT_ViewportRenderState
-                                              .viewportState.mouseAtomRefFloorTile]
-                                    - DAT_UnitsState.units[combatUnitID].y;
-                                if (attackRange * attackRange + dy * dy <= id) {
-                                    lordMayAct = TRUE;
-                                    DAT_TileMapState.pendingUnitCommand = 6;
-                                    DAT_TileMapState.cursorOverlayImageBase = 32;
-                                    DAT_TileMapState.DAT_SelectionIconType = 9;
-                                    cursorState = 2;
-                                    DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                                    // in range: the original leaves the checks here, whichever branch jumped in
-                                    goto checkLordCursor;
-                                }
-                                // out of range, entered from the unit attack checks: back to the move-to-tile block
-                                if (!attackGround)
-                                    goto moveToTile;
-                            }
                         } else {
-                            targetUnitID = DAT_UnitsState.getFirstSelectedSiegeEngineID();
-                            BOOLEnum attackable = TRUE;
-                            if (!targetUnitID) {
-                                check = DAT_BuildingsState.getBuildingHasHealthProperty(
-                                    id, DAT_UnitsState.units[combatUnitID].tile);
-                                // fixme: the original asks getBuildingHasHealthProperty a second time
-                                if (!check
-                                    && (!DAT_BuildingsState.getBuildingHasHealthProperty(
-                                            id, DAT_UnitsState.units[combatUnitID].tile)
-                                        || (!DAT_UnitsState.selectionHasMixedAssaultAndInfantry()))) {
-                                    // not attackable: on to the ground range check below
-                                    attackable = FALSE;
+                            // at most two passes: the second moves the cursor to the campground, when a lord is
+                            // selected, nothing can reach the cursor tile and that tile is a manor house
+                            BOOLEnum secondPass = FALSE;
+                            // a while loop: secondPass is set before the pass's last exit test (and read after the
+                            // loop), which a for loop's increment would not do
+                            for (;;) {
+                                int const blocked
+                                    = DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.cursorTile]
+                                    & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE);
+                                targetArea = DAT_TileMapState
+                                                 .PathConnectionLayer[DAT_ViewportRenderState.viewportState.cursorTile];
+                                canReach = FALSE;
+                                canMove = TRUE;
+                                id = DAT_UnitsState.selectionContainsCombatUnit(1);
+                                if (id > 0) {
+                                    attackRange = DAT_UnitsState.units[id].tile;
+                                    dword toArea = DAT_TileMapState.PathConnectionLayer[attackRange];
+                                    if ((DAT_TileMapState.LogicLayer[attackRange] & L_MOAT)) {
+                                        toArea = DAT_PathFindingState.canNavigateFunctionReturnsArea(
+                                            DAT_UnitsState.units[id].owner, targetArea, DAT_UnitsState.units[id].x,
+                                            DAT_UnitsState.units[id].y);
+                                    }
+                                    attackRange = DAT_UnitsState.canAUnitClimb();
+                                    if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                            DAT_GameSynchronyState.currentPlayerSlotID, targetArea, toArea,
+                                            attackRange)) {
+                                        canReach = TRUE;
+                                    }
+                                }
+                                if (DAT_UnitsState.isTowerTileOvercrowdedByCurrentPlayer(
+                                        DAT_ViewportRenderState.viewportState.cursorTile)) {
+                                    canReach = FALSE;
+                                    canMove = FALSE;
+                                }
+                                if (!DAT_UnitsState.selectionHasMovableNonSiegeUnit()) {
+                                    canReach = FALSE;
+                                    canMove = FALSE;
+                                }
+                                if (DAT_UnitsState.selectionHasMixedAssaultAndInfantry()) {
+                                    int const mouseTileY = DAT_ViewportRenderState
+                                                               .tileTranslationMatrix_YComponent[DAT_ViewportRenderState
+                                                                       .viewportState.mouseAtomRefFloorTile];
+                                    int const mouseTileX = DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
+                                        - DAT_ViewportRenderState.translationMatrix[mouseTileY].addXgetTile;
+                                    if (blocked
+                                        || !DAT_PathFindingState.calculatePathKeepAndWallsGatesNotAllowed(
+                                            DAT_UnitsState.units[id].x, DAT_UnitsState.units[id].y, mouseTileX,
+                                            mouseTileY, 100000)) {
+                                        canReach = FALSE;
+                                    }
+                                }
+                                if (!DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer() || canReach || lordMayAct
+                                    || secondPass)
+                                    break;
+                                secondPass = TRUE;
+                                if ((DAT_TileMapState.BuildingLayer[DAT_ViewportRenderState.viewportState.cursorTile]
+                                        == 0)
+                                    || (DAT_BuildingsState
+                                            .buildings[DAT_TileMapState
+                                                    .BuildingLayer[DAT_ViewportRenderState.viewportState.cursorTile]]
+                                            .buildingType
+                                        != Map::Buildings::BT_MANORHOUSE))
+                                    break;
+                                DAT_ViewportRenderState.viewportState.cursorTile
+                                    = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
+                                          .tileEntry;
+                                DAT_ViewportRenderState.viewportState.mouseX
+                                    = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
+                                          .xEntry;
+                                DAT_ViewportRenderState.viewportState.mouseY
+                                    = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
+                                          .yEntry;
+                            }
+                            if (DAT_UnitsState.selectionContainsOnlyArabAssassins()
+                                && DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
+                                    DAT_ViewportRenderState.viewportState.cursorTile, DAT_UnitsState.units[id].tile)) {
+                                canReach = TRUE;
+                            }
+                            if (canReach) {
+                                if (DAT_ViewportRenderState.viewportState.isCursorOnWallOrKeep == 1) {
+                                    DAT_TileMapState.pendingUnitCommand = -1;
+                                    DAT_TileMapState.cursorOverlayImageBase = 181;
+                                    DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
+                                    DAT_TileMapState.flagAnimationDivisor = 16;
+                                    // MoveTo-Icon under mouse
+                                    DAT_TileMapState.DAT_SelectionIconType = 1;
+                                    cursorState = 4;
+                                } else {
+                                    cursorState = 2;
+                                }
+                            } else if (canMove
+                                && (DAT_TileMapState.LogicLayer[DAT_UnitsState.units[id].tile]
+                                    & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE))
+                                && DAT_PathFindingState.isUnitConfinedToWallsOrKeep(id)
+                                && DAT_PathFindingState.findCrossAreaBridgeTileToTarget(id,
+                                    DAT_ViewportRenderState.viewportState.mouseX,
+                                    DAT_ViewportRenderState.viewportState.mouseY)) {
+                                cursorState = 2;
+                                // a bridge path: the original skips the lord check
+                                goto handleMouseButtons;
+                            } else {
+                                DAT_TileMapState.pendingUnitCommand = -10;
+                                DAT_TileMapState.cursorOverlayImageBase = 65;
+                                DAT_TileMapState.flagAnimationDivisor = 16;
+                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
+                                // NoEntry-Icon under mouse
+                                DAT_TileMapState.DAT_SelectionIconType = 17;
+                                cursorState = 4;
+                            }
+                            targetUnitID = DAT_UnitsState.getSelectedLordIDIfOwnedByCurrentPlayer();
+                            if (targetUnitID && canReach && !lordMayAct) {
+                                id = DAT_TileMapState.BuildingLayer[DAT_ViewportRenderState.viewportState.cursorTile];
+                                if (id != 0) {
+                                    buildingType = DAT_BuildingsState.buildings[id].buildingType;
+                                    if (buildingType >= Map::Buildings::BT_MANORHOUSE) {
+                                        if (buildingType < Map::Buildings::BT_KEEPFIVE + 1) {
+                                            if (DAT_BuildingsState.buildings[id].owner
+                                                == DAT_GameSynchronyState.currentPlayerSlotID) {
+                                                lordMayAct = TRUE;
+                                            }
+                                        } else if (buildingType == Map::Buildings::BT_CAMPGROUND && secondPass
+                                            && DAT_BuildingsState.buildings[id].owner
+                                                == DAT_GameSynchronyState.currentPlayerSlotID) {
+                                            lordMayAct = TRUE;
+                                            // the lord sent to his own campground: no lord check, the command at
+                                            // once
+                                            if (DAT_MouseState.leftClickStart)
+                                                goto issueCommand;
+                                        }
+                                    }
                                 }
                             }
-                            if (attackable
-                                && DAT_BuildingsState.buildings[id].buildingType != Map::Buildings::BT_KILLINGPIT
-                                && (!DAT_UnitsState.selectionHasShieldOrSiegeTower()
-                                    && (!DAT_UnitsState.selectionContainsEngineersOnly()))) {
-                                // the original has the building range check once, in the unit attack checks above
-                                goto buildingAttackRange;
-                            }
                         }
-                    groundAttackRange:
-                        switch (DAT_UnitsState.units[combatUnitID].unitType) {
-                        case Map::Units::UT_E_ARCHER:
-                        case Map::Units::UT_E_XBOW:
-                        case Map::Units::UT_A_ARCHER:
-                        case Map::Units::UT_A_HARCHER:
-                        case Map::Units::UT_S_FBALLISTA:
-                            attackRange2 = 2916;
-                            break;
-                        default:
-                            attackRange2 = 0;
-                            break;
-                        case Map::Units::UT_S_CATAPULT:
-                            attackRange2 = 5625;
-                            break;
-                        case Map::Units::UT_S_TREBUCHET:
-                        case Map::Units::UT_S_BALLISTA:
-                            attackRange2 = 7225;
-                            break;
-                        case Map::Units::UT_S_MANGONEL:
-                            attackRange2 = 4900;
-                            break;
-                        case Map::Units::UT_A_SLINGER:
-                            attackRange2 = 484;
-                            break;
-                        case Map::Units::UT_A_FIRETHROWER:
-                            attackRange2 = 121;
-                        }
-                        attackRange
-                            = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[combatUnitID].x;
-                        id = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[combatUnitID].y;
-                        if (id * id + attackRange * attackRange <= attackRange2)
-                            goto groundAttackCursor;
-                        DAT_TileMapState.pendingUnitCommand = -1;
-                        DAT_TileMapState.cursorOverlayImageBase = 65;
-                        DAT_TileMapState.flagAnimationDivisor = 16;
-                        DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
-                        DAT_TileMapState.DAT_SelectionIconType = 17;
-                        cursorState = 4;
                     }
                     // every cursor check ends here; the exits from inside loops and switches above jump
                 checkLordCursor:
