@@ -472,7 +472,10 @@ namespace Map {
                         DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                             = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                     }
-                    return;
+                    // a break, not a return: both leave the function, but the order of the jumps to the
+                    // exit decides which copy of "state = 0; return" the wall-attack state above is merged
+                    // into, and with a break it is this one, as in the original
+                    break;
                 }
                 // the tile is dug or occupied
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
