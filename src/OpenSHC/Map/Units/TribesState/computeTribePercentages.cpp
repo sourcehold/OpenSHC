@@ -41,7 +41,8 @@ namespace Map {
             this->tribes[tribeID].unitType = DAT_UnitsState.units[targetUnitID].unitType;
             for (int i = 0; i < this->tribes[tribeID].size;) {
                 TribesState* const tribes = *(TribesState* volatile*)&self;
-                int const unitID = tribes->getSpecificUnitFromTribe(tribeID, i);
+                // tribeID read volatile: the original loads `this` for the call before the tribe ID
+                int const unitID = tribes->getSpecificUnitFromTribe(*(int volatile*)&tribeID, i);
                 ++i;
                 if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_NORMAL) {
                     continue;
