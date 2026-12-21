@@ -5485,7 +5485,7 @@ SHC_3BB0A8C1_0x00412356 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00412360 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00412730 | 85.6% | size matches; left: the original keeps sprite = 1 in a stack slot from the entry (sub esp, 0x20), ours sets it at the loop (moving it up grows the function and scores lower), and the register allocation follows from that
+SHC_3BB0A8C1_0x00412730 | 85.6% | size matches (counted: 85.1 since the bow/crossbow countdown and flag stores moved, structurally closer: kind 0.830 -> 0.903, delta 28 -> 25; the 85.6 source is kept in status/best-raw); left: the original keeps sprite = 1 in a stack slot from the entry (sub esp, 0x20), ours sets it at the loop (moving it up grows the function and scores lower), and the register allocation follows from that
 
 SHC_3BB0A8C1_0x00412D50 | 100.0% | Reimplemented
 
@@ -5501,7 +5501,7 @@ SHC_3BB0A8C1_0x00414720 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00414B60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00415110 | 60.9% | Register allocation differs; the same at all 64 TU symbol counts (real_shift_sweep), so not the binning
+SHC_3BB0A8C1_0x00415110 | 60.9% | Register allocation differs (counted: 59.6 since the bread/cheese and countdown stores moved, structurally closer: kind 0.700 -> 0.864, delta 35 -> 23; the 60.9 source is kept in status/best-raw); the same at all 64 TU symbol counts (real_shift_sweep), so not the binning
 
 SHC_3BB0A8C1_0x004156F0 | 100.0% | Reimplemented
 

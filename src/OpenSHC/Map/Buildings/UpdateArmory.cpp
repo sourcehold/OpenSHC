@@ -43,8 +43,9 @@ namespace Map {
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_BOW, owner, 1)) {
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BOW] -= 1;
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BOW] += 1;
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BOW] += 1;
+                // The countdown before the building store (bow and crossbow): the original's instruction order
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BOW] += 1;
                 resourceGiven = TRUE;
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CROSSBOW] > 0
@@ -52,9 +53,9 @@ namespace Map {
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_CROSSBOW, owner, 1)) {
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CROSSBOW] -= 1;
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_CROSSBOW] += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CROSSBOW]
                     += 1;
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 resourceGiven = TRUE;
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_SPEAR] > 0
@@ -157,8 +158,8 @@ namespace Map {
 
         // The armory animates its flag in extraOverlayImage8, since overlayImageID holds a weapon pile
         if (DAT_GameSynchronyState.currentGameMode != 0) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage += 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
             if (DAT_BuildingDefinedData.SharedOverlayAnimationFrames
                     [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage / 2]
                 <= 0) {

@@ -1,0 +1,261 @@
+// Best raw score kept for SHC_3BB0A8C1_0x00415110 UpdateGranary: 60.9% (reccmp f4a5d223),
+// source as of 021cfef923 (src/OpenSHC/Map/Buildings/UpdateGranary.cpp). Replaced in the commit that added this file
+// by the structurally closer store order (raw 59.6, kind 0.700 -> 0.864, delta 35 -> 23). Not built: see status/best-raw/README.md.
+
+#include "../Buildings.func.hpp"
+
+#include "OpenSHC/AI/AICState.func.hpp"
+#include "OpenSHC/Game/GameStateStructures.func.hpp"
+#include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/BuildingsConstants.hpp"
+#include "OpenSHC/Map/UnitsConstants.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+
+#include "OpenSHC/Globals/DAT_AICState.hpp"
+#include "OpenSHC/Globals/DAT_BuildingsState.hpp"
+#include "OpenSHC/Globals/DAT_CurrentBuildingID.hpp"
+#include "OpenSHC/Globals/DAT_GameCore.hpp"
+#include "OpenSHC/Globals/DAT_GameState.hpp"
+#include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
+#include "OpenSHC/Globals/DAT_TileMapState.hpp"
+
+namespace OpenSHC {
+namespace Map {
+
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
+    // FUNCTION: STRONGHOLDCRUSADER 0x00415110
+    void Buildings::UpdateGranary()
+    {
+        int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+        int totalFood = 0;
+        int bread = 0;
+        int cheese = 0;
+        int meat = 0;
+        int apples = 0;
+        int sprite = 1;
+        BOOLEnum resourceGiven = FALSE;
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+
+        // Hand out one unit of each starting food while the granary has room
+        if ((DAT_GameCore.mapTimeInTicks & 3) == 0 && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
+            && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
+            && DAT_GameState.playerDataArray[owner].goodsDeliveryDelay == 0) {
+            if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] > 0
+                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
+                    < Units::STRC_GRANARY_FOOD) {
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
+                DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD] += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
+                resourceGiven = TRUE;
+            }
+            if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] > 0
+                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
+                    < Units::STRC_GRANARY_FOOD) {
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
+                DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] -= 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
+                resourceGiven = TRUE;
+            }
+            if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MEAT] > 0
+                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
+                    < Units::STRC_GRANARY_FOOD) {
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_MEAT] += 1;
+                DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MEAT] -= 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_MEAT] += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
+                resourceGiven = TRUE;
+            }
+            if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_APPLE] > 0
+                && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
+                    < Units::STRC_GRANARY_FOOD) {
+                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_APPLE] += 1;
+                DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_APPLE] -= 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_APPLE] += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
+                resourceGiven = TRUE;
+            }
+            if (resourceGiven) {
+                DAT_BuildingsState.countPlayerResources(owner);
+            }
+        }
+        if ((int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
+            < Buildings::SAF_GRANARY_BELOW) {
+            DAT_GameState.playerDataArray[owner].granaryIsAlmostFilledUp = 0;
+        }
+        if (DAT_GameState.mapAndTime.playerTeams[owner]
+                == DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
+            || (DAT_GameSynchronyState
+                        .currentPlayerFullIDArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner]
+                    == -1
+                && DAT_GameSynchronyState.currentAIArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner]
+                    != 0)) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown != 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown -= 1;
+            } else if (DAT_BuildingsState.isFirstTickInLoop != 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;
+            }
+            DAT_BuildingsState.updateVisuallyActiveState(DAT_CurrentBuildingID);
+        }
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage1 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage2 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage3 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage4 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage5 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage6 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage7 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage8 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage9 = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].overlayImageID = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage10 = 0;
+        if (DAT_GameState.playerDataArray[owner].isFoodTypeBanned[0] == 0) {
+            bread = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD];
+            if (bread != 0) {
+                totalFood += bread;
+            }
+        }
+        if (DAT_GameState.playerDataArray[owner].isFoodTypeBanned[1] == 0) {
+            cheese = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CHEESE];
+            if (cheese != 0) {
+                totalFood += cheese;
+            }
+        }
+        if (DAT_GameState.playerDataArray[owner].isFoodTypeBanned[2] == 0) {
+            meat = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_MEAT];
+            if (meat != 0) {
+                totalFood += meat;
+            }
+        }
+        if (DAT_GameState.playerDataArray[owner].isFoodTypeBanned[3] == 0) {
+            apples = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_APPLE];
+            if (apples != 0) {
+                totalFood += apples;
+            }
+        }
+        DAT_GameState.playerDataArray[owner].breadCount += bread;
+        DAT_GameState.playerDataArray[owner].cheeseCount += cheese;
+        DAT_GameState.playerDataArray[owner].meatCount += meat;
+        DAT_GameState.playerDataArray[owner].appleCount += apples;
+        DAT_GameState.playerDataArray[owner].totalFood += totalFood;
+
+        bread = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD];
+        cheese = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CHEESE];
+        meat = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_MEAT];
+        apples = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_APPLE];
+        int const storedFood = apples + meat + cheese + bread;
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive
+            != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState) {
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState
+                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive;
+        }
+        if (storedFood <= 0 || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive == 0) {
+            return;
+        }
+
+        // Each of the 16 pile slots shows the most plentiful food left, up to a per-type pile size
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
+        for (int slot = 0; slot < 16; ++slot) {
+            int foodType = 0;
+            int amount = 0;
+            if (bread > 0) {
+                foodType = 1;
+                amount = bread;
+            }
+            if (cheese > amount) {
+                foodType = 2;
+                amount = cheese;
+            }
+            if (meat > amount) {
+                foodType = 3;
+                amount = meat;
+            }
+            if (apples > amount) {
+                foodType = 4;
+                amount = apples;
+            }
+            if (foodType <= 0) {
+                return;
+            }
+            if (foodType == 1) {
+                if (amount > 32) {
+                    amount = 32;
+                }
+            } else if (foodType == 2) {
+                if (amount > 16) {
+                    amount = 16;
+                }
+            } else if (foodType == 3) {
+                if (amount > 16) {
+                    amount = 16;
+                }
+            } else if (foodType == 4) {
+                if (amount > 8) {
+                    amount = 8;
+                }
+            }
+            if (foodType == 1) {
+                bread -= amount;
+                sprite = amount;
+            } else if (foodType == 2) {
+                cheese -= amount;
+                sprite = amount + 160;
+            } else if (foodType == 3) {
+                meat -= amount;
+                sprite = amount + 176;
+            } else if (foodType == 4) {
+                apples -= amount;
+                sprite = amount + 152;
+            }
+            if (slot == 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = sprite;
+            } else if (slot == 1) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2 = sprite;
+            } else if (slot == 2) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 = sprite;
+            } else if (slot == 3) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4 = sprite;
+            } else if (slot == 4) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage1 = sprite;
+            } else if (slot == 5) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage2 = sprite;
+            } else if (slot == 6) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage3 = sprite;
+            } else if (slot == 7) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage4 = sprite;
+            } else if (slot == 8) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage5 = sprite;
+            } else if (slot == 9) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage6 = sprite;
+            } else if (slot == 10) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage7 = sprite;
+            } else if (slot == 11) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage8 = sprite;
+            } else if (slot == 12) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage9 = sprite;
+            } else if (slot == 13) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage = sprite;
+            } else if (slot == 14) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].overlayImageID = sprite;
+            } else if (slot == 15) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage10 = sprite;
+            }
+        }
+    }
+
+}
+}

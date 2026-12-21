@@ -45,8 +45,9 @@ namespace Map {
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
                     < Units::STRC_GRANARY_FOOD) {
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
-                DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
+                // The building store before the start-resource one, here and below: the original's instruction order
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD] += 1;
+                DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 resourceGiven = TRUE;
             }
@@ -54,8 +55,8 @@ namespace Map {
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
                     < Units::STRC_GRANARY_FOOD) {
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
-                DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] -= 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
+                DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] -= 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 resourceGiven = TRUE;
             }
@@ -93,8 +94,8 @@ namespace Map {
                 && DAT_GameSynchronyState.currentAIArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner]
                     != 0)) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown != 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown -= 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
             } else if (DAT_BuildingsState.isFirstTickInLoop != 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;
             }
