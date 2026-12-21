@@ -59295,7 +59295,7 @@ SHC_3BB0A8C1_0x00539DEB | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00539DEC | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00539DF0 | 89.9% | Asm differs
+SHC_3BB0A8C1_0x00539DF0 | 90.4% | Asm differs: ours loads unitType once (movzx, test cx, then movsx for the switch) where the original tests it in memory (cmp word, 0) and loads it again for the switch, which also frees ebx to hold DAT_00ee102c across the scan; a byte-sized test reproduces all of it (quick_diff 0.98) but is not the same behaviour, and ushort/bool/masked/pointer/volatile tests and a global-based switch keep the shared load
 
 SHC_3BB0A8C1_0x00539FD0 | 0.0% | Pending
 

@@ -30,7 +30,8 @@ namespace Map {
                 if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_NONE) {
                     continue;
                 }
-                if (unitID == DAT_00ee102c || unitID == DAT_00ee1028) {
+                // the global first: the original compares in this operand order
+                if (DAT_00ee102c == unitID || unitID == DAT_00ee1028) {
                     continue;
                 }
                 switch (this->units[unitID].unitType) {
