@@ -2294,6 +2294,53 @@ default and the `frame == 0` path back into the first `updateBuildingGraphicsLay
 of case -2. An early `if (frame == 0) { update; return; }` there adds a copy that is not merged
 (121 -> 133 instructions), and `default: return;` changes nothing.
 
+### Shared debug tails in a switch: which copy survives, and where the join goes
+
+Asked for `processHelpRichTextTokens`. Each debug arm there ends in `charColor = 255; isPlain = 0;
+PrintToDestination(...); textMemIndex += 2; textToRender.text = wideTextBuffer;` and then falls
+into the code after the switch, `if (textToRender.value < L' ')` (the join). The original keeps the
+print tail in the STRING arm, the last of the print arms. FONT, COLOUR, LINKCOLOUR, LINK, INCLUDE and
+SOUND jump into it, and the join's head is laid out after the ENDLINK debug arm (`wcscpy`). Ours keeps
+the first copy (FONT) and the join's head lands right behind it.
+
+`tuple_dump.py --at final,preencode --lines` on the real function separates the two late steps:
+
+* At `final`, before tail merge and code motion, the join's head (lines 608-615) sits after the
+  TAB arm, the last case before `case 0`. TAB's non-debug path falls into it, and none of the debug
+  arms do.
+* At `preencode`, the print tails are merged into the earliest copy (FONT), and `FgCodeMotion` has
+  moved the join's head to the place of that copy's `goto join`. That is the first `goto join` in
+  the layout, because the PIC debug arms are merged into it as well.
+
+Probes in the scratch files `tailprobe*.cpp`, read with `layout_probe.py --flow`: four
+`if (mode == 1) { c = 255; pr(w, F, buf[idx]); idx += 2; t = w; break; }` arms, some
+`wcscpy(w, S)` arms, and a loop body after the switch.
+
+| form | survivor | join's head after |
+|---|---|---|
+| print arms 1-4, then `case 0: return` / default, join right after arm 4 at `final` | arm 4 (it falls into the join; arms 1-3 jump into its tail) | arm 4 (not moved) |
+| arms print, print, copy, print, copy, plus a long arm 6 | arm 1 | arm 1 |
+| same, arm 1 as `if/else` instead of an early `break` | arm 1 | arm 1 |
+| same, the non-debug paths `continue` instead of `break` (c2 threads them there anyway) | arm 1 | arm 1 |
+| print, print, copy, print with nothing after the last print arm | arm 1 | arm 1 |
+
+So the rule observed: **a copy that falls into the join at `final` keeps the code. Otherwise the
+earliest copy does, and code motion pulls the join's head behind it.** The probe confirms this,
+and it explains ours.
+
+The original's arrangement (survivor STRING, join after ENDLINK) needs a third case, where the
+survivor is the last print copy and is still not the one the join is pulled behind. None of the
+forms tried gives that:
+
+* FONT and SOUND as early-break arms: 0.8270;
+* STRING before ENDLINK: 0.8424, kind +0.003;
+* STRING before FONT: 0.8226;
+* a local index per print arm, so the tails differ until register allocation: 0.8267, survivor
+  still FONT.
+
+It stays open. The next thing to read is `FgTryCommonTailMerge`'s jump-list order on a probe whose
+join is fed by a `wcscpy` arm *and* print arms.
+
 ## Triage of every sub-100 function in AICState + FontSizeClass, and what it turned up
 
 The point of decoding the allocator was never to fix functions one at a time; it was to know
