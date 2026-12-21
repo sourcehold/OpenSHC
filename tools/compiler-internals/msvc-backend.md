@@ -2241,6 +2241,53 @@ come after the t10 arm, in that order. The same arms written as one `== n` test 
 The block immediately before the join is the predecessor whose walk reached the join first, which
 after a `||` arm is that arm, not the last arm of the chain.
 
+### Gotos: a labelled block goes where the walk first reaches it
+
+`if (c) goto L;` gives a block of its own for the `goto`, physically right after the test, and the
+next statement after that. The next statement is the later successor, so the walk explores it
+first and the `goto` edge **last**. A block reached only by such gotos is therefore entered from
+the first `goto` site the walk gets to after finishing everything else below that site. That is
+usually deep in the code, so the block is laid out before everything the walk finished earlier,
+which means **early**.
+
+A test that jumps straight to the block has the opposite effect. Write `if (x == k) goto L;
+...chain... L:` as `if (x != k) { ...chain... } L: ...`. The test's taken edge now goes to L itself,
+and L is physically later than the chain, so the walk explores L first from that test. L and
+everything only L reaches finish first, and the block is laid out **after** everything the chain
+reaches. FgCodeMotion may then pull L's head into the first `goto L` left in the layout, as in
+"What moves code after that".
+
+Measured on `MenuItemActionHandler_InGameMenu_UnitSelectionAndControls` (`0x004348D0`). The
+original lays the move-to-tile block (`moveToTile:`) out after all the cursor modes, with its head
+code-moved into the first `goto` site:
+
+* Before: `if (DAT_UnitsState.unitControlMode == 4) goto moveToTile;` came first and the mode chain
+  followed. Ours put moveToTile after the first mode arm.
+* After: the chain is wrapped in `if (DAT_UnitsState.unitControlMode != 4) { ... }`, with the
+  moveToTile block written after it, so the test jumps to it directly. The block moved behind every
+  mode: 61.1 -> 66.4%, kind 0.851 -> 0.951, delta 58 -> 45.
+* Swapping arms inside the chain, so that the arm the original lays out first is written first,
+  moves the rest of the chain the same way. Each such arm is an `if (a) {X} else {Y}` whose labels
+  move with their statements. That and the follow-ups took the function to 68.0%.
+
+The rule only moves blocks whose layout is decided by a `goto` edge. Over all the non-100
+functions with a `goto` (excluding the ones `match103` owns):
+
+* Only `UpdateTannersWorkshop` has a moved run at a label (the `blend` store).
+* `renderMap`'s moved runs are not at labels.
+* `computeBuildingCategoryEntryPointAndDestroyEarlierBuilding`, `discoverMapFiles` and
+  `WindowMsgProcessingFunc` have no moved runs.
+
+For Tanners, against the 2026-12 tree (81.6%, kind 0.882, delta 19):
+
+| change | result |
+|---|---|
+| states 2 and 4 as one `\|\|` arm | 70.8%, kind 0.8955, delta 19 |
+| same, state 0 reads `animationIndex` again instead of its local | 75.1%, kind 0.853, delta 22 |
+| same, plus the per-state tails written out without gotos | 71.8%, kind 0.887, delta 21 |
+
+In each case the dispatch now matches the original, but the state-0 index moves into a register.
+
 ### What moves code after that
 
 Two late passes in `dop2_FinalFlowOpts` change what sits where (`FgDoLateFlowOpts`, then
