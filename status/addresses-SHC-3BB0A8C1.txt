@@ -5501,7 +5501,7 @@ SHC_3BB0A8C1_0x00414720 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00414B60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00415110 | 60.9% | Register allocation differs (counted: 59.6 since the bread/cheese and countdown stores moved, structurally closer: kind 0.700 -> 0.864, delta 35 -> 23; the 60.9 source is kept in status/best-raw); the same at all 64 TU symbol counts (real_shift_sweep), so not the binning
+SHC_3BB0A8C1_0x00415110 | 60.9% | Register allocation differs (counted: 59.6 since the bread/cheese and countdown stores moved, structurally closer: kind 0.700 -> 0.864, delta 35 -> 23; the 60.9 source is kept in status/best-raw); the same at all 64 TU symbol counts (real_shift_sweep), so not the binning. The 62 missing bytes are in the four start-food blocks: the original gives ebx to the cached start amount for bread and cheese only and from the middle of the cheese block on to the constant 1 (one piece over cheese, meat and apples, benefit 3 or more), so meat and apples re-read the amount and owner stays in its stack slot; ours gives ebx to owner and all four amounts and loads the 1 per block (four pieces, benefit 1). A named variable for the 1, resourceGiven set first or used as the 1, volatile reads and pressure_search.py --auto with owner=mem,#1=ebx (222 rewrites) do not change it
 
 SHC_3BB0A8C1_0x004156F0 | 100.0% | Reimplemented
 
