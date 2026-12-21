@@ -327,6 +327,9 @@ hidden, but they break when MSVC's inputs change, and they are easy to "clean up
   0 gain enough benefit to be kept in `edi`, as in the original.
 - **Casts that dodge an optimisation**: `(short)_time != 0` in `updateTribeUnitAssignments` (#279) keeps a re-test
   that value numbering would otherwise fold.
+- **Commuted operands**: `translationMatrix[half + y]` next to a `row = y + half` in `updateGatePassagePathLinkage`.
+  c2's CSE compares operand trees as written, so the commuted form is computed again, as the original does. The
+  next "simplification" to `row` would lose it.
 - **Global instance instead of `this`**: calling through `DAT_*::ptr` or `DAT_*::instance` changes base-register choice.
 - **Removing an unused include**: `initializeOrAdvanceAttackWave` (#554) went back to 100% only because removing it
   lowered the translation unit's symbol count (14).

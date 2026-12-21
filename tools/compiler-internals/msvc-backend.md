@@ -2388,6 +2388,23 @@ forms tried gives that:
 It stays open. The next thing to read is `FgTryCommonTailMerge`'s jump-list order on a probe whose
 join is fed by a `wcscpy` arm *and* print arms.
 
+### Commuted operands defeat CSE: making c2 recompute what the original recomputes
+
+When the original evaluates the same expression twice and ours reuses the first result, write the second
+occurrence with the operands of a commutative operator swapped. c2's common-subexpression matching compares the
+operand trees as written, so `y + half` and `half + y` are different expressions to it. The value is then computed
+again, and nothing else changes: no `volatile`, no extra local, no change in behaviour.
+
+`updateGatePassagePathLinkage` (0x00499FA0) looks up `translationMatrix[row].addXgetTile` with `row = y + half`
+for both tile pairs of the horizontal gate. The original reloads the row start for the second pair and keeps only
+`row` live; ours kept the loaded row start. With the second lookup written `translationMatrix[half + y]` the
+reload comes back, the instruction count matches (144/144) and reccmp goes 92.9 -> 95.8. A volatile read of the
+row start also forces the reload, but it CSEs `row * 3` and folds `xEnd` into the load addresses (0.934 against
+0.958); a volatile read of `row` itself turns it into a memory operand (0.869).
+
+Use it wherever a status note says "the original reloads / recomputes X". Check that the two spellings really are
+the same value (integer `+`, `*`, `&`, `|`, `^` only), and leave a comment, because a reader will want to undo it.
+
 ## Triage of every sub-100 function in AICState + FontSizeClass, and what it turned up
 
 The point of decoding the allocator was never to fix functions one at a time; it was to know
