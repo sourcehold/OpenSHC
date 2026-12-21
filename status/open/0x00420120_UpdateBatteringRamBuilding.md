@@ -25,6 +25,36 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-21)
 
-(none written yet)
+Same function body as the other two siege workshops (UpdateSiegeTowerBuilding 0x0041FC90,
+UpdateBatteringRamBuilding 0x00420120, UpdateShieldBuilding 0x004205B0); what works for one works for all three.
+Measured on UpdateShieldBuilding.
+
+The difference (see also msvc-backend.md, "What moves the zero's key: measured"): the original keeps the constant
+0 in ebx across the worker loop and has `i` on the stack (`add esp, 0xc`); ours gives ebx to `i` (key 258) and
+the zero (key 94) gets pieces only.
+
+The lever that solved UpdateGranary (identical arms merged after allocation, which doubles a constant's uses)
+does **not** work inside this loop. `color_probe.py unit_001.cpp --name UpdateShieldBuilding --uses --postspill`:
+
+| variant | key of `i` | key of the zero |
+|---|---|---|
+| committed | 258 | 94 |
+| `totalSizeOfPathPlan = 0; movementCooldown = 0;` in two arms (`workerID > 4`) | 142 | 1 |
+| the same in three arms | 134 | 5 |
+| `cachedState.generic = 0` in three arms | 190 | 23 |
+| both of the above | 80 | -69 |
+
+Branches inside the loop lower both keys (a key falls with every block the range crosses without a use), and the
+zero falls faster than `i`. Three arms bring delta from 5 to 3 but the registers get worse (ratio 0.82 -> 0.65).
+
+The whole loop in two or three identical arms (`unitID > 4`, `position > 4`): the loops are not merged back
+(322 / 389 instructions against 259).
+
+## Idea not tried
+
+The zero needs about four more uses in the straight-line loop body, or `i` fewer. Uses that are duplicated
+without a branch are needed: for example the same zero store written twice in a row to the same field (the
+second is removed as dead only if that happens after allocation), or a store through an alias the compiler
+merges late. Also not tried: duplicated arms outside the loop for the zero stores before and after it.

@@ -3922,6 +3922,16 @@ found:
   different times: turning one `return` of the wanted partner into `break` moved the merge. When an order
   difference sits next to an epilogue, compare the jump targets of the two listings first.
 
+- **Arms that count twice for a constant (UpdateGranary, 59.6 -> 85.9).** The same late merge is a lever on
+  register allocation. Statements written in both arms of an `if`/`else` on a range test are still two copies when
+  `Color` runs, so a constant used in them has twice the uses and a higher benefit; afterwards the arms are merged
+  and the test deleted. In UpdateGranary the bread block and the last two statements of the cheese block are
+  written that way: the constant 1 then gets ebx as one piece from the cheese block on, the meat and apple amounts
+  lose their register and `owner` stays on the stack, as in the original. Which statements go into the arms
+  matters (table in status/open/0x00415110_UpdateGranary.md). It does not work inside a loop: every extra block
+  the range crosses lowers the key, and it lowered the zero's key faster than `i`'s in the siege workshops
+  (status/open/0x004205B0_UpdateShieldBuilding.md). Whole loops in two arms are not merged back.
+
 Ruled out for both: `PpCallRetToJmp`, `SchmdRestoreProEpi` (puts the markers back only), `OPEMPTYBLOCK` and
 `OPSEGMENT` (never produced by a C++ compile without PGO), empty statements, labels, `do/while(0)`, inlined
 helpers, empty destructors with `/EHsc` or `/EHa`.

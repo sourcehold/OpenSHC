@@ -38,27 +38,44 @@ namespace Map {
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
 
         // Hand out one unit of each starting food while the granary has room
+        // The bread block and the end of the cheese block are written in two identical arms. The compiler merges
+        // the arms again and drops the test, but only after register allocation, which therefore counts the
+        // constant 1 twice there: enough for the 1 to get ebx from the cheese block on, as in the original. That
+        // leaves no register for the meat and apple amounts (read again after the call) or for owner (stack).
+        // The test is arbitrary, nothing of it is left in the code; it has to be a range test.
         if ((DAT_GameCore.mapTimeInTicks & 3) == 0 && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
             && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
             && DAT_GameState.playerDataArray[owner].goodsDeliveryDelay == 0) {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
                     < Units::STRC_GRANARY_FOOD) {
-                DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
-                // The building store before the start-resource one, here and below: the original's instruction order
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD] += 1;
-                DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
-                resourceGiven = TRUE;
+                if (owner > 4) {
+                    DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
+                    DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD] += 1;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
+                    resourceGiven = TRUE;
+                } else {
+                    DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
+                    DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD] += 1;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
+                    resourceGiven = TRUE;
+                }
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
                     < Units::STRC_GRANARY_FOOD) {
+                DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] -= 1;
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
-                DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] -= 1;
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
-                resourceGiven = TRUE;
+                if (owner > 4) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
+                    resourceGiven = TRUE;
+                } else {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
+                    resourceGiven = TRUE;
+                }
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MEAT] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
@@ -94,8 +111,9 @@ namespace Map {
                 && DAT_GameSynchronyState.currentAIArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner]
                     != 0)) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown != 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown -= 1;
+                // the flag before the countdown: the -1 then stays in ecx for both of its uses
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown -= 1;
             } else if (DAT_BuildingsState.isFirstTickInLoop != 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;
             }

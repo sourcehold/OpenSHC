@@ -1,12 +1,11 @@
 # UpdateGranary (0x00415110)
 
-- Score: **60.9%**
+- Score: **85.9%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateGranary.cpp`
-- Best raw score kept in `status/best-raw/0x00415110_UpdateGranary.cpp` (see its header and README.md there)
 
 ## Status line
 
-Register allocation differs (counted: 59.6 since the bread/cheese and countdown stores moved, structurally closer: kind 0.700 -> 0.864, delta 35 -> 23; the 60.9 source is kept in status/best-raw); the same at all 64 TU symbol counts (real_shift_sweep), so not the binning. The 62 missing bytes are in the four start-food blocks: the original gives ebx to the cached start amount for bread and cheese only and from the middle of the cheese block on to the constant 1 (one piece over cheese, meat and apples, benefit 3 or more), so meat and apples re-read the amount and owner stays in its stack slot; ours gives ebx to owner and all four amounts and loads the 1 per block (four pieces, benefit 1). A named variable for the 1, resourceGiven set first or used as the 1, volatile reads and pressure_search.py --auto with owner=mem,#1=ebx (222 rewrites) do not change it
+Asm differs: the start-food blocks match (bread and the end of the cheese block in two identical arms that the compiler merges after register allocation, which gives the constant 1 its register); left, 52 bytes short: the pile loop keeps a generic second foodType chain in the original that ours threads away, a scaled index in the ally check, and the order of the stack slots. See status/open/0x00415110_UpdateGranary.md
 
 ## Reproduce
 
@@ -25,47 +24,59 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings (2026-12-21)
+## Findings (2026-12-21, second pass: 59.6 -> 85.9 in the build, 0.96 quick_diff ratio in the unit)
 
-Size: 1438 bytes against the original's 1500 (`unit_001.cpp`), so every function behind it is shifted. It is the
-first address step of phase 4.
+The start-food blocks now match the original instruction for instruction. What did it:
 
-The 62 bytes are in the four start-food blocks (source lines 43-80, original 0x4151a8-0x4152d0):
+- **Identical arms that the compiler merges after register allocation.** The bread block is written twice, in the
+  two arms of `if (owner > 4) ... else ...`, and so are the last two statements of the cheese block (countdown
+  and `resourceGiven = TRUE`). c2 merges the arms again and deletes the test (FgDoLateFlowOpts), but the
+  allocator has already counted the constant 1 twice in those places. That gives the 1 one live piece with
+  enough benefit to take ebx from the middle of the cheese block on, which leaves no register for the meat and
+  apple amounts (re-read after the call) and for `owner` (stack slot): the original's code.
+- The test must be a range test on a register value (`owner > 4`). Nothing of it is left in the output, so the
+  original's condition cannot be recovered.
+- Statement order per block (C current += 1, S start -= 1, B building += 1, D countdown, G resourceGiven):
+  bread `[C S B D G]` in the arms, cheese `S C B [D G]`, meat and apples `C S B D G` plain.
+- The countdown block: `buildingIsVisuallyActive = 1` before `resourceRelatedCountDown -= 1` keeps -1 in ecx for
+  both of its uses (0.9216 -> 0.9635).
 
-| block | original | ours |
-|---|---|---|
-| bread (0x28c) | start amount cached in ebx across the call; `mov edi, 1` is both the 1 and resourceGiven | same |
-| cheese (0x290) | cached in ebx; after the start store `mov ebx, 1`, the adds use ebx, `mov edi, ebx`; the skip path has its own `mov ebx, 1` | cached in ebx, `mov edi, 1` |
-| meat (0x294) | `mov eax, [start]; test`, call, then the amount is read again; adds use ebx; `mov edi, ebx` | cached in ebx, `mov edi, 1` |
-| apples (0x298) | `cmp [start], 0`, call, amount read again; adds use ebx | cached in ebx, `mov ecx, 1` |
+How the forms were searched: scratch generator `spec.py BASE OUT SPEC1..SPEC4` (specs like `[CSBDG]`, `SCB[DG]`;
+`[..]` two arms, `{..}` three), scored inside the unit with size. Results worth remembering:
 
-So in the original ebx holds the constant 1 as one piece from the middle of the cheese block to the end of the
-apple block. That leaves no callee-saved register for the meat and apple amounts (re-read from memory) or for
-`owner`, which stays in its stack slot (`mov esi, [esp+0x1c]`) until it is loaded into edi after the region.
+| bread | cheese | ratio | kind | size |
+|---|---|---|---|---|
+| plain | plain | 0.692 | 0.917 | 1438 |
+| `[CBSDG]` | `[CBSDG]` | 0.708 | 0.943 | 1451 |
+| `[CBSDG]` | `S[CBDG]` | 0.708 | 0.957 | 1448 |
+| `[CBSDG]` | `SCB[DG]` | 0.916 | 0.957 | 1448 |
+| `[CSBDG]` | `SCB[DG]` | 0.922 | 0.957 | 1448 |
+| `{CBSDG}` (three arms) | `SCB[DG]` | 0.918 | 0.956 | 1450 |
 
-`color_probe.py build-RelWithDebInfo/function-visibility-units/unit_001.cpp --name UpdateGranary --uses --postspill`
-shows ours: ebx is given to candidate 29 (bread amount, key 31) in the first round and then, in later rounds, to
-`owner` (key -24) and the three other amounts (keys 23, 23, 21). The constant 1 (key -291 as a whole) ends as four
-pieces, one per block, each with benefit 1 (`pressure_search.py` prints `#1 edi(k16 b1) edi(k14 b1) edi(k14 b1)
-ecx(k10 b1)`).
+Duplicating only one of the two blocks, or the meat / apple blocks, changes nothing or makes it worse.
 
-## Tried, no effect
+## Still open (52 bytes: 1448 against 1500)
 
-- `*(int volatile*)&start` reads in the meat and apple tests: the amount is no longer cached, but the decrement
-  becomes `add [mem], -1` and ebx goes to the building ID (ratio 0.60).
-- A named `int amount = 1` (declared at the top, or assigned after the bread block), `+= sprite`,
-  `resourceGiven = TRUE` first, `+= resourceGiven`: all compile to the same code as now. The constant is propagated.
-- The order of the current / start / building statements per block (16 combinations): moves instruction order
-  only. The committed order is the best.
-- `owner` declared inside the `if`: no.
-- `pressure_search.py --auto --target "owner=mem,#1=ebx"`: 222 rewrites, 0 hits. It compiles the file on its own,
-  not inside its unit.
+1. **The pile loop's two `foodType` chains** (source: the clamp chain and the `bread -= amount; sprite = ...`
+   chain). `quick_diff.py --targets` shows it: in the original every `jle` of a clamp (`amount <= 32`) and the
+   last `jne` land on the start of a generic second chain (`cmp ecx, 1; jne; ...`), and only the clamped path
+   runs straight into a copy of its action. Ours threads both paths, so the generic chain (17 instructions) and
+   `mov ecx, 4` are gone. Tried, all identical to the committed form or worse: `?:` and min-style clamps, the
+   clamp chain with `&&`, separate `if`s instead of `else if` for either chain, a `switch` for the first, the
+   second (no threading at all, but a jump table) or both, one `switch` with clamp and action per case.
+   Idea: the original's second chain is reached by an edge our compile does not have; look for a form where the
+   clamp's false edge passes a block that is removed late (an `else` arm with something merged away).
+2. `cmp dword ptr [eax*4 + G], ecx` in the original against `add eax, eax; add eax, eax; cmp [eax + G]` in the
+   ally check (`currentPlayerFullIDArray[...] == -1 && currentAIArray[...] != 0`).
+3. The order of the zero stores to the stack slots at the top (slot assignment of owner against the food
+   locals).
+
+## Tried in the first pass, no effect (kept for the record)
+
+- `*(int volatile*)&start` reads in the meat and apple tests.
+- A named `int amount = 1`, `+= sprite`, `resourceGiven = TRUE` first, `+= resourceGiven`: the constant is
+  propagated, same code.
+- `owner` declared inside the `if`.
+- `pressure_search.py --auto --target "owner=mem,#1=ebx"`: 222 rewrites, 0 hits (it has no rewrite that
+  duplicates arms).
 - All 64 unit paddings give the same code.
-
-## Idea not tried
-
-The constant has to be one live range over the cheese, meat and apple blocks. A range is cut where the value is
-not needed, so look for a form in which the 1 is used between the blocks (in the tests) or after the last one. The
-original's `mov edi, ebx` at the end of the cheese and meat blocks is `resourceGiven = <the 1 in ebx>` at the end
-of the block, while the bread block sets edi first. Not tried: writing the bread block differently from the other
-three, and a loop over the four foods that the compiler unrolls.
