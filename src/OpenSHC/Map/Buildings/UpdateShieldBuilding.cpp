@@ -83,7 +83,15 @@ namespace Map {
             != Buildings::SECR_PORTABLE_SHIELD) {
             int position = SEC_RNG.currentNumber2 % 16;
             SEC_RNG.nextRandomNumber2();
-            for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
+            // The address of i is taken in code that is never run. The compiler drops the call, but i keeps its
+            // home in memory and is reloaded after every call instead of holding a register across the loop:
+            // that register (ebx) then stays with the constant 0, as in the original.
+            int i;
+            if (false) {
+                void keepInMemory(int* value);
+                keepInMemory(&i);
+            }
+            for (i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
                 // workerID before x: structurally closer to the original (kind 0.955 -> 0.963), raw lower for now
                 int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
                 int const x = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[position][0]
@@ -96,8 +104,7 @@ namespace Map {
                 DAT_UnitsState.units[workerID].cachedState.generic = 0;
                 position = (position + 1) % 16;
                 DAT_PathFindingState.computeNextRallyPointDestination(-1, x, y);
-                // One local for the result tile gives the original's 16-bit height temp and the zero
-                // rematerialised after it (raw lower for now: i still holds the zero's register)
+                // One local for the result tile; microY is set between y and its copy (store order of the original)
                 int const tile = DAT_PathFindingState.ALG_ResultTile;
                 DAT_UnitsState.units[workerID].tile = tile;
                 DAT_UnitsState.units[workerID].nextTile = tile;
@@ -107,9 +114,9 @@ namespace Map {
                 DAT_UnitsState.units[workerID].terrainOrClimbHeight
                     = DAT_TileMapState.HeightLayer[tile];
                 DAT_UnitsState.units[workerID].y = DAT_PathFindingState.ALG_ResultY;
+                DAT_UnitsState.units[workerID].microYPosition = DAT_PathFindingState.ALG_ResultY * 8 + 4;
                 DAT_UnitsState.units[workerID].mimicCurrentYPosition = DAT_PathFindingState.ALG_ResultY;
                 DAT_UnitsState.units[workerID].microXPosition = ALG_ResultXValue * 8 + 4;
-                DAT_UnitsState.units[workerID].microYPosition = DAT_PathFindingState.ALG_ResultY * 8 + 4;
                 DAT_UnitsState.units[workerID].totalSizeOfPathPlan = 0;
                 DAT_UnitsState.units[workerID].movementCooldown = 0;
                 DAT_UnitsState.updateMicroPosition(workerID);

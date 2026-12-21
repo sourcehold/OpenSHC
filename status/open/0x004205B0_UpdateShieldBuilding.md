@@ -1,12 +1,11 @@
 # UpdateShieldBuilding (0x004205B0)
 
-- Score: **78.8%**
+- Score: **83.3%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateShieldBuilding.cpp`
-- Best raw score kept in `status/best-raw/0x004205B0_UpdateShieldBuilding.cpp` (see its header and README.md there)
 
 ## Status line
 
-Register allocation differs (counted: 73.7 since workerID is declared before x, on top of the result-tile local, structurally closer: kind 0.944 -> 0.963, delta 7 -> 5; the 78.8 source is kept in status/best-raw): the tile local gives the original's 16-bit height temp and the zero rematerialised after it, but i still takes ebx where the original keeps the zero there across the worker loop and spills i; the same at all 64 TU symbol counts (real_shift_sweep), so not the binning
+Register allocation differs: i has its address taken in dead code, so it lives in memory and the constant 0 keeps ebx across the worker loop (frame 0xc, loop as the original); left: unitID should hold ebp from the loop end to the end of the function (the copy loop counter then goes to the stack), and the height temp uses bx. See status/open
 
 ## Reproduce
 
@@ -126,3 +125,27 @@ that would make such blocks, so its source form is still unknown. Not a boundary
 Next: find which construct ends a block for `Spillcosts` without leaving a branch (read `FgBuildBasicBlocks`
 0x10b272c0 for the tuple kinds that end a block), then look for it around the `workerID[i]` read and the
 increment. After that unitID has to keep ebp from the loop end to the end of the function.
+
+## Fourth pass 2026-12-22: solved for `i` (71.9 -> 83.9 tower and ram, 73.7 -> 83.3 shield)
+
+`i` has its address taken in a call that is never run (`if (false) { keepInMemory(&i); }`). It then has a
+memory home, is reloaded after the calls, and ebx stays with the zero: frame 0xc, the worker loop's start and
+end as the original (msvc-backend.md, "A local with its address taken in dead code keeps a memory home").
+Together with `microYPosition` set between `y` and its copy: kind 0.9826, delta 3. Shield has the original's
+size slot now; tower and ram are 3 bytes short (1150 against 1153).
+
+What is left (`unitqd.py SRC -s`):
+
+1. **unitID and ebp.** The original loads unitID into ebp at the end of the loop body (`mov ebp, [esp+0x14]`,
+   then `mov word ptr [..], bp`) and keeps it there to the end of the function. Ours loads 16 bits into cx for
+   the store and reloads unitID at the loop exit; after `addUnitToNewTribe` ebp goes to the converted employee
+   count and the copy loop counter, where the original has those in edx and on the stack
+   (`sub dword ptr [esp+0x10], 1`, in `i`'s slot) and the building ID in edi instead of edx.
+   In the colouring unitID (key 79) is refused in the first round (it meets all four callee-saved holders in
+   the loop), and the count temp (60) and the counter (47) then take ebp.
+2. **Stack slots:** the original has `i` at 0x10 and unitID at 0x14 (employee count later in unitID's slot);
+   ours has them the other way round and a slot of its own for the employee count at 0x18 next to owner.
+3. **Height temp:** `movzx bx` in the original (tile, X and Y occupy edx, eax, ecx), `movzx dx` in ours with the
+   X read after the tile stores. Reading X, or X and Y, before the tile stores does not change it.
+
+Tried for 1 without effect: one `i` for the worker loop and the copy loop (worse: 261 instructions).

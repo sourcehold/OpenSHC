@@ -4208,3 +4208,37 @@ merge at all (the two copies get different scratch registers). With the zero in 
 variants score lower in structure (kind 0.9496 against 0.9631), so none is committed. The original's loop has no
 branch besides the `jns`, so what made its blocks is still unknown.
 
+### A local with its address taken in dead code keeps a memory home (siege workshops, 72 -> 84)
+
+What finally took `i` out of ebx is not a block boundary. In one block the model above leaves no room: a
+reference of a variable costs 2 and a constant stored to memory 1 (`CmdLoadCost` 0x10c23740, `CmdSubCost`
+0x10c237c0, speed build; a compare of memory with 0 costs nothing), so `i` has 6 units in the loop against 3
+for the zero, whatever N is. And blocks are merged reliably before allocation (a folded `if`, `do/while(0)`,
+a one-trip `for`, `while (true) ... break`, `switch (1)`, nested scopes: keys unchanged).
+
+The original's `i` is written exactly like a local the compiler must keep in memory: `xor ecx, ecx; mov
+[esp+0x10], ecx` at the start, used from ecx until the first call, reloaded after the last call of the body,
+`add ecx, 1; cmp; mov [esp+0x10], ecx`. A probe that really passes `&i` to a function reproduces that code line
+for line. Such a local is a candidate with load and save tuples around calls (`OPENTERLOAD` / `OPEXITSAVE`), so its
+range never crosses a call, it fits a scratch register (ecx) and does not compete for ebx at all.
+
+The address does not have to be used:
+
+```cpp
+int i;
+if (false) {
+    void keepInMemory(int* value);
+    keepInMemory(&i);
+}
+for (i = 0; ...
+```
+
+The call is dropped, the symbol keeps its "address taken" state. What does **not** work (the compiler sees
+through it and `i` is an ordinary register candidate again): `(void)&i`, a pointer or reference local, a struct
+or array that holds the address, an inlined helper that takes `int&` or `int*`, `volatile` (different code).
+`if (unitID == 0)` instead of `if (false)` works as well, any call that is removed as unreachable does.
+
+So: **a loop counter or other local that the original reloads after every call and stores after every change,
+while a callee-saved register is free for it, had its address taken somewhere** - a debug call compiled out, an
+`if (0)`. Check with a real `&x` probe first: if the code then matches, use the dead form.
+
