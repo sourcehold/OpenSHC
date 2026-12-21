@@ -58,9 +58,9 @@ namespace UI {
             infoHeader.biPlanes = 1;
             infoHeader.biBitCount = 24;
             infoHeader.biWidth = this->resolutionX;
-            infoHeader.biHeight = this->resolutionY;
             infoHeader.biCompression = BI_RGB;
             infoHeader.biSizeImage = this->numPixel_GameX_x_3_x_GameY_0x4c;
+            infoHeader.biHeight = this->resolutionY;
             for (uint i = 0; i < sizeof(infoHeader); ++i) {
                 file << ((char*)&infoHeader)[i];
             }
