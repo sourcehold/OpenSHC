@@ -2402,6 +2402,11 @@ reload comes back, the instruction count matches (144/144) and reccmp goes 92.9 
 row start also forces the reload, but it CSEs `row * 3` and folds `xEnd` into the load addresses (0.934 against
 0.958); a volatile read of `row` itself turns it into a memory operand (0.869).
 
+It needs an operator to commute. A load whose index is a plain variable is merged however the access is spelled:
+in `chooseHusbandAndWife` the second `unitType` read written `unitID[this->units]`, `(this->units + unitID)->` or
+`(unitID + this->units)->` compiles identically to the first, and in `traceAndCommitPathPlan` swapping the operands of
+`BitFlagHelperForPathLinkage[dir] & PathLinkageLayer[tileUnk]` does not change which one is loaded into a register.
+
 Use it wherever a status note says "the original reloads / recomputes X". Check that the two spellings really are
 the same value (integer `+`, `*`, `&`, `|`, `^` only), and leave a comment, because a reader will want to undo it.
 
