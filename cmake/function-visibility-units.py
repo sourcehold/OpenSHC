@@ -1,6 +1,7 @@
 """Generate the translation units that cmake/function-visibility.txt asks for.
 
-    python cmake/function-visibility-units.py ROOT MANIFEST SOURCES_LIST OUT_DIR [DATA_MANIFEST [ORDER_MANIFEST]]
+    python cmake/function-visibility-units.py ROOT MANIFEST SOURCES_LIST OUT_DIR [DATA_MANIFEST [ORDER_MANIFEST
+                                              [PADDING_MANIFEST]]]
 
 Called by CMakeLists.txt when OPENSHC_FUNCTION_VISIBILITY_UNITS is ON. The manifest lists, per caller, the callees
 whose bodies the caller must see when it is compiled. A function can be defined only once, so every caller and callee
@@ -13,6 +14,7 @@ SOURCES_LIST  a file with the build's OpenSHC sources, one per line, as CMake ha
 OUT_DIR       where the wrappers and units.cmake are written (in the build tree)
 DATA_MANIFEST cmake/data-visibility.txt (optional)
 ORDER_MANIFEST cmake/unit-order.txt (optional)
+PADDING_MANIFEST cmake/unit-padding.txt (optional)
 
 Manifest syntax, one name per line (fully qualified, as the definition in the .cpp spells it):
 
@@ -87,6 +89,18 @@ member of the group (those keep the usual order and are printed), and the unit i
 that comes first in SOURCES_LIST rather than its median one: it is the whole unit of the original. `without-pch` builds the wrapper without the precompiled header: the
 wrapper includes src/precomp/pch.h itself, and units.cmake lists it in OPENSHC_VISIBILITY_UNITS_WITHOUT_PCH. Files
 that are not in the build are skipped and printed.
+
+PADDING_MANIFEST gives members a number of extra symbols in front of them, for functions whose register choices depend
+on the translation unit's symbol count (docs/wiki/matching-tricks.md, 14):
+
+    # a comment; blank lines are ignored
+    src/OpenSHC/UI/MinimapViewState/drawMinimap.cpp 12          a .cpp, spelled as in cmake/openshc-sources.txt, and N
+
+The wrapper declares N dummy typedefs (pad_lines) right before it includes that .cpp, so only that member and the
+ones after it in the wrapper get other symbol numbers. A .cpp in no group gets a wrapper of its own, which holds the
+padding and the .cpp. N may be 0: the file then gets its wrapper without padding, which is what
+tools/compiler-internals/real_shift_sweep.py --before sweeps from. The .cpp of a header function cannot be padded.
+Files that are not in the build are skipped and printed.
 """
 import io
 import os
@@ -222,6 +236,28 @@ def parse_order_manifest(manifest):
     return entries
 
 
+def parse_padding_manifest(manifest):
+    """[(file, N)] in file order."""
+    entries = []
+    for number, line in enumerate(io.open(manifest, encoding='utf-8'), 1):
+        text = line.split('#', 1)[0].strip()
+        if not text:
+            continue
+        words = text.split()
+        if len(words) != 2 or not words[1].isdigit():
+            sys.exit('%s:%d: expected `FILE N`' % (manifest, number))
+        entries.append((words[0], int(words[1])))
+    return entries
+
+
+def pad_lines(path, n, first=0):
+    """The dummy declarations that pad PATH's place in its wrapper, numbered from FIRST (real_shift_sweep.py --before
+    adds more after the manifest's N). The names carry the file name, so two padded members of a wrapper do not
+    clash."""
+    tag = re.sub(r'\W', '_', os.path.splitext(os.path.basename(path))[0])
+    return ''.join('typedef short __unitpad_%s_%d;\n' % (tag, k) for k in range(first, first + n))
+
+
 def parse_manifest(manifest):
     """(entries, headers): entries is [(caller, [(callee, marked inline)])] in file order, headers the set of names
     marked `inline` anywhere."""
@@ -254,6 +290,7 @@ def main(argv):
     root, manifest, sources_list, out_dir = argv[:4]
     data_manifest = argv[4] if len(argv) > 4 else None
     order_manifest = argv[5] if len(argv) > 5 else None
+    padding_manifest = argv[6] if len(argv) > 6 else None
     root = os.path.abspath(root)
     sources = [l.strip() for l in io.open(sources_list, encoding='utf-8') if l.strip()]
 
@@ -339,6 +376,18 @@ def main(argv):
             parent[find(f)] = find(files[0])
             if 'without-pch' in options:
                 without_pch.add(f)
+    padding = {}  # member -> number of dummy symbols before it
+    for f, n in (parse_padding_manifest(padding_manifest) if padding_manifest else []):
+        if key(f) not in in_build:
+            missing.add(f)
+            continue
+        f = in_build[key(f)]
+        if f in padding:
+            sys.exit('function-visibility: %s is listed twice in %s' % (f, padding_manifest))
+        if f in header_files:
+            sys.exit('function-visibility: %s is the .cpp of a header function, which cannot be padded' % f)
+        padding[f] = n
+        find(f)  # a file in no group gets a wrapper of its own
     if missing:
         print('function-visibility: %d names have no .cpp in this build and are skipped: %s'
               % (len(missing), ', '.join(sorted(missing))))
@@ -383,7 +432,10 @@ def main(argv):
             text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in included)
             text += '// Members:\n'
             with_headers += 1
-        text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in g)
+        for f in g:
+            if f in padding:
+                text += '// cmake/unit-padding.txt: %d symbols\n' % padding[f] + pad_lines(f, padding[f])
+            text += '#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/')
         if not os.path.exists(path) or read(path) != text:  # unchanged wrappers keep their timestamps
             io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
         units.append(path)
@@ -417,6 +469,8 @@ def main(argv):
     if headers:
         print('function-visibility: %d header functions (%d in this build), included by %d units'
               % (len(headers), len(header_files), with_headers))
+    if padding:
+        print('function-visibility: %d padded members, %d symbols' % (len(padding), sum(padding.values())))
     if data_entries:
         print('function-visibility: %d globals (%d .cpp files in this build), defined in %d units'
               % (len(data_entries), len(data_files), with_data))

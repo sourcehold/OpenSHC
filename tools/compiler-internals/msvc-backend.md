@@ -3582,8 +3582,12 @@ narrower than 17 shifts can slip between the screen's four points, so six is a l
   `shift_sweep.py OUT.jsonl FILE.cpp --name FUNC` (0-63 by default, about 30 s at `-j 12`).
 - If any shift reaches 1.0, the source is right: record the function as "matches modulo TU symbol count" in the
   commit remark, like "only call targets differ". Do **not** pad the translation unit with dummy declarations
-  or steer the enum/typedef count by hand - the next header edit anywhere above the function moves it again.
-  Converting enums to `#define`s does not fix it either; it only removes symbols, which helps or hurts by luck.
+  in the source or steer the enum/typedef count by hand - the next header edit anywhere above the function moves it
+  again. Converting enums to `#define`s does not fix it either; it only removes symbols, which helps or hurts by luck.
+- To make the build reach it anyway, give the member a line in `cmake/unit-padding.txt`, found with
+  `real_shift_sweep.py OUT.jsonl --unit FILE --before` (docs/wiki/matching-tricks.md, 14). shift_sweep.py's copies
+  compiled alone are only a screen: in the real wrapper the deciding symbols can all lie before the pad, and then no
+  padding moves the function.
 - To see which pass decides it for a new case: `color_probe.py FILE.cpp --name FUNC` and again with
   `--shift N` for a good N, then `color_probe.py --compare A.txt B.txt`. The first checkpoint where a
   candidate differs by more than its number, and the first event list that differs, name the pass. `--watch ID`

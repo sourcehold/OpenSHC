@@ -32,7 +32,7 @@ compiled together, as the original compiled them, most of these tricks stop bein
 | 11 | Header types changed only for a match | via Ghidra syncs | #275, #279, #373 | headers |
 | 12 | Status-file and reccmp counting conventions | many lines, 32 csv rows | most branches | scoring |
 | 13 | Source shapes chosen for the allocator | throughout | throughout | source (borderline) |
-| 14 | Translation-unit symbol count (accidental) | a few functions | — | fragility |
+| 14 | Translation-unit symbol count, padded by `cmake/unit-padding.txt` | a few functions | — | build |
 
 ---
 
@@ -83,7 +83,8 @@ register knowledge, without link-time code generation.
   the first figure of a status line, which is why some lines now lead with the visibility figure.
 - The manifest is hand-written and per caller. A callee used by several callers is compiled into several units, and
   internal-name clashes force some groups apart.
-- Changing what is in a unit changes the unit's symbol count, which can move unrelated functions (14).
+- Changing what is in a unit changes the unit's symbol count, which can move unrelated functions (14). `cmake/unit-padding.txt`
+  steers it per member.
 
 **Replacement.** The same as (1): real multi-function translation units that follow the original's layout.
 The manifest is the best record we have of which functions belonged together, so it is the starting point for that.
@@ -342,8 +343,28 @@ typedef declared above a function shifts it (`msvc-backend.md`, "The TU symbol c
 - From main's screen: `placeDefensiveStructureTile`, the gameplay and sound option sliders, and
   `DisplayMapDescriptionAndAllocatePlayersToSlots`.
 
-Nobody pads translation units to steer this, and nobody should. But it means a header-only change can move a
-"finished" function, and the status line cannot tell.
+It means a header-only change can move a "finished" function, and the status line cannot tell.
+
+**Padding the count (`cmake/unit-padding.txt`).** Where a function reaches 100% only at some symbol counts, the build
+can give it one. Each line of the manifest names a `.cpp` and a number N; the wrapper generator
+(`cmake/function-visibility-units.py`) declares N dummy typedefs right before the wrapper includes that `.cpp`, so only
+that member and the members after it in the wrapper get other symbol numbers. A `.cpp` in no group gets a wrapper of
+its own for it. The padding is never written into a source file.
+
+To find N: give the `.cpp` the line `FILE 0` (for a file in no group, so it gets its wrapper; that alone can move it:
+`LaunchSinglePlayerMapGame` drops from 100 to 99.4 in a wrapper of its own), configure, then
+`real_shift_sweep.py OUT.jsonl --unit FILE --before` sweeps the 64 shifts in the generator's own form and scores every
+function of the translation unit at each. Choose a shift in the middle of a run of good ones at which no function of the
+unit is lower than at shift 0, write it as N, and keep it only if a full build and `reccmp_report.py cmp` against a
+baseline show nothing worse anywhere.
+
+What it does not reach: a function whose deciding symbols are all declared before the pad (in the precompiled header,
+or by an earlier member) does not move at all. `drawMinimap` and `createAnimal` are flat over all 64 shifts in their
+wrappers, so the best figures that `shift_sweep.py` found on copies compiled alone are not reachable as built.
+
+This is a match-driven hack like the others: N is tied to every declaration above the member, so a header edit there
+moves the best N again, and the function then drops as built until the sweep is rerun. It goes away with the rest of
+(14) once the translation units are the original's.
 
 ---
 

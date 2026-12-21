@@ -10,7 +10,15 @@ translation unit from the one listing (quick_diff ratio). The file is backed up 
 
 usage: real_shift_sweep.py OUT.jsonl LIST.txt [--shifts 0-63] [-j 12] [--nopdb] [--reverse]
                                                                          LIST lines: `name path` (path from the root)
+       real_shift_sweep.py OUT.jsonl --unit FILE [--before] [--shifts ...]  every function of FILE's translation unit
        real_shift_sweep.py OUT.jsonl --report                               functions whose ratio varies
+
+--unit FILE (a .cpp, path from the root) measures every marked function of the translation unit that compiles FILE:
+all members of its wrapper, or FILE alone. --before puts the padding where cmake/unit-padding.txt puts it, right
+before the wrapper includes FILE (so only FILE and the members after it move), in the generator's own form, after the
+N the manifest already gives FILE: shift S then means the manifest line `FILE N+S`. FILE needs a wrapper, so give a
+.cpp in no group the line `FILE 0` and configure first. Choose a shift at which no function of the unit is lower than
+at shift 0, then confirm it with a full build and reccmp: only the build counts.
 
 OUT.jsonl is appended to and resumable per (translation unit, shift). Run from anywhere; never while a build runs.
 --nopdb compiles without /Zi and the PCH: the jobs then run in parallel instead of queueing on mspdbsrv, the code is
@@ -21,7 +29,8 @@ function is never padded while that wrapper compiles. A large wrapper takes minu
 --shifts screen. If the run is killed, put each FILE.sweepbak back over FILE.
 
 A function at 1.0 only for some shifts has the right source: its status can carry the best figure ("100.0 at best
-TU symbol count"), as matching-tricks.md (14) describes. Do not pad a translation unit to get there.
+TU symbol count"), as matching-tricks.md (14) describes. To make the build reach it, give the shift to
+cmake/unit-padding.txt (--before above); never write the padding into a source file.
 """
 
 import glob
@@ -37,6 +46,16 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
 UNITS = ROOT + '/build-RelWithDebInfo/function-visibility-units'
 MARK = r'FUNCTION: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)[^\n]*\n[^\n(]*?(?:(\w+)::)?(\w+)\('
+PADDING = ROOT + '/cmake/unit-padding.txt'
+
+
+def generator():
+    """cmake/function-visibility-units.py, for pad_lines and the padding manifest's syntax."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('fvu', ROOT + '/cmake/function-visibility-units.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def arg(flag, default=None):
@@ -58,9 +77,9 @@ def report(out_path):
     runs = {}
     for line in open(out_path, encoding='utf-8'):
         r = json.loads(line)
-        runs.setdefault((r['tu'], r['name']), {})[r['shift']] = r['ratio']
+        runs.setdefault((r['tu'], r['name'], r.get('before')), {})[r['shift']] = r['ratio']
     rows = []
-    for (tu, name), by in runs.items():
+    for (tu, name, _), by in runs.items():
         vals = set(v for v in by.values() if v is not None)
         if len(vals) > 1:
             best = max(vals)
@@ -88,11 +107,18 @@ def worker():
     qd.base = {'command': cmd, 'directory': spec['dir']}
     orig = {name: [qd.canon(x) for x in qd.orig(va)] for name, va, cls in spec['funcs']}
     text = open(tu, encoding='utf-8', newline='').read()
+    before = spec.get('before')
+    if before:
+        at = text.lower().index(('#include "%s/%s"' % (ROOT, before['file'])).lower())
+        pad_lines = generator().pad_lines
     shutil.copyfile(tu, tu + '.sweepbak')
     try:
         for n in spec['shifts']:
-            pad = ''.join('typedef short __shiftpad%d;\n' % k for k in range(n))
-            open(tu, 'w', encoding='utf-8', newline='').write(pad + text)
+            if before:
+                padded = text[:at] + pad_lines(before['file'], n, before['first']) + text[at:]
+            else:
+                padded = ''.join('typedef short __shiftpad%d;\n' % k for k in range(n)) + text
+            open(tu, 'w', encoding='utf-8', newline='').write(padded)
             for i, (name, va, cls) in enumerate(spec['funcs']):
                 b = qd.ours(tu, cls, name)
                 # the other functions of this translation unit come from the same listing: skip the recompile
@@ -101,8 +127,8 @@ def worker():
                 if b is not None:
                     b = [qd.canon(x) for x in b]
                     ratio = round(difflib.SequenceMatcher(None, orig[name], b, autojunk=False).ratio(), 4)
-                print(json.dumps({'tu': tu, 'name': name, 'shift': n, 'ratio': ratio, 'nopdb': bool(spec.get('nopdb'))}),
-                      flush=True)
+                print(json.dumps({'tu': tu, 'name': name, 'shift': n, 'ratio': ratio, 'nopdb': bool(spec.get('nopdb')),
+                                  'before': before['file'] if before else None}), flush=True)
             subprocess.run = real_run
     finally:
         shutil.copyfile(tu + '.sweepbak', tu)
@@ -141,17 +167,35 @@ def main():
             commands[e['file'].replace('\\', '/')] = e
 
     tus = {}
-    for line in open(sys.argv[2], encoding='utf-8'):
-        p = line.split()
-        if len(p) >= 2:
-            name, path = p[0], p[1]
-            tus.setdefault(member_of.get(path, ROOT + '/' + path), []).append((name,) + scope(path, name))
+    unit = arg('--unit')
+    before = None
+    if unit:
+        unit = unit.replace('\\', '/')
+        tu = member_of.get(unit, ROOT + '/' + unit)
+        paths = [m for m, w in member_of.items() if w == tu] if tu.startswith(UNITS) else [unit]
+        for path in paths:
+            for m in re.finditer(MARK, open(ROOT + '/' + path, encoding='utf-8').read()):
+                if (m.group(3), path) not in [(n, q) for n, q in tus.get(tu, [])]:
+                    tus.setdefault(tu, []).append((m.group(3), path))
+        tus[tu] = [(name,) + scope(path, name) for name, path in tus[tu]]
+        if '--before' in sys.argv:
+            if not tu.startswith(UNITS):
+                sys.exit('%s has no wrapper: give it the line `%s 0` in cmake/unit-padding.txt and configure' % (unit, unit))
+            first = dict(generator().parse_padding_manifest(PADDING)).get(unit, 0)
+            before = {'file': unit, 'first': first}
+    else:
+        for line in open(sys.argv[2], encoding='utf-8'):
+            p = line.split()
+            if len(p) >= 2:
+                name, path = p[0], p[1]
+                tus.setdefault(member_of.get(path, ROOT + '/' + path), []).append((name,) + scope(path, name))
 
     done = set()
     if os.path.exists(out_path):
         for line in open(out_path, encoding='utf-8'):
             r = json.loads(line)
-            done.add((r['tu'], r['shift']))
+            if r.get('before') == (before['file'] if before else None):
+                done.add((r['tu'], r['shift']))
     lock = threading.Lock()
 
     def run(tu):
@@ -160,7 +204,7 @@ def main():
             return
         e = commands[tu]
         spec = json.dumps({'tu': tu, 'cmd': e['command'], 'dir': e['directory'], 'funcs': tus[tu], 'shifts': todo,
-                           'nopdb': '--nopdb' in sys.argv})
+                           'nopdb': '--nopdb' in sys.argv, 'before': before})
         env = dict(os.environ, QD_OUT='rss_' + re.sub(r'\W', '_', os.path.basename(tu)))
         r = subprocess.run([sys.executable, os.path.abspath(__file__), '--worker'], input=spec, capture_output=True,
                            text=True, env=env, cwd=ROOT)

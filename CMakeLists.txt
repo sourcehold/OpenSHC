@@ -147,6 +147,8 @@ file_dependent_read_list("${CMAKE_SOURCE_DIR}/cmake/compiler-flags-gl.txt" COMPI
 # members in the build, each in the place of its median member, and the members leave the /GL list; the wrappers
 # themselves are built without /GL.
 # cmake/data-visibility.txt does the same for globals: a global's .cpp joins the unit of the functions listed under it.
+# cmake/unit-padding.txt puts dummy declarations in front of a member, for the functions whose register choices depend
+# on the translation unit's symbol count; a padded .cpp in no group gets a wrapper of its own.
 # Debug builds keep one file per function, so breakpoints and edits stay on the members' own files.
 option(OPENSHC_FUNCTION_VISIBILITY_UNITS "Build the function-visibility.txt groups as wrapper units, not /GL" ON)
 if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|RelWithDebInfo|MinSizeRel)$")
@@ -159,11 +161,12 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|Rel
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py")
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt")
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/unit-order.txt")
+    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/unit-padding.txt")
     execute_process(
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py"
             "${CMAKE_SOURCE_DIR}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt"
             "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_DIR}" "${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt"
-            "${CMAKE_SOURCE_DIR}/cmake/unit-order.txt"
+            "${CMAKE_SOURCE_DIR}/cmake/unit-order.txt" "${CMAKE_SOURCE_DIR}/cmake/unit-padding.txt"
         RESULT_VARIABLE VISIBILITY_RESULT
     )
     if(NOT VISIBILITY_RESULT EQUAL 0)
