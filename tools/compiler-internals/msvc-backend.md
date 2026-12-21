@@ -3507,3 +3507,64 @@ Reusing a parameter for a later coordinate moves that value's spills into the pa
 - Editing a header under `src/precomp/` does **not** rebuild the PCH: `cmake_pch.cxx.obj.d` is empty, so the
   build reports `BUILD_OK`, recompiles nothing that matters and reccmp shows the old code. Delete
   `build-RelWithDebInfo/CMakeFiles/OpenSHC.exe.dir/cmake_pch.cxx.obj` and `cmake_pch.cxx.pch` first.
+
+## The colouring key, block by block (`color_probe.py --spill`, updateTribeUnitAssignments)
+
+`color_probe.py FILE --name FUNC --spill` adds breakpoints inside `Spillcosts` (`0x10b11489`, `0x10b1149b`,
+`0x10b114ca`, `0x10b114db`, `0x10b114e0`) and prints, per basic block, `R ... nw=<n*w> w=<w>` followed by one line
+per candidate: `A`/`B id +x` when the block references it, `S id -x` when it is live across the block unused. Summed
+over the first round (between `CK 3` and `CK 4`) the lines reproduce every `+0x0c` key `reg_scores.py` prints.
+What they show:
+
+- **`n` is the number of candidates the block references**: named locals, compiler temporaries and constants alike
+  (a constant contributes `+0` to its own key but still counts in `n`). `w` is `1 << loop depth`.
+- **A candidate used in the block gains `refs x n x w`**, where `refs` is its `+0x18` multiplier: 2 for each
+  instruction that names it (a def, a push and a compare each counted 2; `add i, 1` counted 2). **A candidate live
+  across the block but unused loses `n x w`.**
+- So a key depends on *what else* a block uses. One more value used in a hot block raises every candidate used
+  there, each in proportion to its own uses, and charges every candidate that only passes through. That is a lever
+  that leaves the instruction stream alone when the extra value is a constant already present elsewhere.
+
+### Worked: updateTribeUnitAssignments (0x00527330)
+
+The original gives `this`, `_tribeID` and `_tribeUnitIndex` esi, edi and ebx. All three live across calls, so they
+take the callee-saved registers in key order (tie order esi, edi, ebx). The original therefore needs
+`this > _tribeID > _tribeUnitIndex`; the committed `<= 0` form has 93 / 84 / 112.
+
+The inner loop's call block (depth 2, `n` 8: the index, the tribe id, `this`, the unit id, the unit offset, the
+state, and the constants 0 and 1) contributes 128 to the index (4 refs x 32) and 64 to each of the other two.
+**The 0 is there only because of `_unitLogicalState <= 0`.** The 1 is already there from `_tribeUnitIndex++`. With
+`< 1` the block uses 7 values: the index loses 16, `this` and `_tribeID` lose 8 each. With `_tribeID` and
+`_tribeUnitIndex` declared at the top of the loop body (below), that gives a 86 / 86 tie, which the `+0x44`
+symbol-id tie-break settles in the original's favour. The registers then match (quick_diff 0.9512). But
+`cmp edx, 1; jl` is a byte longer than `test edx, edx; jle`, so reccmp scores it 88.0, the same as the kept best-raw
+form. The original must have reached `test; jle` without a constant 0 in that block, or with one value fewer in it.
+
+Declaration and access placement moves the keys without touching the code (kind 1.0000 unless noted).
+Rows are (`this`, `_tribeID`, `_tribeUnitIndex`):
+
+| form | keys | code |
+| --- | --- | --- |
+| committed: `_tribeID` in `if (_state)`, index in the size block | 93 / 84 / 112 | kind 1.0 |
+| index declared with `_state` | 99 / 86 / 94 | prologue `push edi` moves (0.9878) |
+| `_tribeID` and index at the top, accesses via the global (W2) | 107 / 94 / 102 | 0.9878 |
+| the same, state/size/time read through `this->tribes[_tribeID]` (W1) | 107 / 122 / 102 | kind 1.0 |
+| W1 with the index in `if (_state)` / `if (_state != 3)` | 99 / 110 / 94, 101 / 112 / 100 | kind 1.0 |
+| size read through `_tribeID`, state through the global | 121 / 108 / 92 (right order) | breaks the tribe-pointer CSE, 84 instructions |
+| `_tribeID` assigned per path just before use | 85 / 144 / 120 | 0.9878 |
+| increment at the loop end (moves the `add` to the latch) | 81 / 72 / 72 | 0.9756 |
+
+Measured with no effect on any key: the loop as `for`/`while` instead of guard plus do-while; a `self` copy of
+`this` (copies are subsumed); a named local for the unit's tribe id (folded); `!(x > 0)` / `0 >= x` for `x <= 0`;
+`short` state; the post-increment argument; `_keptUnitCount`/`_tribeSize`/`_unitID` placement (a 48-variant grid on
+W1, nothing better); `pressure_search --auto --target this=esi,_tribeID=edi,_tribeUnitIndex=ebx` on W1 (22
+variants). The original reloads `DAT_CurrentTribeID` after `removeUnitFromTribe` but not after
+`getSpecificUnitFromTribe`, which suggests it used the global throughout and its /GL-era compiler knew the first
+call leaves it alone. Then the tribe id and the loop counter are one candidate. Our build cannot say that without
+`__declspec(noalias)`, which would be false: the callee writes other globals.
+
+The per-block arithmetic gives the gap to close from W2: `_tribeID` needs 9 more than the index without passing
+`this`. Each of these alone would do it, and none has a source form yet:
+- one value fewer in the call block;
+- one more value used in the remove arm (`_tribeID` gains 16, `this` 8, the index loses 4);
+- one more value used in the tribe-id compare block.

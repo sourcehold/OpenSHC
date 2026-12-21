@@ -1,6 +1,6 @@
 """Dump every global register candidate at each stage of c2's `Color`, for one function.
 
-usage: color_probe.py FILE.cpp --name FUNC [--shift N] [--watch ID]
+usage: color_probe.py FILE.cpp --name FUNC [--shift N] [--watch ID] [--spill]
        color_probe.py --compare A.txt B.txt
 
 Built to explain why one function compiles differently when only the TU's symbol count changes
@@ -77,7 +77,7 @@ def one(label, reg):
             ', poi(@$t2+0x1c), poi(@$t2+0x44), poi(@$t2+0xc), poi(@$t2+0x40); gc"')
 
 
-def breakpoints(dump_path, watch):
+def breakpoints(dump_path, watch, spill=False):
     dp = str(dump_path).replace('\\', '/')
     bps = [(a, '"r $t9=0n%d; .printf ' % n + EQ + 'CK %d cls=%%x' % n + NL + EQ + ', @ebx; $$><' + dp + '; gc"')
            for a, n in STAGES]
@@ -104,6 +104,17 @@ def breakpoints(dump_path, watch):
         ('0x10b11630', '"r $t2=@eax; .printf ' + EQ + 'SUBST num=%x id=%x ' + EQ +
          ', poi(@$t2+0x1c), poi(@$t2+0x44); ' + NAME + '; gc"'),
     ]
+    if spill:
+        # Spillcosts, per basic block: R = the block (its first tuple's line field), n*w and w; then each
+        # candidate the block references (A/B: +refs*n*w) or is live across unreferenced (S: -n*w)
+        bps += [
+            ('0x10b11489', '"r $t2=poi(@esp+0x1c); .printf ' + EQ + 'R blk=%x line=%d nw=%d w=%d' + NL + EQ +
+             ', @$t2, wo(poi(poi(@$t2+0x1c))+0x1c), @edi, @ebp; gc"'),
+            ('0x10b1149b', '"r $t2=@eax; .printf ' + EQ + 'A id=%x +%d ' + EQ + ', poi(@$t2+0x44), @ecx; ' + NAME + '; gc"'),
+            ('0x10b114ca', '"r $t2=@eax; .printf ' + EQ + 'B id=%x +%d ' + EQ + ', poi(@$t2+0x44), @ecx; ' + NAME + '; gc"'),
+            ('0x10b114db', '"r $t2=@eax; .printf ' + EQ + 'S id=%x -%d ' + EQ + ', poi(@$t2+0x44), @ebp; ' + NAME + '; gc"'),
+            ('0x10b114e0', '"r $t2=@eax; .printf ' + EQ + 'S id=%x -%d ' + EQ + ', poi(@$t2+0x44), @esi; ' + NAME + '; gc"'),
+        ]
     if watch is not None:
         # after SubsumeGlobregs: find the candidate with that symbol id, hardware-watch its flag byte
         bps.append(('0x10b0d0b0', '"r $t5=0; r $t1=0; .while (@$t1 < 0x400) { r $t2=poi(' + GLOBREG_HASH +
@@ -114,15 +125,15 @@ def breakpoints(dump_path, watch):
     return bps
 
 
-KEEP = re.compile(r'^(FOUND|CK|G |SERVE|SOD|CPR|HCU|COLORENTRY|FV|FK|FOLD|SPILL|SUBST|WATCH|FLAGW|Evaluate|eip=|'
+KEEP = re.compile(r'^(FOUND|CK|G |R blk|A id|B id|S id|SERVE|SOD|CPR|HCU|COLORENTRY|FV|FK|FOLD|SPILL|SUBST|WATCH|FLAGW|Evaluate|eip=|'
                   r'[0-9a-f]{8} [0-9a-f]{8} )')
 
 
-def probe(src, name, shift, watch):
+def probe(src, name, shift, watch, spill=False):
     tag = 'color-%s-%s-%d' % (os.path.basename(src)[:-4], name, shift)
     dump = out / (tag + '.dump')
     dump.write_text(c2base.rebase(DUMP))
-    bps = breakpoints(dump, watch)
+    bps = breakpoints(dump, watch, spill)
     n = len(bps)
     gate = ('r $t7=poi(poi(@eax)+4); ' + name_test(name) + '; .if (@$t6 != 0) { .printf ' + EQ + 'FOUND' + NL +
             EQ + '; be 1-%d } .else { bd 1-%d }' % (n, n))
@@ -225,7 +236,7 @@ def main():
     name = sys.argv[sys.argv.index('--name') + 1]
     shift = int(sys.argv[sys.argv.index('--shift') + 1]) if '--shift' in sys.argv else 0
     watch = sys.argv[sys.argv.index('--watch') + 1] if '--watch' in sys.argv else None
-    txt, path = probe(src, name, shift, watch)
+    txt, path = probe(src, name, shift, watch, '--spill' in sys.argv)
     print(txt)
     print('saved to ' + str(path))
 
