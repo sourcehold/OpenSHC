@@ -4242,3 +4242,39 @@ So: **a loop counter or other local that the original reloads after every call a
 while a callee-saved register is free for it, had its address taken somewhere** - a debug call compiled out, an
 `if (0)`. Check with a real `&x` probe first: if the code then matches, use the dead form.
 
+### One crowded instruction decides a whole allocation (siege workshops, 84 -> 100)
+
+After `i` had its memory home, three differences were left: unitID did not keep ebp after the loop, the copy
+loop's counter sat in a register instead of on the stack, and the height temp used dx instead of bx. They were
+one difference. `InitialSplitPoints` (0x10b0ded0) makes a split point where the values that need a register
+reach the number of registers, and candidates are cut there *before* the first colouring round. The original
+has such a point in the loop body: tile, X and Y are all live when the height byte is read, so the height's
+temp finds eax, ecx and edx taken and borrows ebx from the constant 0 (`movzx bx, ...`, `xor ebx, ebx` later).
+With that split unitID's second half is a candidate of its own, takes ebp in the first round, and the count
+conversion and the counter that had taken ebp before find no register (`movsx` from the slot, `sub dword ptr
+[esp+0x10], 1`).
+
+The source that gives the crowded spot: the three results in locals first, and the tile stores **after** the
+height store, so that tile is still needed when the height is read:
+
+```cpp
+int const x = ALG_ResultX; int const y = ALG_ResultY; int const tile = ALG_ResultTile;
+unit.x = x; unit.mimicX = x;
+unit.terrainOrClimbHeight = HeightLayer[tile];
+unit.y = y; unit.mimicY = y;
+unit.tile = tile; unit.nextTile = tile;
+unit.microX = x * 8 + 4; unit.microY = y * 8 + 4;
+```
+
+The scheduler still emits the tile stores first, so the listing does not show this order. A single-use local for
+the height does not work (it is substituted into its store and read where a register is free).
+
+Lessons:
+
+- A scratch temp in a callee-saved register that is reloaded with a constant right after (`movzx bx` ...
+  `xor ebx, ebx`) marks the instruction where all scratch registers were taken at allocation time. Make the
+  source keep that many values live there; differences far away (which value keeps a register after a loop,
+  what goes to the stack) can follow from it.
+- `quick_diff.py` folds field offsets to `G`, so it scored X and Y swapped between eax and ecx as equal (0.98
+  against reccmp 96.9). For a block of stores print the listing with offsets and compare with the original's.
+
