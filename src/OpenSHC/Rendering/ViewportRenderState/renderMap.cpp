@@ -1986,16 +1986,17 @@ namespace Rendering {
                                         scratchUnk = 0;
                                     }
                                     DAT_CurrentlyRenderedSpriteID
-                                        = (GmIDInt)DAT_EntityState.entityArray[entityID].overlayGmID;
+                                        = (GmIDInt)(short)DAT_EntityState.entityArray[entityID].overlayGmID;
                                     DAT_TextureRenderCoreObject.renderGMWithBlending(
                                         (GmID)DAT_CurrentlyRenderedSpriteID, overlayPicture,
-                                        DAT_EntityState.entityArray[entityID].overlayOffsetX + frameUnk,
-                                        DAT_EntityState.entityArray[entityID].overlayOffsetY + imageIndexUnk,
+                                        (short)DAT_EntityState.entityArray[entityID].overlayOffsetX + frameUnk,
+                                        (short)DAT_EntityState.entityArray[entityID].overlayOffsetY + imageIndexUnk,
                                         scratchUnk);
                                     DAT_TextManagerObject.renderNumberToScreenWithBlend(
                                         DAT_EntityState.entityArray[entityID].displayValue,
-                                        DAT_EntityState.entityArray[entityID].displayValueOffsetX + frameUnk,
-                                        DAT_EntityState.entityArray[entityID].displayValueOffsetY + imageIndexUnk,
+                                        (short)DAT_EntityState.entityArray[entityID].displayValueOffsetX + frameUnk,
+                                        (short)DAT_EntityState.entityArray[entityID].displayValueOffsetY
+                                            + imageIndexUnk,
                                         OpenSHC::Text::TTA_LEFT, alphaUnk, 18, FALSE, scratchUnk);
                                     DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                                     DAT_TextManagerObject.renderPlusSignForNumbers = 0;
