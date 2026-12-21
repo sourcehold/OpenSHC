@@ -34147,7 +34147,7 @@ SHC_3BB0A8C1_0x004C6820 | 100.0% | 87.0 raw, 100 normalized: only the tail-jump 
 
 SHC_3BB0A8C1_0x004C6880 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C68D0 | 83.2% | mission defs in head; idiv reg
+SHC_3BB0A8C1_0x004C68D0 | 83.2% | Register allocation differs (counted: 73.1 since the skirmish mission is assigned before the trail-type tests, structurally closer: kind 0.967 -> 0.997, delta 8 -> 1; the 83.2 source is kept in status/best-raw); left: the mission pointer and the constant 1 swap esi and edi, and the start date is loaded into eax where the original loads ecx, moves it and divides by 12 in esi
 
 SHC_3BB0A8C1_0x004C6B20 | 100.0% | Reimplemented
 

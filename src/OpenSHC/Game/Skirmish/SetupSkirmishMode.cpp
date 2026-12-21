@@ -31,13 +31,12 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004C68D0
     void Skirmish::SetupSkirmishMode(int skirmishTrailMission)
     {
-        CampaignTrailMission* mission;
+        // the skirmish trail's mission is the default, assigned before the trail-type tests
+        CampaignTrailMission* mission = &DAT_SkirmishDefinedData.SkirmishTrailMissions[skirmishTrailMission];
         if (DAT_GameCore.currentTrailType == Game::TT_EXTREME) {
             mission = &DAT_SkirmishDefinedData.ExtremeTrailMissions[skirmishTrailMission];
         } else if (DAT_GameCore.currentTrailType == Game::TT_WARCHEST) {
             mission = &DAT_SkirmishDefinedData.WarchestTrailMissions[skirmishTrailMission];
-        } else {
-            mission = &DAT_SkirmishDefinedData.SkirmishTrailMissions[skirmishTrailMission];
         }
         DAT_GameSynchronyState.setupSkirmishLobby();
         DAT_GameSynchronyState.isHost = TRUE;
