@@ -81,10 +81,9 @@ namespace UI {
         };
 
         char mapFileName[1008];
-        // the counter of the human and AI keep loop below, declared first as in the original (its register)
-        int playerID = 1;
-
         SEC_SkirmishLobbySetupStructure.commitSkirmishSettings();
+        // the counter of the human and AI keep loop below, declared here for its register
+        int playerID = 1;
         Game::Skirmish::SkirmishLobbySetupStructure lobbySetup;
         memcpy(&lobbySetup, &SEC_SkirmishLobbySetupStructure, sizeof(lobbySetup));
         int const autoSaveMinutes = DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes;
@@ -282,13 +281,13 @@ namespace UI {
         for (; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                 int const position = OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition(playerID);
-                int const x = keepPositions[position].x;
                 int const y = keepPositions[position].y;
+                int const x = keepPositions[position].x;
                 DAT_GameState.playerDataArray[playerID].tacticalPowersBarLevel = 0;
                 DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
                 DAT_TileMapState.clearKeepFootprintOnPlace = 1;
-                DAT_TileMapState.skipPlacementCheck = 1;
                 DAT_GameState.playerDataArray[playerID].skirmishPoints = DAT_GameSynchronyState.skirmishPoints;
+                DAT_TileMapState.skipPlacementCheck = 1;
                 DAT_TileMapState.placeBuilding(playerID, x, y, Map::M_MAPPER_KEEP2, 7, 15);
                 int const height
                     = DAT_TileMapState.DefaultHeightLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x]
