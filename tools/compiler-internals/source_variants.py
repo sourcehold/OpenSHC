@@ -21,6 +21,8 @@ Every variant still has to compile, and pressure_search discards the ones that d
   bound       `x < 1` <-> `x <= 0`, `x > -1` <-> `x >= 0` style spellings of the same compare
   widen       a `short`/`char`/`unsigned short`/`unsigned char` local whose value is only compared
               or stored -> `int` (marked `widen?`: read the variant, an overflow could differ)
+  arms        `if (c) {A} else {B}` -> `if (!c) {B} else {A}`, a single compare flipped in place
+              (`a == b` -> `a != b`), anything else wrapped in `!(...)`: which arm is laid out first
 """
 
 import re
@@ -430,6 +432,107 @@ def _widen(text, sts):
         yield 'widen? %s' % d.group(5), new
 
 
+def _close(body, i):
+    """Index just past the bracket matching body[i], skipping literals and comments; None if unbalanced."""
+    pairs = {'(': ')', '{': '}', '[': ']'}
+    stack, k = [], i
+    while k < len(body):
+        c = body[k]
+        if body.startswith('//', k):
+            k = body.find('\n', k)
+            if k < 0:
+                return None
+            continue
+        if body.startswith('/*', k):
+            k = body.find('*/', k)
+            if k < 0:
+                return None
+            k += 2
+            continue
+        if c in '"\'':
+            k += 1
+            while k < len(body) and body[k] != c:
+                k += 2 if body[k] == '\\' else 1
+        elif c in pairs:
+            stack.append(pairs[c])
+        elif c in ')}]':
+            if not stack or stack.pop() != c:
+                return None
+            if not stack:
+                return k + 1
+        k += 1
+    return None
+
+
+NEGATE = {'==': '!=', '!=': '==', '<': '>=', '>=': '<', '>': '<=', '<=': '>'}
+
+
+def negate(cond):
+    """The negation of a condition, as a plain compare where that is one operator flip."""
+    c = cond.strip()
+    depth, ops, k = 0, [], 0
+    while k < len(c):
+        two = c[k:k + 2]
+        if c[k] in '([{':
+            depth += 1
+        elif c[k] in ')]}':
+            depth -= 1
+        elif depth == 0:
+            if two in ('&&', '||') or c[k] == '?':
+                return '!(%s)' % c
+            if two in ('==', '!=', '<=', '>='):
+                ops.append((k, two))
+                k += 2
+                continue
+            if two in ('<<', '>>', '->'):
+                k += 2
+                continue
+            if c[k] in '<>':
+                ops.append((k, c[k]))
+            elif c[k] == '=':
+                return '!(%s)' % c
+        k += 1
+    if len(ops) == 1:
+        k, op = ops[0]
+        return c[:k].rstrip() + ' ' + NEGATE[op] + ' ' + c[k + len(op):].lstrip()
+    simple = re.compile(r'^[\w.\[\]>-]+(\([^()]*\))?$')
+    if not ops and c.startswith('!') and simple.match(c[1:].strip()):
+        return c[1:].strip()
+    if not ops and simple.match(c):
+        return '!' + c
+    return '!(%s)' % c
+
+
+def _arms(text, span):
+    """if (c) {A} else {B} -> if (!c) {B} else {A}: which arm the original lays out first."""
+    body = text[span[0]:span[1]]
+    for m in re.finditer(r'\bif\s*\(', body):
+        p = m.end() - 1
+        q = _close(body, p)
+        if q is None:
+            continue
+        a0 = q
+        while a0 < len(body) and body[a0].isspace():
+            a0 += 1
+        if a0 >= len(body) or body[a0] != '{':
+            continue
+        a1 = _close(body, a0)
+        if a1 is None:
+            continue
+        e = re.compile(r'\s*else\s*\{').match(body, a1)
+        if not e:
+            continue
+        b0 = e.end() - 1
+        b1 = _close(body, b0)
+        if b1 is None:
+            continue
+        cond = body[p + 1:q - 1]
+        new = 'if (%s)%s{%s}%s{%s}' % (negate(cond), body[q:a0], body[b0 + 1:b1 - 1], body[a1:b0],
+                                         body[a0 + 1:a1 - 1])
+        s, t = span[0] + m.start(), span[0] + b1
+        yield 'arms %s' % _short(cond), text[:s] + new + text[t:]
+
+
 def _short(s, n=40):
     s = ' '.join(s.split())
     return s if len(s) <= n else s[:n - 3] + '...'
@@ -448,6 +551,7 @@ def variants(text, name, kinds=None):
         'commute': lambda: _commute(text, span),
         'bound': lambda: _bound(text, span),
         'widen': lambda: _widen(text, sts),
+        'arms': lambda: _arms(text, span),
     }
     out, seen = [], {text}
     for kind, gen in gens.items():
