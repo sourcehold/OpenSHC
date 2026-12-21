@@ -1,12 +1,14 @@
 """Dump every global register candidate at each stage of c2's `Color`, for one function.
 
 usage: color_probe.py FILE.cpp --name FUNC [--shift N] [--watch ID] [--spill]
-       color_probe.py FILE.cpp --name FUNC --uses | --uses-full
+       color_probe.py FILE.cpp --name FUNC --uses | --uses-full [--uses-stage N]
        color_probe.py --uses-from SAVED.txt [--uses-full]
        color_probe.py --compare A.txt B.txt
 
 --uses ties every candidate, temporaries included, to the instructions and source lines that use it
 (msvc-backend.md, "Which value is which candidate"); --uses-full adds the whole tuple stream.
+--uses-stage N takes the snapshot at checkpoint N instead of 4 (1: before FoldTooCheapDefs folds
+cheap definitions such as `this + offset` into their uses; keys are only final from 4 on).
 
 Built to explain why one function compiles differently when only the TU's symbol count changes
 (msvc-backend.md, "The TU symbol count decides some register choices"): run it on the committed
@@ -82,17 +84,17 @@ def one(label, reg):
             ', poi(@$t2+0x1c), poi(@$t2+0x44), poi(@$t2+0xc), poi(@$t2+0x40); gc"')
 
 
-def breakpoints(dump_path, watch, spill=False, uses=None):
+def breakpoints(dump_path, watch, spill=False, uses=None, uses_stage=4):
     dp = str(dump_path).replace('\\', '/')
     bps = [(a, '"r $t9=0n%d; .printf ' % n + EQ + 'CK %d cls=%%x' % n + NL + EQ + ', @ebx; $$><' + dp + '; gc"')
            for a, n in STAGES]
     if uses is not None:
-        # the first time Spillcosts is done: the whole tuple stream (tuple_dump.py's walker) with the raw
+        # the first time Spillcosts is done (or stage --uses-stage N): the whole tuple stream (tuple_dump.py's walker) with the raw
         # symbol record behind every register operand, so temporaries can be tied to their candidates.
         # $t15 = the Function (set by the gate), $t16 = done
         up = str(uses).replace('\\', '/')
-        a, n = STAGES[4]
-        bps[4] = (a, '"r $t9=0n%d; .printf ' % n + EQ + 'CK %d cls=%%x' % n + NL + EQ + ', @ebx; $$><' + dp +
+        a, n = STAGES[uses_stage]
+        bps[uses_stage] = (a, '"r $t9=0n%d; .printf ' % n + EQ + 'CK %d cls=%%x' % n + NL + EQ + ', @ebx; $$><' + dp +
                   '; .if (@$t16 == 0) { r $t16=1; $$>a<' + up + ' @$t15 uses }; gc"')
     bps += [
         ('0x10b0d350', one('SERVE', '@ebp')),
@@ -142,7 +144,7 @@ KEEP = re.compile(r'^(LIN |PHASE|BLK|PRED|SUCC|TUP|OPR|REG |BASE |INDEX |SYM |SO
                   r'[0-9a-f]{8} [0-9a-f]{8} )')
 
 
-def probe(src, name, shift, watch, spill=False, uses=False):
+def probe(src, name, shift, watch, spill=False, uses=False, uses_stage=4):
     tag = 'color-%s-%s-%d' % (os.path.basename(src)[:-4], name, shift)
     dump = out / (tag + '.dump')
     dump.write_text(c2base.rebase(DUMP))
@@ -151,7 +153,7 @@ def probe(src, name, shift, watch, spill=False, uses=False):
         import tuple_dump
         upath = out / (tag + '.uses')
         upath.write_text(c2base.rebase('\r\n'.join(tuple_dump.dump_script()) + '\r\n'))
-    bps = breakpoints(dump, watch, spill, upath)
+    bps = breakpoints(dump, watch, spill, upath, uses_stage)
     n = len(bps)
     gate = ('r $t15=@eax; r $t16=0; r $t7=poi(poi(@eax)+4); ' + name_test(name) + '; .if (@$t6 != 0) { .printf ' + EQ + 'FOUND' + NL +
             EQ + '; be 1-%d } .else { bd 1-%d }' % (n, n))
@@ -390,7 +392,8 @@ def main():
     shift = int(sys.argv[sys.argv.index('--shift') + 1]) if '--shift' in sys.argv else 0
     watch = sys.argv[sys.argv.index('--watch') + 1] if '--watch' in sys.argv else None
     uses = '--uses' in sys.argv or '--uses-full' in sys.argv
-    txt, path = probe(src, name, shift, watch, '--spill' in sys.argv, uses)
+    ustage = int(sys.argv[sys.argv.index('--uses-stage') + 1]) if '--uses-stage' in sys.argv else 4
+    txt, path = probe(src, name, shift, watch, '--spill' in sys.argv, uses, ustage)
     if uses:
         uses_report(txt, '--uses-full' in sys.argv)
     else:

@@ -3792,3 +3792,17 @@ Checked on two functions:
 
   The original has the slot ID in edx and `owner` in ebp at the top. Its slot piece must therefore have been
   coloured before the owner piece, which then took the next legal register.
+
+`--uses-stage 1` takes the snapshot before `FoldTooCheapDefs`, while cheap definitions such as `this + offset`
+are still candidates of their own. It showed where an `[esi + edi + field]` against `[edi + esi + field]` flip comes
+from in findNearestEnemyAndHeadTowardsIt (91.5 -> 98.6):
+- the unit offset `unitID*0x490` is shared with a later `DAT_UnitsState.units[unitID]` read, so it is a candidate;
+- when the first access is `this->units[unitID]`, the address is defined as `lea [this + off]`, and every folded
+  use keeps that order;
+- when the first access goes through the global, the offset is computed on its own first, and the later sums
+  become `lea [off + this]`, the original's order.
+
+Where only one function in a pair of otherwise identical accesses gets the order wrong, look for which form of
+the shared offset comes first. finding-mismatches.md says no operand order *within* an expression changes
+`[edx+ecx]` against `[ecx+edx]`, which is still true: what changes it is which expression defines the shared
+part.
