@@ -50,8 +50,6 @@ SHC_3BB0A8C1_0x004A79A0 | 71.7% | 96.6% | 71.7% | MIX, RET - 327/323 instruction
 
 SHC_3BB0A8C1_0x00524EF0 | 72.6% | 97.4% | 72.6% | MIX, RET - 116/110 instructions, 6 of mismatched kind, registers diverge after the first structural difference; declaration-order search over 2 run(s): no gain; status note: dop2_Codegen sinks the next pair's unitID load into the swap arm as a 16-bit copy, so it never becomes a register candidate and the bubble-sort counter takes ebx; the original loads all four pair values before the test and keeps the counter in the tribeID parameter slot (pointer, short-typed and reused-variable forms tried); no TU-symbol-count dependence
 
-SHC_3BB0A8C1_0x0051E300 | 73.7% | 87.2% | 70.5% | MIX - 989/994 instructions, 17 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; status note: zero kept in ebx as a byte-class constant (original: zero in edi, _logic in ebx, byte compares as immediates); the zero piece benefit is +2 where the original is <= 0
-
 SHC_3BB0A8C1_0x00539DF0 | 74.0% | 97.4% | 87.4% | MIX - 117/115 instructions, 6 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: Asm differs
 
 SHC_3BB0A8C1_0x004D5810 | 74.1% | 96.7% | 66.7% | MIX - 1265/1260 instructions, 7 of mismatched kind, a run is duplicated on one side only; declaration-order search over 3 run(s): no gain; status note: Register allocation and stack slots differ: x, columnOffset and the sort's pass counter sit in other slots, x and y swap ebp and edi, the star loop keeps other values in registers
@@ -81,17 +79,11 @@ SHC_3BB0A8C1_0x004AF860 | 80.6% | 97.1% | 72.0% | MIX, RET - 156/157 instruction
 SHC_3BB0A8C1_0x004140B0 | 81.2% | 87.2% | 67.0% | MIX - 372/369 instructions, 17 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; tried: states 2 and 4 as one `||` arm (the original shares that block) 81.2 -> 74.0; int index local for the state-0 table read (head then matches) 77.6; arms of the blend test swapped 74.9; status note: Register allocation differs
 
 
-SHC_3BB0A8C1_0x004706E0 | 82.1% | 90.5% | 76.9% | MIX - 83/85 instructions, 2 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: The destination's right and bottom are stored in each branch; the original stores them once after both
-
 SHC_3BB0A8C1_0x00496F90 | 82.5% | 98.4% | 80.4% | ORDER - 63/63 instructions; declaration-order search over 2 run(s): no gain; status note: index/distance registers swapped in the loop
 
 SHC_3BB0A8C1_0x004C68D0 | 82.6% | 96.7% | 68.7% | MIX, RET - 153/153 instructions, 8 of mismatched kind, a run is duplicated on one side only; declaration-order search over 1 run(s): no gain; status note: mission defs in head; idiv reg
 
-SHC_3BB0A8C1_0x00524CA0 | 82.6% | 95.8% | 81.9% | MIX, RET - 110/103 instructions, 9 of mismatched kind, a run is duplicated on one side only; status note: the unit loop is top-tested now; the original keeps the first guard's FALSE epilogue inline (jne over it) where ours shares the one after the loop, which tail merging keeps in every guard spelling tried (split ifs, one combined ||, an else-if chain with empty arms)
-
 SHC_3BB0A8C1_0x0052A7D0 | 83.7% | 97.7% | 75.5% | MIX - 308/306 instructions, 6 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 3 run(s): no gain; status note: Asm differs: in the aggressive-stance scan the slot address and the tribe offset are hoisted differently (round-4 search: 50 variants, best quick_diff 0.8795); seeing getUnitIDForIndexInTribe in the same unit makes it worse (0.72)
-
-SHC_3BB0A8C1_0x004BFE20 | 84.0% | 93.5% | 80.0% | MIX - 89/80 instructions, 11 of mismatched kind, a run is duplicated on one side only; status note: we tail-merge the 0x13 arm into the identical 0x25 tail, the original keeps its own call sequence; break/if forms and case order score lower
 
 SHC_3BB0A8C1_0x00544750 | 84.2% | 93.4% | 76.6% | MIX, RET - 259/256 instructions, 7 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; status note: register allocation differs: the original keeps the owner in ebp and reloads the slot ID from memory; ours keeps the slot ID in ebp
 
@@ -115,8 +107,6 @@ SHC_3BB0A8C1_0x00504F10 | 87.0% | 98.5% | 81.8% | MIX - 1303/1311 instructions, 
 
 SHC_3BB0A8C1_0x00527330 | 88.0% | 97.6% | 86.8% | MIX - 82/82 instructions, 4 of mismatched kind, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: written `<= 0` the unit-state chain matches instruction for instruction, but the changed branch weights rank _tribeUnitIndex (key 94) above _tribeID (92) and swap edi/ebx, so `< 1` stays (`cmp edx, 1; jl` for `test edx, edx; jle`); the time check's int copy is coloured eax where the original keeps the short in eax and the int in ecx
 
-SHC_3BB0A8C1_0x004DD350 | 88.6% | 100.0% | 80.5% | ALLOCATION, RET - 294/294 instructions; declaration-order search over 2 run(s): no gain; status note: same instructions as the original; the inline briefing x/y loads are round-robin temps, so scratch registers from the objectives offset (edx vs ecx) to the final render are one step off
-
 SHC_3BB0A8C1_0x004BDE40 | 88.7% | 99.0% | 74.3% | ALLOCATION - 390/390 instructions, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: goods-score switches: the *5 arm shares the default's store in the original, ours shares the *50 one (temp registers alternate); no case order changes it
 
 SHC_3BB0A8C1_0x004A4470 | 88.8% | 99.4% | 66.3% | MIX - 258/257 instructions, 3 of mismatched kind; declaration-order search over 1 run(s): no gain; status note: first pass: PathConnectionLayer test is cmp word mem,0 (original movsx+test), so direction takes ecx instead of edx
@@ -133,13 +123,7 @@ SHC_3BB0A8C1_0x0047FD50 | 90.1% | 98.9% | 89.7% | ORDER - 180/180 instructions; 
 
 SHC_3BB0A8C1_0x00407190 | 90.9% | 99.8% | 84.0% | MIX - 1124/1121 instructions, 3 of mismatched kind, a run is duplicated on one side only; declaration-order search over 6 run(s): no gain; status note: brazier building load: the original keeps building short (movzx ecx; test cx, cx; movsx ecx, cx), ours as int loads with movsx and swaps tile/building registers, but the short form costs the round-robin pick that keeps the brazier height arms apart; mov eax, edi / mov edi, ebx shuffle in the two debris loops; register rotation in the gate-house loop
 
-SHC_3BB0A8C1_0x0045B4A0 | 91.0% | 97.2% | 85.9% | MIX - 146/144 instructions, 4 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: The campground x is loaded into ecx before the vclock store where the original loads it into eax after pushing the terrain height; seven orders and spellings of the x/y reads are no better
-
-SHC_3BB0A8C1_0x004E7810 | 90.6% | 99.3% | 83.5% | MIX - 762/760 instructions, 2 of mismatched kind, a run is duplicated on one side only; declaration-order search gained raw 90.6 -> 90.7 but normalized 83.5 -> 83.4, not kept; status note: the health-bar arms share one more push before the call than the original (it pushes barX in each arm); unit owner is loaded above the lord test in the original; rest is register naming
-
 SHC_3BB0A8C1_0x00477EE0 | 91.2% | 97.2% | 90.6% | MIX - 316/332 instructions, 16 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 3 run(s): no gain; status note: heavy stack reorder mismatch, logic should be sound; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
-
-SHC_3BB0A8C1_0x0052B860 | 91.2% | 97.8% | 89.3% | MIX - 93/89 instructions, 4 of mismatched kind, a run is duplicated on one side only; status note: Reimplemented; the original keeps two identical markTribeAsAnimalTribe arms (tribe types 17 and 18) that MSVC merges here whether both go through MACRO_CALL_MEMBER or both are direct calls; only one direct plus one resolver call keeps them apart (quick_diff 1.0), which bypasses the resolver, so it is not used
 
 SHC_3BB0A8C1_0x004DE300 | 91.4% | 99.7% | 49.9% | MIX - 1129/1131 instructions, 2 of mismatched kind; status note: warchest and extreme loops: the original hoists the Pos[i][1] load above the -1200 test into both arms (edx); ours loads it in each arm; register allocation
 
@@ -171,21 +155,13 @@ SHC_3BB0A8C1_0x0049DDC0 | 94.0% | 100.0% | 92.1% | 184/184 instructions; tried (
 
 SHC_3BB0A8C1_0x00521EB0 | 94.1% | 94.1% | 93.8% | ORDER - 17/17 instructions; documented dead end in msvc-backend.md (pop esi before the last call); status note: Reimplemented, asm differs
 
-SHC_3BB0A8C1_0x00504A30 | 94.2% | 96.6% | 87.5% | MIX - 298/298 instructions, 2 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: Asm differs: ebp is saved at a different point and the bounds checks are scheduled differently
-
 SHC_3BB0A8C1_0x00518380 | 94.5% | 99.8% | 81.8% | MIX - 314/313 instructions, 1 of mismatched kind; declaration-order search over 2 run(s): no gain; status note: the original keeps the sort index in edi and the next tribe ID in ebp (ours swaps the two) and loads tribeSizeSumLimit into esi before the last loop (ours compares against its stack slot)
 
 SHC_3BB0A8C1_0x00523A30 | 94.7% | 99.8% | 86.2% | MIX - 251/250 instructions, 1 of mismatched kind; tried (quick): owner == currentPlayerSlotID operand order (worse); declaration-order search over 4 run(s): no gain; status note: Asm differs: this now lives in a stack slot (frame 8 as in the original) and the building and pitch IDs are widened before their tests; left: the slots of this and the unit index are swapped, the original also reloads this in the loop preheader (the allocator's own split of a spilled this, which a local cannot reproduce), the owner compare has its operands the other way round and the flag-frame sum adds the index before y (no order of the four terms changes it)
 
-SHC_3BB0A8C1_0x005371F0 | 94.7% | 99.1% | 87.1% | MIX, RET - 349/349 instructions, 6 of mismatched kind, a run is duplicated on one side only; tried: _checkY before _checkX in the four neighbour loops (identical code); the original loads y into ecx and adds with lea; declaration-order search over 6 run(s): no gain; status note: Asm differs
-
-SHC_3BB0A8C1_0x00470040 | 94.9% | 97.9% | 74.4% | MIX - 389/389 instructions, 4 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 2 run(s): no gain; status note: Not register allocation only (frame and instruction count now equal, 389/389). Left: in the two menu-bar arms the original loads the window's top into edi ahead of the stores and adds it into the screen height's register; ours loads it late into ecx
-
 SHC_3BB0A8C1_0x004D76A0 | 95.1% | 99.7% | 82.3% | MIX - 785/784 instructions, 1 of mismatched kind; tried (quick): column + border + 6 operand order (identical code); declaration-order search over 2 run(s): no gain; status note: The invasion timer's event loop: the original keeps the event count in edi, the event index in ebx and i in edx; ours keeps the count in ebx, i in edi and the event index in eax (loop bound local, reused counter, a guard, the type in a local: no change). Three lea with base and index swapped ([eax + ebx + 6] for column + width + 6; operand order does not move them)
 
 SHC_3BB0A8C1_0x004692E0 | 95.2% | 99.3% | 91.5% | MIX - 135/135 instructions, 2 of mismatched kind; declaration-order search over 2 run(s): no gain; status note: One instruction: the original reads the stripe index as a sign-extended byte (movsx edi, byte ptr [esp + 0x10])
-
-SHC_3BB0A8C1_0x0043A9F0 | 95.5% | 99.2% | 86.3% | ALLOCATION - 376/376 instructions; declaration-order search over 6 run(s): no gain; status note: Register allocation: one fewer round-robin temp before the non-quarry text block (RegAssign cursor), lea ecx scheduled after push edx
 
 SHC_3BB0A8C1_0x0044BCE0 | 95.5% | 100.0% | 86.4% | ALLOCATION - 497/497 instructions, a run is duplicated on one side only; declaration-order search over 2 run(s): no gain; status note: The insert position defaults to sortedCount and a separate index searches, which gives the original's two append copies and its jne on the found path without a goto; the forced ambient event is read back through a volatile read where the original reloads it from its stack slot (94.5 -> 96.9); remaining: the search index and the shift index trade eax/ecx (colouring key 176 against 168 in OrderGlobregs, the original serves the shift index first); a function-level search index and a volatile condition read measure no better
 
@@ -205,8 +181,6 @@ SHC_3BB0A8C1_0x0047D6A0 | 97.2% | 99.4% | 94.2% | MIX - 262/263 instructions, 3 
 SHC_3BB0A8C1_0x004B9C00 | 97.4% | 98.8% | 91.1% | MIX - 81/81 instructions, 2 of mismatched kind (add/lea); tried: no event pointer 53.1 (quick), pointer to the whole event 96.3, `button - 128` local first 80.3, compare swapped 97.5; a reference, an event pointer then a field pointer, `&(events + id)->`, a non-const pointer assigned apart, the maximum declared first, an eventID local: identical code; status note: One instruction differs: the current event's address is formed with add where the original has lea, which moves the jump table's targets by a byte
 
 SHC_3BB0A8C1_0x004DCC90 | 98.2% | 99.3% | 86.2% | MIX - 227/228 instructions, 3 of mismatched kind (the second imul); tried: current/next field pointers 49.9 (quick, 234 instructions); `row = rows` with row[1] against row[0] gives the copy (227/227) but with the row in edx and the loop pointer in esi, the reverse of the original: 78.9, and the same with the copy loop through row, a non-const row, or the loops swapped between row and rows; status note: The original computes the mission's row once and copies it into the loop pointer (mov edx, esi); ours computes the loop base a second time (strength reduction distributes the row index). Through a row pointer the unrolled loop anchors on the next row instead
-
-SHC_3BB0A8C1_0x004DFB90 | 98.4% | 99.4% | 82.8% | MIX - 1051/1052 instructions, 3 of mismatched kind (call sharing in the custom games filter block); tried: else arm x before y 98.5 (quick), else y inline 98.6, both y inline 98.6, custom y before the language branch 96.7, the condition inverted (plain arm first) 98.7; custom y inline: identical code; status note: The custom games filter block (DAT_00ed27a0 == 0x1f): the original keeps x in ecx and reads the height into eax between the pushes, shares the last call from push 0x11 on and hoists only the width load and two pushes; ours hoists the whole argument run and has x in eax for the last call (1052 against 1051 instructions)
 
 SHC_3BB0A8C1_0x004C62C0 | 98.5% | 100.0% | 87.7% | ORDER - 298/298 instructions, kind identical; tried: both hintRevealed halves as int stores, the upper half as an int store, the upper half read into a local first (at the restore, before the jester restore, before the slot loop), the slot store after the lower half: identical code; both halves ahead of the slot write: worse; status note: Asm differs: the playerSlotID restore takes eax and is scheduled ahead of the hintRevealed[4..7] store, the original loads hintRevealed[4..7] into eax first and the slot ID into ecx; restore statement orders measured, none moves it
 
