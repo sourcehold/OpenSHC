@@ -3739,3 +3739,56 @@ The per-block arithmetic gives the gap to close from W2: `_tribeID` needs 9 more
 - one value fewer in the call block;
 - one more value used in the remove arm (`_tribeID` gains 16, `this` 8, the index loses 4);
 - one more value used in the tribe-id compare block.
+
+## Which value is which candidate (`color_probe.py --uses`, `tuple_dump.py --lines`)
+
+`reg_scores.py` and `color_probe.py` name a candidate only when it has a symbol name, so most of a large function's
+candidates print as `tmp` and the rest as a mangled global or a constant. `color_probe.py FILE --name FUNC --uses`
+ties each of them to the instructions and source lines that use it. When `Spillcosts` finishes for the first
+time, it runs `tuple_dump.py`'s walker over the whole tuple stream. It then prints one line per candidate in
+colouring order:
+
+    id   key  reg       name                       | lines        | first uses
+    2b0  272  ebp       DAT_CurrentUnitSlotID@Open | 445-446,448,469,474,488-489,507,510,513,516 | ...
+     14 -195  -/edx     owner                      | 50-51,516,583,588,609 | _movsxw c14(owner), dword ptr ...
+
+`reg` is the register from the first colouring round, then `/` and the last one it got if a re-split round changed
+it. `--uses-full` adds the whole stream, with each candidate operand written as `c<id>(name)` and each tuple's line.
+`--uses-from SAVED.txt` prints the report again from a saved probe output without compiling.
+
+How the operands are matched:
+
+- **Register operand.** Its symbol (`[opr+0x1c]`) is the candidate record itself, the `_GlobregHash` entry whose
+  `+0x44` is the id. That is why `tuple_dump.py` prints most enregistered values as `t0`: the record has no
+  temp number at its `+0x1c`.
+- **Local or global operand.** Its symbol (`[opr+0x18]`) is the candidate's symbol (the record's `+0`). A
+  global's candidate is named after that symbol, for example `DAT_PathFindingState` for the `ALG_ResultX` field.
+  Each distinct field read gets its own candidate.
+- **Source line.** A tuple's line is the word at `+0x14` plus the Function's `+0x44`. That sum is a *virtual*
+  line, and `LinVirtualToPhysicalExtended` (`0x10b03ff0`) maps it to a physical one. The mapping uses a list of
+  `{next, prev, vfirst, vlast, pfirst, file}` ranges whose current node is at `0x10d0eee8` and whose head is at
+  `0x10d0eeec`. The dump prints the ranges near the function as `LIN` lines. `tuple_dump.py --lines` puts the
+  same line on every tuple. Lines in the function's own file print bare; others print as `file:line`, for example
+  through a unit wrapper.
+
+Checked on two functions:
+
+- **findBuildingAccessPoint.** In the pointer-free form (every access through
+  `DAT_BuildingsState.buildings[buildingID]`), the first round goes:
+  - `c47`, key 84: not a temporary but the global `DAT_BuildingsState.DAT_TempXOffset` (read at the three
+    tile sums). It takes ebp; the original reads it from memory every time.
+  - `c18`, key 75: `buildingID*0x32c`, used at the top and in the terrain-height test. It is spilled in the first
+    round and only gets eax later; the original keeps exactly this value in ebx through the loop.
+
+  So the form needs `c18` above `c47`: 10 more for the offset or 10 less for the global. In the committed form
+  `building` (`c17`, key 131, edi) is that value plus the array base, which is why the original's base-free
+  `[ebx+G]` addressing does not appear.
+- **UpdateSiegeTower.** The status note's "owner" is the named local `owner` (`c14`). It is not one of the
+  temporaries. Its key is -195 in the first round, because it is live across almost the whole function and used
+  at only six lines. So it is coloured only as re-split pieces:
+  - in round 6 the piece at lines 50-51 (key 27, legal edx/ebp/edi) takes edx, because ebp still costs 3500 as
+    an unused callee-saved register;
+  - in round 8 the slot-ID piece `c321` (line 50; key 19, legal ebp only) gets ebp.
+
+  The original has the slot ID in edx and `owner` in ebp at the top. Its slot piece must therefore have been
+  coloured before the owner piece, which then took the next legal register.

@@ -1,7 +1,12 @@
 """Dump every global register candidate at each stage of c2's `Color`, for one function.
 
 usage: color_probe.py FILE.cpp --name FUNC [--shift N] [--watch ID] [--spill]
+       color_probe.py FILE.cpp --name FUNC --uses | --uses-full
+       color_probe.py --uses-from SAVED.txt [--uses-full]
        color_probe.py --compare A.txt B.txt
+
+--uses ties every candidate, temporaries included, to the instructions and source lines that use it
+(msvc-backend.md, "Which value is which candidate"); --uses-full adds the whole tuple stream.
 
 Built to explain why one function compiles differently when only the TU's symbol count changes
 (msvc-backend.md, "The TU symbol count decides some register choices"): run it on the committed
@@ -59,9 +64,9 @@ STAGES = [
 # one candidate per G line; run with $$>< so the whole walk is one command. $t9 = stage number
 DUMP = (r'r $t1=0' '\n'
         r'.while (@$t1 < 0x400) { r $t2=poi(' + GLOBREG_HASH + r'+@$t1*4); .while (@$t2 != 0) { '
-        r'.printf "G %x num=%x id=%x key=%d c24=%x c28=%x c2c=%x c40=%d c38=%x f4=%x ", @$t9, poi(@$t2+0x1c), '
+        r'.printf "G %x num=%x id=%x key=%d c24=%x c28=%x c2c=%x c40=%d c38=%x f4=%x sym=%x at=%x ", @$t9, poi(@$t2+0x1c), '
         r'poi(@$t2+0x44), poi(@$t2+0xc), poi(@$t2+0x24), poi(@$t2+0x28), poi(@$t2+0x2c), poi(@$t2+0x40), '
-        r'poi(@$t2+0x38), poi(@$t2+4); .if (poi(@$t2+0x20) != 0) { r $t3=poi(poi(@$t2+0x20)); .while (@$t3 != 0) '
+        r'poi(@$t2+0x38), poi(@$t2+4), poi(@$t2), @$t2; .if (poi(@$t2+0x20) != 0) { r $t3=poi(poi(@$t2+0x20)); .while (@$t3 != 0) '
         r'{ .printf "L%x:%x:%x ", poi(@$t3), poi(@$t3+4), poi(@$t3+8); r $t3=poi(@$t3+0xc) } }; r $t4=poi(@$t2); '
         r'.if (@$t4 != 0) { .if (by(@$t4+4) == 0xd) { .printf "V=%x ", poi(poi(@$t4+0x28)+0x18) } }; '
         r'.if (@$t4 != 0) { .if (poi(@$t4) != 0) { .if (poi(poi(@$t4)+4) != 0) { .printf "N=%ma", '
@@ -77,10 +82,18 @@ def one(label, reg):
             ', poi(@$t2+0x1c), poi(@$t2+0x44), poi(@$t2+0xc), poi(@$t2+0x40); gc"')
 
 
-def breakpoints(dump_path, watch, spill=False):
+def breakpoints(dump_path, watch, spill=False, uses=None):
     dp = str(dump_path).replace('\\', '/')
     bps = [(a, '"r $t9=0n%d; .printf ' % n + EQ + 'CK %d cls=%%x' % n + NL + EQ + ', @ebx; $$><' + dp + '; gc"')
            for a, n in STAGES]
+    if uses is not None:
+        # the first time Spillcosts is done: the whole tuple stream (tuple_dump.py's walker) with the raw
+        # symbol record behind every register operand, so temporaries can be tied to their candidates.
+        # $t15 = the Function (set by the gate), $t16 = done
+        up = str(uses).replace('\\', '/')
+        a, n = STAGES[4]
+        bps[4] = (a, '"r $t9=0n%d; .printf ' % n + EQ + 'CK %d cls=%%x' % n + NL + EQ + ', @ebx; $$><' + dp +
+                  '; .if (@$t16 == 0) { r $t16=1; $$>a<' + up + ' @$t15 uses }; gc"')
     bps += [
         ('0x10b0d350', one('SERVE', '@ebp')),
         ('0x10b0d37e', one('SOD', '@ebp')),
@@ -125,17 +138,22 @@ def breakpoints(dump_path, watch, spill=False):
     return bps
 
 
-KEEP = re.compile(r'^(FOUND|CK|G |R blk|A id|B id|S id|SERVE|SOD|CPR|HCU|COLORENTRY|FV|FK|FOLD|SPILL|SUBST|WATCH|FLAGW|Evaluate|eip=|'
+KEEP = re.compile(r'^(LIN |PHASE|BLK|PRED|SUCC|TUP|OPR|REG |BASE |INDEX |SYM |SOFF |LAB |RAW |ENDPHASE|FOUND|CK|G |R blk|A id|B id|S id|SERVE|SOD|CPR|HCU|COLORENTRY|FV|FK|FOLD|SPILL|SUBST|WATCH|FLAGW|Evaluate|eip=|'
                   r'[0-9a-f]{8} [0-9a-f]{8} )')
 
 
-def probe(src, name, shift, watch, spill=False):
+def probe(src, name, shift, watch, spill=False, uses=False):
     tag = 'color-%s-%s-%d' % (os.path.basename(src)[:-4], name, shift)
     dump = out / (tag + '.dump')
     dump.write_text(c2base.rebase(DUMP))
-    bps = breakpoints(dump, watch, spill)
+    upath = None
+    if uses:
+        import tuple_dump
+        upath = out / (tag + '.uses')
+        upath.write_text(c2base.rebase('\r\n'.join(tuple_dump.dump_script()) + '\r\n'))
+    bps = breakpoints(dump, watch, spill, upath)
     n = len(bps)
-    gate = ('r $t7=poi(poi(@eax)+4); ' + name_test(name) + '; .if (@$t6 != 0) { .printf ' + EQ + 'FOUND' + NL +
+    gate = ('r $t15=@eax; r $t16=0; r $t7=poi(poi(@eax)+4); ' + name_test(name) + '; .if (@$t6 != 0) { .printf ' + EQ + 'FOUND' + NL +
             EQ + '; be 1-%d } .else { bd 1-%d }' % (n, n))
     lines = ['sxe ld:c2', 'g']
     lines += ['bp%d %s %s' % (i, a, c) for i, (a, c) in enumerate(bps, 1)]
@@ -225,10 +243,145 @@ def compare(pa, pb):
         print('%-7s A: %s\n        B: %s' % (kind, ' '.join(la), ' '.join(lb)))
 
 
+def uses_report(txt, full):
+    """--uses: tie every candidate to the tuples that name it. The candidates are the G lines of the
+    first stage-4 checkpoint, the tuples the PHASE uses dump taken at the same moment. A register
+    operand's symbol (+0x1c) is the candidate record itself (at=), a local or global operand's symbol
+    (+0x18) the candidate's symbol (sym=, the record's +0). Prints one line per candidate in colouring order (key, the
+    register the first round gave it, the source lines and the first tuples that use it), and with
+    --uses-full the whole stream with each candidate operand written as c<id>(name)."""
+    import tuple_dump
+    lines = txt.splitlines()
+    try:
+        i0 = next(i for i, l in enumerate(lines) if l.startswith('PHASE uses'))
+        i1 = next(i for i in range(i0, len(lines)) if lines[i].startswith('ENDPHASE'))
+    except StopIteration:
+        print('no tuple dump - Spillcosts never finished for this function')
+        return
+    # the G lines just before the tuple dump are the stage-4 candidates
+    cands, j = {}, i0 - 1
+    while j >= 0 and lines[j].startswith('G '):
+        d = dict(re.findall(r'(\w+)=(\S+)', lines[j]))
+        # a register operand names the candidate record itself, a local or global operand its symbol
+        for k in ('at', 'sym'):
+            if k in d:
+                cands[int(d[k], 16)] = d
+        j -= 1
+    # the register each candidate got in the first colouring round, and the last one it got
+    first_reg, last_reg = {}, {}
+    serving, first_round = None, True
+    for l in lines:
+        if l.startswith('CK 7'):
+            first_round = False
+        if l.startswith('COLORENTRY') and last_reg:     # (it prints for every function before ours)
+            break
+        m = re.match(r'SERVE num=\w+ id=(\w+)', l)
+        if m:
+            serving = m.group(1)
+        m = re.match(r'CPRDONE id=(\w+) reg=(\w+)', l)
+        if m and m.group(1) == serving:
+            reg = REGS.get(int(m.group(2), 16), m.group(2))
+            if first_round:
+                first_reg.setdefault(serving, reg)
+            last_reg[serving] = reg
+    data = tuple_dump.parse('\n'.join(lines[i0:i1 + 1]))
+    blocks = data.get('uses', [])
+
+    def cand_of(which, raw):
+        # a symbol may stand for the one it aliases (+8); a candidate record's +8 is not an alias
+        for sym in (raw if which == 'S' else raw[:1]):
+            if sym in cands:
+                return cands[sym]
+        return None
+
+    def nm(d):
+        return d.get('N') or ('=' + d['V'] if 'V' in d else d.get('G', 'tmp'))
+
+    def label(d):
+        return nm(d) if 'V' in d else 'c%s(%s)' % (d['id'], nm(d))
+
+    # the function's own file (the one most tuples come from) prints bare line numbers; a unit
+    # wrapper or an inlined header function shows its file
+    files = collections.Counter()
+    for blk in blocks:
+        for t in blk[5]:
+            sl = tuple_dump.source_line(t[0])
+            if sl:
+                files[sl[0]] += 1
+    main_file = files.most_common(1)[0][0] if files else None
+
+    def where(t):
+        sl = tuple_dump.source_line(t[0])
+        if sl is None:
+            return '?'
+        f, ln = sl
+        return str(ln) if f == main_file else '%s:%d' % (os.path.basename(f), ln)
+
+    uses = collections.defaultdict(list)          # id -> [(line, tuple)]
+    for blk in blocks:
+        for t in blk[5]:
+            for o in t[7] + t[8]:
+                for which, attr in (('R', 'reg'), ('B', 'base'), ('I', 'index'), ('S', None)):
+                    if which not in o.raw:
+                        continue
+                    d = cand_of(which, o.raw[which])
+                    if d is None:
+                        continue
+                    uses[id(d)].append((where(t), t))
+                    if attr:
+                        setattr(o, attr, label(d))
+                    else:
+                        if o.sym and 'N' not in d and 'V' not in d:
+                            d['G'] = o.sym          # a global's candidate: name it by its symbol
+                        o.sym = label(d)
+    r = tuple_dump.Renderer()
+    rendered = {}
+    for blk in blocks:
+        for t in blk[5]:
+            one = r.render([(blk[0], blk[1], blk[2], [], [], [t])])
+            rendered[t[0]] = one[-1].strip() if len(one) > 1 else ''
+    def ranges(lns):
+        nums = sorted(int(x) for x in lns if x.isdigit())
+        out_, i = [], 0
+        while i < len(nums):
+            j = i
+            while j + 1 < len(nums) and nums[j + 1] <= nums[j] + 1:
+                j += 1
+            out_.append(str(nums[i]) if i == j else '%d-%d' % (nums[i], nums[j]))
+            i = j + 1
+        return out_ + sorted(x for x in lns if not x.isdigit())
+
+    print('candidates at Spillcosts, in colouring order: id key reg (first round/last) name | lines | first uses')
+    for d in sorted({id(d): d for d in cands.values()}.values(), key=lambda d: (-int(d['key']), int(d['id'], 16))):
+        u = uses.get(id(d), [])
+        lns = ranges(set(ln for ln, _t in u))
+        seen, ins = set(), []
+        for _ln, t in u:
+            if t[0] not in seen and len(ins) < 3:
+                seen.add(t[0])
+                ins.append(rendered.get(t[0], '?'))
+        fr, lr = first_reg.get(d['id'], '-'), last_reg.get(d['id'], '-')
+        print('%5s %5s %-9s %-26s | %s | %s' % (d['id'], d['key'], fr if fr == lr else fr + '/' + lr,
+                                                nm(d)[:26],
+                                                ','.join(map(str, lns)) or '-', ' ; '.join(ins)))
+    if full:
+        print('')
+        for blk in blocks:
+            print('BLK %d' % blk[2])
+            for t in blk[5]:
+                txt_ = rendered.get(t[0], '')
+                if txt_:
+                    print('  %5s  %s' % (where(t), txt_))
+
+
 def main():
     if '--compare' in sys.argv:
         i = sys.argv.index('--compare')
         compare(sys.argv[i + 1], sys.argv[i + 2])
+        return
+    if '--uses-from' in sys.argv:
+        # the report again from a saved probe output, no compile
+        uses_report(open(sys.argv[sys.argv.index('--uses-from') + 1]).read(), '--uses-full' in sys.argv)
         return
     if '--name' not in sys.argv:
         sys.exit(__doc__)
@@ -236,8 +389,12 @@ def main():
     name = sys.argv[sys.argv.index('--name') + 1]
     shift = int(sys.argv[sys.argv.index('--shift') + 1]) if '--shift' in sys.argv else 0
     watch = sys.argv[sys.argv.index('--watch') + 1] if '--watch' in sys.argv else None
-    txt, path = probe(src, name, shift, watch, '--spill' in sys.argv)
-    print(txt)
+    uses = '--uses' in sys.argv or '--uses-full' in sys.argv
+    txt, path = probe(src, name, shift, watch, '--spill' in sys.argv, uses)
+    if uses:
+        uses_report(txt, '--uses-full' in sys.argv)
+    else:
+        print(txt)
     print('saved to ' + str(path))
 
 
