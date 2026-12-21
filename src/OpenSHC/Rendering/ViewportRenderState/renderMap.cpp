@@ -559,7 +559,16 @@ namespace Rendering {
                                 DAT_TileMapState.WallGFXLayer[layerTileIndex]++;
                             }
                             INT_00ed314c = (uint)DAT_TileMapState.WallGFXLayer[layerTileIndex];
-                            if ((byteValueUnk & 7) != 0) {
+                            // the marsh-frame arm first, as the original lays it out
+                            if ((byteValueUnk & 7) == 0) {
+                                if (511 < INT_00ed314c) {
+                                    DAT_TileMapState.WallGFXLayer[layerTileIndex] = 0;
+                                    INT_00ed314c = 0;
+                                }
+                                DAT_GmImageAddressToBeRendered
+                                    = (int)(char)DAT_MapRenderDefinedData.marshFrameOffsetsA[INT_00ed314c]
+                                    + (uint)DAT_TileMapState.GfxLayer[layerTileIndex];
+                            } else {
                                 if (lowBitsUnk == 1) {
                                     if (INT_00ed314c >= 511) {
                                         DAT_TileMapState.WallGFXLayer[layerTileIndex] = 0;
@@ -585,14 +594,6 @@ namespace Rendering {
                                 }
                                 DAT_GmImageAddressToBeRendered
                                     = (int)(char)byteValueUnk + (uint)DAT_TileMapState.GfxLayer[layerTileIndex];
-                            } else {
-                                if (511 < INT_00ed314c) {
-                                    DAT_TileMapState.WallGFXLayer[layerTileIndex] = 0;
-                                    INT_00ed314c = 0;
-                                }
-                                DAT_GmImageAddressToBeRendered
-                                    = (int)(char)DAT_MapRenderDefinedData.marshFrameOffsetsA[INT_00ed314c]
-                                    + (uint)DAT_TileMapState.GfxLayer[layerTileIndex];
                             }
                         } else {
                             idUnk = (uint)DAT_TileMapState.HeightLayer[layerTileIndex];
