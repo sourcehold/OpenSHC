@@ -18,6 +18,7 @@
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MiniMapDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_MiniMapPlayerColorColorsFrom1.hpp"
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
@@ -354,8 +355,12 @@ namespace UI {
                             case Map::Units::UT_S_SHIELD:
                             case Map::Units::UT_S_BALLISTA:
                             case Map::Units::UT_S_FBALLISTA:
-                                color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
-                                        .PlayerSlotUnitColor[colorPlayer]][this->blinkFrame][isRGB565];
+                                // the original reads the siege colours through its own global at
+                                // PlayerColorColors[1], indexed from colour 1: as a member of
+                                // DAT_MiniMapDefinedData the - 8 folds into the table address
+                                color = DAT_MiniMapPlayerColorColorsFrom1[DAT_BlendingDefinedData
+                                                                              .PlayerSlotUnitColor[colorPlayer]
+                                    - 1][this->blinkFrame][isRGB565];
                                 break;
                             default:
                                 color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
