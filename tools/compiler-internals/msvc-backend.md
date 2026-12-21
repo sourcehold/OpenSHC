@@ -3812,6 +3812,33 @@ such a store relative to a test decides the issue order (`placeTree`, `processEn
 Conversely a store through a `byte&` keeps it ahead of a following read-modify-write on another layer
 (`useTerrainHeightBrush`).
 
+### The scheduler runs after the last phase a dump can show: `sched_probe.py`
+
+`tuple_dump.py --at preencode` still shows a block in IL (source) order. The order in the listing is made
+after it, inside the encoding phase, so an order difference is never visible in a phase dump.
+`sched_probe.py FILE.cpp --name FUNC` reads the scheduler's own graph instead: at the end of
+`SchComputeStaticPriority` it walks the node list at `[0x10d0fb88]` (node: `+0x1c` tuple, `+0x2c` priority,
+`+0x38` height, `+0x40` flags, `+0x0c` successor edges; edge: `+0x0c` target, `+0x14` latency) and at
+`0x10c723c8` in `SchSelectInstrs` it logs each node as it is issued. Per reordered block it prints every
+instruction with its IL position, the position it was issued at, priority, height, and the instructions it
+had to wait for, each marked `reg`, `mem`, `stack/call` or `flags`.
+
+What the first cases showed:
+
+| function | what differs | the edge behind it | source-reachable |
+| --- | --- | --- | --- |
+| `UpdateTower2` (99.4 -> 100) | ours issues the `x` load before the `animationFrame = 0` store | the load waits for the `displayOwnerFlag` store, which goes through an `int*`, but not for the plain member store after it | yes: the member store through an `int*` local too |
+| `processEntityDamageToBuildingCollateral` | ours issues the height store before the `y` load and the pushes | `mem` edge from the store through `byte& height` to the load of the address-taken `y` | partly: a direct store removes the edge, but then the `y` load (height 8) also overtakes the `DefaultHeightLayer` load, which the original keeps first; open |
+| `createAnimal` | the original loads `x` and `y` before the `herdMaxSize` store, ours loads `x` after it | `reg ecx`: ours loads `x` into ecx, which the store still reads; the original uses eax | no: it follows from the register choice |
+| `playUnitSelectSpeech` | the original pops esi before the last call's pushes | ours: `_epop esi` waits for the call (`stack/call`); no source form found | open |
+
+Two rules follow. A `mem` edge from a store to a later load is the alias rule above, and the source decides
+it (pointer, reference or address-taken local against a plain member). A `reg` edge where the later
+instruction overwrites a register the earlier one still reads exists only because of the register
+assignment, and the scheduler runs after allocation: with another register the same source is issued in
+another order. An order difference of that kind is part of the register difference
+(`regmatch.py` lists such functions as `(order only)` once registers are folded), not a separate defect.
+
 ### Copy preferences go only to partners that are not coloured yet
 
 `InsertSplitPoints` (`0x10b13460`) fills `_UpdatePrefsBv` (`0x10d15088`) at `0x10b139b3` (candidate defined by a
