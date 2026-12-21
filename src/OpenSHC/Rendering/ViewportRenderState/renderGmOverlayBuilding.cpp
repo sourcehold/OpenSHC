@@ -603,7 +603,9 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1;
                     if ((image != 0) && (slot == 0)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        // the field, not image: the sum is then lea [image + first - 1] as in the original
+                        int const imageIndex = GMFirstPictureIndex[28]
+                            + DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -611,7 +613,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite3;
                     if ((image != 0) && (slot == 1)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex = GMFirstPictureIndex[28]
+                            + DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite3 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite3,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -619,7 +622,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage2;
                     if ((image != 0) && (slot == 2)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex
+                            = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage2 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraOverlayImage2,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -627,7 +631,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage6;
                     if ((image != 0) && (slot == 3)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex
+                            = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage6 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraOverlayImage6,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -635,7 +640,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite2;
                     if ((image != 0) && (slot == 4)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex = GMFirstPictureIndex[28]
+                            + DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite2 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite2,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -643,7 +649,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite4;
                     if ((image != 0) && (slot == 5)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex = GMFirstPictureIndex[28]
+                            + DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite4 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite4,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -651,7 +658,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage4;
                     if ((image != 0) && (slot == 6)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex
+                            = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage4 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraOverlayImage4,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -659,7 +667,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage9;
                     if ((image != 0) && (slot == 7)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex
+                            = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage9 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraOverlayImage9,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -667,7 +676,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1;
                     if ((image != 0) && (slot == 8)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex
+                            = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -675,7 +685,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3;
                     if ((image != 0) && (slot == 9)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex
+                            = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -683,7 +694,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage7;
                     if ((image != 0) && (slot == 10)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex
+                            = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage7 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraOverlayImage7,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -691,7 +703,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
                     if ((image != 0) && (slot == 11)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex
+                            = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].overlayImageID - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].overlayImageID,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -699,7 +712,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage5;
                     if ((image != 0) && (slot == 12)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex
+                            = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage5 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraOverlayImage5,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -707,7 +721,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage8;
                     if ((image != 0) && (slot == 13)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex
+                            = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage8 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].extraOverlayImage8,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -715,7 +730,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].flagSlot.overlayImage;
                     if ((image != 0) && (slot == 14)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex = GMFirstPictureIndex[28]
+                            + DAT_BuildingsState.buildings[tileIndex].flagSlot.overlayImage - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState.buildings[tileIndex].flagSlot.overlayImage,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
@@ -723,7 +739,8 @@ namespace Rendering {
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage10;
                     if ((image != 0) && (slot == 15)) {
-                        int const imageIndex = GMFirstPictureIndex[28] + image - 1;
+                        int const imageIndex
+                            = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage10 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS, image,
                             (xUnk - DAT_GMImageHeaders.imh[imageIndex].width / 2) + 15,
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
