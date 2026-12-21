@@ -142,27 +142,40 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    Global::PrintToDestination(wideTextBuffer, u__PIC__d__S__005a583c,
-                        this->helpTextBuffer[textMemIndex], this->graphicFileNames[this->helpTextBuffer[textMemIndex]]);
-                    ++textMemIndex;
+                    // the index in a local, written back by each position arm: the original keeps it in a
+                    // register through the print and the wcscat, with its own add and store in every arm
+                    int index = textMemIndex;
+                    Global::PrintToDestination(wideTextBuffer, u__PIC__d__S__005a583c, this->helpTextBuffer[index],
+                        this->graphicFileNames[this->helpTextBuffer[index]]);
+                    ++index;
                     Enums::HelpTextPicturePositionToken positionToken
-                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex];
+                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[index];
                     switch (positionToken) {
                     case Enums::HTPPT_LEFT:
                         wcscat(wideTextBuffer, u_LEFT__005a5494);
+                        textMemIndex = index + 2;
+                        textToRender.text = wideTextBuffer;
                         break;
                     case Enums::HTPPT_RIGHT:
                         wcscat(wideTextBuffer, u_RIGHT__005a5484);
+                        textMemIndex = index + 2;
+                        textToRender.text = wideTextBuffer;
                         break;
                     case Enums::HTPPT_CENTRE:
                         wcscat(wideTextBuffer, u_CENTRE__005a5474);
+                        textMemIndex = index + 2;
+                        textToRender.text = wideTextBuffer;
                         break;
                     case Enums::HTPPT_HERE:
                         wcscat(wideTextBuffer, u_HERE__005a5468);
+                        textMemIndex = index + 2;
+                        textToRender.text = wideTextBuffer;
+                        break;
+                    default:
+                        textMemIndex = index + 2;
+                        textToRender.text = wideTextBuffer;
                         break;
                     }
-                    textMemIndex += 2;
-                    textToRender.text = wideTextBuffer;
                     break;
                 }
                 ++imageCount;

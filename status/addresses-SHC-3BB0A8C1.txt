@@ -18759,7 +18759,7 @@ SHC_3BB0A8C1_0x0045F580 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F5B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0045FDC0 | 77.5% | Reimplemented, but heavy structural mismatch, seems functional
+SHC_3BB0A8C1_0x0045FDC0 | 81.6% | Reimplemented; the PIC debug view keeps the token index in a local and writes it back with +2 in every position arm (the original keeps it in a register there, with its own add and store per arm instead of one merged tail); remaining: heavy structural mismatch elsewhere, seems functional
 
 SHC_3BB0A8C1_0x0045FEC0 | 0.0% | Pending
 
