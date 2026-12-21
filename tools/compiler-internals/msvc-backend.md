@@ -1740,6 +1740,19 @@ The rule, then:
 - `UpdateFlag_1_2_4_Entity` (the frame check written four times, matching-tricks.md section 13) is the same lever.
 - This is a different wall from the siege-workshop trio above. There the zero loses the first-round *order*
   against `i` (key 94 against 258), so its benefit is never asked.
+- The duplicate does not have to be a tail. `loadOrSaveGame` (95.1 -> 99.5): the original keeps 16 in `ebp`
+  for two string capacity tests and one store; ours had a benefit of 1 (a piece that got `ebp` in the colour
+  round, `pressure_search --all` shows it as `ebp(k-10 b1)`, and still came out as immediates). Five stores,
+  one of them the 16, stood before an `if`/`else`. Written as the *tail* of both arms of the `if`/`else`
+  before them, c2 kept 16 in `ebp` but hoisted the stores above that branch (wrong place). Written at the
+  *head* of both arms of the `if (action == 9)` after them, c2 hoists them to between the `cmp` and its `jne`,
+  which is where the original has them. So stores that sit between a compare and its jump in the original are
+  a sign of statements written at the head of both arms.
+- A scan for candidates: in the reccmp diffs, pair each original-only line with the ours-only line at the
+  same place and count the pairs where the original's last operand is a register and ours an immediate. Of the
+  functions it lists, only `loadOrSaveGame` was this rule. Not this rule: `RenderStatusMenu_Army` (the zero
+  loses `ebx` to `firstGroupIcon`, key -13 against 60), `renderGmOverlayBuilding` (the zero is served last,
+  key -1078; moving `slot`'s initialisation to its loop changes nothing) and `processDamageToBuilding` (below).
 
 ## Two slot-layout leads that were not source defects
 

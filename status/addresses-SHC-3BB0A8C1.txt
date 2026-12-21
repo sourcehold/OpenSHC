@@ -37963,7 +37963,7 @@ SHC_3BB0A8C1_0x004EEF20 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004EF090 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004EF0D0 | 95.3% | orig spills y in loop 1
+SHC_3BB0A8C1_0x004EF0D0 | 95.3% | orig spills y in loop 1; in-unit 0.9965 (567/569): besides the slots, the original enters the wall loop with y = 0 in ebx stored to startY and jumps over the back edge's startY reload; for (y = startY;; y = startY) with a break, while (true) with the reload after the break, a goto into the loop and y = startY at the loop end all measure 0.80
 
 SHC_3BB0A8C1_0x004EF130 | 0.0% | Pending
 
@@ -45133,7 +45133,7 @@ SHC_3BB0A8C1_0x00516B73 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00516B74 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00516B80 | 90.6% | the gatehouse's sound call goes through a linker alias, so it keeps its own copy as in the original; left: the original holds the constant 1 in a register through the player statistics, and stack slots; destroyed is volatile
+SHC_3BB0A8C1_0x00516B80 | 90.6% | the gatehouse's sound call goes through a linker alias, so it keeps its own copy as in the original; left: the original holds the constant 1 in a register through the player statistics, and stack slots; destroyed is volatile; reading owner into its local before the rebuild-delay test (as the original loads it) gives the constant 1 in edx and 707/707 instructions, but owner then takes ebx and playerID eax, the reverse of the original (in-unit 0.9483 -> 0.8769, kind 0.9866 -> 0.9590), and the auto search toward owner=eax,playerID=ebx only finds a swap of the burned/weighted stores that leaves the original's store order
 
 SHC_3BB0A8C1_0x005176C8 | 0.0% | Pending
 
@@ -46967,7 +46967,7 @@ SHC_3BB0A8C1_0x005266F0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00526D50 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00526F00 | 98.4% | 98.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (counted: 96.8 in the current build, where the function is in no unit; was 90.3 there). The size test is written `< 1`: `this` and the unit index tie on their key (-61) and the compare against the index's 0 decides it the wrong way; without it they are -57 / -59 and get the original's edi / ebp; left: the test is cmp 1 / jl where the original compares the index's 0 (cmp bp / jle), and the original stores noneCommanded = TRUE (1 in ebx) before the size test, ours after it in the loop preheader
+SHC_3BB0A8C1_0x00526F00 | 98.4% | 98.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (counted: 96.8 in the current build, where the function is in no unit; was 90.3 there). The size test is written `< 1`: `this` and the unit index tie on their key (-61) and the compare against the index's 0 decides it the wrong way; without it they are -57 / -59 and get the original's edi / ebp; left: the test is cmp 1 / jl where the original compares the index's 0 (cmp bp / jle), and the original stores noneCommanded = TRUE (1 in ebx) before the size test, ours after it in the loop preheader; `<= 0` has the original's compare (kind 0.9919, delta 0) but this and the index swap edi/ebp (0.9024); the tie does not move with the TU symbol count (shift_sweep: no shift varies) and the auto search toward this=edi,index=ebp only returns `< 1`
 
 SHC_3BB0A8C1_0x005270F0 | 98.3% | Asm differs: this lives in a stack slot and is reloaded for both calls as in the original, and the tribe ID argument is read volatile so the loop head loads this before it as the original does; left is the loop-head padding (the original jumps over it, ours runs a nop)
 
