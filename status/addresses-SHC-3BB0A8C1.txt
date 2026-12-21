@@ -5389,7 +5389,7 @@ SHC_3BB0A8C1_0x004113C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00411480 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00411540 | 96.7% | size and layout match; left: the garrison scan builds centerY in the register of the half width (add eax, esi) in the original, ours in the register of y, and the tribeID/index spill order differs after it
+SHC_3BB0A8C1_0x00411540 | 96.8% | size and layout match; left: the garrison scan builds centerY in the register of the half width (add eax, esi) in the original, ours in the register of y, and the tribeID/index spill order differs after it
 
 SHC_3BB0A8C1_0x004116B0 | 0.0% | Pending
 

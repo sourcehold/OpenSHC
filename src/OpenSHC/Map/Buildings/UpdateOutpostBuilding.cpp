@@ -70,8 +70,8 @@ namespace Map {
             int const centerX = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + half;
             int const xEnd = centerX + Buildings::OPAP_RECRUIT_RADIUS;
             int const centerY = half + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y;
-            int const yStart = centerY - Buildings::OPAP_RECRUIT_RADIUS;
             int const yEnd = centerY + Buildings::OPAP_RECRUIT_RADIUS;
+            int const yStart = centerY - Buildings::OPAP_RECRUIT_RADIUS;
             for (int x = centerX - Buildings::OPAP_RECRUIT_RADIUS; x < xEnd; ++x) {
                 for (int y = yStart; y < yEnd; ++y) {
                     // Faithful to the original, which tests the map cell at (x, x) rather than (x, y)
