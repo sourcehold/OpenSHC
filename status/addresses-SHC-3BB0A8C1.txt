@@ -419,7 +419,7 @@ SHC_3BB0A8C1_0x00401400 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00401430 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00401460 | 100.0% | Reimplemented; the original keeps a constant 0 in ebp of its own (cmp reg, ebp for every zero test, mov [..], bp for the stores) and the count in ebx, ours shares the count's zero in edi and tests with test. Not reproduced standalone with a named zero constant, count per branch, an entity pointer, /O1, /Os, /Ox, /Ob2, /Oy- or /GL+LTCG
+SHC_3BB0A8C1_0x00401460 | 100.0% | Matches: the final unlink is written out in each arm (tail-merged again after allocation), which gives the constant 0 the benefit of 3 that CmdPostspill requires, so it keeps ebp of its own as in the original (msvc-backend.md, "A register that holds only a constant")
 
 SHC_3BB0A8C1_0x00401540 | 100.0% | Reimplemented
 
