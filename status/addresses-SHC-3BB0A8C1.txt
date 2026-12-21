@@ -46389,7 +46389,7 @@ SHC_3BB0A8C1_0x00521240 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00521280 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00521500 | 96.3% | Reimplemented; the original sign-extends the unit's tribe ID as it loads it, ours copies the short and extends it at the index (round-3 search: 24 generated forms plus 51 permutations, best quick_diff 0.9908)
+SHC_3BB0A8C1_0x00521500 | 96.3% | Reimplemented (counted: 88.3 since the unit's tribe ID is an int local read after the target speed, the original's single movsx load; size-exact: 544 bytes as the original (was 546), 162/162 instructions, delta 1 -> 0, kind 0.9908 -> 0.9753; the 96.3% source is kept in status/best-raw); left: the tribe ID and the target speed swap esi and edx, which moves the later loads with them (auto search toward unitTribeID=esi,targetSpeed=edx: nothing)
 
 SHC_3BB0A8C1_0x00521690 | 0.0% | Pending
 

@@ -23,8 +23,9 @@ namespace Map {
             if (DAT_UnitsState.units[unitID].movementStatus != 2) {
                 return;
             }
-            short const unitTribeID = DAT_UnitsState.units[unitID].tribeID;
             short const targetSpeed = this->tribes[DAT_UnitsState.units[targetUnitID].tribeID].minimumMovementSpeed;
+            // int, read after the target speed: the original sign-extends it as it loads it (one movsx)
+            int const unitTribeID = DAT_UnitsState.units[unitID].tribeID;
             int targetFactor = targetSpeed > 1 ? targetSpeed : 1;
             targetFactor *= 4;
             short const unitSpeed = this->tribes[unitTribeID].minimumMovementSpeed;
