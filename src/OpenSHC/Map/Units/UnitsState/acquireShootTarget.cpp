@@ -22,6 +22,17 @@
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
+// The original calls xyAreValid in another unit; this one has its body (its other members inline it), so the calls go
+// through another name for the function, which the linker resolves to it.
+namespace MatchAlias {
+namespace acquireShootTarget {
+    struct ViewportRenderState {
+        OpenSHC::WindowsHelper::Enums::BOOLEnum xyAreValid(uint x, uint y);
+    };
+}
+}
+#pragma comment(linker,                                                                                                    "/alternatename:?xyAreValid@ViewportRenderState@acquireShootTarget@MatchAlias@@QAEHII@Z=?xyAreValid@ViewportRenderState@Rendering@OpenSHC@@QAEHII@Z")
+
 namespace OpenSHC {
 namespace Map {
     namespace Units {
@@ -209,7 +220,7 @@ namespace Map {
                 short _wallY = this->units[unitID].attackAtTileY;
                 short _wallX = this->units[unitID].attackAtTileX;
                 int _wallTile = DAT_ViewportRenderState.translationMatrix[_wallY].addXgetTile + _wallX;
-                BOOLEnum _tileIsValid = DAT_ViewportRenderState.xyAreValid(_wallX, (_wallY));
+                BOOLEnum _tileIsValid = reinterpret_cast<MatchAlias::acquireShootTarget::ViewportRenderState*>(&DAT_ViewportRenderState)->xyAreValid(_wallX, (_wallY));
                 if (_tileIsValid && (DAT_TileMapState.LogicLayer[_wallTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                     this->units[unitID].shootTargetMicroX = this->units[unitID].attackAtTileX * 8;
                     this->units[unitID].shootTargetMicroY = this->units[unitID].attackAtTileY * 8;
@@ -541,7 +552,7 @@ namespace Map {
                 int _attackTileY = this->units[unitID].attackAtTileY;
                 int _attackTileX = this->units[unitID].attackAtTileX;
                 this->units[unitID].aimElevation_OR_lifetimeTicks = -1;
-                BOOLEnum _tileIsValid = DAT_ViewportRenderState.xyAreValid(_attackTileX, (_attackTileY));
+                BOOLEnum _tileIsValid = reinterpret_cast<MatchAlias::acquireShootTarget::ViewportRenderState*>(&DAT_ViewportRenderState)->xyAreValid(_attackTileX, (_attackTileY));
                 if (_tileIsValid) {
                     _attackTileX = this->units[unitID].attackAtTileX;
                     this->units[unitID].shootTargetMicroX = _attackTileX * 8;
