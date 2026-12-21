@@ -25,7 +25,8 @@ namespace Map {
             int const size = DAT_BuildingsState.buildings[buildingID].widthOrHeight;
             int const half = size / 2;
             if (DAT_BuildingsState.buildings[buildingID].buildingVariation == 80) {
-                int const row = DAT_BuildingsState.buildings[buildingID].y + half;
+                int const y = DAT_BuildingsState.buildings[buildingID].y;
+                int const row = y + half;
                 int const xEnd = size + x;
                 GatePhaseByte const phase = DAT_BuildingsState.buildings[buildingID].gatePhase;
                 BOOLEnum blocked;
@@ -57,7 +58,8 @@ namespace Map {
                 } else {
                     blocked = FALSE;
                 }
-                tile = DAT_ViewportRenderState.translationMatrix[row].addXgetTile + xEnd;
+                // `half + y`, not `row`: the original reloads the translation row for the second pair
+                tile = DAT_ViewportRenderState.translationMatrix[half + y].addXgetTile + xEnd;
                 height = DAT_TileMapState.HeightLayer[tile];
                 otherHeight = DAT_TileMapState.DefaultHeightLayer[tile - 1];
                 if (DAT_TileMapState.LogicLayer[tile]

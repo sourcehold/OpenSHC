@@ -24393,7 +24393,7 @@ SHC_3BB0A8C1_0x004999C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00499DC0 | 67.1% | the original keeps one induction variable (esi = the back index) and four loop-invariant flag bases (BitFlagHelperForPathLinkage + k - 4, built as mov imm; sub esi) with the modulo arguments as lea [esi + k]; ours (and a plain eight-direction loop, a separate direction counter, or a direction-only counter) folds the flag reads into [reg + disp] and makes induction variables for back index + 1..3
 
-SHC_3BB0A8C1_0x00499FA0 | 92.9% | the original reloads the translation row of the gate for the second tile pair in the horizontal-gate arm (row kept live); ours keeps the loaded row start
+SHC_3BB0A8C1_0x00499FA0 | 95.8% | Asm differs: the second translation-row lookup is written `half + y` so it is not CSE'd with `row` and the row start is reloaded as in the original; left: the original holds y in ebx (lea edx, [ebx + eax] for the row) and forms the second tile with lea before its loads where ours folds xEnd into the load addresses
 
 SHC_3BB0A8C1_0x0049A1C0 | 100.0% | Reimplemented
 
