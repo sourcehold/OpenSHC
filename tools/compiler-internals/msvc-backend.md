@@ -4176,3 +4176,35 @@ Two smaller findings from the same function:
 - Stack slot order in a small frame follows the reference counts at `ColorStackElements`, which runs before the
   late merges and before the late copies of a block exist. Count with `slot_probe.py`, and find the references
   with `tuple_dump.py --at color --lines`; the final listing shows fewer.
+
+### The colouring key counts the other candidates in the block: block boundaries move it (siege workshops)
+
+`Spillcosts` (0x10b10420) adds to a candidate's key, per basic block,
+`cost of its references in the block x N x weight`, and subtracts `N x weight` for a block where the candidate is
+live but not referenced. `weight` is `1 << loop depth`. **N is the number of candidates referenced in that
+block.** So one reference is worth more in a block full of other values than in a small one, and what counts as
+a block is the flow graph at allocation time: an `if`, a label that is jumped to, identical arms that are merged
+only later. Not a boundary: a call, the `% 16` sign fix-up (`jns`; it is one intrinsic tuple until later), an
+inlined helper, a `continue` at the end of the body, a block scope.
+
+Measured on `UpdateShieldBuilding` (`color_probe.py ... --uses --postspill`; worker loop body = one block of
+about 21 candidates, so a reference there is worth 42):
+
+| variant | key of `i` | key of the zero | ebx in the loop |
+| --- | --- | --- | --- |
+| committed | 258 | 94 | `i` |
+| a zero store moved across the call or the `% 16` | 258 | 94 | `i` |
+| `++i` in identical arms (boundary before the increment) | 122 | 82 | `i` |
+| the same, and the `workerID[i]` read in identical arms | 13 | 53 | the zero |
+| `x` computed in identical arms | 182 | 75 | `i` |
+| `x` in arms and `resetUnitMovementState(workerID)` in arms | 18 | 29 | the zero |
+| the two zero stores, or a larger part of the body with them, in arms | 118-134 | 17-19 | `i` |
+| one store in arms (`targetedUnit = unitID`, `currentEmployeeCount = 0`) | 258 | 94 | `i` (merged before allocation) |
+
+So the references of `i` have to sit in small blocks and those of the zero in the big one. Arms that hold a single
+store are merged before allocation and change nothing; arms with two different stores of a spilled value may not
+merge at all (the two copies get different scratch registers). With the zero in ebx the frame is the original's
+(0xc) and `i` gets the original's load, `add`, `cmp`, store at the loop end, but unitID then loses ebp and the
+variants score lower in structure (kind 0.9496 against 0.9631), so none is committed. The original's loop has no
+branch besides the `jns`, so what made its blocks is still unknown.
+

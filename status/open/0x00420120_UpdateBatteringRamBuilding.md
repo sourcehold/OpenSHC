@@ -102,3 +102,27 @@ last register that survives the calls. The zero needs four more uses inside the 
 about 165. Neither the source forms above nor identical arms do that. Next thing to read in c2 is how `Spillcosts`
 weights a reference (why an in-loop reference of `i` counts 52 and one of the constant 42), with `color_probe.py`
 on a probe file that has only this loop.
+
+## Third pass 2026-12-21: why `i` outranks the zero, and what flips it
+
+The allocator's key (`Spillcosts`) multiplies each reference by the number of candidates referenced in the same
+basic block (msvc-backend.md, "The colouring key counts the other candidates in the block"). The worker loop
+body is one block of about 21 candidates, so every reference there is worth 42; `i` has more of them than the
+zero. Block boundaries change that. Keys from `color_probe.py` (scratch `shield2/keys.sh VARIANT.cpp`):
+
+| variant | `i` | zero | result |
+| --- | --- | --- | --- |
+| committed (workerID before x) | 258 | 94 | `i` in ebx |
+| `++i` in identical arms on `currentPlayerSlotID > 4` | 122 | 82 | `i` in ebx |
+| that, and the `workerID[i]` read in identical arms | 13 | 53 | zero in ebx; `i` only in memory (`add [esp+0x10], 1`), one arm jump left |
+| `x` in arms + `resetUnitMovementState(workerID)` in arms | 18 | 29 | zero in ebx, frame 0xc, loop end as the original; unitID loses ebp, kind 0.9496 |
+| `x` in arms + the last two stores in arms | -9 | 31 | zero in ebx, but those arms do not merge (ax / cx) |
+
+None is committed: structure is lower than the committed form (kind 0.9631, delta 5). They show the direction:
+the zero wins as soon as the references of `i` are outside the big block. The original's loop has no branch
+that would make such blocks, so its source form is still unknown. Not a boundary (keys unchanged): a call, the
+`% 16`, a `continue`, a force-inlined helper for the placement part, single-store arms.
+
+Next: find which construct ends a block for `Spillcosts` without leaving a branch (read `FgBuildBasicBlocks`
+0x10b272c0 for the tuple kinds that end a block), then look for it around the `workerID[i]` read and the
+increment. After that unitID has to keep ebp from the loop end to the end of the function.
