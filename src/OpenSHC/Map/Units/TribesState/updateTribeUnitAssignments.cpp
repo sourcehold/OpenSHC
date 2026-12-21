@@ -40,7 +40,6 @@ namespace Map {
                   (58.4% -> 57.0%), which is the price of being right about negative sizes.
                  */
                 short const _state = this->tribes[OpenSHC::DAT_CurrentTribeID].tribeState;
-                int _tribeUnitIndex = 0;
                 if (_state) {
                     int _tribeID = OpenSHC::DAT_CurrentTribeID;
                     if (_state != 3) {
@@ -55,20 +54,20 @@ namespace Map {
                         if (0 < _size) {
                             int _keptUnitCount = 0;
                             int const _tribeSize = (int)_size;
+                            // declared here, not with _state: the original pushes all four registers up front
+                            int _tribeUnitIndex = 0;
                             if (0 < _tribeSize) {
                                 do {
                                     _unitID = this->getSpecificUnitFromTribe(_tribeID, _tribeUnitIndex);
                                     int _unitLogicalState = DAT_UnitsState.units[_unitID].logicalState;
                                     _tribeUnitIndex++;
                                     /*
-                                      `< 1` stays although the original has
-                                      `test edx, edx; jle` where ours gives
-                                      `cmp edx, 1; jl`: written `<= 0` the whole chain
-                                      below it re-lays out and the function measures
-                                      75.0% -> 55.3%. The instruction is one line; the
-                                      block order it costs is twenty.
+                                      `<= 0` gives the original's `test edx, edx; jle` and
+                                      its whole state chain; it scores lower than `< 1`
+                                      (whose source is kept in status/best-raw) because
+                                      this, _tribeID and _tribeUnitIndex rotate esi/edi/ebx.
                                      */
-                                    if (_unitLogicalState < 1
+                                    if (_unitLogicalState <= 0
                                         || (2 < _unitLogicalState
                                             && (_unitLogicalState != Map::Units::ULS_TRANSITIONING))
                                         || DAT_UnitsState.units[_unitID].dying != 0
