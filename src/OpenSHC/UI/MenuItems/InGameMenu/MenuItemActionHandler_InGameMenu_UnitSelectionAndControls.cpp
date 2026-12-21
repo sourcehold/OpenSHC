@@ -1002,19 +1002,20 @@ namespace UI {
                                             == Map::Units::UT_S_TOWER) {
                                             targetUnitID = DAT_UnitsState.findFreeTileNearby(combatUnitID,
                                                 DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile);
-                                            if (targetUnitID) {
-                                                DAT_TileMapState.pendingUnitCommand = 6;
-                                                DAT_TileMapState.cursorOverlayImageBase = 32;
-                                                DAT_TileMapState.DAT_SelectionIconType = 9;
-                                                cursorState = 2;
-                                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                                            } else {
+                                            // no free tile: the refusal arm first, as the original lays it out
+                                            if (!targetUnitID) {
                                                 DAT_TileMapState.pendingUnitCommand = -1;
                                                 DAT_TileMapState.cursorOverlayImageBase = 65;
                                                 DAT_TileMapState.flagAnimationDivisor = 16;
                                                 DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                                                 DAT_TileMapState.DAT_SelectionIconType = 17;
                                                 cursorState = 4;
+                                            } else {
+                                                DAT_TileMapState.pendingUnitCommand = 6;
+                                                DAT_TileMapState.cursorOverlayImageBase = 32;
+                                                DAT_TileMapState.DAT_SelectionIconType = 9;
+                                                cursorState = 2;
+                                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                             }
                                         } else {
                                             id = DAT_UnitsState.checkAnySelectedUnitCannotClimb();
