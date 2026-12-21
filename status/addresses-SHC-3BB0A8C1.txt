@@ -21251,7 +21251,7 @@ SHC_3BB0A8C1_0x00470610 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004706A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004706E0 | 82.1% | The destination's right and bottom are stored in each branch; the original stores them once after both
+SHC_3BB0A8C1_0x004706E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004707F0 | 100.0% | Reimplemented
 
