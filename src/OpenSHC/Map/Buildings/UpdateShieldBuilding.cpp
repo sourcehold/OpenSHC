@@ -84,9 +84,9 @@ namespace Map {
             int position = SEC_RNG.currentNumber2 % 16;
             SEC_RNG.nextRandomNumber2();
             for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
+                int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
                 int const x = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[position][0]
                     + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x;
-                int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
                 int const y = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[position][1]
                     + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y;
                 DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
