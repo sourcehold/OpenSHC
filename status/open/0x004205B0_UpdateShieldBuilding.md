@@ -68,3 +68,37 @@ merges late. Also not tried: duplicated arms outside the loop for the zero store
   (`currentPlayerFullIDArray[owner field] == -1 && currentAIArray[owner field] == 0`) as an inlined helper with an
   int parameter, and a second variable where the original re-tests a value. Check the original's listing for a
   scaled index there first.
+
+## Second pass 2026-12-21: the two UpdateGranary levers, and what `i` needs
+
+Measured on UpdateShieldBuilding, in its unit (the standalone compile gives the same code for this function).
+
+- **Inlined helper for the AI test: not applicable.** The original shares the multiplied index there too
+  (`add ecx, ecx` twice, `[ecx + array]`), as ours does.
+- **Second variable / hidden assignment: nothing found.** The original has no re-tested value here.
+- **What the original's `i` looks like:** `xor ecx, ecx; mov [esp+0x10], ecx` before the loop, used from ecx at
+  the loop head, reloaded from the slot after the calls. The copy loop's down counter uses the same slot, and
+  unitID sits in the next one. ebx holds the zero from the function entry to the copy loop, lent to the height
+  temp once (`movzx bx`, then `xor ebx, ebx`).
+- **Proof that `i` is the only obstacle:** with `int volatile i` the zero takes ebx for the whole loop
+  (`mov word ptr [..], bx` three times, `mov [esp+0x10], ebx`). Volatile itself is no solution: 263 instructions,
+  reloads of the building ID, no forwarding of `i` (kind 0.9157).
+- **No way found to give `i` a memory home without volatile.** All byte-identical to the committed code:
+  `(void)&i`, a pointer or reference to `i` (also with every access through it), `int index[1]`, a struct or
+  union member as the counter, one `i` for two or three of the loops (declared at the top or before the loop),
+  the loop as `while`, `do/while` behind an `if`, `for (;;)` with `break`, or a label and `goto`. The compiler
+  turns all of them into the same register candidate.
+- `pressure_search.py ... --auto --target "i=mem,#0=ebx"`: 45 rewrites, none moves either candidate. One raises
+  the structure score without touching the allocation: `workerID` declared before `x` (kind 0.9553 -> 0.9631,
+  raw quick ratio 0.8155 -> 0.7883, size unchanged at 1135 against 1139). Not taken: no size gain, raw lower.
+- The final copy loop (`short i`, `(int)` cast on the bound, `!=`, the bound re-read, `do/while`, a second
+  down counter): all the same or worse. The original's second `movsx` of the count is a reload of a spilled
+  value, not a source difference.
+- Reading `ALG_ResultY` into a local before the stores (as tile and X): kind 0.9553 -> 0.9398. In the original
+  tile, X and Y are loaded before the first store, but that order is the scheduler's.
+
+Where this stands: in the first colouring round `i` (key 258) is served before the zero (94) and takes ebx, the
+last register that survives the calls. The zero needs four more uses inside the loop (42 each) or `i` has to lose
+about 165. Neither the source forms above nor identical arms do that. Next thing to read in c2 is how `Spillcosts`
+weights a reference (why an in-loop reference of `i` counts 52 and one of the constant 42), with `color_probe.py`
+on a probe file that has only this loop.
