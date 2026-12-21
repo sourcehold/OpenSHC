@@ -18,18 +18,12 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047BF20
         void SoundSystem::queueNextBattleMusicSegment()
         {
-            if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState != 5) {
-                return;
-            }
-
-            // NOTE: Current state has a mismatch with the bytes of this condition: The following early return is
-            //   directly placed under it. So resolve this, one can move the first early return inside this if as or,
-            //   which will produce the proper code for this position, but messes with the rest of the function in such
-            //   a way that is produces a lower match. Due to the amount of time already spend, the function is kept in
-            //   this state and maybe one day tackled again when the last once are cleaned up.
-            if (!DAT_GameCore.getAreWeInAInGameMenu()
-                && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_SCENARIO_DESCRIPTION
-                    || !DAT_GameCore.gameSuspended)) {
+            // one test for both early returns: the state is checked again inside because the first operand also
+            // leads here, and the original lays this block out after the function's last return
+            if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState != 5
+                || (!DAT_GameCore.getAreWeInAInGameMenu()
+                    && (DAT_GameCore.currentMenuViewType != UI::Enums::MVT_SCENARIO_DESCRIPTION
+                        || !DAT_GameCore.gameSuspended))) {
                 if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
                     DAT_SoundEffectsHelperData1.SEC_Section1079.musicState = 1;
                 }
@@ -77,13 +71,13 @@ namespace Audio {
                             DAT_GameCore.battleLevel2 += 2000;
                         }
                     }
-                    if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker == 1) {
-                        this->openSound(DAT_SFXDefinedData.Pointers[25].musicFile);
+                    if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicTracker != 1) {
+                        this->openSound(DAT_SFXDefinedData.Pointers[27].musicFile);
                         if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
                             ++this->streamFlagsAndLoopCount[0];
                         }
                     } else {
-                        this->openSound(DAT_SFXDefinedData.Pointers[27].musicFile);
+                        this->openSound(DAT_SFXDefinedData.Pointers[25].musicFile);
                         if ((this->streamFlagsAndLoopCount[0] & FLAG_SOUND_LOOP_COUNT_FIELD) == 0) {
                             ++this->streamFlagsAndLoopCount[0];
                         }
