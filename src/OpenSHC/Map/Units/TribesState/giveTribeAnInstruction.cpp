@@ -646,12 +646,8 @@ namespace Map {
                                                             .tileTranslationMatrix_YComponent[_tile1_528565];
                                             _x_528565 = _tile1_528565
                                                 - DAT_ViewportRenderState.translationMatrix[_y_528565].addXgetTile;
-                                            if (*(int*)(id + 4) == 0) {
-                                                DAT_UnitsState.units[_unitID_0x20].targetingType
-                                                    = ((UnitInstructionType)0);
-                                                if (DAT_UnitsState.units[_unitID_0x20].unitType == Map::Units::UT_LORD)
-                                                    break;
-                                            } else {
+                                            // the attack arm first: the original lays it out ahead of the clear arm
+                                            if (*(int*)(id + 4) != 0) {
                                                 DAT_UnitsState.units[_unitID_0x20].targetingType
                                                     = Map::Units::UIT_UNIT_ATTACK_UNIT;
                                                 DAT_UnitsState.units[_unitID_0x20]
@@ -660,6 +656,11 @@ namespace Map {
                                                 DAT_UnitsState.units[_unitID_0x20]
                                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                                                     = unitUID;
+                                            } else {
+                                                DAT_UnitsState.units[_unitID_0x20].targetingType
+                                                    = ((UnitInstructionType)0);
+                                                if (DAT_UnitsState.units[_unitID_0x20].unitType == Map::Units::UT_LORD)
+                                                    break;
                                             }
                                             DAT_UnitsState.units[_unitID_0x20].plannedDestinationX = (short)_x_528565;
                                             DAT_UnitsState.units[_unitID_0x20].plannedDestinationY = _y_528565;
@@ -1088,7 +1089,39 @@ namespace Map {
                                             .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                                         != Buildings::SECR_BATTERING_RAM)
                                         break;
-                                    if (accessPointSearchedUnk) {
+                                    // the search arm first: the original lays it out ahead of the path-tile read
+                                    if (!accessPointSearchedUnk) {
+                                        unitIndexUnk = DAT_PathFindingState.findBuildingAccessPoint(
+                                            _unitID, targetIndexUnk, &param_5);
+                                        accessPointSearchedUnk = TRUE;
+                                        if (unitIndexUnk == 0)
+                                            goto readPathTile;
+                                        _destY2
+                                            = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[unitIndexUnk];
+                                        unitUID = unitIndexUnk
+                                            - DAT_ViewportRenderState.translationMatrix[_destY2].addXgetTile;
+                                        callResult = DAT_UnitsState.setDestinationForUnit(
+                                            _unitID, (uint)(unitUID), (uint)(_destY2), 0);
+                                        if (!callResult)
+                                            goto readPathTile;
+                                        DAT_UnitsState.units[_unitID].targetingType = ((UnitInstructionType)0);
+                                        DAT_UnitsState.units[_unitID].plannedDestinationX = (short)unitUID;
+                                        DAT_UnitsState.units[_unitID].plannedDestinationY = _destY2;
+                                        if (DAT_UnitsState.units[_unitID].state.generic
+                                            == Map::Units::States::US_MELEE_ATTACK) {
+                                            DAT_UnitsState.units[_unitID].movementCooldown
+                                                = DAT_UnitsState.units[_unitID].movementSpeed * -4;
+                                        }
+                                        DAT_UnitsState.units[_unitID].state.generic
+                                            = Map::Units::States::US_MOVE_TO_DESTINATION;
+                                        DAT_UnitsState.units[_unitID].chasedEnemyUnitID = 0;
+                                        DAT_PathFindingState.forceLinkagePathfinding = 0;
+                                        _tileY6 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[param_5];
+                                        DAT_UnitsState.units[_unitID].targetedBuildingTile = param_5;
+                                        DAT_UnitsState.units[_unitID].attackAtTileY = _tileY6;
+                                        coordinateUnk = (short)param_5
+                                            - (short)DAT_ViewportRenderState.translationMatrix[_tileY6].addXgetTile;
+                                    } else {
                                     // three paths share the path-tile read, as in the original
                                     readPathTile:
                                         unitIndexUnk = *(int*)(id - 4);
@@ -1126,37 +1159,6 @@ namespace Map {
                                         coordinateUnk = *(short*)id
                                             - (short)DAT_ViewportRenderState.translationMatrix[_tileY5].addXgetTile;
                                         id += 12;
-                                    } else {
-                                        unitIndexUnk = DAT_PathFindingState.findBuildingAccessPoint(
-                                            _unitID, targetIndexUnk, &param_5);
-                                        accessPointSearchedUnk = TRUE;
-                                        if (unitIndexUnk == 0)
-                                            goto readPathTile;
-                                        _destY2
-                                            = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[unitIndexUnk];
-                                        unitUID = unitIndexUnk
-                                            - DAT_ViewportRenderState.translationMatrix[_destY2].addXgetTile;
-                                        callResult = DAT_UnitsState.setDestinationForUnit(
-                                            _unitID, (uint)(unitUID), (uint)(_destY2), 0);
-                                        if (!callResult)
-                                            goto readPathTile;
-                                        DAT_UnitsState.units[_unitID].targetingType = ((UnitInstructionType)0);
-                                        DAT_UnitsState.units[_unitID].plannedDestinationX = (short)unitUID;
-                                        DAT_UnitsState.units[_unitID].plannedDestinationY = _destY2;
-                                        if (DAT_UnitsState.units[_unitID].state.generic
-                                            == Map::Units::States::US_MELEE_ATTACK) {
-                                            DAT_UnitsState.units[_unitID].movementCooldown
-                                                = DAT_UnitsState.units[_unitID].movementSpeed * -4;
-                                        }
-                                        DAT_UnitsState.units[_unitID].state.generic
-                                            = Map::Units::States::US_MOVE_TO_DESTINATION;
-                                        DAT_UnitsState.units[_unitID].chasedEnemyUnitID = 0;
-                                        DAT_PathFindingState.forceLinkagePathfinding = 0;
-                                        _tileY6 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[param_5];
-                                        DAT_UnitsState.units[_unitID].targetedBuildingTile = param_5;
-                                        DAT_UnitsState.units[_unitID].attackAtTileY = _tileY6;
-                                        coordinateUnk = (short)param_5
-                                            - (short)DAT_ViewportRenderState.translationMatrix[_tileY6].addXgetTile;
                                     }
                                     DAT_UnitsState.units[_unitID].attackAtTileX = coordinateUnk;
                                     break;
@@ -1776,9 +1778,9 @@ namespace Map {
                             DAT_UnitsState.units[_unitID_0x11].state.generic = Map::Units::States::US_FADE_IN_OR_OUT;
                             DAT_UnitsState.units[_unitID_0x11].disappearFadeAlphaCountdown = 32;
                             DAT_UnitsState.units[_unitID_0x11].engineerManningSiegeStateRef_checkType = 254;
+                            memberUnitType = DAT_UnitsState.units[targetIndexUnk].unitType;
                             DAT_UnitsState.units[_unitID_0x11].cachedState.engineer
                                 = (Map::Units::States::UnitState_EngineerShort)_param_4_unitUID_Y_copy;
-                            memberUnitType = DAT_UnitsState.units[targetIndexUnk].unitType;
                             if ((memberUnitType == Map::Units::UT_S_MANGONEL)
                                 || (memberUnitType == Map::Units::UT_S_BALLISTA)) {
                                 DAT_UnitsState.units[_unitID_0x11].goToRallyPoint = 1;
