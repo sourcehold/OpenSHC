@@ -133,7 +133,8 @@ namespace Map {
             int _selTargetUnitID1;
             int _selTargetUnitID2;
             int _selTargetUnitID3;
-            int _tileY5;
+            // short, as the original loads it (movzx into a 16-bit register); the other tile rows stay int
+            short _tileY5;
             int _tileY6;
             int _tileY7;
             int _tileY8;
