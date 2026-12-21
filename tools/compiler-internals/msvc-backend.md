@@ -1690,6 +1690,54 @@ still ranks below the zero at -10, and the function measured worse (kind 0.9580 
 committed. When a byte store of `0xff` / `0xfe` in the original uses a register that also holds -1 / -2,
 check the field's signedness first.
 
+#### A register that holds only a constant: `CmdPostspill` needs a benefit of 3
+
+Winning a register in `Color` is not the end of it for a constant. A constant can get a register in the first
+round even with a negative key: `ChoosePhysReg` never refuses, so a free register is enough. The pass that
+then takes it away again comes *after* global allocation.
+
+`dop2_CodegenUpdate` (`0x10c07400`, the phase right after `dop2_GlobalRegAlloc`) calls
+`RegSimpleAssignBody` (`0x10bda210`), and that calls **`CmdPostspill`** (`0x10c25a90`):
+
+```
+for each reg in _IntRegOrder:
+    if (_RegSym[reg] + 0x38) < 3:        // dword at 0x10d09fa8 + reg * 0x60
+        SpillReg(reg); _RegUsed[reg] = 0
+```
+
+At its entry the `+0x38` counter is `0x1000000` for every register that holds an ordinary variable. For a
+register that holds only a constant's candidate, it is that constant's **benefit** (`c40` in `color_probe`).
+Below 3 the register is spilled: the constant's uses go back to immediates, compares against 0 become
+`test r, r`, and a later peephole stores a register already known to hold the value instead of the immediate.
+
+Measured on `unlinkEntityFromTile` (0x00401460). `tuple_dump.py --at update` still shows `mov ebp, 0`,
+`cmp edx, ebp` and `mov word ptr [..], bp`; one phase later the stream has no ebp left. A probe at
+`CmdPostspill` (`bp 0x10c25a90 ".printf ..., poi(0x10d09fa8+0n6*0x60)"`, ebp is register 6) gives:
+
+| form | zero refs | zero benefit `c40` | ebp counter at `CmdPostspill` | result |
+| --- | --- | --- | --- | --- |
+| committed before (one shared unlink tail) | 9 | 2 | 2 | spilled: zero as immediates / `test`, 37.0% |
+| one more zero store before a return (probe) | 10 | 3 | 3 | kept in ebp |
+| one more zero store inside the loop (probe) | 10 | 3 | 3 | kept in ebp |
+| the unlink written out in each arm | 10 | 3 | 3 | kept in ebp: 100% |
+
+The probes are not fixes (the extra stores change behaviour). They show that each added use of 0 is worth one
+unit of benefit here, inside a loop or not. The fix is **duplicated code that tail merging folds back after
+allocation**. With the final `prev.next = cur.next; cur.next = 0;` written at the end of both arms instead of once
+after them, allocation sees two zero stores where the output has one. Cross-jumping in the late flow passes then
+merges the two copies, and the listing is the original's, instruction for instruction.
+
+The rule, then:
+
+- When the original keeps a constant in a register of its own and ours writes immediates, probe the constant's
+  `c40` (`color_probe.py --uses`; the `G 4 ... V=<value>` line). The register column of `--uses` shows the
+  first-round register even when `CmdPostspill` later takes it away, so the final listing is the check.
+- At 2 or less the fix is more uses at allocation time, not a higher key: duplicate a tail that uses the
+  constant into each predecessor, and let tail merging fold it back.
+- `UpdateFlag_1_2_4_Entity` (the frame check written four times, matching-tricks.md section 13) is the same lever.
+- This is a different wall from the siege-workshop trio above. There the zero loses the first-round *order*
+  against `i` (key 94 against 258), so its benefit is never asked.
+
 ## Two slot-layout leads that were not source defects
 
 Both functions whose frames still disagreed after the jump-table fix turned out not to be

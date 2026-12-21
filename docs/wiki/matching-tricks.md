@@ -325,6 +325,9 @@ hidden, but they break when MSVC's inputs change, and they are easy to "clean up
 - **`goto`**: 13 files on main and up to ~100 hits on some drafts. It forces the block order or a shared tail the original has.
 - **Duplicated code**: `UpdateFlag_1_2_4_Entity` (#527/#556) writes the frame check four times. Only then does the constant
   0 gain enough benefit to be kept in `edi`, as in the original.
+  `unlinkEntityFromTile` writes the final unlink in both arms. Tail merging folds the copies back after
+  allocation, but at allocation the extra zero store lifts the zero's benefit from 2 to 3. Below 3, `CmdPostspill`
+  takes a register that holds only a constant away again (msvc-backend.md, "A register that holds only a constant").
 - **Casts that dodge an optimisation**: `(short)_time != 0` in `updateTribeUnitAssignments` (#279) keeps a re-test
   that value numbering would otherwise fold.
 - **Commuted operands**: `translationMatrix[half + y]` next to a `row = y + half` in `updateGatePassagePathLinkage`.
