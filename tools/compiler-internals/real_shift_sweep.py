@@ -33,7 +33,6 @@ TU symbol count"), as matching-tricks.md (14) describes. To make the build reach
 cmake/unit-padding.txt (--before above); never write the padding into a source file.
 """
 
-import glob
 import json
 import os
 import re
@@ -74,20 +73,43 @@ def spans(xs):
 
 
 def report(out_path):
-    runs = {}
+    runs, codes = {}, {}
     for line in open(out_path, encoding='utf-8'):
         r = json.loads(line)
         runs.setdefault((r['tu'], r['name'], r.get('before')), {})[r['shift']] = r['ratio']
+        codes.setdefault((r['tu'], r['name'], r.get('before')), {})[r['shift']] = r.get('code')
     rows = []
-    for (tu, name, _), by in runs.items():
+    for k, by in runs.items():
         vals = set(v for v in by.values() if v is not None)
-        if len(vals) > 1:
+        if len(vals) > 1 or len(set(codes[k].values())) > 1:
             best = max(vals)
-            rows.append((name, by.get(0), best, [s for s in sorted(by) if by[s] == best], len(by)))
+            rows.append((k[1], by.get(0), best, [s for s in sorted(by) if by[s] == best], len(by), codes[k]))
     print('%d functions measured, %d vary with the symbol count' % (len(runs), len(rows)))
-    for name, now, best, good, total in sorted(rows, key=lambda r: (r[1] or 0) - r[2]):
+    for name, now, best, good, total, code in sorted(rows, key=lambda r: (r[1] or 0) - r[2]):
         print('%-60s now %s  best %.4f at %d/%d  %s' % (
             name, '%.4f' % now if now is not None else '  -   ', best, len(good), total, spans(good)))
+        # the ratio reads every global as G, so a swap of two loads from different globals does not move it: the
+        # listing's own text tells those apart, and only reccmp can say which of them is the original's
+        classes = {}
+        for n in good:
+            classes.setdefault(code.get(n), []).append(n)
+        if len(classes) > 1:
+            print('%60s code at best: %s' % ('', '  '.join(
+                '%s%s: %s' % (c, ' (now)' if 0 in g else '', spans(g)) for c, g in classes.items())))
+
+
+def listing_hash(asm, cls, name):
+    """A short hash of the function's listing with the global names kept (the ratio reads them all as G), and the
+    labels, local name numbers and line comments left out."""
+    import hashlib
+    txt = open(asm, errors='replace').read()
+    m = re.search(r'^(\?%s@%s@\S+) PROC.*?\n(.*?)^\1 ENDP' % (name, cls), txt, re.S | re.M)
+    if not m:
+        return None
+    body = '\n'.join(l.split(';')[0].rstrip() for l in m.group(2).splitlines())
+    # labels and block-scope locals carry symbol numbers in their names (`$LN63@f`, `_slider$119874`)
+    body = re.sub(r'\$\d+\b', '$', re.sub(r'\$LN\d+@\w+', 'L', body))
+    return hashlib.sha1(body.encode()).hexdigest()[:6]
 
 
 def worker():
@@ -123,12 +145,14 @@ def worker():
                 b = qd.ours(tu, cls, name)
                 # the other functions of this translation unit come from the same listing: skip the recompile
                 subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, 0, '', '')
-                ratio = None
+                ratio = code = None
                 if b is not None:
                     b = [qd.canon(x) for x in b]
                     ratio = round(difflib.SequenceMatcher(None, orig[name], b, autojunk=False).ratio(), 4)
-                print(json.dumps({'tu': tu, 'name': name, 'shift': n, 'ratio': ratio, 'nopdb': bool(spec.get('nopdb')),
-                                  'before': before['file'] if before else None}), flush=True)
+                    code = listing_hash(qd.out + '/x.asm', cls, name)
+                print(json.dumps({'tu': tu, 'name': name, 'shift': n, 'ratio': ratio, 'code': code,
+                                  'nopdb': bool(spec.get('nopdb')), 'before': before['file'] if before else None}),
+                      flush=True)
             subprocess.run = real_run
     finally:
         shutil.copyfile(tu + '.sweepbak', tu)
@@ -157,7 +181,8 @@ def main():
     jobs = int(arg('-j', '12'))
 
     member_of = {}
-    for w in sorted(glob.glob(UNITS + '/unit_*.cpp')):
+    # the wrappers of this configuration: a wrapper number the generator no longer uses keeps its old file
+    for w in re.findall(r'"([^"]*/unit_\d+\.cpp)"', open(UNITS + '/units.cmake', encoding='utf-8').read()):
         members = open(w, encoding='utf-8').read().split('// Members:')[-1]
         for m in re.findall(r'#include "(.*?\.cpp)"', members):
             member_of[m.replace(ROOT + '/', '')] = w.replace('\\', '/')
