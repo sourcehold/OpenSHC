@@ -58,3 +58,13 @@ The zero needs about four more uses in the straight-line loop body, or `i` fewer
 without a branch are needed: for example the same zero store written twice in a row to the same field (the
 second is removed as dead only if that happens after allocation), or a store through an alias the compiler
 merges late. Also not tried: duplicated arms outside the loop for the zero stores before and after it.
+
+## Tried 2026-12-21 (after UpdateGranary reached 100%)
+
+- The idea above, arms outside the loop: `currentEmployeeCount = 0` after the worker loop and
+  `facingDirection = 0` each in two or three identical arms on `currentPlayerSlotID > 4` (alone and together).
+  The code is byte for byte the committed one (ratio 0.8155, 256 instructions): no effect on the zero's key.
+- Not tried yet, from UpdateGranary (msvc-backend.md, "Jump threading"): the AI test near the end
+  (`currentPlayerFullIDArray[owner field] == -1 && currentAIArray[owner field] == 0`) as an inlined helper with an
+  int parameter, and a second variable where the original re-tests a value. Check the original's listing for a
+  scaled index there first.
