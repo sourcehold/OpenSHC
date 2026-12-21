@@ -25897,7 +25897,7 @@ SHC_3BB0A8C1_0x004AEF5C | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004AEF60 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004AEF70 | 99.5% | the lord's name arguments are read into locals before the call, as the original loads all five before its first push; left: the name index lea takes the variation as base and the first name as index and gets ecx by rotation (the original: first name as base, result in eax)
+SHC_3BB0A8C1_0x004AEF70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AF4C0 | 100.0% | Reimplemented
 
