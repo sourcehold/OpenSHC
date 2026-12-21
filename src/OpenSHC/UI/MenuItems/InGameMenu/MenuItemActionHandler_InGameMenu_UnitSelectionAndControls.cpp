@@ -774,10 +774,9 @@ namespace UI {
                                                                     if (!dy) {
                                                                         attackRange = DAT_UnitsState
                                                                                           .selectionHasNoRangedUnits();
-                                                                        // -1 or 2916, the mask explained above
-                                                                        attackRange
-                                                                            = (-(uint)(attackRange) & 0xfffff49b)
-                                                                            + 2916;
+                                                                        // -1 when no selected unit has a ranged attack,
+                                                                        // else 2916
+                                                                        attackRange = attackRange ? -1 : 2916;
                                                                     }
                                                                 }
                                                             } else {
@@ -939,7 +938,9 @@ namespace UI {
                                                             DAT_UnitsState.units[targetUnitID].tile,
                                                             DAT_UnitsState.units[id].tile)))) {
                                                     attackRange = DAT_UnitsState.selectionHasNoRangedUnits();
-                                                    // -1 or 2916, the mask explained above
+                                                    // -1 when no selected unit has a ranged attack, else 2916, as a
+                                                    // mask (here and four times below): the conditional two other
+                                                    // places use changes the code here (measured)
                                                     attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
                                                 }
                                                 break;
@@ -1198,9 +1199,8 @@ namespace UI {
                                                     DAT_UnitsState.units[targetUnitID].tile,
                                                     DAT_UnitsState.units[id].tile)))) {
                                             attackRange = DAT_UnitsState.selectionHasNoRangedUnits();
-                                            // -1 when no selected unit has a ranged attack, else 2916, as a mask (here
-                                            // and six times below): as a conditional it loses the match
-                                            attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
+                                            // -1 when no selected unit has a ranged attack, else 2916
+                                            attackRange = attackRange ? -1 : 2916;
                                         }
                                         break;
                                     case Map::Units::UT_S_CATAPULT:
