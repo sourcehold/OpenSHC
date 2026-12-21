@@ -50801,7 +50801,7 @@ SHC_3BB0A8C1_0x005340F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00534130 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00534240 | 70.3% | Asm differs
+SHC_3BB0A8C1_0x00534240 | 70.3% | Asm differs (counted: 56.6 since the shared flag, which is structurally closer: kind 0.950 -> 0.955, delta 4 -> 1). One flag for both searches gives the original's zero register (ebx: the first direction counter, also the 0 for the target and large-unit tests and the flag store); left: registers permuted (original _unitTile esi, unit pointer edi, direction ebx, _targetTile ebp; ours ebp, ebx, esi, edi) and the second search spills the unit's y where ours spills _targetTile; operand order, int/uint and declaration order of the locals measured identical
 
 SHC_3BB0A8C1_0x00534380 | 100.0% | Reimplemented
 

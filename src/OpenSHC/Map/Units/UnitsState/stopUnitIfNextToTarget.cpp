@@ -22,18 +22,18 @@ namespace Map {
             }
             int _unitTile = this->units[unitID].tile;
             uint _tile;
-            bool _isAdjacent = false;
+            // one flag for both searches: the original clears its stack slot once, ahead of the first search
+            BOOLEnum _found = FALSE;
             for (int direction = 0; direction < 8; ++direction) {
                 _tile = DAT_TileMapState.directionTranslationMatrix[this->units[unitID].y][direction] + _unitTile;
                 if (_tile == _targetTile) {
-                    _isAdjacent = true;
+                    _found = TRUE;
                     break;
                 }
             }
-            if (!_isAdjacent) {
+            if (!_found) {
                 // Read through a reference, so this search loads the unit's y again as the original does.
                 short const& _y = this->units[unitID].y;
-                BOOLEnum _isNear = FALSE;
                 /* The original does not leave this loop once it has found the target two tiles away, so the tile
                    tested below is always the one in the last direction. */
                 for (int direction = 0; direction < 8; ++direction) {
@@ -44,12 +44,12 @@ namespace Map {
                                         + _y][secondDirection]
                                 + _tile
                             == _targetTile) {
-                            _isNear = TRUE;
+                            _found = TRUE;
                             break;
                         }
                     }
                 }
-                if (!_isNear) {
+                if (!_found) {
                     return 0;
                 }
             }
