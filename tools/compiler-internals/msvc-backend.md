@@ -1712,7 +1712,8 @@ Below 3 the register is spilled: the constant's uses go back to immediates, comp
 
 Measured on `unlinkEntityFromTile` (0x00401460). `tuple_dump.py --at update` still shows `mov ebp, 0`,
 `cmp edx, ebp` and `mov word ptr [..], bp`; one phase later the stream has no ebp left. A probe at
-`CmdPostspill` (`bp 0x10c25a90 ".printf ..., poi(0x10d09fa8+0n6*0x60)"`, ebp is register 6) gives:
+`CmdPostspill` (`color_probe.py FILE --name F --postspill`, which prints every register's counter there next to the
+candidates `Color` gave it) gives:
 
 | form | zero refs | zero benefit `c40` | ebp counter at `CmdPostspill` | result |
 | --- | --- | --- | --- | --- |
@@ -1729,9 +1730,11 @@ merges the two copies, and the listing is the original's, instruction for instru
 
 The rule, then:
 
-- When the original keeps a constant in a register of its own and ours writes immediates, probe the constant's
-  `c40` (`color_probe.py --uses`; the `G 4 ... V=<value>` line). The register column of `--uses` shows the
-  first-round register even when `CmdPostspill` later takes it away, so the final listing is the check.
+- When the original keeps a constant in a register of its own and ours writes immediates, run
+  `color_probe.py FILE --name F --postspill`. A register marked `HANDED BACK` (counter 1 or 2) with a constant
+  next to it is this rule. A constant with no register at all (c40 0, never in a `CPRDONE`) is not: it lost
+  the colouring itself. The register column of `--uses` shows the first-round register even when
+  `CmdPostspill` later takes it away, so `--uses` alone is not the check.
 - At 2 or less the fix is more uses at allocation time, not a higher key: duplicate a tail that uses the
   constant into each predecessor, and let tail merging fold it back.
 - `UpdateFlag_1_2_4_Entity` (the frame check written four times, matching-tricks.md section 13) is the same lever.

@@ -1,12 +1,15 @@
 """Dump every global register candidate at each stage of c2's `Color`, for one function.
 
-usage: color_probe.py FILE.cpp --name FUNC [--shift N] [--watch ID] [--spill]
+usage: color_probe.py FILE.cpp --name FUNC [--shift N] [--watch ID] [--spill] [--postspill]
        color_probe.py FILE.cpp --name FUNC --uses | --uses-full [--uses-stage N]
        color_probe.py --uses-from SAVED.txt [--uses-full]
        color_probe.py --compare A.txt B.txt
 
 --uses ties every candidate, temporaries included, to the instructions and source lines that use it
 (msvc-backend.md, "Which value is which candidate"); --uses-full adds the whole tuple stream.
+--postspill adds the register counters at CmdPostspill, right after global allocation: a register
+that holds only a constant keeps it only with a counter (the constant's benefit) of 3 or more
+(msvc-backend.md, "A register that holds only a constant"). Printed last as one POSTSPILL summary.
 --uses-stage N takes the snapshot at checkpoint N instead of 4 (1: before FoldTooCheapDefs folds
 cheap definitions such as `this + offset` into their uses; keys are only final from 4 on).
 
@@ -35,6 +38,8 @@ Output lines (saved to the probe folder as color-<FILE>-<FUNC>-<shift>.txt and p
   CPR id legal=..                  ChoosePhysReg is asked for it
   CPRDONE id reg=.. w=..           ...and chose that register (1 eax .. 8 edi) with these weights
   WATCH / FLAGW                    with --watch ID: who writes that candidate's flag byte +5
+  POSTSPILL r1=.. r8=..            with --postspill: _RegSym[reg]+0x38 at CmdPostspill (1 eax .. 8 edi);
+                                   0x1000000 = holds a variable, below 3 = handed back (spilled)
 
 Stages: 0 before SubsumeGlobregs, 1 after it, 2 after FoldTooCheapDefs, 3 after
 InitialSplitPoints, 4 after Spillcosts, 5 after SpillObvious, 6 after OrderGlobregs, 7/8 the
@@ -84,7 +89,13 @@ def one(label, reg):
             ', poi(@$t2+0x1c), poi(@$t2+0x44), poi(@$t2+0xc), poi(@$t2+0x40); gc"')
 
 
-def breakpoints(dump_path, watch, spill=False, uses=None, uses_stage=4):
+# CmdPostspill (RegSimpleAssignBody, in dop2_CodegenUpdate): it spills every integer register whose
+# _RegSym[reg]+0x38 dword is below 3 - for a register that holds only a constant, the constant's benefit
+POSTSPILL = ('0x10c25a90', '".printf ' + EQ + 'POSTSPILL ' + ' '.join('r%d=%%x' % r for r in range(1, 9)) + NL + EQ + ', ' +
+             ', '.join('poi(0x10d09fa8+0n%d*0x60)' % r for r in range(1, 9)) + '; gc"')
+
+
+def breakpoints(dump_path, watch, spill=False, uses=None, uses_stage=4, postspill=False):
     dp = str(dump_path).replace('\\', '/')
     bps = [(a, '"r $t9=0n%d; .printf ' % n + EQ + 'CK %d cls=%%x' % n + NL + EQ + ', @ebx; $$><' + dp + '; gc"')
            for a, n in STAGES]
@@ -130,6 +141,8 @@ def breakpoints(dump_path, watch, spill=False, uses=None, uses_stage=4):
             ('0x10b114db', '"r $t2=@eax; .printf ' + EQ + 'S id=%x -%d ' + EQ + ', poi(@$t2+0x44), @ebp; ' + NAME + '; gc"'),
             ('0x10b114e0', '"r $t2=@eax; .printf ' + EQ + 'S id=%x -%d ' + EQ + ', poi(@$t2+0x44), @esi; ' + NAME + '; gc"'),
         ]
+    if postspill:
+        bps.append(POSTSPILL)
     if watch is not None:
         # after SubsumeGlobregs: find the candidate with that symbol id, hardware-watch its flag byte
         bps.append(('0x10b0d0b0', '"r $t5=0; r $t1=0; .while (@$t1 < 0x400) { r $t2=poi(' + GLOBREG_HASH +
@@ -140,11 +153,11 @@ def breakpoints(dump_path, watch, spill=False, uses=None, uses_stage=4):
     return bps
 
 
-KEEP = re.compile(r'^(LIN |PHASE|BLK|PRED|SUCC|TUP|OPR|REG |BASE |INDEX |SYM |SOFF |LAB |RAW |ENDPHASE|FOUND|CK|G |R blk|A id|B id|S id|SERVE|SOD|CPR|HCU|COLORENTRY|FV|FK|FOLD|SPILL|SUBST|WATCH|FLAGW|Evaluate|eip=|'
+KEEP = re.compile(r'^(LIN |PHASE|BLK|PRED|SUCC|TUP|OPR|REG |BASE |INDEX |SYM |SOFF |LAB |RAW |ENDPHASE|FOUND|CK|G |R blk|A id|B id|S id|SERVE|SOD|CPR|HCU|COLORENTRY|POSTSPILL|FV|FK|FOLD|SPILL|SUBST|WATCH|FLAGW|Evaluate|eip=|'
                   r'[0-9a-f]{8} [0-9a-f]{8} )')
 
 
-def probe(src, name, shift, watch, spill=False, uses=False, uses_stage=4):
+def probe(src, name, shift, watch, spill=False, uses=False, uses_stage=4, postspill=False):
     tag = 'color-%s-%s-%d' % (os.path.basename(src)[:-4], name, shift)
     dump = out / (tag + '.dump')
     dump.write_text(c2base.rebase(DUMP))
@@ -153,7 +166,7 @@ def probe(src, name, shift, watch, spill=False, uses=False, uses_stage=4):
         import tuple_dump
         upath = out / (tag + '.uses')
         upath.write_text(c2base.rebase('\r\n'.join(tuple_dump.dump_script()) + '\r\n'))
-    bps = breakpoints(dump, watch, spill, upath, uses_stage)
+    bps = breakpoints(dump, watch, spill, upath, uses_stage, postspill)
     n = len(bps)
     gate = ('r $t15=@eax; r $t16=0; r $t7=poi(poi(@eax)+4); ' + name_test(name) + '; .if (@$t6 != 0) { .printf ' + EQ + 'FOUND' + NL +
             EQ + '; be 1-%d } .else { bd 1-%d }' % (n, n))
@@ -376,6 +389,35 @@ def uses_report(txt, full):
                     print('  %5s  %s' % (where(t), txt_))
 
 
+def postspill_report(txt):
+    """--postspill: which registers CmdPostspill hands back, and the constant candidates Color gave them."""
+    lines = [l for l in txt.splitlines() if l.startswith('POSTSPILL')]
+    if not lines:
+        print('POSTSPILL: CmdPostspill never ran for this function')
+        return
+    cnt = dict((int(k[1:]), int(v, 16)) for k, v in (f.split('=') for f in lines[-1].split()[1:]))
+    gs = {}
+    for l in txt.splitlines():
+        if l.startswith('G '):
+            f = dict(x.split('=', 1) for x in l.split()[2:] if '=' in x)
+            gs[f.get('id')] = f
+    byreg = collections.defaultdict(list)
+    for l in txt.splitlines():
+        if l.startswith('CPRDONE'):
+            f = dict(x.split('=', 1) for x in l.split()[1:] if '=' in x)
+            g = gs.get(f['id'], {})
+            what = ('const ' + g['V']) if 'V' in g else g.get('N', 'id ' + f['id'])
+            if what not in byreg[int(f['reg'], 16)]:
+                byreg[int(f['reg'], 16)].append(what)
+    print('POSTSPILL (CmdPostspill: below 3 is handed back; 1000000 = holds a variable)')
+    for r in range(1, 9):
+        if r == 5:
+            continue
+        c = cnt.get(r, 0)
+        state = 'variable' if c >= 0x1000000 else ('unused' if c == 0 else ('KEPT' if c >= 3 else 'HANDED BACK'))
+        print('  %-4s %-8x %-12s colour round: %s' % (REGS[r], c, state, ', '.join(byreg.get(r, [])) or '-'))
+
+
 def main():
     if '--compare' in sys.argv:
         i = sys.argv.index('--compare')
@@ -393,11 +435,14 @@ def main():
     watch = sys.argv[sys.argv.index('--watch') + 1] if '--watch' in sys.argv else None
     uses = '--uses' in sys.argv or '--uses-full' in sys.argv
     ustage = int(sys.argv[sys.argv.index('--uses-stage') + 1]) if '--uses-stage' in sys.argv else 4
-    txt, path = probe(src, name, shift, watch, '--spill' in sys.argv, uses, ustage)
+    pspill = '--postspill' in sys.argv
+    txt, path = probe(src, name, shift, watch, '--spill' in sys.argv, uses, ustage, pspill)
     if uses:
         uses_report(txt, '--uses-full' in sys.argv)
-    else:
+    elif not pspill:
         print(txt)
+    if pspill:
+        postspill_report(txt)
     print('saved to ' + str(path))
 
 
