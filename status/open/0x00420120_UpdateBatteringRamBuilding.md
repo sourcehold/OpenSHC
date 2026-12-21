@@ -6,7 +6,7 @@
 
 ## Status line
 
-Register allocation differs (counted: 73.8 since the result-tile local, structurally closer: kind 0.944 -> 0.955, delta 7 -> 5; the 77.0 source is kept in status/best-raw): the tile local gives the original's 16-bit height temp and the zero rematerialised after it, but i still takes ebx where the original keeps the zero there across the worker loop and spills i; the same at all 64 TU symbol counts (real_shift_sweep), so not the binning
+Register allocation differs (counted: 71.9 since workerID is declared before x, on top of the result-tile local, structurally closer: kind 0.944 -> 0.963, delta 7 -> 5; the 77.0 source is kept in status/best-raw): the tile local gives the original's 16-bit height temp and the zero rematerialised after it, but i still takes ebx where the original keeps the zero there across the worker loop and spills i; the same at all 64 TU symbol counts (real_shift_sweep), so not the binning
 
 ## Reproduce
 
