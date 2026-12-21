@@ -386,9 +386,10 @@ namespace UI {
                             OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, iconX + 14, iconY - 5);
+                        // the month is computed before the call's arguments are pushed, as in the original
+                        int const month = DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] % 12;
                         DAT_TextManagerObject.renderTextToScreen(
-                            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS,
-                                DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] % 12),
+                            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MONTHS, month),
                             iconX + 28, iconY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
                             FALSE, 0);
                         iconX += 32;
