@@ -48879,7 +48879,7 @@ SHC_3BB0A8C1_0x0052A640 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052A700 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052A7D0 | 83.7% | Asm differs: in the aggressive-stance scan the slot address and the tribe offset are hoisted differently (round-4 search: 50 variants, best quick_diff 0.8795); seeing getUnitIDForIndexInTribe in the same unit makes it worse (0.72)
+SHC_3BB0A8C1_0x0052A7D0 | 83.7% | Asm differs (counted: 72.9 since the x distance first and the `<= 0` size test, structurally closer: kind 0.9772 -> 0.9805, delta 6 -> 4; the 83.7% source is kept in status/best-raw); left: in the aggressive-stance scan the slot address and the tribe offset are hoisted differently; seeing getUnitIDForIndexInTribe in the same unit makes it worse (0.72)
 
 SHC_3BB0A8C1_0x0052ACB4 | 0.0% | Pending
 

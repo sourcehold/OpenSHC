@@ -81,11 +81,12 @@ namespace Map {
                                     != DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[enemyUnitID].owner]
                                 && DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile]
                                     == DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[enemyUnitID].tile]) {
-                                // the distances reuse unitID2 and index: locals of their own change the code
-                                unitID2 = DAT_UnitsState.units[targetUnitID].microYPosition
-                                    - DAT_UnitsState.units[enemyUnitID].microYPosition;
+                                // the distances reuse unitID2 and index: locals of their own change the code; x
+                                // first, as the original computes them
                                 index = DAT_UnitsState.units[targetUnitID].microXPosition
                                     - DAT_UnitsState.units[enemyUnitID].microXPosition;
+                                unitID2 = DAT_UnitsState.units[targetUnitID].microYPosition
+                                    - DAT_UnitsState.units[enemyUnitID].microYPosition;
                                 // within the aggressive stance's engage distance
                                 if (index * index + unitID2 * unitID2
                                     < TCST_AGGRESSIVE_ENGAGE_MICRO_DISTANCE * TCST_AGGRESSIVE_ENGAGE_MICRO_DISTANCE) {
@@ -97,7 +98,8 @@ namespace Map {
                                         // after the loop costs 2.3 points (83.7 -> 81.4), inlined in the loop
                                         // quick_diff 0.88 -> 0.76
                                         index = 0;
-                                        if (this->tribes[tribeID].size < 1) {
+                                        // `<= 0`, not `< 1`: the original's jle
+                                        if (this->tribes[tribeID].size <= 0) {
                                             goto attackEnemyUnit;
                                         }
                                         goto checkIdleMeleeUnits;
