@@ -191,6 +191,13 @@ def ours(f, cls, name):
     cmd = base['command']
     cmd = re.sub(r'/Fo\S+', lambda m: '/Fo' + win_path(out + '/x.obj') + ' /FA /Fa' + win_path(out + '/x.asm'), cmd)
     cmd = re.sub(r'-c \S+$', lambda m: '-c ' + win_path(f), cmd)
+    # QD_FLAGS: extra compiler switches, put before `-c` so they override the build's (flag experiments).
+    # QD_NOPCH=1 compiles without the precompiled header (the header is still force-included): with it the
+    # compiler ignores optimisation switches that differ from the ones the header was built with (C4653).
+    if os.environ.get('QD_NOPCH'):
+        cmd = re.sub(r' /(?:Yu|Fp)' + chr(92) + 'S+', '', cmd)
+    if os.environ.get('QD_FLAGS'):
+        cmd = cmd.replace(' -c ', ' ' + os.environ['QD_FLAGS'] + ' -c ', 1)
     if os.name == 'nt':
         r = subprocess.run(cmd, cwd=base['directory'], env=ENV, capture_output=True, text=True)
     else:

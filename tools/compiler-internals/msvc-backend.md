@@ -370,6 +370,29 @@ instruction, gated only on `_preSched` for the pre-pass - but `@PogoCreateFinalO
 final block order is profile-driven in PGO builds, which is a scheduling difference no source
 change can reach.
 
+## Compiler switches: none brings the code closer, and there is no processor switch
+
+Measured with `QD_NOPCH=1 QD_FLAGS=<switch> quick_diff.py FILE -q` over 45 standalone functions below 100 and
+40 at 100 (`QD_NOPCH` matters: with the precompiled header in use the compiler ignores optimisation switches
+that differ from the header's, warning C4653, and every row comes out equal to the build).
+
+* **No processor tuning exists in this compiler.** `/G5`, `/G6`, `/G7`, `/GB` and `/favor` are rejected as
+  unknown options (D9002) by cl 14.00; it has one built-in "blended" model. That model is what the original
+  shows: `add r, 1` / `sub r, 1` in place of `inc` / `dec`, and a scheduler with a 10-cycle `imul`. The
+  Pentium 4 on the box is a hardware requirement, not a build setting.
+* **`/arch:SSE`, `/arch:SSE2`:** accepted, 7 functions worse, none better. The original contains no SSE
+  instruction at all.
+* **`/O1`, `/Os`:** 83 of 84 worse (average of the 100% group 0.99 -> 0.53). **`/Oy-`:** 78 worse.
+* **`/Ot`, `/Ox`, `/Ob2`, `/GF`, `/Gy`, `/GA`, `/GR-`, `/fp:fast`, `/fp:strict`:** no function changes (they
+  are implied by `/O2`, or these functions have nothing they act on; `/Ob2` only differs where a callee's body
+  is visible, which is the unit question, not a per-file one).
+* **`/Oi-`:** 10 worse (the inline `memcpy` / `strlen` forms are the original's), 1 marginally better.
+  **`/GS-`:** 5 worse (the original has the security cookie). **`/Ob0`:** 1 worse. **`/QIfist`:** 2 worse, 1
+  marginally better.
+
+So the build's `/O2 /Ob1` with the defaults is the original's setting for everything a per-file switch can
+reach; what is left is not a flag.
+
 ## The resolver switches change the score but not the code
 
 Both resolver switches are **off** in a fresh checkout - 829 `MACRO_STRUCT_RESOLVER(..., false, ...)`
