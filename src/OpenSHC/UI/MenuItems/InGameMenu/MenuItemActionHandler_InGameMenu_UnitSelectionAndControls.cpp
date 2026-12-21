@@ -1421,14 +1421,24 @@ namespace UI {
                             attackRange
                                 = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[combatUnitID].x;
                             id = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[combatUnitID].y;
-                            if (id * id + attackRange * attackRange <= attackRange2)
-                                goto groundAttackCursor;
-                            DAT_TileMapState.pendingUnitCommand = -1;
-                            DAT_TileMapState.cursorOverlayImageBase = 65;
-                            DAT_TileMapState.flagAnimationDivisor = 16;
-                            DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
-                            DAT_TileMapState.DAT_SelectionIconType = 17;
-                            cursorState = 4;
+                            // the attack cursor written out here as well as in the arm below: a goto into that copy
+                            // loses the original's layout, which has this one right after the range test
+                            if (id * id + attackRange * attackRange <= attackRange2) {
+                                DAT_TileMapState.pendingUnitCommand = 0;
+                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                DAT_TileMapState.cursorOverlayImageBase = 32;
+                                DAT_TileMapState.DAT_SelectionIconType = 9;
+                                DAT_TileMapState.attackTargetUnitID = 0;
+                                DAT_TileMapState.attackTargetUnitUID = 0;
+                                cursorState = 2;
+                            } else {
+                                DAT_TileMapState.pendingUnitCommand = -1;
+                                DAT_TileMapState.cursorOverlayImageBase = 65;
+                                DAT_TileMapState.flagAnimationDivisor = 16;
+                                DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
+                                DAT_TileMapState.DAT_SelectionIconType = 17;
+                                cursorState = 4;
+                            }
                         } else {
                             if (DAT_UnitsState.unitControlMode == 22) {
                                 DAT_TileMapState.pendingUnitCommand = -1;
@@ -1472,8 +1482,6 @@ namespace UI {
                                 if (id * id + dy * dy > attackRange)
                                     goto checkLordCursor;
                             }
-                            // the original has this block once; attack-ground in range jumps here
-                        groundAttackCursor:
                             DAT_TileMapState.pendingUnitCommand = 0;
                             DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                             DAT_TileMapState.cursorOverlayImageBase = 32;
