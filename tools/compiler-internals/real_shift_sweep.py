@@ -133,6 +133,10 @@ def worker():
     if before:
         at = text.lower().index(('#include "%s/%s"' % (ROOT, before['file'])).lower())
         pad_lines = generator().pad_lines
+    if os.path.exists(tu + '.sweepbak'):
+        # another sweep pads this translation unit now (or a killed one left its backup): two at once back up each
+        # other's padding and leave it in the file
+        sys.exit('%s.sweepbak exists: another sweep runs on this translation unit, or put it back over the file' % tu)
     shutil.copyfile(tu, tu + '.sweepbak')
     try:
         for n in spec['shifts']:

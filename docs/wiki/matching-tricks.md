@@ -356,11 +356,17 @@ To find N: give the `.cpp` the line `FILE 0` (for a file in no group, so it gets
 `real_shift_sweep.py OUT.jsonl --unit FILE --before` sweeps the 64 shifts in the generator's own form and scores every
 function of the translation unit at each. Choose a shift in the middle of a run of good ones at which no function of the
 unit is lower than at shift 0, write it as N, and keep it only if a full build and `reccmp_report.py cmp` against a
-baseline show nothing worse anywhere.
+baseline show nothing worse anywhere. The sweep's ratio reads every global as `G`, so two loads from different globals
+in the other order score the same: where the report splits the best shifts into several listings ("code at best"),
+build one shift of each and let reccmp pick (`LobbyscreenStartButtonClick` ties at 9 and 38, and only 38 is 100.0).
 
 What it does not reach: a function whose deciding symbols are all declared before the pad (in the precompiled header,
-or by an earlier member) does not move at all. `drawMinimap` and `createAnimal` are flat over all 64 shifts in their
-wrappers, so the best figures that `shift_sweep.py` found on copies compiled alone are not reachable as built.
+or by an earlier member) does not move at all, and padding before the unit's first member is then the next thing to
+sweep (it reached `MenuView_HistoricMissionIntro_DoEveryFrame`, which padding before its own .cpp did not move).
+Measured without a padding that helps: `createAnimal` gives one listing at every shift, before its .cpp or at the top of
+its wrapper, so the 96.5 that `shift_sweep.py` found on a copy compiled alone is not reachable as built;
+`processEntityDamageToUnit` and `UpdateUnitLossSpeechFeedback` give one best listing before their own .cpp and before
+their unit's first member; `drawMinimap` gives four listings, which reccmp scores 99.9 or 99.8.
 
 This is a match-driven hack like the others: N is tied to every declaration above the member, so a header edit there
 moves the best N again, and the function then drops as built until the sweep is rerun. It goes away with the rest of
