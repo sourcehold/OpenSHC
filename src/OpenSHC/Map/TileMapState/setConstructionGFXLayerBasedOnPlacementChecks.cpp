@@ -282,8 +282,8 @@ namespace Map {
         }
         MappersEnum const buildingCommand = (MappersEnum)command;
         do {
-            this->getBuildingSizeIndexMappingData(i, size);
             int rotation = this->uiBuildingRotation;
+            this->getBuildingSizeIndexMappingData(i, size);
             if (rotation != CD_UNSPECIFIED && rotation != CD_UPPER_LIMIT) {
                 rotation -= this->mapOrientation;
                 if (rotation < 0) {
@@ -617,8 +617,8 @@ namespace Map {
                 }
                 j++;
             } while (j < this->constructionTileCount);
-            int const outbuilding2X = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[0][0].xOffset + originX;
             int const outbuilding2Y = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[0][0].yOffset + originY;
+            int const outbuilding2X = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[0][0].xOffset + originX;
             j = 0;
             do {
                 this->getBuildingSizeIndexMappingData(j, 5);
