@@ -366,8 +366,11 @@ def branch_targets(a, b, lines):
         print('targets: flow lists do not line up with the listings')
         return
     pair = {}
-    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-        if op == 'equal':
+    # aligned on the mnemonics, so that a register difference does not unpair a line; a replaced run of
+    # the same length on both sides is paired line by line as well
+    ka, kb = [x.split()[0] for x in a], [x.split()[0] for x in b]
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ka, kb, autojunk=False).get_opcodes():
+        if op == 'equal' or op == 'replace' and i2 - i1 == j2 - j1:
             for k in range(i2 - i1):
                 pair[i1 + k] = j1 + k
     at = dict((addr, i) for i, (addr, _) in enumerate(orig_flow))
