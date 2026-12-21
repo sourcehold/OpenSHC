@@ -11,3 +11,5 @@ src/OpenSHC/UI/MenuItems/InGameMenu/SetTribesPatrolButtonPressed.cpp 38
 src/OpenSHC/Synchrony/Commands/ShareGameSeedAndMultiplayerSettingsAndStartGame.cpp 51
 src/OpenSHC/Map/MapPropertiesState/spawnInvasionEventAttackWave.cpp 30
 src/OpenSHC/UI/Credits/AddCreditsImageOrBoxElement.cpp 50
+src/OpenSHC/Map/Buildings/BuildingsState/convertCommandBuildingTypeToBuildingType.cpp 45
+src/OpenSHC/Game/GameStateStructures/migrateGameStateForMapVersion.cpp 34
