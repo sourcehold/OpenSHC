@@ -13,6 +13,8 @@ Output lines (saved to the probe folder as color-<FILE>-<FUNC>-<shift>.txt and p
 
   CK <stage> cls=<class mask>      checkpoint; every candidate follows as a G line
   G <stage> num id key c24 c28 c2c c40 c38 f4 L<base:b1:b2>.. N=name
+                                   V=<constant> for a constant's candidate (symbol kind 0x0d:
+                                   one per distinct value, see msvc-backend.md)
                                    num  +0x1c candidate number (the order the greedy passes walk)
                                    id   +0x44 symbol id (the colouring tie-break)
                                    key  +0x0c colouring key, c40 +0x40 spill benefit, c24 +0x24
@@ -61,6 +63,7 @@ DUMP = (r'r $t1=0' '\n'
         r'poi(@$t2+0x44), poi(@$t2+0xc), poi(@$t2+0x24), poi(@$t2+0x28), poi(@$t2+0x2c), poi(@$t2+0x40), '
         r'poi(@$t2+0x38), poi(@$t2+4); .if (poi(@$t2+0x20) != 0) { r $t3=poi(poi(@$t2+0x20)); .while (@$t3 != 0) '
         r'{ .printf "L%x:%x:%x ", poi(@$t3), poi(@$t3+4), poi(@$t3+8); r $t3=poi(@$t3+0xc) } }; r $t4=poi(@$t2); '
+        r'.if (@$t4 != 0) { .if (by(@$t4+4) == 0xd) { .printf "V=%x ", poi(poi(@$t4+0x28)+0x18) } }; '
         r'.if (@$t4 != 0) { .if (poi(@$t4) != 0) { .if (poi(poi(@$t4)+4) != 0) { .printf "N=%ma", '
         r'poi(poi(@$t4)+4)+1 } } }; .printf "\n"; r $t2=poi(@$t2+0x30) }; r $t1=@$t1+1 }' '\n')
 

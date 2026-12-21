@@ -1580,6 +1580,75 @@ assigns the local before use (C4701 stays quiet). The section above found that n
 same value moves the allocator; an initial value is a different handle, because it changes which
 candidates there are. So far this is one function.
 
+### How a constant becomes a register candidate, and where its "webs" come from
+
+Traced on the siege-workshop trio (`UpdateShieldBuilding` and its two copies), where the original keeps 0 in `ebx`
+across the worker loop and spills the loop counter `i`, and ours gives `ebx` to `i` and writes the zeros as
+immediates. The chain in c2.dll:
+
+1. **`Globregs`** (`0x10b563f0`) calls **`CmdIdentifyImmedCandidates`** (`0x10c26030`) before it enumerates the
+   symbols. That walks every instruction and, for each immediate source operand that `CmdCanEnregImmed`
+   (`0x10c23fb0`) accepts (operand kinds 7, and 3/4; never in instruction kinds `0x0f`/`0x12`), calls
+   **`GrgRewriteImmedAsReg`** (`0x10b56700`).
+2. `GrgRewriteImmedAsReg` hashes the constant (`GrgImmedTupleHash`, `0x10b5c050`, 64 buckets of
+   `_ImmedHashTable`) and looks for a symbol with the **same value (`+0x18`) and operand kind**. The operand
+   *size* is not part of the match. A miss creates a symbol of kind `0x0d` (byte `+0x04`; type `+0x10` = `0x1004`) with one
+   globreg record (`GrgNewGlobreg`, kept at `[sym+0x34]+0x0c`). Either way the operand is replaced by a use of
+   that symbol, through `_DummyGlobreg`, carrying the operand's own size. So **every use of the constant 0 in the
+   function shares one symbol**: byte, word and dword stores, compares and pushes alike.
+3. **`ComputeLifetimes`** (`0x10b59a20`) gives named symbols one lifetime per reaching definition (`NewLifetime`,
+   `0x10b5a8f0`). A kind-`0x0d` symbol gets **no lifetimes**. Its uses are only counted (`[sym+0x34]+0x14`) and
+   all pointed at the single globreg. `CreateGlobregs` frees the records whose count is below 1.
+4. The result is **one `Color` candidate per distinct constant, spanning the whole function**. A probe that prints
+   the constant next to each candidate (`poi(poi(sym+0x28)+0x18)` for kind `0x0d`) shows, for `UpdateShieldBuilding`
+   after `Spillcosts`:
+
+   ```
+   num 1   V=0    refs 15  key  94  benefit 9   byte use (f4 0x8d02)
+   num 4   V=1    refs 10  key -34  benefit 4   byte use
+   num d/e V=0x20/0xfe      key  42             byte use
+   num 2/3/6/11/10  V=3/-1/2/5/0x10   negative keys
+   i                refs  5  key 258  benefit 20
+   ```
+
+   So no source spelling can make two zero candidates: `short const zero`, chained stores, an enum-cast 0 and
+   `= 0` all produce the same value, and therefore the same symbol.
+5. **A byte-sized use constrains the whole candidate.** `CmdSetConstraints` (called from `OrderGlobregs`) narrows
+   a constant that has a byte use (here `cmp byte ptr [..], bl` on `nof_tribes`, or `mov byte ptr [..], 0x20`) to
+   byte-capable registers. Live across calls, that leaves `ebx` alone (`L` mask `0x10`; f4 `0x8d02` -> `0x28c02`).
+   That is also where the `PIN` charges on `ebx` come from (`benefit x 100` per constrained constant: 1500 = 0, 1,
+   0x20 and 0xfe together, and up to 5900 inside the loop).
+6. **The "several webs" exist only after the first colouring round.** Candidates are served in key order and
+   `ChoosePhysReg` never refuses: it takes the cheapest *legal* register, whatever the cost. With `esi`, `edi` and
+   `ebp` already gone to higher keys, `i` (258) takes `ebx` at cost 4500, and the zero (94, `ebx` only) is left
+   uncolourable. The re-split round (`color_probe` stages 7/8: `InsertAdditionalSplits` `0x10b15d50`,
+   `RewriteSplitGlobregs` `0x10b12d20`) then cuts the zero candidate into pieces at split points:
+   - one piece of 2 refs inside the loop (key 48, gets `eax`: our `xor eax, eax` after the height temp);
+   - one piece of 8 refs from the entry (key -9, gets `ebx` where `i` is not live);
+   - the rest are pieces that `SpillObvious` turns back into immediate operands (`SUBST`).
+
+   Split points themselves come from `InitialSplitPoints` (`0x10b0ded0`), which counts the register demand at
+   each instruction and calls `ColMakeSplitPoint` where it reaches the available count (and `SpillPseudo` for any
+   excess).
+7. **So the lever is the first-round order, not the pieces.** The whole-function zero must outrank the competing
+   local before colouring starts: 94 against 258 here. `+0x0c` behaves as a per-region balance, so it falls as a
+   candidate's live range grows into regions where it is not used. Measured: `int i = 0;` at the top of the
+   function with `for (; i < ...)` lowered `i` from 258 to 223 and left the zero at 94. That is not enough, and the
+   function got worse elsewhere (quick_diff 0.8194 -> 0.8093).
+
+   `i` shared with the second loop, `i` declared at the top but assigned in the `for`, swapping the in-loop zero
+   stores, and a `short const zero` local were all byte-identical. The original's form must give the zero more
+   weighted uses, or `i` a much longer or emptier range, than any of these.
+
+Two takeaways for other functions:
+
+- A constant's register depends on **all** of its uses in the function, including byte uses far from the
+  mismatch. One byte use of 0 is enough to pin the whole constant to `ebx` across calls.
+- The constant pieces that `reg_scores.py` lists as `(temp) #0` are what is left of a candidate that lost the
+  first round. Their keys explain nothing about why it lost.
+
+Probe: `color_probe.py FILE --name FUNC` prints `V=<constant>` on the `G` line of each constant's candidate.
+
 ## Two slot-layout leads that were not source defects
 
 Both functions whose frames still disagreed after the jump-table fix turned out not to be
