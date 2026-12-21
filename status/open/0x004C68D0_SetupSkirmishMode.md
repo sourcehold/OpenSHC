@@ -1,0 +1,40 @@
+# SetupSkirmishMode (0x004C68D0)
+
+- Score: **83.2%**
+- Source: `src/OpenSHC/Game/Skirmish/SetupSkirmishMode.cpp`
+- Best raw score kept in `status/best-raw/0x004C68D0_SetupSkirmishMode.cpp` (see its header and README.md there)
+
+## Status line
+
+Register allocation differs (counted: 73.1 since the skirmish mission is assigned before the trail-type tests, structurally closer: kind 0.967 -> 0.997, delta 8 -> 1; the 83.2 source is kept in status/best-raw); left: the mission pointer and the constant 1 swap esi and edi, and the start date is loaded into eax where the original loads ecx, moves it and divides by 12 in esi
+
+## Reproduce
+
+```sh
+export OPENSHC_SOURCES_LIST=cmake/openshc-sources.txt
+B=tools/reimplementation-helper/batch
+python $B/quick_diff.py src/OpenSHC/Game/Skirmish/SetupSkirmishMode.cpp --structural            # diff, kind, delta
+python $B/quick_diff.py src/OpenSHC/Game/Skirmish/SetupSkirmishMode.cpp --sbs                   # side by side with source lines
+python $B/quick_diff.py src/OpenSHC/Game/Skirmish/SetupSkirmishMode.cpp --targets -q            # branches that land elsewhere
+```
+
+A function in a function-visibility unit must be judged inside its unit (unit_variants.py); only a
+full build with reccmp counts.
+
+## Branches that land on another instruction
+
+The diff folds labels to `L`, so these do not show in it. See msvc-backend.md, "Where a
+callee-saved `pop` lands".
+
+```
+target  orig   127 jmp      ->   143 mov eax, ecx                       ours   127 ->   143 cdq                                src 88
+target  orig   136 jmp      ->   143 mov eax, ecx                       ours   136 ->   143 cdq                                src 94
+```
+
+Everything below the next line is hand-written and kept when this file is regenerated.
+
+<!-- notes -->
+
+## Findings
+
+(none written yet)

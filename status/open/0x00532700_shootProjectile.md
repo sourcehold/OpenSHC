@@ -1,0 +1,60 @@
+# shootProjectile (0x00532700)
+
+- Score: **93.2%**
+- Source: `src/OpenSHC/Map/Units/UnitsState/shootProjectile.cpp`
+
+## Status line
+
+Asm differs: one register tie. The ballista / fire ballista call has ecx and edx the other way round, so its argument tail equals the other-shooter arm instead of the horse-archer arm and the late tail merge cuts the other arm (quick_diff.py --targets). Unit padding 0-63, the sum order, a height local and other forms of the trebuchet arm do not flip it
+
+## Reproduce
+
+```sh
+export OPENSHC_SOURCES_LIST=cmake/openshc-sources.txt
+B=tools/reimplementation-helper/batch
+python $B/quick_diff.py src/OpenSHC/Map/Units/UnitsState/shootProjectile.cpp --structural            # diff, kind, delta
+python $B/quick_diff.py src/OpenSHC/Map/Units/UnitsState/shootProjectile.cpp --sbs                   # side by side with source lines
+python $B/quick_diff.py src/OpenSHC/Map/Units/UnitsState/shootProjectile.cpp --targets -q            # branches that land elsewhere
+```
+
+A function in a function-visibility unit must be judged inside its unit (unit_variants.py); only a
+full build with reccmp counts.
+
+## Branches that land on another instruction
+
+The diff folds labels to `L`, so these do not show in it. See msvc-backend.md, "Where a
+callee-saved `pop` lands".
+
+```
+target  orig   207 jmp      ->   289 movsx edx, word ptr [esi + 0x6cc]  ours   216 ->   298 push eax                           src 128
+target  orig   229 jmp      ->   298 push eax                           ours   229 ->   289 movsx ecx, word ptr [esi + 0x6cc]  src 137
+```
+
+Everything below the next line is hand-written and kept when this file is regenerated.
+
+<!-- notes -->
+
+## Findings (2026-12-21)
+
+One register tie, and a tail merge that follows from it:
+
+- In the ballista / fire ballista call (source line 180) the original loads targetZ into edx and targetY into ecx;
+  ours has them the other way round, through the whole argument sequence.
+- The last nine instructions of that sequence are therefore equal to the horse-archer arm's in the original and to
+  the other-shooter arm's in ours. `FgTryTailMerge` cuts the arm that matches: the original cuts the horse-archer
+  arm (jmp at line 128 to the ballista tail), ours the other-shooter arm.
+- With the registers of that one call swapped the function would be at 100%.
+
+## Tried, no effect
+
+- Unit padding 0-63 (`real_shift_sweep.py --unit ... --before`): 0.9385 at every shift, so not the symbol binning.
+- In the ballista arm: a `(void)` read, the two other orders of the height sum, a local for the height, `(short)0`.
+- Unused locals at the top of the function (one to three).
+- The trebuchet arm as one call with `?:`, with a local, or reading `this->units` instead of the global: worse
+  (0.85-0.87).
+
+## Idea not tried
+
+The horse-archer and other-shooter arms alternate ecx-first / edx-first, so the choice follows the order in which
+the temporaries are numbered. Changing the number of temporaries in the boiling-oil arm (between the two), or the
+order of the `else if` chain, may flip the last arm.
