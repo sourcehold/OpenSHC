@@ -36,7 +36,7 @@ Output lines (saved to the probe folder as color-<FILE>-<FUNC>-<shift>.txt and p
   SUBST num id N=name              ...and substitutes its def
   SERVE / SOD / HCU num id key c40 colouring pops it / SpillOrDefer / HandleCurrUncolorable
   CPR id legal=..                  ChoosePhysReg is asked for it
-  CPRDONE id reg=.. w=..           ...and chose that register (1 eax .. 8 edi) with these weights
+  CPRDONE id reg=.. w=.. at=..     ...and chose that register (1 eax .. 8 edi) with these weights
   WATCH / FLAGW                    with --watch ID: who writes that candidate's flag byte +5
   POSTSPILL r1=.. r8=..            with --postspill: _RegSym[reg]+0x38 at CmdPostspill (1 eax .. 8 edi);
                                    0x1000000 = holds a variable, below 3 = handed back (spilled)
@@ -113,9 +113,9 @@ def breakpoints(dump_path, watch, spill=False, uses=None, uses_stage=4, postspil
         ('0x10b0d3c5', one('HCU', '@ebp')),
         ('0x10b0d471', '"r $t2=@ebp; .printf ' + EQ + 'CPR id=%x legal=%x/%x/%x' + NL + EQ +
          ', poi(@$t2+0x44), poi(poi(poi(@$t2+0x20))), poi(poi(poi(@$t2+0x20))+4), poi(poi(poi(@$t2+0x20))+8); gc"'),
-        ('0x10b0d476', '"r $t2=@ebp; .printf ' + EQ + 'CPRDONE id=%x reg=%x w=%d,%d,%d,%d,%d,%d,%d,%d' + NL + EQ +
+        ('0x10b0d476', '"r $t2=@ebp; .printf ' + EQ + 'CPRDONE id=%x reg=%x w=%d,%d,%d,%d,%d,%d,%d,%d at=%x' + NL + EQ +
          ', poi(@$t2+0x44), (poi(@$t2+0x10)-0x10d09f70)/0x60, poi(0x10d14f14), poi(0x10d14f18), poi(0x10d14f1c), poi(0x10d14f20), '
-         'poi(0x10d14f24), poi(0x10d14f28), poi(0x10d14f2c), poi(0x10d14f30); gc"'),
+         'poi(0x10d14f24), poi(0x10d14f28), poi(0x10d14f2c), poi(0x10d14f30), @$t2; gc"'),
         # FoldTooCheapDefs phase 2 walks _GlobregHash in number order; esi = candidate
         ('0x10b0dd20', '"r $t2=@esi; .printf ' + EQ + 'FV num=%x id=%x f5=%x u14=%x def=%x defop=%x c34=%x' + NL +
          EQ + ', poi(@$t2+0x1c), poi(@$t2+0x44), by(@$t2+5), poi(@$t2+0x14), poi(@$t2+0x3c), '
@@ -400,12 +400,12 @@ def postspill_report(txt):
     for l in txt.splitlines():
         if l.startswith('G '):
             f = dict(x.split('=', 1) for x in l.split()[2:] if '=' in x)
-            gs[f.get('id')] = f
+            gs[f.get('at')] = f   # by candidate address: every constant's candidate has symbol id 0
     byreg = collections.defaultdict(list)
     for l in txt.splitlines():
         if l.startswith('CPRDONE'):
             f = dict(x.split('=', 1) for x in l.split()[1:] if '=' in x)
-            g = gs.get(f['id'], {})
+            g = gs.get(f.get('at'), {})
             what = ('const ' + g['V']) if 'V' in g else g.get('N', 'id ' + f['id'])
             if what not in byreg[int(f['reg'], 16)]:
                 byreg[int(f['reg'], 16)].append(what)
