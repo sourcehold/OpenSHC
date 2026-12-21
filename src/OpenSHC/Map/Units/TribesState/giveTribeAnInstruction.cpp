@@ -848,8 +848,27 @@ namespace Map {
                             DAT_UnitsState.units[unitIndexUnk].savedDestinationX = 0;
                             DAT_UnitsState.units[unitIndexUnk].savedDestinationY = 0;
                             memberUnitType = DAT_UnitsState.units[unitIndexUnk].unitType;
-                            if ((memberUnitType == Map::Units::UT_E_ARCHER)
-                                || (memberUnitType == Map::Units::UT_A_ARCHER)) {
+                            // one test and one copy of the body per archer type rather than `||`, which lays the arm
+                            // out after the rest of the chain: closer to the original's block order (measured)
+                            if (memberUnitType == Map::Units::UT_E_ARCHER) {
+                                coordinateUnk = DAT_TileMapState.pitchDitches[targetIndexUnk].y;
+                                DAT_UnitsState.units[unitIndexUnk].shootTargetMicroX
+                                    = DAT_TileMapState.pitchDitches[targetIndexUnk].x * 8 + 4;
+                                int const _ditchTile = DAT_TileMapState.pitchDitches[targetIndexUnk].tile;
+                                DAT_UnitsState.units[unitIndexUnk].shootTargetMicroY = coordinateUnk * 8 + 4;
+                                DAT_UnitsState.units[unitIndexUnk].shootTargetZ
+                                    = (ushort)DAT_TileMapState.HeightLayer[_ditchTile];
+                                DAT_UnitsState.units[unitIndexUnk].shootTargetedUnit = -1;
+                                DAT_UnitsState.units[unitIndexUnk].targetID_OR_targetBuildingID = (short)targetIndexUnk;
+                                DAT_UnitsState.units[unitIndexUnk]
+                                    .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
+                                    = unitUID;
+                                DAT_UnitsState.units[unitIndexUnk].queuedInstructionType = 34;
+                                DAT_UnitsState.units[unitIndexUnk].targetingType = Map::Units::UIT_LIGHT_PITCH;
+                                DAT_UnitsState.units[unitIndexUnk].field_0x3f8 = 0;
+                                DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(unitIndexUnk);
+                                DAT_UnitsState.units[unitIndexUnk].shootBeforeStop = 10;
+                            } else if (memberUnitType == Map::Units::UT_A_ARCHER) {
                                 coordinateUnk = DAT_TileMapState.pitchDitches[targetIndexUnk].y;
                                 DAT_UnitsState.units[unitIndexUnk].shootTargetMicroX
                                     = DAT_TileMapState.pitchDitches[targetIndexUnk].x * 8 + 4;
