@@ -23,15 +23,26 @@ namespace Map {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+    // The player index as an int parameter: both array reads then scale the index in the address
+    // (`[eax*4 + array]`). With the short owner field written twice in the condition, the compiler shares the
+    // multiplied index instead (`add eax, eax` twice).
+    // Same test as GameSynchronyState::isAIPlayer; calling that one here gives 380 instructions and other registers.
+    static inline bool isComputerPlayer(int playerID)
+    {
+        return DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
+            && DAT_GameSynchronyState.currentAIArray[playerID] != 0;
+    }
+
     // FUNCTION: STRONGHOLDCRUSADER 0x00415110
     void Buildings::UpdateGranary()
     {
-        int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
         int totalFood = 0;
         int bread = 0;
         int cheese = 0;
         int meat = 0;
         int apples = 0;
+        // declared after the food counts: its store to the stack then follows theirs
+        int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
         int sprite = 1;
         BOOLEnum resourceGiven = FALSE;
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
@@ -42,14 +53,15 @@ namespace Map {
         // the arms again and drops the test, but only after register allocation, which therefore counts the
         // constant 1 twice there: enough for the 1 to get ebx from the cheese block on, as in the original. That
         // leaves no register for the meat and apple amounts (read again after the call) or for owner (stack).
-        // The test is arbitrary, nothing of it is left in the code; it has to be a range test.
+        // The test is arbitrary, nothing of it is left in the code; it has to be a range test, and not on a local
+        // that lives on the stack: the two references would move that local's stack slot (owner was tried).
         if ((DAT_GameCore.mapTimeInTicks & 3) == 0 && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
             && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
             && DAT_GameState.playerDataArray[owner].goodsDeliveryDelay == 0) {
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] > 0
                 && (int)DAT_BuildingsState.computeResourceSumForBuilding(DAT_CurrentBuildingID)
                     < Units::STRC_GRANARY_FOOD) {
-                if (owner > 4) {
+                if (DAT_GameSynchronyState.currentPlayerSlotID > 4) {
                     DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BREAD] += 1;
                     DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BREAD] -= 1;
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BREAD] += 1;
@@ -69,7 +81,7 @@ namespace Map {
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] -= 1;
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
-                if (owner > 4) {
+                if (DAT_GameSynchronyState.currentPlayerSlotID > 4) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                     resourceGiven = TRUE;
                 } else {
@@ -105,11 +117,7 @@ namespace Map {
         }
         if (DAT_GameState.mapAndTime.playerTeams[owner]
                 == DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
-            || (DAT_GameSynchronyState
-                        .currentPlayerFullIDArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner]
-                    == -1
-                && DAT_GameSynchronyState.currentAIArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner]
-                    != 0)) {
+            || isComputerPlayer(DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner)) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown != 0) {
                 // the flag before the countdown: the -1 then stays in ecx for both of its uses
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
@@ -206,35 +214,34 @@ namespace Map {
             if (foodType <= 0) {
                 return;
             }
-            if (foodType == 1) {
-                if (amount > 32) {
-                    amount = 32;
-                }
-            } else if (foodType == 2) {
-                if (amount > 16) {
-                    amount = 16;
-                }
-            } else if (foodType == 3) {
-                if (amount > 16) {
-                    amount = 16;
-                }
-            } else if (foodType == 4) {
-                if (amount > 8) {
-                    amount = 8;
-                }
+            // The clamped size is a second variable with its own `else`. That assignment costs nothing (pile and
+            // amount share a register), but it stands between the tests of this chain and the chain below, so the
+            // compiler does not jump from an unclamped amount straight to its food type's arm. Only the clamped
+            // paths get their own copy of the arm, as in the original.
+            int pile;
+            if (foodType == 1 && amount > 32) {
+                pile = 32;
+            } else if (foodType == 2 && amount > 16) {
+                pile = 16;
+            } else if (foodType == 3 && amount > 16) {
+                pile = 16;
+            } else if (foodType == 4 && amount > 8) {
+                pile = 8;
+            } else {
+                pile = amount;
             }
             if (foodType == 1) {
-                bread -= amount;
-                sprite = amount;
+                bread -= pile;
+                sprite = pile;
             } else if (foodType == 2) {
-                cheese -= amount;
-                sprite = amount + 160;
+                cheese -= pile;
+                sprite = pile + 160;
             } else if (foodType == 3) {
-                meat -= amount;
-                sprite = amount + 176;
+                meat -= pile;
+                sprite = pile + 176;
             } else if (foodType == 4) {
-                apples -= amount;
-                sprite = amount + 152;
+                apples -= pile;
+                sprite = pile + 152;
             }
             if (slot == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = sprite;

@@ -5501,7 +5501,7 @@ SHC_3BB0A8C1_0x00414720 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00414B60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00415110 | 85.9% | Asm differs: the start-food blocks match (bread and the end of the cheese block in two identical arms that the compiler merges after register allocation, which gives the constant 1 its register); left, 52 bytes short: the pile loop keeps a generic second foodType chain in the original that ours threads away, a scaled index in the ally check, and the order of the stack slots. See status/open/0x00415110_UpdateGranary.md
+SHC_3BB0A8C1_0x00415110 | 100.0% | Reimplemented; identical arms for the start food (register for the constant 1), a second variable for the clamped pile size (keeps the second food type chain), the AI test as an inlined helper (scaled index)
 
 SHC_3BB0A8C1_0x004156F0 | 100.0% | Reimplemented
 

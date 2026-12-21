@@ -3928,7 +3928,11 @@ found:
   and the test deleted. In UpdateGranary the bread block and the last two statements of the cheese block are
   written that way: the constant 1 then gets ebx as one piece from the cheese block on, the meat and apple amounts
   lose their register and `owner` stays on the stack, as in the original. Which statements go into the arms
-  matters (table in status/open/0x00415110_UpdateGranary.md). It does not work inside a loop: every extra block
+  matters (bread `[C S B D G]` in the arms, cheese `S C B [D G]`, the other two plain). The arbitrary test adds
+  two references to its operand until the merge, and stack slots are laid out before that: with `owner > 4` the
+  local `owner` had weight 7 instead of 5 and took the slot below the food counts. Test a global the function
+  does not use nearby (`currentPlayerSlotID > 4`; `DAT_CurrentBuildingID` and `mapTimeInTicks` swapped ebx and
+  ebp, a short left its `cmp` behind). It does not work inside a loop: every extra block
   the range crosses lowers the key, and it lowered the zero's key faster than `i`'s in the siege workshops
   (status/open/0x004205B0_UpdateShieldBuilding.md). Whole loops in two arms are not merged back.
 
@@ -4132,3 +4136,43 @@ Where only one function in a pair of otherwise identical accesses gets the order
 the shared offset comes first. finding-mismatches.md says no operand order *within* an expression changes
 `[edx+ecx]` against `[ecx+edx]`, which is still true: what changes it is which expression defines the shared
 part.
+
+### Jump threading: GoptConstantFoldCompareBlk, and what stops it (UpdateGranary, 85.9 -> 100)
+
+`cmpfold_probe.py FILE.cpp --name FUNC` traces it. At the end of every block P it optimises, the global optimiser
+calls `GoptConstantFoldCompareBlk` (0x10b55460; from `GoptOptimizeBlock` with last argument 1, and once per block
+beforehand from `GlobalOptimize` with 0). For each successor S it asks `GoptFindNextCompareInstr` (0x10b55fe0) for
+the next compare on that path and, when the outcome is known at the end of P, `GoptRedirectConstantCompareJump`
+(0x10b55b20) points P's edge past the compare. It then repeats on the new edge, so one P can skip a whole
+`else if` chain.
+
+- **What is known at the end of P.** (a) Everything in the optimiser's value table there (`GoptCopyPropagation`
+  on a temporary copy of the compare, `GoptIntCmpEval` decides): constants assigned in P, and the equality of a
+  dominating `if (x == c)` - inside the arm `x` is `c`. This also works for a P that ends in a conditional branch
+  (both of its edges are tried), for `&&` chains, for separate `if`s, `?:`, `while`, a `goto`, inlined helpers:
+  twenty spellings of the same chain gave the same code. (b) Only with last argument 0, or when (a) fails: P ends
+  in a compare with the same two operands as the next one.
+- **What the search walks through.** Empty blocks, up to ten unconditional gotos, and exactly one assignment
+  (opcode 0x28f) - but only if that assignment's destination is the compare's first operand (then the source is
+  compared instead). Any other instruction ends the search: **an assignment to another variable between P and
+  the compare blocks the threading of that edge.** No-ops do not count, they are folded before this pass
+  (`x = x`, `x |= 0`, `~~x`, a dead store, an empty `if`).
+- **The case.** The original's pile loop tests the food type twice: once to clamp the amount, once to take it
+  from the right count. Only the clamped paths had their own copy of the second chain's arm; the unclamped ones
+  (`jle`) and the last `jne` landed on a generic second chain. Our compile threaded every path and the generic
+  chain was gone (17 instructions, and with them two references each to `cheese` and `meat`). The source that
+  gives the original: the clamped size is a second variable, `if (type == 1 && amount > 32) pile = 32; else if
+  ... else pile = amount;`. The clamp blocks end in `pile = K; goto` and are threaded; the false edges of the
+  tests are threaded through the remaining tests of the first chain (same variable, known value) and stop at
+  `pile = amount`. That copy costs no instruction, both variables share a register. So: where the original
+  re-tests a value it has just tested and only some paths skip the test, look for an assignment on the others.
+
+Two smaller findings from the same function:
+
+- `a[s] == x && b[s] != 0` with `s` a short field read from memory: the compiler shares the scaled index
+  (`add eax, eax` twice, then `[eax + a]`, `[eax + b]`). With the index as an `int` parameter of an inlined helper
+  (or any int local assigned inside the condition) each access scales in its address, `[eax*4 + a]`. Casts on the
+  index change nothing; a local declared before the `if` moves the load.
+- Stack slot order in a small frame follows the reference counts at `ColorStackElements`, which runs before the
+  late merges and before the late copies of a block exist. Count with `slot_probe.py`, and find the references
+  with `tuple_dump.py --at color --lines`; the final listing shows fewer.
