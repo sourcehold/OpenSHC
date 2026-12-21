@@ -1,0 +1,124 @@
+// Best raw score kept for SHC_3BB0A8C1_0x00447FA0 RenderStatusMenu_Army: 77.4% (reccmp, build of 0ff5c26ba0),
+// source as of 0ff5c26ba0 (src/OpenSHC/UI/StatusMenus/RenderStatusMenu_Army.cpp). Replaced in the commit that added this
+// file by the fear factor tested as > 0 (raw 75.5, kind 0.9554 -> 0.9590, delta 6 -> 6). Not built: see status/best-raw/README.md.
+
+#include "../StatusMenus.func.hpp"
+
+#include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusPanel.func.hpp"
+#include "OpenSHC/DE/SHCDE/eGM.hpp"
+#include "OpenSHC/DE/SHCDE/eTextSections.hpp"
+#include "OpenSHC/Map/Units/UnitTypeInt.hpp"
+#include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
+#include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
+#include "OpenSHC/Text/TextAlignment.hpp"
+#include "OpenSHC/string-literals.hpp"
+
+#include "OpenSHC/Globals/DAT_00b95b68.hpp"
+#include "OpenSHC/Globals/DAT_00b9845c.hpp"
+#include "OpenSHC/Globals/DAT_GameState.hpp"
+#include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
+#include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
+#include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
+#include "OpenSHC/Globals/DAT_UnitTypeGroups.hpp"
+#include "OpenSHC/Globals/DAT_UnitTypeRelatedCounter.hpp"
+
+namespace OpenSHC {
+namespace UI {
+
+    // FUNCTION: STRONGHOLDCRUSADER 0x00447FA0
+    void StatusMenus::RenderStatusMenu_Army()
+    {
+        int const x = DAT_MenuHandlerState.x;
+        int const y = DAT_MenuHandlerState.y;
+        // DAT_00b95b68 is the selected unit group (0 to 2), each a row of 9 unit types
+        int const firstGroupIcon = DAT_00b95b68 * 9;
+        // the panel's top read on its own (as y + 447, the compiler folds it into y's uses and loses the match)
+        int const top = DAT_MenuHandlerState.y + 447;
+        ++DAT_00b9845c;
+        int nudge = 0;
+        // the head counts are recounted every 40 frames
+        if (DAT_00b9845c > 40) {
+            DAT_00b9845c = 0;
+            OpenSHC::UI::MenuItems::BuildingAndStatusPanel::CountPlayerUnitsByType();
+        }
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+        // "Army"
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), x + 25,
+            y + 467, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+        int groupSize;
+        if (DAT_00b95b68 == 2) {
+            groupSize = 8;
+            nudge = -6;
+        } else {
+            groupSize = 9;
+        }
+        // an icon and the head count of each unit type in the group
+        for (int i = 0; i < groupSize; ++i) {
+            DAT_TextureRenderCoreObject.renderLoadedGfx(firstGroupIcon + i + 4, x + 85 + i * 46, top + 40);
+            // read as [0][group * 9 + i]: [group][i] drops the quick_diff ratio from 0.776 to 0.644
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
+                DAT_UnitTypeRelatedCounter[DAT_UnitTypeGroups[0][firstGroupIcon + i]], nudge + i * 46 + x + 111,
+                top + 125, OpenSHC::Text::TTA_CENTER, 0, 17, FALSE, 0);
+            if (i > 2) {
+                nudge = 0;
+            }
+        }
+        if (DAT_00b95b68 == 0) {
+            // the fear factor's combat bonus, green when positive and red when negative
+            int const fearFactor
+                = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel;
+            if (fearFactor >= 1) {
+                DAT_TextManagerObject.renderPlusSignForNumbers = TRUE;
+                DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 177, x + 116, top + 27);
+                // "Troop combat bonus:"
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 31),
+                    x + 156, top + 25, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+                DAT_TextManagerObject.renderNumberWithShadow(
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel * 5,
+                    x + 162, top + 25, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_00FF00, 0, 18, TRUE, 0);
+                // "%"
+                DAT_TextManagerObject.renderInGameTextWithShadow(s_percentage_005a2770, x + 164, top + 25,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_00FF00, 0, 18, TRUE, 0);
+            } else if (fearFactor < 0) {
+                DAT_TextManagerObject.renderPlusSignForNumbers = TRUE;
+                DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 178, x + 116, top + 17);
+                // "Troop combat bonus:"
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 31),
+                    x + 146, top + 25, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+                DAT_TextManagerObject.renderNumberWithShadow(
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel * 5,
+                    x + 152, top + 25, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0000FF, 0, 18, TRUE, 0);
+                // "%"
+                DAT_TextManagerObject.renderInGameTextWithShadow(s_percentage_005a2770, x + 154, top + 25,
+                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0000FF, 0, 18, TRUE, 0);
+            } else {
+                // "No 'fear factor' bonus."
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 30),
+                    x + 116, top + 25, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                return;
+            }
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            DAT_TextManagerObject.renderPlusSignForNumbers = FALSE;
+        } else {
+            // "Total Troops"
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 16),
+                x + 116, top + 25, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+            DAT_TextManagerObject.renderNumberToScreenWithBlend(
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].armySize, x + 122, top + 25,
+                OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        }
+    }
+
+}
+}

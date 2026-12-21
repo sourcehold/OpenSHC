@@ -68,7 +68,7 @@ namespace UI {
             // the fear factor's combat bonus, green when positive and red when negative
             int const fearFactor
                 = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].fearFactorLevel;
-            if (fearFactor >= 1) {
+            if (fearFactor > 0) {
                 DAT_TextManagerObject.renderPlusSignForNumbers = TRUE;
                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 177, x + 116, top + 27);
                 // "Troop combat bonus:"

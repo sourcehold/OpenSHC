@@ -16373,7 +16373,7 @@ SHC_3BB0A8C1_0x00447D30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00447DC0 | 100.0% | Reimplemented (counted: only the 30.0 float constant name differs)
 
-SHC_3BB0A8C1_0x00447FA0 | 77.4% | arms rebuilt in the original's layout (troops arm last, the % call in each bonus arm); left: which constant gets the callee-saved registers - the original keeps 0 in ebx throughout (firstGroupIcon spilled) and 1 in edi in the bonus arms, ours keeps 1 and firstGroupIcon in ebx
+SHC_3BB0A8C1_0x00447FA0 | 77.4% | (counted: 75.5 since the fear factor is tested as > 0, the original's compare against its zero register, structurally closer: kind 0.9554 -> 0.9590, delta 6 -> 6; the 77.4% source is kept in status/best-raw) arms rebuilt in the original's layout (troops arm last, the % call in each bonus arm); left: which constant gets the callee-saved registers - the original keeps 0 in ebx throughout (firstGroupIcon spilled) and 1 in edi in the bonus arms, ours keeps 1 and firstGroupIcon in ebx
 
 SHC_3BB0A8C1_0x004482F0 | 100.0% | Reimplemented
 
@@ -24233,7 +24233,7 @@ SHC_3BB0A8C1_0x00495A30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496400 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004968A0 | 95.1% | 0x10 not kept in ebp (alloc)
+SHC_3BB0A8C1_0x004968A0 | 99.5% | Reimplemented; the list state reset is written at the head of both action arms, so the constant 16 has the benefit to keep ebp (CmdPostspill); only the address of the unnamed exception handler differs
 
 SHC_3BB0A8C1_0x00496B80 | 100.0% | Reimplemented
 

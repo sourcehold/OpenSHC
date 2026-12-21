@@ -72,12 +72,14 @@ namespace UI {
         } else {
             this->menuLoadGameRelativeSelectionIndex = 0;
         }
-        this->lastListClickTime = 0;
-        this->lastClickedListIndex = -1;
-        this->DAT_ArrayOfMapU3EndInt2 = 0;
-        this->previewedListIndex = -1;
-        this->fileListVisibleRowCount = 16;
+        // the list state reset written out in each arm (hoisted above the branch again after allocation): the
+        // second store of 16 gives the constant enough benefit to keep a register of its own, ebp, as in the original
         if (action == 9) {
+            this->lastListClickTime = 0;
+            this->lastClickedListIndex = -1;
+            this->DAT_ArrayOfMapU3EndInt2 = 0;
+            this->previewedListIndex = -1;
+            this->fileListVisibleRowCount = 16;
             this->activateModalDialogAndClearText(UI::Enums::MMT_LOAD_MAP);
             this->fileListContext = 1;
             // restore where the list was left, unless that is past its end now
@@ -92,6 +94,11 @@ namespace UI {
                 }
             }
         } else {
+            this->lastListClickTime = 0;
+            this->lastClickedListIndex = -1;
+            this->DAT_ArrayOfMapU3EndInt2 = 0;
+            this->previewedListIndex = -1;
+            this->fileListVisibleRowCount = 16;
             this->activateModalDialogAndClearText(UI::Enums::MMT_SAVE_MAP);
             DAT_UserTextHandlerState.allowUserTextInput = 0;
             DAT_UserTextHandlerState.resetToTextIndex(2);
