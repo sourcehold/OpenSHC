@@ -107,15 +107,16 @@ namespace Map {
                                          & LogicHelpers::WO_OWNER_MASK)
                             + 1]) {
                 _shootAtZ = (int)(_heightAtTarget - _defaultHeightAtTarget) / 2 + _defaultHeightAtTarget;
-                _shootAtMicroY
-                    = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[this->units[unitID].targetSearchCooldown]
-                    * 8;
+                // x before y: the original computes the wall tile's y * 8 last
                 _shootAtMicroX
                     = (this->units[unitID].targetSearchCooldown
                           - DAT_ViewportRenderState
                               .translationMatrix[DAT_ViewportRenderState
                                       .tileTranslationMatrix_YComponent[this->units[unitID].targetSearchCooldown]]
                               .addXgetTile)
+                    * 8;
+                _shootAtMicroY
+                    = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[this->units[unitID].targetSearchCooldown]
                     * 8;
             } else {
                 DAT_PathFindingState.ALG_TargetTile = 0;
