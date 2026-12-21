@@ -22437,7 +22437,7 @@ SHC_3BB0A8C1_0x00480680 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00480710 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00480980 | 100.0% | Reimplemented, 95.9 since main's header sync 603369286 (100.0 on its PR before): the map index sum's two loads take the other order, a tie that moves with the declaration count (source unchanged)
+SHC_3BB0A8C1_0x00480980 | 100.0% | Reimplemented; 100.0 as built with cmake/unit-padding.txt (51 symbols before its .cpp; 95.9 unpadded since main's header sync 603369286, where the map index sum's two loads take the other order, a tie that moves with the declaration count)
 
 SHC_3BB0A8C1_0x00480B10 | 100.0% | Reimplemented
 
