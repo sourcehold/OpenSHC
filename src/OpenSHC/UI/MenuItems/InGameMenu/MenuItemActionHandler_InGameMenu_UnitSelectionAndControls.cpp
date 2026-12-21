@@ -785,30 +785,8 @@ namespace UI {
                                                                 siegeUnitSelectedUnk = TRUE;
                                                             }
                                                             break;
-                                                        case Map::Units::UT_S_CATAPULT:
-                                                            attackRange = 5625;
-                                                            break;
-                                                        case Map::Units::UT_S_TREBUCHET:
-                                                            attackRange = 7225;
-                                                            break;
-                                                        case Map::Units::UT_S_MANGONEL:
-                                                            attackRange = 4900;
-                                                            break;
-                                                        case Map::Units::UT_S_BALLISTA:
-                                                            attackRange = 7225;
-                                                            switch (DAT_BuildingsState.buildings[id].buildingType) {
-                                                            case Map::Buildings::BT_GATEHOUSELARGE:
-                                                            case Map::Buildings::BT_GATEHOUSESMALL:
-                                                            case Map::Buildings::BT_WOODGATE1:
-                                                            case Map::Buildings::BT_WOODGATE2:
-                                                            case Map::Buildings::BT_TOWER1:
-                                                            case Map::Buildings::BT_TOWER2:
-                                                            case Map::Buildings::BT_TOWER3:
-                                                            case Map::Buildings::BT_TOWER4:
-                                                            case Map::Buildings::BT_TOWER5:
-                                                                attackRange = -1;
-                                                            }
-                                                            break;
+                                                        // slinger and firethrower before the siege engines: the
+                                                        // original has the case bodies in this order
                                                         case Map::Units::UT_A_SLINGER:
                                                             attackRange = 484;
                                                             switch (DAT_BuildingsState.buildings[id].buildingType) {
@@ -843,6 +821,30 @@ namespace UI {
                                                                     goto buildingRangeDefault;
                                                             }
                                                             break;
+                                                        case Map::Units::UT_S_CATAPULT:
+                                                            attackRange = 5625;
+                                                            break;
+                                                        case Map::Units::UT_S_TREBUCHET:
+                                                            attackRange = 7225;
+                                                            break;
+                                                        case Map::Units::UT_S_MANGONEL:
+                                                            attackRange = 4900;
+                                                            break;
+                                                        case Map::Units::UT_S_BALLISTA:
+                                                            attackRange = 7225;
+                                                            switch (DAT_BuildingsState.buildings[id].buildingType) {
+                                                            case Map::Buildings::BT_GATEHOUSELARGE:
+                                                            case Map::Buildings::BT_GATEHOUSESMALL:
+                                                            case Map::Buildings::BT_WOODGATE1:
+                                                            case Map::Buildings::BT_WOODGATE2:
+                                                            case Map::Buildings::BT_TOWER1:
+                                                            case Map::Buildings::BT_TOWER2:
+                                                            case Map::Buildings::BT_TOWER3:
+                                                            case Map::Buildings::BT_TOWER4:
+                                                            case Map::Buildings::BT_TOWER5:
+                                                                attackRange = -1;
+                                                            }
+                                                            break;
                                                         case Map::Units::UT_S_FBALLISTA:
                                                             attackRange = 2916;
                                                             switch (DAT_BuildingsState.buildings[id].buildingType) {
@@ -874,8 +876,9 @@ namespace UI {
                                                             - DAT_UnitsState.units[combatUnitID].y;
                                                         id = DAT_BuildingsState.buildings[id].x
                                                             - DAT_UnitsState.units[combatUnitID].x;
-                                                        // in-range arm first, as the original lays it out
-                                                        if (attackRange >= id * id + dy * dy) {
+                                                        // in-range arm first and the sum on the left, as in the
+                                                        // original
+                                                        if (id * id + dy * dy <= attackRange) {
                                                             lordMayAct = TRUE;
                                                             DAT_TileMapState.pendingUnitCommand = 1;
                                                             DAT_TileMapState.DAT_SelectionIconType = 9;
@@ -959,7 +962,8 @@ namespace UI {
                                             dy = DAT_UnitsState.units[id].y - DAT_UnitsState.units[targetUnitID].y;
                                             int const dx
                                                 = DAT_UnitsState.units[id].x - DAT_UnitsState.units[targetUnitID].x;
-                                            if (attackRange < dx * dx + dy * dy)
+                                            // the sum on the left, as the original compares it
+                                            if (dx * dx + dy * dy > attackRange)
                                                 break;
                                             if (DAT_UnitsState.getSelectedEngineerCarryingResource()) {
                                                 DAT_TileMapState.pendingUnitCommand = 11;
@@ -1014,20 +1018,19 @@ namespace UI {
                                                 == Map::Units::UT_S_TOWER) {
                                                 targetUnitID = DAT_UnitsState.findFreeTileNearby(combatUnitID,
                                                     DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile);
-                                                // no free tile: the refusal arm first, as the original lays it out
-                                                if (!targetUnitID) {
+                                                if (targetUnitID) {
+                                                    DAT_TileMapState.pendingUnitCommand = 6;
+                                                    DAT_TileMapState.cursorOverlayImageBase = 32;
+                                                    DAT_TileMapState.DAT_SelectionIconType = 9;
+                                                    cursorState = 2;
+                                                    DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                                } else {
                                                     DAT_TileMapState.pendingUnitCommand = -1;
                                                     DAT_TileMapState.cursorOverlayImageBase = 65;
                                                     DAT_TileMapState.flagAnimationDivisor = 16;
                                                     DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                                                     DAT_TileMapState.DAT_SelectionIconType = 17;
                                                     cursorState = 4;
-                                                } else {
-                                                    DAT_TileMapState.pendingUnitCommand = 6;
-                                                    DAT_TileMapState.cursorOverlayImageBase = 32;
-                                                    DAT_TileMapState.DAT_SelectionIconType = 9;
-                                                    cursorState = 2;
-                                                    DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                                 }
                                             } else {
                                                 id = DAT_UnitsState.checkAnySelectedUnitCannotClimb();
@@ -1395,6 +1398,13 @@ namespace UI {
                             case Map::Units::UT_S_FBALLISTA:
                                 attackRange2 = 2916;
                                 break;
+                            // slinger and firethrower before the default, in the original's case order
+                            case Map::Units::UT_A_SLINGER:
+                                attackRange2 = 484;
+                                break;
+                            case Map::Units::UT_A_FIRETHROWER:
+                                attackRange2 = 121;
+                                break;
                             default:
                                 attackRange2 = 0;
                                 break;
@@ -1407,12 +1417,6 @@ namespace UI {
                                 break;
                             case Map::Units::UT_S_MANGONEL:
                                 attackRange2 = 4900;
-                                break;
-                            case Map::Units::UT_A_SLINGER:
-                                attackRange2 = 484;
-                                break;
-                            case Map::Units::UT_A_FIRETHROWER:
-                                attackRange2 = 121;
                             }
                             attackRange
                                 = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[combatUnitID].x;
@@ -1442,6 +1446,13 @@ namespace UI {
                                 case Map::Units::UT_S_FBALLISTA:
                                     attackRange = 2916;
                                     break;
+                                // slinger and firethrower before the default, in the original's case order
+                                case Map::Units::UT_A_SLINGER:
+                                    attackRange = 484;
+                                    break;
+                                case Map::Units::UT_A_FIRETHROWER:
+                                    attackRange = 121;
+                                    break;
                                 default:
                                     attackRange = 0;
                                     break;
@@ -1454,17 +1465,11 @@ namespace UI {
                                     break;
                                 case Map::Units::UT_S_MANGONEL:
                                     attackRange = 4900;
-                                    break;
-                                case Map::Units::UT_A_SLINGER:
-                                    attackRange = 484;
-                                    break;
-                                case Map::Units::UT_A_FIRETHROWER:
-                                    attackRange = 121;
                                 }
                                 dy = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[id].x;
                                 id = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[id].y;
-                                // out of range: the no-entry cursor stays
-                                if (attackRange < id * id + dy * dy)
+                                // out of range (the sum on the left, as in the original): the no-entry cursor stays
+                                if (id * id + dy * dy > attackRange)
                                     goto checkLordCursor;
                             }
                             // the original has this block once; attack-ground in range jumps here
@@ -1621,21 +1626,23 @@ namespace UI {
                             if (targetUnitID && canReach && !lordMayAct) {
                                 id = DAT_TileMapState.BuildingLayer[DAT_ViewportRenderState.viewportState.cursorTile];
                                 if (id != 0) {
-                                    buildingType = DAT_BuildingsState.buildings[id].buildingType;
-                                    if (buildingType >= Map::Buildings::BT_MANORHOUSE) {
-                                        if (buildingType < Map::Buildings::BT_KEEPFIVE + 1) {
-                                            if (DAT_BuildingsState.buildings[id].owner
-                                                == DAT_GameSynchronyState.currentPlayerSlotID) {
+                                    // an int, and the keep arm second: the original compares the widened type and lays
+                                    // the campground arm out first
+                                    int const lordBuildingType = DAT_BuildingsState.buildings[id].buildingType;
+                                    if (lordBuildingType >= Map::Buildings::BT_MANORHOUSE) {
+                                        if (lordBuildingType > Map::Buildings::BT_KEEPFIVE) {
+                                            if (lordBuildingType == Map::Buildings::BT_CAMPGROUND && secondPass
+                                                && DAT_BuildingsState.buildings[id].owner
+                                                    == DAT_GameSynchronyState.currentPlayerSlotID) {
                                                 lordMayAct = TRUE;
+                                                // the lord sent to his own campground: no lord check, the command at
+                                                // once
+                                                if (DAT_MouseState.leftClickStart)
+                                                    goto issueCommand;
                                             }
-                                        } else if (buildingType == Map::Buildings::BT_CAMPGROUND && secondPass
-                                            && DAT_BuildingsState.buildings[id].owner
-                                                == DAT_GameSynchronyState.currentPlayerSlotID) {
+                                        } else if (DAT_BuildingsState.buildings[id].owner
+                                            == DAT_GameSynchronyState.currentPlayerSlotID) {
                                             lordMayAct = TRUE;
-                                            // the lord sent to his own campground: no lord check, the command at
-                                            // once
-                                            if (DAT_MouseState.leftClickStart)
-                                                goto issueCommand;
                                         }
                                     }
                                 }
