@@ -453,7 +453,7 @@ namespace Map {
                     DAT_UnitsState.units[engineer].animationCycleNumber = 0;
                     DAT_UnitsState.units[engineer].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
                     DAT_UnitsState.units[engineer].disappearFadeAlphaCountdown = 32;
-                    DAT_UnitsState.units[engineer].engineerManningSiegeStateRef_checkType = 254;
+                    DAT_UnitsState.units[engineer].engineerManningSiegeStateRef_checkType = -2;
                     DAT_UnitsState.units[engineer].cachedState.generic
                         = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE;
                     DAT_UnitsState.units[engineer].updateTickTracker = 0;

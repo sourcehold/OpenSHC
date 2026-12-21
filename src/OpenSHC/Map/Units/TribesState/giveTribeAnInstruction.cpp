@@ -1777,7 +1777,7 @@ namespace Map {
                             DAT_UnitsState.units[_unitID_0x11].animationCycleNumber = 0;
                             DAT_UnitsState.units[_unitID_0x11].state.generic = Map::Units::States::US_FADE_IN_OR_OUT;
                             DAT_UnitsState.units[_unitID_0x11].disappearFadeAlphaCountdown = 32;
-                            DAT_UnitsState.units[_unitID_0x11].engineerManningSiegeStateRef_checkType = 254;
+                            DAT_UnitsState.units[_unitID_0x11].engineerManningSiegeStateRef_checkType = -2;
                             memberUnitType = DAT_UnitsState.units[targetIndexUnk].unitType;
                             DAT_UnitsState.units[_unitID_0x11].cachedState.engineer
                                 = (Map::Units::States::UnitState_EngineerShort)_param_4_unitUID_Y_copy;
