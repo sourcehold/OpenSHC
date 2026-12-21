@@ -561,82 +561,11 @@ namespace UI {
                         }
                         DAT_MouseState.setupHitBox(4, 4);
                         targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_ENEMY_TEAM);
-                        if (targetUnitID
+                        // negated, with the arms swapped: the original lays the not-a-target arm out first
+                        if (!(targetUnitID
                             && OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile(targetUnitID)
                             && (!DAT_UnitsState.selectionContainsEngineersOnly()
-                                || DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID))) {
-                            targetArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile];
-                            id = DAT_UnitsState.selectionContainsCombatUnit(1);
-                            selectionArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile];
-                            if (DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)) {
-                                if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                        DAT_GameSynchronyState.currentPlayerSlotID, targetArea, selectionArea, 1)) {
-                                    DAT_TileMapState.pendingUnitCommand = 3;
-                                    DAT_TileMapState.cursorOverlayImageBase = -3;
-                                    DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
-                                    DAT_TileMapState.instructionTargetUnitID = targetUnitID;
-                                    cursorState = -1;
-                                }
-                            } else if (!DAT_UnitsState.selectionHasShieldOrSiegeMobileUnits()) {
-                                switch (DAT_UnitsState.units[id].unitType) {
-                                case Map::Units::UT_E_ARCHER:
-                                case Map::Units::UT_E_XBOW:
-                                case Map::Units::UT_A_ARCHER:
-                                case Map::Units::UT_A_HARCHER:
-                                case Map::Units::UT_S_FBALLISTA:
-                                    attackRange = 2916;
-                                    break;
-                                default:
-                                    attackRange = 100000000;
-                                    dy = DAT_UnitsState.canAUnitClimb();
-                                    dy = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                        DAT_UnitsState.units[id].owner, targetArea, selectionArea, dy);
-                                    if (!dy
-                                        && (!DAT_UnitsState.selectionContainsOnlyArabAssassins()
-                                            || (!DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
-                                                DAT_UnitsState.units[targetUnitID].tile,
-                                                DAT_UnitsState.units[id].tile)))) {
-                                        attackRange = DAT_UnitsState.selectionHasNoRangedUnits();
-                                        // -1 when no selected unit has a ranged attack, else 2916, as a mask (here and
-                                        // six times below): as a conditional it loses the match
-                                        attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
-                                    }
-                                    break;
-                                case Map::Units::UT_S_CATAPULT:
-                                    attackRange = 5625;
-                                    break;
-                                case Map::Units::UT_S_TREBUCHET:
-                                case Map::Units::UT_S_BALLISTA:
-                                    attackRange = 7225;
-                                    break;
-                                case Map::Units::UT_S_MANGONEL:
-                                    attackRange = 4900;
-                                    break;
-                                case Map::Units::UT_A_SLINGER:
-                                    attackRange = 484;
-                                    break;
-                                case Map::Units::UT_A_FIRETHROWER:
-                                    attackRange = 121;
-                                }
-                                dy = DAT_UnitsState.units[id].y - DAT_UnitsState.units[targetUnitID].y;
-                                int const dx = DAT_UnitsState.units[id].x - DAT_UnitsState.units[targetUnitID].x;
-                                // in range of the unit under the mouse
-                                if (dx * dx + dy * dy <= attackRange) {
-                                    if (DAT_UnitsState.getSelectedEngineerCarryingResource()) {
-                                        DAT_TileMapState.pendingUnitCommand = 11;
-                                    } else {
-                                        lordMayAct = TRUE;
-                                        DAT_TileMapState.pendingUnitCommand = 10;
-                                    }
-                                    DAT_TileMapState.cursorOverlayImageBase = 32;
-                                    DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                                    DAT_TileMapState.attackTargetUnitID = targetUnitID;
-                                    DAT_TileMapState.attackTargetUnitUID = DAT_UnitsState.units[targetUnitID].uid;
-                                    DAT_TileMapState.DAT_SelectionIconType = 9;
-                                    cursorState = 2;
-                                }
-                            }
-                        } else {
+                                || DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)))) {
                             targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_OWN_SIEGE_ENGINE);
                             if (targetUnitID && !DAT_MinimapViewState.minimapClickEnabled
                                 && OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile(targetUnitID)) {
@@ -936,18 +865,19 @@ namespace UI {
                                                         - DAT_UnitsState.units[combatUnitID].y;
                                                     id = DAT_BuildingsState.buildings[id].x
                                                         - DAT_UnitsState.units[combatUnitID].x;
-                                                    if (attackRange < id * id + dy * dy) {
-                                                        // attack-ground out of range of the building: the original has
-                                                        // the ground range check once, below
-                                                        if (attackGround)
-                                                            goto groundAttackRange;
-                                                    } else {
+                                                    // in-range arm first, as the original lays it out
+                                                    if (attackRange >= id * id + dy * dy) {
                                                         lordMayAct = TRUE;
                                                         DAT_TileMapState.pendingUnitCommand = 1;
                                                         DAT_TileMapState.DAT_SelectionIconType = 9;
                                                         DAT_TileMapState.cursorOverlayImageBase = 32;
                                                         cursorState = 2;
                                                         DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                                    } else {
+                                                        // attack-ground out of range of the building: the original has
+                                                        // the ground range check once, below
+                                                        if (attackGround)
+                                                            goto groundAttackRange;
                                                     }
                                                 }
                                             }
@@ -1208,6 +1138,78 @@ namespace UI {
                                             }
                                         }
                                     }
+                                }
+                            }
+                        } else {
+                            targetArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile];
+                            id = DAT_UnitsState.selectionContainsCombatUnit(1);
+                            selectionArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile];
+                            if (DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)) {
+                                if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                        DAT_GameSynchronyState.currentPlayerSlotID, targetArea, selectionArea, 1)) {
+                                    DAT_TileMapState.pendingUnitCommand = 3;
+                                    DAT_TileMapState.cursorOverlayImageBase = -3;
+                                    DAT_UnitsState.units[targetUnitID].cursorOverlayType = 2;
+                                    DAT_TileMapState.instructionTargetUnitID = targetUnitID;
+                                    cursorState = -1;
+                                }
+                            } else if (!DAT_UnitsState.selectionHasShieldOrSiegeMobileUnits()) {
+                                switch (DAT_UnitsState.units[id].unitType) {
+                                case Map::Units::UT_E_ARCHER:
+                                case Map::Units::UT_E_XBOW:
+                                case Map::Units::UT_A_ARCHER:
+                                case Map::Units::UT_A_HARCHER:
+                                case Map::Units::UT_S_FBALLISTA:
+                                    attackRange = 2916;
+                                    break;
+                                default:
+                                    attackRange = 100000000;
+                                    dy = DAT_UnitsState.canAUnitClimb();
+                                    dy = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                        DAT_UnitsState.units[id].owner, targetArea, selectionArea, dy);
+                                    if (!dy
+                                        && (!DAT_UnitsState.selectionContainsOnlyArabAssassins()
+                                            || (!DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
+                                                DAT_UnitsState.units[targetUnitID].tile,
+                                                DAT_UnitsState.units[id].tile)))) {
+                                        attackRange = DAT_UnitsState.selectionHasNoRangedUnits();
+                                        // -1 when no selected unit has a ranged attack, else 2916, as a mask (here and
+                                        // six times below): as a conditional it loses the match
+                                        attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
+                                    }
+                                    break;
+                                case Map::Units::UT_S_CATAPULT:
+                                    attackRange = 5625;
+                                    break;
+                                case Map::Units::UT_S_TREBUCHET:
+                                case Map::Units::UT_S_BALLISTA:
+                                    attackRange = 7225;
+                                    break;
+                                case Map::Units::UT_S_MANGONEL:
+                                    attackRange = 4900;
+                                    break;
+                                case Map::Units::UT_A_SLINGER:
+                                    attackRange = 484;
+                                    break;
+                                case Map::Units::UT_A_FIRETHROWER:
+                                    attackRange = 121;
+                                }
+                                dy = DAT_UnitsState.units[id].y - DAT_UnitsState.units[targetUnitID].y;
+                                int const dx = DAT_UnitsState.units[id].x - DAT_UnitsState.units[targetUnitID].x;
+                                // in range of the unit under the mouse
+                                if (dx * dx + dy * dy <= attackRange) {
+                                    if (DAT_UnitsState.getSelectedEngineerCarryingResource()) {
+                                        DAT_TileMapState.pendingUnitCommand = 11;
+                                    } else {
+                                        lordMayAct = TRUE;
+                                        DAT_TileMapState.pendingUnitCommand = 10;
+                                    }
+                                    DAT_TileMapState.cursorOverlayImageBase = 32;
+                                    DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                    DAT_TileMapState.attackTargetUnitID = targetUnitID;
+                                    DAT_TileMapState.attackTargetUnitUID = DAT_UnitsState.units[targetUnitID].uid;
+                                    DAT_TileMapState.DAT_SelectionIconType = 9;
+                                    cursorState = 2;
                                 }
                             }
                         }
@@ -1814,7 +1816,10 @@ namespace UI {
                                                 // rallying with the shift key
                                                 if (DAT_TribesState.patrolButtonPressed) {
                                                     setRallying = TRUE;
-                                                    if (DAT_TribesState.rallyCount < 10) {
+                                                    // the clamp arm first, as the original lays it out
+                                                    if (DAT_TribesState.rallyCount >= 10) {
+                                                        DAT_TribesState.rallyCount = 9;
+                                                    } else {
                                                         if (DAT_TribesState.rallyCount == 1) {
                                                             DAT_UnitsState.giveMoveCommand(
                                                                 DAT_TribesState.DAT_CurrentTribeID,
@@ -1824,8 +1829,6 @@ namespace UI {
                                                             ++DAT_TribesState.rallyCount;
                                                             break;
                                                         }
-                                                    } else {
-                                                        DAT_TribesState.rallyCount = 9;
                                                     }
                                                 } else {
                                                     if (DAT_TribesState.rallyCount > 9) {
