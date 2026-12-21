@@ -3882,6 +3882,50 @@ assignment, and the scheduler runs after allocation: with another register the s
 another order. An order difference of that kind is part of the register difference
 (`regmatch.py` lists such functions as `(order only)` once registers are folded), not a separate defect.
 
+### Where a callee-saved `pop` lands: shrink-wrapping, then the scheduler, then the late merges
+
+Three passes decide it, in this order (`shrinkwrap_probe.py`, `sched_probe.py`):
+
+1. **`MscShrinkWrap` (0x10b9fdc0)**, called from `MdmGenProlog` when `MdmCanShrinkWrap` allows it. It rebuilds
+   the basic blocks (`FgBuildFlowGraphMinimal`), gathers per-block liveness of ebx/ebp/esi/edi (mask at
+   0x10d19458: 0x10 ebx, 0x40 ebp, 0x80 esi, 0x100 edi) and places each restore at the **end of a block**
+   (`MscSWRestoreAtEndOfBlock` 0x10ba1ef0, before a closing branch), never inside one. A block ends only at a
+   branch, a label, a return or an EH marker (`FgBuildBasicBlocks` 0x10b272c0); a call does not end one.
+2. **The scheduler.** `SchmdAdjustProEpi` makes the pops ordinary instructions of the last region. A pop waits
+   for the last use of its register and, through esp, for every push and call before it, so it cannot move
+   above a call. Regions are the blocks as they are *at that moment*.
+3. **`FgDoLateFlowOpts`** (tail merge, head merge, redundant-jcc removal, epilogue duplication) runs after
+   both. It removes block boundaries that the first two passes still saw.
+
+So a `pop` in the middle of straight-line code, or an instruction order that the scheduler would not pick for
+the block as it stands in the listing, means there was a boundary there that a late merge removed. Two cases
+found:
+
+- **Identical arms (playUnitSelectSpeech, 94.1 -> 100).** The original has `call; pop esi; push 11; push eax;
+  mov ecx; call; ret 4`: the restore of esi between two calls and no branch at all. `call; pop esi; push 0xb`
+  occurs once in the whole binary. The source is an `if / else if / else` whose three arms hold the same call.
+  The tests are still there when the restore is placed (after the block that last uses esi), and the late
+  passes then merge the arms and delete both the jumps and the compares. Notes:
+  - the tests must be range tests on a value in a register. After `==` the tested constant is propagated into
+    its arm (`push 0`), the arms differ and the test stays;
+  - two arms also lose the test but head-merge in another order (`push 11; mov ecx; push eax`); three arms give
+    the original's order;
+  - merges done early do not work this way: identical stores in two arms are merged by the global optimiser
+    before the prologue exists.
+- **Which copy a tail is merged into (UpdateMaceman).** The original has `mov [eax+G], ebp; pop edi; pop esi;
+  mov word [eax+G], bp; pop ebp`, ours had `pop edi` first. The diff hides the cause, because it folds every
+  label to `L`: a `jle` 900 bytes earlier (`if (building <= 0) { state = 0; return; }`) lands on the `pop edi`
+  in the original and on an identical tail of another state in ours. The label splits the block, so the
+  first store is scheduled in the region before it. `FgTryCommonTailMerge` (0x10b306c0) walks the exit label's
+  reference list and merges the first pair that matches, so the order of the jumps to the exit decides the
+  partner. A `break` that reaches the function end and a `return` are the same code but enter that list at
+  different times: turning one `return` of the wanted partner into `break` moved the merge. When an order
+  difference sits next to an epilogue, compare the jump targets of the two listings first.
+
+Ruled out for both: `PpCallRetToJmp`, `SchmdRestoreProEpi` (puts the markers back only), `OPEMPTYBLOCK` and
+`OPSEGMENT` (never produced by a C++ compile without PGO), empty statements, labels, `do/while(0)`, inlined
+helpers, empty destructors with `/EHsc` or `/EHa`.
+
 ### Copy preferences go only to partners that are not coloured yet
 
 `InsertSplitPoints` (`0x10b13460`) fills `_UpdatePrefsBv` (`0x10d15088`) at `0x10b139b3` (candidate defined by a

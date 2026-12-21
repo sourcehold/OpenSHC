@@ -1,6 +1,6 @@
 """Compile ONE source file and diff its code against the original function, in seconds.
 
-usage: quick_diff.py FILE.cpp... [-q] [-s] [-d] [-r] [-l] [--structural] [--name FUNCTION] [--runs N | --sbs [A-B]]
+usage: quick_diff.py FILE.cpp... [-q] [-s] [-d] [-r] [-l] [--structural] [--targets] [--name FUNCTION] [--runs N | --sbs [A-B]]
 
 Compiles each file with a DLL compile command plus /FA (no link, no reccmp), disassembles the original function
 at the file's `// FUNCTION:` address straight from `_original/` with capstone, normalizes both streams (globals,
@@ -16,6 +16,11 @@ of our lines with the source line it came from, `--runs N` lists only the mismat
 together with the source lines they cover - the list of places to work on, biggest first in practice - and
 `--sbs A-B` prints the aligned streams side by side for original instructions A..B (all of them without a range),
 our source line in the last column. All three imply `-r`.
+
+`--targets` lists the branches that sit at matching places but land on different instructions. The diff folds
+every label to `L` and cannot show that; a tail merged into another copy changes the regions the scheduler works
+on, and with them the order of the instructions around the label (msvc-backend.md, "Where a callee-saved `pop`
+lands").
 
 `--structural` adds `structural_diff.py`'s tiers for the same compile - `kind` (mnemonics only), `shape`
 (registers and constants anonymised) and `delta` (per-mnemonic count mismatches, listed) - and prints the diff on
@@ -353,6 +358,37 @@ def side_by_side(a_raw, b_raw, a, b, lines, first, last):
             print('%-44s %s %-44s %s' % (x[:44], ' ' if op == 'equal' else '|', y[:44], ln))
 
 
+def branch_targets(a, b, lines):
+    """Print the branches that sit at matching places but land on different instructions. The diff folds
+    every label to `L`, so a tail merged into another copy, or a jump into the middle of what is one block
+    on the other side, is invisible in it - and it changes the regions the scheduler works on."""
+    if len(orig_flow) != len(a) or len(our_flow) != len(b):
+        print('targets: flow lists do not line up with the listings')
+        return
+    pair = {}
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == 'equal':
+            for k in range(i2 - i1):
+                pair[i1 + k] = j1 + k
+    at = dict((addr, i) for i, (addr, _) in enumerate(orig_flow))
+    label = {}
+    for j, (labels, _) in enumerate(our_flow):
+        for name in labels:
+            label[name] = j
+    found = 0
+    for i, j in sorted(pair.items()):
+        to, tu = orig_flow[i][1], our_flow[j][1]
+        if to is None or tu is None or to not in at or tu not in label:
+            continue
+        ti, tj = at[to], label[tu]
+        if pair.get(ti) == tj:
+            continue
+        found += 1
+        print('target  orig %5d %-8s -> %5d %-34s ours %5d -> %5d %-34s src %d' % (
+            i + 1, a[i].split()[0], ti + 1, a[ti][:34], j + 1, tj + 1, b[tj][:34], lines[j]))
+    print('targets: %d branch(es) land elsewhere' % found)
+
+
 def main():
     global keep_slots, keep_direction, want
     argv = sys.argv[1:]
@@ -379,6 +415,7 @@ def main():
     keep_direction = '-d' in flags
     tag_lines = '-l' in flags
     structural = '--structural' in flags
+    targets = '--targets' in flags
     reg = '-r' in flags or tag_lines or runs is not None or sbs is not None
     files = [os.path.abspath(f) for f in argv if not f.startswith('-')]
     if not files:
@@ -403,6 +440,8 @@ def main():
                 ' '.join('%s %d/%d' % (k, n, o) for k, n, o in m['deltas'])))
             ca, cb = [structural_diff.shape(l) for l in a], [structural_diff.shape(l) for l in b]
         lines = list(our_lines)
+        if targets:
+            branch_targets(a, b, lines)
         if runs is not None:
             for op, (i1, i2), (j1, j2), where in mismatch_runs(ca, cb, lines, runs):
                 print('%-7s orig %5d-%-5d ours %5d-%-5d  src %s' % (op, i1, i2, j1, j2, where))

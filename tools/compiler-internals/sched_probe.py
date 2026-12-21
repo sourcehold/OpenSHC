@@ -75,8 +75,8 @@ def nodes_script():
         '  .printf ' + Q + 'SN %x tup=%x pri=%x h=%x fl=%x w=%x' + N + Q +
         ', @$t1, poi(@$t1+0x1c), poi(@$t1+0x2c), poi(@$t1+0x38)&0xffff, poi(@$t1+0x40)&0xff, poi(@$t1+0x26)&0xffff;',
         '  r $t3=poi(@$t1+0xc); r $t4=0;',
-        '  .while ((@$t3 != 0) & (@$t4 < 0n400)) { .printf ' + Q + 'SE %x %x lat=%x ty=%x' + N + Q +
-        ', @$t1, poi(@$t3+0xc), poi(@$t3+0x14)&0xffff, poi(@$t3+0x16)&0xff; r $t3=poi(@$t3); r $t4=@$t4+1 };',
+        '  .while ((@$t3 != 0) & (@$t4 < 0n400)) { .printf ' + Q + 'SE %x %x lat=%x ty=%x fl=%x' + N + Q +
+        ', @$t1, poi(@$t3+0xc), poi(@$t3+0x14)&0xffff, poi(@$t3+0x16)&0xff, poi(@$t3+0x10); r $t3=poi(@$t3); r $t4=@$t4+1 };',
         '  .if (@$t1 == @$t2) { r $t1=0 } .else { r $t1=poi(@$t1) }; r $t0=@$t0+1 }',
         '.printf ' + Q + 'SEND' + N + Q,
     ]
@@ -134,9 +134,9 @@ def blocks(txt):
                 a, t, p, h, f, w = [int(x, 16) for x in m.groups()]
                 cur.append({'node': a, 'tup': t, 'pri': p, 'h': h, 'fl': f, 'w': w, 'succ': []})
         elif line.startswith('SE ') and cur:
-            m = re.match(r'SE ([0-9a-f]+) ([0-9a-f]+) lat=([0-9a-f]+) ty=([0-9a-f]+)', line)
+            m = re.match(r'SE ([0-9a-f]+) ([0-9a-f]+) lat=([0-9a-f]+) ty=([0-9a-f]+)(?: fl=([0-9a-f]+))?', line)
             if m and cur[-1]['node'] == int(m.group(1), 16):
-                cur[-1]['succ'].append((int(m.group(2), 16), int(m.group(3), 16), int(m.group(4), 16)))
+                cur[-1]['succ'].append((int(m.group(2), 16), int(m.group(3), 16), int(m.group(5) or '0', 16)))
         elif line.startswith('PICK ') and picks is not None:
             m = re.match(r'PICK ([0-9a-f]+)$', line)
             if m:
@@ -168,6 +168,14 @@ def edge_kind(pred, node):
     return 'flags'
 
 
+def edge_flags(fl):
+    """The edge's own kind bits (edge +0x10): T true dependency (1), A anti (2), O output (4), C control
+    point (0x80000: a call, label or the block's ends), V volatile order (0x2000); other bits in hex."""
+    out = ''.join(c for bit, c in ((1, 'T'), (2, 'A'), (4, 'O'), (0x80000, 'C'), (0x2000, 'V')) if fl & bit)
+    rest = fl & ~(1 | 2 | 4 | 0x80000 | 0x2000)
+    return (' ' + out if out else '') + (' +%x' % rest if rest else '')
+
+
 def report(txt, only=None, show_all=False):
     text = tuple_text(txt)
     shown = 0
@@ -193,7 +201,7 @@ def report(txt, only=None, show_all=False):
         for k, n in enumerate(real):
             t, ln = text[n['tup']]
             fl = ''.join(c for bit, c in ((1, 'C'), (2, 'B'), (4, 'M')) if n['fl'] & bit) or '.'
-            w = ', '.join('%d (lat %d, %s)' % (p, lat, edge_kind(text[real[p]['tup']][0], t))
+            w = ', '.join('%d (lat %d, %s%s)' % (p, lat, edge_kind(text[real[p]['tup']][0], t), edge_flags(ty))
                           for p, lat, ty in sorted(preds.get(n['node'], [])))
             mark = ' ' if issued[n['node']] == k else ('<' if issued[n['node']] < k else '>')
             print(' %3d %s %4d   0x%06x %2d  %-5s  %-58s%s%s' % (
