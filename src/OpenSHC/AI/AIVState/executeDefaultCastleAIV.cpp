@@ -81,8 +81,8 @@ namespace AI {
             mills = 0;
             poleturners = 2;
             fletchers = 2;
-            tanners = 0;
             blacksmiths = 0;
+            tanners = 0;
             engineersGuilds = 1;
             armourers = 0;
             stables = 0;
@@ -115,14 +115,14 @@ namespace AI {
             mercenaryPosts = 1;
             cathedrals = 0;
             chapels = 2;
-            inns = 2;
             breweries = 3;
+            inns = 2;
             bakeries = 0;
             mills = 0;
             poleturners = 2;
             fletchers = 2;
-            tanners = 1;
             blacksmiths = 2;
+            tanners = 1;
             engineersGuilds = 1;
             armourers = 1;
             stables = 0;
