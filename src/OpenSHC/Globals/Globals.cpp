@@ -203,6 +203,7 @@
 #include "OpenSHC/Globals/DAT_MenuViewStackTop.hpp"
 #include "OpenSHC/Globals/DAT_MenuView_TriggerPrepare.hpp"
 #include "OpenSHC/Globals/DAT_MillisecCarry.hpp"
+#include "OpenSHC/Globals/DAT_MiniMapPlayerColorColorsFrom1.hpp"
 #include "OpenSHC/Globals/DAT_MissingResourceState.hpp"
 #include "OpenSHC/Globals/DAT_MissionScores.hpp"
 #include "OpenSHC/Globals/DAT_ModalMenuArrayPointerToStackTop.hpp"
@@ -563,6 +564,17 @@ OpenSHC::UI::GreatestLordDefinedData DAT_GreatestLordDefinedData = { -1 };
 pointer PTR_00b39340 = (pointer) "bad allocation";
 OpenSHC::UI::ShortcutDefinedData DAT_ShortcutDefinedData = { 1, 1, "TRIBLADE2002" };
 pointer PTR_00b39360 = (pointer) "bad allocation";
+// DAT_MiniMapDefinedData.PlayerColorColors[1..8], which the original also reads through a label of its own. Nothing
+// writes the table, so this copy of its initial values reads the same as the original's overlapping label.
+ushort DAT_MiniMapPlayerColorColorsFrom1[8][4][2]
+    = { { { 32008, 64008 }, { 30951, 61895 }, { 29894, 59782 }, { 30951, 61895 } },
+          { { 511, 991 }, { 478, 926 }, { 445, 861 }, { 478, 926 } },
+          { { 32520, 65032 }, { 31463, 62919 }, { 30406, 60806 }, { 31463, 62919 } },
+          { { 32736, 65504 }, { 31680, 63392 }, { 30624, 61280 }, { 31680, 63392 } },
+          { { 29725, 59421 }, { 30750, 61470 }, { 29725, 59421 }, { 30750, 61470 } },
+          { { 0 }, { 1057, 2113 }, { 2114, 4226 }, { 1057, 2113 } },
+          { { 1023, 2047 }, { 990, 1982 }, { 957, 1917 }, { 990, 1982 } },
+          { { 992, 2016 }, { 960, 1952 }, { 928, 1888 }, { 960, 1952 } } };
 pointer PTR_00b39628 = (pointer) "bad allocation";
 pointer PTR_00b3eb30 = (pointer) "bad allocation";
 pointer PTR_00b42b50 = (pointer) "bad allocation";
