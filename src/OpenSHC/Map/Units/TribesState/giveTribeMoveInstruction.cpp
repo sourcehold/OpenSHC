@@ -263,7 +263,12 @@ namespace Map {
                     } else if (tribe.isAnimalTribe) {
                         DAT_PathFindingState.findNextTileInExistingSearchThatIsModuloDistanceAway(3, x1, y1);
                         ++this->ALG_ResultTileIndex;
-                    } else if (defensive || climbing) {
+                    } else if (defensive) {
+                        // written out per flag rather than `defensive || climbing`: the `||` arm is laid out after
+                        // the rest of the chain and pulls the unit loop below in after it
+                        DAT_PathFindingState.findNextTileInExistingSearchThatIsModuloDistanceAway(1, x1, y1);
+                        ++this->ALG_ResultTileIndex;
+                    } else if (climbing) {
                         DAT_PathFindingState.findNextTileInExistingSearchThatIsModuloDistanceAway(1, x1, y1);
                         ++this->ALG_ResultTileIndex;
                     } else if (DAT_UnitsState.units[unitID].unitType == Map::Units::UT_S_CATAPULT
