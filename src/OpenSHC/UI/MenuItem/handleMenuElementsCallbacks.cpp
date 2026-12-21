@@ -265,17 +265,18 @@ namespace UI {
             offset
                 = ((this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue - lowest) * (size - thumb)) / range;
         }
-        if (DAT_MouseState.isMouseInsideBox(
-                left, this->menuPointer->yPosition + this->position.position.y, this->itemWidth, this->itemHeight)) {
+        if (DAT_MouseState.isMouseInsideBox(left,
+                this->menuPointer->yPosition + *(int volatile*)&this->position.position.y, this->itemWidth,
+                this->itemHeight)) {
             this->hovering = 1;
         }
-        // The volatile reads keep MSVC from hoisting the x/y sums above this branch. The original
-        // shares only the menuPointer load and adds the position in each arm.
+        // The volatile reads (position.y in the hover test above, position.x here) keep MSVC from hoisting
+        // the x/y sums above this branch. The original shares only the menuPointer load and adds the
+        // position in each arm.
         if (type == OpenSHC::UI::Enums::MIT_SLIDER) {
             if (DAT_MouseState.isMouseInsideBox(
                     this->menuPointer->xPosition + *(int volatile*)&this->position.position.x + offset,
-                    this->menuPointer->yPosition + *(int volatile*)&this->position.position.y, thumb,
-                    this->itemHeight)) {
+                    this->menuPointer->yPosition + this->position.position.y, thumb, this->itemHeight)) {
                 insideThumb = 1;
             }
         } else {
