@@ -26,7 +26,8 @@ namespace Map {
         void PathFindingState::traceAndCommitPathPlan(uint ySpace, uint y, uint x2, uint y2, int param_5)
         {
             if (DAT_ViewportRenderState.xyAreValid(ySpace, y) && DAT_ViewportRenderState.xyAreValid(x2, y2)) {
-                int curY = y2;
+                // volatile: the original keeps curY in a stack slot and reads it from there at every use
+                int volatile curY = y2;
                 int next = 0;
                 int tileUnk = DAT_ViewportRenderState.translationMatrix[y2].addXgetTile + x2;
                 int generation = DAT_TileMapState.WalkLayer[tileUnk];
@@ -36,9 +37,10 @@ namespace Map {
                 if (tileUnk != start) {
                     do {
                         uint logic = DAT_TileMapState.LogicLayer[tileUnk];
-                        uint isWalkableArea = logic & LogicHelpers::L_WALL_OR_GATEHOUSE;
-                        int best = 8;
+                        // isClimbable first: it takes ebp and isWalkableArea a stack slot, as in the original
                         uint isClimbable = logic & LogicHelpers::L_MOAT;
+                        int best = 8;
+                        uint isWalkableArea = logic & LogicHelpers::L_WALL_OR_GATEHOUSE;
                         for (int dir = 0; dir < 8; dir++) {
                             if (param_5 == 1) {
                                 if ((DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[dir]
