@@ -70,13 +70,15 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0056C560
     void Units::UpdateLord()
     {
+        // the original loads the tick count first and uses it for both stores below
+        int const now = DAT_GameCore.mapTimeInTicks;
         int owner = DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner;
         int building = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
         DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 0;
         int spriteOffset = 0;
         if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime == 0
             && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime = (short)DAT_GameCore.mapTimeInTicks;
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime = (short)now;
         } else {
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].isSelectable_OR_matchTime = 1;
         }
@@ -86,9 +88,11 @@ namespace Map {
         }
         DAT_GameState.playerDataArray[owner].closestEnemyDistanceToTheLord
             = DAT_UnitsState.units[DAT_CurrentUnitSlotID].closestEnemyMicroDistance;
-        if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
+        // volatile: the original compares the game mode in memory here instead of keeping the first read in a
+        // register
+        if (*(int volatile*)&DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
             && DAT_UnitsState.units[DAT_CurrentUnitSlotID].dying == 0) {
-            DAT_GameSynchronyState.finalResults.finalTimeAlive[owner] = DAT_GameCore.mapTimeInTicks;
+            DAT_GameSynchronyState.finalResults.finalTimeAlive[owner] = now;
         }
         OpenSHC::Map::Units::States::UnitState_LordShort state = DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.lord;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE) {
