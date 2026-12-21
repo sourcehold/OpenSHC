@@ -396,8 +396,8 @@ namespace UI {
                 }
                 case OpenSHC::Text::Enums::HTT_COLOUR:
                 case OpenSHC::Text::Enums::HTT_LINKCOLOUR: {
-                    int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
                     WCHAR* const text = DAT_TextEditorState.helpTextBuffer;
+                    int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
                     text[hotspot + 1] = (WCHAR)DAT_TextEditorState.getPrevHelpColorEntryIndex(text[hotspot + 1]);
                     DAT_TextEditorState.initializeAndLayoutHelpText();
                     break;
@@ -426,8 +426,8 @@ namespace UI {
                 }
                 case OpenSHC::Text::Enums::HTT_COLOUR:
                 case OpenSHC::Text::Enums::HTT_LINKCOLOUR: {
-                    int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
                     WCHAR* const text = DAT_TextEditorState.helpTextBuffer;
+                    int const hotspot = DAT_TextEditorState.activeHelpHotspotIndex;
                     text[hotspot + 1] = (WCHAR)DAT_TextEditorState.getNextHelpColorEntryIndex(text[hotspot + 1]);
                     DAT_TextEditorState.initializeAndLayoutHelpText();
                     break;
