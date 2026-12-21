@@ -2164,6 +2164,136 @@ the source is not the answer either: it lowers the zero constant's key from 128 
 (weight 34 -> 16), the constant loses `ebx`, and the function drops from 0.77 to 0.37 in
 quick_gl. Unresolved.
 
+## Block layout: one reverse-postorder pass, then tail merge and code motion
+
+Asked while chasing `UpdateTannersWorkshop`, whose original places the bodies of states 1/3/5 and
+2/4 after the state-10 arm, next to a shared tail that ours lays out differently. Everything here
+is read from c2.dll (c2.pdb names) and checked on `tools/compiler-internals/layout_probes.cpp`
+with `layout_probe.py`, which compiles a probe file with the project's flags and prints each
+function's code with every branch target marked:
+
+```
+python tools/compiler-internals/layout_probe.py tools/compiler-internals/layout_probes.cpp --flow
+python tools/compiler-internals/tuple_dump.py FILE.cpp --name FUNC --at prelower    # order right after the reorder
+```
+
+### The pass that decides the order, and its key
+
+The order is set **once**, by `FgDFOReorderLoopRecog` (`0x10b26ca0`), which
+`dop2_InitialOptsAndSetup` calls right after `FgBuildFlowGraph` - before the global optimiser,
+lowering and register allocation:
+
+* `FgThreadDFOAndFreeDeadCode` -> `GrInitDFOWalk` (`0x10b5cd30`): an iterative depth-first walk
+  from the entry block. At each block it descends into the first unvisited successor in the
+  block's successor list (`+0x0c`), and appends the block to a list when none is left: postorder.
+* `FgChangeNextToDFOEx` (`0x10b281e0`): walks that list and `FgMoveBlock`s each block to the
+  front, so the result is **reverse postorder**; the exit block is put last.
+
+Nothing else reorders blocks: the only other caller of `FgMoveBlock` is `LgRemoveBreakBlocks1`
+(loops), and the later callers of `FgThreadDFOAndFreeDeadCode` (`GoptRebuildFlowGraph`,
+`LgBuildLoopGraph`, ...) only renumber and drop dead blocks. There is no frequency or weight key
+without a profile (`_PogoFlag` is 0; the `PogoLayout*` / `PogoFg*` passes are the profile-driven
+alternative), no sort by case value, and no loop-aware placement beyond what the walk gives.
+
+The key is therefore **the order of each successor list**, and that comes from `FgAddAllArcs`
+(`0x10b28910`). It walks the blocks in their physical order - the order the front end emitted,
+which is source order - and for each block pushes onto the *front* of its predecessors' successor
+lists: first an arc from every jump that references the block's label, then the fall-through arc
+from the block before it. A successor list is thus ordered by the target's position, **latest
+first**, and the walk explores the physically later successor first.
+
+For a `switch` block `FgSortFlow` (`0x10b28b90`) re-adds the arcs: the default first, then
+`FgCaseArcs` (`0x10b28c70`) recursing to the end of the case list and pushing on the way back, so
+the first case of the list ends up at the front. Measured, the case bodies of a jump-table switch
+come out in source order (which `switch_order.py` relies on); MSVC 8 uses a table even for five
+dense values with two targets, so a switch is never the explanation for a compare chain.
+
+### What it does to if/else chains
+
+Reverse postorder with the later successor first keeps an `if`/`else if` chain in source order.
+The exception is an arm entered by a **taken forward branch from a compare that is not the block
+before it**, which is exactly what `a || b || c` produces:
+
+```
+cmp 1 / je A      <- A is later than "cmp 3", so the walk takes A first
+cmp 3 / je A
+cmp 5 / jne ELSE
+A: ...  goto JOIN
+ELSE: cmp 2 ...
+```
+
+The walk enters A from the first compare, before the rest of the chain, and everything that only
+A reaches - in a state machine the join and all of the code after it - finishes first. A is
+therefore laid out **after every later arm of the chain, immediately before the join**; a second
+`||` arm, entered second, goes just before it. `orArms` in the probe file: the t2 and t1 bodies
+come after the t10 arm, in that order. The same arms written as one `== n` test each
+(`separateArms`) stay inline, and the identical copies are cross-jumped into the first one
+(`cmp 3; je` into the state-1 body). So:
+
+| source | where the body goes |
+|---|---|
+| `else if (s == 1)` | inline, after its compare |
+| `else if (s == 1 \|\| s == 3)` | after the rest of the chain, just before the join |
+| two such arms | the later one first: `..., B(2\|\|4), A(1\|\|3\|\|5), join` |
+| identical separate arms | inline once; the later compares `je` into the first copy |
+| `switch` with a table | case bodies in source order |
+
+The block immediately before the join is the predecessor whose walk reached the join first, which
+after a `||` arm is that arm, not the last arm of the chain.
+
+### What moves code after that
+
+Two late passes in `dop2_FinalFlowOpts` change what sits where (`FgDoLateFlowOpts`, then
+`FgCodeMotion`), on code the global optimiser has already jump-threaded: `done = 1; goto J; J: if
+(done)` becomes a jump straight into the then-block, so an arm that set a known flag no longer
+falls into the join.
+
+* **Tail merge keeps the earliest copy.** `FgTryCommonTailMerge` (`0x10b306c0`) takes the jumps
+  that reference a label in list order and folds every later one into the first
+  (`FgDoCommonTailMerge(later, first)`). Observed every time: the copy earliest in the layout keeps
+  the code and the later ones jump back into it (`orArms`: the t10 arm's blend store jumps back to
+  the decrement in the t9 arm; `writtenOut`: the t10 tail folds into the t6 arm). A predecessor
+  that **falls through** into the join is not a jump and keeps its copy; the jumping ones then
+  fold forward into it (`separateArms`: the t10 arm's blend store falls into the join and the t0
+  arm's decrement jumps forward to it).
+* **`FgCodeMotion` pulls the join up** when the instruction before it does not fall through - after
+  threading, the `||` arm before it ends in a `jmp` - by moving the join's code, up to its first
+  unconditional jump, into the place of the first `goto join` it handles (see "Code motion past a
+  `ret`" below for its conditions). In `orArms` the join and the first part of its then-block land
+  after the t9 arm's decrement.
+
+### Levers, and Tanners measured
+
+Which source changes move a body later: a `||` condition (after the rest of the chain) and arm
+order (source order); nothing else in this pass - not a `default`, not loops or returns (no
+weights; the return tail is `FgEarlyTailDup`'s business). Which copy of a shared tail survives
+follows the merge rule above, so it is decided by layout position, not by where the label is
+written.
+
+`UpdateTannersWorkshop`'s original is `[..., state-10 arm, 2/4 body, 1/3/5 body, doneWithBlend
+(edi = 1), blend store, join]`, the state-0 and state-9 decrements jumping forward into the blend
+store. With the rule above no else-if chain of this shape gives that: the 1/3/5 body is entered
+first from `cmp 1`, so it finishes before the `doneWithBlend` block and is placed after it; for the
+original's order `doneWithBlend` would have to be reachable from that body or entered before it,
+and neither holds for code that behaves the same. Tried, probe and full build:
+
+| form | result |
+|---|---|
+| states 2 and 4 in one `\|\|` arm | 81.6 -> 75.1, kind 0.882 -> 0.878 |
+| arms 1-5 bypass the join (`goto` into the done block and past it) | the blend store now falls into the join and the decrements jump forward, as in the original, but the 1/3/5 body moves after it: 81.6 -> 70.1, kind 0.882 -> 0.895, delta 19 -> 23 |
+| `switch` (whole, or 1-5 with the chain in `default`) | jump table |
+| inverted nesting (`if (s != 1 && ...)`) | join pulled into the state-0 arm |
+| blend store after the chain behind a flag; tails written out per state | tails fold into the state-6 copy |
+
+So the original's arrangement needs either a flow graph at reorder time that these forms do not
+give, or a difference in the late passes; it stays open. Of the other functions looked at for this,
+`UpdateTrebutchetBuilding`, `determineBuildingPlacementRotation` and `harassBuildingsWithSiegeAI`
+have their bodies in the original's order (their differences are registers, frame and address
+arithmetic), and `UpdateKillingPit`'s is a tail-merge direction: the original sends the switch's
+default and the `frame == 0` path back into the first `updateBuildingGraphicsLayer; return` copy
+of case -2. An early `if (frame == 0) { update; return; }` there adds a copy that is not merged
+(121 -> 133 instructions), and `default: return;` changes nothing.
+
 ## Triage of every sub-100 function in AICState + FontSizeClass, and what it turned up
 
 The point of decoding the allocator was never to fix functions one at a time; it was to know
