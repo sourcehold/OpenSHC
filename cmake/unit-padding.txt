@@ -7,3 +7,4 @@
 # N. Find N with `real_shift_sweep.py OUT.jsonl --unit FILE --before` after a line `FILE 0`, and keep it only when no
 # function of the translation unit gets worse in the full build (the sweep scores them all). A header change above the
 # member can move the best N again: the build then shows the function lower, and the sweep finds the new N.
+src/OpenSHC/UI/MenuItems/InGameMenu/SetTribesPatrolButtonPressed.cpp 38
