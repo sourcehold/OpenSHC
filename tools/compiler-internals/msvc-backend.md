@@ -2305,6 +2305,24 @@ come after the t10 arm, in that order. The same arms written as one `== n` test 
 The block immediately before the join is the predecessor whose walk reached the join first, which
 after a `||` arm is that arm, not the last arm of the chain.
 
+### A block after the last `ret`: an early return folded into `||`
+
+`queueNextBattleMusicSegment` (0x0047BF20): the original lays its "back to normal music" block out after the
+function's last return, and the block tests the music state again although an early return on that state
+stands right above it. Both come from one condition:
+
+    if (state != 5 || (!inGameMenu && (view != X || !suspended))) {
+        if (state == 5) { state = 1; }
+        return;
+    }
+
+The first operand leads into the block too, where the inner test sends it straight to the return (c2 threads
+the jump, so the listing still shows `jne <ret>` for it). Written as two separate `if`s the block is laid out
+inline behind its test; a `goto` to a label at the end of the function, or the rest of the function as the
+`if` arm and the block as its `else`, compile to exactly the inline code. So a redundant-looking re-test at
+the head of a block is a sign of this form. It does not apply where the block is a switch case
+(`setupBuildingData`'s outpost case), which is still open.
+
 ### Gotos: a labelled block goes where the walk first reaches it
 
 `if (c) goto L;` gives a block of its own for the `goto`, physically right after the test, and the
