@@ -112,15 +112,8 @@ namespace Map {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 12;
                 }
             }
-        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 2) {
-            char const frame = DAT_BuildingDefinedData
-                                   .AnimTanner3[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
-            if (frame <= 0) {
-                animationDone = TRUE;
-            } else {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
-            }
-        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 4) {
+        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 2
+            || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 4) {
             char const frame = DAT_BuildingDefinedData
                                    .AnimTanner3[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
             if (frame <= 0) {
@@ -135,8 +128,7 @@ namespace Map {
                 goto doneWithBlend;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength
-                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
+            goto blend;
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 7) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0
                 && (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 15
@@ -176,8 +168,7 @@ namespace Map {
                 goto doneWithBlend;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 25;
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength
-                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
+            goto blend;
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 9) {
             int const index = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
             char const frame = DAT_GameSynchronyState.currentGameMode == 0
@@ -202,7 +193,8 @@ namespace Map {
                     goto blend;
                 }
             }
-        // states 6, 8 and 10 share this tail, as the original does; written out per state: 26.2% -> 25.8%
+        // states 6, 8 and 10 all jump here, as in the original: with states 2 and 4 in one branch this gives the
+        // original's length (1646 bytes against 1638, the same 16-byte slot)
         doneWithBlend:
             animationDone = TRUE;
         blend:
