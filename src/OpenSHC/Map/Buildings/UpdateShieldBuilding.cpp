@@ -95,13 +95,16 @@ namespace Map {
                 DAT_UnitsState.units[workerID].cachedState.generic = 0;
                 position = (position + 1) % 16;
                 DAT_PathFindingState.computeNextRallyPointDestination(-1, x, y);
-                DAT_UnitsState.units[workerID].tile = DAT_PathFindingState.ALG_ResultTile;
-                DAT_UnitsState.units[workerID].nextTile = DAT_PathFindingState.ALG_ResultTile;
+                // One local for the result tile gives the original's 16-bit height temp and the zero
+                // rematerialised after it (raw lower for now: i still holds the zero's register)
+                int const tile = DAT_PathFindingState.ALG_ResultTile;
+                DAT_UnitsState.units[workerID].tile = tile;
+                DAT_UnitsState.units[workerID].nextTile = tile;
                 int const ALG_ResultXValue = DAT_PathFindingState.ALG_ResultX;
                 DAT_UnitsState.units[workerID].x = ALG_ResultXValue;
                 DAT_UnitsState.units[workerID].mimicCurrentXPosition = ALG_ResultXValue;
                 DAT_UnitsState.units[workerID].terrainOrClimbHeight
-                    = DAT_TileMapState.HeightLayer[DAT_PathFindingState.ALG_ResultTile];
+                    = DAT_TileMapState.HeightLayer[tile];
                 DAT_UnitsState.units[workerID].y = DAT_PathFindingState.ALG_ResultY;
                 DAT_UnitsState.units[workerID].mimicCurrentYPosition = DAT_PathFindingState.ALG_ResultY;
                 DAT_UnitsState.units[workerID].microXPosition = ALG_ResultXValue * 8 + 4;
