@@ -41575,7 +41575,7 @@ SHC_3BB0A8C1_0x00502390 | 100.0% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS 
 
 SHC_3BB0A8C1_0x005024F0 | 100.0% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (61.6% without)
 
-SHC_3BB0A8C1_0x00502680 | 76.4% | 76.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs (62.7% without)
+SHC_3BB0A8C1_0x00502680 | 76.4% | 76.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs (62.7% without) (counted: 76.2 since the zero-test-first scale ratio, structurally closer: kind 0.770 -> 0.638, delta 7 -> 4; the 76.4% source is kept in status/best-raw)
 
 SHC_3BB0A8C1_0x00502950 | 100.0% | Reimplemented
 
