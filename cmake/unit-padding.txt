@@ -9,3 +9,4 @@
 # member can move the best N again: the build then shows the function lower, and the sweep finds the new N.
 src/OpenSHC/UI/MenuItems/InGameMenu/SetTribesPatrolButtonPressed.cpp 38
 src/OpenSHC/Synchrony/Commands/ShareGameSeedAndMultiplayerSettingsAndStartGame.cpp 51
+src/OpenSHC/Map/MapPropertiesState/spawnInvasionEventAttackWave.cpp 30
