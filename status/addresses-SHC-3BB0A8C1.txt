@@ -61413,7 +61413,7 @@ SHC_3BB0A8C1_0x00549C70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0054A770 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0054A7B0 | 91.5% | Asm differs: separate Y-distance local in the stance block; the rest is register allocation after the enemy loop
+SHC_3BB0A8C1_0x0054A7B0 | 98.6% | Asm differs: _playerID is read through DAT_UnitsState so the unit offset comes first in every [offset + this] address as in the original, but that read is now global-addressed and placed before this is copied; left: the original reads it through this after the x position, and the last stance-block store goes through eax instead of esi
 
 SHC_3BB0A8C1_0x0054AA40 | 0.0% | Pending
 

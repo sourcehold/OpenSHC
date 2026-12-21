@@ -26,7 +26,9 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0054A7B0
         dword UnitsState::findNearestEnemyAndHeadTowardsIt(int unitID)
         {
-            int _playerID = this->units[unitID].owner;
+            // through the global (the same object): the unit offset is then computed on its own first, which
+            // puts it before this in every later [offset + this + field] address, as in the original
+            int _playerID = DAT_UnitsState.units[unitID].owner;
             int _minDistance = 100000;
             int _microX = this->units[unitID].microXPosition;
             int _microY = this->units[unitID].microYPosition;
