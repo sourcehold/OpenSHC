@@ -46913,7 +46913,7 @@ SHC_3BB0A8C1_0x00524D80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00524E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524EF0 | 72.6% | dop2_Codegen sinks the next pair's unitID load into the swap arm as a 16-bit copy, so it never becomes a register candidate and the bubble-sort counter takes ebx; the original loads all four pair values before the test and keeps the counter in the tribeID parameter slot (pointer, short-typed and reused-variable forms tried); no TU-symbol-count dependence
+SHC_3BB0A8C1_0x00524EF0 | 94.2% | Asm differs: the next pair's unitID is read volatile after the other three pair values, so it is loaded before the test and becomes a register candidate as in the original (plain, dop2_Codegen sinks it into the swap arm as a 16-bit copy and the bubble-sort counter takes ebx); left: the volatile read loads 16 bits and widens (mov bx / movsx ebx, bx) where the original loads with movsx, which also shifts the loop padding
 
 SHC_3BB0A8C1_0x00525060 | 0.0% | Pending
 

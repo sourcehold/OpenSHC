@@ -49,9 +49,11 @@ namespace Map {
                 swapped = FALSE;
                 for (j = 0; j < this->unitsByMovementDistanceCount - 1; ++j) {
                     int const unitID = this->unitsByMovementDistance[j].unitID;
-                    int const nextUnitID = this->unitsByMovementDistance[j + 1].unitID;
                     int const distance = this->unitsByMovementDistance[j].movementDistance;
                     int const nextDistance = this->unitsByMovementDistance[j + 1].movementDistance;
+                    // volatile: the original loads all four values before the test; a plain read is sunk into the
+                    // swap arm as a 16-bit copy and the bubble-sort counter takes its register
+                    int const nextUnitID = *(short volatile*)&this->unitsByMovementDistance[j + 1].unitID;
                     if (skipDistanceSort == FALSE && nextDistance < distance) {
                         swapped = TRUE;
                         this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
