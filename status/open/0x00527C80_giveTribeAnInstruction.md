@@ -35,3 +35,32 @@ The agent ran out of usage before reporting; its seven variants were scored afte
 `pop 80/72, ret 20/18`). Still open by the counts: two exit blocks (`ret 20/18`), `jl 23/19` against `jg 3/6`
 (compares written the other way round), `xor 39/43`, `cmp 219/213` against `test 27/30`. Its slot probe
 outputs (`base.slots`, `v6.slots`) and edit scripts (`e3.py` .. `mk6.py`) are in its scratch folder.
+
+## Agent pass after the restart (2026-12-22): 66.4 -> 66.7, delta 44 -> 33, kind 0.9351 -> 0.9500
+
+Applied (scratch `ag_tribeinstr/v12.cpp`, full list in `findings.txt` there):
+
+- four loops as `do { } while (index < size); return TRUE;` in place of an early return inside `while (true)`;
+- siege and engineers arms: the counter is `++` after the call and `--` in the arm that sends the member off
+  (original `sub [counter], 1`); the second index variables are gone;
+- `_tileY6`..`_tileY10` as `short`, `_x` / `_y` of the engineers arm as `int`, the wall tail like the building
+  tail;
+- ladder state as `*entryField != 0 ? MOVE + 2 : MOVE` (`setne` + `lea r, [r + r + K]`), ladder x read at the use;
+- moat area in an int local with the cast on the layer read; building half width without the `(short)` cast;
+  pitch unit type in an int local.
+
+Variable model the original shows (not applied, `v13.cpp` / `v14.cpp`): slots are [0x10] entry copy of `id` plus
+every loop counter, [0x14] `this`, [0x18] tribe pointer, [0x1c] `_ramOrHorse`, [0x20] access point flag plus unit
+ids saved across calls, [0x24] saved value, [0x28] entry copy of `unitUID`. `id` and `unitUID` are the target and
+y in every arm and are assigned only in the fill-moat arm; counters, destination pointer, owner and the x
+coordinates are locals that take over the dead parameter homes. Written that way the frame is 0x1c as in the
+original and the with-offsets register score goes from 0.84 to 0.87, but the tribe pointer
+(`this + tribeID * 820`) gets no register anywhere (original ebp; edi = id, ebx = unitUID). That key order is the
+next task; `v14.color` is the colouring dump.
+
+Tried, not better: re-tests through a cast (CSE is by address); the two gotos as second copies of the block (the
+copies do not merge while the tribe pointer sits in different registers; retry once it is in ebp).
+
+Still open: the second loop of arm 2 (0x5285a7 to 0x5285f2) re-reads unit type and state and uses zero
+immediates; `cmp cx, cx` at 0x52996e; constants 0 / 1 in registers in the first wall loop; the tower range at
+line 1050 is a switch (`add eax, -0x4a`); disband computes its pointer after the add and leaves it dead.
