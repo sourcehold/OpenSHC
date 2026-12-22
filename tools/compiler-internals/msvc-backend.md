@@ -4603,3 +4603,36 @@ Related, from placeBuilding (0x005162D0, 97.3 -> 100):
 - Several values of one meaning sharing a dead parameter's home slot are one source variable reused, not a
   local per arm.
 
+## The rotation follows the block order at allocation time, not the final layout (createAnimal 0x00525BA0)
+
+The four tail arms of createAnimal reload the spilled `x` and `y` for a call each, and the original's registers
+(lion edx / eax, deer eax / ecx, rabbit ecx / edx, camel eax / ecx) fit no rotation in layout order. They fit
+exactly one in the order deer, lion, rabbit, camel: the source order of the arms. The source had the lion call
+inside the lion arm of an earlier size test; written as its own chain after that test
+(`if (deer) ... else if (lion) ... else if (rabbit) ... else if (camel) ...`) the lion re-test leaves no
+instruction, the lion call block is laid out directly behind the lion size store (layout: lion first), and the
+registers follow the source order. 96.5 -> 100.
+
+When the registers of several arms fit no rotation in layout order, solve for the block order in which they do
+chain; that is the source order. Signature of a chain split off from an earlier test on the same variable: a
+plain store sitting between the argument loads and pushes of the first-laid-out arm, with that arm's registers
+skipping one that is still busy.
+
+Two more forms from the same batch:
+
+- **A single initialisation of a memory-homed local in front of an `if`** gives a `mov [local], K` between the
+  `cmp` and its `jcc` as well, where the jump target never reads the local (commandUnitsToLocation 0x00526F00,
+  96.8 -> 100: `noneCommanded = TRUE;` once in front of `if (size > 0) { do ... }`, with a dead address-taking).
+  The store in the entry block also moved the keys of `this`, the index and the constant 1 apart (-71 / -73 /
+  -75) and broke their tie the original's way.
+- **Identical arms as a sink blocker.** A single-use sign-extended load is sunk into the arm that uses it as a
+  16-bit copy; used in two blocks it stays a `movsx` in front of the branch
+  (applyUnitTopSpeedDelayBasedOnTribeSize 0x00524EF0, 94.2 -> 100: the four swap stores in two identical arms).
+  This replaces a volatile read, which costs `mov r16` plus `movsx r, r16`. Which test to use: a `this` field
+  leaves a dead `cmp mem, imm` behind; a register candidate is deleted but changes the colouring elsewhere; a
+  stack-homed flag assigned a constant just before (`swapped = TRUE; if (swapped > 5)`) is deleted and changes
+  nothing.
+- A named `int` local whose last use is an index multiply gets the `imul` in place and counts three references
+  in that block; a local that needs a conversion at the use leaves the multiply on a block-local temporary and
+  counts one (predictUnitInterceptPosition: 44 against 20).
+

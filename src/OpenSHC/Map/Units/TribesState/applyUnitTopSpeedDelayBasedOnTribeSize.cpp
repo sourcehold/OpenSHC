@@ -49,17 +49,27 @@ namespace Map {
                 swapped = FALSE;
                 for (j = 0; j < this->unitsByMovementDistanceCount - 1; ++j) {
                     int const unitID = this->unitsByMovementDistance[j].unitID;
+                    int const nextUnitID = this->unitsByMovementDistance[j + 1].unitID;
                     int const distance = this->unitsByMovementDistance[j].movementDistance;
                     int const nextDistance = this->unitsByMovementDistance[j + 1].movementDistance;
-                    // volatile: the original loads all four values before the test; a plain read is sunk into the
-                    // swap arm as a 16-bit copy and the bubble-sort counter takes its register
-                    int const nextUnitID = *(short volatile*)&this->unitsByMovementDistance[j + 1].unitID;
                     if (skipDistanceSort == FALSE && nextDistance < distance) {
                         swapped = TRUE;
-                        this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
-                        this->unitsByMovementDistance[j + 1].unitID = (short)unitID;
-                        this->unitsByMovementDistance[j].movementDistance = (short)nextDistance;
-                        this->unitsByMovementDistance[j + 1].movementDistance = (short)distance;
+                        // match-driven: the swap in two identical arms of an arbitrary test, merged again by MSVC
+                        // after register allocation. With two uses the next pair's unitID stays a movsx load in
+                        // front of the test as in the original (with one, it is sunk into the swap as a 16-bit
+                        // copy and the counter takes ebx). A test on a field leaves a dead cmp behind, one on
+                        // a pair value changes the registers of the first loops.
+                        if (swapped > 5) {
+                            this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
+                            this->unitsByMovementDistance[j + 1].unitID = (short)unitID;
+                            this->unitsByMovementDistance[j].movementDistance = (short)nextDistance;
+                            this->unitsByMovementDistance[j + 1].movementDistance = (short)distance;
+                        } else {
+                            this->unitsByMovementDistance[j].unitID = (short)nextUnitID;
+                            this->unitsByMovementDistance[j + 1].unitID = (short)unitID;
+                            this->unitsByMovementDistance[j].movementDistance = (short)nextDistance;
+                            this->unitsByMovementDistance[j + 1].movementDistance = (short)distance;
+                        }
                     }
                 }
             } while (swapped);

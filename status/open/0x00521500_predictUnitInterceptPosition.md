@@ -37,3 +37,24 @@ Everything below the next line is hand-written and kept when this file is regene
 ## Findings
 
 (none written yet)
+
+## Agent pass (2026-12-22, source unchanged: nothing ranks above the base)
+
+The base is at delta 0, 162 of 162 instructions; what differs is an esi / edx swap. The original holds
+targetSpeed / targetFactor in edx and the unit's tribe ID in esi; ours the other way round, and the later loads
+follow.
+
+Cause (`color_probe.py --uses`, `--spill`): `unitTribeID` has key 44 and is served in round one, taking edx;
+`targetSpeed` has 28 and takes esi. The 44 is 12 for the definition, -4 for crossing the two `?:` arms, +36 in
+the block after the join: three references x 2 x six candidates, because `imul esi, esi, 0x334` is done in place
+on the candidate and the address use counts as well. In the short-local form the conversion makes the imul
+operand a block-local temporary, the candidate has one use and key 20, and every register matches, at the cost
+of one `movsx esi, si` (scratch `ag_intercept/v30.cpp`: ratio 0.9969, one hunk, 163 instructions).
+
+Missing: a conversion between the `int` tribe ID and the multiply that emits no instruction but survives as a
+separate tuple until Spillcosts.
+
+Tried: a named target tribe ID in three orders; the tribe ID load in both arms of the speed test (key 48);
+`unsigned`, pointer arithmetic, 64-bit index (identical or worse); `*= 4` folded into the `?:`; max-macro forms;
+one variable for speed and factor; the tribe ID in a reused parameter. Moving the candidate to round two alone
+does not change its pick.

@@ -46913,7 +46913,7 @@ SHC_3BB0A8C1_0x00524D80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00524E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524EF0 | 94.2% | Asm differs: the next pair's unitID is read volatile after the other three pair values, so it is loaded before the test and becomes a register candidate as in the original (plain, dop2_Codegen sinks it into the swap arm as a 16-bit copy and the bubble-sort counter takes ebx); left: the volatile read loads 16 bits and widens (mov bx / movsx ebx, bx) where the original loads with movsx, which also shifts the loop padding
+SHC_3BB0A8C1_0x00524EF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00525060 | 0.0% | Pending
 
@@ -46949,7 +46949,7 @@ SHC_3BB0A8C1_0x00525A70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00525B70 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00525BA0 | 96.5% | 96.5 at best TU symbol count (shift_sweep), 96.1 as built: main's EntityLogicalStateShort typedef in Entity.hpp shifts the symbol numbering and swaps the x/y reloads at the spawn loop; no shift reaches 100
+SHC_3BB0A8C1_0x00525BA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00525F20 | 100.0% | Reimplemented
 
@@ -46967,7 +46967,7 @@ SHC_3BB0A8C1_0x005266F0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00526D50 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00526F00 | 98.4% | 98.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (counted: 96.8 in the current build, where the function is in no unit; was 90.3 there). The size test is written `< 1`: `this` and the unit index tie on their key (-61) and the compare against the index's 0 decides it the wrong way; without it they are -57 / -59 and get the original's edi / ebp; left: the test is cmp 1 / jl where the original compares the index's 0 (cmp bp / jle), and the original stores noneCommanded = TRUE (1 in ebx) before the size test, ours after it in the loop preheader; `<= 0` has the original's compare (kind 0.9919, delta 0) but this and the index swap edi/ebp (0.9024); the tie does not move with the TU symbol count (shift_sweep: no shift varies) and the auto search toward this=edi,index=ebp only returns `< 1`
+SHC_3BB0A8C1_0x00526F00 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005270F0 | 98.3% | Asm differs: this lives in a stack slot and is reloaded for both calls as in the original, and the tribe ID argument is read volatile so the loop head loads this before it as the original does; left is the loop-head padding (the original jumps over it, ours runs a nop)
 
