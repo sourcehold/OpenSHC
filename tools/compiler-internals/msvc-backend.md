@@ -4850,3 +4850,15 @@ mean both other scratch registers were busy at that point of the source, and the
 chain in source order. A named local for a global read early (`spawnTime`) was not needed: the scheduler hoists
 the load by itself, and as a named value it is a candidate that takes eax and shifts everything.
 
+## A loop counter can share the slot of a dead local, if it is listed right behind it (processEntityHitBuildingOrUnit 0x00407190)
+
+Two slot defects fixed with `slot_probe.py` and the side by side with stack offsets (`--sbs -s`):
+
+- Two neighbours swapped at weights 10 and 9: count the references of the heavier one. An early `return x`
+  inside an `if` plus the final `return x` are two loads; one `return x` behind an if / else is one.
+- A value in the wrong slot although its weight order is right: slots are shared. An element takes an existing
+  colour **from the newest backwards**, so it joins the last listed element it does not interfere with. The
+  original's loop counters shared the slot of `result` (dead across the loops); ours joined a lighter local
+  listed later. Making the two block-scoped counters one variable doubled the weight and put it right behind
+  `result` in the list. When a slot is off by more than one, look for the element the original shares with.
+

@@ -1,6 +1,6 @@
 # processEntityHitBuildingOrUnit (0x00407190)
 
-- Score: **90.9%**
+- Score: **92.6%**
 - Source: `src/OpenSHC/Map/Entities/EntityState/processEntityHitBuildingOrUnit.cpp`
 
 ## Status line
@@ -24,6 +24,32 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23; scratch folder `me_hit`)
 
-(none written yet)
+Done, 90.9 -> 92.6: every stack slot is now the original's (`slot_probe.py`, side by side with `-s`).
+
+- `this` and `result` were swapped: result had weight 10 against 9. One `return result` behind an if / else in
+  the shared tail in place of an early `return result` inside the `if` takes one reference off; at equal weight
+  `this` comes first.
+- The counters of the two debris loops sat two slots too high. In the original they share the slot of `result`
+  (dead there). An element takes an existing colour from the newest backwards, so the counter has to be listed
+  right behind `result`: as one variable for both loops (`debrisIndex`, weight 6) it is, as two block-scoped
+  `i` of weight 3 each it comes behind `cloudHeight` and joins that colour.
+
+Open, all three measured:
+
+1. **Brazier building** (line 105): the original loads it zero-extended, tests 16 bits and sign-extends in place
+   (`movzx ecx; test cx, cx; movsx ecx, cx`). `ushort` / `short` for the local gives exactly that, but the
+   sign extension is then a temporary that takes one rotation step (`regassign_probe.py`: op c5, no preferred
+   register), the two brazier height arms get eax / ecx in place of ecx / edx, and the second one becomes
+   identical to the third flag arm and is merged away (three instructions lost). In the original the height
+   load of the `+ 15` arm refuses eax although the tile dies there. Tried without effect: the extension written
+   back into the variable, a named index, the tile field read directly, casts and named locals on the call
+   result. A `(byte)` cast on the call result takes the missing step (arms right) but costs a `movzx`.
+   Needed: one rotation step between the switch and the `+ 15` arm that leaves no instruction, or the tile
+   live behind that load.
+2. **Debris loops** (lines 418 to 447): the original copies the divisor 80 (`mov edi, ebx`) for the second
+   division and keeps microX in ebp; ours keeps 80 in ebx for both and microX in edi. That is the constant 80
+   in two pieces in the original against one in ours; the flags in front of the loop are in ebx in the original
+   and edi in ours.
+3. The store of `tile` to its home is issued one instruction earlier in ours (line 59).

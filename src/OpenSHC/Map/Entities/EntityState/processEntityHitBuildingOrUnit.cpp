@@ -55,6 +55,7 @@ namespace Map {
             uint const x = this->entityArray[entityID].xPosition;
             int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             int result = 1;
+            int debrisIndex;
             this->entityArray[entityID].tile = tile;
             if (this->entityArray[entityID].entityType == Map::Entities::ET_SEAGULL) {
                 if (DAT_ViewportRenderState.xyAreValid(x, y)
@@ -415,7 +416,8 @@ namespace Map {
                                 | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_MERLON | LogicHelpers::L_FARM_FIELD_HOP
                                 | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT)) {
                             if (flags & (LogicHelpers::L_SEA | LogicHelpers::L_RIVER | LogicHelpers::L_MOAT)) {
-                                for (int i = 0; i < this->entityArray[entityID].rng_1 % 16 + 10; i++) {
+                                for (debrisIndex = 0; debrisIndex < this->entityArray[entityID].rng_1 % 16 + 10;
+                                    debrisIndex++) {
                                     int const microY = this->entityArray[entityID].microY;
                                     int const microX = this->entityArray[entityID].microX;
                                     this->spawnProjectileEntity(1, 0, 0, microX, microY,
@@ -437,7 +439,8 @@ namespace Map {
                             DAT_SFXState.playSFXAtLocation(this->entityArray[entityID].xPosition,
                                 this->entityArray[entityID].yPosition, DE::SHCDE::FX_ROCK_HIT_GROUND);
                             this->entityArray[entityID].impactCountdown_OR_burnCounter = 40;
-                            for (int i = 0; i < this->entityArray[entityID].rng_1 % 8 + 5; i++) {
+                            for (debrisIndex = 0; debrisIndex < this->entityArray[entityID].rng_1 % 8 + 5;
+                                debrisIndex++) {
                                 int const microY = this->entityArray[entityID].microY;
                                 int const microX = this->entityArray[entityID].microX;
                                 this->spawnProjectileEntity(2, 0, 0, microX, microY,
@@ -524,10 +527,10 @@ namespace Map {
                 if (entityID < 25) {
                     this->entityArray[entityID].nextEntityOnThisTileByID = (byte)DAT_TileMapState.EntityLayerLT25[tile];
                     DAT_TileMapState.EntityLayerLT25[tile] = (char)entityID;
-                    return result;
+                } else {
+                    this->entityArray[entityID].nextEntityOnThisTileByID = DAT_TileMapState.EntityLayer[tile];
+                    DAT_TileMapState.EntityLayer[tile] = entityID;
                 }
-                this->entityArray[entityID].nextEntityOnThisTileByID = DAT_TileMapState.EntityLayer[tile];
-                DAT_TileMapState.EntityLayer[tile] = entityID;
             }
             return result;
         }
