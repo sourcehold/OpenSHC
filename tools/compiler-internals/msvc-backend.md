@@ -4501,3 +4501,29 @@ at the head of both arms; MSVC hoists them to between the `cmp` and the `jne`, t
 - `if (a == (store1, store2, b))` also fixes the rotation but evaluates the right side first, so the left read
   sees the stored value: a logic change, not usable.
 
+## Named values against rotating temporaries: three more cases (RenderGreatestLordScreen, CrusadeMap_DoEveryFrame)
+
+The rule of the two sections above, seen from the other side: an argument that is a single-use expression takes
+the next scratch register of the rotation; the same argument held in a named value is a colouring candidate,
+takes the lowest legal register and leaves the rotation alone.
+
+- **An inlined wrapper makes its arguments named values.** RenderGreatestLordScreen has thirteen
+  `renderTextToScreen(getTextStringInGroupAtOffset(section, index), x, y, ...)` calls. Through an inline helper
+  with those parameters the unit ratio went from 0.92 to 0.985. Signature in the original: the x / y loads of a
+  text call sit in front of the constant pushes and take eax / ecx whatever the rotation around them, or sit
+  ahead of a branch that both arms share. The parameter order can be read from the allocation order (right to
+  left).
+- **A missing head merge can be a rotation offset far earlier.** `FgTryHeadMerge` hoists a load to between `cmp`
+  and `jcc` only when both arms hold it in the same register. CrusadeMap_DoEveryFrame lacked the hoist in two
+  loops because a block in front of them consumed two rotation steps (two single-use sums as call arguments);
+  as named locals they consume none.
+- **Three copies of one block with three different rotation states**, where the original's registers fit none
+  of the three positions, mean the block's temporaries are candidates in the original.
+- Offsets off a loop-stepped variable written at each use (`y - 20`, `y - 23`, `y - 18`, with `y += 45`) become
+  one stepped register for the last-introduced offset and `lea`s off it for the others; a named local for the
+  base stepped by hand turns the derived offsets into stepped slots of their own.
+- An inlined `memset(p, 0, 32)` takes the lowest free scratch register for its zero at its position: a counter
+  assigned in front of it moves the zero from eax to ecx.
+- The operand order of `a + b + c` with two loads and a local is not set by the source order; it is
+  reassociated before lowering and moved with the locals elsewhere in the function.
+
