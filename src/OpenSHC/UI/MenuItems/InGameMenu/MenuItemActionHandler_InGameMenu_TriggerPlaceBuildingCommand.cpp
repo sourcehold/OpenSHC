@@ -230,112 +230,12 @@ namespace UI {
                 return;
             }
 
-            {
                 if (DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE0
                     || DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE1
                     || DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE2
                     || DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE3) {
-                    // the flag's frame, animation and height share the brazier's cost slots in the original
-                    int first;
-                    int second;
-                    int const tile
-                        = DAT_ViewportRenderState.translationMatrix[DAT_ViewportRenderState.viewportState.mouseTileY]
-                              .addXgetTile
-                        + DAT_ViewportRenderState.viewportState.mouseTileX;
-                    int offsetX;
-                    int offsetY;
-                    // first frame of the flag's animation and its image offset in pixels
-                    switch (DAT_TileMapState.currentMapperCommand) {
-                    case M_MAPPER_FLAG_TYPE0:
-                        offsetX = 15;
-                        offsetY = 7;
-                        first = 9;
-                        break;
-                    case M_MAPPER_FLAG_TYPE1:
-                        offsetX = 15;
-                        offsetY = -2;
-                        first = 41;
-                        break;
-                    case M_MAPPER_FLAG_TYPE2:
-                        offsetX = 6;
-                        offsetY = 6;
-                        first = 73;
-                        break;
-                    case M_MAPPER_FLAG_TYPE3:
-                        offsetX = 6;
-                        offsetY = 7;
-                        first = 1;
-                        break;
-                    }
-                    if (!DAT_MouseState.draggingStopped) {
-                        second = IO::Graphics::GID_ANIM_FLAGS;
-                        if (DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE3) {
-                            second = IO::Graphics::GID_ANIM_CRUSADER_FLAG;
-                        }
-                        if (DAT_TileMapState.getTotalHeightAt(tile, DAT_GameSynchronyState.currentPlayerSlotID) >= 0
-                            && (DAT_TileMapState.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY)
-                                == 0) {
-                            DAT_ViewportRenderState.createFloatingLayerElement(
-                                (IO::Graphics::GmID)second, first, offsetX, offsetY, tile, 13);
-                            return;
-                        }
-                        DAT_ViewportRenderState.createFloatingLayerElement(
-                            (IO::Graphics::GmID)second, first, offsetX, offsetY, tile, 0x18000d);
-                        return;
-                    }
-                    second = DAT_TileMapState.getTotalHeightAt(tile, DAT_GameSynchronyState.currentPlayerSlotID);
-                    if (second < 0) {
-                        return;
-                    }
-                    if ((DAT_TileMapState.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY) != 0) {
-                        return;
-                    }
-                    Map::Entities::EntityType entityType;
-                    int x;
-                    int y;
-                    switch (DAT_TileMapState.currentMapperCommand) {
-                    case M_MAPPER_FLAG_TYPE0:
-                        entityType = Map::Entities::ET_FLAG_1;
-                        x = DAT_TileMapState.DAT_ClickedTileX * 8;
-                        y = DAT_TileMapState.DAT_ClickedTileY * 8;
-                        DAT_SFXState.playSFXAtLocation(DAT_TileMapState.DAT_ClickedTileX,
-                            DAT_TileMapState.DAT_ClickedTileY, DE::SHCDE::FX_SMALL_FLAG);
-                        break;
-                    case M_MAPPER_FLAG_TYPE1:
-                        x = DAT_TileMapState.DAT_ClickedTileX * 8;
-                        y = DAT_TileMapState.DAT_ClickedTileY * 8;
-                        DAT_SFXState.playSFXAtLocation(DAT_TileMapState.DAT_ClickedTileX,
-                            DAT_TileMapState.DAT_ClickedTileY, DE::SHCDE::FX_LARGE_FLAG);
-                        entityType = Map::Entities::ET_FLAG_4;
-                        break;
-                    case M_MAPPER_FLAG_TYPE2:
-                        entityType = Map::Entities::ET_FLAG_2;
-                        x = DAT_TileMapState.DAT_ClickedTileX * 8;
-                        y = DAT_TileMapState.DAT_ClickedTileY * 8;
-                        DAT_SFXState.playSFXAtLocation(DAT_TileMapState.DAT_ClickedTileX,
-                            DAT_TileMapState.DAT_ClickedTileY, DE::SHCDE::FX_SMALL_FLAG);
-                        break;
-                    case M_MAPPER_FLAG_TYPE3:
-                        entityType = Map::Entities::ET_FLAG_3;
-                        x = DAT_TileMapState.DAT_ClickedTileX * 8;
-                        y = DAT_TileMapState.DAT_ClickedTileY * 8;
-                        DAT_SFXState.playSFXAtLocation(DAT_TileMapState.DAT_ClickedTileX,
-                            DAT_TileMapState.DAT_ClickedTileY, DE::SHCDE::FX_SMALL_FLAG);
-                        break;
-                    }
-                    DAT_HoveredState.createHoverStateElement(DAT_TileMapState.DAT_ClickedTileX,
-                        DAT_TileMapState.DAT_ClickedTileY, DAT_TileMapState.currentMapperCommand,
-                        DAT_TileMapState.DAT_BuildingSize, 0);
-                    DAT_GameSynchronyState.DAT_GameCommandParam3 = second;
-                    DAT_GameSynchronyState.DAT_GameCommandParam5 = DAT_GameSynchronyState.currentPlayerSlotID;
-                    DAT_GameSynchronyState.DAT_GameCommandParam4 = entityType;
-                    DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_GameSynchronyState.currentPlayerSlotID;
-                    DAT_GameSynchronyState.DAT_GameCommandParam1 = x;
-                    DAT_GameSynchronyState.DAT_GameCommandParam2 = y;
-                    DAT_GameSynchronyState.queueCommand(GCT_SPAWN_ENTITY);
-                    return;
+                    goto placeFlag;
                 }
-
                 if (DAT_TileMapState.currentMapperCommand == M_MAPPER_HEADS) {
                     int const tile
                         = DAT_ViewportRenderState.translationMatrix[DAT_ViewportRenderState.viewportState.mouseTileY]
@@ -367,8 +267,8 @@ namespace UI {
                     DAT_HoveredState.createHoverStateElement(DAT_TileMapState.DAT_ClickedTileX,
                         DAT_TileMapState.DAT_ClickedTileY, DAT_TileMapState.currentMapperCommand,
                         DAT_TileMapState.decorationVariantIndex, 0);
-                    DAT_GameSynchronyState.DAT_GameCommandParam5 = DAT_TileMapState.decorationVariantIndex;
                     DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_GameSynchronyState.currentPlayerSlotID;
+                    DAT_GameSynchronyState.DAT_GameCommandParam5 = DAT_TileMapState.decorationVariantIndex;
                     DAT_GameSynchronyState.DAT_GameCommandParam1 = x;
                     DAT_GameSynchronyState.DAT_GameCommandParam2 = y;
                     DAT_GameSynchronyState.DAT_GameCommandParam3 = height;
@@ -379,73 +279,176 @@ namespace UI {
                     SEC_RNG.nextRandomNumber1();
                     return;
                 }
-
-                if (DAT_TileMapState.currentMapperCommand == M_MAPPER_BRAZIER) {
-                    // getBuildingCost takes these addresses: scoped to this arm, they keep MSVC from tail-calling the
-                    // heads arm's nextRandomNumber1, which the original tail-calls
-                    int first;
+                {
+                    // one pair for the brazier cost and the flag: the original keeps the flag's frame and
+                    // animation in the brazier's two stack slots. The heads arm stays outside this scope, so its
+                    // last call is still a tail call (a call inside the scope of an address-taken local is not).
                     int second;
-                    int const tile
-                        = DAT_ViewportRenderState.translationMatrix[DAT_ViewportRenderState.viewportState.mouseTileY]
-                              .addXgetTile
-                        + DAT_ViewportRenderState.viewportState.mouseTileX;
-                    BOOLEnum canAfford = TRUE;
-                    if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
-                        DAT_BuildingsState.getBuildingCost(M_MAPPER_BRAZIER, &first, &second);
-                        if (second > DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                .startResources[Game::Resources::RT_GOLD]) {
-                            canAfford = FALSE;
+                    int first;
+                    if (DAT_TileMapState.currentMapperCommand == M_MAPPER_BRAZIER) {
+                        // getBuildingCost takes the addresses of the shared pair
+                        int const tile
+                            = DAT_ViewportRenderState.translationMatrix[DAT_ViewportRenderState.viewportState.mouseTileY]
+                                  .addXgetTile
+                            + DAT_ViewportRenderState.viewportState.mouseTileX;
+                        BOOLEnum canAfford = TRUE;
+                        if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
+                            DAT_BuildingsState.getBuildingCost(M_MAPPER_BRAZIER, &first, &second);
+                            if (second > DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                    .startResources[Game::Resources::RT_GOLD]) {
+                                canAfford = FALSE;
+                            }
                         }
-                    }
-                    if (!DAT_MouseState.draggingStopped) {
-                        if (DAT_TileMapState.getHeightAtTileIncludingOwnersBuildings(
-                                tile, DAT_GameSynchronyState.currentPlayerSlotID)
-                                != 0
-                            && canAfford) {
+                        if (!DAT_MouseState.draggingStopped) {
+                            if (DAT_TileMapState.getHeightAtTileIncludingOwnersBuildings(
+                                    tile, DAT_GameSynchronyState.currentPlayerSlotID)
+                                    != 0
+                                && canAfford) {
+                                DAT_ViewportRenderState.createFloatingLayerElement(
+                                    IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7, tile, 29);
+                                return;
+                            }
                             DAT_ViewportRenderState.createFloatingLayerElement(
-                                IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7, tile, 29);
+                                IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7, tile, 0x10001d);
                             return;
                         }
-                        DAT_ViewportRenderState.createFloatingLayerElement(
-                            IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7, tile, 0x10001d);
+                        if (DAT_TileMapState.getHeightAtTileIncludingOwnersBuildings(
+                                tile, DAT_GameSynchronyState.currentPlayerSlotID)
+                            == 0) {
+                            return;
+                        }
+                        if (!canAfford) {
+                            return;
+                        }
+                        DAT_HoveredState.createHoverStateElement(DAT_TileMapState.DAT_ClickedTileX,
+                            DAT_TileMapState.DAT_ClickedTileY, DAT_TileMapState.currentMapperCommand,
+                            DAT_TileMapState.DAT_BuildingSize, 0);
+                        // in 1/8 tile units, shifted by 7/8 of a tile depending on the map orientation
+                        int x = DAT_TileMapState.DAT_ClickedTileX * 8;
+                        int y = DAT_TileMapState.DAT_ClickedTileY * 8;
+                        int const height = DAT_TileMapState.getTotalHeightAtTile(tile);
+                        switch (DAT_TileMapState.mapOrientation) {
+                        case Map::Enums::MO_EAST:
+                            x += 7;
+                            break;
+                        case Map::Enums::MO_SOUTH:
+                            x += 7;
+                            y += 7;
+                            break;
+                        case Map::Enums::MO_WEST:
+                            y += 7;
+                            break;
+                        }
+                        DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_GameSynchronyState.currentPlayerSlotID;
+                        DAT_GameSynchronyState.DAT_GameCommandParam3 = height;
+                        DAT_GameSynchronyState.DAT_GameCommandParam4 = Map::Entities::ET_BRAZIER;
+                        DAT_GameSynchronyState.DAT_GameCommandParam1 = x;
+                        DAT_GameSynchronyState.DAT_GameCommandParam2 = y;
+                        DAT_GameSynchronyState.queueCommand(GCT_SPAWN_ENTITY);
                         return;
                     }
-                    if (DAT_TileMapState.getHeightAtTileIncludingOwnersBuildings(
-                            tile, DAT_GameSynchronyState.currentPlayerSlotID)
-                        == 0) {
+                    goto afterFlag;
+                placeFlag:
+                    {
+                        // the flag's frame, animation and height are the brazier's cost pair; the image offsets are
+                        // reused for the entity position
+                        int const tile
+                            = DAT_ViewportRenderState.translationMatrix[DAT_ViewportRenderState.viewportState.mouseTileY]
+                                  .addXgetTile
+                            + DAT_ViewportRenderState.viewportState.mouseTileX;
+                        int offsetX;
+                        int offsetY;
+                        // first frame of the flag's animation and its image offset in pixels
+                        switch (DAT_TileMapState.currentMapperCommand) {
+                        case M_MAPPER_FLAG_TYPE0:
+                            offsetX = 15;
+                            first = 9;
+                            offsetY = 7;
+                            break;
+                        case M_MAPPER_FLAG_TYPE1:
+                            offsetX = 15;
+                            first = 41;
+                            offsetY = -2;
+                            break;
+                        case M_MAPPER_FLAG_TYPE2:
+                            offsetX = 6;
+                            first = 73;
+                            offsetY = 6;
+                            break;
+                        case M_MAPPER_FLAG_TYPE3:
+                            offsetX = 6;
+                            first = 1;
+                            offsetY = 7;
+                            break;
+                        }
+                        if (!DAT_MouseState.draggingStopped) {
+                            second = IO::Graphics::GID_ANIM_FLAGS;
+                            if (DAT_TileMapState.currentMapperCommand == M_MAPPER_FLAG_TYPE3) {
+                                second = IO::Graphics::GID_ANIM_CRUSADER_FLAG;
+                            }
+                            if (DAT_TileMapState.getTotalHeightAt(tile, DAT_GameSynchronyState.currentPlayerSlotID) >= 0
+                                && (DAT_TileMapState.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY)
+                                    == 0) {
+                                DAT_ViewportRenderState.createFloatingLayerElement(
+                                    (IO::Graphics::GmID)second, first, offsetX, offsetY, tile, 13);
+                                return;
+                            }
+                            DAT_ViewportRenderState.createFloatingLayerElement(
+                                (IO::Graphics::GmID)second, first, offsetX, offsetY, tile, 0x18000d);
+                            return;
+                        }
+                        second = DAT_TileMapState.getTotalHeightAt(tile, DAT_GameSynchronyState.currentPlayerSlotID);
+                        if (second < 0) {
+                            return;
+                        }
+                        if ((DAT_TileMapState.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY) != 0) {
+                            return;
+                        }
+                        Map::Entities::EntityType entityType;
+                        switch (DAT_TileMapState.currentMapperCommand) {
+                        case M_MAPPER_FLAG_TYPE0:
+                            entityType = Map::Entities::ET_FLAG_1;
+                            offsetX = DAT_TileMapState.DAT_ClickedTileX * 8;
+                            offsetY = DAT_TileMapState.DAT_ClickedTileY * 8;
+                            DAT_SFXState.playSFXAtLocation(DAT_TileMapState.DAT_ClickedTileX,
+                                DAT_TileMapState.DAT_ClickedTileY, DE::SHCDE::FX_SMALL_FLAG);
+                            break;
+                        case M_MAPPER_FLAG_TYPE1:
+                            entityType = Map::Entities::ET_FLAG_4;
+                            offsetX = DAT_TileMapState.DAT_ClickedTileX * 8;
+                            offsetY = DAT_TileMapState.DAT_ClickedTileY * 8;
+                            DAT_SFXState.playSFXAtLocation(DAT_TileMapState.DAT_ClickedTileX,
+                                DAT_TileMapState.DAT_ClickedTileY, DE::SHCDE::FX_LARGE_FLAG);
+                            break;
+                        case M_MAPPER_FLAG_TYPE2:
+                            entityType = Map::Entities::ET_FLAG_2;
+                            offsetX = DAT_TileMapState.DAT_ClickedTileX * 8;
+                            offsetY = DAT_TileMapState.DAT_ClickedTileY * 8;
+                            DAT_SFXState.playSFXAtLocation(DAT_TileMapState.DAT_ClickedTileX,
+                                DAT_TileMapState.DAT_ClickedTileY, DE::SHCDE::FX_SMALL_FLAG);
+                            break;
+                        case M_MAPPER_FLAG_TYPE3:
+                            entityType = Map::Entities::ET_FLAG_3;
+                            offsetX = DAT_TileMapState.DAT_ClickedTileX * 8;
+                            offsetY = DAT_TileMapState.DAT_ClickedTileY * 8;
+                            DAT_SFXState.playSFXAtLocation(DAT_TileMapState.DAT_ClickedTileX,
+                                DAT_TileMapState.DAT_ClickedTileY, DE::SHCDE::FX_SMALL_FLAG);
+                            break;
+                        }
+                        DAT_HoveredState.createHoverStateElement(DAT_TileMapState.DAT_ClickedTileX,
+                            DAT_TileMapState.DAT_ClickedTileY, DAT_TileMapState.currentMapperCommand,
+                            DAT_TileMapState.DAT_BuildingSize, 0);
+                        DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_GameSynchronyState.currentPlayerSlotID;
+                        DAT_GameSynchronyState.DAT_GameCommandParam3 = second;
+                        DAT_GameSynchronyState.DAT_GameCommandParam4 = entityType;
+                        DAT_GameSynchronyState.DAT_GameCommandParam5 = DAT_GameSynchronyState.currentPlayerSlotID;
+                        DAT_GameSynchronyState.DAT_GameCommandParam1 = offsetX;
+                        DAT_GameSynchronyState.DAT_GameCommandParam2 = offsetY;
+                        DAT_GameSynchronyState.queueCommand(GCT_SPAWN_ENTITY);
                         return;
                     }
-                    if (!canAfford) {
-                        return;
-                    }
-                    DAT_HoveredState.createHoverStateElement(DAT_TileMapState.DAT_ClickedTileX,
-                        DAT_TileMapState.DAT_ClickedTileY, DAT_TileMapState.currentMapperCommand,
-                        DAT_TileMapState.DAT_BuildingSize, 0);
-                    // in 1/8 tile units, shifted by 7/8 of a tile depending on the map orientation
-                    int x = DAT_TileMapState.DAT_ClickedTileX * 8;
-                    int y = DAT_TileMapState.DAT_ClickedTileY * 8;
-                    int const height = DAT_TileMapState.getTotalHeightAtTile(tile);
-                    switch (DAT_TileMapState.mapOrientation) {
-                    case Map::Enums::MO_EAST:
-                        x += 7;
-                        break;
-                    case Map::Enums::MO_SOUTH:
-                        x += 7;
-                        y += 7;
-                        break;
-                    case Map::Enums::MO_WEST:
-                        y += 7;
-                        break;
-                    }
-                    DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_GameSynchronyState.currentPlayerSlotID;
-                    DAT_GameSynchronyState.DAT_GameCommandParam3 = height;
-                    DAT_GameSynchronyState.DAT_GameCommandParam4 = Map::Entities::ET_BRAZIER;
-                    DAT_GameSynchronyState.DAT_GameCommandParam1 = x;
-                    DAT_GameSynchronyState.DAT_GameCommandParam2 = y;
-                    DAT_GameSynchronyState.queueCommand(GCT_SPAWN_ENTITY);
-                    return;
                 }
-            }
+            afterFlag:
             if (DAT_TileMapState.currentMapperCommand == M_MAPPER_PLACE_ASSEMBLY_POINT1
                 || DAT_TileMapState.currentMapperCommand == M_MAPPER_PLACE_ASSEMBLY_POINT2
                 || DAT_TileMapState.currentMapperCommand == M_MAPPER_PLACE_ASSEMBLY_POINT3
@@ -837,18 +840,14 @@ namespace UI {
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_ViewportRenderState.viewportState.mouseTileY;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = 2;
                 DAT_GameSynchronyState.DAT_GameCommandParam3 = Map::LogicHelpers::L_MOAT;
+                // param4: 0 moat, 1 anti-moat, 2 dug moat, 3 undug moat. One call after an else-if chain: MSVC copies
+                // the call into the arms itself and keeps `push 0x15` in each; with a call and return written in
+                // every arm it hoists one push above the first test (head merge).
                 if (DAT_TileMapState.currentMapperCommand == M_MAPPER_MOAT) {
-                    // param4: 0 moat, 1 anti-moat, 2 dug moat, 3 undug moat
                     DAT_GameSynchronyState.DAT_GameCommandParam4 = 0;
-                    DAT_GameSynchronyState.queueCommand(GCT_SET_TERRAIN);
-                    return;
-                }
-                if (DAT_TileMapState.currentMapperCommand == M_MAPPER_ANTIMOAT) {
+                } else if (DAT_TileMapState.currentMapperCommand == M_MAPPER_ANTIMOAT) {
                     DAT_GameSynchronyState.DAT_GameCommandParam4 = 1;
-                    DAT_GameSynchronyState.queueCommand(GCT_SET_TERRAIN);
-                    return;
-                }
-                if (DAT_TileMapState.currentMapperCommand == M_MAPPER_DUGMOAT) {
+                } else if (DAT_TileMapState.currentMapperCommand == M_MAPPER_DUGMOAT) {
                     DAT_GameSynchronyState.DAT_GameCommandParam4 = 2;
                 } else {
                     DAT_GameSynchronyState.DAT_GameCommandParam4 = 3;
@@ -884,9 +883,10 @@ namespace UI {
             }
 
             BOOLEnum place = FALSE;
-            // the original holds the clicked Y in one register from the tile below to the preview calls and loads it on
-            // the path that skips the tile as well
-            int y;
+            // The original holds the clicked Y in one register from the pitch ditch tile to the preview calls and loads
+            // it on the path that skips the tile as well. Read here and again before the tile (the calls in between
+            // may change it); an `else` with the second read made MSVC keep two more globals in registers.
+            int y = DAT_TileMapState.DAT_ClickedTileY;
             if (DAT_MouseState.leftClickState
                 && DAT_TileMapState.buildingPlacementFail == Map::Buildings::Enums::BPFS_NONE
                 && DAT_TileMapState.currentMapperCommand == M_MAPPER_PITCH_DITCH) {
@@ -911,8 +911,6 @@ namespace UI {
                     DAT_00b96110 = tile;
                     place = TRUE;
                 }
-            } else {
-                y = DAT_TileMapState.DAT_ClickedTileY;
             }
             if (!place) {
                 if (!DAT_MouseState.draggingStopped) {

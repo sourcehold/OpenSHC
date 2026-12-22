@@ -4385,3 +4385,54 @@ Also from this function:
 - `quick_diff.py` cut the original at the last `jmp` before a case block that is reached only through the jump
   table (74 instructions here). It now reads the table entries as targets.
 
+## A tail call inside the scope of an address-taken local is refused (TriggerPlaceBuildingCommand 0x004451C0)
+
+`PpCallRetToJmp` (0x10c5cef0, its only caller is `FgDoLateFlowOptsOnce` at 0x10b2d317) turns `call f; pops; ret`
+into `jmp f`. Traced with cdb (breakpoints on its entry, on the return address 0x10b2d31c and on its helpers):
+for the call that lost its tail call the helper `PpCallRetToJmpHelper` (0x10c5d7f0) ran once and the routine
+returned 0 without reaching `PpLookForLocalRefs`. The test in between is
+`PpCallTupleReferencesStack` (0x10c5d6f0): when the function has address-taken locals
+(`_FHasAddressTakenLocals`), it walks the points-at sets attached to the call tuple and refuses if one of them
+holds a frame local. A call carries the address-taken locals **that are in scope at the call**, whether or not
+their address has been taken on any path to it.
+
+So one pair of locals whose address is taken in one arm, declared at function level, costs every tail call of
+the function; declared in a block, the tail calls inside that block. The original shares two stack slots between
+the brazier arm (`getBuildingCost(..., &first, &second)`) and the flag arm (frame and animation, memory
+variables there too), and still tail-calls from the heads arm, which is tested between the two. MSVC does not
+share the slots of address-taken locals of sibling blocks (frame 16 instead of 8), so it is one pair, and the
+heads arm is outside its scope:
+
+```cpp
+if (flag command) { goto placeFlag; }
+if (heads) { ...; SEC_RNG.nextRandomNumber1(); return; }      // tail call
+{
+    int first; int second;
+    if (brazier) { getBuildingCost(M_MAPPER_BRAZIER, &first, &second); ...; return; }
+    goto afterFlag;
+placeFlag:
+    { ... first = 9; ... return; }
+}
+afterFlag:
+```
+
+The compare order and the layout are unchanged (the flag body was already laid out at the end of the function).
+
+Other things the same session showed:
+
+- **Uninitialised paths name the variable.** Where a `switch` without `default` leaves a local unset, the
+  original reads its stack home (`mov edi, [esp+0x14]`). The second switch of the flag arm had no such read for
+  the entity position: x and y there are the image offset locals of the first switch, reused.
+- **Head merge of a `push`.** `FgTryHeadMerge` (0x10b2eb00) hoists an instruction that is a head node in both
+  successors of a branch (order inside the block does not matter, it works on the block's DAG) when the target
+  label has one path to it. Three arms written as `store; queueCommand(21); return;` got one `push 21` above the
+  first test. Written as an else-if chain that only stores, followed by one call, the compiler duplicates the
+  call into the arms itself and the pushes stay, as in the original.
+- **An `else` block is a place for enter-loads.** `int y; if (c) { ...; y = G; ... } else { y = G; }` gave the
+  original's two loads, and with the new block two unrelated globals (`buildingPlacementFail`, the last drag
+  tile) were kept in registers across it (their webs gained a reference in that block: key 8, a free scratch
+  register, coloured). `int y = G;` before the `if` and `y = G;` again inside has neither.
+- reccmp counts every jump whose displacement differs. A function that is a few bytes off in the middle loses a
+  line for each jump across that spot: 91.2 with six bytes too many, 97.6 size-exact with otherwise the same
+  code.
+

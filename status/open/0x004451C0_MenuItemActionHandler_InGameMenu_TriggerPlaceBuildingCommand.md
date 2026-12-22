@@ -1,11 +1,11 @@
 # MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand (0x004451C0)
 
-- Score: **91.2%**
+- Score: **97.8%**
 - Source: `src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand.cpp`
 
 ## Status line
 
-Rebuilt block by block from the listing. Match-driven forms: the click coordinates read in both arms of the scrolling test (the original's early save of ebp and edi), locals for the placement tile used by the first check only (the clicked tile is read from memory after it), the clicked Y in one local from the pitch ditch tile on, a volatile store of the last drag tile, the scribe arms of the final switch as separate case groups (the original's decision tree: pivot 324, 190..194, tables 66..177, 301..322 and 325..358; tools/compiler-internals/switch_split.py), the brazier's address-taken cost locals scoped to its arm (tail calls). Left: the flag's frame and animation live in the brazier's two stack slots in the original (one shared pair loses the heads arm's tail call), register pieces of buildingPlacementFail and the last drag tile in the preview code, x and offsetX swapped in the tent preview, push 0x15 hoisted over the moat command arms
+Rebuilt block by block from the listing; size-exact. Match-driven forms: the click coordinates read in both arms of the scrolling test (the original's early save of ebp and edi), locals for the placement tile used by the first check only, the clicked Y in a local read before the pitch ditch test and again at the tile, a volatile store of the last drag tile, the scribe arms of the final switch as separate case groups (tools/compiler-internals/switch_split.py), the flag arm entered by goto inside the scope of the brazier's cost pair so that the heads arm stays outside it (shared stack slots and the tail call), the moat command as an else-if chain with one call. Left: the two slots of the cost pair swapped ([esp+0x10]/[esp+0x14]), ecx/edx swapped between x and offsetX in the tent preview, the clicked Y loaded before the pitch ditch test (original: on the edge that skips the tile), mov esi, 0xb one instruction early in the large flag arm
 
 ## Reproduce
 
@@ -48,28 +48,31 @@ Scratch commands used: the function compiled in its unit with
 `reccmp/exe/.venv/Scripts/python <unitqd.py> SRC [VARIANT] [--structural] [-q]`; the wrapper it leaves in
 `build-RelWithDebInfo/batch/unitqd/` is what `color_probe.py` takes.
 
+## Second pass with c2 under cdb (2026-12-22: 91.2 -> 97.8, size-exact, 1504 instructions)
+
+See `tools/compiler-internals/msvc-backend.md`, "A tail call inside the scope of an address-taken local".
+
+- Flag arm: one cost pair for brazier and flag, flag arm entered by `goto` inside that scope, heads arm outside
+  it. Found by tracing `PpCallRetToJmp`: the refusal comes from `PpCallTupleReferencesStack`.
+- Flag arm: image offsets reused as the entity position; statement orders (offsetX, offsetY, first; parameter
+  stores 0, 3, 4, 5, 1, 2; entity type before the sound call in the TYPE1 arm).
+- Moat command: else-if chain and one call (no hoisted `push 0x15`).
+- Clicked Y: read before the pitch ditch test and again at the tile; no `else` block.
+- Heads arm: parameter 0 stored before parameter 5.
+
+Scratch probes used (not in the repository, each about 20 lines on `slot_probe.run`): breakpoints on
+0x10c5cef0 / 0x10b2d31c / 0x10c5d7f0 for the tail call, `tuple_dump.py --at final,preencode --lines` for the
+head merge, `color_probe.py` (full trace) for the two extra register pieces.
+
 ## Still open
 
-1. **The flag block (0x4465c0): `first` and `second` are memory variables in the original**, in the two frame
-   slots of the brazier's cost locals (`mov [esp+0x10], 9`, `mov [esp+0x14], 0x4c; jne; mov [esp+0x14], 0xc9`,
-   `mov [esp+0x14], eax` for the height). Ours keeps them in registers (one spilled), so tile and the two offsets
-   sit in other registers.
-   - One pair declared in the block that encloses the flag, heads and brazier arms: the flag block matches up to
-     a register permutation (tile edi/ebx), the frame stays 8, but the heads arm's `jmp nextRandomNumber1`
-     becomes `call; ret` (kind 0.9940, delta 10 against 6: not taken). At function level all three tail calls go.
-   - A second pair in the flag arm, kept in memory by dead address-taking, `volatile`, or a real call: frame 16,
-     every epilogue differs. MSVC does not share the slots of address-taken locals of sibling scopes.
-   - `PpCallRetToJmp` (0x10c5cef0) refuses when `PpLookForLocalRefs` (0x10c5db10) finds a frame local in the
-     call's reference list, and the list holds the address-taken locals in scope at the call. So in the original
-     the heads call is outside the scope of the pair while the flag and brazier arms are inside it. No source
-     shape found for that: the heads test sits between the two in the compare order.
-2. **Register pieces in the preview code (0x445d64 .. 0x445f37).** With `y` in eax as in the original, ours
-   additionally keeps `buildingPlacementFail` in edx (`mov edx, [fail]` before the `leftClickState` jump) and the
-   last drag tile in ecx on the path that skips the pitch tile; the original compares both against memory. In
-   the tent preview x is in edx and offsetX in ecx (original: ecx and edx). Declaration order of x / offsetX /
-   offsetY changes nothing. The form of `place` (flag with or without else arms) changes nothing.
-3. **Moat command arms (0x4462ec .. 0x446351).** The original has `push 0x15` in each of the three arms (in the
-   third after the `setne`); ours hoists one `push 21` above the first `jne`. `?:`, a local, and a separate
-   return per value for the third arm change nothing or make it worse. Idea: the third arm must not start with
-   the push when the late head merge runs; try the first two arms as one `if / else if` with a shared call.
-4. `call esi` (timeGetTime) shows as a difference in quick_diff only; the listings are equal.
+1. **Slots of the cost pair.** Original: first at [esp+0x10], second at [esp+0x14], and the uninitialised
+   reads (offsets, entity type) come from second's slot. Ours: the other way round. `slot_probe.py` shows second
+   with weight 8 and first with 7, and first sharing a colour with the three never-stored locals (colour weight
+   10 against 8). Declaration order changes nothing. A separate `height` local in the flag arm makes the frame
+   12. Next: find which of the two the original references once more (a store merged away later counts).
+2. **Tent preview:** x in edx and offsetX in ecx, the original has them the other way round. Keys are tied at 67
+   (`color_probe.py`: offsetX id 3d8, x id 3d7, offsetY id 3d5); declaration order does not change the ids.
+3. **Clicked Y** is loaded before `cmp [leftClickState]` in ours; the original loads it on the edge that skips
+   the tile (0x445e6a). Same instruction count.
+4. `mov esi, 0xb` in the TYPE1 arm of the flag's second switch sits after `lea edi` in the original (scheduler).
