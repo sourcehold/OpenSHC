@@ -142,8 +142,12 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    // the index in a local, written back by each position arm: the original keeps it in a
-                    // register through the print and the wcscat, with its own add and store in every arm
+                    // The debug view arms keep the token index in a local over the print, as the original does (it
+                    // holds it in ebx and writes it back after the call). In the arms below the read is volatile:
+                    // a plain read is loaded into a scratch register first and copied.
+                    // Those arms are written as if / else without a `break` in the debug part: that decides the
+                    // order in which MSVC merges their common tails and where the text code after the switch is
+                    // laid out (tools/compiler-internals/tailmerge_probe.py).
                     int index = textMemIndex;
                     Global::PrintToDestination(wideTextBuffer, u__PIC__d__S__005a583c, this->helpTextBuffer[index],
                         this->graphicFileNames[this->helpTextBuffer[index]]);
@@ -285,9 +289,10 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
+                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[textMemIndex]);
-                    textMemIndex += 2;
+                        wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[index]);
+                    textMemIndex = index + 2;
                     textToRender.text = wideTextBuffer;
                 } else {
                     int fontSize = this->helpTextBuffer[textMemIndex];
@@ -306,31 +311,32 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
+                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(wideTextBuffer, u__COLOUR__S__005a5824,
-                        DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[textMemIndex]].name_0x0);
-                    textMemIndex += 2;
+                        DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[index]].name_0x0);
+                    textMemIndex = index + 2;
                     textToRender.text = wideTextBuffer;
-                    break;
-                }
-                if (interactionModeUnk == 1) {
-                    int const colorIndex = this->helpTextBuffer[textMemIndex];
-
-                    uint colorRed;
-                    uint colorGreen;
-                    uint colorBlue;
-                    if (this->helpDialogVariant == 2 && colorIndex == 1) {
-                        colorRed = 215;
-                        colorGreen = 210;
-                        colorBlue = 164;
-                    } else {
-                        colorRed = DAT_UserHelpDefinedData.helpColors[colorIndex].r_0x4;
-                        colorGreen = DAT_UserHelpDefinedData.helpColors[colorIndex].g_0x8;
-                        colorBlue = DAT_UserHelpDefinedData.helpColors[colorIndex].b_0xc;
-                    }
-                    textMemIndex += 2;
-                    color = RGB(colorRed, colorGreen, colorBlue);
                 } else {
-                    textMemIndex += 2;
+                    if (interactionModeUnk == 1) {
+                        int const colorIndex = this->helpTextBuffer[textMemIndex];
+
+                        uint colorRed;
+                        uint colorGreen;
+                        uint colorBlue;
+                        if (this->helpDialogVariant == 2 && colorIndex == 1) {
+                            colorRed = 215;
+                            colorGreen = 210;
+                            colorBlue = 164;
+                        } else {
+                            colorRed = DAT_UserHelpDefinedData.helpColors[colorIndex].r_0x4;
+                            colorGreen = DAT_UserHelpDefinedData.helpColors[colorIndex].g_0x8;
+                            colorBlue = DAT_UserHelpDefinedData.helpColors[colorIndex].b_0xc;
+                        }
+                        textMemIndex += 2;
+                        color = RGB(colorRed, colorGreen, colorBlue);
+                    } else {
+                        textMemIndex += 2;
+                    }
                 }
                 break;
             }
@@ -338,20 +344,21 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
+                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(wideTextBuffer, u__LINKCOLOUR__S__005a5804,
-                        DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[textMemIndex]].name_0x0);
-                    textMemIndex += 2;
+                        DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[index]].name_0x0);
+                    textMemIndex = index + 2;
                     textToRender.text = wideTextBuffer;
-                    break;
-                }
-                if (interactionModeUnk == 1) {
-                    int const colorIndex = this->helpTextBuffer[textMemIndex];
-                    textMemIndex += 2;
-                    linkColor = RGB(DAT_UserHelpDefinedData.helpColors[colorIndex].r_0x4,
-                        DAT_UserHelpDefinedData.helpColors[colorIndex].g_0x8,
-                        DAT_UserHelpDefinedData.helpColors[colorIndex].b_0xc);
                 } else {
-                    textMemIndex += 2;
+                    if (interactionModeUnk == 1) {
+                        int const colorIndex = this->helpTextBuffer[textMemIndex];
+                        textMemIndex += 2;
+                        linkColor = RGB(DAT_UserHelpDefinedData.helpColors[colorIndex].r_0x4,
+                            DAT_UserHelpDefinedData.helpColors[colorIndex].g_0x8,
+                            DAT_UserHelpDefinedData.helpColors[colorIndex].b_0xc);
+                    } else {
+                        textMemIndex += 2;
+                    }
                 }
                 break;
             }
@@ -359,30 +366,32 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
+                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(wideTextBuffer, u__LINK_S__005a57ec,
-                        DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[textMemIndex]]);
-                    textMemIndex += 2;
+                        DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[index]]);
+                    textMemIndex = index + 2;
                     textToRender.text = wideTextBuffer;
-                    break;
+                } else {
+                    currentLinkId = this->helpTextBuffer[textMemIndex];
+                    if (interactionModeUnk == 1) {
+                        DAT_TextManagerObject.helpTextLinkActive = TRUE;
+                    }
+                    textMemIndex += 2;
                 }
-                currentLinkId = this->helpTextBuffer[textMemIndex];
-                if (interactionModeUnk == 1) {
-                    DAT_TextManagerObject.helpTextLinkActive = TRUE;
-                }
-                textMemIndex += 2;
                 break;
             }
             case Enums::HTT_INCLUDE: {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
+                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(wideTextBuffer, u__INCLUDE_S__005a57cc,
-                        DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[textMemIndex]]);
-                    textMemIndex += 2;
+                        DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[index]]);
+                    textMemIndex = index + 2;
                     textToRender.text = wideTextBuffer;
-                    break;
+                } else {
+                    textMemIndex += 2;
                 }
-                textMemIndex += 2;
                 break;
             }
             case Enums::HTT_SOUND: {
@@ -398,9 +407,10 @@ namespace Text {
                 } else {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
+                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__SOUND_S__005a57b0, this->soundFileNames[this->helpTextBuffer[textMemIndex]]);
-                    textMemIndex += 2;
+                        wideTextBuffer, u__SOUND_S__005a57b0, this->soundFileNames[this->helpTextBuffer[index]]);
+                    textMemIndex = index + 2;
                     textToRender.text = wideTextBuffer;
                 }
                 break;
@@ -423,9 +433,10 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
+                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__STRING__d__005a5358, this->helpTextBuffer[textMemIndex]);
-                    textMemIndex += 2;
+                        wideTextBuffer, u__STRING__d__005a5358, this->helpTextBuffer[index]);
+                    textMemIndex = index + 2;
                     textToRender.text = wideTextBuffer;
                     break;
                 }

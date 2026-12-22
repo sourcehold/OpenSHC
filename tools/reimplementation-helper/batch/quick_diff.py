@@ -39,6 +39,7 @@ import difflib
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 
@@ -143,7 +144,20 @@ def orig(va):
                     s = i.mnemonic + ' F'
             except ValueError:
                 # an indirect jump through a table: `jmp dword ptr [ecx*4 + 0x41c9d0]` - the table
-                # address is a global like any other
+                # address is a global like any other. Its entries are targets too: a case block that
+                # is reached only through the table would otherwise end the function early.
+                table = re.search(r'\*4 \+ (0x[0-9a-f]+)\]', i.op_str)
+                if i.mnemonic == 'jmp' and table:
+                    entry = int(table.group(1), 16)
+                    for _ in range(1024):
+                        eo = off(entry)
+                        if eo is None:
+                            break
+                        t = struct.unpack_from('<I', d, eo)[0]
+                        if not va <= t < min(va + 20000, int(table.group(1), 16)):
+                            break
+                        maxtarget = max(maxtarget, t)
+                        entry += 4
                 s = re.sub(r'0x[0-9a-f]+|\b\d+\b', num, s)
                 s = re.sub(r'(\w+) [+] G\b', r'\1 + G', s)
         else:

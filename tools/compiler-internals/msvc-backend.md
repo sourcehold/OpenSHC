@@ -4337,3 +4337,51 @@ A value the original keeps in one register over an `if` that reads it on one sid
 `if`, and again on the edge that skips it) is one local assigned on both paths (`y = Y;` in the body and in an
 `else`); the compiler does not build that register piece for the global by itself here.
 
+## Which copy of a common tail survives, and where the code after a `switch` goes (processHelpRichTextTokens 0x0045FDC0)
+
+`tailmerge_probe.py FILE --name FUNC --first-line N` prints every `FgDoCommonTailMerge` attempt with the source
+lines of the two jumps, which one keeps its copy, and whether the two were swapped.
+
+Thirteen arms of one `switch` end in `textToRender.text = wideTextBuffer; break;`, seven of them after the same
+`PrintToDestination(...); textMemIndex += 2;`. The code after the switch (P) has no fall-through predecessor:
+the last case returns. What the late flow passes then do, in this order:
+
+1. **Common tail merge** (`FgTryCommonTailMerge` 0x10b306c0). The jumps to P are tried in the order of P's
+   reference list: A is the first, every later one is B. That list is **the `break` statements in source order,
+   followed by the jumps that were retargeted to P** (the end of a then-arm that jumps over its `else` to a
+   `break`, the `break`s of an inner switch). A keeps its copy unless A's whole block is the matched tail and
+   starts at a label, then the two are swapped and B keeps it (`MERGED SWAP`). A match shorter than 20 bytes is
+   declined (speed build) unless the kept block already carries a credit from an earlier merge, so a two
+   instruction tail merges only into a block that has merged before.
+2. **Block placement.** P is moved behind the first block in layout order that still jumps to it directly.
+3. **Pairwise tail merge** (`FgTryTailMerge` 0x10b2e1b0): every remaining jump to P is merged into the block
+   that now falls through into P. That block ends up holding the shared `lea ebp, [buffer]; mov [text], ebp`.
+
+In the original the print tail (`mov [charColor], 0xff; mov [isPlain], 0; call; add esp, 12; add ebx, 2; mov
+[index], ebx`) is in the STRING arm, the last print arm, and the text code follows the ENDLINK arm, the first
+arm that has no print. Both follow from the rules if the six print arms before ENDLINK reach P through a
+retargeted jump (debug view as the then-arm of an `if / else`, no `break` inside) and STRING through its own
+`break`: A (the default of the PIC arm) swaps with STRING, the six earlier arms are cut into the tail of STRING,
+and ENDLINK is the first block left that jumps to P.
+
+Measured (quick_diff inside the unit; the committed form before this was kind 0.9032):
+
+| form of the debug arms | where the tail and P end up | kind |
+| --- | --- | --- |
+| `break` inside the debug arm (COLOUR, LINKCOLOUR, LINK, INCLUDE) | COLOUR, the first such arm | 0.9032 |
+| the same with an index local | FONT | 0.8351 |
+| `if / else` in those four, index local | SOUND (its debug part is the `else`: a `break` of its own) | 0.9632 |
+| the same, index read through a volatile cast (no register copy) | SOUND | 0.9654 |
+| the debug part of SOUND as the then-arm as well | FONT: its tail is declined against the STRING tail, FONT stays the first direct jump | 0.8709 |
+
+The last row is the original's shape on paper and the worst in practice: the scheduler puts the two flag stores
+at different places in different arms (between `lea` and `push` in STRING, after the `push` in the others), so
+the tails do not match where the original's do. What makes the scheduler agree across arms is not known.
+
+Also from this function:
+
+- The original caches the token index in ebx across the print although the variable has its address taken:
+  the source has a local copy (`int index = textMemIndex; ...; textMemIndex = index + 2;`).
+- `quick_diff.py` cut the original at the last `jmp` before a case block that is reached only through the jump
+  table (74 instructions here). It now reads the table entries as targets.
+
