@@ -1,11 +1,11 @@
 # MenuView_CrusadeMap_DoEveryFrame (0x004DE300)
 
-- Score: **91.4%**
+- Score: **99.3%**
 - Source: `src/OpenSHC/UI/MenuViews/CrusadeMap/MenuView_CrusadeMap_DoEveryFrame.cpp`
 
 ## Status line
 
-warchest and extreme loops: the original hoists the Pos[i][1] load above the -1200 test into both arms (edx); ours loads it in each arm; register allocation
+Size-exact, counts and kinds equal, the original's registers; the completed text's coordinates and the trail name's arguments are named locals (they take no step of the scratch register rotation). Left: eight lea in the three progress blocks have base and index swapped
 
 ## Reproduce
 

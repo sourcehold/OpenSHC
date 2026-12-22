@@ -35577,7 +35577,7 @@ SHC_3BB0A8C1_0x004D55D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D5780 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D5810 | 75.4% | Register allocation and stack slots differ: x, columnOffset and the sort's pass counter sit in other slots, x and y swap ebp and edi, the star loop keeps other values in registers
+SHC_3BB0A8C1_0x004D5810 | 99.9% | The group text calls go through an inline helper (its parameters are coloured as named values, as in the original); the icon offsets are written at each use; left: in the first loop's preheader the matrix row pointer is loaded after the eight zero stores (original: before them)
 
 SHC_3BB0A8C1_0x004D5990 | 0.0% | Pending
 
@@ -36273,7 +36273,7 @@ SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DE300 | 91.4% | warchest and extreme loops: the original hoists the Pos[i][1] load above the -1200 test into both arms (edx); ours loads it in each arm; register allocation
+SHC_3BB0A8C1_0x004DE300 | 99.3% | Size-exact, counts and kinds equal, the original's registers; the completed text's coordinates and the trail name's arguments are named locals (they take no step of the scratch register rotation). Left: eight lea in the three progress blocks have base and index swapped
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 

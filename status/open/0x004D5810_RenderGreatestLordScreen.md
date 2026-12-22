@@ -1,11 +1,11 @@
 # RenderGreatestLordScreen (0x004D5810)
 
-- Score: **75.4%**
+- Score: **99.9%**
 - Source: `src/OpenSHC/UI/MenuViews/Campaign/RenderGreatestLordScreen.cpp`
 
 ## Status line
 
-Register allocation and stack slots differ: x, columnOffset and the sort's pass counter sit in other slots, x and y swap ebp and edi, the star loop keeps other values in registers
+The group text calls go through an inline helper (its parameters are coloured as named values, as in the original); the icon offsets are written at each use; left: in the first loop's preheader the matrix row pointer is loaded after the eight zero stores (original: before them)
 
 ## Reproduce
 
