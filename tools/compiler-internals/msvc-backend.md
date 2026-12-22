@@ -4830,3 +4830,23 @@ Consequences that were measured on shootProjectile:
 - `cmp [index], size; jl top` followed by the exit is `do { } while (index < size); return X;`, not an early
   return inside `while (true)`.
 
+## Solving a block of plain stores from the scratch registers (spawnProjectileEntity 0x00404AE0)
+
+98.4 -> 100. A block of a dozen `field = (short)parameter;` stores was instruction-exact but two stores were
+issued in other places and with other registers. The scheduler issues loads early and plain stores late, so the
+listing order says little about the source order; the registers say it exactly. Method:
+
+1. `tuple_dump.py --at update --lines` for the block: which loads are temporaries (`tNNN`, one rotation step
+   each) and which are colouring candidates (already a register; a parameter stored to two fields is one).
+2. `regassign_probe.py`: where the rotation pointer stands at the block's first temporary.
+3. Read the original's registers as a rotation sequence. Here: spawn time ecx, variant ax, owner cx, and unit ID,
+   target x and target y all in dx. With the pointer arriving at ecx that is the order spawn time (ecx), one
+   temporary (edx: the unit ID), variant (eax), owner (ecx); the two targets come after the candidates microX
+   (ecx) and microY (eax) have started, which leaves them only edx, twice.
+4. Write the statements in that order. One compile, every register and the issue order right.
+
+Consecutive loads into the same register in the original (`mov dx, a; mov [..], dx; mov dx, b; mov [..], dx`)
+mean both other scratch registers were busy at that point of the source, and the scheduler has to keep such a
+chain in source order. A named local for a global read early (`spawnTime`) was not needed: the scheduler hoists
+the load by itself, and as a named value it is a candidate that takes eax and shifts everything.
+
