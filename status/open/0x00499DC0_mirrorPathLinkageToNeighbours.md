@@ -27,3 +27,36 @@ Everything below the next line is hand-written and kept when this file is regene
 ## Findings
 
 (none written yet)
+
+## Agent pass (2026-12-22, source unchanged)
+
+**The original is very likely a plain loop over the eight directions that the compiler unrolled by four**, not
+two hand-written passes of four counted in `tile`. A plain `for (direction = 0; direction < 8; direction++)` is
+unrolled by four by our compiler as well and gives three of the original's features that the hand-unrolled
+source only imitates: the direction matrix based one element in (`[eax-4], [eax], [eax+4], [eax+8]`, with the
+offset indexed as `matrix[y][direction]`), the pass counter counting down from 2, and that counter living in
+the `tile` parameter's slot (`sub dword ptr [esp+N], 1`).
+
+What no form reproduces: the original has one induction variable (`esi` = the back index) and four flag bases
+computed in front of the loop as `mov r, OFFSET flags+k; sub r, esi` (three of them stored and reloaded). Ours
+folds the flag address to `[iv + flags+k-4]` and keeps a second induction variable for the modulo arguments.
+
+Measured (unit quick_diff; base: ratio 0.7018, kind 0.7368, delta 13, 141 instructions against 144):
+
+| form | ratio | kind | delta | instructions |
+| --- | --- | --- | --- | --- |
+| base's two passes plus one walking flag pointer | 0.7338 | 0.8921 | 12 | 134 |
+| four walking pointers, back index stepped first | 0.7200 | 0.9164 | 13 | 131 |
+| plain 8-loop, `*pFlag` with `pFlag++` and `backIndex++` | 0.58 | 0.9124 | 14 | 130 |
+
+None is taken: all are further from the original's size than the base (6 bytes long).
+
+Also tried, all fold the flag bases: every declaration and step order of one and four walking pointers; `char`,
+`short`, unsigned direction (a narrow loop variable is not unrolled at all); invariant pointer locals; an
+explicit `flags - backIndex` delta (five pushes, kind 0.56); `do ... while`; `for (...; direction += 4)` with
+four written-out blocks (leaves a `cmp`/`jl`); a grid of 80 plain-loop variants (loop variable x flag access x
+offset access x modulo operand x step order).
+
+Next: read the compiler's induction-variable pass to find when a per-copy address stays a separate variable
+`base - iv` (two readings of `mov ecx, OFFSET; sub ecx, esi`: four pointer induction variables rewritten on the
+kept one, or a `sub ecx, 4` whose immediate was replaced by the register holding 4).

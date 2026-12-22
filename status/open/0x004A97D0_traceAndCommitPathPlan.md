@@ -27,3 +27,29 @@ Everything below the next line is hand-written and kept when this file is regene
 ## Findings
 
 (none written yet)
+
+## Agent pass (2026-12-22, source unchanged)
+
+Root cause, from `color_probe.py` and `reg_scores.py --whycost`:
+
+1. `building` (the building at the next tile, key 80, two references) is a first-round candidate and takes
+   **edi**: its legal set is eax, ebx, ebp, edi, and eax costs 1 (`PREF +1 by isWalkableArea`, which is a copy
+   of `logic`, coloured eax).
+2. With edi gone, the constant 0x100 is legal only in ebp, `isClimbable` takes ebp, and 0x100 never gets a
+   register. The original has `building` in **eax** and 0x100 in edi (`mov edi, 0x100; and eax, edi`, both
+   `test [n*4+logic], edi`, and a reload block on the loop's back edge).
+3. The `cmp word [n], di` / `cmp [isWalkableArea], edi` of ours are a late rewrite onto a register known to be
+   zero; at allocation time they compare with the constant 0 whatever the source says.
+
+One structural trade, not taken (raw lower, delta equal): in the `param_5 == 3` branch,
+`BuildingLayer[n] != 0` for `!= building`. It gives the original's whole 0x100 handling and the sixth `jmp`,
+but the `building` load folds into the compare (three instructions of another kind) and `dir` / `n` swap
+ecx / edx (ratio 0.7536 against 0.8107, kind 0.9614 against 0.9563, delta 4 both).
+
+Tried without effect: every declaration position and spelling of `building`, `n`, `logic` and
+`isWalkableArea`; `short building` (worse); volatile reads (extra instructions); `curY` with a dead
+address-taking in place of volatile (dropped by the compiler, `curY` takes ebp); `pathPlanIndex++` in both arms.
+
+Next: a form that keeps `building` a two-reference candidate and gives it eax in the first round (an eax
+affinity of its own, or an edi charge that `high` and `d` do not see). The constant 1 in edi
+(`mov edi, 1; add ecx, edi`) then needs its three-use piece to have a benefit above 0.

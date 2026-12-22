@@ -36,9 +36,27 @@ namespace UI {
             if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_PEASANT) {
                 return;
             }
-            short const employees
-                = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].currentEmployeeCount;
-            BOOLEnum noPeasantWalking = TRUE;
+            // The same two statements in three arms of arbitrary tests (merged again by MSVC after register
+            // allocation, tests included): `employees` then has three definitions when the colouring key is
+            // computed (24 against 18 for `needed`) and takes eax before `needed`, as in the original. The two
+            // tests must be memory compares of different fields (a value tested twice stays loaded in a register),
+            // and fields of the selected building so that its offset is computed once, before the arms.
+            short employees;
+            BOOLEnum noPeasantWalking;
+            if (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].spriteID > 7) {
+                employees
+                    = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].currentEmployeeCount;
+                noPeasantWalking = TRUE;
+            } else if (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].renderColorPlayerID
+                > 6) {
+                employees
+                    = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].currentEmployeeCount;
+                noPeasantWalking = TRUE;
+            } else {
+                employees
+                    = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].currentEmployeeCount;
+                noPeasantWalking = TRUE;
+            }
             if (employees == 0
                 && DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].currentlyNeededEmployeeCount
                     == 0) {

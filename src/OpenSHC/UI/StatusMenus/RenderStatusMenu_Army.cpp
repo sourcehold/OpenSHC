@@ -41,30 +41,34 @@ namespace UI {
             DAT_00b9845c = 0;
             OpenSHC::UI::MenuItems::BuildingAndStatusPanel::CountPlayerUnitsByType();
         }
-        // The title is written three times, in the arms of an arbitrary range test on x; MSVC merges the arms again
+        // The title is written three times, in the arms of an arbitrary test on y and x; MSVC merges the arms again
         // after register allocation and drops the tests. Until then the zero stored to drawBufferChoiceValue counts
         // three times in a block full of other values, which is what gives the constant 0 ebx for the whole
-        // function as in the original (otherwise firstGroupIcon takes ebx up to the loop). titleX is computed in
-        // front so that the three arms use the same registers and merge completely.
+        // function as in the original (otherwise firstGroupIcon takes ebx up to the loop). titleY and titleX are
+        // computed in front so that the three arms use the same registers and merge completely; each gets a
+        // scratch register of its own and its lea is folded back to the push, so y stays in edi (lea eax, [edi+467]
+        // instead of add edi, 467). The tests are y > 4 and y > x so that y outranks the global it is copied from
+        // and both share edi; measured worse: x > y / y > x (one mov more), y > 4 / y > 2 and y > 4 / x > 2.
+        int const titleY = y + 467;
         int const titleX = x + 25;
-        if (x > 4) {
+        if (y > 4) {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             // "Army"
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
-                y + 467, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
-        } else if (x > 2) {
+                titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+        } else if (y > x) {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             // "Army"
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
-                y + 467, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+                titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         } else {
             DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             // "Army"
             DAT_TextManagerObject.renderTextToScreen(
                 DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
-                y + 467, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+                titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         }
         int groupSize;
         if (DAT_00b95b68 == 2) {
@@ -101,6 +105,10 @@ namespace UI {
                 // "%"
                 DAT_TextManagerObject.renderInGameTextWithShadow(s_percentage_005a2770, x + 164, top + 25,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_00FF00, 0, 18, TRUE, 0);
+                // the tail is written in both bonus arms (merged again by MSVC): with the store of 1 in each arm the
+                // constant 1 earns edi there, as in the original
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_TextManagerObject.renderPlusSignForNumbers = FALSE;
             } else if (fearFactor < 0) {
                 DAT_TextManagerObject.renderPlusSignForNumbers = TRUE;
                 DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 178, x + 116, top + 17);
@@ -114,6 +122,8 @@ namespace UI {
                 // "%"
                 DAT_TextManagerObject.renderInGameTextWithShadow(s_percentage_005a2770, x + 154, top + 25,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0000FF, 0, 18, TRUE, 0);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_TextManagerObject.renderPlusSignForNumbers = FALSE;
             } else {
                 // "No 'fear factor' bonus."
                 DAT_TextManagerObject.renderTextToScreen(
@@ -122,8 +132,6 @@ namespace UI {
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 return;
             }
-            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            DAT_TextManagerObject.renderPlusSignForNumbers = FALSE;
         } else {
             // "Total Troops"
             DAT_TextManagerObject.renderTextToScreen(

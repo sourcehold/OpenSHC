@@ -4436,3 +4436,41 @@ Other things the same session showed:
   line for each jump across that spot: 91.2 with six bytes too many, 97.6 size-exact with otherwise the same
   code.
 
+## Scratch registers of small temporaries rotate, and the rotation runs through the blocks in layout order (LoadAndSaveGameButtonLogic 0x004950B0)
+
+The temporaries of an argument load, a `lea` of a buffer that is pushed, or the dword and byte of an inlined
+`strcat` extension are not colouring candidates (`color_probe.py --uses` does not list them). Each takes the next
+scratch register after the last one handed out, in the order eax, ecx, edx, skipping the busy ones, and the
+position in that cycle carries from one block to the next in layout order.
+
+So one temporary more or less in an early arm shifts the registers of every arm after it. The function was four
+instructions long with every instruction kind right: the `.msv` and the `.sav` arm each ended with the same
+`resolveResourceFileName(FRT_SAVES, fileName)` call, the `.msv` arm's own `lea` for it took eax, and the `.sav`
+and `.map` arms started one step on (ecx / edx / ecx + dl / eax where the original has eax / ecx / edx + cl /
+edx). With the call written once after the if/else, its single `lea` is allocated after the `.sav` arm, the
+`.map` arm starts on eax again, uses edx / cl like the `.tmp` arm, and the two merge as in the original.
+
+Signature of a call shared after an if/else in the original: the same `lea r; push r; push c` in two arms, each
+followed by a `jmp` to one `mov ecx, OFFSET; call`, with a preceding store sitting between the pushes (the label
+at the join stops the late merge from sinking the store past them).
+
+Lever: when a register cycle is off from some arm on, count the temporaries allocated before it; the count
+differs by 1 or 2 modulo 3, and the cause is a call or an expression the original shares between arms.
+
+## Three identical arms give a variable three definitions (BuildingWorkStatus 0x004476B0)
+
+Two identical arms of an arbitrary test are merged back after allocation, but they do not always change the key:
+`employees = ...; flag = TRUE;` in two arms left `employees` at 16. In **three** arms (two tests) each arm is a
+block with a definition, the key was 24, and `employees` was served before `needed` (18). After allocation MSVC
+merges the three arms and deletes both tests.
+
+Conditions, each measured: the two tests are memory compares of different fields (one value tested twice stays
+loaded in a register); the first is a field of the object the arms read, so that the address computation is
+shared in front of the arms; the test constants are not used elsewhere in the function (a constant counts in a
+block's N where its candidate is live, and a test on 4 lifted another candidate that used `+ 4`).
+
+Related: a tail duplicated into both predecessor arms gives a constant enough benefit to keep a register
+(RenderStatusMenu_Army: the two stores after the fear factor arms written in each arm, the 1 then takes edi);
+a cheap definition hoisted in front of identical arms (`titleY = y + 467`) keeps a scratch register of its own
+and its `lea` appears at the use, where a dying source would give `add src, k`.
+

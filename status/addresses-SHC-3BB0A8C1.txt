@@ -16275,7 +16275,7 @@ SHC_3BB0A8C1_0x004476AC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004476AD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004476B0 | 84.6% | needed gets a higher colouring key than employees (18 vs 16) and takes eax, so employees/needed swap eax/edx; with equal registers in both needed arms the ButtonX/ButtonY loads are head-merged (delta 4)
+SHC_3BB0A8C1_0x004476B0 | 97.5% | Size-exact and equal instruction for instruction; match-driven: the employee count and the flag in three identical arms of two arbitrary tests (employees then outranks needed, 24 against 18, and takes eax). Left: six early exits jump to the exit copy at the end of the function, the original's jump to a copy in the middle
 
 SHC_3BB0A8C1_0x004479F8 | 0.0% | Pending
 
@@ -16373,7 +16373,7 @@ SHC_3BB0A8C1_0x00447D30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00447DC0 | 100.0% | Reimplemented (counted: only the 30.0 float constant name differs)
 
-SHC_3BB0A8C1_0x00447FA0 | 93.3% | arms rebuilt in the original's layout (troops arm last, the % call in each bonus arm); the title call in three identical arms of an arbitrary test (match-driven: the constant 0 then holds ebx for the whole function, as in the original, and firstGroupIcon stays in its stack slot). Left: the original keeps the constant 1 in edi in the two bonus arms (ours uses immediates), adds 25 to top in place in the troops arm (ours a new register), and computes the title's y in eax keeping y in edi (ours adds in place); 6 bytes too long
+SHC_3BB0A8C1_0x00447FA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004482F0 | 100.0% | Reimplemented
 
@@ -24203,7 +24203,7 @@ SHC_3BB0A8C1_0x004950A8 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004950A9 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004950B0 | 92.9% | The multiplayer load arms share the map section setup and the resolve call after the if/else, so the .msv append is merged as in the original (structural ratio 0.92 -> 0.98); left: RegAssign's rotating scratch registers (eax/ecx/edx) through the load arms and the order of the extension's byte store against the push
+SHC_3BB0A8C1_0x004950B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004951A0 | 0.0% | Pending
 

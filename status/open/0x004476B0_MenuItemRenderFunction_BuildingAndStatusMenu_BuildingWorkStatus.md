@@ -1,11 +1,11 @@
 # MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus (0x004476B0)
 
-- Score: **84.6%**
+- Score: **97.5%**
 - Source: `src/OpenSHC/UI/MenuItems/BuildingAndStatusPanel/MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus.cpp`
 
 ## Status line
 
-needed gets a higher colouring key than employees (18 vs 16) and takes eax, so employees/needed swap eax/edx; with equal registers in both needed arms the ButtonX/ButtonY loads are head-merged (delta 4)
+Size-exact and equal instruction for instruction; match-driven: the employee count and the flag in three identical arms of two arbitrary tests (employees then outranks needed, 24 against 18, and takes eax). Left: six early exits jump to the exit copy at the end of the function, the original's jump to a copy in the middle
 
 ## Reproduce
 
@@ -71,3 +71,27 @@ The cheapest route by the numbers: one more candidate referenced in the `if (emp
 there before allocation the keys would be the original's. In ours they are in the arms until the late head
 merge (`tuple_dump.py --at final`). No source form found that puts them there early.
 
+## Third look (2026-12-22: 84.6 -> 97.5, size-exact, 265 instructions equal)
+
+`employees = ...; noPeasantWalking = TRUE;` in three identical arms of two arbitrary tests
+(`spriteID > 7`, `renderColorPlayerID > 6` of the selected building). Each arm is a block of its own when the
+key is computed, so `employees` has three definitions: key 24 against 18 for `needed`. MSVC merges the arms and
+deletes both tests after allocation.
+
+- Two arms are not enough (key stays 16).
+- The two tests must be memory compares of different fields: one value tested twice is loaded into a register
+  and that `mov` stays behind after the merge.
+- The first test must be on a field of the selected building, so that the building's offset is computed once
+  in front of the arms. With an unrelated global it is computed per arm, its key rises to 104 and every register
+  shifts.
+- The test constants must not be used elsewhere in the function: a constant counts in a block's N where its
+  candidate is live (`syncStatus > 4` made the 4 live from the top and lifted `needed` to 20).
+
+Did not work: duplicating one of the call arms (the copies get different scratch registers and are not merged
+back), a `DAT_ButtonX` local in front of the `employees == 0` test (takes a register, `needed` goes to esi).
+
+## Still open
+
+Six early exits jump to another copy of the exit block. The original's are at about +0x19c (the last two are
+backward jumps, `jle -0x35` and `jge -0xac`); ours all go forward to the exit at the end. `quick_diff --targets`
+does not show it (both copies hold the same instructions); `-d` does.
