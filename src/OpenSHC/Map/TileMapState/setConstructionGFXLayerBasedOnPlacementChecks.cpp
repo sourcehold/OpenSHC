@@ -604,13 +604,13 @@ namespace Map {
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile3] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
-            int const outbuildingX = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[0][0].xOffset;
+            x = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[0][0].xOffset;
             y = originY + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[0][0].yOffset;
             int j = 0;
             do {
                 this->getBuildingSizeIndexMappingData(j, 7);
                 int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
-                    + this->buildingX + outbuildingX;
+                    + this->buildingX + x;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 23;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
@@ -662,14 +662,13 @@ namespace Map {
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile3] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
-            int const outbuildingX
-                = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
-            y = originY + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].yOffset;
+            x += DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
+            y += DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].yOffset;
             int j = 0;
             do {
                 this->getBuildingSizeIndexMappingData(j, 7);
                 int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
-                    + this->buildingX + outbuildingX;
+                    + this->buildingX + x;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 23;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;

@@ -25,6 +25,7 @@ namespace AI {
     BOOLEnum AIVState::executeDefaultCastleAIV(int playerID, int isPausing)
     {
         int const aivID = DAT_GameState.playerDataArray[playerID].aivID;
+        int const aiType = DAT_GameState.playerDataArray[playerID].aiType - 1;
         int stockpiles = 0;
         int hovels = 0;
         int granaries = 1;
@@ -46,7 +47,6 @@ namespace AI {
         int engineersGuilds = 0;
         int tunnelersGuilds = 0;
         int stables = 0;
-        int const aiType = DAT_GameState.playerDataArray[playerID].aiType - 1;
         if (aiType == AITA_RAT) {
             stockpiles = 0;
             hovels = 3;
@@ -81,8 +81,8 @@ namespace AI {
             mills = 0;
             poleturners = 2;
             fletchers = 2;
-            blacksmiths = 0;
             tanners = 0;
+            blacksmiths = 0;
             engineersGuilds = 1;
             armourers = 0;
             stables = 0;
@@ -115,16 +115,16 @@ namespace AI {
             mercenaryPosts = 1;
             cathedrals = 0;
             chapels = 2;
-            breweries = 3;
             inns = 2;
+            breweries = 3;
             bakeries = 0;
             mills = 0;
             poleturners = 2;
             fletchers = 2;
-            blacksmiths = 2;
             tanners = 1;
-            engineersGuilds = 1;
+            blacksmiths = 2;
             armourers = 1;
+            engineersGuilds = 1;
             stables = 0;
             tunnelersGuilds = 0;
         } else if (aiType == AITA_SALADIN) {
@@ -183,10 +183,10 @@ namespace AI {
             fletchers = 0;
             tanners = 0;
             blacksmiths = 0;
-            engineersGuilds = 1;
             armourers = 0;
-            stables = 0;
+            engineersGuilds = 1;
             tunnelersGuilds = 0;
+            stables = 0;
         } else if (aiType == AITA_RICHARD) {
             stockpiles = 2;
             hovels = 6;
@@ -203,10 +203,10 @@ namespace AI {
             fletchers = 2;
             tanners = 0;
             blacksmiths = 2;
-            engineersGuilds = 1;
             armourers = 2;
-            stables = 0;
+            engineersGuilds = 1;
             tunnelersGuilds = 1;
+            stables = 0;
         } else if (aiType == AITA_FREDERICK) {
             stockpiles = 3;
             hovels = 7;
@@ -223,10 +223,10 @@ namespace AI {
             fletchers = 2;
             tanners = 2;
             blacksmiths = 2;
-            engineersGuilds = 1;
             armourers = 2;
-            stables = 2;
+            engineersGuilds = 1;
             tunnelersGuilds = 0;
+            stables = 2;
         } else if (aiType == AITA_PHILIPP) {
             stockpiles = 2;
             hovels = 5;
@@ -243,10 +243,10 @@ namespace AI {
             fletchers = 2;
             tanners = 0;
             blacksmiths = 2;
-            engineersGuilds = 1;
             armourers = 2;
-            stables = 5;
+            engineersGuilds = 1;
             tunnelersGuilds = 0;
+            stables = 5;
         } else if (aiType == AITA_WAZIR) {
             stockpiles = 2;
             hovels = 6;
@@ -263,10 +263,10 @@ namespace AI {
             fletchers = 0;
             tanners = 0;
             blacksmiths = 0;
-            engineersGuilds = 1;
             armourers = 0;
-            stables = 0;
+            engineersGuilds = 1;
             tunnelersGuilds = 0;
+            stables = 0;
         } else if (aiType == AITA_EMIR) {
             stockpiles = 3;
             hovels = 7;
@@ -283,10 +283,10 @@ namespace AI {
             fletchers = 1;
             tanners = 0;
             blacksmiths = 0;
-            engineersGuilds = 1;
             armourers = 0;
-            stables = 0;
+            engineersGuilds = 1;
             tunnelersGuilds = 0;
+            stables = 0;
         } else if (aiType == AITA_NIZAR) {
             stockpiles = 2;
             hovels = 8;
@@ -303,10 +303,10 @@ namespace AI {
             fletchers = 0;
             tanners = 0;
             blacksmiths = 0;
-            engineersGuilds = 1;
             armourers = 0;
-            stables = 0;
+            engineersGuilds = 1;
             tunnelersGuilds = 0;
+            stables = 0;
         } else if (aiType == AITA_SHERIFF) {
             stockpiles = 3;
             hovels = 6;
@@ -323,10 +323,10 @@ namespace AI {
             fletchers = 2;
             tanners = 2;
             blacksmiths = 2;
-            engineersGuilds = 1;
             armourers = 0;
-            stables = 0;
+            engineersGuilds = 1;
             tunnelersGuilds = 0;
+            stables = 0;
         } else if (aiType == AITA_MARSHAL) {
             stockpiles = 2;
             hovels = 5;
@@ -343,10 +343,10 @@ namespace AI {
             fletchers = 2;
             tanners = 0;
             blacksmiths = 2;
-            engineersGuilds = 1;
             armourers = 2;
-            stables = 4;
+            engineersGuilds = 1;
             tunnelersGuilds = 0;
+            stables = 4;
         } else if (aiType == AITA_ABBOT) {
             stockpiles = 2;
             hovels = 6;
@@ -363,10 +363,10 @@ namespace AI {
             fletchers = 3;
             tanners = 0;
             blacksmiths = 0;
-            engineersGuilds = 1;
             armourers = 0;
-            stables = 0;
+            engineersGuilds = 1;
             tunnelersGuilds = 0;
+            stables = 0;
         }
 
         for (int step = 0; step < 50; ++step) {
@@ -375,53 +375,76 @@ namespace AI {
                 return FALSE;
             }
             if (this->aivs[aivID].aivBuildingSteps[step].buildStatus == AIVBSS_disabled) {
-                // use the step for the next building that is still missing
+                // use the step for the next building that is still missing. The status is set in every arm
+                // on purpose (MSVC merges the stores into one behind the last arm): the second reference per arm
+                // lets the step address take ebp in the first colouring round, the stockpile count then lives
+                // in ebx with a stack home as in the original
                 if (stockpiles > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_STORES;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (hovels > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_HOVEL;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (granaries > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_GRANARY;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (marketplaces > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_TRADEPOST;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (barracks > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_BARRACKS_ARAB;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (mercenaryPosts > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_BARRACKS_EURO;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (armories > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_ARMOURY;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (breweries > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_BREWER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (bakeries > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_BAKER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (mills > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_MILL;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (poleturners > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_POLETURNER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (fletchers > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_FLETCHER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (tanners > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_TANNER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (blacksmiths > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_BLACKSMITH;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (armourers > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_ARMOURER;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (chapels > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_CHURCH1;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (inns > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_INN;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (engineersGuilds > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_ENGINEERS_GUILD;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (tunnelersGuilds > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_TUNNELERS_GUILD;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (stables > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_STABLES;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else if (cathedrals > 0) {
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = Map::M_MAPPER_CHURCH3;
+                    this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
                 } else {
                     continue;
                 }
-                this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
             }
 
             AIVBuildingStepStatusByte const buildStatus = this->aivs[aivID].aivBuildingSteps[step].buildStatus;
@@ -567,6 +590,9 @@ namespace AI {
                         + 9;
                 }
             } else {
+                // read in both arms on purpose (merged into one load behind them): each arm then hands `this`
+                // over in edx, as the original does
+                int gridY;
                 if (mapper == Map::M_MAPPER_BARRACKS_ARAB || mapper == Map::M_MAPPER_BARRACKS_EURO
                     || mapper == Map::M_MAPPER_ENGINEERS_GUILD || mapper == Map::M_MAPPER_TUNNELERS_GUILD
                     || mapper == Map::M_MAPPER_CHURCH3) {
@@ -582,6 +608,7 @@ namespace AI {
                     if (this->buildingApproriateGridXPosition == -1) {
                         continue;
                     }
+                    gridY = this->buildingAppropriateGridYPosition;
                 } else {
                     this->findSuitableGridLocationFittingCriteria(
                         DAT_GameState.playerDataArray[playerID]
@@ -595,11 +622,13 @@ namespace AI {
                     if (this->buildingApproriateGridXPosition == -1) {
                         continue;
                     }
+                    gridY = this->buildingAppropriateGridYPosition;
                 }
-                if (this->buildingAppropriateGridYPosition == -1) {
+                if (gridY == -1) {
                     continue;
                 }
-                y = this->buildingAppropriateGridYPosition * 5;
+                // y first: with x first the x store is shared with the stockpile arms and x takes eax
+                y = gridY * 5;
                 x = this->buildingApproriateGridXPosition * 5;
             }
 

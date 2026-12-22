@@ -37991,7 +37991,7 @@ SHC_3BB0A8C1_0x004EFE30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004EFED0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F0060 | 60.0% | allocator: stockpiles in ebx
+SHC_3BB0A8C1_0x004F0060 | 99.7% | Size-exact, counts and kinds equal (971 instructions). The build status store is written in every arm of the missing-building chain (the step's address then holds ebp for the whole loop, as in the original; MSVC merges the stores), aivID and aiType are declared in front of the counters, the grid Y is read in both search arms. Left: at the join the original computes and stores x * 5 before y * 5 (two instructions in the other order)
 
 SHC_3BB0A8C1_0x004F0690 | 0.0% | Pending
 
@@ -42069,7 +42069,7 @@ SHC_3BB0A8C1_0x00504ED1 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00504EE0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00504F10 | 87.4% | 87.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs (65.7% without in a narrow build, where main reads 52.7 because that build's LTCG merges the repeated convertCommandBuildingTypeToBuildingType calls): the common loop keeps tile in ebx and spills rotation where the original does the reverse, and the keep sections' second outbuilding adds x where the original reloads originX, so the locals sit as i, originY, originX instead of originX, i, originY
+SHC_3BB0A8C1_0x00504F10 | 87.4% | 87.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs (65.7% without in a narrow build, where main reads 52.7 because that build's LTCG merges the repeated convertCommandBuildingTypeToBuildingType calls): the common loop keeps tile in ebx and spills rotation where the original does the reverse, and the keep sections' second outbuilding adds x where the original reloads originX, so the locals sit as i, originY, originX instead of originX, i, originY (counted: 72.7 since the first outbuilding offset is added to x and y in place in the two keep arms, structurally closer: kind 0.9874 -> 0.9893, delta 5 -> 0, 1303 instructions as the original; x then takes ebx where the original has ebp, a function-wide ebx / ebp swap; the 87.4% source is kept in status/best-raw)
 
 SHC_3BB0A8C1_0x005050F0 | 0.0% | Pending
 
@@ -44777,7 +44777,7 @@ SHC_3BB0A8C1_0x00515F40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005160C0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005162D0 | 97.3% | Style pass, asm differs; lowest is declared before highest: their two initial stores tie in the scheduler, which then keeps the IL order, the original's (sched_probe.py); the slot of that store and the position of one zero store before the first test are left
+SHC_3BB0A8C1_0x005162D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00516A64 | 0.0% | Pending
 

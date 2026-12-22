@@ -4560,3 +4560,26 @@ the loop that uses the local, the store comes from the local's own register.
 A dead load: a value read into a local and tested by an if / else with identical arms survives as a load after
 the late merge (renderMap 0x4E8F67, "inlined getter, result unused"); the test constant makes no difference.
 
+## A statement duplicated into every arm of a long chain lifts a pointer temporary (executeDefaultCastleAIV 0x004F0060)
+
+60.0 -> 99.7 with one form. The loop walks a chain of 21 `if / else if` arms that each pick a building type, and
+then stored a status byte through `&aivs[aivID].aivBuildingSteps[step]` once after the chain. That address was a
+compiler temporary with key -264 and was spilled; the original holds it in ebp across the whole loop. With the
+store written in every arm the address has two references per arm (about +16 per arm: 2 refs x 3 candidates x
+weight 2, against 1 ref x 2 candidates), outranks the competing locals, and MSVC merges the 21 stores back into
+one behind the last arm, where the original has it.
+
+Signature in the original: a CSE'd address in a callee-saved register across a whole loop, next to a variable
+held as a register piece with a stack home (stored at each definition, reloaded at the loop head).
+
+Related, from placeBuilding (0x005162D0, 97.3 -> 100):
+
+- An identical-arms block placed after a competitor's last use penalises only the candidate still live across
+  it. `command` (key 6) and a zero piece (key 8 after its store moved into a bigger block) were a near-tie for
+  ebx; arms around a later call, after `push command`, cost only the zero its crossing penalty.
+- A constant store moved into a block with more candidates raises the piece's key with the reference count
+  unchanged (+2 here). At equal keys the named local was served before the constant's piece.
+- A local that takes over a parameter's stack home when the weights say another local should get it is the
+  parameter reassigned in the source (`cbt = (MappersEnum)(ushort)convert...(command);`). Locals take the first
+  free parameter colour in list order, heaviest first (`slot_probe.py`).
+
