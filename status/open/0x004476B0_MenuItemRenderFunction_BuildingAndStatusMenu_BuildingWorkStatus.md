@@ -24,6 +24,16 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-22, looked at, not changed)
 
-(none written yet)
+One cause (see the status line): `needed` (key 18) is served before `employees` (key 16), so it takes eax and
+`employees` edx; the original has them the other way round. With that swap both `needed` arms use the same
+registers for ButtonX / ButtonY and the compiler head-merges those loads too (delta 4, 16 bytes short).
+
+Tried, same code or worse: the first test comparing the needed field with `employees` instead of 0; `needed`
+as `short const`, as `int const` (worse), declared inside the `if` (worse); `!employees` / `if (needed)`;
+`needed + 4` re-read from the field; `pressure_search.py --auto --target "employees=eax,needed=edx"` (12
+rewrites, no hit).
+
+Idea: `employees` loses key in the blocks it only crosses (the six early-return tests). A form in which those
+tests reference it, or in which `needed` has one reference less at allocation time, would flip the two.
