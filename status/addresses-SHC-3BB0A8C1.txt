@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 94.7% | the Z zoom toggle no longer shares the WM_PAINT tail (constant 2 held in esi); the hotkey search reads its first unit with mov where the original uses lea + mov; ESC and cross-switch F-key and Ctrl+Alt+digit paths still share code through goto
+SHC_3BB0A8C1_0x004B2AE0 | 98.9% | Size-exact, the instruction counts and kinds equal (2221). The hotkey search reads the entry by index twice (walking pointer and the address in a register of its own); WM_MOUSEMOVE stands behind WM_MBUTTONDOWN in the source so that WM_RBUTTONUP keeps the shared button-up tail. Left: from the special building assembly point store on, the scratch temporaries are one step off in the eax / ecx / edx rotation (registers only)
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 
@@ -33901,7 +33901,7 @@ SHC_3BB0A8C1_0x004C2280 | 100.0% | Reimplemented (counted: only the resetMouseCu
 
 SHC_3BB0A8C1_0x004C3110 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C31A0 | 71.6% | condition loop: local_a0 takes ebx and this moves to edx where the original keeps this in ebx and local_a0 on the stack; resource sums of conditions 5/6/7 use imul 0x39f4 where the original uses imul 0xe7d with [r*4]; case 8's met block is cross-jumped; event repeat blocks subtract 12 from the month in memory where the original keeps it in a register
+SHC_3BB0A8C1_0x004C31A0 | 71.9% | condition loop: local_a0 takes ebx and this moves to edx where the original keeps this in ebx and local_a0 on the stack; resource sums of conditions 5/6/7 use imul 0x39f4 where the original uses imul 0xe7d with [r*4]; case 8's met block is cross-jumped; event repeat blocks subtract 12 from the month in memory where the original keeps it in a register; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
 
 SHC_3BB0A8C1_0x004C35B0 | 0.0% | Pending
 
@@ -35527,7 +35527,7 @@ SHC_3BB0A8C1_0x004D39B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D39F0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004D3AE0 | 50.8% | the original keeps 0 in ebx from entry until unitType takes it: declaring unitType at function level gives that, but this then loses edi and i takes ebp instead of the dead playerID slot (quick_diff 0.696 -> 0.670, 301 -> 324 instructions); recruitCount++ (0.673) and an uninitialised behaviourType (the original stores no 0 for it, 0.685) also lower; the raid callee in the same unit (tu_merge) changes nothing
+SHC_3BB0A8C1_0x004D3AE0 | 61.4% | unitType is set at the top (the zero holds ebx up to the loop, as in the original), recruitCount++ for the second test, behaviourType has no initial value (the original stores none), and the AIC element's address is a named pointer with a memory home (the original stores it once at [esp+0x14] and reloads it at each use); kind 0.9619. Left: the original holds the constant 8 in edx in the loop where ours holds the zero, the frame is 0x14 (ours 0x18: playerID is loaded into its register after i is stored), this and playerID swap ebp / edi; 17 bytes short
 
 SHC_3BB0A8C1_0x004D3F20 | 100.0% | Reimplemented
 

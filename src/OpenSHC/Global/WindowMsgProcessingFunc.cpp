@@ -1336,9 +1336,11 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
                         }
                     } else {
+                        // the first read indexes with i and the loop test reads the entry again: the original keeps the
+                        // entry address in a register of its own (lea, then a walking pointer) next to the cached id
                         int i = 0;
-                        int unitID = DAT_GameState.hotkeyTribes[shortcutKey].units[0].id;
-                        while (unitID == -1) {
+                        int unitID = DAT_GameState.hotkeyTribes[shortcutKey].units[i].id;
+                        while (DAT_GameState.hotkeyTribes[shortcutKey].units[i].id == -1) {
                             i++;
                             if (i >= 2500) {
                                 break;
@@ -1689,10 +1691,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         // its own entry in the original's WM_KEYUP..WM_SYSKEYUP jump table; a bare `break` case is dropped
         result = 0;
         break;
-    case WM_MOUSEMOVE:
-        DAT_MouseState.updateMousePositionAndClicks(
-            (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_MOVE);
-        break;
     case WM_RBUTTONUP:
         _clickType = Input::Mouse::MCI_RIGHTUP;
         DAT_MouseState.updateMousePositionAndClicks((short)lParam, (short)((uint)lParam >> 0x10), _clickType);
@@ -1716,6 +1714,12 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     case WM_MBUTTONDOWN:
         DAT_MouseState.updateMousePositionAndClicks(
             (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_MIDDOWN);
+        break;
+    // after the button cases: the original merges the tails of the three button-up cases, so the
+    // break of WM_MOUSEMOVE comes after theirs
+    case WM_MOUSEMOVE:
+        DAT_MouseState.updateMousePositionAndClicks(
+            (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_MOVE);
         break;
     case WM_MOUSEWHEEL:
         DAT_MouseState.updateMouseWheelStatus((int)(short)(wParam >> 0x10));

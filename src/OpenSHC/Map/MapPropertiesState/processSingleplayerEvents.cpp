@@ -441,19 +441,15 @@ namespace Map {
                                                                 .data.scenario.conditions[_subIndex]
                                                                 .subType;
                                         if (conditionValueUnk == 0) {
+                                            // the player's row as an index into the resource counts, used by every
+                                            // term: the original multiplies by 3709 and scales by four in the address
+                                            int const playerRow = DAT_GameSynchronyState.currentPlayerSlotID
+                                                * (sizeof(DAT_GameState.playerDataArray[0]) / sizeof(int));
                                             scratchUnk
-                                                = DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[13]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[12]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[11]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[10];
+                                                = DAT_GameState.playerDataArray[0].currentResources[playerRow + 13]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 12]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 11]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 10];
                                             if (scratchUnk >= valueUnk) {
                                                 *_pConditionIsMet = 1;
                                                 savedCounter++;
@@ -486,31 +482,19 @@ namespace Map {
                                                                 .data.scenario.conditions[_subIndex]
                                                                 .subType;
                                         if (conditionValueUnk == 0) {
+                                            // the player's row as an index into the resource counts, used by every
+                                            // term: the original multiplies by 3709 and scales by four in the address
+                                            int const playerRow = DAT_GameSynchronyState.currentPlayerSlotID
+                                                * (sizeof(DAT_GameState.playerDataArray[0]) / sizeof(int));
                                             scratchUnk
-                                                = DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[24]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[23]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[22]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[21]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[20]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[19]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[18]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[17];
+                                                = DAT_GameState.playerDataArray[0].currentResources[playerRow + 24]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 23]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 22]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 21]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 20]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 19]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 18]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 17];
                                             if (scratchUnk >= valueUnk) {
                                                 *_pConditionIsMet = 1;
                                                 savedCounter++;
@@ -542,28 +526,18 @@ namespace Map {
                                                                 .data.scenario.conditions[_subIndex]
                                                                 .subType;
                                         if (conditionValueUnk == 0) {
+                                            // the player's row as an index into the resource counts, used by every
+                                            // term: the original multiplies by 3709 and scales by four in the address
+                                            int const playerRow = DAT_GameSynchronyState.currentPlayerSlotID
+                                                * (sizeof(DAT_GameState.playerDataArray[0]) / sizeof(int));
                                             scratchUnk
-                                                = DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[9]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[7]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[6]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[4]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[3]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[2]
-                                                + DAT_GameState
-                                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                                      .currentResources[14];
+                                                = DAT_GameState.playerDataArray[0].currentResources[playerRow + 9]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 7]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 6]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 4]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 3]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 2]
+                                                + DAT_GameState.playerDataArray[0].currentResources[playerRow + 14];
                                             if (scratchUnk >= valueUnk) {
                                                 *_pConditionIsMet = 1;
                                                 savedCounter++;
