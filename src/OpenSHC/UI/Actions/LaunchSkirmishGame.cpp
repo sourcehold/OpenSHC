@@ -82,7 +82,8 @@ namespace UI {
 
         char mapFileName[1008];
         SEC_SkirmishLobbySetupStructure.commitSkirmishSettings();
-        // the counter of the human and AI keep loop below, declared here for its register
+        // One counter for every player loop of the function, as in the original (esi throughout). In the keep
+        // loop it then outranks the loop's player pointer for esi, and the pointer and y get ebx and edi.
         int playerID = 1;
         Game::Skirmish::SkirmishLobbySetupStructure lobbySetup;
         memcpy(&lobbySetup, &SEC_SkirmishLobbySetupStructure, sizeof(lobbySetup));
@@ -101,7 +102,7 @@ namespace UI {
 
         // the lobby's teams; players without one get a team of their own
         int lastTeam = 0;
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             char const group = DAT_GameSynchronyState.DAT_PlayerGroupArray[playerID];
             DAT_GameState.mapAndTime.playerGroupArray[playerID] = group;
             if (group > 0) {
@@ -111,7 +112,7 @@ namespace UI {
                 }
             }
         }
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState.DAT_PlayerGroupArray[playerID] == 0) {
                 ++lastTeam;
                 DAT_GameState.mapAndTime.playerTeams[playerID] = lastTeam;
@@ -154,8 +155,16 @@ namespace UI {
         DAT_GameSynchronyState.skirmishCurrentAdvantageBalance = advantageBalance;
         DAT_GameCore.mapTimeInTicks = 1;
         DAT_GameCore.section1127 = 1;
-        DAT_GameCore.currentTrailType = trailType;
-        DAT_GameCore.isVictoryPending = 0;
+        // The same two stores in both arms of an arbitrary test (merged again by MSVC after register allocation):
+        // the trail type's store then sits in a small block and no longer earns the key that gave it ebx in the
+        // first colouring round. The original has the trail type on the stack and the constant 1 in ebx here.
+        if (DAT_GameSynchronyState.syncStatus > 4) {
+            DAT_GameCore.currentTrailType = trailType;
+            DAT_GameCore.isVictoryPending = 0;
+        } else {
+            DAT_GameCore.currentTrailType = trailType;
+            DAT_GameCore.isVictoryPending = 0;
+        }
         DAT_GameSynchronyState.skirmishGameIntensityType = intensity;
         DAT_GameCore.isSkirmishTrail = isSkirmishTrail;
         if (trailType == Game::TT_EXTREME) {
@@ -206,7 +215,7 @@ namespace UI {
         KeepPosition keepPositions[9];
         int keepCount = 0;
         int playerCount = 0;
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             int const keep
                 = DAT_GameState.playerDataArray[playerID].buildingEntryInfos[Game::Player::Enums::BEIE_KEEP].id;
             keepPositions[playerID].x = -1;
@@ -236,7 +245,7 @@ namespace UI {
             }
         }
         if (playerCount < keepCount) {
-            for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+            for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
                 if (DAT_GameSynchronyState.playerPositionsArray[playerID - 1] < 0 && keepPositions[playerID].x != -1) {
                     DAT_GameState.destroyPlayerCompletely(playerID);
                 }
@@ -245,7 +254,7 @@ namespace UI {
 
         // every player takes the keep of the position chosen in the lobby
         int swapTargets[9];
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             swapTargets[playerID] = 0;
             DAT_GameState.playerDataArray[playerID].aiType = AI::AIT_NULL;
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
@@ -260,7 +269,7 @@ namespace UI {
         }
         // swap the remaining players into their chosen positions, one step per pass
         for (int pass = 0; pass < 8; ++pass) {
-            for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+            for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
                 if ((DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
                         || DAT_GameSynchronyState.currentAIArray[playerID] != 0)
                     && swapTargets[playerID] != 0) {
@@ -278,16 +287,24 @@ namespace UI {
         }
         DAT_AIVState.setAIVFilePresenceByFileHashArray();
 
-        for (; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                 int const position = OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition(playerID);
                 int const y = keepPositions[position].y;
                 int const x = keepPositions[position].x;
-                DAT_GameState.playerDataArray[playerID].tacticalPowersBarLevel = 0;
+                // The points read first and the bar level stored in identical arms: this takes one reference of the
+                // player pointer out of the big block, so y is served before the pointer and takes edi, which
+                // leaves ebx for the pointer as in the original.
+                int const points = DAT_GameSynchronyState.skirmishPoints;
                 DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
                 DAT_TileMapState.clearKeepFootprintOnPlace = 1;
-                DAT_GameState.playerDataArray[playerID].skirmishPoints = DAT_GameSynchronyState.skirmishPoints;
                 DAT_TileMapState.skipPlacementCheck = 1;
+                if (DAT_GameSynchronyState.syncStatus > 4) {
+                    DAT_GameState.playerDataArray[playerID].tacticalPowersBarLevel = 0;
+                } else {
+                    DAT_GameState.playerDataArray[playerID].tacticalPowersBarLevel = 0;
+                }
+                DAT_GameState.playerDataArray[playerID].skirmishPoints = points;
                 DAT_TileMapState.placeBuilding(playerID, x, y, Map::M_MAPPER_KEEP2, 7, 15);
                 int const height
                     = DAT_TileMapState.DefaultHeightLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x]
@@ -344,7 +361,7 @@ namespace UI {
 
         // with mapU4Int0 set (meaning unknown) the first empty slot gets a keep and a flag on position 5's site
         if (DAT_GameCore.mapU4Int0 != 0) {
-            for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+            for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
                     && DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
                     DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
@@ -373,7 +390,7 @@ namespace UI {
             DAT_GameState.mapAndTime.euroRecruitable[i] = 1;
             DAT_GameState.mapAndTime.mercRecruitable[i] = 1;
         }
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             int advantage = 100;
             int troopSet;
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
@@ -420,7 +437,7 @@ namespace UI {
         DAT_GameState.mapAndTime.traderState = 0;
         DAT_GameState.mapAndTime.traderTimer = 0;
 
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if ((DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
                     || DAT_GameSynchronyState.currentAIArray[playerID] != 0)
                 && DAT_GameState.playerDataArray[playerID].buildingEntryInfos[Game::Player::Enums::BEIE_KEEP].id != 0) {
@@ -461,7 +478,7 @@ namespace UI {
             DAT_GameState.playerDataArray[0].gameEndState = 1;
         }
 
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
                 && DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
                 DAT_GameSynchronyState.finalResults.active[playerID] = 0;
@@ -498,7 +515,7 @@ namespace UI {
         DAT_TroopValueState.clearAttackInfo();
         DAT_AIVState.recomputeHeatmaps(1);
         DAT_AICState.recomputeAttackAIZone();
-        for (int playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
+        for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
                 && DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
                 DAT_AIVState.recomputeAIAvailableGridTiles(playerID);

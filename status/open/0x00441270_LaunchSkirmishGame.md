@@ -1,11 +1,11 @@
 # LaunchSkirmishGame (0x00441270)
 
-- Score: **63.0%**
+- Score: **80.9%**
 - Source: `src/OpenSHC/UI/Actions/LaunchSkirmishGame.cpp`
 
 ## Status line
 
-Frame equal (map file name buffer of 1008 bytes at the original's offset); the menu view switch as two calls (the original pushes the delay in each arm), the tech level test as <= 2, the AIV keep fallback after the AIV arm, the first loop's counter declared at the top and the saves in the original's order. Left: the original keeps the constant 1 in ebx until the AI keep loop and spills the trail type to a stack slot; ours gives ebx to the trail type at the first save (re-reading the global for either test pair or dropping the early counter does not move it), and the loop pointers and constants downstream follow
+Frame equal (map file name buffer of 1008 bytes at the original's offset); the menu view switch as two calls, the tech level test as <= 2, the AIV keep fallback after the AIV arm, the saves in the original's order; one player counter for all loops; match-driven: the trail type's restore and the bar level store in identical arms of an arbitrary test (the constant 1 then holds ebx up to the keep loop and the trail type is on the stack, as in the original; in the keep loop the player pointer gets ebx and y edi). Left: the keep loop's player pointer is based on the skirmish points field (original: on the AIV id, 0x60 further), the 1 written as immediates in the human keep arm (original: via ecx), the save and restore blocks' load / store order, and the loops after the keep loop
 
 ## Reproduce
 
@@ -45,3 +45,38 @@ Next: find what gives the 1 seventy-six more key units or `trailType` fewer (eac
 big save block counts twice the number of candidates referenced there). Candidates: fewer named locals in that
 block (the original may copy a struct instead of saving fields one by one), or `trailType` re-read from
 `DAT_GameCore` after the calls instead of kept.
+
+## Second pass (2026-12-22: 63.0 -> 80.9; kind 0.9728 -> 0.9777, delta 13 -> 10; the address step is gone)
+
+What the full `color_probe.py` trace showed, and what was done about it:
+
+1. **The first colouring round ends as soon as esi, edi and ebx have each been handed out once.** In the old
+   form that was after five candidates: two loop temporaries of the keep loop, y, height and the trail type
+   (key 298, only ebx legal). Whoever takes ebx there shapes the rest of the function.
+2. **The trail type's key came from two big blocks**, its definition (many locals read there) and the restore
+   block (`currentTrailType = trailType` between a dozen other stores; a reference is worth twice the number of
+   candidates in its block). The restore statement and its neighbour are now written in both arms of an
+   arbitrary test. The arms are small blocks, the key falls from 298 to -2, the trail type lives on the stack
+   and the constant 1 keeps ebx for the first 580 instructions, as in the original. The first half of the
+   function then matches except for load / store order in the save and restore blocks.
+3. **ebx carries a charge of about 18000** in `ChoosePhysReg` (`CPRDONE ... w=`): the constants 0, 1 and -1 can
+   only live in ebx (byte uses, live across calls), and each adds its benefit x 100. So a candidate that may
+   choose takes esi or edi, and only one that has nothing else left takes ebx. In the original's keep loop the
+   player counter has esi, y edi and the player pointer ebx: the counter and y were served first.
+   - One `playerID` for all loops (the original uses esi for every one): in the keep loop its key goes from
+     about 190 to 686 and it takes esi first.
+   - y (340) against the pointer (346): one of the pointer's two references in the human arm's big block
+     (the bar level store) moved into identical arms; y is then served first and takes edi.
+4. Constants do not gain from identical arms when their stores sit in a big block: the eight `= 1` stores of
+   the restore block give the 1 most of its key (block of about 27 candidates); in arms the key fell from 222
+   to -202.
+
+## Still open
+
+1. The keep loop's player pointer is anchored at the skirmish points field in ours (`[ebx]`, `[ebx+0x60]` for
+   the AIV id) and at the AIV id in the original (`[ebx-0x60]`, `[ebx]`). Before the arms it was the original's.
+   processFoodConsumption solved the same thing with an explicit walking pointer and a macro.
+2. Human keep arm: the original has `xor ecx, ecx` / `mov ecx, 1` and stores through ecx; ours stores 0 through
+   edx and writes 1 as immediates.
+3. The loops after the keep loop (original instruction 690 onwards) and the AIV arm's operand order.
+
