@@ -34,18 +34,38 @@ namespace UI {
         int const firstGroupIcon = DAT_00b95b68 * 9;
         // the panel's top read on its own (as y + 447, the compiler folds it into y's uses and loses the match)
         int const top = DAT_MenuHandlerState.y + 447;
-        ++DAT_00b9845c;
         int nudge = 0;
+        ++DAT_00b9845c;
         // the head counts are recounted every 40 frames
         if (DAT_00b9845c > 40) {
             DAT_00b9845c = 0;
             OpenSHC::UI::MenuItems::BuildingAndStatusPanel::CountPlayerUnitsByType();
         }
-        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-        // "Army"
-        DAT_TextManagerObject.renderTextToScreen(
-            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), x + 25,
-            y + 467, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+        // The title is written three times, in the arms of an arbitrary range test on x; MSVC merges the arms again
+        // after register allocation and drops the tests. Until then the zero stored to drawBufferChoiceValue counts
+        // three times in a block full of other values, which is what gives the constant 0 ebx for the whole
+        // function as in the original (otherwise firstGroupIcon takes ebx up to the loop). titleX is computed in
+        // front so that the three arms use the same registers and merge completely.
+        int const titleX = x + 25;
+        if (x > 4) {
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            // "Army"
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
+                y + 467, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+        } else if (x > 2) {
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            // "Army"
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
+                y + 467, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+        } else {
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            // "Army"
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 5), titleX,
+                y + 467, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+        }
         int groupSize;
         if (DAT_00b95b68 == 2) {
             groupSize = 8;

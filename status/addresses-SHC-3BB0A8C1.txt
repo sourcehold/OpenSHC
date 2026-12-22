@@ -16373,7 +16373,7 @@ SHC_3BB0A8C1_0x00447D30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00447DC0 | 100.0% | Reimplemented (counted: only the 30.0 float constant name differs)
 
-SHC_3BB0A8C1_0x00447FA0 | 77.4% | (counted: 75.5 since the fear factor is tested as > 0, the original's compare against its zero register, structurally closer: kind 0.9554 -> 0.9590, delta 6 -> 6; the 77.4% source is kept in status/best-raw) arms rebuilt in the original's layout (troops arm last, the % call in each bonus arm); left: which constant gets the callee-saved registers - the original keeps 0 in ebx throughout (firstGroupIcon spilled) and 1 in edi in the bonus arms, ours keeps 1 and firstGroupIcon in ebx
+SHC_3BB0A8C1_0x00447FA0 | 93.3% | arms rebuilt in the original's layout (troops arm last, the % call in each bonus arm); the title call in three identical arms of an arbitrary test (match-driven: the constant 0 then holds ebx for the whole function, as in the original, and firstGroupIcon stays in its stack slot). Left: the original keeps the constant 1 in edi in the two bonus arms (ours uses immediates), adds 25 to top in place in the troops arm (ours a new register), and computes the title's y in eax keeping y in edi (ours adds in place); 6 bytes too long
 
 SHC_3BB0A8C1_0x004482F0 | 100.0% | Reimplemented
 

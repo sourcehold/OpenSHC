@@ -37,3 +37,37 @@ rewrites, no hit).
 
 Idea: `employees` loses key in the blocks it only crosses (the six early-return tests). A form in which those
 tests reference it, or in which `needed` has one reference less at allocation time, would flip the two.
+
+## Second look (2026-12-22, not changed): the key arithmetic
+
+`color_probe.py <unit wrapper> --name ... --spill`, summed per block (N = candidates referenced in the block):
+
+| block | employees | needed |
+|---|---|---|
+| load + first test (N 5) | +20 | |
+| nine early-return tests it only crosses | -16 | |
+| `needed` load + test (N 3) | -3 | +12 |
+| `if (employees == 0)` (N 2: employees, the 0) | +4 | -2 |
+| arm with `needed + 4` (N 4) | | +8 |
+| loop count (N 4) | +8 | |
+| total | 16 | 18 |
+
+Everything else follows from employees getting eax: with that, the two arms load ButtonY / ButtonX into
+different registers and only the four constant pushes are head-merged, as in the original. Forms that flip the
+two all give the original's arms and differ elsewhere:
+
+| form | employees / needed | what else changes |
+|---|---|---|
+| `employees == field && employees == 0` (field compare first) | 26 / 18 | compare order, esi used (270 instructions) |
+| one call with `employees == 0 ? 3 : needed + 4` (or a local index) | 16 / 14 | the call is not duplicated (255) |
+| the `employees == 0` arm, or only its test, in identical arms of an arbitrary test | 19 / 17 | arms with a branch are not merged back (273-289) |
+| `count = employees` in identical arms before the loop | 19 / 18 | count takes edi, the loop counter edx (269) |
+
+No effect: `field == employees` after the `employees == 0` test in any spelling (the known value is folded in
+before allocation; the register in the final `cmp [field], ax` comes from a late rewrite, in ours as well).
+
+The cheapest route by the numbers: one more candidate referenced in the `if (employees == 0)` block (N 3 gives
+18 against 17). In the original's final code the four constant pushes sit in exactly that block; if they were
+there before allocation the keys would be the original's. In ours they are in the arms until the late head
+merge (`tuple_dump.py --at final`). No source form found that puts them there early.
+
