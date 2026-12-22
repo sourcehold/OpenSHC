@@ -28,6 +28,7 @@ namespace Map {
         {
             short* counter;
             int enemyUnitID;
+            int attackUnitID;
             int unitID2;
             int index;
             short shortValue;
@@ -69,14 +70,14 @@ namespace Map {
                 if (this->tribes[tribeID].unitStance == Map::Units::Behavior::USE_AGGRESSIVE) {
                     // the ten most recent enemies, newest first
                     for (int i = 0; i < countof(this->tribes[tribeID].attackerUnitIDs); i++) {
-                        index = (this->tribes[tribeID].attackerRingIndex - i
-                                    + countof(this->tribes[tribeID].attackerUnitIDs))
-                            % countof(this->tribes[tribeID].attackerUnitIDs);
-                        enemyUnitID = this->tribes[tribeID].attackerUnitIDs[index];
+                        enemyUnitID = this->tribes[tribeID]
+                                          .attackerUnitIDs[(this->tribes[tribeID].attackerRingIndex - i + 10) % 10];
                         if (enemyUnitID) {
                             if (DAT_UnitsState.units[enemyUnitID].logicalState == Map::Units::ULS_NORMAL
                                 && DAT_UnitsState.units[enemyUnitID].dying == 0
-                                && DAT_UnitsState.units[enemyUnitID].uid == this->tribes[tribeID].attackerUIDs[index]
+                                && DAT_UnitsState.units[enemyUnitID].uid
+                                    == this->tribes[tribeID]
+                                        .attackerUIDs[(this->tribes[tribeID].attackerRingIndex - i + 10) % 10]
                                 && DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[targetUnitID].owner]
                                     != DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[enemyUnitID].owner]
                                 && DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile]
@@ -97,6 +98,9 @@ namespace Map {
                                         // the idle melee check sits out of line behind gotos: a flag with the check
                                         // after the loop costs 2.3 points (83.7 -> 81.4), inlined in the loop
                                         // quick_diff 0.88 -> 0.76
+                                        // match-driven: the unit to attack is a second variable. The volatile
+                                        // read keeps the copy (the original reloads the id here and stores it again)
+                                        attackUnitID = *(int volatile*)&enemyUnitID;
                                         index = 0;
                                         // `<= 0`, not `< 1`: the original's jle
                                         if (this->tribes[tribeID].size <= 0) {
@@ -107,7 +111,8 @@ namespace Map {
                                     break;
                                 }
                             } else {
-                                this->tribes[tribeID].attackerUnitIDs[index] = 0;
+                                this->tribes[tribeID]
+                                    .attackerUnitIDs[(this->tribes[tribeID].attackerRingIndex - i + 10) % 10] = 0;
                             }
                         }
                     }
@@ -141,7 +146,7 @@ namespace Map {
         attackEnemyUnit:
             // instruction 32 is handled like UIT_RANGED_SHOOT_UNIT by giveTribeAnInstruction
             this->giveTribeAnInstruction(
-                tribeID, Map::Units::UIT_UNKNOWN_32, enemyUnitID, DAT_UnitsState.units[enemyUnitID].uid, 0);
+                tribeID, Map::Units::UIT_UNKNOWN_32, attackUnitID, DAT_UnitsState.units[attackUnitID].uid, 0);
         updateCounters:
             counter = (short*)&this->tribes[tribeID].behaviorTickCounter;
             (*counter)++;

@@ -30,6 +30,8 @@
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 #include "OpenSHC/Globals/SEC_RNG.hpp"
 
+#include <stdlib.h>
+
 namespace OpenSHC {
 namespace Map {
     namespace Units {
@@ -726,9 +728,13 @@ namespace Map {
                         unitIndexUnk = this->getUnitIDForIndexInTribe(tribeID, targetIndexUnk);
                         targetIndexUnk++;
                         if (DAT_UnitsState.units[unitIndexUnk].logicalState == Map::Units::ULS_NORMAL
-                            && DAT_UnitsState.units[unitIndexUnk].dying == 0
-                            && (int)(short)DAT_UnitsState.units[unitIndexUnk].unitType - 39U < 2) {
-                            DAT_UnitsState.units[unitIndexUnk].isThrowingCow = 1;
+                            && DAT_UnitsState.units[unitIndexUnk].dying == 0) {
+                            switch (DAT_UnitsState.units[unitIndexUnk].unitType) {
+                            case Map::Units::UT_S_CATAPULT:
+                            case Map::Units::UT_S_TREBUCHET:
+                                DAT_UnitsState.units[unitIndexUnk].isThrowingCow = 1;
+                                break;
+                            }
                         }
                     } while (targetIndexUnk < this->tribes[tribeID].size);
                     return TRUE;
@@ -1049,16 +1055,17 @@ namespace Map {
                      */
                     && (id != 0)) {
                     _selTargetUnitID1 = this->tribes[tribeID].selectionTargetUnitID;
+                    // the area in a local and one call per arm, as in the original
+                    int const _selTargetArea1
+                        = (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[_selTargetUnitID1].tile];
                     if (unitInstructionType == Map::Units::UIT_ATTACK_BUILDING
                         || unitInstructionType == (UnitInstructionType)38) {
-                        unitIndexUnk = (int)DAT_UnitsState.units[_selTargetUnitID1].owner;
+                        DAT_PathFindingState.collectBuildingAttackDestinations(tribeID, targetIndexUnk, id,
+                            _selTargetArea1, (int)DAT_UnitsState.units[_selTargetUnitID1].owner);
                     } else {
-                        unitIndexUnk = 0;
+                        DAT_PathFindingState.collectBuildingAttackDestinations(
+                            tribeID, targetIndexUnk, id, _selTargetArea1, 0);
                     }
-                    DAT_PathFindingState.collectBuildingAttackDestinations(tribeID, targetIndexUnk, id,
-                        (dword)((int)((
-                            short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[_selTargetUnitID1].tile])),
-                        unitIndexUnk);
                     this->sortTribePathDestinationsByCost(tribeID, _ramOrHorse);
                     if ((DAT_PathFindingState.searchQueue.destinationsArray[0].tile2OrAHelper != 0)
                         && (_unitTribeIndex = 0, 0 < this->tribes[tribeID].size)) {
@@ -1318,19 +1325,19 @@ namespace Map {
                  */
                 if (id != 0) {
                     _selTargetUnitID2 = this->tribes[tribeID].selectionTargetUnitID;
+                    // the area in a local and one call per arm, as in the original
+                    int const _selTargetArea2
+                        = (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[_selTargetUnitID2].tile];
                     if (unitInstructionType == Map::Units::UIT_ATTACK_WALL
                         || unitInstructionType == (UnitInstructionType)37) {
-                        shortScratchUnk = DAT_UnitsState.units[_selTargetUnitID2].facingDirection;
-                        unitIndexUnk = (int)DAT_UnitsState.units[_selTargetUnitID2].owner;
+                        DAT_PathFindingState.findFreeSpaceNextToEnemyDefensiveStructureInSameAreaWithinDistance(
+                            targetIndexUnk, id, _selTargetArea2, (int)DAT_UnitsState.units[_selTargetUnitID2].owner, 0,
+                            (int)DAT_UnitsState.units[_selTargetUnitID2].facingDirection);
                     } else {
-                        shortScratchUnk = DAT_UnitsState.units[_selTargetUnitID2].facingDirection;
-                        unitIndexUnk = 0;
+                        DAT_PathFindingState.findFreeSpaceNextToEnemyDefensiveStructureInSameAreaWithinDistance(
+                            targetIndexUnk, id, _selTargetArea2, 0, 0,
+                            (int)DAT_UnitsState.units[_selTargetUnitID2].facingDirection);
                     }
-                    DAT_PathFindingState.findFreeSpaceNextToEnemyDefensiveStructureInSameAreaWithinDistance(
-                        targetIndexUnk, id,
-                        (int)((
-                            short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[_selTargetUnitID2].tile]),
-                        unitIndexUnk, 0, (int)(shortScratchUnk));
                     this->sortTribePathDestinationsByCost(tribeID, _ramOrHorse);
                     if ((DAT_PathFindingState.searchQueue.destinationsArray[0].tile2OrAHelper != 0)
                         && (unitIndexUnk = 0, 0 < this->tribes[tribeID].size)) {
@@ -1728,7 +1735,7 @@ namespace Map {
                                     valueUnk = ((int)DAT_UnitsState.units[targetIndexUnk].buildingHeight
                                                    + (int)DAT_UnitsState.units[targetIndexUnk].terrainOrClimbHeight)
                                         - valueUnk;
-                                    if (((int)valueUnk < 0 ? -(int)valueUnk : (int)valueUnk) <= 16
+                                    if (abs((int)valueUnk) <= 16
                                         && (_siegeCrewIndex
                                             = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                                 (int)DAT_UnitsState.units[targetIndexUnk].owner,
@@ -1777,10 +1784,7 @@ namespace Map {
                   disband siege engines?
                  */
                 _param_4_unitUID_Y_copy = param_5 != 0 ? Map::Units::States::USEN_DISBANDING : 0;
-                param_5 = (int)SEC_RNG.currentNumber2 & 0x8000000f;
-                if (param_5 < 0) {
-                    param_5 = (param_5 - 1U | 0xfffffff0) + 1;
-                }
+                param_5 = (int)SEC_RNG.currentNumber2 % 16;
                 SEC_RNG.nextRandomNumber2();
                 if (DAT_UnitsState.units[targetIndexUnk].uid == unitUID) {
                     // any crewed siege engine; every one's WAITING_FOR_CREW has the same value
@@ -1815,10 +1819,7 @@ namespace Map {
                                     + (int)DAT_UnitsState.units[targetIndexUnk].x;
                                 unitOrTileUnk = (int)DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[param_5][1]
                                     + (int)DAT_UnitsState.units[targetIndexUnk].y;
-                                param_5 = param_5 + 1U & 0x8000000f;
-                                if (param_5 < 0) {
-                                    param_5 = (param_5 - 1U | 0xfffffff0) + 1;
-                                }
+                                param_5 = (param_5 + 1) % 16;
                                 DAT_PathFindingState.findWalkableTileThatDoesNotContainUnit(
                                     id, valueUnk, unitOrTileUnk, 1);
                                 if (DAT_PathFindingState.ALG_ResultTile == 0) {

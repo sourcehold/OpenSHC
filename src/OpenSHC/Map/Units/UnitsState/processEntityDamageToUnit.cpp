@@ -211,9 +211,10 @@ namespace Map {
             if (this->units[unitID].dying != 0) {
                 return FALSE;
             }
-            // the entity height first: the original loads it before the unit's altitude
+            int _unitAltitude = this->units[unitID].buildingHeight;
+            int const _terrainHeight = this->units[unitID].terrainOrClimbHeight;
+            _unitAltitude += _terrainHeight;
             int const _entityHeight = DAT_EntityState.entityArray[entityID].height;
-            int const _unitAltitude = this->units[unitID].terrainOrClimbHeight + this->units[unitID].buildingHeight;
             if (_unitAltitude > _entityHeight) {
                 return FALSE;
             }

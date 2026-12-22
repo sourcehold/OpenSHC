@@ -58,3 +58,10 @@ One register tie, and a tail merge that follows from it:
 The horse-archer and other-shooter arms alternate ecx-first / edx-first, so the choice follows the order in which
 the temporaries are numbered. Changing the number of temporaries in the boiling-oil arm (between the two), or the
 order of the `else if` chain, may flip the last arm.
+
+## Recovered from a cut-off agent (2026-12-22, source unchanged)
+
+The agent ran out of usage before reporting; its 20 variants were scored afterwards. None ranks above the
+source (delta 0, kind 0.9709, ratio 0.9385). `z5.cpp` has ratio 0.9952 in the unit compile but one `movsx` too
+many (delta 1) and measured 92.9 against 93.2 in the build; it shows that the register tie of the status line
+can be broken, at the cost of that conversion.

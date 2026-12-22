@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 66.3% | frame 0x20 vs 0x1c: the disband price packs into id's home instead of tribeID's, and the id copy and the loop counters take two slots where the original shares one; SHOOT_TARGET tail merged into UNIT_ATTACK_UNIT, register allocation
+SHC_3BB0A8C1_0x00527C80 | 66.4% | frame 0x20 vs 0x1c: the disband price packs into id's home instead of tribeID's, and the id copy and the loop counters take two slots where the original shares one; SHOOT_TARGET tail merged into UNIT_ATTACK_UNIT, register allocation; delta 59 -> 44 after an agent pass that was cut off (variants scored in the open note)
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
@@ -48879,7 +48879,7 @@ SHC_3BB0A8C1_0x0052A640 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052A700 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052A7D0 | 83.7% | Asm differs (counted: 72.9 since the x distance first and the `<= 0` size test, structurally closer: kind 0.9772 -> 0.9805, delta 6 -> 4; the 83.7% source is kept in status/best-raw); left: in the aggressive-stance scan the slot address and the tribe offset are hoisted differently; seeing getUnitIDForIndexInTribe in the same unit makes it worse (0.72)
+SHC_3BB0A8C1_0x0052A7D0 | 92.4% | Counts and kinds equal (308 instructions). The slot is indexed in each expression, and the unit to attack is a second variable that keeps its copy through a volatile read (the original reloads the id and stores it again). Left: registers; the agent that found this form was cut off before reporting, its variants are scored in the open note
 
 SHC_3BB0A8C1_0x0052ACB4 | 0.0% | Pending
 
@@ -50075,7 +50075,7 @@ SHC_3BB0A8C1_0x00531914 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00531915 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00531920 | 96.3% | Style pass, asm differs: four register / load-order choices left; the reading is one side of a tie that moves with the declaration count (this build: 95.3 -> 95.6 with the entity height read before the unit altitude, which gives the original's zero register after the instant-kill test; left: the entity row offset is reloaded per path where the original keeps it in ebp)
+SHC_3BB0A8C1_0x00531920 | 96.3% | Style pass, asm differs: four register / load-order choices left; the reading is one side of a tie that moves with the declaration count (this build: 95.3 -> 95.6 with the entity height read before the unit altitude, which gives the original's zero register after the instant-kill test; left: the entity row offset is reloaded per path where the original keeps it in ebp); the unit altitude built in two steps (building height, then += terrain height): counts equal now (676 instructions, delta 3 -> 0)
 
 SHC_3BB0A8C1_0x005323C0 | 0.0% | Pending
 
