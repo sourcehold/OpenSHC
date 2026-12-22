@@ -3936,6 +3936,16 @@ found:
   the range crosses lowers the key, and it lowered the zero's key faster than `i`'s in the siege workshops
   (status/open/0x004205B0_UpdateShieldBuilding.md). Whole loops in two arms are not merged back.
 
+- **Where the saves go (TriggerPlaceBuildingCommand, 0x004451C0).** The same mechanism places the `push`es. The
+  original has `cmp [leftClickStart], ebx; push ebp; push edi; jne L; cmp [isScrolling], ebx; jne exit; L: mov edi,
+  [mouseTileY]; mov ebp, [mouseTileX]; push esi; ...` and the scrolling return lands on `pop edi; pop ebp`. A save
+  goes to the end of the block that dominates every block using the register, so ebp and edi were used in two
+  blocks when the prologue was placed: `if (leftClickStart) { x = mouseTileX; y = mouseTileY; } else { if
+  (isScrolling) return; x = mouseTileX; y = mouseTileY; }`. With `if (!leftClickStart && isScrolling) return;` and
+  the reads after it, all three pushes sit in the join block. Arms with two statements stay apart until the late
+  merge; esi, first used after the join, is still pushed there. It also fixed the push order (ebp, edi, esi), and
+  with it every epilogue of the function.
+
 Ruled out for both: `PpCallRetToJmp`, `SchmdRestoreProEpi` (puts the markers back only), `OPEMPTYBLOCK` and
 `OPSEGMENT` (never produced by a C++ compile without PGO), empty statements, labels, `do/while(0)`, inlined
 helpers, empty destructors with `/EHsc` or `/EHa`.
@@ -4277,4 +4287,53 @@ Lessons:
   what goes to the stack) can follow from it.
 - `quick_diff.py` folds field offsets to `G`, so it scored X and Y swapped between eax and ecx as equal (0.98
   against reccmp 96.9). For a block of stores print the listing with offsets and compare with the original's.
+
+## How a `switch` is split: `SwChooseMethod` counts case groups (TriggerPlaceBuildingCommand 0x004451C0)
+
+`tools/compiler-internals/switch_split.py GROUP...` models it; its docstring has the rules. In short
+(`SwChooseMethod` 0x10bed470, `SwSelectType` 0x10beda70, `SwJumpTableSplit` 0x10beea00, parameters at 0x10cd97c0):
+
+- `SwTidyCases` (0x10bedb20) turns the cases into a sorted list of *groups*: a value, or a run of consecutive
+  values with the same target label. Cases that only `break` are dropped.
+- Fewer than 4 compares (a run counts 2): compare chain. Range below 255 or at most 4 x compares: one jump table.
+- Otherwise a binary split at a pivot group (`cmp pivot; jg; je`, or `cmp hi; jg; cmp lo; jge` for a run), and both
+  sides again. The pivot comes from clustering the groups; when everything left of some point clusters into more
+  than 9 groups within a range of 254, the pivot is the group after that cluster, otherwise the middle group.
+
+**Identical bodies written as separate case groups are separate groups here** and are merged only by the late
+tail merge, so they change the tree and leave no other trace. The original's final switch has the pivot 324
+(`cmp eax, 0x144; jg; je`), then `cmp 0xc2; jg; cmp 0xbe; jge` and tables 66..177, 301..322, 325..358; one group
+per body gives `cmp 0xab; jg; cmp 0xa0; jge; cmp 0x42` and one table 175..358. The model says the left side needs
+ten groups with five below 190, and 324 a group of its own: the gardens in two groups, statues and shrines in
+two, the dancing bear alone. The compile agrees. Which run is cut cannot be recovered when both halves have the
+same body (any cut of the gardens gives the same code), but the position of the first copy of a body decides
+where the merged body is laid out: with gallows and stocks as the extra group the `push 3` body moved in front of
+the second table.
+
+When a decision tree differs: decode the original's tables into (value -> target), list the runs, and search
+the cuts with the model before compiling anything.
+
+## A global assigned from a named local: no register for the global afterwards (0x004451C0)
+
+`DAT_ClickedTileX = mouseTileX - size / 2;` makes the stored value a temporary that *is* the global's register
+copy from then on (`c39e = ...; c39e = OPEXITSAVE([global])`), reloaded after every call (`OPENTERLOAD`). With
+nothing else wanting ecx and edx, the two clicked-tile globals stayed there for 200 source lines (keys 134 and
+126, the highest after the mapper command), and every later use was `push ecx` where the original has
+`mov ecx, [global]`.
+
+`int const placeX = mouseTileX - size / 2; DAT_ClickedTileX = placeX;` with `placeX` passed to the first call
+gives two candidates: the local (short, key 132, takes ecx) and the global's copy (long, key 58), which now
+overlaps the local, the other local and the `size / 2` temporary in eax, finds no free register in the first
+round and is cut into pieces. The pieces behave like the original's: loads at the uses, and one register piece
+where a value is needed twice.
+
+So when the original reloads a global that the function itself has just stored, and uses a register only for
+the uses right after the store, write the stored value as a named local and use the local there. A constant
+stored to a global has the same effect on the global's later reads (`xor ecx, ecx; mov [global], ecx` and the
+value kept in ecx to a use 20 lines on); no plain spelling was found for that, `*(int volatile*)&global = 0`
+gives the original's `mov [global], <zero register>` and a load at the use.
+
+A value the original keeps in one register over an `if` that reads it on one side only (`mov eax, [Y]` inside the
+`if`, and again on the edge that skips it) is one local assigned on both paths (`y = Y;` in the body and in an
+`else`); the compiler does not build that register piece for the global by itself here.
 
