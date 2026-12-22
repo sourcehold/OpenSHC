@@ -105,80 +105,84 @@ namespace UI {
                     noPeasantWalking = FALSE;
                 }
             }
-            if (!noPeasantWalking) {
-                // "Peasant on his way"
-                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 4,
-                    DAT_ButtonX + 150, DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
-                return;
-            }
-            switch (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].buildingType) {
-            case OpenSHC::Map::Buildings::BT_MILL: {
-                int status = 100;
-                for (int i = 0; i < employees; i++) {
-                    switch (DAT_UnitsState
-                            .units[DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].workerID[i]]
-                            .state.miller) {
-                    case OpenSHC::Map::Units::States::USM_MILLING_FLOUR:
-                        status = 0;
-                        break;
-                    case OpenSHC::Map::Units::States::USM_TAKING_GOODS_TO_STORE:
-                        if (status > 1) {
-                            status = 1;
+            // The switch is the then-arm and the "peasant" text is the last statement of the function, with no
+            // `return`: its block then has no fall-through predecessor (every case returns), MSVC moves it behind
+            // the test above, and the function's exit block goes with it. All bare `return`s jump there, as in
+            // the original (the two in the mill case backwards).
+            if (noPeasantWalking) {
+                switch (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].buildingType) {
+                case OpenSHC::Map::Buildings::BT_MILL: {
+                    int status = 100;
+                    for (int i = 0; i < employees; i++) {
+                        switch (DAT_UnitsState
+                                .units[DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
+                                        .workerID[i]]
+                                .state.miller) {
+                        case OpenSHC::Map::Units::States::USM_MILLING_FLOUR:
+                            status = 0;
+                            break;
+                        case OpenSHC::Map::Units::States::USM_TAKING_GOODS_TO_STORE:
+                            if (status > 1) {
+                                status = 1;
+                            }
+                            break;
+                        case OpenSHC::Map::Units::States::USM_RETURNING_WITH_WHEAT:
+                            if (status > 2) {
+                                status = 2;
+                            }
+                            break;
+                        case OpenSHC::Map::Units::States::USM_GOING_TO_GET_WHEAT:
+                            if (status > 3) {
+                                status = 3;
+                            }
+                            break;
+                        case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
+                        case OpenSHC::Map::Units::States::USM_GOING_TO_WORKPLACE:
+                        case OpenSHC::Map::Units::States::USM_WAITING_FOR_FREE_MILL:
+                        case OpenSHC::Map::Units::States::USM_AWAITING_STORE_SPACE:
+                            if (status > 4) {
+                                status = 4;
+                            }
+                            break;
+                        case OpenSHC::Map::Units::States::USM_WAITING_FOR_WHEAT:
+                            if (status > 5) {
+                                status = 5;
+                            }
+                            break;
                         }
-                        break;
-                    case OpenSHC::Map::Units::States::USM_RETURNING_WITH_WHEAT:
-                        if (status > 2) {
-                            status = 2;
-                        }
-                        break;
-                    case OpenSHC::Map::Units::States::USM_GOING_TO_GET_WHEAT:
-                        if (status > 3) {
-                            status = 3;
-                        }
-                        break;
-                    case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATE:
-                    case OpenSHC::Map::Units::States::USM_GOING_TO_WORKPLACE:
-                    case OpenSHC::Map::Units::States::USM_WAITING_FOR_FREE_MILL:
-                    case OpenSHC::Map::Units::States::USM_AWAITING_STORE_SPACE:
-                        if (status > 4) {
-                            status = 4;
-                        }
-                        break;
-                    case OpenSHC::Map::Units::States::USM_WAITING_FOR_WHEAT:
-                        if (status > 5) {
-                            status = 5;
-                        }
-                        break;
                     }
+                    if (status < 100) {
+                        DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_MILL,
+                            status + 3, DAT_ButtonX + 150, DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                    }
+                    return;
                 }
-                if (status < 100) {
-                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_MILL, status + 3,
-                        DAT_ButtonX + 150, DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                case OpenSHC::Map::Buildings::BT_QUARRY:
+                    // "Currently Functioning"
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS,
+                        2, DAT_ButtonX + 150, DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                    return;
+                case OpenSHC::Map::Buildings::BT_FLETCHER:
+                case OpenSHC::Map::Buildings::BT_BLACKSMITH:
+                case OpenSHC::Map::Buildings::BT_POLETURNER:
+                    // "Worker:"
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS,
+                        10, DAT_ButtonX + 150, DAT_ButtonY - 10, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                    OpenSHC::UI::BuildingMenus::RenderUnitCurrentActionText(unit, DAT_ButtonX + 150, DAT_ButtonY + 10);
+                    return;
+                case OpenSHC::Map::Buildings::BT_IRONMINE:
+                    unit = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].workerID[1];
+                default:
+                    // "Worker:"
+                    DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS,
+                        10, DAT_ButtonX + 150, DAT_ButtonY - 20, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                    OpenSHC::UI::BuildingMenus::RenderUnitCurrentActionText(unit, DAT_ButtonX + 150, DAT_ButtonY);
+                    return;
                 }
-                return;
             }
-            case OpenSHC::Map::Buildings::BT_QUARRY:
-                // "Currently Functioning"
-                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 2,
-                    DAT_ButtonX + 150, DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
-                return;
-            case OpenSHC::Map::Buildings::BT_FLETCHER:
-            case OpenSHC::Map::Buildings::BT_BLACKSMITH:
-            case OpenSHC::Map::Buildings::BT_POLETURNER:
-                // "Worker:"
-                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 10,
-                    DAT_ButtonX + 150, DAT_ButtonY - 10, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
-                OpenSHC::UI::BuildingMenus::RenderUnitCurrentActionText(unit, DAT_ButtonX + 150, DAT_ButtonY + 10);
-                return;
-            case OpenSHC::Map::Buildings::BT_IRONMINE:
-                unit = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].workerID[1];
-            default:
-                // "Worker:"
-                DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 10,
-                    DAT_ButtonX + 150, DAT_ButtonY - 20, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
-                OpenSHC::UI::BuildingMenus::RenderUnitCurrentActionText(unit, DAT_ButtonX + 150, DAT_ButtonY);
-                return;
-            }
+            // "Peasant on his way"
+            DAT_TextManagerObject.renderTextFromTextGroupNoBlend(OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 4,
+                DAT_ButtonX + 150, DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
         }
 
     }

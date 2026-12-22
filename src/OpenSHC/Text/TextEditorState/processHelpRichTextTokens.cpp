@@ -145,9 +145,11 @@ namespace Text {
                     // The debug view arms keep the token index in a local over the print, as the original does (it
                     // holds it in ebx and writes it back after the call). In the arms below the read is volatile:
                     // a plain read is loaded into a scratch register first and copied.
-                    // Those arms are written as if / else without a `break` in the debug part: that decides the
-                    // order in which MSVC merges their common tails and where the text code after the switch is
-                    // laid out (tools/compiler-internals/tailmerge_probe.py).
+                    // Those arms are written as if / else without a `break` in the debug part, and the SOUND arm
+                    // leaves through a `break` of its own behind the STRING arm (`soundDone`): that decides the
+                    // order in which MSVC merges their common tails (STRING keeps the print tail, as in the
+                    // original) and where the text code after the switch is laid out
+                    // (tools/compiler-internals/tailmerge_probe.py).
                     int index = textMemIndex;
                     Global::PrintToDestination(wideTextBuffer, u__PIC__d__S__005a583c, this->helpTextBuffer[index],
                         this->graphicFileNames[this->helpTextBuffer[index]]);
@@ -289,7 +291,9 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    int const index = *(int volatile*)&textMemIndex;
+                    // plain read here: a volatile one keeps the load of helpTextBuffer from being shared with
+                    // the else part (the original loads it once, before the branch)
+                    int const index = textMemIndex;
                     Global::PrintToDestination(
                         wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[index]);
                     textMemIndex = index + 2;
@@ -395,16 +399,7 @@ namespace Text {
                 break;
             }
             case Enums::HTT_SOUND: {
-                if (this->helpDialogSubMode != 1) {
-                    if (interactionModeUnk == 1) {
-                        int const visibleY = lineY - this->helpContentScrollOffsetY;
-                        if (0 <= visibleY && visibleY < this->dialogContentHeight
-                            && !this->soundFilePlayedFlags[this->helpTextBuffer[textMemIndex]]) {
-                            this->soundFilePlayedFlags[this->helpTextBuffer[textMemIndex]] = 1;
-                        }
-                    }
-                    textMemIndex += 2;
-                } else {
+                if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     int const index = *(int volatile*)&textMemIndex;
@@ -412,7 +407,18 @@ namespace Text {
                         wideTextBuffer, u__SOUND_S__005a57b0, this->soundFileNames[this->helpTextBuffer[index]]);
                     textMemIndex = index + 2;
                     textToRender.text = wideTextBuffer;
+                    // match-driven: this jump has to follow the `break` of the STRING arm in the list of jumps
+                    // to the code after the switch, see the comment in the PIC arm
+                    goto soundDone;
                 }
+                if (interactionModeUnk == 1) {
+                    int const visibleY = lineY - this->helpContentScrollOffsetY;
+                    if (0 <= visibleY && visibleY < this->dialogContentHeight
+                        && !this->soundFilePlayedFlags[this->helpTextBuffer[textMemIndex]]) {
+                        this->soundFilePlayedFlags[this->helpTextBuffer[textMemIndex]] = 1;
+                    }
+                }
+                textMemIndex += 2;
                 break;
             }
             case Enums::HTT_ENDLINK: {
@@ -441,6 +447,8 @@ namespace Text {
                     break;
                 }
                 textMemIndex += 2;
+                break;
+            soundDone:
                 break;
             }
             case Enums::HTT_CENTRE: {

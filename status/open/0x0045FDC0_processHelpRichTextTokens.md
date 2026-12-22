@@ -1,11 +1,11 @@
 # processHelpRichTextTokens (0x0045FDC0)
 
-- Score: **86.7%**
+- Score: **89.7%**
 - Source: `src/OpenSHC/Text/TextEditorState/processHelpRichTextTokens.cpp`
 
 ## Status line
 
-Reimplemented; the debug view arms keep the token index in a local over the print (volatile read, match-driven) and are written as if / else, which moves the merged print tail and the text code after the switch next to the SOUND arm (the original has them after the ENDLINK arm, one case later). Left: that placement, the four PIC position arms' own add and store of the index (ours merges them into the shared tail), tokenStartIndex kept in ebx across the arms (the original reuses ebx for the index), load order of the buffer pointer and the index; 12 bytes short
+The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; kind 0.9952, delta 5. Left: the index in ebp (original ebx) with a register copy in FONT, LINK loads index and buffer twice, the zero register in the NEWPARAGRAPH debug part; 32 bytes long
 
 ## Reproduce
 
@@ -75,3 +75,48 @@ Tools: `python tools/compiler-internals/tailmerge_probe.py <unit wrapper> --name
 3. tokenStartIndex stays in ebx through the arms in ours, so the index is in ebp; the original reuses ebx for
    the index and reloads tokenStartIndex from its slot (`mov ebx, [esp+0x38]` at 0x460823).
 4. `mov ecx, [esi]` (buffer pointer) before `mov ebx, [index]` in the original, the other way round in ours.
+
+## Agent pass (2026-12-22: 86.7 -> 89.7; kind 0.9654 -> 0.9952, delta 9 -> 5; 1350 instructions against 1347, 32 bytes long)
+
+Open items 1 and 2 above are solved by one form: the SOUND arm's debug part is the then-arm and ends with
+`goto soundDone;`, and `soundDone: break;` stands at the end of the STRING case, behind its two `break`s. The
+print tail is then in STRING, `lea ebp; mov [text], ebp` and the text code follow the ENDLINK debug arm, and each
+PIC position arm has its own `add reg, 2` and `mov [index], reg`. The FONT debug arm reads the index plainly
+(one `mov ecx, [esi]` in front of the `jne`, as in the original, for one register copy).
+
+Mechanism (cdb probe on `FgDoCommonTailMerge`, scratch `ag_help/mprobe.py`):
+
+- The "scheduler orders the flag stores" lead was wrong: the stores sit behind the `push` at `preencode` and are
+  moved in `dop2_FinalFlowOpts` (the pairwise merge relinks matched tail nodes).
+- The six-instruction print tail is exactly 20 bytes, and a merge needs more than 20 unless the kept jump has a
+  credit. Only SOUND matches STRING over eight instructions (both push the buffer through ecx), so SOUND has to
+  be tried against STRING before FONT .. INCLUDE: a jump declined against the current keeper is not retried
+  after the keeper gains its credit.
+- Order of a label's reference list: `break`s in source order; a `goto` to a `label: break;` with no other
+  predecessor takes that `break`'s position; retargeted jumps (then-arm ends, inner-switch breaks) last;
+  references to a user label right behind the switch first.
+- `FgCodeMotion` (0x10b312c0), first loop, moves the code after the switch behind the first unconditional jump in
+  layout order whose target has no fall-through predecessor. Its second loop looks like tail duplication (a
+  block of at most 20 bytes copied in place of a jump to it), which would be where the per-arm PIC code comes
+  from; read from the decompilation, not probed.
+
+Tried, worse (ratio): SOUND debug as a plain then-arm 0.8709; `goto` from SOUND to a label after the switch
+0.9580; `soundDone: break;` at the end of the PIC or of the SOUND case 0.9573; a label in STRING with only SOUND
+jumping to it 0.8955; all print arms `goto` a label in STRING 0.8985 (the merges are the original's, the text
+code lands behind PIC LEFT); plain index reads in all arms 0.9922 with four instructions more; a `buffer` local
+in front of the volatile read 0.8946.
+
+## Still open (after this pass)
+
+1. The index is in ebp (original ebx), and `mov reg, [index]` comes before `mov reg, [esi]` in the volatile
+   arms. In LINK the original loads both in front of the `jne`; ours loads them twice (two instructions, 6
+   bytes, and one `jne` goes long). `index` declared in front of LINK's `if` and used in both arms gives the two
+   loads but turns the else part's `add [index], 2` into `add reg; mov` (scratch `ag_help/vlLA.cpp`).
+2. A plain read gives a direct load into the callee-saved register only when the index is used as an address
+   again after the call (the PIC arm); no neutral way found for the other arms.
+3. NEWPARAGRAPH debug part: the original uses its zero register (`mov [isPlain], ebp`, `cmp cx, bp`), ours
+   immediates (4 bytes).
+4. The older order hunks at original lines 84, 154, 281, 1227 and 1314.
+
+Tool defect found: `quick_diff.py -d` writes `Lf` / `Lb` only on the original's side, so a `-d` diff marks every
+branch. Not fixed yet.

@@ -16275,7 +16275,7 @@ SHC_3BB0A8C1_0x004476AC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004476AD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004476B0 | 97.5% | Size-exact and equal instruction for instruction; match-driven: the employee count and the flag in three identical arms of two arbitrary tests (employees then outranks needed, 24 against 18, and takes eax). Left: six early exits jump to the exit copy at the end of the function, the original's jump to a copy in the middle
+SHC_3BB0A8C1_0x004476B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004479F8 | 0.0% | Pending
 
@@ -18759,7 +18759,7 @@ SHC_3BB0A8C1_0x0045F580 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F5B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0045FDC0 | 86.7% | Reimplemented; the debug view arms keep the token index in a local over the print (volatile read, match-driven) and are written as if / else, which moves the merged print tail and the text code after the switch next to the SOUND arm (the original has them after the ENDLINK arm, one case later). Left: that placement, the four PIC position arms' own add and store of the index (ours merges them into the shared tail), tokenStartIndex kept in ebx across the arms (the original reuses ebx for the index), load order of the buffer pointer and the index; 12 bytes short
+SHC_3BB0A8C1_0x0045FDC0 | 89.7% | The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; kind 0.9952, delta 5. Left: the index in ebp (original ebx) with a register copy in FONT, LINK loads index and buffer twice, the zero register in the NEWPARAGRAPH debug part; 32 bytes long
 
 SHC_3BB0A8C1_0x0045FEC0 | 0.0% | Pending
 
