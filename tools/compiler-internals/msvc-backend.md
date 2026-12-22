@@ -4636,3 +4636,23 @@ Two more forms from the same batch:
   in that block; a local that needs a conversion at the use leaves the multiply on a block-local temporary and
   counts one (predictUnitInterceptPosition: 44 against 20).
 
+## The order of the terms of a reassociated sum; two arms against three (drawFlagsAndUnitDestinations 0x00523A30)
+
+- **Sum order.** The original adds `x, frame, rallyIndex, y`; ours added `x, frame, y, rallyIndex`, whatever
+  the source order of the operands. In this function the register terms of a reassociated sum come out in
+  descending order of their variables' first reference: the latest-referenced variable is the accumulator, the
+  memory term second, then the rest, the earliest last. `int y = 0;` at the top of the function (dead, no code)
+  with `y` assigned later moved its term to the end. An uninitialised declaration changes nothing. Worth trying
+  on the functions listed as open for operand order (`determineBuildingEntranceFromCustomArea`,
+  `MenuItemActionHandler_UnusedChooseAvailableKeeps_Main`, CrusadeMap_DoEveryFrame's eight `lea`).
+- **Two identical arms of one test are merged before allocation; three arms of two tests survive until after
+  it** (the `--uses` listing of a two-arm form shows one store line and no test constant). Only the three-arm
+  form changes which candidate keeps a register. Here it gave the constant 1 its register (edi) in a loop body
+  where every callee-saved register was taken, and the loop index fell back to a short piece around the call.
+  The first-round keys barely moved; the re-split piece's store count decided it.
+- **`cmp mem, mem`**: the left operand is the one loaded (`mov r, [left]; cmp r, [right]`). `cmp [left], r` with
+  the right side loaded came only from a volatile read of the right operand.
+- A `self` local with a volatile cast for a call's `this` was not needed once the allocation around it was
+  right: plain `this` gives the original's reloads (in the preheader and at the loop top that the entry `jmp`
+  skips).
+
