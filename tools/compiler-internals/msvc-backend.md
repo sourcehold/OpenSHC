@@ -4656,3 +4656,94 @@ Two more forms from the same batch:
   right: plain `this` gives the original's reloads (in the preheader and at the loop top that the entry `jmp`
   skips).
 
+## A per-arm statement can also be what keeps `this` in a register (giveTribeMoveInstruction 0x005263A0)
+
+53.9 -> 100. The reverse of the executeDefaultCastleAIV lever. The original keeps `this` in memory at entry and
+in the second loop and reloads it; ours gave `this` edi for the whole function. First-round keys in ours:
+`this` 280, x1 230, y1 228, the target unit's offset 138, targetUnitID 79; the original needs offset > x1 > y1
+> targetUnitID > `this`. Almost all of `this`'s key came from `++this->ALG_ResultTileIndex` in every arm of the
+first loop's chain (each arm at weight 2). Deleting one such statement as a test took the ratio from 0.67 to
+0.97 in one step.
+
+- The fallback search behind a re-test: `if (store == 0) { ...; if (!found) { store = 1; ALG = 0; } }
+  if (store == 1) { find(N); ++ALG; }` in place of a call in the `!found` arm plus an `else if (store == 1)`
+  arm. Same instructions, two arms fewer: `this` 240 -> 92.
+- Two arms share one `++this->field` behind an inner if / else: `this` 92 -> -4.
+- `defensive || climbing` as one arm: an `||` arm is laid out behind the rest of the chain, so the chain's last
+  arm no longer falls into the join, and the join with everything up to the next unconditional jump moves behind
+  the first arm that jumps to it. Signature: `cmp a; jne L; cmp b; jne L` to one block right behind the first
+  arm.
+- A named local read once per arm (`delayIndex`) is one more candidate in the block in front of the arms;
+  removing it flipped a 4-point piece race in round two.
+- `int const previousState = unitState;` after the first test, used for a later one: `movsx edi, cx` and
+  `cmp edi, K` where a re-read of the short gives a 16-bit compare.
+
+When the original keeps `this` (or any long-lived value) in memory and reloads it, look for a per-arm statement
+on it that can be written once behind an inner if / else or a re-test; the late tail merge gives the same
+instructions either way.
+
+## Slot order through variable identity; one flag with a stack home; loop form (spawnQueuedReinforcementWaves 0x00527440)
+
+95.7 -> 100 with three plain changes.
+
+- **Two stack slots swapped with identical instructions.** On a small frame the heavier local gets the lower
+  address (`slot_probe.py` prints the weights). A variable reused for two unrelated purposes sums both weights:
+  `_unitType1Count` was also the siege loop's row offset (weight 13 against the tracker's 10). As its own
+  variable (`siegeRowOffset`) the count is lighter than the tracker and the slots are the original's. The
+  reverse case exists too: two of ours that are one variable in the original.
+- **`xor r, r; mov [slot], r` at entry, with memory use in one path and register use in another**, is one
+  variable held in a register piece with a stack home, not two flags (`anySpawned` for `siegeSpawned` +
+  `goodsSpawned`). Where it is initialised relative to its neighbours sets the order of the entry stores.
+- **A zero compare inside a loop taking another zero register than the code just in front of it**: try the other
+  loop form. As `do { } while` the zero's piece was split at the loop and the loop piece took ebx; as a `for`
+  (or `while`) it is the original's esi.
+
+## Lessons of the agent passes of 2026-12-22
+
+Twenty-seven functions were worked by one agent each in an afternoon; fifteen reached 100%, eight more moved
+above 96%. What made the difference, in the order it mattered:
+
+1. **Rank by structure, not by the raw score.** Count differences per mnemonic (`delta`) first, then mnemonic
+   similarity (`kind`), then instruction count and size, and only then registers. A register swap between two
+   values with the same instructions around them is noise from close or tied keys; a variant must never be
+   rejected for it. traceAndCommitPathPlan had been stuck because the structurally right variant scored lower
+   raw; ranked this way it went 64 -> 70 in one pass and showed exactly one open item.
+2. **Read the rows, not the ratio.** `quick_diff.py --sbs` with the register-anonymised filter turns a
+   thousand-line diff into a list of real defects with source lines: signedness, a `switch` against a compare,
+   a branch against `setcc`, a load in front of an operation, a call shared after an if / else, a missing call.
+   Count calls per callee on both sides.
+3. **The unit compile is not the last word.** It collapses jump targets and stack offsets. After the
+   instructions are equal: compare every branch's target instruction index (`branch_targets.py`; an identical
+   exit block has several copies), keep stack offsets (`-s`), and build. Three functions were "exact" in the unit
+   compile and 97-99% in reccmp for these two reasons.
+4. **Equal instructions with wrong scratch registers is the rotation**, and the cause sits in an earlier block
+   whose instructions are equal: a single-use named local where the original has a compare temporary (or the
+   reverse), a call not shared after an if / else, arms written in another order than the original's source.
+5. **Who gets a callee-saved register is arithmetic**: references x 2 x candidates in the block, minus the
+   candidates of every block crossed unused. The levers that came up again and again: a statement duplicated
+   into (or taken out of) every arm of a chain; three identical arms of two tests (two arms are merged before
+   allocation); a memory home through a dead address-taking; a store of a constant moved to where its piece
+   starts; a variable split in two or two merged into one.
+6. **The original's oddities are source forms, not compiler moods.** A load in front of a `sub` is a local used
+   twice. Plain stores between `cmp` and `jcc` are the head of both arms, or one initialisation of a memory-homed
+   local. A value stored to the stack just in front of a call in each arm is a second variable. Arms behind the
+   `ret` are a re-test behind the chain. A dead load is a getter whose result an identical-arms test consumed.
+7. **A structural gain can cost raw score** when it moves a long-lived value to another register
+   (setTileSystemMemoryLookupArrays, setConstructionGFXLayerBasedOnPlacementChecks). Keep the status line, add
+   the counted note, keep the old source in `status/best-raw`, and write down which key order the original
+   needs; that is the next task, not a reason to revert.
+
+How the work was organised (for the next session):
+
+- One agent per function, a shared brief file with the rules, the tools and the pattern list; every new rule
+  goes into the brief at once, so the next agent starts with it. Agents only compile variants in their own
+  scratch folder (unit quick diff and the cdb probes); they never build, commit or edit the repository.
+- The main session applies a variant, verifies it in one unit compile, carries it to a second worktree
+  (`match103`, same path length, detached at the branch head) for the full build and reccmp, and commits from
+  the first. Builds and agents then never write the same PDB.
+- An agent that is cut off leaves its variants on disk without its ranking: score every `.cpp` in its folder
+  (`recover.sh`: one structural line per variant) before anything else, and ask it for a hand-over when it
+  can be resumed.
+- A header type that the listing contradicts is reported with the evidence and measured with a local
+  workaround; the main session changes the header in a commit of its own.
+

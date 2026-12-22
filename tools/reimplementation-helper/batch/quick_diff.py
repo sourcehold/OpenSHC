@@ -295,7 +295,7 @@ def ours(f, cls, name):
             l = re.sub(r'\[([^\]]*)\]', lambda m: '[' + re.sub(r'(?<=\w)([+-])(?=\w)', r' \1 ', m.group(1)) + ']', l)
             l = re.sub(r'ptr \[G\]', 'ptr [G]', l)
             l = re.sub(r'(dword|word|byte) ptr G\b', r'\1 ptr [G]', l)
-            l = re.sub(r'^imul (\w+), (0x[0-9a-f]+|-?\d+)$', r'imul \1, \1, \2', l)
+            l = re.sub(r'^imul (\w+), (-?0x[0-9a-f]+|-?\d+)$', r'imul \1, \1, \2', l)
             l = re.sub(r'^lea (\w+), dword ptr ', r'lea \1, ', l)
         res.append(l.strip())
         our_lines.append(line)
