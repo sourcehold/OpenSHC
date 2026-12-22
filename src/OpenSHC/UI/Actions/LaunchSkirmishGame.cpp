@@ -188,12 +188,6 @@ namespace UI {
         SEC_RNG.seedAndFillRandomNumberTable();
         DAT_GameSynchronyState.skirmishPoints = skirmishPoints;
         DAT_GameState.mapAndTime.skirmishFogOfWar = fogOfWar;
-        for (int i = 0; i < countof(savedTeams); ++i) {
-            DAT_GameState.mapAndTime.playerTeams[i] = savedTeams[i];
-            DAT_GameState.mapAndTime.playerGroupArray[i] = savedGroups[i];
-            DAT_GameSynchronyState.currentAIArray[i] = savedAIs[i];
-            DAT_GameCore.selectedLordTypes[i] = savedLordTypes[i];
-        }
         DAT_GameCore.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
         DAT_GameCore.xbowProducible_logic = TRUE;
         DAT_GameCore.pikeProducible_logic = TRUE;
@@ -205,10 +199,19 @@ namespace UI {
         DAT_GameState.mapAndTime.isLadyEnabled = 0;
         DAT_GameState.mapAndTime.difficulty = 1;
         DAT_GameSynchronyState.skirmishTroopsCostGold = 1;
+        for (int i = 0; i < countof(savedTeams); ++i) {
+            DAT_GameState.mapAndTime.playerTeams[i] = savedTeams[i];
+            DAT_GameState.mapAndTime.playerGroupArray[i] = savedGroups[i];
+            DAT_GameSynchronyState.currentAIArray[i] = savedAIs[i];
+            DAT_GameCore.selectedLordTypes[i] = savedLordTypes[i];
+        }
         DAT_GameCore.missionNumber1to20 = DAT_GameSynchronyState.skirmishTechLevel + 22;
-        if (DAT_GameSynchronyState.skirmishTechLevel == 2) {
+        // a switch for the original's `sub eax, 2`
+        switch (DAT_GameSynchronyState.skirmishTechLevel) {
+        case 2:
             DAT_GameCore.swordProducible_logic = FALSE;
             DAT_GameCore.pikeProducible_logic = FALSE;
+            break;
         }
 
         // the map's keeps are removed and their positions kept for the players
@@ -245,9 +248,11 @@ namespace UI {
             }
         }
         if (playerCount < keepCount) {
-            for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
-                if (DAT_GameSynchronyState.playerPositionsArray[playerID - 1] < 0 && keepPositions[playerID].x != -1) {
-                    DAT_GameState.destroyPlayerCompletely(playerID);
+            // counted from 0 with the player as i + 1: MSVC then walks a pointer through keepPositions, as the
+            // original does
+            for (int i = 0; i < countof(DAT_GameState.mapAndTime.playerTeams) - 1; ++i) {
+                if (DAT_GameSynchronyState.playerPositionsArray[i] < 0 && keepPositions[i + 1].x != -1) {
+                    DAT_GameState.destroyPlayerCompletely(i + 1);
                 }
             }
         }

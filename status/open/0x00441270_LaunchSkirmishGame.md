@@ -1,11 +1,11 @@
 # LaunchSkirmishGame (0x00441270)
 
-- Score: **80.9%**
+- Score: **84.1%**
 - Source: `src/OpenSHC/UI/Actions/LaunchSkirmishGame.cpp`
 
 ## Status line
 
-Frame equal (map file name buffer of 1008 bytes at the original's offset); the menu view switch as two calls, the tech level test as <= 2, the AIV keep fallback after the AIV arm, the saves in the original's order; one player counter for all loops; match-driven: the trail type's restore and the bar level store in identical arms of an arbitrary test (the constant 1 then holds ebx up to the keep loop and the trail type is on the stack, as in the original; in the keep loop the player pointer gets ebx and y edi). Left: the keep loop's player pointer is based on the skirmish points field (original: on the AIV id, 0x60 further), the 1 written as immediates in the human keep arm (original: via ecx), the save and restore blocks' load / store order, and the loops after the keep loop
+Frame equal (map file name buffer of 1008 bytes at the original's offset); the menu view switch as two calls, the tech level test as <= 2, the AIV keep fallback after the AIV arm, the saves in the original's order; one player counter for all loops; match-driven: the trail type's restore and the bar level store in identical arms of an arbitrary test (the constant 1 then holds ebx up to the keep loop and the trail type is on the stack, as in the original; in the keep loop the player pointer gets ebx and y edi).; the constant stores in front of the restore loop, the tech level as a switch, the destroy loop counted from 0 (walking pointer). Left: the keep loop's player pointer is based on the skirmish points field (original: on the AIV id, 0x60 further), the 1 written as immediates in the human keep arm (original: via ecx), operand order in the AIV arm, and register choices in the troop and gold loops after the keep loop
 
 ## Reproduce
 
@@ -79,4 +79,16 @@ What the full `color_probe.py` trace showed, and what was done about it:
 2. Human keep arm: the original has `xor ecx, ecx` / `mov ecx, 1` and stores through ecx; ours stores 0 through
    edx and writes 1 as immediates.
 3. The loops after the keep loop (original instruction 690 onwards) and the AIV arm's operand order.
+
+## Third pass (2026-12-22: 80.9 -> 84.1; kind 0.9853, delta 5)
+
+- The eleven constant stores (`gameMode_2 = 3` ... `skirmishTroopsCostGold = 1`) in front of the loop that
+  restores the saved arrays: the scheduler then emits them after the sixth iteration's stores, as in the
+  original (written after the loop they came last).
+- `switch (skirmishTechLevel) { case 2: ... }` gives `sub eax, 2; jne` where `== 2` gives `cmp`.
+- The loop that destroys players without a position, counted from 0 with `i + 1` as the player: the original
+  walks a pointer through keepPositions there (`lea edi, [esp+0xd8]`, `add edi, 8`) and compares with an
+  immediate -1; with the player number as the loop variable ours indexed `[esp+esi*8]` and kept -1 in edx.
+  Three more `lea` of the original are still missing (structural line: `lea 21/18`); look for other loops that
+  the original counts from 0.
 
