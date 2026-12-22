@@ -65,3 +65,35 @@ The agent ran out of usage before reporting; its 20 variants were scored afterwa
 source (delta 0, kind 0.9709, ratio 0.9385). `z5.cpp` has ratio 0.9952 in the unit compile but one `movsx` too
 many (delta 1) and measured 92.9 against 93.2 in the build; it shows that the register tie of the status line
 can be broken, at the cost of that conversion.
+
+## The agent's findings after it was resumed (2026-12-22, source unchanged: 93.2%, delta 0, three hunks)
+
+**Where the tie sits.** In the ballista / fire ballista call the original loads targetZ into edx and targetY
+into ecx; ours starts with ecx, and everything else follows, including which arm the late tail merge cuts. In
+ours (`color_probe.py --uses-full`) the row index of that block is a rotating temporary and always gets edx
+(eax holds unitID, ecx `this`); targetZ comes right after it and gets ecx, since `this` is dead after the `lea`.
+The original's argument sequence is, register for register, the horse archer arm's sequence minus its first
+temporary: the original consumed one rotation step between the index and targetZ that left no instruction.
+
+The rotation runs forward in tuple order (checked on the boiling oil block: edx, eax, ecx). Because the index
+temporary sits right in front of the disputed one with a single scratch register free, it resets the rotation:
+the source order of the arms cannot move this tie, only a step between the two can.
+
+Closest forms, neither taken (both have one instruction more, and the first changes the logic):
+
+- the last argument as `shootTargetedUnit`: ratio 0.9952, one hunk; the extra `movsx` takes ecx and the rest of
+  the arm is the original's (evidence only).
+- three identical arms behind a memory-memory test (`uid == targetUID`) and a second test: every register and
+  the tail merge are the original's and both `cmp` are deleted after the late merge, but the first test's load
+  stays as a dead `mov ecx, [esi+0x6ac]` (scratch `ag_shoot/x1.cpp`, ratio 0.9984).
+
+No effect or worse: single-use named locals in the oil and the ballista arm; the call in two identical arms;
+ballista and fire ballista as separate arms (the constant is propagated into each); three arms with
+`cmp mem, imm` tests (nothing stays, no rotation step); a named `z` local in front of the arms (forwarded);
+tests on the parameter itself (the arms no longer merge); tests through the global unit (the index becomes a
+candidate and takes eax).
+
+Not done: comparing the `FOLD` / `FV` lines between variants, and named locals in the other arms.
+
+Open: a form that consumes one rotation step between the index and targetZ without leaving an instruction.
+All variants: `ag_shoot/mk.py`, `run.sh`, `findings.txt` in the scratch folder.

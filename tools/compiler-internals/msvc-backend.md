@@ -4777,3 +4777,16 @@ declaration count". What moves is this:
   original's load order. Named locals in seven spellings, the dead early initialisation among them, did not
   move it.
 
+## A rotation step that leaves no instruction is still missing a source form (shootProjectile 0x00532700)
+
+Open case, recorded so that it is not rediscovered. One call's argument loads start one rotation step late
+against the original. What was measured about steps:
+
+- A memory-memory compare in front of **three** identical arms gives one rotation step; after the late merge
+  the `cmp` is deleted but its load stays as a dead `mov`. With two arms both the `mov` and the `cmp` stay. With
+  `cmp mem, imm` tests in three arms nothing stays and there is no step.
+- A temporary in the same block right in front of the disputed one, with only one scratch register free, resets
+  the rotation: the source order of the arms then cannot move it.
+- Equality tests on a parameter propagate the constant into the arm and stop the arms from merging; tests
+  through a global array element turn the row index into a candidate.
+
