@@ -97,3 +97,35 @@ Not done: comparing the `FOLD` / `FV` lines between variants, and named locals i
 
 Open: a form that consumes one rotation step between the index and targetZ without leaving an instruction.
 All variants: `ag_shoot/mk.py`, `run.sh`, `findings.txt` in the scratch folder.
+
+## c2 debugging of the tie (2026-12-22, source unchanged)
+
+`RegAssign` (c2.dll 0x10bda7c0) was decoded and traced with the new `regassign_probe.py`; the tuple stream after
+allocation comes from `tuple_dump.py --at update --lines`. What is now certain:
+
+- Tuple order of the ballista block: `mov eax, unitID; mov t664, eax; imul t664; lea esi, [t664 + ecx]; push 0;
+  push edi; mov tZ, targetZUnk; push tZ; mov tY, targetY; push tY; ...`. The three target loads are temporaries
+  made when `push [mem]` is split; they are not colouring candidates.
+- The index t664 prefers eax (the source of its copy), eax is busy, so it goes through the rotation and takes edx
+  whatever state the rotation arrives in (eax and ecx are busy), and leaves the pointer at eax. tZ then skips
+  eax and takes ecx. So for tZ to get edx, **ecx must be refused between the `lea` and tZ and free again at tY**:
+  the only tuples there are `push 0` and `push edi`.
+- The other reading, the index as a colouring candidate in edx with the rotation still at edx from the oil arm,
+  does not hold up: when the index is a candidate (tests through the global unit array, as in the trebuchet arm)
+  it outranks the unit ID and takes eax.
+
+Tried on top of the agent's variants, all in the scratch folder `me_shoot` (`mk2.py`):
+
+- last argument forms that are zero only through an earlier test (`projectileType == ET_TREBUCHET`, the same in a
+  `?:`, `_offsetX & _offsetY`, `unitID == unitID ? 0 : x`): all folded before allocation, identical to the base.
+  `projectileType == ET_BOILING_OIL ? 1 : 0` is not folded (three instructions more) and gives the original's
+  registers, the third form that confirms the place.
+- a named row offset `unitID * sizeof(Unit)`: becomes one common subexpression for the whole function, every arm
+  changes (237 instructions).
+- memory-memory tests on `targetY` / `targetZUnk` in front of three identical arms: the parameter becomes a
+  candidate and the arms no longer merge (300 to 337 instructions).
+
+Open: what refuses ecx to the targetZUnk temporary without an instruction. Candidates not yet examined: an entry
+for that temporary in `_BvConflicts[ecx]` (`RegBuildConflict` 0x10bdb270 / `RegBuildGlobalConflict` 0x10bdba20
+decide it; dump the conflict set of ecx for the block in x1 against the base), and a piece of the constant 0
+that is coloured ecx but written as immediates.

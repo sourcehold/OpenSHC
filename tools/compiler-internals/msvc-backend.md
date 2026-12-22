@@ -4790,3 +4790,33 @@ against the original. What was measured about steps:
 - Equality tests on a parameter propagate the constant into the arm and stop the arms from merging; tests
   through a global array element turn the row index into a candidate.
 
+## RegAssign decoded: preference, then rotation, then first free (c2.dll 0x10bda7c0, regasg.c)
+
+The "rotation" of the sections above is `RegAssign`, called for every block-local temporary from
+`RegAssignDsts` (0x10bda5c0) while `RegSimpleAssignBody` walks the tuples in order. `regassign_probe.py` prints
+one line per call: source line, temporary, opcode, preferred register, where the rotation pointer stands, the
+register taken and by which path.
+
+1. **Preference.** The temporary's record holds a preferred register at +0x30. It is preset for some temporaries
+   (the copy of a register candidate prefers that candidate's register); when empty, RegAssign fills it for a
+   copy-like tuple whose source is a register and for opcode 0x12 with a plain `[base]` operand. If that register
+   is free and not in the temporary's conflict set the temporary takes it and **the rotation does not move**.
+   This is the mechanism behind "a copy lands in the register it was copied from".
+2. **Rotation.** `_NextIntPos` (0x10d0f854) points into `_IntPhysRegs`. The search starts at the pointer, runs over
+   eax, ecx, edx with wrap-around, takes the first register that is free (`_RegMap`) and not in
+   `_BvConflicts[reg]` for this temporary, and sets the pointer to the entry behind the one taken. RegAssign is
+   the only caller of `CmdSetNextPos`, so the state is carried from block to block in tuple order.
+3. Then the first free register in list order (pointer untouched), then a spill.
+
+Consequences that were measured on shootProjectile:
+
+- **A temporary that has only one register to go to resets the rotation.** With eax and ecx busy, the temporary
+  takes edx from any starting state and leaves the pointer at eax. Whatever earlier blocks did is erased there, so
+  the source order of earlier arms cannot move anything behind such a temporary.
+- **`push [mem]` is split into `mov t, [mem]; push t` during allocation** (temporaries with the highest numbers);
+  stack-homed parameters pushed once are these temporaries, not colouring candidates, and each takes one rotation
+  step. The loads are hoisted over earlier pushes by the scheduler afterwards: read the order in
+  `tuple_dump.py --at update`, not in the listing.
+- An explicit multiply for an array row (`unitID * sizeof(Unit)`) is one common subexpression for the whole
+  function where the subscripts were separate per arm; do not use it to name an index.
+
