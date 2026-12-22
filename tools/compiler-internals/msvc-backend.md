@@ -4747,3 +4747,33 @@ How the work was organised (for the next session):
 - A header type that the listing contradicts is reported with the evidence and measured with a local
   workaround; the main session changes the header in a commit of its own.
 
+## The fold order in FoldTooCheapDefs decides which constant pieces exist; epilogue pops as successors (processEntityDamageToUnit 0x00531920)
+
+96.3 -> 100. The function was the case the old status line called "one side of a tie that moves with the
+declaration count". What moves is this:
+
+- **Fold order.** `FoldTooCheapDefs` walks the candidates in number order and folds cheap definitions (`lea` of
+  an address) into their uses. When the inner `lea` candidates have higher numbers than the outer address
+  candidates (`&unitType`, `&health`), all of them fold. When the inner ones fold first, the outer ones get the
+  never-fold bit (f5 = 5 in the `FV` lines of `color_probe.py`) and stay candidates through `Spillcosts`. That
+  shifts every key, gives one re-split round fewer (9 against 10), and the zero is cut into other pieces: in
+  the wrong cut one piece covers a compare block it should not and the other loses a store, so its benefit is
+  0 and it is written as immediates.
+- Candidate numbers are a permutation that moves with the set of locals in the function. One named local more
+  or less flips the fold order; here `int const _attackerOwner = entity.owner;` passed to a call changes no
+  instruction by itself and restores the two zero pieces. `typedef` padding behind the includes does nothing
+  for it. When constant pieces flip with unrelated locals, compare the `FOLD` lists of two variants first.
+  The form is fragile: a later added or removed local can flip it again.
+- **A store scheduled on the wrong side of a neighbour just in front of an epilogue.** `sched_probe.py` showed
+  the scheduler ranking by height plus successor count: a store through esi / edi had 8 successors against 6
+  for the `movsx` beside it, two of them the epilogue's `pop edi` and `pop esi` in the same block. Written as
+  `if (cond) { rest of the arm } return FALSE;` in place of `if (!cond) return FALSE;`, there is a label in
+  front of the epilogue, the pops are no successors, and the `movsx` goes first. The early exit then also
+  lands on the arm's own epilogue copy.
+- A count read through a named index local in each test of a chain (`playerDataArray[_unitOwner].healerCount`
+  three times, no local for the count) puts index and count in the same register (ecx), as the original has
+  them.
+- Height tests written on the fields (`terrain + building > entity.height`), no locals: the only form with the
+  original's load order. Named locals in seven spellings, the dead early initialisation among them, did not
+  move it.
+
