@@ -48879,7 +48879,7 @@ SHC_3BB0A8C1_0x0052A640 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052A700 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052A7D0 | 92.4% | Counts and kinds equal (308 instructions). The slot is indexed in each expression, and the unit to attack is a second variable that keeps its copy through a volatile read (the original reloads the id and stores it again). Left: registers; the agent that found this form was cut off before reporting, its variants are scored in the open note
+SHC_3BB0A8C1_0x0052A7D0 | 92.8% | Counts, kinds, stack slots and every branch target equal (308 instructions). The ring slot is indexed by its expression at each use, the unit to attack is a second variable kept by a volatile read, and the two paths that end without the scatter-move check return there, as the original does. Left: registers in the scan loop (the slot address is in ebx in the original, ecx in ours) and one rotation step in the first idle loop
 
 SHC_3BB0A8C1_0x0052ACB4 | 0.0% | Pending
 

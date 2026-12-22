@@ -26,7 +26,7 @@ for l in lines[start + 1:end]:
     l = l.split(';')[0].rstrip()
     if not l.strip():
         continue
-    m = re.match(r'^(\$\w+@\w+):', l)
+    m = re.match(r'^(\$[\w$@]+):', l)
     if m:
         pend.append(m.group(1))
         continue

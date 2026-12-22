@@ -1,11 +1,11 @@
 # updateTribeCombatStanceBehavior (0x0052A7D0)
 
-- Score: **92.4%**
+- Score: **92.8%**
 - Source: `src/OpenSHC/Map/Units/TribesState/updateTribeCombatStanceBehavior.cpp`
 
 ## Status line
 
-Counts and kinds equal (308 instructions). The slot is indexed in each expression, and the unit to attack is a second variable that keeps its copy through a volatile read (the original reloads the id and stores it again). Left: registers; the agent that found this form was cut off before reporting, its variants are scored in the open note
+Counts, kinds, stack slots and every branch target equal (308 instructions). The ring slot is indexed by its expression at each use, the unit to attack is a second variable kept by a volatile read, and the two paths that end without the scatter-move check return there, as the original does. Left: registers in the scan loop (the slot address is in ebx in the original, ecx in ours) and one rotation step in the first idle loop
 
 ## Reproduce
 
@@ -56,3 +56,37 @@ with it; the comment in the source is the agent's. Ranking of the best (unit com
 | n4, n5 | 0.8590 | 0.9854 | 3 |
 
 Left: registers only (ratio 0.91). The old best-raw copy is removed (this form scores above it).
+
+## The agent's findings after it was resumed (2026-12-22: 92.4 -> 92.8)
+
+**Two returns, a behaviour fix.** The `je` after `allUnitsReachedTheirDestination` and the `jl` of
+`aggressiveStanceCounter < 60` land on `pop edi` in the original: it returns on those two paths without the
+`pendingScatterMove` test. Ours fell into that test. `else { return; }` on `if (arrived)` and on
+`if (*counter >= TCST_AGGRESSIVE_CHECK_TICKS)`. All 61 branch targets are now the original's
+(`branch_targets.py`); these were the two rows this note used to attribute to the scan loop.
+
+**What made the n10 form:**
+
+1. The ring slot indexed by the expression at each use, no `index` local (delta 4 -> 2). The original hoists
+   only `tribeID * 0x19a`, reloads it at the loop head and keeps 0x1fc as a displacement
+   (`movsx eax, [edi+ecx*2+0x1fc]; lea ebx, [edi+ecx*2+0x1fc]`). A named index local pulls the field offset into
+   the hoisted invariant (`tribeID * 0x19a + 0xfe`); the expression written out at the three uses leaves it as
+   a displacement. No effect: a named slot pointer, `[(uint)index]`, a dedicated `ringIndex` local.
+2. The unit to attack is a second variable (delta 2 -> 0). The original has a load and a store of the same slot
+   in front of the idle check with eax live on the `jle` edge: a second variable packed into the dying first
+   one's slot. A plain copy is removed by copy propagation, also at the head of both arms; the volatile read
+   keeps it. Ruled out: re-reading the slot by expression (recomputes the `idiv`, delta 8), through a slot
+   pointer (delta 5), sharing the scan variable with the idle loop's (delta 3-5), dead address-taking (frame
+   0x14), the attack call written twice (not merged, delta 12).
+
+## Still open
+
+1. Scan loop: the slot address is `lea ebx` in the original, `lea ecx` in ours (candidate key 52, coloured ecx
+   in round one); everything else in the loop follows. The original needs ecx taken by an interfering candidate
+   served earlier. No effect: the `= 0` store duplicated into two or five else-arms; the sum order.
+2. First idle loop: one rotation step off. Assigning `unitID2` first and `index` second fixes it (ratio 0.9383,
+   four hunks) but puts the two `sub` in the other order (kind 0.9968): the cause is the number of temporaries
+   in the distance block.
+3. `cmp word [esi+0x5c], 0` against `cmp ..., bx` in the second idle check (one byte). `index = 0;` moved in
+   front of `if (tribeSize > 0)` gives the immediate but swaps ebx and ebp through the function (ratio 0.78):
+   the first idle loop's index is then served with a 600 charge on ebp whose origin is not resolved.
