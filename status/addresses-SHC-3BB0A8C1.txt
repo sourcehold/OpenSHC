@@ -46973,7 +46973,7 @@ SHC_3BB0A8C1_0x005270F0 | 98.3% | Asm differs: this lives in a stack slot and is
 
 SHC_3BB0A8C1_0x00527330 | 100.0% | Matches with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 61.4, status was 88.0%); Asm differs (counted: 61.4 since the `<= 0` state test and the late _tribeUnitIndex, structurally closer: kind 0.9756 -> 1.0000, delta 4 -> 0; the 88.0% source is kept in status/best-raw); left: instruction for instruction the original, but this, _tribeID and _tribeUnitIndex rotate (original esi/edi/ebx, ours edi/ebx/esi): their keys are 93/84/112 where the original needs this > _tribeID > _tribeUnitIndex
 
-SHC_3BB0A8C1_0x00527440 | 95.7% | structure matches; prologue push order and the solitary flag cleared from esi where the original uses ebx (zero-constant register split)
+SHC_3BB0A8C1_0x00527440 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005275A0 | 0.0% | Pending
 
