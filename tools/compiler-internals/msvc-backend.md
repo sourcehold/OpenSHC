@@ -4700,7 +4700,7 @@ instructions either way.
 
 ## Lessons of the agent passes of 2026-12-22
 
-Twenty-seven functions were worked by one agent each in an afternoon; fifteen reached 100%, eight more moved
+Twenty-eight functions were worked by one agent each in an afternoon; thirteen reached 100%, five more moved
 above 96%. What made the difference, in the order it mattered:
 
 1. **Rank by structure, not by the raw score.** Count differences per mnemonic (`delta`) first, then mnemonic
