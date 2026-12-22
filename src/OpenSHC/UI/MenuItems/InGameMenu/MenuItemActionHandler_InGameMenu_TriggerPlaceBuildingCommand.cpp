@@ -361,8 +361,16 @@ namespace UI {
                         // first frame of the flag's animation and its image offset in pixels
                         switch (DAT_TileMapState.currentMapperCommand) {
                         case M_MAPPER_FLAG_TYPE0:
-                            offsetX = 15;
-                            first = 9;
+                            // The same two stores in both arms of an arbitrary test, merged again by MSVC after the
+                            // stack slots are laid out: `first` needs one reference more than `second` to get the
+                            // original's slot ([esp+0x10], with the never-assigned locals next to `second`).
+                            if (DAT_GameSynchronyState.syncStatus > 4) {
+                                offsetX = 15;
+                                first = 9;
+                            } else {
+                                offsetX = 15;
+                                first = 9;
+                            }
                             offsetY = 7;
                             break;
                         case M_MAPPER_FLAG_TYPE1:
@@ -928,28 +936,30 @@ namespace UI {
                     int offsetX = 0;
                     int offsetY = 0;
                     int x = DAT_TileMapState.DAT_ClickedTileX;
+                    // x before the image offset in every arm: the three locals tie for a register and MSVC serves
+                    // the one it met last in an arm first
                     switch (DAT_TileMapState.mapOrientation) {
                     case Map::Enums::MO_NORTH:
-                        offsetX = 13;
                         ++x;
+                        offsetX = 13;
                         ++y;
                         offsetY = 2;
                         break;
                     case Map::Enums::MO_SOUTH:
-                        offsetX = 13;
                         --x;
+                        offsetX = 13;
                         --y;
                         offsetY = -30;
                         break;
                     case Map::Enums::MO_EAST:
-                        offsetX = 45;
                         --x;
+                        offsetX = 45;
                         ++y;
                         offsetY = -14;
                         break;
                     case Map::Enums::MO_WEST:
-                        offsetX = -19;
                         ++x;
+                        offsetX = -19;
                         --y;
                         offsetY = -12;
                         break;
