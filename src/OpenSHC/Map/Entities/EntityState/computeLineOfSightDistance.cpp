@@ -31,7 +31,8 @@ namespace Map {
             int curX = x;
             int const startTile = DAT_ViewportRenderState.translationMatrix[y / 8].addXgetTile + x / 8;
             if (DAT_TileMapState.LogicLayer[startTile] & LogicHelpers::L_KEEP_NON_MANOR_HOUSE) {
-                height += 10;
+                // the original adds in the parameter's slot; a plain += keeps height in a register here
+                *(int volatile*)&height += 10;
             }
             if (DAT_TileMapState.BuildingLayer[startTile] != 0) {
                 building = DAT_TileMapState.BuildingLayer[startTile];
