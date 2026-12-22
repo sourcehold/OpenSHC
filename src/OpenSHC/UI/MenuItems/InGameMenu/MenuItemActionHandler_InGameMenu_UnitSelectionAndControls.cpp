@@ -301,6 +301,12 @@ namespace UI {
                 // bool, not BOOLEnum: the original keeps both in bytes
                 bool outOfRange = false;
                 bool rangeChecked = false;
+                // outOfRange has its address taken in code that is never run: it then lives in memory only (stores of
+                // immediates, compares against memory), as the original has it
+                if (false) {
+                    void keepInMemory(bool* value);
+                    keepInMemory(&outOfRange);
+                }
                 if (DAT_TileMapState.activeTacticalPower == 6
                     && (DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
                         & L_WALL_OR_GATEHOUSE)) {
@@ -1328,7 +1334,7 @@ namespace UI {
                                             if (!attackRange) {
                                                 id = DAT_UnitsState.selectionHasNoRangedUnits();
                                                 // -1 or 2916, the mask explained above
-                                                id = (-(uint)(id) & 0xfffff49b) + 2916;
+                                                id = id ? -1 : 2916;
                                             }
                                         } else {
                                             id = -1;
@@ -1739,6 +1745,11 @@ namespace UI {
                             } else {
                             issueCommand:
                                 BOOLEnum setRallying = FALSE;
+                                // the same for setRallying: the original reloads it from the stack before each exit call
+                                if (false) {
+                                    void keepInMemory(BOOLEnum* value);
+                                    keepInMemory(&setRallying);
+                                }
                                 DAT_MouseState.resetMouseCursorState();
                                 switch (DAT_UnitsState.unitControlMode) {
                                 case 1:
