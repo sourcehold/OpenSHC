@@ -422,8 +422,8 @@ namespace UI {
                                 DAT_TileMapState.DAT_ClickedTileY, DE::SHCDE::FX_SMALL_FLAG);
                             break;
                         case M_MAPPER_FLAG_TYPE1:
-                            entityType = Map::Entities::ET_FLAG_4;
                             offsetX = DAT_TileMapState.DAT_ClickedTileX * 8;
+                            entityType = Map::Entities::ET_FLAG_4;
                             offsetY = DAT_TileMapState.DAT_ClickedTileY * 8;
                             DAT_SFXState.playSFXAtLocation(DAT_TileMapState.DAT_ClickedTileX,
                                 DAT_TileMapState.DAT_ClickedTileY, DE::SHCDE::FX_LARGE_FLAG);

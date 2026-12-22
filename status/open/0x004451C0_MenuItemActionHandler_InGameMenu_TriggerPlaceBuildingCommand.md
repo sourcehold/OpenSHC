@@ -1,11 +1,11 @@
 # MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand (0x004451C0)
 
-- Score: **97.8%**
+- Score: **99.6%**
 - Source: `src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand.cpp`
 
 ## Status line
 
-Rebuilt block by block from the listing; size-exact. Match-driven forms: the click coordinates read in both arms of the scrolling test (the original's early save of ebp and edi), locals for the placement tile used by the first check only, the clicked Y in a local read before the pitch ditch test and again at the tile, a volatile store of the last drag tile, the scribe arms of the final switch as separate case groups (tools/compiler-internals/switch_split.py), the flag arm entered by goto inside the scope of the brazier's cost pair so that the heads arm stays outside it (shared stack slots and the tail call), the moat command as an else-if chain with one call. Left: the two slots of the cost pair swapped ([esp+0x10]/[esp+0x14]), ecx/edx swapped between x and offsetX in the tent preview, the clicked Y loaded before the pitch ditch test (original: on the edge that skips the tile), mov esi, 0xb one instruction early in the large flag arm
+Rebuilt block by block from the listing; size-exact. Match-driven forms: the click coordinates read in both arms of the scrolling test (the original's early save of ebp and edi), locals for the placement tile used by the first check only, the clicked Y in a local read before the pitch ditch test and again at the tile, a volatile store of the last drag tile, the scribe arms of the final switch as separate case groups (tools/compiler-internals/switch_split.py), the flag arm entered by goto inside the scope of the brazier's cost pair so that the heads arm stays outside it (shared stack slots and the tail call), the moat command as an else-if chain with one call., one reference more to the flag's frame local through identical arms (stack slot order), x before the image offset in the tent arms (register tie). Left: one instruction's position. The clicked Y is loaded before the pitch ditch test; the original loads it on the edge that skips the tile (0x445e6a), which is the allocator's own enter-load of the global there (see the note in status/open)
 
 ## Reproduce
 
@@ -64,15 +64,44 @@ Scratch probes used (not in the repository, each about 20 lines on `slot_probe.r
 0x10c5cef0 / 0x10b2d31c / 0x10c5d7f0 for the tail call, `tuple_dump.py --at final,preencode --lines` for the
 head merge, `color_probe.py` (full trace) for the two extra register pieces.
 
+## Third pass (2026-12-22: 97.8 -> 99.6)
+
+- **Slots of the cost pair.** `slot_probe.py`: second had weight 8, first 7; the heavier one is the list head and
+  the never-stored locals join the *other* colour. One reference more to `first` gives the original's layout
+  (first at [esp+0x10], offsets and entity type reading [esp+0x14]). Done with the two stores `offsetX = 15;
+  first = 9;` in both arms of `if (DAT_GameSynchronyState.syncStatus > 4)`: merged again after the slots are laid
+  out. The tested global must not be used nearby (`currentPlayerSlotID` is an argument two statements later and
+  changed three loads). Arms with one store are merged before the count; `offsetY` in the arms changes the code.
+- **Tent preview.** The three locals tie at key 67 and are served by descending candidate id; the ids follow the
+  reverse of the order in which the arm's statements mention them. `++x` before `offsetX = ...` in every arm gives
+  x ecx and offsetX edx. Names and declaration order do not matter.
+- `entityType` after the first offset in the TYPE1 arm: `mov esi, 0xb` where the original has it.
+
 ## Still open
 
-1. **Slots of the cost pair.** Original: first at [esp+0x10], second at [esp+0x14], and the uninitialised
-   reads (offsets, entity type) come from second's slot. Ours: the other way round. `slot_probe.py` shows second
-   with weight 8 and first with 7, and first sharing a colour with the three never-stored locals (colour weight
-   10 against 8). Declaration order changes nothing. A separate `height` local in the flag arm makes the frame
-   12. Next: find which of the two the original references once more (a store merged away later counts).
-2. **Tent preview:** x in edx and offsetX in ecx, the original has them the other way round. Keys are tied at 67
-   (`color_probe.py`: offsetX id 3d8, x id 3d7, offsetY id 3d5); declaration order does not change the ids.
-3. **Clicked Y** is loaded before `cmp [leftClickState]` in ours; the original loads it on the edge that skips
-   the tile (0x445e6a). Same instruction count.
-4. `mov esi, 0xb` in the TYPE1 arm of the flag's second switch sits after `lea edi` in the original (scheduler).
+**The clicked Y on the edge that skips the tile (0x445e6a).** Ours loads Y before `cmp [leftClickState]`
+(`int y = Y;` before the test, `y = Y;` again at the tile): same instruction count, one instruction elsewhere.
+
+What the original is, from the traces (`color_probe.py`, with `OPENSHC_USES_NTH=3 ... --uses-full --uses-stage
+8` for the third split round): no local at all. The reads of `DAT_ClickedTileY` at the tile, in the preview call
+and in the tent are one register piece of the global's web, in eax, with the allocator's enter-loads at the tile
+block and in the airlock blocks on the three false edges of the pitch ditch test (two airlocks with the same
+content, merged late: the block at 0x445e6a).
+
+Why ours does not build that piece (variant without the local, `status` text above calls it the plain form):
+
+1. The web (key 58) loses round one, is split, and the piece with the three uses appears only in the third
+   round (candidate b3: enter-loads at the two entries of the tile block and in the two airlocks, uses `lea`,
+   `push`, copy to the tent's y). Its only legal register by then is eax.
+2. In round two the last-drag-tile web was split too and its piece in the tile block (`cmp x, tile; cmp x, 0`)
+   took eax, the cheapest. So b3 finds eax taken and is deferred (benefit 0). The original has that compare in
+   ecx and the `lea` index in ecx: there the Y piece was coloured first.
+3. So the order of the split rounds differs: in the original the Y piece exists one round earlier, or the
+   drag-tile piece one round later.
+
+Tried, all with the pieces of `buildingPlacementFail` (edx) and the drag tile (ecx) appearing as soon as an
+`else` block or any explicit second read exists on those edges (their webs lose an enter-load, benefit 0 -> 2):
+`else { y = Y; }`, the inverted `if`, a `goto` past the read at the top of the preview block, `place` as a goto,
+volatile reads of the two globals (worse). Next idea: give the drag-tile compare a reason to avoid eax in round
+two (something live in eax across the tile block), or find why the Y web's first split leaves the enter-load
+after the bottom-left text call (line 885 of the round-two piece) inside the piece.

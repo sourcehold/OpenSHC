@@ -10,7 +10,8 @@ usage: color_probe.py FILE.cpp --name FUNC [--shift N] [--watch ID] [--spill] [-
 --postspill adds the register counters at CmdPostspill, right after global allocation: a register
 that holds only a constant keeps it only with a counter (the constant's benefit) of 3 or more
 (msvc-backend.md, "A register that holds only a constant"). Printed last as one POSTSPILL summary.
---uses-stage N takes the snapshot at checkpoint N instead of 4 (1: before FoldTooCheapDefs folds
+--uses-stage N takes the snapshot at checkpoint N instead of 4 (the OPENSHC_USES_NTH-th time it is reached, default
+the first: the re-split rounds pass stages 7 and 8 once per round) (1: before FoldTooCheapDefs folds
 cheap definitions such as `this + offset` into their uses; keys are only final from 4 on).
 
 Built to explain why one function compiles differently when only the TU's symbol count changes
@@ -106,7 +107,8 @@ def breakpoints(dump_path, watch, spill=False, uses=None, uses_stage=4, postspil
         up = str(uses).replace('\\', '/')
         a, n = STAGES[uses_stage]
         bps[uses_stage] = (a, '"r $t9=0n%d; .printf ' % n + EQ + 'CK %d cls=%%x' % n + NL + EQ + ', @ebx; $$><' + dp +
-                  '; .if (@$t16 == 0) { r $t16=1; $$>a<' + up + ' @$t15 uses }; gc"')
+                  '; r $t16=@$t16+1; .if (@$t16 == 0n%d) { $$>a<' % int(os.environ.get('OPENSHC_USES_NTH', '1')) + up +
+                  ' @$t15 uses }; gc"')
     bps += [
         ('0x10b0d350', one('SERVE', '@ebp')),
         ('0x10b0d37e', one('SOD', '@ebp')),
