@@ -45133,7 +45133,7 @@ SHC_3BB0A8C1_0x00516B73 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00516B74 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00516B80 | 90.6% | the gatehouse's sound call goes through a linker alias, so it keeps its own copy as in the original; left: the original holds the constant 1 in a register through the player statistics, and stack slots; destroyed is volatile; reading owner into its local before the rebuild-delay test (as the original loads it) gives the constant 1 in edx and 707/707 instructions, but owner then takes ebx and playerID eax, the reverse of the original (in-unit 0.9483 -> 0.8769, kind 0.9866 -> 0.9590), and the auto search toward owner=eax,playerID=ebx only finds a swap of the burned/weighted stores that leaves the original's store order
+SHC_3BB0A8C1_0x00516B80 | 99.1% | Counts and kinds equal (707 instructions), the original's registers. The owner is read again into a second variable in each video arm (owner then never crosses a call and playerID gets ebx), destroyed has a memory home, the tower arms set only replaced and destroyed is set once behind a test of it, one owner variable for the video, tower and rubble arms. Left: replaced and destroyed sit in each other's stack slot
 
 SHC_3BB0A8C1_0x005176C8 | 0.0% | Pending
 
@@ -45745,7 +45745,7 @@ SHC_3BB0A8C1_0x005182A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00518350 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00518380 | 94.5% | the original keeps the sort index in edi and the next tribe ID in ebp (ours swaps the two) and loads tribeSizeSumLimit into esi before the last loop (ours compares against its stack slot)
+SHC_3BB0A8C1_0x00518380 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005185C0 | 0.0% | Pending
 

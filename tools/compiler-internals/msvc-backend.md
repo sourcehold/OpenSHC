@@ -4583,3 +4583,23 @@ Related, from placeBuilding (0x005162D0, 97.3 -> 100):
   parameter reassigned in the source (`cbt = (MappersEnum)(ushort)convert...(command);`). Locals take the first
   free parameter colour in list order, heaviest first (`slot_probe.py`).
 
+## A use in the block that stores through CSE'd addresses; a second variable from a re-read (sortAttackInfoTribeIDArrayBasedOn, processDamageToBuilding)
+
+- **Per block a candidate is either referenced or live-unused.** A sort loop's swap block stored through the
+  CSE'd `lea` addresses of `a[index]` and `a[index + 1]` only, so the index counted as live-unused there (-28)
+  and ranked below the two loaded values (-168 against -144). `index++` written in both arms of the swap `if`
+  (the `for` increment removed) references it in the swap block: it is served first and takes edi, and the
+  compiler merges the two `add`. 94.5 -> 100 together with the next point.
+- **Ties at equal key are served by descending candidate id**, so the later-declared of two equal values goes
+  first: `current` declared in front of `next` gives current ebx, next ebp.
+- **A store of a value that sits in eax just in front of a call, repeated in each arm, with a later reload from
+  the stack**, is a second variable assigned in each arm from a re-read of the field. The re-read folds into the
+  value already in eax, and the first variable no longer crosses a call, which takes it out of the callee-saved
+  race (processDamageToBuilding: playerID then gets ebx).
+- **Two stores of one constant at the end of several identical arms as immediates** in the original, where ours
+  has `mov eax, K` and two register stores: one of the stores is written once after the switch behind a test of
+  the other flag, which jump threading removes. One store per block has benefit 0; two have 1 and keep the
+  register.
+- Several values of one meaning sharing a dead parameter's home slot are one source variable reused, not a
+  local per arm.
+

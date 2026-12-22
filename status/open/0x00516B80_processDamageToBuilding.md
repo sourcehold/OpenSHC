@@ -1,11 +1,11 @@
 # processDamageToBuilding (0x00516B80)
 
-- Score: **90.6%**
+- Score: **99.1%**
 - Source: `src/OpenSHC/Map/TileMapState/processDamageToBuilding.cpp`
 
 ## Status line
 
-the gatehouse's sound call goes through a linker alias, so it keeps its own copy as in the original; left: the original holds the constant 1 in a register through the player statistics, and stack slots; destroyed is volatile; reading owner into its local before the rebuild-delay test (as the original loads it) gives the constant 1 in edx and 707/707 instructions, but owner then takes ebx and playerID eax, the reverse of the original (in-unit 0.9483 -> 0.8769, kind 0.9866 -> 0.9590), and the auto search toward owner=eax,playerID=ebx only finds a swap of the burned/weighted stores that leaves the original's store order
+Counts and kinds equal (707 instructions), the original's registers. The owner is read again into a second variable in each video arm (owner then never crosses a call and playerID gets ebx), destroyed has a memory home, the tower arms set only replaced and destroyed is set once behind a test of it, one owner variable for the video, tower and rubble arms. Left: replaced and destroyed sit in each other's stack slot
 
 ## Reproduce
 
@@ -39,3 +39,33 @@ Everything below the next line is hand-written and kept when this file is regene
 ## Findings
 
 (none written yet)
+
+## Agent pass (2026-12-22: 90.6 -> 99.1; delta 3 -> 0, kind 1.0, 707 instructions, the original's registers)
+
+1. `owner` read in front of the rebuild-delay test (the constant 1 in edx).
+2. **The owner is read again into a second variable in each video arm**
+   (`buildingOwner = buildings[buildingID].owner; playAnger2Bik...(buildingOwner, playerID)`), and the team test
+   after the switch uses that variable. The original's `mov [esp+0x34], eax` just in front of each of the two
+   calls is the store of a spilled variable defined in that arm. The re-read folds into the `owner` value still
+   in eax, so `owner` no longer crosses a call and takes eax; playerID's piece gets ebx unopposed. A plain copy
+   (`buildingOwner = owner`) is merged back and changes nothing.
+3. `destroyed` has a dead address-taking (was volatile) and the function ends
+   `return replaced ? FALSE : destroyed;`: `neg / sbb / not / and eax, [destroyed]`.
+4. The five tower arms only set `replaced = TRUE`; `destroyed = TRUE` is written once after the switch as
+   `if (replaced != FALSE) { destroyed = TRUE; }`. With both stores in each arm the constant 1 has two stores in
+   a block (benefit 1) and keeps eax; with one per block both are immediates, jump threading removes the test,
+   and the arms tail-merge with arm 1 surviving, as in the original.
+5. One `buildingOwner` variable for the video arms, the five tower arms and the rubble block: the original keeps
+   all of them in damageUnk's parameter slot; separate locals each took playerID's slot.
+
+## Still open (after this pass)
+
+`replaced` and `destroyed` sit in each other's slot (original: replaced [esp+0x10], destroyed [esp+0x14]).
+`slot_probe.py` gives weights destroyed 9, replaced 7; the heavier gets the lower address. Doubling the
+`replaced` stores in two tower arms (identical arms around the sound call) does swap the slots, but the tests
+stay in the code (711 instructions). So the original's `replaced` had at least as many references as
+`destroyed` before the late merges.
+
+Tried: tower arms ending in `goto` to a labelled `destroyed = TRUE` (the survivor becomes arm 5); the
+`damageUnk` parameter reused as the tower owner (moves the smelter and gatehouse slots); `replaced` volatile or
+with a memory home.

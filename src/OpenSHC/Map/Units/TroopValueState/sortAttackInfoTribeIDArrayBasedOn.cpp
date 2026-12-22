@@ -107,9 +107,9 @@ namespace Map {
             BOOLEnum swapped;
             do {
                 swapped = FALSE;
-                for (int index = 0; index < DAT_TroopValueState.attackInfo.tribeIDArraySize - 1; index++) {
-                    int const next = DAT_TroopValueState.attackInfo.tribeIDArray[index + 1];
+                for (int index = 0; index < DAT_TroopValueState.attackInfo.tribeIDArraySize - 1;) {
                     int const current = DAT_TroopValueState.attackInfo.tribeIDArray[index];
+                    int const next = DAT_TroopValueState.attackInfo.tribeIDArray[index + 1];
                     int const currentTribeType = DAT_TribesState.tribes[current].tribeType;
                     int const nextTribeType = DAT_TribesState.tribes[next].tribeType;
                     int currentValue = 0;
@@ -174,6 +174,10 @@ namespace Map {
                         swapped = TRUE;
                         DAT_TroopValueState.attackInfo.tribeIDArray[index] = next;
                         DAT_TroopValueState.attackInfo.tribeIDArray[index + 1] = current;
+                        // the increment in both arms: the index is referenced in the swap block (merged again)
+                        index++;
+                    } else {
+                        index++;
                     }
                 }
             } while (swapped);
