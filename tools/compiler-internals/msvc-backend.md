@@ -4818,5 +4818,15 @@ Consequences that were measured on shootProjectile:
   step. The loads are hoisted over earlier pushes by the scheduler afterwards: read the order in
   `tuple_dump.py --at update`, not in the listing.
 - An explicit multiply for an array row (`unitID * sizeof(Unit)`) is one common subexpression for the whole
-  function where the subscripts were separate per arm; do not use it to name an index.
+  function where the subscripts were separate per arm; do not use it to name an index."
+
+## Four source forms from giveTribeAnInstruction (0x00527C80)
+
+- **A local takes over a parameter's home slot** while the parameter stays live in a register. The giveaway is a
+  store to the home with the parameter's register still used as the parameter afterwards.
+- `setne` + `lea r, [r + r + K]` is `cond ? K + 2 : K`; `cond * 2 + K` assigned to a short gives 16-bit `add`s.
+- "The index is not advanced because the member leaves the group" is `++` after the call and `--` in that arm
+  (`sub [counter], 1`); the decompiler shows a second index variable.
+- `cmp [index], size; jl top` followed by the exit is `do { } while (index < size); return X;`, not an early
+  return inside `while (true)`.
 
