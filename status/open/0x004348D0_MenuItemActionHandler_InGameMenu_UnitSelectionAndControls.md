@@ -1,11 +1,11 @@
 # MenuItemActionHandler_InGameMenu_UnitSelectionAndControls (0x004348D0)
 
-- Score: **70.3%**
+- Score: **76.3%**
 - Source: `src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_UnitSelectionAndControls.cpp`
 
 ## Status line
 
-Register allocation and code layout differ; the 20 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips; outOfRange and setRallying have a memory home (address taken in dead code) as in the original; left: which constants hold registers (0, 1, 0x3d, 0x6b), 16 bytes short. See status/open
+Register allocation and code layout differ; the 20 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips; outOfRange and setRallying have a memory home (address taken in dead code) as in the original; the keep positions of the tactical power check in locals used twice (loads before the subtractions), all five range masks as conditionals (neg, sbb), the rally count compared signed; left: which constants hold registers (0, 1, 0x3d, 0x6b) and with them one shared exit call, 80 bytes long. See status/open
 
 ## Reproduce
 
@@ -52,3 +52,67 @@ Left (quick_diff kind 0.969, delta 29; `quick_diff.py SRC -s --sbs`):
 
 Idea: the zero may be pinned by a byte use the original does not have in a register form, or more locals have a
 memory home; probe locals that the original reloads after calls with a real `&x` call first.
+
+## Second pass (2026-12-22: 70.3 -> 76.3; delta 29 -> 21; 2828 instructions against 2827, 80 bytes long)
+
+Tools used: `quick_diff.py ... --sbs` (side by side, source line in the last column) and a scratch filter that
+drops the rows equal after registers are anonymised. The aligner mixes up the two wall attack blocks (they are
+near copies), so a long "moved block" in the diff around the second one is not a layout difference.
+
+Structure fixed (each one visible in the original's listing):
+
+- **Keep positions loaded into registers first** (0x434e76 and the loop at 0x43500c: `mov eax, [y]; mov ebp, [x];
+  mov edi, edx; sub edi, eax; ...`). MSVC folds a single-use load into the `sub`; a local that is used twice is
+  a value of its own and is loaded. `int const keepX = ...; int const keepY = ...;` and the distance written
+  `(tileX - keepX) * (tileX - keepX) + (tileY - keepY) * (tileY - keepY)` gives the original's order (y, then x).
+  Tried and folded again: locals used once, function-level variables, the differences in both arms of the power
+  test. A volatile read gives the loads too but makes the compiler reload the tactical power and the player
+  index afterwards. An inline helper with the parameters used twice gives the same code as the locals, but its
+  declaration changes LobbyscreenStartButtonClick later in the unit (100 -> 99.6, no padding shift repairs it).
+- `rangeChecked = true` before the distance (the store still ends up between `cmp power, 3` and its jump).
+- All five `x ? -1 : 2916` sites as conditionals: the original has `neg; sbb; and; add` at each. The mask form
+  `(-(uint)x & 0xfffff49b) + 2916` has no `sbb`, and one mask plus one conditional in the second wall attack
+  switch kept its TOWER case from merging with the default's block (one call pair too many).
+- `unitCountOfSelection[...] <= 0` (was `< 1`: the original compares with 0 and `jg`).
+- `(int)rallyCount >= 10` at both rally sites: the original compares signed (`jge`); the field is declared
+  unsigned. If other functions show signed compares too, change the header instead.
+- `if (currentGameMode != GM_SOLITARY) { lordMayAct = TRUE; }` (was an assignment of the comparison: `setne`).
+- The case order of the two range switches (2916, 484, 121, 5625, 7225, 4900, default last).
+
+## What decides the constants (traced with `color_probe.py`, full trace)
+
+The four constants are whole-function candidates with keys around -1400 (0x3d: -86); none is served in the
+first rounds. Every re-split round serves the best few pieces and stops when the callee-saved registers have
+been handed out, so the pieces of the first part of the function (source lines 97-300) are served in rounds
+10-13, in this order in ours: 1 (key -60), 0x6b (-68), the zero's piece of 60 references (-14), the
+timeGetTime pointer (-46), `now` (18). 0x3d (-86) is next in line and finds no register left.
+
+The original's registers there (edi timeGetTime, esi `now` then 0x6b, ebp 1, ebx the zero up to line 139 and
+0x3d after it, the zero written as immediates) are what the preference order esi, edi, ebx, ebp gives when
+`now` and the pointer are served before the 1, and 0x3d before the zero's big piece. The zero then finds every
+register taken somewhere in its range and is cut into pieces of two or three references (`xor esi, esi` at
+0x434aed and 0x434bc9).
+
+Which piece is served when depends on the blocks far away: the first part changed three times in this pass
+without being touched (moving `rangeChecked = true`, the keep locals, the mask sites). With `rangeChecked`
+moved, the zero is already cut (ebx at the start, `test ecx, ecx`, `lea r, [r - 0x2e]` for 0x3d as in the
+original), but 1 is in edi (original ebp), 0x6b in ebx (esi), 0x3d in ebp (ebx), and the pointer has no
+register.
+
+In the tactical power block (lines 295-445) the original has tileY in edx, tileX in esi, the power in ebx and
+the temporaries in edi / ebp; ours has tileY in esi, tileX in edi, the temporaries in edx / ebx. tileY is
+served after the lord distance temporaries (key 132 against 160 / 176) and finds eax, ecx and edx taken;
+in the original it must have come before them. `color_probe.py --spill` lists its blocks: 366 benefit, 248
+crossing penalties.
+
+## Still open
+
+1. The constants of the first part and of the command switch at the end (original: 0 in edi, 0x6b in ebx, 1 in
+   ebp, cursorState in esi; ours: immediates, cursorState in memory). One exit call follows from it: case 4 of
+   the command switch (0x4376a9) has its own `SetTribesPatrolButtonPressed` call in the original, ours jumps into
+   another arm's copy because the stores before it are immediates and long enough to merge (17 calls against 16).
+2. tileY before the lord temporaries (above).
+3. Source lines 602-605 (`movzx; test ax, ax` against `movsx; cmp`, `sub ecx, ebp` against `sub eax, 1`), 778
+   (`add eax, -0x4a` against `sub edx, 0x4a`), 996 (`cmp [x], 1; jne` against `cmp [x], 0; je`) and 1591
+   (`movsx; cmp` against `movzx; test ax, ax; movsx`): not looked at yet.
+

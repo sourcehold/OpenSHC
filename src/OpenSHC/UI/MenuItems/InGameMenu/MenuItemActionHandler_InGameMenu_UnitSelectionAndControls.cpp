@@ -229,7 +229,7 @@ namespace UI {
                 }
             }
             if (DAT_TileMapState.unitSelectionMode == 1
-                && DAT_UnitsState.unitCountOfSelection[DAT_GameSynchronyState.currentPlayerSlotID] < 1
+                && DAT_UnitsState.unitCountOfSelection[DAT_GameSynchronyState.currentPlayerSlotID] <= 0
                 && DAT_UnitsState.totalUnitsInSelection <= 0) {
                 if ((DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType == UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM)
                     || (DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType == UI::Enums::BASMTT_SIEGETENT_SHIELD)) {
@@ -319,16 +319,18 @@ namespace UI {
                     case 6:
                     case 13:
                     case 16: {
-                        int const keepDy = tileY
-                            - DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                  .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
-                                  .yEntry;
-                        int const keepDx = tileX
-                            - DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                  .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
-                                  .xEntry;
-                        int const keepDistance = keepDx * keepDx + keepDy * keepDy;
                         rangeChecked = true;
+                        // The keep's position in two locals that the distance uses twice each: MSVC then loads both
+                        // into registers before the subtractions, as the original does (y first, then x). Used once
+                        // each, the loads are folded into the subtractions as memory operands.
+                        int const keepX = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                              .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                                              .xEntry;
+                        int const keepY = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                              .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                                              .yEntry;
+                        int const keepDistance
+                            = (tileX - keepX) * (tileX - keepX) + (tileY - keepY) * (tileY - keepY);
                         // out of the power's range: nested ifs, so the compiler shares the compare and the flag store,
                         // as the original
                         if (DAT_TileMapState.activeTacticalPower == 3) {
@@ -371,15 +373,15 @@ namespace UI {
                                         > 0
                                     && DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
                                         != DAT_GameState.mapAndTime.playerTeams[playerID]) {
-                                    int const enemyDy = tileY
-                                        - DAT_GameState.playerDataArray[playerID]
-                                              .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
-                                              .yEntry;
-                                    int const enemyDx = tileX
-                                        - DAT_GameState.playerDataArray[playerID]
-                                              .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
-                                              .xEntry;
-                                    if (enemyDx * enemyDx + enemyDy * enemyDy < 625) {
+                                    // two locals used twice each, as for the player's own keep above
+                                    int const keepX = DAT_GameState.playerDataArray[playerID]
+                                                          .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                                                          .xEntry;
+                                    int const keepY = DAT_GameState.playerDataArray[playerID]
+                                                          .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                                                          .yEntry;
+                                    if ((tileX - keepX) * (tileX - keepX) + (tileY - keepY) * (tileY - keepY)
+                                        < 625) {
                                         if (!DAT_GameState.mapAndTime.skirmishExtremeMode2) {
                                             outOfRange = true;
                                         } else {
@@ -521,7 +523,9 @@ namespace UI {
                     // checks, not a goto, so that the original's layout puts that block after them
                     if (DAT_UnitsState.unitControlMode != 4) {
                         if (DAT_UnitsState.unitControlMode == 1) {
-                            lordMayAct = DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY;
+                            if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
+                                lordMayAct = TRUE;
+                            }
                             DAT_TileMapState.pendingUnitCommand = 0;
                             DAT_TileMapState.cursorOverlayImageBase = 0;
                             DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
@@ -933,22 +937,11 @@ namespace UI {
                                             case Map::Units::UT_S_FBALLISTA:
                                                 attackRange = 2916;
                                                 break;
-                                            default:
-                                                attackRange = 100000000;
-                                                dy = DAT_UnitsState.canAUnitClimb();
-                                                dy = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                                    DAT_UnitsState.units[id].owner, targetArea, selectionArea, dy);
-                                                if (!dy
-                                                    && (!DAT_UnitsState.selectionContainsOnlyArabAssassins()
-                                                        || (!DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
-                                                            DAT_UnitsState.units[targetUnitID].tile,
-                                                            DAT_UnitsState.units[id].tile)))) {
-                                                    attackRange = DAT_UnitsState.selectionHasNoRangedUnits();
-                                                    // -1 when no selected unit has a ranged attack, else 2916, as a
-                                                    // mask (here and four times below): the conditional two other
-                                                    // places use changes the code here (measured)
-                                                    attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
-                                                }
+                                            case Map::Units::UT_A_SLINGER:
+                                                attackRange = 484;
+                                                break;
+                                            case Map::Units::UT_A_FIRETHROWER:
+                                                attackRange = 121;
                                                 break;
                                             case Map::Units::UT_S_CATAPULT:
                                                 attackRange = 5625;
@@ -960,11 +953,21 @@ namespace UI {
                                             case Map::Units::UT_S_MANGONEL:
                                                 attackRange = 4900;
                                                 break;
-                                            case Map::Units::UT_A_SLINGER:
-                                                attackRange = 484;
-                                                break;
-                                            case Map::Units::UT_A_FIRETHROWER:
-                                                attackRange = 121;
+                                            default:
+                                                attackRange = 100000000;
+                                                dy = DAT_UnitsState.canAUnitClimb();
+                                                dy = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                                    DAT_UnitsState.units[id].owner, targetArea, selectionArea, dy);
+                                                if (!dy
+                                                    && (!DAT_UnitsState.selectionContainsOnlyArabAssassins()
+                                                        || (!DAT_PathFindingState.calculateCanReachUsingCachedAreaLogic(
+                                                            DAT_UnitsState.units[targetUnitID].tile,
+                                                            DAT_UnitsState.units[id].tile)))) {
+                                                    attackRange = DAT_UnitsState.selectionHasNoRangedUnits();
+                                                    // -1 when no selected unit has a ranged attack, else 2916
+                                                    // (neg, sbb, and, add in the original, here and four times below)
+                                                    attackRange = attackRange ? -1 : 2916;
+                                                }
                                             }
                                             dy = DAT_UnitsState.units[id].y - DAT_UnitsState.units[targetUnitID].y;
                                             int const dx
@@ -1103,8 +1106,8 @@ namespace UI {
                                                                         combatUnitID);
                                                                 if (!attackRange) {
                                                                     id = DAT_UnitsState.selectionHasNoRangedUnits();
-                                                                    // -1 or 2916, the mask explained above
-                                                                    id = (-(uint)(id) & 0xfffff49b) + 2916;
+                                                                    // -1 or 2916, as above
+                                                                    id = id ? -1 : 2916;
                                                                 }
                                                             } else {
                                                                 id = -1;
@@ -1128,8 +1131,8 @@ namespace UI {
                                                                 combatUnitID);
                                                             if (!attackRange) {
                                                                 id = DAT_UnitsState.selectionHasNoRangedUnits();
-                                                                // -1 or 2916, the mask explained above
-                                                                id = (-(uint)(id) & 0xfffff49b) + 2916;
+                                                                // -1 or 2916, as above
+                                                                id = id ? -1 : 2916;
                                                             }
                                                             break;
                                                         case Map::Units::UT_S_BALLISTA:
@@ -1194,6 +1197,22 @@ namespace UI {
                                     case Map::Units::UT_S_FBALLISTA:
                                         attackRange = 2916;
                                         break;
+                                    case Map::Units::UT_A_SLINGER:
+                                        attackRange = 484;
+                                        break;
+                                    case Map::Units::UT_A_FIRETHROWER:
+                                        attackRange = 121;
+                                        break;
+                                    case Map::Units::UT_S_CATAPULT:
+                                        attackRange = 5625;
+                                        break;
+                                    case Map::Units::UT_S_TREBUCHET:
+                                    case Map::Units::UT_S_BALLISTA:
+                                        attackRange = 7225;
+                                        break;
+                                    case Map::Units::UT_S_MANGONEL:
+                                        attackRange = 4900;
+                                        break;
                                     default:
                                         attackRange = 100000000;
                                         dy = DAT_UnitsState.canAUnitClimb();
@@ -1208,22 +1227,6 @@ namespace UI {
                                             // -1 when no selected unit has a ranged attack, else 2916
                                             attackRange = attackRange ? -1 : 2916;
                                         }
-                                        break;
-                                    case Map::Units::UT_S_CATAPULT:
-                                        attackRange = 5625;
-                                        break;
-                                    case Map::Units::UT_S_TREBUCHET:
-                                    case Map::Units::UT_S_BALLISTA:
-                                        attackRange = 7225;
-                                        break;
-                                    case Map::Units::UT_S_MANGONEL:
-                                        attackRange = 4900;
-                                        break;
-                                    case Map::Units::UT_A_SLINGER:
-                                        attackRange = 484;
-                                        break;
-                                    case Map::Units::UT_A_FIRETHROWER:
-                                        attackRange = 121;
                                     }
                                     dy = DAT_UnitsState.units[id].y - DAT_UnitsState.units[targetUnitID].y;
                                     int const dx = DAT_UnitsState.units[id].x - DAT_UnitsState.units[targetUnitID].x;
@@ -1333,7 +1336,7 @@ namespace UI {
                                                 combatUnitID);
                                             if (!attackRange) {
                                                 id = DAT_UnitsState.selectionHasNoRangedUnits();
-                                                // -1 or 2916, the mask explained above
+                                                // -1 or 2916, as above
                                                 id = id ? -1 : 2916;
                                             }
                                         } else {
@@ -1356,8 +1359,8 @@ namespace UI {
                                             DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile, combatUnitID);
                                         if (!attackRange) {
                                             id = DAT_UnitsState.selectionHasNoRangedUnits();
-                                            // -1 or 2916, the mask explained above
-                                            id = (-(uint)(id) & 0xfffff49b) + 2916;
+                                            // -1 or 2916, as above
+                                            id = id ? -1 : 2916;
                                         }
                                         break;
                                     case Map::Units::UT_S_BALLISTA:
@@ -1866,7 +1869,8 @@ namespace UI {
                                                 if (DAT_TribesState.patrolButtonPressed) {
                                                     setRallying = TRUE;
                                                     // the clamp arm first, as the original lays it out
-                                                    if (DAT_TribesState.rallyCount >= 10) {
+                                                    // signed, as the original compares it (jge)
+                                                    if ((int)DAT_TribesState.rallyCount >= 10) {
                                                         DAT_TribesState.rallyCount = 9;
                                                     } else {
                                                         if (DAT_TribesState.rallyCount == 1) {
@@ -1880,7 +1884,7 @@ namespace UI {
                                                         }
                                                     }
                                                 } else {
-                                                    if (DAT_TribesState.rallyCount > 9) {
+                                                    if ((int)DAT_TribesState.rallyCount >= 10) {
                                                         DAT_TribesState.rallyCount = 9;
                                                     } else if (DAT_TribesState.rallyCount == 1) {
                                                         DAT_UnitsState.giveMoveCommand(
