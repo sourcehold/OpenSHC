@@ -1,11 +1,11 @@
 # renderGmOverlayBuilding (0x004E3980)
 
-- Score: **86.8%**
+- Score: **87.2%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderGmOverlayBuilding.cpp`
 
 ## Status line
 
-the goods-overlay image sums read the building field instead of the image local, which gives lea [image + first - 1] as in the original; remaining: the health-bar type checks reload buildingType for every compare where we keep it in a register, and the health image /10 is computed before the offset switch; armory goods offsets are added after the image-header terms (operand association); a few spots keep 0 in a register where the original uses an immediate
+the goods-overlay image sums read the building field instead of the image local, which gives lea [image + first - 1] as in the original; remaining: the health-bar type checks reload buildingType for every compare where we keep it in a register, and the health image /10 is computed before the offset switch; armory goods offsets are added after the image-header terms (operand association); a few spots keep 0 in a register where the original uses an immediate; slot has a memory home and the granary loop its own counter: the zero then holds a register from the top through the jump table into every case head, as in the original (delta 90 -> 15). Left: the zero and param_4 trade ecx / edx, the health bar reloads buildingType before each compare, the armory sums
 
 ## Reproduce
 
@@ -50,3 +50,36 @@ Everything below the next line is hand-written and kept when this file is regene
 ## Findings
 
 (none written yet)
+
+## Agent pass (2026-12-22: 86.8 -> 87.2; delta 90 -> 15, kind 0.9590 -> 0.9778; 48 bytes short)
+
+Three edits: `slot` gets a dead address-taking right after `int slot = 0;`; the granary loop uses its own plain
+`granarySlot`; `(slot == image3Slot)` in the armory.
+
+**The zero register.** The original keeps 0 in edx from the top through the jump table into every case head
+(`cmp eax, edx` about 38 times, `mov [RenderedUnitOwner], edx`). The function runs 39 re-split rounds; the
+whole-function zero (key -1078) never colours and what remains are pieces. The piece that spans the dispatch
+and the case heads has 48 references and benefit 1: a zero stored to memory counts +1, the enter-load -1,
+compares against 0 count nothing, and at 0 the piece is spilled. With `slot` plain, the piece has one store and
+is spilled; with `slot` memory-homed, `slot = 0` is a second store and the piece survives. `slot = 0` must stay
+where it is: moved into the armory `for`, the store comes from slot's own register and the piece is lost. This
+reverses the older line in msvc-backend.md ("moving slot's initialisation to its loop changes nothing"): the
+lever is the memory home.
+
+The original's armory treats `slot` as memory-homed (`mov [esp+0x34], edx` in front of the loop,
+`cmp [esp+0x34], eax`); the granary loop has no store in front of it, hence its own local.
+
+## Still open (after this pass)
+
+1. The zero and `param_4` trade registers: ours has the zero in ecx and loads `param_4` at the loops; the
+   original loads `param_4` into ecx at entry and has the zero in edx. Knock-on: where the slot store sits,
+   `image3Slot` in memory in the orientation switch (original `lea edx, [eax+2]`), `offsetY` stored per arm.
+2. Armory sums: the original computes `(yUnk - height) + offsetY - 15` with a `mov edx, esi` copy and the
+   offset loaded afterwards; spelling has no effect.
+3. Health bar: the original reloads `buildingType` before each of the six `!=` compares, always into ecx. Casts,
+   comma assignments, a volatile read (`mov r16, word ptr`, rotating registers: the wrong kind) do not give it.
+4. `healthImage = computeHealthPercentage(...) / 10` in front of the offset switch puts the division where the
+   original has it, but is worse while item 3 is open (scratch `ag_gmoverlay/v16.cpp`).
+
+`color_probe.py --uses --uses-stage 8` shows the first re-split round; set `OPENSHC_USES_NTH` to the number of
+`CK 8` lines to see the final pieces.

@@ -76,7 +76,6 @@ namespace Map {
             byte& height = this->HeightLayer[brushTile];
             if (mode == THBM_MINIMUM) {
                 height = 8;
-                this->Logic2Layer[brushTile] &= ~(L2_PLATEAU_MEDIUM | L2_PLATEAU_HIGH);
             } else if (mode == THBM_MAXIMUM) {
                 height = 156;
                 this->LogicLayer[brushTile] |= L_DEFAULT_EARTH_OR_TEXTURE;
@@ -95,6 +94,11 @@ namespace Map {
                     ratio = 156;
                 }
                 height = ratio;
+            }
+            // a test of its own behind the chain, not part of the minimum arm: the original lays the other arms
+            // out behind the function's `ret` and lets the minimum arm fall into the code below
+            if (mode == THBM_MINIMUM) {
+                this->Logic2Layer[brushTile] &= ~(L2_PLATEAU_MEDIUM | L2_PLATEAU_HIGH);
             }
 
             if ((this->LogicLayer[brushTile] & L_ROCKY) != 0) {

@@ -4527,3 +4527,36 @@ takes the lowest legal register and leaves the rotation alone.
 - The operand order of `a + b + c` with two loads and a local is not set by the source order; it is
   reassociated before lowering and moved with the locals elsewhere in the function.
 
+## The first arm of a chain falls into the code after it, the other arms sit behind the `ret` (useTerrainHeightBrush 0x00502680)
+
+Closes the open case of "Code motion past a `ret`". The function had every instruction and the wrong layout: the
+original puts the MAX / FLAT / SCALE arms of an if / else-if chain behind the function's `ret` and lets the
+first (minimum) arm fall into the rest of the loop body; ours kept the chain inline and jumped over it.
+
+Source: the first arm's last statement is written as a separate `if` on the same condition behind the chain.
+
+```cpp
+if (mode == THBM_MINIMUM) { height = 8; } else if (mode == THBM_MAXIMUM) { ... } else if ... { ... }
+if (mode == THBM_MINIMUM) { this->Logic2Layer[brushTile] &= ~(L2_PLATEAU_MEDIUM | L2_PLATEAU_HIGH); }
+```
+
+At layout time the second `if` is the join of the chain. The optimiser threads the re-test away (the minimum arm
+jumps straight to its block, the others past it), the block is then preceded by the last arm's `jmp`, and
+`FgCodeMotion` moves it and everything up to the `ret` into the minimum arm's jump. The re-test leaves no
+instruction. Without it the last arm falls into the join and nothing can be moved.
+
+No effect: `goto` at the end of every arm, `do { } while (false)` with breaks, `for (;;) { chain; break; }`, a
+`goto` out of the first arm, the arm written after the chain. A `switch` gives a jump table.
+
+## A zero piece survives on its stores (renderGmOverlayBuilding 0x004E3980)
+
+After the re-split rounds a constant's piece is kept by its benefit: a store of the constant to memory counts +1,
+the enter-load -1, compares against it nothing; at 0 the piece is spilled and every use falls back to immediates
+and `test`. A local initialised to the constant and given a memory home (dead address-taking) turns its
+initialisation into a counted store. In this function that one store kept a zero piece of 48 references alive
+across a jump-table dispatch (delta 90 -> 15). The initialisation has to stay where the piece starts; moved to
+the loop that uses the local, the store comes from the local's own register.
+
+A dead load: a value read into a local and tested by an if / else with identical arms survives as a load after
+the late merge (renderMap 0x4E8F67, "inlined getter, result unused"); the test constant makes no difference.
+

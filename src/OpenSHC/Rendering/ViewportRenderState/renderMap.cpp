@@ -155,7 +155,6 @@ namespace Rendering {
         short blendA;
         short blendB;
         int overlayPicture;
-        short activeIndicator;
         int columnUnk;
         uint idUnk;
         int unitID;
@@ -170,6 +169,7 @@ namespace Rendering {
         int entityStep;
         int* screenTileRow;
         int renderPass;
+        int row;
         int savedHeightUnk;
         uint alphaUnk;
         int _vpWidthPlus1;
@@ -238,7 +238,6 @@ namespace Rendering {
         }
         this->updateWaterAnimationFrames();
         this->assignRandomTiles();
-        _viewportHeight = this->viewportState.viewportHeight;
         if ((DAT_TileMapState.flatViewToggleValue1 != 0) && (DAT_TileMapState.flatViewToggleValue2 != 0)) {
             _flatView = TRUE;
         }
@@ -246,7 +245,8 @@ namespace Rendering {
             boundUnk = 4;
             _zoomOffset = 4;
         }
-        _vpWidthPlus1_1 = this->viewportState.viewportHeight + 1;
+        _viewportHeight = this->viewportState.viewportHeight;
+        _vpWidthPlus1_1 = _viewportHeight + 1;
         this->viewportState.rowStartDrawX = boundUnk * 32 + 70;
         boundUnk = this->viewportState.viewportWidth + 42;
         DAT_RenderMap_DrawSomeY = 8;
@@ -291,71 +291,78 @@ namespace Rendering {
         offsetX = this->viewportState.centerTileOffsetX;
         offsetY = this->viewportState.centerTileOffsetY;
         if (DAT_TileMapState.mapOrientation == 6) {
-            valueUnk = offsetX;
-            scratchUnk = -offsetY;
-        } else if (DAT_TileMapState.mapOrientation == 4) {
             valueUnk = -offsetY;
-            scratchUnk = -offsetX;
-        } else {
+            offsetY = offsetX;
+            offsetX = valueUnk;
+        } else if (DAT_TileMapState.mapOrientation == 4) {
+            offsetY = -offsetY;
+            offsetX = -offsetX;
+        } else if (DAT_TileMapState.mapOrientation == 2) {
             valueUnk = offsetY;
-            scratchUnk = offsetX;
-            if (DAT_TileMapState.mapOrientation == 2) {
-                valueUnk = -offsetX;
-                scratchUnk = offsetY;
+            offsetX = -offsetX;
+            offsetY = offsetX;
+            offsetX = valueUnk;
+        }
+        this->viewportState.tileCenterX = offsetY + _tile;
+        this->viewportState.tileCenterY = offsetX + tileIndex;
+        DAT_TextureRenderCoreObject.isZoom2 = this->viewportState.isZoomedOut;
+        // the original loads the menu view (and the tab for the two in-game menus) here and uses it for nothing:
+        // both arms of the test are the same and MSVC merges them after register allocation
+        int menuView = DAT_GameCore.currentMenuViewType;
+        if (menuView == UI::Enums::MVT_BUILD_MENU || menuView == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
+            menuView = DAT_GameCore.activeMenuTab.tabType;
+        }
+        if (menuView == 0) {
+            if (this->viewportState.isZoomedOut == 0) {
+                DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
+                    columnUnk, DAT_WindowAndDirectDraw.resolutionY + 24);
+            } else {
+                DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
+                    columnUnk, DAT_WindowAndDirectDraw.resolutionY * 2 + 32);
+            }
+        } else {
+            if (this->viewportState.isZoomedOut == 0) {
+                DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
+                    columnUnk, DAT_WindowAndDirectDraw.resolutionY + 24);
+            } else {
+                DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
+                    columnUnk, DAT_WindowAndDirectDraw.resolutionY * 2 + 32);
             }
         }
-        this->viewportState.tileCenterX = valueUnk + _tile;
-        this->viewportState.tileCenterY = scratchUnk + tileIndex;
-        DAT_TextureRenderCoreObject.isZoom2 = this->viewportState.isZoomedOut;
-        if (this->viewportState.isZoomedOut == 0) {
-            layerTileIndex = DAT_WindowAndDirectDraw.resolutionY + 24;
-        } else {
-            layerTileIndex = DAT_WindowAndDirectDraw.resolutionY * 2 + 32;
-        }
-        DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(columnUnk, layerTileIndex);
-        this->viewportState.ptrColor = (DAT_WindowAndDirectDraw.surfacePointer_mapGame
-            + this->viewportState.currentCameraOffsetX + DAT_MouseState.screenSpaceX
-            + (this->viewportState.currentCameraOffsetY + DAT_MouseState.screenSpaceY) * 4056);
+        this->viewportState.ptrColor = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
+        this->viewportState.ptrColor += this->viewportState.currentCameraOffsetX + DAT_MouseState.screenSpaceX;
+        this->viewportState.ptrColor += (this->viewportState.currentCameraOffsetY + DAT_MouseState.screenSpaceY) * 4056;
         this->viewportState.mouseRayBuildingID = 0;
         this->viewportState.mouseRayUnitID = 0;
         DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-        columnUnk = 1;
-        if (1 < DAT_UnitsState.maxUnitCount) {
-            drawPosField = &DAT_UnitsState.units[1].drawX;
-            do {
-                if (drawPosField[60] != OpenSHC::Map::Units::ULS_INVISIBLE) {
-                    *drawPosField = 0;
-                    drawPosField[1] = 0;
-                    drawPosField[2] = 0;
-                    drawPosField[3] = 0;
-                }
-                columnUnk++;
-                drawPosField += 584;
-            } while (columnUnk < DAT_UnitsState.maxUnitCount);
+        for (columnUnk = 1; columnUnk < DAT_UnitsState.maxUnitCount; columnUnk++) {
+            if (DAT_UnitsState.units[columnUnk].logicalState != OpenSHC::Map::Units::ULS_INVISIBLE) {
+                DAT_UnitsState.units[columnUnk].drawX = 0;
+                DAT_UnitsState.units[columnUnk].drawY = 0;
+                DAT_UnitsState.units[columnUnk].drawWidth = 0;
+                DAT_UnitsState.units[columnUnk].drawHeight1 = 0;
+            }
         }
-        columnUnk = 1;
-        if (1 < DAT_BuildingsState.maxBuildingsCount) {
-            drawPosField = &DAT_BuildingsState.buildings[1].visibleTileCount;
-            do {
-                *drawPosField = 0;
-                columnUnk++;
-                drawPosField += 406;
-            } while (columnUnk < DAT_BuildingsState.maxBuildingsCount);
+        for (columnUnk = 1; columnUnk < DAT_BuildingsState.maxBuildingsCount; columnUnk++) {
+            DAT_BuildingsState.buildings[columnUnk].visibleTileCount = 0;
         }
-        while (renderPass < boundUnk
-            && (this->renderUnits(),
-                renderPass < boundUnk - 42
-                    || ((DAT_TileMapState.LogicLayer[this->screenPointToTileNumber[_zoomOffset + rowStartTileUnk + 8]]
-                            & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE))
-                        == 0))) {
-            _vpWidthPlus1 = _viewportHeight + 1;
-            DAT_RenderMap_DrawSomeX = this->viewportState.rowStartDrawX;
-            columnUnk = _zoomOffset;
-            if (_vpWidthPlus1_1 == _vpWidthPlus1) {
+        for (row = renderPass; row < boundUnk; row++) {
+            this->renderUnits();
+            if (!(row < boundUnk - 42)
+                && (DAT_TileMapState.LogicLayer[this->screenPointToTileNumber[_zoomOffset + rowStartTileUnk + 8]]
+                       & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE))
+                    != 0) {
+                break;
+            }
+            if (_vpWidthPlus1_1 == _viewportHeight + 1) {
                 DAT_RenderMap_DrawSomeX = this->viewportState.rowStartDrawX + 16;
                 _vpWidthPlus1 = _viewportHeight;
+            } else {
+                _vpWidthPlus1 = _viewportHeight + 1;
+                DAT_RenderMap_DrawSomeX = this->viewportState.rowStartDrawX;
             }
-            for (; columnUnk < _vpWidthPlus1; columnUnk = columnUnk + 1) {
+            for (columnUnk = _zoomOffset; columnUnk < _vpWidthPlus1; columnUnk = columnUnk + 1) {
+                int const orientation = DAT_TileMapState.mapOrientation;
                 layerTileIndex = this->screenPointToTileNumber[columnUnk + rowStartTileUnk];
                 DAT_00ed3148 = DAT_TileMapState.LogicLayer[layerTileIndex];
                 if ((DAT_00ed3148 & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE)) != 0) {
@@ -380,16 +387,23 @@ namespace Rendering {
                         }
                         if (_displayLayerLogicalValue != 0) {
                             if (this->DAT_MapEditorDisplayLayer == 2) {
-                                _displayLayerLogicalValue = 255 - (_displayLayerLogicalValue & 0xff);
-                                if (DAT_TileMapState.mapOrientation == 2) {
+                                _displayLayerLogicalValue &= 0xff;
+                                _displayLayerLogicalValue = 255 - _displayLayerLogicalValue;
+                                // one call for the three rotated orientations, as in the original
+                                int rotateBy;
+                                if (orientation == 2) {
+                                    rotateBy = 6;
+                                    goto rotateLinkage;
+                                }
+                                if (orientation == 4) {
+                                    rotateBy = 4;
+                                    goto rotateLinkage;
+                                }
+                                if (orientation == 6) {
+                                    rotateBy = 2;
+                                rotateLinkage:
                                     _displayLayerLogicalValue = DAT_DirectionAlgorithmState.rotateByteLeft(
-                                        (byte)_displayLayerLogicalValue, 6);
-                                } else if (DAT_TileMapState.mapOrientation == 4) {
-                                    _displayLayerLogicalValue = DAT_DirectionAlgorithmState.rotateByteLeft(
-                                        (byte)_displayLayerLogicalValue, 4);
-                                } else if (DAT_TileMapState.mapOrientation == 6) {
-                                    _displayLayerLogicalValue = DAT_DirectionAlgorithmState.rotateByteLeft(
-                                        (byte)_displayLayerLogicalValue, 2);
+                                        (byte)_displayLayerLogicalValue, rotateBy);
                                 }
                                 if ((int)_displayLayerLogicalValue >= 256) {
                                     _displayLayerLogicalValue -= 256;
@@ -404,7 +418,13 @@ namespace Rendering {
                     }
                     _yOffset_01 = GMFirstPictureIndex[157];
                     entityID = (uint)DAT_TileMapState.EntityLayer[layerTileIndex];
-                    valueUnk = DAT_TileMapState.OrganismLayer[layerTileIndex];
+                    short* const organism = &DAT_TileMapState.OrganismLayer[layerTileIndex];
+                    // dead address-taking: the original keeps this pointer in a stack slot
+                    if (false) {
+                        void keepInMemory(short* const*);
+                        keepInMemory(&organism);
+                    }
+                    valueUnk = *organism;
                     waveFrameUnk = 0;
                     INT_00ed3154 = 0;
                     if ((DAT_00ed3148
@@ -432,7 +452,7 @@ namespace Rendering {
                                     = DAT_TileMapState.GfxLayer[layerTileIndex] + INT_00ed314c;
                             } else {
                                 miscDisplay = DAT_TileMapState.MiscDisplayLayer[layerTileIndex];
-                                if ((char)miscDisplay < '\0') {
+                                if ((miscDisplay & Map::LogicHelpers::MD_SEA_UNNAMED_0x80) != 0) {
                                     DAT_GmImageAddressToBeRendered = (uint)DAT_TileMapState.GfxLayer[layerTileIndex]
                                         + DAT_MapRenderDefinedData
                                               .waveFrameOffsets[(this->animationFrame36 + INT_00ed314c / 2) % 12];
@@ -561,7 +581,7 @@ namespace Rendering {
                             INT_00ed314c = (uint)DAT_TileMapState.WallGFXLayer[layerTileIndex];
                             // the marsh-frame arm first, as the original lays it out
                             if ((byteValueUnk & 7) == 0) {
-                                if (511 < INT_00ed314c) {
+                                if (INT_00ed314c >= 511) {
                                     DAT_TileMapState.WallGFXLayer[layerTileIndex] = 0;
                                     INT_00ed314c = 0;
                                 }
@@ -670,7 +690,7 @@ namespace Rendering {
                                     }
                                 } else {
                                     if ((DAT_00ed3148 & Map::LogicHelpers::L_ROCKY) != 0) {
-                                        _yOffset_01 = DAT_TileMapState.OrganismLayer[layerTileIndex];
+                                        _yOffset_01 = *organism;
                                         if (_yOffset_01 >= 2000) {
                                             _yOffset_01 -= 2000;
                                             if (DAT_LandscapeState.rocks[_yOffset_01].size > 1) {
@@ -818,10 +838,9 @@ namespace Rendering {
                             if ((miscDisplay & Map::LogicHelpers::MD_SEA_CLIFF) != 0) {
                                 scratchUnk = (scratchUnk - idUnk) + INT_00ed3154 + 7;
                             } else {
-                                if ((char)miscDisplay < '\0') {
-                                    _yOffset_01 = (int)DAT_GMImageHeaders
-                                                      .imh[DAT_GmImageAddressToBeRendered + GMFirstPictureIndex[54] - 1]
-                                                      .height;
+                                if ((miscDisplay & Map::LogicHelpers::MD_SEA_UNNAMED_0x80) != 0) {
+                                    int const cliffImage = GMFirstPictureIndex[54] + DAT_GmImageAddressToBeRendered - 1;
+                                    _yOffset_01 = (int)DAT_GMImageHeaders.imh[cliffImage].height;
                                     /*
                                       renders wall connections
                                      */
@@ -830,14 +849,10 @@ namespace Rendering {
                                         DAT_RenderMap_DrawSomeX,
                                         (int)(((scratchUnk - idUnk) - _yOffset_01) + INT_00ed3154 + 98
                                             + DAT_RenderMap_DrawSomeY),
-                                        DAT_GMImageHeaders
-                                            .imh[DAT_GmImageAddressToBeRendered + GMFirstPictureIndex[54] - 1]
-                                            .width,
-                                        _yOffset_01 - scratchUnk,
+                                        DAT_GMImageHeaders.imh[cliffImage].width, _yOffset_01 - scratchUnk,
                                         (ushort*)((int)(
 
-                                            (DAT_GMImageOffsets[GMFirstPictureIndex[54] - 1
-                                                 + DAT_GmImageAddressToBeRendered]
+                                            (DAT_GMImageOffsets[cliffImage]
                                                 + (int)DAT_TextureRenderCoreObject.gmProcessedImageData))));
                                     goto readFloatingLayer;
                                 }
@@ -1128,38 +1143,38 @@ namespace Rendering {
                                             if ((DAT_UnitsState.units[unitID].unitType
                                                     == OpenSHC::Map::Units::UT_A_ASSASSIN)
                                                 && (imageA = DAT_UnitsState.units[unitID].imageID2, imageA != 0)) {
-                                                heightUnk = DAT_UnitsState.units[unitID].gfxYOffset;
-                                                if (heightUnk < 0) {
+                                                imageA = imageA - 1 + imageIndexUnk;
+                                                if (DAT_UnitsState.units[unitID].gfxYOffset < 0) {
                                                     savedHeightUnk = 0;
                                                 } else {
-                                                    savedHeightUnk = heightUnk;
+                                                    savedHeightUnk = DAT_UnitsState.units[unitID].gfxYOffset;
                                                 }
                                                 frameUnk = (32 - waveFrameUnk) / 3;
                                                 DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(unitDrawX,
                                                     DAT_UnitsState.units[unitID].gfxYOffset + shortValueUnk,
                                                     drawWidthUnk,
                                                     DAT_UnitsState.units[unitID].drawHeight1 - savedHeightUnk,
-                                                    (byte*)((int)((DAT_GMImageOffsets[imageA - 1 + imageIndexUnk]
+                                                    (byte*)((int)((DAT_GMImageOffsets[imageA]
                                                         + (int)DAT_TextureRenderCoreObject.gmProcessedImageData))),
                                                     (16 - frameUnk) * 2);
                                                 drawYOffsetA
                                                     = DAT_UnitsState.units[unitID].imageID2YOffset_OR_trailImageID;
                                                 if (drawYOffsetA != 0) {
-                                                    shortValueUnk = DAT_UnitsState.units[unitID].gfxYOffset;
-                                                    if (shortValueUnk < 0) {
+                                                    int const trailImage
+                                                        = GMFirstPictureIndex[DAT_CurrentlyRenderedSpriteID] - 1
+                                                        + drawYOffsetA;
+                                                    if (DAT_UnitsState.units[unitID].gfxYOffset < 0) {
                                                         offA = 0;
                                                     } else {
-                                                        offA = shortValueUnk;
+                                                        offA = DAT_UnitsState.units[unitID].gfxYOffset;
                                                     }
                                                     DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(
                                                         DAT_UnitsState.units[unitID].drawX,
-                                                        shortValueUnk + DAT_UnitsState.units[unitID].drawY,
+                                                        DAT_UnitsState.units[unitID].gfxYOffset
+                                                            + DAT_UnitsState.units[unitID].drawY,
                                                         DAT_UnitsState.units[unitID].drawWidth,
                                                         DAT_UnitsState.units[unitID].drawHeight1 - offA,
-                                                        (byte*)((int)((
-                                                            DAT_GMImageOffsets
-                                                                [GMFirstPictureIndex[DAT_CurrentlyRenderedSpriteID] - 1
-                                                                    + drawYOffsetA]
+                                                        (byte*)((int)((DAT_GMImageOffsets[trailImage]
                                                             + (int)DAT_TextureRenderCoreObject.gmProcessedImageData))),
                                                         32 - frameUnk);
                                                 }
@@ -1342,36 +1357,36 @@ namespace Rendering {
                                         if ((DAT_UnitsState.units[unitID].unitType
                                                 == OpenSHC::Map::Units::UT_A_ASSASSIN)
                                             && (imageD = DAT_UnitsState.units[unitID].imageID2, imageD != 0)) {
-                                            heightUnk = DAT_UnitsState.units[unitID].gfxYOffset;
-                                            if (heightUnk < 0) {
+                                            imageD = imageD - 1 + imageIndexUnk;
+                                            if (DAT_UnitsState.units[unitID].gfxYOffset < 0) {
                                                 alphaUnk = 0;
                                             } else {
-                                                alphaUnk = (uint)heightUnk;
+                                                alphaUnk = (uint)DAT_UnitsState.units[unitID].gfxYOffset;
                                             }
                                             frameUnk = (32 - waveFrameUnk) / 3;
                                             DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(unitDrawX,
                                                 DAT_UnitsState.units[unitID].gfxYOffset + shortValueUnk, drawWidthUnk,
                                                 (int)(DAT_UnitsState.units[unitID].drawHeight1 - alphaUnk),
-                                                (byte*)((int)((DAT_GMImageOffsets[imageD - 1 + imageIndexUnk]
+                                                (byte*)((int)((DAT_GMImageOffsets[imageD]
                                                     + (int)DAT_TextureRenderCoreObject.gmProcessedImageData))),
                                                 (16 - frameUnk) * 2);
                                             drawYOffsetC = DAT_UnitsState.units[unitID].imageID2YOffset_OR_trailImageID;
                                             if (drawYOffsetC != 0) {
-                                                shortValueUnk = DAT_UnitsState.units[unitID].gfxYOffset;
-                                                if (shortValueUnk < 0) {
+                                                int const trailImage
+                                                    = GMFirstPictureIndex[DAT_CurrentlyRenderedSpriteID] - 1
+                                                    + drawYOffsetC;
+                                                if (DAT_UnitsState.units[unitID].gfxYOffset < 0) {
                                                     offD = 0;
                                                 } else {
-                                                    offD = shortValueUnk;
+                                                    offD = DAT_UnitsState.units[unitID].gfxYOffset;
                                                 }
                                                 DAT_TextureRenderCoreObject.renderUnitAnimationWithBlending(
                                                     DAT_UnitsState.units[unitID].drawX,
-                                                    shortValueUnk + DAT_UnitsState.units[unitID].drawY,
+                                                    DAT_UnitsState.units[unitID].gfxYOffset
+                                                        + DAT_UnitsState.units[unitID].drawY,
                                                     DAT_UnitsState.units[unitID].drawWidth,
                                                     DAT_UnitsState.units[unitID].drawHeight1 - offD,
-                                                    (byte*)((
-                                                        int)((DAT_GMImageOffsets
-                                                                  [GMFirstPictureIndex[DAT_CurrentlyRenderedSpriteID]
-                                                                      - 1 + drawYOffsetC]
+                                                    (byte*)((int)((DAT_GMImageOffsets[trailImage]
                                                         + (int)DAT_TextureRenderCoreObject.gmProcessedImageData))),
                                                     32 - frameUnk);
                                             }
@@ -1751,12 +1766,12 @@ namespace Rendering {
                                     if ((DAT_EntityState.entityArray[entityID].fireIntensity == 0)
                                         && (entitiesDrawn >= 80)) {
                                         if (entitiesDrawn < 200) {
-                                            byteValueUnk = (byte)DAT_EntityState.entityArray[entityID].rng_1 & 1;
+                                            if ((char)((byte)DAT_EntityState.entityArray[entityID].rng_1 & 1) > 0)
+                                                break;
                                         } else {
-                                            byteValueUnk = (byte)DAT_EntityState.entityArray[entityID].rng_1 & 3;
+                                            if ((char)((byte)DAT_EntityState.entityArray[entityID].rng_1 & 3) > 0)
+                                                break;
                                         }
-                                        if (byteValueUnk != 0)
-                                            break;
                                     }
                                     DAT_SFXState.notifyAmbientSoundEvent(5);
                                     _yOffset_01 = DAT_RenderMap_YOffset;
@@ -2090,7 +2105,6 @@ namespace Rendering {
                 }
                 DAT_RenderMap_DrawSomeX += 32;
             }
-            columnUnk = _zoomOffset;
             if (_vpWidthPlus1 == _viewportHeight) {
                 DAT_RenderMap_DrawSomeX = this->viewportState.rowStartDrawX + 16;
                 layerTileIndex = _viewportHeight;
@@ -2098,7 +2112,7 @@ namespace Rendering {
                 layerTileIndex = _viewportHeight + 1;
                 DAT_RenderMap_DrawSomeX = this->viewportState.rowStartDrawX;
             }
-            for (; columnUnk < layerTileIndex; columnUnk = columnUnk + 1) {
+            for (columnUnk = _zoomOffset; columnUnk < layerTileIndex; columnUnk = columnUnk + 1) {
                 _yOffset_01 = this->screenPointToTileNumber[columnUnk + rowStartTileUnk];
                 DAT_00ed3148 = DAT_TileMapState.LogicLayer[_yOffset_01];
                 if ((DAT_00ed3148 & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE)) == 0) {
@@ -2121,7 +2135,10 @@ namespace Rendering {
                             currentBuildingType = DAT_BuildingsState.buildings[indexUnk].buildingType;
                             valueUnk = DAT_MapRenderDefinedData.BuildingRenderSomeTypeArray[(short)currentBuildingType];
                             if (valueUnk == 3) {
-                                isMainTileUnk = (*miscDisplayTile & 4) != 0 ? 1 : 0;
+                                isMainTileUnk = 0;
+                                if ((*miscDisplayTile & 4) != 0) {
+                                    isMainTileUnk = 1;
+                                }
                                 if (currentBuildingType == OpenSHC::Map::Buildings::BT_WOODCUTTERSHUT) {
                                     DAT_GmImageAddressToBeRendered = isMainTileUnk + 24 + GMFirstPictureIndex[157];
                                 } else if (currentBuildingType == OpenSHC::Map::Buildings::BT_HUNTERSHUT) {
@@ -2153,7 +2170,7 @@ namespace Rendering {
                                     }
                                 }
                             } else {
-                                if ((char)DAT_00ed3148 < '\0') {
+                                if ((DAT_00ed3148 & Map::LogicHelpers::L_ROCKY) != 0) {
                                     valueUnk = DAT_TileMapState.OrganismLayer[_yOffset_01];
                                     if (valueUnk >= 2000) {
                                         valueUnk -= 2000;
@@ -2170,7 +2187,7 @@ namespace Rendering {
                         DAT_RenderMap_YOffset = 8;
                     }
                     if (indexUnk != 0) {
-                        if (renderPass < boundUnk - 42 && innerColumn && 4 < columnUnk) {
+                        if (row < boundUnk - 42 && innerColumn && 4 < columnUnk) {
                             DAT_BuildingsState.buildings[indexUnk].visibleTileCount++;
                         }
                         pixelColour = *this->viewportState.ptrColor;
@@ -2357,13 +2374,12 @@ namespace Rendering {
                         if ((DAT_00ed3148 & Map::LogicHelpers::L_BUILDING) != 0) {
                             drawPosField = &DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[columnUnk]]
                                                 .tickRelatedVisuallyActiveIndicator;
-                            activeIndicator = *drawPosField;
-                            if (0 < activeIndicator && activeIndicator < 5 && innerColumn) {
+                            if (*drawPosField > 0 && *drawPosField < 5 && innerColumn) {
                                 DAT_RenderMap_RowsLeft = (uint)DAT_TileMapState.ShowHiLayer[columnUnk];
                                 DAT_RenderMap_YOffset
                                     = DAT_TileMapState
                                           .heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[columnUnk]];
-                                OpenSHC::Rendering::ApplyBlending((activeIndicator << 5) / 5);
+                                OpenSHC::Rendering::ApplyBlending((*drawPosField << 5) / 5);
                                 if (DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].direction != 0) {
                                     columnUnk = (int)DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].tileOffset;
                                     DAT_TextureRenderCoreObject.renderInterfaceOrBuildingOccupationArea(
@@ -2390,7 +2406,6 @@ namespace Rendering {
             }
             rowStartTileUnk += alphaUnk;
             DAT_RenderMap_DrawSomeY += 8;
-            renderPass++;
         }
         this->renderUnits();
         this->renderUnits();
@@ -2429,63 +2444,51 @@ namespace Rendering {
             viewportWidth = this->viewportState.currentCameraOffsetX + 160 + DAT_MouseState.screenSpaceX * 2;
         }
         if (this->viewportState.isMouseInViewport != 0) {
-            if (DAT_MouseState.commandCursorOverlay < 1001) {
-                if (DAT_MouseState.commandCursorOverlay != 1000) {
-                    switch (DAT_MouseState.commandCursorOverlay) {
-                    case 1:
-                        DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_CURSORS, 81,
-                            viewportWidth - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[107].originX,
-                            (_viewportHeight - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[107].originY)
-                                + 45);
-                        break;
-                    case 3:
-                        DAT_TextureRenderCoreObject.renderGMWithBlending((GmID)DAT_TileMapState.cursorOverlayGmID,
-                            (int)(DAT_TileMapState.cursorOverlayImageBase + 16
-                                + DAT_TileMapState.cursorOverlayAnimationFrame),
-                            viewportWidth
-                                - DAT_TextureRenderCoreObject
-                                    .gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
-                                    .originX,
-                            _viewportHeight
-                                - DAT_TextureRenderCoreObject
-                                    .gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
-                                    .originY,
-                            21);
-                    case 2:
-                        DAT_TextureRenderCoreObject.renderGM((eGM)DAT_TileMapState.cursorOverlayGmID,
-                            (int)(DAT_TileMapState.cursorOverlayImageBase
-                                + DAT_TileMapState.cursorOverlayAnimationFrame),
-                            viewportWidth
-                                - DAT_TextureRenderCoreObject
-                                    .gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
-                                    .originX,
-                            _viewportHeight
-                                - DAT_TextureRenderCoreObject
-                                    .gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
-                                    .originY);
-                        break;
-                    case 4:
-                        DAT_TextureRenderCoreObject.renderGM((eGM)DAT_TileMapState.cursorOverlayGmID,
-                            (int)(DAT_TileMapState.cursorOverlayImageBase), viewportWidth - 8, _viewportHeight - 8);
-                        break;
-                    case 5:
-                        boundUnk = (int)DAT_TileMapState.flagAnimationFrame % (int)DAT_TileMapState.flagAnimationDivisor
-                            + DAT_TileMapState.cursorOverlayImageBase;
-                        DAT_TextureRenderCoreObject.renderGMWithAlphaMask((GmID)DAT_TileMapState.cursorOverlayGmID,
-                            boundUnk,
-                            viewportWidth
-                                - DAT_TextureRenderCoreObject
-                                    .gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
-                                    .originX,
-                            _viewportHeight
-                                - DAT_TextureRenderCoreObject
-                                    .gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
-                                    .originY,
-                            (GmID)((int)(DAT_TileMapState.cursorOverlayGmID)),
-                            DAT_TileMapState.flagAnimationDivisor + boundUnk, 0);
-                    }
-                    goto clearFloaters;
-                }
+            // one switch over the cursor overlay, as in the original (1000 and 1001 share the closing bracket)
+            switch (DAT_MouseState.commandCursorOverlay) {
+            case 1:
+                DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_CURSORS, 81,
+                    viewportWidth - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[107].originX,
+                    (_viewportHeight - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[107].originY) + 45);
+                goto clearFloaters;
+            case 3:
+                DAT_TextureRenderCoreObject.renderGMWithBlending((GmID)DAT_TileMapState.cursorOverlayGmID,
+                    (int)(DAT_TileMapState.cursorOverlayImageBase + 16 + DAT_TileMapState.cursorOverlayAnimationFrame),
+                    viewportWidth
+                        - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
+                            .originX,
+                    _viewportHeight
+                        - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
+                            .originY,
+                    21);
+            case 2:
+                DAT_TextureRenderCoreObject.renderGM((eGM)DAT_TileMapState.cursorOverlayGmID,
+                    (int)(DAT_TileMapState.cursorOverlayImageBase + DAT_TileMapState.cursorOverlayAnimationFrame),
+                    viewportWidth
+                        - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
+                            .originX,
+                    _viewportHeight
+                        - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
+                            .originY);
+                goto clearFloaters;
+            case 4:
+                DAT_TextureRenderCoreObject.renderGM((eGM)DAT_TileMapState.cursorOverlayGmID,
+                    (int)(DAT_TileMapState.cursorOverlayImageBase), viewportWidth - 8, _viewportHeight - 8);
+                goto clearFloaters;
+            case 5:
+                boundUnk = (int)DAT_TileMapState.flagAnimationFrame % (int)DAT_TileMapState.flagAnimationDivisor
+                    + DAT_TileMapState.cursorOverlayImageBase;
+                DAT_TextureRenderCoreObject.renderGMWithAlphaMask((GmID)DAT_TileMapState.cursorOverlayGmID, boundUnk,
+                    viewportWidth
+                        - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
+                            .originX,
+                    _viewportHeight
+                        - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[DAT_TileMapState.cursorOverlayGmID]
+                            .originY,
+                    (GmID)((int)(DAT_TileMapState.cursorOverlayGmID)), DAT_TileMapState.flagAnimationDivisor + boundUnk,
+                    0);
+                goto clearFloaters;
+            case 1000:
                 DAT_TextureRenderCoreObject.isZoom2 = 0;
                 DAT_TextureRenderCoreObject.renderGM(
                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 123, columnUnk + 28, boundUnk + 4);
@@ -2505,9 +2508,8 @@ namespace Rendering {
                         columnUnk + 60, boundUnk + 7, OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18,
                         TRUE, 0);
                 }
-            } else {
-                if (DAT_MouseState.commandCursorOverlay != 1001)
-                    goto clearFloaters;
+                break;
+            case 1001:
                 DAT_TextureRenderCoreObject.isZoom2 = 0;
                 DAT_TextureRenderCoreObject.renderGM(
                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 126, columnUnk + 28, boundUnk + 4);
@@ -2519,6 +2521,9 @@ namespace Rendering {
                     - DAT_TileMapState.wallPlacementCost;
                 DAT_TextManagerObject.renderNumberWithShadow(_numberToDisplay, columnUnk + 60, boundUnk + 7,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
+                break;
+            default:
+                goto clearFloaters;
             }
             DAT_TextManagerObject.renderInGameTextWithShadow(")", columnUnk + 60, boundUnk + 7, OpenSHC::Text::TTA_LEFT,
                 Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
