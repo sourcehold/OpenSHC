@@ -47,61 +47,60 @@ namespace Map {
     using OpenSHC::Map::Rocks::Enums::RT_NONE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB4D0
-    void TileMapState::placeRock(uint x, uint y, int kind)
+    void TileMapState::placeRock(uint x, uint y, ushort kind)
     {
         int size = 1;
         RockType rockType = RT_NONE;
         if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             return;
         }
-        short const rockKind = *(short volatile*)&kind;
-        if (rockKind == 0) {
+        if (kind == 0) {
             rockType = RT_1X1_A;
-        } else if (rockKind == 1) {
+        } else if (kind == 1) {
             rockType = RT_1X1_B;
-        } else if (rockKind == 2) {
+        } else if (kind == 2) {
             rockType = RT_1X1_C;
-        } else if (rockKind == 3) {
+        } else if (kind == 3) {
             rockType = RT_1X1_D;
-        } else if (rockKind == 4) {
+        } else if (kind == 4) {
             size = 2;
             rockType = RT_2X2_A;
-        } else if (rockKind == 5) {
+        } else if (kind == 5) {
             size = 2;
             rockType = RT_2X2_B;
-        } else if (rockKind == 6) {
+        } else if (kind == 6) {
             size = 2;
             rockType = RT_2X2_C;
-        } else if (rockKind == 7) {
+        } else if (kind == 7) {
             size = 2;
             rockType = RT_2X2_D;
-        } else if (rockKind == 8) {
+        } else if (kind == 8) {
             size = 3;
             rockType = RT_3X3_A;
-        } else if (rockKind == 9) {
+        } else if (kind == 9) {
             size = 3;
             rockType = RT_3X3_B;
-        } else if (rockKind == 10) {
+        } else if (kind == 10) {
             size = 3;
             rockType = RT_3X3_C;
-        } else if (rockKind == 11) {
+        } else if (kind == 11) {
             size = 3;
             rockType = RT_3X3_D;
-        } else if (rockKind == 12) {
+        } else if (kind == 12) {
             rockType = RT_4X4_A;
             size = 4;
-        } else if (rockKind == 13) {
+        } else if (kind == 13) {
             rockType = RT_4X4_B;
             size = 4;
-        } else if (rockKind == 14) {
+        } else if (kind == 14) {
             rockType = RT_4X4_C;
             size = 4;
-        } else if (rockKind == 15) {
+        } else if (kind == 15) {
             rockType = RT_4X4_D;
             size = 4;
         }
 
-        kind = 1000;
+        int lowest = 1000;
         int highest = 0;
         int index = 0;
         do {
@@ -120,15 +119,20 @@ namespace Map {
             if (this->HeightLayer[tile] > highest) {
                 highest = this->HeightLayer[tile];
             }
-            if (this->HeightLayer[tile] < kind) {
-                kind = this->HeightLayer[tile];
+            if (this->HeightLayer[tile] < lowest) {
+                lowest = this->HeightLayer[tile];
             }
             index++;
         } while (index < this->constructionTileCount);
 
-        int const height = (highest - *(int volatile*)&kind) / 2 + kind;
-        int const rockID = DAT_LandscapeState.createRock(x, y, rockType, size, this->rockOrientation);
-        kind = rockID + 2000;
+        // Match-driven: y and x are read through volatile into locals and the orientation has a local, so that
+        // each is a register candidate. rockY is live over the height computation and takes ecx there, which
+        // leaves no register for lowest (the original uses it from its stack slot twice).
+        uint const rockY = *(uint volatile*)&y;
+        int const height = (highest - lowest) / 2 + lowest;
+        int const orientation = this->rockOrientation;
+        uint const rockX = *(uint volatile*)&x;
+        int const rockID = DAT_LandscapeState.createRock(rockX, rockY, rockType, size, orientation);
         index = 0;
         do {
             this->getBuildingSizeIndexMappingData(index, size);
@@ -141,7 +145,7 @@ namespace Map {
                 | L_RIVER | L_FORD | L_MARSH | L_MOAT | L_OIL);
             this->Logic2Layer[tile] = 0;
             this->LogicLayer[tile] |= L_ROCKY;
-            this->OrganismLayer[tile] = kind;
+            this->OrganismLayer[tile] = rockID + 2000;
         } while (index < this->constructionTileCount);
         DAT_PathFindingState.updateWalkAndPathLayer(9, x, y);
         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
