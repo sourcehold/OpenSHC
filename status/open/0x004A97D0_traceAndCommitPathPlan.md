@@ -1,11 +1,11 @@
 # traceAndCommitPathPlan (0x004A97D0)
 
-- Score: **64.2%**
+- Score: **69.8%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/traceAndCommitPathPlan.cpp`
 
 ## Status line
 
-curY volatile (the original reads it from its stack slot at every use) and isClimbable declared first give the original's curY slot and isClimbable in ebp; left: the original keeps the constants 0x100 and 1 in edi (re-set at the loop head, entered by a jmp) where ours uses immediates, so the building temp takes edi instead of eax; reusing the parameters explicitly for curY, next, distance and isWalkableArea measured equal or worse
+curY volatile (the original keeps it in memory); the constant 1 holds edi (the wall tile count increment in both arms), the 0x100 holds its register, the prologue and the block after the inner loop are the original's; kind 0.9928, delta 3, 207 of 208 instructions. Left: in the mode 3 branch the original loads the building into eax and compares the next two values with that register (ours: three compares with 0), and which operand of the linkage byte test is loaded
 
 ## Reproduce
 
@@ -53,3 +53,36 @@ address-taking in place of volatile (dropped by the compiler, `curY` takes ebp);
 Next: a form that keeps `building` a two-reference candidate and gives it eax in the first round (an eax
 affinity of its own, or an edi charge that `high` and `d` do not see). The constant 1 in edi
 (`mov edi, 1; add ecx, edi`) then needs its three-use piece to have a benefit above 0.
+
+## Structure-first pass (2026-12-22: 64.2 -> 69.8; kind 0.9563 -> 0.9928, delta 4 -> 3, 207 of 208 instructions)
+
+Ranked by delta, then kind; register swaps ignored. On top of the literal 0 in the second building compare
+(which gives the 0x100 its register and the sixth `jmp`):
+
+1. **The constant 1 in edi.** `pathWallTileCount++` written in both arms
+   (`if (building == 0) count++; else if (gatehouse == 0) count++;`). The piece {`dir++`, count++, index++}
+   already had edi as its only legal register but benefit 0; one more use at allocation time gets it coloured
+   and the two increments merge back. `pathPlanIndex++` in both arms does not work (`this` takes ebp): pick a
+   duplicate that adds no reference to `this` or another callee-saved contender.
+2. **Prologue.** Declaration order `curY, tileUnk, distance, start, next = 0, generation,
+   pathWallTileCount = 0`: distance is loaded before generation and the zero is the original's `xor ecx, ecx`.
+3. **Block after the inner loop.** `yOffset` and `nextLogic` read into locals in front of `curY += yOffset`,
+   `building` declared inside the first logic test.
+
+## Still open (after this pass)
+
+1. `building` in mode 3: the original has `movsx eax, word [BuildingLayer + tile*2]; test eax, eax`, then
+   `cmp word [n], ax` and `cmp [isWalkableArea], eax`; ours three compares with 0. With `!= building` the load
+   is there but `building` takes edi and the 0x100 loses its register: at its pick eax costs +1 (the copy
+   preference of isWalkableArea, which is what correctly puts dir in ecx, n in edx, d and high in edi), ebp and
+   edi cost 0. It needs eax by an affinity of its own, a byte-register constraint, or ebp and edi made illegal.
+2. `test byte [dir + BitFlag], dl` against `test al, byte [tile + PathLinkage]`: which operand of the byte test
+   is loaded; no spelling changes it.
+
+Tried, no effect: every spelling and scope of `building` (shared variable, casts, `||`, no local, `& building`);
+`switch` on it, `(uint)building > 0`, volatile short (other instructions); isWalkableArea as the reused
+parameter, volatile or address-taken (`this` takes ebp); the `best` update or the commit arm in identical arms;
+`dir++` out of the `for` header.
+
+Seen: a local narrowed to a byte test (`test cl, 1`) is limited to eax / ecx / edx / ebx; copy preferences were
+only seen for single-definition copies.

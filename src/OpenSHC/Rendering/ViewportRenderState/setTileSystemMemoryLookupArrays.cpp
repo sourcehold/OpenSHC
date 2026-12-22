@@ -87,20 +87,21 @@ namespace Rendering {
         startX = HALF_MAP - 1;
         startY = MC_MAP_XY_LIMIT_MIN_1;
         for (int r = 0; r < HALF_MAP; r++) {
-            int const nextStartX = startX + 1;
-            int x = nextStartX - 1;
+            int x = startX;
             int y = startY * MC_MAP_XY_LIMIT;
             for (int n = 0; n < HALF_MAP; n++) {
                 this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
                 x--;
                 y -= MC_MAP_XY_LIMIT;
             }
-            y = (nextStartX - startX + startY) * MC_MAP_XY_LIMIT;
-            x = nextStartX;
-            for (int n = HALF_MAP; n >= 0; --n) {
-                y -= MC_MAP_XY_LIMIT;
+            int nextStartX = startX + 1;
+            // x starts from startX + 1 spelled out (not from nextStartX): the compiler then counts this loop
+            // with x - startX + 199, as the original does; the row uses the same difference
+            x = startX + 1;
+            y = (x - startX + startY) * MC_MAP_XY_LIMIT - MC_MAP_XY_LIMIT;
+            for (int n = HALF_MAP; n >= 0; n--, x--) {
                 this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
-                x--;
+                y -= MC_MAP_XY_LIMIT;
             }
             startX = nextStartX;
             startY--;
@@ -145,7 +146,6 @@ namespace Rendering {
         int startColumn = HALF_MAP;
         int rowY = 0;
         do {
-            int const nextStartColumn = startColumn - 1;
             int x = startColumn;
             int y = rowY * MC_MAP_XY_LIMIT;
             for (int n = HALF_MAP; n > 0; n--) {
@@ -153,6 +153,7 @@ namespace Rendering {
                 x++;
                 y += MC_MAP_XY_LIMIT;
             }
+            int const nextStartColumn = startColumn - 1;
             x = nextStartColumn;
             y = (nextStartColumn - startColumn + 1 + rowY) * MC_MAP_XY_LIMIT;
             for (int n = HALF_MAP; n >= 0; --n) {

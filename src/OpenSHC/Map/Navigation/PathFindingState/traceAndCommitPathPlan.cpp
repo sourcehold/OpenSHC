@@ -28,11 +28,11 @@ namespace Map {
             if (DAT_ViewportRenderState.xyAreValid(ySpace, y) && DAT_ViewportRenderState.xyAreValid(x2, y2)) {
                 // volatile: the original keeps curY in a stack slot and reads it from there at every use
                 int volatile curY = y2;
-                int next = 0;
                 int tileUnk = DAT_ViewportRenderState.translationMatrix[y2].addXgetTile + x2;
-                int generation = DAT_TileMapState.WalkLayer[tileUnk];
                 int distance = DAT_TileMapState.CertainPathLayer[tileUnk];
                 int start = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + ySpace;
+                int next = 0;
+                int generation = DAT_TileMapState.WalkLayer[tileUnk];
                 DAT_PathFindingState.pathWallTileCount = 0;
                 if (tileUnk != start) {
                     do {
@@ -82,7 +82,9 @@ namespace Map {
                                     int const building = DAT_TileMapState.BuildingLayer[tileUnk];
                                     if (building != 0)
                                         continue;
-                                    if (DAT_TileMapState.BuildingLayer[n] != building)
+                                    // literal 0, not `building`: with a second use `building` is a register
+                                    // candidate that takes edi, and the constant 0x100 then has no register
+                                    if (DAT_TileMapState.BuildingLayer[n] != 0)
                                         continue;
                                     if (isWalkableArea == 0) {
                                         if ((DAT_TileMapState.LogicLayer[n] & LogicHelpers::L_WALL_OR_GATEHOUSE) == 0)
@@ -116,17 +118,25 @@ namespace Map {
                             return;
                         }
                         tileUnk = next;
-                        curY += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[best].int_.yOffset;
-                        int const building = DAT_TileMapState.BuildingLayer[tileUnk];
-                        if ((DAT_TileMapState.LogicLayer[tileUnk]
-                                & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
-                                != 0
-                            && (DAT_TileMapState.LogicLayer[tileUnk] & LogicHelpers::L_STOCKPILE) == 0
-                            && (building == 0
-                                || DAT_BuildingDefinedData.BuildingIsGateHouseArray
+                        // the offset and the next tile's logic read before curY changes: the original's load order
+                        int const yOffset
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[best].int_.yOffset;
+                        uint const nextLogic = DAT_TileMapState.LogicLayer[tileUnk];
+                        curY += yOffset;
+                        if ((nextLogic & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
+                            != 0) {
+                            int const building = DAT_TileMapState.BuildingLayer[tileUnk];
+                            if ((nextLogic & LogicHelpers::L_STOCKPILE) == 0) {
+                                // the increment in both arms (merged again after allocation): one more use
+                                // of the constant 1, which then keeps edi from the loop latch on
+                                if (building == 0) {
+                                    DAT_PathFindingState.pathWallTileCount++;
+                                } else if (DAT_BuildingDefinedData.BuildingIsGateHouseArray
                                         [(short)DAT_BuildingsState.buildings[building].buildingType]
-                                    == 0)) {
-                            DAT_PathFindingState.pathWallTileCount++;
+                                    == 0) {
+                                    DAT_PathFindingState.pathWallTileCount++;
+                                }
+                            }
                         }
                         best += 4;
                         if (best > 7) {
