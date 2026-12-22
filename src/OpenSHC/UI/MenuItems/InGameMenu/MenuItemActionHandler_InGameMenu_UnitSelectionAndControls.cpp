@@ -597,12 +597,16 @@ namespace UI {
                                             cursorState = -1;
                                         }
                                     } else {
-                                        int const manningCount
-                                            = DAT_UnitsState.units[targetUnitID]
-                                                  .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
-                                        if ((manningCount) && (DAT_UnitsState.units[targetUnitID].isSelected != 0)) {
+                                        // the count read from the unit each time, as the original does (a 16 bit
+                                        // test, then the loop's bound sign-extended from memory)
+                                        if ((DAT_UnitsState.units[targetUnitID]
+                                                    .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300)
+                                            && (DAT_UnitsState.units[targetUnitID].isSelected != 0)) {
                                             BOOLEnum noneArriving = TRUE;
-                                            for (int i = 0; i < manningCount; ++i) {
+                                            for (int i = 0;
+                                                 i < DAT_UnitsState.units[targetUnitID]
+                                                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
+                                                 ++i) {
                                                 // 109 for an engineer; UnitState names it only for the jester
                                                 if (DAT_UnitsState
                                                         .units[DAT_UnitsState.units[targetUnitID].manningEngineerRef[i]]
@@ -769,13 +773,22 @@ namespace UI {
                                                             if (DAT_GameSynchronyState.currentGameMode
                                                                     == Game::GM_SOLITARY
                                                                 || !DAT_GameState.mapAndTime.skirmishStrongWalls
-                                                                || unitType == Map::Units::UT_S_BATTERINGRAM
-                                                                // BT_TOWER1 to BT_TOWER5 as one unsigned compare: as
-                                                                // two compares the code differs
-                                                                || (uint)(DAT_BuildingsState.buildings[id].buildingType
-                                                                       - Map::Buildings::BT_TOWER1)
-                                                                    > Map::Buildings::BT_TOWER5
-                                                                        - Map::Buildings::BT_TOWER1) {
+                                                                || unitType == Map::Units::UT_S_BATTERINGRAM) {
+                                                                goto perimeterRange;
+                                                            }
+                                                            // the towers as a switch: the original tests the range
+                                                            // with `add eax, -74`, as a switch does
+                                                            switch (DAT_BuildingsState.buildings[id].buildingType) {
+                                                            case Map::Buildings::BT_TOWER1:
+                                                            case Map::Buildings::BT_TOWER2:
+                                                            case Map::Buildings::BT_TOWER3:
+                                                            case Map::Buildings::BT_TOWER4:
+                                                            case Map::Buildings::BT_TOWER5:
+                                                                attackRange = -1;
+                                                                siegeUnitSelectedUnk = TRUE;
+                                                                break;
+                                                            default:
+                                                            perimeterRange:
                                                                 if (attackRange != -1) {
                                                                     attackRange = 100000000;
                                                                     dy = DAT_BuildingsState
@@ -789,9 +802,6 @@ namespace UI {
                                                                         attackRange = attackRange ? -1 : 2916;
                                                                     }
                                                                 }
-                                                            } else {
-                                                                attackRange = -1;
-                                                                siegeUnitSelectedUnk = TRUE;
                                                             }
                                                             break;
                                                         // slinger and firethrower before the siege engines: the
@@ -868,6 +878,7 @@ namespace UI {
                                                             case Map::Buildings::BT_TOWER5:
                                                                 attackRange = -1;
                                                             }
+                                                            break;
                                                         }
                                                         if ((DAT_BuildingsState.buildings[id].buildingType
                                                                 == Map::Buildings::BT_PITCHDITCH)
@@ -993,7 +1004,7 @@ namespace UI {
                                         if (!buildingTarget)
                                             goto hitBoxLoopDone;
                                     } while (cursorState == -2);
-                                    if (cursorState == -1 && moatCommand) {
+                                    if (cursorState == -1 && moatCommand == TRUE) {
                                         // also entered from the loop when it ends with the cursor unset, as in the
                                         // original
                                     wallTarget:
@@ -1582,12 +1593,10 @@ namespace UI {
                                     || secondPass)
                                     break;
                                 secondPass = TRUE;
-                                if ((DAT_TileMapState.BuildingLayer[DAT_ViewportRenderState.viewportState.cursorTile]
-                                        == 0)
-                                    || (DAT_BuildingsState
-                                            .buildings[DAT_TileMapState
-                                                    .BuildingLayer[DAT_ViewportRenderState.viewportState.cursorTile]]
-                                            .buildingType
+                                int const manorID
+                                    = DAT_TileMapState.BuildingLayer[DAT_ViewportRenderState.viewportState.cursorTile];
+                                if ((manorID == 0)
+                                    || (DAT_BuildingsState.buildings[manorID].buildingType
                                         != Map::Buildings::BT_MANORHOUSE))
                                     break;
                                 DAT_ViewportRenderState.viewportState.cursorTile

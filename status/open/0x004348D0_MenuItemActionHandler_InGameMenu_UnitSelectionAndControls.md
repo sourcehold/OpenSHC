@@ -1,11 +1,11 @@
 # MenuItemActionHandler_InGameMenu_UnitSelectionAndControls (0x004348D0)
 
-- Score: **76.3%**
+- Score: **76.5%**
 - Source: `src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_UnitSelectionAndControls.cpp`
 
 ## Status line
 
-Register allocation and code layout differ; the 20 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips; outOfRange and setRallying have a memory home (address taken in dead code) as in the original; the keep positions of the tactical power check in locals used twice (loads before the subtractions), all five range masks as conditionals (neg, sbb), the rally count compared signed; left: which constants hold registers (0, 1, 0x3d, 0x6b) and with them one shared exit call, 80 bytes long. See status/open
+Register allocation and code layout differ; the 20 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips; outOfRange and setRallying have a memory home (address taken in dead code) as in the original; the keep positions of the tactical power check in locals used twice (loads before the subtractions), all five range masks as conditionals (neg, sbb), the rally count compared signed; left: which constants hold registers (0, 1, 0x3d, 0x6b) and with them one shared exit call, 112 bytes long. See status/open
 
 ## Reproduce
 
@@ -112,7 +112,28 @@ crossing penalties.
    the command switch (0x4376a9) has its own `SetTribesPatrolButtonPressed` call in the original, ours jumps into
    another arm's copy because the stores before it are immediates and long enough to merge (17 calls against 16).
 2. tileY before the lord temporaries (above).
-3. Source lines 602-605 (`movzx; test ax, ax` against `movsx; cmp`, `sub ecx, ebp` against `sub eax, 1`), 778
-   (`add eax, -0x4a` against `sub edx, 0x4a`), 996 (`cmp [x], 1; jne` against `cmp [x], 0; je`) and 1591
-   (`movsx; cmp` against `movzx; test ax, ax; movsx`): not looked at yet.
+3. The two attack cursor blocks of the ground attack (source lines 1446 and 1505): the original has the block
+   once, after the first range test (0x4367d0), and the second site jumps back to it. Ours keeps both: the second
+   stores 0x6b from a register, the first as an immediate, so they do not merge. A label on the first with a
+   `goto` from the second moves the block behind the second site (a block comes after all its predecessors), so
+   the two copies have to stay in the source.
 
+## Third pass (2026-12-22: 76.3 -> 76.5; delta 21 -> 17; 112 bytes long)
+
+- The manning count read from the unit each time (no local): `movzx; test ax, ax`, then the loop's bound
+  sign-extended from memory, as at 0x435a15.
+- The building under the cursor in an `int` local before the manor house test (`movsx; cmp eax, 0`, 0x436af9).
+- The five towers as a `switch` inside the default of the building switch (`add eax, -74; cmp eax, 4; ja` is how
+  a switch tests a range; the unsigned compare gave `sub`), with a `goto` into its default for the three
+  conditions in front.
+- `moatCommand == TRUE` (`cmp [x], 1; jne`).
+- An explicit `break` after the inner switch of the fire ballista case: the shared `attackRange = -1` block
+  then stays with the ballista's switch, where the original has it (the survivor rule in msvc-backend.md).
+
+The remaining count differences (`cmp 301/298 test 114/117 xor 19/23 add 89/88 lea 16/15`, one call and its
+push) all come from which constants hold a register.
+
+`cmake/unit-padding.txt`: HandleWallTerrainMouseDrag.cpp 60 -> 106. The sweep's ratio does not tell the two
+"good" codes of LobbyscreenStartButtonClick apart (both 0.9941; one is reccmp 100, the other 99.6): compare the
+`code` field of the rows with the row of a build that is known to be 100 (`7638a0` here; shifts 26-34, 37-50, 58
+and 59 for this source, 46 chosen).

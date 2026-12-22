@@ -14,4 +14,4 @@ src/OpenSHC/UI/Credits/AddCreditsImageOrBoxElement.cpp 50
 src/OpenSHC/Map/Buildings/BuildingsState/convertCommandBuildingTypeToBuildingType.cpp 45
 src/OpenSHC/Game/GameStateStructures/migrateGameStateForMapVersion.cpp 34
 src/OpenSHC/Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp 12
-src/OpenSHC/UI/MenuItems/InGameMenu/HandleWallTerrainMouseDrag.cpp 60
+src/OpenSHC/UI/MenuItems/InGameMenu/HandleWallTerrainMouseDrag.cpp 106
