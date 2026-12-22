@@ -133,11 +133,13 @@ def breakpoints(dump_path, watch, spill=False, uses=None, uses_stage=4, postspil
          ', poi(@$t2+0x1c), poi(@$t2+0x44); ' + NAME + '; gc"'),
     ]
     if spill:
-        # Spillcosts, per basic block: R = the block (its first tuple's line field), n*w and w; then each
+        # Spillcosts, per basic block: R = the block (the line offset of its first tuple, word +0x14, from the
+        # function's first line; the second tuple's when the first is a label without one), n*w and w; then each
         # candidate the block references (A/B: +refs*n*w) or is live across unreferenced (S: -n*w)
         bps += [
-            ('0x10b11489', '"r $t2=poi(@esp+0x1c); .printf ' + EQ + 'R blk=%x line=%d nw=%d w=%d' + NL + EQ +
-             ', @$t2, wo(poi(poi(@$t2+0x1c))+0x1c), @edi, @ebp; gc"'),
+            ('0x10b11489', '"r $t2=poi(@esp+0x1c); r $t3=poi(poi(@$t2+0x1c)); .printf ' + EQ +
+             'R blk=%x line=%d nw=%d w=%d' + NL + EQ +
+             ', @$t2, wo(@$t3+0x14) + wo(poi(@$t3)+0x14) * (wo(@$t3+0x14) == 0), @edi, @ebp; gc"'),
             ('0x10b1149b', '"r $t2=@eax; .printf ' + EQ + 'A id=%x +%d ' + EQ + ', poi(@$t2+0x44), @ecx; ' + NAME + '; gc"'),
             ('0x10b114ca', '"r $t2=@eax; .printf ' + EQ + 'B id=%x +%d ' + EQ + ', poi(@$t2+0x44), @ecx; ' + NAME + '; gc"'),
             ('0x10b114db', '"r $t2=@eax; .printf ' + EQ + 'S id=%x -%d ' + EQ + ', poi(@$t2+0x44), @ebp; ' + NAME + '; gc"'),

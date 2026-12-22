@@ -137,3 +137,37 @@ push) all come from which constants hold a register.
 "good" codes of LobbyscreenStartButtonClick apart (both 0.9941; one is reccmp 100, the other 99.6): compare the
 `code` field of the rows with the row of a build that is known to be 100 (`7638a0` here; shifts 26-34, 37-50, 58
 and 59 for this source, 46 chosen).
+
+## The chain behind the constants (2026-12-22, probes only, nothing of this is in the source)
+
+Two probes moved the first part to the original's registers one step each. They show what has to be true at
+allocation time; neither is a form to commit.
+
+1. **`now` has to be a short candidate.** In ours `now` is one candidate from line 97 to its last read (the two
+   `now - leftClickStartMoment` tests, lines 483 and 1741), key about -1500; its first piece is served after the
+   timeGetTime pointer, the 1 and 0x6b, and gets what is left (ebx). Probe: the two late reads through a copy
+   with a memory home (`DWORD startTime = now;` plus the dead `keepInMemory(&startTime)`). `now` then ends at
+   line 127, has key 55, is served in round 2 and takes esi; the pointer follows into edi. That is the
+   original (`mov edi, [timeGetTime]; call edi; mov esi, eax; mov [esp+0x2c], esi`). A plain copy without the
+   memory home is merged back into `now`. Whole function with the probe: ratio 0.7283 against 0.7547, delta 20
+   against 17, because of step 2.
+2. **0x6b has to find esi free, and the zero's long piece has to find no register.** With step 1, 0x6b (lines
+   144-301) is legal only in ebx / ebp: esi is taken at line 300-301 by tileY, which the original has in edx.
+   So 0x6b takes ebp, the 1 takes ebx, and the zero's piece of 59 references (lines 144-295, 460, 508) gets esi.
+   In the original 0x6b has esi, the 1 ebp, 0x3d ebx, and the zero is cut into pieces of two or three
+   references.
+3. **tileY before the lord temporaries.** `color_probe.py --spill` (it now prints the block's line offset
+   from the function's first line): tileY has benefit 366 (60 + 30 + 20 at its three blocks before the loop,
+   32 for each of the eight distance blocks of the unrolled loop) and 248 of crossing penalties, key 132. The
+   lord temporaries of the loop have 160 and 176 and are served first: lordDx takes edx. With tileY at 161 or
+   more it would take edx (eax and ecx are gone by then), tileX esi, lordDx edi, as in the original. Where the
+   penalties are: 52 per loop iteration (the tests between the two distance blocks), 24 for the twelve
+   `outOfRange = true` blocks of the unrolled loop (three per iteration, two candidates each, laid out after
+   the loop), 20 for the blocks of the final test.
+
+   Tried: tileX defined in identical arms of an arbitrary test (the arms do not merge, the test stays in the
+   code, and the key falls to 114).
+
+Next: find a form in which the `outOfRange = true` exits of the loop are one block at allocation time (the
+original has one block at 0x434f28 that every such exit jumps to), then re-measure tileY's key.
+
