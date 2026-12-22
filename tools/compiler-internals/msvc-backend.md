@@ -4474,3 +4474,30 @@ Related: a tail duplicated into both predecessor arms gives a constant enough be
 a cheap definition hoisted in front of identical arms (`titleY = y + 467`) keeps a scratch register of its own
 and its `lea` appears at the use, where a dying source would give `add src, k`.
 
+## A named local does not advance the scratch rotation, a compare temporary does (WindowMsgProcessingFunc 0x004B2AE0)
+
+Follow-up to the rotation rule above. The function was size-exact with every instruction kind right, and from one
+statement on every scratch temporary was one step off (original eax, ecx, edx; ours edx, eax, ecx) through eight
+cases. The cause sat in a block whose instructions were identical on both sides:
+
+```
+mov edx, [lordUID] ; imul ecx, 0x490 ; cmp edx, [uid] ; mov [lordID], ebx ; mov [lordUID], ebx ; jne
+```
+
+In ours the `mov edx` was a single-use named local (`_playerLordUID`), a colouring candidate (`color_probe.py
+--uses` lists it, key 20, edx): it got edx by colouring and left the rotation where it was. In the original the
+load is the temporary the compiler makes for a memory-to-memory compare, taken from the rotation, so the next
+temporary starts one register further. Fix: compare the two fields directly (no locals) and write the two stores
+at the head of both arms; MSVC hoists them to between the `cmp` and the `jne`, the original's sequence.
+
+- Signature in the original: `mov r, [a]; cmp r, [b]; <plain stores>; jcc`. That is an if/else whose arms begin
+  with the same stores. Statements in front of an `if` on two locals give the same instructions and one rotation
+  step fewer.
+- Finding the block: read off which register the original must have handed out last before the first
+  disagreeing temporary, then look backwards in layout order for a definition of that register that is a named
+  local in our source.
+- Cheap test of a suspect block: add one throwaway scratch temporary there (a `bool` of the compare). If every
+  later register lines up, that block is the cause.
+- `if (a == (store1, store2, b))` also fixes the rotation but evaluates the right side first, so the left read
+  sees the stored value: a logic change, not usable.
+

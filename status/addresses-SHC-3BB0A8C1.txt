@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 98.9% | Size-exact, the instruction counts and kinds equal (2221). The hotkey search reads the entry by index twice (walking pointer and the address in a register of its own); WM_MOUSEMOVE stands behind WM_MBUTTONDOWN in the source so that WM_RBUTTONUP keeps the shared button-up tail. Left: from the special building assembly point store on, the scratch temporaries are one step off in the eax / ecx / edx rotation (registers only)
+SHC_3BB0A8C1_0x004B2AE0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 

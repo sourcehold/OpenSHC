@@ -141,8 +141,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     int _barracksCtrl;
     int* _pGold;
     int _lordID;
-    int _playerLordUID;
-    int _lordUID;
     int _cheatCharIndex;
     ushort _buildingX;
     ushort _buildingY;
@@ -1516,12 +1514,15 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (DAT_GameCore.gameMode_2 == Game::GM_EDITOR) {
                 _lordID = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordID;
                 if (_lordID) {
-                    _playerLordUID = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordUID;
-                    _lordUID = DAT_UnitsState.units[_lordID].uid;
-                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordID = 0;
-                    DAT_GameState.playerDataArray[_currentPlayerSlotID].lordUID = 0;
-                    if (_playerLordUID == _lordUID) {
+                    // both arms clear the lord: the original compares the two uids from memory (no local), then stores
+                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordUID
+                        == DAT_UnitsState.units[_lordID].uid) {
+                        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordID = 0;
+                        DAT_GameState.playerDataArray[_currentPlayerSlotID].lordUID = 0;
                         DAT_UnitsState.units[_lordID].logicalState = Map::Units::ULS_REMOVE;
+                    } else {
+                        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordID = 0;
+                        DAT_GameState.playerDataArray[_currentPlayerSlotID].lordUID = 0;
                     }
                 }
                 DAT_GameState.playerDataArray[_currentPlayerSlotID].lordKilledByPlayerID = 0;
