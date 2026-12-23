@@ -60,3 +60,12 @@ or a switch; tests on globals or on the unit type) puts the variable into the or
 immediate store with a reload in two of the arms, but one arm always keeps `mov edx, 1; mov [slot], edx` and
 its test stays (862 instructions). Two arms: no change. Four or five arms, or three copies of the `if` that
 follows: other slots and registers move. Not taken.
+
+Added 2026-12-23 (later): the original's shape is the one of TriggerPlaceBuildingCommand before its fix: the
+reload `mov edx, [slot]` (with `mov ecx, [esp + 0x28]`) sits in one block that the three false edges of the
+`delay > 0 && size == 0 && aiType != 0` chain jump to, i.e. the allocator's enter-loads on those edges, merged
+late; the initial store is an immediate because it lies outside the register piece. There the fix was one arm
+per failed test holding the read of a global; here the value on the false edges is the variable's own home
+slot, and no source statement produces a bare reload. Three vanishing arms holding `batchSize = 1;` followed
+by a plain `batchSize = 1;` compile exactly like the current source (the arms' stores are the same constant
+and are removed early).
