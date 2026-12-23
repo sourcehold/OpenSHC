@@ -35,7 +35,14 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings (2026-12-21)
+## Findings (2026-12-23, source unchanged)
+
+Registers only, in the scan loop: the original keeps the ring slot address in ebx
+(`lea ebx, [edi + ecx*2 + 0x1fc]`, used again by the clearing store at line 128) and the temporaries of the
+team and path tests in ecx / edx; ours takes ecx for the address, the lowest free register, and the
+temporaries then run through ebx. For the original's choice ecx has to be refused to the address.
+
+(2026-12-21)
 
 Two jumps (`je` at source line 167, `jl` at 210) land on `pop edi` in the original and on a compare in ours. They
 follow from the known difference in the aggressive-stance scan (slot address and tribe offset hoisted

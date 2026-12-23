@@ -24,6 +24,11 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged; scratch folder `me_flood`)
 
-(none written yet)
+Slots only: the current tile and the `this` spill sit in each other's slot, both with weight 5, and the frame is
+sorted (`QSortColors` runs: it holds the queue array). The three-identical-arms lever of processDamageToBuilding
+does not apply: the tile is a spilled register value, not a variable with plain stores. Around its definition,
+around the layer store or around the x / y reads the arms change the registers of the whole loop (40 to 49
+rows); around the candidate sum the function falls apart. Operand order of the generation compare and of the
+candidate sum, and a named generation, move code and not the slots.
