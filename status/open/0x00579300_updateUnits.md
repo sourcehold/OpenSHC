@@ -26,4 +26,19 @@ Everything below the next line is hand-written and kept when this file is regene
 
 ## Findings
 
-(none written yet)
+
+
+## Fade block behind processUnitMove (2026-12-23, source unchanged; scratch folder `me_upd`)
+
+Original: slot ID in ecx, unit address in eax (`mov eax, ecx; imul; add eax, esi`), three tests through eax,
+`mov byte [eax + 0x942], 0`, then the slot ID is loaded again into ecx inside the arm, and the join continues
+with `imul ecx; add word [ecx + esi + 0x992], bx; lea eax, [ecx + esi]`. That is a slot local read again behind
+the store: `int _slot = G; if (...) { units[_slot].fade = 0; _slot = G; } ++units[_slot].loopFrame16;`.
+
+That form (and the plain form with the global everywhere) has the original's 1225 instructions and block
+shape, but the slot takes eax and the address ecx, which shifts every scratch register of the following
+blocks (48 rows against the current 5; register-insensitive 0.9820 against 0.9828). Not committed.
+
+To get slot = ecx, address = eax: tests on `_moved` that fall away keep eax busy and give the slot ecx, but
+the address then takes edx (10 rows). Tests reading a unit field through `_slot`, tests on `_slot`, an explicit
+`Unit*` for the address with tests on the pointer: no change.
