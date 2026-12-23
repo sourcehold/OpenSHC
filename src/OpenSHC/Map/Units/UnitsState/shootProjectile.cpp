@@ -90,11 +90,12 @@ namespace Map {
                     _offsetX = 1;
                     _offsetY = -1;
                     break;
-                case 4:
-                    _offsetY = 0;
-                    /* falls through */
                 case 1:
                     _offsetX = 0;
+                    _offsetY = 0;
+                    break;
+                case 4:
+                    // only y: the original's table entry points behind the x store of case 1
                     _offsetY = 0;
                     break;
                 case 3:
@@ -104,7 +105,11 @@ namespace Map {
                 case 0:
                     _offsetY = -2;
                     break;
+                // 2 and 6 as two case groups (merged again late): one reference more to the x offset, which keeps it
+                // level with the y offset at register colouring
                 case 2:
+                    _offsetX = 0;
+                    break;
                 case 6:
                     _offsetX = 0;
                     break;

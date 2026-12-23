@@ -5115,3 +5115,19 @@ and the store that stays is in the join block behind the pushes. Unit compile ex
 General form of the trick: when vanishing arms are needed for allocation but their statement must be in another
 place in IL, write the statement again where it belongs; the arms' copies are dropped late.
 
+## One reference more through split case groups (shootProjectile 0x00532700)
+
+99.7 -> 100. The last difference was one jump table entry: the original's case 4 sets only the y offset (its
+entry points behind the x store of case 1); ours had case 4 falling into case 1. As its own
+`_offsetY = 0; break;` the table is right, but y then has one reference more than x - the two tied before - is
+served first, and x and y swap eax / edx in the whole function (75.7%).
+
+Three identical arms around an x store add two references (three copies against one) and overshoot or do not
+merge. **Two case groups with the same body add exactly one**: `case 2: _offsetX = 0; break; case 6:
+_offsetX = 0; break;` in place of `case 2: case 6:`. Both groups are still separate when `Color` runs and are
+merged afterwards; the jump table entries end up on the same block. x and y tie again, the code is the
+original's.
+
+Reference arithmetic for vanishing copies: n identical arms or case groups count n times; choose n for the
+difference needed (two groups +1, three arms +2).
+
