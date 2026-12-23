@@ -5,7 +5,7 @@
 
 ## Status line
 
-the original folds the modem name's test into the strlen's flags; the port and a parameter's /GS copy swap slots; vanishing tests found by the sweep, cmake/unit-padding.txt gives setDPlaySessionNameValue.cpp 56 symbols to keep the functions behind it (99.1)
+the original folds the modem name's test into the strlen's flags; the port and a parameter's /GS copy swap slots; cmake/unit-padding.txt gives setDPlaySessionNameValue.cpp 56 symbols to keep the functions behind it
 
 ## Reproduce
 

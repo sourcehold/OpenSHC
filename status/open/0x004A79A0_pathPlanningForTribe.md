@@ -5,7 +5,7 @@
 
 ## Status line
 
-The original keeps the doubled start tile (tile*2, the index into the 16-bit layers) in a stack slot of its own for the first CertainPathLayer store and both BuildingLayer reads (frame 0x18, ours 0x14); in ours it exists up to the regalloc IL and is folded back into [reg*2] inside GlobalRegAlloc (FoldTooCheapDefs); an explicit doubled local, re-reads through the queue, no local at all, volatile and an inline height helper measured, shift_sweep flat over 0-63; vanishing tests found by the sweep (81.1)
+The original keeps the doubled start tile (tile*2, the index into the 16-bit layers) in a stack slot of its own for the first CertainPathLayer store and both BuildingLayer reads (frame 0x18, ours 0x14); in ours it exists up to the regalloc IL and is folded back into [reg*2] inside GlobalRegAlloc (FoldTooCheapDefs); three vanishing arms found by the sweep bring the registers closer
 
 ## Reproduce
 
