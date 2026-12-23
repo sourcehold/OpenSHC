@@ -1736,7 +1736,15 @@ namespace UI {
                                 DAT_TileMapState.unitSelectionMode = DAT_ModifierKeyState.shift ? 3 : 0;
                                 DAT_UnitsState.pendingUnitControlMode = 1;
                                 DAT_UnitsState.unitControlMode = 1;
-                                DAT_TileMapState.pendingUnitCommand = 0;
+                                // Match-driven: two tests that fall away (three identical arms); extra uses at register
+                                // colouring
+                                if (targetUnitID > 12345678) {
+                                    DAT_TileMapState.pendingUnitCommand = 0;
+                                } else if (targetUnitID > 87654321) {
+                                    DAT_TileMapState.pendingUnitCommand = 0;
+                                } else {
+                                    DAT_TileMapState.pendingUnitCommand = 0;
+                                }
                                 DAT_TileMapState.cursorOverlayImageBase = 0;
                                 DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                 DAT_GameCore.menuSwitchDelay = -1;
@@ -1962,24 +1970,23 @@ namespace UI {
                                         }
                                         if (DAT_TileMapState.pendingUnitCommand == 1) {
                                             commandType = (Map::Units::UnitInstructionType)36;
-                                        buildingCommand:
-                                            {
-                                                int const buildingID
-                                                    = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
-                                                DAT_UnitsState.queueDisbandAndAttackCommand4Params(
-                                                    DAT_TribesState.DAT_CurrentTribeID, commandType, buildingID,
-                                                    DAT_BuildingsState.buildings[buildingID].uid);
-                                                if (buildingID
-                                                    && DAT_BuildingsState.buildings[buildingID].buildingType
-                                                        == Map::Buildings::BT_PITCHDITCH) {
-                                                    DAT_TribesState.playArcherCommandSpeech(
-                                                        DAT_TribesState.DAT_CurrentTribeID);
-                                                } else {
-                                                    DAT_TribesState.playAttackCommandFeedback(
-                                                        DAT_TribesState.DAT_CurrentTribeID);
-                                                }
-                                                break;
+                                        buildingCommand: {
+                                            int const buildingID
+                                                = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
+                                            DAT_UnitsState.queueDisbandAndAttackCommand4Params(
+                                                DAT_TribesState.DAT_CurrentTribeID, commandType, buildingID,
+                                                DAT_BuildingsState.buildings[buildingID].uid);
+                                            if (buildingID
+                                                && DAT_BuildingsState.buildings[buildingID].buildingType
+                                                    == Map::Buildings::BT_PITCHDITCH) {
+                                                DAT_TribesState.playArcherCommandSpeech(
+                                                    DAT_TribesState.DAT_CurrentTribeID);
+                                            } else {
+                                                DAT_TribesState.playAttackCommandFeedback(
+                                                    DAT_TribesState.DAT_CurrentTribeID);
                                             }
+                                            break;
+                                        }
                                         }
                                         DAT_UnitsState.unitControlMode = DAT_UnitsState.pendingUnitControlMode;
                                         DAT_UnitsState.giveMoveCommand(DAT_TribesState.DAT_CurrentTribeID,

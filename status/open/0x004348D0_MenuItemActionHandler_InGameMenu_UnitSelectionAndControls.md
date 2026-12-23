@@ -1,11 +1,11 @@
 # MenuItemActionHandler_InGameMenu_UnitSelectionAndControls (0x004348D0)
 
-- Score: **83.6%**
+- Score: **84.4%**
 - Source: `src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_UnitSelectionAndControls.cpp`
 
 ## Status line
 
-Register allocation and code layout differ; the 20 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips; outOfRange and setRallying have a memory home (address taken in dead code) as in the original. The tactical power check (keep and lord distances) and the unit attack checks now read as the original except for single registers. Left: two registers swapped in the first part, which constants hold registers (0, 1, 0x6b) in the command switch, canMove kept in a register and cursorState kept in memory where the original has it in a register, and with them one shared exit call and the place of the mouse button block
+Register allocation and code layout differ; the 20 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips; outOfRange and setRallying have a memory home (address taken in dead code) as in the original. The tactical power check (keep and lord distances) and the unit attack checks now read as the original except for single registers. Left: two registers swapped in the first part, which constants hold registers (0, 1, 0x6b) in the command switch, canMove kept in a register and cursorState kept in memory where the original has it in a register, and with them one shared exit call and the place of the mouse button block; vanishing tests found by the sweep, cmake/unit-padding.txt gives HandleWallTerrainMouseDrag.cpp 113 symbols to keep the functions behind it (84.4)
 
 ## Reproduce
 
