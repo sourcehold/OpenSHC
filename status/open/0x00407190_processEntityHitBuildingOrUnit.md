@@ -53,3 +53,8 @@ Open, all three measured:
    in two pieces in the original against one in ours; the flags in front of the loop are in ebx in the original
    and edi in ours.
 3. The store of `tile` to its home is issued one instruction earlier in ours (line 59).
+
+Added 2026-12-23: the liveness lever of placeOilsmelter (two tests on the brazier tile behind the `+ 15` store)
+would give the missing refusal of eax, but the only statement behind that store is `goto linkEntity`, and arms
+that hold nothing but a goto are folded before allocation (no change); arms that set `result` cost code.
+

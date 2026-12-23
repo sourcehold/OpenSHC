@@ -4938,3 +4938,34 @@ Two smaller things in the same function: `cmp a, b` with the two registers the o
 operand order; and a `push` hoisted in front of a branch (head merge of two arms that both begin with it)
 disappeared with the `if` written the other way round (`>=` with the long arm inside).
 
+## Keeping a value alive behind its last use: tests on the register that vanish (placeOilsmelter 0x00508030)
+
+98.0 -> 100. The original computes a row offset in a copy (`mov edx, edi; imul edx, edx, 0x32c`) where ours
+multiplied in place (`imul edi, edi, 0x32c`), one instruction fewer. A copy of a register candidate prefers the
+candidate's register and takes it when the candidate is dead (RegAssign's preference path); the original's copy
+did not, so its candidate was still alive there although nothing uses it afterwards.
+
+Two tests on the value itself, in front of three identical arms that hold the next statement, keep it alive and
+leave no code:
+
+```cpp
+buildings[smelterID].quarryStockpileID = tileBuildingID;   // the copy now goes to edx
+int campIndex;
+if (smelterID == 1234567) {
+    campIndex = 0;
+} else if (smelterID == 7654321) {
+    campIndex = 0;
+} else {
+    campIndex = 0;
+}
+```
+
+The arms are merged and both `cmp reg, imm` are deleted by the late flow passes. The arm body must be a real
+statement (an initialisation that is needed anyway); arms that only hold `goto` are folded before allocation
+and change nothing, and a `?:` with three equal values is folded by the front end. The same tests on a memory
+operand of the value (`buildings[smelterID].field == K`) do not keep the register alive.
+
+This is the third use of the three identical arms (slot weight, colouring key, liveness). Wherever the original
+refuses a register to a temporary although its holder looks dead (a load that does not reuse its base
+register, a copy in front of an in-place operation), try it first.
+
