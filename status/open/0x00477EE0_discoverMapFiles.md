@@ -24,6 +24,11 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Exception handler address (2026-12-23)
 
-(none written yet)
+The only difference left is `push <handler>`: the handler of a function with a guarded buffer starts with
+the security cookie check (`mov edx, [esp+8]; lea eax, ...; xor ecx, eax; call __security_check_cookie`)
+in front of `mov eax, <funcinfo>; jmp ___CxxFrameHandler`. reccmp's `find_eh_handlers` only recognises a
+handler that starts with the `mov eax`, so neither side gets the `__ehhandler` name and the two raw
+addresses are compared. A source change cannot fix this; it needs reccmp (sourcehold/reccmp,
+`analysis/funcinfo.py`) to accept the cookie prologue.

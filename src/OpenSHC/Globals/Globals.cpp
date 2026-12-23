@@ -442,7 +442,6 @@
 #include "OpenSHC/Globals/INT_ARRAY_00ed2fc8.hpp"
 #include "OpenSHC/Globals/INT_ARRAY_00ed3070.hpp"
 #include "OpenSHC/Globals/INT_GameLoopTimeDataIndex.hpp"
-#include "OpenSHC/Globals/LIB_00df37e0.hpp"
 #include "OpenSHC/Globals/LIB_00df37e4.hpp"
 #include "OpenSHC/Globals/LIB_00df37e8.hpp"
 #include "OpenSHC/Globals/LIB_00df37ec.hpp"
@@ -864,7 +863,6 @@ OpenSHC::Audio::SoundEffectsHelperData1 DAT_SoundEffectsHelperData1;
 undefined4 LIB_00df37ec;
 undefined4 LIB_00df37e8;
 undefined4 LIB_00df37e4;
-undefined4 LIB_00df37e0;
 char DAT_CurrentResourceCoreName[1000];
 OpenSHC::IO::Helpers::ColorUnion COL_LIGHT_GREY;
 _LARGE_INTEGER DAT_PerformanceCounterFrequency;

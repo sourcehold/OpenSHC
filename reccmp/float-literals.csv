@@ -61,3 +61,4 @@ address|type|size|symbol
 0x00b95770|global|4|__imp__WideCharToMultiByte@32
 0x00b95774|global|4|__imp__WriteConsoleW@20
 0x00b95778|global|4|__imp__SetWindowLongA@12
+0x00df37e0|global|4|?_Stinit@?1??_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@23@@Z@4HA

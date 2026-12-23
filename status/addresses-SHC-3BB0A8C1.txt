@@ -22125,7 +22125,7 @@ SHC_3BB0A8C1_0x00479369 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00479400 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00479540 | 99.3% | Reimplemented, every instruction as in the original; only two address names differ: the unnamed exception handler and a static of the library's basic_filebuf (_Stinit)
+SHC_3BB0A8C1_0x00479540 | 99.7% | Reimplemented, every instruction as in the original; only the address of the unnamed exception handler differs (it starts with the security cookie check, which reccmp does not recognise as a handler)
 
 SHC_3BB0A8C1_0x00479790 | 0.0% | Pending
 
