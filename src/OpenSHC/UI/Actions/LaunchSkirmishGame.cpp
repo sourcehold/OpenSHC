@@ -124,8 +124,8 @@ namespace UI {
         int const advantageBalance = DAT_GameSynchronyState.skirmishCurrentAdvantageBalance;
         int const intensity = DAT_GameSynchronyState.skirmishGameIntensityType;
         BOOLEnum const isSkirmishTrail = DAT_GameCore.isSkirmishTrail;
-        Game::TrailTypeInt const trailType = DAT_GameCore.currentTrailType;
         int trailProgress = DAT_GameCore.skirmishTrailProgress;
+        Game::TrailTypeInt const trailType = DAT_GameCore.currentTrailType;
         // the trail type is read again here on purpose: testing the local loses the match
         if (DAT_GameCore.currentTrailType == Game::TT_WARCHEST) {
             trailProgress = DAT_GameCore.warchestTrailProgress;
@@ -252,14 +252,16 @@ namespace UI {
 
         // every player takes the keep of the position chosen in the lobby
         int swapTargets[9];
+        // an array and not one local: only then do the values saved above lie in the stack frame as in the original
+        int chosenPositions[9];
         for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
             swapTargets[playerID] = 0;
             DAT_GameState.playerDataArray[playerID].aiType = AI::AIT_NULL;
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
                 || DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
-                int const position = OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition(playerID);
-                swapTargets[playerID] = position;
-                if (playerID == position) {
+                chosenPositions[playerID] = OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition(playerID);
+                swapTargets[playerID] = chosenPositions[playerID];
+                if (playerID == chosenPositions[playerID]) {
                     DAT_GameState.swapOwnership(playerID, playerID);
                     swapTargets[playerID] = 0;
                 }
@@ -289,9 +291,9 @@ namespace UI {
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                 int const position = OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition(playerID);
                 int const y = keepPositions[position].y;
-                int const x = keepPositions[position].x;
                 DAT_GameState.playerDataArray[playerID].tacticalPowersBarLevel = 0;
                 DAT_GameState.playerDataArray[playerID].skirmishPoints = DAT_GameSynchronyState.skirmishPoints;
+                int const x = keepPositions[position].x;
                 DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
                 DAT_TileMapState.clearKeepFootprintOnPlace = 1;
                 DAT_TileMapState.skipPlacementCheck = 1;
@@ -367,18 +369,11 @@ namespace UI {
             }
         }
 
-        int const startGold = DAT_RenderingDefinedData.StartGold[DAT_GameSynchronyState.skirmishGameIntensityType - 1];
         memcpy(DAT_GameState.mapAndTime.startGoods,
             &DAT_RenderingDefinedData.StartGoods[DAT_GameSynchronyState.skirmishGameIntensityType - 1],
             sizeof(DAT_GameState.mapAndTime.startGoods));
-        // Match-driven: two tests that fall away (three identical arms) keep the gold read in front of the copy
-        if (startGold > 12345678) {
-            DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD] = startGold;
-        } else if (startGold > 87654321) {
-            DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD] = startGold;
-        } else {
-            DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD] = startGold;
-        }
+        DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD]
+            = DAT_RenderingDefinedData.StartGold[DAT_GameSynchronyState.skirmishGameIntensityType - 1];
         for (int i = 0; i < countof(DAT_GameState.mapAndTime.euroRecruitable); ++i) {
             DAT_GameState.mapAndTime.euroRecruitable[i] = 1;
             DAT_GameState.mapAndTime.mercRecruitable[i] = 1;
@@ -396,9 +391,9 @@ namespace UI {
                     troopSet = 18;
                 }
             } else if (DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
+                troopSet = DAT_GameState.playerDataArray[playerID].aiType - 1;
                 advantage
                     = DAT_RenderingDefinedData.AIAdvantageArray[DAT_GameSynchronyState.skirmishCurrentAdvantageBalance];
-                troopSet = DAT_GameState.playerDataArray[playerID].aiType - 1;
             } else {
                 troopSet = 0;
             }
