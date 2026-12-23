@@ -22033,7 +22033,7 @@ SHC_3BB0A8C1_0x00477EA0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00477EC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00477EE0 | 95.6% | Reimplemented; only the address of the unnamed exception handler differs; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
+SHC_3BB0A8C1_0x00477EE0 | 95.9% | Reimplemented; left: at the second FindFirstFileA the original compares with an immediate -1 and stores the exception state -1 as an immediate behind the branch, ours shares -1 in ecx and stores the state in front of the branch (one or, one jmp of loop padding); Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
 
 SHC_3BB0A8C1_0x00478010 | 0.0% | Pending
 
@@ -22125,7 +22125,7 @@ SHC_3BB0A8C1_0x00479369 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00479400 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00479540 | 99.7% | Reimplemented, every instruction as in the original; only the address of the unnamed exception handler differs (it starts with the security cookie check, which reccmp does not recognise as a handler)
+SHC_3BB0A8C1_0x00479540 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00479790 | 0.0% | Pending
 
@@ -24233,7 +24233,7 @@ SHC_3BB0A8C1_0x00495A30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496400 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004968A0 | 99.5% | Reimplemented; the list state reset is written at the head of both action arms, so the constant 16 has the benefit to keep ebp (CmdPostspill); only the address of the unnamed exception handler differs
+SHC_3BB0A8C1_0x004968A0 | 100.0% | Reimplemented; the list state reset is written at the head of both action arms, so the constant 16 has the benefit to keep ebp (CmdPostspill)
 
 SHC_3BB0A8C1_0x00496B80 | 100.0% | Reimplemented
 

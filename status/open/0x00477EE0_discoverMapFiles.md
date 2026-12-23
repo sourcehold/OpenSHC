@@ -1,11 +1,11 @@
 # discoverMapFiles (0x00477EE0)
 
-- Score: **95.6%**
+- Score: **95.9%**
 - Source: `src/OpenSHC/IO/ResourceManager/discoverMapFiles.cpp`
 
 ## Status line
 
-Reimplemented; only the address of the unnamed exception handler differs; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
+Reimplemented; left: at the second FindFirstFileA the original compares with an immediate -1 and stores the exception state -1 as an immediate behind the branch, ours shares -1 in ecx and stores the state in front of the branch (one or, one jmp of loop padding); Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
 
 ## Reproduce
 
@@ -24,16 +24,11 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Exception handler address (2026-12-23)
+## After the reccmp fix (2026-12-23, 95.9, source unchanged; scratch folder `dmf`)
 
-The only difference left is `push <handler>`. reccmp names no handler in either image: `find_funcinfo`
-(sourcehold/reccmp, `analysis/funcinfo.py`) looks for the VC6 FuncInfo magic 0x19930520 only (ours is
-0x19930522), and the handler of a function with a guarded buffer starts with the security cookie check
-in front of the `mov eax, <funcinfo>; jmp ___CxxFrameHandler` that `find_eh_handlers` looks for. A source
-change cannot fix this.
-
-Fix prepared, not pushed: branch `fix/eh-handler-cookie-check` (fe0522a7) in the local checkout
-`C:\Users\FGOOTJE\reccmp`. Scored with it (`PYTHONPATH` set to the checkout): takeScreenshot 99.7 -> 100,
-loadOrSaveGame 99.5 -> 100, discoverMapFiles 95.6 -> 95.9, paths_getSavesPath and
-paths_getDocumentsMapsFolderString 98.8 -> 100, nothing lower. The status lines keep the pinned reccmp's
-figures until the venv is upgraded.
+sourcehold/reccmp#6 is merged and both venvs are upgraded (c4ab5ff2); the handler address no longer counts.
+Left, at the second FindFirstFileA (line 135): the original has `cmp eax, -1`, the branch, and behind it
+`mov [state], 0xffffffff` in each copy of the path string's destructor; ours loads -1 into ecx
+(`or ecx, -1`), compares with it and stores the exception state from it in front of the branch. No change
+with `(int)_handle == -1`, `(uint)_handle == 0xffffffff`, `!=` with `continue`, or the assignment inside
+the condition; `(int)_handle + 1 == 0` changes the compare.
