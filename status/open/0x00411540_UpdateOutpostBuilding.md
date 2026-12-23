@@ -1,11 +1,11 @@
 # UpdateOutpostBuilding (0x00411540)
 
-- Score: **98.4%**
+- Score: **99.7%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateOutpostBuilding.cpp`
 
 ## Status line
 
-size and layout match; left: the batch size. The original stores its initial 1 as an immediate, keeps it in edx only inside the if and reloads it on the path around the if; ours holds it in edx from the initialisation on, and its slot is one higher
+size and layout match; left: the batch size. The original stores its initial 1 as an immediate, keeps it in edx only inside the if and reloads it on the path around the if; ours holds it in edx from the initialisation on, and its slot is one higher; x (99.7)
 
 ## Reproduce
 

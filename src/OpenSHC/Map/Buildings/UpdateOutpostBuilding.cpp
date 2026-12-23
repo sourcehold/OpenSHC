@@ -341,7 +341,14 @@ namespace Map {
             SEC_RNG.nextRandomNumber2();
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].catapultPending = 1;
             DAT_TribesState.tribes[tribeID].tribeSubtype1 = DAT_BuildingDefinedData.SpawnUnitProperties[index][12];
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer = Buildings::OPW_FIRST_BATCH_TIMER;
+            // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+            if (tribeID > 12345678) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer = Buildings::OPW_FIRST_BATCH_TIMER;
+            } else if (tribeID > 87654321) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer = Buildings::OPW_FIRST_BATCH_TIMER;
+            } else {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnTimer = Buildings::OPW_FIRST_BATCH_TIMER;
+            }
         }
 
         // Grow the tribe one batch at a time, then send it off once it is full

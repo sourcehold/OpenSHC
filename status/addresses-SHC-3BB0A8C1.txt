@@ -5389,7 +5389,7 @@ SHC_3BB0A8C1_0x004113C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00411480 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00411540 | 98.4% | size and layout match; left: the batch size. The original stores its initial 1 as an immediate, keeps it in edx only inside the if and reloads it on the path around the if; ours holds it in edx from the initialisation on, and its slot is one higher
+SHC_3BB0A8C1_0x00411540 | 99.7% | size and layout match; left: the batch size. The original stores its initial 1 as an immediate, keeps it in edx only inside the if and reloads it on the path around the if; ours holds it in edx from the initialisation on, and its slot is one higher; x (99.7)
 
 SHC_3BB0A8C1_0x004116B0 | 0.0% | Pending
 
