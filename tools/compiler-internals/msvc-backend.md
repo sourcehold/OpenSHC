@@ -5172,3 +5172,18 @@ are the original's. All volatile casts are gone.
 Check with a disassembly before calling a `jmp` at a loop head padding: a real padding jump lands on the loop
 head, this one lands behind an instruction.
 
+
+## Two values in each other's register: read the serve order, then raise the one that must come first
+
+`color_probe.py FILE --name FUNC --uses` lists the candidates in colouring order with their keys, the
+register each got and the source lines and tuples that use them. When two values sit in each other's
+register through a whole block, find both in that list and work out the order the original must have
+served them in: the first of two overlapping candidates takes eax, the next ecx, and so on.
+
+MenuItemActionHandler_NewEventAction_Main (0x004B9C00): the event ID (a global held in a register over
+the block, key 69) was served first and took eax; the row offset `ID * 228` (key 66) took ecx; the
+original has them the other way round, so there the offset comes first. Reading the event type through
+that offset in three identical arms (two tests on `pressed` that fall away) gives the offset the extra
+references, it is served before the ID, and every register behind it follows: 97.4 -> 100. Arms around
+the later store that also uses the offset did not move it; arms around the statement that defines the
+candidate did.

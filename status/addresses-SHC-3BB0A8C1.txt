@@ -28251,7 +28251,7 @@ SHC_3BB0A8C1_0x004B9BF2 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004B9BF3 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004B9C00 | 97.4% | One instruction differs: the current event's address is formed with add where the original has lea, which moves the jump table's targets by a byte; the lea comes from the direct form (the compare and store through the CSE'd address), but that form swaps eax/ecx for the id and the address through the whole block (also with the compare reversed, == with else, or button -= 128)
+SHC_3BB0A8C1_0x004B9C00 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B9D68 | 0.0% | Pending
 
