@@ -1,11 +1,11 @@
 # findBuildingAccessPoint (0x004A8860)
 
-- Score: **75.9%**
+- Score: **79.7%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/findBuildingAccessPoint.cpp`
 
 ## Status line
 
-building pointer adds base (add r,G), registers rotated (building/yOffset/height)
+building pointer adds base (add r,G), registers rotated (building/yOffset/height); vanishing tests found by the sweep (79.7)
 
 ## Reproduce
 

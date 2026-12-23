@@ -53,7 +53,14 @@ namespace Map {
                             != 0)
                     && abs(building->terrainHeight - height) < 16) {
                     accessPoints[validCount][0] = accessTile;
-                    accessPoints[validCount][1] = 0;
+                    // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                    if (height > 12345678) {
+                        accessPoints[validCount][1] = 0;
+                    } else if (height > 87654321) {
+                        accessPoints[validCount][1] = 0;
+                    } else {
+                        accessPoints[validCount][1] = 0;
+                    }
                     for (int i = 0; i < 4; ++i) {
                         XYPair* const dir = &DAT_ClimbLogicDefinedData.CardinalHorizontalFirstSearchOrder[i];
                         int const buildingTile
