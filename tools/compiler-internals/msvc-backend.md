@@ -4997,3 +4997,21 @@ identical copies of the block that follows, here a whole `if` with two `continue
 the loop counter beside it takes the next register, which was the visible symptom (every scratch register of
 the loop one off).
 
+## A row index as a colouring candidate removes a rotation step (shootProjectile 0x00532700)
+
+93.2 -> 99.7 after three passes. One call's argument loads started one scratch register late. No instruction
+was missing: the original's row index (`mov edx, eax; imul edx, edx, 0x490`) is a colouring candidate there,
+ours was a scratch temporary. A temporary takes a rotation step (and, with only one register free, resets the
+pointer); a candidate is coloured before and leaves the pointer where the previous block left it.
+
+A subscript value becomes a candidate when it crosses a block boundary: a test that reads the element through
+another base (`DAT_UnitsState.units[unitID].x` where the rest uses `this->units[unitID]`) computes the index in
+front of the branch, and the `lea` with `this` comes behind it. Written as vanishing tests in front of identical
+copies of the statement, this costs no code. The candidate then has to be served after the value it must not
+displace (here the unit ID in eax): count the keys in `color_probe.py --uses` and add tests that reference the
+other value until it leads (relational tests, `unitID > K`; equality lets the compiler substitute the constant
+in the arm).
+
+Before assuming an invisible register holder, check whether the value in front of the disputed temporary is a
+temporary or a candidate in ours, and which it would have to be for the original's rotation.
+

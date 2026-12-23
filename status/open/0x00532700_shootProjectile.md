@@ -1,11 +1,11 @@
 # shootProjectile (0x00532700)
 
-- Score: **93.2%**
+- Score: **99.7%**
 - Source: `src/OpenSHC/Map/Units/UnitsState/shootProjectile.cpp`
 
 ## Status line
 
-Asm differs: one register tie. The ballista / fire ballista call has ecx and edx the other way round, so its argument tail equals the other-shooter arm instead of the horse-archer arm and the late tail merge cuts the other arm (quick_diff.py --targets). Unit padding 0-63, the sum order, a height local and other forms of the trebuchet arm do not flip it
+unit compile exact (309 instructions, every register); the ballista call's argument registers come from the row index being a register candidate (six identical copies of the call behind five vanishing tests); left in the build: see the open note
 
 ## Reproduce
 
@@ -145,4 +145,15 @@ that is coloured ecx but written as immediates.
   (tests through the global unit array) gave it eax because it outranked the unit ID's piece of that block.
   Needed: the index crossing one block boundary in the ballista arm with fewer references than the unit ID
   has there (key below 20), for example one use in front of a boundary and one behind it.
+
+## Solved in the unit compile (2026-12-23): 93.2 -> 99.7
+
+The reading of the third pass was right. In the ballista arm the call is written six times behind five tests:
+one on `DAT_UnitsState.units[unitID].uid` (the unit through the global, so the row index is computed in front of
+a block boundary and is a colouring candidate) and four relational tests on `unitID` (so the unit ID's piece
+has more references than the index: 70 against 73 with three tests, above it with four). The unit ID is served
+first and keeps eax, the index takes edx by colouring and consumes no rotation step, the pointer is still at
+edx from the boiling oil arm, and the three target loads take edx, ecx, edx. All copies and tests are removed
+by the late flow passes. With five tests on the unit ID the function falls apart (289 instructions), with
+three the index wins eax and the arm merges with the trebuchet arm.
 
