@@ -5060,3 +5060,23 @@ Second item of the same function: six arms ended in `stables = 0; tunnelersGuild
 had the two stores in the other order than the original. Swapping one arm changes nothing, swapping all six
 gives the original's order: the merged block takes its order from the arms only when they all agree.
 
+## A load on every edge that skips a block: one arm per failed test (TriggerPlaceBuildingCommand 0x004451C0)
+
+99.6 -> 100. The original loads the clicked Y at the tile inside `if (a && b && c) { ... }` and once more in a
+block that all three false edges of the test jump to, in front of the code behind the `if`; the path through
+the block jumps past that load. In the original this is the allocator's enter-load of the global on the three
+edges (one airlock block per edge, identical, merged late).
+
+- `int y = Y;` in front of the test and `y = Y;` at the tile: the first load sits between the `cmp` and the
+  `je` of the first test (one instruction misplaced).
+- One `else { y = Y; }`: the load is in the right place, but with one shared block on the false edges two other
+  globals (`buildingPlacementFail`, the last drag tile) gain a register piece (three `cmp [mem], ebp` become
+  `cmp edx, ebp` plus loads). Volatile reads of those globals disturb more than they repair.
+- **One arm per failed test with the same statement:**
+  `if (!a) { y = Y; } else if (!b) { y = Y; } else if (!c) { y = Y; } else { ...block... }`. At allocation time
+  each false edge has its own block, as the original's airlocks, so no other web gains anything; the three
+  identical blocks are merged afterwards. Exact.
+
+Signature: an instruction that the original has at the head of a block reached only by the false edges of an
+`&&` chain, where ours has it hoisted in front of the chain (or between a `cmp` and its `jcc`).
+
