@@ -38,3 +38,8 @@ Added 2026-12-23: the direction counter still alive at the tile load would expla
 again because ecx and edx are busy). Tests on the direction in front of three arms holding the next plain
 statement keep it alive far too long (the whole colouring changes, 90 rows); a copy of the tree ID in three
 arms right behind the load is folded away.
+
+Added 2026-12-23 (sweep): three identical arms behind two tests on y, direction, treeID, unitID or playerID
+around each one-line statement of the function (`playerID = ...`, `targetX = 0`, `targetY = 0`,
+`closestDistance = 10000`, `closestDistance = distance`, `playedSound = TRUE`): nothing below the current six
+rows (best: playerID around `playedSound = TRUE`, six rows again). Scratch tool: `armsweep.sh` / `armsweep.py`.
