@@ -5080,3 +5080,23 @@ edges (one airlock block per edge, identical, merged late).
 Signature: an instruction that the original has at the head of a block reached only by the false edges of an
 `&&` chain, where ours has it hoisted in front of the chain (or between a `cmp` and its `jcc`).
 
+## One immediate zero among register zeros: the store sits where the zero has no register yet (findLinkageBasedPathThroughFreeTiles 0x00497B80)
+
+99.4 -> 100. The original stores `mov [distance], 0` (immediate) right beside `mov [result], edx` with edx the
+zero register. Types (int, short, long, float, pointer, array or struct with an initialiser, volatile) do not
+produce that; position does:
+
+- The zero's register piece starts at its first use in IL order and takes a register that is free from there on.
+  `sched_probe.py --all` shows the IL: with `distance = 0;` as the first zero use right in front of the queue
+  set-up, `xor edx, edx` is created there and all three stores use edx.
+- `distance = 0;` between the reads above it (`_writeIndex = ...; _readIndex = ...; _curGen = ...;`), where edx
+  is busy with those loads: the store stays an immediate and is not part of the piece. An immediate store has no
+  predecessor, so the scheduler lets it sink to the end of the block, where it lands behind the other immediate
+  stores (IL order among equal priorities) - the place it has in the original.
+- `result = FALSE;` must then be the first zero use in front of the queue set-up, or the zero's piece starts
+  later, takes another register (ecx) and the set-up's temporaries change registers.
+
+When one zero store is an immediate and its neighbours come from a register, look for the IL position (not the
+listing position: stores without a predecessor sink) at which the constant's register is taken by something
+else.
+
