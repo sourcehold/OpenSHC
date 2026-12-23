@@ -1,11 +1,11 @@
 # updateTribeCombatStanceBehavior (0x0052A7D0)
 
-- Score: **92.8%**
+- Score: **99.3%**
 - Source: `src/OpenSHC/Map/Units/TribesState/updateTribeCombatStanceBehavior.cpp`
 
 ## Status line
 
-Counts, kinds, stack slots and every branch target equal (308 instructions). The ring slot is indexed by its expression at each use, the unit to attack is a second variable kept by a volatile read, and the two paths that end without the scatter-move check return there, as the original does. Left: registers in the scan loop (the slot address is in ebx in the original, ecx in ours) and one rotation step in the first idle loop
+One instruction differs: the tribe size test in the aggressive check compares with the immediate 0 in the original and with the zero register (bx, the idle loop's index) in ours, one byte shorter; all else matches
 
 ## Reproduce
 

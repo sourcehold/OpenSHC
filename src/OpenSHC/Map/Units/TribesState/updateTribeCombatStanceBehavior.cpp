@@ -95,11 +95,22 @@ void TribesState::updateTribeCombatStanceBehavior(int tribeID) {
                   DAT_TileMapState.PathConnectionLayer
                       [DAT_UnitsState.units[enemyUnitID].tile]) {
             // the distances reuse unitID2 and index: locals of their own change
-            // the code; x first, as the original computes them
-            int const dx = DAT_UnitsState.units[targetUnitID].microXPosition -
-                           DAT_UnitsState.units[enemyUnitID].microXPosition;
+            // the code; y is read first, as in the original
             int const dy = DAT_UnitsState.units[targetUnitID].microYPosition -
                            DAT_UnitsState.units[enemyUnitID].microYPosition;
+            // Match-driven: two tests that fall away (three identical arms)
+            // raise dx at register colouring, so dy keeps edx and dx takes ecx
+            int dx;
+            if (dy > 12345678) {
+              dx = DAT_UnitsState.units[targetUnitID].microXPosition -
+                   DAT_UnitsState.units[enemyUnitID].microXPosition;
+            } else if (dy > 87654321) {
+              dx = DAT_UnitsState.units[targetUnitID].microXPosition -
+                   DAT_UnitsState.units[enemyUnitID].microXPosition;
+            } else {
+              dx = DAT_UnitsState.units[targetUnitID].microXPosition -
+                   DAT_UnitsState.units[enemyUnitID].microXPosition;
+            }
             // within the aggressive stance's engage distance
             if (dx * dx + dy * dy < TCST_AGGRESSIVE_ENGAGE_MICRO_DISTANCE *
                                         TCST_AGGRESSIVE_ENGAGE_MICRO_DISTANCE) {
