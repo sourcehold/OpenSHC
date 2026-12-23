@@ -86,3 +86,21 @@ parameter, volatile or address-taken (`this` takes ebp); the `best` update or th
 
 Seen: a local narrowed to a byte test (`test cl, 1`) is limited to eax / ecx / edx / ebx; copy preferences were
 only seen for single-definition copies.
+
+## The mode 3 branch written with `building` (2026-12-23, 69.8, source unchanged; scratch folder `tcp2`)
+
+The original's mode 3 branch is `movsx eax, [BuildingLayer + tile*2]; test eax, eax; jne; cmp word
+[BuildingLayer + n*2], ax; jne; cmp [isWalkableArea], eax`: the next building and isWalkableArea are both
+compared with `building`, not with 0. Written that way (`!= building`, `== (uint)building`, variant `c.cpp`)
+dir is in ecx and n in edx through the whole direction loop as in the original (ratio 0.80 -> 0.88, 27 rows
+against 41), but `building` is then a first-round candidate (key 80) and takes edi, so the constant 0x100
+(key -294) has no register: 205 instructions against 208, kind 0.9879 against 0.9928. Not committed.
+
+Without effect on that form: the building read in front of n, as `short`, `uint`, non-const, with a cast,
+n formed in two statements, `if (building)`; three arms on `best` around the isWalkableArea assignment (to
+raise the 0x100); arms on seven other variables are worse.
+
+Which operand of the linkage test is loaded (`mov dl, [PathLinkageLayer + tile]; test [flags + dir], dl` in
+the original, the flag byte in ours) does not follow the operand order in the source.
+
+Needed: `building` in eax (a later round) with 0x100 served edi before it.
