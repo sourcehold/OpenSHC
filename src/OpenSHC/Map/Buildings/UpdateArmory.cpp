@@ -28,6 +28,12 @@ namespace Map {
     {
         int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
         BOOLEnum resourceGiven = FALSE;
+        // the original sets the first sprite at entry and keeps it in its own stack slot until the pile loop
+        int initialSprite = 1;
+        if (false) {
+            void keepInMemory(int*);
+            keepInMemory(&initialSprite);
+        }
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         if (DAT_TileMapState.currentMapperCommand == 0) {
@@ -43,9 +49,8 @@ namespace Map {
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_BOW, owner, 1)) {
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_BOW] -= 1;
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_BOW] += 1;
-                // The countdown before the building store (bow and crossbow): the original's instruction order
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_BOW] += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 resourceGiven = TRUE;
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CROSSBOW] > 0
@@ -53,9 +58,9 @@ namespace Map {
                     DAT_CurrentBuildingID, OpenSHC::Game::Resources::RT_CROSSBOW, owner, 1)) {
                 DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CROSSBOW] -= 1;
                 DAT_GameState.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_CROSSBOW] += 1;
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resources[OpenSHC::Game::Resources::RT_CROSSBOW]
                     += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
                 resourceGiven = TRUE;
             }
             if (DAT_GameState.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_SPEAR] > 0
@@ -183,7 +188,7 @@ namespace Map {
 
         // Each of the 4 pile slots shows the most plentiful weapon left, up to 16 of it
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
-        int sprite = 1;
+        int sprite = initialSprite;
         for (int slot = 0; slot < 4; ++slot) {
             int weaponType = 0;
             int amount = 0;

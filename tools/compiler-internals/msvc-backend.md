@@ -4876,3 +4876,13 @@ The same block had the second sum built in the wrong register (`add esi, eax` fo
 local the result goes to the register of the load; as a shared expression it stays in the register of the
 operand that dies (the half width).
 
+## A constant initial value in its own stack slot (UpdateArmory 0x00412730)
+
+Signature: `mov [slot], K` at function entry, the slot the lightest of the frame (two references), and one
+`mov r, [slot]` far below in front of a loop whose variable starts with K, where plain source would give
+`mov r, K`. A variable initialised at the top and used in the loop does not reproduce it: the whole web is
+spilled and the loop works on memory. Two variables do: one set at entry that has a memory home
+(`if (false) keepInMemory(&initial);`), and the loop variable initialised from it. The frame grows by the slot,
+as the original's does. A volatile local gives the same two instructions but changes where constant pieces
+start; prefer the dead address-taking.
+

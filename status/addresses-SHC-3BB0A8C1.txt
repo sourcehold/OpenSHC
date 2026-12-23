@@ -5485,7 +5485,7 @@ SHC_3BB0A8C1_0x00412356 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00412360 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00412730 | 85.6% | size matches (counted: 85.1 since the bow/crossbow countdown and flag stores moved, structurally closer: kind 0.830 -> 0.903, delta 28 -> 25; the 85.6 source is kept in status/best-raw); left: the original keeps sprite = 1 in a stack slot from the entry (sub esp, 0x20), ours sets it at the loop (moving it up grows the function and scores lower), and the register allocation follows from that
+SHC_3BB0A8C1_0x00412730 | 87.1% | frame and slots match; left: in the bow arm the original holds the constant 1 in ebp (the given flag) and starts the ebx copy of it behind the arm, ours starts it in ebx inside the arm; owner is kept in ebx up to the first test where the original reloads it; two lea in the pile loop are issued one instruction early
 
 SHC_3BB0A8C1_0x00412D50 | 100.0% | Reimplemented
 
