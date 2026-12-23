@@ -629,6 +629,9 @@ undefined4 DAT_00ee1030;
 undefined4 DAT_00ee102c;
 undefined4 DAT_00ee1028;
 uint DAT_00ee0fe8[16];
+// unused: fills 0x00EE0FE4, the hole in front of the 8-aligned array above. Without it MSVC moves
+// DAT_00ee1028 into the hole and the array no longer ends at DAT_00ee1028 as it does in the original.
+undefined4 DAT_00ee0fe4;
 OpenSHC::WindowsHelper::Enums::BOOLEnum BOOLEnum_00ee0fe0;
 DWORD DWORD_00ee0fdc;
 OpenSHC::WindowsHelper::Enums::BOOLEnum BOOLEnum_00ee0fd8;
