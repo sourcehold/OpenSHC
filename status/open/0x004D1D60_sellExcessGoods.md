@@ -24,6 +24,9 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged; scratch folder `me_sell`)
 
-(none written yet)
+Registers only: ebx / ebp and esi / edi are swapped, everything else is equal including slots. Round one in ours
+serves the sell-list pointer of the inner loop (key 72) first (esi), then the variance (-4, edi), the resource
+offset (-26, ebx) and the AIC row (-28, ebp). The original's registers are that list with the variance in
+front of the pointer and the AIC row in front of the offset (two points apart).

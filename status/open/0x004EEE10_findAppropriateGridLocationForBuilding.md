@@ -24,6 +24,8 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged; scratch folder `me_grid`)
 
-(none written yet)
+One pair of reloads at the head of the direction loop is in the other order: the original reloads the heat map
+row first and y second. Declaring y in front of x, the free count behind them, or the candidate coordinates in
+the other order does not flip it (two of them move more code).

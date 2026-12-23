@@ -24,6 +24,10 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged)
 
-(none written yet)
+Registers only (121 of 121 instructions, kinds and slots equal): the original holds DAT_CurrentBuildingID in
+edx and every temporary in ecx, ours the reverse. In ours the ID is served third in round one with ecx and edx
+both legal and takes ecx, the lower one (`color_probe.py`). For the original's choice ecx has to be refused to
+it, which nothing in the instruction stream shows. Forms of the tile building test (operand order, no local,
+`ushort`, a named copy of the ID) change nothing.

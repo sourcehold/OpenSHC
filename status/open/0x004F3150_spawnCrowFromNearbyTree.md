@@ -24,6 +24,12 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged; scratch folder `me_crow`)
 
-(none written yet)
+Six rows, all registers; slots and branch targets are equal. `regassign_probe.py`: ours gives the matrix index
+(`lea r, [edx + eax*8]`) eax by rotation and the neighbour tile load behind it edx; the original has the tile
+load in eax as well, and the owner load at line 43 in ecx where ours has eax. That is one rotation step fewer
+in the original: its index is not a rotating temporary there (a copy of y that keeps y's register by
+preference would behave so). No effect: the index, the matrix value or the neighbour tile as named locals
+(all forwarded), the row read from the unit field, a second variable for the row. `short` for y costs an
+instruction.
