@@ -18759,7 +18759,7 @@ SHC_3BB0A8C1_0x0045F580 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F5B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0045FDC0 | 93.0% | The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part
+SHC_3BB0A8C1_0x0045FDC0 | 94.7% | The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part; vanishing tests found by the sweep (94.7)
 
 SHC_3BB0A8C1_0x0045FEC0 | 0.0% | Pending
 

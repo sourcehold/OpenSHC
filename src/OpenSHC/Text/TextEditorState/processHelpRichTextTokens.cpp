@@ -295,7 +295,14 @@ namespace Text {
                     // the else part (the original loads it once, before the branch)
                     int const index = textMemIndex;
                     Global::PrintToDestination(wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[index]);
-                    textMemIndex = index + 2;
+                    // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                    if (index > 12345678) {
+                        textMemIndex = index + 2;
+                    } else if (index > 87654321) {
+                        textMemIndex = index + 2;
+                    } else {
+                        textMemIndex = index + 2;
+                    }
                     textToRender.text = wideTextBuffer;
                 } else {
                     int fontSize = this->helpTextBuffer[textMemIndex];
@@ -307,6 +314,8 @@ namespace Text {
                     if (currentFontClass->lineHeight_0x14 > currentFontLineHeight || !lineHasGlyphsUnk) {
                         // Match-driven: two tests that fall away (three identical arms) give the line height the weight
                         // for the original's stack slot
+                        // Match-driven: two tests that fall away (three identical arms); extra uses at register
+                        // colouring
                         if (currentFontLineHeight > 12345678) {
                             currentFontLineHeight = currentFontClass->lineHeight_0x14;
                         } else if (currentFontLineHeight > 87654321) {
