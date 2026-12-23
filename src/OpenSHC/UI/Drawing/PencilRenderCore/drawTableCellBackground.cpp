@@ -29,8 +29,19 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004692E0
         void PencilRenderCore::drawTableCellBackground(BOOLEnum isSelected, int indexToGetStripes, int blendStrength)
         {
+            // The original reads the index's low byte sign-extended (movsx) and masks it afterwards. The picture is
+            // set in three identical arms behind two tests on the byte, which fall away late: read and mask are then in
+            // different blocks when the compiler would narrow the read. x is read behind them, as the original does.
+            int const lowByte = (signed char)indexToGetStripes;
+            int stripePicture;
+            if (lowByte > 12345678) {
+                stripePicture = (lowByte & 1) * 2 | TABLE_CELL_STRIPE_PICTURES;
+            } else if (lowByte > 87654321) {
+                stripePicture = (lowByte & 1) * 2 | TABLE_CELL_STRIPE_PICTURES;
+            } else {
+                stripePicture = (lowByte & 1) * 2 | TABLE_CELL_STRIPE_PICTURES;
+            }
             int x = DAT_ButtonX;
-            int const stripePicture = (indexToGetStripes & 1) * 2 | TABLE_CELL_STRIPE_PICTURES;
             if (isSelected) {
                 if (DAT_ButtonW > TABLE_CELL_PIECE_WIDTH) {
                     DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
