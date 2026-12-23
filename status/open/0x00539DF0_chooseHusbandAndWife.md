@@ -31,3 +31,20 @@ register (it tests the field in memory and loads it again), while the global of 
 ebx across the scan; ours gives the type ecx and compares the global in memory. To take the type's register
 away its key has to drop: three copies of the two-global `continue` test behind vanishing tests, as extra
 blocks the type has to cross, do not merge (128 to 132 instructions against 117).
+
+## Second look (2026-12-23, source unchanged)
+
+Tests on the last-husband global that fall away (three identical arms around `++_womenCount;`,
+`if (DAT_00ee102c > K1) ... else if (DAT_00ee102c > K2) ...`) do give that global a callee-saved register for
+the scan, as the original has (`cmp unitID, reg` and the extra push): 118 instructions against 117, kinds 0.936
+against 0.931. Not committed: every register of the scan is then permuted (max count ebx / husband ebp where
+the original has ebp / ebx; unit ID edx, walking pointer ecx made with `add ecx, 0xb32` in place, type in eax),
+and the type is still loaded once (`movzx; test ax, ax; movsx eax, ax`).
+
+What the original has beyond that: the walking pointer is `lea edx, [ecx + 0xb32]`, so ecx (`this`) is not
+reused, the unit ID is in eax, and with eax / ecx / edx taken the shared type load has no register and falls
+back to two memory operands. Keeping `this` alive through the scan with vanishing tests (`(int)this > K`, or
+`this->lostChimps == K` / `this->blockedMoveCounter == K` around `++_menCount;`) moves `this` to ebp and leaves
+a spilled max count (120 instructions).
+
+Next: find why the original's walking pointer does not take ecx (what is still live in ecx at the `lea`).
