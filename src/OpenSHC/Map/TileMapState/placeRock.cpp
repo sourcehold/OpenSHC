@@ -12,6 +12,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::MapOrientation;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_BOULDERS;
@@ -125,14 +126,9 @@ namespace Map {
             index++;
         } while (index < this->constructionTileCount);
 
-        // Match-driven: y and x are read through volatile into locals, so that each is a register candidate.
-        // rockY is live over the height computation and takes ecx there, which leaves no register for lowest
-        // (the original uses it from its stack slot twice). The orientation has no local: as a temporary it
-        // takes the scratch register step that the second loop's registers depend on.
-        uint const rockY = *(uint volatile*)&y;
-        int const height = (highest - lowest) / 2 + lowest;
-        uint const rockX = *(uint volatile*)&x;
-        int const rockID = DAT_LandscapeState.createRock(rockX, rockY, rockType, size, this->rockOrientation);
+        byte const height = (highest - lowest) / 2 + lowest;
+        MapOrientation const orientation = this->rockOrientation;
+        int const rockID = DAT_LandscapeState.createRock(x, y, rockType, size, orientation);
         index = 0;
         do {
             this->getBuildingSizeIndexMappingData(index, size);
