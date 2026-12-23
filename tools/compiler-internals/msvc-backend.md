@@ -4987,3 +4987,13 @@ register, a copy in front of an in-place operation), try it first.
 - Spilled register values have no plain stores: the slot-weight use needs a variable that is stored in source
   (budgetFloodFillOnCertainPathLayer, ParseCampaignMapHotspotBitmap: no gain).
 
+## `movsx r, mem; test r, r` where ours folds to `cmp mem, 0` (computeAIZoneLayer 0x004A4470)
+
+88.8 -> 97.8. A zero test of a short array element that the original does through a register. No spelling of
+the test itself keeps the load (int local, `!x`, a one-case switch, casts; a volatile read gives a 16-bit
+load). The liveness lever does: the int local, its zero test, then two tests on the local in front of three
+identical copies of the block that follows, here a whole `if` with two `continue` inside. Blocks with
+`continue` and nested conditions merge as well as single statements do. With the value a register candidate
+the loop counter beside it takes the next register, which was the visible symptom (every scratch register of
+the loop one off).
+

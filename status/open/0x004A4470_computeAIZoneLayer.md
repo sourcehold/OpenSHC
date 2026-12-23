@@ -1,11 +1,11 @@
 # computeAIZoneLayer (0x004A4470)
 
-- Score: **88.8%**
+- Score: **97.8%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/computeAIZoneLayer.cpp`
 
 ## Status line
 
-first pass: PathConnectionLayer test is cmp word mem,0 (original movsx+test), so direction takes ecx instead of edx
+instructions and slots equal; left: in the first pass y and the tile swap ebp and ebx (each has one legal register in ours, the other one in the original), and one add is issued two instructions later
 
 ## Reproduce
 
@@ -24,6 +24,16 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23; scratch folder `me_zone`)
 
-(none written yet)
+88.8 -> 97.8. The original tests the path connection of the neighbour as an int in a register
+(`movsx ecx, word [..]; test ecx, ecx`) where every plain spelling folds into `cmp word [..], 0` (an int local,
+`!x`, a one-case switch, casts). With the value in ecx the direction counter takes edx and every temporary of
+the pass follows. What keeps it in a register: an int local, the zero test, and then two more tests on the
+local in front of three identical copies of the linkage block that follows. The copies are merged and the two
+tests deleted by the late flow passes; 258 of 258 instructions.
+
+Left: y and the tile of the first pass sit in ebx / ebp where the original has ebp / ebx. `color_probe.py`:
+the tile is served first with ebp as its only legal register, y next with only ebx. Declaration order does not
+change it. (`test cl, [mem]` against `test [mem], cl` in the unit diff is the listing's spelling of the same
+instruction.)

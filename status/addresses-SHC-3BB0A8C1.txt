@@ -25221,7 +25221,7 @@ SHC_3BB0A8C1_0x004A3E80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A4140 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A4470 | 88.8% | first pass: PathConnectionLayer test is cmp word mem,0 (original movsx+test), so direction takes ecx instead of edx
+SHC_3BB0A8C1_0x004A4470 | 97.8% | instructions and slots equal; left: in the first pass y and the tile swap ebp and ebx (each has one legal register in ours, the other one in the original), and one add is issued two instructions later
 
 SHC_3BB0A8C1_0x004A4500 | 0.0% | Pending
 
