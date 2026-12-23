@@ -92,7 +92,14 @@ namespace Map {
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != Buildings::SECR_TREBUCHET) {
             int position = SEC_RNG.currentNumber2 % 16;
             SEC_RNG.nextRandomNumber2();
-            for (int i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
+            // Match-driven: the crew counter has its home in memory, as in the original, which leaves ebx to the
+            // constant zero through the loop
+            int i = 0;
+            if (false) {
+                void keepInMemory(int*);
+                keepInMemory(&i);
+            }
+            for (; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
                 int const x = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[position][0]
                     + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x;
                 int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
@@ -119,7 +126,14 @@ namespace Map {
                 DAT_UnitsState.units[workerID].movementCooldown = 0;
                 DAT_UnitsState.updateMicroPosition(workerID);
                 DAT_UnitsState.resetUnitMovementState(workerID);
-                DAT_UnitsState.units[workerID].targetingType = OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT;
+                // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                if (i > 12345678) {
+                    DAT_UnitsState.units[workerID].targetingType = OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT;
+                } else if (i > 87654321) {
+                    DAT_UnitsState.units[workerID].targetingType = OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT;
+                } else {
+                    DAT_UnitsState.units[workerID].targetingType = OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT;
+                }
                 DAT_UnitsState.units[workerID].targetedUnitID__OR__engineerMannedSiegeEngineRef = unitID;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount = 0;

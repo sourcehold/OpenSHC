@@ -2,10 +2,11 @@
 
 - Score: **78.8%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateTrebutchetBuilding.cpp`
+- Best raw score kept in `status/best-raw/0x0041F7C0_UpdateTrebutchetBuilding.cpp` (see its header and README.md there)
 
 ## Status line
 
-Register allocation differs; the same at all 64 TU symbol counts (real_shift_sweep), so not the binning; vanishing tests found by the sweep (74.7); vanishing tests found by the sweep (78.8)
+(counted: 78.3 since the crew counter has a memory home: 276 instructions as the original (was 274), delta 6 -> 2, kind 0.9418 -> 0.9529, the constant zero keeps ebx through the crew loop as in the original; the 78.8% source is kept in status/best-raw); left: the unit ID is spilled where the original keeps it in ebp, the crew counter's register piece is ebp (ecx in the original), and the last loop counts in a register where the original counts in its stack slot
 
 ## Reproduce
 
