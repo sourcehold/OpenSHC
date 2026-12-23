@@ -86,41 +86,35 @@ namespace IO {
                 && this->loadedMapNames[this->mapFileCounter][7] >= '0'
                 && this->loadedMapNames[this->mapFileCounter][7] <= '9') {
 
+                bool isMissionMap = false;
                 if (this->loadedMapNames[this->mapFileCounter][7] == '1') {
-                    if (this->loadedMapNames[this->mapFileCounter][8] < '0'
-                        || this->loadedMapNames[this->mapFileCounter][8] > '9'
-                        || this->loadedMapNames[this->mapFileCounter][9] != '\0') {
-                        if (this->loadedMapNames[this->mapFileCounter][8] != '\0') {
-                            goto keepMap;
-                        }
+                    if ((this->loadedMapNames[this->mapFileCounter][8] >= '0'
+                            && this->loadedMapNames[this->mapFileCounter][8] <= '9'
+                            && this->loadedMapNames[this->mapFileCounter][9] == '\0')
+                        || this->loadedMapNames[this->mapFileCounter][8] == '\0') {
+                        isMissionMap = true;
                     }
                 } else if (this->loadedMapNames[this->mapFileCounter][7] == '2') {
-                    if (this->loadedMapNames[this->mapFileCounter][8] < '0'
-                        || this->loadedMapNames[this->mapFileCounter][8] > '1'
-                        || this->loadedMapNames[this->mapFileCounter][9] != '\0') {
-                        if (this->loadedMapNames[this->mapFileCounter][8] != '\0') {
-                            goto keepMap;
-                        }
+                    if ((this->loadedMapNames[this->mapFileCounter][8] >= '0'
+                            && this->loadedMapNames[this->mapFileCounter][8] <= '1'
+                            && this->loadedMapNames[this->mapFileCounter][9] == '\0')
+                        || this->loadedMapNames[this->mapFileCounter][8] == '\0') {
+                        isMissionMap = true;
                     }
                 } else if (this->loadedMapNames[this->mapFileCounter][7] == '3') {
-                    if (this->loadedMapNames[this->mapFileCounter][8] < '3'
-                        || this->loadedMapNames[this->mapFileCounter][8] > '7'
-                        || this->loadedMapNames[this->mapFileCounter][9] != '\0') {
-                        if (this->loadedMapNames[this->mapFileCounter][8] != '\0') {
-                            goto keepMap;
-                        }
+                    if ((this->loadedMapNames[this->mapFileCounter][8] >= '3'
+                            && this->loadedMapNames[this->mapFileCounter][8] <= '7'
+                            && this->loadedMapNames[this->mapFileCounter][9] == '\0')
+                        || this->loadedMapNames[this->mapFileCounter][8] == '\0') {
+                        isMissionMap = true;
                     }
-                } else {
-                    if (this->loadedMapNames[this->mapFileCounter][8] != '\0') {
-                        goto keepMap;
-                    }
+                } else if (this->loadedMapNames[this->mapFileCounter][8] == '\0') {
+                    isMissionMap = true;
                 }
-
-                DAT_LowLevelMemory.fillMemory_ByteValue(1000, '\0', this->loadedMapNames[this->mapFileCounter]);
-                --this->mapFileCounter;
-
-            // a kept map skips the discard; a keep flag instead of the jumps: 92.9% -> 92.8%
-            keepMap:;
+                if (isMissionMap) {
+                    DAT_LowLevelMemory.fillMemory_ByteValue(1000, 0, this->loadedMapNames[this->mapFileCounter]);
+                    --this->mapFileCounter;
+                }
             }
 
             ++this->mapFileCounter;
@@ -136,10 +130,7 @@ namespace IO {
             std::string path(this->paths_getDocumentsMapsFolderString(TRUE));
             path += s__map_005a648c;
 
-            // FIXME: Assuming it did not get lost in the recomp process, since the func does not perfectly match, then
-            //   this is a resource leak here. The older handle does not get closed properly
-
-            // does this truly overwrite?
+            // the first handle is overwritten without a FindClose: a leak in the original
             _handle = FindFirstFileA(path.c_str(), &_win32FindData);
             if (_handle == INVALID_HANDLE_VALUE) {
                 break;
@@ -160,11 +151,13 @@ namespace IO {
                         break;
                     }
 
-                    int receiver;
-                    char* _Str2
-                        = Global::GetStringBasedOnHardcodedMaps(this->loadedMapNames[_currentMapIndex + 1], &receiver);
-                    char* _Str1
-                        = Global::GetStringBasedOnHardcodedMaps(this->loadedMapNames[_currentMapIndex], &receiver);
+                    // both groups are ignored; one variable for the two calls moves the stack slots
+                    int nextMapDescriptionGroup;
+                    char* _Str2 = Global::GetStringBasedOnHardcodedMaps(
+                        this->loadedMapNames[_currentMapIndex + 1], &nextMapDescriptionGroup);
+                    int mapDescriptionGroup;
+                    char* _Str1 = Global::GetStringBasedOnHardcodedMaps(
+                        this->loadedMapNames[_currentMapIndex], &mapDescriptionGroup);
                     if (OS::__stricmp(_Str1, _Str2) > 0) {
                         this->swapMapDataWithNextMap(_currentMapIndex);
                         _hasSwapped = TRUE;
