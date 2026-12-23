@@ -125,14 +125,14 @@ namespace Map {
             index++;
         } while (index < this->constructionTileCount);
 
-        // Match-driven: y and x are read through volatile into locals and the orientation has a local, so that
-        // each is a register candidate. rockY is live over the height computation and takes ecx there, which
-        // leaves no register for lowest (the original uses it from its stack slot twice).
+        // Match-driven: y and x are read through volatile into locals, so that each is a register candidate.
+        // rockY is live over the height computation and takes ecx there, which leaves no register for lowest
+        // (the original uses it from its stack slot twice). The orientation has no local: as a temporary it
+        // takes the scratch register step that the second loop's registers depend on.
         uint const rockY = *(uint volatile*)&y;
         int const height = (highest - lowest) / 2 + lowest;
-        int const orientation = this->rockOrientation;
         uint const rockX = *(uint volatile*)&x;
-        int const rockID = DAT_LandscapeState.createRock(rockX, rockY, rockType, size, orientation);
+        int const rockID = DAT_LandscapeState.createRock(rockX, rockY, rockType, size, this->rockOrientation);
         index = 0;
         do {
             this->getBuildingSizeIndexMappingData(index, size);

@@ -40569,7 +40569,7 @@ SHC_3BB0A8C1_0x004FB360 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FB3F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004FB4D0 | 96.0% | Counts and kinds equal (176 instructions); kind is a ushort parameter read as a word, lowest and the organism value share the parameter's slot, the height block is the original's including registers (match-driven: y and x reread through volatile so that named values hold ecx and edx and lowest stays in memory). Left: register names in the second loop and the last call (the scratch rotation is one position off there)
+SHC_3BB0A8C1_0x004FB4D0 | 97.7% | counts, kinds, slots and the second loop equal; left: in front of createRock the original has x in edx and the orientation in eax, ours x in eax (named) and the orientation in edx (temporary)
 
 SHC_3BB0A8C1_0x004FB770 | 100.0% | Reimplemented
 
