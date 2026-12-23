@@ -125,8 +125,9 @@ namespace UI {
             DAT_TileMapState.DAT_SelectionIconType = 0;
             if ((int)(now - DAT_TileMapState.cursorAnimationTime) > 70) {
                 DAT_TileMapState.cursorAnimationTime = now;
-                ++DAT_TileMapState.cursorOverlayAnimationFrame;
-                if (DAT_TileMapState.cursorOverlayAnimationFrame > 16) {
+                int const nextFrame = DAT_TileMapState.cursorOverlayAnimationFrame + 1;
+                DAT_TileMapState.cursorOverlayAnimationFrame = nextFrame;
+                if (nextFrame > 16) {
                     DAT_TileMapState.cursorOverlayAnimationFrame = 1;
                 }
                 ++DAT_TileMapState.flagAnimationFrame;
@@ -329,8 +330,7 @@ namespace UI {
                         int const keepY = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                               .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
                                               .yEntry;
-                        int const keepDistance
-                            = (tileX - keepX) * (tileX - keepX) + (tileY - keepY) * (tileY - keepY);
+                        int const keepDistance = (tileX - keepX) * (tileX - keepX) + (tileY - keepY) * (tileY - keepY);
                         // out of the power's range: nested ifs, so the compiler shares the compare and the flag store,
                         // as the original
                         if (DAT_TileMapState.activeTacticalPower == 3) {
@@ -346,9 +346,10 @@ namespace UI {
                             if (lordID
                                 && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordUID
                                     == DAT_UnitsState.units[lordID].uid) {
-                                int const lordDx = tileX - DAT_UnitsState.units[lordID].x;
-                                int const lordDy = tileY - DAT_UnitsState.units[lordID].y;
-                                int const lordDistance = lordDy * lordDy + lordDx * lordDx;
+                                int const lordDistance = (tileY - DAT_UnitsState.units[lordID].y)
+                                        * (tileY - DAT_UnitsState.units[lordID].y)
+                                    + (tileX - DAT_UnitsState.units[lordID].x)
+                                        * (tileX - DAT_UnitsState.units[lordID].x);
                                 outOfRange = false;
                                 if (DAT_TileMapState.activeTacticalPower == 3) {
                                     if (lordDistance > 12544) {
@@ -380,8 +381,7 @@ namespace UI {
                                     int const keepY = DAT_GameState.playerDataArray[playerID]
                                                           .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
                                                           .yEntry;
-                                    if ((tileX - keepX) * (tileX - keepX) + (tileY - keepY) * (tileY - keepY)
-                                        < 625) {
+                                    if ((tileX - keepX) * (tileX - keepX) + (tileY - keepY) * (tileY - keepY) < 625) {
                                         if (!DAT_GameState.mapAndTime.skirmishExtremeMode2) {
                                             outOfRange = true;
                                         } else {
@@ -389,9 +389,10 @@ namespace UI {
                                             if (lordID
                                                 && DAT_GameState.playerDataArray[playerID].lordUID
                                                     == DAT_UnitsState.units[lordID].uid) {
-                                                int const lordDx = tileX - DAT_UnitsState.units[lordID].x;
-                                                int const lordDy = tileY - DAT_UnitsState.units[lordID].y;
-                                                int const lordDistance = lordDy * lordDy + lordDx * lordDx;
+                                                int const lordDistance = (tileY - DAT_UnitsState.units[lordID].y)
+                                                        * (tileY - DAT_UnitsState.units[lordID].y)
+                                                    + (tileX - DAT_UnitsState.units[lordID].x)
+                                                        * (tileX - DAT_UnitsState.units[lordID].x);
                                                 if (DAT_TileMapState.activeTacticalPower == 3) {
                                                     if (lordDistance > 12544) {
                                                         outOfRange = true;
@@ -573,9 +574,9 @@ namespace UI {
                             targetUnitID = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_ENEMY_TEAM);
                             // negated, with the arms swapped: the original lays the not-a-target arm out first
                             if (!(targetUnitID
-                                && OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile(targetUnitID)
-                                && (!DAT_UnitsState.selectionContainsEngineersOnly()
-                                    || DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)))) {
+                                    && OpenSHC::UI::MenuItems::InGameMenu::IsUnitNotBehindHoveredWallTile(targetUnitID)
+                                    && (!DAT_UnitsState.selectionContainsEngineersOnly()
+                                        || DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)))) {
                                 targetUnitID
                                     = DAT_UnitsState.getUnitInHitBox(Map::Units::Selection::UHBF_OWN_SIEGE_ENGINE);
                                 if (targetUnitID && !DAT_MinimapViewState.minimapClickEnabled
@@ -604,9 +605,9 @@ namespace UI {
                                             && (DAT_UnitsState.units[targetUnitID].isSelected != 0)) {
                                             BOOLEnum noneArriving = TRUE;
                                             for (int i = 0;
-                                                 i < DAT_UnitsState.units[targetUnitID]
-                                                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
-                                                 ++i) {
+                                                i < DAT_UnitsState.units[targetUnitID]
+                                                    .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
+                                                ++i) {
                                                 // 109 for an engineer; UnitState names it only for the jester
                                                 if (DAT_UnitsState
                                                         .units[DAT_UnitsState.units[targetUnitID].manningEngineerRef[i]]
@@ -744,13 +745,13 @@ namespace UI {
                                                     } else {
                                                     buildingAttackRange:
                                                         unitType = DAT_UnitsState.units[combatUnitID].unitType;
-                                                        attackRange = 0;
+                                                        int buildingRange = 0;
                                                         switch (unitType) {
                                                         case Map::Units::UT_E_ARCHER:
                                                         case Map::Units::UT_E_XBOW:
                                                         case Map::Units::UT_A_ARCHER:
                                                         case Map::Units::UT_A_HARCHER:
-                                                            attackRange = 2916;
+                                                            buildingRange = 2916;
                                                             switch (DAT_BuildingsState.buildings[id].buildingType) {
                                                             case Map::Buildings::BT_GATEHOUSELARGE:
                                                             case Map::Buildings::BT_GATEHOUSESMALL:
@@ -761,7 +762,7 @@ namespace UI {
                                                             case Map::Buildings::BT_TOWER3:
                                                             case Map::Buildings::BT_TOWER4:
                                                             case Map::Buildings::BT_TOWER5:
-                                                                attackRange = -1;
+                                                                buildingRange = -1;
                                                                 if (DAT_UnitsState.unitControlMode == 5)
                                                                     goto buildingRangeDefault;
                                                             }
@@ -784,22 +785,23 @@ namespace UI {
                                                             case Map::Buildings::BT_TOWER3:
                                                             case Map::Buildings::BT_TOWER4:
                                                             case Map::Buildings::BT_TOWER5:
-                                                                attackRange = -1;
+                                                                buildingRange = -1;
                                                                 siegeUnitSelectedUnk = TRUE;
                                                                 break;
                                                             default:
                                                             perimeterRange:
-                                                                if (attackRange != -1) {
-                                                                    attackRange = 100000000;
+                                                                if (buildingRange != -1) {
+                                                                    buildingRange = 100000000;
                                                                     dy = DAT_BuildingsState
                                                                              .canUnitReachBuildingPerimeter(
                                                                                  id, combatUnitID);
                                                                     if (!dy) {
-                                                                        attackRange = DAT_UnitsState
-                                                                                          .selectionHasNoRangedUnits();
+                                                                        buildingRange
+                                                                            = DAT_UnitsState
+                                                                                  .selectionHasNoRangedUnits();
                                                                         // -1 when no selected unit has a ranged attack,
                                                                         // else 2916
-                                                                        attackRange = attackRange ? -1 : 2916;
+                                                                        buildingRange = buildingRange ? -1 : 2916;
                                                                     }
                                                                 }
                                                             }
@@ -807,7 +809,7 @@ namespace UI {
                                                         // slinger and firethrower before the siege engines: the
                                                         // original has the case bodies in this order
                                                         case Map::Units::UT_A_SLINGER:
-                                                            attackRange = 484;
+                                                            buildingRange = 484;
                                                             switch (DAT_BuildingsState.buildings[id].buildingType) {
                                                             case Map::Buildings::BT_GATEHOUSELARGE:
                                                             case Map::Buildings::BT_GATEHOUSESMALL:
@@ -818,13 +820,13 @@ namespace UI {
                                                             case Map::Buildings::BT_TOWER3:
                                                             case Map::Buildings::BT_TOWER4:
                                                             case Map::Buildings::BT_TOWER5:
-                                                                attackRange = -1;
+                                                                buildingRange = -1;
                                                                 if (DAT_UnitsState.unitControlMode == 5)
                                                                     goto buildingRangeDefault;
                                                             }
                                                             break;
                                                         case Map::Units::UT_A_FIRETHROWER:
-                                                            attackRange = 121;
+                                                            buildingRange = 121;
                                                             switch (DAT_BuildingsState.buildings[id].buildingType) {
                                                             case Map::Buildings::BT_GATEHOUSELARGE:
                                                             case Map::Buildings::BT_GATEHOUSESMALL:
@@ -835,22 +837,22 @@ namespace UI {
                                                             case Map::Buildings::BT_TOWER3:
                                                             case Map::Buildings::BT_TOWER4:
                                                             case Map::Buildings::BT_TOWER5:
-                                                                attackRange = -1;
+                                                                buildingRange = -1;
                                                                 if (DAT_UnitsState.unitControlMode == 5)
                                                                     goto buildingRangeDefault;
                                                             }
                                                             break;
                                                         case Map::Units::UT_S_CATAPULT:
-                                                            attackRange = 5625;
+                                                            buildingRange = 5625;
                                                             break;
                                                         case Map::Units::UT_S_TREBUCHET:
-                                                            attackRange = 7225;
+                                                            buildingRange = 7225;
                                                             break;
                                                         case Map::Units::UT_S_MANGONEL:
-                                                            attackRange = 4900;
+                                                            buildingRange = 4900;
                                                             break;
                                                         case Map::Units::UT_S_BALLISTA:
-                                                            attackRange = 7225;
+                                                            buildingRange = 7225;
                                                             switch (DAT_BuildingsState.buildings[id].buildingType) {
                                                             case Map::Buildings::BT_GATEHOUSELARGE:
                                                             case Map::Buildings::BT_GATEHOUSESMALL:
@@ -861,11 +863,11 @@ namespace UI {
                                                             case Map::Buildings::BT_TOWER3:
                                                             case Map::Buildings::BT_TOWER4:
                                                             case Map::Buildings::BT_TOWER5:
-                                                                attackRange = -1;
+                                                                buildingRange = -1;
                                                             }
                                                             break;
                                                         case Map::Units::UT_S_FBALLISTA:
-                                                            attackRange = 2916;
+                                                            buildingRange = 2916;
                                                             switch (DAT_BuildingsState.buildings[id].buildingType) {
                                                             case Map::Buildings::BT_GATEHOUSELARGE:
                                                             case Map::Buildings::BT_GATEHOUSESMALL:
@@ -876,29 +878,30 @@ namespace UI {
                                                             case Map::Buildings::BT_TOWER3:
                                                             case Map::Buildings::BT_TOWER4:
                                                             case Map::Buildings::BT_TOWER5:
-                                                                attackRange = -1;
+                                                                buildingRange = -1;
                                                             }
                                                             break;
                                                         }
                                                         if ((DAT_BuildingsState.buildings[id].buildingType
                                                                 == Map::Buildings::BT_PITCHDITCH)
                                                             && (!DAT_UnitsState.selectionHasArchers())) {
-                                                            attackRange = -1;
+                                                            buildingRange = -1;
                                                         }
                                                         if (DAT_GameState.mapAndTime.skirmishNoRushTicks
                                                             && DAT_GameSynchronyState.currentGameMode
                                                                 != Game::GM_SKIRMISH_SINGLE_PLAYER
                                                             && DAT_GameSynchronyState.currentGameMode
                                                                 != Game::GM_SOLITARY) {
-                                                            attackRange = -1;
+                                                            buildingRange = -1;
                                                         }
-                                                        dy = DAT_BuildingsState.buildings[id].y
+                                                        int const buildingDy = DAT_BuildingsState.buildings[id].y
                                                             - DAT_UnitsState.units[combatUnitID].y;
-                                                        id = DAT_BuildingsState.buildings[id].x
+                                                        int const buildingDx = DAT_BuildingsState.buildings[id].x
                                                             - DAT_UnitsState.units[combatUnitID].x;
                                                         // in-range arm first and the sum on the left, as in the
                                                         // original
-                                                        if (id * id + dy * dy <= attackRange) {
+                                                        if (buildingDx * buildingDx + buildingDy * buildingDy
+                                                            <= buildingRange) {
                                                             lordMayAct = TRUE;
                                                             DAT_TileMapState.pendingUnitCommand = 1;
                                                             DAT_TileMapState.DAT_SelectionIconType = 9;
@@ -1496,10 +1499,12 @@ namespace UI {
                                 case Map::Units::UT_S_MANGONEL:
                                     attackRange = 4900;
                                 }
-                                dy = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[id].x;
-                                id = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[id].y;
+                                int const mouseDx
+                                    = DAT_ViewportRenderState.viewportState.mouseX - DAT_UnitsState.units[id].x;
+                                int const mouseDy
+                                    = DAT_ViewportRenderState.viewportState.mouseY - DAT_UnitsState.units[id].y;
                                 // out of range (the sum on the left, as in the original): the no-entry cursor stays
-                                if (id * id + dy * dy > attackRange)
+                                if (mouseDy * mouseDy + mouseDx * mouseDx > attackRange)
                                     goto checkLordCursor;
                             }
                             DAT_TileMapState.pendingUnitCommand = 0;
@@ -1553,17 +1558,16 @@ namespace UI {
                                 canMove = TRUE;
                                 id = DAT_UnitsState.selectionContainsCombatUnit(1);
                                 if (id > 0) {
-                                    attackRange = DAT_UnitsState.units[id].tile;
-                                    dword toArea = DAT_TileMapState.PathConnectionLayer[attackRange];
-                                    if ((DAT_TileMapState.LogicLayer[attackRange] & L_MOAT)) {
+                                    int const unitTile = DAT_UnitsState.units[id].tile;
+                                    dword toArea = DAT_TileMapState.PathConnectionLayer[unitTile];
+                                    if ((DAT_TileMapState.LogicLayer[unitTile] & L_MOAT)) {
                                         toArea = DAT_PathFindingState.canNavigateFunctionReturnsArea(
                                             DAT_UnitsState.units[id].owner, targetArea, DAT_UnitsState.units[id].x,
                                             DAT_UnitsState.units[id].y);
                                     }
-                                    attackRange = DAT_UnitsState.canAUnitClimb();
                                     if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                             DAT_GameSynchronyState.currentPlayerSlotID, targetArea, toArea,
-                                            attackRange)) {
+                                            DAT_UnitsState.canAUnitClimb())) {
                                         canReach = TRUE;
                                     }
                                 }
@@ -1757,9 +1761,10 @@ namespace UI {
                             } else {
                             issueCommand:
                                 BOOLEnum setRallying = FALSE;
-                                // the same for setRallying: the original reloads it from the stack before each exit call
+                                // the same for setRallying: the original reloads it from the stack before each exit
+                                // call
                                 if (false) {
-                                    void keepInMemory(BOOLEnum* value);
+                                    void keepInMemory(BOOLEnum * value);
                                     keepInMemory(&setRallying);
                                 }
                                 DAT_MouseState.resetMouseCursorState();
@@ -1957,23 +1962,24 @@ namespace UI {
                                         }
                                         if (DAT_TileMapState.pendingUnitCommand == 1) {
                                             commandType = (Map::Units::UnitInstructionType)36;
-                                        buildingCommand: {
-                                            int const buildingID
-                                                = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
-                                            DAT_UnitsState.queueDisbandAndAttackCommand4Params(
-                                                DAT_TribesState.DAT_CurrentTribeID, commandType, buildingID,
-                                                DAT_BuildingsState.buildings[buildingID].uid);
-                                            if (buildingID
-                                                && DAT_BuildingsState.buildings[buildingID].buildingType
-                                                    == Map::Buildings::BT_PITCHDITCH) {
-                                                DAT_TribesState.playArcherCommandSpeech(
-                                                    DAT_TribesState.DAT_CurrentTribeID);
-                                            } else {
-                                                DAT_TribesState.playAttackCommandFeedback(
-                                                    DAT_TribesState.DAT_CurrentTribeID);
+                                        buildingCommand:
+                                            {
+                                                int const buildingID
+                                                    = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
+                                                DAT_UnitsState.queueDisbandAndAttackCommand4Params(
+                                                    DAT_TribesState.DAT_CurrentTribeID, commandType, buildingID,
+                                                    DAT_BuildingsState.buildings[buildingID].uid);
+                                                if (buildingID
+                                                    && DAT_BuildingsState.buildings[buildingID].buildingType
+                                                        == Map::Buildings::BT_PITCHDITCH) {
+                                                    DAT_TribesState.playArcherCommandSpeech(
+                                                        DAT_TribesState.DAT_CurrentTribeID);
+                                                } else {
+                                                    DAT_TribesState.playAttackCommandFeedback(
+                                                        DAT_TribesState.DAT_CurrentTribeID);
+                                                }
+                                                break;
                                             }
-                                            break;
-                                        }
                                         }
                                         DAT_UnitsState.unitControlMode = DAT_UnitsState.pendingUnitControlMode;
                                         DAT_UnitsState.giveMoveCommand(DAT_TribesState.DAT_CurrentTribeID,
