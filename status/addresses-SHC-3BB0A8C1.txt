@@ -35273,7 +35273,7 @@ SHC_3BB0A8C1_0x004CD160 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004CD250 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004CD2A0 | 85.0% | (counted: 82.9 since the tribe UID is read once, by the test or after the new tribe is made, and stored in front of addUnitToTribe, structurally closer: kind 0.9786 -> 0.9939, delta 1 -> 0; the 85.0% source is kept in status/best-raw); left: the tribe ID and the unit ID swap edi and ebx (the unit ID is served first, key 50 against 44), and the UID sits in eax where the original has edx
+SHC_3BB0A8C1_0x004CD2A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004CD560 | 100.0% | Reimplemented
 
