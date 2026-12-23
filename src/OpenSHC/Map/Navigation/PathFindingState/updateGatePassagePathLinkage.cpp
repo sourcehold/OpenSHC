@@ -37,7 +37,16 @@ namespace Map {
                 }
                 int tile = DAT_ViewportRenderState.translationMatrix[row].addXgetTile + x - 1;
                 int height = DAT_TileMapState.HeightLayer[tile];
-                int otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
+                int otherHeight;
+                // Match-driven: two tests that fall away (three identical arms) keep y alive past the row sum, so the
+                // row is formed with lea in another register as in the original
+                if (y > 12345678) {
+                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
+                } else if (y > 87654321) {
+                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
+                } else {
+                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
+                }
                 if (DAT_TileMapState.LogicLayer[tile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                             | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE

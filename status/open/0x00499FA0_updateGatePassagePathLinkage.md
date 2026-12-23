@@ -2,10 +2,11 @@
 
 - Score: **95.8%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/updateGatePassagePathLinkage.cpp`
+- Best raw score kept in `status/best-raw/0x00499FA0_updateGatePassagePathLinkage.cpp` (see its header and README.md there)
 
 ## Status line
 
-Asm differs: the second translation-row lookup is written `half + y` so it is not CSE'd with `row` and the row start is reloaded as in the original; left: the original holds y in ebx (lea edx, [ebx + eax] for the row) and forms the second tile with lea before its loads where ours folds xEnd into the load addresses
+(counted: 95.1 since y is kept alive past the row sum by two vanishing tests, which forms the row with lea in its own register as in the original: delta 4 -> 2, kind 0.9792 -> 0.9861; the 95.8% source is kept in status/best-raw) the second translation-row lookup is written half + y so it is not CSE'd with row and the row start is reloaded as in the original; left: y is in ebp (original ebx) with the lea operands the other way round, and the original forms the second tile with lea before its loads where ours folds xEnd into the load addresses
 
 ## Reproduce
 
