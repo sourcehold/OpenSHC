@@ -279,8 +279,10 @@ namespace UI {
                             break;
                         }
                         // " ("
+                        // one local for column + 6 (written out, the three sums swap their operands)
+                        int const stockColumn = column + 6;
                         DAT_TextManagerObject.renderTextToScreen(s___005aaf74,
-                            DAT_WindowAndDirectDraw.mainMenuBorderWidth + column + 6, y, OpenSHC::Text::TTA_LEFT,
+                            DAT_WindowAndDirectDraw.mainMenuBorderWidth + stockColumn, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         {
                             int resource = INT_ARRAY_00eb1238[objective];
@@ -291,11 +293,11 @@ namespace UI {
                                         .currentResources[resource];
                         }
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(value,
-                            DAT_WindowAndDirectDraw.mainMenuBorderWidth + column + 6, y, OpenSHC::Text::TTA_LEFT,
+                            DAT_WindowAndDirectDraw.mainMenuBorderWidth + stockColumn, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         // ")"
                         DAT_TextManagerObject.renderTextToScreen(s_brace_open_005a2774,
-                            DAT_WindowAndDirectDraw.mainMenuBorderWidth + column + 6, y, OpenSHC::Text::TTA_LEFT,
+                            DAT_WindowAndDirectDraw.mainMenuBorderWidth + stockColumn, y, OpenSHC::Text::TTA_LEFT,
                             OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                         break;
                     }
@@ -376,13 +378,13 @@ namespace UI {
                         }
                     }
                     if (eventIndex >= 0) {
+                        // the bar's top, as above (ahead of the month sums, as the original schedules it)
+                        y -= 9;
                         int const start
                             = DAT_MapPropertiesState.SEC_StartingMonth + DAT_MapPropertiesState.SEC_StartingYear * 12;
                         int const total = DAT_MapPropertiesState.scenarioEvents[eventIndex].header.month
                             + DAT_MapPropertiesState.scenarioEvents[eventIndex].header.year * 12 - start;
                         int elapsed = DAT_GameState.mapAndTime.year * 12 - start + DAT_GameState.mapAndTime.month;
-                        // the bar's top, as above
-                        y -= 9;
                         if (!DAT_GameCore.gameSuspended) {
                             elapsed = 0;
                         }
@@ -425,8 +427,13 @@ namespace UI {
             // builder mode: the map name and its description, scrolled by pages
             int const offset = y - DAT_WindowAndDirectDraw.mainMenuBorderHeight - 30;
             // the map name is read before the call (inline, the call comes after the pushes and loses the match)
-            char* const mapName
-                = OpenSHC::Global::GetStringBasedOnHardcodedMaps(DAT_GameCore.standaloneFilename, &eventIndex);
+            // the unused description group has its own variable (&eventIndex moves the timer loop's registers)
+            char* mapName;
+            {
+                int descriptionGroup;
+                mapName = OpenSHC::Global::GetStringBasedOnHardcodedMaps(
+                    DAT_GameCore.standaloneFilename, &descriptionGroup);
+            }
             DAT_TextManagerObject.renderTextToScreen(mapName, DAT_WindowAndDirectDraw.mainMenuBorderWidth + 400,
                 DAT_WindowAndDirectDraw.mainMenuBorderHeight + 10, OpenSHC::Text::TTA_CENTER,
                 OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
