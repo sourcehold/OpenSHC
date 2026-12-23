@@ -5,7 +5,7 @@
 
 ## Status line
 
-building pointer adds base (add r,G), registers rotated (building/yOffset/height); vanishing tests found by the sweep (79.7)
+building pointer adds base (add r,G), registers rotated (building/yOffset/height); vanishing tests found by the sweep
 
 ## Reproduce
 

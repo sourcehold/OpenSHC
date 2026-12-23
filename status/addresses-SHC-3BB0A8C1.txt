@@ -18759,7 +18759,7 @@ SHC_3BB0A8C1_0x0045F580 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F5B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0045FDC0 | 94.7% | The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part; vanishing tests found by the sweep (94.7)
+SHC_3BB0A8C1_0x0045FDC0 | 94.7% | The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part; vanishing tests found by the sweep
 
 SHC_3BB0A8C1_0x0045FEC0 | 0.0% | Pending
 
@@ -25301,7 +25301,7 @@ SHC_3BB0A8C1_0x004A7090 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A75B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A79A0 | 81.4% | The original keeps the doubled start tile (tile*2, the index into the 16-bit layers) in a stack slot of its own for the first CertainPathLayer store and both BuildingLayer reads (frame 0x18, ours 0x14); in ours it exists up to the regalloc IL and is folded back into [reg*2] inside GlobalRegAlloc (FoldTooCheapDefs); three vanishing arms found by the sweep bring the registers closer; vanishing tests found by the sweep (81.4)
+SHC_3BB0A8C1_0x004A79A0 | 81.4% | The original keeps the doubled start tile (tile*2, the index into the 16-bit layers) in a stack slot of its own for the first CertainPathLayer store and both BuildingLayer reads (frame 0x18, ours 0x14); in ours it exists up to the regalloc IL and is folded back into [reg*2] inside GlobalRegAlloc (FoldTooCheapDefs); vanishing tests found by the sweep bring the registers closer
 
 SHC_3BB0A8C1_0x004A7F50 | 100.0% | Reimplemented
 
@@ -25315,7 +25315,7 @@ SHC_3BB0A8C1_0x004A83B0 | 100.0% | Matches with registers ignored (regmatch.py: 
 
 SHC_3BB0A8C1_0x004A8780 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A8860 | 79.7% | building pointer adds base (add r,G), registers rotated (building/yOffset/height); vanishing tests found by the sweep (79.7)
+SHC_3BB0A8C1_0x004A8860 | 79.7% | building pointer adds base (add r,G), registers rotated (building/yOffset/height); vanishing tests found by the sweep
 
 SHC_3BB0A8C1_0x004A8900 | 0.0% | Pending
 
@@ -36273,7 +36273,7 @@ SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DE300 | 99.6% | Reimplemented, matching with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 99.5, status was 91.8%); the three "Crusader Trail Completed!" texts take their y and x as locals in front of the call that nests getText (the compiler merges the three copies into one block, and its temporaries set the scratch-register rotation of the warchest and extreme loops), one loop counter and one marker index serve the three trails; left: base/index order of six lea in the first-edition and extreme progress blocks ([edi + ecx - 0x1a] against our [ecx + edi - 0x1a]); vanishing tests found by the sweep (99.6)
+SHC_3BB0A8C1_0x004DE300 | 99.6% | Reimplemented, matching with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 99.5, status was 91.8%); the three "Crusader Trail Completed!" texts take their y and x as locals in front of the call that nests getText (the compiler merges the three copies into one block, and its temporaries set the scratch-register rotation of the warchest and extreme loops), one loop counter and one marker index serve the three trails; left: base/index order of six lea in the first-edition and extreme progress blocks ([edi + ecx - 0x1a] against our [ecx + edi - 0x1a]); vanishing tests found by the sweep
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 69.5% | frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep (69.3); vanishing tests found by the sweep (69.5)
+SHC_3BB0A8C1_0x00527C80 | 69.5% | frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
