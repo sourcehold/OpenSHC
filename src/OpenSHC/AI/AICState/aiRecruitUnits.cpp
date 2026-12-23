@@ -33,17 +33,13 @@ namespace AI {
     void AICState::aiRecruitUnits(int playerID)
     {
         int aiType = DAT_GameState.playerDataArray[playerID].aiType;
-        // set here and not at the loop: the original keeps this 0 in ebx and compares and stores with it until the
-        // loop gives unitType its first other value
         UnitType unitType = OpenSHC::Map::Units::UT_NONE;
         if (aiType == OpenSHC::AI::AIT_NULL) {
             return;
         }
-        int aicIndex = aiType - 1;
-        // no initial value: the original stores none (it is assigned before its only use, in the attacking arms)
-        int behaviourType;
         BOOLEnum recruitDiggingUnit = FALSE;
-        // a bool on purpose: the original keeps this flag in cl (xor cl, cl / mov cl, 1)
+        int aicIndex = aiType - 1;
+        // a bool on purpose: a BOOLEnum loses the match
         bool isExtremeTrail = false;
         if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER
             && DAT_GameCore.isSkirmishTrail == TRUE && DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
@@ -53,12 +49,7 @@ namespace AI {
         // the three RecruitInterval fields are laid out as Default, Weak, Strong, matching AIStrengthType
         int recruitInterval
             = (&this->aics[aicIndex].RecruitInterval)[DAT_GameState.playerDataArray[playerID].aiStrengthFeeling];
-        int recruitCount;
-        if (recruitInterval != 0) {
-            recruitCount = AIRM_COUNT_WITH_INTERVAL;
-        } else {
-            recruitCount = AIRM_COUNT_WITHOUT_INTERVAL;
-        }
+        int recruitCount = recruitInterval != 0 ? AIRM_COUNT_WITH_INTERVAL : AIRM_COUNT_WITHOUT_INTERVAL;
         if (isExtremeTrail) {
             // AIRM_EXTREME_COUNT_* are one more than AIRM_COUNT_*; the original adds 1 instead of testing again
             recruitCount++;
@@ -86,10 +77,13 @@ namespace AI {
             if (isExtremeTrail) {
                 defTotal = defTotal * AETF_NUMERATOR / AETF_DENOMINATOR;
             }
+            // a comparison in each arm: multiplying defTotal first and comparing once loses the match
             if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
-                defTotal *= AIRM_NERVOUS_DEF_TOTAL_MULTIPLIER;
-            }
-            if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops >= defTotal) {
+                if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops
+                    >= defTotal * AIRM_NERVOUS_DEF_TOTAL_MULTIPLIER) {
+                    return;
+                }
+            } else if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops >= defTotal) {
                 return;
             }
         } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState == OpenSHC::AI::AIRUC_RAIDING) {
@@ -102,18 +96,14 @@ namespace AI {
             return;
         }
 
-        AICSpecification* aic = &this->aics[aicIndex];
-        // dead address-taking: keeps the pointer in its stack slot (the original reloads it at every use in the loop)
-        if (false) {
-            void keepInMemory(AICSpecification** value);
-            keepInMemory(&aic);
-        }
         if (this->aics[aicIndex].DefDiggingUnitMax != 0
             && DAT_TileMapState.countUnfinishedMoatTilesForPlayer(playerID) != 0) {
             int diggerTribeID
                 = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS];
-            if (diggerTribeID == 0
-                || DAT_GameState.playerDataArray[playerID].aiTribeUIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS]
+            // the case without a tribe on its own: one || test for all three loses the match
+            if (diggerTribeID == 0) {
+                recruitDiggingUnit = TRUE;
+            } else if (DAT_GameState.playerDataArray[playerID].aiTribeUIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS]
                     != DAT_TribesState.tribes[diggerTribeID].uid
                 || DAT_TribesState.tribes[diggerTribeID].size < this->aics[aicIndex].DefDiggingUnitMax) {
                 recruitDiggingUnit = TRUE;
@@ -121,6 +111,7 @@ namespace AI {
         }
 
         for (int i = 0; i < recruitCount; i++) {
+            int behaviourType; // assigned in the attacking arm below, the only case that uses it
             if (recruitDiggingUnit && (SEC_RNG.currentNumber2 & 1) != 0) {
                 recruitDiggingUnit = FALSE;
             }
@@ -130,12 +121,12 @@ namespace AI {
                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                         .id
                     != 0) {
-                    unitType = (UnitType)aic->DefDiggingUnit;
+                    unitType = (UnitType)this->aics[aicIndex].DefDiggingUnit;
                 } else if (DAT_GameState.playerDataArray[playerID]
                                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                                .id
                     != 0) {
-                    unitType = (UnitType)aic->DefDiggingUnit;
+                    unitType = (UnitType)this->aics[aicIndex].DefDiggingUnit;
                 } else {
                     return;
                 }
@@ -219,7 +210,7 @@ namespace AI {
 
             if (unitID == 0) {
                 // the recruit failed for a missing weapon or armour: plan to buy it
-                if (aic->tradeAmountEquipment <= 0) {
+                if (this->aics[aicIndex].tradeAmountEquipment <= 0) {
                     return;
                 }
                 if (DAT_UnitsState.euroUnitAcquisitionFailReason != OpenSHC::Map::Units::Enums::UAFR_MISSING_RESOURCE) {
@@ -232,7 +223,7 @@ namespace AI {
                 } else {
                     DAT_GameState.playerDataArray[playerID]
                         .resourcesToAcquireArray[DAT_UnitsState.euroUnitRequiredResource]
-                        = aic->tradeAmountEquipment;
+                        = this->aics[aicIndex].tradeAmountEquipment;
                 }
                 return;
             }
@@ -241,7 +232,7 @@ namespace AI {
                 this->aiAddUnitToMoatDiggerTribe(unitID);
             } else if (DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState
                 == OpenSHC::AI::AIRUC_DEFENSIVE) {
-                if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops >= aic->DefWalls) {
+                if (DAT_GameState.playerDataArray[playerID].totalDefensiveTroops >= this->aics[aicIndex].DefWalls) {
                     this->addUnitToSmallestPatrolTribe(unitID);
                 } else {
                     this->assignUnitToATribe(unitID);
