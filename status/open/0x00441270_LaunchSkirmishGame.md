@@ -93,3 +93,18 @@ What the full `color_probe.py` trace showed, and what was done about it:
   Three more `lea` of the original are still missing (structural line: `lea 21/18`); look for other loops that
   the original counts from 0.
 
+## Start gold and the AI number (2026-12-23; scratch folder `lsg`)
+
+Committed (structural, raw 90.5 -> 90.2): the start gold is a local read in front of the goods copy and
+stored behind it in three vanishing arms; without the arms the single-use local is folded back behind the
+copy. Instruction count now equal (1121), delta 5 -> 4.
+
+Left at that place: the original copies the intensity (`mov ecx, eax; imul ecx, ecx, 0x64;
+lea esi, [ecx + StartGoods - 100]`) and loads the constant 1 into eax in front of `rep movsd`; ours
+multiplies in esi and adds. A struct assignment, an element loop, a named row pointer and four pointer
+spellings of the source all give the same code.
+
+AI number (line 316): the original stores the two 1s from eax, then loads `currentAIArray[playerID]` into
+eax and adds an immediate 1. Ours loads the AI number into ecx right behind the call and adds eax (the 1).
+The load is a temporary one rotation step later than in the original (ecx instead of eax), which lets the
+scheduler lift it in front of the stores.

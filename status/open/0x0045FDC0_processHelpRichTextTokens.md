@@ -120,3 +120,23 @@ in front of the volatile read 0.8946.
 
 Tool defect found: `quick_diff.py -d` writes `Lf` / `Lb` only on the original's side, so a `-d` diff marks every
 branch. Not fixed yet.
+
+## 89.7 -> 93.0 (2026-12-23; scratch folder `help`)
+
+- LINK: the original loads the text buffer and the index in front of the branch on the dialog mode (a head
+  merge of the two arms). One volatile read of the index in front of the `if`, used by both arms, gives
+  that (delta 5 -> 3). The plain read hoisted there does not; the read left in the first arm takes ebp
+  there and ebx in the other arm.
+- Picture position token: read at `textMemIndex + 1` before `++textMemIndex` (`[buffer + index*2 + 2]`).
+- Slots: the original has currentFontLineHeight at 0x1c, isPlainTextTokenUnk at 0x20, tokenStartIndex at
+  0x24; ours had tokenStartIndex first. Three vanishing arms on the line height around its FONT assignment
+  raise its weight into the first slot (22 rows fewer).
+
+Still open:
+
+- isPlainTextTokenUnk (0x20) and tokenStartIndex (0x24) are exchanged. Declaration order changes nothing.
+  Vanishing arms on either variable at 20 statements: no change where the flag's value is known (folded),
+  worse behind the switch.
+- FONT: the index is read into eax and copied to ebp where the original reads it into ebx. A volatile
+  read, a named size local, or no local (`textMemIndex += 2`, kind 0.887) do not help.
+- the zero register in the NEWPARAGRAPH debug part (one `test` against one `cmp`).
