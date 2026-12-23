@@ -30257,7 +30257,7 @@ SHC_3BB0A8C1_0x004BD980 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004BDA80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004BDE40 | 88.7% | goods-score switches: the *5 arm shares the default's store in the original, ours shares the *50 one (temp registers alternate); no case order changes it
+SHC_3BB0A8C1_0x004BDE40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004BDE80 | 0.0% | Pending
 
