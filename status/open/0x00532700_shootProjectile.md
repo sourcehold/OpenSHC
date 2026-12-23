@@ -129,3 +129,20 @@ Open: what refuses ecx to the targetZUnk temporary without an instruction. Candi
 for that temporary in `_BvConflicts[ecx]` (`RegBuildConflict` 0x10bdb270 / `RegBuildGlobalConflict` 0x10bdba20
 decide it; dump the conflict set of ecx for the block in x1 against the base), and a piece of the constant 0
 that is coloured ecx but written as immediates.
+
+## Third pass (2026-12-23, source unchanged)
+
+- Tests on `this` as a value: equality (`(int)this == K`) lets the compiler put the constant into the arms and
+  rewrites the function (263 to 284 instructions). Relational tests (`(uint)this < K`) in front of three copies
+  of the call vanish cleanly (309 instructions, identical to the current code), so `this` can be kept alive up to
+  the arms that way, but the target height is still loaded behind the `lea`, where `this` is dead. A volatile
+  read of the height in front of the tests takes eax and keeps the tests in the code (337).
+- The reading that fits everything without an invisible holder, and that the first note dismissed too early:
+  **the row index of the ballista block is a colouring candidate, not a rotating temporary**. As a candidate it
+  takes edx by colouring (eax holds the unit ID, ecx `this`) and consumes no rotation step; the pointer is
+  still at edx from the boiling oil arm (its last temporary took ecx), so the height takes edx, the y target
+  ecx (eax busy), the x target edx, exactly the original. The earlier variants that made the index a candidate
+  (tests through the global unit array) gave it eax because it outranked the unit ID's piece of that block.
+  Needed: the index crossing one block boundary in the ballista arm with fewer references than the unit ID
+  has there (key below 20), for example one use in front of a boundary and one behind it.
+
