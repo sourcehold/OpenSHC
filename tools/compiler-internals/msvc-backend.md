@@ -5015,3 +5015,15 @@ in the arm).
 Before assuming an invisible register holder, check whether the value in front of the disputed temporary is a
 temporary or a candidate in ours, and which it would have to be for the original's rotation.
 
+## A dead `lea` behind a byte compound assignment takes the base register only inside a block (UpdateMaceman 0x00560700)
+
+99.9 -> 100. `moats[moat].diggerCrowding -= 20;` on a byte compiles to `add byte ptr [esi + G], 0xec` followed by
+a dead `lea r, [esi + G]` (the address temporary of the compound assignment, left behind when the address is
+folded into the `add`). `r` is the base register when another statement follows in the same block, and the
+temporary's own colour (eax here) when the statement is the last one of its block and the next statement sits at
+a join. The original had `lea esi, [esi + G]; jmp L` where ours had `lea eax`: the statement behind the `if`
+(`targetingType = UIT_NO_TARGET;`) written in both arms (at the end of the block and in an `else`) gives the
+same instructions, the stores are merged late, and the `lea` is the original's. The spelling of the assignment
+(`-=`, `= x - 20`, `+= -20`), an `else` around it, three identical arms and one variable for both moat blocks
+change nothing.
+
