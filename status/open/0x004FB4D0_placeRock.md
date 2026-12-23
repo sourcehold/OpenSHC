@@ -1,11 +1,11 @@
 # placeRock (0x004FB4D0)
 
-- Score: **97.7%**
+- Score: **99.4%**
 - Source: `src/OpenSHC/Map/TileMapState/placeRock.cpp`
 
 ## Status line
 
-counts, kinds, slots and the second loop equal; left: in front of createRock the original has x in edx and the orientation in eax, ours x in eax (named) and the orientation in edx (temporary)
+one instruction is left: the rock's height adds lowest from its stack slot as a byte (add bl, byte ptr) where the original adds the whole dword
 
 ## Reproduce
 

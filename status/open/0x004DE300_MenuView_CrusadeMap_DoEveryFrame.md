@@ -1,11 +1,11 @@
 # MenuView_CrusadeMap_DoEveryFrame (0x004DE300)
 
-- Score: **99.3%**
+- Score: **99.5%**
 - Source: `src/OpenSHC/UI/MenuViews/CrusadeMap/MenuView_CrusadeMap_DoEveryFrame.cpp`
 
 ## Status line
 
-Size-exact, counts and kinds equal, the original's registers; the completed text's coordinates and the trail name's arguments are named locals (they take no step of the scratch register rotation). Left: eight lea in the three progress blocks have base and index swapped
+Reimplemented, matching with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 99.5, status was 91.8%); the three "Crusader Trail Completed!" texts take their y and x as locals in front of the call that nests getText (the compiler merges the three copies into one block, and its temporaries set the scratch-register rotation of the warchest and extreme loops), one loop counter and one marker index serve the three trails; left: base/index order of six lea in the first-edition and extreme progress blocks ([edi + ecx - 0x1a] against our [ecx + edi - 0x1a])
 
 ## Reproduce
 

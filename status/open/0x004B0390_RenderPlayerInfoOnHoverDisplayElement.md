@@ -1,11 +1,11 @@
 # RenderPlayerInfoOnHoverDisplayElement (0x004B0390)
 
-- Score: **92.2%**
+- Score: **99.7%**
 - Source: `src/OpenSHC/UI/DisplayElements/RenderPlayerInfoOnHoverDisplayElement.cpp`
 
 ## Status line
 
-the original zeroes blendStrength (push edi; xor edi, edi) after the modal-dialog return, ours at entry (declared there, its benefit drops below posX and it gets edi as in the original; declared late it is served first and takes esi); the original updates posX right after the text render, before the currentPlayerFullIDArray test, ours after it (written right after the render, halfWidth is sunk past the render call)
+one pair is left: in front of computeTextWidth the original loads ecx with the text manager before it pushes the name, ours after
 
 ## Reproduce
 

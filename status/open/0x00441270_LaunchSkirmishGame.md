@@ -1,11 +1,11 @@
 # LaunchSkirmishGame (0x00441270)
 
-- Score: **84.1%**
+- Score: **90.5%**
 - Source: `src/OpenSHC/UI/Actions/LaunchSkirmishGame.cpp`
 
 ## Status line
 
-Frame equal (map file name buffer of 1008 bytes at the original's offset); the menu view switch as two calls, the tech level test as <= 2, the AIV keep fallback after the AIV arm, the saves in the original's order; one player counter for all loops; match-driven: the trail type's restore and the bar level store in identical arms of an arbitrary test (the constant 1 then holds ebx up to the keep loop and the trail type is on the stack, as in the original; in the keep loop the player pointer gets ebx and y edi).; the constant stores in front of the restore loop, the tech level as a switch, the destroy loop counted from 0 (walking pointer). Left: the keep loop's player pointer is based on the skirmish points field (original: on the AIV id, 0x60 further), the 1 written as immediates in the human keep arm (original: via ecx), operand order in the AIV arm, and register choices in the troop and gold loops after the keep loop
+Frame and size equal (5057 bytes, map file name buffer of 1008 bytes at the original's offset); no store is written in two arms any more. The trail type is tested through the global after it was saved, the points and the bar level are stored directly, the tile is a local and the flag height is written in both height arguments, the neutral keep's id is cleared right behind placeBuilding, and the saves, restores and settings are in the original's order. Left: which stack slot each saved array and five saved numbers get, 1 added as a register to the AI number (original: as an immediate) and the scratch register rotation behind it, two swapped stores in the neutral keep block, and the row addresses in the troop and gold loops (original: formed in place, source and destination registers the other way round)
 
 ## Reproduce
 

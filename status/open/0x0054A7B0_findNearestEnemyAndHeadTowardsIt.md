@@ -1,11 +1,11 @@
 # findNearestEnemyAndHeadTowardsIt (0x0054A7B0)
 
-- Score: **98.6%**
+- Score: **99.7%**
 - Source: `src/OpenSHC/Map/Units/UnitsState/findNearestEnemyAndHeadTowardsIt.cpp`
 
 ## Status line
 
-Asm differs: _playerID is read through DAT_UnitsState so the unit offset comes first in every [offset + this] address as in the original, but that read is now global-addressed and placed before this is copied; left: the original reads it through this after the x position, and the last stance-block store goes through eax instead of esi
+Asm differs: the address of the unit's chasedEnemyUnitID in the last stance block is computed into eax, the original reuses esi (lea and store, two instructions)
 
 ## Reproduce
 

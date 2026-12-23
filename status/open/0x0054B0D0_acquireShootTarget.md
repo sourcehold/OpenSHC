@@ -1,11 +1,11 @@
 # acquireShootTarget (0x0054B0D0)
 
-- Score: **86.6%**
+- Score: **95.1%**
 - Source: `src/OpenSHC/Map/Units/UnitsState/acquireShootTarget.cpp`
 
 ## Status line
 
-(counted: 84.2 as built since its xyAreValid calls go through a /alternatename alias, 76.4 before: its unit has xyAreValid's body for the members that inline it) 86.6 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs: the prologue's owner / score registers, the entity type's register, a few load orders and the 16-bit wall micro coordinates (76.4% without: there LTCG sees xyAreValid, which the original has in another unit, and ebp holds a zero where the original keeps it in edx and gives ebp the targeting type's address)
+the sum of the target's two heights loads its operands the other way round at both places, the enemy's y in the target loop takes a second movsx, and a few scratch registers of that loop follow from it
 
 ## Reproduce
 

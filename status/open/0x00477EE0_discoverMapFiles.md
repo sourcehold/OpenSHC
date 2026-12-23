@@ -1,11 +1,11 @@
 # discoverMapFiles (0x00477EE0)
 
-- Score: **92.5%**
+- Score: **95.6%**
 - Source: `src/OpenSHC/IO/ResourceManager/discoverMapFiles.cpp`
 
 ## Status line
 
-heavy stack reorder mismatch, logic should be sound; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
+Reimplemented; only the address of the unnamed exception handler differs; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
 
 ## Reproduce
 

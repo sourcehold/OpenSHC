@@ -1,12 +1,11 @@
 # setConstructionGFXLayerBasedOnPlacementChecks (0x00504F10)
 
-- Score: **87.4%**
+- Score: **94.2%**
 - Source: `src/OpenSHC/Map/TileMapState/setConstructionGFXLayerBasedOnPlacementChecks.cpp`
-- Best raw score kept in `status/best-raw/0x00504F10_setConstructionGFXLayerBasedOnPlacementChecks.cpp` (see its header and README.md there)
 
 ## Status line
 
-87.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs (65.7% without in a narrow build, where main reads 52.7 because that build's LTCG merges the repeated convertCommandBuildingTypeToBuildingType calls): the common loop keeps tile in ebx and spills rotation where the original does the reverse, and the keep sections' second outbuilding adds x where the original reloads originX, so the locals sit as i, originY, originX instead of originX, i, originY (counted: 72.7 since the first outbuilding offset is added to x and y in place in the two keep arms, structurally closer: kind 0.9874 -> 0.9893, delta 5 -> 0, 1303 instructions as the original; x then takes ebx where the original has ebp, a function-wide ebx / ebp swap; the 87.4% source is kept in status/best-raw)
+asm differs with OPENSHC_FUNCTION_VISIBILITY_UNITS on; same instruction count and block order as the original, 44 rows left with registers folded. Left, registers only: skipPlacementFailChecks holds edx from the end of the common loop through the farm arms where the original reads it again in every arm, so the hops farm counter goes to the stack; the sprite sum is in eax and the size in ecx, the other way round in the original; four stack slots; three operand orders in the keep and barracks arms
 
 ## Reproduce
 

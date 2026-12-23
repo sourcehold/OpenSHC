@@ -1,11 +1,11 @@
 # chooseHusbandAndWife (0x00539DF0)
 
-- Score: **90.4%**
+- Score: **98.9%**
 - Source: `src/OpenSHC/Map/Units/UnitsState/chooseHusbandAndWife.cpp`
 
 ## Status line
 
-Asm differs: ours loads unitType once (movzx, test cx, then movsx for the switch) where the original tests it in memory (cmp word, 0) and loads it again for the switch, which also frees ebx to hold DAT_00ee102c across the scan; a byte-sized test reproduces all of it (quick_diff 0.98) but is not the same behaviour, and ushort/bool/masked/pointer/volatile tests and a global-based switch keep the shared load
+Reimplemented (only the loop's end address symbolises differently)
 
 ## Reproduce
 

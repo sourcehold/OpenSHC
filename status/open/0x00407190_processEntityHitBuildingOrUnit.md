@@ -1,11 +1,11 @@
 # processEntityHitBuildingOrUnit (0x00407190)
 
-- Score: **92.6%**
+- Score: **99.8%**
 - Source: `src/OpenSHC/Map/Entities/EntityState/processEntityHitBuildingOrUnit.cpp`
 
 ## Status line
 
-brazier building load: the original keeps building short (movzx ecx; test cx, cx; movsx ecx, cx), ours as int loads with movsx and swaps tile/building registers, but the short form costs the round-robin pick that keeps the brazier height arms apart; mov eax, edi / mov edi, ebx shuffle in the two debris loops; register rotation in the gate-house loop
+only one scratch register is left: the plain height load of the brazier on a wall takes ax, the original's dx
 
 ## Reproduce
 

@@ -1,11 +1,11 @@
 # UpdateSiegeTower (0x00544750)
 
-- Score: **85.2%**
+- Score: **99.8%**
 - Source: `src/OpenSHC/Map/Units/UpdateSiegeTower.cpp`
 
 ## Status line
 
-register allocation differs: the original keeps the owner in ebp and reloads the slot ID from memory; ours keeps the slot ID in ebp
+the two loads of the engineer's x sum (position offset, tower x) take edx and ecx where the original has ecx and edx; every other instruction is identical
 
 ## Reproduce
 

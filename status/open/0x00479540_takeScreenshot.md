@@ -1,11 +1,11 @@
 # takeScreenshot (0x00479540)
 
-- Score: **94.8%**
+- Score: **99.3%**
 - Source: `src/OpenSHC/UI/Drawing/WindowAndDirectDraw/takeScreenshot.cpp`
 
 ## Status line
 
-Calls into the compiler's own std::ofstream that reccmp cannot map; register allocation differs
+Reimplemented, every instruction as in the original; only two address names differ: the unnamed exception handler and a static of the library's basic_filebuf (_Stinit)
 
 ## Reproduce
 

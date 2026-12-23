@@ -1,11 +1,11 @@
 # updateBuildingPreviewPosition (0x004E8430)
 
-- Score: **85.9%**
+- Score: **98.1%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/updateBuildingPreviewPosition.cpp`
 
 ## Status line
 
-kind 0.955/delta 9 (sub-tile index as subX * 2 + subY * 16 like the original; windowY read once into a local in the zoomed-out probe arm); round-3 search (140 permutations, best quick_diff 0.8107): the original spills windowY/windowX to the stack and keeps mouseY in ebp, and holds a zero in ecx across the minimap branch; register allocation; two vanishing tests on the mouse X around the hovered gate reset (85.9)
+one step in the scratch register rotation: the original loads the micro offsets into edx and eax, sets the three -1 locals through ecx and doubles the probe row in edx, ours use ecx and edx, eax and ecx; all else matches
 
 ## Reproduce
 

@@ -1,11 +1,11 @@
 # renderOrMeasureMultilineText (0x00472EF0)
 
-- Score: **89.1%**
+- Score: **97.4%**
 - Source: `src/OpenSHC/Text/FontSizeClass/renderOrMeasureMultilineText.cpp`
 
 ## Status line
 
-compiled with the FontSizeClass functions it calls in its translation unit, as in the original (0x00467810-0x00479540 is one unit); frame 0x84 and all slots match; the order of the locals declared after getWidthOfText was searched for that; remaining: after getWidthOfText the original holds maxWidth in edx and takes ecx for the zero it stores four times, ours takes ecx and eax; in the inner loop the remaining width and the buffer length trade ebp/edi; seems functional, cannot be considered done
+compiled with the FontSizeClass functions it calls in its translation unit, as in the original (0x00467810-0x00479540 is one unit); all instructions and registers match; two stack slots are swapped: the original keeps this at esp+30 and the count of rendered characters at esp+40, ours the other way round
 
 ## Reproduce
 

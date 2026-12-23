@@ -1,11 +1,11 @@
 # RenderDebugNumbersDisplayElement (0x004AF860)
 
-- Score: **83.8%**
+- Score: **98.1%**
 - Source: `src/OpenSHC/UI/DisplayElements/RenderDebugNumbersDisplayElement.cpp`
 
 ## Status line
 
-the sum loop's registers: the original adds into esi with the sums in ecx and edx, so the duration stays in edi (ours: edi, edx and esi, ecx); the maximum's loop counts down in edi; two vanishing tests on the average around the maximum's update (83.8)
+Same instructions as the original; two operands read as a neighbouring global (the tick rate buffer - 4, the duration buffer + 404), because Globals.cpp lays INT_GameLoopTimeDataIndex in front of the two buffers and the original behind them
 
 ## Reproduce
 
