@@ -33,3 +33,8 @@ in the original: its index is not a rotating temporary there (a copy of y that k
 preference would behave so). No effect: the index, the matrix value or the neighbour tile as named locals
 (all forwarded), the row read from the unit field, a second variable for the row. `short` for y costs an
 instruction.
+
+Added 2026-12-23: the direction counter still alive at the tile load would explain the original (eax taken
+again because ecx and edx are busy). Tests on the direction in front of three arms holding the next plain
+statement keep it alive far too long (the whole colouring changes, 90 rows); a copy of the tree ID in three
+arms right behind the load is folded away.

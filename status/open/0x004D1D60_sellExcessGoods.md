@@ -30,3 +30,6 @@ Registers only: ebx / ebp and esi / edi are swapped, everything else is equal in
 serves the sell-list pointer of the inner loop (key 72) first (esi), then the variance (-4, edi), the resource
 offset (-26, ebx) and the AIC row (-28, ebp). The original's registers are that list with the variance in
 front of the pointer and the AIC row in front of the offset (two points apart).
+
+Added 2026-12-23: the three-arm lever around `amount += variance` lowers the variance (-4 to -8) and every
+other long-lived value with it; the inner loop's pointer (72) stays first.

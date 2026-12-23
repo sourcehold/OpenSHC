@@ -27,3 +27,7 @@ Everything below the next line is hand-written and kept when this file is regene
 ## Findings
 
 (none written yet)
+
+Added 2026-12-23: three identical arms around the terminator store with tests on the player (two extra
+references where the name length is not live) merge away cleanly and change nothing: player and name length
+stay in ebp / ebx. This swap is not a serving order.

@@ -27,3 +27,11 @@ Everything below the next line is hand-written and kept when this file is regene
 ## Findings
 
 (none written yet)
+
+## Liveness lever tried (2026-12-23, source unchanged; scratch folder `me_gate`)
+
+The original keeps y in ebx behind the row sum (`movsx ebx; lea edx, [ebx + eax]`) and forms the second tile
+with `lea eax, [edx + edi]` in front of its two height loads; ours adds in place both times. Two vanishing
+tests on y in front of three arms holding `xEnd = size + x` give the first `lea` but move the blocked flag and
+the first height into other registers (145 instructions); the same on xEnd behind the second tile changes
+nothing there. Neither taken.
