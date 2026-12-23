@@ -1,3 +1,6 @@
+// disable deprecation warnings for strcpy
+#pragma warning(disable : 4996)
+
 #include "../Skirmish.func.hpp"
 
 #include "OpenSHC/Game.func.hpp"
@@ -79,28 +82,36 @@ namespace Game {
         DAT_GameSynchronyState.skirmishCurrentAdvantageBalance = mission->fairness;
         DAT_GameSynchronyState.skirmishGameIntensityType = mission->startLevels;
         DAT_GameCore.isSkirmishTrail = TRUE;
-        int startDateInMonths;
+        // a variable (dividing by a literal 12 loses the match)
+        // each arm divides before it stores its start date (storing it first loses the match)
         int monthsPerYear = 12;
         if (DAT_GameCore.currentTrailType == Game::TT_EXTREME) {
             DAT_GameCore.extremeTrailProgress = skirmishTrailMission;
             UI::Actions::LaunchSkirmishGame(&mission->aiv1);
-            startDateInMonths = DAT_GameCore.extremeTrailStartDatesInMonths[DAT_GameCore.extremeTrailProgress];
+            int const startDateInMonths
+                = DAT_GameCore.extremeTrailStartDatesInMonths[DAT_GameCore.extremeTrailProgress];
+            DAT_GameState.mapAndTime.year = startDateInMonths / monthsPerYear;
+            DAT_GameState.mapAndTime.month = startDateInMonths % monthsPerYear;
             DAT_GameCore.extremeTrailStartDateMonths = startDateInMonths;
         } else if (DAT_GameCore.currentTrailType == Game::TT_WARCHEST) {
             DAT_GameCore.warchestTrailProgress = skirmishTrailMission;
             UI::Actions::LaunchSkirmishGame(&mission->aiv1);
-            startDateInMonths = DAT_GameCore.warchestTrailStartDatesInMonths[DAT_GameCore.warchestTrailProgress];
+            int const startDateInMonths
+                = DAT_GameCore.warchestTrailStartDatesInMonths[DAT_GameCore.warchestTrailProgress];
+            DAT_GameState.mapAndTime.year = startDateInMonths / monthsPerYear;
+            DAT_GameState.mapAndTime.month = startDateInMonths % monthsPerYear;
             DAT_GameCore.warchestTrailStartDateMonths = startDateInMonths;
         } else {
             DAT_GameCore.skirmishTrailProgress = skirmishTrailMission;
             UI::Actions::LaunchSkirmishGame(&mission->aiv1);
-            startDateInMonths = DAT_GameCore.skirmishTrailStartDateInMonths[DAT_GameCore.skirmishTrailProgress];
+            int const startDateInMonths
+                = DAT_GameCore.skirmishTrailStartDateInMonths[DAT_GameCore.skirmishTrailProgress];
+            DAT_GameState.mapAndTime.year = startDateInMonths / monthsPerYear;
+            DAT_GameState.mapAndTime.month = startDateInMonths % monthsPerYear;
             DAT_GameCore.skirmishTrailStartDateMonths = startDateInMonths;
         }
-        DAT_GameState.mapAndTime.year = startDateInMonths / monthsPerYear;
-        DAT_GameState.mapAndTime.month = startDateInMonths % monthsPerYear;
-        DAT_GameSynchronyState.finalResults.tail.tail1.yearStart = startDateInMonths / monthsPerYear;
-        DAT_GameSynchronyState.finalResults.tail.tail1.monthStart = startDateInMonths % monthsPerYear;
+        DAT_GameSynchronyState.finalResults.tail.tail1.yearStart = DAT_GameState.mapAndTime.year;
+        DAT_GameSynchronyState.finalResults.tail.tail1.monthStart = DAT_GameState.mapAndTime.month;
     }
 
 }
