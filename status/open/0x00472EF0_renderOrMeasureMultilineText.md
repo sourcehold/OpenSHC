@@ -24,6 +24,12 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Slots of `this` and renderedChars (2026-12-23, source unchanged; scratch folder `rmt`)
 
-(none written yet)
+The original has the `this` spill at esp+0x30 and renderedChars at esp+0x40, ours the other way round;
+everything else matches. Three vanishing arms on `(int)this` around 14 statements of the function: around
+a `break` nothing changes (the arms are folded), around the width, stop flag or word count statements the
+registers of the loop move (28 to 68 differing rows against 15).
+
+Not tried yet: lowering the weight of renderedChars (its initialisation or the `+= length` written
+through another variable).

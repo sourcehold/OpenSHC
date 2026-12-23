@@ -38,3 +38,10 @@ candidate sum, and a named generation, move code and not the slots.
 `armsweep.sh`: two vanishing tests on readIndex, writeIndex, budget, marker or `(int)this` around the tile read,
 the x / y reads, the first layer store and `readIndex++`: every variant is worse than the current ten rows
 (15 to 51). The two slots (tile, `this` spill) stay tied.
+
+## Tie of the two slots (2026-12-23, source unchanged; scratch folder `bff`)
+
+- The tile declared at the top of the function, behind `writeIndex`, in front of the queue, as a non-const
+  `uint` or as an `int`: the same ten rows (the `int` costs one more).
+- `real_shift_sweep.py --unit` over 64 symbol counts: one code for all shifts, so the tie is not decided by
+  the symbol count.
