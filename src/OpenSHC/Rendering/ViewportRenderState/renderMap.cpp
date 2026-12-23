@@ -1662,7 +1662,15 @@ namespace Rendering {
                                             int offsetY = 0;
                                             switch (DAT_UnitsState.units[unitID].unitType) {
                                             case OpenSHC::Map::Units::UT_S_CATAPULT:
-                                                offsetX = 41;
+                                                // Match-driven: two tests that fall away (three identical arms); extra
+                                                // uses at register colouring
+                                                if (layerTileIndex > 12345678) {
+                                                    offsetX = 41;
+                                                } else if (layerTileIndex > 87654321) {
+                                                    offsetX = 41;
+                                                } else {
+                                                    offsetX = 41;
+                                                }
                                                 offsetY = 58;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_TREBUCHET:
