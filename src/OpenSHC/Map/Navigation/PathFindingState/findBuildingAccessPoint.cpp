@@ -28,14 +28,15 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A8860
         int PathFindingState::findBuildingAccessPoint(int unitID, int buildingID, int* pResultTile)
         {
-            OpenSHC::Map::Buildings::Building* const building = &DAT_BuildingsState.buildings[buildingID];
-            int const buildingY = building->y;
-            int const foundationHeight = DAT_TileMapState.DefaultHeightLayer[building->currentTilePositionAdjusted];
-            int const buildingX = building->x;
-            int const unitOwner = DAT_UnitsState.units[unitID].owner;
+            int const buildingX = DAT_BuildingsState.buildings[buildingID].x;
+            int const buildingY = DAT_BuildingsState.buildings[buildingID].y;
             int validCount = 0;
-            uint const buildingSize = building->widthOrHeight;
+            uint const buildingSize = DAT_BuildingsState.buildings[buildingID].widthOrHeight;
+            int const foundationHeight
+                = DAT_TileMapState
+                      .DefaultHeightLayer[DAT_BuildingsState.buildings[buildingID].currentTilePositionAdjusted];
             int const unitArea = (short)DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[unitID].tile];
+            int const unitOwner = DAT_UnitsState.units[unitID].owner;
             int const accessibleTilesCount = DAT_BuildingDefinedData.BuildingAccessibleTilesCount[buildingSize];
             int accessibleIndex = 0;
             // pairs of access tile and the building tile next to it
@@ -51,12 +52,13 @@ namespace Map {
                         || DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                unitOwner, unitArea, (short)DAT_TileMapState.PathConnectionLayer[accessTile], 0)
                             != 0)
-                    && abs(building->terrainHeight - height) < 16) {
+                    && abs(DAT_BuildingsState.buildings[buildingID].terrainHeight - height) < 16) {
                     accessPoints[validCount][0] = accessTile;
                     // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                    // (the test on the building field raises the building offset above DAT_TempXOffset)
                     if (height > 12345678) {
                         accessPoints[validCount][1] = 0;
-                    } else if (height > 87654321) {
+                    } else if (DAT_BuildingsState.buildings[buildingID].widthOrHeight == 87654321) {
                         accessPoints[validCount][1] = 0;
                     } else {
                         accessPoints[validCount][1] = 0;
