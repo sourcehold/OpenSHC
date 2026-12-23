@@ -36,7 +36,7 @@ namespace Rendering {
     // FUNCTION: STRONGHOLDCRUSADER 0x004E8430
     void ViewportRenderState::updateBuildingPreviewPosition(int mouseXScreenSpace, int mouseYScreenSpace)
     {
-        int orientationBase = 8;
+        int lookupIndex = 8;
 
         this->viewportState.isMouseInViewport = 1;
         if (mouseYScreenSpace - this->windowY < 0) {
@@ -124,33 +124,33 @@ namespace Rendering {
         int quadrantX;
         int quadrantY;
         if (this->viewportState.isZoomedOut == 0) {
-            quadrantY = (this->viewportState.viewportY % 16 - this->windowY) + mouseYScreenSpace - 8;
             quadrantX = ((this->viewportState.viewportX % 32 - this->windowX) + mouseXScreenSpace) >> 1 & 0xf;
+            quadrantY = (this->viewportState.viewportY % 16 - this->windowY) + mouseYScreenSpace - 8;
         } else {
             quadrantX = ((this->viewportState.viewportX % 32 + mouseXScreenSpace * 2) - this->windowX) >> 1 & 0xf;
             quadrantY = (this->viewportState.viewportY % 16 + mouseYScreenSpace * 2 - 8) - this->windowY;
         }
         quadrantY &= 0xf;
 
+        // the orientation's first index in screenPointToTileNumber; an if chain, a for loop loses the match
         if (DAT_TileMapState.mapOrientation == 0) {
-            orientationBase = 8;
+            lookupIndex = 8;
         } else if (DAT_TileMapState.mapOrientation == 6) {
-            orientationBase = 80408;
+            lookupIndex = 80408;
         } else if (DAT_TileMapState.mapOrientation == 4) {
-            orientationBase = 160808;
+            lookupIndex = 160808;
         } else if (DAT_TileMapState.mapOrientation == 2) {
-            orientationBase = 241208;
+            lookupIndex = 241208;
         }
 
-        int lookupIndex;
         if (this->viewportState.isZoomedOut == 0) {
             int const unclampedY = (this->viewportState.viewportY - this->windowY) + mouseYScreenSpace + 8;
             int const unclampedX = (this->viewportState.viewportX - this->windowX) + mouseXScreenSpace;
-            lookupIndex = unclampedX / 32 + orientationBase + unclampedY / 16 * 401;
+            lookupIndex += unclampedX / 32 + unclampedY / 16 * 401;
         } else {
             int const unclampedY = ((mouseYScreenSpace * 2 + 8) - this->windowY) + this->viewportState.viewportY;
             int const unclampedX = ((mouseXScreenSpace * 2 + 160) - this->windowX) + this->viewportState.viewportX;
-            lookupIndex = unclampedX / 32 + orientationBase + unclampedY / 16 * 401;
+            lookupIndex += unclampedX / 32 + unclampedY / 16 * 401;
         }
         int quadrant = DAT_MapRenderDefinedData.screenPointQuadrants[quadrantY][quadrantX];
         if (quadrant == 1) {
@@ -185,9 +185,8 @@ namespace Rendering {
         int subY = DAT_MapRenderDefinedData.pixelMicroY[quadrantY][quadrantX];
         this->viewportState.mouseMicroY = subY;
         subX *= 2;
-        subY *= 16;
-        this->viewportState.mouseMicroOffsetX = DAT_UnitPropertiesDefinedData.microPositionOffsets[0][subX + subY];
-        this->viewportState.mouseMicroOffsetY = DAT_UnitPropertiesDefinedData.microPositionOffsets[0][subX + subY + 1];
+        this->viewportState.mouseMicroOffsetX = DAT_UnitPropertiesDefinedData.microPositionOffsets[subY * 8][subX];
+        this->viewportState.mouseMicroOffsetY = DAT_UnitPropertiesDefinedData.microPositionOffsets[subY * 8][subX + 1];
         this->setupMouseTileXYFromFlatTile();
 
         int lastBuildingID = -1;
@@ -203,15 +202,16 @@ namespace Rendering {
                 = DAT_TileMapState.BuildingWasLayer[this->viewportState.mouseFlatTile];
         }
 
-        orientationBase = 8;
+        // back to the orientation's first index, for the probe below (again an if chain: a for loop loses the match)
+        lookupIndex = 8;
         if (DAT_TileMapState.mapOrientation == 0) {
-            orientationBase = 8;
+            lookupIndex = 8;
         } else if (DAT_TileMapState.mapOrientation == 6) {
-            orientationBase = 80408;
+            lookupIndex = 80408;
         } else if (DAT_TileMapState.mapOrientation == 4) {
-            orientationBase = 160808;
+            lookupIndex = 160808;
         } else if (DAT_TileMapState.mapOrientation == 2) {
-            orientationBase = 241208;
+            lookupIndex = 241208;
         }
 
         int zoomDivisor = 1;
@@ -219,9 +219,9 @@ namespace Rendering {
             zoomDivisor = 2;
         }
 
-        int probeDoubledY = mouseYScreenSpace * 2 + 8;
-        int probeScreenY = mouseYScreenSpace - 8;
         for (int probeOffset = -8; probeOffset < 255; probeOffset++) {
+            int const probeScreenY = mouseYScreenSpace + probeOffset;
+            int const probeDoubledY = probeScreenY * 2 + 24;
             if ((DAT_TileMapState.disableElevationRendering != 0 || DAT_TileMapState.flatViewToggleValue2 != 0)
                 && probeOffset != -8) {
                 break;
@@ -233,13 +233,13 @@ namespace Rendering {
                 int probeY = (this->viewportState.viewportY - this->windowY) + 16 + probeScreenY;
                 int probeX = (this->viewportState.viewportX - this->windowX) + mouseXScreenSpace;
                 probeRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeScreenY) & 0xf;
-                probeIndex = (probeX / 32) + (probeY / 16) * 401 + orientationBase;
+                probeIndex = (probeX / 32) + (probeY / 16) * 401 + lookupIndex;
             } else {
                 int probeX = ((mouseXScreenSpace * 2 + 160) - this->windowX) + this->viewportState.viewportX;
                 int const windowTop = this->windowY;
                 probeRowY = ((this->viewportState.viewportY % 16 - windowTop) + probeDoubledY) & 0xf;
                 int probeY = (this->viewportState.viewportY - windowTop) + probeDoubledY;
-                probeIndex = (probeY / 16) * 401 + (probeX / 32) + orientationBase;
+                probeIndex = (probeY / 16) * 401 + (probeX / 32) + lookupIndex;
             }
 
             int probeQuadrant = DAT_MapRenderDefinedData.screenPointQuadrants[probeRowY][quadrantX];
@@ -286,20 +286,10 @@ namespace Rendering {
                             / zoomDivisor
                     <= mouseYScreenSpace) {
                     hoveredBuildingID = probeBuildingID;
-                    // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
-                    if (mouseXScreenSpace > 12345678) {
-                        hoveredGateTile = -1;
-                    } else if (mouseXScreenSpace > 87654321) {
-                        hoveredGateTile = -1;
-                    } else {
-                        hoveredGateTile = -1;
-                    }
+                    hoveredGateTile = -1;
                 }
                 lastBuildingID = probeBuildingID;
             }
-
-            probeDoubledY += 2;
-            probeScreenY++;
         }
 
         this->viewportState.cursorWallTile = 0;
