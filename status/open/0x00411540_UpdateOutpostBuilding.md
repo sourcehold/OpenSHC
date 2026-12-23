@@ -54,3 +54,9 @@ and round three serves one piece with all seven references, the initialisation i
 `uint`, `++batchSize` for the reset, the counter declared outside the `for`. Worse: a memory home through dead
 address-taking (own slot, frame 0x20), the initialisation in front of the random call (esi) or in front of the
 unit type read (the whole function shifts).
+
+Added 2026-12-23, batch size: the initialisation written in three identical arms (plain if / else-if, nested,
+or a switch; tests on globals or on the unit type) puts the variable into the original's slot and gives the
+immediate store with a reload in two of the arms, but one arm always keeps `mov edx, 1; mov [slot], edx` and
+its test stays (862 instructions). Two arms: no change. Four or five arms, or three copies of the `if` that
+follows: other slots and registers move. Not taken.

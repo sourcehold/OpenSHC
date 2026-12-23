@@ -34,3 +34,8 @@ ID is a candidate for the whole function (key 69) and is served before the addre
 the address ecx, the reverse of the original, through the whole block (unit ratio 0.56). Three identical arms
 around the store do not close a gap of 29, nor do arms that only the ID crosses (around the `maximum`
 assignments). In the original the ID is a plain temporary at every use (ecx, then ecx, edx, eax in rotation).
+
+Added 2026-12-23: a named row offset, a subscript on the field pointer and pointer arithmetic from the
+neighbouring field all compile to the in-place `add`. Up to twelve identical arms around the store in the
+direct form (tests on a global the function does not write) leave the event ID in eax; from five arms on one
+instruction stays behind.
