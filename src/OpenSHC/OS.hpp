@@ -37,7 +37,7 @@ namespace OS {
 
     int __cdecl _sprintf(char* _Dest, char const* _Format, ...);
 
-    int __cdecl __stricmp(char const* _Str1, char const* _Str2);
+    int __cdecl __stricmp(char const* _Str1, char const* _Str2) throw();
 
     int __cdecl _atexit(_atexit_t* param_1);
 
@@ -93,7 +93,7 @@ namespace OS {
 
     void* __cdecl _memcpy(void* _Dst, void* _Src, size_t _Size);
 
-    int __cdecl __toupper(int _C);
+    int __cdecl __toupper(int _C) throw();
 
     int __cdecl _ucrt_tell(int handle);
 

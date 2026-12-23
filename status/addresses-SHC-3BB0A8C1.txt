@@ -22033,7 +22033,7 @@ SHC_3BB0A8C1_0x00477EA0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00477EC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00477EE0 | 95.9% | Reimplemented; left: at the second FindFirstFileA the original compares with an immediate -1 and stores the exception state -1 as an immediate behind the branch, ours shares -1 in ecx and stores the state in front of the branch (one or, one jmp of loop padding); Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
+SHC_3BB0A8C1_0x00477EE0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00478010 | 0.0% | Pending
 
