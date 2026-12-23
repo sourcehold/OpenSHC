@@ -1,11 +1,11 @@
 # UpdateOutpostBuilding (0x00411540)
 
-- Score: **99.7%**
+- Score: **99.9%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateOutpostBuilding.cpp`
 
 ## Status line
 
-size and layout match; left: the batch size. The original stores its initial 1 as an immediate, keeps it in edx only inside the if and reloads it on the path around the if; ours holds it in edx from the initialisation on, and its slot is one higher; x (99.7)
+two vanishing tests on the tribe ID around the first batch timer store and the army sum as armySize + pendingRecruitCount: every instruction is the original's; left: one jge lands on another copy of the same block. The 16 typedefs at the end of the file keep the symbol count where UpdateCatapultBuilding and UpdateFireBallistaBuilding (later in the unit) stay at 100
 
 ## Reproduce
 
