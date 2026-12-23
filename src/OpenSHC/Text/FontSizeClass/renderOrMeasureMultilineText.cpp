@@ -12,12 +12,12 @@ namespace Text {
         int _textLength = strlen(text);
         int _textWidthOrWordLength = this->getWidthOfText(text, _textLength);
 
-        int maxXPosition = xPos + maxWidth;
         int _runXPos = xPos;
         int _runYPos = yPos;
         int _nextWordCutStartIndex = 0;
         int writtenWords = 0;
         int finalTextWidth = 0;
+        int maxXPosition = xPos + maxWidth;
         BOOLEnum stopRenderingUnk = FALSE;
         int singleLineHeight = (this->lineHeight_0x14 * 38) >> 5;
         int whiteSpaceWidth = this->whiteSpaceWidth_0x1c;
@@ -62,14 +62,12 @@ namespace Text {
 
                 int renderedChars = 0;
                 do {
-                    int remainingWidth = maxXPosition - charWidth - _runXPos;
-                    // the original also writes the remaining width to the word start slot (never read again);
-                    // without this store `this` and _runXPos trade their registers
-                    _wordStartIndex = remainingWidth;
+                    // from here on the variable holds the width left on the line, minus the hyphen's
+                    _wordStartIndex = maxXPosition - charWidth - _runXPos;
                     int wordReceiverBufferLength = strlen(_wordReceiver) + 1;
                     int length = 1;
                     for (; length < wordReceiverBufferLength; ++length) {
-                        if (this->getWidthOfText(_wordReceiver, length) > remainingWidth) {
+                        if (this->getWidthOfText(_wordReceiver, length) > _wordStartIndex) {
                             break;
                         }
                     }
@@ -79,8 +77,21 @@ namespace Text {
                         if (writtenWords == 0) {
                             break;
                         }
-                    } else {
 
+                        // match-driven: the line break stands in both arms, MSVC merges it after placing the locals
+                        if (_runXPos - xPos > finalTextWidth) {
+                            finalTextWidth = _runXPos - xPos;
+                        }
+                        _runXPos = xPos;
+
+                        _runYPos += singleLineHeight;
+                        yLineOffset += singleLineHeight;
+                        writtenWords = 0;
+
+                        if (DAT_TextManagerObject.isSingleLineMode) {
+                            stopRenderingUnk = TRUE;
+                        }
+                    } else {
                         int measuredWordWidth = this->getWidthOfText(_wordReceiver, length);
 
                         if (modeUnk == 0) {
@@ -104,20 +115,19 @@ namespace Text {
                                 break;
                             }
                         }
-                    }
 
-                    int possibleWidth = _runXPos - xPos;
-                    if (possibleWidth > finalTextWidth) {
-                        finalTextWidth = possibleWidth;
-                    }
-                    _runXPos = xPos;
+                        if (_runXPos - xPos > finalTextWidth) {
+                            finalTextWidth = _runXPos - xPos;
+                        }
+                        _runXPos = xPos;
 
-                    _runYPos += singleLineHeight;
-                    yLineOffset += singleLineHeight;
-                    writtenWords = 0;
+                        _runYPos += singleLineHeight;
+                        yLineOffset += singleLineHeight;
+                        writtenWords = 0;
 
-                    if (DAT_TextManagerObject.isSingleLineMode) {
-                        stopRenderingUnk = TRUE;
+                        if (DAT_TextManagerObject.isSingleLineMode) {
+                            stopRenderingUnk = TRUE;
+                        }
                     }
                 } while (renderedChars < _textWidthOrWordLength && !stopRenderingUnk);
                 ++writtenWords;
@@ -126,9 +136,8 @@ namespace Text {
             }
 
             if (_wordWidth + _runXPos > maxXPosition && writtenWords != 0) {
-                int possibleWidth = _runXPos - xPos;
-                if (possibleWidth > finalTextWidth) {
-                    finalTextWidth = possibleWidth;
+                if (_runXPos - xPos > finalTextWidth) {
+                    finalTextWidth = _runXPos - xPos;
                 }
                 _runXPos = xPos;
 
@@ -150,9 +159,8 @@ namespace Text {
             _runXPos += _wordWidth + whiteSpaceWidth;
         } while (_nextWordCutStartIndex < _textLength && !stopRenderingUnk);
 
-        int possibleWidth = _runXPos - xPos;
-        if (possibleWidth > finalTextWidth) {
-            finalTextWidth = possibleWidth;
+        if (_runXPos - xPos > finalTextWidth) {
+            finalTextWidth = _runXPos - xPos;
         }
 
         if (writtenWords != 0) {
