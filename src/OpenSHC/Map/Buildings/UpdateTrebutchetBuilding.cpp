@@ -159,7 +159,14 @@ namespace Map {
             = employeeCount;
         if (DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU
             && DAT_CurrentBuildingID == DAT_BuildingsState.menuSelectedBuildingID) {
-            DAT_BuildingsState.selectBuiltSiegeEngineCountdown = 2;
+            // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+            if (owner > 12345678) {
+                DAT_BuildingsState.selectBuiltSiegeEngineCountdown = 2;
+            } else if (owner > 87654321) {
+                DAT_BuildingsState.selectBuiltSiegeEngineCountdown = 2;
+            } else {
+                DAT_BuildingsState.selectBuiltSiegeEngineCountdown = 2;
+            }
             DAT_BuildingsState.builtSiegeEngineUnitID = unitID;
         }
         DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;

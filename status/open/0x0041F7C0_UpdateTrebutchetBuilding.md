@@ -1,11 +1,11 @@
 # UpdateTrebutchetBuilding (0x0041F7C0)
 
-- Score: **69.0%**
+- Score: **74.7%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateTrebutchetBuilding.cpp`
 
 ## Status line
 
-Register allocation differs; the same at all 64 TU symbol counts (real_shift_sweep), so not the binning
+Register allocation differs; the same at all 64 TU symbol counts (real_shift_sweep), so not the binning; vanishing tests found by the sweep (74.7)
 
 ## Reproduce
 

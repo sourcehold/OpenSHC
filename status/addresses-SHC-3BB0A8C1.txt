@@ -6213,7 +6213,7 @@ SHC_3BB0A8C1_0x0041F290 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0041F3B0 | 100.0% | Reimplemented; 100.0 as built with cmake/unit-padding.txt (45 symbols before its unit's first member; 99.6 unpadded: the reload of the employee count is scheduled after DAT_CurrentBuildingID's load, before it in the original; an int employeeCount measured 91.1)
 
-SHC_3BB0A8C1_0x0041F7C0 | 69.0% | Register allocation differs; the same at all 64 TU symbol counts (real_shift_sweep), so not the binning
+SHC_3BB0A8C1_0x0041F7C0 | 74.7% | Register allocation differs; the same at all 64 TU symbol counts (real_shift_sweep), so not the binning; vanishing tests found by the sweep (74.7)
 
 SHC_3BB0A8C1_0x0041F9A0 | 0.0% | Pending
 
