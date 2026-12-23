@@ -203,9 +203,9 @@ namespace Text {
                     validImageIndex = true;
                 }
                 if (validImageIndex) {
-                    ++textMemIndex;
                     Enums::HelpTextPicturePositionToken positionToken
-                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex];
+                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex + 1];
+                    ++textMemIndex;
                     int imageWidth = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].width;
                     int imageHeight = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].height;
                     switch (positionToken) {
