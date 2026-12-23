@@ -44,9 +44,11 @@ namespace Map {
     {
         int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
         // nof_tribes is declared byte, but the original reads it signed
-        int const attackWave = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].attackWave;
-        if (attackWave > 0 && DAT_GameSynchronyState.currentGameMode == 0
-            && (char)DAT_TroopValueState.attackInfo.nof_tribes[attackWave] <= 0) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].attackWave > 0
+            && DAT_GameSynchronyState.currentGameMode == 0
+            && (char)DAT_TroopValueState.attackInfo
+                    .nof_tribes[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].attackWave]
+                <= 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].logicalState = OpenSHC::Map::Buildings::BLS_REMOVE;
         }
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState == -1) {
@@ -56,14 +58,7 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[owner] != -1) {
-                // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
-                if (owner > 12345678) {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 1;
-                } else if (owner > 87654321) {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 1;
-                } else {
-                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 1;
-                }
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 1;
             } else if (DAT_GameSynchronyState.getLordTypeForPlayer(owner) == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 3;
             } else {
@@ -92,17 +87,19 @@ namespace Map {
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount != Buildings::SECR_TREBUCHET) {
             int position = SEC_RNG.currentNumber2 % 16;
             SEC_RNG.nextRandomNumber2();
-            // Match-driven: the crew counter has its home in memory, as in the original, which leaves ebx to the
-            // constant zero through the loop
-            int i = 0;
+            // The address of i is taken in code that is never run. The compiler drops the call, but i keeps its
+            // home in memory and is reloaded after every call instead of holding a register across the loop:
+            // that register (ebx) then stays with the constant 0, as in the original.
+            int i;
             if (false) {
-                void keepInMemory(int*);
+                void keepInMemory(int* value);
                 keepInMemory(&i);
             }
-            for (; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
+            for (i = 0; i < DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount; ++i) {
+                // workerID before x: structurally closer to the original (kind 0.955 -> 0.963), raw lower for now
+                int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
                 int const x = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[position][0]
                     + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x;
-                int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[i];
                 int const y = DAT_AttackInfoDefinedData.SiegeCrewPositionOffsets[position][1]
                     + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y;
                 DAT_UnitsState.units[workerID].state.generic = OpenSHC::Map::Units::States::US_FADE_IN_OR_OUT;
@@ -111,29 +108,27 @@ namespace Map {
                 DAT_UnitsState.units[workerID].cachedState.generic = 0;
                 position = (position + 1) % 16;
                 DAT_PathFindingState.computeNextRallyPointDestination(-1, x, y);
-                DAT_UnitsState.units[workerID].tile = DAT_PathFindingState.ALG_ResultTile;
-                DAT_UnitsState.units[workerID].nextTile = DAT_PathFindingState.ALG_ResultTile;
+                // The three results are read first, and the tile stores come after the height store: the height's
+                // 16-bit temp then finds eax, ecx and edx taken and borrows ebx from the constant 0 (set again
+                // afterwards). That one busy spot also decides the rest: unitID gets ebp from the end of the loop
+                // body to the end of the function and the copy loop's counter goes to the stack.
                 int const ALG_ResultXValue = DAT_PathFindingState.ALG_ResultX;
+                int const ALG_ResultYValue = DAT_PathFindingState.ALG_ResultY;
+                int const tile = DAT_PathFindingState.ALG_ResultTile;
                 DAT_UnitsState.units[workerID].x = ALG_ResultXValue;
                 DAT_UnitsState.units[workerID].mimicCurrentXPosition = ALG_ResultXValue;
-                DAT_UnitsState.units[workerID].terrainOrClimbHeight
-                    = DAT_TileMapState.HeightLayer[DAT_PathFindingState.ALG_ResultTile];
-                DAT_UnitsState.units[workerID].y = DAT_PathFindingState.ALG_ResultY;
-                DAT_UnitsState.units[workerID].mimicCurrentYPosition = DAT_PathFindingState.ALG_ResultY;
+                DAT_UnitsState.units[workerID].terrainOrClimbHeight = DAT_TileMapState.HeightLayer[tile];
+                DAT_UnitsState.units[workerID].y = ALG_ResultYValue;
+                DAT_UnitsState.units[workerID].mimicCurrentYPosition = ALG_ResultYValue;
+                DAT_UnitsState.units[workerID].tile = tile;
+                DAT_UnitsState.units[workerID].nextTile = tile;
                 DAT_UnitsState.units[workerID].microXPosition = ALG_ResultXValue * 8 + 4;
-                DAT_UnitsState.units[workerID].microYPosition = DAT_PathFindingState.ALG_ResultY * 8 + 4;
+                DAT_UnitsState.units[workerID].microYPosition = ALG_ResultYValue * 8 + 4;
                 DAT_UnitsState.units[workerID].totalSizeOfPathPlan = 0;
                 DAT_UnitsState.units[workerID].movementCooldown = 0;
                 DAT_UnitsState.updateMicroPosition(workerID);
                 DAT_UnitsState.resetUnitMovementState(workerID);
-                // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
-                if (i > 12345678) {
-                    DAT_UnitsState.units[workerID].targetingType = OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT;
-                } else if (i > 87654321) {
-                    DAT_UnitsState.units[workerID].targetingType = OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT;
-                } else {
-                    DAT_UnitsState.units[workerID].targetingType = OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT;
-                }
+                DAT_UnitsState.units[workerID].targetingType = OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT;
                 DAT_UnitsState.units[workerID].targetedUnitID__OR__engineerMannedSiegeEngineRef = unitID;
             }
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentEmployeeCount = 0;
@@ -180,14 +175,7 @@ namespace Map {
             = employeeCount;
         if (DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU
             && DAT_CurrentBuildingID == DAT_BuildingsState.menuSelectedBuildingID) {
-            // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
-            if (owner > 12345678) {
-                DAT_BuildingsState.selectBuiltSiegeEngineCountdown = 2;
-            } else if (owner > 87654321) {
-                DAT_BuildingsState.selectBuiltSiegeEngineCountdown = 2;
-            } else {
-                DAT_BuildingsState.selectBuiltSiegeEngineCountdown = 2;
-            }
+            DAT_BuildingsState.selectBuiltSiegeEngineCountdown = 2;
             DAT_BuildingsState.builtSiegeEngineUnitID = unitID;
         }
         DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;

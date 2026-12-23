@@ -6213,7 +6213,7 @@ SHC_3BB0A8C1_0x0041F290 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0041F3B0 | 100.0% | Reimplemented; 100.0 as built with cmake/unit-padding.txt (45 symbols before its unit's first member; 99.6 unpadded: the reload of the employee count is scheduled after DAT_CurrentBuildingID's load, before it in the original; an int employeeCount measured 91.1)
 
-SHC_3BB0A8C1_0x0041F7C0 | 78.8% | (counted: 78.3 since the crew counter has a memory home: 276 instructions as the original (was 274), delta 6 -> 2, kind 0.9418 -> 0.9529, the constant zero keeps ebx through the crew loop as in the original; the 78.8% source is kept in status/best-raw); left: the unit ID is spilled where the original keeps it in ebp, the crew counter's register piece is ebp (ecx in the original), and the last loop counts in a register where the original counts in its stack slot
+SHC_3BB0A8C1_0x0041F7C0 | 99.6% | the crew loop of UpdateBatteringRamBuilding (results read first, tile stores behind the height); left: the building ID global is loaded in front of the reload of employeeCount behind the copy loop (equal scheduler priority, IL order)
 
 SHC_3BB0A8C1_0x0041F9A0 | 0.0% | Pending
 

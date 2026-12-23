@@ -1,12 +1,11 @@
 # UpdateTrebutchetBuilding (0x0041F7C0)
 
-- Score: **78.8%**
+- Score: **99.6%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateTrebutchetBuilding.cpp`
-- Best raw score kept in `status/best-raw/0x0041F7C0_UpdateTrebutchetBuilding.cpp` (see its header and README.md there)
 
 ## Status line
 
-(counted: 78.3 since the crew counter has a memory home: 276 instructions as the original (was 274), delta 6 -> 2, kind 0.9418 -> 0.9529, the constant zero keeps ebx through the crew loop as in the original; the 78.8% source is kept in status/best-raw); left: the unit ID is spilled where the original keeps it in ebp, the crew counter's register piece is ebp (ecx in the original), and the last loop counts in a register where the original counts in its stack slot
+the crew loop of UpdateBatteringRamBuilding (results read first, tile stores behind the height); left: the building ID global is loaded in front of the reload of employeeCount behind the copy loop (equal scheduler priority, IL order)
 
 ## Reproduce
 
@@ -28,3 +27,16 @@ Everything below the next line is hand-written and kept when this file is regene
 ## Findings
 
 (none written yet)
+
+## Sibling form (2026-12-24)
+
+78.8 -> 99.6 by copying the crew loop of `UpdateBatteringRamBuilding` (100%): workerID first, the three
+pathfinding results read into locals right after the call, the tile stores behind the height store. With that
+loop the three-arm hacks on `owner` and the `attackWave` local were no longer needed (unit compile identical
+without them) and were removed; the owner arms at the menu test had kept owner alive past its last use
+(`mov ecx, edi` copy in front of `imul`).
+
+Left (one row): behind the copy loop the original reloads employeeCount (`mov ecx, [esp+0x14]`) before loading
+DAT_CurrentBuildingID into edx; ours the other way round. `sched_probe.py --all`: both loads are in their own
+block with equal priority and keep IL order, so the allocator inserted them in that order (edx is the global's
+register candidate reaching the menu test and the destroyBuilding call).
