@@ -286,7 +286,14 @@ namespace Rendering {
                             / zoomDivisor
                     <= mouseYScreenSpace) {
                     hoveredBuildingID = probeBuildingID;
-                    hoveredGateTile = -1;
+                    // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                    if (mouseXScreenSpace > 12345678) {
+                        hoveredGateTile = -1;
+                    } else if (mouseXScreenSpace > 87654321) {
+                        hoveredGateTile = -1;
+                    } else {
+                        hoveredGateTile = -1;
+                    }
                 }
                 lastBuildingID = probeBuildingID;
             }
