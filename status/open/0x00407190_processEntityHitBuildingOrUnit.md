@@ -63,3 +63,33 @@ of the constant 80 (ebx for the first division, edi for the second), not a secon
 two 80s another type (`80L`, `(short)80`) changes nothing. For the second piece to leave ebx something has to
 hold ebx there that leaves no instruction; the two `push 0` of the call are the candidates (a zero piece that
 is coloured and then written as immediates), the same kind of invisible holder as in shootProjectile.
+
+## Brazier arms as a rotation question (2026-12-23, 99.8, source unchanged; scratch folder `hit2`)
+
+Left: the plain height load of the brazier (`movzx dx` in the original, `movzx ax` in ours).
+
+With both brazier arms written plainly (no struct, no arms) the two loads are block-local temporaries and
+take eax / ecx where the original has ecx / edx, and every temporary behind them is one rotation step off
+(ratio 0.956). So the original has one more step between the switch index (`movzx edx`) and the `+ 15` arm,
+a temporary that takes eax and leaves no instruction. `(short)(char)(byte)` on the result of
+getTotalHeightAtTile takes that step and gives the original's registers everywhere (0.9827, the best figure
+seen), but costs a `movsx`.
+
+No effect on the plain form: `& 0xffff`, `(ushort)`, `(short)`, `+ 0u`, `| 0`, a comma expression or a named
+`short` local on the call result; the call through a member pointer cast to a `short` / `uint` / `ushort` /
+`long` return type; `(uint)` or `(int)(void*)` on the tile where it indexes the logic, damage or height
+layer or is passed to the call.
+
+The committed form avoids the missing step by making both heights colouring candidates (struct member plus
+three arms). The `+ 15` arm is right because its tests keep the tile alive. In the plain arm:
+
+- tests on the tile give ecx, and the arm merges with the `+ 15` arm's store (delta 3);
+- load inside three arms on the tile, or on entityID / `(int)this`, with the store plain or in arms: no
+  change; load and store both inside the arms: the arms do not merge (delta 7);
+- a second struct variable with tests on the tile and on the first arm's variable (to hold ecx): the
+  uninitialised variable does not conflict, same merge as above.
+
+Needed for edx there: the candidate has to conflict with eax and ecx, or the load has to be a temporary
+that finds the rotation pointer at edx. `regassign_probe.py` prints the pointer for these lines, but its
+register column did not agree with the listing for the three flag arms (dx / ax / cx), so check it against
+the listing before relying on it.
