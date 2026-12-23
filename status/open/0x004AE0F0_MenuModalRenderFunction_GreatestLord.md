@@ -47,3 +47,17 @@ loop or renamed, rowY moved. Three arms on `ranking[rank + 1] = ...` (sort rank 
 ## Findings
 
 (none written yet)
+
+### Slot colours traced (2026-12-24, `tools/compiler-internals/colorjoin_probe.py WRAPPER --name MenuModalRenderFunction_GreatestLord`)
+
+The frame is large, so the second pass (no parameter colours) decides. Ours: colour 0 = the three nosym
+temporaries + frameHeight + bestTieBreaker (wt 24, esp+0x10); colour 1 = textX; colour 2 = frameWidth, two nosym,
+display rank (wt 4), sort rank (wt 3), count, bestValue (wt 21, esp+0x14). The display rank and count try the
+newest colour first and join colour 2. For the original's layout they must land in colour 0: the display rank
+would do so if it were listed before frameWidth (weight 5, or reaching 4 first) since colour 2 does not exist yet
+then; count (wt 1) would still need to be refused by colour 2.
+
+Weight levers tried for the display rank: `++rank` in two / three arms: rank goes to esp+0x10 but the increment
+becomes `add [mem], 1` (delta 2); `ranking[rank]` read in arms raises `ranking`, not rank (the index is loaded
+once); `if (rank > 1)` in arms: no weight change; `rank = 1;` in two arms in front of the loop: no change, three
+arms: code changes.
