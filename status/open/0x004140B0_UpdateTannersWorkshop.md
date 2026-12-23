@@ -76,4 +76,8 @@ it falls into the done check, and the `blend = 31` arms keep their own jumps.
 So the one open question is why ours copies the blend store into its three predecessors. The original's load
 is a zero-extending `movzx eax`, ours a 16-bit `mov`; that is the only visible difference in that block.
 
+Measured after that: zero-extending casts on the blend store change nothing (`(ushort)`, `(uint)(ushort)`); a
+volatile read of the index in the blend store keeps the store as one block (scratch `v3_u3.cpp`: 371
+instructions, kind 0.9664, delta 11), at the price of the building row being recomputed in front of it, and the
+done check still follows state 9's decrement, so the tests of states 0 and 9 are still cut.
 
