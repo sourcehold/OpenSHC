@@ -58,3 +58,15 @@ Tried: a named target tribe ID in three orders; the tribe ID load in both arms o
 `unsigned`, pointer arithmetic, 64-bit index (identical or worse); `*= 4` folded into the `?:`; max-macro forms;
 one variable for speed and factor; the tribe ID in a reused parameter. Moving the candidate to round two alone
 does not change its pick.
+
+## Key lever tried (2026-12-23, source unchanged; scratch folder `me_pred`)
+
+`targetFactor *= 4;` in three identical arms, placed behind the unit speed read (`u1.cpp`), serves the target
+factor before the unit's tribe ID: every register is then the original's (unit ratio 0.9877 against 0.8827).
+But the first of the two tests survives (`cmp [global], 12345; je`), 164 instructions against 162, with three
+different pairs of test globals. Not taken: two instructions too many. Larger arm bodies (the unit step with
+it) lose the registers again; tests on the factor itself are folded into the arms.
+
+Open: why the first test survives here when it vanishes in UpdateKillingPit and UpdateMaceman. The arm body
+here redefines a value that is spilled right behind it (`add edx, edx; add edx, edx; mov [slot], edx`).
+
