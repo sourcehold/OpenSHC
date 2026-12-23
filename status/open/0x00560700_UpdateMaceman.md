@@ -1,11 +1,11 @@
 # UpdateMaceman (0x00560700)
 
-- Score: **98.8%**
+- Score: **99.9%**
 - Source: `src/OpenSHC/Map/Units/UpdateMaceman.cpp`
 
 ## Status line
 
-98.8 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register choices only: the constants 1 and 0 of the walking state swap eax and ecx, and one dead lea after the moat countdown targets eax instead of esi
+99.9 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; unit compile exact; the constants 1 and 0 of the walking state are in the original's registers through three identical arms around the first speed store
 
 ## Reproduce
 

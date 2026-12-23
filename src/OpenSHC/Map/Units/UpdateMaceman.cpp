@@ -186,7 +186,15 @@ namespace Map {
             DAT_GameState.playerDataArray[owner].rallyingUnitCounts[3]++;
             break;
         case OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION:
-            DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
+            // Match-driven: three identical arms, merged away later with both tests. At register colouring they are
+            // three uses of the constant 1, which is then served before the constant 0 and takes eax.
+            if (DAT_TileMapState.mapLayoutChanged == 12345) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
+            } else if (DAT_TileMapState.showNoRubbleWhenDestroyingBuilding == 23456) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
+            } else {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stateBasedSpeed = 1;
+            }
             DAT_UnitsState.units[DAT_CurrentUnitSlotID].loopAnimationType = 16;
             if (DAT_TribesState.tribes[DAT_UnitsState.units[DAT_CurrentUnitSlotID].tribeID].rallyMode != 0) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].SA = 1;
