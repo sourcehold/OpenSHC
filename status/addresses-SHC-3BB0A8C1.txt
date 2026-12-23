@@ -46969,7 +46969,7 @@ SHC_3BB0A8C1_0x00526D50 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00526F00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005270F0 | 98.3% | Asm differs: this lives in a stack slot and is reloaded for both calls as in the original, and the tribe ID argument is read volatile so the loop head loads this before it as the original does; left is the loop-head padding (the original jumps over it, ours runs a nop)
+SHC_3BB0A8C1_0x005270F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00527330 | 100.0% | Matches with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 61.4, status was 88.0%); Asm differs (counted: 61.4 since the `<= 0` state test and the late _tribeUnitIndex, structurally closer: kind 0.9756 -> 1.0000, delta 4 -> 0; the 88.0% source is kept in status/best-raw); left: instruction for instruction the original, but this, _tribeID and _tribeUnitIndex rotate (original esi/edi/ebx, ours edi/ebx/esi): their keys are 93/84/112 where the original needs this > _tribeID > _tribeUnitIndex
 

@@ -29,10 +29,6 @@ namespace Map {
             this->tribes[tribeID].field_0x2a0 = 0;
             this->tribes[tribeID].percentageDiggingMoat = 0;
             this->tribes[tribeID].movementSpeed = DAT_UnitsState.units[targetUnitID].movementSpeed;
-            // The original keeps `this` in a stack slot and reloads it for the two calls below. Written with a plain
-            // `this` at both, it gets a register and the loop index loses ebp (58.6%), so the pointer lives in a local
-            // that is read back through a volatile cast.
-            TribesState* self = this;
             int countDiggingMoat = 0;
             int countShooting = 0;
             int countAttacking = 0;
@@ -40,15 +36,22 @@ namespace Map {
             int countDying = 0;
             this->tribes[tribeID].unitType = DAT_UnitsState.units[targetUnitID].unitType;
             for (int i = 0; i < this->tribes[tribeID].size;) {
-                TribesState* const tribes = *(TribesState* volatile*)&self;
-                // tribeID read volatile: the original loads `this` for the call before the tribe ID
-                int const unitID = tribes->getSpecificUnitFromTribe(*(int volatile*)&tribeID, i);
-                ++i;
+                int const unitID = this->getSpecificUnitFromTribe(tribeID, i);
+                // The original keeps `this` on the stack and reloads it at the loop head, with a jump around that
+                // reload on entry. Two tests on the index that fall away (three identical arms) are extra uses of the
+                // index at register colouring: it then beats `this` for ebp, and `this` is spilled as in the original.
+                if (i > 12345678) {
+                    ++i;
+                } else if (i > 87654321) {
+                    ++i;
+                } else {
+                    ++i;
+                }
                 if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_NORMAL) {
                     continue;
                 }
                 if (DAT_UnitsState.isComputerManagedNonPeasant(unitID)) {
-                    (*(TribesState* volatile*)&self)->removeUnitFromTribe(unitID, tribeID);
+                    this->removeUnitFromTribe(unitID, tribeID);
                     continue;
                 }
                 if (DAT_UnitsState.units[unitID].dying) {

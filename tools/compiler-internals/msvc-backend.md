@@ -5156,3 +5156,19 @@ plain source file the allocation differs).
 The arms must not store to a stack variable (`arcCount = ...` in the arms adds slot weight and moves its slot),
 and tests on a global leave one load behind here; tests on the byte itself are clean.
 
+## A `jmp` over "padding" at a loop head is a reload on the back edge (computeTribePercentages 0x005270F0)
+
+98.3 -> 100. The diff showed `jmp 0x4` in the original where ours had `nop`, read for days as loop alignment.
+Disassembling the original (`odis.py`) shows the jump goes past the first instruction of the loop head,
+`mov ecx, [this slot]`: the value is in its register on entry and is reloaded only on the back edge (the
+allocator's enter-load, laid out in front of the body with a jump around it).
+
+Ours read `this` from a stack local through volatile casts on every iteration, a workaround for the plain form
+in which `this` won a callee-saved register and pushed the loop index out of ebp (58.6%). The plain form plus
+two tests on the index that fall away (`if (i > K1) { ++i; } else if (i > K2) { ++i; } else { ++i; }`) gives
+the index two more uses at colouring; it keeps ebp, `this` is spilled, and the reload and the jump around it
+are the original's. All volatile casts are gone.
+
+Check with a disassembly before calling a `jmp` at a loop head padding: a real padding jump lands on the loop
+head, this one lands behind an instruction.
+
