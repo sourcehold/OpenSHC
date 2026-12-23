@@ -15,11 +15,17 @@ namespace AI {
             return;
         }
         if (orientation == 6) {
+            // the destination columns as pointers of their own, stepped steps first: the original sets them up in
+            // front of the two source pointers, constructions first
+            short* columnConstructions = &this->rotatedConstructions[0][99];
+            int* columnSteps = &this->rotatedSteps[0][99];
             for (int y = 0; y < 100; ++y) {
                 for (int x = 0; x < 100; ++x) {
-                    this->rotatedConstructions[x][99 - y] = this->constructions[y * 100 + x];
-                    this->rotatedSteps[x][99 - y] = this->steps[y][x];
+                    columnConstructions[x * 100] = this->constructions[y * 100 + x];
+                    columnSteps[x * 100] = this->steps[y][x];
                 }
+                --columnSteps;
+                --columnConstructions;
             }
         } else if (orientation == 4) {
             for (int y = 0; y < 100; ++y) {

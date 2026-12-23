@@ -37,3 +37,8 @@ Left (three instructions): the original has x in edx and the orientation in eax 
 temporary and the orientation named (the load of x then comes after y is pushed and takes ecx); x and y both
 plain with the orientation named (lowest gets ecx, as the old comment warned); the orientation declared in
 front of the height (the division moves behind the first push).
+
+Added 2026-12-23: the orientation in a multi-defined local (three vanishing arms) behind the x read gives the
+call block exactly but the second loop loses its rotation step again (8 rows). x assigned inside the argument
+list: unchanged. x read while half the height range is still in eax (range or half as a named value, x declared
+in between or in front of the height): 58 rows.
