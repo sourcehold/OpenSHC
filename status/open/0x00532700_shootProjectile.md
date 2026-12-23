@@ -157,3 +157,13 @@ edx from the boiling oil arm, and the three target loads take edx, ecx, edx. All
 by the late flow passes. With five tests on the unit ID the function falls apart (289 instructions), with
 three the index wins eax and the arm merges with the trebuchet arm.
 
+## The last 0.3% (2026-12-23, not fixed)
+
+`reccmp_report.py diff`: one entry of the mangonel switch's jump table. The original's case 4 points two bytes
+behind case 1's entry (`xor eax, eax; xor edx, edx; jmp`): case 4 sets only the y offset, case 1 both. Ours
+writes case 4 as a fall into case 1. Written as its own `_offsetY = 0; break;` the table is right, but the
+y offset then has one reference more than the x offset (they tie at 98 in the current form), is served first
+and the two swap eax / edx through the whole function (75.7%). An extra vanishing reference for the x offset
+(three identical arms around one of its assignments) either changes the arm it sits in or does not merge;
+the best placement (the `_offsetX = 0` of cases 2 / 6) leaves nine rows in the mangonel arm.
+
