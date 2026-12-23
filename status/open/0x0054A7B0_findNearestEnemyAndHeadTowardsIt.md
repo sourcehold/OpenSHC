@@ -27,3 +27,22 @@ Everything below the next line is hand-written and kept when this file is regene
 ## Findings
 
 (none written yet)
+
+## The chased-enemy address in esi (2026-12-23, 99.7, source unchanged; scratch folder `fne`)
+
+Left: `lea esi, [edi + esi + 0x95a]` / `mov [esi], dx` in the original, eax in ours. On this path `this`
+(esi) is dead behind the lea (the path leaves through the return), so esi is free for the address.
+
+`color_probe.py --uses`: the address is candidate c204 (key 32, lines 337-338), coloured in a late round
+with eax. It takes the first free register in the order eax, ecx, edx, then the callee-saved ones. Keeping
+`_lookAhead` (eax) alive past it with vanishing arms around the `huntedBy` step gives ecx, not esi, so in
+the original all three scratch registers conflict with the address: eax (`_lookAhead`), ecx (the chased ID
+read for the compare) and edx (`_foundEnemyID`, loaded behind the branch).
+
+- A pointer local for the field (declared at five places between `_lookAhead` and the test): base and
+  index of every unit access in the function are exchanged (`[esi + edi + d]`, 61 rows).
+- Arms on `(int)this`, `unitID`, `_foundEnemyID`, `_chosenRawDistance` around the three statements: no
+  change or worse.
+
+Next: make the chased ID read and `_foundEnemyID` candidates that overlap the address (named locals with a
+second, vanishing use behind the store), together with the `_lookAhead` arms.
