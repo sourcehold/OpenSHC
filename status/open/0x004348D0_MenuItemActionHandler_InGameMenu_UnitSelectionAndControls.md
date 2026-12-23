@@ -1,11 +1,11 @@
 # MenuItemActionHandler_InGameMenu_UnitSelectionAndControls (0x004348D0)
 
-- Score: **95.5%**
+- Score: **95.7%**
 - Source: `src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_UnitSelectionAndControls.cpp`
 
 ## Status line
 
-Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. Left: which registers hold 0 and -1 in the arm of unit control 20, the register of a unit ID behind it and of one 0 in front of the retry loop, and the registers of the last ground attack range test
+Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. Left: which registers hold 0 and -1 in the arm of unit control 20, the register of a unit ID behind it and of one 0 in front of the retry loop, and the registers of the last ground attack range test; vanishing tests found by the sweep, cmake/unit-padding.txt gives HandleWallTerrainMouseDrag.cpp 115 symbols to keep the functions behind it (95.7)
 
 ## Reproduce
 
