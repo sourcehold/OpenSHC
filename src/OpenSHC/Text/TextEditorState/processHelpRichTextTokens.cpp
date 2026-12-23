@@ -294,8 +294,7 @@ namespace Text {
                     // plain read here: a volatile one keeps the load of helpTextBuffer from being shared with
                     // the else part (the original loads it once, before the branch)
                     int const index = textMemIndex;
-                    Global::PrintToDestination(
-                        wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[index]);
+                    Global::PrintToDestination(wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[index]);
                     textMemIndex = index + 2;
                     textToRender.text = wideTextBuffer;
                 } else {
@@ -367,16 +366,16 @@ namespace Text {
                 break;
             }
             case Enums::HTT_LINK: {
+                int const index = *(int volatile*)&textMemIndex;
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(wideTextBuffer, u__LINK_S__005a57ec,
                         DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[index]]);
                     textMemIndex = index + 2;
                     textToRender.text = wideTextBuffer;
                 } else {
-                    currentLinkId = this->helpTextBuffer[textMemIndex];
+                    currentLinkId = this->helpTextBuffer[index];
                     if (interactionModeUnk == 1) {
                         DAT_TextManagerObject.helpTextLinkActive = TRUE;
                     }
@@ -440,8 +439,7 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     int const index = *(int volatile*)&textMemIndex;
-                    Global::PrintToDestination(
-                        wideTextBuffer, u__STRING__d__005a5358, this->helpTextBuffer[index]);
+                    Global::PrintToDestination(wideTextBuffer, u__STRING__d__005a5358, this->helpTextBuffer[index]);
                     textMemIndex = index + 2;
                     textToRender.text = wideTextBuffer;
                     break;

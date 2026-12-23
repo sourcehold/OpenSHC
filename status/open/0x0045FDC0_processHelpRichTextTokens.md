@@ -1,11 +1,11 @@
 # processHelpRichTextTokens (0x0045FDC0)
 
-- Score: **89.7%**
+- Score: **91.1%**
 - Source: `src/OpenSHC/Text/TextEditorState/processHelpRichTextTokens.cpp`
 
 ## Status line
 
-The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; kind 0.9952, delta 5. Left: the index in ebp (original ebx) with a register copy in FONT, LINK loads index and buffer twice, the zero register in the NEWPARAGRAPH debug part; 32 bytes long
+The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; kind 0.9959, delta 3. Left: the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part
 
 ## Reproduce
 
