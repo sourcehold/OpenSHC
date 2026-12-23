@@ -61237,7 +61237,7 @@ SHC_3BB0A8C1_0x00543B80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00543DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00544750 | 85.2% | register allocation differs: the original keeps the owner in ebp and reloads the slot ID from memory; ours keeps the slot ID in ebp
+SHC_3BB0A8C1_0x00544750 | 99.8% | the two loads of the engineer's x sum (position offset, tower x) take edx and ecx where the original has ecx and edx; every other instruction is identical
 
 SHC_3BB0A8C1_0x005451A0 | 0.0% | Pending
 
