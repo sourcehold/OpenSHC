@@ -37963,7 +37963,7 @@ SHC_3BB0A8C1_0x004EEF20 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004EF090 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004EF0D0 | 95.3% | orig spills y in loop 1; in-unit 0.9965 (567/569): besides the slots, the original enters the wall loop with y = 0 in ebx stored to startY and jumps over the back edge's startY reload; for (y = startY;; y = startY) with a break, while (true) with the reload after the break, a goto into the loop and y = startY at the loop end all measure 0.80
+SHC_3BB0A8C1_0x004EF0D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004EF130 | 0.0% | Pending
 
