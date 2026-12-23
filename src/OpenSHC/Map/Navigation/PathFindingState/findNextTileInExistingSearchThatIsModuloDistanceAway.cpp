@@ -30,6 +30,9 @@ namespace Map {
             } else {
                 _result = 0;
             }
+            // once more behind the arms: this store is the one that stays, and it sits behind the block in which the
+            // registers are saved (the original stores the 0 after `push edi`)
+            _result = 0;
             int const _generation = DAT_TileMapState.WalkLayer[_firstTile];
             int _index = DAT_TribesState.ALG_ResultTileIndex;
             int* _pTile = &this->searchQueue.tilesQueue[_index];

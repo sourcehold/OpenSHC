@@ -5100,3 +5100,18 @@ When one zero store is an immediate and its neighbours come from a register, loo
 listing position: stores without a predecessor sink) at which the constant's register is taken by something
 else.
 
+## A store on the wrong side of a `push`: repeat it behind the vanishing arms (findNextTileInExistingSearchThatIsModuloDistanceAway 0x00496F90)
+
+98.4 -> 100. The function uses three identical arms (`_result = 0;` behind two tests on the first queued tile)
+to make that tile a register candidate. The merged store then comes from the arms, which lie in front of the
+join block; the saves of the callee-saved registers are placed in the join block, so the store was issued in
+front of `push edi` where the original has it behind (`sched_probe.py --all`: IL order store, pushes; both have
+the lowest priority and keep IL order).
+
+The same statement once more behind the arms (`if ... { _result = 0; } else if ... else ...; _result = 0;`):
+the arms keep their effect on colouring (they are still there when `Color` runs), their stores are dead and go,
+and the store that stays is in the join block behind the pushes. Unit compile exact.
+
+General form of the trick: when vanishing arms are needed for allocation but their statement must be in another
+place in IL, write the statement again where it belongs; the arms' copies are dropped late.
+
