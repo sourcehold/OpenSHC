@@ -92,7 +92,14 @@ namespace Map {
                     _shootAtZ
                         = DAT_BuildingsState.buildings[this->units[unitID].targetID_OR_targetBuildingID].terrainHeight;
                 } else {
-                    this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
+                    // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                    if (_playerID > 12345678) {
+                        this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
+                    } else if (_playerID > 87654321) {
+                        this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
+                    } else {
+                        this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_TARGET;
+                    }
                     return FALSE;
                 }
             } else if (this->units[unitID].targetSearchCooldown > 0

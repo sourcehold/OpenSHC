@@ -1,11 +1,11 @@
 # harassBuildingsWithSiegeAI (0x0053D030)
 
-- Score: **57.7%**
+- Score: **61.0%**
 - Source: `src/OpenSHC/Map/Units/UnitsState/harassBuildingsWithSiegeAI.cpp`
 
 ## Status line
 
-Asm differs: the wall-target microX is computed before microY as in the original; left: the original keeps the owner in ebp and the unit index in edi (ours the reverse), the search range in edx and the fire-ballista flag in a stack slot (ours the reverse), and the target tile in edi through the wall test
+Asm differs: the wall-target microX is computed before microY as in the original; left: the original keeps the owner in ebp and the unit index in edi (ours the reverse), the search range in edx and the fire-ballista flag in a stack slot (ours the reverse), and the target tile in edi through the wall test; two vanishing tests on the player ID around the targeting type store (61.0)
 
 ## Reproduce
 
