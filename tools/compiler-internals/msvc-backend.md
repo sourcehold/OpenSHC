@@ -5040,3 +5040,23 @@ element and appends them behind the initialisations already there. A `memset` in
 Signature: N constant stores to consecutive array elements directly in front of a loop with N iterations and
 behind the loop's pointer / counter initialisations. Write the store in the loop.
 
+## Keeping a value alive past a product so that its store is not shared (executeDefaultCastleAIV 0x004F0060)
+
+99.7 -> 100. At a join the original had `lea edx, [eax + eax*4]; lea ecx, [ecx + ecx*4]; store x; store y`: x
+first, and x in a register of its own although its source (the grid X in eax) is not used again. Written
+x first in plain form, the product is made in place in eax, `mov [x], eax` becomes identical to the x stores of
+three earlier arms and is merged with them (968 instructions against 971). The old form (y first) avoided the
+merge at the price of the order.
+
+Form that matches: the grid X as a named local assigned in both search arms, `x = gridX * 5;`,
+`int const y5 = gridY * 5;`, then two vanishing tests on the local around the y store
+(`if (gridX > K1) { y = y5; } else if (gridX > K2) { y = y5; } else { y = y5; }`). The tests keep gridX alive
+past the product, so the product cannot be made in place; the arm bodies are plain stores of a named value
+(no temporaries), so the arms merge and the tests go. With the tests on the field (`this->...GridXPosition`)
+the compiler stops keeping the field in a register across the join and reloads it; with the product inside the
+arms each arm takes another scratch register and nothing merges.
+
+Second item of the same function: six arms ended in `stables = 0; tunnelersGuilds = 0;` and the merged block
+had the two stores in the other order than the original. Swapping one arm changes nothing, swapping all six
+gives the original's order: the merged block takes its order from the arms only when they all agree.
+

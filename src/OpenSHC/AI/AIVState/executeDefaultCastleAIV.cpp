@@ -65,8 +65,8 @@ namespace AI {
             blacksmiths = 0;
             engineersGuilds = 0;
             armourers = 0;
-            stables = 0;
             tunnelersGuilds = 0;
+            stables = 0;
         } else if (aiType == AITA_SNAKE) {
             stockpiles = 2;
             hovels = 4;
@@ -85,8 +85,8 @@ namespace AI {
             blacksmiths = 0;
             engineersGuilds = 1;
             armourers = 0;
-            stables = 0;
             tunnelersGuilds = 0;
+            stables = 0;
         } else if (aiType == AITA_PIG) {
             stockpiles = 2;
             hovels = 4;
@@ -105,8 +105,8 @@ namespace AI {
             blacksmiths = 2;
             engineersGuilds = 1;
             armourers = 0;
-            stables = 0;
             tunnelersGuilds = 0;
+            stables = 0;
         } else if (aiType == AITA_WOLF) {
             stockpiles = 3;
             hovels = 5;
@@ -125,8 +125,8 @@ namespace AI {
             blacksmiths = 2;
             armourers = 1;
             engineersGuilds = 1;
-            stables = 0;
             tunnelersGuilds = 0;
+            stables = 0;
         } else if (aiType == AITA_SALADIN) {
             stockpiles = 3;
             hovels = 8;
@@ -145,8 +145,8 @@ namespace AI {
             blacksmiths = 0;
             engineersGuilds = 1;
             armourers = 0;
-            stables = 0;
             tunnelersGuilds = 0;
+            stables = 0;
         } else if (aiType == AITA_CALIPH) {
             stockpiles = 2;
             hovels = 6;
@@ -165,8 +165,8 @@ namespace AI {
             blacksmiths = 0;
             engineersGuilds = 1;
             armourers = 0;
-            stables = 0;
             tunnelersGuilds = 0;
+            stables = 0;
         } else if (aiType == AITA_SULTAN) {
             stockpiles = 0;
             hovels = 3;
@@ -592,6 +592,7 @@ namespace AI {
             } else {
                 // read in both arms on purpose (merged into one load behind them): each arm then hands `this`
                 // over in edx, as the original does
+                int gridX;
                 int gridY;
                 if (mapper == Map::M_MAPPER_BARRACKS_ARAB || mapper == Map::M_MAPPER_BARRACKS_EURO
                     || mapper == Map::M_MAPPER_ENGINEERS_GUILD || mapper == Map::M_MAPPER_TUNNELERS_GUILD
@@ -605,7 +606,8 @@ namespace AI {
                                 .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                 .yEntry
                             / 5);
-                    if (this->buildingApproriateGridXPosition == -1) {
+                    gridX = this->buildingApproriateGridXPosition;
+                    if (gridX == -1) {
                         continue;
                     }
                     gridY = this->buildingAppropriateGridYPosition;
@@ -619,7 +621,8 @@ namespace AI {
                                 .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                 .yEntry
                             / 5);
-                    if (this->buildingApproriateGridXPosition == -1) {
+                    gridX = this->buildingApproriateGridXPosition;
+                    if (gridX == -1) {
                         continue;
                     }
                     gridY = this->buildingAppropriateGridYPosition;
@@ -627,9 +630,18 @@ namespace AI {
                 if (gridY == -1) {
                     continue;
                 }
-                // y first: with x first the x store is shared with the stockpile arms and x takes eax
-                y = gridY * 5;
-                x = this->buildingApproriateGridXPosition * 5;
+                x = gridX * 5;
+                // x first, as in the original. The two tests on the grid X fall away (three identical arms); they keep
+                // it alive past the product, so x is computed into a register of its own and its store is not
+                // shared with the stockpile arms
+                int const y5 = gridY * 5;
+                if (gridX > 12345678) {
+                    y = y5;
+                } else if (gridX > 87654321) {
+                    y = y5;
+                } else {
+                    y = y5;
+                }
             }
 
             int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;

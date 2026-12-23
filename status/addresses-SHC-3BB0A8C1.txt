@@ -37991,7 +37991,7 @@ SHC_3BB0A8C1_0x004EFE30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004EFED0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F0060 | 99.7% | Size-exact, counts and kinds equal (971 instructions). The build status store is written in every arm of the missing-building chain (the step's address then holds ebp for the whole loop, as in the original; MSVC merges the stores), aivID and aiType are declared in front of the counters, the grid Y is read in both search arms. Left: at the join the original computes and stores x * 5 before y * 5 (two instructions in the other order)
+SHC_3BB0A8C1_0x004F0060 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F0690 | 0.0% | Pending
 
