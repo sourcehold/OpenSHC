@@ -26,7 +26,7 @@ Everything below the next line is hand-written and kept when this file is regene
 
 ## Findings
 
-(none written yet)
+
 
 ## Agent pass (2026-12-22: 91.4 -> 99.3; delta 2 -> 0, kind 1.0, 1129 instructions, size-exact, the original's registers)
 
@@ -53,3 +53,8 @@ and identity of locals elsewhere in the function.
 
 Tried: a shared `y = Pos[i][1]` in front of the -1200 test (stack slot, delta 4); one completed block for the
 three trails (also delta 0, no better); `goto completed` (the epilogue is duplicated, delta 16).
+
+Added 2026-12-23: the eight `lea` are the trail position sums (`position[0] + 10 + left`, `position[1] - 26 +
+top`); the original has the position as base for x and `top` as base for y. The order of the operands in the
+source (six spellings) changes nothing. Two vanishing tests on `lordFrame` around the draw buffer store flip
+two of the eight, so base and index follow the candidates' order, not the expression.

@@ -61,3 +61,8 @@ Tried:
 Next: make the round-two height piece fail without touching its instructions, that is get clearance (or
 anything else) into ebp before it: more weight for clearance in the entry web, or one reference less for height
 in a place that leaves no instruction.
+
+Added 2026-12-23: sweep of vanishing tests (clearance, x, y, `(int)this`, targetHeight around four one-line
+statements): 248 rows at best against 258. A memory home for `height` through dead address-taking with a plain
+`height += 10`: 307 rows; the first compare still loads height into a register where the original compares in
+memory.

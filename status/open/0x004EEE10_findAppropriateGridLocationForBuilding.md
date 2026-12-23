@@ -48,3 +48,8 @@ that order; the cell's piece is coloured in round 3, y's in round 4.
 
 The numbers of the pieces come from the list of free candidate numbers; nothing tried changes which of the two
 gets the lower one.
+
+Added 2026-12-23 (automatic sweep): three identical arms behind two tests on `freeCount` around the search
+distance store give the original's reload order, but leave one reload of the free count behind (141
+instructions). Relational tests the other way, `==` tests, a `&&` test, the statement repeated behind the arms,
+two arms, and the same tests around the neighbouring statements: the extra load stays or more code moves.
