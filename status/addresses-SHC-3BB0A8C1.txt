@@ -38629,7 +38629,7 @@ SHC_3BB0A8C1_0x004F4180 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004F4270 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004F4290 | 86.5% | the thumb hit-test calls (counted: 85.5 since position.y is read volatile in the hover test instead of the slider arm, structurally closer: kind 0.9885 -> 0.9893, delta 5 -> 2; the 86.5 source is kept in status/best-raw): volatile reads stop MSVC from hoisting the x/y sums above the slider/scrollbar branch (the original shares only the menuPointer load). Left: each volatile operand is loaded first where the original loads the menu field first, and register allocation (lowest kept in ebx, not spilled)
+SHC_3BB0A8C1_0x004F4290 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F49D0 | 100.0% | Reimplemented
 

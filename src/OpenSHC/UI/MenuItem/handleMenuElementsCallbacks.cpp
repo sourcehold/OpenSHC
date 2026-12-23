@@ -248,8 +248,7 @@ namespace UI {
         int insideThumb = 0;
         int mouse = DAT_MouseState.screenSpaceX;
         int size = this->itemWidth;
-        int left = this->menuPointer->xPosition + this->position.position.x;
-        int start = left;
+        int start = this->menuPointer->xPosition + this->position.position.x;
         if (type == OpenSHC::UI::Enums::MIT_SCROLLBAR) {
             mouse = DAT_MouseState.screenSpaceY;
             start = this->menuPointer->yPosition + this->position.position.y;
@@ -265,17 +264,12 @@ namespace UI {
             offset
                 = ((this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue - lowest) * (size - thumb)) / range;
         }
-        if (DAT_MouseState.isMouseInsideBox(left,
-                this->menuPointer->yPosition + *(int volatile*)&this->position.position.y, this->itemWidth,
-                this->itemHeight)) {
+        if (DAT_MouseState.isMouseInsideBox(this->menuPointer->xPosition + this->position.position.x,
+                this->menuPointer->yPosition + this->position.position.y, this->itemWidth, this->itemHeight)) {
             this->hovering = 1;
         }
-        // The volatile reads (position.y in the hover test above, position.x here) keep MSVC from hoisting
-        // the x/y sums above this branch. The original shares only the menuPointer load and adds the
-        // position in each arm.
         if (type == OpenSHC::UI::Enums::MIT_SLIDER) {
-            if (DAT_MouseState.isMouseInsideBox(
-                    this->menuPointer->xPosition + *(int volatile*)&this->position.position.x + offset,
+            if (DAT_MouseState.isMouseInsideBox(this->menuPointer->xPosition + this->position.position.x + offset,
                     this->menuPointer->yPosition + this->position.position.y, thumb, this->itemHeight)) {
                 insideThumb = 1;
             }
@@ -306,17 +300,17 @@ namespace UI {
                     &this->secondItemTypeData.buttonState.clickTimestamp_0x4,
                     &this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue);
             } else if (mouse < start + offset) {
-                insideThumb = ((this->secondItemTypeData.buttonState.clickTimestamp_0x4
-                                   - this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0)
-                                  * thumb)
+                int pageStep = ((this->secondItemTypeData.buttonState.clickTimestamp_0x4
+                                    - this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0)
+                                   * thumb)
                     / (size - thumb);
-                if (!insideThumb) {
-                    insideThumb = 1;
+                if (!pageStep) {
+                    pageStep = 1;
                 }
                 (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7,
                     &this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0,
-                    &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &insideThumb);
-                this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue -= insideThumb;
+                    &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &pageStep);
+                this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue -= pageStep;
                 if (this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue
                     < this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0) {
                     this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue
@@ -327,17 +321,17 @@ namespace UI {
                     &this->secondItemTypeData.buttonState.clickTimestamp_0x4,
                     &this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue);
             } else {
-                insideThumb = ((this->secondItemTypeData.buttonState.clickTimestamp_0x4
-                                   - this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0)
-                                  * thumb)
+                int pageStep = ((this->secondItemTypeData.buttonState.clickTimestamp_0x4
+                                    - this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0)
+                                   * thumb)
                     / (size - thumb);
-                if (!insideThumb) {
-                    insideThumb = 1;
+                if (!pageStep) {
+                    pageStep = 1;
                 }
                 (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7,
                     &this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0,
-                    &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &insideThumb);
-                this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue += insideThumb;
+                    &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &pageStep);
+                this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue += pageStep;
                 if (this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue
                     > this->secondItemTypeData.buttonState.clickTimestamp_0x4) {
                     this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue
@@ -368,15 +362,19 @@ namespace UI {
         if (this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc <= -1000) {
             return 0;
         }
-        int const steps = this->secondItemTypeData.buttonState.clickTimestamp_0x4
-            - this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0;
-        if (steps <= 0) {
+        if (this->secondItemTypeData.buttonState.clickTimestamp_0x4
+                - this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0
+            <= 0) {
             return 0;
         }
         this->secondItemTypeData.buttonState.repeatCount_OR_sliderValue
-            = (((size - thumb) / steps / 2 - this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc - start
-                   + mouse)
-                  * steps)
+            = (((size - thumb)
+                       / (this->secondItemTypeData.buttonState.clickTimestamp_0x4
+                           - this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0)
+                       / 2
+                   - this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc - start + mouse)
+                  * (this->secondItemTypeData.buttonState.clickTimestamp_0x4
+                      - this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0))
                 / (size - thumb)
             + this->secondItemTypeData.buttonState.repeatTime_OR_sliderMin_0x0;
         if (this->secondItemTypeData.buttonState.clickTimestamp_0x4
