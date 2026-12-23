@@ -21,10 +21,9 @@ namespace UI {
         // Declared first, ahead of the two buffer writes (declared at the wrap test, the sums take other registers).
         int durationSum = 0;
         int tickRateSum = 0;
-        dword const lastGameTickRate = DAT_GameCore.gameTicksThisLoop;
-        dword const lastGameLoopDuration = DAT_GameLoopStopwatch.duration_0x0;
+        int const lastGameLoopDuration = DAT_GameLoopStopwatch.duration_0x0;
         DAT_GameLoopDurationBuffer[INT_GameLoopTimeDataIndex] = lastGameLoopDuration;
-        DAT_TickRateBuffer[INT_GameLoopTimeDataIndex] = lastGameTickRate;
+        DAT_TickRateBuffer[INT_GameLoopTimeDataIndex] = DAT_GameCore.gameTicksThisLoop;
         ++INT_GameLoopTimeDataIndex;
         if (INT_GameLoopTimeDataIndex == countof(DAT_GameLoopDurationBuffer)) {
             INT_GameLoopTimeDataIndex = 0;
@@ -38,33 +37,19 @@ namespace UI {
             DAT_TextManagerObject.renderNumberWithShadow(lastGameLoopDuration, posX, posY + 5, OpenSHC::Text::TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_0080FF, 0, 15, FALSE, 0);
         }
-        // The maximum is never used, but the original computes it. Hand-unrolled by five: a plain loop over the
-        // entries gives the original's code for this loop, but the duration sum then takes ebp for the whole function.
-        int maxDuration = -1;
-        for (int* entry = DAT_GameLoopDurationBuffer;
-            entry < DAT_GameLoopDurationBuffer + countof(DAT_GameLoopDurationBuffer); entry += 5) {
-            if (entry[0] > maxDuration) {
-                maxDuration = entry[0];
-            }
-            if (entry[1] > maxDuration) {
-                // Match-driven: two tests on the average that fall away (three identical arms); as extra uses at
-                // register colouring they bring the loop's registers closer to the original's
-                if (averageDuration > 12345678) {
-                    maxDuration = entry[1];
-                } else if (averageDuration > 87654321) {
-                    maxDuration = entry[1];
-                } else {
-                    maxDuration = entry[1];
-                }
-            }
-            if (entry[2] > maxDuration) {
-                maxDuration = entry[2];
-            }
-            if (entry[3] > maxDuration) {
-                maxDuration = entry[3];
-            }
-            if (entry[4] > maxDuration) {
-                maxDuration = entry[4];
+        // The maximum is never used, but the original computes it.
+        int maxDuration;
+        // match-driven: three identical arms, merged by MSVC only once it has kept the duration past the call above.
+        if (lastGameLoopDuration > 5) {
+            maxDuration = -1;
+        } else if (lastGameLoopDuration > 3) {
+            maxDuration = -1;
+        } else {
+            maxDuration = -1;
+        }
+        for (int i = 0; i < countof(DAT_GameLoopDurationBuffer); ++i) {
+            if (DAT_GameLoopDurationBuffer[i] > maxDuration) {
+                maxDuration = DAT_GameLoopDurationBuffer[i];
             }
         }
         if ((int)elementState != -1000) {
