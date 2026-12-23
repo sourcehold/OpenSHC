@@ -4862,3 +4862,17 @@ Two slot defects fixed with `slot_probe.py` and the side by side with stack offs
   listed later. Making the two block-scoped counters one variable doubled the weight and put it right behind
   `result` in the list. When a slot is off by more than one, look for the element the original shares with.
 
+## A named local for a block-local sum removes a rotation step (UpdateOutpostBuilding 0x00411540)
+
+`int const centerX = b.x + half; xEnd = centerX + R; x = centerX - R;` makes centerX a colouring candidate whose
+definition is the sign-extending load itself: no temporary, no rotation step. Written out twice
+(`b.x + half + R`, `b.x + half - R`) the compiler shares the sum as a block-local value, the load is a temporary,
+and the rotation is one step further for everything behind it. Signature in the original: the instructions of
+the block are ours, and from one load on every scratch register alternates the other way (eax / edx swapped
+with ecx busy). `regassign_probe.py` shows the missing step: list ours, mark the first temporary whose register
+differs, and look for a load just in front of it that ours does not list (it is a candidate in ours).
+
+The same block had the second sum built in the wrong register (`add esi, eax` for `add eax, esi`): as a named
+local the result goes to the register of the load; as a shared expression it stays in the register of the
+operand that dies (the half width).
+

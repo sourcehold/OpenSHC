@@ -67,12 +67,14 @@ namespace Map {
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].surroundingsRevealed == 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].surroundingsRevealed = 1;
             int const half = (int)DAT_BuildingsState.buildings[DAT_CurrentBuildingID].widthOrHeight / 2;
-            int const centerX = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + half;
-            int const xEnd = centerX + Buildings::OPAP_RECRUIT_RADIUS;
-            int const centerY = half + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y;
-            int const yEnd = centerY + Buildings::OPAP_RECRUIT_RADIUS;
-            int const yStart = centerY - Buildings::OPAP_RECRUIT_RADIUS;
-            for (int x = centerX - Buildings::OPAP_RECRUIT_RADIUS; x < xEnd; ++x) {
+            int const xEnd
+                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + half + Buildings::OPAP_RECRUIT_RADIUS;
+            int const yStart
+                = half + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y - Buildings::OPAP_RECRUIT_RADIUS;
+            int const yEnd
+                = half + DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y + Buildings::OPAP_RECRUIT_RADIUS;
+            for (int x = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + half - Buildings::OPAP_RECRUIT_RADIUS;
+                x < xEnd; ++x) {
                 for (int y = yStart; y < yEnd; ++y) {
                     // Faithful to the original, which tests the map cell at (x, x) rather than (x, y)
                     if ((uint)x <= 399 && DAT_ViewportRenderState.validTiles[x * 400 + x] != 0) {
@@ -93,8 +95,8 @@ namespace Map {
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].delaySetting > 0) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].delaySetting -= 1;
         }
-        int tribeID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].tribeID;
         int index = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spawnUnitTypeIndex;
+        int tribeID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].tribeID;
         if (tribeID != 0
             && DAT_TribesState.tribes[tribeID].uid != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].tribeUID) {
             tribeID = 0;

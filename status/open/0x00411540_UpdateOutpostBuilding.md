@@ -1,11 +1,11 @@
 # UpdateOutpostBuilding (0x00411540)
 
-- Score: **96.8%**
+- Score: **98.4%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateOutpostBuilding.cpp`
 
 ## Status line
 
-size and layout match; left: the garrison scan builds centerY in the register of the half width (add eax, esi) in the original, ours in the register of y, and the tribeID/index spill order differs after it
+size and layout match; left: the batch size. The original stores its initial 1 as an immediate, keeps it in edx only inside the if and reloads it on the path around the if; ours holds it in edx from the initialisation on, and its slot is one higher
 
 ## Reproduce
 
@@ -36,6 +36,21 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23; scratch folder `me_outpost`)
 
-(none written yet)
+96.8 -> 98.4 with two changes found through `regassign_probe.py`:
+
+- The centre of the garrison scan was held in two named locals (`centerX`, `centerY`). Named values are colouring
+  candidates; in the original `x + half` and `half + y` are block-local values (each expression written out where
+  it is used, the compiler shares them). That makes the x load a temporary which takes one rotation step, builds
+  the centre row in the register of the half width, and puts every later scratch register of the block and of
+  the tribe test behind it one step on, as in the original.
+- `index` declared in front of `tribeID`: the two home stores are issued in the original's order.
+
+Left: the batch size (lines 386 to 392 and the loop test). The original writes `mov [slot], 1`, has the value in
+edx only from the division on, and reloads it (`mov edx, [slot]`) on the path that skips the if; its slot is 0x14.
+Ours writes `mov edx, 1; mov [slot], edx`, needs no reload, slot 0x18. In ours the web fails round one (key -55)
+and round three serves one piece with all seven references, the initialisation included. Tried without effect:
+`uint`, `++batchSize` for the reset, the counter declared outside the `for`. Worse: a memory home through dead
+address-taking (own slot, frame 0x20), the initialisation in front of the random call (esi) or in front of the
+unit type read (the whole function shifts).
