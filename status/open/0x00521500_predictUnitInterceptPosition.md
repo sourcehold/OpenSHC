@@ -70,3 +70,10 @@ it) lose the registers again; tests on the factor itself are folded into the arm
 Open: why the first test survives here when it vanishes in UpdateKillingPit and UpdateMaceman. The arm body
 here redefines a value that is spilled right behind it (`add edx, edx; add edx, edx; mov [slot], edx`).
 
+Added 2026-12-23: the surviving test comes from the spill store. With `targetFactor *= 4` in the arms each arm
+is `add; add; mov [slot], edx`; the store is hoisted in front of the branch as the common head of the arms,
+which happens after the pass that would remove the then empty test. Splitting the scaling so that the arms
+hold no store (`targetFactor *= 2` in the arms, `*= 2` behind them, `z1.cpp`) removes both tests and keeps the
+count at 162 with the original's registers for the factor and the tribe ID, but the two doublings come out as
+`lea ecx, [edx + edx]; lea edx, [ecx + ecx]` and the unit speed moves to esi (unit ratio 0.969 against 0.883,
+two `add` fewer and two `lea` more). Not taken while the structure is exact in the current form.

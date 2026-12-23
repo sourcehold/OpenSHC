@@ -58,3 +58,8 @@ Added 2026-12-23: the liveness lever of placeOilsmelter (two tests on the brazie
 would give the missing refusal of eax, but the only statement behind that store is `goto linkEntity`, and arms
 that hold nothing but a goto are folded before allocation (no change); arms that set `result` cost code.
 
+Added 2026-12-23, debris loops: `mov edi, ebx` in front of the second division is a transfer between two pieces
+of the constant 80 (ebx for the first division, edi for the second), not a second constant: giving one of the
+two 80s another type (`80L`, `(short)80`) changes nothing. For the second piece to leave ebx something has to
+hold ebx there that leaves no instruction; the two `push 0` of the call are the candidates (a zero piece that
+is coloured and then written as immediates), the same kind of invisible holder as in shootProjectile.
