@@ -319,7 +319,15 @@ namespace Map {
                             != 0) {
                             _headsForEnemy = TRUE;
                             this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
-                            this->units[unitID].animationCycleNumber = 0;
+                            // Match-driven: two tests that fall away (three identical arms); extra uses at register
+                            // colouring
+                            if (_foundEnemyID > 12345678) {
+                                this->units[unitID].animationCycleNumber = 0;
+                            } else if (_foundEnemyID > 87654321) {
+                                this->units[unitID].animationCycleNumber = 0;
+                            } else {
+                                this->units[unitID].animationCycleNumber = 0;
+                            }
                             if (this->units[unitID].savedDestinationX == 0) {
                                 this->units[unitID].savedDestinationX = this->units[unitID].requestedDestinationX;
                                 this->units[unitID].savedDestinationY = this->units[unitID].requestedDestinationY;

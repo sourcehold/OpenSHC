@@ -61413,7 +61413,7 @@ SHC_3BB0A8C1_0x00549C70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0054A770 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0054A7B0 | 99.7% | Asm differs: the address of the unit's chasedEnemyUnitID in the last stance block is computed into eax, the original reuses esi (lea and store, two instructions)
+SHC_3BB0A8C1_0x0054A7B0 | norm% | Asm differs: the address of the unit's chasedEnemyUnitID in the last stance block is computed into eax, the original reuses esi (lea and store, two instructions); vanishing tests found by the sweep (norm)
 
 SHC_3BB0A8C1_0x0054AA40 | 0.0% | Pending
 
