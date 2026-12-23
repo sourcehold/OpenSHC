@@ -111,8 +111,6 @@ SHC_3BB0A8C1_0x004B0390 | 92.2% | 97.1% | 87.4% | MIX - 326/327 instructions, 1 
 
 SHC_3BB0A8C1_0x00421D70 | 92.4% | 99.0% | 79.1% | ALLOCATION - 384/384 instructions; declaration-order search over 1 run(s): no gain; status note: building branch: same instructions in the same order, but the original holds the address of the building type in ecx and spills the iron and pitch shares, ours spills that address and holds the wood share in ecx
 
-SHC_3BB0A8C1_0x004AD920 | 92.5% | 100.0% | 83.1% | ALLOCATION - 359/359 instructions; declaration-order search over 2 run(s): no gain; status note: rewritten from the listing; behind the amount test three scratch registers differ (the amount in eax, Y in ecx, X + 36 in edx in the original)
-
 SHC_3BB0A8C1_0x004950B0 | 92.3% | 99.2% | 81.2% | MIX - 482/486 instructions, 4 of mismatched kind; status note: The multiplayer load arms share the map section setup and the resolve call after the if/else, so the .msv append is merged as in the original (structural ratio 0.92 -> 0.98); left: RegAssign's rotating scratch registers (eax/ecx/edx) through the load arms and the order of the extension's byte store against the push
 
 

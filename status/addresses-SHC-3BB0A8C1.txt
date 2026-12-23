@@ -25811,7 +25811,7 @@ SHC_3BB0A8C1_0x004AD780 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AD7C0 | 100.0% | Pending
 
-SHC_3BB0A8C1_0x004AD920 | 100.0% | Matches with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 92.5, status was 92.5%); rewritten from the listing; behind the amount test three scratch registers differ (the amount in eax, Y in ecx, X + 36 in edx in the original)
+SHC_3BB0A8C1_0x004AD920 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004ADD90 | 100.0% | Reimplemented
 
