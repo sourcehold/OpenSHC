@@ -29,3 +29,22 @@ Everything below the next line is hand-written and kept when this file is regene
 One pair of reloads at the head of the direction loop is in the other order: the original reloads the heat map
 row first and y second. Declaring y in front of x, the free count behind them, or the candidate coordinates in
 the other order does not flip it (two of them move more code).
+
+## Second look (2026-12-23, source unchanged)
+
+`enter_probe.py` / `sched_probe.py --all`: the two instructions are the loop-head reloads of two spilled
+candidates and are inserted in ascending candidate number: y's piece has number 0xf, the heat map cell
+address's piece (an unnamed CSE temporary, id 34) 0x15. The original has the cell first, so there the cell's
+piece had the lower number.
+
+Rounds (`color_probe.py`): x is coloured in round 1; cell (key 100) and y (key 88) are deferred in round 2 in
+that order; the cell's piece is coloured in round 3, y's in round 4.
+
+- Tests on y that fall away (three arms around the result Y store): y's key 88 -> 96, no change of order.
+  Four or five arms (key 100 / 104), or three arms around `freeCount = 1`: y is served in front of the cell in
+  round 2, takes ebp for its whole range and is not split at all (13 rows).
+- The cell as a named pointer (declared behind y, or in front of the direction loop; all three uses or only
+  the one in the loop): same numbers or six rows elsewhere.
+
+The numbers of the pieces come from the list of free candidate numbers; nothing tried changes which of the two
+gets the lower one.
