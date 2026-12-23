@@ -40569,7 +40569,7 @@ SHC_3BB0A8C1_0x004FB360 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FB3F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004FB4D0 | 99.4% | one instruction is left: the rock's height adds lowest from its stack slot as a byte (add bl, byte ptr) where the original adds the whole dword
+SHC_3BB0A8C1_0x004FB4D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FB770 | 100.0% | Reimplemented
 
