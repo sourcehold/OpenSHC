@@ -169,8 +169,8 @@ namespace Map {
 
         // The armory animates its flag in extraOverlayImage8, since overlayImageID holds a weapon pile
         if (DAT_GameSynchronyState.currentGameMode != 0) {
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage += 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage += 1;
             if (DAT_BuildingDefinedData.SharedOverlayAnimationFrames
                     [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage / 2]
                 <= 0) {
@@ -237,8 +237,8 @@ namespace Map {
                 amount = 16;
             }
             if (weaponType == 1) {
-                sprite = amount + 32;
                 bows -= amount;
+                sprite = amount + 32;
             } else if (weaponType == 2) {
                 sprite = amount + 48;
                 crossbows -= amount;
@@ -258,8 +258,8 @@ namespace Map {
                 sprite = amount;
                 ironArmour -= amount;
             } else if (weaponType == 8) {
-                sprite = amount + 128;
                 leatherArmour -= amount;
+                sprite = amount + 128;
             }
             if (slot == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraOverlayImage1 = sprite;
