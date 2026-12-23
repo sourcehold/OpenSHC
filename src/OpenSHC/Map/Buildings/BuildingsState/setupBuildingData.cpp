@@ -64,13 +64,6 @@ namespace Map {
             BuildingType buildingType, uint width, int playerID_dup, int variationIndex)
         {
             // Places a new building of the type at (x, y) and returns its ID, or 0 if it cannot be placed.
-            //
-            // Matching note: the original places the outpost case after the final return and jumps back to the
-            // tail; we emit it in source order. Moving the case, a default label, an early break in the dog cage
-            // case, wrapping it in a block, do/while or inner switch, splitting its two labels, a goto to a copy
-            // after the return and a loop over the dogs all keep it inline. Ending only the outpost case with its
-            // own copy of the tail and return does outline it, but also merges the tail into the category cases
-            // (much worse).
             if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                 playerID_dup = 0;
             }
@@ -153,9 +146,8 @@ namespace Map {
             this->buildings[buildingID].randomSeed = SEC_RNG.currentNumber2;
             SEC_RNG.nextRandomNumber2();
 
-            // Rendering data. The store through a short pointer is load-bearing: the plain field store (the
-            // field is a short) changes register allocation, measured 0.98 -> 0.80
-            *(short*)&this->buildings[buildingID].spriteSheetID
+            // Rendering data
+            this->buildings[buildingID].spriteSheetID
                 = DAT_BuildingDefinedData.Building_SpriteSheet_ID_Array_1[buildingType].shortValue;
             this->buildings[buildingID].spriteID = DAT_BuildingDefinedData.Building_Sprite_ID_Array_1[buildingType]
                 + this->buildings[buildingID].ffBuildingVariation;
@@ -206,6 +198,7 @@ namespace Map {
             this->determineBuildingEntranceFromKeepArea(buildingID, 1, FALSE);
 
             // Building type specific setup
+            int dogID = 0;
             switch (buildingType) {
             case BT_DAIRYFARM:
                 this->tileGraphicsRefreshCountdown = 3;
@@ -358,69 +351,54 @@ namespace Map {
                     this->buildings[buildingID].insideUnitUID[i] = 0;
                 }
                 // Every cage holds four dogs. Written out because the copies differ (dogs 3 and 4 read the height
-                // through the global instance, only the last sets unitRef); a loop measured 0.98 -> 0.45
-                {
-                    int const dogID = DAT_UnitsState.spawnUnit(0, playerID,
-                        this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
-                        this->buildings[buildingID].terrainHeight, OpenSHC::Map::Units::UT_CAGEDOG);
-                    if (dogID != 0) {
-                        DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
-                        DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
-                        DAT_UnitsState.commitUnitLocation(dogID);
-                        DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
-                        DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 0;
-                        this->buildings[buildingID].insideUnitID[0] = dogID;
-                        this->buildings[buildingID].insideUnitUID[0] = DAT_UnitsState.units[dogID].uid;
-                    }
+                // through the global instance)
+                dogID = DAT_UnitsState.spawnUnit(0, playerID, this->buildings[buildingID].buildingEntryX * 8,
+                    this->buildings[buildingID].buildingEntryY * 8, this->buildings[buildingID].terrainHeight,
+                    OpenSHC::Map::Units::UT_CAGEDOG);
+                if (dogID != 0) {
+                    DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
+                    DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
+                    DAT_UnitsState.commitUnitLocation(dogID);
+                    DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
+                    DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 0;
+                    this->buildings[buildingID].insideUnitID[0] = dogID;
+                    this->buildings[buildingID].insideUnitUID[0] = DAT_UnitsState.units[dogID].uid;
                 }
-                {
-                    int const dogID = DAT_UnitsState.spawnUnit(0, playerID,
-                        this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
-                        this->buildings[buildingID].terrainHeight, OpenSHC::Map::Units::UT_CAGEDOG);
-                    if (dogID != 0) {
-                        DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
-                        DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
-                        DAT_UnitsState.commitUnitLocation(dogID);
-                        DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
-                        DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 1;
-                        this->buildings[buildingID].insideUnitID[1] = dogID;
-                        this->buildings[buildingID].insideUnitUID[1] = DAT_UnitsState.units[dogID].uid;
-                    }
+                dogID = DAT_UnitsState.spawnUnit(0, playerID, this->buildings[buildingID].buildingEntryX * 8,
+                    this->buildings[buildingID].buildingEntryY * 8, this->buildings[buildingID].terrainHeight,
+                    OpenSHC::Map::Units::UT_CAGEDOG);
+                if (dogID != 0) {
+                    DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
+                    DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
+                    DAT_UnitsState.commitUnitLocation(dogID);
+                    DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
+                    DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 1;
+                    this->buildings[buildingID].insideUnitID[1] = dogID;
+                    this->buildings[buildingID].insideUnitUID[1] = DAT_UnitsState.units[dogID].uid;
                 }
-                {
-                    int const dogID = DAT_UnitsState.spawnUnit(0, playerID,
-                        this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
-                        DAT_BuildingsState.buildings[buildingID].terrainHeight, OpenSHC::Map::Units::UT_CAGEDOG);
-                    if (dogID != 0) {
-                        DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
-                        DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
-                        DAT_UnitsState.commitUnitLocation(dogID);
-                        DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
-                        DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 2;
-                        this->buildings[buildingID].insideUnitID[2] = dogID;
-                        this->buildings[buildingID].insideUnitUID[2] = DAT_UnitsState.units[dogID].uid;
-                    }
+                dogID = DAT_UnitsState.spawnUnit(0, playerID, this->buildings[buildingID].buildingEntryX * 8,
+                    this->buildings[buildingID].buildingEntryY * 8,
+                    DAT_BuildingsState.buildings[buildingID].terrainHeight, OpenSHC::Map::Units::UT_CAGEDOG);
+                if (dogID != 0) {
+                    DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
+                    DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
+                    DAT_UnitsState.commitUnitLocation(dogID);
+                    DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
+                    DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 2;
+                    this->buildings[buildingID].insideUnitID[2] = dogID;
+                    this->buildings[buildingID].insideUnitUID[2] = DAT_UnitsState.units[dogID].uid;
                 }
-                {
-                    // the fourth dog's ID lives in the variation index parameter: the original keeps it in that
-                    // parameter's stack slot, the first three in another one
-                    variationIndex = DAT_UnitsState.spawnUnit(0, playerID,
-                        this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
-                        DAT_BuildingsState.buildings[buildingID].terrainHeight, OpenSHC::Map::Units::UT_CAGEDOG);
-                    if (variationIndex != 0) {
-                        DAT_UnitsState.units[variationIndex].workplaceBuildingID_1 = buildingID;
-                        DAT_UnitsState.units[variationIndex].workplaceBuildingUID = this->buildings[buildingID].uid;
-                        DAT_UnitsState.commitUnitLocation(variationIndex);
-                        DAT_UnitsState.units[variationIndex].state.cageDog
-                            = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
-                        DAT_UnitsState.units[variationIndex].cagedogReleaseCheckMoment = 3;
-                        this->buildings[buildingID].insideUnitID[3] = variationIndex;
-                        this->buildings[buildingID].insideUnitUID[3] = DAT_UnitsState.units[variationIndex].uid;
-                        // UID first: the original stores the ID first, but that order gives the UID copy eax instead of
-                        // ecx
-                        this->buildings[buildingID].unitRefUID = DAT_UnitsState.units[variationIndex].uid;
-                        this->buildings[buildingID].unitRefID = variationIndex;
-                    }
+                dogID = DAT_UnitsState.spawnUnit(0, playerID, this->buildings[buildingID].buildingEntryX * 8,
+                    this->buildings[buildingID].buildingEntryY * 8,
+                    DAT_BuildingsState.buildings[buildingID].terrainHeight, OpenSHC::Map::Units::UT_CAGEDOG);
+                if (dogID != 0) {
+                    DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
+                    DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
+                    DAT_UnitsState.commitUnitLocation(dogID);
+                    DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
+                    DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 3;
+                    this->buildings[buildingID].insideUnitID[3] = dogID;
+                    this->buildings[buildingID].insideUnitUID[3] = DAT_UnitsState.units[dogID].uid;
                 }
                 break;
             case BT_OUTPOST_EUROPEAN:
@@ -433,6 +411,12 @@ namespace Map {
                 SEC_RNG.nextRandomNumber2();
                 this->buildings[buildingID].actionTimer = OPG_TICKS_BETWEEN_CHECKS;
                 break;
+            }
+            // A dog cage refers to its fourth dog.
+            // Matching note: behind the switch, since only then the outpost case is laid out after the final return
+            if (dogID != 0) {
+                this->buildings[buildingID].unitRefID = dogID;
+                this->buildings[buildingID].unitRefUID = DAT_UnitsState.units[dogID].uid;
             }
 
             DAT_BuildingsState.miscDisplayLayersRebuilt = 1;
