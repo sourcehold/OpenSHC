@@ -22245,7 +22245,7 @@ SHC_3BB0A8C1_0x0047B870 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0047B890 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0047BF20 | 97.5% | Reimplemented (counted: 89.8 since both early returns are one `state != 5 || not in a game view` test, which is why the block checks the state again and why the original lays it out after the last return; structurally closer: kind 0.9777 -> 0.9847, delta 2 -> 1, every block in the original's place; the 97.5% source is kept in status/best-raw); left, and what shifts the jump displacements: case 5 loads track 25 into eax and track 27 into ecx in the original (ours the reverse, so the later open(25) of the battle branch cannot share it: one mov more), and of the two identical open + battle-level tails of cases 1 and 2 the original keeps case 2's copy, ours case 1's; case order, one loop-count copy after case 5's arms and gotos from cases 1 and 2 to it change nothing
+SHC_3BB0A8C1_0x0047BF20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0047C400 | 100.0% | Reimplemented
 
