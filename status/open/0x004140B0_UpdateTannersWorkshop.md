@@ -44,6 +44,25 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged; scratch folder `me_tan`)
 
-(none written yet)
+Read from the original's code (0x4141be to 0x414530) and `regassign_probe.py`:
+
+- **The original has the index test three times** (`cmp word [index], bx; jne; mov [blend], 31; jmp`): state 0
+  at 0x4141f6 and state 9 at 0x41439f with the 31 from ecx, state 7 at 0x41431e with an immediate (behind a
+  call). Only the decrement behind them exists once (0x4143b4, in state 9); states 0 and 7 jump into it. The
+  blend store from the index (0x41451a) exists once, behind the chain. Ours has the index test once and the
+  blend store four times: the reverse arrangement. That, not registers, is what keeps this function down.
+- State 0 in the original: `movsx eax, [index]` between the mode compare and its `jne`, both table reads from
+  eax, and the zero test on the field in memory. The index load is a rotation temporary there and in state 9
+  (eax then edx for the frame in state 0, edx then eax in state 9; ecx holds 31), so it is not a named local:
+  a named `int` gives the instructions but no rotation step, and every scratch register behind it is one off.
+- Variants (all keep the state 0 test on the field): `int` index for the tables: the load and the compare are
+  the original's, but the three index tests are then identical and are merged into one, with the frame arms
+  flipped (`jle` for `jg`): unit ratio 0.866 against 0.821, delta 14 against 4, so not taken. The field read in
+  both arms of the `?:` or of an if / else: one load per arm in different registers, no head merge. Table
+  selected first, then indexed: a pointer select. Casts on the test (`(ushort)`, `!`): no effect on the merge.
+
+Next: find what keeps the three index tests apart until after allocation in the original while the blend
+stores of states 6, 8 and 10 are shared; the current source gets the second half through `goto blend` and
+pays for the first with the `short` index in state 0.
