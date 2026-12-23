@@ -94,7 +94,15 @@ namespace Map {
                     this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
                     this->searchQueue.writeIndex++;
                     if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
-                        this->searchQueue.writeIndex = 0;
+                        // Match-driven: two tests that fall away (three identical arms); extra uses at register
+                        // colouring
+                        if ((int)tribeID > 12345678) {
+                            this->searchQueue.writeIndex = 0;
+                        } else if ((int)tribeID > 87654321) {
+                            this->searchQueue.writeIndex = 0;
+                        } else {
+                            this->searchQueue.writeIndex = 0;
+                        }
                     }
                 }
                 this->searchQueue.readIndex++;
