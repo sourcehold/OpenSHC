@@ -129,14 +129,15 @@ namespace Map {
                             if (_shootDistanceScore > SHAE_LONG_SHOT_DISTANCE) {
                                 this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                             } else {
-                                int const _targetTotalHeight = this->units[_targetID].buildingHeight
-                                    + this->units[_targetID].terrainOrClimbHeight;
-                                int const _shooterTotalHeight
-                                    = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
+                                // the heights stay in the tests: locals for the sums swap their operands
                                 // 1 when shooting down at the target, 0 when level with it, -1 when shooting up
-                                if (_shooterTotalHeight > _targetTotalHeight + SHAE_HEIGHT_DIFFERENCE) {
+                                if (this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight
+                                    > this->units[_targetID].terrainOrClimbHeight
+                                        + this->units[_targetID].buildingHeight + SHAE_HEIGHT_DIFFERENCE) {
                                     this->units[unitID].aimElevation_OR_lifetimeTicks = 1;
-                                } else if (_shooterTotalHeight >= _targetTotalHeight - SHAE_HEIGHT_DIFFERENCE) {
+                                } else if (this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight
+                                    >= this->units[_targetID].terrainOrClimbHeight
+                                        + this->units[_targetID].buildingHeight - SHAE_HEIGHT_DIFFERENCE) {
                                     this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                                 } else {
                                     this->units[unitID].aimElevation_OR_lifetimeTicks = -1;
@@ -296,10 +297,12 @@ namespace Map {
                             }
                             break;
                         }
-                        int const _targetMicroY = this->units[_targetID].microYPosition;
-                        int const _yTileDifference = _microYUnit / 8 - _targetMicroY / 8;
-                        int const _xTileDifference = _microXUnit / 8 - this->units[_targetID].microXPosition / 8;
-                        if (_xTileDifference * _xTileDifference + _yTileDifference * _yTileDifference > _rangeSquared) {
+                        // written out twice: with the differences in locals the enemy's y is converted a second time
+                        if ((_microXUnit / 8 - this->units[_targetID].microXPosition / 8)
+                                    * (_microXUnit / 8 - this->units[_targetID].microXPosition / 8)
+                                + (_microYUnit / 8 - this->units[_targetID].microYPosition / 8)
+                                    * (_microYUnit / 8 - this->units[_targetID].microYPosition / 8)
+                            > _rangeSquared) {
                             continue;
                         }
                         int const _enemyMicroX = this->units[_targetID].microXPosition;
@@ -309,7 +312,7 @@ namespace Map {
                         } else {
                             _xDistance = _enemyMicroX - _microXUnit;
                         }
-                        short const _enemyMicroY = _targetMicroY;
+                        int const _enemyMicroY = this->units[_targetID].microYPosition;
                         int _yDistance;
                         if (_microYUnit > _enemyMicroY) {
                             _yDistance = _microYUnit - _enemyMicroY;
@@ -527,17 +530,17 @@ namespace Map {
                         this->units[_validTargetID].isShotTarget = 1;
                         return TRUE;
                     }
-                    int const _targetTotalHeight
-                        = this->units[_validTargetID].terrainOrClimbHeight + this->units[_validTargetID].buildingHeight;
-                    int const _shooterTotalHeight
-                        = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
-                    if (_shooterTotalHeight > _targetTotalHeight + SHAE_HEIGHT_DIFFERENCE) {
+                    if (this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight
+                        > this->units[_validTargetID].terrainOrClimbHeight + this->units[_validTargetID].buildingHeight
+                            + SHAE_HEIGHT_DIFFERENCE) {
                         this->units[unitID].aimElevation_OR_lifetimeTicks = 1;
                         this->units[_validTargetID].isShotTarget = 1;
                         return TRUE;
                     }
                     // 0 when level with the target, -1 when shooting up at it
-                    if (_shooterTotalHeight >= _targetTotalHeight - SHAE_HEIGHT_DIFFERENCE) {
+                    if (this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight
+                        >= this->units[_validTargetID].terrainOrClimbHeight + this->units[_validTargetID].buildingHeight
+                            - SHAE_HEIGHT_DIFFERENCE) {
                         this->units[unitID].aimElevation_OR_lifetimeTicks = 0;
                     } else {
                         this->units[unitID].aimElevation_OR_lifetimeTicks = -1;
