@@ -42069,7 +42069,7 @@ SHC_3BB0A8C1_0x00504ED1 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00504EE0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00504F10 | 94.2% | asm differs with OPENSHC_FUNCTION_VISIBILITY_UNITS on; same instruction count and block order as the original, 44 rows left with registers folded. Left, registers only: skipPlacementFailChecks holds edx from the end of the common loop through the farm arms where the original reads it again in every arm, so the hops farm counter goes to the stack; the sprite sum is in eax and the size in ecx, the other way round in the original; four stack slots; three operand orders in the keep and barracks arms
+SHC_3BB0A8C1_0x00504F10 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005050F0 | 0.0% | Pending
 

@@ -42,10 +42,11 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00504F10
     void TileMapState::setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, MappersEnumShort command, int size)
     {
-        // shared by the sections below: own ones per block change the registers of the whole function
+        // shared by some of the sections below; other blocks declare their own tile
         int tile;
         int j;
         int keepIndex;
+        int gateIndex;
         int keepSpriteVariant = 0;
         int i = 0;
         int const originX = x;
@@ -97,9 +98,7 @@ namespace Map {
                                 : 62;
                         }
                     }
-                    int const outbuildingX
-                        = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
-                    x = outbuildingX;
+                    x = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
                     y = originY + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].yOffset;
                     i = 0;
                     do {
@@ -139,10 +138,9 @@ namespace Map {
                 if (command == OpenSHC::Map::M_MAPPER_GATE_WOOD1A || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1B
                     || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1C || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1D) {
                     MappersEnum const gateCommand = (MappersEnum)command;
-                    x = DAT_TerrainDefinedData.gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A].x1
-                        + originX;
-                    y = DAT_TerrainDefinedData.gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A].y1
-                        + originY;
+                    gateIndex = gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A;
+                    x = DAT_TerrainDefinedData.gateTowerChecks[gateIndex].x1 + originX;
+                    y = DAT_TerrainDefinedData.gateTowerChecks[gateIndex].y1 + originY;
                     j = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(j, 3);
@@ -155,10 +153,8 @@ namespace Map {
                             : 62;
                         ++j;
                     } while (j < this->constructionTileCount);
-                    x = DAT_TerrainDefinedData.gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A].x2
-                        + originX;
-                    y = DAT_TerrainDefinedData.gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A].y2
-                        + originY;
+                    x = DAT_TerrainDefinedData.gateTowerChecks[gateIndex].x2 + originX;
+                    y = DAT_TerrainDefinedData.gateTowerChecks[gateIndex].y2 + originY;
                     j = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(j, 3);
@@ -171,17 +167,12 @@ namespace Map {
                             : 62;
                         ++j;
                     } while (j < this->constructionTileCount);
-                    for (j = 0; j != countof(DAT_TerrainDefinedData.gateHouseTiles[0]); ++j) {
-                        int const tile = DAT_ViewportRenderState
-                                             .translationMatrix[DAT_TerrainDefinedData
-                                                                    .gateHouseTiles[gateCommand
-                                                                        - OpenSHC::Map::M_MAPPER_GATE_WOOD1A][j]
-                                                                    .y
-                                                 + originY]
-                                             .addXgetTile
-                            + DAT_TerrainDefinedData.gateHouseTiles[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A][j]
-                                  .x
-                            + originX;
+                    for (i = 0; i != countof(DAT_TerrainDefinedData.gateHouseTiles[0]); ++i) {
+                        int const tile
+                            = DAT_ViewportRenderState
+                                  .translationMatrix[DAT_TerrainDefinedData.gateHouseTiles[gateIndex][i].y + originY]
+                                  .addXgetTile
+                            + DAT_TerrainDefinedData.gateHouseTiles[gateIndex][i].x + originX;
                         this->ConstructionGFXLayer[tile]
                             = this->isBuildingPlacementAllowedAtTile(
                                   tile, DAT_GameSynchronyState.currentPlayerSlotID, gateCommand, 0)
@@ -302,13 +293,15 @@ namespace Map {
             this->getBuildingSizeIndexMappingData(i, size);
             tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile + this->buildingX
                 + originX;
-            int rotation = this->uiBuildingRotation;
-            if (rotation != CD_UNSPECIFIED && rotation != CD_UPPER_LIMIT) {
-                rotation -= this->mapOrientation;
-                if (rotation < 0) {
-                    rotation += CD_UPPER_LIMIT;
+            int viewRotation = this->uiBuildingRotation;
+            if (viewRotation != CD_UNSPECIFIED && viewRotation != CD_UPPER_LIMIT) {
+                viewRotation -= this->mapOrientation;
+                if (viewRotation < 0) {
+                    viewRotation += CD_UPPER_LIMIT;
                 }
             }
+            // a second variable: with one for both steps the registers of the sections below change
+            int rotation = viewRotation;
             int sprite;
             if (this->mapOrientation == MO_EAST || this->mapOrientation == MO_WEST) {
                 if (this->gateOrientationVariant == 81) {
@@ -342,46 +335,54 @@ namespace Map {
             if (this->uiBuildingRotation != CD_UNSPECIFIED) {
                 this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[this->buildingSpriteSheetID_1] + sprite
                     + this->buildingOrientedPartIndex + (rotation * size * size) - 1;
+                // tested in both arms: one test behind them changes the registers of the sections below
+                if (skipPlacementFailChecks != 0) {
+                    this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
+                }
             } else {
                 this->ConstructionGFXLayer[tile]
                     = GMFirstPictureIndex[this->buildingSpriteSheetID_1] + sprite + this->buildingOrientedPartIndex - 1;
-            }
-            if (skipPlacementFailChecks != 0) {
-                this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
+                if (skipPlacementFailChecks != 0) {
+                    this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
+                }
             }
             ++i;
         } while (i < this->constructionTileCount);
         if (command == OpenSHC::Map::M_MAPPER_GATE_WOOD1A || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1B
             || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1C || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1D) {
-            int const gateIndex = buildingCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A;
+            gateIndex = buildingCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A;
             int towerX = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].x1;
             int towerY = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].y1;
             int towerRotationIndex = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].rotationIndex1;
-            j = 0;
+            i = 0;
             do {
-                this->getBuildingSizeIndexMappingData(j, 2);
-                tile = DAT_ViewportRenderState.translationMatrix[towerY + originY + this->buildingY].addXgetTile
+                this->getBuildingSizeIndexMappingData(i, 2);
+                int const tile
+                    = DAT_ViewportRenderState.translationMatrix[towerY + originY + this->buildingY].addXgetTile
                     + this->buildingX + towerX + originX;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[52];
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                ++j;
-            } while (j < this->constructionTileCount);
-            for (int part = 0; part < countof(DAT_TerrainDefinedData.gateTowerTileOffsets[0]); ++part) {
-                XYPair const& offset = DAT_TerrainDefinedData.gateTowerTileOffsets[towerRotationIndex][part];
-                tile = DAT_ViewportRenderState.translationMatrix[offset.y + towerY + originY].addXgetTile + offset.x
-                    + towerX + originX;
-                if (part <= 0) {
-                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + part + 1550;
+                ++i;
+            } while (i < this->constructionTileCount);
+            for (j = 0; j < countof(DAT_TerrainDefinedData.gateTowerTileOffsets[0]); ++j) {
+                int const tile
+                    = DAT_ViewportRenderState
+                          .translationMatrix[DAT_TerrainDefinedData.gateTowerTileOffsets[towerRotationIndex][j].y
+                              + towerY + originY]
+                          .addXgetTile
+                    + DAT_TerrainDefinedData.gateTowerTileOffsets[towerRotationIndex][j].x + towerX + originX;
+                if (j <= 0) {
+                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + j + 1550;
                 } else {
                     int towerRotation
-                        = DAT_TerrainDefinedData.ConstructionSpriteRotationTable[towerRotationIndex][part - 1]
+                        = DAT_TerrainDefinedData.ConstructionSpriteRotationTable[towerRotationIndex][j - 1]
                         - this->mapOrientation;
                     if (towerRotation < 0) {
                         towerRotation += MO_UPPER_LIMIT;
                     }
-                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + (towerRotation / 2) * 4 + part + 1550;
+                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + (towerRotation / 2) * 4 + j + 1550;
                 }
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
@@ -402,9 +403,12 @@ namespace Map {
                 ++j;
             } while (j < this->constructionTileCount);
             for (j = 0; j < countof(DAT_TerrainDefinedData.gateTowerTileOffsets[0]); ++j) {
-                XYPair const& offset = DAT_TerrainDefinedData.gateTowerTileOffsets[towerRotationIndex][j];
-                tile = DAT_ViewportRenderState.translationMatrix[offset.y + towerY + originY].addXgetTile + offset.x
-                    + towerX + originX;
+                int const tile
+                    = DAT_ViewportRenderState
+                          .translationMatrix[DAT_TerrainDefinedData.gateTowerTileOffsets[towerRotationIndex][j].y
+                              + towerY + originY]
+                          .addXgetTile
+                    + DAT_TerrainDefinedData.gateTowerTileOffsets[towerRotationIndex][j].x + towerX + originX;
                 if (j <= 0) {
                     this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + j + 1550;
                 } else {
@@ -420,11 +424,10 @@ namespace Map {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
             }
+            // the shape of this and the four loops above decides in which order the tile sums are added up
             for (j = 0; j != countof(DAT_TerrainDefinedData.gateHouseTiles[0]); ++j) {
-                tile = DAT_ViewportRenderState
-                           .translationMatrix[DAT_TerrainDefinedData.gateHouseTiles[gateIndex][j].y + originY]
-                           .addXgetTile
-                    + originX + DAT_TerrainDefinedData.gateHouseTiles[gateIndex][j].x;
+                XYPair const& offset = DAT_TerrainDefinedData.gateHouseTiles[gateIndex][j];
+                tile = DAT_ViewportRenderState.translationMatrix[offset.y + originY].addXgetTile + offset.x + originX;
                 this->ConstructionGFXLayer[tile] = (this->RandomLayer[tile] & 3) + GMFirstPictureIndex[6] + 312;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
@@ -679,20 +682,19 @@ namespace Map {
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile3] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
-            int const outbuildingX
-                = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
+            x += DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
             y = originY + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].yOffset;
-            x = 0;
+            j = 0;
             do {
-                this->getBuildingSizeIndexMappingData(x, 7);
-                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
-                    + this->buildingX + outbuildingX;
+                this->getBuildingSizeIndexMappingData(j, 7);
+                int const tile
+                    = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 23;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                ++x;
-            } while (x < this->constructionTileCount);
+                ++j;
+            } while (j < this->constructionTileCount);
             x = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[keepIndex][0].xOffset + originX;
             y = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[keepIndex][0].yOffset + originY;
             j = 0;
