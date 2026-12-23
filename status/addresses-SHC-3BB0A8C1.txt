@@ -35475,7 +35475,7 @@ SHC_3BB0A8C1_0x004D1950 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D1A00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D1D60 | 81.2% | two vanishing tests on the variance around the first amount read give every register but two: the player offset and the variance swap esi and edi; instructions equal (132)
+SHC_3BB0A8C1_0x004D1D60 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D1F00 | 100.0% | Reimplemented
 
