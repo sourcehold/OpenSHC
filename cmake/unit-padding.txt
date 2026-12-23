@@ -15,3 +15,4 @@ src/OpenSHC/Map/Buildings/BuildingsState/convertCommandBuildingTypeToBuildingTyp
 src/OpenSHC/Game/GameStateStructures/migrateGameStateForMapVersion.cpp 34
 src/OpenSHC/Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp 12
 src/OpenSHC/UI/MenuItems/InGameMenu/HandleWallTerrainMouseDrag.cpp 106
+src/OpenSHC/Map/Buildings/UpdateStockpile.cpp 16

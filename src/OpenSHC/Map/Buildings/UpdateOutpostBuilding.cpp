@@ -472,21 +472,3 @@ namespace Map {
 
 }
 }
-
-// symbol count padding for the functions behind this one in the unit (see msvc-backend.md)
-typedef short OutpostUnitPad0;
-typedef short OutpostUnitPad1;
-typedef short OutpostUnitPad2;
-typedef short OutpostUnitPad3;
-typedef short OutpostUnitPad4;
-typedef short OutpostUnitPad5;
-typedef short OutpostUnitPad6;
-typedef short OutpostUnitPad7;
-typedef short OutpostUnitPad8;
-typedef short OutpostUnitPad9;
-typedef short OutpostUnitPad10;
-typedef short OutpostUnitPad11;
-typedef short OutpostUnitPad12;
-typedef short OutpostUnitPad13;
-typedef short OutpostUnitPad14;
-typedef short OutpostUnitPad15;
