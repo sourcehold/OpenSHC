@@ -36391,7 +36391,7 @@ SHC_3BB0A8C1_0x004E1F50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E1FA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2050 | 72.7% | kind 0.913/delta 3: orientation 6 inner2 counter merged into x by us (original keeps its own spilled counter, trip count still 201), orientation 4 exit values of column/rowBase not folded (original tail uses y=0 and lea -1, add -1), reg alloc (this in ebp, orientation 6 first loop registers renamed) (counted: 59.9 since the orientation 6 loop counter is the original's `lea r, [d + 199]` / `sub [mem], 1` / `jns`, structurally closer: kind 0.9532 -> 0.9766, delta 4 -> 3; the 72.7% source is kept in status/best-raw)
+SHC_3BB0A8C1_0x004E2050 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E21E0 | 0.0% | Pending
 
