@@ -34,7 +34,15 @@ namespace Map {
                             % modulo
                         == 0
                     && _distance < 4000) {
-                    _result = _index;
+                    // Match-driven: three identical arms, merged away later with both tests. At register colouring
+                    // they are three uses of the index, which is then served before the distance (ebx / ebp).
+                    if (DAT_TribesState.ALG_ResultX == 12345) {
+                        _result = _index;
+                    } else if (DAT_TribesState.ALG_ResultY == 23456) {
+                        _result = _index;
+                    } else {
+                        _result = _index;
+                    }
                     break;
                 }
                 _index++;

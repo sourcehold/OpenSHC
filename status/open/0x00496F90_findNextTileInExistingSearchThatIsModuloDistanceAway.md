@@ -1,11 +1,11 @@
 # findNextTileInExistingSearchThatIsModuloDistanceAway (0x00496F90)
 
-- Score: **82.5%**
+- Score: **96.8%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/findNextTileInExistingSearchThatIsModuloDistanceAway.cpp`
 
 ## Status line
 
-index/distance registers swapped in the loop
+index and distance are in the original's registers (three identical arms around the result store); left: the generation read at entry takes edx where the original reuses eax, one scratch rotation step
 
 ## Reproduce
 
