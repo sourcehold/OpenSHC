@@ -26,9 +26,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0054A7B0
         dword UnitsState::findNearestEnemyAndHeadTowardsIt(int unitID)
         {
-            // through the global (the same object): the unit offset is then computed on its own first, which
-            // puts it before this in every later [offset + this + field] address, as in the original
-            int _playerID = DAT_UnitsState.units[unitID].owner;
+            int _playerID = this->units[unitID].owner;
             int _minDistance = 100000;
             int _microX = this->units[unitID].microXPosition;
             int _microY = this->units[unitID].microYPosition;
@@ -160,13 +158,15 @@ namespace Map {
                 }
                 if (this->units[unitID].savedDestinationX != 0 && _isRallying == 0
                     && _stanceBasedRange == MCHR_DEFENSIVE) {
-                    int const _savedX = this->units[unitID].savedDestinationX * 8;
+                    // x is written out: a local for it turns the operands of every [unit offset + this] address round
                     int const _savedY = this->units[unitID].savedDestinationY * 8;
                     int _savedDistanceX;
-                    if (this->units[_enemyUnitID].microXPosition > _savedX) {
-                        _savedDistanceX = this->units[_enemyUnitID].microXPosition - _savedX;
+                    if (this->units[_enemyUnitID].microXPosition > this->units[unitID].savedDestinationX * 8) {
+                        _savedDistanceX
+                            = this->units[_enemyUnitID].microXPosition - this->units[unitID].savedDestinationX * 8;
                     } else {
-                        _savedDistanceX = _savedX - this->units[_enemyUnitID].microXPosition;
+                        _savedDistanceX
+                            = this->units[unitID].savedDestinationX * 8 - this->units[_enemyUnitID].microXPosition;
                     }
                     int _savedDistanceY;
                     if (this->units[_enemyUnitID].microYPosition > _savedY) {
