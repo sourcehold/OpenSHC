@@ -32,3 +32,9 @@ does not apply: the tile is a spilled register value, not a variable with plain 
 around the layer store or around the x / y reads the arms change the registers of the whole loop (40 to 49
 rows); around the candidate sum the function falls apart. Operand order of the generation compare and of the
 candidate sum, and a named generation, move code and not the slots.
+
+## Sweep (2026-12-23, source unchanged)
+
+`armsweep.sh`: two vanishing tests on readIndex, writeIndex, budget, marker or `(int)this` around the tile read,
+the x / y reads, the first layer store and `readIndex++`: every variant is worse than the current ten rows
+(15 to 51). The two slots (tile, `this` spill) stay tied.

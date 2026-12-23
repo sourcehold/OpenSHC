@@ -26,4 +26,10 @@ Everything below the next line is hand-written and kept when this file is regene
 
 ## Findings
 
-(none written yet)
+
+
+## Sweep (2026-12-23, source unchanged)
+
+`armsweep.sh` on the first loop: two vanishing tests on x, index, aivID or `(int)this` around the
+`isHandled[index] = 1` stores, `keepDefined = TRUE` and the quantity store: equal to the current 28 rows or
+worse; y is not spilled in any of them.
