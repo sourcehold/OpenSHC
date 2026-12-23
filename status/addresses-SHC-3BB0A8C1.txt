@@ -39653,7 +39653,7 @@ SHC_3BB0A8C1_0x004F9DF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F9F00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004FA000 | 69.2% | Asm differs: register and stack slot assignment; wall and wallTileCount are volatile
+SHC_3BB0A8C1_0x004FA000 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FA2D0 | 100.0% | Reimplemented
 
