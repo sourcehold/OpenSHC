@@ -24353,7 +24353,7 @@ SHC_3BB0A8C1_0x00496EA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496EC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00496F90 | 96.8% | index and distance are in the original's registers (three identical arms around the result store); left: the generation read at entry takes edx where the original reuses eax, one scratch rotation step
+SHC_3BB0A8C1_0x00496F90 | 98.4% | every register is the original's (the first queued tile as a register candidate, the index served before the distance, both through identical arms that vanish); left: the store of the result's initial 0 is issued one instruction early
 
 SHC_3BB0A8C1_0x00497080 | 100.0% | Reimplemented (counted: reccmp effective match)
 

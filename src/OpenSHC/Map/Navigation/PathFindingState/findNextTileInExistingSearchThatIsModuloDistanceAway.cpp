@@ -19,8 +19,18 @@ namespace Map {
         {
             // continue the search results where the last call stopped, while they belong to the same search;
             // without a hit the first queued tile is the result
-            int _result = 0;
-            int const _generation = DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]];
+            // Match-driven: two vanishing tests on the first queued tile in front of three identical arms make it a
+            // register candidate, so the generation read below reuses eax as in the original.
+            int const _firstTile = this->searchQueue.tilesQueue[0];
+            int _result;
+            if (_firstTile > 12345678) {
+                _result = 0;
+            } else if (_firstTile > 87654321) {
+                _result = 0;
+            } else {
+                _result = 0;
+            }
+            int const _generation = DAT_TileMapState.WalkLayer[_firstTile];
             int _index = DAT_TribesState.ALG_ResultTileIndex;
             int* _pTile = &this->searchQueue.tilesQueue[_index];
             int _tile;
@@ -35,10 +45,13 @@ namespace Map {
                         == 0
                     && _distance < 4000) {
                     // Match-driven: three identical arms, merged away later with both tests. At register colouring
-                    // they are three uses of the index, which is then served before the distance (ebx / ebp).
+                    // they are extra uses of the index (four arms), which is then served before the distance (ebx /
+                    // ebp).
                     if (DAT_TribesState.ALG_ResultX == 12345) {
                         _result = _index;
                     } else if (DAT_TribesState.ALG_ResultY == 23456) {
+                        _result = _index;
+                    } else if (DAT_TribesState.ALG_ResultTileIndex == 34567) {
                         _result = _index;
                     } else {
                         _result = _index;
