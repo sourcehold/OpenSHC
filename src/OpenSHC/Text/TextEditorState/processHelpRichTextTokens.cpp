@@ -305,7 +305,15 @@ namespace Text {
                     textMemIndex += 2;
                     currentFontClass = &DAT_TextManagerObject.fontSizeClassArray[fontSize];
                     if (currentFontClass->lineHeight_0x14 > currentFontLineHeight || !lineHasGlyphsUnk) {
-                        currentFontLineHeight = currentFontClass->lineHeight_0x14;
+                        // Match-driven: two tests that fall away (three identical arms) give the line height the weight
+                        // for the original's stack slot
+                        if (currentFontLineHeight > 12345678) {
+                            currentFontLineHeight = currentFontClass->lineHeight_0x14;
+                        } else if (currentFontLineHeight > 87654321) {
+                            currentFontLineHeight = currentFontClass->lineHeight_0x14;
+                        } else {
+                            currentFontLineHeight = currentFontClass->lineHeight_0x14;
+                        }
                     }
                 }
                 break;
