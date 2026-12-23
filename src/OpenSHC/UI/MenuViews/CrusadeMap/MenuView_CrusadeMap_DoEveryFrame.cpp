@@ -145,7 +145,15 @@ namespace UI {
                             DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][1] + top);
                     } else {
                         DAT_RenderedUnitOwner = 0;
-                        DAT_CurrentlyRenderedSpriteID = DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0];
+                        // Match-driven: two tests that fall away (three identical arms); extra uses at register
+                        // colouring
+                        if (i > 12345678) {
+                            DAT_CurrentlyRenderedSpriteID = DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0];
+                        } else if (i > 87654321) {
+                            DAT_CurrentlyRenderedSpriteID = DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0];
+                        } else {
+                            DAT_CurrentlyRenderedSpriteID = DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0];
+                        }
                         DAT_TextureRenderCoreObject.renderGM(
                             (OpenSHC::DE::SHCDE::eGM)DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0],
                             DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][1],
