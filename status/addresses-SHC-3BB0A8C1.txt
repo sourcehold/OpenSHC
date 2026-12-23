@@ -37923,7 +37923,7 @@ SHC_3BB0A8C1_0x004ED0A4 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004ED0A8 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004ED0B0 | 99.1% | first loop exact (destination columns as explicit pointers); left: in the 180 degree loop the source steps pointer is set up in front of the destination constructions pointer (the original has it behind)
+SHC_3BB0A8C1_0x004ED0B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004ED240 | 100.0% | Reimplemented, byte-identical; reccmp symbolizes the aics[aiType - 1] displacement (DAT_AICState::instance - 0x2a4) differently
 
