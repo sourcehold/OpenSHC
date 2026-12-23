@@ -60,3 +60,26 @@ offset access x modulo operand x step order).
 Next: read the compiler's induction-variable pass to find when a per-copy address stays a separate variable
 `base - iv` (two readings of `mov ecx, OFFSET; sub ecx, esi`: four pointer induction variables rewritten on the
 kept one, or a `sub ecx, 4` whose immediate was replaced by the register holding 4).
+
+## Where the four flag bases come from (2026-12-23, source unchanged; scratch folder `mir`)
+
+Read of the original: `mov esi, 4`, then `mov reg, Flag + k; sub reg, esi` for k = 0..3 and the flag reads
+as `[base_k + esi]`. That is an induction variable replaced by another one: the flag address is rewritten
+as `(Flag + k - <start of esi>) + esi`, with the start taken from the register, not as the constant 4. The
+loop count sits in the dead `tile` slot and one base in the dead `y` slot (stack packing; the source need
+not count in `tile`).
+
+Measured (kind / delta / instructions; committed form 0.7368 / 13 / 141, original 144):
+
+- one flag pointer stepped by 4 with `p[0..3]`, or four pointers each stepped by 4: 0.8921 / 12 / 134. The
+  pointer stays an induction variable of its own; no bases.
+- an `int` (or `uint`) direction counter from 0 stepped by 4 beside the back index, loop still counted in
+  `tile`: 0.9164 / 13 / 131, the flag reads fold to `[backIndex + Flag - 4 + k]`. Counted by the direction
+  (`direction < 8`): 0.53. `short` / `char` counters: 0.50.
+- post-increments behind each direction (pointer and back index, or direction and back index): 0.8714.
+- explicit invariant bases (`Flag + k - backIndex` in front of the loop, or `backIndex - first`): folded to
+  the committed code.
+
+So every form in which the compiler knows the start value 4 while it replaces the variable folds the
+base to a constant. Next: find a start value that is still symbolic at that point (`tuple_dump.py` around
+the strength reduction of the 0.9164 form shows where the 4 is substituted).
