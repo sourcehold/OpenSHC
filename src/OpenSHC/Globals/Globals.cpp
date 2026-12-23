@@ -626,12 +626,13 @@ DWORD TIME_LastGhostSoundMoment;
 int INT_00ee1038;
 undefined4 DAT_00ee1034;
 undefined4 DAT_00ee1030;
+// A .bss group of their own: the array is 8-aligned, and when that leaves a 4-byte hole in front of it MSVC
+// moves DAT_00ee1028 into the hole, so that the array no longer ends at DAT_00ee1028 as in the original.
+#pragma bss_seg(".bss$ee0fe8")
 undefined4 DAT_00ee102c;
 undefined4 DAT_00ee1028;
 uint DAT_00ee0fe8[16];
-// unused: fills 0x00EE0FE4, the hole in front of the 8-aligned array above. Without it MSVC moves
-// DAT_00ee1028 into the hole and the array no longer ends at DAT_00ee1028 as it does in the original.
-undefined4 DAT_00ee0fe4;
+#pragma bss_seg()
 OpenSHC::WindowsHelper::Enums::BOOLEnum BOOLEnum_00ee0fe0;
 DWORD DWORD_00ee0fdc;
 OpenSHC::WindowsHelper::Enums::BOOLEnum BOOLEnum_00ee0fd8;
@@ -815,9 +816,13 @@ undefined4 DAT_00df5538;
 DWORD DWORD_00df5534;
 undefined4 DAT_00df5530;
 int INT_00df552c;
+// A .bss group of their own, for the same reason as DAT_00ee0fe8 below: INT_GameLoopTimeDataIndex follows the
+// two buffers in the original and must not fill a hole in front of them.
+#pragma bss_seg(".bss$df5208")
 int INT_GameLoopTimeDataIndex;
 int DAT_GameLoopDurationBuffer[100];
 int DAT_TickRateBuffer[100];
+#pragma bss_seg()
 undefined4 DAT_00df5200;
 undefined4 DAT_00df51fc;
 undefined4 DAT_00df51f8;
