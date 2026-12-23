@@ -1,11 +1,11 @@
 # UpdateArmory (0x00412730)
 
-- Score: **87.1%**
+- Score: **97.8%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateArmory.cpp`
 
 ## Status line
 
-frame and slots match; left: in the bow arm the original holds the constant 1 in ebp (the given flag) and starts the ebx copy of it behind the arm, ours starts it in ebx inside the arm; owner is kept in ebx up to the first test where the original reloads it; two lea in the pile loop are issued one instruction early
+frame and slots match; left: in the bow arm the original holds the constant 1 in ebp (the given flag) and starts the ebx copy of it behind the arm, ours starts it in ebx inside the arm; owner is kept in ebx up to the first test where the original reloads it; two lea in the pile loop are issued one instruction early; vanishing tests found by the sweep (97.8)
 
 ## Reproduce
 

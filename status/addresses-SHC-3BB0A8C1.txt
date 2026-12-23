@@ -5485,7 +5485,7 @@ SHC_3BB0A8C1_0x00412356 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00412360 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00412730 | 87.1% | frame and slots match; left: in the bow arm the original holds the constant 1 in ebp (the given flag) and starts the ebx copy of it behind the arm, ours starts it in ebx inside the arm; owner is kept in ebx up to the first test where the original reloads it; two lea in the pile loop are issued one instruction early
+SHC_3BB0A8C1_0x00412730 | 97.8% | frame and slots match; left: in the bow arm the original holds the constant 1 in ebp (the given flag) and starts the ebx copy of it behind the arm, ours starts it in ebx inside the arm; owner is kept in ebx up to the first test where the original reloads it; two lea in the pile loop are issued one instruction early; vanishing tests found by the sweep (97.8)
 
 SHC_3BB0A8C1_0x00412D50 | 100.0% | Reimplemented
 
