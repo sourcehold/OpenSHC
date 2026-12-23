@@ -602,7 +602,7 @@ namespace Rendering {
                     break;
                 case OpenSHC::Map::Buildings::BT_GRANARY: {
                     int granarySlot;
-                    for (granarySlot = 0; granarySlot < 16; granarySlot++) {
+                    for (granarySlot = 0; granarySlot < 16; ++granarySlot) {
                         if (DAT_BuildingsState.buildings[tileIndex].tileRefs[granarySlot] == param_4) {
                             break;
                         }
@@ -754,7 +754,7 @@ namespace Rendering {
                     break;
                 }
                 case OpenSHC::Map::Buildings::BT_ARMORY: {
-                    for (; slot < 16; slot++) {
+                    for (slot = 0; slot < 16; ++slot) {
                         if (DAT_BuildingsState.buildings[tileIndex].tileRefs[slot] == param_4) {
                             break;
                         }
@@ -794,25 +794,23 @@ namespace Rendering {
                         mineOffsetYOrOverlaySlot = 11;
                     }
                     int shownImage = 0;
+                    // image3Slot on the left: the order of the operands decides which of the two stays in a register
                     if (slot == image1Slot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1;
-                    } else if (slot == image3Slot) {
+                    } else if (image3Slot == slot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3;
                     } else if (slot == mineOffsetXOrImage9Slot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage9;
                     } else if (slot == mineOffsetYOrOverlaySlot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
                     }
-                    int offsetX;
-                    int offsetY;
+                    int offsetX = 0;
+                    int offsetY = 0;
+                    overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_GOODS;
                     if (shownImage < 32) {
-                        overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_SHIELDS;
                         offsetX = -10;
+                        overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_SHIELDS;
                         offsetY = DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[104].originY;
-                    } else {
-                        offsetY = 0;
-                        offsetX = 0;
-                        overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_GOODS;
                     }
                     DAT_CurrentlyRenderedSpriteID = overlayGmID;
                     int blendFrame = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1;

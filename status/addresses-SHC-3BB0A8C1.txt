@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 87.2% | the goods-overlay image sums read the building field instead of the image local, which gives lea [image + first - 1] as in the original; remaining: the health-bar type checks reload buildingType for every compare where we keep it in a register, and the health image /10 is computed before the offset switch; armory goods offsets are added after the image-header terms (operand association); a few spots keep 0 in a register where the original uses an immediate; slot has a memory home and the granary loop its own counter: the zero then holds a register from the top through the jump table into every case head, as in the original (delta 90 -> 15). Left: the zero and param_4 trade ecx / edx, the health bar reloads buildingType before each compare, the armory sums
+SHC_3BB0A8C1_0x004E3980 | 90.7% | the armory slot loop starts its own counter, compares image3Slot from the left and sets the plain offsets first. Left: the health bar reloads buildingType before each of its compares where we keep it in a register, and the health image / 10 is computed before the offset switch; the armory sums add the height offset first where the original adds it last; the zero at the entry is in ebx instead of edx
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 
