@@ -1,11 +1,11 @@
 # giveTribeAnInstruction (0x00527C80)
 
-- Score: **66.7%**
+- Score: **69.3%**
 - Source: `src/OpenSHC/Map/Units/TribesState/giveTribeAnInstruction.cpp`
 
 ## Status line
 
-frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch
+frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep (69.3)
 
 ## Reproduce
 

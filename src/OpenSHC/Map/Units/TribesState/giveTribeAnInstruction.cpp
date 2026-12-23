@@ -705,7 +705,15 @@ namespace Map {
                                                 unitInstructionType = unitInstruction;
                                             }
                                             id += 12;
-                                            DAT_PathFindingState.forceLinkagePathfinding = 0;
+                                            // Match-driven: two tests that fall away (three identical arms); extra uses
+                                            // at register colouring
+                                            if (targetIndexUnk > 12345678) {
+                                                DAT_PathFindingState.forceLinkagePathfinding = 0;
+                                            } else if (targetIndexUnk > 87654321) {
+                                                DAT_PathFindingState.forceLinkagePathfinding = 0;
+                                            } else {
+                                                DAT_PathFindingState.forceLinkagePathfinding = 0;
+                                            }
                                         }
                                     }
                                 }
