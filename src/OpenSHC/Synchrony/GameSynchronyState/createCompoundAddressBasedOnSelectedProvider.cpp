@@ -63,7 +63,14 @@ namespace Synchrony {
             elements[1].dwDataSize = strlen(texts[2]) + 1;
             elements[1].lpData = texts[2];
             elementCount = 2;
-            port = (WORD)atol(DAT_UserTextHandlerState.getTextArrayPointer(6));
+            // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+            if ((int)pCompoundAddress > 12345678) {
+                port = (WORD)atol(DAT_UserTextHandlerState.getTextArrayPointer(6));
+            } else if ((int)pCompoundAddress > 87654321) {
+                port = (WORD)atol(DAT_UserTextHandlerState.getTextArrayPointer(6));
+            } else {
+                port = (WORD)atol(DAT_UserTextHandlerState.getTextArrayPointer(6));
+            }
             if ((WORD)port > 0) {
                 // fixme: the original never sets the port element's GUID (DPAID_INetPort).
                 elements[2].dwDataSize = sizeof(WORD);

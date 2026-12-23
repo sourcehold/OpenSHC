@@ -16,3 +16,4 @@ src/OpenSHC/Game/GameStateStructures/migrateGameStateForMapVersion.cpp 34
 src/OpenSHC/Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp 12
 src/OpenSHC/UI/MenuItems/InGameMenu/HandleWallTerrainMouseDrag.cpp 113
 src/OpenSHC/Map/Buildings/UpdateStockpile.cpp 16
+src/OpenSHC/Synchrony/GameSynchronyState/setDPlaySessionNameValue.cpp 56

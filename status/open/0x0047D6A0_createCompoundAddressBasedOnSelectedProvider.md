@@ -1,11 +1,11 @@
 # createCompoundAddressBasedOnSelectedProvider (0x0047D6A0)
 
-- Score: **97.5%**
+- Score: **99.1%**
 - Source: `src/OpenSHC/Synchrony/GameSynchronyState/createCompoundAddressBasedOnSelectedProvider.cpp`
 
 ## Status line
 
-the original folds the modem name's test into the strlen's flags; the port and a parameter's /GS copy swap slots
+the original folds the modem name's test into the strlen's flags; the port and a parameter's /GS copy swap slots; vanishing tests found by the sweep, cmake/unit-padding.txt gives setDPlaySessionNameValue.cpp 56 symbols to keep the functions behind it (99.1)
 
 ## Reproduce
 
