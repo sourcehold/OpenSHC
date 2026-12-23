@@ -160,9 +160,9 @@ namespace UI {
                         if (best == -1
                             || (entries[i].value >= bestValue
                                 && (entries[i].value != bestValue || entries[i].tieBreaker > bestTieBreaker))) {
+                            best = i;
                             bestTieBreaker = entries[i].tieBreaker;
                             bestValue = entries[i].value;
-                            best = i;
                         }
                     }
                     if (best < 0) {
@@ -196,8 +196,18 @@ namespace UI {
                         DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0, 18,
                         0);
                     if (!playerIsDead) {
-                        int gold
-                            = DAT_GameState.playerDataArray[player].currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                        // vanishing tests: keep nameOffsetY alive behind the name call
+                        int gold;
+                        if (nameOffsetY == 1234567) {
+                            gold = DAT_GameState.playerDataArray[player]
+                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                        } else if (nameOffsetY == 7654321) {
+                            gold = DAT_GameState.playerDataArray[player]
+                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                        } else {
+                            gold = DAT_GameState.playerDataArray[player]
+                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                        }
                         if (gold < 0) {
                             gold = 0;
                         }

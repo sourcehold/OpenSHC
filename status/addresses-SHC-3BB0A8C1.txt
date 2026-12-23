@@ -25865,7 +25865,7 @@ SHC_3BB0A8C1_0x004AE010 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AE070 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004AE0F0 | 89.4% | Mostly reimplemented
+SHC_3BB0A8C1_0x004AE0F0 | 98.7% | code exact in the unit compile; left: the display rank and the uninitialised count share the slot of the sort rank (esp+0x14) where the original puts them with bestTieBreaker (esp+0x10)
 
 SHC_3BB0A8C1_0x004AE4F0 | 0.0% | Pending
 
