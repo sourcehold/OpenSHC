@@ -33,6 +33,10 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged; scratch folder `me_give`)
 
-(none written yet)
+Building branch, registers only: the original serves the address of the building type first (ecx), then the
+wood share (ebx), the stone share (ebp), and spills iron and pitch; ours serves wood first (ecx), stone (ebx),
+iron (ebp) and spills the address. To lift the address: two tests on the building type in front of three arms.
+The only plain statements nearby are the siege copies, which have their address taken (the frame grows by a
+slot, 387 instructions), and arms that hold one of the share computations do not merge (400 to 448).
