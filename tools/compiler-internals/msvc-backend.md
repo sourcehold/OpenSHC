@@ -5027,3 +5027,16 @@ same instructions, the stores are merged late, and the `lea` is the original's. 
 (`-=`, `= x - 20`, `+= -20`), an `else` around it, three identical arms and one variable for both moat blocks
 change nothing.
 
+## A zero store per iteration becomes stores in front of the loop, behind the loop's own initialisations (RenderGreatestLordScreen 0x004D5810)
+
+99.9 -> 100. The original's preheader read `mov eax, 1; mov edx, <matrix row>; eight zero stores; loop`. Any
+zeroing written in front of the loop (`memset`, eight assignments, a loop of its own, three identical arms
+around it) comes out in front of the strength-reduced row pointer: that pointer's initialisation is appended
+to the end of the block in front of the loop, and the scheduler keeps IL order between instructions of equal
+priority (`sched_probe.py --all` shows the block). `points[player] = 0;` inside the loop body gives the
+original's order: with a constant trip count the compiler takes the store out of the loop as one store per
+element and appends them behind the initialisations already there. A `memset` inside the loop stays inside.
+
+Signature: N constant stores to consecutive array elements directly in front of a loop with N iterations and
+behind the loop's pointer / counter initialisations. Write the store in the loop.
+

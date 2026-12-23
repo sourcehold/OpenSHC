@@ -35577,7 +35577,7 @@ SHC_3BB0A8C1_0x004D55D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D5780 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D5810 | 99.9% | The group text calls go through an inline helper (its parameters are coloured as named values, as in the original); the icon offsets are written at each use; left: in the first loop's preheader the matrix row pointer is loaded after the eight zero stores (original: before them)
+SHC_3BB0A8C1_0x004D5810 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D5990 | 0.0% | Pending
 

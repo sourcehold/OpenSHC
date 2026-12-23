@@ -42,12 +42,11 @@ namespace UI {
         // A group text, fetched and drawn. As a function of its own (inlined), its coordinates are values of
         // their own: the original reads them before it pushes the constant arguments, and keeps them in registers
         // across the resolution test.
-        static inline void renderGroupText(eTextSections section, int index, int x, int y, int alignment,
+        inline static void renderGroupText(eTextSections section, int index, int x, int y, int alignment,
             unsigned int color, int fontSize, BOOL keepOffsetX, int blendStrength)
         {
-            DAT_TextManagerObject.renderTextToScreen(
-                DAT_TextManagerObject.getTextStringInGroupAtOffset(section, index), x, y, alignment, color, fontSize,
-                keepOffsetX, blendStrength);
+            DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(section, index),
+                x, y, alignment, color, fontSize, keepOffsetX, blendStrength);
         }
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004D5810
@@ -75,12 +74,10 @@ namespace UI {
             }
             int y = DAT_MenuHandlerState.y;
 
-            // slots 1-8 (slot 0 is unused); cleared in a loop, the zero would hold a callee-saved register from here to
-            // the star loop and move the frame's pushes up to the top. The counter is set first: the zero then takes
-            // ecx, as in the original (the other way round it takes eax)
-            player = 1;
-            memset(&points[1], 0, sizeof(points) - sizeof(points[0]));
-            for (; player < countof(DAT_GameSynchronyState.finalResults.finalKillMatrix); ++player) {
+            // slots 1-8 (slot 0 is unused). The points are cleared inside the loop: the compiler turns that into
+            // eight stores in front of the loop, behind the loop's row pointer, as in the original
+            for (player = 1; player < countof(DAT_GameSynchronyState.finalResults.finalKillMatrix); ++player) {
+                points[player] = 0;
                 int killCount = 0;
                 for (int victim = 1; victim < countof(DAT_GameSynchronyState.finalResults.finalKillMatrix[0]);
                     ++victim) {
@@ -384,8 +381,7 @@ namespace UI {
                     int iconX = x;
                     DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     if (DAT_GameState.mapAndTime.playerIsAlive[player] != 0) {
-                        DAT_TextureRenderCoreObject.renderGM(
-                            OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 139, x, y - 20);
+                        DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 139, x, y - 20);
                         iconX = x + 22;
                     }
                     for (int star = 0; star < stars[player]; ++star) {
@@ -405,9 +401,8 @@ namespace UI {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, iconX + 14, y - 23);
                         renderGroupText(OpenSHC::DE::SHCDE::TEXT_MONTHS,
-                            DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] % 12,
-                            iconX + 28, y - 18, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
-                            FALSE, 0);
+                            DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] % 12, iconX + 28,
+                            y - 18, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
                         iconX += 32;
                         DAT_TextManagerObject.renderNumberToScreenWithBlend(
                             DAT_GameSynchronyState.finalResults.finalDateOfDeathInMonths[player] / 12, iconX, y - 18,
@@ -500,8 +495,7 @@ namespace UI {
                             OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameSynchronyState.finalResults.tail.tail1.monthEnd),
                         DAT_GameSynchronyState.finalResults.tail.tail1.yearEnd);
                     if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
-                        renderGroupText(
-                            (eTextSections)DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][0],
+                        renderGroupText((eTextSections)DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][0],
                             DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][1],
                             DAT_MenuHandlerState.x + 457, DAT_MenuHandlerState.y + 545, OpenSHC::Text::TTA_CENTER,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
@@ -509,8 +503,7 @@ namespace UI {
                             DAT_MenuHandlerState.y + 575, OpenSHC::Text::TTA_CENTER,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                     } else {
-                        renderGroupText(
-                            (eTextSections)DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][0],
+                        renderGroupText((eTextSections)DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][0],
                             DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][1],
                             DAT_MenuHandlerState.x + 412, DAT_MenuHandlerState.y + 602, OpenSHC::Text::TTA_CENTER,
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
@@ -519,17 +512,15 @@ namespace UI {
                             OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                     }
                 } else if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
-                    renderGroupText(
-                        (eTextSections)DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][0],
-                        DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][1],
-                        DAT_MenuHandlerState.x + 457, DAT_MenuHandlerState.y + 560, OpenSHC::Text::TTA_CENTER,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                    renderGroupText((eTextSections)DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][0],
+                        DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][1], DAT_MenuHandlerState.x + 457,
+                        DAT_MenuHandlerState.y + 560, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF,
+                        17, FALSE, 0);
                 } else {
-                    renderGroupText(
-                        (eTextSections)DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][0],
-                        DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][1],
-                        DAT_MenuHandlerState.x + 412, DAT_MenuHandlerState.y + 617, OpenSHC::Text::TTA_CENTER,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                    renderGroupText((eTextSections)DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][0],
+                        DAT_MissionDefinedData.GreatestLordTextEntries[DAT_00eb9af8][1], DAT_MenuHandlerState.x + 412,
+                        DAT_MenuHandlerState.y + 617, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF,
+                        17, FALSE, 0);
                 }
             }
             DAT_00eb9af8 = DAT_FinalResultsOrderByColumn;
@@ -549,28 +540,28 @@ namespace UI {
             int boxRight;
             if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                 // "Extreme Score"
-                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 27,
-                    DAT_MenuHandlerState.x + 50, DAT_MenuHandlerState.y + 553, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 27, DAT_MenuHandlerState.x + 50,
+                    DAT_MenuHandlerState.y + 553, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
+                    FALSE, 0);
                 DAT_TextManagerObject.renderTextToScreen(scoreText, DAT_MenuHandlerState.x + 50,
                     DAT_MenuHandlerState.y + 553, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                     TRUE, 0);
                 // "Save File"
-                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 28,
-                    DAT_MenuHandlerState.x + 50, DAT_MenuHandlerState.y + 553, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
+                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 28, DAT_MenuHandlerState.x + 50,
+                    DAT_MenuHandlerState.y + 553, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
+                    TRUE, 0);
                 DAT_TextManagerObject.renderTextToScreen(saveText, DAT_MenuHandlerState.x + 50,
                     DAT_MenuHandlerState.y + 553, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                     TRUE, 0);
                 boxRight = DAT_TextManagerObject.currentXOffset + 50 + DAT_MenuHandlerState.x;
                 // "To submit this score, visit"
-                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 29,
-                    DAT_MenuHandlerState.x + 50, DAT_MenuHandlerState.y + 575, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 29, DAT_MenuHandlerState.x + 50,
+                    DAT_MenuHandlerState.y + 575, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
+                    FALSE, 0);
                 // "www.fireflyworlds.com"
-                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 30,
-                    DAT_MenuHandlerState.x + 56, DAT_MenuHandlerState.y + 575, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
+                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 30, DAT_MenuHandlerState.x + 56,
+                    DAT_MenuHandlerState.y + 575, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_FFFFFF, 18,
+                    TRUE, 0);
                 if (DAT_TextManagerObject.currentXOffset + 56 + DAT_MenuHandlerState.x > boxRight) {
                     boxRight = DAT_TextManagerObject.currentXOffset + 56 + DAT_MenuHandlerState.x;
                 }
@@ -580,28 +571,28 @@ namespace UI {
                     boxRight + 20, DAT_MenuHandlerState.y + 595, COL_WHITE.shortValue);
             } else {
                 // "Extreme Score"
-                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 27,
-                    DAT_MenuHandlerState.x - 42, DAT_MenuHandlerState.y + 610, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 27, DAT_MenuHandlerState.x - 42,
+                    DAT_MenuHandlerState.y + 610, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
+                    FALSE, 0);
                 DAT_TextManagerObject.renderTextToScreen(scoreText, DAT_MenuHandlerState.x - 42,
                     DAT_MenuHandlerState.y + 610, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                     TRUE, 0);
                 // "Save File"
-                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 28,
-                    DAT_MenuHandlerState.x - 42, DAT_MenuHandlerState.y + 610, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
+                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 28, DAT_MenuHandlerState.x - 42,
+                    DAT_MenuHandlerState.y + 610, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
+                    TRUE, 0);
                 DAT_TextManagerObject.renderTextToScreen(saveText, DAT_MenuHandlerState.x - 42,
                     DAT_MenuHandlerState.y + 610, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
                     TRUE, 0);
                 boxRight = DAT_TextManagerObject.currentXOffset - 42 + DAT_MenuHandlerState.x;
                 // "To submit this score, visit"
-                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 29,
-                    DAT_MenuHandlerState.x - 42, DAT_MenuHandlerState.y + 632, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 29, DAT_MenuHandlerState.x - 42,
+                    DAT_MenuHandlerState.y + 632, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
+                    FALSE, 0);
                 // "www.fireflyworlds.com"
-                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 30,
-                    DAT_MenuHandlerState.x - 36, DAT_MenuHandlerState.y + 632, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
+                renderGroupText(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 30, DAT_MenuHandlerState.x - 36,
+                    DAT_MenuHandlerState.y + 632, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_FFFFFF, 18,
+                    TRUE, 0);
                 if (DAT_TextManagerObject.currentXOffset - 36 + DAT_MenuHandlerState.x > boxRight) {
                     boxRight = DAT_TextManagerObject.currentXOffset - 36 + DAT_MenuHandlerState.x;
                 }
