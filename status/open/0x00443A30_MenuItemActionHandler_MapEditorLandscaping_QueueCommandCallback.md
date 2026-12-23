@@ -24,6 +24,26 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged; scratch folder `me_queue`)
 
-(none written yet)
+**Order of the four loads at the click test.** Original: `cmp [leftClickStart], ebx; mov ebp, [snap];
+mov ebx, [orientation]; mov esi, [mouseTileY]; mov edi, [mouseTileX]; je`. Ours: ebp, esi, edi, ebx.
+
+- `sched_probe.py --all`: our IL is snap, Y, X, `cmp`, orientation; the scheduler only moves the `cmp` to the
+  front (higher priority), the rest keeps IL order. The original's IL therefore has the orientation load in front
+  of the Y and X loads, and all three behind the `cmp` (the `cmp` reads ebx as the zero register, the
+  orientation is loaded into ebx).
+- `tuple_dump.py --at final,preencode`: reads written in both arms are still in the arms at `final` and are
+  hoisted between `final` and `preencode`. Each hoisted load goes above the `cmp` when it does not depend on it,
+  otherwise between `cmp` and `je`. So with all four reads in both arms (any order) the result is again ebp,
+  esi, edi above the `cmp` and ebx below it: same order as now.
+- All four reads in front of the test (snap, orientation, Y, X): the order is the original's, but the `cmp`
+  comes after the orientation load in IL and is `cmp [mem], 0` (one byte longer; the zero register is gone).
+  Evaluating the test into a `bool` / `BOOLEnum` in front of the reads puts the `cmp` first in the listing but it
+  stays `cmp [mem], 0`.
+- Y and X in the arms with snap in front changes the allocation (snap leaves ebp, 512 instructions).
+
+Open question: what keeps the Y and X loads behind the `cmp` in the original (in ours a hoisted load only stays
+there when the `cmp` reads its register).
+
+Not looked at in this pass: the logic layer index in eax (ours edx) and the big rocks' `lea` operand order.
