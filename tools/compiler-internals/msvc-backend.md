@@ -5187,3 +5187,11 @@ that offset in three identical arms (two tests on `pressed` that fall away) give
 references, it is served before the ID, and every register behind it follows: 97.4 -> 100. Arms around
 the later store that also uses the offset did not move it; arms around the statement that defines the
 candidate did.
+
+A second case of the same lever, predictUnitInterceptPosition (0x00521500): the tribe ID (key 44) took edx
+in round one and the target speed (key 28) failed the round and ended in esi; the original has the speed
+in edx and the tribe ID in esi. `targetFactor = targetSpeed > 1 ? targetSpeed : 1;` in three identical
+arms raises the speed above the tribe ID: 88.3 -> 100. The variable the vanishing tests read matters: it has
+to be in a register already and unrelated to the values being ordered (`(int)unitCurrentY`, held in edi).
+Tests on `this`, on a parameter still in its stack slot or on the values themselves left one compare behind
+or moved other registers. Sweep the test variable as well as the statement.
