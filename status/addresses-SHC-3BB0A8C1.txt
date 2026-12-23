@@ -36887,7 +36887,7 @@ SHC_3BB0A8C1_0x004E5DD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E5E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E5ED0 | 96.1% | isZoomedOutUnk is read into a local at the top and re-read after the height call (the original carries it in ecx across the probe loop's back edge); remaining: the original re-reads the field before the loop where our top local is spilled to the stack (a second read is merged by CSE, and the alias/fresh-local forms that avoid the merge move the zero register from edx to edi), plus an eax/ecx swap in the neighbour-direction index (local, operand-order and row-local forms compile identically)
+SHC_3BB0A8C1_0x004E5ED0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E6308 | 0.0% | Pending
 
