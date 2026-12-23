@@ -24,6 +24,16 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Exception handler address (2026-12-23)
 
-(none written yet)
+The only difference left is `push <handler>`. reccmp names no handler in either image: `find_funcinfo`
+(sourcehold/reccmp, `analysis/funcinfo.py`) looks for the VC6 FuncInfo magic 0x19930520 only (ours is
+0x19930522), and the handler of a function with a guarded buffer starts with the security cookie check
+in front of the `mov eax, <funcinfo>; jmp ___CxxFrameHandler` that `find_eh_handlers` looks for. A source
+change cannot fix this.
+
+Fix prepared, not pushed: branch `fix/eh-handler-cookie-check` (fe0522a7) in the local checkout
+`C:\Users\FGOOTJE\reccmp`. Scored with it (`PYTHONPATH` set to the checkout): takeScreenshot 99.7 -> 100,
+loadOrSaveGame 99.5 -> 100, discoverMapFiles 95.6 -> 95.9, paths_getSavesPath and
+paths_getDocumentsMapsFolderString 98.8 -> 100, nothing lower. The status lines keep the pinned reccmp's
+figures until the venv is upgraded.
