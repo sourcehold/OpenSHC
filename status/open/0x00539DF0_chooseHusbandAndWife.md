@@ -24,6 +24,10 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged; scratch folder `me_wed`)
 
-(none written yet)
+Read as colouring: the original's unit type between the zero test and the switch is a value that got no
+register (it tests the field in memory and loads it again), while the global of the last husband is held in
+ebx across the scan; ours gives the type ecx and compares the global in memory. To take the type's register
+away its key has to drop: three copies of the two-global `continue` test behind vanishing tests, as extra
+blocks the type has to cross, do not merge (128 to 132 instructions against 117).

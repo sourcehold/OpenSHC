@@ -24,6 +24,13 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23; scratch folder `me_setup`)
 
-(none written yet)
+93.0 -> 93.3: the fourth dog's ID is assigned to the `variationIndex` parameter; the original spills it into
+that parameter's home, the first three dogs into another slot.
+
+Open: the original stores the dog's ID in front of its UID (`unitRefID`, `unitRefUID`) with the UID copy in ecx;
+in that order ours gives the copy eax, so the ID has to stay alive behind the store, and nothing but `break`
+follows it. The outpost case sits behind the `ret` in the original: reached through a `goto` to a block
+written behind the return it is laid out inline all the same; with its own copy of the tail the function
+shrinks to 605 instructions.
