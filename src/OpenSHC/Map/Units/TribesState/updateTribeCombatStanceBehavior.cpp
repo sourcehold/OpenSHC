@@ -252,41 +252,38 @@ updateCounters:
           `cmp ax, 0x3c; jl` skips the whole arm.
          */
         if (*counter >= TCST_AGGRESSIVE_CHECK_TICKS) {
-          short const tribeSize = this->tribes[tribeID].size;
           this->tribes[tribeID].aggressiveStanceCounter = 0;
           // a tribe with an idle melee unit does not look for a building
           BOOLEnum idleMelee = FALSE;
-          if (tribeSize > 0) {
-            index = 0;
-            do {
-              unitID2 = this->getUnitIDForIndexInTribe(tribeID, index);
-              index++;
-              if (DAT_UnitsState.units[unitID2].logicalState ==
-                      Map::Units::ULS_NORMAL &&
-                  DAT_UnitsState.units[unitID2].dying == 0 &&
-                  DAT_UnitsState.units[unitID2].state.generic !=
-                      Map::Units::States::US_MELEE_ATTACK) {
-                switch (DAT_UnitsState.units[unitID2].unitType) {
-                case Map::Units::UT_TUNNELER:
-                case Map::Units::UT_E_SPEAR:
-                case Map::Units::UT_E_PIKE:
-                case Map::Units::UT_E_MACE:
-                case Map::Units::UT_E_SWORD:
-                case Map::Units::UT_E_KNIGHT:
-                case Map::Units::UT_E_MONK:
-                case Map::Units::UT_S_BATTERINGRAM:
-                case Map::Units::UT_A_SLAVE:
-                case Map::Units::UT_A_ASSASSIN:
-                case Map::Units::UT_A_SWORDSMAN:
-                  if (DAT_UnitsState.units[unitID2].SA == 0) {
-                    idleMelee = TRUE;
-                  }
+          index = 0;
+          while (index < this->tribes[tribeID].size) {
+            unitID2 = this->getUnitIDForIndexInTribe(tribeID, index);
+            index++;
+            if (DAT_UnitsState.units[unitID2].logicalState ==
+                    Map::Units::ULS_NORMAL &&
+                DAT_UnitsState.units[unitID2].dying == 0 &&
+                DAT_UnitsState.units[unitID2].state.generic !=
+                    Map::Units::States::US_MELEE_ATTACK) {
+              switch (DAT_UnitsState.units[unitID2].unitType) {
+              case Map::Units::UT_TUNNELER:
+              case Map::Units::UT_E_SPEAR:
+              case Map::Units::UT_E_PIKE:
+              case Map::Units::UT_E_MACE:
+              case Map::Units::UT_E_SWORD:
+              case Map::Units::UT_E_KNIGHT:
+              case Map::Units::UT_E_MONK:
+              case Map::Units::UT_S_BATTERINGRAM:
+              case Map::Units::UT_A_SLAVE:
+              case Map::Units::UT_A_ASSASSIN:
+              case Map::Units::UT_A_SWORDSMAN:
+                if (DAT_UnitsState.units[unitID2].SA == 0) {
+                  idleMelee = TRUE;
                 }
               }
-              if (idleMelee) {
-                break;
-              }
-            } while (index < this->tribes[tribeID].size);
+            }
+            if (idleMelee) {
+              break;
+            }
           }
           if (!idleMelee) {
             DAT_PathFindingState.aggressiveStanceTargetBuildingAtRange(

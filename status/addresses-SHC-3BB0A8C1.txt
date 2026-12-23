@@ -48879,7 +48879,7 @@ SHC_3BB0A8C1_0x0052A640 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052A700 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052A7D0 | 99.3% | One instruction differs: the tribe size test in the aggressive check compares with the immediate 0 in the original and with the zero register (bx, the idle loop's index) in ours, one byte shorter; all else matches
+SHC_3BB0A8C1_0x0052A7D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052ACB4 | 0.0% | Pending
 
