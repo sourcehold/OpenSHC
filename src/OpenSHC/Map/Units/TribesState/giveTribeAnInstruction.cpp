@@ -856,7 +856,14 @@ namespace Map {
                 }
                 break;
             case Map::Units::UIT_LIGHT_PITCH:
-                this->tribes[tribeID].rallyMode = 0;
+                // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                if ((int)tribeID > 12345678) {
+                    this->tribes[tribeID].rallyMode = 0;
+                } else if ((int)tribeID > 87654321) {
+                    this->tribes[tribeID].rallyMode = 0;
+                } else {
+                    this->tribes[tribeID].rallyMode = 0;
+                }
                 _unitTribeIndex = 0;
                 if ((DAT_TileMapState.pitchDitches[id].uid == unitUID) && (0 < _tribeSize)) {
                     do {
