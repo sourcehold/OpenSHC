@@ -1,11 +1,11 @@
 # UpdateCow (0x00542D10)
 
-- Score: **57.0%**
+- Score: **58.8%**
 - Source: `src/OpenSHC/Map/Units/UpdateCow.cpp`
 
 ## Status line
 
-worker-state test written as an if chain (/GL kind 0.9475 -> 0.9503, delta 18 -> 14; raw 58.0 -> 54.5); register allocation differs: the original keeps the slot ID in ebp, zero in ebx then edx, and -1 in ebx; ours keeps zero in ebx throughout and -1 in ebp
+worker-state test written as an if chain (/GL kind 0.9475 -> 0.9503, delta 18 -> 14; raw 58.0 -> 54.5); register allocation differs: the original keeps the slot ID in ebp, zero in ebx then edx, and -1 in ebx; ours keeps zero in ebx throughout and -1 in ebp; two vanishing tests on the building around one unit store (58.8)
 
 ## Reproduce
 

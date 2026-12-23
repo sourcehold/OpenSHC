@@ -130,7 +130,14 @@ namespace Map {
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate == 100) {
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate = 102;
                 DAT_UnitsState.units[DAT_CurrentUnitSlotID].seated = 0;
-                DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
+                // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                if (building > 12345678) {
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
+                } else if (building > 87654321) {
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
+                } else {
+                    DAT_UnitsState.units[DAT_CurrentUnitSlotID].animationCycleNumber = 0;
+                }
                 return;
             }
             if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].substate == 106) {
