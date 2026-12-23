@@ -24,8 +24,7 @@ namespace Map {
             // building branch the type is read from the field at every use: the compiler keeps one value for the
             // five cost rows and reads the field again through its kept address for the siege call, as the original
             // does. The five shares are declared in the cost row's order, which is the order the original computes
-            // them in. What still differs there is the allocation: the original holds that address in ecx and
-            // spills the iron and pitch shares.
+            // them in.
             if (returnPercentage == 0) {
                 return;
             }
@@ -129,8 +128,16 @@ namespace Map {
                           .requiredGold
                     * percentage / 100;
                 // The siege mode adjusts copies, which the original stores before testing the mode
-                int siegeStone = stone;
-                int siegeGold = gold;
+                int siegeStone;
+                int siegeGold;
+                // match-driven: identical arms of an arbitrary test, so that wood outranks stone for a register
+                if (wood == 0) {
+                    siegeStone = stone;
+                    siegeGold = gold;
+                } else {
+                    siegeStone = stone;
+                    siegeGold = gold;
+                }
                 if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                     this->resourceGainForKillingPitAndPitchDitch(
                         (BuildingType)this->buildings[buildingIDORIfNegResourceType].buildingType, &siegeStone,
