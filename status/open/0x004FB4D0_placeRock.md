@@ -42,3 +42,21 @@ Added 2026-12-23: the orientation in a multi-defined local (three vanishing arms
 call block exactly but the second loop loses its rotation step again (8 rows). x assigned inside the argument
 list: unchanged. x read while half the height range is still in eax (range or half as a named value, x declared
 in between or in front of the height): 58 rows.
+
+## Full-width add (2026-12-23, source unchanged; scratch folder `rock`)
+
+Left: `add ebx, dword ptr [lowest]` in the original, `add bl, byte ptr [lowest]` in ours. The original
+uses ebx only as a byte afterwards (two `mov byte ptr [...], bl`), so the add was simply not narrowed.
+
+- `char` for the height, a `(short)` / `(ushort)` cast on the sum, `lowest + half`, `+ (uint)lowest`,
+  `height = half; height += lowest;`: all still narrow (same code).
+- An `int` height (also as a reuse of `index`, `highest` or `lowest`, or declared behind the orientation):
+  the add is full width, but `lowest` is then loaded into ecx once for the `sub` and the `add` (the original
+  reads its slot twice) and the slots of `lowest` and `highest` are exchanged (177 instructions, 0.935).
+  With the orientation read first (`o1`) the instruction count is right (176, 0.966) and only the call's
+  argument loads are in another order.
+- A memory home for `lowest` and / or `highest` through dead address-taking: worse (0.86 to 0.98).
+- The two min / max updates in the other order: worse.
+
+Next: find why the original does not give `lowest` a register for the two reads when the height is an int
+(the piece's weight; `slot_probe.py` on the `int` variant).

@@ -33,3 +33,12 @@ before touching the saved bytes. Read as a rotation the original has the upper h
 while edx (the 1) is busy. The upper half as a named local read in front of the slot write, and the two
 `memcpy` in the other order, are folded back to the same code. The cookie row in the unit diff (`esp + 0x34`)
 is the listing's `__$ArrayPad$` symbol, not a slot difference.
+
+## Restore order (2026-12-23, source unchanged; scratch folder `lm`)
+
+Six more orders of the lady flag, the fill loop, the slot write, the two halves of the saved fields and
+the full-ID store (second half first, second half in front of the slot write, in front of the loop, in
+front of the lady flag, both halves together before or behind the full-ID store): five give the current
+code byte for byte, the others are worse. The order of these stores is the scheduler's, not the
+statements'. In the original the second half is loaded into eax before the lady flag is stored and the
+slot ID goes to ecx.
