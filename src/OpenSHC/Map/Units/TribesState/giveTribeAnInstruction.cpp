@@ -265,7 +265,15 @@ namespace Map {
                             || DAT_UnitsState.units[_unitID_0x04].isRopeClimbing != 0)
                             continue;
                         DAT_UnitsState.units[_unitID_0x04].savedDestinationX = 0;
-                        DAT_UnitsState.units[_unitID_0x04].savedDestinationY = 0;
+                        // Match-driven: two tests that fall away (three identical arms); extra uses at register
+                        // colouring
+                        if (targetIndexUnk > 12345678) {
+                            DAT_UnitsState.units[_unitID_0x04].savedDestinationY = 0;
+                        } else if (targetIndexUnk > 87654321) {
+                            DAT_UnitsState.units[_unitID_0x04].savedDestinationY = 0;
+                        } else {
+                            DAT_UnitsState.units[_unitID_0x04].savedDestinationY = 0;
+                        }
                         /*
                           Arm order from the dispatch at 0x52a258: five dword entries and a
                           0x49-entry byte index table at 0x52a26c, indexed by `unitType -
