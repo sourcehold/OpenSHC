@@ -1,11 +1,11 @@
 # updateBuildingPreviewPosition (0x004E8430)
 
-- Score: **98.1%**
+- Score: **98.7%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/updateBuildingPreviewPosition.cpp`
 
 ## Status line
 
-one step in the scratch register rotation: the original loads the micro offsets into edx and eax, sets the three -1 locals through ecx and doubles the probe row in edx, ours use ecx and edx, eax and ecx; all else matches
+one step in the scratch register rotation: the original loads the micro offsets into edx and eax, reads the ruin's type through ecx and doubles the probe row in edx, ours use ecx and edx, eax and ecx; all else matches
 
 ## Reproduce
 

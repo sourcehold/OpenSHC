@@ -1,11 +1,11 @@
 # renderMap (0x004E8CF0)
 
-- Score: **55.9%**
+- Score: **80.0%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp`
 
 ## Status line
 
-kind 0.921/delta 44: entity overlay offsets and GM ID read as (short) at the popup render, building mouse-ray magenta test as != with the building ID stored first, tile and offsets read before the orientation chain, wall-cost number drawn with one renderNumberWithShadow per game-mode arm (MSVC hoists the common pushes), siege status overlays read cursorOverlayAnimationFrame into a local before the unit-type switch, entity loop batches after the switch on a render flag (the late tail merge keeps the batch copy of the latch, which then moves up), LT25 loop as a do/while with a continue, rock lookups as rocks[organism - 2000], compare constants as the original spells them (>= 16/511/127/255/10/80/51, <= 2400/160/0, >= 0), health bar drawn with one renderGM per arm (MSVC merges the calls), rotated linkage value tested >= 256, BuildingRenderSomeTypeArray tested >= 0, tree/rock and gate-height arms and the first magenta test in the original order; remaining: the original keeps mapOrientation in esi across the column body and merges the three rotateByteLeft calls, a zero held in edi for the whole function, the dairy/hunter 1/0 flag; the other three magenta tests and the refreshRelatedOne / local_2c arms stay as they are (flipping them grows delta); the COL_MAGENTA tests keep the (ushort) cast (a magenta with bit 15 set would otherwise never match); the header is exact up to the row loop (height range call in each zoom arm, the dead menu view load, in-place orientation offsets), one rotateByteLeft call reached from the three orientation arms, the organism pointer with a memory home, the cursor overlay as one switch; the marsh frame resets at >= 511 as in the original; vanishing tests found by the sweep (55.9)
+one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, plain terrain written once, the head of the second pass and its floater height as in the original; remaining, nearly all registers: this and the tile index have each other's registers from the column loop to the end of the unit loop; the entity loop keeps the draw position y in ebx where the original has the flat view flag; the second pass keeps the floater id on the stack where the original has it in edi, which moves the registers of its building part and floater loop, and has a second copy of the colour test; two swapped registers in the drag preview and cursor part
 
 ## Reproduce
 

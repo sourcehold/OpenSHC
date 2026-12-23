@@ -1,11 +1,11 @@
 # MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback (0x00443A30)
 
-- Score: **99.5%**
+- Score: **99.9%**
 - Source: `src/OpenSHC/UI/MenuItems/MapEditorLandscaping/MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback.cpp`
 
 ## Status line
 
-(99.5 since cmake/unit-padding.txt pads its unit by 38) rewritten from the listing; left: the orientation is loaded after the tile (second in the original), the logic layer index's register (eax in the original) and the big rocks' lea operand order
+rewritten from the listing; one difference left: at the click test the orientation is loaded last of the four values, second in the original
 
 ## Reproduce
 

@@ -1,12 +1,11 @@
 # LaunchSkirmishGame (0x00441270)
 
-- Score: **90.5%**
+- Score: **97.1%**
 - Source: `src/OpenSHC/UI/Actions/LaunchSkirmishGame.cpp`
-- Best raw score kept in `status/best-raw/0x00441270_LaunchSkirmishGame.cpp` (see its header and README.md there)
 
 ## Status line
 
-(counted: 90.2 since the start gold is read in front of the goods copy as in the original: 1121 instructions as the original (was 1122), delta 5 -> 4; the 90.5% source is kept in status/best-raw) Frame and size equal (5057 bytes, map file name buffer of 1008 bytes at the original's offset); no store is written in two arms any more. The trail type is tested through the global after it was saved, the points and the bar level are stored directly, the tile is a local and the flag height is written in both height arguments, the neutral keep's id is cleared right behind placeBuilding, and the saves, restores and settings are in the original's order. Left: which stack slot each saved array and five saved numbers get, 1 added as a register to the AI number (original: as an immediate) and the scratch register rotation behind it, two swapped stores in the neutral keep block, and the row addresses in the troop and gold loops (original: formed in place, source and destination registers the other way round)
+Frame and size equal (5057 bytes, map file name buffer of 1008 bytes at the original's offset); no store is written in two arms any more. The trail type is tested through the global after it was saved, the points and the bar level are stored directly, the tile is a local and the flag height is written in both height arguments, the neutral keep's id is cleared right behind placeBuilding, and the saves, restores and settings are in the original's order. The chosen positions are an array, which puts all saved arrays and numbers in the original's stack slots. Left: 1 added as a register to the AI number (original: as an immediate) and the scratch register rotation behind it, and the row addresses of StartGoods and StartingTroops, which are objects of their own in the original and members of RenderingDefinedData here
 
 ## Reproduce
 

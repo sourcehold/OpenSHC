@@ -1,11 +1,11 @@
 # renderGmOverlayBuilding (0x004E3980)
 
-- Score: **90.7%**
+- Score: **92.3%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderGmOverlayBuilding.cpp`
 
 ## Status line
 
-the armory slot loop starts its own counter, compares image3Slot from the left and sets the plain offsets first. Left: the health bar reloads buildingType before each of its compares where we keep it in a register, and the health image / 10 is computed before the offset switch; the armory sums add the height offset first where the original adds it last; the zero at the entry is in ebx instead of edx
+the armory adds the slot offsets first where the original adds them last, and its slot loop and orientation switch use other registers; the health bar keeps buildingType in a register where the original reads it again before five of the six compares
 
 ## Reproduce
 
