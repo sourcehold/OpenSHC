@@ -35,6 +35,11 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged; scratch folder `me_skm`)
 
-(none written yet)
+Registers only: the mission pointer and the constant 1 swap esi and edi. Round one in ours: the loop's `i + 1`
+(key 60) takes esi, the mission pointer (45) edi, the list pointer (44) ebp; the constant 1 gets esi in round
+three. The original has the mission pointer in esi and `i + 1` in edi, so it serves the mission pointer first.
+The three-arm lever goes the wrong way here: the mission pointer lives through the function and pays for the
+extra blocks (around the players read it drops to ebp; around the fairness or start-level stores the arms do
+not merge because each has a scratch temporary; tests on the pointer itself change the code).

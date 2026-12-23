@@ -4969,3 +4969,21 @@ This is the third use of the three identical arms (slot weight, colouring key, l
 refuses a register to a temporary although its holder looks dead (a load that does not reuse its base
 register, a copy in front of an in-place operation), try it first.
 
+## Limits of the three-arm levers (measured 2026-12-23)
+
+- **They favour short-lived candidates.** The arms are extra blocks. A candidate used in them gains references,
+  but every candidate that is live across them pays for crossing them, the used one included. A value that lives
+  a few blocks (the frame of UpdateKillingPit, the constant 1 of UpdateMaceman) rises; a value that lives through
+  the function falls (the mission pointer of SetupSkirmishMode went from edi to ebp, the variance of
+  sellExcessGoods from -4 to -8, both the wrong way). To move a long-lived candidate up, the short-lived one in
+  front of it has to come down, which the arms cannot do.
+- **The arm body must compile to the same registers in every arm.** A statement with one scratch temporary takes
+  eax, ecx, edx in the three arms and the arms do not merge (SetupSkirmishMode: nine instructions more). Use a
+  store from a register, a constant store, or a load into a named value.
+- **The test globals must be untouched by the function.** Fields the function has just assigned are folded
+  (tests stay or change the code). Arms with a call in them keep their tests.
+- More than three arms give more weight (five flipped the tribe and unit IDs of recruitHarrassingSiegeEngines)
+  but the load of the first test then stays behind as a dead instruction.
+- Spilled register values have no plain stores: the slot-weight use needs a variable that is stored in source
+  (budgetFloodFillOnCertainPathLayer, ParseCampaignMapHotspotBitmap: no gain).
+
