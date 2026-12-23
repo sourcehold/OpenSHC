@@ -4914,3 +4914,27 @@ initialisation stores at entry were in the other order; declaring the two locals
 Use with the side by side that keeps stack offsets (`--sbs -s`): rows that differ only in `[esp + N]` are this
 problem, and the pair of slots tells which two variables to compare in the probe's list.
 
+## Raising a colouring key without code: the three identical arms again (UpdateKillingPit 0x0041E650)
+
+52.9 -> 100. The function was instruction-exact with one permutation: the original holds DAT_CurrentBuildingID in
+edx and everything else in ecx, ours the reverse. "ecx is refused to the ID" turned out to be plain colouring
+order: a candidate takes the lowest register that no already-coloured overlapping candidate holds. Ours served
+the ID (key 42) before the animation frame (key 34), so the ID took ecx and the frame edx. In the original the
+frame is served first.
+
+The three identical arms behind two `cmp mem, imm` tests are counted at colouring time as well as at slot
+layout time: a statement that uses a register value, written three times, is three sets of references for that
+candidate. One place around `animationFrame = frame;` put the frame in front of the ID; the arms and tests are
+gone from the code.
+
+So for a function that is exact except for a permutation of registers:
+
+1. `color_probe.py` rounds: list who is served in which order with which legal set.
+2. Read the original's registers as that list in another order (lowest legal register first: eax, ecx, edx for
+   values that cross no call; esi, edi, ebx, ebp for the others).
+3. Raise the candidate that has to be served earlier: a statement that uses it, in three identical arms.
+
+Two smaller things in the same function: `cmp a, b` with the two registers the other way round is the source's
+operand order; and a `push` hoisted in front of a branch (head merge of two arms that both begin with it)
+disappeared with the `if` written the other way round (`>=` with the long arm inside).
+
