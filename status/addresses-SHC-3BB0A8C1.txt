@@ -37217,7 +37217,7 @@ SHC_3BB0A8C1_0x004E8429 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E842A | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004E8430 | 98.1% | one step in the scratch register rotation: the original loads the micro offsets into edx and eax, sets the three -1 locals through ecx and doubles the probe row in edx, ours use ecx and edx, eax and ecx; all else matches
+SHC_3BB0A8C1_0x004E8430 | 98.7% | one step in the scratch register rotation: the original loads the micro offsets into edx and eax, reads the ruin's type through ecx and doubles the probe row in edx, ours use ecx and edx, eax and ecx; all else matches
 
 SHC_3BB0A8C1_0x004E8BFC | 0.0% | Pending
 

@@ -188,18 +188,16 @@ namespace Rendering {
         this->viewportState.mouseMicroOffsetX = DAT_UnitPropertiesDefinedData.microPositionOffsets[subY * 8][subX];
         this->viewportState.mouseMicroOffsetY = DAT_UnitPropertiesDefinedData.microPositionOffsets[subY * 8][subX + 1];
         this->setupMouseTileXYFromFlatTile();
-
+        int const flatTile = this->viewportState.mouseFlatTile;
         int lastBuildingID = -1;
         int hoveredBuildingID = -1;
         int hoveredGateTile = -1;
-        short hoveredBuildingLayer = DAT_TileMapState.BuildingLayer[this->viewportState.mouseFlatTile];
+        short hoveredBuildingLayer = DAT_TileMapState.BuildingLayer[flatTile];
         if (hoveredBuildingLayer <= 0
-            && (DAT_TileMapState.LogicLayer[this->viewportState.mouseFlatTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
-                != 0) {
-            hoveredGateTile = this->viewportState.mouseFlatTile;
-        } else if (DAT_TileMapState.BuildingLayer[this->viewportState.mouseFlatTile] <= 0) {
-            this->viewportState.mouseRuinBuildingType
-                = DAT_TileMapState.BuildingWasLayer[this->viewportState.mouseFlatTile];
+            && (DAT_TileMapState.LogicLayer[flatTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
+            hoveredGateTile = flatTile;
+        } else if (DAT_TileMapState.BuildingLayer[flatTile] <= 0) {
+            this->viewportState.mouseRuinBuildingType = DAT_TileMapState.BuildingWasLayer[flatTile];
         }
 
         // back to the orientation's first index, for the probe below (again an if chain: a for loop loses the match)
