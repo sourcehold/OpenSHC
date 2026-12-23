@@ -167,3 +167,6 @@ and the two swap eax / edx through the whole function (75.7%). An extra vanishin
 (three identical arms around one of its assignments) either changes the arm it sits in or does not merge;
 the best placement (the `_offsetX = 0` of cases 2 / 6) leaves nine rows in the mangonel arm.
 
+Also tried (2026-12-23): the balancing sweep repeated one variant at a time gives the same numbers. Case 1
+falling into a y-only case 4 (`case 1: x = 0; case 4: y = 0; break;`, the original's byte layout) recolours
+the whole function (300 instructions against 309); two, three, five or six unit ID tests do not recover it.

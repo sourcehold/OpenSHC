@@ -27,3 +27,10 @@ Everything below the next line is hand-written and kept when this file is regene
 ## Findings
 
 (none written yet)
+
+## Findings (2026-12-23, source unchanged; scratch folder `me_chapel`)
+
+The original holds the husband's unit ID in edx and the three counters in esi; ours the reverse. Three
+identical arms around the husband type assignment move the husband ID to edx, but the wife's type then takes
+esi, the counters ecx, later calls take other scratch registers and three instructions go (340 against 343;
+unit ratio 0.86 against 0.92). Reading the wife's type first is marginally worse.
