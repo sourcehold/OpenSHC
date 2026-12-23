@@ -125,10 +125,12 @@ namespace Map {
                     _startHeight += DAT_BuildingsState.getBuildingHeightForBuildingID(
                         DAT_TileMapState.BuildingLayer[_startTile]);
                 }
-                int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                int _height = DAT_TileMapState.HeightLayer[_tile];
-                if ((DAT_TileMapState.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                    _height += DAT_BuildingsState.getBuildingHeightForBuildingID(DAT_TileMapState.BuildingLayer[_tile]);
+                int _height = DAT_TileMapState.HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];
+                if ((DAT_TileMapState.LogicLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]
+                        & L_KEEP_NON_MANOR_HOUSE)
+                    != 0) {
+                    _height += DAT_BuildingsState.getBuildingHeightForBuildingID(
+                        DAT_TileMapState.BuildingLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]);
                 }
                 int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
                 int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
@@ -154,11 +156,13 @@ namespace Map {
                         _startHeight += DAT_BuildingsState.getBuildingHeightForBuildingID(
                             DAT_TileMapState.BuildingLayer[_startTile]);
                     }
-                    int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                    int _height = DAT_TileMapState.HeightLayer[_tile];
-                    if ((DAT_TileMapState.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                        _height
-                            += DAT_BuildingsState.getBuildingHeightForBuildingID(DAT_TileMapState.BuildingLayer[_tile]);
+                    int _height
+                        = DAT_TileMapState.HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];
+                    if ((DAT_TileMapState.LogicLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]
+                            & L_KEEP_NON_MANOR_HOUSE)
+                        != 0) {
+                        _height += DAT_BuildingsState.getBuildingHeightForBuildingID(
+                            DAT_TileMapState.BuildingLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]);
                     }
                     int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
                     int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);

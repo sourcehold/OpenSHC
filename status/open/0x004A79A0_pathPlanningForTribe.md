@@ -27,3 +27,18 @@ Everything below the next line is hand-written and kept when this file is regene
 ## Findings
 
 (none written yet)
+
+## Ring loops (2026-12-24)
+
+In both ring loops the original computes `lea eax, [esi + idx*4 + tilesQueue]` and overwrites it at once with
+`mov eax, ecx` (a copy of the tile loaded into ecx for the height read): the address of the queue element is
+left behind by a later read of the same element that CSE turned into a copy. Writing
+`this->searchQueue.tilesQueue[this->searchQueue.readIndex]` at every use (no `_tile` local) gives exactly that
+(327 instructions, delta 8 -> 4); `int const& _tile` gives the lea but reloads through it.
+
+Still open:
+- the doubled start tile in its own slot (see the status line). A byte offset variable
+  (`*(short*)((char*)Layer + offset)`) with a dead address-taking gets its own slot but grows the frame by 4
+  and the `y` arms stop merging; a dead address-taking of `_startTile` alone changes nothing.
+- an extra `jmp` at the entry of both ring loops: ours loads the start tile into ecx in front of the loop and
+  jumps past the reload at the loop top; the original loads it inside the loop only.
