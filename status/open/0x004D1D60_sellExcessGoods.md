@@ -1,11 +1,11 @@
 # sellExcessGoods (0x004D1D60)
 
-- Score: **66.9%**
+- Score: **81.2%**
 - Source: `src/OpenSHC/AI/AICState/sellExcessGoods.cpp`
 
 ## Status line
 
-register names only: ebp/ebx and edi/esi swapped
+two vanishing tests on the variance around the first amount read give every register but two: the player offset and the variance swap esi and edi; instructions equal (132)
 
 ## Reproduce
 

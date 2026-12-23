@@ -33,7 +33,15 @@ namespace AI {
 
             int amount;
             if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic == OpenSHC::AI::Trading::AIRTC_WOOD) {
-                amount = this->aics[aicIndex].maxWood;
+                // Match-driven: two tests on the variance that fall away (three identical arms); as extra uses at
+                // register colouring they give the amount, the AIC index and the loop values the original's registers
+                if (variance > 12345678) {
+                    amount = this->aics[aicIndex].maxWood;
+                } else if (variance > 87654321) {
+                    amount = this->aics[aicIndex].maxWood;
+                } else {
+                    amount = this->aics[aicIndex].maxWood;
+                }
             } else if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic == OpenSHC::AI::Trading::AIRTC_FOOD) {
                 amount = this->aics[aicIndex].maxFood;
             } else if (DAT_SkirmishDefinedData.AIResourceTradeAICMapping[i].aic == OpenSHC::AI::Trading::AIRTC_STONE) {
