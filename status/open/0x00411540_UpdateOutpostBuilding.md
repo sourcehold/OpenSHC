@@ -5,7 +5,7 @@
 
 ## Status line
 
-two vanishing tests on the tribe ID around the first batch timer store and the army sum as armySize + pendingRecruitCount: every instruction is the original's; left: one jge lands on another copy of the same block. The 16 typedefs at the end of the file keep the symbol count where UpdateCatapultBuilding and UpdateFireBallistaBuilding (later in the unit) stay at 100
+two vanishing tests on the tribe ID around the first batch timer store and the army sum as armySize + pendingRecruitCount: every instruction is the original's; left: one jge lands on another copy of the same block. cmake/unit-padding.txt gives the next unit member (UpdateStockpile.cpp) 16 symbols, which keeps the symbol count where UpdateCatapultBuilding and UpdateFireBallistaBuilding (later in the unit) stay at 100
 
 ## Reproduce
 

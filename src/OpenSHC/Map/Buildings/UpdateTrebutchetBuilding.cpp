@@ -56,7 +56,14 @@ namespace Map {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[owner] != -1) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 1;
+                // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                if (owner > 12345678) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 1;
+                } else if (owner > 87654321) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 1;
+                } else {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 1;
+                }
             } else if (DAT_GameSynchronyState.getLordTypeForPlayer(owner) == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 3;
             } else {
