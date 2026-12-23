@@ -7,6 +7,7 @@
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -41,9 +42,7 @@ namespace Rendering {
     {
         // declared ahead of their first assignment: folding them in changes the code (each one measured)
         short activeTicks;
-        short maxHealth;
         BuildingTypeShort buildingType;
-        uint buildingSize;
         int image;
         int frame;
         GmID overlayGmID;
@@ -56,20 +55,20 @@ namespace Rendering {
         int image3Slot;
         int flagSlot;
 
-        DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[tileIndex].renderColorPlayerID;
         mineOffsetXOrImage9Slot = 0;
         mineOffsetYOrOverlaySlot = 0;
+        DAT_RenderedUnitOwner = DAT_BuildingsState.buildings[tileIndex].renderColorPlayerID;
         if (DAT_BuildingsState.buildings[tileIndex].displayOwnerFlag != 0) {
             activeTicks = DAT_BuildingsState.buildings[tileIndex].tickRelatedVisuallyActiveIndicator;
             if (activeTicks <= 0) {
-                frame = 0;
+                frame = 32;
             } else if (activeTicks >= 5) {
-                frame = 0;
+                frame = 32;
             } else {
                 frame = 32 - activeTicks * 32 / 5;
-                if (frame == 32) {
-                    frame = 0;
-                }
+            }
+            if (frame == 32) {
+                frame = 0;
             }
             buildingType = DAT_BuildingsState.buildings[tileIndex].buildingType;
             if (buildingType == OpenSHC::Map::Buildings::BT_CAMPGROUND) {
@@ -98,9 +97,9 @@ namespace Rendering {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, frame, xUnk - 39, yUnk - 103);
                     }
-                    DAT_GmImageAddressToBeRendered = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1;
                     DAT_RenderedUnitOwner = 0;
                     DAT_CurrentlyRenderedSpriteID = OpenSHC::IO::Graphics::GID_ANIM_WOODCUTTER;
+                    DAT_GmImageAddressToBeRendered = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1;
                     if (DAT_GmImageAddressToBeRendered != 0) {
                         DAT_TextureRenderCoreObject.renderUnitAnimation(xUnk - 35, yUnk - 57,
                             DAT_GMImageHeaders.imh[DAT_GmImageAddressToBeRendered].width,
@@ -1160,71 +1159,76 @@ namespace Rendering {
             }
         }
         int barXOffset = 0;
-        frame = DAT_BuildingDefinedData.BuildingHeights[DAT_BuildingsState.buildings[tileIndex].buildingType];
         int barYOffset = 0;
-        if (frame == 0) {
-            buildingSize = DAT_BuildingsState.buildings[tileIndex].widthOrHeight;
+        int const buildingHeight
+            = DAT_BuildingDefinedData.BuildingHeights[DAT_BuildingsState.buildings[tileIndex].buildingType];
+        if (buildingHeight == 0) {
+            uint const buildingSize = DAT_BuildingsState.buildings[tileIndex].widthOrHeight;
             barXOffset = buildingSize << 5;
             barYOffset = buildingSize << 4;
         }
-        if ((((DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU)
-                 && (tileIndex == DAT_BuildingsState.menuSelectedBuildingID))
-                || ((tileIndex == DAT_BuildingsState.selectedBuildingID
-                    && (DAT_BuildingsState.selectedBuildingUID == DAT_BuildingsState.buildings[tileIndex].uid))))
-            && (maxHealth = DAT_BuildingsState.buildings[tileIndex].maxHealth,
-                maxHealth != 0
-                    && (DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_MANORHOUSE))
-            && DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_STONEKEEP
-            && DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_STRONGHOLD
-            && DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_KEEPFOUR
-            && DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_KEEPFIVE
-            && DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_CAMPGROUND) {
-            int const healthPercent = DAT_DirectionAlgorithmState.computeHealthPercentage(
-                DAT_BuildingsState.buildings[tileIndex].currentHealth, maxHealth);
-            switch (DAT_BuildingsState.buildings[tileIndex].buildingType) {
-            case OpenSHC::Map::Buildings::BT_TOWER2:
-                barYOffset += 80;
-                break;
-            case OpenSHC::Map::Buildings::BT_TOWER3:
-            case OpenSHC::Map::Buildings::BT_TOWER4:
-                barYOffset += 90;
-                break;
-            case OpenSHC::Map::Buildings::BT_TOWER5:
-                barYOffset += 100;
-                break;
-            case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
-                barYOffset += 30;
-                break;
-            case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
-                barYOffset += 20;
-                break;
-            case OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED:
-                barYOffset -= 30;
-                break;
-            }
-            int const healthImage = healthPercent / 10;
-            if (healthImage >= 0 && healthImage <= 10) {
-                buildingType = DAT_BuildingsState.buildings[tileIndex].buildingType;
-                if ((buildingType == OpenSHC::Map::Buildings::BT_GRANARY)
-                    || (buildingType == OpenSHC::Map::Buildings::BT_ARMORY)) {
-                    int healthSlot;
-                    for (healthSlot = 0; healthSlot < 16; healthSlot++) {
-                        if (DAT_BuildingsState.buildings[tileIndex].tileRefs[healthSlot] == param_4) {
-                            break;
+        if (((DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU)
+                && (tileIndex == DAT_BuildingsState.menuSelectedBuildingID))
+            || ((tileIndex == DAT_BuildingsState.selectedBuildingID)
+                && (DAT_BuildingsState.selectedBuildingUID == DAT_BuildingsState.buildings[tileIndex].uid))) {
+            short const maxHealth = DAT_BuildingsState.buildings[tileIndex].maxHealth;
+            if (maxHealth != 0) {
+                BuildingTypeShort const healthBarType = DAT_BuildingsState.buildings[tileIndex].buildingType;
+                if (healthBarType != OpenSHC::Map::Buildings::BT_MANORHOUSE
+                    && healthBarType != OpenSHC::Map::Buildings::BT_STONEKEEP
+                    && healthBarType != OpenSHC::Map::Buildings::BT_STRONGHOLD
+                    && healthBarType != OpenSHC::Map::Buildings::BT_KEEPFOUR
+                    && healthBarType != OpenSHC::Map::Buildings::BT_KEEPFIVE
+                    && healthBarType != OpenSHC::Map::Buildings::BT_CAMPGROUND) {
+                    int const healthImage = DAT_DirectionAlgorithmState.computeHealthPercentage(
+                                                DAT_BuildingsState.buildings[tileIndex].currentHealth, maxHealth)
+                        / 10;
+                    switch (DAT_BuildingsState.buildings[tileIndex].buildingType) {
+                    case OpenSHC::Map::Buildings::BT_TOWER2:
+                        barYOffset += 80;
+                        break;
+                    case OpenSHC::Map::Buildings::BT_TOWER3:
+                    case OpenSHC::Map::Buildings::BT_TOWER4:
+                        barYOffset += 90;
+                        break;
+                    case OpenSHC::Map::Buildings::BT_TOWER5:
+                        barYOffset += 100;
+                        break;
+                    case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
+                        barYOffset += 30;
+                        break;
+                    case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
+                        barYOffset += 20;
+                        break;
+                    case OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED:
+                        barYOffset -= 30;
+                        break;
+                    }
+                    if (healthImage >= 0 && healthImage <= 10) {
+                        if ((healthBarType == OpenSHC::Map::Buildings::BT_GRANARY)
+                            || (healthBarType == OpenSHC::Map::Buildings::BT_ARMORY)) {
+                            int healthSlot;
+                            for (healthSlot = 0; healthSlot < 16; ++healthSlot) {
+                                if (DAT_BuildingsState.buildings[tileIndex].tileRefs[healthSlot] == param_4) {
+                                    break;
+                                }
+                            }
+                            if (((DAT_TileMapState.mapOrientation == OpenSHC::Map::Enums::MO_NORTH)
+                                    && (healthSlot == 15))
+                                || ((DAT_TileMapState.mapOrientation == OpenSHC::Map::Enums::MO_EAST)
+                                    && (healthSlot == 12))
+                                || ((DAT_TileMapState.mapOrientation == OpenSHC::Map::Enums::MO_SOUTH)
+                                    && (healthSlot == 0))
+                                || ((DAT_TileMapState.mapOrientation == OpenSHC::Map::Enums::MO_WEST)
+                                    && (healthSlot == 3))) {
+                                DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_FLOATS, healthImage + 17,
+                                    xUnk + 4, yUnk - buildingHeight - barYOffset - 12);
+                            }
+                        } else {
+                            DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_FLOATS, healthImage + 17,
+                                xUnk + 4, yUnk - buildingHeight - barYOffset - 12);
                         }
                     }
-                    if (((DAT_TileMapState.mapOrientation == 0) && (healthSlot == 15))
-                        || ((DAT_TileMapState.mapOrientation == 2) && (healthSlot == 12))
-                        || ((DAT_TileMapState.mapOrientation == 4) && (healthSlot == 0))
-                        || ((DAT_TileMapState.mapOrientation == 6) && (healthSlot == 3))) {
-                        frame = (yUnk - frame) - barYOffset;
-                        DAT_TextureRenderCoreObject.renderGM(
-                            OpenSHC::DE::SHCDE::GM_FLOATS, healthImage + 17, xUnk + 4, frame - 12);
-                    }
-                } else {
-                    frame = (yUnk - frame) - barYOffset;
-                    DAT_TextureRenderCoreObject.renderGM(
-                        OpenSHC::DE::SHCDE::GM_FLOATS, healthImage + 17, xUnk + 4, frame - 12);
                 }
             }
         }
