@@ -42,6 +42,10 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00504F10
     void TileMapState::setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, MappersEnumShort command, int size)
     {
+        // shared by the sections below: own ones per block change the registers of the whole function
+        int tile;
+        int j;
+        int keepIndex;
         int keepSpriteVariant = 0;
         int i = 0;
         int const originX = x;
@@ -64,24 +68,28 @@ namespace Map {
                     this->getBuildingSizeIndexMappingData(i, size);
                     int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile
                         + this->buildingX + originX;
-                    if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE)) == 0) {
+                    // three tests here and below: one combined mask changes the registers of the whole function
+                    if ((this->LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) == 0
+                        && (this->LogicLayer[tile] & L_BUILDING) == 0
+                        && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                         this->ConstructionGFXLayer[tile]
                             = this->isBuildingPlacementAllowedAtTile(
                                   tile, DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                             ? 55
                             : 62;
                     }
-                    i++;
+                    ++i;
                 } while (i < this->constructionTileCount);
                 if (command == OpenSHC::Map::M_MAPPER_KEEP1 || command == OpenSHC::Map::M_MAPPER_KEEP2
                     || command == OpenSHC::Map::M_MAPPER_KEEP3) {
-                    int const keepIndex = command - OpenSHC::Map::M_MAPPER_KEEP1;
-                    for (int part = 0; part != countof(DAT_TerrainDefinedData.keepDoorOffsets[0][0]); part++) {
+                    keepIndex = command - OpenSHC::Map::M_MAPPER_KEEP1;
+                    for (int part = 0; part != countof(DAT_TerrainDefinedData.keepDoorOffsets[0][0]); ++part) {
                         XYPair const& offset = DAT_TerrainDefinedData.keepDoorOffsets[keepIndex][0][part];
                         int const tile = DAT_ViewportRenderState.translationMatrix[offset.y + originY].addXgetTile
                             + offset.x + originX;
-                        if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
-                            == 0) {
+                        if ((this->LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) == 0
+                            && (this->LogicLayer[tile] & L_BUILDING) == 0
+                            && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = this->isBuildingPlacementAllowedAtTile(
                                       tile, DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
@@ -89,39 +97,43 @@ namespace Map {
                                 : 62;
                         }
                     }
-                    x = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
+                    int const outbuildingX
+                        = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
+                    x = outbuildingX;
                     y = originY + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].yOffset;
                     i = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(i, 7);
                         int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + x;
-                        if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
-                            == 0) {
+                        if ((this->LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) == 0
+                            && (this->LogicLayer[tile] & L_BUILDING) == 0
+                            && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = this->isBuildingPlacementAllowedAtTile(
                                       tile, DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
-                        i++;
+                        ++i;
                     } while (i < this->constructionTileCount);
                     x = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[keepIndex][0].xOffset + originX;
                     y = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[keepIndex][0].yOffset + originY;
-                    int j = 0;
+                    j = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(j, 5);
                         int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + x;
-                        if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
-                            == 0) {
+                        if ((this->LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) == 0
+                            && (this->LogicLayer[tile] & L_BUILDING) == 0
+                            && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = this->isBuildingPlacementAllowedAtTile(
                                       tile, DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
-                        j++;
+                        ++j;
                     } while (j < this->constructionTileCount);
                 }
                 if (command == OpenSHC::Map::M_MAPPER_GATE_WOOD1A || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1B
@@ -131,7 +143,7 @@ namespace Map {
                         + originX;
                     y = DAT_TerrainDefinedData.gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A].y1
                         + originY;
-                    int j = 0;
+                    j = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(j, 3);
                         int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
@@ -141,7 +153,7 @@ namespace Map {
                                   tile, DAT_GameSynchronyState.currentPlayerSlotID, gateCommand, 0)
                             ? 55
                             : 62;
-                        j++;
+                        ++j;
                     } while (j < this->constructionTileCount);
                     x = DAT_TerrainDefinedData.gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A].x2
                         + originX;
@@ -157,9 +169,9 @@ namespace Map {
                                   tile, DAT_GameSynchronyState.currentPlayerSlotID, gateCommand, 0)
                             ? 55
                             : 62;
-                        j++;
+                        ++j;
                     } while (j < this->constructionTileCount);
-                    for (int j = 0; j != countof(DAT_TerrainDefinedData.gateHouseTiles[0]); j++) {
+                    for (j = 0; j != countof(DAT_TerrainDefinedData.gateHouseTiles[0]); ++j) {
                         int const tile = DAT_ViewportRenderState
                                              .translationMatrix[DAT_TerrainDefinedData
                                                                     .gateHouseTiles[gateCommand
@@ -179,21 +191,22 @@ namespace Map {
                 } else if (command == OpenSHC::Map::M_MAPPER_BARRACKS_EURO
                     || command == OpenSHC::Map::M_MAPPER_BARRACKS_ARAB) {
                     int const rightX = originX + 5;
-                    int j = 0;
+                    j = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(j, 5);
                         int const tile
                             = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile
                             + this->buildingX + rightX;
-                        if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
-                            == 0) {
+                        if ((this->LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) == 0
+                            && (this->LogicLayer[tile] & L_BUILDING) == 0
+                            && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = this->isBuildingPlacementAllowedAtTile(
                                       tile, DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
-                        j++;
+                        ++j;
                     } while (j < this->constructionTileCount);
                     y = originY + 5;
                     j = 0;
@@ -201,65 +214,69 @@ namespace Map {
                         this->getBuildingSizeIndexMappingData(j, 5);
                         int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + originX;
-                        if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
-                            == 0) {
+                        if ((this->LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) == 0
+                            && (this->LogicLayer[tile] & L_BUILDING) == 0
+                            && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = this->isBuildingPlacementAllowedAtTile(
                                       tile, DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
-                        j++;
+                        ++j;
                     } while (j < this->constructionTileCount);
                     j = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(j, 5);
                         int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + rightX;
-                        if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
-                            == 0) {
+                        if ((this->LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) == 0
+                            && (this->LogicLayer[tile] & L_BUILDING) == 0
+                            && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = this->isBuildingPlacementAllowedAtTile(
                                       tile, DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
-                        j++;
+                        ++j;
                     } while (j < this->constructionTileCount);
                 } else if (command == OpenSHC::Map::M_MAPPER_ENGINEERS_GUILD
                     || command == OpenSHC::Map::M_MAPPER_TUNNELERS_GUILD) {
                     y = originY + 5;
-                    int j = 0;
+                    j = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(j, 5);
                         int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + originX;
-                        if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
-                            == 0) {
+                        if ((this->LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) == 0
+                            && (this->LogicLayer[tile] & L_BUILDING) == 0
+                            && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = this->isBuildingPlacementAllowedAtTile(
                                       tile, DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
-                        j++;
+                        ++j;
                     } while (j < this->constructionTileCount);
                 } else if (command == OpenSHC::Map::M_MAPPER_OIL_SMELTER) {
                     y = originY + 4;
-                    int j = 0;
+                    j = 0;
                     do {
                         this->getBuildingSizeIndexMappingData(j, 4);
                         int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + originX;
-                        if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
-                            == 0) {
+                        if ((this->LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) == 0
+                            && (this->LogicLayer[tile] & L_BUILDING) == 0
+                            && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = this->isBuildingPlacementAllowedAtTile(
                                       tile, DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
-                        j++;
+                        ++j;
                     } while (j < this->constructionTileCount);
                 }
                 return;
@@ -282,8 +299,10 @@ namespace Map {
         }
         MappersEnum const buildingCommand = (MappersEnum)command;
         do {
-            int rotation = this->uiBuildingRotation;
             this->getBuildingSizeIndexMappingData(i, size);
+            tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile + this->buildingX
+                + originX;
+            int rotation = this->uiBuildingRotation;
             if (rotation != CD_UNSPECIFIED && rotation != CD_UPPER_LIMIT) {
                 rotation -= this->mapOrientation;
                 if (rotation < 0) {
@@ -311,8 +330,6 @@ namespace Map {
                     rotation = 1;
                 }
             }
-            int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile
-                + this->buildingX + originX;
             if (DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(buildingCommand)
                 == OpenSHC::Map::Buildings::BT_RUINS) {
                 sprite += DAT_BuildingDefinedData.UnknownVariations[buildingCommand - OpenSHC::Map::M_MAPPER_RUINS1];
@@ -323,8 +340,8 @@ namespace Map {
                                      .hovelCountUpToEight];
             }
             if (this->uiBuildingRotation != CD_UNSPECIFIED) {
-                this->ConstructionGFXLayer[tile] = (rotation * size * size)
-                    + GMFirstPictureIndex[this->buildingSpriteSheetID_1] + sprite + this->buildingOrientedPartIndex - 1;
+                this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[this->buildingSpriteSheetID_1] + sprite
+                    + this->buildingOrientedPartIndex + (rotation * size * size) - 1;
             } else {
                 this->ConstructionGFXLayer[tile]
                     = GMFirstPictureIndex[this->buildingSpriteSheetID_1] + sprite + this->buildingOrientedPartIndex - 1;
@@ -332,67 +349,67 @@ namespace Map {
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
-            i++;
+            ++i;
         } while (i < this->constructionTileCount);
         if (command == OpenSHC::Map::M_MAPPER_GATE_WOOD1A || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1B
             || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1C || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1D) {
             int const gateIndex = buildingCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A;
-            int const tower1X = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].x1;
-            int const tower1Y = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].y1;
-            int const tower1Rotation = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].rotationIndex1;
-            int j = 0;
-            do {
-                this->getBuildingSizeIndexMappingData(j, 2);
-                int const tile
-                    = DAT_ViewportRenderState.translationMatrix[tower1Y + originY + this->buildingY].addXgetTile
-                    + this->buildingX + tower1X + originX;
-                this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[52];
-                if (skipPlacementFailChecks != 0) {
-                    this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
-                }
-                j++;
-            } while (j < this->constructionTileCount);
-            for (j = 0; j < countof(DAT_TerrainDefinedData.gateTowerTileOffsets[0]); j++) {
-                XYPair const& offset = DAT_TerrainDefinedData.gateTowerTileOffsets[tower1Rotation][j];
-                int const tile = DAT_ViewportRenderState.translationMatrix[offset.y + tower1Y + originY].addXgetTile
-                    + offset.x + tower1X + originX;
-                if (j <= 0) {
-                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + j + 1550;
-                } else {
-                    int towerRotation = DAT_TerrainDefinedData.ConstructionSpriteRotationTable[tower1Rotation][j - 1]
-                        - this->mapOrientation;
-                    if (towerRotation < 0) {
-                        towerRotation += MO_UPPER_LIMIT;
-                    }
-                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + (towerRotation / 2) * 4 + j + 1550;
-                }
-                if (skipPlacementFailChecks != 0) {
-                    this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
-                }
-            }
-            int const tower2X = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].x2;
-            int const tower2Y = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].y2;
-            int const tower2Rotation = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].rotationIndex2;
+            int towerX = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].x1;
+            int towerY = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].y1;
+            int towerRotationIndex = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].rotationIndex1;
             j = 0;
             do {
                 this->getBuildingSizeIndexMappingData(j, 2);
-                int const tile
-                    = DAT_ViewportRenderState.translationMatrix[tower2Y + originY + this->buildingY].addXgetTile
-                    + this->buildingX + tower2X + originX;
+                tile = DAT_ViewportRenderState.translationMatrix[towerY + originY + this->buildingY].addXgetTile
+                    + this->buildingX + towerX + originX;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[52];
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
+                ++j;
             } while (j < this->constructionTileCount);
-            for (j = 0; j < countof(DAT_TerrainDefinedData.gateTowerTileOffsets[0]); j++) {
-                XYPair const& offset = DAT_TerrainDefinedData.gateTowerTileOffsets[tower2Rotation][j];
-                int const tile = DAT_ViewportRenderState.translationMatrix[offset.y + tower2Y + originY].addXgetTile
-                    + offset.x + tower2X + originX;
+            for (int part = 0; part < countof(DAT_TerrainDefinedData.gateTowerTileOffsets[0]); ++part) {
+                XYPair const& offset = DAT_TerrainDefinedData.gateTowerTileOffsets[towerRotationIndex][part];
+                tile = DAT_ViewportRenderState.translationMatrix[offset.y + towerY + originY].addXgetTile + offset.x
+                    + towerX + originX;
+                if (part <= 0) {
+                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + part + 1550;
+                } else {
+                    int towerRotation
+                        = DAT_TerrainDefinedData.ConstructionSpriteRotationTable[towerRotationIndex][part - 1]
+                        - this->mapOrientation;
+                    if (towerRotation < 0) {
+                        towerRotation += MO_UPPER_LIMIT;
+                    }
+                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + (towerRotation / 2) * 4 + part + 1550;
+                }
+                if (skipPlacementFailChecks != 0) {
+                    this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
+                }
+            }
+            towerX = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].x2;
+            towerY = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].y2;
+            towerRotationIndex = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].rotationIndex2;
+            j = 0;
+            do {
+                this->getBuildingSizeIndexMappingData(j, 2);
+                tile = DAT_ViewportRenderState.translationMatrix[towerY + originY + this->buildingY].addXgetTile
+                    + this->buildingX + towerX + originX;
+                this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[52];
+                if (skipPlacementFailChecks != 0) {
+                    this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
+                }
+                ++j;
+            } while (j < this->constructionTileCount);
+            for (j = 0; j < countof(DAT_TerrainDefinedData.gateTowerTileOffsets[0]); ++j) {
+                XYPair const& offset = DAT_TerrainDefinedData.gateTowerTileOffsets[towerRotationIndex][j];
+                tile = DAT_ViewportRenderState.translationMatrix[offset.y + towerY + originY].addXgetTile + offset.x
+                    + towerX + originX;
                 if (j <= 0) {
                     this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + j + 1550;
                 } else {
-                    int towerRotation = DAT_TerrainDefinedData.ConstructionSpriteRotationTable[tower2Rotation][j - 1]
+                    int towerRotation
+                        = DAT_TerrainDefinedData.ConstructionSpriteRotationTable[towerRotationIndex][j - 1]
                         - this->mapOrientation;
                     if (towerRotation < 0) {
                         towerRotation += MO_UPPER_LIMIT;
@@ -403,10 +420,10 @@ namespace Map {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
             }
-            for (int j = 0; j != countof(DAT_TerrainDefinedData.gateHouseTiles[0]); j++) {
-                int const tile = DAT_ViewportRenderState
-                                     .translationMatrix[DAT_TerrainDefinedData.gateHouseTiles[gateIndex][j].y + originY]
-                                     .addXgetTile
+            for (j = 0; j != countof(DAT_TerrainDefinedData.gateHouseTiles[0]); ++j) {
+                tile = DAT_ViewportRenderState
+                           .translationMatrix[DAT_TerrainDefinedData.gateHouseTiles[gateIndex][j].y + originY]
+                           .addXgetTile
                     + originX + DAT_TerrainDefinedData.gateHouseTiles[gateIndex][j].x;
                 this->ConstructionGFXLayer[tile] = (this->RandomLayer[tile] & 3) + GMFirstPictureIndex[6] + 312;
                 if (skipPlacementFailChecks != 0) {
@@ -415,7 +432,7 @@ namespace Map {
             }
         } else if (command == OpenSHC::Map::M_MAPPER_WHEATFARM) {
             // a do loop: as a for, MSVC unrolls the constant trip count (90.6% -> 59.0%)
-            int j = 0;
+            j = 0;
             do {
                 int const tile
                     = DAT_ViewportRenderState
@@ -435,11 +452,11 @@ namespace Map {
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
+                ++j;
             } while (j < countof(DAT_TerrainDefinedData.WheatFarmTiles[0]));
         } else if (command == OpenSHC::Map::M_MAPPER_HOPSFARM) {
             // a do loop: as a for, MSVC unrolls the constant trip count (90.6% -> 59.0%)
-            int j = 0;
+            j = 0;
             do {
                 int const tile
                     = DAT_ViewportRenderState
@@ -459,10 +476,10 @@ namespace Map {
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
+                ++j;
             } while (j < countof(DAT_TerrainDefinedData.HopFarmProperty1[0]));
         } else if (command == OpenSHC::Map::M_MAPPER_CATTLEFARM) {
-            for (int j = 0; j < 23; j++) {
+            for (j = 0; j < 23; ++j) {
                 int const tile
                     = DAT_ViewportRenderState
                           .translationMatrix[DAT_TerrainDefinedData
@@ -490,7 +507,7 @@ namespace Map {
             }
         } else if (command == OpenSHC::Map::M_MAPPER_APPLEFARM) {
             // a do loop: as a for, MSVC unrolls the constant trip count (90.6% -> 59.0%)
-            int j = 0;
+            j = 0;
             do {
                 XYPair const& offset = DAT_TerrainDefinedData.AppleFarmOffsets[j];
                 int const tile
@@ -499,14 +516,14 @@ namespace Map {
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
+                ++j;
             } while (j < countof(DAT_TerrainDefinedData.AppleFarmOffsets));
         } else if (command == OpenSHC::Map::M_MAPPER_BARRACKS_EURO || command == OpenSHC::Map::M_MAPPER_BARRACKS_ARAB) {
             int const rightX = x + 5;
             x = 0;
             do {
                 this->getBuildingSizeIndexMappingData(x, 5);
-                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile
+                tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile
                     + this->buildingX + rightX;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 72;
                 if (skipPlacementFailChecks != 0) {
@@ -515,66 +532,66 @@ namespace Map {
                 x++;
             } while (x < this->constructionTileCount);
             int const bottomY = originY + 5;
-            int j = 0;
+            j = 0;
             do {
                 this->getBuildingSizeIndexMappingData(j, 5);
-                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + bottomY].addXgetTile
+                tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + bottomY].addXgetTile
                     + this->buildingX + originX;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 122;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
+                ++j;
             } while (j < this->constructionTileCount);
-            int j2 = 0;
+            j = 0;
             do {
-                this->getBuildingSizeIndexMappingData(j2, 5);
-                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + bottomY].addXgetTile
+                this->getBuildingSizeIndexMappingData(j, 5);
+                tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + bottomY].addXgetTile
                     + this->buildingX + rightX;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 97;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j2++;
-            } while (j2 < this->constructionTileCount);
+                ++j;
+            } while (j < this->constructionTileCount);
         } else if (command == OpenSHC::Map::M_MAPPER_ENGINEERS_GUILD) {
             y = originY + 5;
-            int j = 0;
+            j = 0;
             do {
                 this->getBuildingSizeIndexMappingData(j, 5);
-                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
-                    + this->buildingX + originX;
+                tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX
+                    + originX;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 147;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
+                ++j;
             } while (j < this->constructionTileCount);
         } else if (command == OpenSHC::Map::M_MAPPER_TUNNELERS_GUILD) {
             y = originY + 5;
-            int j = 0;
+            j = 0;
             do {
                 this->getBuildingSizeIndexMappingData(j, 5);
-                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
-                    + this->buildingX + originX;
+                tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX
+                    + originX;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 172;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
+                ++j;
             } while (j < this->constructionTileCount);
         } else if (command == OpenSHC::Map::M_MAPPER_OIL_SMELTER) {
             y = originY + 4;
-            int j = 0;
+            j = 0;
             do {
                 this->getBuildingSizeIndexMappingData(j, 4);
-                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
-                    + this->buildingX + originX;
+                tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX
+                    + originX;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 296;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
+                ++j;
             } while (j < this->constructionTileCount);
         } else if (command == OpenSHC::Map::M_MAPPER_KEEP1) {
             if (this->mapOrientation == MO_EAST) {
@@ -604,37 +621,37 @@ namespace Map {
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile3] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
-            x = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[0][0].xOffset;
+            x += DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[0][0].xOffset;
             y = originY + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[0][0].yOffset;
-            int j = 0;
+            j = 0;
             do {
                 this->getBuildingSizeIndexMappingData(j, 7);
-                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
-                    + this->buildingX + x;
+                int const tile
+                    = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 23;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
+                ++j;
             } while (j < this->constructionTileCount);
-            int const outbuilding2Y = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[0][0].yOffset + originY;
-            int const outbuilding2X = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[0][0].xOffset + originX;
+            x = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[0][0].xOffset + originX;
+            y = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[0][0].yOffset + originY;
             j = 0;
             do {
                 this->getBuildingSizeIndexMappingData(j, 5);
-                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + outbuilding2Y].addXgetTile
-                    + this->buildingX + outbuilding2X;
+                int const tile
+                    = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[7] + 25;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
+                ++j;
             } while (j < this->constructionTileCount);
         } else if (command == OpenSHC::Map::M_MAPPER_KEEP2 || command == OpenSHC::Map::M_MAPPER_KEEP3) {
             if (this->mapOrientation == MO_EAST) {
                 keepSpriteVariant = 1;
             }
-            int const keepIndex = buildingCommand - OpenSHC::Map::M_MAPPER_KEEP1;
+            keepIndex = buildingCommand - OpenSHC::Map::M_MAPPER_KEEP1;
             int const tile1
                 = DAT_ViewportRenderState
                       .translationMatrix[DAT_TerrainDefinedData.keepDoorOffsets[keepIndex][0][0].y + originY]
@@ -662,32 +679,32 @@ namespace Map {
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile3] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
-            x += DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
-            y += DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].yOffset;
-            int j = 0;
+            int const outbuildingX
+                = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
+            y = originY + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].yOffset;
+            x = 0;
             do {
-                this->getBuildingSizeIndexMappingData(j, 7);
+                this->getBuildingSizeIndexMappingData(x, 7);
                 int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
-                    + this->buildingX + x;
+                    + this->buildingX + outbuildingX;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 23;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
-            } while (j < this->constructionTileCount);
+                ++x;
+            } while (x < this->constructionTileCount);
             x = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[keepIndex][0].xOffset + originX;
-            int const outbuilding2Y
-                = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[keepIndex][0].yOffset + originY;
+            y = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[keepIndex][0].yOffset + originY;
             j = 0;
             do {
                 this->getBuildingSizeIndexMappingData(j, 5);
-                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + outbuilding2Y].addXgetTile
-                    + this->buildingX + x;
+                int const tile
+                    = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
                 this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[7] + 25;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
-                j++;
+                ++j;
             } while (j < this->constructionTileCount);
         }
     }
