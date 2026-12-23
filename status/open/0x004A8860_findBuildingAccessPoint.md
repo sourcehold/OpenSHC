@@ -38,7 +38,7 @@ Everything below the next line is hand-written and kept when this file is regene
   building field (`widthOrHeight == 87654321`); the offset's key rises above the global's and the global is read
   from memory again (`color_probe.py --uses`).
 - The declaration order of the eight locals at the top came from a hill climb over permutations
-  (`scratchpad/climb.py SRC VARIANT FIRSTLINE N OUTDIR`: every swap and every move of one line, scored by
+  (`tools/compiler-internals/order_climb.py SRC VARIANT FIRSTLINE N OUTDIR`: every swap and every move of one line, scored by
   sd.py rows with stack offsets): x, y, validCount, size, foundation height, unit area, unit owner.
 
 Left: yOffset (`c38`, key 106) is served before the building offset (`c19`, key 63) and takes ebx; the
