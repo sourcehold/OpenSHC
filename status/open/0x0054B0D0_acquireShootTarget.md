@@ -26,4 +26,8 @@ Everything below the next line is hand-written and kept when this file is regene
 
 ## Findings
 
-(none written yet)
+
+
+Added 2026-12-23 (automatic sweep): tests on `unitID` around the first `_entityType = ...` assignment: kinds
+0.9730 -> 0.9838 and 159 -> 103 differing rows, but one test stays (delta 11 -> 12, 803 instructions against
+797). Not taken; worth a second look with other test operands.

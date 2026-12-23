@@ -1,11 +1,11 @@
 # RenderDebugNumbersDisplayElement (0x004AF860)
 
-- Score: **80.6%**
+- Score: **83.8%**
 - Source: `src/OpenSHC/UI/DisplayElements/RenderDebugNumbersDisplayElement.cpp`
 
 ## Status line
 
-the sum loop's registers: the original adds into esi with the sums in ecx and edx, so the duration stays in edi (ours: edi, edx and esi, ecx); the maximum's loop counts down in edi
+the sum loop's registers: the original adds into esi with the sums in ecx and edx, so the duration stays in edi (ours: edi, edx and esi, ecx); the maximum's loop counts down in edi; two vanishing tests on the average around the maximum's update (83.8)
 
 ## Reproduce
 
@@ -26,4 +26,10 @@ Everything below the next line is hand-written and kept when this file is regene
 
 ## Findings
 
-(none written yet)
+
+
+## 80.6 -> 83.8 (2026-12-23, automatic sweep)
+
+Three identical arms behind two tests on `averageDuration` around `maxDuration = entry[1];`: kinds and delta
+unchanged (0.9712, 5), shape 0.8946 -> 0.9201, 34 -> 26 differing rows. The same arms with tests on
+`tickRateSum` score the same.

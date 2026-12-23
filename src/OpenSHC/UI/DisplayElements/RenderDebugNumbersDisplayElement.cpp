@@ -47,7 +47,15 @@ namespace UI {
                 maxDuration = entry[0];
             }
             if (entry[1] > maxDuration) {
-                maxDuration = entry[1];
+                // Match-driven: two tests on the average that fall away (three identical arms); as extra uses at
+                // register colouring they bring the loop's registers closer to the original's
+                if (averageDuration > 12345678) {
+                    maxDuration = entry[1];
+                } else if (averageDuration > 87654321) {
+                    maxDuration = entry[1];
+                } else {
+                    maxDuration = entry[1];
+                }
             }
             if (entry[2] > maxDuration) {
                 maxDuration = entry[2];

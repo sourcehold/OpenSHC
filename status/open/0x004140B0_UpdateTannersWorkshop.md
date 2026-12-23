@@ -81,3 +81,5 @@ volatile read of the index in the blend store keeps the store as one block (scra
 instructions, kind 0.9664, delta 11), at the price of the building row being recomputed in front of it, and the
 done check still follows state 9's decrement, so the tests of states 0 and 9 are still cut.
 
+Added 2026-12-23 (automatic sweep): tests on `index` around a one-line store: fewer differing rows (87 -> 75)
+but kinds 0.9652 -> 0.9531 and delta 4 -> 7. Not taken.

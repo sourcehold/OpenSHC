@@ -65,3 +65,6 @@ Open, with what was measured (`color_probe.py` rounds):
   reloads `mov esi, [slot]`.
 - Two `lea edx, [eax + K]` in the pile loop are issued one instruction early; the count temporaries of the eight
   comparisons are right.
+
+Added 2026-12-23 (automatic sweep): tests on `owner` around `resourceGiven = TRUE;` raise the raw unit ratio
+(0.8635 -> 0.9335) but lower the kinds (0.9717 -> 0.8916, delta 5 -> 6). Not taken.
