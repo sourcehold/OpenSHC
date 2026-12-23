@@ -24,6 +24,10 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged; scratch folder `me_rot`)
 
-(none written yet)
+Only the order of the four loop pointer `lea`s differs, in two of the three loops. Original, first loop:
+destination constructions, destination steps, source constructions, source steps; ours has the destination
+steps last. Second loop, original: source and destination of the constructions, then of the steps; ours both
+sources first. Writing the steps statement in front of the constructions statement in either loop makes it
+worse (20 and 24 rows against 6).

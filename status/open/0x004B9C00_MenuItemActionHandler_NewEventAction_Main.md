@@ -24,6 +24,13 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Findings (2026-12-23, source unchanged; scratch folder `me_evt`)
 
-(none written yet)
+One instruction: `lea eax, [eax + G]` in the original, `add eax, G` in ours. The `lea` means the field address
+is a value of its own (a candidate used by the compare and the store) and the multiply in front of it a
+temporary; with the pointer local of the current source both are one value and the add is done in place.
+The direct form (`field != button - 128`, `field = button - 128`) gives the `lea`, but there the current event
+ID is a candidate for the whole function (key 69) and is served before the address (40): the ID takes eax and
+the address ecx, the reverse of the original, through the whole block (unit ratio 0.56). Three identical arms
+around the store do not close a gap of 29, nor do arms that only the ID crosses (around the `maximum`
+assignments). In the original the ID is a plain temporary at every use (ecx, then ecx, edx, eax in rotation).
