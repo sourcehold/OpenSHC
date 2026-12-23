@@ -1,11 +1,11 @@
 # pathPlanningForTribe (0x004A79A0)
 
-- Score: **81.1%**
+- Score: **81.4%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/pathPlanningForTribe.cpp`
 
 ## Status line
 
-The original keeps the doubled start tile (tile*2, the index into the 16-bit layers) in a stack slot of its own for the first CertainPathLayer store and both BuildingLayer reads (frame 0x18, ours 0x14); in ours it exists up to the regalloc IL and is folded back into [reg*2] inside GlobalRegAlloc (FoldTooCheapDefs); three vanishing arms found by the sweep bring the registers closer
+The original keeps the doubled start tile (tile*2, the index into the 16-bit layers) in a stack slot of its own for the first CertainPathLayer store and both BuildingLayer reads (frame 0x18, ours 0x14); in ours it exists up to the regalloc IL and is folded back into [reg*2] inside GlobalRegAlloc (FoldTooCheapDefs); three vanishing arms found by the sweep bring the registers closer; vanishing tests found by the sweep (81.4)
 
 ## Reproduce
 

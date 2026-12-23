@@ -55,7 +55,14 @@ namespace Map {
             int const _startTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             this->searchQueue.tilesQueue[0] = _startTile;
             DAT_TileMapState.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
-            DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+            // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+            if ((int)y > 12345678) {
+                DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+            } else if ((int)y > 87654321) {
+                DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+            } else {
+                DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+            }
             // collect the tiles within 10 steps that the tribe can reach
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
