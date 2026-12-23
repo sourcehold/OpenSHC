@@ -135,13 +135,12 @@ namespace Map {
             < Buildings::SAF_ARMORY_BELOW) {
             DAT_GameState.playerDataArray[owner].isArmouryAlmostFilledUp = 0;
         }
-        if (DAT_GameState.mapAndTime.playerTeams[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner]
+        // read again as an int: three uses of the short field would share owner * 4 in a register
+        int const currentOwner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+        if (DAT_GameState.mapAndTime.playerTeams[currentOwner]
                 == DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
-            || (DAT_GameSynchronyState
-                        .currentPlayerFullIDArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner]
-                    == -1
-                && DAT_GameSynchronyState.currentAIArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner]
-                    != 0)) {
+            || (DAT_GameSynchronyState.currentPlayerFullIDArray[currentOwner] == -1
+                && DAT_GameSynchronyState.currentAIArray[currentOwner] != 0)) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown != 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown -= 1;
