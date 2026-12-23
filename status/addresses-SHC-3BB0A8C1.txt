@@ -5389,7 +5389,7 @@ SHC_3BB0A8C1_0x004113C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00411480 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00411540 | 99.9% | two vanishing tests on the tribe ID around the first batch timer store and the army sum as armySize + pendingRecruitCount: every instruction is the original's; left: one jge lands on another copy of the same block. cmake/unit-padding.txt gives the next unit member (UpdateStockpile.cpp) 16 symbols, which keeps the symbol count where UpdateCatapultBuilding and UpdateFireBallistaBuilding (later in the unit) stay at 100
+SHC_3BB0A8C1_0x00411540 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004116B0 | 0.0% | Pending
 

@@ -232,10 +232,9 @@ namespace Map {
         if (tribeID == 0) {
             int delay
                 = Buildings::OPW_BASE_DELAY - DAT_BuildingsState.buildings[DAT_CurrentBuildingID].waveDelayReduction;
-            if (DAT_GameSynchronyState.currentGameMode != 0 && DAT_GameSynchronyState.currentGameMode != 99) {
-                if (delay < Buildings::OPW_MIN_DELAY_MULTIPLAYER) {
-                    delay = Buildings::OPW_MIN_DELAY_MULTIPLAYER;
-                }
+            if (DAT_GameSynchronyState.currentGameMode != 0 && DAT_GameSynchronyState.currentGameMode != 99
+                && delay < Buildings::OPW_MIN_DELAY_MULTIPLAYER) {
+                delay = Buildings::OPW_MIN_DELAY_MULTIPLAYER;
             } else if (delay < Buildings::OPW_MIN_DELAY) {
                 delay = Buildings::OPW_MIN_DELAY;
             }
