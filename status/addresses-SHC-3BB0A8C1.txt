@@ -45133,7 +45133,7 @@ SHC_3BB0A8C1_0x00516B73 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00516B74 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00516B80 | 99.1% | Counts and kinds equal (707 instructions), the original's registers. The owner is read again into a second variable in each video arm (owner then never crosses a call and playerID gets ebx), destroyed has a memory home, the tower arms set only replaced and destroyed is set once behind a test of it, one owner variable for the video, tower and rubble arms. Left: replaced and destroyed sit in each other's stack slot
+SHC_3BB0A8C1_0x00516B80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005176C8 | 0.0% | Pending
 

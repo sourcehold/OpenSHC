@@ -4886,3 +4886,31 @@ spilled and the loop works on memory. Two variables do: one set at entry that ha
 as the original's does. A volatile local gives the same two instructions but changes where constant pieces
 start; prefer the dead address-taking.
 
+## Raising a slot weight without code: three identical arms (processDamageToBuilding 0x00516B80)
+
+99.1 -> 100. Two locals sat in each other's stack slot with weights 9 and 7 (`slot_probe.py`); the original
+needs the lighter one to be the heavier. Stack weights are counted when the slots are laid out, before the late
+merges. Statements written in **three identical arms behind two `cmp mem, imm` tests** are three sets of
+references at that point; afterwards the arms are merged and both tests are deleted, so the code is unchanged:
+
+```cpp
+if (DAT_A.field == 23456) {
+    replaced = TRUE;
+    destroyNormally = FALSE;
+} else if (DAT_B.field == 12345) {
+    replaced = TRUE;
+    destroyNormally = FALSE;
+} else {
+    replaced = TRUE;
+    destroyNormally = FALSE;
+}
+```
+
+Each such place adds two to the weight of every stack variable stored in the arms. Two identical arms do not
+work (merged before the count, or the test stays). The tests must compare memory with an immediate; globals
+that the surrounding code does not hold in a register are the safe choice. After the swap, the two
+initialisation stores at entry were in the other order; declaring the two locals the other way round fixed it.
+
+Use with the side by side that keeps stack offsets (`--sbs -s`): rows that differ only in `[esp + N]` are this
+problem, and the pair of slots tells which two variables to compare in the probe's list.
+

@@ -77,8 +77,8 @@ namespace Map {
     BOOLEnum TileMapState::processDamageToBuilding(int tile, uint xPosition, uint yPosition, int damageUnk,
         int suppressDamage, int playerID, BOOLEnum aiBuildDelayRelated, int unitID)
     {
-        BOOLEnum replaced = FALSE;
         BOOLEnum destroyed = FALSE;
+        BOOLEnum replaced = FALSE;
         // Dead address-taking: destroyed lives in its stack slot, as in the original.
         if (false) {
             void keepInMemory(BOOLEnum*);
@@ -242,8 +242,19 @@ namespace Map {
                     DAT_BuildingsState.deleteBuilding(buildingID);
                     this->placeBuilding(buildingOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER1_DESTROYED, 3, 15);
                     DAT_SFXState.playSFXAtLocation(towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
-                    replaced = TRUE;
-                    destroyNormally = FALSE;
+                    // Match-driven: three identical arms. The tests and two of the three copies are removed by
+                    // the late merges, but the copies count as references of replaced when the stack slots are
+                    // laid out, which puts it below destroyed as in the original (this arm and the next).
+                    if (DAT_PathFindingState.toggleUpdateSeparateAreaTileMap == 23456) {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    } else if (DAT_TileMapState.mapLayoutChanged == 12345) {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    } else {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    }
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER2: {
                     DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_PERIMETER_TOWER);
@@ -254,8 +265,16 @@ namespace Map {
                     DAT_BuildingsState.deleteBuilding(buildingID);
                     this->placeBuilding(buildingOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER2_DESTROYED, 4, 15);
                     DAT_SFXState.playSFXAtLocation(towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
-                    replaced = TRUE;
-                    destroyNormally = FALSE;
+                    if (DAT_PathFindingState.toggleUpdateSeparateAreaTileMap == 23456) {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    } else if (DAT_TileMapState.mapLayoutChanged == 12345) {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    } else {
+                        replaced = TRUE;
+                        destroyNormally = FALSE;
+                    }
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER3: {
                     DAT_BuildingsState.processDamageToUnitsOnBuilding(buildingID, TCUD_DEFENSE_TURRET);
