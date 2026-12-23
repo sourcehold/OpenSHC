@@ -30,10 +30,14 @@ namespace Map {
         BOOL playedSound = FALSE;
         for (int direction = 0; direction < 8; direction++) {
             int const y = DAT_UnitsState.units[unitID].y;
-            short const treeID
-                = DAT_TileMapState.OrganismLayer[DAT_TileMapState.directionTranslationMatrix[y][direction]
-                    + DAT_UnitsState.units[unitID].tile];
-            if (treeID == 0 || treeID >= this->maxTreeCount) {
+            int const tile
+                = DAT_TileMapState.directionTranslationMatrix[y][direction] + DAT_UnitsState.units[unitID].tile;
+            // The original reads the tile's organism twice: once for the empty test, once for the tree id
+            if (DAT_TileMapState.OrganismLayer[tile] == 0) {
+                continue;
+            }
+            int const treeID = DAT_TileMapState.OrganismLayer[tile];
+            if (treeID >= this->maxTreeCount) {
                 continue;
             }
             if (this->trees[treeID].state != 2 || this->trees[treeID].hasCrow == 0
