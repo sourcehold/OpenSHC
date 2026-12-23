@@ -100,7 +100,7 @@ namespace UI {
                 }
                 DAT_TileMapState.renderWallPlacementPreview(DAT_ViewportRenderState.viewportState.mouseTileX,
                     DAT_ViewportRenderState.viewportState.mouseTileY,
-                    DAT_TileMapState.rockFlagStartNumber + DAT_TileMapState.rockSizeIndex * 4);
+                    DAT_TileMapState.rockSizeIndex * 4 + DAT_TileMapState.rockFlagStartNumber);
                 return;
             }
             // the left button is down: go on when the click starts or the mouse has reached another tile
@@ -125,9 +125,10 @@ namespace UI {
                 DAT_TileMapState.DAT_ClickedTileY = tileY;
                 if (DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
                     DAT_TileMapState.editorAffectType = Map::Enums::EAT_LAND;
-                    if (DAT_TileMapState
-                            .LogicLayer[DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + tileX]
-                        & (Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_UNNAMED_0x40)) {
+                    // one test for each kind of water: the match needs the two tests and the local
+                    int const tile = DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + tileX;
+                    if (DAT_TileMapState.LogicLayer[tile] & Map::LogicHelpers::L_SEA
+                        || DAT_TileMapState.LogicLayer[tile] & Map::LogicHelpers::L_UNNAMED_0x40) {
                         DAT_TileMapState.editorAffectType = Map::Enums::EAT_WATER;
                     }
                 }
@@ -242,18 +243,20 @@ namespace UI {
             case Map::M_MAPPER_BIGROCK2:
             case Map::M_MAPPER_BIGROCK3:
             case Map::M_MAPPER_BIGROCK4:
-            case Map::M_MAPPER_BIGROCK5:
+            case Map::M_MAPPER_BIGROCK5: {
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState.DAT_GameCommandParam2 = Map::M_MAPPER_BIGROCKS;
                 DAT_GameSynchronyState.DAT_GameCommandParam3
-                    = DAT_TileMapState.rockFlagStartNumber + DAT_TileMapState.rockSizeIndex * 4;
+                    = DAT_TileMapState.rockSizeIndex * 4 + DAT_TileMapState.rockFlagStartNumber;
                 DAT_GameSynchronyState.queueCommand(Synchrony::GCT_PLACE_ROCK_OR_TREE);
-                ++DAT_TileMapState.rockFlagStartNumber;
-                if ((int)DAT_TileMapState.rockFlagStartNumber >= 4) {
+                int const next = DAT_TileMapState.rockFlagStartNumber + 1;
+                DAT_TileMapState.rockFlagStartNumber = next;
+                if (next >= 4) {
                     DAT_TileMapState.rockFlagStartNumber = 0;
                 }
                 return;
+            }
             case Map::M_MAPPER_ROCKY:
                 DAT_GameSynchronyState.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState.DAT_GameCommandParam1 = y;
