@@ -1,11 +1,11 @@
 # setupBuildingData (0x00420D20)
 
-- Score: **93.0%**
+- Score: **93.3%**
 - Source: `src/OpenSHC/Map/Buildings/BuildingsState/setupBuildingData.cpp`
 
 ## Status line
 
-outpost case kept inline (the original outlines it after the return); the rest is jump displacements
+outpost case kept inline (the original outlines it after the return); the fourth dog's ID is in the variation parameter's slot as in the original, but its two reference stores are in the other order (ID first in the original, with the UID copy in ecx); the rest is jump displacements
 
 ## Reproduce
 

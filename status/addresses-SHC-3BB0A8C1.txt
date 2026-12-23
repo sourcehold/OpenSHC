@@ -6233,7 +6233,7 @@ SHC_3BB0A8C1_0x00420A30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00420BF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00420D20 | 93.0% | outpost case kept inline (the original outlines it after the return); the rest is jump displacements
+SHC_3BB0A8C1_0x00420D20 | 93.3% | outpost case kept inline (the original outlines it after the return); the fourth dog's ID is in the variation parameter's slot as in the original, but its two reference stores are in the other order (ID first in the original, with the UID copy in ecx); the rest is jump displacements
 
 SHC_3BB0A8C1_0x004217B0 | 0.0% | Pending
 

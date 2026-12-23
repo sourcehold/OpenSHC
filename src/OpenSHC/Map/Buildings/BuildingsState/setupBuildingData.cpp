@@ -402,21 +402,24 @@ namespace Map {
                     }
                 }
                 {
-                    int const dogID = DAT_UnitsState.spawnUnit(0, playerID,
+                    // the fourth dog's ID lives in the variation index parameter: the original keeps it in that
+                    // parameter's stack slot, the first three in another one
+                    variationIndex = DAT_UnitsState.spawnUnit(0, playerID,
                         this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
                         DAT_BuildingsState.buildings[buildingID].terrainHeight, OpenSHC::Map::Units::UT_CAGEDOG);
-                    if (dogID != 0) {
-                        DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
-                        DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
-                        DAT_UnitsState.commitUnitLocation(dogID);
-                        DAT_UnitsState.units[dogID].state.cageDog = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
-                        DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 3;
-                        this->buildings[buildingID].insideUnitID[3] = dogID;
-                        this->buildings[buildingID].insideUnitUID[3] = DAT_UnitsState.units[dogID].uid;
+                    if (variationIndex != 0) {
+                        DAT_UnitsState.units[variationIndex].workplaceBuildingID_1 = buildingID;
+                        DAT_UnitsState.units[variationIndex].workplaceBuildingUID = this->buildings[buildingID].uid;
+                        DAT_UnitsState.commitUnitLocation(variationIndex);
+                        DAT_UnitsState.units[variationIndex].state.cageDog
+                            = OpenSHC::Map::Units::States::USCD_WAITING_IN_KENNEL;
+                        DAT_UnitsState.units[variationIndex].cagedogReleaseCheckMoment = 3;
+                        this->buildings[buildingID].insideUnitID[3] = variationIndex;
+                        this->buildings[buildingID].insideUnitUID[3] = DAT_UnitsState.units[variationIndex].uid;
                         // UID first: the original stores the ID first, but that order gives the UID copy eax instead of
                         // ecx
-                        this->buildings[buildingID].unitRefUID = DAT_UnitsState.units[dogID].uid;
-                        this->buildings[buildingID].unitRefID = dogID;
+                        this->buildings[buildingID].unitRefUID = DAT_UnitsState.units[variationIndex].uid;
+                        this->buildings[buildingID].unitRefID = variationIndex;
                     }
                 }
                 break;
