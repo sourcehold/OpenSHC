@@ -118,7 +118,15 @@ namespace Map {
                                 }
                             }
                         }
-                        DAT_TileMapState.AIZoneLayer[neighbour] = 1;
+                        // Match-driven: two tests on y that fall away (three identical arms). As extra uses of y at
+                        // register colouring they give y ebp and the tile ebx, as in the original.
+                        if (y > 12345678) {
+                            DAT_TileMapState.AIZoneLayer[neighbour] = 1;
+                        } else if (y > 87654321) {
+                            DAT_TileMapState.AIZoneLayer[neighbour] = 1;
+                        } else {
+                            DAT_TileMapState.AIZoneLayer[neighbour] = 1;
+                        }
                         this->searchQueue.yQueue[this->searchQueue.writeIndex]
                             = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].short_.yOffset + y;
                         this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = neighbour;
