@@ -5131,3 +5131,28 @@ original's.
 Reference arithmetic for vanishing copies: n identical arms or case groups count n times; choose n for the
 difference needed (two groups +1, three arms +2).
 
+## `movsx` kept in front of a mask, and a computed value pinned in front of the next statement (findBestAttackTargetTileWithHeightAndOwner 0x004A6010)
+
+98.6 -> 100. Original: `movsx eax, byte [dist]; mov ecx, [direction]; and eax, 1; add eax, eax; or eax, 1;
+lea ebx, [ecx + ecx*2]; lea ebx, [ebx*4 + G]; mov [arcCount], eax`. Ours had `movzx`, the count stored before
+the direction was loaded (so the direction took eax) and the store in front of the `lea`s.
+
+Two separate causes, one form for both:
+
+1. `((signed char)x & 1)` in one expression is narrowed: the sign extension is dead under the mask, the load
+   becomes `mov al; and`, and a late peephole makes it `movzx`. Two dozen spellings of the expression do not
+   change that. With the read (`int const lowByte = (signed char)dist;`) and the mask in **different blocks** at
+   the time of the narrowing, the `movsx` stays.
+2. A named value with one definition and one use is moved down to its use, so `count = ...; pArc = ...;
+   arcCount = count;` compiles as `pArc` first. A value **defined in several places** is not moved.
+
+`int count; if (lowByte > K1) { count = (lowByte & 1) * 2 | 1; } else if (lowByte > K2) { same } else { same }`
+followed by the row pointer and `int arcCount = count;` gives both: the arms are separate blocks until the late
+merge, count has three definitions, and after the merge the IL is read, mask, direction, `lea`s, store. The
+scheduler then issues `or` in front of the first `lea` (equal priority, IL order) and the store last
+(`sched_probe.py` on the unit wrapper that `unitqd.py` leaves in `build-RelWithDebInfo/batch/unitqd/`; on the
+plain source file the allocation differs).
+
+The arms must not store to a stack variable (`arcCount = ...` in the arms adds slot weight and moves its slot),
+and tests on a global leave one load behind here; tests on the byte itself are clean.
+
