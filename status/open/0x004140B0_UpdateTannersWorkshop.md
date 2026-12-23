@@ -63,6 +63,17 @@ Read from the original's code (0x4141be to 0x414530) and `regassign_probe.py`:
   both arms of the `?:` or of an if / else: one load per arm in different registers, no head merge. Table
   selected first, then indexed: a pointer select. Casts on the test (`(ushort)`, `!`): no effect on the merge.
 
-Next: find what keeps the three index tests apart until after allocation in the original while the blend
-stores of states 6, 8 and 10 are shared; the current source gets the second half through `goto blend` and
-pays for the first with the `short` index in state 0.
+`tailmerge_probe.py` on the `int` index variant shows which pass removes the tests. The jumps to the done check
+are listed as: the blend store of state 10, the three decrements (9, 7, 0), then the three `blend = 31` arms
+(0, 7, 9). The common-tail pass merges the decrements into state 9 and declines every pair of `blend = 31`
+arms, as in the original. The tests disappear in the pairwise pass that follows, which merges every remaining
+jump into the block that falls into the done check: in ours that block is state 9's decrement, because the
+two-instruction blend store (`mov r16, [index]; mov [blend], r16`) has been copied into states 6, 8 and 10 and
+no longer falls into the done check. In the original the blend store is one block
+(`movzx eax, word [index]; mov [blend], ax` at 0x41451a, with `mov edi, 1` in front of it for the done case),
+it falls into the done check, and the `blend = 31` arms keep their own jumps.
+
+So the one open question is why ours copies the blend store into its three predecessors. The original's load
+is a zero-extending `movzx eax`, ours a 16-bit `mov`; that is the only visible difference in that block.
+
+
