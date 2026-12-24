@@ -369,11 +369,18 @@ namespace UI {
             }
         }
 
+        int const startGold = DAT_RenderingDefinedData.StartGold[DAT_GameSynchronyState.skirmishGameIntensityType - 1];
         memcpy(DAT_GameState.mapAndTime.startGoods,
             &DAT_RenderingDefinedData.StartGoods[DAT_GameSynchronyState.skirmishGameIntensityType - 1],
             sizeof(DAT_GameState.mapAndTime.startGoods));
-        DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD]
-            = DAT_RenderingDefinedData.StartGold[DAT_GameSynchronyState.skirmishGameIntensityType - 1];
+        // Match-driven: two tests that fall away (three identical arms) keep the gold read in front of the copy
+        if (startGold > 12345678) {
+            DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD] = startGold;
+        } else if (startGold > 87654321) {
+            DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD] = startGold;
+        } else {
+            DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD] = startGold;
+        }
         for (int i = 0; i < countof(DAT_GameState.mapAndTime.euroRecruitable); ++i) {
             DAT_GameState.mapAndTime.euroRecruitable[i] = 1;
             DAT_GameState.mapAndTime.mercRecruitable[i] = 1;
