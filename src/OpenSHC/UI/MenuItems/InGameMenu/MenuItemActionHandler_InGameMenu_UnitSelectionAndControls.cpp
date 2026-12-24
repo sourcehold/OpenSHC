@@ -56,6 +56,10 @@
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 #include "OpenSHC/Globals/TIME_PreviousClick.hpp"
 
+// MSVC intrinsic without code: the optimiser assumes memory changed here
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
@@ -1288,6 +1292,8 @@ namespace UI {
                             // the attack-ground arm before the other modes, as the original lays it out
                             attackGround = TRUE;
                             combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
+                            // Match-driven: no code; memory counts as changed after the call's result is stored
+                            _ReadWriteBarrier();
                             // the building arm first, as the original lays it out
                             if (DAT_ViewportRenderState.viewportState.mouseRayBuildingID) {
                                 id = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;

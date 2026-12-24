@@ -211,3 +211,7 @@ delta 3.
 
 Fourth sweep (scratch folder `usc7`, 908 variants, tests on clickStarted / id): no 2827-instruction variant above
 0.9123; best raw 0.9149 at line 1446 again (2828 instructions).
+
+### Read-write barrier sweep (2026-12-24, 97.3 -> 97.4)
+
+`_ReadWriteBarrier()` in front of / behind every statement (1150 variants, scratch folder `rwb/usc`): the only gain at the original's 2827 instructions is behind `combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);` in the unitControlMode 5 arm (0.9123 -> 0.9126, kind and delta unchanged); full build 97.3 -> 97.4 (normalized 84.3 -> 83.8). Taken.
