@@ -83,3 +83,28 @@ Measured (kind / delta / instructions; committed form 0.7368 / 13 / 141, origina
 So every form in which the compiler knows the start value 4 while it replaces the variable folds the
 base to a constant. Next: find a start value that is still symbolic at that point (`tuple_dump.py` around
 the strength reduction of the 0.9164 form shows where the 4 is substituted).
+
+## The four flag bases (2026-12-24, 67.1, source unchanged; scratch folder `mpl`, about 70 variants)
+
+The original's entry block builds four bases `mov r, OFFSET flags + k` / `sub r, esi` with esi = 4 (the back
+index at loop entry) and reads the flags as `movsx edx, byte ptr [base_k + esi]`. So the read is
+`(flags + k - backIndexAtEntry)[backIndex]` with the subtraction left to run time.
+
+What reproduces the shape: only the hand-written form with four pointer locals
+`flagBase_k = (char const*)flags + k - backIndex` in front of the loop **and** a start value c2 cannot see
+(`int backIndex = <a global>`; variant `i2.cpp`: `mov esi, G; sub esi, edi; ... sub ecx, edi`, the four bases in
+one register, the parameter home and two locals as in the original). With the literal 4 c2 folds the bases
+into `[esi + disp]` every time:
+
+- start value written as `8 / 2`-like expressions, `tile - tile + 4`, `(tile ^ tile) + 4`, `tile * 0 + 4`,
+  a pointer difference, an inline function, through the parameters `y` or `tile`, behind vanishing arms (two or
+  three, on `tile` or `y`), behind a real early return: all folded (c2 propagates the constant globally).
+- a second induction variable for the direction (int, char, short, byte, uint), a flag pointer that steps with
+  the loop, `flags[backIndex - start + k]` with a `start` local: folded or other induction variables.
+
+c2 does unroll the plain loop by four itself (`for (dir = 0; dir < 8; dir++)` gives 138 instructions, pass
+counter 2, `add r, 0x10`), but its unrolled form never has the bases either: with a known start it folds, with
+an opaque start it keeps separate induction variables (`s0.cpp`).
+
+Open question: what makes 4 a non-constant for the optimiser and still `mov esi, 4` in the code. An absolute
+linker symbol with the value 4 (`(int)&symbol`) would do it but needs an object file that defines it; not done.
