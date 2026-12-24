@@ -183,3 +183,13 @@ artefacts): the zero constant. The original keeps 0 in ebx from the double-click
 `cmp ebp, ebx`) and re-zeroes it at the loop's back edge (`xor ebx, ebx` behind the three campground stores,
 line 1613). Ours has the zero in edi outside the loop and a new `xor ebx, ebx` at the loop top (line 1548), with
 `test ebp, ebp` for the `id > 0` test. Also line 1023: `mov [esp+0x1c], ebp` in the original, eax in ours.
+
+## 2026-12-24: 95.7 -> 97.0
+
+Three identical arms (tests on targetUnitID) around `doubleClickCandidateUnitID = 0` in the double-click branch:
+the store of a register zero (`mov [G], ebx`) and a copy (`mov [G], edi`) go away; 2827 instructions as in the
+original, delta 3 -> 2 (unit compile). Found by an arm sweep (scratch folder `usc3`) over lines 1521-1595 with
+tests on targetUnitID / targetArea / cursorState; only lines 1521, 1527 and 1539 on targetUnitID gained.
+The extra labels shift the unit's symbol numbers: `cmake/unit-padding.txt` HandleWallTerrainMouseDrag.cpp
+115 -> 163 (real_shift_sweep --before, shifts 44-52 keep LobbyscreenStartButtonClick at code 7638a0 and
+DisplayMapDescriptionAndAllocatePlayersToSlots at 8bfc28, both 100 in the build).

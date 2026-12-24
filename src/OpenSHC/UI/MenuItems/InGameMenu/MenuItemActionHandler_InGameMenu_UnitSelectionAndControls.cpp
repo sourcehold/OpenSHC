@@ -1524,7 +1524,15 @@ namespace UI {
                             DAT_UnitsState.selectAllUnitsOfTypeForPlayer(
                                 DAT_UnitsState.units[targetUnitID].owner, DAT_UnitsState.units[targetUnitID].unitType);
                             DAT_UnitsState.createTribeFromSelectedUnits();
-                            DAT_UnitsState.doubleClickCandidateUnitID = 0;
+                            // Match-driven: two tests that fall away (three identical arms); they keep the zero for the store in a
+                            // register as an immediate, as the original does
+                            if (targetUnitID > 12345678) {
+                                DAT_UnitsState.doubleClickCandidateUnitID = 0;
+                            } else if (targetUnitID > 87654321) {
+                                DAT_UnitsState.doubleClickCandidateUnitID = 0;
+                            } else {
+                                DAT_UnitsState.doubleClickCandidateUnitID = 0;
+                            }
                             return;
                         } else if (!DAT_ViewportRenderState.viewportState.cursorTile) {
                             DAT_TileMapState.pendingUnitCommand = -1;
