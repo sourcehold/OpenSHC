@@ -152,3 +152,10 @@ initialisation. `int dir = 0;` declared at the top, in front of `tileUnk`, and t
 `for (dir = 0; ...)`: the test now loads `PathLinkageLayer[tileUnk]` and tests the flag table in memory
 (`mov dl, [esi+G]; test [ecx+G], dl`), as the original does in all three modes. The declaration without the
 `= 0`, or placed behind `tileUnk`, changes nothing; padding locals in front of `tileUnk` neither.
+
+## Symbol padding at the function top: no effect (2026-12-24)
+
+1 to 40, 64, 128, 256, 512, 720 and 1024 dead zero-initialised locals at the top of the function (unit
+compile): same code at every count, or slightly worse at the large counts. Declaring single locals zeroed at
+the top (`hoistsweep.sh`) or adding a zero initialiser to one declaration (`initsweep.sh`) found nothing
+beyond what is committed.

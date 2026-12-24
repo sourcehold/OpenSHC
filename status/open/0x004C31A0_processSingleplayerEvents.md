@@ -253,3 +253,10 @@ mov ecx, ebx`), i.e. the reloaded value is the one the loop goes on with. Unit r
 delta 54 both. With the field stores through `self` too: delta 50, ratio 0.8879; only the field stores:
 delta 43, ratio 0.9109. With the loop's latch test through `self` as well: lower again (0.8795). A memory
 barrier in front of each sort call does nothing useful here (the calls merge, delta 102).
+
+## Symbol padding at the function top: no effect (2026-12-24)
+
+1 to 40, 64, 128, 256, 512, 720 and 1024 dead zero-initialised locals at the top of the function (unit
+compile): same code at every count, or slightly worse at the large counts. Declaring single locals zeroed at
+the top (`hoistsweep.sh`) or adding a zero initialiser to one declaration (`initsweep.sh`) found nothing
+beyond what is committed.

@@ -130,3 +130,10 @@ pointer local.
 Still there: ours has a zero in eax (`xor eax, eax`; `cmp [edx+4], eax`, `mov word [..], ax`) where the
 original has the cursor copy in eax (`mov eax, ecx`) and immediates, and the melee-state compare sits in front
 of the destination stores.
+
+## Symbol padding at the function top: no effect (2026-12-24)
+
+1 to 40, 64, 128, 256, 512, 720 and 1024 dead zero-initialised locals at the top of the function (unit
+compile): same code at every count, or slightly worse at the large counts. Declaring single locals zeroed at
+the top (`hoistsweep.sh`) or adding a zero initialiser to one declaration (`initsweep.sh`) found nothing
+beyond what is committed.

@@ -70,3 +70,10 @@ zoomed-out probe arm.
 Also without effect on the wall arm (2026-12-24): the probe loop's induction variables written out (the
 doubled y, the screen y, or both, initialised in front of the loop and stepped in the `for` header, 30
 variants; 559 or 568 instructions).
+
+## Symbol numbers have no effect here (2026-12-24)
+
+0 to 40 dead zero-initialised locals at the top of the function, compiled with the build's command line
+(`ubpx/exact3.py`): the code of this function is byte-identical at every count (and renderMap /
+renderGmOverlayBuilding in the same unit are undisturbed). The remaining rotation step is not an operand or
+reload order decided by front-end symbol numbers.
