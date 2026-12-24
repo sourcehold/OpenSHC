@@ -402,8 +402,7 @@ namespace UI {
             int troopSet;
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                 int const lordType = DAT_GameSynchronyState.getLordTypeForPlayer(playerID);
-                advantage = DAT_RenderingDefinedData
-                                .HumanAdvantageArray[DAT_GameSynchronyState.skirmishCurrentAdvantageBalance];
+                advantage = DAT_HumanAdvantageArray[DAT_GameSynchronyState.skirmishCurrentAdvantageBalance];
                 if (lordType == 1) {
                     troopSet = 19;
                 } else {
@@ -411,8 +410,7 @@ namespace UI {
                 }
             } else if (DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
                 troopSet = DAT_GameState.playerDataArray[playerID].aiType - 1;
-                advantage
-                    = DAT_RenderingDefinedData.AIAdvantageArray[DAT_GameSynchronyState.skirmishCurrentAdvantageBalance];
+                advantage = DAT_AIAdvantageArray[DAT_GameSynchronyState.skirmishCurrentAdvantageBalance];
             } else {
                 troopSet = 0;
             }

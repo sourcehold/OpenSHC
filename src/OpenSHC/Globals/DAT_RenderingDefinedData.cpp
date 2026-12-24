@@ -6012,9 +6012,7 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 }, // padding_0x526bc
     { 0 }, // padding_0x5278c (DAT_StartGoods)
-    { 100, 150, 125, 100, 75, 50 }, // HumanAdvantageArray
-    { 100, 50, 75, 100, 125, 150 }, // AIAdvantageArray
-    { 0 }, // padding_0x528e8
+    { 0 }, // padding_0x528b8 (DAT_HumanAdvantageArray, DAT_AIAdvantageArray, DAT_00615354)
     { 0 }, // padding_0x528ec (DAT_StartingTroops)
     { 0 }, // padding_0x53bac
     { 0, 1, 2, 0, 3, 4, 0, 5, 6, 7, 8, 9, 10, 0, 0, 11, 12, 13, 14, 15, 16, 17, 18, 19 }, // field_0x53bb4
@@ -6243,9 +6241,12 @@ OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData = {
         "dancing_bear_sketch.tgx", "ponds_sketch.tgx" }, // BuildingTgxSketchArray
 };
 
-// Objects of their own in the original, inside the range Ghidra typed as DAT_RenderingDefinedData
+// Objects of their own in the original, inside the range Ghidra typed as DAT_RenderingDefinedData, in its order
 OpenSHC::Game::Skirmish::StartingResourceStructureInt DAT_StartGoods[3] = { { 0, 0, 100, 0, 50, 0, 0, 0, 0, 0, 60 }, { 0, 0, 100, 0, 50, 0, 0, 0, 0, 0, 60 },
         { 0, 0, 150, 20, 150, 0, 25, 48, 0, 25, 200, 0, 0, 0, 10 } };
+int DAT_HumanAdvantageArray[6] = { 100, 150, 125, 100, 75, 50 };
+int DAT_AIAdvantageArray[6] = { 100, 50, 75, 100, 125, 150 };
+undefined4 DAT_00615354 = 0;
 int DAT_StartingTroops[20][3][20] = { { { 0 } }, { { 0, 0, 12 }, { 40, 0, 60 }, { 0, 0, 12 } },
         { { 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6 }, { 40, 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40 },
             { 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6 } },

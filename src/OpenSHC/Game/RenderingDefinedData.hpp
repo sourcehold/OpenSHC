@@ -152,9 +152,8 @@ namespace Game {
         undefined1 padding_0x526bc[208]; // 0x000526BC length: 208
         // DAT_StartGoods, an object of its own in the original (0x006151F8)
         undefined1 padding_0x5278c[300]; // 0x0005278C length: 300
-        int HumanAdvantageArray[6]; // 0x000528B8 length: 24
-        int AIAdvantageArray[6]; // 0x000528D0 length: 24
-        undefined1 padding_0x528e8[4]; // 0x000528E8 length: 4
+        // DAT_HumanAdvantageArray, DAT_AIAdvantageArray and DAT_00615354, objects of their own in the original
+        undefined1 padding_0x528b8[52]; // 0x000528B8 length: 52
         // DAT_StartingTroops, an object of its own in the original (0x00615358)
         undefined1 padding_0x528ec[4800]; // 0x000528EC length: 4800
         undefined1 padding_0x53bac[8]; // 0x00053BAC length: 8
