@@ -6,7 +6,7 @@
 
 ## Status line
 
-(counted: 78.8 since the sea arm stores the rows left next to the y offset as the original does, which gives delta 28 -> 27, kind 0.9780 -> 0.9792 and 3774 of 3771 instructions; best raw form in status/best-raw) one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, plain terrain written once, the head of the second pass and its floater height as in the original; remaining, nearly all registers: this and the tile index have each other's registers from the column loop to the end of the unit loop; the entity loop keeps the draw position y in ebx where the original has the flat view flag; the second pass keeps the floater id on the stack where the original has it in edi, which moves the registers of its building part and floater loop, and has a second copy of the colour test; two swapped registers in the drag preview and cursor part; the map orientation is loaded at the top of the column loop (esi, as in the original) through three vanishing arms
+(counted: 79.1 since the sea arm stores the rows left next to the y offset and has its own ambient sound call through a linker alias, which gives the original's 3771 instructions and 108 calls, delta 28 -> 16, kind 0.9780 -> 0.9806; best raw form in status/best-raw) one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, plain terrain written once, the head of the second pass and its floater height as in the original; remaining, nearly all registers: this and the tile index have each other's registers from the column loop to the end of the unit loop; the entity loop keeps the draw position y in ebx where the original has the flat view flag; the second pass keeps the floater id on the stack where the original has it in edi, which moves the registers of its building part and floater loop, and has a second copy of the colour test; two swapped registers in the drag preview and cursor part; the map orientation is loaded at the top of the column loop (esi, as in the original) through three vanishing arms
 
 ## Reproduce
 
@@ -90,3 +90,20 @@ unit ratio 0.8602 -> 0.8612, but 78.8 in the build. The earlier source is in `st
 
 Still there: ours pushes the 2 of `notifyAmbientSoundEvent(2)` in each of the seven sea arms (`push 2; jmp`),
 the original has one `push 2; mov ecx; call` behind the join (push 465 against 454).
+
+## Sea arm: its own ambient sound call (2026-12-24, structural: delta 27 -> 16, 3771 instructions, counted 79.1)
+
+The seven `push 2; jmp` came from a tail merge: ours merged the sea arm's `notifyAmbientSoundEvent(2)` tail
+with the river arm's `notifyAmbientSoundEvent(7)` tail (`mov ecx; call; mov ecx, [G]; mov edi, [G]; jmp`),
+which leaves only the push in the sea arm, and the jumps into it are threaded so every sea sub-arm pushes.
+The original's sea tail is not identical to the river's: it has `xor esi, esi` behind the reloads (the zero of
+the code behind the chain lives in esi there and is set up in each arm).
+
+With the sea call under another name (`MatchAlias::renderMap::SFXState`, `/alternatename` to the real
+function) the tails stay apart: push 458 (454), call 108 (108), 3771 instructions, kind 0.9806, delta 16, raw
+79.1. One row short of the original there: the `xor esi, esi`.
+
+Left behind the chain (source lines 541-553): the original keeps a zero in esi from each terrain arm through
+`cmp [flatView], esi`, `cmp [this+0xbc], esi` and the two zero stores; ours uses immediates and a late
+`xor eax, eax`. Three arms on each of the five zero stores there (test variables `tileBuildingID`,
+`layerTileIndex`, `columnUnk`; scratch `rm2/as2`): no structural gain.

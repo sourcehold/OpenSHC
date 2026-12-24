@@ -77,6 +77,19 @@
 #include "OpenSHC/Globals/INT_00ed3154.hpp"
 #include "OpenSHC/Globals/INT_00ed315c.hpp"
 
+// The sea arm has its own ambient sound call in the original. MSVC merges it into the river arm's identical tail
+// (and then pushes the argument in each of the seven sea arms), so it goes through another name for
+// notifyAmbientSoundEvent, which the linker resolves to it.
+namespace MatchAlias {
+namespace renderMap {
+    struct SFXState {
+        void notifyAmbientSoundEvent(int soundEvent);
+    };
+}
+}
+#pragma comment(linker,                                                                                                \
+    "/alternatename:?notifyAmbientSoundEvent@SFXState@renderMap@MatchAlias@@QAEXH@Z=?notifyAmbientSoundEvent@SFXState@SFX@Audio@OpenSHC@@QAEXH@Z")
+
 namespace OpenSHC {
 namespace Rendering {
 
@@ -424,7 +437,8 @@ namespace Rendering {
                                         }
                                     }
                                 }
-                                DAT_SFXState.notifyAmbientSoundEvent(2);
+                                reinterpret_cast<MatchAlias::renderMap::SFXState*>(&DAT_SFXState)
+                                    ->notifyAmbientSoundEvent(2);
                             } else if ((DAT_00ed3148 & Map::LogicHelpers::L_RIVER) != 0) {
                                 DAT_RenderMap_YOffset
                                     = DAT_TileMapState
