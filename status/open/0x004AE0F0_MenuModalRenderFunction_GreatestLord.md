@@ -106,3 +106,6 @@ in the init loop (count declared in front, two or three tests) do not merge (159
 
 Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
 declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).
+
+textX and/or frameWidth written inline (`x + 58`, `width - 48`, scratch folder `gl5`) to drop their stack colours:
+the code changes (446 instructions, delta 22 / 6 / 28 for textX / frameWidth / both). Not usable.
