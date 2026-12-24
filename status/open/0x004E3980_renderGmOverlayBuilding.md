@@ -1,11 +1,11 @@
 # renderGmOverlayBuilding (0x004E3980)
 
-- Score: **92.3%**
+- Score: **93.3%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderGmOverlayBuilding.cpp`
 
 ## Status line
 
-the armory adds the slot offsets first where the original adds them last, and its slot loop and orientation switch use other registers; the health bar keeps buildingType in a register where the original reads it again before five of the six compares
+the health bar loads the building type again for each of its six tests, as in the original (a memory barrier intrinsic between load and compare; delta 8 -> 3, 2372 of 2373 instructions); the armory adds the slot offsets first where the original adds them last, and its slot loop and orientation switch use other registers; two stack slots of the armory are exchanged
 
 ## Reproduce
 
@@ -141,3 +141,17 @@ Half of it can be had: a scratch short written through a pointer in every compar
 extensions (`movzx edx, cx` each, variants `z0`..`z2b`), but the cached register is still the one loaded at
 1164. Not found: a form that keeps the line 1164 read apart from the later ones (memory homes for the bar
 offsets do not kill it; assigning the type to a local of four types in every compare is folded).
+
+## Health bar solved with a memory barrier (2026-12-24, 92.3 -> 93.3; delta 8 -> 3)
+
+`_ReadWriteBarrier()` (compiler intrinsic, declared with `#pragma intrinsic`, no header) emits no code and
+makes the optimiser assume memory changed. Written as
+`(healthBarType = <field>, _ReadWriteBarrier(), healthBarType != K)` in each of the six tests:
+
+- barrier in front of the read only: the load is not reused, but folds into the compare
+  (`cmp word [type], K`);
+- barrier between the load and the compare: the load cannot fold either, which gives the original's
+  `movzx ecx, word [type]; cmp cx, K` six times. kind 0.9871, delta 3, 2372 instructions, raw 93.3.
+
+`_ReadBarrier` behaves the same, `_WriteBarrier` does nothing here. Left of the movzx count (23 of 25): the
+two reads behind the health percentage call.

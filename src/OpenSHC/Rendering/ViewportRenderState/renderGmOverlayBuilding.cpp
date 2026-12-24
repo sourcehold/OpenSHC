@@ -26,6 +26,11 @@
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/GMFirstPictureIndex.hpp"
 
+// The compiler intrinsic _ReadWriteBarrier() emits no code and makes the optimiser assume that memory may have
+// changed. The health bar below uses it to get the original's six separate loads of the building type.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 namespace OpenSHC {
 namespace Rendering {
 
@@ -1173,13 +1178,22 @@ namespace Rendering {
                 && (DAT_BuildingsState.selectedBuildingUID == DAT_BuildingsState.buildings[tileIndex].uid))) {
             short const maxHealth = DAT_BuildingsState.buildings[tileIndex].maxHealth;
             if (maxHealth != 0) {
-                BuildingTypeShort const healthBarType = DAT_BuildingsState.buildings[tileIndex].buildingType;
-                if (healthBarType != OpenSHC::Map::Buildings::BT_MANORHOUSE
-                    && healthBarType != OpenSHC::Map::Buildings::BT_STONEKEEP
-                    && healthBarType != OpenSHC::Map::Buildings::BT_STRONGHOLD
-                    && healthBarType != OpenSHC::Map::Buildings::BT_KEEPFOUR
-                    && healthBarType != OpenSHC::Map::Buildings::BT_KEEPFIVE
-                    && healthBarType != OpenSHC::Map::Buildings::BT_CAMPGROUND) {
+                // The original loads the building type again for each of the six tests
+                // (`movzx ecx, word [type]; cmp cx, K`). The barrier between the load and the compare keeps the
+                // compiler from reusing the previous load and from folding the load into the compare.
+                BuildingTypeShort healthBarType;
+                if ((healthBarType = DAT_BuildingsState.buildings[tileIndex].buildingType, _ReadWriteBarrier(),
+                        healthBarType != OpenSHC::Map::Buildings::BT_MANORHOUSE)
+                    && (healthBarType = DAT_BuildingsState.buildings[tileIndex].buildingType, _ReadWriteBarrier(),
+                        healthBarType != OpenSHC::Map::Buildings::BT_STONEKEEP)
+                    && (healthBarType = DAT_BuildingsState.buildings[tileIndex].buildingType, _ReadWriteBarrier(),
+                        healthBarType != OpenSHC::Map::Buildings::BT_STRONGHOLD)
+                    && (healthBarType = DAT_BuildingsState.buildings[tileIndex].buildingType, _ReadWriteBarrier(),
+                        healthBarType != OpenSHC::Map::Buildings::BT_KEEPFOUR)
+                    && (healthBarType = DAT_BuildingsState.buildings[tileIndex].buildingType, _ReadWriteBarrier(),
+                        healthBarType != OpenSHC::Map::Buildings::BT_KEEPFIVE)
+                    && (healthBarType = DAT_BuildingsState.buildings[tileIndex].buildingType, _ReadWriteBarrier(),
+                        healthBarType != OpenSHC::Map::Buildings::BT_CAMPGROUND)) {
                     int const healthImage = DAT_DirectionAlgorithmState.computeHealthPercentage(
                                                 DAT_BuildingsState.buildings[tileIndex].currentHealth, maxHealth)
                         / 10;
