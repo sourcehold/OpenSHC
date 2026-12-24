@@ -66,3 +66,8 @@ form); the blocked copy stays in front of the row load.
 
 Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
 declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).
+
+The second tile (gate5/gate6): named as its own const local, with height/otherHeight renamed too, the code is identical;
+`tuple_dump --at regalloc` shows the tile already as a single candidate whose loads read it directly (`[c4c(tile)]`), so
+the original's `lea` is not a lost fold. Three-arm sweep on blocked / phase over every statement (70 variants): none
+above 0.9583.
