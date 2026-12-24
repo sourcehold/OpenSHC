@@ -86,3 +86,9 @@ Left: `movsx ebx, y; lea edx, [ebx + eax]` against our `movsx edx, y; add edx, e
 (the row as `half + y`, without a local, or as a change of y or xEnd in place; field reads in place of the x, y and
 phase locals; any of the locals defined at the top of the function, with and without a start value, in any order; short, unsigned
 and int locals mixed: `short y` adds two instructions).
+
+### Byte-sized test puts y in ebx (2026-12-24, 96.2 -> 97.6)
+
+On the form with the barrier and the vanishing tests, which is not the present one; it solves the pair named as left above.
+
+fgootje-43's lever (a vanishing byte-sized test limits a variable to eax/ebx/ecx/edx): the first of the two `y` tests as `(char)y == 77` (scratch folder `gate8`; `unsigned char` or `signed char` the same) moves y from ebp to ebx and the row `lea` matches, but swaps ebp / ebx in the height compare (0.9514). An arm sweep on top (`gate9`, 240 variants) fixes that with three identical arms on blocked, height or tile around the first `PathLinkageLayer[tile] &= ~0x40` (0.9861, kind 0.9931, delta 2). Full build 96.2 -> 97.6, nothing else changes.
