@@ -123,3 +123,21 @@ that could change the field. None of these gives it (unit compile; base kind 0.9
 
 The store-through-a-pointer lever that works in giveTribeAnInstruction (a real store that may alias) has
 nothing to attach to here.
+
+### What the reload per compare is in c2 terms (2026-12-24)
+
+`FoldTooCheapDefs` (0x10b0da80) folds a candidate back into its uses when its only definition is "too cheap":
+`CmdTooCheapDef` (0x10c24990) accepts a plain same-size load (opcode 0x12) from `[reg]`, `[reg+disp]` or
+`[reg+reg]` whose registers are candidates. In our trace (`rgo/color.txt`) `healthBarType` is looked at
+(`FV num=e3 ... defop=c3`) but its definition is a zero-extending load (0xc3), so it is marked never-fold; the
+four candidates that are folded all have `defop=12`.
+
+So the original's `movzx ecx, word [type]; cmp cx, K` six times reads as: a 16-bit candidate defined by a plain
+`mov r16, word [type]`, used by six separate `movzx r32, r16` extensions (one per compare), folded into each.
+Ours has the candidate shared with the read at line 1164 (`movzx; movsx` for the height table index), which
+makes the definition a `movzx`, and one extension for all six compares.
+
+Half of it can be had: a scratch short written through a pointer in every compare gives the six separate
+extensions (`movzx edx, cx` each, variants `z0`..`z2b`), but the cached register is still the one loaded at
+1164. Not found: a form that keeps the line 1164 read apart from the later ones (memory homes for the bar
+offsets do not kill it; assigning the type to a local of four types in every compare is folded).
