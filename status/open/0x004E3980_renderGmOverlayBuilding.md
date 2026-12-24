@@ -1,6 +1,6 @@
 # renderGmOverlayBuilding (0x004E3980)
 
-- Score: **93.3%**
+- Score: **93.4%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderGmOverlayBuilding.cpp`
 
 ## Status line
@@ -155,3 +155,9 @@ makes the optimiser assume memory changed. Written as
 
 `_ReadBarrier` behaves the same, `_WriteBarrier` does nothing here. Left of the movzx count (23 of 25): the
 two reads behind the health percentage call.
+
+Follow-up (93.3 -> 93.4): the type read again behind a barrier in front of the granary / armory test (the
+original loads it into eax there; ours had kept it in a stack slot). kind 0.9878; the delta goes 3 -> 4
+because the slot's store and reload had been standing in for two other mov the original has. Worse in the
+unit compile and not taken: a barrier in front of the first test's load (so the line 1167 read stays apart),
+and the switch read through the local with a barrier.

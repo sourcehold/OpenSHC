@@ -1219,6 +1219,8 @@ namespace Rendering {
                         break;
                     }
                     if (healthImage >= 0 && healthImage <= 10) {
+                        _ReadWriteBarrier();
+                        healthBarType = DAT_BuildingsState.buildings[tileIndex].buildingType;
                         if ((healthBarType == OpenSHC::Map::Buildings::BT_GRANARY)
                             || (healthBarType == OpenSHC::Map::Buildings::BT_ARMORY)) {
                             int healthSlot;
