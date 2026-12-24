@@ -1,11 +1,11 @@
 # processSingleplayerEvents (0x004C31A0)
 
-- Score: **84.7%**
+- Score: **85.1%**
 - Source: `src/OpenSHC/Map/MapPropertiesState/processSingleplayerEvents.cpp`
 
 ## Status line
 
-frame 0xa0 and this in ebx as in the original; the sort call stands once behind the action switch and the compiler copies it into each case with its reload of this; _counter and savedCounter live in memory through a dead address-taking inside the case 3 scope so the spawn count shares their slot; conditions 10, 12 and 39 are the original's (kind 0.9907, delta 20, 3012 of 3028 instructions); open: the event row and the condition index are reloaded from the stack at every use in the original where ours keep registers, the met flag pointer and the condition element pointer have each other's registers, the post-loop 1 is in edx against eax, spawnX and spawnY slots exchanged
+frame 0xa0 and this in ebx as in the original; the sort call stands once behind the action switch; conditions 10, 12, 13, 14 and 39 are the original's (13 / 14 store through a one-pass loop index, which keeps the row value in ecx); the spawn coordinates and the event pointer have the original's stack slots (kind 0.9936, delta 7, 3025 of 3028 instructions); open: the condition index keeps edx at the loop head where the original gives it to the event index, the met flag pointer and the condition element pointer have each other's registers, the constant 1 in esi from the loop latch to the action sites, condition 12 hoists the player id
 
 ## Reproduce
 
@@ -355,3 +355,43 @@ address-taking (254-258 rows); literal `conditionIsTrue[13]` / `[14]` (111-219);
 condition switch (394-402) or all pairs as goto (640, frame 0x9c); per-site `goto conditionMet` for the other
 26 pairs (12 neutral singly, together `this` moves to edi, 229); a named `conditionRow` (87, memory-homed 336);
 130 single arm places (only the LOSE month store gains); spawnX / spawnY declaration swap (nothing).
+
+## Conditions 13 / 14 through a one-pass loop, slots (2026-12-24, 84.7 -> 85.1; scratch `ag_events5`)
+
+Ratio 0.9391 -> 0.9427, kind 0.9936, delta 20 -> 7, 3025 of 3028 instructions, differing rows 82 -> 55.
+Notes for the next pass: `ag_events5/findings.txt`.
+
+1. **Cases 13 / 14.** The original has `eventIndex*40 + 0x2df4` as a value of its own, computed in the loop
+   head (`lea ecx, [eax*8 + 0x2df4]`), kept in ecx and used as `mov [ebx + ecx*4 + 0x34], eax`. That only
+   appears when the store's index is a loop variable that becomes constant late:
+   `for (int condition = 13; condition <= 13; condition++) { ...conditionIsTrue[condition] = 1; }`.
+   With `[_subIndex]` the store merged into the pointer; a literal index folds to 0xb804.
+2. The sub type of conditions 13 / 14 (in `al`) must be served before the row value (key 104 against 124-228):
+   four identical arms around the sub type load (three do nothing). Cases 13 / 14 are then exact, including
+   the stack reloads of `eventIndex*57`.
+3. Three arms (tests on `valueUnk`) around `header.year = 1181` in SET_TURN_OFF_REPEATING_INVASIONS take the
+   constant 0 out of the registers behind the condition loop (costs two rows there).
+4. Slots: a test on `spawnY` in the arms around `valueUnk = 0` of SET_LION_ATTACK (weight 6) and three arms
+   around the `crusaderArabian` load of the spawn loop (event pointer home, weight 8): event pointer home,
+   spawnY and spawnX as in the original. `tribeID` at 0x18 and the store at 0x2c unchanged.
+5. The `_subIndex = 0` chain of the condition loop needs 3 arms, not 7; the case 21 arms are gone.
+
+`default: break;` on the condition switch and six other switches: identical code. The stack reloads in cases
+13 / 14 came from the row value taking ecx, not from a region cut.
+
+Still open:
+
+- loop head (about 9 rows): the `_subIndex` head piece (key 216, only edx legal) is served before the
+  `eventIndex` piece (key 140); the original gives edx to `eventIndex` (`lea ecx, [edx + 1]` in case 8) and
+  `_subIndex` gets nothing, hence its per-use loads;
+- pConditionIsMet (key 820) esi / element pointer (280) edi: five met sites as goto give the original's
+  registers but the constant 0 takes edi over the whole event loop (153 rows); four sites are code-neutral;
+- constant 1 in esi from the loop latch to the action sites (about 10 rows);
+- condition 12's hoist into ebx, the year load at the event loop head, the invasion loop head
+  (`_unitSpawnTotalAdjustment` takes ebp although ecx is legal), MISSION_SPECIAL zero registers, case 8 `lea`.
+
+No gain: literal `[13]` / `[14]`, helper with constant argument, cast index, row pointer / struct locals;
+`_subIndex` with dead address-taking (287 rows), volatile (404), one-element array (scalar-replaced); all met
+pairs as goto (310-375); arms around the pointer assignment, `*p = 0` or `_counter++` (66-139); year in a
+local with a barrier (148); arms on `this` fields in condition 12's loop (128); tests on `_subIndex` in front
+of the loops (invasion head exact but a dead load remains); about 2000 single 3-arm variants.

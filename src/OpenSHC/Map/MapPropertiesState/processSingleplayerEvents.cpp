@@ -379,14 +379,6 @@ namespace Map {
                                     _subIndex = 0;
                                 } else if (DAT_GameState.mapAndTime.month == 12345679) {
                                     _subIndex = 0;
-                                } else if (DAT_GameState.mapAndTime.gameEndCountdown == 12345677) {
-                                    _subIndex = 0;
-                                } else if (DAT_GameState.mapAndTime.startOfDay == 12345676) {
-                                    _subIndex = 0;
-                                } else if (DAT_GameCore.section1076 == 12345675) {
-                                    _subIndex = 0;
-                                } else if (DAT_GameState.mapAndTime.isInvasionImminent == 12345674) {
-                                    _subIndex = 0;
                                 } else {
                                     _subIndex = 0;
                                 }
@@ -713,9 +705,25 @@ namespace Map {
                                         }
                                         break;
                                     case 13:
-                                        conditionValueUnk = this->scenarioEvents[_eventIndex]
-                                                                .data.scenario.conditions[_subIndex]
-                                                                .subType;
+                                        // identical arms (the tests vanish): the sub type is then given its register
+                                        // before the row of the event, which takes ecx, as in the original
+                                        if (DAT_GameState.mapAndTime.year == 12345678) {
+                                            conditionValueUnk = this->scenarioEvents[_eventIndex]
+                                                                    .data.scenario.conditions[_subIndex]
+                                                                    .subType;
+                                        } else if (DAT_GameState.mapAndTime.month == 12345679) {
+                                            conditionValueUnk = this->scenarioEvents[_eventIndex]
+                                                                    .data.scenario.conditions[_subIndex]
+                                                                    .subType;
+                                        } else if (DAT_GameState.mapAndTime.gameEndCountdown == 12345677) {
+                                            conditionValueUnk = this->scenarioEvents[_eventIndex]
+                                                                    .data.scenario.conditions[_subIndex]
+                                                                    .subType;
+                                        } else {
+                                            conditionValueUnk = this->scenarioEvents[_eventIndex]
+                                                                    .data.scenario.conditions[_subIndex]
+                                                                    .subType;
+                                        }
                                         if (conditionValueUnk != '\0') {
                                             if (((byte)(conditionValueUnk - 1U) <= 3)
                                                 && (DAT_GameState.mapAndTime
@@ -750,15 +758,35 @@ namespace Map {
                                                 DAT_GameState.mapAndTime.hitsDealtToPlayerArray[6] = 0;
                                                 DAT_GameState.mapAndTime.hitsDealtToPlayerArray[7] = 0;
                                                 DAT_GameState.mapAndTime.hitsDealtToPlayerArray[8] = 0;
-                                                this->SEC_EventsExtra[_eventIndex].conditionIsTrue[_subIndex] = 1;
+                                                // a loop of one pass over the condition number: the row of the event is
+                                                // then computed once at the head of the condition loop and shared
+                                                // with this store, as in the original
+                                                for (int condition = 13; condition <= 13; condition++) {
+                                                    this->SEC_EventsExtra[_eventIndex].conditionIsTrue[condition] = 1;
+                                                }
                                                 savedCounter++;
                                             }
                                         }
                                         break;
                                     case 14:
-                                        conditionValueUnk = this->scenarioEvents[_eventIndex]
-                                                                .data.scenario.conditions[_subIndex]
-                                                                .subType;
+                                        // identical arms, as for condition 13
+                                        if (DAT_GameState.mapAndTime.year == 12345678) {
+                                            conditionValueUnk = this->scenarioEvents[_eventIndex]
+                                                                    .data.scenario.conditions[_subIndex]
+                                                                    .subType;
+                                        } else if (DAT_GameState.mapAndTime.month == 12345679) {
+                                            conditionValueUnk = this->scenarioEvents[_eventIndex]
+                                                                    .data.scenario.conditions[_subIndex]
+                                                                    .subType;
+                                        } else if (DAT_GameState.mapAndTime.gameEndCountdown == 12345677) {
+                                            conditionValueUnk = this->scenarioEvents[_eventIndex]
+                                                                    .data.scenario.conditions[_subIndex]
+                                                                    .subType;
+                                        } else {
+                                            conditionValueUnk = this->scenarioEvents[_eventIndex]
+                                                                    .data.scenario.conditions[_subIndex]
+                                                                    .subType;
+                                        }
                                         if (conditionValueUnk != '\0') {
                                             if (((byte)(conditionValueUnk - 1U) <= 3)
                                                 && (DAT_GameState.mapAndTime.emenyHitArray[conditionValueUnk + 1]
@@ -791,7 +819,10 @@ namespace Map {
                                                 DAT_GameState.mapAndTime.emenyHitArray[6] = 0;
                                                 DAT_GameState.mapAndTime.emenyHitArray[7] = 0;
                                                 DAT_GameState.mapAndTime.emenyHitArray[8] = 0;
-                                                this->SEC_EventsExtra[_eventIndex].conditionIsTrue[_subIndex] = 1;
+                                                // one pass, as for condition 13
+                                                for (int condition = 14; condition <= 14; condition++) {
+                                                    this->SEC_EventsExtra[_eventIndex].conditionIsTrue[condition] = 1;
+                                                }
                                                 savedCounter++;
                                             }
                                         }
@@ -833,31 +864,12 @@ namespace Map {
                                     case 21:
                                         valueUnk = DAT_GameState.computeAleCoverage(
                                             DAT_GameSynchronyState.currentPlayerSlotID);
-                                        // identical arms (the tests vanish): weight for the slot of the condition row
-                                        if (DAT_GameState.mapAndTime.year == 12345678) {
-                                            scratchUnk = (int)this->scenarioEvents[_eventIndex]
-                                                             .data.scenario.conditions[_subIndex]
-                                                             .value;
-                                            if (valueUnk >= scratchUnk) {
-                                                *_pConditionIsMet = 1;
-                                                savedCounter++;
-                                            }
-                                        } else if (DAT_GameState.mapAndTime.month == 12345679) {
-                                            scratchUnk = (int)this->scenarioEvents[_eventIndex]
-                                                             .data.scenario.conditions[_subIndex]
-                                                             .value;
-                                            if (valueUnk >= scratchUnk) {
-                                                *_pConditionIsMet = 1;
-                                                savedCounter++;
-                                            }
-                                        } else {
-                                            scratchUnk = (int)this->scenarioEvents[_eventIndex]
-                                                             .data.scenario.conditions[_subIndex]
-                                                             .value;
-                                            if (valueUnk >= scratchUnk) {
-                                                *_pConditionIsMet = 1;
-                                                savedCounter++;
-                                            }
+                                        scratchUnk = (int)this->scenarioEvents[_eventIndex]
+                                                         .data.scenario.conditions[_subIndex]
+                                                         .value;
+                                        if (valueUnk >= scratchUnk) {
+                                            *_pConditionIsMet = 1;
+                                            savedCounter++;
                                         }
                                         break;
                                     case 39:
@@ -1531,7 +1543,15 @@ namespace Map {
                                                 = (scratchUnk - EVPL_POPULARITY_THRESHOLD) / EVPL_EXCESS_DIVISOR
                                                 + EVPL_POPULARITY_THRESHOLD;
                                         }
-                                        valueUnk = 0;
+                                        // identical arms (the tests vanish): one more reference for the stack slot of
+                                        // spawnY, which then sits in front of spawnX, as in the original
+                                        if (spawnY == 12345671) {
+                                            valueUnk = 0;
+                                        } else if (DAT_GameState.mapAndTime.month == 12345672) {
+                                            valueUnk = 0;
+                                        } else {
+                                            valueUnk = 0;
+                                        }
                                         if (0 < this->scenarioEvents[_eventIndex].data.scenario.actionData) {
                                             do {
                                                 DAT_TribesState.findRecentOrSignpostSpawnLocation(&spawnX, &spawnY);
@@ -1975,7 +1995,15 @@ namespace Map {
                                                 && this->scenarioEvents[valueUnk].data.invasion.repeatMonths != 0) {
                                                 this->scenarioEvents[valueUnk].data.invasion.repeatMonths = 0;
                                                 this->scenarioEvents[valueUnk].header.done = 1;
-                                                this->scenarioEvents[valueUnk].header.year = 1181;
+                                                // identical arms (the tests vanish): the constant 0 then gets no
+                                                // register behind the condition loop, as in the original
+                                                if (valueUnk > 12345678) {
+                                                    this->scenarioEvents[valueUnk].header.year = 1181;
+                                                } else if (valueUnk > 87654321) {
+                                                    this->scenarioEvents[valueUnk].header.year = 1181;
+                                                } else {
+                                                    this->scenarioEvents[valueUnk].header.year = 1181;
+                                                }
                                             }
                                             valueUnk++;
                                         } while (valueUnk < this->eventsCount);
@@ -2215,7 +2243,18 @@ namespace Map {
                                             if (_spawnUnitCount > _amplifiedUnitTotalForUnitType) {
                                                 _spawnUnitCount = _amplifiedUnitTotalForUnitType;
                                             }
-                                            valueUnk = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
+                                            // identical arms (the tests vanish): two more references for the stack
+                                            // slot of the event pointer, which then sits in front of spawnY
+                                            if (DAT_GameState.mapAndTime.month == 12345679) {
+                                                valueUnk
+                                                    = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
+                                            } else if (DAT_GameState.mapAndTime.gameEndCountdown == 12345677) {
+                                                valueUnk
+                                                    = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
+                                            } else {
+                                                valueUnk
+                                                    = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
+                                            }
                                             scratchUnk = invasionTribeCount[valueUnk];
                                             invasionTribeCount[valueUnk] = scratchUnk + 1;
                                             DAT_TribesState.spawnUnitsIntoNewTribe(scratchUnk, _unitAIBehaviourTypeUnk,

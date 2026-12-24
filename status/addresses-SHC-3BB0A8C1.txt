@@ -33901,7 +33901,7 @@ SHC_3BB0A8C1_0x004C2280 | 100.0% | Reimplemented (counted: only the resetMouseCu
 
 SHC_3BB0A8C1_0x004C3110 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C31A0 | 84.7% | frame 0xa0 and this in ebx as in the original; the sort call stands once behind the action switch and the compiler copies it into each case with its reload of this; _counter and savedCounter live in memory through a dead address-taking inside the case 3 scope so the spawn count shares their slot; conditions 10, 12 and 39 are the original's (kind 0.9907, delta 20, 3012 of 3028 instructions); open: the event row and the condition index are reloaded from the stack at every use in the original where ours keep registers, the met flag pointer and the condition element pointer have each other's registers, the post-loop 1 is in edx against eax, spawnX and spawnY slots exchanged
+SHC_3BB0A8C1_0x004C31A0 | 85.1% | frame 0xa0 and this in ebx as in the original; the sort call stands once behind the action switch; conditions 10, 12, 13, 14 and 39 are the original's (13 / 14 store through a one-pass loop index, which keeps the row value in ecx); the spawn coordinates and the event pointer have the original's stack slots (kind 0.9936, delta 7, 3025 of 3028 instructions); open: the condition index keeps edx at the loop head where the original gives it to the event index, the met flag pointer and the condition element pointer have each other's registers, the constant 1 in esi from the loop latch to the action sites, condition 12 hoists the player id
 
 SHC_3BB0A8C1_0x004C35B0 | 0.0% | Pending
 
