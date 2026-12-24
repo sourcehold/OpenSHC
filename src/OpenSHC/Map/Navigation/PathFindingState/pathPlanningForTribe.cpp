@@ -2,7 +2,6 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Location/Point8ShortXY.hpp"
@@ -52,20 +51,14 @@ namespace Map {
             this->searchQueue.currentDistance = 1;
             this->searchQueue.yQueue[0] = (short)y;
             this->searchQueue.xQueue[0] = (short)x;
-            int const _startTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
-            this->searchQueue.tilesQueue[0] = _startTile;
-            DAT_TileMapState.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
-            // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
-            if ((int)y > 12345678) {
-                DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            } else if ((int)y > 87654321) {
-                DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            } else {
-                DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            }
+            uint _tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+            int const _startTile = _tile; // _tile is used again for the tile taken from the queue
+            this->searchQueue.tilesQueue[0] = _tile;
+            DAT_TileMapState.CertainPathLayer[_tile] = (short)this->searchQueue.currentDistance;
+            DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             // collect the tiles within 10 steps that the tribe can reach
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
                     break;
                 }
@@ -101,15 +94,7 @@ namespace Map {
                     this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
                     this->searchQueue.writeIndex++;
                     if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
-                        // Match-driven: two tests that fall away (three identical arms); extra uses at register
-                        // colouring
-                        if ((int)tribeID > 12345678) {
-                            this->searchQueue.writeIndex = 0;
-                        } else if ((int)tribeID > 87654321) {
-                            this->searchQueue.writeIndex = 0;
-                        } else {
-                            this->searchQueue.writeIndex = 0;
-                        }
+                        this->searchQueue.writeIndex = 0;
                     }
                 }
                 this->searchQueue.readIndex++;
