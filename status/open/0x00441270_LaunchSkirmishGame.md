@@ -124,3 +124,6 @@ AI-number block stays as it is).
 
 Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
 declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).
+
+Arm sweep over the whole function (2026-12-24, scratch folder `lsg4`): tests on `(int)whichCastle` around each
+one-line statement (194 variants): none above the current form; most give 0.9438 (the test leaves code behind).

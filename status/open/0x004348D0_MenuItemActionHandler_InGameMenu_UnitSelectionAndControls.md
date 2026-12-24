@@ -201,3 +201,6 @@ Padding 163 -> 155 (shifts 36-44 relative to 115 keep the two later functions at
 
 Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
 declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).
+
+Rest of the function swept too (scratch folder `usc5`, 574 variants): no 2827-instruction variant above 0.9123; arms
+around the engineer-target stores near line 736 give 0.9139 but 2828 instructions and delta 3 (not taken).
