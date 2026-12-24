@@ -1,11 +1,12 @@
 # giveTribeAnInstruction (0x00527C80)
 
-- Score: **82.5%**
+- Score: **86.6%**
 - Source: `src/OpenSHC/Map/Units/TribesState/giveTribeAnInstruction.cpp`
+- Best raw score kept in `status/best-raw/0x00527C80_giveTribeAnInstruction.cpp` (see its header and README.md there)
 
 ## Status line
 
-frame 0x1c and the entry registers are the original's (tribe pointer ebp, id edi, unitUID ebx): id stays the target in every arm with the counter in a local that takes over its home, the rabbit check and attack-building setup are written out in both arms (tail merge keeps the first copy), and vanishing arms decide two serve orders (kind 0.9733, delta 11, 2160 of 2155 instructions). Open: the second-loop counters live in memory where the original has a register piece, tribeID keeps edx at entry so the zero is in ecx, two stack slots are exchanged, cmp cx, cx in the engineers arm, the tower range add, constants 0 / 1 in registers in the wall loops
+(counted: 86.3 since the engineers arm reads its entry y into an int local, one movsx load as in the original, delta 11 -> 10, 2157 of 2155 instructions; best raw form in status/best-raw) frame 0x1c and the entry registers are the original's; the second-loop counters of the attack arms have the original's register piece through an explicit default break in the unit-type switch, the unit id and the access flag share one local so the stack slots agree, the tower range is a switch (kind 0.9847, 4 branches landing elsewhere). Open: the zero in ecx against edx at entry, early loads of the instruction type, the wall arm's second loop and constants, cmp cx, cx in the engineers arm, reloads at the man-siege arm entry
 
 ## Reproduce
 
@@ -190,3 +191,48 @@ Still open:
 No gain: region-cut arms on the counter (ratio 0.824, delta 15-22); slot-weight arms on the access flag's
 stores (0.69-0.84); unit-id locals merged (identical); dead address-taking of `unitUID` (0.72-0.75, `id` loses
 edi); a third sweep of 705 single arm places (nothing adds); one more arm place `x4` (0.8491 but delta 14).
+
+## Second-loop counters through `default: break;`, slots, tower range (2026-12-24, 82.5 -> 86.3; scratch `ag_tribe4`)
+
+Ratio 0.8459 -> 0.8799, kind 0.9847, delta 10, 2157 of 2155 instructions, differing rows (`--sbs -s`)
+176 -> 96, branches landing elsewhere 13 -> 4, entry signature kept. Best raw 86.6 (delta 11, 2158) is in
+`status/best-raw`: it lacks step 6.
+
+1. **Second-loop counters of arms 1, 2 and the wall arm: an explicit `default: break;` in the loop's unit-type
+   switch** (alone 85.7). `InsertAdditionalSplits` (0x10b15d50): in block mode a block joins the region of its
+   first predecessor that already has one and shares a free register; uncolourable candidates are cut at
+   region borders. The block the loop body ends in listed the lord `break` (a body block) first, so the latch
+   went into the body's region and the counter was cut between latch and head. Explicit breaks are listed
+   latest-in-source first, so a `default: break;` puts the dispatch block first and the latch joins the head's
+   region: `xor ebx, ebx` ... `push ebx` ... `add ebx, 1; mov [0x10], ebx`, reload at the latch, no init store.
+   The same defaults fixed the pitch arm (tribe pointer ebp, counter in memory), the disband arm and the arm 2
+   tail. Other switches are neutral with a default, except the wall arm's first loop (loses the entry).
+2. **Slots [0x20] / [0x24]: one local `unitIDOrFlag`** for the member unit id of the attack-unit, shoot-unit
+   and man-siege arms and the access-point flag of the building and wall arms (weight 12, ahead of
+   savedValueUnk at 9, behind _ramOrHorse at 13). The crew id stays separate (with it: weight 14, wrong side).
+3. **Tower range `add eax, -0x4a`: a `switch` on the building type** (BT_TOWER1..5, `return TRUE`).
+4. Rebalancing arms for 3: three vanishing arms on `(int)tribeID` around arm 1's `attackTargetIsRabbit = 1`
+   bring the entry signature back (129-variant sweep); the disband price then sits in tribeID's home.
+5. **Disband dead `lea`**: `startResources[15] += _disbandPrice;` on the field instead of a pointer local.
+6. The engineers arm's entry y in the int `_y`: one `movsx` load, minus one instruction (raw -0.3: one
+   `mov ecx, [this]` moves relative to its pushes in the man-siege arm).
+
+All six earlier arm places are still needed.
+
+Still open:
+
+- entry: the zero candidate (key 82, legal ecx / edx) is served before tribeID's piece (key 27) and takes ecx;
+  the original has the instruction type live in ecx past the `lea eax, [ecx - 3]`, ours gives it a piece
+  (key 8) that dies at the lea;
+- early loads of the instruction type (`mov ecx, [0x34]` behind the loop exits, per case): that candidate is
+  cut by `InsertAdditionalSplitsOne` (0x10b16720); the wall path call's tail merge follows from it;
+- wall arm: second loop init (`xor esi, esi` plus `jmp` over the head reload), unit id ebx against ebp,
+  constants 0 / 1 in registers in the first loop;
+- `cmp cx, cx` in the engineers arm plus an extra `movzx eax, cx` (four more spellings fold);
+- man-siege arm entry: the original reloads the tribe pointer and unitUID and has the zero in ebp;
+- smaller: fill-moat store of unitUID to its home, the arm 2 melee compare in front of the destination
+  stores, scratch order of `this` / tribeID in front of three calls.
+
+No gain: tower range as two compares (delta 16); `continue` for the lord `break` (identical); defaults on the
+outer and nine other switches (identical); merging unit ids without the flag (slots unchanged); arms to raise
+_ramOrHorse (do not vanish); removing the `_buildingUID` arms (delta 10 but 100 rows).
