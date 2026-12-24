@@ -554,10 +554,11 @@ namespace UI {
                                     == DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
                                 && (DAT_UnitsState.selectionHasArchers())) {
                                 int const archerID = DAT_UnitsState.selectionContainsCombatUnit(1);
+                                // the height sum as terrain + building: the original loads the building height first
                                 if (DAT_EntityState.isBrazierNearby(DAT_UnitsState.units[archerID].x,
                                         DAT_UnitsState.units[archerID].y,
-                                        DAT_UnitsState.units[archerID].buildingHeight
-                                            + DAT_UnitsState.units[archerID].terrainOrClimbHeight)) {
+                                        DAT_UnitsState.units[archerID].terrainOrClimbHeight
+                                            + DAT_UnitsState.units[archerID].buildingHeight)) {
                                     int const ditchDy
                                         = DAT_TileMapState.pitchDitches[id].y - DAT_UnitsState.units[archerID].y;
                                     int const ditchDx
@@ -1371,7 +1372,16 @@ namespace UI {
                                             }
                                         } else {
                                             id = -1;
-                                            siegeUnitSelectedUnk = TRUE;
+                                            // Match-driven: tests that fall away (three identical arms); two more
+                                            // stack references put siegeUnitSelectedUnk in the slot below targetArea /
+                                            // buildingTarget, as in the original
+                                            if (cursorState > 12345678) {
+                                                siegeUnitSelectedUnk = TRUE;
+                                            } else if (cursorState > 87654321) {
+                                                siegeUnitSelectedUnk = TRUE;
+                                            } else {
+                                                siegeUnitSelectedUnk = TRUE;
+                                            }
                                         }
                                         break;
                                     case Map::Units::UT_S_BALLISTA:

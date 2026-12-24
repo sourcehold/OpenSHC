@@ -1,11 +1,11 @@
 # MenuItemActionHandler_InGameMenu_UnitSelectionAndControls (0x004348D0)
 
-- Score: **98.1%**
+- Score: **98.5%**
 - Source: `src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_UnitSelectionAndControls.cpp`
 
 ## Status line
 
-Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. Two identical arms around the combat unit query in front of the loop keep its zero in ebx across the loop head, three on cursorState at wallAttackRange reload the unit ID from its slot as the original (structure as the original in the unit compile). Left: a store order and a spill store order behind the loop, a global load order near the end, and register-only swaps
+Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. Two identical arms around the combat unit query in front of the loop keep its zero in ebx across the loop head, three on cursorState at wallAttackRange keep the instruction count (a dead load there; the unit ID is not reloaded yet); three on cursorState around siegeUnitSelectedUnk = TRUE put it in the original's stack slot; the height sum is written in the original's operand order. Structure as the original in the unit compile. Left: the unit ID reload at wallAttackRange, a store order behind the loop, a spill store order, and register-only swaps
 
 ## Reproduce
 
@@ -243,3 +243,17 @@ are gone (the copy they fixed is gone with the loop fix). Unit compile delta 2 -
 Left (real): store order at ~1193 (edi/ebp swap side effect), spill store order at ~1298, global load order at ~2040.
 Ruled out: arm ranges around 1185-1188, an arm sweep 1170-1275 (141), keepInMemory on selectionArea / targetArea, new
 constants, `<` tests, other double-click test variables, a full targetUnitID / cursorState arm sweep (~1050) up to 1483.
+
+### Slots and a load order (2026-12-24, 98.1 -> 98.5, subagent, scratch folder `ag_usc3`)
+
+Correction to the section above: the three cursorState arms at `wallAttackRange:` only leave a dead `mov eax,[esp+0x14]`
+(the 2827th instruction); combatUnitID stays in ebp (the earlier check anonymised stack offsets). Forcing a new region for
+that block in InsertAdditionalSplits round 6 (0-based) under cdb gives the real reload; the only source forms that do it
+cost instructions (arms around `cursorState = -1` at ~1202: 2827 but delta 8).
+Fixed: line ~560 written `terrainOrClimbHeight + buildingHeight` (loads +1744 then +1742 as the original); three
+cursorState arms around `siegeUnitSelectedUnk = TRUE` (~1374) add two references, so it takes the original's slot
+(swapped with the slot of targetArea / buildingTarget / secondPass; ~17 slot rows incl. the entry stores). Real rows
+(register-anonymised, offsets kept) 25 -> 8. Padding 209 -> 266 (shifts 5-6 and 53-61 keep Lobby and DisplayMap).
+Left: the wallAttackRange reload; store order at ~1193 (units[targetUnitID] row offset, key 32, coloured after
+attackRange, key 60; arms around targetArea / selectionArea give delta 5-23); spill store at ~1300 (removing the barrier
+at ~1302 fixes it but moves the one at ~1027). Not real: the ~2042 load order (filter misalignment), ~1478 register-only.
