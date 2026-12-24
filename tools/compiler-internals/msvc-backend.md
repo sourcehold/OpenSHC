@@ -5216,3 +5216,14 @@ What this moves in practice:
   which local is initialised first, or how many locals and temporaries stand in front of it. In
   traceAndCommitPathPlan `int dir = 0;` in front of the other locals turned the operands of the linkage test.
 - A long function can change far away from an edit, only because the edit added or removed a local.
+
+## Identical arm heads are moved in front of the branch in two phases (FgTryHeadMerge)
+
+Statements written identically at the start of both arms of an `if` are moved out of the arms by `FgTryHeadMerge`
+(c2 0x10b2eb00). Phase 1 places every matched head instruction in front of the compare, unless it interferes with the
+compare (`FgTupInterferesWithCCSetter`, e.g. it writes a register the compare reads). After the first such instruction,
+phase 2 places everything still unmerged between the compare and the branch, in head order. So loads that the original
+has between `cmp` and `je` come from reads written in both arms, and a load meant to follow the interfering one must not
+be a head instruction during phase 1: a `_ReadWriteBarrier()` behind the interfering read makes the later reads depend
+on it. QueueCommandCallback (99.9 -> 100): `cmp [leftClickStart], ebx` (ebx = zero), then snap, orientation into ebx,
+tile Y and X, from `snap = ...; orientation = ...; _ReadWriteBarrier(); tileY = ...; tileX = ...;` in both arms.

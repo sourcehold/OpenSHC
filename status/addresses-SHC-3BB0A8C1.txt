@@ -14351,7 +14351,7 @@ SHC_3BB0A8C1_0x00443A2D | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00443A2E | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00443A30 | 99.9% | rewritten from the listing; one difference left: at the click test the orientation is loaded last of the four values, second in the original
+SHC_3BB0A8C1_0x00443A30 | 100.0% | Reimplemented; identical. Match-driven form (no code): the four values of the click test read in both arms with a _ReadWriteBarrier() behind the orientation read, so FgTryHeadMerge moves snap and orientation behind the compare and the tile reads after them, and the compare keeps the zero register
 
 SHC_3BB0A8C1_0x004442A4 | 0.0% | Pending
 
