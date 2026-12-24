@@ -64,3 +64,5 @@ Sweeps (scratch folders `fba3`, `fba4`): three identical arms around each one-li
 buildingID / unitID / validCount / closest / closestDistance (70 variants), and 20 other test variables for
 either test of the existing arms at line 59: none beats the current form (0.8824); the building offset stays in
 ebp and the TempYOffset copy in ebx (the original has them the other way round; a register swap only).
+Arms around the defining declarations (lines 31, 32, 34, 39, 40, 46; tests on unitID, pResultTile, buildingID,
+this; scratch folder `fba5`) are not merged away: 158-171 instructions.
