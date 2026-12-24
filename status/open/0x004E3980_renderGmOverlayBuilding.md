@@ -161,3 +161,19 @@ original loads it into eax there; ours had kept it in a stack slot). kind 0.9878
 because the slot's store and reload had been standing in for two other mov the original has. Worse in the
 unit compile and not taken: a barrier in front of the first test's load (so the line 1167 read stays apart),
 and the switch read through the local with a barrier.
+
+## Armory sums: operand order (2026-12-24, no form found)
+
+Original `mov edx, esi; sub edx, ecx; mov ecx, [offsetY]; lea edx, [edx+ecx-0xf]` (the position parameter
+first, the offset last); ours starts from the offset (`mov edx, [offsetY]; sub edx, ecx; lea ecx,
+[edx+esi-0xf]`), the same for x. c2 sorts the operands of an associative tree in `FactCanonSort` (0x10b26860)
+by a key taken from the operand's symbol record (`(sym+0x14)->+0x10` when that record's type byte is 2, else
+0; sub-expressions by `OptNodeComplexity`), so the spelling does not matter.
+
+Same code: seven spellings and groupings; the two offset locals declared at four places at the top of the
+function in both orders; an early first reference to them (dead or real); the 15 as a linker-resolved
+constant. Worse: the offsets with a memory home (delta 22-34, also without the barrier), the first half of
+the sum behind a barrier (13-26 instructions more).
+
+Next: read what `(sym+0x14)->+0x10` is (dump it for yUnk, xUnk, offsetX, offsetY in our build) to see which
+property puts the parameter in front in the original.
