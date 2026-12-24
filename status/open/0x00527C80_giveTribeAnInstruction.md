@@ -1,11 +1,11 @@
 # giveTribeAnInstruction (0x00527C80)
 
-- Score: **70.3%**
+- Score: **70.8%**
 - Source: `src/OpenSHC/Map/Units/TribesState/giveTribeAnInstruction.cpp`
 
 ## Status line
 
-frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep; _destY2 in memory through a dead address-taking; the second repath tail kept apart from the first by three arms (pop and ret counts equal, delta 30 -> 23; one compare of the arms stays)
+frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep; _destY2 in memory through a dead address-taking; the second repath tail kept apart from the first by three arms (pop and ret counts equal, delta 30 -> 23; one compare of the arms stays); arm 2 clears the targeting type through a short pointer (the unit type is read again behind it, as in the original)
 
 ## Reproduce
 
@@ -118,3 +118,15 @@ Same code as before: the cursor read through a pointer local (six forms), the cu
 instead of `id` (four forms). Worse: the unit accessed through a `Unit*` in that loop (all accesses: delta 26;
 stores only: ratio 0.7506 but delta 24 and seven mov too many); two or three vanishing arms on the first read
 with three test variables (more rows).
+
+## The cleared targeting type through a short pointer (2026-12-24, 70.3 -> 70.8, delta 23 -> 22)
+
+`short* const targetingField = (short*)&units[id].targetingType; *targetingField = 0;` in the clear arm of arm
+2's second loop. The store may alias, so the unit type is no longer kept in cx across it and the lord test
+reads it from memory (`cmp word [esi+G], 0x37`), as in the original. A cast in place (`*(short*)&... = 0`) or
+`(&units[id])->` does nothing; a `Unit*` local or the existing `huntedByField` give the same code as the
+pointer local.
+
+Still there: ours has a zero in eax (`xor eax, eax`; `cmp [edx+4], eax`, `mov word [..], ax`) where the
+original has the cursor copy in eax (`mov eax, ecx`) and immediates, and the melee-state compare sits in front
+of the destination stores.

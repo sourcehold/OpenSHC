@@ -672,8 +672,11 @@ namespace Map {
                                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                                                     = unitUID;
                                             } else {
-                                                DAT_UnitsState.units[_unitID_0x20].targetingType
-                                                    = ((UnitInstructionType)0);
+                                                // through a short pointer: the store may then alias the unit type,
+                                                // which the original reads again for the lord test
+                                                short* const targetingField
+                                                    = (short*)&DAT_UnitsState.units[_unitID_0x20].targetingType;
+                                                *targetingField = 0;
                                                 if (DAT_UnitsState.units[_unitID_0x20].unitType == Map::Units::UT_LORD)
                                                     break;
                                             }
