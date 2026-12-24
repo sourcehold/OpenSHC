@@ -95,3 +95,11 @@ sort loop's arms leave it at weight 1). Its home has no definition, so it interf
 newest colour; it would have to be listed before textX opens colour 1. Tried: arms with count tests or global
 tests around the dead-player stores of the three sort-by blocks and around `++count` (arms do not merge, code
 changes), `best < 0 || count == 1234567` (two instructions more).
+
+The one row left is count's uninitialised load (`mov ebx, [esp + 0x10]` in the original, 0x14 here). Element list
+(`colorjoin_probe.py` on the v_ file): three weight-6 temporaries join colour 0, textX (6) opens colour 1, the
+display rank (5) joins colour 0, frameWidth opens colour 2, count (1) joins colour 2. For colour 0 count needs
+weight 6 with a later last reference than textX, or a defined home that interferes with colours 1 and 2.
+count is memory-resident only while uninitialised: three arms with count tests around `entries[i].player = 0`
+in the init loop (count declared in front, two or three tests) do not merge (159 rows); arms around a separate
+`entries[9].player = 0` behind the loop move count from ebx to edi and add a load (scratch folder `gl3`).
