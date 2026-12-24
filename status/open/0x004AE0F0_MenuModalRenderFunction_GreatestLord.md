@@ -119,3 +119,8 @@ one-line statement (scratch folder `gl6`, 78 variants) never flip the operand or
 `rowY + nameOffsetY`): of two candidates the higher number is the base. Candidates are numbered by first appearance,
 so `int nameOffsetY = 0;` in front of `int rowY = ...` (reset in the loop as before) gives rowY the higher number
 and `lea edx, [edi + ebx]` as in the original. Left: count's uninitialised load (esp+0x10 / 0x14).
+
+Count tests before count is set (count declared at the top, arms around each statement before the sort, scratch
+folders `gl7`, `gl8`): identical code only for the init loops, the frame start, `entries[i].player = 0` and the first
+`count = 0`; only arms around that `count = 0` raise the weight, and only to 2 (`colorjoin_probe.py`, more tests or all
+three `count = 0` change the code). It needs about 6 to be listed before textX.
