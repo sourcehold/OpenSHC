@@ -35511,7 +35511,7 @@ SHC_3BB0A8C1_0x004D2F80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D30E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D3320 | 97.2% | Asm differs: one instruction. With no recruit probabilities the original loads the choice as a dword from the stack slot of isMonthlyUpdate, which is what an uninitialised local there gives; ours copies the bool (movzx, one byte longer, so jump distances shift). All registers are as in the original
+SHC_3BB0A8C1_0x004D3320 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D3780 | 100.0% | Reimplemented
 

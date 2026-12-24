@@ -106,6 +106,8 @@ namespace AI {
                 .recruitProbRaidDefault)[DAT_GameState.playerDataArray[playerID].aiStrengthFeeling];
         int _totalRecruitProb = _recruitProbAttack + _recruitProbRaid + _recruitProbDefensive;
 
+        // as in the original, not set when all three probabilities are 0 (each AI of the game has 100 in total). It
+        // then reads what the stack slot holds, there isMonthlyUpdate: weekly defensive, monthly raiding
         AIRecruitUnitChoiceInt _aiRecruitUnitChoice;
         if (_totalRecruitProb != 0) {
             int _random = SEC_RNG.currentNumber2 % _totalRecruitProb;
@@ -120,9 +122,6 @@ namespace AI {
             } else {
                 _aiRecruitUnitChoice = OpenSHC::AI::AIRUC_ATTACKING;
             }
-        } else {
-            // with no recruit probabilities the flag itself is taken as the choice: weekly defensive, monthly raiding
-            _aiRecruitUnitChoice = isMonthlyUpdate;
         }
 
         if (_aiRecruitUnitChoice == OpenSHC::AI::AIRUC_RAIDING) {
