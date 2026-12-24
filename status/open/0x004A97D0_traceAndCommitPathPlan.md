@@ -1,11 +1,11 @@
 # traceAndCommitPathPlan (0x004A97D0)
 
-- Score: **72.9%**
+- Score: **74.8%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/traceAndCommitPathPlan.cpp`
 
 ## Status line
 
-curY volatile (the original keeps it in memory); the mode 3 branch compares the next building and the walkable flag with the building local as the original does (27 differing rows, was 41; delta 3 both ways); kind 0.9879, 205 of 208 instructions. Left: the building local takes edi where the original has it in eax, so the constant 0x100 has no register (three instructions short), and which operand of the linkage byte test is loaded
+curY volatile (the original keeps it in memory); the mode 3 branch compares the next building and the walkable flag with the building local as the original does (27 differing rows, was 41; delta 3 both ways); kind 0.9879, 205 of 208 instructions. Left: the building local takes edi where the original has it in eax, so the constant 0x100 has no register (three instructions short); the linkage byte test loads the tile's byte as in the original (dir numbered in front of tileUnk)
 
 ## Reproduce
 
@@ -143,3 +143,12 @@ through a second layer read or in two statements (same code); three and five van
 `building`; keys move by about 8 per reference, `isClimbable` -60 -> -48, far from `building`'s 80; 46 or
 more differing rows against 27); one shared scratch local for `building` and the height or the distance
 (c2 splits it again, same code); the wall mask through the opaque constant (same code).
+
+## The linkage byte test's operands (2026-12-24, 72.9 -> 74.8)
+
+c2 orders the operands of an associative tree by a hash of the front-end symbol number (FactCanonSort, see
+the renderGmOverlayBuilding note and the memory note on operand order). A local gets its number at its first
+initialisation. `int dir = 0;` declared at the top, in front of `tileUnk`, and the loop as
+`for (dir = 0; ...)`: the test now loads `PathLinkageLayer[tileUnk]` and tests the flag table in memory
+(`mov dl, [esi+G]; test [ecx+G], dl`), as the original does in all three modes. The declaration without the
+`= 0`, or placed behind `tileUnk`, changes nothing; padding locals in front of `tileUnk` neither.

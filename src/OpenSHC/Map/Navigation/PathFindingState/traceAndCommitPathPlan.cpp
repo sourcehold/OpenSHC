@@ -27,6 +27,10 @@ namespace Map {
         {
             if (DAT_ViewportRenderState.xyAreValid(ySpace, y) && DAT_ViewportRenderState.xyAreValid(x2, y2)) {
                 // volatile: the original keeps curY in a stack slot and reads it from there at every use
+                // declared and zeroed up here (no code): a local's symbol number is given at its first
+                // initialisation, and c2 orders the two operands of the linkage byte test by those numbers.
+                // With dir numbered in front of tileUnk it loads the tile's linkage byte, as the original does.
+                int dir = 0;
                 int volatile curY = y2;
                 int tileUnk = DAT_ViewportRenderState.translationMatrix[y2].addXgetTile + x2;
                 int distance = DAT_TileMapState.CertainPathLayer[tileUnk];
@@ -41,7 +45,7 @@ namespace Map {
                         uint isClimbable = logic & LogicHelpers::L_MOAT;
                         int best = 8;
                         uint isWalkableArea = logic & LogicHelpers::L_WALL_OR_GATEHOUSE;
-                        for (int dir = 0; dir < 8; dir++) {
+                        for (dir = 0; dir < 8; dir++) {
                             if (param_5 == 1) {
                                 if ((DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[dir]
                                         & DAT_TileMapState.PathLinkageLayer[tileUnk])
