@@ -68,6 +68,7 @@ namespace Rendering {
         int image1Slot;
         int image3Slot;
         int flagSlot;
+        int slot;
 
         mineOffsetXOrImage9Slot = 0;
         mineOffsetYOrOverlaySlot = 0;
@@ -94,12 +95,6 @@ namespace Rendering {
                         OpenSHC::IO::Graphics::GID_FLOAT_POP_CIRC, frame + 101, 0);
                 }
             } else {
-                int slot = 0;
-                // dead address-taking: slot keeps a memory home, as in the original
-                if (false) {
-                    void keepInMemory(int* value);
-                    keepInMemory(&slot);
-                }
                 if (DAT_TileMapState.disableElevationRendering != 0) {
                     return;
                 }
@@ -614,14 +609,13 @@ namespace Rendering {
                     }
                     break;
                 case OpenSHC::Map::Buildings::BT_GRANARY: {
-                    int granarySlot;
-                    for (granarySlot = 0; granarySlot < 16; ++granarySlot) {
-                        if (DAT_BuildingsState.buildings[tileIndex].tileRefs[granarySlot] == param_4) {
+                    for (slot = 0; slot < 16; ++slot) {
+                        if (DAT_BuildingsState.buildings[tileIndex].tileRefs[slot] == param_4) {
                             break;
                         }
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1;
-                    if ((image != 0) && (granarySlot == 0)) {
+                    if ((image != 0) && (slot == 0)) {
                         // the field, not image: the sum is then lea [image + first - 1] as in the original
                         int const imageIndex = GMFirstPictureIndex[28]
                             + DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite1 - 1;
@@ -631,7 +625,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite3;
-                    if ((image != 0) && (granarySlot == 1)) {
+                    if ((image != 0) && (slot == 1)) {
                         int const imageIndex = GMFirstPictureIndex[28]
                             + DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite3 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -640,7 +634,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage2;
-                    if ((image != 0) && (granarySlot == 2)) {
+                    if ((image != 0) && (slot == 2)) {
                         int const imageIndex
                             = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage2 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -649,7 +643,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage6;
-                    if ((image != 0) && (granarySlot == 3)) {
+                    if ((image != 0) && (slot == 3)) {
                         int const imageIndex
                             = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage6 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -658,7 +652,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite2;
-                    if ((image != 0) && (granarySlot == 4)) {
+                    if ((image != 0) && (slot == 4)) {
                         int const imageIndex = GMFirstPictureIndex[28]
                             + DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite2 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -667,7 +661,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite4;
-                    if ((image != 0) && (granarySlot == 5)) {
+                    if ((image != 0) && (slot == 5)) {
                         int const imageIndex = GMFirstPictureIndex[28]
                             + DAT_BuildingsState.buildings[tileIndex].extraAnimationSprite4 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -676,7 +670,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage4;
-                    if ((image != 0) && (granarySlot == 6)) {
+                    if ((image != 0) && (slot == 6)) {
                         int const imageIndex
                             = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage4 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -685,7 +679,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage9;
-                    if ((image != 0) && (granarySlot == 7)) {
+                    if ((image != 0) && (slot == 7)) {
                         int const imageIndex
                             = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage9 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -694,7 +688,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1;
-                    if ((image != 0) && (granarySlot == 8)) {
+                    if ((image != 0) && (slot == 8)) {
                         int const imageIndex
                             = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -703,7 +697,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3;
-                    if ((image != 0) && (granarySlot == 9)) {
+                    if ((image != 0) && (slot == 9)) {
                         int const imageIndex
                             = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -712,7 +706,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage7;
-                    if ((image != 0) && (granarySlot == 10)) {
+                    if ((image != 0) && (slot == 10)) {
                         int const imageIndex
                             = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage7 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -721,7 +715,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
-                    if ((image != 0) && (granarySlot == 11)) {
+                    if ((image != 0) && (slot == 11)) {
                         int const imageIndex
                             = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].overlayImageID - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -730,7 +724,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage5;
-                    if ((image != 0) && (granarySlot == 12)) {
+                    if ((image != 0) && (slot == 12)) {
                         int const imageIndex
                             = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage5 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -739,7 +733,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage8;
-                    if ((image != 0) && (granarySlot == 13)) {
+                    if ((image != 0) && (slot == 13)) {
                         int const imageIndex
                             = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage8 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -748,7 +742,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].flagSlot.overlayImage;
-                    if ((image != 0) && (granarySlot == 14)) {
+                    if ((image != 0) && (slot == 14)) {
                         int const imageIndex = GMFirstPictureIndex[28]
                             + DAT_BuildingsState.buildings[tileIndex].flagSlot.overlayImage - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
@@ -757,7 +751,7 @@ namespace Rendering {
                             (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 5, frame);
                     }
                     image = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage10;
-                    if ((image != 0) && (granarySlot == 15)) {
+                    if ((image != 0) && (slot == 15)) {
                         int const imageIndex
                             = GMFirstPictureIndex[28] + DAT_BuildingsState.buildings[tileIndex].extraOverlayImage10 - 1;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_ANIM_GOODS, image,
@@ -772,7 +766,16 @@ namespace Rendering {
                             break;
                         }
                     }
-                    image3Slot = 0;
+                    // Three identical arms behind two tests of slot: the tests and two of the arms vanish in the late
+                    // merge, but at register allocation slot is still referenced here, so its register piece runs from
+                    // the loop to this block (loop counter in edx, one store behind the loop) as in the original.
+                    if (slot == 12345678) {
+                        image3Slot = 0;
+                    } else if (slot == 12345679) {
+                        image3Slot = 0;
+                    } else {
+                        image3Slot = 0;
+                    }
                     image1Slot = 0;
                     mineOffsetXOrImage9Slot = 0;
                     mineOffsetYOrOverlaySlot = 0;
@@ -807,31 +810,35 @@ namespace Rendering {
                         mineOffsetYOrOverlaySlot = 11;
                     }
                     int shownImage = 0;
-                    // image3Slot on the left: the order of the operands decides which of the two stays in a register
                     if (slot == image1Slot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1;
-                    } else if (image3Slot == slot) {
+                    } else if (slot == image3Slot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3;
                     } else if (slot == mineOffsetXOrImage9Slot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage9;
                     } else if (slot == mineOffsetYOrOverlaySlot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
                     }
-                    // 403 symbols in front of the offsets: offsetX = 0x800, offsetY = 0x801 (404 works too). The 132
-                    // behind them move the numbers of the temporaries: 11 to 40 or 75 and up keep the granary sums as
-                    // they are, and renderMap (same unit) orders three groups of reloads by them, with a period of 64:
-                    // 132 gives two of the original's three (109 gives the code renderMap had without the padding).
+                    // 403 symbols in front of the offsets: offsetX = 0x800, offsetY = 0x801 (their numbers are taken at
+                    // the first assignment, in the if / else below). The 132 behind them move the numbers of the
+                    // temporaries, and renderMap (same unit) orders three groups of reloads by them: of 100 to 170 only
+                    // 131 and 132 keep renderMap's code as it is.
                     SYMBOL_PAD_256(padA) SYMBOL_PAD_64(padB) SYMBOL_PAD_64(padC) SYMBOL_PAD_16(padD)
                     SYMBOL_PAD_1(padE) SYMBOL_PAD_1(padF) SYMBOL_PAD_1(padG)
-                    int offsetX = 0;
-                    int offsetY = 0;
-                    SYMBOL_PAD_64(padH) SYMBOL_PAD_64(padI) SYMBOL_PAD_4(padJ)
-                    overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_GOODS;
+                    int offsetX;
+                    int offsetY;
+                    // if / else with all three values in both arms, as in the original: the path on which no slot
+                    // matched (shownImage 0) then jumps straight into the first arm
                     if (shownImage < 32) {
-                        offsetX = -10;
                         overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_SHIELDS;
+                        offsetX = -10;
                         offsetY = DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[104].originY;
+                    } else {
+                        overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_GOODS;
+                        offsetX = 0;
+                        offsetY = 0;
                     }
+                    SYMBOL_PAD_64(padH) SYMBOL_PAD_64(padI) SYMBOL_PAD_4(padJ)
                     DAT_CurrentlyRenderedSpriteID = overlayGmID;
                     int blendFrame = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1;
                     DAT_RenderedUnitOwner = 0;

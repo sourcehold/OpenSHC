@@ -1,12 +1,11 @@
 # renderGmOverlayBuilding (0x004E3980)
 
-- Score: **93.4%**
+- Score: **98.9%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderGmOverlayBuilding.cpp`
-- Best raw score kept in `status/best-raw/0x004E3980_renderGmOverlayBuilding.cpp` (see its header and README.md there)
 
 ## Status line
 
-(counted: 93.3 since the armory's four draw position sums are the original's through front-end symbol padding, normalised 69.2 -> 85.4, kind 0.9878 -> 0.9960, the function 16 bytes longer; best raw form in status/best-raw) the health bar loads the building type again for each of its six tests, as in the original (a memory barrier intrinsic between load and compare; delta 8 -> 3, 2372 of 2373 instructions); the armory adds the slot offsets first where the original adds them last, and its slot loop and orientation switch use other registers; two stack slots of the armory are exchanged
+the armory is the original's: offsets selected by if / else with both arms writing GM id, x and y, one plain slot variable, the slot loop counter in a register through three identical arms on slot around a zero store, and the four draw position sums through front-end symbol padding (8450 bytes against 8458, kind 0.9994, delta 1); left are 8 rows in the health bar: the height table read extends through another register (movzx edx; movsx eax, dx against movzx eax; movsx eax, ax) and the switch behind the health call reads movsx from memory where the original has movzx then movsx
 
 ## Reproduce
 
@@ -217,3 +216,41 @@ Committed after all (2026-12-24) as a structural trade, counted 93.3: `pad132.cp
 offsets, 132 behind, as `SYMBOL_PAD_*` macros in the .cpp). The 93.4 source is in `status/best-raw`. If this
 function or its unit changes, re-check the two counts with `ag_rgo2/factsort_probe.py` (the offsets must be
 numbered 0x800 / 0x801) and `ag_rgo2/exact.py` (renderMap's reload orders).
+
+## Armory solved: if / else offsets, one plain `slot`, arms on `slot` (2026-12-24, 93.3 -> 98.9; scratch `ag_rgo3`)
+
+8450 bytes against the original's 8458 (was 8474); 8 differing rows of 2377 left, all in the health bar.
+
+1. **Offsets as if / else.** The three default assignments between the slot chain and `if (shownImage < 32)`
+   stopped jump threading, so `shownImage` got a stack home and five extra `mov`. Both arms now write all three
+   values in the order GM id, x, y (order y, id, x is worse). The earlier "worse in 72 orders" no longer holds
+   with the symbol padding in place; the offsets still number 0x800 / 0x801 (numbered at the first assignment).
+2. **`slot` as one plain variable.** No dead address-taking, no zero at the function top, no separate
+   `granarySlot`. The armory then starts from the live zero register and the slot / GM-id stack slots agree.
+   This shifts renderMap's reload orders: only 131 or 132 back pads keep its exact hash.
+3. **Armory loop counter in a register.** `InsertAdditionalSplits` (0x10b15d50), in block mode (three or more
+   uncolourable candidates, 100 or more blocks), groups connected blocks that share a free register into
+   regions and cuts every uncolourable candidate at the region borders. `slot`'s piece ran from the loop
+   through the chain and collided with `image3Slot` in edx. Three identical arms behind two tests of `slot`
+   around `image3Slot = 0;` (tests and arms vanish) give the original's loop, exits (`add edx, k`) and single
+   store. Tests on `param_4`, `image1Slot`, `frame` or `tileIndex` give the same code; a test on `image3Slot`
+   leaves a `cmp`; a test on a global breaks the function. Probe: `ag_rgo3/split_probe.py`
+   (`IAS`, `NEWG`, `JOIN`, `BSPL`, `IASONE` lines).
+
+### Still open: health bar (8 rows, the missing 8 bytes)
+
+- Height table read: original `movzx eax, word [type]; movsx eax, ax`, ours `movzx edx; movsx eax, dx` with dx
+  reused by the first of the six tests; one rotation step follows (`mov edx, [esp+0x2c]` against ecx).
+- Switch read behind the health call: original `movzx eax, word; movsx eax, ax`, ours `movsx eax, word [type]`.
+
+Tried (exact compile against the original's bytes, `ag_rgo3/od.py`; this form is 0.9968):
+
+- barrier in front of the first test's load: the height read folds to `movsx r, word [m]` (0.9754);
+- barrier between a named local's load and the table index: right instruction pair and 8458 bytes, but
+  reload and operand orders change downstream (0.9771);
+- the switch through the local with a barrier: `healthImage` loses ebx (0.9644 to 0.9794);
+- `_ReadBarrier` the same; `_WriteBarrier` changes nothing for reads; five cast spellings of the index fold;
+- one short local for heights, tests and switch without barriers: one load kept in a register;
+- vanishing arms on the height local around a zero store plus the first-test barrier: the original's
+  `movzx eax; movsx eax, ax`, exactly 8458 bytes and 2377 instructions, but the bar's zero moves from ecx to
+  edx and cascades (40 rows, 0.9865).
