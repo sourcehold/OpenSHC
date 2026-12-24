@@ -158,3 +158,7 @@ The decrement written once behind the states with a flag of its own (`fadeOut`) 
 local (the decrement then stands in state 0 and the zero test is inverted), 1651 to 1684 bytes in the other orders.
 `strength = blend - 1; goto store` in the decrements puts the block into state 9 and leaves one extra
 `movzx eax, ax` (1641 bytes); not taken, it needs three gotos.
+
+Read-write barrier sweep on the earlier form with gotos (2026-12-24, `_ReadWriteBarrier()` in front of / behind every
+statement): best raw behind state 10's frame (0.8560, 378 instructions) at delta 8 and kind 0.9573 (4 / 0.9652 without);
+not taken.

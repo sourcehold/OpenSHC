@@ -50,3 +50,6 @@ into a local first, a flag, the store inside the condition and the store in both
 `goto soundDone` decides which copy of the print arms' common end survives, also with the callee visible. With a plain
 `break` there the listing has eight instructions fewer than the original's. All 128 combinations of a plain `break`
 and `if / else` in the seven print arms from SOUND to TAB were compiled; none is better.
+
+Read-write barrier sweep on the earlier form (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement):
+none above 0.9503 (with stack offsets).
