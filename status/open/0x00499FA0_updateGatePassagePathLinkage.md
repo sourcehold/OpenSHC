@@ -36,3 +36,16 @@ with `lea eax, [edx + edi]` in front of its two height loads; ours adds in place
 tests on y in front of three arms holding `xEnd = size + x` give the first `lea` but move the blocked flag and
 the first height into other registers (145 instructions); the same on xEnd behind the second tile changes
 nothing there. Neither taken.
+
+## Second pair: why the tile is not formed with lea (2026-12-24)
+
+Not a fold: `color_probe.py` shows the second pair's `tile` candidate (num 16) is never folded (the only FOLD is
+num 21). The difference is coalescing: the original loads the translation row into edx while eax still holds
+`blocked` (the `sete al`), then moves `blocked` to esi and forms the tile with `lea eax, [edx + edi]`; ours moves
+`blocked` to esi first, loads the row into eax, and the tile becomes `add eax, edi` in the same register, with
+the two layer loads in front of the add addressing `[eax + edi + G]`.
+
+No effect or worse (unit compile): `real_shift_sweep.py` (no variation over 64 shifts); separate locals for
+the second tile, height and otherHeight; three vanishing arms around the row/tile statement, the height load
+or the otherHeight load, with tests on y, half, x, size, buildingID, xEnd, tile, phase or blocked (best:
+height in arms on xEnd or tile, 6 rows, same as now).
