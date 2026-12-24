@@ -96,3 +96,12 @@ Ours sets the defaults in front of the compare. Written as `if (shownImage < 32)
 Also without gain: dropping one of the two `slot = 0` stores, a separate armory counter, the loop as `while`
 (9 variants). The original stores the live zero (edx) as the armory loop's start value without a fresh `xor`.
 The symbol count has no effect on this function (unit_069, all 64 shifts).
+
+## Arms on `slot` in the armory (2026-12-24, not taken: 91.8 against 92.3)
+
+Sweep of three vanishing arms around six armory statements with four test variables (scratch `rgo/sl3`,
+compared with `--sbs -s`: base 135 rows). Best: arms on `slot` around `overlayGmID = GID_ANIM_GOODS`, 122
+rows in the unit compile. In the build: raw 91.8, normalised 65.2 -> 81.4, 163 real differing rows against
+189, but one compare of the arms does not vanish (`cmp ecx, 12345678` stays in front of the offset test) and
+the two stack slots (`slot` at 0x34, the GM id at 0x30 in the original) are still exchanged. Not committed.
+`reg_scores.py --whycost param_4` (scratch `rgo/why.txt`): `slot` takes edx because param_4 pins ecx (3000).
