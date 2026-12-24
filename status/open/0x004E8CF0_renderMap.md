@@ -78,3 +78,32 @@ More on the first point of the list above, from the serve order in the debugger:
   but then the ground offset gets ebx and the flag ebp. So the third value is another one.
 - Tried without gain: 45 forms of the two floater loops with the flags read from the field at every use, and the three birds or
   the two tower directions as arms of their own (the compiler does not join them).
+
+### One reference to the unit ID is missing (2026-12-24, diagnosis, nothing in the source)
+
+One extra read of one value per block (1304 single-file compiles, a store to a volatile that exists for the test only) shows
+which value is short and where:
+
+- One more read of `unitID` in the first entity loop puts right: the slots of the view height and the unit ID, the zero in esi in
+  front of the flat pictures, the unit loop's rows and all but 2 of the first entity loop's 28. 61 differing rows instead of 75.
+- A read of `unitID` between the floater loop and the unit loop puts only the slots right. A read of `INT_00ed3154` in the entity
+  loop puts only that loop right.
+- The original does not read the unit's slot (0x14) behind the unit loop. So the reference counted for the registers and left no
+  code, as a test whose two arms are the same does.
+
+With such a test (`if (unitID == 0) {A} else {A}`) around the height choice of the fire, disease and blast case the text reads
+0.978 in the single-file estimate, where the committed text reads 0.964. It needs no `tileLogic` then, and without the pillar
+change it goes from 0.846 to 0.974. This speaks for a test in the original, it does not prove one. It is not in the source: it does nothing.
+
+With the test the second entity loop and the picture part have the tile in ecx, not in ebp (29 rows). A second read of `unitID`
+in the second entity loop puts those right and the first loop wrong again.
+
+Tried for a plain form that carries the reference, without gain:
+
+- The step to the next unit written out where a hidden assassin is skipped, instead of the two gotos, or at the end of both arms
+  (0.69 to 0.73, `this` loses its register).
+- 360 spellings of the entity switch: the ground offset and the brazier's and heads' heights in three or four forms each. The best
+  are the same code as now.
+- One variable per role (offsets, steps, IDs, flag positions; 25 groups): no gain. Only `unitID` together with `groundYOffset`
+  or `entityStep` reads higher (0.969). The original keeps them in slots 0x70 and 0x50 and the unit ID in 0x14, so they are not
+  one variable.
