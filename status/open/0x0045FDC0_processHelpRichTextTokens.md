@@ -1,11 +1,11 @@
 # processHelpRichTextTokens (0x0045FDC0)
 
-- Score: **95.9%**
+- Score: **97.3%**
 - Source: `src/OpenSHC/Text/TextEditorState/processHelpRichTextTokens.cpp`
 
 ## Status line
 
-The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part; vanishing tests found by the sweep
+barriers before the NEWPARAGRAPH and TAB breaks give the non-debug exit a block of its own, so c2's split of the zero constant moves off the debug part, which keeps the zero register as the original (structure as the original in the unit compile; the NEWPARAGRAPH jne now lands on the jmp of the merged exit); the CENTRE / ENDCENTRE / NEWPARAGRAPH / TAB debug arms jump to one shared textToRender store (merged late anyway), which lowers its stack weight so the two flags take the original's slots; The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part; vanishing tests found by the sweep
 
 ## Reproduce
 
@@ -215,3 +215,15 @@ slots worse), the debug part copied into both arms of useAlternateHelpTab (unmer
 each NEWPARAGRAPH statement on lineY / tokenStartIndex / currentFontLineHeight / leftPosition (104 variants), and for the
 volatile arm load order a buffer local, barrier forms, textMemIndex read directly (all break tail merges). Rows 86/157:
 the constant 1 is reloaded into ecx on each edge in the original, in the join block in ours.
+
+### Zero register kept in the debug part (2026-12-24, 95.9 -> 97.3, subagent, scratch folder `ag_ph3`)
+
+In the 11th InsertAdditionalSplits call (re-split round 17) all NEWPARAGRAPH blocks are in region 4 and the loop head
+(target of every break) in region 2 with the pre-loop block; c2 puts a split point at the last tuple of each loop-head
+predecessor in another region, and the NEWPARAGRAPH debug test block is one: the split cuts both its exits, so the
+debug part becomes a benefit-0 piece (confirmed in cdb, skip_edge.py skipping that one split point). `_ReadWriteBarrier()`
+after the debug if, before its break, gives the non-debug exit its own block (the split moves there); a second barrier
+before TAB's break makes that exit identical so they merge after allocation (no extra jmp). Unit delta 2 -> 0, kind
+0.9978, `--sbs -s` 0.9651. Left: the NEWPARAGRAPH jne lands on the jmp of TAB's exit, not on the loop head (any partner
+ends in a jmp); the rest as above. Ruled out: one barrier alone or behind a lineY test (extra jmp, delta 1), three arms
+with memory tests (delta 6), `__assume` on the exit (no change), a barrier before the post-switch continue (delta 47).

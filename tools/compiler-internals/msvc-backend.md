@@ -5234,3 +5234,14 @@ declared in front of count; found by a subagent (scratchpad ag_gl).
 lea is written as `add r, -1`. A decrement in place (`x -= 1`, `--x`) is `sub r, 1`. UpdateTannersWorkshop: the blend
 read into `int const current`, then `newBlend = current - 1` (UpdateArmorersWorkshop's field `-= 1` takes the same
 lea through its own temp).
+
+## Region borders decide where a constant's range is cut (InsertAdditionalSplits)
+
+A block joins its predecessor's region only if it has a free register that no block already in that region uses;
+c2 then puts split points at the last tuple of each predecessor of a block that lies in another region, cutting the
+range of a register-candidate constant there. A cut piece with benefit 0 gets no register (immediates, `test`), and a
+loop head in its own region re-loads its constant at the top. Moving a border: identical arms (vanishing tests) around a
+statement split a block (UnitSelectionAndControls: zero kept in ebx across the loop head; unit ID reloaded after a
+goto), or `_ReadWriteBarrier()` before a `break` gives an exit a block of its own so the split moves to it, with a
+second barrier in another exit so the two merge again (processHelpRichTextTokens). Probes: scratchpad ag_usc2/ias_probe.py,
+ag_ph3/skip_edge.py (cdb).

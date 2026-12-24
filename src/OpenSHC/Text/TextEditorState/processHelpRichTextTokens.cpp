@@ -30,6 +30,8 @@
 // most unmarked things are related to the alternate help text, which only seems to be active for the map editor text,
 // which is strange. So either this is a left over, or maybe the help text editor hat a switch for this in some way
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 namespace OpenSHC {
 namespace Text {
 
@@ -554,6 +556,10 @@ namespace Text {
                     wcscpy(wideTextBuffer, u__NEWPARAGRAPH__005a5790);
                     goto debugText;
                 }
+                // Match-driven: the barrier gives the non-debug exit a block of its own (cross-jumped into the TAB
+                // case's exit below), so the region split towards the loop head does not cut the zero register
+                // out of the debug part (the original keeps it in ebp there)
+                _ReadWriteBarrier();
                 break;
             }
             case Enums::HTT_TAB: { // TODO?: unknown token
@@ -593,6 +599,8 @@ namespace Text {
                     currentFontLineHeight = currentFontClass->lineHeight_0x14;
                 }
                 leftPosition += 30;
+                // Match-driven: partner of the NEWPARAGRAPH barrier above (identical tails merge, no extra jmp)
+                _ReadWriteBarrier();
                 break;
             }
             case (wchar_t*)0: { // TODO?: unknown token, or just NULL, meaning end?
