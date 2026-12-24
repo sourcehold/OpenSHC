@@ -140,3 +140,8 @@ the done check (kind 0.9625, delta 4 -> 14). Not taken.
 
 Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
 declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).
+
+Negated test with the 1/3/5 body as the else (scratch folder `tan9`, `state != 1 && != 3 && != 5` or `!(... || ...)`
+around the rest of the chain): the walk now visits the chain first, but the blend store is still copied into the
+branches (line 167 in four places) and body135 still lands in front of the done check: 0.8075, kind 0.9519 (now
+0.8209 / 0.9652).
