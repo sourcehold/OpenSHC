@@ -20,8 +20,6 @@ SHC_3BB0A8C1_0x00402E20 | 61.1% | 95.0% | 61.2% | improved this pass: curY decla
 
 SHC_3BB0A8C1_0x00415110 | 60.9% | 70.0% | 57.3% | MIX, RET - 378/351 instructions, 35 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; tried: cheese declared before bread (declaration-order search winner) 60.9 -> 60.0; cap chain as `foodType == N && amount > cap` (identical code); the original keeps the constant 1 in ebx from the cheese arm on and threads only the capped path into the subtract chain; declaration-order search over 3 run(s): no gain; status note: Register allocation differs
 
-SHC_3BB0A8C1_0x00527C80 | 99.7% | - | - | MIX - 2155/2154 instructions; status note: 2,154 of 2,155 instructions and the size of the original (10,681 bytes). Open: the head of the wall arm's second loop (the original starts the counter in esi with xor and jumps over the reload, ours stores 0 and loads); in arm 21 the original reads the entrance's x again behind xyAreValid, ours keeps it in a stack slot
-
 SHC_3BB0A8C1_0x004D1D60 | 66.9% | 100.0% | 66.9% | ALLOCATION - 132/132 instructions; status note: register names only: ebp/ebx and edi/esi swapped
 
 SHC_3BB0A8C1_0x00499DC0 | 67.1% | 73.7% | 67.1% | MIX - 144/141 instructions, 13 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: signed modulo and signed byte

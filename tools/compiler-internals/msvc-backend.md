@@ -5173,6 +5173,23 @@ Check with a disassembly before calling a `jmp` at a loop head padding: a real p
 head, this one lands behind an instruction.
 
 
+## The block behind a loop decides whether its counter is reloaded at the head or on the way back (giveTribeAnInstruction 0x00527C80)
+
+The same `jmp` past a reload as in the section above, 99.7 -> 100. A counter that gets no register in the first colouring
+is cut into pieces by `InsertAdditionalSplits` (0x10b15d50). It groups neighbouring blocks that have the same registers
+free, and cuts where the group changes. For a block whose successors are partly in its own group, the cut goes to the
+start of each successor that is not. The loop's last block has two: the loop head and the block behind the loop.
+
+- The block behind the loop is in the last block's group: the cut is at the start of the loop head. The start value goes to
+  memory and the head loads it in every pass.
+- It is not: the cut is at the end of the last block. The start value stays in its register (`xor esi, esi`) and the reload
+  is only on the way back, with a jump past it on entry.
+
+So look behind the loop, not in front of it. Here the arm had its own `return TRUE;` behind the loop, where a `break` leads
+to the same `return TRUE;` behind the switch. The compiler writes the return out again for each arm in both cases, so the
+listing does not show which one the source had. More than 800 forms of the loop and of the code in front of it changed nothing.
+
+
 ## Two values in each other's register: read the serve order, then raise the one that must come first
 
 `color_probe.py FILE --name FUNC --uses` lists the candidates in colouring order with their keys, the

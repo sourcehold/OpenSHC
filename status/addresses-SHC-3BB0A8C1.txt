@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 99.7% | 2,154 of 2,155 instructions and the size of the original (10,681 bytes). Open: the head of the wall arm's second loop (the original starts the counter in esi with xor and jumps over the reload, ours stores 0 and loads); in arm 21 the original reads the entrance's x again behind xyAreValid, ours keeps it in a stack slot
+SHC_3BB0A8C1_0x00527C80 | 100.0% | Reimplemented; needs xyAreValid as a header function in cmake/function-visibility.txt (99.8% without that line)
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 

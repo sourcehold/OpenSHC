@@ -486,7 +486,6 @@ namespace Map {
                             _countdown = 8;
                         }
                         this->tribes[tribeID].attackRepathCountdown = (short)_countdown;
-                        return TRUE;
                     }
                 }
                 break;
@@ -731,7 +730,6 @@ namespace Map {
                             }
                         }
                     } while (_unitTribeIndex < this->tribes[tribeID].size);
-                    return TRUE;
                 }
                 break;
             case Map::Units::UIT_ATTACK_LAND:
@@ -801,7 +799,6 @@ namespace Map {
                             }
                         }
                     } while (_unitTribeIndex < this->tribes[tribeID].size);
-                    return TRUE;
                 }
                 break;
             case Map::Units::UIT_THROW_OIL:
@@ -826,7 +823,6 @@ namespace Map {
                             DAT_UnitsState.units[_engineerID].savedDestinationY = 0;
                         }
                     } while (_unitTribeIndex < this->tribes[tribeID].size);
-                    return TRUE;
                 }
                 break;
             case Map::Units::UIT_LIGHT_PITCH:
@@ -863,13 +859,7 @@ namespace Map {
                             }
                         }
                     } while (_unitTribeIndex < this->tribes[tribeID].size);
-                    return TRUE;
                 }
-                /*
-                  An explicit break: this arm sat last and fell out of the switch to the
-                  shared `return 1`, which is where the original's 0x5289a3 block jumps
-                  (0x52a156). It is no longer last.
-                 */
                 break;
             case Map::Units::UIT_ATTACK_BUILDING:
             case ((UnitInstructionType)36):
@@ -1170,7 +1160,6 @@ namespace Map {
                                 }
                             }
                         }
-                        return TRUE;
                     }
                 }
                 break;
@@ -1429,7 +1418,6 @@ namespace Map {
                                 }
                             }
                         } while (_unitTribeIndex < this->tribes[tribeID].size);
-                        return TRUE;
                     }
                 }
                 break;
@@ -1508,7 +1496,6 @@ namespace Map {
                                     entryField += 3;
                                 }
                             } while (_unitTribeIndex < this->tribes[tribeID].size);
-                            return TRUE;
                         }
                     }
                 }
@@ -1561,7 +1548,6 @@ namespace Map {
                             }
                         }
                     } while (_unitTribeIndex < this->tribes[tribeID].size);
-                    return TRUE;
                 }
                 break;
             case Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING:
@@ -1647,7 +1633,6 @@ namespace Map {
                             }
                         }
                     } while (_unitTribeIndex < this->tribes[tribeID].size);
-                    return TRUE;
                 }
                 break;
             case Map::Units::UIT_MAN_SIEGE_EQUIPMENT:
@@ -1824,7 +1809,6 @@ namespace Map {
                     }
                     DAT_UnitsState.units[id].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 = 0;
                     DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(id);
-                    return TRUE;
                 }
                 break;
             case Map::Units::UIT_DISBAND:
@@ -1933,6 +1917,7 @@ namespace Map {
                 DAT_BuildingsState.destroyBuilding(id);
                 break;
             }
+            // the arms that leave the switch share this return
             return TRUE;
         }
 
