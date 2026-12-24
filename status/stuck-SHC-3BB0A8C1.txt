@@ -72,7 +72,7 @@ SHC_3BB0A8C1_0x004E8430 | 78.2% | 95.5% | 75.0% | MIX - 562/565 instructions, 9 
 
 SHC_3BB0A8C1_0x004AF860 | 80.6% | 97.1% | 72.0% | MIX, RET - 156/157 instructions, 5 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; declaration-order search over 1 run(s): no gain; status note: the sum loop's registers: the original adds into esi with the sums in ecx and edx, so the duration stays in edi (ours: edi, edx and esi, ecx); the maximum's loop counts down in edi
 
-SHC_3BB0A8C1_0x004140B0 | 81.2% | 87.2% | 67.0% | MIX - 372/369 instructions, 17 of mismatched kind, a run is duplicated on one side only, registers diverge after the first structural difference; tried: states 2 and 4 as one `||` arm (the original shares that block) 81.2 -> 74.0; int index local for the state-0 table read (head then matches) 77.6; arms of the blend test swapped 74.9; status note: Register allocation differs
+SHC_3BB0A8C1_0x004140B0 | 94.1% | - | - | MIX - 372/372 instructions, the shared decrement stands in another state; status note: left: the decrement shared by states 0, 7 and 9 (movzx, cmp, jle, add, jmp: 5 instructions) stands in state 0, in the original in state 9; all other differing rows are jump distances over that block (1638 bytes and 372 instructions, both as the original); which jump keeps the shared code, and the forms tried: status/open
 
 
 SHC_3BB0A8C1_0x00496F90 | 82.5% | 98.4% | 80.4% | ORDER - 63/63 instructions; declaration-order search over 2 run(s): no gain; status note: index/distance registers swapped in the loop

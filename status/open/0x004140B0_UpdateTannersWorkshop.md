@@ -1,12 +1,11 @@
 # UpdateTannersWorkshop (0x004140B0)
 
-- Score: **81.6%**
+- Score: **94.1%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateTannersWorkshop.cpp`
-- Best raw score kept in `status/best-raw/0x004140B0_UpdateTannersWorkshop.cpp` (see its header and README.md there)
 
 ## Status line
 
-(counted: 71.9 since the size-exact form, states 2 and 4 in one branch and states 6 and 8 jumping to the shared blend store: 1646 bytes against the original's 1638 (was 1694), so the next function lands on its address; structurally closer: kind 0.9379 -> 0.9652, delta 17 -> 4; the 81.6% source is kept in status/best-raw); left: the state 0 index is loaded movzx + movsx and compared in a register (the original: one movsx and a memory compare; an int local gives 1642 bytes, kind 0.9665, delta 5), and the shared blend store survives in state 9's decrement tail with the index load copied into states 6, 8 and 10, where the original keeps load and store together after the chain, falling into the done check (the label after the chain, an unsigned or int index copy and one store fed by a local all leave or worsen this)
+left: the decrement shared by states 0, 7 and 9 (movzx, cmp, jle, add, jmp: 5 instructions) stands in state 0, in the original in state 9; all other differing rows are jump distances over that block (1638 bytes and 372 instructions, both as the original); which jump keeps the shared code, and the forms tried: status/open
 
 ## Reproduce
 
@@ -20,25 +19,6 @@ python $B/quick_diff.py src/OpenSHC/Map/Buildings/UpdateTannersWorkshop.cpp --ta
 
 A function in a function-visibility unit must be judged inside its unit (unit_variants.py); only a
 full build with reccmp counts.
-
-## Branches that land on another instruction
-
-The diff folds labels to `L`, so these do not show in it. See msvc-backend.md, "Where a
-callee-saved `pop` lands".
-
-```
-target  orig    74 jmp      ->   258 cmp edi, ebx                       ours    75 ->   181 cmp edi, ebx                       src 74
-target  orig    93 jmp      ->   256 movzx eax, word ptr [esi + G]      ours    95 ->   180 mov word ptr [esi + G], ax         src 202
-target  orig   143 jmp      ->   258 cmp edi, ebx                       ours   145 ->   181 cmp edi, ebx                       src 160
-target  orig   153 jmp      ->   256 movzx eax, word ptr [esi + G]      ours   156 ->   180 mov word ptr [esi + G], ax         src 202
-target  orig   172 jmp      ->   258 cmp edi, ebx                       ours   175 ->   181 cmp edi, ebx                       src 183
-target  orig   175 jle      ->   258 cmp edi, ebx                       ours   178 ->   181 cmp edi, ebx                       src 184
-target  orig   177 jmp      ->   257 mov word ptr [esi + G], ax         ours   188 ->   312 movzx eax, word ptr [esi + G]      src 207
-target  orig   189 jmp      ->   256 movzx eax, word ptr [esi + G]      ours   204 ->   180 mov word ptr [esi + G], ax         src 202
-target  orig   193 jle      ->   260 mov word ptr [esi + G], bx         ours   208 ->   183 mov word ptr [esi + G], bx         src 121
-target  orig   242 jle      ->   260 mov word ptr [esi + G], bx         ours   257 ->   183 mov word ptr [esi + G], bx         src 103
-target  orig   250 jle      ->   260 mov word ptr [esi + G], bx         ours   265 ->   183 mov word ptr [esi + G], bx         src 111
-```
 
 Everything below the next line is hand-written and kept when this file is regenerated.
 
@@ -145,3 +125,36 @@ Negated test with the 1/3/5 body as the else (scratch folder `tan9`, `state != 1
 around the rest of the chain): the walk now visits the chain first, but the blend store is still copied into the
 branches (line 167 in four places) and body135 still lands in front of the done check: 0.8075, kind 0.9519 (now
 0.8209 / 0.9652).
+
+## One store behind the states (2026-12-24)
+
+The findings above describe the form with gotos. The present form has none:
+
+- States 0 and 9 have one complete arm per game mode, each with its own frame test, like states 1/3/5 and 7.
+  ecx holds 31 there, so both arms get the same scratch registers and the late merges join them into the
+  original's single index load. State 0 is then the original's up to the decrement, and the three index tests stay.
+- States 6, 8 and 10 put the index into `fadeStrength` and set `fadeIn`; `if (fadeIn)` behind the chain stores it.
+  Every state reaches that `if`, also the 1/3/5 body, so the layout puts the store last, in front of the done
+  check. The flag is known on every path: its tests are threaded away and leave no instruction. The value crosses a
+  block, which gives the `movzx eax` of the original in all three states, and their equal tails are joined.
+  Without the local (`blend = index` behind the flag) the load is `mov cx` and the decrement keeps its own store.
+
+Compiled in the unit: 1638 bytes and 372 instructions, both as the original, every register right.
+
+Left: the shared decrement (`movzx eax, [blend]; cmp; jle; add eax, -1; jmp store`) sits in state 0, the original
+has it in state 9. All other differing rows are jump distances over that block. `tailmerge_probe.py` shows why: here
+the store falls into the done check, so the late pass merges each decrement's own store into it first, state by state
+in layout order. The jumps to the store are then listed 6, 8, 10, 0, 7, 9, and the first decrement keeps the shared
+code. In the goto form the store ends in a jump; there the decrements are merged with each other at the done check,
+where they are listed 9, 7, 0, and state 9 keeps the code. So in the original the store probably did not fall into the
+done check yet when the decrements were merged.
+
+Same machine code as the present form, so not worth repeating: the flag set to FALSE in the other states (before or
+behind their code), the other polarity, a flag with three values, a second flag tested in front, an `else` with an
+assignment behind the decrement, the old strength in a local, the state in a local, state 0 outside and the rest
+of the chain with the store inside its `else`, and `goto` from the decrements (all, or state 9 only) past the store.
+Worse: index test inverted (1621 bytes), the store in the `else` from state 2 or 6 on (1660 bytes).
+The decrement written once behind the states with a flag of its own (`fadeOut`) is worse too: 1630 bytes without the
+local (the decrement then stands in state 0 and the zero test is inverted), 1651 to 1684 bytes in the other orders.
+`strength = blend - 1; goto store` in the decrements puts the block into state 9 and leaves one extra
+`movzx eax, ax` (1641 bytes); not taken, it needs three gotos.
