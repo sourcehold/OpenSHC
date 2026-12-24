@@ -1,12 +1,11 @@
 # processSingleplayerEvents (0x004C31A0)
 
-- Score: **71.9%**
+- Score: **74.4%**
 - Source: `src/OpenSHC/Map/MapPropertiesState/processSingleplayerEvents.cpp`
-- Best raw score kept in `status/best-raw/0x004C31A0_processSingleplayerEvents.cpp` (see its header and README.md there)
 
 ## Status line
 
-(counted: 70.1 since savedCounter is volatile and the event repeat blocks keep the new month in a register, which gives delta 47 -> 39 and a frame of 0x9c against the original's 0xa0; best raw form in status/best-raw) condition loop: this is in edi where the original keeps it in ebx, and the original keeps the event index, both counters and the condition index on the stack; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
+indexUnk volatile and the event repeat blocks keep the new month in a register (delta 47 -> 25, frame 0x9c against the original's 0xa0); condition loop: this is in edi where the original keeps it in ebx, and the original keeps the event index, both counters and the condition index on the stack; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
 
 ## Reproduce
 
@@ -81,3 +80,16 @@ Measured on the way (unit compile, `--structural`):
 - volatile `_counter` on top: delta 40; volatile `_subIndex` on top: delta 66.
 
 Left: `this` in edi (original ebx), one stack slot short.
+
+## volatile indexUnk instead (2026-12-24, 71.9 -> 74.4, delta 25)
+
+`int volatile indexUnk;` on the register-month form, `savedCounter` plain again: kind 0.9734, delta 25, raw 74.4,
+which beats the earlier best raw form, so `status/best-raw` is gone. Costs four extra imul (81 against 77) at
+the signpost read and in the end-of-month loop (lines 2178 and 2328), where the index is now reloaded.
+
+Second volatile on top (unit compile): `_crusaderOrArabian` delta 21, `_unitSpawnTotalAdjustment` 22,
+`_repeatMonths` 22, `_scenarioEventType` 23; `savedCounter` 31, `_counter` 32; `_spawnUnitCount`,
+`_amplifiedUnitTotalForUnitType`, `repeatDelay` fall into the cross-jumped state (delta 560-625).
+
+Next: replace the volatile by what it stands for (indexUnk split in two locals, one per use site), then the
+second-volatile candidates.

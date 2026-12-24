@@ -145,12 +145,12 @@ namespace Map {
         int scoreUnk;
         int numInGroup;
         int _unitAIBehaviourTypeUnk;
-        int indexUnk;
+        int volatile indexUnk;
         int scratchUnk;
         uint y1;
         UnitTypeInt _unitType;
         BOOLEnum foundUnk;
-        int volatile savedCounter;
+        int savedCounter;
         int _eventIndex;
         int _subIndex;
         int _spawnUnitCount;
