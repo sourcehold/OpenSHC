@@ -25865,7 +25865,7 @@ SHC_3BB0A8C1_0x004AE010 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AE070 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004AE0F0 | 98.7% | code exact in the unit compile; left: the display rank and the uninitialised count share the slot of the sort rank (esp+0x14) where the original puts them with bestTieBreaker (esp+0x10)
+SHC_3BB0A8C1_0x004AE0F0 | 99.6% | code exact in the unit compile; the display rank shares bestTieBreaker's slot (esp+0x10) as in the original through one rank test among the vanishing tests of the display loop (one stack weight more puts it in front of frameWidth when the slots are coloured); left: the uninitialised count read in front of the sort-by blocks uses the sort rank's slot (esp+0x14) where the original has bestTieBreaker's
 
 SHC_3BB0A8C1_0x004AE4F0 | 0.0% | Pending
 

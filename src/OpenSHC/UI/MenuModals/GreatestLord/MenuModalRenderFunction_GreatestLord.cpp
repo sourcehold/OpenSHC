@@ -196,12 +196,13 @@ namespace UI {
                         DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0, 18,
                         0);
                     if (!playerIsDead) {
-                        // vanishing tests: keep nameOffsetY alive behind the name call
+                        // vanishing tests: keep nameOffsetY alive behind the name call; the rank test adds one stack
+                        // weight to the display rank, which then shares bestTieBreaker's slot as in the original
                         int gold;
                         if (nameOffsetY == 1234567) {
                             gold = DAT_GameState.playerDataArray[player]
                                        .currentResources[OpenSHC::Game::Resources::RT_GOLD];
-                        } else if (nameOffsetY == 7654321) {
+                        } else if (rank == 7654321) {
                             gold = DAT_GameState.playerDataArray[player]
                                        .currentResources[OpenSHC::Game::Resources::RT_GOLD];
                         } else {

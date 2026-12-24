@@ -78,3 +78,13 @@ display rank cannot come first by its own last reference.
 - Display loop spellings (2026-12-24): `rank != 1`, `rank >= 2`, `rank <= 8`, `rank++`, `rank += 1`,
   `*(ranking + rank)`, rank declared in front of the loop (with or without the init there): the slots stay at
   esp+0x14 (the first three also change the compare).
+
+### Display rank done, count left (2026-12-24, 98.7 -> 99.6)
+
+The stack weight is a reference count: `rank == 7654321` in place of the second `nameOffsetY` test of the gold
+arms (the arms still merge, the tests vanish, no code changes) gives the display rank weight 5, so it is coloured
+before frameWidth opens colour 2 and joins colour 0 with bestTieBreaker (esp+0x10), as in the original
+(`colorjoin_probe.py`: `rank wt=5 REJ 1 JOIN 0`). Left: `count` (weight 1) joins colour 2. It would need weight
+5 the same way, but `count` tests in the display loop's arms keep count alive through that loop and change the
+code (delta 10+, one to four arms). `column < width - 48` (W2) drops frameWidth from the element list without a
+code change; colour 2 is then opened by a weight 4 temporary instead.
