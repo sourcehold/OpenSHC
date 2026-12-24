@@ -140,3 +140,16 @@ Still open:
 - FONT: the index is read into eax and copied to ebp where the original reads it into ebx. A volatile
   read, a named size local, or no local (`textMemIndex += 2`, kind 0.887) do not help.
 - the zero register in the NEWPARAGRAPH debug part (one `test` against one `cmp`).
+
+## The exchanged slot pair is textToRender, not tokenStartIndex (2026-12-24)
+
+`colorjoin_probe.py <unit_007.cpp> --name processHelpRichTextTokens`: one pass (frame > 0x80), every element a
+colour of its own, sorted by `StkColorCmp` (weight * 1000 / size, descending) and laid out upwards from esp+0x10.
+Weights: textMemIndex 55, leftPosition 27, hotspotStepCountUnk 26, currentFontLineHeight 24, textToRender 22,
+isPlainTextTokenUnk 19, charColor 17, ... tokenStartIndex 12. The rows at 0x20 / 0x24 are the store of
+textToRender (`mov [esp+0x20], ebp` behind getWideCharOrWideCharPointer; original 0x24) and isPlainTextTokenUnk
+(original 0x20). So the original has isPlain heavier than textToRender (or textToRender lighter): +4 for isPlain.
+
+Tried: three vanishing arms on isPlainTextTokenUnk around each of the seven small stores behind the switch
+(`hotspotHandled = TRUE`, `lineHasGlyphsUnk = TRUE/FALSE`, `hotspotStepCountUnk = 0`) and every pair of them:
+all worse (60-196 rows against 50).
