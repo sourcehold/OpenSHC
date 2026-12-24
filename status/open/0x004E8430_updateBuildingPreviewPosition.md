@@ -66,3 +66,7 @@ has a preset preference or a candidate.
 No effect on that (unit compile, 559 instructions each): the logic value as a named local (uint, int, const
 or not, for both tests or only the wall test); all 48 combinations of statement order and sum order in the
 zoomed-out probe arm.
+
+Also without effect on the wall arm (2026-12-24): the probe loop's induction variables written out (the
+doubled y, the screen y, or both, initialised in front of the loop and stepped in the `for` header, 30
+variants; 559 or 568 instructions).

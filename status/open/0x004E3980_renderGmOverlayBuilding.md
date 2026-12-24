@@ -83,3 +83,16 @@ The original's armory treats `slot` as memory-homed (`mov [esp+0x34], edx` in fr
 
 `color_probe.py --uses --uses-stage 8` shows the first re-split round; set `OPENSHC_USES_NTH` to the number of
 `CK 8` lines to see the final pieces.
+
+## Armory offset selection as if / else (2026-12-24, 92.3, source unchanged; scratch `rgo`)
+
+The build's diff shows the original selects the armory offsets with both arms writing all three values:
+`cmp ecx, 0x20; jge` / `mov edx, [originY]; mov ecx, 0x68; mov [offsetX], -10; jmp` /
+`xor edx, edx; mov ecx, 0x1c; mov [offsetX], edx` / join: `mov [gmID], ecx` ... `mov [offsetY], edx`.
+Ours sets the defaults in front of the compare. Written as `if (shownImage < 32) { ... } else { ... }` in all
+72 statement and declaration orders: unit ratio 0.9485-0.9493 against 0.9646, 2361-2363 instructions against
+2367 (original 2373), so not taken while the zero register in front of it differs.
+
+Also without gain: dropping one of the two `slot = 0` stores, a separate armory counter, the loop as `while`
+(9 variants). The original stores the live zero (edx) as the armory loop's start value without a fresh `xor`.
+The symbol count has no effect on this function (unit_069, all 64 shifts).
