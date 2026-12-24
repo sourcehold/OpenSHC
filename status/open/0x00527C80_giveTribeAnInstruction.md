@@ -1,11 +1,11 @@
 # giveTribeAnInstruction (0x00527C80)
 
-- Score: **70.1%**
+- Score: **70.3%**
 - Source: `src/OpenSHC/Map/Units/TribesState/giveTribeAnInstruction.cpp`
 
 ## Status line
 
-frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep; _destY2 in memory through a dead address-taking
+frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep; _destY2 in memory through a dead address-taking; the second repath tail kept apart from the first by three arms (pop and ret counts equal, delta 30 -> 23; one compare of the arms stays)
 
 ## Reproduce
 
@@ -71,3 +71,37 @@ Every one of the 253 plain locals with its address taken in dead code (scratch `
 change anything. `_destY2`: delta 30, kind 0.9549, raw 70.1 (applied). `_siegeCrewIndex`: delta 30, kind
 0.9540, raw 69.8. Both together: raw 70.3 but delta 31 and kind 0.9533, so not taken (structure first).
 The symbol count has no effect on this function (all 64 shifts give the same code).
+
+## Agent pass on the tribe pointer (2026-12-24: 70.1 -> 70.3, delta 30 -> 23; scratch `ag_tribe2`)
+
+Applied: the arm 2 tail store (`attackRepathCountdown = ...`, line 739) in three identical arms on
+`(int)tribeID`. The arms do not vanish completely: one `cmp [esp+N], K; jg` stays in front of the store, and
+that keeps the tail apart from the arm 1 copy, so the exit block the original has is back (pop 80/80, ret
+20/20; kind 0.9576, delta 23). It is a workaround: the pointer is still loaded into ecx at the latch and
+reloaded (edx) in the tail, where the original has it in ebp from the latch on.
+
+Traces (`base.color`, `base.spill`, `base.uses`, `base.uses8`):
+
+- The tribe pointer is candidate c15, a compiler temporary with first-round key -894. Round one ends with
+  valueUnk in edi, unitOrTileUnk in ebp (both key 720), the disband arm's target offset in ebx and the unit
+  offset temporaries in esi, so c15 is only coloured as re-split pieces.
+- In the final tuple stream the latch and the tail each load it from memory (`733 mov t, [c15]`,
+  `739 mov t, [c15]`; arm 1 the same at 491 / 497). Per-block costs are the same shape in both arms, so keys
+  alone do not separate arm 2 from arm 1.
+- The original's guard skips the loop straight to the tail with ebp still valid; inside the loop ebp goes to
+  the tile x and is reloaded at the latch, the counter is reloaded into ebx at the latch. Ours has a split
+  between latch and loop head and between latch and tail that the original's arm 2 does not have; what
+  creates it was not found (`InitialSplitPoints` does not look crowded there, `InsertAdditionalSplits` not
+  decoded).
+
+The variable model on the current source (`m13.cpp`, `m14.cpp`): the tribe pointer now does take ebp at entry
+and in most loops, frame 0x20 (ours 0x28, original 0x1c), but kind 0.9524 / delta 48 and id / unitUID in
+each other's registers. Not taken; the form to return to for the frame.
+
+No gain: the second loop as while / for / goto / `for(;;)` with break (same code); the tail inside the loop or
+duplicated behind it; the counter's spelling or identity; three arms around the counter (best delta 29 at a
+lower ratio) or the latch condition (worse); arms on line 735 (delta 26).
+
+Open lead: arm 2's second loop is where the original "knew less" (unit type and state re-read behind short
+stores, zero immediates, `mov eax, ecx` before `cmp [eax+4], 0`): stores through a computed `short*` like
+`huntedByField` may explain those and the pieces.

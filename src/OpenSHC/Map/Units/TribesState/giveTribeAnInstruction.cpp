@@ -736,7 +736,15 @@ namespace Map {
                         if (targetIndexUnk <= 8) {
                             targetIndexUnk = 8;
                         }
-                        this->tribes[tribeID].attackRepathCountdown = (short)targetIndexUnk;
+                        // three identical arms: one compare stays, which keeps this tail apart from the first
+                        // copy (the original has both; there the tribe pointer is in ebp here, which ours is not)
+                        if ((int)tribeID > 12345678) {
+                            this->tribes[tribeID].attackRepathCountdown = (short)targetIndexUnk;
+                        } else if ((int)tribeID > 87654321) {
+                            this->tribes[tribeID].attackRepathCountdown = (short)targetIndexUnk;
+                        } else {
+                            this->tribes[tribeID].attackRepathCountdown = (short)targetIndexUnk;
+                        }
                         return TRUE;
                     }
                 }
