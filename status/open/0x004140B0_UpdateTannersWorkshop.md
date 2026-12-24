@@ -99,3 +99,20 @@ and `blend: newBlend = animationIndex; storeBlend: renderBlendStrength = newBlen
 9 only; `int` too). The blend load becomes the original's `movzx eax`, ratio 0.821 -> 0.872, but kind 0.955,
 delta 10, 34-37 rows against 28: the done check is still laid out behind another state (state 0 or 7), so the
 blend block is short again and is copied into states 6, 8, 10 and the done path. Not taken.
+
+## Where the done check loses its fall-through (2026-12-24, `tuple_dump.py --at initial,prelower,...`)
+
+The original's layout: ... state 10, the bodies of states 2/4 and 1/3/5, then `mov edi, 1` (entered only by the
+four `frame <= 0` jumps of states 6, 8, 10), the blend load, the store, the done check. Ours already at
+`prelower` (and unchanged up to `final`): ... state 10, `doneWithBlend` / `blend` with the store ending in a
+jump to the done check, then the 2/4 and 1/3/5 bodies, then the done check. The bodies (reached only from the
+`||` tests) are moved between `initial` and `prelower` to just in front of the done check, so the blend store no
+longer falls into it, and `FgCodeMotion`'s second loop (copy of a jump target of at most 20 bytes up to the next
+branch, `csize` summed; read from the decompilation) then copies the short `mov ax, [index]; jmp` block into
+states 6, 8, 10. In the original the 22-byte block (load, store, `cmp edi, ebx`, near `je`) stays whole.
+
+No effect (identical code): the labels behind the whole if-chain (`goto checkDone` after the chain, or in every
+arm and a final `else`), the blend code at the very end of the function with `goto checkDone` back, `frame` and
+the two index locals at function scope instead of block scope. The text order is normalised away, so what puts
+the bodies in front of `mov edi, 1` in the original is in its flow graph, not its layout. Worse: states 6, 8, 10
+written plainly with their own `animationDone = TRUE` / blend store (delta 12).
