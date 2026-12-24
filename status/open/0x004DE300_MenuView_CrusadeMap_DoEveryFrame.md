@@ -95,3 +95,8 @@ same form with the temporary first); the five spellings of `[progress][0] + 10 +
 Block 1 spellings (scratch folder `cm10`): `+ (top - 26)` gives identical code (still `[ecx + edi - 0x1a]`); a copy
 `int const markerTop = top;` in front of the marker calls (a later candidate number for the top side) changes the
 code (0.9876); the whole y sum in a local changes it more (0.9433, 1127 instructions).
+
+FactCanonSort (fgootje-43's `factsort_probe.py`, 2026-12-24): every add with top / left puts the load first
+(load keys 0x103xxxx-0x104xxxx, top 0x100c0 = number 6, left 0x100a0 = number 5), in the swapped blocks and in the
+matching ones alike; a user variable sorts in front of a load only with a far higher key, so symbol numbers do not
+decide these four `lea`s. The swap comes later (candidate numbers at codegen, above).
