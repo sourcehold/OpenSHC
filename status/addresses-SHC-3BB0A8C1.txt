@@ -42165,7 +42165,7 @@ SHC_3BB0A8C1_0x00508870 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00508910 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00508A00 | 100.0% | Reimplemented; the second switch's branches land on the volatile reload of x where the original's skip it (ecx still holds x on those paths, only the moat path reloads); a plain read moves x into edi for the whole function (83.0)
+SHC_3BB0A8C1_0x00508A00 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00508C7C | 0.0% | Pending
 
