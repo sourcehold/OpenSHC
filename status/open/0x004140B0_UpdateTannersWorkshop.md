@@ -164,3 +164,6 @@ variable, decrementing the field directly, a volatile read, a dead third flag va
 register rotation in the table reads that the unit compile does not (span 2: check symbol numbers with real_shift_sweep).
 The `[G]+G` uiBuildingRotation row of the unit listing is not a reccmp difference (the field is a TileMapState member in
 the original: its methods write it as [ecx+0x554940]).
+Symbol shift sweep (real_shift_sweep --before on this file, shifts 0-63): the function's code is the same at every
+shift (unit ratio 0.8898), so the build's scratch rotation (eax/ecx/edx of the table reads) is not symbol-count driven;
+it is register-only. The structural difference left is `sub eax, 1` against `add eax, -1`.
