@@ -1,11 +1,11 @@
 # giveTribeAnInstruction (0x00527C80)
 
-- Score: **98.1%**
+- Score: **99.7%**
 - Source: `src/OpenSHC/Map/Units/TribesState/giveTribeAnInstruction.cpp`
 
 ## Status line
 
-entry block, man-siege arm, ladder arm, the building attack's tower test and the body of the wall arm's second loop are the original's; no test that does nothing is left, and the size is the original's (10,681 bytes). Open: head of the wall arm's second loop (the original starts the counter in esi with xor and jumps over the reload, ours stores 0 and loads), the inverted branch at 0x5290d8 in the wall arm's first switch, the second compare of the type in the engineers arm (cmp cx, cx at 0x52996e; ours has none), arm 21 (9 register rows: three values take eax without a rotation step in the original), the order of the two loads in front of the cow and disband loops
+2,154 of 2,155 instructions and the size of the original (10,681 bytes). Open: the head of the wall arm's second loop (the original starts the counter in esi with xor and jumps over the reload, ours stores 0 and loads); in arm 21 the original reads the entrance's x again behind xyAreValid, ours keeps it in a stack slot
 
 ## Reproduce
 
@@ -376,3 +376,46 @@ Still open:
 No gain: region-cut arms on the counter (ratio 0.824, delta 15-22); slot-weight arms on the access flag's
 stores (0.69-0.84); unit-id locals merged (identical); dead address-taking of `unitUID` (0.72-0.75, `id` loses
 edi); a third sweep of 705 single arm places (nothing adds); one more arm place `x4` (0.8491 but delta 14).
+
+## Engineers arm and arm 21 solved, xyAreValid visible (2026-12-24, 98.2 -> 99.7, 99.9 with the build line)
+
+2,154 of 2,155 instructions and 10,681 bytes, the size of the original. Single-file ratio with the stack slots kept:
+0.9851 -> 0.9919, with the build line 0.9928. With the line only the place at the end of this section is different
+code.
+
+**`cmp cx, cx` (0x52996e).** The original asks for the member's type twice. The first test is a `switch` with one
+case: `switch (type) { case UT_E_ENGINEER: if (none of the seven states && type == UT_E_ENGINEER) ... }`. A `switch`
+does not tell the compiler that the value is 30 inside the case, so the second test is kept, and a late pass puts the
+register that holds 30 in place of the constant. With an `if` in front the second test is folded away. Tried: 78 forms
+with ifs and inline helpers, 792 with a local against the field (`cmp cx, cx` only from two different address paths,
+with a load too many), 270 with three reads, 432 forms of the first test (only the `switch` does it). The whole arm is
+the original's now, registers included, and three scratch locals are gone.
+
+**Arm 21.** The tunneler's area in a local in front of the navigation call puts the arm's registers right, as in the
+engineers arm. The entrance is read in the order y, counter, x. Without the build line one pair is left: ours keeps x
+in a stack slot over the call to xyAreValid, the original reads the field again (0x52a07f).
+
+**xyAreValid as a header function** in `cmake/function-visibility.txt`, as it is there for its other callers. The
+second read is then the original's from the same source. Reading the field twice in the source gives the same code with
+the line, but 0.9807 without it, so the local stays. The 30 other callees were tried one at a time as well: none is needed.
+
+**The disband loop is a plain `while`** without the test of the size in front of it. With the line this puts the last
+pair of loads in the original's order, `this` and tribeID in front of the first arm's loop (0x527cf4). The first loop of
+the wall arm or of the building arm written this way does the same, arm 21's loop does not.
+
+**The inverted branch (0x5290d8)** in the wall arm's first switch, ranged types: `je` to the shared increment and `jmp` to
+the end. The increment stands once behind the switch now: `break` counts the unit, `continue` leaves it out, and the
+ranged types are written `if (type == 35) { break; } continue;`. With the increment inside the switch 65 forms gave the
+same code or worse. (589d5393be has a `goto` onto the increment for the same two jumps.)
+
+Still different: 0x5292a5, the head of the wall arm's second loop. The original starts the counter in esi without a store
+and jumps over the reload; ours stores 0 and loads. The rest of the loop is the same. No change from:
+
+- 128 forms of the guard and the loop, 54 of both loops of the arm together, 40 with the counter set to 0 up to four
+  statements earlier or in a local of its own;
+- the function's loops as `while` one and two at a time (190), every pair of neighbouring statements in the function
+  exchanged (421).
+
+Reading the destinations by index looks as good in a listing without stack offsets, but then the destination pointer and
+the counter of the ladder arm and the building arm exchange their slots (0x34 and 0x38, 28 rows): judge this function with
+the slots.

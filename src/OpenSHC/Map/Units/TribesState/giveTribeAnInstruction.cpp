@@ -49,10 +49,7 @@ namespace Map {
         using Map::Units::States::UnitState;
         using WindowsHelper::Enums::BOOLEnum;
 
-        /*
-          gynt: unitID and x and y and id are the target of the instruction   decompilerscript: committed: 2025-01-30
-          21:57:43.216000
-         */
+        // gynt: unitID and x and y and id are the target of the instruction
         /*
           The arms were not out-of-line helpers, and this is settled rather than assumed.
           Ghidra has no unnamed function anywhere in 0x521180 - 0x52b860: every address in
@@ -111,7 +108,6 @@ namespace Map {
              */
             // declared ahead of their first assignment: folding them in changes the code (each one measured)
             Unit* targetUnit;
-            BuildingEntranceSearchResult entryAccessible;
             int shortScratchUnk;
             int _unitID_0x04;
             int _targetUnitID;
@@ -192,7 +188,6 @@ namespace Map {
             int _offsetIndex;
             int _tries;
             int _tunnelerID;
-            int _tunnelUID;
             // the target as it arrived; the moat arms overwrite id and unitUID with the climb position (0x52970c)
             int const _targetX = id;
             int const _targetY = unitUID;
@@ -1185,115 +1180,98 @@ namespace Map {
                 _unitTribeIndex = 0;
                 _meleeCount = 0;
                 this->tribes[tribeID].rallyMode = 0;
-                if (0 < _tribeSize) {
-                    do {
-                        _unitID_wall = this->getUnitIDForIndexInTribe(tribeID, _unitTribeIndex);
-                        _unitTribeIndex++;
-                        if (DAT_UnitsState.units[_unitID_wall].logicalState != Map::Units::ULS_NORMAL
-                            || DAT_UnitsState.units[_unitID_wall].dying != 0
-                            || DAT_UnitsState.units[_unitID_wall].isRopeClimbing != 0)
-                            continue;
-                        DAT_UnitsState.units[_unitID_wall].savedDestinationX = 0;
-                        DAT_UnitsState.units[_unitID_wall].savedDestinationY = 0;
-                        /*
-                          Arm order from 0x52a4e4: eight dwords, 0x49-entry byte table at
-                          0x52a504, base 5. By address: 0x5290ce (horse archer), 0x5290d3
-                          (the other six ranged types), 0x5290e3 (the five siege types),
-                          0x52914f (tower), 0x5291d6 (battering ram), 0x5291e5 (knight),
-                          0x5291ea (the nine melee types).
-
-                          Ram, knight and melee are a three-way fall-through - the comment
-                          below says so - and the original's spacing confirms it: 0x5291d6
-                          to 0x5291e5 is the ram body, 0x5291e5 to 0x5291ea is the knight's
-                          single increment. Horse archer falls into ranged the same way. So
-                          the only thing wrong was which end those two chains sat at: the
-                          import had ram-knight-melee first and horse-archer-ranged last.
-                         */
-                        switch (DAT_UnitsState.units[_unitID_wall].unitType) {
-                        case Map::Units::UT_A_HARCHER:
-                            _ramOrHorse++;
-                            /*
-                              The ranged types share this arm; only the horse archer counts
-                              towards _ramOrHorse.
-                             */
-                        case Map::Units::UT_E_ARCHER:
-                        case Map::Units::UT_E_XBOW:
-                        case Map::Units::UT_A_ARCHER:
-                        case Map::Units::UT_A_SLINGER:
-                        case Map::Units::UT_A_ASSASSIN:
-                        case Map::Units::UT_A_FIRETHROWER:
-                            if (unitInstructionType == (UnitInstructionType)35) {
-                                _meleeCount++;
-                            }
-                            break;
-                        case Map::Units::UT_S_CATAPULT:
-                        case Map::Units::UT_S_TREBUCHET:
-                        case Map::Units::UT_S_MANGONEL:
-                        case Map::Units::UT_S_BALLISTA:
-                        case Map::Units::UT_S_FBALLISTA:
-                            if (unitInstructionType != (UnitInstructionType)37) {
-                                _tileY7 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[id];
-                                DAT_UnitsState.units[_unitID_wall].targetID_OR_targetBuildingID = (short)id;
-                                DAT_UnitsState.units[_unitID_wall]
-                                    .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
-                                    = unitUID;
-                                DAT_UnitsState.units[_unitID_wall].attackAtTileY = _tileY7;
-                                DAT_UnitsState.units[_unitID_wall].attackAtTileX
-                                    = (short)id - (short)DAT_ViewportRenderState.translationMatrix[_tileY7].addXgetTile;
-                                DAT_UnitsState.units[_unitID_wall].queuedInstructionType = 23;
-                                DAT_UnitsState.units[_unitID_wall].targetingType = Map::Units::UIT_ATTACK_WALL;
-                                DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(_unitID_wall);
-                                DAT_UnitsState.units[_unitID_wall].shootBeforeStop = 10;
-                            }
-                            break;
-                        case Map::Units::UT_S_TOWER:
-                            valueUnk = DAT_UnitsState.findFreeTileNearby(_unitID_wall, (uint)(id));
-                            if (valueUnk != 0) {
-                                DAT_UnitsState.setDestinationForUnit(_unitID_wall,
-                                    (uint)(valueUnk
-                                        - DAT_ViewportRenderState
-                                            .translationMatrix[DAT_ViewportRenderState
-                                                    .tileTranslationMatrix_YComponent[valueUnk]]
-                                            .addXgetTile),
-                                    (uint)(DAT_ViewportRenderState.tileTranslationMatrix_YComponent[valueUnk]), 0);
-                                _tileY8 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[id];
-                                DAT_UnitsState.units[_unitID_wall].targetingType = Map::Units::UIT_ATTACK_WALL;
-                                DAT_UnitsState.units[_unitID_wall].state.generic
-                                    = Map::Units::States::US_MOVE_TO_DESTINATION;
-                                DAT_UnitsState.units[_unitID_wall].targetID_OR_targetBuildingID = (short)id;
-                                DAT_UnitsState.units[_unitID_wall].targetedBuildingTile = id;
-                                DAT_UnitsState.units[_unitID_wall].digTileTarget = valueUnk;
-                                DAT_UnitsState.units[_unitID_wall].attackAtTileY = _tileY8;
-                                DAT_UnitsState.units[_unitID_wall].attackAtTileX
-                                    = (short)id - (short)DAT_ViewportRenderState.translationMatrix[_tileY8].addXgetTile;
-                            }
-                            break;
-                        case Map::Units::UT_S_BATTERINGRAM:
-                            if (DAT_UnitsState.units[_unitID_wall]
-                                    .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                                != Buildings::SECR_BATTERING_RAM) {
-                                break;
-                            }
-                            _ramCount++;
-                            /*
-                              a crewed ram counts as a horseman too, which is the goto the
-                              decompiler printed back into this arm
-                             */
-                        case Map::Units::UT_E_KNIGHT:
-                            _ramOrHorse++;
-                        case Map::Units::UT_TUNNELER:
-                        case Map::Units::UT_E_SPEAR:
-                        case Map::Units::UT_E_PIKE:
-                        case Map::Units::UT_E_MACE:
-                        case Map::Units::UT_E_SWORD:
-                        case Map::Units::UT_E_MONK:
-                        case Map::Units::UT_LORD:
-                        case Map::Units::UT_A_SLAVE:
-                        case Map::Units::UT_A_SWORDSMAN:
-                            _meleeCount++;
+                while (_unitTribeIndex < this->tribes[tribeID].size) {
+                    _unitID_wall = this->getUnitIDForIndexInTribe(tribeID, _unitTribeIndex);
+                    _unitTribeIndex++;
+                    if (DAT_UnitsState.units[_unitID_wall].logicalState != Map::Units::ULS_NORMAL
+                        || DAT_UnitsState.units[_unitID_wall].dying != 0
+                        || DAT_UnitsState.units[_unitID_wall].isRopeClimbing != 0)
+                        continue;
+                    DAT_UnitsState.units[_unitID_wall].savedDestinationX = 0;
+                    DAT_UnitsState.units[_unitID_wall].savedDestinationY = 0;
+                    // the arms stand in the order of the original's jump table (0x52a4e4): horse archer falls into
+                    // ranged, and ram, knight and melee are a three-way fall-through
+                    // break counts the unit for the climbers and melee search below, continue leaves it out
+                    switch (DAT_UnitsState.units[_unitID_wall].unitType) {
+                    case Map::Units::UT_A_HARCHER:
+                        _ramOrHorse++;
+                        // the ranged types share this arm; only the horse archer counts towards _ramOrHorse
+                    case Map::Units::UT_E_ARCHER:
+                    case Map::Units::UT_E_XBOW:
+                    case Map::Units::UT_A_ARCHER:
+                    case Map::Units::UT_A_SLINGER:
+                    case Map::Units::UT_A_ASSASSIN:
+                    case Map::Units::UT_A_FIRETHROWER:
+                        if (unitInstructionType == (UnitInstructionType)35) {
                             break;
                         }
-                    } while (_unitTribeIndex < this->tribes[tribeID].size);
+                        continue;
+                    case Map::Units::UT_S_CATAPULT:
+                    case Map::Units::UT_S_TREBUCHET:
+                    case Map::Units::UT_S_MANGONEL:
+                    case Map::Units::UT_S_BALLISTA:
+                    case Map::Units::UT_S_FBALLISTA:
+                        if (unitInstructionType != (UnitInstructionType)37) {
+                            _tileY7 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[id];
+                            DAT_UnitsState.units[_unitID_wall].targetID_OR_targetBuildingID = (short)id;
+                            DAT_UnitsState.units[_unitID_wall]
+                                .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
+                                = unitUID;
+                            DAT_UnitsState.units[_unitID_wall].attackAtTileY = _tileY7;
+                            DAT_UnitsState.units[_unitID_wall].attackAtTileX
+                                = (short)id - (short)DAT_ViewportRenderState.translationMatrix[_tileY7].addXgetTile;
+                            DAT_UnitsState.units[_unitID_wall].queuedInstructionType = 23;
+                            DAT_UnitsState.units[_unitID_wall].targetingType = Map::Units::UIT_ATTACK_WALL;
+                            DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(_unitID_wall);
+                            DAT_UnitsState.units[_unitID_wall].shootBeforeStop = 10;
+                        }
+                        continue;
+                    case Map::Units::UT_S_TOWER:
+                        valueUnk = DAT_UnitsState.findFreeTileNearby(_unitID_wall, (uint)(id));
+                        if (valueUnk != 0) {
+                            DAT_UnitsState.setDestinationForUnit(_unitID_wall,
+                                (uint)(valueUnk
+                                    - DAT_ViewportRenderState
+                                        .translationMatrix[DAT_ViewportRenderState
+                                                .tileTranslationMatrix_YComponent[valueUnk]]
+                                        .addXgetTile),
+                                (uint)(DAT_ViewportRenderState.tileTranslationMatrix_YComponent[valueUnk]), 0);
+                            _tileY8 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[id];
+                            DAT_UnitsState.units[_unitID_wall].targetingType = Map::Units::UIT_ATTACK_WALL;
+                            DAT_UnitsState.units[_unitID_wall].state.generic
+                                = Map::Units::States::US_MOVE_TO_DESTINATION;
+                            DAT_UnitsState.units[_unitID_wall].targetID_OR_targetBuildingID = (short)id;
+                            DAT_UnitsState.units[_unitID_wall].targetedBuildingTile = id;
+                            DAT_UnitsState.units[_unitID_wall].digTileTarget = valueUnk;
+                            DAT_UnitsState.units[_unitID_wall].attackAtTileY = _tileY8;
+                            DAT_UnitsState.units[_unitID_wall].attackAtTileX
+                                = (short)id - (short)DAT_ViewportRenderState.translationMatrix[_tileY8].addXgetTile;
+                        }
+                        continue;
+                    case Map::Units::UT_S_BATTERINGRAM:
+                        if (DAT_UnitsState.units[_unitID_wall]
+                                .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+                            != Buildings::SECR_BATTERING_RAM) {
+                            continue;
+                        }
+                        _ramCount++;
+                        // a crewed ram counts as a horseman too
+                    case Map::Units::UT_E_KNIGHT:
+                        _ramOrHorse++;
+                    case Map::Units::UT_TUNNELER:
+                    case Map::Units::UT_E_SPEAR:
+                    case Map::Units::UT_E_PIKE:
+                    case Map::Units::UT_E_MACE:
+                    case Map::Units::UT_E_SWORD:
+                    case Map::Units::UT_E_MONK:
+                    case Map::Units::UT_LORD:
+                    case Map::Units::UT_A_SLAVE:
+                    case Map::Units::UT_A_SWORDSMAN:
+                        break;
+                    default:
+                        continue;
+                    }
+                    _meleeCount++;
                 }
                 if ((DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY)
                     && (DAT_GameState.mapAndTime.skirmishStrongWalls != 0)) {
@@ -1587,7 +1565,6 @@ namespace Map {
                 }
                 break;
             case Map::Units::UIT_ASSIGN_ENGINEERS_TO_BUILDING:
-                int scratchUnk;
                 this->tribes[tribeID].rallyMode = 0;
                 _y = DAT_BuildingsState.buildings[id].buildingEntryY;
                 _x = DAT_BuildingsState.buildings[id].buildingEntryX;
@@ -1606,53 +1583,67 @@ namespace Map {
                         _engineerID = this->getUnitIDForIndexInTribe(tribeID, _unitTribeIndex);
                         _unitTribeIndex++;
                         if (DAT_UnitsState.units[_engineerID].logicalState == Map::Units::ULS_NORMAL
-                            && DAT_UnitsState.units[_engineerID].dying == 0
-                            && DAT_UnitsState.units[_engineerID].unitType == Map::Units::UT_E_ENGINEER
-                            && (unitState = DAT_UnitsState.units[_engineerID].state.engineer,
-                                unitState != Map::Units::States::USEN_WORKING_AT_OIL_SMELTER
-                                    && (unitState != Map::Units::States::USEN_THROWING_OIL))
-                            && unitState != Map::Units::States::USEN_HOLDING_OIL_POT
-                            && unitState != Map::Units::States::USEN_FETCHING_PITCH
-                            && unitState != Map::Units::States::USEN_CARRYING_PITCH_TO_SMELTER
-                            && unitState != Map::Units::States::USEN_TIPPING_PITCH_INTO_SMELTER
-                            // behind the last test the original compares the type with itself (`cmp cx, cx`, 0x52996e)
-                            && unitState != Map::Units::States::USEN_FILLING_OIL_POT) {
-                            DAT_UnitsState.units[_engineerID].savedDestinationX = 0;
-                            DAT_UnitsState.units[_engineerID].savedDestinationY = 0;
-                            entryAccessible = DAT_BuildingsState.resolveBuildingEntryAccessibility(id, 1,
-                                (int)(DAT_UnitsState.units[_engineerID].x), (int)(DAT_UnitsState.units[_engineerID].y));
-                            if (entryAccessible != BESR_NOT_FOUND
-                                && (scratchUnk = (int)(short)
-                                        DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[_engineerID].tile],
-                                    scratchUnk = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                        (int)DAT_UnitsState.units[_engineerID].owner, (dword)((int)(_fromArea)),
-                                        (dword)scratchUnk, 0),
-                                    scratchUnk != 0)) {
-                                coordinateUnk = DAT_BuildingsState.buildings[id].buildingEntryY;
-                                shortScratchUnk = DAT_BuildingsState.buildings[id].buildingEntryX;
-                                scratchUnk = DAT_BuildingsState.buildings[id].uid;
-                                DAT_UnitsState.units[_engineerID].targetID_OR_targetBuildingID = (short)id;
-                                DAT_UnitsState.units[_engineerID].targetUID = scratchUnk;
-                                DAT_UnitsState.setDestinationForUnit(
-                                    _engineerID, (uint)(shortScratchUnk), (uint)(coordinateUnk), 0);
-                                if (DAT_BuildingsState.buildings[id].buildingType == Map::Buildings::BT_OILSMELTER) {
-                                    DAT_UnitsState.units[_engineerID].state.engineer
-                                        = Map::Units::States::USEN_WORKING_AT_OIL_SMELTER;
-                                    DAT_UnitsState.units[_engineerID].workplaceBuildingID_1 = (short)id;
-                                } else {
-                                    // the engineer leaves the tribe below, so the next member moves to this index
-                                    _unitTribeIndex--;
-                                    DAT_UnitsState.units[_engineerID].state.engineer
-                                        = Map::Units::States::USEN_WALKING_TO_SIEGE_TENT;
-                                    DAT_UnitsState.units[_engineerID].resourceToDeposit = 0;
-                                    DAT_UnitsState.deselectUnit(_engineerID);
-                                    DAT_UnitsState.clearOrDeselectUnitFromSelection(
-                                        this->tribes[tribeID].owner, _engineerID, 0);
-                                    _required--;
-                                    if (_required == 0) {
-                                        return TRUE;
+                            && DAT_UnitsState.units[_engineerID].dying == 0) {
+                            switch (DAT_UnitsState.units[_engineerID].unitType) {
+                            case Map::Units::UT_E_ENGINEER:
+                                // the original asks for the type again behind the state (0x52996e)
+                                if (DAT_UnitsState.units[_engineerID].state.engineer
+                                        != Map::Units::States::USEN_WORKING_AT_OIL_SMELTER
+                                    && DAT_UnitsState.units[_engineerID].state.engineer
+                                        != Map::Units::States::USEN_THROWING_OIL
+                                    && DAT_UnitsState.units[_engineerID].state.engineer
+                                        != Map::Units::States::USEN_HOLDING_OIL_POT
+                                    && DAT_UnitsState.units[_engineerID].state.engineer
+                                        != Map::Units::States::USEN_FETCHING_PITCH
+                                    && DAT_UnitsState.units[_engineerID].state.engineer
+                                        != Map::Units::States::USEN_CARRYING_PITCH_TO_SMELTER
+                                    && DAT_UnitsState.units[_engineerID].state.engineer
+                                        != Map::Units::States::USEN_TIPPING_PITCH_INTO_SMELTER
+                                    && DAT_UnitsState.units[_engineerID].state.engineer
+                                        != Map::Units::States::USEN_FILLING_OIL_POT
+                                    && DAT_UnitsState.units[_engineerID].unitType == Map::Units::UT_E_ENGINEER) {
+                                    DAT_UnitsState.units[_engineerID].savedDestinationX = 0;
+                                    DAT_UnitsState.units[_engineerID].savedDestinationY = 0;
+                                    if (DAT_BuildingsState.resolveBuildingEntryAccessibility(id, 1,
+                                            (int)(DAT_UnitsState.units[_engineerID].x),
+                                            (int)(DAT_UnitsState.units[_engineerID].y))
+                                        != BESR_NOT_FOUND) {
+                                        int const area
+                                            = (short)DAT_TileMapState
+                                                  .PathConnectionLayer[DAT_UnitsState.units[_engineerID].tile];
+                                        if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                                DAT_UnitsState.units[_engineerID].owner, _fromArea, area, 0)
+                                            != 0) {
+                                            DAT_UnitsState.units[_engineerID].targetID_OR_targetBuildingID = (short)id;
+                                            DAT_UnitsState.units[_engineerID].targetUID
+                                                = DAT_BuildingsState.buildings[id].uid;
+                                            DAT_UnitsState.setDestinationForUnit(_engineerID,
+                                                DAT_BuildingsState.buildings[id].buildingEntryX,
+                                                DAT_BuildingsState.buildings[id].buildingEntryY, 0);
+                                            if (DAT_BuildingsState.buildings[id].buildingType
+                                                == Map::Buildings::BT_OILSMELTER) {
+                                                DAT_UnitsState.units[_engineerID].state.engineer
+                                                    = Map::Units::States::USEN_WORKING_AT_OIL_SMELTER;
+                                                DAT_UnitsState.units[_engineerID].workplaceBuildingID_1 = (short)id;
+                                            } else {
+                                                // the engineer leaves the tribe below, so the next member moves to this
+                                                // index
+                                                _unitTribeIndex--;
+                                                DAT_UnitsState.units[_engineerID].state.engineer
+                                                    = Map::Units::States::USEN_WALKING_TO_SIEGE_TENT;
+                                                DAT_UnitsState.units[_engineerID].resourceToDeposit = 0;
+                                                DAT_UnitsState.deselectUnit(_engineerID);
+                                                DAT_UnitsState.clearOrDeselectUnitFromSelection(
+                                                    this->tribes[tribeID].owner, _engineerID, 0);
+                                                _required--;
+                                                if (_required == 0) {
+                                                    return TRUE;
+                                                }
+                                            }
+                                        }
                                     }
                                 }
+                                break;
                             }
                         }
                     } while (_unitTribeIndex < this->tribes[tribeID].size);
@@ -1842,73 +1833,68 @@ namespace Map {
                  */
                 this->tribes[tribeID].rallyMode = 0;
                 _unitTribeIndex = 0;
-                if (0 < _tribeSize) {
-                    do {
-                        _unitID_0x1e = this->getUnitIDForIndexInTribe(tribeID, _unitTribeIndex);
-                        _unitTribeIndex++;
-                        if ((DAT_UnitsState.units[_unitID_0x1e].logicalState == Map::Units::ULS_NORMAL)
-                            && (DAT_UnitsState.units[_unitID_0x1e].dying == 0)) {
-                            switch (DAT_UnitsState.units[_unitID_0x1e].unitType) {
-                            case Map::Units::UT_TUNNELER:
-                            case Map::Units::UT_E_ARCHER:
-                            case Map::Units::UT_E_XBOW:
-                            case Map::Units::UT_E_SPEAR:
-                            case Map::Units::UT_E_PIKE:
-                            case Map::Units::UT_E_MACE:
-                            case Map::Units::UT_E_SWORD:
-                            case Map::Units::UT_E_KNIGHT:
-                            case Map::Units::UT_E_LADDER:
-                            case Map::Units::UT_E_ENGINEER:
-                            case Map::Units::UT_E_MONK:
-                            case Map::Units::UT_A_ARCHER:
-                            case Map::Units::UT_A_SLAVE:
-                            case Map::Units::UT_A_SLINGER:
-                            case Map::Units::UT_A_ASSASSIN:
-                            case Map::Units::UT_A_HARCHER:
-                            case Map::Units::UT_A_SWORDSMAN:
-                            case Map::Units::UT_A_FIRETHROWER:
-                                DAT_UnitsState.disbandUnit(_unitID_0x1e);
-                                break;
-                            case Map::Units::UT_S_CATAPULT:
-                            case Map::Units::UT_S_TREBUCHET:
-                            case Map::Units::UT_S_MANGONEL:
-                            case Map::Units::UT_S_TOWER:
-                            case Map::Units::UT_S_BATTERINGRAM:
-                            case Map::Units::UT_S_SHIELD:
-                            case Map::Units::UT_S_BALLISTA:
-                            case Map::Units::UT_S_FBALLISTA:
-                                this->giveTribeAnInstruction(tribeID, Map::Units::UIT_EXIT_SIEGE_EQUIPMENT,
-                                    _unitID_0x1e, DAT_UnitsState.units[_unitID_0x1e].uid, 1);
-                                _gamemodeSiegeThat = DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT;
-                                DAT_UnitsState.units[_unitID_0x1e].state.generic = Map::Units::States::US_DISAPPEAR;
-                                if (_gamemodeSiegeThat) {
-                                    int _disbandPrice;
-                                    DAT_BuildingsState.getPriceForDisbandedUnitType(
-                                        (Map::Units::UnitType)(DAT_UnitsState.units[_unitID_0x1e].unitType),
-                                        &_disbandPrice);
-                                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
-                                        .startResources[Game::Resources::RT_GOLD] += _disbandPrice;
-                                }
+                while (_unitTribeIndex < this->tribes[tribeID].size) {
+                    _unitID_0x1e = this->getUnitIDForIndexInTribe(tribeID, _unitTribeIndex);
+                    _unitTribeIndex++;
+                    if ((DAT_UnitsState.units[_unitID_0x1e].logicalState == Map::Units::ULS_NORMAL)
+                        && (DAT_UnitsState.units[_unitID_0x1e].dying == 0)) {
+                        switch (DAT_UnitsState.units[_unitID_0x1e].unitType) {
+                        case Map::Units::UT_TUNNELER:
+                        case Map::Units::UT_E_ARCHER:
+                        case Map::Units::UT_E_XBOW:
+                        case Map::Units::UT_E_SPEAR:
+                        case Map::Units::UT_E_PIKE:
+                        case Map::Units::UT_E_MACE:
+                        case Map::Units::UT_E_SWORD:
+                        case Map::Units::UT_E_KNIGHT:
+                        case Map::Units::UT_E_LADDER:
+                        case Map::Units::UT_E_ENGINEER:
+                        case Map::Units::UT_E_MONK:
+                        case Map::Units::UT_A_ARCHER:
+                        case Map::Units::UT_A_SLAVE:
+                        case Map::Units::UT_A_SLINGER:
+                        case Map::Units::UT_A_ASSASSIN:
+                        case Map::Units::UT_A_HARCHER:
+                        case Map::Units::UT_A_SWORDSMAN:
+                        case Map::Units::UT_A_FIRETHROWER:
+                            DAT_UnitsState.disbandUnit(_unitID_0x1e);
+                            break;
+                        case Map::Units::UT_S_CATAPULT:
+                        case Map::Units::UT_S_TREBUCHET:
+                        case Map::Units::UT_S_MANGONEL:
+                        case Map::Units::UT_S_TOWER:
+                        case Map::Units::UT_S_BATTERINGRAM:
+                        case Map::Units::UT_S_SHIELD:
+                        case Map::Units::UT_S_BALLISTA:
+                        case Map::Units::UT_S_FBALLISTA:
+                            this->giveTribeAnInstruction(tribeID, Map::Units::UIT_EXIT_SIEGE_EQUIPMENT, _unitID_0x1e,
+                                DAT_UnitsState.units[_unitID_0x1e].uid, 1);
+                            _gamemodeSiegeThat = DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT;
+                            DAT_UnitsState.units[_unitID_0x1e].state.generic = Map::Units::States::US_DISAPPEAR;
+                            if (_gamemodeSiegeThat) {
+                                int _disbandPrice;
+                                DAT_BuildingsState.getPriceForDisbandedUnitType(
+                                    (Map::Units::UnitType)(DAT_UnitsState.units[_unitID_0x1e].unitType),
+                                    &_disbandPrice);
+                                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                    .startResources[Game::Resources::RT_GOLD] += _disbandPrice;
                             }
                         }
-                    } while (_unitTribeIndex < this->tribes[tribeID].size);
+                    }
                 }
                 DAT_UnitsState.deselectAllUnitsOneByOne();
                 DAT_UnitsState.clearOrDeselectUnitFromSelection(this->tribes[tribeID].owner, 0, 0);
                 return TRUE;
             case ((UnitInstructionType)21):
                 this->tribes[tribeID].rallyMode = 0;
-                y = (uint)DAT_BuildingsState.buildings[id].buildingEntryY;
+                _y = DAT_BuildingsState.buildings[id].buildingEntryY;
                 _unitTribeIndex = 0;
-                callResult
-                    = DAT_ViewportRenderState.xyAreValid((int)DAT_BuildingsState.buildings[id].buildingEntryX, y);
-                if (!callResult) {
+                _x = DAT_BuildingsState.buildings[id].buildingEntryX;
+                if (!DAT_ViewportRenderState.xyAreValid(_x, _y)) {
                     return FALSE;
                 }
-                _fromArea
-                    = (int)(short)
-                          DAT_TileMapState.PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile
-                              + (int)DAT_BuildingsState.buildings[id].buildingEntryX];
+                _fromArea = (short)DAT_TileMapState
+                                .PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[_y].addXgetTile + _x];
                 if (0 < _tribeSize) {
                     do {
                         _tunnelerID = this->getUnitIDForIndexInTribe(tribeID, _unitTribeIndex);
@@ -1918,29 +1904,27 @@ namespace Map {
                             && DAT_UnitsState.units[_tunnelerID].unitType == Map::Units::UT_TUNNELER) {
                             DAT_UnitsState.units[_tunnelerID].savedDestinationX = 0;
                             DAT_UnitsState.units[_tunnelerID].savedDestinationY = 0;
-                            unitIndexUnk = DAT_BuildingsState.buildingIsAccessible(id, 1);
-                            if (unitIndexUnk != 0
-                                && (unitIndexUnk = DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
-                                        (int)DAT_UnitsState.units[_tunnelerID].owner, (dword)((int)(_fromArea)),
-                                        (dword)((int)((short)DAT_TileMapState
-                                                .PathConnectionLayer[DAT_UnitsState.units[_tunnelerID].tile])),
-                                        0),
-                                    unitIndexUnk != 0)) {
-                                coordinateUnk = DAT_BuildingsState.buildings[id].buildingEntryY;
-                                shortScratchUnk = DAT_BuildingsState.buildings[id].buildingEntryX;
-                                _tunnelUID = DAT_BuildingsState.buildings[id].uid;
-                                DAT_UnitsState.units[_tunnelerID].workplaceBuildingID_1 = (short)id;
-                                DAT_UnitsState.units[_tunnelerID].targetID_OR_targetBuildingID = (short)id;
-                                DAT_UnitsState.units[_tunnelerID].targetUID = _tunnelUID;
-                                DAT_UnitsState.setDestinationForUnit(
-                                    _tunnelerID, (uint)(shortScratchUnk), (uint)(coordinateUnk), 0);
-                                DAT_UnitsState.units[_tunnelerID].state.tunneler
-                                    = Map::Units::States::UST_WALKING_TO_TUNNEL_SITE;
-                                DAT_UnitsState.units[_tunnelerID].targetingType = ((UnitInstructionType)21);
-                                DAT_UnitsState.deselectUnit(_tunnelerID);
-                                DAT_UnitsState.clearOrDeselectUnitFromSelection(
-                                    this->tribes[tribeID].owner, _tunnelerID, 0);
-                                return TRUE;
+                            if (DAT_BuildingsState.buildingIsAccessible(id, 1) != 0) {
+                                int const area
+                                    = (short)
+                                          DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[_tunnelerID].tile];
+                                if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
+                                        DAT_UnitsState.units[_tunnelerID].owner, _fromArea, area, 0)
+                                    != 0) {
+                                    DAT_UnitsState.units[_tunnelerID].workplaceBuildingID_1 = (short)id;
+                                    DAT_UnitsState.units[_tunnelerID].targetID_OR_targetBuildingID = (short)id;
+                                    DAT_UnitsState.units[_tunnelerID].targetUID = DAT_BuildingsState.buildings[id].uid;
+                                    DAT_UnitsState.setDestinationForUnit(_tunnelerID,
+                                        DAT_BuildingsState.buildings[id].buildingEntryX,
+                                        DAT_BuildingsState.buildings[id].buildingEntryY, 0);
+                                    DAT_UnitsState.units[_tunnelerID].state.tunneler
+                                        = Map::Units::States::UST_WALKING_TO_TUNNEL_SITE;
+                                    DAT_UnitsState.units[_tunnelerID].targetingType = ((UnitInstructionType)21);
+                                    DAT_UnitsState.deselectUnit(_tunnelerID);
+                                    DAT_UnitsState.clearOrDeselectUnitFromSelection(
+                                        this->tribes[tribeID].owner, _tunnelerID, 0);
+                                    return TRUE;
+                                }
                             }
                         }
                     } while (_unitTribeIndex < this->tribes[tribeID].size);

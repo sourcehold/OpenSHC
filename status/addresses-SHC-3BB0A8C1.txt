@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 98.1% | entry block, man-siege arm, ladder arm, the building attack's tower test and the body of the wall arm's second loop are the original's; no test that does nothing is left, and the size is the original's (10,681 bytes). Open: head of the wall arm's second loop (the original starts the counter in esi with xor and jumps over the reload, ours stores 0 and loads), the inverted branch at 0x5290d8 in the wall arm's first switch, the second compare of the type in the engineers arm (cmp cx, cx at 0x52996e; ours has none), arm 21 (9 register rows: three values take eax without a rotation step in the original), the order of the two loads in front of the cow and disband loops
+SHC_3BB0A8C1_0x00527C80 | 99.7% | 2,154 of 2,155 instructions and the size of the original (10,681 bytes). Open: the head of the wall arm's second loop (the original starts the counter in esi with xor and jumps over the reload, ours stores 0 and loads); in arm 21 the original reads the entrance's x again behind xyAreValid, ours keeps it in a stack slot
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
