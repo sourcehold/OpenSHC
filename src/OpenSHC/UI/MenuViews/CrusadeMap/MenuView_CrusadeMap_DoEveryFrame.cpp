@@ -146,10 +146,11 @@ namespace UI {
                     } else {
                         DAT_RenderedUnitOwner = 0;
                         // Match-driven: two tests that fall away (three identical arms); extra uses at register
-                        // colouring
+                        // colouring. One constant for both: each distinct constant is a symbol, and the symbol count
+                        // orders the operands of the progress-marker sums below (lea base/index)
                         if (i > 12345678) {
                             DAT_CurrentlyRenderedSpriteID = DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0];
-                        } else if (i > 87654321) {
+                        } else if (i > 12345678) {
                             DAT_CurrentlyRenderedSpriteID = DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0];
                         } else {
                             DAT_CurrentlyRenderedSpriteID = DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0];
@@ -313,7 +314,13 @@ namespace UI {
                 DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)204, frame + 1,
                     DAT_MissionDefinedData.WarchestTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData.WarchestTrailMissionPositions[next][1] + mapY);
-                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                // Match-driven: identical arms of a test that falls away; its constant is one more symbol, which
+                // orders the operands of the progress-marker sums of the extreme trail (lea base/index)
+                if (DAT_RenderedUnitOwner > 87654321) {
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                } else {
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                }
                 // "<number>. <trail name>"
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.warchestTrailProgress + 51,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
