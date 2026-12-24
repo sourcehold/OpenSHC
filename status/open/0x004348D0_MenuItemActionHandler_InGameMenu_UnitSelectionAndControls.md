@@ -176,3 +176,10 @@ Tried 2026-12-24 for the single `outOfRange = true` exit block: `goto tooClose;`
 `tooClose: outOfRange = true; break;` behind the loop, and `outOfRange = true; break;` at each exit (no flag
 test): both stop the unrolling of the keep loop (2678 instructions against 2827, delta 149). The flag and its
 test at the end of the body are needed for the unroll.
+
+Rows left in the unit compile (2026-12-24, register-anonymised; the jump table and import rows are listing
+artefacts): the zero constant. The original keeps 0 in ebx from the double-click arm (line 1527:
+`mov [doubleClickCandidateUnitID], ebx`) through the cursor-tile pass loop, uses it there (`mov [esp+0x30], ebx`,
+`cmp ebp, ebx`) and re-zeroes it at the loop's back edge (`xor ebx, ebx` behind the three campground stores,
+line 1613). Ours has the zero in edi outside the loop and a new `xor ebx, ebx` at the loop top (line 1548), with
+`test ebp, ebp` for the `id > 0` test. Also line 1023: `mov [esp+0x1c], ebp` in the original, eax in ours.

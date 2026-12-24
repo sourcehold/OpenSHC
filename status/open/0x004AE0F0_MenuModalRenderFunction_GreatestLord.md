@@ -75,3 +75,6 @@ display rank cannot come first by its own last reference.
 - One `rank` variable for the sort and the display loop (declared at any of three places): the display rank
   rows become the original's, but the sort rank moves with it to esp+0x10 (6 rows, ratio 0.9844 against
   0.9866). The original has two variables.
+- Display loop spellings (2026-12-24): `rank != 1`, `rank >= 2`, `rank <= 8`, `rank++`, `rank += 1`,
+  `*(ranking + rank)`, rank declared in front of the loop (with or without the init there): the slots stay at
+  esp+0x14 (the first three also change the compare).
