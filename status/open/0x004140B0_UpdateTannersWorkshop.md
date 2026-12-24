@@ -167,3 +167,15 @@ not taken.
 
 State 0 index test as a fresh field read (scratch folder `tan10`): with a barrier in front (short or int index) or
 without, state 0's tail is again merged with state 9's (delta 13-14, kind 0.935-0.957 against 4 / 0.9652).
+
+## Further forms on the present source (2026-12-24, single-file ratio 0.9839 = the present form)
+
+- The decrement through `fadeStrength` and `fadeIn` instead of its own store, with the value as `short`, `ushort`,
+  `int` or `uint` (336 forms). One form puts the decrement into state 9 as in the original (0.9880): `fadeStrength =
+  blend; fadeIn = fadeStrength > 0; if (fadeIn) fadeStrength--;` in states 0, 7 and 9. It costs a flag that is really
+  computed (`xor ecx; setg; cmp; je`), 375 instructions and 1,645 bytes against 372 and 1,638. Not taken: the original
+  has no flag there. The `int` and `uint` forms read 0.9812 at best.
+- The states written with plain stores and no flag, as in the sibling functions that match (126 forms): 0.888 at best.
+- `switch` for the index test, the flag test and the done test (200 forms): the same code or worse.
+- The fade-out of states 0, 7 and 9 in a small inline helper: whole, its decrement only, or the store only, for each
+  choice of the three states (70 forms): the same code or worse.
