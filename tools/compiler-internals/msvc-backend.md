@@ -5227,3 +5227,10 @@ nothing and joins the newest colour. To give that read another slot, write it as
 uninitialised) variable whose home already sits in the target colour: the copy is the same single load, now from that
 slot. MenuModalRenderFunction_GreatestLord (99.8 -> 100): `else { count = displayRank; }` with the display loop's rank
 declared in front of count; found by a subagent (scratchpad ag_gl).
+
+## `add r, -1` against `sub r, 1`
+
+`x - 1` assigned to another variable than its operand becomes `lea t1, [t0 - 1]`; when both get the same register the
+lea is written as `add r, -1`. A decrement in place (`x -= 1`, `--x`) is `sub r, 1`. UpdateTannersWorkshop: the blend
+read into `int const current`, then `newBlend = current - 1` (UpdateArmorersWorkshop's field `-= 1` takes the same
+lea through its own temp).

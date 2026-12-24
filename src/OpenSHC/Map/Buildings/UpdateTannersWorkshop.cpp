@@ -35,7 +35,7 @@ namespace Map {
         // removes the flag
         int setBlend = 0;
         // one store for the blend value and the decrements: the original's single `mov [blend], ax`
-        short newBlend;
+        int newBlend;
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x1c2 = 1;
@@ -79,9 +79,12 @@ namespace Map {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
             } else {
-                newBlend = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength;
-                if (newBlend > 0) {
-                    newBlend -= 1;
+                // the blend zero-extended into an int: `current - 1` goes to another register candidate, a lea that
+                // becomes the original's `add eax, -1` (in place it stays `sub eax, 1`)
+                int const current
+                    = (unsigned short)DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength;
+                if ((short)current > 0) {
+                    newBlend = current - 1;
                     goto storeBlend;
                 }
             }
@@ -170,9 +173,12 @@ namespace Map {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
             } else {
-                newBlend = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength;
-                if (newBlend > 0) {
-                    newBlend -= 1;
+                // the blend zero-extended into an int: `current - 1` goes to another register candidate, a lea that
+                // becomes the original's `add eax, -1` (in place it stays `sub eax, 1`)
+                int const current
+                    = (unsigned short)DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength;
+                if ((short)current > 0) {
+                    newBlend = current - 1;
                     goto storeBlend;
                 }
             }
@@ -198,9 +204,12 @@ namespace Map {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
             } else {
-                newBlend = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength;
-                if (newBlend > 0) {
-                    newBlend -= 1;
+                // the blend zero-extended into an int: `current - 1` goes to another register candidate, a lea that
+                // becomes the original's `add eax, -1` (in place it stays `sub eax, 1`)
+                int const current
+                    = (unsigned short)DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength;
+                if ((short)current > 0) {
+                    newBlend = current - 1;
                     goto storeBlend;
                 }
             }
@@ -221,7 +230,7 @@ namespace Map {
             if (setBlend == 2) {
                 animationDone = TRUE;
             }
-            newBlend = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
+            newBlend = (unsigned short)DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
         storeBlend:
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = newBlend;
         }

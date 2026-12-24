@@ -1,11 +1,11 @@
 # UpdateTannersWorkshop (0x004140B0)
 
-- Score: **88.4%**
+- Score: **88.7%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateTannersWorkshop.cpp`
 
 ## Status line
 
-Size as in the original (1638 bytes): states 6, 8 and 10 set a flag that one block behind the state chain tests (blend store, done check), so the layout follows the 1/3/5 arm and jump threading removes the flag; state 0 reads the index as an int and tests the field afresh; the decrements of states 0, 7 and 9 load the blend into a short and jump to the one shared store. Left: `sub eax, 1` where the original adds -1, and in the build (not in the unit compile) the scratch register rotation of the table reads
+Size as in the original (1638 bytes): states 6, 8 and 10 set a flag that one block behind the state chain tests (blend store, done check), so the layout follows the 1/3/5 arm and jump threading removes the flag; state 0 reads the index as an int and tests the field afresh; the decrements of states 0, 7 and 9 read the blend as an unsigned short into an int and store `current - 1` into another variable (lea, written as `add eax, -1` as in the original) before the jump to the one shared store. Structure identical; left: the scratch register rotation of the table reads (register-only, not symbol-count driven)
 
 ## Reproduce
 
@@ -167,3 +167,10 @@ the original: its methods write it as [ecx+0x554940]).
 Symbol shift sweep (real_shift_sweep --before on this file, shifts 0-63): the function's code is the same at every
 shift (unit ratio 0.8898), so the build's scratch rotation (eax/ecx/edx of the table reads) is not symbol-count driven;
 it is register-only. The structural difference left is `sub eax, 1` against `add eax, -1`.
+
+### add eax, -1 (2026-12-24, 88.4 -> 88.7, subagent, scratch folder `ag_tan2`)
+
+`int const current = (unsigned short)renderBlendStrength; if ((short)current > 0) { newBlend = current - 1; goto storeBlend; }`
+with `int newBlend` and `newBlend = (unsigned short)animationIndex` on the blend path: `x - 1` into another variable
+than its operand is `lea t1, [t0 - 1]`, written as `add eax, -1` once both are eax (an in-place `-= 1` is `sub t0, 1`;
+UpdateArmorersWorkshop shows the same). Unit compile kind 1.0, delta 0, 1638 bytes, `--sbs -s` no row left.

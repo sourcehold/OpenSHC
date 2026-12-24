@@ -5495,7 +5495,7 @@ SHC_3BB0A8C1_0x004138D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00413DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004140B0 | 88.4% | Size as in the original (1638 bytes): states 6, 8 and 10 set a flag that one block behind the state chain tests (blend store, done check), so the layout follows the 1/3/5 arm and jump threading removes the flag; state 0 reads the index as an int and tests the field afresh; the decrements of states 0, 7 and 9 load the blend into a short and jump to the one shared store. Left: `sub eax, 1` where the original adds -1, and in the build (not in the unit compile) the scratch register rotation of the table reads
+SHC_3BB0A8C1_0x004140B0 | 88.7% | Size as in the original (1638 bytes): states 6, 8 and 10 set a flag that one block behind the state chain tests (blend store, done check), so the layout follows the 1/3/5 arm and jump threading removes the flag; state 0 reads the index as an int and tests the field afresh; the decrements of states 0, 7 and 9 read the blend as an unsigned short into an int and store `current - 1` into another variable (lea, written as `add eax, -1` as in the original) before the jump to the one shared store. Structure identical; left: the scratch register rotation of the table reads (register-only, not symbol-count driven)
 
 SHC_3BB0A8C1_0x00414720 | 100.0% | Reimplemented
 
