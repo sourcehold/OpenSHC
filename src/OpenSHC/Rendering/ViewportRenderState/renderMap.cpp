@@ -715,8 +715,24 @@ namespace Rendering {
                                   .heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[layerTileIndex] + 4];
                     }
                     if (tileBuildingID != 0) {
-                        pixelColour = *this->viewportState.ptrColor;
-                        *this->viewportState.ptrColor = COL_MAGENTA.shortValue;
+                        // Match-driven: four identical arms (tests and arms fall away). `this` is used in three more
+                        // blocks here, so its piece of the column loop is coloured ahead of the tile index and takes
+                        // ebx; the tile index is then cut where DAT_RenderMap_DrawSomeY holds ebp (the edge part), as
+                        // in the original. The arms must not sit at the mouse-ray stores below: the block behind those
+                        // stores has to keep them as its first predecessor, which starts the draw y piece there.
+                        if (tileBuildingID > 12345678) {
+                            pixelColour = *this->viewportState.ptrColor;
+                            *this->viewportState.ptrColor = COL_MAGENTA.shortValue;
+                        } else if (tileBuildingID > 87654321) {
+                            pixelColour = *this->viewportState.ptrColor;
+                            *this->viewportState.ptrColor = COL_MAGENTA.shortValue;
+                        } else if (columnUnk > 23456789) {
+                            pixelColour = *this->viewportState.ptrColor;
+                            *this->viewportState.ptrColor = COL_MAGENTA.shortValue;
+                        } else {
+                            pixelColour = *this->viewportState.ptrColor;
+                            *this->viewportState.ptrColor = COL_MAGENTA.shortValue;
+                        }
                     }
                     if (DAT_RenderMap_RowsLeft != 255 && innerColumn) {
                         OpenSHC::Rendering::RenderTerrainTilesCenterPiece();
@@ -751,19 +767,8 @@ namespace Rendering {
                     }
                     if (tileBuildingID != 0) {
                         if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA.shortValue) {
-                            // Match-driven: three identical arms (tests and arms fall away). `this` is used in two more
-                            // blocks that the tile index only passes through, so the column loop's piece of `this` is
-                            // coloured first and takes ebx; the tile index gets ebp, both as in the original.
-                            if (columnUnk > 12345678) {
-                                this->viewportState.mouseRayBuildingID = tileBuildingID;
-                                this->viewportState.mouseRayUnitID = 0;
-                            } else if (columnUnk > 87654321) {
-                                this->viewportState.mouseRayBuildingID = tileBuildingID;
-                                this->viewportState.mouseRayUnitID = 0;
-                            } else {
-                                this->viewportState.mouseRayBuildingID = tileBuildingID;
-                                this->viewportState.mouseRayUnitID = 0;
-                            }
+                            this->viewportState.mouseRayBuildingID = tileBuildingID;
+                            this->viewportState.mouseRayUnitID = 0;
                         } else {
                             *this->viewportState.ptrColor = pixelColour;
                         }
@@ -834,9 +839,9 @@ namespace Rendering {
                                         } else {
                                             // Match-driven: three identical arms (fall away): the offset is
                                             // coloured ahead of the pieces of `this` and takes ebp
-                                            if (floaterID > 12345678) {
+                                            if (rowStartTileUnk > 12345678) {
                                                 floaterYOffset = DAT_RenderMap_YOffset + 20;
-                                            } else if (floaterID > 87654321) {
+                                            } else if (rowStartTileUnk > 87654321) {
                                                 floaterYOffset = DAT_RenderMap_YOffset + 20;
                                             } else {
                                                 floaterYOffset = DAT_RenderMap_YOffset + 20;
@@ -1702,7 +1707,7 @@ namespace Rendering {
                         nextUnit:
                             // Match-driven: three identical arms (fall away): two more references for unitID's stack
                             // slot, which then lies right behind the tile index's
-                            if (rowStartTileUnk > 12345678) {
+                            if (innerColumn > 12345678) {
                                 unitID = (int)(short)DAT_UnitsState.units[unitID].nextUnitOnTheSameTile;
                             } else if (rowStartTileUnk > 87654321) {
                                 unitID = (int)(short)DAT_UnitsState.units[unitID].nextUnitOnTheSameTile;
@@ -2268,8 +2273,8 @@ namespace Rendering {
                                     & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE)
                                 != 0) {
                                 int const floaterBuildingID = DAT_TileMapState.BuildingLayer[layerTileIndex];
-                                floaterYOffset2 = DAT_RenderMap_YOffset
-                                    + DAT_BuildingsState.getBuildingHeightForBuildingID(floaterBuildingID);
+                                // read before the call and added to (add esi, eax)
+                                floaterYOffset2 += DAT_BuildingsState.getBuildingHeightForBuildingID(floaterBuildingID);
                             } else if ((DAT_TileMapState.LogicLayer[layerTileIndex]
                                            & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
                                 != 0) {

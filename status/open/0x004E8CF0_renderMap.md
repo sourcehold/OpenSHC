@@ -1,11 +1,12 @@
 # renderMap (0x004E8CF0)
 
-- Score: **84.8%**
+- Score: **88.9%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp`
+- Best raw score kept in `status/best-raw/0x004E8CF0_renderMap.cpp` (see its header and README.md there)
 
 ## Status line
 
-this in ebx and the tile index in ebp through the column loop as in the original (the two mouse-ray stores in three identical arms decide the serve order), the floater height added to the offset, the second-pass overlay pushes hoisted in front of the branch, unitID and rowStartTileUnk in the original's stack slots (kind 0.9865, delta 18, 3785 of 3771 instructions); open: the edge part keeps the tile in ebp where the original loads DrawSomeY there, floaterID2 on the stack and a second copy of the colour test in the second pass, ebp and edi exchanged in the tail and third loop, three stack slots, register swaps in the unit and entity loops
+(counted: 88.7 since the second-pass floater height is added to the offset as in the original and two arm tests use other variables for the stack slot weights, delta 12 -> 10, 3779 of 3771 instructions; best raw form in status/best-raw) this in ebx and the tile index in ebp through the column loop, the edge part is the original's (DrawSomeY in ebp, the tile reloaded into esi, plain mouse-ray stores; the arms for this sit at the colour save and restore), the second-pass overlay pushes hoisted (kind 0.9902); open: a second copy of the colour test in the second pass, floaterID2 on the stack, ebp and edi exchanged in the tail and third loop, innerColumn and pixelColour slots exchanged, register swaps in the unit and entity loops
 
 ## Reproduce
 
@@ -191,3 +192,50 @@ mouse-ray store 749 / 762; 21 other test variables for item 1 601-675; edge draw
 barrier 1064, as a three-arm local 606-648; named misc value 605-612; one overlay local kept 521-523; first
 colour-test site in the original's store order 545-586; arms to raise floaterID2 598-691; arms on
 `tileBuildingID = BuildingLayer[...]` 474 but the tests stay in the code; about 1790 single-place arm variants.
+
+## Edge part solved: the mouse-ray arms were the problem (2026-12-24, 84.8 -> 88.7; scratch `ag_rm4`)
+
+Ratio 0.9026 -> 0.9181, kind 0.9902, delta 18 -> 10, 3779 of 3771 instructions, differing rows 498 -> 402
+(38 slot-only). Exact 15664 bytes `e3a90b41`; the two neighbours unchanged. Best raw 88.9 (delta 12, 3781,
+`0a110bf8`) is in `status/best-raw`: the edge fix only.
+
+Edge part (69 differing rows -> 3): DrawSomeY in ebp from the join block on, the tile reloaded into esi, the
+first arm shares its tail, `test edi, edi` without a zero register, tileBuildingID in slot 0x20.
+
+Cause: `DAT_RenderMap_DrawSomeY` is not live in the `*ptrColor != MAGENTA` test block (the stores behind it
+may alias it), so in an early re-split round the store block opens a region of its own. The join block behind
+the `if` lists its predecessors as: last block of the then-arm, the `tileBuildingID != 0` test, the else
+block, and joins the first that has a region. With one store block that is the store block and DrawSomeY gets
+a piece starting there. With the three arms from the previous pass an edge block from the `tileBuildingID`
+test came first, the join stayed in the big region and DrawSomeY kept one long piece without a register.
+
+Fix: the mouse-ray stores are plain again; the arms that put `this` in ebx sit at the pair
+`pixelColour = *ptrColor; *ptrColor = MAGENTA` (four arms: three leave `this` behind the tile index, 755 rows;
+five or more 451-704). Serve order on the final form: `this` (ebx), DrawSomeY's edge piece (key 180, ebp),
+then the tile, which is cut in front of the store block (edge piece esi, floater piece ecx).
+
+Also: `floaterYOffset2 += getBuildingHeightForBuildingID(...)` in the second pass (`add esi, eax`); the first
+test variable of the colour chain is tileBuildingID (already in edi, no dead load); two test variables
+swapped for slot weights (rowStartTileUnk at the unit chain, innerColumn at the second-pass first site).
+
+Plain `int const orientation` is not equal on this form (loses `xor esi, esi; cmp [G], esi; jne; mov [G], esi`;
+delta 13, 414 rows): the orientation arms stay.
+
+Still open:
+
+- second colour-test copy (+6): with a plain first site the first site is exact, but the second site's test
+  is copied into its three call predecessors with `mov dx` against `mov cx`, does not merge, and the overlay
+  pushes are no longer hoisted (3792). Needed: one more scratch step in front of the overlay call blocks;
+- pixelColour takes edi in the second pass's building section, floaterID2 reloaded behind it; floaterYOffset2
+  in ecx / memory (original esi, stored once at 0x70);
+- tail and third loop (about 100 rows): zero in edi, cursorX in ebp;
+- slots: innerColumn / pixelColour exchanged at 0x38 / 0x3c (both weight 10; pixelColour would drop to 9 with
+  a shared colour test); `ag_rm4/w5.cpp` has the 0x44 / 0x48 pair right too but scored 88.8, norm 78.1;
+- column top: scratch registers of the tile index sum (columnUnk edx, original eax), missing
+  `mov esi, [esp+0x44]`.
+
+No gain (rows; this form 402): exit shapes of the mouse-ray block with the arms kept (498-504); arms followed
+by a repeated statement or `_WriteBarrier()` (696-740); whole if / else three times (500, 573); the colour
+chain on 16 test variables with 3 to 5 arms; six forms of the second-pass first site (446+); arms around the
+floaterYOffset2 assignments (405+); arms on floaterID2 in 21 places (best 392 but the test stays); tail: 60
+single arm places, chains of 3 to 6 around the last zero stores, eight declaration orders (no register change).
