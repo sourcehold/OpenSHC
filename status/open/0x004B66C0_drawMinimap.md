@@ -47,3 +47,15 @@ loop's block structure.
 Next: find what holds ebx across the first loop in round 11 of the original but not in ours (the candidates in
 ebx are quarterMargin, two strength-reduced row temporaries and `scale`), i.e. make the first pass's ebx holder
 longer-lived or heavier than the second pass's.
+
+## Padding scan in the wrapper (2026-12-24)
+
+Correction to the line above: the order does move with the symbol count once the file is compiled in its own
+wrapper. `drawMinimap.cpp N` in cmake/unit-padding.txt (configure once, then rewrite the typedef lines of
+`build-RelWithDebInfo/function-visibility-units/unit_066.cpp` and unit-compile; ebp offsets filtered out of the
+side-by-side because ours prints them symbolically): N = 0-4, 29-41, 62: the line 374 pair (heightFactor /
+widthFactor) is swapped; N = 10-28: the line 378 pair is swapped instead; 5-9 and 42-44: line 378 and a pair at
+line 495; 45-60: both. No N gives both loops the original's order (the full build at N = 17 confirms: line 374
+right, line 378 swapped), so padding alone cannot finish it and no line was added.
+`real_shift_sweep.py` cannot see this (its ratio stays 0.6478 at all shifts because of the symbolic offsets);
+`enter_probe.py --shift N` shows the first pair's order directly.
