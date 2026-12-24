@@ -93,3 +93,7 @@ Needed for edx there: the candidate has to conflict with eax and ecx, or the loa
 that finds the rotation pointer at edx. `regassign_probe.py` prints the pointer for these lines, but its
 register column did not agree with the listing for the three flag arms (dx / ax / cx), so check it against
 the listing before relying on it.
+
+Sweeps (2026-12-24, scratch folders `peh3`, `peh4`): four or five arms in place of three on either brazier height
+store (same or worse), and three identical arms with tests on entityID or `(int)this` around each one-line
+statement of lines 41-170 (58 variants): none beats the current form (0.9813).
