@@ -107,3 +107,13 @@ AI number (line 316): the original stores the two 1s from eax, then loads `curre
 eax and adds an immediate 1. Ours loads the AI number into ecx right behind the call and adds eax (the 1).
 The load is a temporary one rotation step later than in the original (ecx instead of eax), which lets the
 scheduler lift it in front of the stores.
+
+## AI number block (2026-12-24, scratch `lsg`)
+
+Ours adds the constant register (`mov ecx, [currentAIArray + esi*4]` first, `add ecx, eax` with eax = 1 from the
+`= 1` stores, which are sunk behind the add); the original stores both `= 1` first, then reloads eax with the AI
+number and adds an immediate (`add eax, 0x1`). No source change moves this: the aiType statement before the
+three stores, the stores' order, a named local for the AI number, `1u`, `TRUE` for the `= 1` stores and
+`aiType = n; aiType = aiType + 1` all compile to the same code (33 rows). Three vanishing arms around the aiType
+statement (tests on playerID, position or currentPlayerSlotID) are not merged back and still use the register
+(49-52 rows).
