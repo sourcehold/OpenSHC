@@ -5218,3 +5218,12 @@ So reusing a constant (the second vanishing test with the first test's number) r
 identical arms on a vanishing test with a fresh constant add one (they merge before allocation). MenuView_CrusadeMap_DoEveryFrame
 (99.6 -> 100): one reused constant in the skirmish loop arms, one two-arm test behind the warchest block; found by a subagent
 with `buildaddr_probe.py` / `fs2.py` (scratchpad ag_cm).
+
+## A read-only stack home can be moved into a chosen colour
+
+In `colorElemental` (c2 0x10beb760) a colour refuses an element only when the element is live at a definition of a
+member, or a member is live at a definition of the element. A home with only an uninitialised read interferes with
+nothing and joins the newest colour. To give that read another slot, write it as a copy from an (equally
+uninitialised) variable whose home already sits in the target colour: the copy is the same single load, now from that
+slot. MenuModalRenderFunction_GreatestLord (99.8 -> 100): `else { count = displayRank; }` with the display loop's rank
+declared in front of count; found by a subagent (scratchpad ag_gl).
