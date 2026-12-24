@@ -177,3 +177,37 @@ the sum behind a barrier (13-26 instructions more).
 
 Next: read what `(sym+0x14)->+0x10` is (dump it for yUnk, xUnk, offsetX, offsetY in our build) to see which
 property puts the parameter in front in the original.
+
+## Armory sums: the order comes from front-end symbol numbers (agent pass, 2026-12-24; scratch `ag_rgo2`)
+
+`FactCanonSort` sorts the operands by descending key (stable; comparator 0x10bb6490). For a user variable or
+parameter the key is `OptNodeComplexity` = `0x10000 | OptHashNode`, and the hash comes from the symbol's
+front-end number (`sym+0x1c`): `number * 32` below 0x800, wrapping there
+(`((n & 0x7ff) << 5) ^ (n >> 11)`); compiler temporaries (kind 3) hash `(number & 0x3ff) << 6`. Parameters
+are numbered 2..5 (`yUnk` 3, `xUnk` 4), locals and temporaries per function by the front end; declaration
+place and names have no effect.
+
+Probe (`factsort_probe.py`), current source: `offsetX key=1a5a0 id=52d`, `xUnk key=10080 id=4`: every local
+numbered below 0x800 sorts in front of a parameter, so no spelling can give the original's order. For the
+original's order `offsetX` / `offsetY` must be numbered 0x800..0x803, where the hash wraps to 1, 0x21, 0x41:
+the original had about 0x2d3 more front-end symbols in this function in front of these two locals.
+
+A dead zero-initialised local takes one symbol number and no code. With 403 of them in front of
+`int offsetX = 0;` and 132 behind `int offsetY = 0;` (variant `ag_rgo2/pad132.cpp`) all four armory sums are
+the original's: unit ratio 0.9663 -> 0.9825, kind 0.9878 -> 0.9960, but delta 4 -> 7 (the armory's missing
+mov no longer hide five extra mov of the orientation switch) and the build gives 93.3 against 93.4
+(normalised 69.2 -> 85.4; the function is 16 bytes longer than the original). The count behind matters too:
+it shifts c2's temporary numbers, which flips the granary sums (clean ranges 11..40 and 75..200) and three
+reload orders in renderMap, the other big member of the unit (period 64; 132 keeps renderMap at 79.1).
+
+Not committed: it puts several hundred padding locals into the source, the build score does not rise, and
+the counts move with every change to this function or its unit. The finding itself matters more than the
+variant: operand order here (and the reload orders in renderMap) depend on how many symbols the front end
+has numbered, which the original source evidently had many more of.
+
+Same code as the current source: `__forceinline` helpers for the sums, local copies of the parameters
+declared behind the offsets, moving `image`'s declaration, pad name length.
+
+Tools in `ag_rgo2`: `factsort_probe.py FILE --name FUNC` (PRE/POST operand lists with key, number, name),
+`exact.py VARIANT...` (compiles the unit with the exe build's command line and hashes both functions' code:
+unitqd.py does not reproduce renderMap's state), `sites.py`, `bindiff.py`.
