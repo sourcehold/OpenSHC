@@ -1,6 +1,6 @@
 # processHelpRichTextTokens (0x0045FDC0)
 
-- Score: **94.7%**
+- Score: **95.9%**
 - Source: `src/OpenSHC/Text/TextEditorState/processHelpRichTextTokens.cpp`
 
 ## Status line
@@ -190,3 +190,14 @@ code; `colorjoin_probe.py` on those: 172 leave the weight at 19, two (around `ho
 Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): none above 0.9503 (with stack offsets).
 
 Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): the index / line-height tests byte-sized: worse (1351-1353 instructions) or identical.
+
+### Slots swapped back (2026-12-24, 94.7 -> 95.9, subagent, scratch folder `ag_ph`)
+
+The CENTRE, ENDCENTRE, NEWPARAGRAPH and TAB debug arms end with `goto debugText;` (label in front of the ENDLINK debug
+arm's store) instead of their own `textToRender.text = wideTextBuffer; break;`: the late tail merge makes the same
+shared store, so the code is unchanged, but textToRender loses four references (22 -> 18) against isPlain's 19 and the
+two take the original's slots (0x20 / 0x24). Three gotos tie at 19 and do not swap. Raising isPlain past 22 by arms
+always disturbs register colouring (colorGreen spilled). Unit compile `--sbs -s` 0.9503 -> 0.9636, rows 50 -> 32.
+Left: index in ebp (original ebx) and the load order in the volatile print arms; the NEWPARAGRAPH debug part uses the
+zero register in the original (`mov [isPlain], ebp`, `cmp cx, bp`); small order differences at original rows 86, 157,
+1237, 1325.

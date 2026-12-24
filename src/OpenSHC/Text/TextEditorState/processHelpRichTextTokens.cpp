@@ -442,6 +442,9 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     wcscpy(wideTextBuffer, u__LINK__005a53d4);
+                // Match-driven: the CENTRE, ENDCENTRE, NEWPARAGRAPH and TAB debug arms share this store (merged
+                // later anyway); fewer references to textToRender put it in the slot above isPlainTextTokenUnk
+                debugText:
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -471,8 +474,7 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     wcscpy(wideTextBuffer, u__CENTRE__005a539c);
-                    textToRender.text = wideTextBuffer;
-                    break;
+                    goto debugText;
                 }
                 centreActive = TRUE;
                 centerCurrentLine = TRUE;
@@ -483,8 +485,7 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     wcscpy(wideTextBuffer, u__CENTRE__005a5388);
-                    textToRender.text = wideTextBuffer;
-                    break;
+                    goto debugText;
                 }
                 centreActive = FALSE;
                 break;
@@ -551,8 +552,7 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     wcscpy(wideTextBuffer, u__NEWPARAGRAPH__005a5790);
-                    textToRender.text = wideTextBuffer;
-                    break;
+                    goto debugText;
                 }
                 break;
             }
@@ -561,8 +561,7 @@ namespace Text {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     wcscpy(wideTextBuffer, u__tab__005a5784);
-                    textToRender.text = wideTextBuffer;
-                    break;
+                    goto debugText;
                 }
                 if (leftPosition + 30 > this->lineLayoutTable[lineY].rightBorder) {
                     lineHasGlyphsUnk = FALSE;
