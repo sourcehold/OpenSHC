@@ -5195,3 +5195,14 @@ arms raises the speed above the tribe ID: 88.3 -> 100. The variable the vanishin
 to be in a register already and unrelated to the values being ordered (`(int)unitCurrentY`, held in edi).
 Tests on `this`, on a parameter still in its stack slot or on the values themselves left one compare behind
 or moved other registers. Sweep the test variable as well as the statement.
+
+## Identical arm heads are moved in front of the branch in two phases (FgTryHeadMerge)
+
+Statements written identically at the start of both arms of an `if` are moved out of the arms by `FgTryHeadMerge`
+(c2 0x10b2eb00). Phase 1 places every matched head instruction in front of the compare, unless it interferes with the
+compare (`FgTupInterferesWithCCSetter`, e.g. it writes a register the compare reads). After the first such instruction,
+phase 2 places everything still unmerged between the compare and the branch, in head order. So loads that the original
+has between `cmp` and `je` come from reads written in both arms, and a load meant to follow the interfering one must not
+be a head instruction during phase 1: a `_ReadWriteBarrier()` behind the interfering read makes the later reads depend
+on it. QueueCommandCallback (99.9 -> 100): `cmp [leftClickStart], ebx` (ebx = zero), then snap, orientation into ebx,
+tile Y and X, from `snap = ...; orientation = ...; _ReadWriteBarrier(); tileY = ...; tileX = ...;` in both arms.

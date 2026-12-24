@@ -26,6 +26,10 @@
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 #include "OpenSHC/Globals/INT_00b9844c.hpp"
 
+// a compiler barrier without code (see below)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
@@ -112,15 +116,19 @@ namespace UI {
             DAT_ViewportRenderState.viewportState.previousMouseTile
                 = DAT_ViewportRenderState.viewportState.mouseFlatTile;
             DAT_ViewportRenderState.setupMouseTileXY();
-            // read in this order (another order loses the match); x and y below are the snapped tile
-            int const snap = DAT_TileMapState.editorSnapToMode;
-            // read in each arm of the click test (read in front of it, the match drops)
+            // the four values are read in both arms of the click test: the compiler moves them back in front of the
+            // branch, behind the compare (read in front of the test, the compare loses its zero register)
+            int snap;
             Map::Enums::MapOrientationInt orientation;
-            int const tileY = DAT_ViewportRenderState.viewportState.mouseTileY;
-            int const tileX = DAT_ViewportRenderState.viewportState.mouseTileX;
-            // the click starts: its tile is kept, and whether it lands on water (sea or the 0x40 kind)
+            int tileY;
+            int tileX;
             if (DAT_MouseState.leftClickStart) {
+                snap = DAT_TileMapState.editorSnapToMode;
                 orientation = DAT_TileMapState.mapOrientation;
+                // no code: keeps the tile reads behind the orientation read when they are moved out of the arms
+                _ReadWriteBarrier();
+                tileY = DAT_ViewportRenderState.viewportState.mouseTileY;
+                tileX = DAT_ViewportRenderState.viewportState.mouseTileX;
                 DAT_TileMapState.DAT_ClickedTileX = tileX;
                 DAT_TileMapState.DAT_ClickedTileY = tileY;
                 if (DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
@@ -133,7 +141,11 @@ namespace UI {
                     }
                 }
             } else {
+                snap = DAT_TileMapState.editorSnapToMode;
                 orientation = DAT_TileMapState.mapOrientation;
+                _ReadWriteBarrier();
+                tileY = DAT_ViewportRenderState.viewportState.mouseTileY;
+                tileX = DAT_ViewportRenderState.viewportState.mouseTileX;
             }
             // copies: with one pair of variables every case below is merged into the last one
             int x = tileX;
