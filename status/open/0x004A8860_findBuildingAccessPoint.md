@@ -44,3 +44,16 @@ Everything below the next line is hand-written and kept when this file is regene
 Left: yOffset (`c38`, key 106) is served before the building offset (`c19`, key 63) and takes ebx; the
 original has the offset in ebx and yOffset in ebp. More vanishing tests on building fields (four arms, or both
 tests on fields) did not move the offset's key; both tests on fields break the code.
+
+## Serve order trace (2026-12-24, scratch `fba`)
+
+`color_probe.py` full trace: first round serves buildingTile, two temporaries, accessTile (esi), height (edi),
+y, then yOffset (`c38`, key 106, CPRDONE ebx with every cost 0), the second loop's `i` (esi) and only then the
+building offset (`c19`, key 63, ebp; its ebp cost is 15100). The offset has to be served before yOffset (or
+yOffset made to prefer ebp).
+
+Tried, all worse: three vanishing arms around the direction loop's `accessPoints[validCount][1] = buildingTile`
+with tests on building fields (loop invariant, so no extra weight: same code, or arms not merged), on
+`workers[i]` (keeps `i` alive: the loop loses its walking pointer), the outer arm test on `workers[validCount]`;
+the accessTile statement in three arms to lower yOffset's key (tests on yOffset, n, accessibleIndex,
+buildingX/Y, validCount, unitArea): the arms are not merged back (168-174 instructions).
