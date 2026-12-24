@@ -5495,7 +5495,7 @@ SHC_3BB0A8C1_0x004138D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00413DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004140B0 | 81.6% | (counted: 71.9 since the size-exact form, states 2 and 4 in one branch and states 6 and 8 jumping to the shared blend store: 1646 bytes against the original's 1638 (was 1694), so the next function lands on its address; structurally closer: kind 0.9379 -> 0.9652, delta 17 -> 4; the 81.6% source is kept in status/best-raw); left: the state 0 index is loaded movzx + movsx and compared in a register (the original: one movsx and a memory compare; an int local gives 1642 bytes, kind 0.9665, delta 5), and the shared blend store survives in state 9's decrement tail with the index load copied into states 6, 8 and 10, where the original keeps load and store together after the chain, falling into the done check (the label after the chain, an unsigned or int index copy and one store fed by a local all leave or worsen this)
+SHC_3BB0A8C1_0x004140B0 | 88.4% | Size as in the original (1638 bytes): states 6, 8 and 10 set a flag that one block behind the state chain tests (blend store, done check), so the layout follows the 1/3/5 arm and jump threading removes the flag; state 0 reads the index as an int and tests the field afresh; the decrements of states 0, 7 and 9 load the blend into a short and jump to the one shared store. Left: `sub eax, 1` where the original adds -1, and in the build (not in the unit compile) the scratch register rotation of the table reads
 
 SHC_3BB0A8C1_0x00414720 | 100.0% | Reimplemented
 

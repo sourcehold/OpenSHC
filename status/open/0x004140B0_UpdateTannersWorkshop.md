@@ -1,12 +1,11 @@
 # UpdateTannersWorkshop (0x004140B0)
 
-- Score: **81.6%**
+- Score: **88.4%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateTannersWorkshop.cpp`
-- Best raw score kept in `status/best-raw/0x004140B0_UpdateTannersWorkshop.cpp` (see its header and README.md there)
 
 ## Status line
 
-(counted: 71.9 since the size-exact form, states 2 and 4 in one branch and states 6 and 8 jumping to the shared blend store: 1646 bytes against the original's 1638 (was 1694), so the next function lands on its address; structurally closer: kind 0.9379 -> 0.9652, delta 17 -> 4; the 81.6% source is kept in status/best-raw); left: the state 0 index is loaded movzx + movsx and compared in a register (the original: one movsx and a memory compare; an int local gives 1642 bytes, kind 0.9665, delta 5), and the shared blend store survives in state 9's decrement tail with the index load copied into states 6, 8 and 10, where the original keeps load and store together after the chain, falling into the done check (the label after the chain, an unsigned or int index copy and one store fed by a local all leave or worsen this)
+Size as in the original (1638 bytes): states 6, 8 and 10 set a flag that one block behind the state chain tests (blend store, done check), so the layout follows the 1/3/5 arm and jump threading removes the flag; state 0 reads the index as an int and tests the field afresh; the decrements of states 0, 7 and 9 load the blend into a short and jump to the one shared store. Left: `sub eax, 1` where the original adds -1, and in the build (not in the unit compile) the scratch register rotation of the table reads
 
 ## Reproduce
 
@@ -150,3 +149,18 @@ Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind
 
 State 0 index test as a fresh field read (scratch folder `tan10`): with a barrier in front (short or int index) or
 without, state 0's tail is again merged with state 9's (delta 13-14, kind 0.935-0.957 against 4 / 0.9652).
+
+### Flag behind the chain (2026-12-24, counted 71.9 -> 88.4, subagent, scratch folder `ag_tan`)
+
+`int setBlend` (0 none, 1 blend store, 2 done + blend store) set by states 6, 8, 10; behind the chain
+`if (setBlend) { if (setBlend == 2) animationDone = TRUE; newBlend = animationIndex; storeBlend: renderBlendStrength = newBlend; }`:
+DFO reaches `mov edi,1`, the blend store and the done check through the 1/3/5 arm and lays them out behind it as the
+original; jump threading removes the flag. State 0: int index, the == 0 test as a fresh field read. Decrements:
+`else { newBlend = blend; if (newBlend > 0) { newBlend -= 1; goto storeBlend; } }` with `short newBlend`. Unit compile:
+1638 bytes, 372 instructions, kind 0.9973, delta 2, `--sbs -s` one row (`sub eax,1` / `add eax,-1`). v5.cpp in the
+scratch folder (`unsigned short newBlend`, `(short)newBlend > 0`) has kind 1.0, delta 0 but `add eax, 0xffff`, 1640
+bytes. Ruled out for `add -1`: `+= -1`, `--`, `+ 0xffff` on signed types, an int with casts, a separate current
+variable, decrementing the field directly, a volatile read, a dead third flag value. The full build shows a scratch
+register rotation in the table reads that the unit compile does not (span 2: check symbol numbers with real_shift_sweep).
+The `[G]+G` uiBuildingRotation row of the unit listing is not a reccmp difference (the field is a TileMapState member in
+the original: its methods write it as [ecx+0x554940]).

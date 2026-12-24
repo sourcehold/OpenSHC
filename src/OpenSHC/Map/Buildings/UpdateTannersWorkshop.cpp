@@ -30,6 +30,12 @@ namespace Map {
     void Buildings::UpdateTannersWorkshop()
     {
         BOOLEnum animationDone = FALSE;
+        // 0: no blend store, 1: blend store, 2: animation done and blend store (states 6, 8 and 10). Tested behind
+        // the state chain, so the shared code is laid out behind the 1/3/5 arm as in the original; jump threading
+        // removes the flag
+        int setBlend = 0;
+        // one store for the blend value and the decrements: the original's single `mov [blend], ax`
+        short newBlend;
         DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
         DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
         DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x1c2 = 1;
@@ -61,7 +67,7 @@ namespace Map {
 
         // Most of the animation tables are declared byte, but the original reads them signed
         if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 0) {
-            short const index = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
+            int const index = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
             char const frame = DAT_GameSynchronyState.currentGameMode == 0
                 ? (char)DAT_BuildingDefinedData.AnimTannerSolitary[index]
                 : (char)DAT_BuildingDefinedData.AnimTanner[index];
@@ -70,10 +76,14 @@ namespace Map {
             } else {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
             }
-            if (index == 0) {
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
+            } else {
+                newBlend = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength;
+                if (newBlend > 0) {
+                    newBlend -= 1;
+                    goto storeBlend;
+                }
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 1
             || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 3
@@ -125,10 +135,11 @@ namespace Map {
             char const frame = DAT_BuildingDefinedData
                                    .AnimTanner4[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
             if (frame <= 0) {
-                goto doneWithBlend;
+                setBlend = 2;
+            } else {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
+                setBlend = 1;
             }
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
-            goto blend;
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 7) {
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0
                 && (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 15
@@ -158,17 +169,22 @@ namespace Map {
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
+            } else {
+                newBlend = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength;
+                if (newBlend > 0) {
+                    newBlend -= 1;
+                    goto storeBlend;
+                }
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 8) {
             char const frame = (char)DAT_BuildingDefinedData
                                    .AnimTanner5[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
             if (frame <= 0) {
-                goto doneWithBlend;
+                setBlend = 2;
+            } else {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 25;
+                setBlend = 1;
             }
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 25;
-            goto blend;
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 9) {
             int const index = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
             char const frame = DAT_GameSynchronyState.currentGameMode == 0
@@ -181,8 +197,12 @@ namespace Map {
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
+            } else {
+                newBlend = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength;
+                if (newBlend > 0) {
+                    newBlend -= 1;
+                    goto storeBlend;
+                }
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 10) {
             if (DAT_GameSynchronyState.currentGameMode == 0) {
@@ -190,16 +210,20 @@ namespace Map {
                                        .AnimTanner7[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 if (frame > 0) {
                     DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame + 51;
-                    goto blend;
+                    setBlend = 1;
                 }
             }
-        // states 6, 8 and 10 all jump here, as in the original: with states 2 and 4 in one branch this gives the
-        // original's length (1646 bytes against 1638, the same 16-byte slot)
-        doneWithBlend:
-            animationDone = TRUE;
-        blend:
-            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength
-                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
+            if (setBlend == 0) {
+                setBlend = 2;
+            }
+        }
+        if (setBlend) {
+            if (setBlend == 2) {
+                animationDone = TRUE;
+            }
+            newBlend = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex;
+        storeBlend:
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = newBlend;
         }
         if (animationDone) {
             DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
