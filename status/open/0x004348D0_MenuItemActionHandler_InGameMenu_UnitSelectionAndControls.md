@@ -208,3 +208,6 @@ around the engineer-target stores near line 736 give 0.9139 but 2828 instruction
 Third full sweep on the 97.3 form (scratch folder `usc6`, 908 variants, tests on targetUnitID / cursorState): no
 2827-instruction variant above 0.9123; the best raw ones (0.9149 at line 1446, 0.9146) have 2828-2830 instructions and
 delta 3.
+
+Fourth sweep (scratch folder `usc7`, 908 variants, tests on clickStarted / id): no 2827-instruction variant above
+0.9123; best raw 0.9149 at line 1446 again (2828 instructions).
