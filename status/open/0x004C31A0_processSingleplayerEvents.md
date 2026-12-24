@@ -1,11 +1,11 @@
 # processSingleplayerEvents (0x004C31A0)
 
-- Score: **74.4%**
+- Score: **75.2%**
 - Source: `src/OpenSHC/Map/MapPropertiesState/processSingleplayerEvents.cpp`
 
 ## Status line
 
-indexUnk volatile and the event repeat blocks keep the new month in a register (delta 47 -> 25, frame 0x9c against the original's 0xa0); condition loop: this is in edi where the original keeps it in ebx, and the original keeps the event index, both counters and the condition index on the stack; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
+the signpost row of the invasion spawn is read directly and the event repeat blocks keep the new month in a register (no volatile; kind 0.9773, delta 33, frame 0x9c against the original's 0xa0); condition loop: this is in edi where the original keeps it in ebx, and the original keeps the event index, both counters, the condition index and the spawn count on the stack; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
 
 ## Reproduce
 
@@ -93,3 +93,19 @@ Second volatile on top (unit compile): `_crusaderOrArabian` delta 21, `_unitSpaw
 
 Next: replace the volatile by what it stands for (indexUnk split in two locals, one per use site), then the
 second-volatile candidates.
+
+## No volatile: the signpost row read directly (2026-12-24, 74.4 -> 75.2)
+
+The volatile only mattered at the invasion spawn (line 2178). Without the `indexUnk` local there (the wave's
+signpost row written out in both arguments) and a separate plain index for the end-of-month loop, the state is
+the same without any volatile: kind 0.9773 (was 0.9734), raw 75.2. Delta is 33 against 25, but the 25 counted
+the volatile's reloads as the original's missing movs (mov 942 against 929 of 951) and had four imul too many.
+The original computes the row once (`imul eax, 0x32; add eax, [signpostIndex]; shl eax, 4`, then .y and .x);
+ours computes it per argument. A flat index local or a pointer local for the row falls back into the
+cross-jumped state (delta 639), a volatile flat index gives 74.7.
+
+At the same place the original keeps `_spawnUnitCount` in memory: `mov [esp+0x24], ebp` behind the division,
+`mov [esp+0x24], ebx` for the clamp and `mov ebp, [esp+0x24]` behind the tribe count; ours clamps in ebp.
+
+Volatile scan of every local on this form (unit compile, scratch `ag_events/u*.cpp`): nothing below delta 24
+(`callResult`), none without new kind losses. Not a usable lever any more.

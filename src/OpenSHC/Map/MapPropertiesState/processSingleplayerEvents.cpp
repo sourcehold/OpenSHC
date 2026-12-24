@@ -145,7 +145,7 @@ namespace Map {
         int scoreUnk;
         int numInGroup;
         int _unitAIBehaviourTypeUnk;
-        int volatile indexUnk;
+        int monthEventIndex;
         int scratchUnk;
         uint y1;
         UnitTypeInt _unitType;
@@ -2175,12 +2175,17 @@ namespace Map {
                                             valueUnk = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
                                             scratchUnk = invasionTribeCount[valueUnk];
                                             invasionTribeCount[valueUnk] = scratchUnk + 1;
-                                            indexUnk
-                                                = DAT_TroopValueState.attackInfo
-                                                      .attackWaveSignposts[DAT_TroopValueState.attackInfo.inv_count];
                                             DAT_TribesState.spawnUnitsIntoNewTribe(scratchUnk, _unitAIBehaviourTypeUnk,
-                                                DAT_GameState.mapAndTime.signpostsMapEdge[indexUnk][signpostIndexUnk].x,
-                                                DAT_GameState.mapAndTime.signpostsMapEdge[indexUnk][signpostIndexUnk].y,
+                                                DAT_GameState.mapAndTime
+                                                    .signpostsMapEdge[DAT_TroopValueState.attackInfo.attackWaveSignposts
+                                                            [DAT_TroopValueState.attackInfo.inv_count]]
+                                                                     [signpostIndexUnk]
+                                                    .x,
+                                                DAT_GameState.mapAndTime
+                                                    .signpostsMapEdge[DAT_TroopValueState.attackInfo.attackWaveSignposts
+                                                            [DAT_TroopValueState.attackInfo.inv_count]]
+                                                                     [signpostIndexUnk]
+                                                    .y,
                                                 valueUnk + 2, (UnitType)((int)(_unitType)), ((UnitType)0),
                                                 _spawnUnitCount, 0);
                                             signpostIndexUnk++;
@@ -2325,10 +2330,10 @@ namespace Map {
                                 scratchUnk -= 12;
                                 valueUnk++;
                             }
-                            for (indexUnk = 0; indexUnk < this->eventsCount; indexUnk++) {
-                                if (valueUnk == this->scenarioEvents[indexUnk].header.year
-                                    && scratchUnk == this->scenarioEvents[indexUnk].header.month) {
-                                    switch (this->scenarioEvents[indexUnk].header.tl_type) {
+                            for (monthEventIndex = 0; monthEventIndex < this->eventsCount; monthEventIndex++) {
+                                if (valueUnk == this->scenarioEvents[monthEventIndex].header.year
+                                    && scratchUnk == this->scenarioEvents[monthEventIndex].header.month) {
+                                    switch (this->scenarioEvents[monthEventIndex].header.tl_type) {
                                     case 1:
                                         DAT_GameState.mapAndTime.gameEventRelatedCountdown = 40;
                                         break;
