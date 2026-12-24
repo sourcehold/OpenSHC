@@ -23,6 +23,10 @@
 #include "OpenSHC/Globals/DAT_UnitPropertiesDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 
+// The compiler intrinsic _WriteBarrier() emits no code.
+extern "C" void _WriteBarrier(void);
+#pragma intrinsic(_WriteBarrier)
+
 namespace OpenSHC {
 namespace Rendering {
 
@@ -180,11 +184,12 @@ namespace Rendering {
             }
         }
 
-        int subX = DAT_MapRenderDefinedData.pixelMicroX[quadrantY][quadrantX];
-        this->viewportState.mouseMicroX = subX;
+        // the micro x is stored and read back from the member: its load is a block-local temporary (one step of
+        // the scratch register rotation), the read back leaves no instruction
+        this->viewportState.mouseMicroX = DAT_MapRenderDefinedData.pixelMicroX[quadrantY][quadrantX];
         int subY = DAT_MapRenderDefinedData.pixelMicroY[quadrantY][quadrantX];
         this->viewportState.mouseMicroY = subY;
-        subX *= 2;
+        int const subX = this->viewportState.mouseMicroX * 2;
         this->viewportState.mouseMicroOffsetX = DAT_UnitPropertiesDefinedData.microPositionOffsets[subY * 8][subX];
         this->viewportState.mouseMicroOffsetY = DAT_UnitPropertiesDefinedData.microPositionOffsets[subY * 8][subX + 1];
         this->setupMouseTileXYFromFlatTile();
@@ -257,8 +262,18 @@ namespace Rendering {
             }
 
             int probeBuildingID = DAT_TileMapState.BuildingLayer[probeTile];
+            // The wall arm is the first arm in the code but the last one to get its scratch registers (its height
+            // index takes edx, the ruin arm's eax). So its body stands behind the building arm's test, where the
+            // building arm falls into it (the flag test is threaded away), and the compiler moves it up into the
+            // goto after register allocation. _WriteBarrier() emits no code; it keeps the goto's block from being
+            // folded into the wall test before that.
+            int isWallProbe = 0;
             if (probeBuildingID <= 0) {
                 if ((DAT_TileMapState.LogicLayer[probeTile] & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
+                    _WriteBarrier();
+                    isWallProbe = 1;
+                    goto checkWallProbe;
+                } else {
                     if (probeScreenY
                                 - DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[probeTile]]
                                     / zoomDivisor
@@ -266,15 +281,8 @@ namespace Rendering {
                         || DAT_TileMapState.disableElevationRendering != 0
                         || DAT_TileMapState.flatViewToggleValue2 != 0) {
                         hoveredBuildingID = -1;
-                        hoveredGateTile = probeTile;
+                        this->viewportState.mouseRuinBuildingType = DAT_TileMapState.BuildingWasLayer[probeTile];
                     }
-                } else if (probeScreenY
-                            - DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[probeTile]]
-                                / zoomDivisor
-                        <= mouseYScreenSpace
-                    || DAT_TileMapState.disableElevationRendering != 0 || DAT_TileMapState.flatViewToggleValue2 != 0) {
-                    hoveredBuildingID = -1;
-                    this->viewportState.mouseRuinBuildingType = DAT_TileMapState.BuildingWasLayer[probeTile];
                 }
             } else if (probeBuildingID != this->viewportState.mouseTileBuildingID
                 && probeBuildingID != hoveredBuildingID && probeBuildingID != lastBuildingID) {
@@ -285,6 +293,19 @@ namespace Rendering {
                     <= mouseYScreenSpace) {
                     hoveredBuildingID = probeBuildingID;
                     hoveredGateTile = -1;
+                }
+            checkWallProbe:
+                if (isWallProbe != 0) {
+                    if (probeScreenY
+                                - DAT_TileMapState.heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[probeTile]]
+                                    / zoomDivisor
+                            <= mouseYScreenSpace
+                        || DAT_TileMapState.disableElevationRendering != 0
+                        || DAT_TileMapState.flatViewToggleValue2 != 0) {
+                        hoveredBuildingID = -1;
+                        hoveredGateTile = probeTile;
+                    }
+                    continue;
                 }
                 lastBuildingID = probeBuildingID;
             }
