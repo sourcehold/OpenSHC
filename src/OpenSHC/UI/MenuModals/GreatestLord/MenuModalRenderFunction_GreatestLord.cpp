@@ -171,6 +171,9 @@ namespace UI {
                     ranking[rank + 1] = entries[best].player;
                     entries[best].player = 0;
                 }
+                // declared (and set) in front of rowY: c2 numbers it first, and an add of two candidates takes the
+                // higher number as the base, so the name call builds `lea edx, [rowY + nameOffsetY]` as the original
+                int nameOffsetY = 0;
                 int rowY = y + 126;
                 for (int rank = 1; rank < 9; ++rank) {
                     if (rank > 1) {
@@ -181,7 +184,7 @@ namespace UI {
                         break;
                     }
                     BOOL const playerIsDead = isDead[player];
-                    int nameOffsetY = 0;
+                    nameOffsetY = 0;
                     if (playerIsDead) {
                         DAT_TextureRenderCoreObject.renderGM(
                             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, textX - 20, rowY + 2);

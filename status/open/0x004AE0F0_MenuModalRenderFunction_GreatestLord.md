@@ -112,3 +112,10 @@ the code changes (446 instructions, delta 22 / 6 / 28 for textX / frameWidth / b
 
 Name-call `lea edx, [edi + ebx]` (ours `[ebx + edi]`): three identical arms with tests on height or width around each
 one-line statement (scratch folder `gl6`, 78 variants) never flip the operand order (1 `lea` row at best, as now).
+
+### lea operand order = candidate numbers (2026-12-24, 99.6 -> 99.8)
+
+`color_probe.py --uses-full`: already at codegen the add is `lea t, [c137(nameOffsetY) + c12c(rowY)]` (source
+`rowY + nameOffsetY`): of two candidates the higher number is the base. Candidates are numbered by first appearance,
+so `int nameOffsetY = 0;` in front of `int rowY = ...` (reset in the loop as before) gives rowY the higher number
+and `lea edx, [edi + ebx]` as in the original. Left: count's uninitialised load (esp+0x10 / 0x14).
