@@ -1184,7 +1184,13 @@ namespace UI {
                             } else {
                                 targetArea
                                     = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[targetUnitID].tile];
-                                id = DAT_UnitsState.selectionContainsCombatUnit(1);
+                                // Match-driven: a test that falls away (two identical arms); keeps the cursor-tile loop
+                                // below in the register region before it (0 stays in ebx across the loop head)
+                                if (targetUnitID > 12345678) {
+                                    id = DAT_UnitsState.selectionContainsCombatUnit(1);
+                                } else {
+                                    id = DAT_UnitsState.selectionContainsCombatUnit(1);
+                                }
                                 selectionArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile];
                                 if (DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)) {
                                     if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
@@ -1331,7 +1337,15 @@ namespace UI {
                                     // the original has this block once; the unit attack checks above jump here for a
                                     // wall
                                 wallAttackRange:
-                                    unitType = DAT_UnitsState.units[combatUnitID].unitType;
+                                    // Match-driven: a test that falls away (three identical arms); cuts the register
+                                    // region here, so combatUnitID is reloaded from its stack slot after the goto above
+                                    if (cursorState > 12345678) {
+                                        unitType = DAT_UnitsState.units[combatUnitID].unitType;
+                                    } else if (cursorState > 87654321) {
+                                        unitType = DAT_UnitsState.units[combatUnitID].unitType;
+                                    } else {
+                                        unitType = DAT_UnitsState.units[combatUnitID].unitType;
+                                    }
                                     switch (unitType) {
                                     case Map::Units::UT_E_ARCHER:
                                     case Map::Units::UT_E_XBOW:
@@ -1552,15 +1566,7 @@ namespace UI {
                             DAT_UnitsState.selectAllUnitsOfTypeForPlayer(
                                 DAT_UnitsState.units[targetUnitID].owner, DAT_UnitsState.units[targetUnitID].unitType);
                             DAT_UnitsState.createTribeFromSelectedUnits();
-                            // Match-driven: two tests that fall away (three identical arms); they keep the zero for the store in a
-                            // register as an immediate, as the original does
-                            if (targetUnitID > 12345678) {
-                                DAT_UnitsState.doubleClickCandidateUnitID = 0;
-                            } else if (targetUnitID > 87654321) {
-                                DAT_UnitsState.doubleClickCandidateUnitID = 0;
-                            } else {
-                                DAT_UnitsState.doubleClickCandidateUnitID = 0;
-                            }
+                            DAT_UnitsState.doubleClickCandidateUnitID = 0;
                             return;
                         } else if (!DAT_ViewportRenderState.viewportState.cursorTile) {
                             DAT_TileMapState.pendingUnitCommand = -1;

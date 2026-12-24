@@ -1,11 +1,11 @@
 # MenuItemActionHandler_InGameMenu_UnitSelectionAndControls (0x004348D0)
 
-- Score: **97.6%**
+- Score: **98.1%**
 - Source: `src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_UnitSelectionAndControls.cpp`
 
 ## Status line
 
-Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. Left: which registers hold 0 and -1 in the arm of unit control 20, the register of a unit ID behind it and of one 0 in front of the retry loop, and the register of the reloaded unit ID row address in the last ground attack range test (attackRange2 in eax through three identical arms); vanishing tests found by the sweep, cmake/unit-padding.txt gives HandleWallTerrainMouseDrag.cpp 209 symbols to keep the functions behind it (95.7)
+Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. Two identical arms around the combat unit query in front of the loop keep its zero in ebx across the loop head, three on cursorState at wallAttackRange reload the unit ID from its slot as the original (structure as the original in the unit compile). Left: a store order and a spill store order behind the loop, a global load order near the end, and register-only swaps
 
 ## Reproduce
 
@@ -230,3 +230,16 @@ the `mov edi, eax` copy in the double-click arms (tests on targetUnitID keep it 
 edi), the zero at the loop head (InsertAdditionalSplits: a block joins its predecessor's region only with a free register
 no block of that region uses; the loop head has only ebx free). Ruled out: ~150 arm variants on combatUnitID /
 cursorState / targetUnitID / unused over lines 1024-1490, six barrier positions, a rayBuilding local, loop forms.
+
+### Loop-head zero and the wallAttackRange reload (2026-12-24, 97.6 -> 98.1, subagent, scratch folder `ag_usc2`)
+
+Two identical arms (`targetUnitID > 12345678`) around `id = selectionContainsCombatUnit(1)` (~line 1187): in round 2 of
+InsertAdditionalSplits the pre-loop blocks were in a region already using ebx, so the loop head opened its own and
+re-zeroed at the loop top; the arms move the region border (confirmed by forcing the regions in cdb). Three identical
+arms on cursorState around `unitType = units[combatUnitID].unitType` at `wallAttackRange:` put that block in a new region
+in round 7, so combatUnitID is reloaded from its slot after the goto (two arms are not enough). The double-click arms
+are gone (the copy they fixed is gone with the loop fix). Unit compile delta 2 -> 0, kind 0.9993, 2827 instructions
+(raw 0.9155 -> 0.9059 by register swaps; the build went up). No labels added; Lobby / DisplayMapDescription unchanged.
+Left (real): store order at ~1193 (edi/ebp swap side effect), spill store order at ~1298, global load order at ~2040.
+Ruled out: arm ranges around 1185-1188, an arm sweep 1170-1275 (141), keepInMemory on selectionArea / targetArea, new
+constants, `<` tests, other double-click test variables, a full targetUnitID / cursorState arm sweep (~1050) up to 1483.
