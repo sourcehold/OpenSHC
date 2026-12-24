@@ -2351,7 +2351,7 @@ SHC_3BB0A8C1_0x00407130 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00407190 | 99.8% | only one scratch register is left: the plain height load of the brazier on a wall takes ax, the original's dx
+SHC_3BB0A8C1_0x00407190 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407570 | 0.0% | Pending
 
