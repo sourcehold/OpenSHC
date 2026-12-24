@@ -150,7 +150,7 @@ namespace Map {
         uint y1;
         UnitTypeInt _unitType;
         BOOLEnum foundUnk;
-        int savedCounter;
+        int volatile savedCounter;
         int _eventIndex;
         int _subIndex;
         int _spawnUnitCount;
@@ -1162,11 +1162,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1256,11 +1256,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1296,11 +1296,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1337,11 +1337,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1379,11 +1379,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1413,11 +1413,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1464,11 +1464,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1532,11 +1532,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1601,11 +1601,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1646,11 +1646,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1753,11 +1753,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1838,11 +1838,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();
@@ -1893,11 +1893,11 @@ namespace Map {
                                     }
                                     this->scenarioEvents[_eventIndex].header.year
                                         = DAT_GameState.mapAndTime.year + repeatDelay / 12;
-                                    this->scenarioEvents[_eventIndex].header.month
-                                        = DAT_GameState.mapAndTime.month + repeatDelay % 12;
-                                    if (this->scenarioEvents[_eventIndex].header.month >= 12) {
+                                    repeatDelay = DAT_GameState.mapAndTime.month - repeatDelay / 12 * 12 + repeatDelay;
+                                    this->scenarioEvents[_eventIndex].header.month = repeatDelay;
+                                    if (repeatDelay >= 12) {
                                         this->scenarioEvents[_eventIndex].header.year++;
-                                        this->scenarioEvents[_eventIndex].header.month -= 12;
+                                        this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
                                     this->sortEventsByDate();

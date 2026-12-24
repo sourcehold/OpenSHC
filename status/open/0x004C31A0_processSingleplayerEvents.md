@@ -2,10 +2,11 @@
 
 - Score: **71.9%**
 - Source: `src/OpenSHC/Map/MapPropertiesState/processSingleplayerEvents.cpp`
+- Best raw score kept in `status/best-raw/0x004C31A0_processSingleplayerEvents.cpp` (see its header and README.md there)
 
 ## Status line
 
-condition loop: local_a0 takes ebx and this moves to edx where the original keeps this in ebx and local_a0 on the stack; resource sums of conditions 5/6/7 use imul 0x39f4 where the original uses imul 0xe7d with [r*4]; case 8's met block is cross-jumped; event repeat blocks subtract 12 from the month in memory where the original keeps it in a register; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
+(counted: 70.1 since savedCounter is volatile and the event repeat blocks keep the new month in a register, which gives delta 47 -> 39 and a frame of 0x9c against the original's 0xa0; best raw form in status/best-raw) condition loop: this is in edi where the original keeps it in ebx, and the original keeps the event index, both counters and the condition index on the stack; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
 
 ## Reproduce
 
@@ -65,3 +66,18 @@ which suggests a second variable), condition 10 (`cmp ecx, 1; jle` against `cmp 
 and 0 in ecx across the `tl_type` dispatch.
 
 Next: find what makes `_eventIndex` lose edi in the M state.
+
+## volatile savedCounter on the register-month form (2026-12-24, delta 47 -> 39, raw 71.9 -> 70.1)
+
+`int volatile savedCounter;` together with the repeat date written through `repeatDelay` (the `m1` form above):
+kind 0.9653 -> 0.9680, delta 47 -> 39, frame 0x98 -> 0x9c (original 0xa0). The thirteen repeat tails stay
+apart. Committed as a structural trade; the earlier source is in `status/best-raw`.
+
+Measured on the way (unit compile, `--structural`):
+
+- volatile `savedCounter` without the month form: delta 68.
+- volatile `_eventIndex` (with or without the others): delta 620-630, imul 163 against 77: the event pointer
+  is no longer cached, so the original's index is a spilled candidate, not a volatile.
+- volatile `_counter` on top: delta 40; volatile `_subIndex` on top: delta 66.
+
+Left: `this` in edi (original ebx), one stack slot short.

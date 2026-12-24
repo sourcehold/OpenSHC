@@ -33901,7 +33901,7 @@ SHC_3BB0A8C1_0x004C2280 | 100.0% | Reimplemented (counted: only the resetMouseCu
 
 SHC_3BB0A8C1_0x004C3110 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C31A0 | 71.9% | condition loop: local_a0 takes ebx and this moves to edx where the original keeps this in ebx and local_a0 on the stack; resource sums of conditions 5/6/7 use imul 0x39f4 where the original uses imul 0xe7d with [r*4]; case 8's met block is cross-jumped; event repeat blocks subtract 12 from the month in memory where the original keeps it in a register; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
+SHC_3BB0A8C1_0x004C31A0 | 71.9% | (counted: 70.1 since savedCounter is volatile and the event repeat blocks keep the new month in a register, which gives delta 47 -> 39 and a frame of 0x9c against the original's 0xa0; best raw form in status/best-raw) condition loop: this is in edi where the original keeps it in ebx, and the original keeps the event index, both counters and the condition index on the stack; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
 
 SHC_3BB0A8C1_0x004C35B0 | 0.0% | Pending
 
