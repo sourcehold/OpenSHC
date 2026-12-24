@@ -109,3 +109,6 @@ declaration, one at a time; scratch folder `ms`): no local improves the unit com
 
 textX and/or frameWidth written inline (`x + 58`, `width - 48`, scratch folder `gl5`) to drop their stack colours:
 the code changes (446 instructions, delta 22 / 6 / 28 for textX / frameWidth / both). Not usable.
+
+Name-call `lea edx, [edi + ebx]` (ours `[ebx + edi]`): three identical arms with tests on height or width around each
+one-line statement (scratch folder `gl6`, 78 variants) never flip the operand order (1 `lea` row at best, as now).
