@@ -24393,7 +24393,7 @@ SHC_3BB0A8C1_0x004999C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00499DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00499FA0 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00499FA0 | 100.0% | Reimplemented; identical. Match-driven forms (no code): vanishing tests keep y alive past the row sum, the first byte-sized so y takes ebx; three identical arms on blocked around the first linkage clear; the second tile sum is written out in the height read and again for tile, so it is a CSE of its own and the row load keeps its own register
 
 SHC_3BB0A8C1_0x0049A1C0 | 100.0% | Reimplemented
 

@@ -68,14 +68,13 @@ namespace Map {
                 } else {
                     blocked = FALSE;
                 }
-                // the lookup is written out for each read, as in the other half: a single one is added into its own
-                // register and folded into the two height reads
+                // `half + y`, not `row`: the original reloads the translation row for the second pair. Read twice, the
+                // tile sum is a common subexpression of its own: the row is loaded into a temporary and the tile formed
+                // with lea (`lea eax, [edx + edi]`), as in the original
                 height = DAT_TileMapState
-                             .HeightLayer[DAT_ViewportRenderState.translationMatrix[y + half].addXgetTile + xEnd];
-                otherHeight = DAT_TileMapState
-                                  .DefaultHeightLayer[DAT_ViewportRenderState.translationMatrix[y + half].addXgetTile
-                                      + xEnd - 1];
-                tile = DAT_ViewportRenderState.translationMatrix[y + half].addXgetTile + xEnd;
+                             .HeightLayer[DAT_ViewportRenderState.translationMatrix[half + y].addXgetTile + xEnd];
+                tile = DAT_ViewportRenderState.translationMatrix[half + y].addXgetTile + xEnd;
+                otherHeight = DAT_TileMapState.DefaultHeightLayer[tile - 1];
                 if (DAT_TileMapState.LogicLayer[tile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                             | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
