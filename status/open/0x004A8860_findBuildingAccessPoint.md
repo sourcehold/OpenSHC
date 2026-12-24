@@ -60,3 +60,7 @@ buildingX/Y, validCount, unitArea): the arms are not merged back (168-174 instru
 
 `pressure_search.py --auto --target yOffset=ebp` (2026-12-24): 22 behaviour-preserving variants (swap, hoist,
 commute, arms, orjoin); none moves yOffset (ebx, key 106) or closestDistance (ebp, key 51); several lower kind.
+Sweeps (scratch folders `fba3`, `fba4`): three identical arms around each one-line statement with tests on
+buildingID / unitID / validCount / closest / closestDistance (70 variants), and 20 other test variables for
+either test of the existing arms at line 59: none beats the current form (0.8824); the building offset stays in
+ebp and the TempYOffset copy in ebx (the original has them the other way round; a register swap only).
