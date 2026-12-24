@@ -105,3 +105,16 @@ lower ratio) or the latch condition (worse); arms on line 735 (delta 26).
 Open lead: arm 2's second loop is where the original "knew less" (unit type and state re-read behind short
 stores, zero immediates, `mov eax, ecx` before `cmp [eax+4], 0`): stores through a computed `short*` like
 `huntedByField` may explain those and the pieces.
+
+### Follow-up on the open lead (2026-12-24, no gain; scratch `ag_tribe3`)
+
+In arm 2's second loop the original loads the destination cursor once into ecx (`mov ecx, [home]; mov eax,
+[ecx]`), keeps it and reads the second field through a copy (`mov eax, ecx; cmp [eax+4], 0`). With ecx busy
+the unit type is re-read from memory and no zero register exists (immediates). Ours reloads the cursor for the
+second read, keeps the unit type in cx and a zero in eax. So the missing piece is a register piece of the
+cursor between its two reads.
+
+Same code as before: the cursor read through a pointer local (six forms), the cursor as a local of its own
+instead of `id` (four forms). Worse: the unit accessed through a `Unit*` in that loop (all accesses: delta 26;
+stores only: ratio 0.7506 but delta 24 and seven mov too many); two or three vanishing arms on the first read
+with three test variables (more rows).
