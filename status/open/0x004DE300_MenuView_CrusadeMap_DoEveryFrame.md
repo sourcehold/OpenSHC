@@ -81,3 +81,13 @@ edi instead of esi (0.9814 against 0.9894).
 
 Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
 declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).
+
+### lea operand order and candidate numbers (2026-12-24, scratch folder `cm9`)
+
+GreatestLord's `lea` pair flipped once its two locals' candidate numbers swapped (the higher number is the base).
+Here (`color_probe.py --uses-full`) block 1 is `lea [c87(SkirmishTrailMissionPositions[34][1]) + c52(top) - 26]`:
+the enregistered global has the higher number, and globals are numbered after the locals; arms with tests on
+that global in front of top's definition (lines 53-92) do not lower its number (c8b against c57 for top) and
+flip other `lea`s instead (6 rows). top written inline (a CSE temporary) changes everything (1160 instructions).
+Block 2 (`[c59(left) + t1860 + 10]`, a load temporary second) does not follow the number rule (line 115 has the
+same form with the temporary first); the five spellings of `[progress][0] + 10 + left` give identical code.
