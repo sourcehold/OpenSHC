@@ -1,11 +1,11 @@
 # updateGatePassagePathLinkage (0x00499FA0)
 
-- Score: **96.2%**
+- Score: **97.6%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/updateGatePassagePathLinkage.cpp`
 
 ## Status line
 
-y is kept alive past the row sum by two vanishing tests, which forms the row with lea in its own register as in the original; a _ReadWriteBarrier() behind the second tile keeps that tile a value of its own (lea before its loads, as in the original) instead of folding xEnd into the load addresses; the second translation-row lookup is written half + y so it is not CSE'd with row and the row start is reloaded as in the original; left: y is in ebp (original ebx) with the lea operands the other way round, and the second row load goes into eax (original edx, with the blocked copy after it)
+the horizontal half: the original loads y into ebx and forms the row with lea edx, [ebx + eax]; ours loads y into edx and adds half to it (one byte shorter); the other 142 instructions are the same
 
 ## Reproduce
 
@@ -74,3 +74,15 @@ above 0.9583.
 ### Read-write barrier behind the second tile (2026-12-24, 95.8 -> 96.2)
 
 `_ReadWriteBarrier()` right after `tile = ...[half + y].addXgetTile + xEnd;` (scratch folder `gate7`): the tile sum is no longer substituted into the two height loads, so it is formed first (`add eax, edi`, original `lea eax, [edx + edi]`) and the loads read `[eax + G]` as in the original. Unit compile 0.9583 -> 0.9722, kind 0.9861 -> 0.9931; full build 95.1 -> 96.2 (only this function changes). The barrier in front of the assignment, behind either load, or at the first tile is worse or the same; the row in a local, `tile += xEnd` or `xEnd + row` give the same code. Left: the row load goes into eax with the blocked copy before it (original edx, copy after).
+
+## Second pair solved: the lookup written out for each read (2026-12-24, 95.1 -> 97.6)
+
+`translationMatrix[y + half].addXgetTile + xEnd` is written out for the height, the other height (`- 1`) and the
+tile, as the vertical half already does. The row value then has further uses when the registers are coloured, so it
+keeps edx and the tile becomes `lea eax, [edx + edi]` with `blocked` copied behind the row load. The two vanishing
+tests on y are not needed for this and are gone; with them the row was formed with lea but in other registers.
+
+Left: `movsx ebx, y; lea edx, [ebx + eax]` against our `movsx edx, y; add edx, eax`. None better: 960 further forms
+(the row as `half + y`, without a local, or as a change of y or xEnd in place; field reads in place of the x, y and
+phase locals; any of the locals defined at the top of the function, with and without a start value, in any order; short, unsigned
+and int locals mixed: `short y` adds two instructions).

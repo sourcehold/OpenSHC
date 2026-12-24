@@ -9,10 +9,6 @@
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
-// MSVC intrinsic without code: the optimiser assumes memory changed here
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
@@ -41,16 +37,7 @@ namespace Map {
                 }
                 int tile = DAT_ViewportRenderState.translationMatrix[row].addXgetTile + x - 1;
                 int height = DAT_TileMapState.HeightLayer[tile];
-                int otherHeight;
-                // Match-driven: two tests that fall away (three identical arms) keep y alive past the row sum, so the
-                // row is formed with lea in another register as in the original
-                if (y > 12345678) {
-                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
-                } else if (y > 87654321) {
-                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
-                } else {
-                    otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
-                }
+                int otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
                 if (DAT_TileMapState.LogicLayer[tile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                             | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
@@ -71,13 +58,14 @@ namespace Map {
                 } else {
                     blocked = FALSE;
                 }
-                // `half + y`, not `row`: the original reloads the translation row for the second pair
-                tile = DAT_ViewportRenderState.translationMatrix[half + y].addXgetTile + xEnd;
-                // Match-driven: the barrier keeps the tile a value of its own (`lea eax, [edx + edi]` as in the original)
-                // instead of its sum being folded into the two height loads
-                _ReadWriteBarrier();
-                height = DAT_TileMapState.HeightLayer[tile];
-                otherHeight = DAT_TileMapState.DefaultHeightLayer[tile - 1];
+                // the lookup is written out for each read, as in the other half: a single one is added into its own
+                // register and folded into the two height reads
+                height = DAT_TileMapState
+                             .HeightLayer[DAT_ViewportRenderState.translationMatrix[y + half].addXgetTile + xEnd];
+                otherHeight = DAT_TileMapState
+                                  .DefaultHeightLayer[DAT_ViewportRenderState.translationMatrix[y + half].addXgetTile
+                                      + xEnd - 1];
+                tile = DAT_ViewportRenderState.translationMatrix[y + half].addXgetTile + xEnd;
                 if (DAT_TileMapState.LogicLayer[tile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                             | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE

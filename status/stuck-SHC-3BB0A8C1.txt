@@ -127,7 +127,7 @@ SHC_3BB0A8C1_0x004AD920 | 92.5% | 100.0% | 83.1% | ALLOCATION - 359/359 instruct
 
 SHC_3BB0A8C1_0x004950B0 | 92.3% | 99.2% | 81.2% | MIX - 482/486 instructions, 4 of mismatched kind; status note: The multiplayer load arms share the map section setup and the resolve call after the if/else, so the .msv append is merged as in the original (structural ratio 0.92 -> 0.98); left: RegAssign's rotating scratch registers (eax/ecx/edx) through the load arms and the order of the extension's byte store against the push
 
-SHC_3BB0A8C1_0x00499FA0 | 92.9% | 97.9% | 84.8% | MIX, RET - 144/142 instructions, 4 of mismatched kind, a run is duplicated on one side only; declaration-order search over 3 run(s): no gain; status note: the original reloads the translation row of the gate for the second tile pair in the horizontal-gate arm (row kept live); ours keeps the loaded row start
+SHC_3BB0A8C1_0x00499FA0 | 97.6% | 99.3% | 84.8% | MIX - 144/144 instructions, 1 of mismatched kind; status note: the original loads y of the gate into a register of its own (ebx) and forms the row with lea; ours adds half to y in place
 
 SHC_3BB0A8C1_0x00411540 | 93.0% | 99.5% | 86.2% | ALLOCATION - 857/857 instructions, a run is duplicated on one side only; declaration-order search over 3 run(s): no gain; status note: garrison scan: the original builds centerY in the register of the half width (add eax, esi) and steps it to yEnd in place, ours in the register of y; tribeID/index spill order and the batchSize register differ after that
 
