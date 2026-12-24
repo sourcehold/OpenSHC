@@ -1,11 +1,11 @@
 # giveTribeAnInstruction (0x00527C80)
 
-- Score: **70.8%**
+- Score: **82.5%**
 - Source: `src/OpenSHC/Map/Units/TribesState/giveTribeAnInstruction.cpp`
 
 ## Status line
 
-frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep; _destY2 in memory through a dead address-taking; the second repath tail kept apart from the first by three arms (pop and ret counts equal, delta 30 -> 23; one compare of the arms stays); arm 2 clears the targeting type through a short pointer (the unit type is read again behind it, as in the original)
+frame 0x1c and the entry registers are the original's (tribe pointer ebp, id edi, unitUID ebx): id stays the target in every arm with the counter in a local that takes over its home, the rabbit check and attack-building setup are written out in both arms (tail merge keeps the first copy), and vanishing arms decide two serve orders (kind 0.9733, delta 11, 2160 of 2155 instructions). Open: the second-loop counters live in memory where the original has a register piece, tribeID keeps edx at entry so the zero is in ecx, two stack slots are exchanged, cmp cx, cx in the engineers arm, the tower range add, constants 0 / 1 in registers in the wall loops
 
 ## Reproduce
 
@@ -137,3 +137,56 @@ of the destination stores.
 compile): same code at every count, or slightly worse at the large counts. Declaring single locals zeroed at
 the top (`hoistsweep.sh`) or adding a zero initialiser to one declaration (`initsweep.sh`) found nothing
 beyond what is committed.
+
+## Frame 0x1c, tribe pointer in ebp, `id` in edi (2026-12-24, 70.8 -> 82.5; scratch `ag_tribe3`)
+
+Standalone compile: ratio 0.7509 -> 0.8459, kind 0.9733, delta 22 -> 11, 2160 instructions against 2155
+(was 2165), frame 0x1c, 146 register-anonymised differing rows (was 240), 13 branches landing elsewhere
+(was 24). Entry registers are the original's: tribe pointer ebp, `id` edi, `unitUID` ebx, size esi.
+
+Source shape:
+
+1. Frame: `id` stays the target in every arm; the counter / destination cursor is a local
+   `countOrDestination` that takes over `id`'s dead home (0x20). The last slot was `_destY2`: its dead
+   address-taking interferes with every stack colour, so `colorElemental` opened a colour for it alone.
+   Without that hack the frame is 0x1c.
+2. Pitch-ditch arm: one body behind `a || b`. With two copies the constant 10 took ebp in that arm and the
+   tribe pointer lost it.
+3. Rabbit check and attack-building setup: the statements written out in both arms. The tail merge keeps the
+   first copy, so the later arm jumps backward as in the original; a label plus `goto` puts the shared block
+   behind the later arm.
+4. Wall arm, ranged case: `if (instr == 35) goto countWallMember; break;` with the label on the melee arm's
+   `countOrDestination++` gives the original's `je; jmp latch`.
+5. `attackAtTileX` stored in each arm, not through the shared short scratch (an extra `movzx eax, ax`).
+6. `unitIndexUnk = 0` in arms 1 and 2 behind the last use of the target-unit offset.
+
+Allocation (three identical arms, tests and arms vanish):
+
+7. on `id` around `unitInstructionType = 0` in the man-siege loop: there the crew `y` (key 312) was coloured
+   before the `id*1168` temporary (key 305) and took esi, the temporary took edi and blocked `id`;
+8. on `(int)tribeID` around `targetBuildingUID = unitUID`: a `unitUID` piece (key 37) was served one point
+   ahead of the tribe pointer piece (key 36) and took ebp;
+9. two more places found by sweep: `unitIndexUnk++` in arm 2's second loop and `_buildingUID = buildings[id].uid`.
+
+Removed: the single-store arms on `id` (arms holding one store are merged before allocation, identical code)
+and the `rallyMode` arms in the pitch arm. The tail arms on `attackRepathCountdown` stay (pop 80 / 76 otherwise).
+
+The entry allocation hangs on one-point key differences; `ag_tribe3/n/evs.sh` prints an `ETU` signature
+(id edi, tribe ebp, unitUID ebx) per variant.
+
+Still open:
+
+- second-loop counter of arms 1 and 2 (and the wall arm's second loop): the original keeps it in ebx / esi
+  (`xor ebx, ebx` ... `add ebx, 1; mov [0x10], ebx`, reload at the latch); ours stores at init and loads into a
+  scratch register at the head. Region-cut arms did not produce it;
+- entry: `tribeID` keeps a piece in edx, so the zero is in ecx (original edx) and the instruction type loads
+  straight into eax (original ecx plus `lea eax, [ecx - 3]`);
+- stack slots [0x20] / [0x24] exchanged (19 rows): the opener of that colour must weigh more than 9;
+- pitch arm: counter in ebp and tribe pointer from memory, the original the other way round;
+- wall path call: the tail merge takes fewer pushes (area in ecx, original edx);
+- unchanged: `cmp cx, cx`, the tower range `add eax, -0x4a`, zero registers in arm 2's second loop and the
+  wall arms, constant 1 in ecx in the first wall loop.
+
+No gain: region-cut arms on the counter (ratio 0.824, delta 15-22); slot-weight arms on the access flag's
+stores (0.69-0.84); unit-id locals merged (identical); dead address-taking of `unitUID` (0.72-0.75, `id` loses
+edi); a third sweep of 705 single arm places (nothing adds); one more arm place `x4` (0.8491 but delta 14).

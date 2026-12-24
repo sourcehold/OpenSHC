@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 70.8% | frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep; _destY2 in memory through a dead address-taking; the second repath tail kept apart from the first by three arms (pop and ret counts equal, delta 30 -> 23; one compare of the arms stays); arm 2 clears the targeting type through a short pointer (the unit type is read again behind it, as in the original)
+SHC_3BB0A8C1_0x00527C80 | 82.5% | frame 0x1c and the entry registers are the original's (tribe pointer ebp, id edi, unitUID ebx): id stays the target in every arm with the counter in a local that takes over its home, the rabbit check and attack-building setup are written out in both arms (tail merge keeps the first copy), and vanishing arms decide two serve orders (kind 0.9733, delta 11, 2160 of 2155 instructions). Open: the second-loop counters live in memory where the original has a register piece, tribeID keeps edx at entry so the zero is in ecx, two stack slots are exchanged, cmp cx, cx in the engineers arm, the tower range add, constants 0 / 1 in registers in the wall loops
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
