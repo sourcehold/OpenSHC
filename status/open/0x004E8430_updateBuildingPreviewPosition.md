@@ -49,3 +49,20 @@ Measured on top of that variant, all without effect on the wall arm (7 rows, 559
 
 Needed: one temporary by rotation between line 220 and the wall arm that leaves no instruction, or the logic
 value live in the wall arm without making it a heavier candidate.
+
+## The missing rotation step located (2026-12-24, 98.7, source unchanged)
+
+Built for real, the `subX` arms variant (`ubp/w_C_subX.cpp`) scores 95.3 (the unit listing was right): the four
+pairs are the original's, the wall arm's height index takes eax where the original takes edx.
+
+`regassign_probe.py` on that variant (`ubp/ra_arms.txt`): the temporary of the probe row (line 221) is taken by
+rotation in edx and leaves the pointer at eax. The temporaries of the two probe index arms take eax through a
+preset preference (the division operands) and do not move the pointer; the logic value is a colouring
+candidate, not a temporary. So at the wall arm the pointer is still at eax and the height index takes eax.
+The original takes edx there (ecx is busy with the probe tile), so its pointer stands at ecx or edx: one
+temporary between the probe row and the wall arm takes its register by rotation in the original where ours
+has a preset preference or a candidate.
+
+No effect on that (unit compile, 559 instructions each): the logic value as a named local (uint, int, const
+or not, for both tests or only the wall test); all 48 combinations of statement order and sum order in the
+zoomed-out probe arm.
