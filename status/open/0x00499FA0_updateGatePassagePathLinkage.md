@@ -49,3 +49,14 @@ No effect or worse (unit compile): `real_shift_sweep.py` (no variation over 64 s
 the second tile, height and otherHeight; three vanishing arms around the row/tile statement, the height load
 or the otherHeight load, with tests on y, half, x, size, buildingID, xEnd, tile, phase or blocked (best:
 height in arms on xEnd or tile, 6 rows, same as now).
+
+## Where the blocked copy sits (2026-12-24, scratch folder `gate3`)
+
+At `regalloc` (`tuple_dump.py`) ours reads `sete t580; mov blocked, t580; lea t609, [row*3]; mov t219, [row];
+add t219, xEnd; mov tile, t219`: the setcc temporary dies at the copy, so the row temporary t219 takes eax (the
+tile's register) and the add stays in place. The original's listing has the copy (`mov esi, eax`) behind the row
+load, so there the setcc temporary was still live in eax, the row went to edx and the add became
+`lea eax, [edx + edi]`. Moving the second `blocked` if/else behind the tile, the height or the other height (11-12
+rows: the `sete` moves with it), a `closed` local before the tile copied into `blocked` behind it (12 rows,
+same), a second variable `blocked2 = closed` behind the tile or the height, `blocked2` for the second pair, or
+`blocked = phase == GP_CLOSED ? TRUE : FALSE` (6 rows each, the copy is propagated away) do not give it.
