@@ -79,3 +79,5 @@ the first `tribeID` arm 331 / delta 4, raw 0.8511: the fold stops but the offset
 identical code to now.
 
 Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): best raw behind the second loop's `_height` read (0.8654 against 0.8624) at lower kind (0.9817 against 0.9847); not taken.
+
+Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): the y tests byte-sized: 331 instructions; the tribeID tests: identical code.

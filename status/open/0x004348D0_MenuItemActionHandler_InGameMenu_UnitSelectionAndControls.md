@@ -215,3 +215,5 @@ Fourth sweep (scratch folder `usc7`, 908 variants, tests on clickStarted / id): 
 ### Read-write barrier sweep (2026-12-24, 97.3 -> 97.4)
 
 `_ReadWriteBarrier()` in front of / behind every statement (1150 variants, scratch folder `rwb/usc`): the only gain at the original's 2827 instructions is behind `combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);` in the unitControlMode 5 arm (0.9123 -> 0.9126, kind and delta unchanged); full build 97.3 -> 97.4 (normalized 84.3 -> 83.8). Taken.
+
+Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): any one of the eight targetUnitID / cursorState tests byte-sized: identical code or worse (0.9098 at 2827, 2811 instructions for the first).

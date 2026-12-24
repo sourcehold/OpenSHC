@@ -188,3 +188,5 @@ code; `colorjoin_probe.py` on those: 172 leave the weight at 19, two (around `ho
 (1348-1359 instructions). +4 is not reachable this way.
 
 Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): none above 0.9503 (with stack offsets).
+
+Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): the index / line-height tests byte-sized: worse (1351-1353 instructions) or identical.

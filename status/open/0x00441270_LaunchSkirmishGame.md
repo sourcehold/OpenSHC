@@ -138,3 +138,5 @@ but the add still uses the 1 in eax (`mov ecx, [AI]; add ecx, eax`, original `mo
 form (0.9527 unit-compiled, kind lower).
 
 Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): best raw behind `startGold` (0.9559, 1122 instructions) at delta 5 (now 4); not taken.
+
+Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): the startGold tests byte-sized: identical code.

@@ -102,3 +102,5 @@ matching ones alike; a user variable sorts in front of a load only with a far hi
 decide these four `lea`s. The swap comes later (candidate numbers at codegen, above).
 
 Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): none above 0.9894.
+
+Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): the existing test byte-sized: 0.8981 (now 0.9894).
