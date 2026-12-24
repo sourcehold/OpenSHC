@@ -18759,7 +18759,7 @@ SHC_3BB0A8C1_0x0045F580 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F5B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0045FDC0 | 99.6% | In the text pass one pair of loads has its two registers exchanged and one compare stands at another place in its group; the rest of the instructions are the original's
+SHC_3BB0A8C1_0x0045FDC0 | 99.9% | In the text pass one compare stands behind a store instead of in front of it; the rest of the instructions are the original's
 
 SHC_3BB0A8C1_0x0045FEC0 | 0.0% | Pending
 

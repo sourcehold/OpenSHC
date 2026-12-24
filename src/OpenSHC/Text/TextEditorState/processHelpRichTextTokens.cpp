@@ -456,14 +456,14 @@ namespace Text {
                         if (centerCurrentLine) {
                             xModify = this->lineLayoutTable[lineY].widthForCentering / 2;
                         }
-                        int xPos = this->dialogContentX + xModify;
+                        // a reference: with a local copy of the value the terms are added in another order
+                        int const& contentX = this->dialogContentX;
                         int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                        DAT_PencilRenderCore.drawLine(xPos - 1 + leftPosition, yPos - 1 + lineStartY,
-                            xPos - 1 + leftPosition, yPos + 1 + lineEndY, COL_DARK_LIME.shortValue);
-                        xPos = this->dialogContentX + xModify;
+                        DAT_PencilRenderCore.drawLine(contentX + xModify + leftPosition - 1, yPos + lineStartY - 1,
+                            contentX + xModify + leftPosition - 1, yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
                         yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                        DAT_PencilRenderCore.drawLine(xPos + leftPosition, yPos - 1 + lineStartY, xPos + leftPosition,
-                            yPos + 1 + lineEndY, COL_DARK_LIME.shortValue);
+                        DAT_PencilRenderCore.drawLine(contentX + xModify + leftPosition, yPos + lineStartY - 1,
+                            contentX + xModify + leftPosition, yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
                         hotspotHandled = TRUE;
                     }
                 }

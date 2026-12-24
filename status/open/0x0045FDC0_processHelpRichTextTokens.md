@@ -5,7 +5,7 @@
 
 ## Status line
 
-In the text pass one pair of loads has its two registers exchanged and one compare stands at another place in its group; the rest of the instructions are the original's
+In the text pass one compare stands behind a store instead of in front of it; the rest of the instructions are the original's
 
 ## Reproduce
 
@@ -26,18 +26,19 @@ Everything below the next line is hand-written and kept when this file is regene
 
 ## Open
 
-All 1,347 instructions are there. Two places differ:
+All 1,347 instructions are there. One place differs:
 
-1. **0x460A9E**, first line of the second cursor: `dialogContentX + xModify` and `leftPosition` have each other's
-   register.
-2. **0x4612F8**: the compare of `cursorLineMove` stands behind the store to `DAT_00df3348`, in the original in front
-   of it.
+- **0x4612F8**: the compare of `cursorLineMove` stands behind the store to `DAT_00df3348`, in the original in front
+  of it.
 
-## Tried for 0x460A9E
+## 0x460A9E: the cursor's x through a reference
 
-Five operand orders give the same code. A local for the argument, the sum written out in the call, `xModify` added
-last and const locals with names of their own are all worse. Seventeen more spellings give nothing. The original
-colours the two loads of `leftPosition` in that block separately, ours as one.
+In the first drawLine of the NEWPARAGRAPH arm `dialogContentX + xModify` and `leftPosition` had each other's
+register. Local copies of the value never gave the original's order together with its instruction count: operand
+orders, a local for the argument, the sum written out in the call, `xModify` added last, const locals with names of
+their own, and more symbols in front of the unit. `int const& contentX = this->dialogContentX;` does, and so does a
+pointer to the field. The other two cursors compile to the same code either way and keep the plain local. That the
+original had a reference there is a guess.
 
 ## Tried for 0x4612F8
 
