@@ -145,3 +145,5 @@ Negated test with the 1/3/5 body as the else (scratch folder `tan9`, `state != 1
 around the rest of the chain): the walk now visits the chain first, but the blend store is still copied into the
 branches (line 167 in four places) and body135 still lands in front of the done check: 0.8075, kind 0.9519 (now
 0.8209 / 0.9652).
+
+Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): best raw behind state 10's frame (0.8560, 378 instructions) at delta 8 and kind 0.9573 (now 4 / 0.9652); not taken.

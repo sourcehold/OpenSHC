@@ -75,3 +75,5 @@ in front of the orientation load in IL. Every placement of the reads (front / bo
 `_ReadWriteBarrier()` (fgootje-43's lever) with the test in a bool / BOOL / int local in front of it and the reads
 behind it (three placements, scratch folder `qc7`): the compare cannot sink, but c2 then materialises it as a value
 (`xor eax, eax; ...; setne`, 511 instructions). Not usable.
+
+Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): none above 0.9154.

@@ -136,3 +136,5 @@ leave a dead `lea ecx, [eax +- 1]` (1122 instructions, delta 3, raw 0.9559 / 0.9
 but the add still uses the 1 in eax (`mov ecx, [AI]; add ecx, eax`, original `mov eax, [AI]; add eax, 1`) and the
 `= 0` store moves up; 60 orders of the three stores, the barrier and the aiType statement: none above the current
 form (0.9527 unit-compiled, kind lower).
+
+Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): best raw behind `startGold` (0.9559, 1122 instructions) at delta 5 (now 4); not taken.

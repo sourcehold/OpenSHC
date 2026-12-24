@@ -186,3 +186,5 @@ Arm sweep with isPlainTextTokenUnk tests (2026-12-24, scratch folders `ph7`, `ph
 code; `colorjoin_probe.py` on those: 172 leave the weight at 19, two (around `hotspotStepCountUnk = -10000` and
 `this->cursorLineMove = 0` in the cursor block) give 20. Both together, or more tests at either, change the code
 (1348-1359 instructions). +4 is not reachable this way.
+
+Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): none above 0.9503 (with stack offsets).

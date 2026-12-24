@@ -124,3 +124,5 @@ Count tests before count is set (count declared at the top, arms around each sta
 folders `gl7`, `gl8`): identical code only for the init loops, the frame start, `entries[i].player = 0` and the first
 `count = 0`; only arms around that `count = 0` raise the weight, and only to 2 (`colorjoin_probe.py`, more tests or all
 three `count = 0` change the code). It needs about 6 to be listed before textX.
+
+Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): none above 0.9978 (with stack offsets).

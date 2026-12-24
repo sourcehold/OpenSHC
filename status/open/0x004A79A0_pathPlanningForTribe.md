@@ -77,3 +77,5 @@ the existing vanishing arms (scratch folder `pp5`): in the `(int)y` arms 330 ins
 the first `tribeID` arm 331 / delta 4, raw 0.8511: the fold stops but the offset is recomputed at each use
 (`add eax, eax`, `lea eax, [ecx + ecx]`), never given the original's own slot; in the second `tribeID` arm
 identical code to now.
+
+Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): best raw behind the second loop's `_height` read (0.8654 against 0.8624) at lower kind (0.9817 against 0.9847); not taken.
