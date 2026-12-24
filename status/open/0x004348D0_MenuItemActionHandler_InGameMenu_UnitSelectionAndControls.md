@@ -171,3 +171,8 @@ allocation time; neither is a form to commit.
 Next: find a form in which the `outOfRange = true` exits of the loop are one block at allocation time (the
 original has one block at 0x434f28 that every such exit jumps to), then re-measure tileY's key.
 
+
+Tried 2026-12-24 for the single `outOfRange = true` exit block: `goto tooClose;` at the three exits with
+`tooClose: outOfRange = true; break;` behind the loop, and `outOfRange = true; break;` at each exit (no flag
+test): both stop the unrolling of the keep loop (2678 instructions against 2827, delta 149). The flag and its
+test at the end of the body are needed for the unroll.
