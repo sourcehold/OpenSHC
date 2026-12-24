@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 93.4% | the health bar loads the building type again for each of its six tests, as in the original (a memory barrier intrinsic between load and compare; delta 8 -> 3, 2372 of 2373 instructions); the armory adds the slot offsets first where the original adds them last, and its slot loop and orientation switch use other registers; two stack slots of the armory are exchanged
+SHC_3BB0A8C1_0x004E3980 | 93.4% | (counted: 93.3 since the armory's four draw position sums are the original's through front-end symbol padding, normalised 69.2 -> 85.4, kind 0.9878 -> 0.9960, the function 16 bytes longer; best raw form in status/best-raw) the health bar loads the building type again for each of its six tests, as in the original (a memory barrier intrinsic between load and compare; delta 8 -> 3, 2372 of 2373 instructions); the armory adds the slot offsets first where the original adds them last, and its slot loop and orientation switch use other registers; two stack slots of the armory are exchanged
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 

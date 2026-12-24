@@ -31,6 +31,15 @@
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 
+// Dead zero-initialised locals: each takes one symbol number in the compiler front end and no code. c2 orders the
+// operands of a sum by a hash of the symbol number (FactCanonSort: number * 32 for a local, wrapping at 0x800), so
+// the armory's offsetX / offsetY sort behind the xUnk / yUnk parameters only when their numbers are 0x800 and up.
+#define SYMBOL_PAD_1(name) int name = 0;
+#define SYMBOL_PAD_4(name) SYMBOL_PAD_1(name##a) SYMBOL_PAD_1(name##b) SYMBOL_PAD_1(name##c) SYMBOL_PAD_1(name##d)
+#define SYMBOL_PAD_16(name) SYMBOL_PAD_4(name##a) SYMBOL_PAD_4(name##b) SYMBOL_PAD_4(name##c) SYMBOL_PAD_4(name##d)
+#define SYMBOL_PAD_64(name) SYMBOL_PAD_16(name##a) SYMBOL_PAD_16(name##b) SYMBOL_PAD_16(name##c) SYMBOL_PAD_16(name##d)
+#define SYMBOL_PAD_256(name) SYMBOL_PAD_64(name##a) SYMBOL_PAD_64(name##b) SYMBOL_PAD_64(name##c) SYMBOL_PAD_64(name##d)
+
 namespace OpenSHC {
 namespace Rendering {
 
@@ -808,8 +817,15 @@ namespace Rendering {
                     } else if (slot == mineOffsetYOrOverlaySlot) {
                         shownImage = DAT_BuildingsState.buildings[tileIndex].overlayImageID;
                     }
+                    // 403 symbols in front of the offsets: offsetX = 0x800, offsetY = 0x801 (404 works too). The 132
+                    // behind them move the numbers of the temporaries: 11 to 40 or 75 and up keep the granary sums as
+                    // they are, and renderMap (same unit) orders three groups of reloads by them, with a period of 64:
+                    // 132 gives two of the original's three (109 gives the code renderMap had without the padding).
+                    SYMBOL_PAD_256(padA) SYMBOL_PAD_64(padB) SYMBOL_PAD_64(padC) SYMBOL_PAD_16(padD)
+                    SYMBOL_PAD_1(padE) SYMBOL_PAD_1(padF) SYMBOL_PAD_1(padG)
                     int offsetX = 0;
                     int offsetY = 0;
+                    SYMBOL_PAD_64(padH) SYMBOL_PAD_64(padI) SYMBOL_PAD_4(padJ)
                     overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_GOODS;
                     if (shownImage < 32) {
                         offsetX = -10;

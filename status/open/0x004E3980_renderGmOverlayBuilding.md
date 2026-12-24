@@ -2,10 +2,11 @@
 
 - Score: **93.4%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderGmOverlayBuilding.cpp`
+- Best raw score kept in `status/best-raw/0x004E3980_renderGmOverlayBuilding.cpp` (see its header and README.md there)
 
 ## Status line
 
-the health bar loads the building type again for each of its six tests, as in the original (a memory barrier intrinsic between load and compare; delta 8 -> 3, 2372 of 2373 instructions); the armory adds the slot offsets first where the original adds them last, and its slot loop and orientation switch use other registers; two stack slots of the armory are exchanged
+(counted: 93.3 since the armory's four draw position sums are the original's through front-end symbol padding, normalised 69.2 -> 85.4, kind 0.9878 -> 0.9960, the function 16 bytes longer; best raw form in status/best-raw) the health bar loads the building type again for each of its six tests, as in the original (a memory barrier intrinsic between load and compare; delta 8 -> 3, 2372 of 2373 instructions); the armory adds the slot offsets first where the original adds them last, and its slot loop and orientation switch use other registers; two stack slots of the armory are exchanged
 
 ## Reproduce
 
@@ -211,3 +212,8 @@ declared behind the offsets, moving `image`'s declaration, pad name length.
 Tools in `ag_rgo2`: `factsort_probe.py FILE --name FUNC` (PRE/POST operand lists with key, number, name),
 `exact.py VARIANT...` (compiles the unit with the exe build's command line and hashes both functions' code:
 unitqd.py does not reproduce renderMap's state), `sites.py`, `bindiff.py`.
+
+Committed after all (2026-12-24) as a structural trade, counted 93.3: `pad132.cpp` (403 pads in front of the
+offsets, 132 behind, as `SYMBOL_PAD_*` macros in the .cpp). The 93.4 source is in `status/best-raw`. If this
+function or its unit changes, re-check the two counts with `ag_rgo2/factsort_probe.py` (the offsets must be
+numbered 0x800 / 0x801) and `ag_rgo2/exact.py` (renderMap's reload orders).
