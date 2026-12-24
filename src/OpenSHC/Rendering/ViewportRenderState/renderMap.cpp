@@ -675,7 +675,16 @@ namespace Rendering {
                             }
                         } else {
                             terrainDrawnUnk = TRUE;
-                            wallDrawnUnk = TRUE;
+                            // Match-driven: three identical arms behind two tests of rowStartTileUnk (tests and arms
+                            // fall away). One more reference for rowStartTileUnk when the stack slots are laid out,
+                            // which moves its slot in front of the zoom offset's.
+                            if (rowStartTileUnk > 12345678) {
+                                wallDrawnUnk = TRUE;
+                            } else if (rowStartTileUnk > 87654321) {
+                                wallDrawnUnk = TRUE;
+                            } else {
+                                wallDrawnUnk = TRUE;
+                            }
                         }
                     } else {
                         int moatID;
@@ -742,8 +751,19 @@ namespace Rendering {
                     }
                     if (tileBuildingID != 0) {
                         if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA.shortValue) {
-                            this->viewportState.mouseRayBuildingID = tileBuildingID;
-                            this->viewportState.mouseRayUnitID = 0;
+                            // Match-driven: three identical arms (tests and arms fall away). `this` is used in two more
+                            // blocks that the tile index only passes through, so the column loop's piece of `this` is
+                            // coloured first and takes ebx; the tile index gets ebp, both as in the original.
+                            if (columnUnk > 12345678) {
+                                this->viewportState.mouseRayBuildingID = tileBuildingID;
+                                this->viewportState.mouseRayUnitID = 0;
+                            } else if (columnUnk > 87654321) {
+                                this->viewportState.mouseRayBuildingID = tileBuildingID;
+                                this->viewportState.mouseRayUnitID = 0;
+                            } else {
+                                this->viewportState.mouseRayBuildingID = tileBuildingID;
+                                this->viewportState.mouseRayUnitID = 0;
+                            }
                         } else {
                             *this->viewportState.ptrColor = pixelColour;
                         }
@@ -801,8 +821,8 @@ namespace Rendering {
                                     & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE)
                                 != 0) {
                                 tileBuildingID = (uint)DAT_TileMapState.BuildingLayer[layerTileIndex];
-                                floaterYOffset = DAT_RenderMap_YOffset
-                                    + DAT_BuildingsState.getBuildingHeightForBuildingID(tileBuildingID);
+                                // read before the call and added to (add ebp, eax)
+                                floaterYOffset += DAT_BuildingsState.getBuildingHeightForBuildingID(tileBuildingID);
                             } else {
                                 if ((DAT_TileMapState.LogicLayer[layerTileIndex]
                                         & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
@@ -812,7 +832,15 @@ namespace Rendering {
                                             == OpenSHC::Map::Buildings::BT_WOODGATE1) {
                                             floaterYOffset = DAT_RenderMap_YOffset + 6;
                                         } else {
-                                            floaterYOffset = DAT_RenderMap_YOffset + 20;
+                                            // Match-driven: three identical arms (fall away): the offset is
+                                            // coloured ahead of the pieces of `this` and takes ebp
+                                            if (floaterID > 12345678) {
+                                                floaterYOffset = DAT_RenderMap_YOffset + 20;
+                                            } else if (floaterID > 87654321) {
+                                                floaterYOffset = DAT_RenderMap_YOffset + 20;
+                                            } else {
+                                                floaterYOffset = DAT_RenderMap_YOffset + 20;
+                                            }
                                         }
                                     } else {
                                         floaterYOffset = DAT_RenderMap_YOffset + 4;
@@ -1672,7 +1700,15 @@ namespace Rendering {
                             }
                         // batched units skip the overlays below and step on from here, as in the original
                         nextUnit:
-                            unitID = (int)(short)DAT_UnitsState.units[unitID].nextUnitOnTheSameTile;
+                            // Match-driven: three identical arms (fall away): two more references for unitID's stack
+                            // slot, which then lies right behind the tile index's
+                            if (rowStartTileUnk > 12345678) {
+                                unitID = (int)(short)DAT_UnitsState.units[unitID].nextUnitOnTheSameTile;
+                            } else if (rowStartTileUnk > 87654321) {
+                                unitID = (int)(short)DAT_UnitsState.units[unitID].nextUnitOnTheSameTile;
+                            } else {
+                                unitID = (int)(short)DAT_UnitsState.units[unitID].nextUnitOnTheSameTile;
+                            }
                             if (DAT_GameSynchronyState.syncStatus != 0)
                                 break;
                         } while (unitID > 0);
@@ -2150,7 +2186,15 @@ namespace Rendering {
                                     [(short)DAT_BuildingsState.buildings[buildingID2].buildingType]
                                 >= 0) {
                             if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA.shortValue) {
-                                this->viewportState.mouseRayUnitID = 0;
+                                // Match-driven: three identical arms (fall away). With them the overlay calls below get
+                                // the original's scratch registers and their pushes are hoisted in front of the branch.
+                                if (pixelColour > 12345678) {
+                                    this->viewportState.mouseRayUnitID = 0;
+                                } else if (pixelColour > 87654321) {
+                                    this->viewportState.mouseRayUnitID = 0;
+                                } else {
+                                    this->viewportState.mouseRayUnitID = 0;
+                                }
                                 this->viewportState.mouseRayBuildingID = buildingID2;
                             } else {
                                 *this->viewportState.ptrColor = pixelColour;
@@ -2186,16 +2230,16 @@ namespace Rendering {
                                         }
                                     }
                                 } else {
-                                    int overlayY = (INT_00ed3154 - DAT_RenderMap_YOffset) + DAT_RenderMap_DrawSomeY;
-                                    int const overlayDrawX = DAT_RenderMap_DrawSomeX;
                                     if ((DAT_TileMapState.MiscDisplayLayer[layerTileIndex]
                                             & Map::LogicHelpers::MD_BUILDING_OVERLAY_TILE)
                                         != 0) {
-                                        this->renderGmOverlayBuilding(
-                                            buildingID2, overlayDrawX, overlayY, layerTileIndex);
+                                        this->renderGmOverlayBuilding(buildingID2, DAT_RenderMap_DrawSomeX,
+                                            (INT_00ed3154 - DAT_RenderMap_YOffset) + DAT_RenderMap_DrawSomeY,
+                                            layerTileIndex);
                                     } else {
-                                        this->renderBuildingStatusIconsAndCracks(
-                                            buildingID2, overlayDrawX, overlayY, layerTileIndex);
+                                        this->renderBuildingStatusIconsAndCracks(buildingID2, DAT_RenderMap_DrawSomeX,
+                                            (INT_00ed3154 - DAT_RenderMap_YOffset) + DAT_RenderMap_DrawSomeY,
+                                            layerTileIndex);
                                     }
                                 }
                             }
