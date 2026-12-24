@@ -61,3 +61,17 @@ Weight levers tried for the display rank: `++rank` in two / three arms: rank goe
 becomes `add [mem], 1` (delta 2); `ranking[rank]` read in arms raises `ranking`, not rank (the index is loaded
 once); `if (rank > 1)` in arms: no weight change; `rank = 1;` in two arms in front of the loop: no change, three
 arms: code changes.
+
+### Element order and two more probes (2026-12-24)
+
+`ColorStackElements` (plate comment in c2.dll): the element list is built by `AddStackElement` sorted by size
+ascending, weight descending, ties by the position of the **last reference**. That is why frameWidth (last
+reference at the black box) comes before the display rank (last reference at the loop end) at weight 4; the
+display rank cannot come first by its own last reference.
+
+- Three-arm tests on frameWidth / frameHeight after the display loop (to move their last reference behind the
+  display rank's): around the renderTextToScreen or renderGM calls the arms do not merge (frame +8, ratio
+  0.73-0.86); around an `isSingleLineMode = TRUE` store frameWidth gets esi (18 rows, one store more).
+- One `rank` variable for the sort and the display loop (declared at any of three places): the display rank
+  rows become the original's, but the sort rank moves with it to esp+0x10 (6 rows, ratio 0.9844 against
+  0.9866). The original has two variables.
