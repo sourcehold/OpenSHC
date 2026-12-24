@@ -1,11 +1,11 @@
 # processSingleplayerEvents (0x004C31A0)
 
-- Score: **81.1%**
+- Score: **81.3%**
 - Source: `src/OpenSHC/Map/MapPropertiesState/processSingleplayerEvents.cpp`
 
 ## Status line
 
-frame equal (0xa0) and this in ebx as in the original: _counter and savedCounter live in memory through an address taken in dead code, the signpost row of the invasion spawn is read directly and the event repeat blocks keep the new month in a register (kind 0.9824, delta 54: 47 mov short of the original's 951); the original keeps the event index, the condition index and the spawn count on the stack too; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
+24 of the sort calls go through the shared sortEvents block, which the compiler copies into each case with its reload of this (22 of the 28 missing mov ebx reloads appear; kind 0.9869, delta 29, 3005 of 3028 instructions); this in ebx as in the original: _counter and savedCounter live in memory through an address taken in dead code (the frame is 0xa4 against the original's 0xa0: the two cannot share a slot that way), the signpost row of the invasion spawn is read directly and the event repeat blocks keep the new month in a register (kind 0.9824, delta 54: 47 mov short of the original's 951, 28 of them the this reload in front of the sort calls); the original keeps the event index, the condition index and the spawn count on the stack too; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
 
 ## Reproduce
 
@@ -260,3 +260,44 @@ barrier in front of each sort call does nothing useful here (the calls merge, de
 compile): same code at every count, or slightly worse at the large counts. Declaring single locals zeroed at
 the top (`hoistsweep.sh`) or adding a zero initialiser to one declaration (`initsweep.sh`) found nothing
 beyond what is committed.
+
+## The `this` reloads come from one shared re-sort block (2026-12-24, 81.1 -> 81.3, delta 54 -> 29; scratch `ag_events3`)
+
+The 28 missing `mov ebx, [home]` are not an allocator split in front of each call. The original has one shared
+re-sort block that the event cases jump to; c2 copies that block into every predecessor that reaches it by an
+unconditional jump, and each copy carries the reload the block's head has (`mov ebx, [home]; mov ecx, ebx;
+call`). Conditional jumps keep targeting the surviving copy. Evidence in the original: `quick_diff --targets`
+shows all 13 `jl` of the event-repeat tails landing on one instruction, the `mov ebx, [home]` of the first
+repeat site.
+
+Committed (`best_goto.cpp`): 24 of the 32 own `this->sortEventsByDate(); break;` sites are `goto sortEvents;`
+(20 single sites plus the four SET_WIN arms, which keep their field store and share one goto behind the chain).
+Unit ratio 0.9282, kind 0.9869, delta 29, 3005 of 3028 instructions, mov 930 of 951, 116 differing rows
+(was 145), 6 reloads still missing. Seven sites keep their own call; each made the row count worse when
+converted on top.
+
+Not committed (`best_break.cpp`, raw 80.7, norm 76.6): the sort call once behind the inner switch, every own
+site a plain `break;`, the 21 conditional gotos kept. Delta 21, 3027 instructions, mov 944, no reload missing,
+but 144 rows: the constants 0 and 1 keep edx / ecx from the end of the condition loop into the case heads
+(`cmp [G], edx`, `mov [G], ecx` against immediates), and SET_LOSE_AND_MESSAGE no longer merges its month tail
+into SET_WIN_AND_MESSAGE (an 11-instruction copy; nine break / goto combinations in the two
+`if (scratchUnk >= 12)` blocks give identical code). This is the natural source form and the direction to
+continue from once those two are solved.
+
+c2 side: `InsertAdditionalSplits` is called from `UpdateAffectedGlobregs` (0x10b15470) right after a colouring
+takes the last legal register of other candidates (here the event-pointer temporary taking ebp; 58 candidates
+cut, 12 regions). Sort-call blocks reference only eax/ecx/edx, so no region border falls at a call. Block +0x54
+includes live-through registers. `InsertSplitPoints` (0x10b13460) runs per candidate being coloured and gives
+the `mov ecx, [home]` inside the SET_WIN search loop, as in the original.
+
+Still open:
+
+- survivor of the repeat tail: our 12 `jl` land on the last repeat site, the original's on the first. An
+  explicit shared label (`repeatEvent:` at the first site) falls into the cross-jumped state (2378-2384);
+- frame 0xa4 against 0xa0; conditions 10 and 12; the 1 / 0 in ecx at the `tl_type` dispatch (73 differing rows
+  before the action switch).
+
+No gain: three arms around a sort call or the statement before it (tests on `valueUnk`, `_eventIndex`,
+`(int)this`: 2977-2989, no reload; on `scratchUnk`: kind 0.963); opaque `one` in the lion loop (2980, delta 52);
+named event pointer used behind the switch (2985); all conditional gotos as `break` (216 rows); all sites as
+goto (3027 instructions, 157 rows); other dead address-taking sets on this form (126-255 rows).

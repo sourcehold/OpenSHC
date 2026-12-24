@@ -978,13 +978,11 @@ namespace Map {
                                             if (this->scenarioEvents[_eventIndex].data.scenario.conditions[1].enabled
                                                 != 0) {
                                                 this->field133_0x145d8 = 1;
-                                                this->sortEventsByDate();
                                             } else if (this->scenarioEvents[_eventIndex]
                                                            .data.scenario.conditions[4]
                                                            .enabled
                                                 != 0) {
                                                 this->field133_0x145d8 = 2;
-                                                this->sortEventsByDate();
                                             } else if (this->scenarioEvents[_eventIndex]
                                                            .data.scenario.conditions[5]
                                                            .enabled
@@ -998,12 +996,10 @@ namespace Map {
                                                         .enabled
                                                     == 0) {
                                                 this->field133_0x145d8 = 1;
-                                                this->sortEventsByDate();
                                             } else {
                                                 this->field133_0x145d8 = 3;
-                                                this->sortEventsByDate();
                                             }
-                                            break;
+                                            goto sortEvents;
                                         }
                                     }
                                     goto sortEvents;
@@ -1054,23 +1050,20 @@ namespace Map {
                                             DAT_UnitsState.deselectAllUnitsOneByOne();
                                             DAT_UnitsState.queueEscapeCommand();
                                             DAT_MouseState.resetMouseCursorState();
-                                            this->sortEventsByDate();
-                                            break;
+                                            goto sortEvents;
                                         }
                                     }
                                     goto sortEvents;
                                 case SET_LION_SLEEPS:
                                     DAT_TribesState.flagTribesOfType(14);
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_LION_AWAKES:
                                     valueUnk = this->scenarioEvents[_eventIndex].data.scenario.actionData;
                                     if (!valueUnk) {
                                         valueUnk = 1;
                                     }
                                     DAT_TribesState.consumeFlaggedTribesOfType(14, valueUnk);
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_TRAVELING_FAIR:
                                     DAT_UnitsState.spawnUnit(DAT_GameSynchronyState.currentPlayerSlotID,
                                         (int)((int)(SEC_RNG.currentNumber2 % 9)),
@@ -1223,8 +1216,7 @@ namespace Map {
                                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordID
                                         = 0;
                                     DAT_GameState.playerDataArray[scratchUnk].lordUID = 0;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_CROSSBOW_AVAILABLE:
                                     DAT_GameCore.xbowProducible_logic = 1;
                                     this->sortEventsByDate();
@@ -1271,8 +1263,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_WHEAT_DISEASE:
                                     valueUnk = DAT_BuildingsState.findBuildingOfTypeForPlayer(
                                         DAT_GameSynchronyState.currentPlayerSlotID, Map::Buildings::BT_WHEATFARM);
@@ -1311,8 +1302,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_HOPS_WEEVIL:
                                     valueUnk = DAT_BuildingsState.findBuildingOfTypeForPlayer(
                                         DAT_GameSynchronyState.currentPlayerSlotID, Map::Buildings::BT_HOPFARM);
@@ -1352,8 +1342,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_APPLE_BLIGHT:
                                     valueUnk = DAT_BuildingsState.findBuildingOfTypeForPlayer(
                                         DAT_GameSynchronyState.currentPlayerSlotID, Map::Buildings::BT_APPLEFARM);
@@ -1394,8 +1383,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_TREE_FUNGUS:
                                     DAT_LandscapeState.ageFourFifthsOfGrowingTrees();
                                     /*
@@ -1428,8 +1416,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_RABBIT_EXPLOSION:
                                     valueUnk = DAT_TribesState.hasAvailableSpawnSlotForWildlifeOrMercs();
                                     if ((valueUnk)
@@ -1479,8 +1466,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_LION_ATTACK: {
                                     uint spawnY;
                                     uint spawnX;
@@ -1547,8 +1533,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 }
                                 case SET_BANDITS:
                                     callResult = DAT_GameState.hasAnySignpost();
@@ -1616,8 +1601,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_MAD_COWS:
                                     valueUnk = DAT_BuildingsState.findBuildingOfTypeForPlayer(
                                         DAT_GameSynchronyState.currentPlayerSlotID, Map::Buildings::BT_DAIRYFARM);
@@ -1661,8 +1645,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_ARCHERS:
                                     callResult = DAT_GameState.hasAnySignpost();
                                     if (callResult) {
@@ -1768,8 +1751,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_MARRIAGE:
                                     DAT_GameState.mapAndTime.isLadyEnabled = 1;
                                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -1787,8 +1769,7 @@ namespace Map {
                                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ACTION, 12),
                                         DAT_MissionAestheticsDefinedData.RandomEvent12VideoName, "Random_Events12.wav");
                                     DAT_SFXState.scheduleSFX(Audio::SFX::SEID_CHAPEL_BELL);
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_JESTER:
                                     DAT_GameState.mapAndTime.isJesterEnabled = 1;
                                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -1806,8 +1787,7 @@ namespace Map {
                                     DAT_VideoBikQueue.playEventVideoBik(
                                         DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ACTION, 13),
                                         DAT_MissionAestheticsDefinedData.RandomEvent13VideoName, "Random_Events13.wav");
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_THEFT_FROM_GRANARY:
                                     if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                             .totalFood
@@ -1853,8 +1833,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_FIRE:
                                     DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                         .eventFireCountdown = EVCD_FIRE;
@@ -1908,8 +1887,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = repeatDelay - 12;
                                     }
                                     _eventIndex--;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_MISSION_SPECIAL:
                                     if (((DAT_GameCore.gameMode_2 != Game::GM_CAMPAIGN_MISSION)
                                             && (this->scenarioEvents[_eventIndex].header.year == 1085))
@@ -1930,8 +1908,7 @@ namespace Map {
                                                 DAT_UnitsState.units[valueUnk].calculatedOwnerPlayerIndex = 6;
                                                 valueUnk = scratchUnk;
                                             } while (scratchUnk < countUnk);
-                                            this->sortEventsByDate();
-                                            break;
+                                            goto sortEvents;
                                         }
                                     }
                                     goto sortEvents;
@@ -1941,8 +1918,7 @@ namespace Map {
                                     break;
                                 case SET_AUTO_BINKS_ON:
                                     DAT_GameCore.section1076 = 0;
-                                    this->sortEventsByDate();
-                                    break;
+                                    goto sortEvents;
                                 case SET_TURN_OFF_REPEATING_INVASIONS:
                                     valueUnk = 0;
                                     if (0 < this->eventsCount) {
