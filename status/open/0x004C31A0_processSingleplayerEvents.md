@@ -243,3 +243,13 @@ share a colour; the original has 13, so there one of the two counters is in memo
 and shares a slot. No form found: `savedCounter` alone with a dead address-taking, `_counter` volatile next to
 it, `savedCounter` volatile next to `_counter`: all the cross-jumped state (2390-2394 instructions); both in
 one two-element array: 0xa4 again.
+
+### A memory-homed copy of `this` for the sort calls (2026-12-24, no gain; scratch `ag_events/sf*.cpp`, `sg*.cpp`)
+
+`MapPropertiesState* self = this;` with a dead address-taking, used only for the 33 sort calls: each call now
+loads the pointer from its home in front of the call, as the original does (14 of the 28 missing reloads
+appear), but into ecx (`mov ecx, [home]; call`), where the original loads ebx and copies it (`mov ebx, [home];
+mov ecx, ebx`), i.e. the reloaded value is the one the loop goes on with. Unit ratio 0.8922 against 0.9204,
+delta 54 both. With the field stores through `self` too: delta 50, ratio 0.8879; only the field stores:
+delta 43, ratio 0.9109. With the loop's latch test through `self` as well: lower again (0.8795). A memory
+barrier in front of each sort call does nothing useful here (the calls merge, delta 102).
