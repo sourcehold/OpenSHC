@@ -80,6 +80,8 @@ namespace UI {
                 }
                 // count is stepped as soon as the entry is taken (stepped at the end, the three loops keep a single
                 // entry pointer in memory and lose ~6 points)
+                // displayRank is declared here for the uninitialised count read below
+                int displayRank;
                 int count;
                 if (DAT_GreatestLordDefinedData.tableSortBy == 1) {
                     count = 0;
@@ -104,6 +106,10 @@ namespace UI {
                             ++count;
                         }
                     }
+                } else {
+                    // both uninitialised here: the read takes displayRank's stack slot (shared with bestTieBreaker) as
+                    // the original's uninitialised count read does; it is the same single load
+                    count = displayRank;
                 }
                 if (DAT_GreatestLordDefinedData.tableSortBy == 0) {
                     count = 0;
@@ -175,11 +181,11 @@ namespace UI {
                 // higher number as the base, so the name call builds `lea edx, [rowY + nameOffsetY]` as the original
                 int nameOffsetY = 0;
                 int rowY = y + 126;
-                for (int rank = 1; rank < 9; ++rank) {
-                    if (rank > 1) {
+                for (displayRank = 1; displayRank < 9; ++displayRank) {
+                    if (displayRank > 1) {
                         rowY += 24;
                     }
-                    int const player = ranking[rank];
+                    int const player = ranking[displayRank];
                     if (player < 1) {
                         break;
                     }
@@ -199,13 +205,13 @@ namespace UI {
                         DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0, 18,
                         0);
                     if (!playerIsDead) {
-                        // vanishing tests: keep nameOffsetY alive behind the name call; the rank test adds one stack
-                        // weight to the display rank, which then shares bestTieBreaker's slot as in the original
+                        // vanishing tests: keep nameOffsetY alive behind the name call; the displayRank test adds one
+                        // stack weight to displayRank, which then shares bestTieBreaker's slot as in the original
                         int gold;
                         if (nameOffsetY == 1234567) {
                             gold = DAT_GameState.playerDataArray[player]
                                        .currentResources[OpenSHC::Game::Resources::RT_GOLD];
-                        } else if (rank == 7654321) {
+                        } else if (displayRank == 7654321) {
                             gold = DAT_GameState.playerDataArray[player]
                                        .currentResources[OpenSHC::Game::Resources::RT_GOLD];
                         } else {

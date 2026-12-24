@@ -25865,7 +25865,7 @@ SHC_3BB0A8C1_0x004AE010 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AE070 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004AE0F0 | 99.8% | code exact in the unit compile; the display rank shares bestTieBreaker's slot (esp+0x10) as in the original through one rank test among the vanishing tests of the display loop (one stack weight more puts it in front of frameWidth when the slots are coloured); left: the uninitialised count read in front of the sort-by blocks uses the sort rank's slot (esp+0x14) where the original has bestTieBreaker's
+SHC_3BB0A8C1_0x004AE0F0 | 100.0% | Reimplemented; identical. Match-driven forms (no code): vanishing tests for stack weights; nameOffsetY set in front of rowY (lea operand order by candidate number); count's uninitialised read written as a copy from the uninitialised displayRank, so it reads displayRank's stack slot (shared with bestTieBreaker) as the original
 
 SHC_3BB0A8C1_0x004AE4F0 | 0.0% | Pending
 

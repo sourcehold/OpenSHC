@@ -5227,3 +5227,24 @@ has between `cmp` and `je` come from reads written in both arms, and a load mean
 be a head instruction during phase 1: a `_ReadWriteBarrier()` behind the interfering read makes the later reads depend
 on it. QueueCommandCallback (99.9 -> 100): `cmp [leftClickStart], ebx` (ebx = zero), then snap, orientation into ebx,
 tile Y and X, from `snap = ...; orientation = ...; _ReadWriteBarrier(); tileY = ...; tileX = ...;` in both arms.
+
+## Constants are symbols: their count orders `[local + load]` address sums
+
+`BuildAddr` (called by `AddrModes` in `dop2_PreLowerGlobalOpts`) makes the first operand of an OPADD the base of the `lea`;
+`FactCanonSort` orders the operands by key, highest first. A load through a CSE'd address temp has the key
+`0x10000 | ((id * 0x4000 + 8) & 0xffff)` with `id` the temp's front-end symbol id, so for `id % 4 == 0` the key is 0x10008,
+below any local (0x100a0 for symbol 5) and the local becomes the base; otherwise the load does. Each distinct integer
+constant is a symbol and takes an id where it first appears; dead code (`if (false)`) and named const copies take none.
+So reusing a constant (the second vanishing test with the first test's number) removes one id before that point, and two
+identical arms on a vanishing test with a fresh constant add one (they merge before allocation). MenuView_CrusadeMap_DoEveryFrame
+(99.6 -> 100): one reused constant in the skirmish loop arms, one two-arm test behind the warchest block; found by a subagent
+with `buildaddr_probe.py` / `fs2.py` (scratchpad ag_cm).
+
+## A read-only stack home can be moved into a chosen colour
+
+In `colorElemental` (c2 0x10beb760) a colour refuses an element only when the element is live at a definition of a
+member, or a member is live at a definition of the element. A home with only an uninitialised read interferes with
+nothing and joins the newest colour. To give that read another slot, write it as a copy from an (equally
+uninitialised) variable whose home already sits in the target colour: the copy is the same single load, now from that
+slot. MenuModalRenderFunction_GreatestLord (99.8 -> 100): `else { count = displayRank; }` with the display loop's rank
+declared in front of count; found by a subagent (scratchpad ag_gl).
