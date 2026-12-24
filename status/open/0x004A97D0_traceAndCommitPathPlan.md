@@ -120,3 +120,26 @@ Tried on this form, no effect (scratch `tcp3`): type of the local (int, short, c
 compare (32 combinations, same code); the offset read, the building read and `n += tileUnk` in five statement
 orders; two and three vanishing arms on the three statements in front of the direction loop with six test
 variables (to raise the 0x100 constant above `building`): all more rows.
+
+## Why `building` takes edi (2026-12-24, 72.9, source unchanged)
+
+Two facts from the compiler:
+
+- c2 substitutes a register known to be zero for a literal 0: with `if (building != 0) continue;` in front,
+  `BuildingLayer[n] != 0` and `isWalkableArea == 0` compile to `cmp word [..], reg` / `cmp [..], reg` as long
+  as `building` has a second use that keeps it in a register (variants `g1`-`g4`: literal zeros behind two or
+  three vanishing arms on `building`, same code as the committed form). So the original source may well have
+  literal zeros there.
+- `reg_scores.py --whycost building`: when `building` is served, eax carries a cost of 1 ("PREF +1 by
+  isWalkableArea": the still uncoloured `isWalkableArea` wants eax through its copy from `logic`), edi and ebp
+  cost 0, ebx is pinned by `best`. ChoosePhysReg takes the cheapest legal register in the order eax ecx edx
+  esi edi ebx ebp, so edi wins over eax by that one point. In the original eax wins, so either edi was already
+  taken there (the 0x100 constant) or `isWalkableArea` no longer charged eax.
+
+Tried against that, all worse or the same (scratch `tcp3`, `mem/tcp`):
+`isWalkableArea` with a memory home or volatile (the whole allocation turns, ratio 0.60); its definition
+through a second layer read or in two statements (same code); three and five vanishing arms on
+`isWalkableArea` or `isClimbable` around ten statements of the direction loop (to serve them before
+`building`; keys move by about 8 per reference, `isClimbable` -60 -> -48, far from `building`'s 80; 46 or
+more differing rows against 27); one shared scratch local for `building` and the height or the distance
+(c2 splits it again, same code); the wall mask through the opaque constant (same code).
