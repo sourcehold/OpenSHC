@@ -159,3 +159,13 @@ Also tried (2026-12-24): each of the 14 `isPlainTextTokenUnk = ...` stores alone
 before the stack layout). textToRender written once instead of in the five PIC position arms (after the inner
 switch: kind 0.904; in front of it or of the print: kind 0.950, 1364 instructions): the tail merges break.
 The `[esp + eax + 0x14c]` against `0x80` rows of the buffer are a symbolic-offset artefact of `-s`, not a diff.
+
+### Weight through tests in existing arms (2026-12-24)
+
+The stack weight counts references to the memory home after allocation (GreatestLord gained its display rank
+slot by one test in existing vanishing arms). Here isPlainTextTokenUnk would need +4 (19 -> 23, textToRender
+22). Its home is referenced by stores and by the `cmp [isPlain], 0` tests of the print tail (original lines
+712-796). Tests on isPlain added to or replacing the tests of the FONT line-height arms (`== n` or `> n`, two to
+four of them) give it no weight at all (colorjoin LIST: 19 each time); replacing both line-height tests costs
+currentFontLineHeight 2 (72 rows). Three to five single-statement arms (`textMemIndex += 2`) with isPlain tests:
+identical code (merged before the slot layout).
