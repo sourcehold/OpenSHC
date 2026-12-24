@@ -133,3 +133,23 @@ Left at the entry: `this` and the zero are exchanged (original `this` ebx / zero
 and with it every row of the function that names them. Candidate keys at stage 4 (`ag_events/color_k4.txt`):
 `this` -2735 (num 13, 98 refs), the constants num 1 -3266 and num 3 -3708. The stack slots differ too: the
 original has `this` at 0x1c and the zero's variable at 0x24, ours `this` at 0xc.
+
+### What the original does with `this` (read from the reccmp diff, action switch around line 976)
+
+    mov eax, [esp+0x20]          ; this from its home, for the field store
+    mov [eax+0x145d8], edi       ; field = 0, the zero lives in edi for the whole function
+    ...
+    mov ebx, eax / mov ebx, [esp+0x20]
+    mov ecx, ebx                 ; this for the call, in ebx only around the call
+    mov [eax+0x145d8], esi
+    call sortEventsByDate
+
+So in the original the zero is the whole-function candidate (edi) and `this` is not: it lives at [esp+0x20]
+and gets short pieces (eax for stores, ebx where it must survive a call; 33 reloads into ebx, 15 of them
+followed by `mov ecx, ebx`). Ours gives `this` edi for the whole function and the zero ebx. In the traces `this`
+(num 13) is deferred (SOD) in the first rounds in every state and only gets a register in a late re-split
+round; the difference is which register is still free then. Stage 4 keys here: `this` -2735, zero -3266,
+one -3708.
+
+Next: make the zero outrank `this` in that late round (fewer `this` references outside the event loop, or more
+register uses of the zero), checking with `color_probe.py` SERVE/CPRDONE lines for num 1 and num 13.
