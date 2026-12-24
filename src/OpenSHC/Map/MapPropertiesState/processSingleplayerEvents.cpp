@@ -150,7 +150,6 @@ namespace Map {
         uint y1;
         UnitTypeInt _unitType;
         BOOLEnum foundUnk;
-        int savedCounter;
         int _eventIndex;
         int _subIndex;
         int _spawnUnitCount;
@@ -250,13 +249,15 @@ namespace Map {
                         this->SEC_Section1080--;
                     }
                     if (DAT_GameState.mapAndTime.startOfDay) {
-                        // _counter has its address taken in code that is never run: it then lives in memory only,
-                        // as in the original (frame 0xa0). Declared in this block because a tail call is refused
-                        // inside the scope of such a local.
+                        // _counter and savedCounter have their address taken in code that is never run: they then live
+                        // in memory only, as in the original (frame 0xa0). Declared in this block because a tail call
+                        // is refused inside the scope of such a local.
                         int _counter;
+                        int savedCounter;
                         if (false) {
                             void keepInMemory(int* value);
                             keepInMemory(&_counter);
+                            keepInMemory(&savedCounter);
                         }
                         if (DAT_GameCore.forceCurrentPlayerWin) {
                             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState = 1;

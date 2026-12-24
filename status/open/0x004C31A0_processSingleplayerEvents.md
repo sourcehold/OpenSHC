@@ -1,11 +1,11 @@
 # processSingleplayerEvents (0x004C31A0)
 
-- Score: **76.3%**
+- Score: **81.1%**
 - Source: `src/OpenSHC/Map/MapPropertiesState/processSingleplayerEvents.cpp`
 
 ## Status line
 
-frame equal (0xa0): _counter lives in memory through an address taken in dead code, the signpost row of the invasion spawn is read directly and the event repeat blocks keep the new month in a register (kind 0.9777, delta 33); condition loop: this is in edi where the original keeps it in ebx, and the original keeps the event index, the saved counter, the condition index and the spawn count on the stack; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
+frame equal (0xa0) and this in ebx as in the original: _counter and savedCounter live in memory through an address taken in dead code, the signpost row of the invasion spawn is read directly and the event repeat blocks keep the new month in a register (kind 0.9824, delta 54: 47 mov short of the original's 951); the original keeps the event index, the condition index and the spawn count on the stack too; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
 
 ## Reproduce
 
@@ -153,3 +153,17 @@ one -3708.
 
 Next: make the zero outrank `this` in that late round (fewer `this` references outside the event loop, or more
 register uses of the zero), checking with `color_probe.py` SERVE/CPRDONE lines for num 1 and num 13.
+
+## savedCounter in memory too: `this` in ebx (2026-12-24, 76.3 -> 81.1)
+
+Trace of the 76.3 form (`ag_events/color_k4.txt`): `savedCounter` (key -560, legal ebx only) was served at the
+end of one re-split round and took ebx; the `this` piece of the condition loop (num c2, key 3651) was only
+created in the next round and found edi as its only legal register. In the M-state trace (`color_a1.txt`)
+`savedCounter` is deferred early and the `this` piece (key -596) takes ebx, which is the original.
+
+`keepInMemory(&savedCounter)` next to `_counter` gives exactly that without the cross-jumped state that
+`savedCounter` alone gave before `_counter` was in memory: unit ratio 0.8595 -> 0.9204, kind 0.9824, raw 81.1,
+2978 instructions against 3028. volatile `savedCounter` instead: cross-jumped (2394 instructions).
+`_subIndex` in memory as well (dead address or volatile): worse (ratio 0.78-0.88).
+
+Left: 47 mov short (904 of 951), 50 instructions short in total.
