@@ -1,11 +1,11 @@
 # LaunchSkirmishGame (0x00441270)
 
-- Score: **98.1%**
+- Score: **99.8%**
 - Source: `src/OpenSHC/UI/Actions/LaunchSkirmishGame.cpp`
 
 ## Status line
 
-Frame and size equal (5057 bytes, map file name buffer of 1008 bytes at the original's offset); no store is written in two arms any more. The trail type is tested through the global after it was saved, the points and the bar level are stored directly, the tile is a local and the flag height is written in both height arguments, the neutral keep's id is cleared right behind placeBuilding, and the saves, restores and settings are in the original's order. The chosen positions are an array, which puts all saved arrays and numbers in the original's stack slots. The AI number statement in three identical arms on vanishing tests of the AI entry (eax and an immediate 1 behind the two stores, as the original) and aivID set in three arms (the loop's player pointer stays on aivID). Left: the row addresses of StartGoods and StartingTroops, which are objects of their own in the original and members of RenderingDefinedData here
+Frame and size equal (5057 bytes, map file name buffer of 1008 bytes at the original's offset); no store is written in two arms any more. The trail type is tested through the global after it was saved, the points and the bar level are stored directly, the tile is a local and the flag height is written in both height arguments, the neutral keep's id is cleared right behind placeBuilding, and the saves, restores and settings are in the original's order. The chosen positions are an array, which puts all saved arrays and numbers in the original's stack slots. The AI number statement in three identical arms on vanishing tests of the AI entry (eax and an immediate 1 behind the two stores, as the original) and aivID set in three arms (the loop's player pointer stays on aivID). StartGoods and StartingTroops are globals of their own as in the original, so their row addresses stay in a lea and the gold read is in front of the copy by itself. Left: register and listing details only (structure identical)
 
 ## Reproduce
 
@@ -151,3 +151,8 @@ DAT_RenderingDefinedData MSVC folds the row's -100 / -80 into `symbol+offset` (`
 offset stays >= 0, so with objects of their own (0x006151F8, 0x00615358, as in the original) it keeps the 3-term `lea`.
 With the two as separate globals the unit compile is exact in structure (delta 0, kind 1.0, 0.9777), the gold read
 needs no arms. Ruled out: local / static base pointers, an offset cast, all 120 orders of the AI arm statements.
+
+### Globals split (2026-12-24, 98.1 -> 99.8)
+
+DAT_StartGoods / DAT_StartingTroops split out of RenderingDefinedData (own commit); the gold arms are gone.
+Unit compile 0.9777, kind 1.0, delta 0. Left: what the reccmp listing still shows (register / relocation details).
