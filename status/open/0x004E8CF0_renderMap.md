@@ -107,3 +107,53 @@ Tried for a plain form that carries the reference, without gain:
 - One variable per role (offsets, steps, IDs, flag positions; 25 groups): no gain. Only `unitID` together with `groundYOffset`
   or `entityStep` reads higher (0.969). The original keeps them in slots 0x70 and 0x50 and the unit ID in 0x14, so they are not
   one variable.
+
+## Added by later sweeps on the earlier form of this function
+
+## `this` in ebx, tile index in ebp, overlay pushes hoisted (2026-12-24, 79.1 -> 84.8; scratch `ag_rm3`)
+
+Unit numbers: ratio 0.8637 -> 0.9026, kind 0.9809 -> 0.9865, delta 16 -> 18, 3785 instructions against 3771
+(was exactly 3771), `--sbs -s` differing rows 705 -> 498. Exact compile 15680 bytes `c5a25315`;
+renderGmOverlayBuilding (`5dfd7a7d`) and updateBuildingPreviewPosition (`25742aea`) unchanged. The earlier
+best-raw file (80.1) is superseded and removed.
+
+1. **`this` ebx / tile index ebp through the column loop.** After the re-split rounds both have a piece over
+   lines 313..930 (256 blocks) with ebx as the only legal register; the tile's key was -1348 against -2084 for
+   `this`. The two mouse-ray stores (`mouseRayBuildingID = tileBuildingID; mouseRayUnitID = 0;`) in three
+   identical arms on `columnUnk` give `this` two more blocks with uses (key -1460): it is served first, takes
+   ebx, and the tile is cut and gets ebp. The reload of `this` at the column top and the homes (0x34, 0x10)
+   match too. One store in arms does nothing; the pair is needed.
+2. **`floaterYOffset += getBuildingHeightForBuildingID(...)`** (the original's `add ebp, eax`). Alone it drops
+   the offset's key from 732 to 620 and it takes ebx; three arms on `floaterID` around
+   `floaterYOffset = DAT_RenderMap_YOffset + 20` put it back in front (ebp).
+3. **Second-pass overlay calls without locals**: arguments written in both calls; the pushes are hoisted in
+   front of the branch as in the original (`push eax; push ecx; push edx; mov ecx, ebx; push esi; je`). Only
+   together with 4.
+4. Three arms on `pixelColour` around the first-site `mouseRayUnitID = 0` in the second pass (found by sweep;
+   mechanism not traced; without it 556 rows).
+5. unitID slot: three arms on `rowStartTileUnk` around `unitID = units[unitID].nextUnitOnTheSameTile`
+   (weight 14 -> 16, slot right behind the tile index as in the original).
+6. rowStartTileUnk slot: three arms on `rowStartTileUnk` around the first `wallDrawnUnk = TRUE` (weight 8 -> 9).
+
+Not built: `ag_rm3/F2.cpp`, the same with the old orientation arms replaced by a plain `int const orientation`
+(unit numbers equal, 499 rows, exact hash `b724ba96`).
+
+Still open:
+
+- edge part (lines 753-792, about 70 rows, +6 instructions): the original cuts the tile's ebp piece at line
+  748, loads `DAT_RenderMap_DrawSomeY` into ebp and reloads the tile into esi; ours keeps the tile in ebp to 801
+  and reads DrawSomeY from memory (its piece is served before the tile's but has no legal register);
+- second pass: floaterID2 on the stack (original edi, pixelColour in memory); a second copy of the colour
+  test (+6), the original shares one;
+- zero register from the arms of item 1: `xor edx, edx; cmp edi, edx` for `test edi, edi`, `cmp [G], edx`;
+- tail and third loop (about 100 rows): ebp and edi exchanged; right in the allocation where the floater
+  offset takes ebx (`a1.cpp`);
+- slots (70 rows): tileBuildingID needs weight 15 (has 13); pixelColour between innerColumn and
+  rowStartTileUnk; the third loop's tile pointer in front of row / boundUnk;
+- unit loop and entity loop register swaps.
+
+No gain (rows; this form 498): `+=` alone 776; dead address-taking of pixelColour 691; arms on only one
+mouse-ray store 749 / 762; 21 other test variables for item 1 601-675; edge draw y as a local (folded), with a
+barrier 1064, as a three-arm local 606-648; named misc value 605-612; one overlay local kept 521-523; first
+colour-test site in the original's store order 545-586; arms to raise floaterID2 598-691; arms on
+`tileBuildingID = BuildingLayer[...]` 474 but the tests stay in the code; about 1790 single-place arm variants.
