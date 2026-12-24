@@ -1,12 +1,11 @@
 # renderMap (0x004E8CF0)
 
-- Score: **80.1%**
+- Score: **95.7%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp`
-- Best raw score kept in `status/best-raw/0x004E8CF0_renderMap.cpp` (see its header and README.md there)
 
 ## Status line
 
-(counted: 79.1 since the sea arm stores the rows left next to the y offset and has its own ambient sound call through a linker alias, which gives the original's 3771 instructions and 108 calls, delta 28 -> 16, kind 0.9780 -> 0.9806; best raw form in status/best-raw) one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, plain terrain written once, the head of the second pass and its floater height as in the original; remaining, nearly all registers: this and the tile index have each other's registers from the column loop to the end of the unit loop; the entity loop keeps the draw position y in ebx where the original has the flat view flag; the second pass keeps the floater id on the stack where the original has it in edi, which moves the registers of its building part and floater loop, and has a second copy of the colour test; two swapped registers in the drag preview and cursor part; the map orientation is loaded at the top of the column loop (esi, as in the original) through three vanishing arms
+one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable, the pillar picture read once into a local behind the wall arm, both arms of the owner test draw the floater in each floater loop; nearly all that remains is registers and stack slots: the first entity loop keeps the tile in ebp where the original has the ground offset (DAT_RenderMap_YOffset), the flat view flag is in ebx as in the original; _flatView's zero in front of the flat pictures is in eax instead of esi; the view height and the unit ID have each other's stack slot; the picture part behind the entities has ecx and edx turned; four sums subtract the two offsets in the other order. The reading hangs on the number of locals in the whole function
 
 ## Reproduce
 
@@ -25,122 +24,33 @@ Everything below the next line is hand-written and kept when this file is regene
 
 <!-- notes -->
 
-## Findings
+## Open
 
-(none written yet)
+3,791 of 3,792 instructions are there, and all eight jump tables lead to the original's arms. What differs is
+registers, stack slots and the order of a few sums:
 
-## Agent pass (2026-12-22: 52.8 -> 55.9; kind 0.9031 -> 0.9207, delta 53 -> 44, calls 110 -> 108 = the original's; 32 bytes long)
+1. **First entity loop.** The original has `DAT_RenderMap_YOffset` in ebp and reloads the tile from its slot; ours has
+   the tile in ebp. In the compiler's colouring the tile is served before the y offset is split into small pieces.
+   The original's split needs one value (the crow step) to empty the candidate lists of the zoom flag, the sync
+   status and the y offset at once. In ours the flat view flag is served in front of the crow step and the three
+   are emptied one after the other. With the crow step forced to the front in the debugger the loop is right, but
+   the tile leaves ebp in the second entity loop and in the picture part behind it.
+2. The zero of `_flatView` in front of the flat pictures is in eax instead of esi.
+3. The view height and the unit ID have each other's stack slot.
+4. The picture part behind the entities has ecx and edx exchanged.
+5. Four sums subtract the two offsets in the other order.
 
-In (each one confirmed in the side-by-side listing):
+## Tried without gain
 
-- Header, now exact up to the row loop: `setMapSurfaceHeightRange` called in each arm of the zoom test; the
-  original's dead load at 0x4E8F67 (`currentMenuViewType`, replaced by `activeMenuTab` for 14 or 12, result
-  unused) as a local tested by `if (menuView == 0) {A} else {A}` (the arms merge, the test goes, the loads stay);
-  orientation offsets as in-place swaps and negations; `ptrColor` assigned then `+=` twice; the clear loops
-  indexed over `units[i]` / `buildings[i]`.
-- Row loop `for (row = renderPass; row < boundUnk; row++)` with the border test as a `break`; row width assigned
-  in both arms; `columnUnk = _zoomOffset` as the `for` initialiser in both passes.
-- One `rotateByteLeft` call reached by `goto` from the three orientation arms.
-- `short* const organism = &OrganismLayer[layerTileIndex]` with a dead address-taking (the original stores the
-  address once and reloads it).
-- `(miscDisplay & 0x80) != 0` and `(DAT_00ed3148 & L_ROCKY) != 0` for `(char)x < 0` (`jns`); marsh frame reset at
-  `>= 511` (the original is `cmp 0x1ff; jl`: the old form was off by one); image indices in locals first (no
-  `setl`); `if ((char)(rng_1 & 1) > 0) break;` in each arm; `isMainTileUnk` set in a branch; the cursor overlay
-  as one `switch` over 1-5, 1000, 1001.
+- 88 shapes of the two entity loops (for, while, do, breaks and continues).
+- The statement orders of the ballista cases, nine shapes of the flat wall arm.
+- Two separate, equal cases for the two ballistas give the original's two constants there and 0.1 points. Left out:
+  nothing else speaks for two cases.
 
-## Still open (after this pass)
+## Before an edit
 
-1. The zero: the original re-zeroes esi locally after calls and stores it to globals; ours uses immediates or
-   one long-lived zero (xor 40 / 35).
-2. `&GfxLayer[layerTileIndex]` is kept in a slot and in esi through the river arms; the original addresses
-   `[ebp*2+G]` each time. Because of it ours hoists `push 2` into seven sea arms where the original has one
-   shared `push 2; mov ecx; call`.
-3. `mapOrientation` loaded into esi at the top of every column iteration in the original.
-4. `_displayLayerLogicalValue` kept in eax across the rotate block; the constant pushed per arm there.
-5. Unit `drawY` / `drawHeight1` (0x4EA340-0x4EA402): the original keeps `(short)(char)negativeHeight` in a word
-   slot and `spriteOriginY` zero-extended in a dword slot and computes in 32 bits; the types need working out.
-6. The `renderBatchMode == 1` arm has its own `scheduleUnitForBatchedRendering` call in the original; the unit
-   loop's latch jumps back to the head test (ours copies it, four instructions); the second pass keeps the tile
-   in a slot.
-
-Tried, not kept: three `rotateByteLeft` calls with a named result; a ternary argument (branchless `sete; lea`);
-the unit loop as `do { } while` (delta 71); a `short` local in the drawY arithmetic (delta 72).
-
-In this function one early edit shifts the allocation everywhere (the height range call in both arms alone took
-the long-lived zero out of edi and removed 14 `mov`): judge local fixes in the side-by-side listing, not by
-delta alone.
-
-## Map orientation at the top of the column loop (2026-12-24, 80.0 -> 80.1; delta 32 -> 28, kind 0.9775 -> 0.9780)
-
-The original loads `mapOrientation` into esi at the top of every column iteration (`mov esi, [G]` between the
-`this` load and the tile `lea`) and uses esi in the rotate block. A plain `int const orientation = ...` at the
-top sinks to its first use (same code as before). Assigned in three identical arms on `rowStartTileUnk` in
-front of the tile index, the load stays at the top in esi. Two arms: no effect; arms on `columnUnk` or
-`rowWidth`: the load is there too but the unit ratio is lower.
-
-Left at that place: `this` is loaded into eax for the tile read and into ebp later, where the original loads
-it into ebx at the top and keeps the tile in ebp. Arms on five test variables around the tile index, the logic
-read and the logic store (scratch `rm2/as1`): all worse (unit ratio 0.83 against 0.86).
-
-## Sea arm: rows left stored next to the y offset (2026-12-24, structural: delta 28 -> 27, counted 78.8)
-
-The original stores `DAT_RenderMap_RowsLeft = 8` right behind `DAT_RenderMap_YOffset = 0`, in front of the
-plateau test, not at the end of the sea arm. Moved there: kind 0.9792, delta 27, 3774 instructions (3771),
-unit ratio 0.8602 -> 0.8612, but 78.8 in the build. The earlier source is in `status/best-raw`.
-
-Still there: ours pushes the 2 of `notifyAmbientSoundEvent(2)` in each of the seven sea arms (`push 2; jmp`),
-the original has one `push 2; mov ecx; call` behind the join (push 465 against 454).
-
-## Sea arm: its own ambient sound call (2026-12-24, structural: delta 27 -> 16, 3771 instructions, counted 79.1)
-
-The seven `push 2; jmp` came from a tail merge: ours merged the sea arm's `notifyAmbientSoundEvent(2)` tail
-with the river arm's `notifyAmbientSoundEvent(7)` tail (`mov ecx; call; mov ecx, [G]; mov edi, [G]; jmp`),
-which leaves only the push in the sea arm, and the jumps into it are threaded so every sea sub-arm pushes.
-The original's sea tail is not identical to the river's: it has `xor esi, esi` behind the reloads (the zero of
-the code behind the chain lives in esi there and is set up in each arm).
-
-With the sea call under another name (`MatchAlias::renderMap::SFXState`, `/alternatename` to the real
-function) the tails stay apart: push 458 (454), call 108 (108), 3771 instructions, kind 0.9806, delta 16, raw
-79.1. One row short of the original there: the `xor esi, esi`.
-
-Left behind the chain (source lines 541-553): the original keeps a zero in esi from each terrain arm through
-`cmp [flatView], esi`, `cmp [this+0xbc], esi` and the two zero stores; ours uses immediates and a late
-`xor eax, eax`. Three arms on each of the five zero stores there (test variables `tileBuildingID`,
-`layerTileIndex`, `columnUnk`; scratch `rm2/as2`): no structural gain.
-
-### Tried on the 79.1 form, no gain (2026-12-24, scratch `rm2`)
-
-- `this` used in the border arm through vanishing arms (so its piece would start at the column top, where the
-  original loads it into ebx): 18 variants (`as3`, `as4`), all more differing rows (687+ against 656).
-- Second-pass building overlay (lines 2158-2187): the original loads the misc display value into eax and
-  keeps the masked copy in ecx, so both call arms start with the same pushes and c2 hoists them in front of the
-  branch (`push; push; push; mov ecx, ebx; push esi; je; call A; jmp; call B`). Ours has the two registers
-  exchanged, the arms differ in one register and nothing is hoisted (4 pushes too many, and a second copy of
-  the colour test). A named value (ushort, uint, int, short) or a named masked value: same code.
-- `floaterYOffset += getBuildingHeightForBuildingID(...)` for the original's `add ebp, eax` at line 794: 18
-  instructions lost elsewhere (3753), not kept.
-- Note for sweeps: `armsweep.sh` compares with `--sbs -s`, whose ratio is on another scale (this form:
-  0.8388, 656 rows); compare its output with that baseline, not with the plain ratio 0.8626.
-
-### Register costs of `this` and the tile index (2026-12-24; `reg_scores.py --whycost layerTileIndex`, scratch `rm2/why.txt`)
-
-When the column loop's piece of `layerTileIndex` is served, ebx is its only legal register (ebp is not legal:
-candidates served earlier hold ebp inside its range, among them `positionY`, `floaterYOffset`, `overlayX`,
-`iconX`, `cursorX` and the pieces of `DAT_GmImageAddressToBeRendered` and `DAT_RenderMap_DrawSomeY`). It takes
-ebx although `this` pins ebx with 26400 there; `this` is served afterwards and is left with ebp, pinned by
-`whiteCapImage` (10400) and `innerColumn` (1600). In the original the tile has ebp from the column top to the
-end of the unit loop and is a reloaded scratch value in the floater part (where ebp is the floater y offset),
-so its piece ends earlier there. The lever to look for: what cuts the tile's piece in front of the floater
-part, so that ebp is legal for it and ebx stays free for `this`.
-
-## Symbol numbers: positionY declared at the top (2026-12-24)
-
-c2 orders sum operands, and three groups of reloads behind loops, by a hash of front-end symbol numbers (see
-the renderGmOverlayBuilding note). Scan with 0..65 dead zero-initialised locals at the top (`rmpad/`, compiled
-with the build's command line through `rmpad/exact2.py`): 5, 6, 9 or 10 give all three reload groups in the
-original's order (`ebp esi | ebx ecx esi ebp | esi edi ebp`) but turn the unit's drawY sum to
-`global, bp, [esp+0x64]`; the original has `global, [esp+0x64], bp`. `short positionY = 0;` declared at the
-top instead of `short const positionY = ...` at its assignment gives positionY the lowest number: all three
-the drawY sum is the original's at every pad count. The third reload group still needs 4, 5, 8 or 9 dead
-locals behind it (0..3: `ebp edi esi`, 6, 7: `esi ebp edi`); five are in the source. Build: 79.1 unchanged at one decimal,
-slightly better beyond it. `rmpad/sites2.py` and `rmpad/adds.py` print the four places from the object code.
+- The reading hangs on the number of locals in the whole function, because the compiler orders sums and ties by a hash
+  of the symbol number. This text reads the same with up to 2 locals more, 0.4 points less with 3 to 10, about 13
+  points less with 12 or more, and 14 points less with two fewer.
+- `flatImages` (three blocks) is a local for that reason only and says nothing about the original.
+- The second entity loop needs its `if` around the `do/while`. As a while loop the function loses 13 points.
