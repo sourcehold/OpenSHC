@@ -24393,7 +24393,7 @@ SHC_3BB0A8C1_0x004999C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00499DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00499FA0 | 97.6% | the horizontal half: the original loads y into ebx and forms the row with lea edx, [ebx + eax]; ours loads y into edx and adds half to it (one byte shorter); the other 142 instructions are the same
+SHC_3BB0A8C1_0x00499FA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049A1C0 | 100.0% | Reimplemented
 
