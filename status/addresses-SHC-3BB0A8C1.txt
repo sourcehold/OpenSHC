@@ -16871,7 +16871,7 @@ SHC_3BB0A8C1_0x0044B7D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0044B800 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0044B840 | 100.0% | Reimplemented, 95.6 since main's header sync 603369286 (identical code at 100.0 on its PR before; the loop-end compare is the next global's symbol in the original): the enemies' second counter sum is built in edx where the original has ecx, a tie that moves with the declaration count (source unchanged)
+SHC_3BB0A8C1_0x0044B840 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0044B890 | 0.0% | Pending
 

@@ -134,8 +134,9 @@ namespace Audio {
                         int maxLossesOfEnemy = 0;
                         for (int i = 1; i < 9; ++i) {
                             int summaryEnemyUnitLosses = 0;
-                            for (int j = 1; j < 10; ++j) {
-                                summaryEnemyUnitLosses += Dat_UnitValueLossesHistoryPerEnemyPlayer[i][j];
+                            // counted from 0: with j from 1 to 9 the player's sum above starts with the last counter
+                            for (int j = 0; j < 9; ++j) {
+                                summaryEnemyUnitLosses += Dat_UnitValueLossesHistoryPerEnemyPlayer[i][j + 1];
                             }
                             if (summaryEnemyUnitLosses > maxLossesOfEnemy) {
                                 maxLossesOfEnemy = summaryEnemyUnitLosses;
