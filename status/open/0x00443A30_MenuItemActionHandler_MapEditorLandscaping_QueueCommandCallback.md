@@ -54,3 +54,13 @@ best, the current form).
 
 Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
 declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).
+
+Placement of the four reads (2026-12-24, scratch folders `qc4`-`qc6`): every split of snap / orientation / Y / X
+between "in front of the test" (any order) and "in both arms", with and without the test in a BOOL local first
+(130 variants). All four in front in the order snap, orientation, Y, X gives the original's load order
+(ebp, ebx, esi, edi) and only one real row is left: `cmp [leftClickStart], 0x0` where the original has
+`cmp [..], ebx` (unit ratio 0.9134 against the current 0.9154; one byte longer). The test written into a local
+in front of the reads (`bool const click = ... != 0;`, also int / negated, before or after the snap read) puts the
+compare first but keeps the immediate. Three arms (tests on snap / tileX / tileY) around each one-line
+statement of lines 61-200 of both forms (213 variants): the immediate stays. What is missing is the zero's
+register piece reaching that compare.
