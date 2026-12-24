@@ -58,3 +58,7 @@ Identical code (0.8624, 15 rows): an explicit byte offset local (`_startTile * 2
 as `*(short*)((char*)Layer + offset)`; the same with two vanishing arms holding different spellings of the
 offset (the front end folds the test away); the CertainPathLayer store split over two or three lines (tuples
 carry the statement's line).
+
+A plain-value use through the existing vanishing tests (`_startTile * 2 > 12345678`, `_startTile + _startTile`,
+either or both tests; scratch folder `pp3`) stops the fold, but the doubled tile is then recomputed at each use
+(`lea eax, [ecx + ecx]`, 330 instructions, delta 4 -> 7) instead of being kept and spilled as in the original.
