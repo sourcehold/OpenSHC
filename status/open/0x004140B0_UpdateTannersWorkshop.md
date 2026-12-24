@@ -132,3 +132,8 @@ The front end emits `if (c) goto X;` as an inverted branch over a separate `goto
 T1 (1/3/5 and 2/4 as five `if (state == n) goto bodyN;` lines, bodies behind the chain): body135 lands right
 after the `cmp 5` test, ratio 0.7587, delta 6 - worse. Also worse: `newBlend` + `goto storeBlend` (g1-g4, 0.872
 but delta 10; the done check then follows state 0's store).
+
+Animation index read twice (2026-12-24, scratch folder `tan`): reading `animationIndex` from the building in
+the frame lookup and again in the `== 0` test (an `int` local for the lookup, X2) gives the original's index
+load (raw 0.821 -> 0.866), but state 0's `index == 0` code is then merged with state 9's and placed in front of
+the done check (kind 0.9625, delta 4 -> 14). Not taken.

@@ -57,3 +57,6 @@ with tests on building fields (loop invariant, so no extra weight: same code, or
 `workers[i]` (keeps `i` alive: the loop loses its walking pointer), the outer arm test on `workers[validCount]`;
 the accessTile statement in three arms to lower yOffset's key (tests on yOffset, n, accessibleIndex,
 buildingX/Y, validCount, unitArea): the arms are not merged back (168-174 instructions).
+
+`pressure_search.py --auto --target yOffset=ebp` (2026-12-24): 22 behaviour-preserving variants (swap, hoist,
+commute, arms, orjoin); none moves yOffset (ebx, key 106) or closestDistance (ebp, key 51); several lower kind.

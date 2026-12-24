@@ -48,3 +48,14 @@ the ratio is 0.9746 at all 64 shifts, so it is not the TU symbol count. Unchange
 locals for attackWave, the siege target, the tent counter; `j` for the copy loop counter; employeeCount declared
 (with or without a read) at the top; `int const buildingID = DAT_CurrentBuildingID;` behind the loop for the
 menu test and destroyBuilding (copy-propagated). Reading employeeCount before addUnitToNewTribe is worse (12 rows).
+
+## Enter-load order behind the copy loop (2026-12-24, scratch folder `treb2`)
+
+The last row: behind the copy loop the original reloads employeeCount before DAT_CurrentBuildingID. Both are
+enter loads of re-split pieces, issued in candidate number order: the global's piece gets 0x2a, employeeCount's
+0x3a. `color_probe.py` lists six folded cheap-def address temps (FoldTooCheapDefs; nums 0x25, 0x28, 0x29, 0x2a,
+0x2c, 0x31). Their numbers go to `_FreeGlobs` and are handed out last-freed-first to new pieces: the global's
+piece is the third new piece (0x2a), employeeCount's the tenth (a fresh number). With four or more extra
+folded temps, employeeCount's piece would get a freed number below the global's. Named references to the
+crew unit (`Unit& unit = ...units[workerID]`) or to the owner's PlayerData (the cows) add such temps but change
+the code (24 / 10 rows against 7).

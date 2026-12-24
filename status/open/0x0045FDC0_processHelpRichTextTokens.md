@@ -169,3 +169,8 @@ slot by one test in existing vanishing arms). Here isPlainTextTokenUnk would nee
 four of them) give it no weight at all (colorjoin LIST: 19 each time); replacing both line-height tests costs
 currentFontLineHeight 2 (72 rows). Three to five single-statement arms (`textMemIndex += 2`) with isPlain tests:
 identical code (merged before the slot layout).
+
+The FONT case sets `isPlainTextTokenUnk = FALSE` just before its line-height arms, so tests on it there are folded
+(hence the zero weight). In the print tail, where the flag is read from memory, three or four identical arms
+around `lineStartY = lineY; lineEndY = ...` (either of the two places, or both) with `isPlainTextTokenUnk == n`
+tests are not merged away: 1348-1360 instructions, 140-323 rows (scratch folder `ph3`).
