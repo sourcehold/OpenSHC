@@ -153,3 +153,9 @@ textToRender (`mov [esp+0x20], ebp` behind getWideCharOrWideCharPointer; origina
 Tried: three vanishing arms on isPlainTextTokenUnk around each of the seven small stores behind the switch
 (`hotspotHandled = TRUE`, `lineHasGlyphsUnk = TRUE/FALSE`, `hotspotStepCountUnk = 0`) and every pair of them:
 all worse (60-196 rows against 50).
+
+Also tried (2026-12-24): each of the 14 `isPlainTextTokenUnk = ...` stores alone in three identical arms on
+`this->helpDialogVariant` (no stack weight for the test): identical code each time (single-store arms merge
+before the stack layout). textToRender written once instead of in the five PIC position arms (after the inner
+switch: kind 0.904; in front of it or of the print: kind 0.950, 1364 instructions): the tail merges break.
+The `[esp + eax + 0x14c]` against `0x80` rows of the buffer are a symbolic-offset artefact of `-s`, not a diff.
