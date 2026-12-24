@@ -25465,7 +25465,7 @@ SHC_3BB0A8C1_0x004A96B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A9760 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A97D0 | 69.8% | curY volatile (the original keeps it in memory); the constant 1 holds edi (the wall tile count increment in both arms), the 0x100 holds its register, the prologue and the block after the inner loop are the original's; kind 0.9928, delta 3, 207 of 208 instructions. Left: in the mode 3 branch the original loads the building into eax and compares the next two values with that register (ours: three compares with 0), and which operand of the linkage byte test is loaded
+SHC_3BB0A8C1_0x004A97D0 | 72.9% | curY volatile (the original keeps it in memory); the mode 3 branch compares the next building and the walkable flag with the building local as the original does (27 differing rows, was 41; delta 3 both ways); kind 0.9879, 205 of 208 instructions. Left: the building local takes edi where the original has it in eax, so the constant 0x100 has no register (three instructions short), and which operand of the linkage byte test is loaded
 
 SHC_3BB0A8C1_0x004A98C0 | 0.0% | Pending
 

@@ -82,11 +82,12 @@ namespace Map {
                                     int const building = DAT_TileMapState.BuildingLayer[tileUnk];
                                     if (building != 0)
                                         continue;
-                                    // literal 0, not `building`: with a second use `building` is a register
-                                    // candidate that takes edi, and the constant 0x100 then has no register
-                                    if (DAT_TileMapState.BuildingLayer[n] != 0)
+                                    // compared with `building` (0 here), as the original does: `cmp word [n], ax`
+                                    // and `cmp [isWalkableArea], eax`. It takes edi where the original has it in
+                                    // eax, and the constant 0x100 then has no register (205 of 208 instructions)
+                                    if (DAT_TileMapState.BuildingLayer[n] != building)
                                         continue;
-                                    if (isWalkableArea == 0) {
+                                    if (isWalkableArea == building) {
                                         if ((DAT_TileMapState.LogicLayer[n] & LogicHelpers::L_WALL_OR_GATEHOUSE) == 0)
                                             continue;
                                     } else if ((DAT_TileMapState.LogicLayer[n] & LogicHelpers::L_WALL_OR_GATEHOUSE)
@@ -132,7 +133,7 @@ namespace Map {
                                 if (building == 0) {
                                     DAT_PathFindingState.pathWallTileCount++;
                                 } else if (DAT_BuildingDefinedData.BuildingIsGateHouseArray
-                                        [(short)DAT_BuildingsState.buildings[building].buildingType]
+                                               [(short)DAT_BuildingsState.buildings[building].buildingType]
                                     == 0) {
                                     DAT_PathFindingState.pathWallTileCount++;
                                 }

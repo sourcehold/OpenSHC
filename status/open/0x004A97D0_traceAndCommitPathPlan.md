@@ -1,11 +1,11 @@
 # traceAndCommitPathPlan (0x004A97D0)
 
-- Score: **69.8%**
+- Score: **72.9%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/traceAndCommitPathPlan.cpp`
 
 ## Status line
 
-curY volatile (the original keeps it in memory); the constant 1 holds edi (the wall tile count increment in both arms), the 0x100 holds its register, the prologue and the block after the inner loop are the original's; kind 0.9928, delta 3, 207 of 208 instructions. Left: in the mode 3 branch the original loads the building into eax and compares the next two values with that register (ours: three compares with 0), and which operand of the linkage byte test is loaded
+curY volatile (the original keeps it in memory); the mode 3 branch compares the next building and the walkable flag with the building local as the original does (27 differing rows, was 41; delta 3 both ways); kind 0.9879, 205 of 208 instructions. Left: the building local takes edi where the original has it in eax, so the constant 0x100 has no register (three instructions short), and which operand of the linkage byte test is loaded
 
 ## Reproduce
 
@@ -104,3 +104,19 @@ Which operand of the linkage test is loaded (`mov dl, [PathLinkageLayer + tile];
 the original, the flag byte in ours) does not follow the operand order in the source.
 
 Needed: `building` in eax (a later round) with 0x100 served edi before it.
+
+## Mode 3 compared with the building local (2026-12-24, 69.8 -> 72.9)
+
+`BuildingLayer[n] != building` and `isWalkableArea == building` (the original's `cmp word [n*2+G], ax` and
+`cmp [esp+N], eax` behind `test eax, eax`): raw 72.9, 27 differing rows against 41, the dir / n registers are
+the original's. Delta stays 3 (now `mov 54/52, jmp 6/5`, before `cmp, movsx, test`), kind 0.9928 -> 0.9879,
+205 instructions against 207 of 208: `building` takes edi and the constant 0x100 is an immediate again.
+Taken for the rows and the raw score at equal delta.
+
+The original has `building` in eax, loaded behind the direction offset read
+(`mov edx, [eax*4+G]; movsx eax, [esi*2+G]; add edx, esi`); ours loads it into edi in front of the `lea`.
+
+Tried on this form, no effect (scratch `tcp3`): type of the local (int, short, const or not), casts on either
+compare (32 combinations, same code); the offset read, the building read and `n += tileUnk` in five statement
+orders; two and three vanishing arms on the three statements in front of the direction loop with six test
+variables (to raise the 0x100 constant above `building`): all more rows.
