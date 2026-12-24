@@ -449,7 +449,6 @@
 #include "OpenSHC/Globals/MSVC_SecurityCookie_Inverse.hpp"
 #include "OpenSHC/Globals/PTR_005b7968.hpp"
 #include "OpenSHC/Globals/PTR_005b7970.hpp"
-#include "OpenSHC/Globals/PTR_005c2a68.hpp"
 #include "OpenSHC/Globals/PTR_00ab5718.hpp"
 #include "OpenSHC/Globals/PTR_00ab8e10.hpp"
 #include "OpenSHC/Globals/PTR_00ab9168.hpp"
@@ -524,7 +523,6 @@ _GUID GUID_NULL = { 0x00000000, 0x0000, 0x0000, { 0x00, 0x00, 0x00, 0x00, 0x00, 
 // header static that each of the original's translation units holds in front of its own data.
 pointer PTR_005b7968 = (pointer) "bad allocation";
 pointer PTR_005b7970 = (pointer) "bad allocation";
-pointer PTR_005c2a68 = (pointer) "bad allocation";
 OpenSHC::Game::Resources::ResourceTypeInt DAT_StockpileMenuResourceTypes[8] = { 2, 3, 4, 6, 7, 9, 14, 16 };
 int DAT_StockpileMenuResourceIcons[8] = { 46, 48, 50, 54, 58, 60, 70, 74 };
 OpenSHC::UI::Position DAT_StockpileIconsPositionNudges[8]

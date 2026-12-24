@@ -40,6 +40,7 @@
 
 #include "OpenSHC/Globals/DAT_00b960dc.hpp"
 #include "OpenSHC/Globals/DAT_00b960f8.hpp"
+#include "OpenSHC/Globals/DAT_AIAdvantageArray.hpp"
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_AIVPlacementFit.hpp"
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
@@ -48,12 +49,16 @@
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
+#include "OpenSHC/Globals/DAT_HumanAdvantageArray.hpp"
 #include "OpenSHC/Globals/DAT_MapDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_MenuTextInputState.hpp"
 #include "OpenSHC/Globals/DAT_MissionDefinedData.hpp"
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
 #include "OpenSHC/Globals/DAT_SoundSystemState.hpp"
+#include "OpenSHC/Globals/DAT_StartGold.hpp"
+#include "OpenSHC/Globals/DAT_StartGoods.hpp"
+#include "OpenSHC/Globals/DAT_StartingTroops.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
 #include "OpenSHC/Globals/DAT_UIDragDropDefinedData.hpp"
@@ -82,8 +87,6 @@ namespace UI {
 
         char mapFileName[1008];
         SEC_SkirmishLobbySetupStructure.commitSkirmishSettings();
-        // One counter for every player loop of the function, as in the original (esi throughout). In the keep
-        // loop it then outranks the loop's player pointer for esi, and the pointer and y get ebx and edi.
         int playerID = 1;
         Game::Skirmish::SkirmishLobbySetupStructure lobbySetup;
         memcpy(&lobbySetup, &SEC_SkirmishLobbySetupStructure, sizeof(lobbySetup));
@@ -267,7 +270,8 @@ namespace UI {
                 }
             }
         }
-        // swap the remaining players into their chosen positions, one step per pass
+        // swap the remaining players into their chosen positions: the first pass does it all, the other seven find
+        // nothing left to do
         for (int pass = 0; pass < 8; ++pass) {
             for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
                 if ((DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
@@ -347,7 +351,7 @@ namespace UI {
             }
         }
 
-        // with mapU4Int0 set (meaning unknown) the first empty slot gets a keep and a flag on position 5's site
+        // on a King of the Hill map (mapU4Int0) the first empty slot gets a keep and a flag on position 5's site
         if (DAT_GameCore.mapU4Int0 != 0) {
             for (playerID = 1; playerID < countof(DAT_GameState.mapAndTime.playerTeams); ++playerID) {
                 if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
@@ -369,18 +373,11 @@ namespace UI {
             }
         }
 
-        int const startGold = DAT_RenderingDefinedData.StartGold[DAT_GameSynchronyState.skirmishGameIntensityType - 1];
         memcpy(DAT_GameState.mapAndTime.startGoods,
-            &DAT_RenderingDefinedData.StartGoods[DAT_GameSynchronyState.skirmishGameIntensityType - 1],
+            &DAT_StartGoods[DAT_GameSynchronyState.skirmishGameIntensityType - 1],
             sizeof(DAT_GameState.mapAndTime.startGoods));
-        // Match-driven: two tests that fall away (three identical arms) keep the gold read in front of the copy
-        if (startGold > 12345678) {
-            DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD] = startGold;
-        } else if (startGold > 87654321) {
-            DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD] = startGold;
-        } else {
-            DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD] = startGold;
-        }
+        DAT_GameState.mapAndTime.startGoods[Game::Resources::RT_GOLD]
+            = DAT_StartGold[DAT_GameSynchronyState.skirmishGameIntensityType - 1];
         for (int i = 0; i < countof(DAT_GameState.mapAndTime.euroRecruitable); ++i) {
             DAT_GameState.mapAndTime.euroRecruitable[i] = 1;
             DAT_GameState.mapAndTime.mercRecruitable[i] = 1;
@@ -390,8 +387,7 @@ namespace UI {
             int troopSet;
             if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                 int const lordType = DAT_GameSynchronyState.getLordTypeForPlayer(playerID);
-                advantage = DAT_RenderingDefinedData
-                                .HumanAdvantageArray[DAT_GameSynchronyState.skirmishCurrentAdvantageBalance];
+                advantage = DAT_HumanAdvantageArray[DAT_GameSynchronyState.skirmishCurrentAdvantageBalance];
                 if (lordType == 1) {
                     troopSet = 19;
                 } else {
@@ -399,16 +395,14 @@ namespace UI {
                 }
             } else if (DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
                 troopSet = DAT_GameState.playerDataArray[playerID].aiType - 1;
-                advantage
-                    = DAT_RenderingDefinedData.AIAdvantageArray[DAT_GameSynchronyState.skirmishCurrentAdvantageBalance];
+                advantage = DAT_AIAdvantageArray[DAT_GameSynchronyState.skirmishCurrentAdvantageBalance];
             } else {
                 troopSet = 0;
             }
             for (int i = 0; i < countof(DAT_GameState.mapAndTime.startingTroops[0]); ++i) {
                 DAT_GameState.mapAndTime.startingTroops[playerID - 1][i]
-                    = DAT_RenderingDefinedData
-                          .StartingTroops[troopSet][DAT_GameSynchronyState.skirmishGameIntensityType - 1][i]
-                    * advantage / 100;
+                    = DAT_StartingTroops[troopSet][DAT_GameSynchronyState.skirmishGameIntensityType - 1][i] * advantage
+                    / 100;
             }
         }
         DAT_GameState.mapAndTime.startingPopularity = DAT_GameSynchronyState.skirmishDefaultPopularity * 10;
@@ -447,10 +441,10 @@ namespace UI {
         for (int resource = 0; resource < countof(DAT_GameState.mapAndTime.buyAndSalesPriceArray); ++resource) {
             DAT_GameState.mapAndTime.copyOfBuyAndSalesPrice[resource].buyPrice
                 = DAT_GameState.mapAndTime.buyAndSalesPriceArray[resource].buyPrice
-                = DAT_RenderingDefinedData.BuyPricePerResource[resource];
+                = DAT_RenderingDefinedData2.BuyPricePerResource[resource];
             DAT_GameState.mapAndTime.copyOfBuyAndSalesPrice[resource].salesPrice
                 = DAT_GameState.mapAndTime.buyAndSalesPriceArray[resource].salesPrice
-                = DAT_RenderingDefinedData.SalesPricePerResource[resource];
+                = DAT_RenderingDefinedData2.SalesPricePerResource[resource];
             DAT_GameState.mapAndTime.isResourceTradeable[resource] = 1;
             DAT_GameState.mapAndTime.unknownResouceFlagArray1[resource] = 0;
             DAT_GameState.mapAndTime.unknownResourceFlagArray2[resource] = 0;
@@ -525,7 +519,7 @@ namespace UI {
         DAT_GameState.mapAndTime.skirmishExtremeMode = DAT_GameSynchronyState.skirmishExtremeMode;
         DAT_GameState.mapAndTime.skirmishExtremeMode2 = DAT_GameSynchronyState.skirmishExtremeMode2;
         DAT_GameState.mapAndTime.skirmishNoRushTicks
-            = DAT_RenderingDefinedData.NoRushTicks[DAT_GameSynchronyState.skirmishNoRushSetting];
+            = DAT_RenderingDefinedData2.NoRushTicks[DAT_GameSynchronyState.skirmishNoRushSetting];
         DAT_GameState.mapAndTime.skirmishNoRushTicksLeft = DAT_GameState.mapAndTime.skirmishNoRushTicks;
         DAT_GameState.mapAndTime.countUpTo201 = 0;
         DAT_MenuTextInputState.clearPreviousModalDialogs();

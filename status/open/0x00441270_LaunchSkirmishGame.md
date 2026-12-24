@@ -1,11 +1,11 @@
 # LaunchSkirmishGame (0x00441270)
 
-- Score: **97.1%**
+- Score: **98.6%**
 - Source: `src/OpenSHC/UI/Actions/LaunchSkirmishGame.cpp`
 
 ## Status line
 
-Frame and size equal (5057 bytes, map file name buffer of 1008 bytes at the original's offset); no store is written in two arms any more. The trail type is tested through the global after it was saved, the points and the bar level are stored directly, the tile is a local and the flag height is written in both height arguments, the neutral keep's id is cleared right behind placeBuilding, and the saves, restores and settings are in the original's order. The chosen positions are an array, which puts all saved arrays and numbers in the original's stack slots. Left: 1 added as a register to the AI number (original: as an immediate) and the scratch register rotation behind it, and the row addresses of StartGoods and StartingTroops, which are objects of their own in the original and members of RenderingDefinedData here
+Frame and size equal (5057 bytes, map file name buffer of 1008 bytes at the original's offset); no store is written in two arms any more. The trail type is tested through the global after it was saved, the points and the bar level are stored directly, the tile is a local and the flag height is written in both height arguments, the neutral keep's id is cleared right behind placeBuilding, and the saves, restores and settings are in the original's order. The chosen positions are an array, which puts all saved arrays and numbers in the original's stack slots. The start goods, start gold and starting troops tables are globals of their own, as in the original. Left: 1 added as a register to the AI number (original: as an immediate) and the scratch register rotation behind it; both are the original's when the compiler sees GetPlayerPosition in the same unit
 
 ## Reproduce
 

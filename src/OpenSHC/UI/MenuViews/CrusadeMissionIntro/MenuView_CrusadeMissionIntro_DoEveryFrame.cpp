@@ -29,6 +29,7 @@
 #include "OpenSHC/Globals/DAT_MissionDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
 #include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
@@ -157,16 +158,16 @@ namespace UI {
                 multiplier = 3;
             }
             DAT_TextManagerObject.renderNumberWithShadow(
-                DAT_RenderingDefinedData.field_0x53bb4[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
-                                                           + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
+                DAT_RenderingDefinedData2.field_0x8[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
+                                                        + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
                         * 2
                     + 12]
                     * multiplier,
                 DAT_WindowAndDirectDraw.mainMenuBorderWidth + 280, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100,
                 OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, FALSE, 0);
             DAT_TextManagerObject.renderNumberWithShadow(
-                DAT_RenderingDefinedData.field_0x53bb4[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
-                                                           + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
+                DAT_RenderingDefinedData2.field_0x8[(DAT_GameSynchronyState.skirmishCurrentAdvantageBalance
+                                                        + DAT_GameSynchronyState.skirmishGameIntensityType * 5)
                         * 2
                     + 13]
                     * multiplier,
