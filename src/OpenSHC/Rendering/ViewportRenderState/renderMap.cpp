@@ -355,6 +355,7 @@ namespace Rendering {
                                 INT_00ed314c = randomUnk & 0xf;
                                 INT_00ed315c = randomUnk & 0x7f;
                                 DAT_RenderMap_YOffset = 0;
+                                DAT_RenderMap_RowsLeft = 8;
                                 if ((DAT_TileMapState.Logic2Layer[layerTileIndex] & Map::LogicHelpers::L2_PLATEAU_HIGH)
                                     != 0) {
                                     INT_00ed3154 = (DAT_TileMapState.MiscDisplayLayer[layerTileIndex]
@@ -423,7 +424,6 @@ namespace Rendering {
                                         }
                                     }
                                 }
-                                DAT_RenderMap_RowsLeft = 8;
                                 DAT_SFXState.notifyAmbientSoundEvent(2);
                             } else if ((DAT_00ed3148 & Map::LogicHelpers::L_RIVER) != 0) {
                                 DAT_RenderMap_YOffset

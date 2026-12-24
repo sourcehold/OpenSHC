@@ -2,10 +2,11 @@
 
 - Score: **80.1%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp`
+- Best raw score kept in `status/best-raw/0x004E8CF0_renderMap.cpp` (see its header and README.md there)
 
 ## Status line
 
-one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, plain terrain written once, the head of the second pass and its floater height as in the original; remaining, nearly all registers: this and the tile index have each other's registers from the column loop to the end of the unit loop; the entity loop keeps the draw position y in ebx where the original has the flat view flag; the second pass keeps the floater id on the stack where the original has it in edi, which moves the registers of its building part and floater loop, and has a second copy of the colour test; two swapped registers in the drag preview and cursor part; the map orientation is loaded at the top of the column loop (esi, as in the original) through three vanishing arms
+(counted: 78.8 since the sea arm stores the rows left next to the y offset as the original does, which gives delta 28 -> 27, kind 0.9780 -> 0.9792 and 3774 of 3771 instructions; best raw form in status/best-raw) one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, plain terrain written once, the head of the second pass and its floater height as in the original; remaining, nearly all registers: this and the tile index have each other's registers from the column loop to the end of the unit loop; the entity loop keeps the draw position y in ebx where the original has the flat view flag; the second pass keeps the floater id on the stack where the original has it in edi, which moves the registers of its building part and floater loop, and has a second copy of the colour test; two swapped registers in the drag preview and cursor part; the map orientation is loaded at the top of the column loop (esi, as in the original) through three vanishing arms
 
 ## Reproduce
 
@@ -80,3 +81,12 @@ front of the tile index, the load stays at the top in esi. Two arms: no effect; 
 Left at that place: `this` is loaded into eax for the tile read and into ebp later, where the original loads
 it into ebx at the top and keeps the tile in ebp. Arms on five test variables around the tile index, the logic
 read and the logic store (scratch `rm2/as1`): all worse (unit ratio 0.83 against 0.86).
+
+## Sea arm: rows left stored next to the y offset (2026-12-24, structural: delta 28 -> 27, counted 78.8)
+
+The original stores `DAT_RenderMap_RowsLeft = 8` right behind `DAT_RenderMap_YOffset = 0`, in front of the
+plateau test, not at the end of the sea arm. Moved there: kind 0.9792, delta 27, 3774 instructions (3771),
+unit ratio 0.8602 -> 0.8612, but 78.8 in the build. The earlier source is in `status/best-raw`.
+
+Still there: ours pushes the 2 of `notifyAmbientSoundEvent(2)` in each of the seven sea arms (`push 2; jmp`),
+the original has one `push 2; mov ecx; call` behind the join (push 465 against 454).
