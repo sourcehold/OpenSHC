@@ -201,3 +201,17 @@ always disturbs register colouring (colorGreen spilled). Unit compile `--sbs -s`
 Left: index in ebp (original ebx) and the load order in the volatile print arms; the NEWPARAGRAPH debug part uses the
 zero register in the original (`mov [isPlain], ebp`, `cmp cx, bp`); small order differences at original rows 86, 157,
 1237, 1325.
+
+### Zero register in the NEWPARAGRAPH debug part (2026-12-24, subagent, scratch folder `ag_ph2`, no gain)
+
+color_probe `--uses --uses-stage 8` per re-split round: one piece of the zero constant covers lines 494-554 until about
+round 16; around round 17 c2 cuts it into [494..548] (later ebp, key -42, benefit c40 = 2) and [553-554], the debug part,
+which holds only its reload, the isPlain store and the wcscpy index start: benefit 0 (key 2), no register, so its uses
+become immediates and `test`. The original keeps 553-554 in the ebp piece or gives it benefit >= 1; split_probe.py never
+prints the debug block, so the cut's reason is not seen yet. Index in ebp, not ebx: the index locals may take only
+ebx/ebp, and ebx carries 39500 cost from the byte uses of 0 and 1 in the SOUND flag code (register-only).
+Ruled out: charColor/isPlain order, an inverted test with break, NEWPARAGRAPH's own textToRender store (identical or
+slots worse), the debug part copied into both arms of useAlternateHelpTab (unmerged, delta 15), three vanishing arms around
+each NEWPARAGRAPH statement on lineY / tokenStartIndex / currentFontLineHeight / leftPosition (104 variants), and for the
+volatile arm load order a buffer local, barrier forms, textMemIndex read directly (all break tail merges). Rows 86/157:
+the constant 1 is reloaded into ecx on each edge in the original, in the join block in ours.
