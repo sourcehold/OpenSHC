@@ -1959,6 +1959,8 @@ OpenSHC::Map::TileMapState::updateSeaMacroTiles
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Units::TribesState::findRecentOrSignpostSpawnLocation
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::TribesState::giveTribeAnInstruction
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Units::TribesState::hasAvailableSpawnSlotForWildlifeOrMercs
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Units::TribesState::isTribePathToDestinationClear

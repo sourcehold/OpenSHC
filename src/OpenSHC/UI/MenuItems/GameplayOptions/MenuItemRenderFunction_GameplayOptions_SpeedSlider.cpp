@@ -7,9 +7,6 @@
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 
-// not used: one more enum in this file keeps the thumb's registers (without it: quick_diff 0.9535 -> 0.9070)
-#include "OpenSHC/UI/Enums/MenuItemRenderFunctionType.hpp"
-
 #include "OpenSHC/Globals/AlphaAndButtonSurfaceObj.hpp"
 #include "OpenSHC/Globals/COL_DARK_LIME.hpp"
 #include "OpenSHC/Globals/COL_GREYISH_YELLOW.hpp"

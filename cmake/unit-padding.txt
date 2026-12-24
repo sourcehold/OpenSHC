@@ -18,3 +18,6 @@ src/OpenSHC/Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp 12
 src/OpenSHC/UI/MenuItems/InGameMenu/HandleWallTerrainMouseDrag.cpp 113
 src/OpenSHC/Map/Buildings/UpdateStockpile.cpp 16
 src/OpenSHC/Synchrony/GameSynchronyState/setDPlaySessionNameValue.cpp 56
+src/OpenSHC/UI/MenuItems/GameplayOptions/MenuItemRenderFunction_GameplayOptions_SpeedSlider.cpp 45
+src/OpenSHC/UI/MenuItems/SoundOptions/MenuItemRenderFunction_SoundOptions_VolumeSlider.cpp 35
+src/OpenSHC/UI/MenuItems/UnusedChooseAvailableKeeps/MenuItemActionHandler_UnusedChooseAvailableKeeps_Main.cpp 32
