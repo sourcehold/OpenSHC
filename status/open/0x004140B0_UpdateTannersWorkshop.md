@@ -147,3 +147,6 @@ branches (line 167 in four places) and body135 still lands in front of the done 
 0.8209 / 0.9652).
 
 Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): best raw behind state 10's frame (0.8560, 378 instructions) at delta 8 and kind 0.9573 (now 4 / 0.9652); not taken.
+
+State 0 index test as a fresh field read (scratch folder `tan10`): with a barrier in front (short or int index) or
+without, state 0's tail is again merged with state 9's (delta 13-14, kind 0.935-0.957 against 4 / 0.9652).
