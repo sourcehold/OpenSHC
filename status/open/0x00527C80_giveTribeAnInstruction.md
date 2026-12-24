@@ -1,11 +1,11 @@
 # giveTribeAnInstruction (0x00527C80)
 
-- Score: **69.7%**
+- Score: **70.1%**
 - Source: `src/OpenSHC/Map/Units/TribesState/giveTribeAnInstruction.cpp`
 
 ## Status line
 
-frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep
+frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep; _destY2 in memory through a dead address-taking
 
 ## Reproduce
 
@@ -64,3 +64,10 @@ copies do not merge while the tribe pointer sits in different registers; retry o
 Still open: the second loop of arm 2 (0x5285a7 to 0x5285f2) re-reads unit type and state and uses zero
 immediates; `cmp cx, cx` at 0x52996e; constants 0 / 1 in registers in the first wall loop; the tower range at
 line 1050 is a switch (`add eax, -0x4a`); disband computes its pointer after the add and leaves it dead.
+
+## Memory-home scan (2026-12-24, 69.7 -> 70.1; delta 31 -> 30)
+
+Every one of the 253 plain locals with its address taken in dead code (scratch `memscan.sh`, `mem/gti`): two
+change anything. `_destY2`: delta 30, kind 0.9549, raw 70.1 (applied). `_siegeCrewIndex`: delta 30, kind
+0.9540, raw 69.8. Both together: raw 70.3 but delta 31 and kind 0.9533, so not taken (structure first).
+The symbol count has no effect on this function (all 64 shifts give the same code).

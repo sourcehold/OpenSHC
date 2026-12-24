@@ -145,6 +145,11 @@ namespace Map {
             int _pathTileY;
             int _destY1;
             int _destY2;
+            // dead address-taking: _destY2 keeps a memory home (delta 31 -> 30, measured)
+            if (false) {
+                void keepInMemory(void* value);
+                keepInMemory(&_destY2);
+            }
             int _destY3;
             int _destY4;
             uint unitOrTileUnk;
