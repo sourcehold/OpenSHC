@@ -18,4 +18,17 @@ namespace OpenSHC {
 using OpenSHC::Game::RenderingDefinedData;
 
 extern RenderingDefinedData DAT_RenderingDefinedData;
+
+// Objects of their own in the original inside the range typed as DAT_RenderingDefinedData (padding there): as
+// members the row offset `- 1` of an index folds into the member offset, as objects of their own it stays in a lea
+
+// GLOBAL: STRONGHOLDCRUSADER 0x006151F8
+// OpenSHC::DAT_StartGoods
+
+extern OpenSHC::Game::Skirmish::StartingResourceStructureInt DAT_StartGoods[3];
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00615358
+// OpenSHC::DAT_StartingTroops
+
+extern int DAT_StartingTroops[20][3][20];
 } // namespace OpenSHC

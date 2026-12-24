@@ -150,11 +150,13 @@ namespace Game {
         undefined1 padding_0x52634[100]; // 0x00052634 length: 100
         BGR24 ColorArray[9]; // 0x00052698 length: 36
         undefined1 padding_0x526bc[208]; // 0x000526BC length: 208
-        StartingResourceStructureInt StartGoods[3]; // 0x0005278C length: 300
+        // DAT_StartGoods, an object of its own in the original (0x006151F8)
+        undefined1 padding_0x5278c[300]; // 0x0005278C length: 300
         int HumanAdvantageArray[6]; // 0x000528B8 length: 24
         int AIAdvantageArray[6]; // 0x000528D0 length: 24
         undefined1 padding_0x528e8[4]; // 0x000528E8 length: 4
-        int StartingTroops[20][3][20]; // 0x000528EC length: 4800
+        // DAT_StartingTroops, an object of its own in the original (0x00615358)
+        undefined1 padding_0x528ec[4800]; // 0x000528EC length: 4800
         undefined1 padding_0x53bac[8]; // 0x00053BAC length: 8
         int field_0x53bb4[24]; // 0x00053BB4 length: 96
         int StartGoldPerFairnessLevel[3][5][2]; // 0x00053C14 length: 120

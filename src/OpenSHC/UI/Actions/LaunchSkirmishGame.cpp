@@ -390,7 +390,7 @@ namespace UI {
 
         int const startGold = DAT_RenderingDefinedData.StartGold[DAT_GameSynchronyState.skirmishGameIntensityType - 1];
         memcpy(DAT_GameState.mapAndTime.startGoods,
-            &DAT_RenderingDefinedData.StartGoods[DAT_GameSynchronyState.skirmishGameIntensityType - 1],
+            &DAT_StartGoods[DAT_GameSynchronyState.skirmishGameIntensityType - 1],
             sizeof(DAT_GameState.mapAndTime.startGoods));
         // Match-driven: two tests that fall away (three identical arms) keep the gold read in front of the copy
         if (startGold > 12345678) {
@@ -425,8 +425,7 @@ namespace UI {
             }
             for (int i = 0; i < countof(DAT_GameState.mapAndTime.startingTroops[0]); ++i) {
                 DAT_GameState.mapAndTime.startingTroops[playerID - 1][i]
-                    = DAT_RenderingDefinedData
-                          .StartingTroops[troopSet][DAT_GameSynchronyState.skirmishGameIntensityType - 1][i]
+                    = DAT_StartingTroops[troopSet][DAT_GameSynchronyState.skirmishGameIntensityType - 1][i]
                     * advantage / 100;
             }
         }
