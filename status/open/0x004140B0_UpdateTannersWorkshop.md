@@ -116,3 +116,19 @@ arm and a final `else`), the blend code at the very end of the function with `go
 the two index locals at function scope instead of block scope. The text order is normalised away, so what puts
 the bodies in front of `mov edi, 1` in the original is in its flow graph, not its layout. Worse: states 6, 8, 10
 written plainly with their own `animationDone = TRUE` / blend store (delta 12).
+
+### The pass that moves them (2026-12-24, read from c2.dll)
+
+`dop2_InitialOptsAndSetup` calls `FgDFOReorderLoopRecog` -> `FgThreadDFOAndFreeDeadCode` (`GrInitDFOWalk`) +
+`FgChangeNextToDFOEx`: the blocks are laid out in reverse postorder of a depth-first walk that visits each block's
+successors in list order, and the list is [branch target, fall-through] as the front end built it (see `succs=`
+in the `prelower` dump: an `||` test `je body` lists the body first, the last test, built as `jne next`, lists the
+next test first). So `cmp 1; je body135` dives into body135 first, body135 finishes first and lands last, just in
+front of the done check; body24 next; then the state 6..10 chain with `doneWithBlend` / `blend`. That is exactly
+our `prelower` order. The original needs `doneWithBlend` / `blend` to finish before body135 in this walk.
+
+The front end emits `if (c) goto X;` as an inverted branch over a separate `goto X` block (`initial` dump: line
+127 `L29 = OPBRANCH; L56 = OPGOTO; doneWithBlend = OPGOTO`), so that form visits the fall-through first.
+T1 (1/3/5 and 2/4 as five `if (state == n) goto bodyN;` lines, bodies behind the chain): body135 lands right
+after the `cmp 5` test, ratio 0.7587, delta 6 - worse. Also worse: `newBlend` + `goto storeBlend` (g1-g4, 0.872
+but delta 10; the done check then follows state 0's store).
