@@ -91,3 +91,7 @@ that global in front of top's definition (lines 53-92) do not lower its number (
 flip other `lea`s instead (6 rows). top written inline (a CSE temporary) changes everything (1160 instructions).
 Block 2 (`[c59(left) + t1860 + 10]`, a load temporary second) does not follow the number rule (line 115 has the
 same form with the temporary first); the five spellings of `[progress][0] + 10 + left` give identical code.
+
+Block 1 spellings (scratch folder `cm10`): `+ (top - 26)` gives identical code (still `[ecx + edi - 0x1a]`); a copy
+`int const markerTop = top;` in front of the marker calls (a later candidate number for the top side) changes the
+code (0.9876); the whole y sum in a local changes it more (0.9433, 1127 instructions).
