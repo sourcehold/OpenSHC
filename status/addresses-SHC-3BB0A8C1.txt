@@ -24393,7 +24393,7 @@ SHC_3BB0A8C1_0x004999C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00499DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00499FA0 | 97.6% | y is kept alive past the row sum by two vanishing tests, the first of them byte-sized, which limits y to a byte register (ebx, as in the original) and forms the row with lea in its own register as in the original; three identical arms on blocked around the first linkage clear restore the original's registers in the height compare; a _ReadWriteBarrier() behind the second tile keeps that tile a value of its own (lea before its loads, as in the original); the second translation-row lookup is written half + y so it is not CSE'd with row; left: the second row load goes into eax (original edx, with the blocked copy after it)
+SHC_3BB0A8C1_0x00499FA0 | 100.0% | Reimplemented; identical. Match-driven forms (no code): vanishing tests keep y alive past the row sum, the first byte-sized so y takes ebx; three identical arms on blocked around the first linkage clear; the second tile sum is written out in the height read and again for tile, so it is a CSE of its own and the row load keeps its own register
 
 SHC_3BB0A8C1_0x0049A1C0 | 100.0% | Reimplemented
 
