@@ -1,11 +1,11 @@
 # renderMap (0x004E8CF0)
 
-- Score: **80.0%**
+- Score: **80.1%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp`
 
 ## Status line
 
-one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, plain terrain written once, the head of the second pass and its floater height as in the original; remaining, nearly all registers: this and the tile index have each other's registers from the column loop to the end of the unit loop; the entity loop keeps the draw position y in ebx where the original has the flat view flag; the second pass keeps the floater id on the stack where the original has it in edi, which moves the registers of its building part and floater loop, and has a second copy of the colour test; two swapped registers in the drag preview and cursor part
+one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, plain terrain written once, the head of the second pass and its floater height as in the original; remaining, nearly all registers: this and the tile index have each other's registers from the column loop to the end of the unit loop; the entity loop keeps the draw position y in ebx where the original has the flat view flag; the second pass keeps the floater id on the stack where the original has it in edi, which moves the registers of its building part and floater loop, and has a second copy of the colour test; two swapped registers in the drag preview and cursor part; the map orientation is loaded at the top of the column loop (esi, as in the original) through three vanishing arms
 
 ## Reproduce
 
@@ -68,3 +68,15 @@ the unit loop as `do { } while` (delta 71); a `short` local in the drawY arithme
 In this function one early edit shifts the allocation everywhere (the height range call in both arms alone took
 the long-lived zero out of edi and removed 14 `mov`): judge local fixes in the side-by-side listing, not by
 delta alone.
+
+## Map orientation at the top of the column loop (2026-12-24, 80.0 -> 80.1; delta 32 -> 28, kind 0.9775 -> 0.9780)
+
+The original loads `mapOrientation` into esi at the top of every column iteration (`mov esi, [G]` between the
+`this` load and the tile `lea`) and uses esi in the rotate block. A plain `int const orientation = ...` at the
+top sinks to its first use (same code as before). Assigned in three identical arms on `rowStartTileUnk` in
+front of the tile index, the load stays at the top in esi. Two arms: no effect; arms on `columnUnk` or
+`rowWidth`: the load is there too but the unit ratio is lower.
+
+Left at that place: `this` is loaded into eax for the tile read and into ebp later, where the original loads
+it into ebx at the top and keeps the tile in ebp. Arms on five test variables around the tile index, the logic
+read and the logic store (scratch `rm2/as1`): all worse (unit ratio 0.83 against 0.86).

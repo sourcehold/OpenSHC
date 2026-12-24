@@ -276,6 +276,16 @@ namespace Rendering {
             BOOLEnum innerColumn;
             int columnUnk;
             for (columnUnk = _zoomOffset; columnUnk < rowWidth; ++columnUnk) {
+                // the original loads the map orientation into esi at the top of every column; the three
+                // identical arms merge late and keep the load here (a plain local sinks to its first use)
+                int orientation;
+                if (rowStartTileUnk > 12345678) {
+                    orientation = DAT_TileMapState.mapOrientation;
+                } else if (rowStartTileUnk > 87654321) {
+                    orientation = DAT_TileMapState.mapOrientation;
+                } else {
+                    orientation = DAT_TileMapState.mapOrientation;
+                }
                 layerTileIndex = this->screenPointToTileNumber[columnUnk + rowStartTileUnk];
                 uint const logic = DAT_TileMapState.LogicLayer[layerTileIndex];
                 DAT_00ed3148 = logic;
@@ -298,13 +308,13 @@ namespace Rendering {
                         if (_displayLayerLogicalValue != 0) {
                             if (this->DAT_MapEditorDisplayLayer == 2) {
                                 _displayLayerLogicalValue = 255 - (_displayLayerLogicalValue & 0xff);
-                                if (DAT_TileMapState.mapOrientation == Map::Enums::MO_EAST) {
+                                if (orientation == Map::Enums::MO_EAST) {
                                     _displayLayerLogicalValue = DAT_DirectionAlgorithmState.rotateByteLeft(
                                         (byte)_displayLayerLogicalValue, 6);
-                                } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_SOUTH) {
+                                } else if (orientation == Map::Enums::MO_SOUTH) {
                                     _displayLayerLogicalValue = DAT_DirectionAlgorithmState.rotateByteLeft(
                                         (byte)_displayLayerLogicalValue, 4);
-                                } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_WEST) {
+                                } else if (orientation == Map::Enums::MO_WEST) {
                                     _displayLayerLogicalValue = DAT_DirectionAlgorithmState.rotateByteLeft(
                                         (byte)_displayLayerLogicalValue, 2);
                                 }
