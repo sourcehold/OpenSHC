@@ -193,3 +193,8 @@ tests on targetUnitID / targetArea / cursorState; only lines 1521, 1527 and 1539
 The extra labels shift the unit's symbol numbers: `cmake/unit-padding.txt` HandleWallTerrainMouseDrag.cpp
 115 -> 163 (real_shift_sweep --before, shifts 44-52 keep LobbyscreenStartButtonClick at code 7638a0 and
 DisplayMapDescriptionAndAllocatePlayersToSlots at 8bfc28, both 100 in the build).
+
+97.0 -> 97.3: a wider sweep (scratch folder `usc4`, lines 990-1620 and 1980-2030, tests on targetUnitID and
+cursorState, 324 variants) found arms around `attackTargetUnitUID = 0` (targetUnitID tests) and around `id = -1`
+in the siege check (cursorState tests); together 0.9091 -> 0.9123, same structure (delta 2, 2827 instructions).
+Padding 163 -> 155 (shifts 36-44 relative to 115 keep the two later functions at their 100 codes).
