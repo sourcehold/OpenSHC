@@ -46361,7 +46361,7 @@ SHC_3BB0A8C1_0x0051FA70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051FB80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051FB90 | 100.0% | Matches with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 81.1, status was 96.7%); Asm differs (counted: 81.1 since the fill-first, in-memory-increment form, which is structurally closer: kind 0.9667 -> 1.0000, delta 0 -> 0; the 96.7% source is kept in status/best-raw). The counter is incremented in memory and the fill is called right after zeroing it, which gives the original's constant 1 in a callee-saved register from the entry on and its store order; left: the constant 1 and the tribe pointer swap esi/edi (keys -218 against -175, the original serves the 1 first)
+SHC_3BB0A8C1_0x0051FB90 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051FE80 | 100.0% | Reimplemented
 
