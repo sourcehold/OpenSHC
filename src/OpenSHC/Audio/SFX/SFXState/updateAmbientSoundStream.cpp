@@ -177,10 +177,11 @@ namespace Audio {
                     continue;
                 }
                 int insertIndex = sortedCount;
-                for (int searchIndex = 0; searchIndex < sortedCount; ++searchIndex) {
+                int entryIndex;
+                for (entryIndex = 0; entryIndex < sortedCount; ++entryIndex) {
                     if (DAT_SFXAmbientEventCountersRescaled[ambientEventIndex]
-                        > _prioritySortedList[searchIndex].ambientEventCounterRescaled) {
-                        insertIndex = searchIndex;
+                        > _prioritySortedList[entryIndex].ambientEventCounterRescaled) {
+                        insertIndex = entryIndex;
                         break;
                     }
                 }
@@ -191,10 +192,10 @@ namespace Audio {
                     ++sortedCount;
                     continue;
                 }
-                for (int shiftIndex = sortedCount - 1; shiftIndex >= insertIndex; --shiftIndex) {
-                    _prioritySortedList[shiftIndex + 1].index = _prioritySortedList[shiftIndex].index;
-                    _prioritySortedList[shiftIndex + 1].ambientEventCounterRescaled
-                        = _prioritySortedList[shiftIndex].ambientEventCounterRescaled;
+                for (entryIndex = sortedCount - 1; entryIndex >= insertIndex; --entryIndex) {
+                    _prioritySortedList[entryIndex + 1].index = _prioritySortedList[entryIndex].index;
+                    _prioritySortedList[entryIndex + 1].ambientEventCounterRescaled
+                        = _prioritySortedList[entryIndex].ambientEventCounterRescaled;
                 }
                 _prioritySortedList[insertIndex].index = ambientEventIndex;
                 _prioritySortedList[insertIndex].ambientEventCounterRescaled
@@ -225,21 +226,18 @@ namespace Audio {
                         && (_prioritySortedList[0].ambientEventCounterRescaled
                                - DAT_SFXAmbientEventCountersRescaled[forcedAmbientEventUnk])
                             < 40) {
-                        // the original reads the forced event back from its stack slot here
-                        _pick = *(int volatile*)&forcedAmbientEventUnk;
+                        _pick = forcedAmbientEventUnk;
                     }
                 } else {
                     for (int i = 1; i < sortedCount; ++i) {
                         if (_prioritySortedList[0].ambientEventCounterRescaled
                                 - _prioritySortedList[i].ambientEventCounterRescaled
-                            >= 20) {
-                            continue;
+                            < 20) {
+                            SEC_RNG.nextRandomNumber1();
+                            if (SEC_RNG.currentNumber1 & 1) {
+                                _pick = _prioritySortedList[i].index;
+                            }
                         }
-                        SEC_RNG.nextRandomNumber1();
-                        if (!(SEC_RNG.currentNumber1 & 1)) {
-                            continue;
-                        }
-                        _pick = _prioritySortedList[i].index;
                     }
                 }
             }

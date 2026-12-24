@@ -16877,7 +16877,7 @@ SHC_3BB0A8C1_0x0044B890 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0044BCA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0044BCE0 | 100.0% | Matches with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 96.9, status was 96.8%); The insert position defaults to sortedCount and a separate index searches, which gives the original's two append copies and its jne on the found path without a goto; the forced ambient event is read back through a volatile read where the original reloads it from its stack slot (94.5 -> 96.9); remaining: the search index and the shift index trade eax/ecx (colouring key 176 against 168 in OrderGlobregs, the original serves the shift index first); a function-level search index and a volatile condition read measure no better
+SHC_3BB0A8C1_0x0044BCE0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0044BE40 | 0.0% | Pending
 
