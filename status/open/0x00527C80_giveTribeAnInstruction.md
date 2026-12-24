@@ -1,11 +1,11 @@
 # giveTribeAnInstruction (0x00527C80)
 
-- Score: **70.8%**
+- Score: **98.1%**
 - Source: `src/OpenSHC/Map/Units/TribesState/giveTribeAnInstruction.cpp`
 
 ## Status line
 
-frame 0x24 vs 0x1c: id and unitUID are themselves the target and y in every arm and their homes are taken over by locals; written that way the frame is right but the tribe pointer gets no register (original ebp). Open: arm 2 second loop re-reads type and state, cmp cx, cx in the engineers arm, constants 0 / 1 in registers in the wall loop, the tower range switch; vanishing tests found by the sweep; _destY2 in memory through a dead address-taking; the second repath tail kept apart from the first by three arms (pop and ret counts equal, delta 30 -> 23; one compare of the arms stays); arm 2 clears the targeting type through a short pointer (the unit type is read again behind it, as in the original)
+entry block, man-siege arm, ladder arm, the building attack's tower test and the body of the wall arm's second loop are the original's; no test that does nothing is left, and the size is the original's (10,681 bytes). Open: head of the wall arm's second loop (the original starts the counter in esi with xor and jumps over the reload, ours stores 0 and loads), the inverted branch at 0x5290d8 in the wall arm's first switch, the second compare of the type in the engineers arm (cmp cx, cx at 0x52996e; ours has none), arm 21 (9 register rows: three values take eax without a rotation step in the original), the order of the two loads in front of the cow and disband loops
 
 ## Reproduce
 
@@ -137,3 +137,187 @@ of the destination stores.
 compile): same code at every count, or slightly worse at the large counts. Declaring single locals zeroed at
 the top (`hoistsweep.sh`) or adding a zero initialiser to one declaration (`initsweep.sh`) found nothing
 beyond what is committed.
+
+## Locals instead of reused parameters (2026-12-24): 69.7 -> 75.2, frame 0x24 -> 0x1c
+
+The original writes other values into the parameter homes, but not because the source reused the parameters: at
+0x528766 the cow owner goes to unitUID's home while ebx still holds unitUID (stored as the target row at
+0x52888d). The stack packer gives a local the first parameter home it does not interfere with. So: `id` is the
+target in every arm (no copy), melee count, destination pointer, owner, required count, areas, intercept
+position and the rest are locals; one counter for all loops (the original's esp+0x10, 53 references); one pointer
+for the destination entries; locals whose address is taken (intercept x / y, access tile) declared in the
+innermost block, since they are live for their whole scope. That gives the original's seven slots with the
+counter at esp+0x10, `this` at +0x14, the tribe pointer at +0x18 and in ebp.
+
+Measured and rejected: an explicit `Tribe*` (the original's base is `this + tribeID * 820`, not `&tribes[tribeID]`:
+`lea ebp, [eax + ecx]` and `[ebp + 0x5c]`); intercept y and the longest path half as one variable (-0.5); the
+counter zeroed first in the man-siege arm (zero then lives in edi across the switch, which is the original's
+structure with edx, but -0.6 in all); any order of the entry statements (no effect on the entry registers).
+Assigning the owner to `unitUID` in the cow arm reads 0.5 higher only because it is wrong: the target row is then
+the owner.
+
+Behaviour, both listings of the full build compared operand by operand: 9 of the 13 jump tables lead to the same arms on every
+index, the main switch on 24 of 36 (the others are arms whose first instruction differs), and three are paired
+with the wrong table of ours by the tool (every `case` label and `switch` of the text is unchanged); 1797 of 1882
+operands have the same origin, the 54 groups listed are stores in another order, the wall loop's 1 kept in a
+register and rows shifted by alignment.
+
+## Plain text, entry registers (2026-12-24): 75.2 -> 93.7
+
+Single-file ratio 0.7620 -> 0.9450, 1,952 of 2,166 instructions equal in place (1,531). In steps:
+
+- Without the three tests with identical arms: 75.6 in the full build (75.2 with them). What replaced them:
+  0x5285b0 and 0x5285d6 read the member's type and state again after stores, which is stores through a `Unit*`
+  and reads through the array; 0x528a1d (`cmp ecx, 22; je; cmp ecx, 70; jne`) is a two-case switch with one body.
+- A goto into the middle of another case decides the colouring of the whole function. The siege case of the
+  building attack ended in `goto setAttackBuilding` (a label inside the ranged case). With the five statements
+  written out the compiler shares the tail itself, at the original's place (0x528c46 from 0x528ca0), and id,
+  unitUID and the tribe pointer get edi, ebx and ebp: 0.7512 -> 0.8927. The ranged case of the unit attack with
+  its own rabbit check instead of `goto checkRabbit` is needed as well (0.8915 with the goto, 0.9364 without).
+- Entry order: target copies, the three zero locals, the two stores to the tribe, the size read last. The zero is
+  then made while `this` is still in ecx and takes edx; the type takes ecx after `this` is stored. This has an
+  effect only with the gotos gone: before that all seven orders gave the same code.
+- `_interceptX` / `_interceptY` in a block of their own: their address is taken, so they hold their slots for the
+  whole scope; the original reuses both (Y's is the path half's, 0x527feb and 0x528072). All four slots match.
+- `_unitTribeIndex = 0` after `_maxPathHalf = 0` in the two unit attack arms: the counter shares the zero's
+  register through the loop head (ebx) and is incremented after the unit's offset (0x52809b, 0x5284fe).
+- Resets ahead of the target's offset (0x528263) and of the owner (0x528762); tile X stored in each branch of the
+  building arm's second loop (joined by the compiler at 0x52900f, no `movzx eax, ax`).
+
+Measured, no effect: a copy of id per arm; the target unit through `targetUnit->` everywhere or nowhere; a local
+tribe pointer (lower); the counter passed as `index++` in the call; three positions of the reset and both orders
+of x / y in the man-siege arm; arm-local entry coordinates and no casts in the engineers arm's calls; the catapult
+case of the land arm with the shared body written out (0.78: the compiler does not share that one). `cmp cx, cx`:
+eight forms, all fold or give `cmp cx, 30`.
+
+In the full build three functions of other files read differently although none of their objects was rebuilt
+(acquireShootTarget 100 -> 99.3, updateUnits 100 -> 99.7, getUnitStateTextParameterAndResourceType 99.96 -> 99.92,
+processEntityDamageToUnit 99.26 -> 99.38): the rows are jump table addresses that reccmp shows as a number on one
+side and as a placeholder on the other, which changes with the link layout.
+
+## Loops, statement order, values that take a call's answer (2026-12-24): 93.7 -> 95.1
+
+Single-file ratio 0.9450 -> 0.9738; 2,023 of 2,166 instructions are equal in place (1,952 before). One commit
+per step:
+
+- Man-siege loop and the second loop of the building attack are `while` loops: the size test in front of the
+  loop is the loop's own (0x529acb compares the size with the zero's register; 0x528db5 with the reset behind
+  the compare).
+- The building attack walks the destinations by index. The pointer is then the compiler's own and gets its
+  first value behind the guard (0x528dc8).
+- Exit-siege: the engineer field of the cached state is stored before the member's type is read, and the tile of
+  the fallback is read before the two spawn coordinates. Statement order is store and load order at a block end.
+- Engineers arm: the engineer's area goes through the local (`scratchUnk`) that then takes the answer of
+  calculateCanPlayerUnitsNavigateToAreaFromArea (`v = area; v = call(.., v, 0)`). A value written like this stays
+  a candidate of its own and takes eax; a separate local or the expression in the argument list is folded and
+  comes out of the scratch rotation one step off, which also moved the registers of the three arms behind it.
+- Man-siege height test in one expression, `abs((terrain + building) - getTotalHeightAtTile(tile)) <= 16`: the
+  call's answer is used in place (`sub edx, eax; mov eax, edx; cdq`, 0x529bd2). Through a local the compiler
+  copies the answer away first.
+- Disband refund: `startResources[RT_GOLD] += price` on the array element; with a pointer local the add went through
+  a register (0x529ff7).
+- Tower test of the building attack as a switch over BT_TOWER1 to BT_TOWER5: `add eax, -74; cmp eax, 4; jbe`
+  (0x528d2e). The hand-written unsigned subtraction gave `sub eax, 74`.
+- Man-siege head: the rally mode is cleared before the counter is reset. The tribe pointer is then loaded into
+  ecx for the store (0x529a8b) and into eax for the size test (0x529ac7); with the reset first it was held in
+  ebx across getRemainingRequiredEngineers and every scratch register of the arm was another one (15 rows -> 0).
+
+Measured, not taken:
+
+- `while` form in the wall arm's second loop, the ladder arm and the engineers arm (2 to 4 instructions fewer
+  each), moat arm (same listing). Index form in the two unit attack arms (worse), ladder arm (same)
+  and wall arm (same then, worse since the early exit, see below).
+- The uid parameter itself as the engineers counter: 2 to 4 instructions more by effects in other arms only.
+- Arm 21: the tunneler's area or the entrance x through a local that takes the call's answer (worse, 9 -> 22
+  register rows), typed block locals, cast spellings (same listing).
+- Tower test as two comparisons with the enum names (`cmp ax, 74; jl; cmp ax, 78; jle`).
+- Wall arm, second loop. The original keeps a zero in ebp from 0x52945f over setDestinationForUnit and loads the
+  destination pointer from its slot into ecx before and after the call (0x52943e, 0x5294b3); ours holds the
+  pointer in ebp and has the zeros as constants. The two compete for ebp: with the destination tile read once
+  (`(short)_wallTile` in place of the second `*(short*)entryField`) the zero wins and the pointer is reloaded as
+  in the original, but the original does read `[ecx]` twice (0x5294bd, 0x5294bf), so that form is not it and it
+  is not committed. Guard with the counter, while form, index form, the two statements around the first read
+  swapped, `(short)*entryField`: no change. What is missing is a form with both reads in which the pointer counts
+  for less; the counter's zero in esi at 0x5292a5 without a store belongs to the same question.
+
+Still different at 95.1: wall arm second loop (above; 11 register rows and the loop head), ladder arm (4 rows:
+tribeID in edx / ecx at 0x529534, the size in eax / edx at 0x52957c), arm 21 (9 rows: the entrance x is loaded
+before the matrix row, and the navigation call's operands), `cmp cx, cx` in the engineers arm (ours `cmp cx, 30`
+and one `movzx eax, cx` more), two slots in the exit-siege arm, the order of two loads (this and tribeID) in
+front of the cow loop and the disband loop, which turns with unrelated edits because both candidates have the
+same key.
+
+The reading of the full build was 95.4 after the first seven steps and is 95.1 after all ten, although the last
+three bring 19 more instructions into place. The jumps to the common exit at 0x52a156 are counted with their
+distance: at 95.4 our function was as long as the original by two errors that cancelled (16 bytes more in the
+wall arm's second loop, 16 fewer behind it), so about twenty of those jumps read as equal. With the man-siege
+head right, ours is 32 bytes longer at the exit and they read as different. They come back with the wall arm.
+
+Behaviour, both listings of the 95.1 build compared operand by operand: 11 of 14 jump tables lead to the same arms; the other three (0x5282f6,
+0x52855a, 0x5287c8) are compared by the tool with a neighbour's table of another length (71 against 73 entries),
+as three others were in the run on the 93.7 build, where these three were equal. 9 of 278 jumps and 7 of 1,960
+operand groups are listed, all read: the two loads in swapped order, table addresses shown as placeholders,
+padding, the inverted branch at 0x5290d8 and the `movzx eax, cx` of the engineers arm.
+
+## An early exit in the wall arm's second loop (2026-12-24): 95.1 -> 96.8
+
+Single-file ratio 0.9738 -> 0.9847; 2,046 of 2,166 instructions are equal in place (2,023 before).
+
+The cause of the wall arm's second loop was the shape of one test. `if (pathTileUnk == 0) break;` and the rest
+of the case behind it, in place of `if (pathTileUnk != 0) { ... }` around the rest. With the nested if the
+destination pointer was worth a register for the whole loop and took ebp; with the exit first it is not, it is
+loaded from its slot before and after setDestinationForUnit (0x52943e, 0x5294b3), and the zero of the four stores
+and the argument takes ebp over the call (0x52945f). The whole block from 0x52943e to 0x5294f6 is the original's
+now, and with it the registers of the ladder arm's first loop (tribeID in edx at 0x529534, the size in eax at
+0x52957c), which followed from the rotation.
+
+That the zero is the compiler's own and no variable was measured: a local set to FALSE and used in the four
+places gives the same listing as the literal zeros.
+
+Measured after that, no effect:
+
+- Wall arm, head of the second loop (0x5292a5: counter started in esi with `xor`, no store, entry jump over the
+  reload at 0x5292c0; ours stores 0 and loads at the top, as the original itself does in the building arm at
+  0x528db5): guard with the counter, `while`, `for`, index form in all three loop forms, early exits for the
+  destination test, the size test and `_meleeCount == 0`. The index form leaves the head as it is, but 15 more bytes
+  of the function differ from the original with it, so the pointer stays in this arm.
+- Wall arm, first switch (0x5290d8, `je` to the shared increment and `jmp` to the end; ours `jne` / `jmp`):
+  `if (type != 35) break; _meleeCount++; break;` and the increment with its own break. Only a goto into the last
+  case gives the original's pair, and that is not taken.
+- Arm 21. The rotation says that three values take eax without a step in the original: the entrance x passed to
+  xyAreValid, the entrance x read again for the tile (loaded after the matrix row, 0x52a07f), and the tunneler's
+  area passed to the navigation call (0x52a109). Through the local that takes the call's answer the first and
+  the third do so here as well (`lea eax` at 0x52a075 is then right), but the second read is still evaluated in
+  front of the matrix row and takes a step, so the arm reads worse (9 -> 21 register rows) and nothing is
+  committed. Operand order, a tile local, statement forms, locals as in the engineers arm (x then gets a stack
+  slot): no change or worse.
+- Engineers arm, `cmp cx, cx` (0x52996e). Every form in which the optimizer can see that both sides are the same
+  value is folded away (the type twice, the local twice, an inline helper with the same argument twice, a local
+  without a value: memory compare); only "local against the field read again" keeps a second compare, and there
+  the local is known to be 30 and the copy in eax is tested first (`movzx eax, cx`). Early exits for the tests
+  do not change that. The original's second compare has two operands that the optimizer did not know to be equal
+  and that the register allocator put into one register.
+- The two slots of the exit-siege arm in the earlier note were a reading error of my listing tool: the inner
+  index is at esp+0x34 and the crew pointer at esp+0x30 on both sides.
+
+Still different at 96.8: the head of the wall arm's second loop, the inverted branch at 0x5290d8, `cmp cx, cx`
+with its `movzx eax, cx` in the engineers arm, arm 21 (9 register rows), and the order of the two loads (this,
+tribeID) in front of the cow loop and the disband loop.
+
+Ours is now 16 bytes longer than the original at the common exit (32 before): 7 bytes in the head of the wall
+arm's second loop, the rest padding that follows from it and from the engineers arm.
+
+Behaviour, both listings of the 96.8 build compared operand by operand: 4 of 278 jumps listed (the inverted branch at 0x5290d8 and the two jumps of
+the wall loop's head) and 6 of 1,963 operand groups (the two loads in swapped order, table addresses shown as
+placeholders, the counter's start, `movzx eax, cx`), all read. Of the 14 jump tables the tool pairs five with a
+neighbour's table of another length this time (0x5280ec, 0x5282f6, 0x52855a, 0x5287c8, 0x52932a); each of them
+compared equal in an earlier run and no case label has changed since.
+
+## Engineers arm: the test that is always true taken out (2026-12-24, 97.0 -> 98.1)
+
+The arm compared the member's type with itself as its last test, for the original's `cmp cx, cx` at 0x52996e. It did
+not give that instruction: ours was `cmp cx, 30` with one `movzx eax, cx` more in front of the state tests, and the
+function was 16 bytes longer than the original, so that every jump to the common exit had another distance. Without
+the test the size is the original's, 10,681 bytes, and those jumps are right. What is missing is `cmp cx, cx` with its
+`jne`, and the type is compared in memory instead of through cx (2,151 instructions against 2,155). A local for the type
+gives the same bytes as reading it at its use.
