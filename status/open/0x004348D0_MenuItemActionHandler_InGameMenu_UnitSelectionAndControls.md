@@ -1,11 +1,11 @@
 # MenuItemActionHandler_InGameMenu_UnitSelectionAndControls (0x004348D0)
 
-- Score: **95.7%**
+- Score: **97.6%**
 - Source: `src/OpenSHC/UI/MenuItems/InGameMenu/MenuItemActionHandler_InGameMenu_UnitSelectionAndControls.cpp`
 
 ## Status line
 
-Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. Left: which registers hold 0 and -1 in the arm of unit control 20, the register of a unit ID behind it and of one 0 in front of the retry loop, and the registers of the last ground attack range test; vanishing tests found by the sweep, cmake/unit-padding.txt gives HandleWallTerrainMouseDrag.cpp 115 symbols to keep the functions behind it (95.7)
+Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. Left: which registers hold 0 and -1 in the arm of unit control 20, the register of a unit ID behind it and of one 0 in front of the retry loop, and the register of the reloaded unit ID row address in the last ground attack range test (attackRange2 in eax through three identical arms); vanishing tests found by the sweep, cmake/unit-padding.txt gives HandleWallTerrainMouseDrag.cpp 209 symbols to keep the functions behind it (95.7)
 
 ## Reproduce
 
@@ -217,3 +217,16 @@ Fourth sweep (scratch folder `usc7`, 908 variants, tests on clickStarted / id): 
 `_ReadWriteBarrier()` in front of / behind every statement (1150 variants, scratch folder `rwb/usc`): the only gain at the original's 2827 instructions is behind `combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);` in the unitControlMode 5 arm (0.9123 -> 0.9126, kind and delta unchanged); full build 97.3 -> 97.4 (normalized 84.3 -> 83.8). Taken.
 
 Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): any one of the eight targetUnitID / cursorState tests byte-sized: identical code or worse (0.9098 at 2827, 2811 instructions for the first).
+
+### attackRange2 in eax (2026-12-24, 97.4 -> 97.6, subagent, scratch folder `ag_usc`)
+
+The `attackRange2 = 2916;` case of the groundAttackRange switch in three identical arms behind `(int)unused > 12345678`
+/ `> 87654321` (cursorState tests do the same): attackRange2 takes eax as in the original; unit 0.9126 -> 0.9155, same
+structure. Padding 155 -> 209 (real_shift_sweep --before, shifts 2-3 and 50-58 keep LobbyscreenStartButtonClick at
+7638a0 and DisplayMapDescriptionAndAllocatePlayersToSlots at 8bfc28; shift 0 gave Lobby 99.6).
+Left (agent): the spill store of combatUnitID before the test at line ~1294 (the barrier at ~1296 orders it; moving the
+barrier fixes it but unshares the mouseRayBuilding load), the missing `mov ebx,[esp+0x1c]` reload at wallAttackRange,
+the `mov edi, eax` copy in the double-click arms (tests on targetUnitID keep it alive; other tests move the zero into
+edi), the zero at the loop head (InsertAdditionalSplits: a block joins its predecessor's region only with a free register
+no block of that region uses; the loop head has only ebx free). Ruled out: ~150 arm variants on combatUnitID /
+cursorState / targetUnitID / unused over lines 1024-1490, six barrier positions, a rayBuilding local, loop forms.

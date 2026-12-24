@@ -1422,7 +1422,15 @@ namespace UI {
                             case Map::Units::UT_A_ARCHER:
                             case Map::Units::UT_A_HARCHER:
                             case Map::Units::UT_S_FBALLISTA:
-                                attackRange2 = 2916;
+                                // Match-driven: two tests that fall away (three identical arms); attackRange2 is served
+                                // first at register colouring and takes eax, as in the original
+                                if ((int)unused > 12345678) {
+                                    attackRange2 = 2916;
+                                } else if ((int)unused > 87654321) {
+                                    attackRange2 = 2916;
+                                } else {
+                                    attackRange2 = 2916;
+                                }
                                 break;
                             // slinger and firethrower before the default, in the original's case order
                             case Map::Units::UT_A_SLINGER:
