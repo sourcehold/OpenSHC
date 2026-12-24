@@ -5195,3 +5195,24 @@ arms raises the speed above the tribe ID: 88.3 -> 100. The variable the vanishin
 to be in a register already and unrelated to the values being ordered (`(int)unitCurrentY`, held in edi).
 Tests on `this`, on a parameter still in its stack slot or on the values themselves left one compare behind
 or moved other registers. Sweep the test variable as well as the statement.
+
+## A register known to be zero replaces a literal 0 (traceAndCommitPathPlan 0x004A97D0)
+
+Behind `if (building != 0) continue;` the compiler knows that the register of `building` holds zero. A later
+`layer[n] != 0` or `flag == 0` then compiles to `cmp word ptr [..], reg` / `cmp dword ptr [..], reg`, as long as
+`building` has another use that keeps it in its register. So a compare with a register in the listing does not say
+that the source compares with that variable: a literal 0 gives the same instruction.
+
+## The operands of a sum or a byte test are sorted by symbol number (renderGmOverlayBuilding 0x004E3980)
+
+`FactCanonSort` (0x10b26860) sorts the operands of an associative tree by a descending key, so their order in the
+source does not matter. For a local or a parameter the key is a hash of its front-end symbol number n:
+`0x10000 | ((n & 0x7ff) << 5) ^ (n >> 11)`. It grows with the number and wraps at 2048. Compiler temporaries hash
+`(n & 0x3ff) << 6`. A local gets its number at its first initialisation, not at a bare declaration.
+
+What this moves in practice:
+
+- A sum whose terms stand in the wrong order, or `test [table + i], reg` against `test reg, [layer + tile]`: change
+  which local is initialised first, or how many locals and temporaries stand in front of it. In
+  traceAndCommitPathPlan `int dir = 0;` in front of the other locals turned the operands of the linkage test.
+- A long function can change far away from an edit, only because the edit added or removed a local.

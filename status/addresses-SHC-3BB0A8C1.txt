@@ -25465,7 +25465,7 @@ SHC_3BB0A8C1_0x004A96B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A9760 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A97D0 | 100.0% | Reimplemented; identical. Match-driven forms (no code): linkage byte as a named local behind _ReadWriteBarrier, byte-sized test of the building in front of identical arms, identical arms that balance the colouring keys, curY read through a volatile alias
+SHC_3BB0A8C1_0x004A97D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A98C0 | 0.0% | Pending
 
