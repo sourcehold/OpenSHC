@@ -131,3 +131,8 @@ one-line statement (194 variants): none above the current form; most give 0.9438
 Tests of the gold arms against the constant 1 (to start the 1's register piece in front of the copy; scratch folder
 `lsg5`, seven pairs): the `mov eax, 1` stays behind the gold store. `startGold + 1 == 0` / `startGold - 1 == K`
 leave a dead `lea ecx, [eax +- 1]` (1122 instructions, delta 3, raw 0.9559 / 0.9523); the others raise delta to 7-11.
+
+`_ReadWriteBarrier()` in front of the aiType statement (scratch folder `lsg6`): the two `= 1` stores then come first,
+but the add still uses the 1 in eax (`mov ecx, [AI]; add ecx, eax`, original `mov eax, [AI]; add eax, 1`) and the
+`= 0` store moves up; 60 orders of the three stores, the barrier and the aiType statement: none above the current
+form (0.9527 unit-compiled, kind lower).
