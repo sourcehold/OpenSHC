@@ -1,12 +1,11 @@
 # giveTribeAnInstruction (0x00527C80)
 
-- Score: **86.6%**
+- Score: **97.0%**
 - Source: `src/OpenSHC/Map/Units/TribesState/giveTribeAnInstruction.cpp`
-- Best raw score kept in `status/best-raw/0x00527C80_giveTribeAnInstruction.cpp` (see its header and README.md there)
 
 ## Status line
 
-(counted: 86.3 since the engineers arm reads its entry y into an int local, one movsx load as in the original, delta 11 -> 10, 2157 of 2155 instructions; best raw form in status/best-raw) frame 0x1c and the entry registers are the original's; the second-loop counters of the attack arms have the original's register piece through an explicit default break in the unit-type switch, the unit id and the access flag share one local so the stack slots agree, the tower range is a switch (kind 0.9847, 4 branches landing elsewhere). Open: the zero in ecx against edx at entry, early loads of the instruction type, the wall arm's second loop and constants, cmp cx, cx in the engineers arm, reloads at the man-siege arm entry
+the entry block is the original's: the instruction type parameter no longer has its address taken (the intercept y is a block-scoped local in its dead home), so it stays live in ecx and is reloaded early as in the original; frame 0x1c, kind 0.9949, delta 4, 2153 of 2155 instructions. Open, about 27 rows: one scratch temporary short at the fill-moat arm (the rotation is one step behind from there), the second loops of the wall and building arms, cmp cx, cx in the engineers arm, the shoot-unit melee compare in front of the destination stores
 
 ## Reproduce
 
@@ -236,3 +235,47 @@ Still open:
 No gain: tower range as two compares (delta 16); `continue` for the lord `break` (identical); defaults on the
 outer and nine other switches (identical); merging unit ids without the flag (slots unchanged); arms to raise
 _ramOrHorse (do not vanish); removing the `_buildingUID` arms (delta 10 but 100 rows).
+
+## The parameter's address was taken (2026-12-25, 86.3 -> 97.0; scratch `ag_tribe5`)
+
+Ratio 0.8799 -> 0.9666, kind 0.9949, delta 4 (jmp 39/38, mov 747/746, movzx 36/37, xor 39/38), 2153 of 2155
+instructions, frame 0x1c, differing rows 96 -> 40 (about 27 real), 3 branches landing elsewhere. The entry
+block is the original's row for row. The best-raw file (86.6) is superseded and removed.
+
+1. **`unitInstructionType` was reused as the intercept y passed by address** to `predictUnitInterceptPosition`
+   in the attack-unit and shoot-unit arms. A parameter with its address taken anywhere gets no proper
+   register. Now a block-scoped local in each `if (countOrDestination != 0)` block (`_yOrPathLength1` / `2`);
+   c2 puts both into the parameter's dead home `[esp+0x34]`, so the `lea ecx, [esp+0x34]` rows and the frame
+   stay. Only both together work. Gives `lea eax, [ecx-3]` with the type live in ecx, the early
+   `mov ecx, [0x34]` loads behind the loop exits and per case, no constants 0 / 1 in registers in the wall
+   arm, and the wall path call's push order. The man-siege and exit-siege counters are locals too.
+2. Entry statement order: the zero stores before `_tribeSize = this->tribes[tribeID].size` (zero in edx,
+   tribeID without a piece).
+3. Attack-land arm: `_owner` as its own local instead of `unitUID = owner` (takes unitUID's dead home; the
+   disband price moves to tribeID's home).
+4. Man-siege entry: the counter is initialised first, ahead of `rallyMode = 0`, not inside the `&&` chain; its
+   register (ebp) is the zero for the store and both tests.
+5. Statement order: `savedValueUnk = id * 1168` behind the two zero stores in the shoot-unit arm; tile before
+   x / y in the exit-siege fallback; the `cachedState` store before the unit-type read in the crew loop.
+6. Man-siege height test with the call inside the expression:
+   `abs((bh + th) - getTotalHeightAtTile(..)) <= 16`.
+7. Removed, same code without: all three `default: break;` and four of the six arm places. Two remain (rabbit
+   flag, `_buildingUID`); without any arms ratio 0.9647, 56 rows.
+
+Still open:
+
+- fill-moat def of unitUID: original `mov eax, [climbY]; mov [0x3c], eax; mov ebx, eax`, ours loads straight
+  into ebx. Ours has one scratch temporary fewer there and the scratch rotation is one step behind from then
+  on (about 14 rows: `this` / tribeID order at the dig-moat and man-siege calls, the exit-siege random number
+  in edx against eax, two movsx orders in the last arm);
+- second loops: wall arm `xor esi, esi` plus `jmp` over the head reload (ours stores 0 and reloads); building
+  arm reloads at the head (ours loads in the preheader and the latch); 7 rows;
+- `cmp cx, cx` plus `movzx eax, cx` in the engineers arm (closest: `cmp dx, cx` from a second value loaded in
+  two identical arms; the copies do not coalesce);
+- shoot-unit arm melee compare in front of the three destination stores (2 rows); one more tribe pointer
+  reload into eax in the man-siege arm.
+
+No gain: scratch y as a function-level local (frame 0x20); `param_5` scratch uses as locals; crew slot as its
+own local (wrong slot); a named `Tribe*` local (0.92); arms on the man-siege counter (0.72-0.81); fill-moat
+goto / orders / barriers in eight positions / arms on six variables; defaults on twelve other switches;
+about 35 forms for `cmp cx, cx`; 22 locals for the last arm's y; six spellings of the exit-siege random number.

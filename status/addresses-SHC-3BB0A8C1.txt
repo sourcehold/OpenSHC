@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 86.6% | (counted: 86.3 since the engineers arm reads its entry y into an int local, one movsx load as in the original, delta 11 -> 10, 2157 of 2155 instructions; best raw form in status/best-raw) frame 0x1c and the entry registers are the original's; the second-loop counters of the attack arms have the original's register piece through an explicit default break in the unit-type switch, the unit id and the access flag share one local so the stack slots agree, the tower range is a switch (kind 0.9847, 4 branches landing elsewhere). Open: the zero in ecx against edx at entry, early loads of the instruction type, the wall arm's second loop and constants, cmp cx, cx in the engineers arm, reloads at the man-siege arm entry
+SHC_3BB0A8C1_0x00527C80 | 97.0% | the entry block is the original's: the instruction type parameter no longer has its address taken (the intercept y is a block-scoped local in its dead home), so it stays live in ecx and is reloaded early as in the original; frame 0x1c, kind 0.9949, delta 4, 2153 of 2155 instructions. Open, about 27 rows: one scratch temporary short at the fill-moat arm (the rotation is one step behind from there), the second loops of the wall and building arms, cmp cx, cx in the engineers arm, the shoot-unit melee compare in front of the destination stores
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
