@@ -65,3 +65,9 @@ either or both tests; scratch folder `pp3`) stops the fold, but the doubled tile
 
 Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
 declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).
+
+Two differing definitions through live vanishing tests (2026-12-24, scratch folder `pp4`): a byte-offset local set in
+three arms on `(int)y` with `_startTile * 2`, `_startTile + _startTile` or `_startTile << 1` mixed, used for the
+CertainPathLayer store and both BuildingLayer reads: identical code to now (the front end makes the spellings one
+tuple, so the definitions compare equal and the fold still happens). Offset used for the store only: 330
+instructions, delta 7.
