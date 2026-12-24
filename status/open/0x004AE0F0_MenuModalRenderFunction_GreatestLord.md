@@ -103,3 +103,6 @@ weight 6 with a later last reference than textX, or a defined home that interfer
 count is memory-resident only while uninitialised: three arms with count tests around `entries[i].player = 0`
 in the init loop (count declared in front, two or three tests) do not merge (159 rows); arms around a separate
 `entries[9].player = 0` behind the loop move count from ebx to edi and add a load (scratch folder `gl3`).
+
+Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
+declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).

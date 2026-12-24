@@ -137,3 +137,6 @@ Animation index read twice (2026-12-24, scratch folder `tan`): reading `animatio
 the frame lookup and again in the `== 0` test (an `int` local for the lookup, X2) gives the original's index
 load (raw 0.821 -> 0.866), but state 0's `index == 0` code is then merged with state 9's and placed in front of
 the done check (kind 0.9625, delta 4 -> 14). Not taken.
+
+Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
+declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).

@@ -121,3 +121,6 @@ statement (tests on playerID, position or currentPlayerSlotID) are not merged ba
 Sweep (2026-12-24, scratch folder `lsg3`): three identical arms with tests on playerID or position around each
 one-line statement of lines 241-345 (52 variants): none beats the current form (0.9483 unit-compiled; the
 AI-number block stays as it is).
+
+Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
+declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).

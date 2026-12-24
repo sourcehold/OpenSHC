@@ -51,3 +51,6 @@ Not looked at in this pass: the logic layer index in eax (ours edx) and the big 
 Sweep (2026-12-24, scratch folder `qc3`): three identical arms with tests on tileX / tileY / snap around each
 one-line statement from line 115 to 175 (63 variants): none moves the four loads at the click test (5 rows at
 best, the current form).
+
+Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
+declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).

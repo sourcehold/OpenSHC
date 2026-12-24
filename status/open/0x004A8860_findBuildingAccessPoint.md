@@ -66,3 +66,6 @@ either test of the existing arms at line 59: none beats the current form (0.8824
 ebp and the TempYOffset copy in ebx (the original has them the other way round; a register swap only).
 Arms around the defining declarations (lines 31, 32, 34, 39, 40, 46; tests on unitID, pResultTile, buildingID,
 this; scratch folder `fba5`) are not merged away: 158-171 instructions.
+
+Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
+declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).

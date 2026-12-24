@@ -63,3 +63,6 @@ same), a second variable `blocked2 = closed` behind the tile or the height, `blo
 Sweep (scratch folder `gate4`): three identical arms around each one-line statement of the function (lines
 23-100) with tests on y, x, half, size, buildingID, xEnd or tile (154 variants): 0.9583 at best (the current
 form); the blocked copy stays in front of the row load.
+
+Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
+declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).

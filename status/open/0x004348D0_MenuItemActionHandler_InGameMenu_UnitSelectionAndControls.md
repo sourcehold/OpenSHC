@@ -198,3 +198,6 @@ DisplayMapDescriptionAndAllocatePlayersToSlots at 8bfc28, both 100 in the build)
 cursorState, 324 variants) found arms around `attackTargetUnitUID = 0` (targetUnitID tests) and around `id = -1`
 in the siege check (cursorState tests); together 0.9091 -> 0.9123, same structure (delta 2, 2827 instructions).
 Padding 163 -> 155 (shifts 36-44 relative to 115 keep the two later functions at their 100 codes).
+
+Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
+declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).

@@ -97,3 +97,6 @@ the listing before relying on it.
 Sweeps (2026-12-24, scratch folders `peh3`, `peh4`): four or five arms in place of three on either brazier height
 store (same or worse), and three identical arms with tests on entityID or `(int)this` around each one-line
 statement of lines 41-170 (58 variants): none beats the current form (0.9813).
+
+Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
+declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).

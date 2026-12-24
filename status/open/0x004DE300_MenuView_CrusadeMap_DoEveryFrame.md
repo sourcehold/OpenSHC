@@ -78,3 +78,6 @@ its y pair; the same at block 2's declaration (line 290) changes nothing there.
 Two placements (scratch folder `cm8`): arms on left at line 178 plus arms on lordFrame / next / iconShift around
 each other one-line statement (102 variants): at best block 1's y pair is left (2 `lea`), always with `next` in
 edi instead of esi (0.9814 against 0.9894).
+
+Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
+declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).

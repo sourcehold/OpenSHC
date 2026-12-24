@@ -174,3 +174,6 @@ The FONT case sets `isPlainTextTokenUnk = FALSE` just before its line-height arm
 (hence the zero weight). In the print tail, where the flag is read from memory, three or four identical arms
 around `lineStartY = lineY; lineEndY = ...` (either of the two places, or both) with `isPlainTextTokenUnk == n`
 tests are not merged away: 1348-1360 instructions, 140-323 rows (scratch folder `ph3`).
+
+Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
+declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).
