@@ -181,3 +181,8 @@ declaration, one at a time; scratch folder `ms`): no local improves the unit com
 Arm sweep over the whole function (2026-12-24, scratch folder `ph5`): three identical arms with tests on lineY or
 currentHotspotIndex around each one-line statement (492 variants that compile): none beats the current form
 (0.9503; 130 give identical code).
+
+Arm sweep with isPlainTextTokenUnk tests (2026-12-24, scratch folders `ph7`, `ph8`): 229 places, 174 give identical
+code; `colorjoin_probe.py` on those: 172 leave the weight at 19, two (around `hotspotStepCountUnk = -10000` and
+`this->cursorLineMove = 0` in the cursor block) give 20. Both together, or more tests at either, change the code
+(1348-1359 instructions). +4 is not reachable this way.
