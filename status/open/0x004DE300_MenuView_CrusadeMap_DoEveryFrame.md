@@ -75,3 +75,6 @@ Adding a third placement to that pair (35 tries) never moves block 1. Block 1's 
 nor with an unused local (four places), `int` / `long` for progress, or top declared before left.
 Arms around block 1's own `progress` declaration (tests on lordFrame, left or next) flip block 1's x pair, never
 its y pair; the same at block 2's declaration (line 290) changes nothing there.
+Two placements (scratch folder `cm8`): arms on left at line 178 plus arms on lordFrame / next / iconShift around
+each other one-line statement (102 variants): at best block 1's y pair is left (2 `lea`), always with `next` in
+edi instead of esi (0.9814 against 0.9894).
