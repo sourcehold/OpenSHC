@@ -42,3 +42,19 @@ Still open:
   and the `y` arms stop merging; a dead address-taking of `_startTile` alone changes nothing.
 - an extra `jmp` at the entry of both ring loops: ours loads the start tile into ecx in front of the loop and
   jumps past the reload at the loop top; the original loads it inside the loop only.
+
+## Why the doubled start tile is folded (2026-12-24, FoldTooCheapDefs / CmdTooCheapDef / CmdCanFoldTooCheapDef read)
+
+The candidate is `c2f` (`color_probe.py --uses --uses-stage 1`: lines 57, 126, 157; `FOLD num=34 id=2f`). Its
+definition at `regalloc` is `lea t1238, [c33*2]; mov c2f, t1238`, both line 57; FoldTooCheapDefs merges such a
+pair into one `lea` when the two instructions carry the same line (`(line ^ line) & 0xfff == 0`) and the `lea`
+is the only definition of the temp. `CmdTooCheapDef` accepts only opcode 0x12 (`lea`) with a based `0x27c`,
+indexed `0x27f` or base+index `0x27d` address, so any other definition, a second definition that differs
+(`TupCmpInstrs`), a use as a plain value (not an address, outside the copy opcodes), or a use whose address
+cannot take the `*2` (`CmdCanFoldTooCheapDef`: an already scaled index, or displacement on both sides) sets the
+never-fold bit and keeps the value, as in the original (`add eax, eax` = `lea eax, [eax*2]`, spilled to esp+0x18).
+
+Identical code (0.8624, 15 rows): an explicit byte offset local (`_startTile * 2`, `+ _startTile`, `<< 1`) used
+as `*(short*)((char*)Layer + offset)`; the same with two vanishing arms holding different spellings of the
+offset (the front end folds the test away); the CertainPathLayer store split over two or three lines (tuples
+carry the statement's line).
