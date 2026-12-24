@@ -167,3 +167,30 @@ created in the next round and found edi as its only legal register. In the M-sta
 `_subIndex` in memory as well (dead address or volatile): worse (ratio 0.78-0.88).
 
 Left: 47 mov short (904 of 951), 50 instructions short in total.
+
+### What is left at 81.1 (unit compile side by side, `ag_events/cur5.sbs`)
+
+Of the 50 missing instructions, 28 are `mov ebx, [esp+N]` (the `this` reload) and 5 `mov ecx, ebx`. They sit in
+front of the sort calls of the action switch, for example behind the SET_WIN pointer (which takes ebx in both):
+
+    original                              ours
+    mov eax, [home]                       mov ecx, [home]
+    mov [eax+0x145d8], edi                mov [ecx+0x145d8], edi
+    cmp ...; je                           cmp ...; je
+    mov ebx, eax / mov ebx, [home]
+    mov ecx, ebx
+    mov [eax+0x145d8], esi                mov [ecx+0x145d8], esi
+    call sortEventsByDate                 call sortEventsByDate
+    jmp tail                              jmp tail
+
+The original starts the ebx piece of `this` in front of every such call (so it survives the call up to the loop
+tail) and uses a separate eax piece for the field stores; ours passes the scratch piece to the call and reloads
+ebx once behind the join. At the shared `sortEvents:` label ours has the original's `mov ebx, [home]; mov ecx,
+ebx; call` already.
+
+Without effect or worse: a `self` copy of `this` (plain or volatile) for the sort calls or for the field stores;
+an own sort call at each of the 21 `goto sortEvents` sites (merged back, same 2978 instructions); arms on the
+entry statements.
+
+Next: find in c2 where a split piece gets its first block (why the call block belongs to the ebx piece in the
+original): compare the pieces of `this` (id 8) in a trace of this form with the blocks of the calls.
