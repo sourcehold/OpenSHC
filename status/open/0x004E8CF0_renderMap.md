@@ -132,3 +132,15 @@ ebx although `this` pins ebx with 26400 there; `this` is served afterwards and i
 end of the unit loop and is a reloaded scratch value in the floater part (where ebp is the floater y offset),
 so its piece ends earlier there. The lever to look for: what cuts the tile's piece in front of the floater
 part, so that ebp is legal for it and ebx stays free for `this`.
+
+## Symbol numbers: positionY declared at the top (2026-12-24)
+
+c2 orders sum operands, and three groups of reloads behind loops, by a hash of front-end symbol numbers (see
+the renderGmOverlayBuilding note). Scan with 0..65 dead zero-initialised locals at the top (`rmpad/`, compiled
+with the build's command line through `rmpad/exact2.py`): 5, 6, 9 or 10 give all three reload groups in the
+original's order (`ebp esi | ebx ecx esi ebp | esi edi ebp`) but turn the unit's drawY sum to
+`global, bp, [esp+0x64]`; the original has `global, [esp+0x64], bp`. `short positionY = 0;` declared at the
+top instead of `short const positionY = ...` at its assignment gives positionY the lowest number: all three
+the drawY sum is the original's at every pad count. The third reload group still needs 4, 5, 8 or 9 dead
+locals behind it (0..3: `ebp edi esi`, 6, 7: `esi ebp edi`); five are in the source. Build: 79.1 unchanged at one decimal,
+slightly better beyond it. `rmpad/sites2.py` and `rmpad/adds.py` print the four places from the object code.

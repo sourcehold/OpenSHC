@@ -117,6 +117,17 @@ namespace Rendering {
     // FUNCTION: STRONGHOLDCRUSADER 0x004E8CF0
     void ViewportRenderState::renderMap()
     {
+        // declared and zeroed up here (no code): it takes the lowest symbol number of the function. c2 orders
+        // the operands of a sum by a hash of that number, so it comes last in the unit's drawY sum, and three
+        // groups of reloads behind loops follow the same numbers.
+        short positionY = 0;
+        // five more symbol numbers (dead, no code): the reloads behind the last loop come out in the original's
+        // order (esi, edi, ebp) with 4, 5, 8 or 9 of them, not with 0 to 3, 6, 7 or 10 and up.
+        int numberPad0 = 0;
+        int numberPad1 = 0;
+        int numberPad2 = 0;
+        int numberPad3 = 0;
+        int numberPad4 = 0;
         int _visualTileOffset;
         int flagImage;
         // one counter for both reset loops
@@ -967,7 +978,7 @@ namespace Rendering {
                                     yOffsetUnk = (uint)(byte)DAT_UnitsState.units[unitID].loweredViewHeightOffset
                                         + DAT_UnitsState.units[unitID].terrainOrClimbHeight;
                                 }
-                                short const positionY = DAT_UnitsState.units[unitID].orientationRelatedPositionY;
+                                positionY = DAT_UnitsState.units[unitID].orientationRelatedPositionY;
                                 DAT_UnitsState.units[unitID].ropeDrawX
                                     = DAT_UnitsState.units[unitID].orientationRelatedPositionX - 6
                                     + DAT_RenderMap_DrawSomeX;
