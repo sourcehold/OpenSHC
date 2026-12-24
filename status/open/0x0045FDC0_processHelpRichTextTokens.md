@@ -1,6 +1,6 @@
 # processHelpRichTextTokens (0x0045FDC0)
 
-- Score: **97.3%**
+- Score: **97.4%**
 - Source: `src/OpenSHC/Text/TextEditorState/processHelpRichTextTokens.cpp`
 
 ## Status line
@@ -227,3 +227,18 @@ before TAB's break makes that exit identical so they merge after allocation (no 
 0.9978, `--sbs -s` 0.9651. Left: the NEWPARAGRAPH jne lands on the jmp of TAB's exit, not on the loop head (any partner
 ends in a jmp); the rest as above. Ruled out: one barrier alone or behind a lineY test (extra jmp, delta 1), three arms
 with memory tests (delta 6), `__assume` on the exit (no change), a barrier before the post-switch continue (delta 47).
+
+### Render loop store, remaining rows (2026-12-24, 97.3 -> 97.4, subagent, scratch folder `ag_ph4`)
+
+Second render loop: `int oldCharPos = charXPos;` before `lineHasGlyphsUnk = TRUE;` puts the `mov [esp+0x70], 1` store
+after `mov ebp, ebx` as the original (rows 1237/1239). Left, real: the constant 1 (rows 86/157) - in re-split round 14
+the hotspot head block is a region of its own and its only predecessor (the tokenStartIndex test block) holds no
+uncoloured candidate, so the split lands at the head block's entry; the original needs it at the last tuple of the test
+block (test block in a region with both successors outside, or the shared airlock in the earlier test block's region);
+no source form found. The volatile print arms (6 rows): a volatile read gets an ordering edge to every later memory
+access in the scheduler, so no later-written load can be issued before it. The NEWPARAGRAPH jne target; row 1325
+(end case: cmp before the global store). Register-only: the index in ebp, the lea operands of the NEWPARAGRAPH drawLine.
+Ruled out: 461 single barriers (one before each statement), 224 arm / barrier variants around lines 100-145, per-failed-
+test arms on the hotspot condition; for 1325 if/else with the store in both arms (stores never merge: eax vs edx); for
+the volatile arms inline / commuted subscripts, a volatile buffer local (1341-1345 instructions), a plain read with
+FONT-style arms (1348, slots move), folding expressions.

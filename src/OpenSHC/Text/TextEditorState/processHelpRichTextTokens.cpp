@@ -794,8 +794,8 @@ namespace Text {
                 }
 
                 if (interactionModeUnk == 1) {
-                    lineHasGlyphsUnk = TRUE;
                     int oldCharPos = charXPos;
+                    lineHasGlyphsUnk = TRUE;
                     wchar_t const currentChar = textToRender.text[i];
                     charXPos = currentFontClass->renderWideChar(currentChar, charXPos, charYPos, charColor, 0);
                     if (DAT_MouseState.isMouseInsideBox(oldCharPos - this->helpContentScrollX,
