@@ -71,3 +71,7 @@ the four reads of lines 120-123), so at allocation the orientation load into ebx
 cannot stay in ebx; the scheduler then leaves the `cmp [mem], 0` in place. The original therefore had the compare
 in front of the orientation load in IL. Every placement of the reads (front / both arms, all orders) is covered by
 `qc4`; none gives that IL.
+
+`_ReadWriteBarrier()` (fgootje-43's lever) with the test in a bool / BOOL / int local in front of it and the reads
+behind it (three placements, scratch folder `qc7`): the compare cannot sink, but c2 then materialises it as a value
+(`xor eax, eax; ...; setne`, 511 instructions). Not usable.
