@@ -54,15 +54,16 @@ namespace Map {
             this->searchQueue.xQueue[0] = (short)x;
             int const _startTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             this->searchQueue.tilesQueue[0] = _startTile;
-            DAT_TileMapState.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
-            // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
-            if ((int)y > 12345678) {
-                DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            } else if ((int)y > 87654321) {
-                DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            } else {
-                DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+            // Match-driven: a dead address-taking gives the start tile a memory home (stored at once, reloaded at
+            // each use), so the doubled index below stays a value of its own instead of folding into [tile*2]
+            if (false) {
+                void keepInMemory(int const*);
+                keepInMemory(&_startTile);
             }
+            int const _startOffset = _startTile * 2; // byte offset into the 16-bit layers
+            *(short*)((char*)DAT_TileMapState.CertainPathLayer + _startOffset)
+                = (short)this->searchQueue.currentDistance;
+            DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             // collect the tiles within 10 steps that the tribe can reach
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
@@ -101,15 +102,7 @@ namespace Map {
                     this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
                     this->searchQueue.writeIndex++;
                     if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
-                        // Match-driven: two tests that fall away (three identical arms); extra uses at register
-                        // colouring
-                        if ((int)tribeID > 12345678) {
-                            this->searchQueue.writeIndex = 0;
-                        } else if ((int)tribeID > 87654321) {
-                            this->searchQueue.writeIndex = 0;
-                        } else {
-                            this->searchQueue.writeIndex = 0;
-                        }
+                        this->searchQueue.writeIndex = 0;
                     }
                 }
                 this->searchQueue.readIndex++;
@@ -123,7 +116,7 @@ namespace Map {
                 int _startHeight = DAT_TileMapState.HeightLayer[_startTile];
                 if ((DAT_TileMapState.LogicLayer[_startTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
                     _startHeight += DAT_BuildingsState.getBuildingHeightForBuildingID(
-                        DAT_TileMapState.BuildingLayer[_startTile]);
+                        *(short*)((char*)DAT_TileMapState.BuildingLayer + _startOffset));
                 }
                 int _height = DAT_TileMapState.HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];
                 if ((DAT_TileMapState.LogicLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]
@@ -154,7 +147,7 @@ namespace Map {
                     int _startHeight = DAT_TileMapState.HeightLayer[_startTile];
                     if ((DAT_TileMapState.LogicLayer[_startTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
                         _startHeight += DAT_BuildingsState.getBuildingHeightForBuildingID(
-                            DAT_TileMapState.BuildingLayer[_startTile]);
+                            *(short*)((char*)DAT_TileMapState.BuildingLayer + _startOffset));
                     }
                     int _height
                         = DAT_TileMapState.HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];

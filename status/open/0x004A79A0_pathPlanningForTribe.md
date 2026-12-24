@@ -1,11 +1,11 @@
 # pathPlanningForTribe (0x004A79A0)
 
-- Score: **81.4%**
+- Score: **95.5%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/pathPlanningForTribe.cpp`
 
 ## Status line
 
-The original keeps the doubled start tile (tile*2, the index into the 16-bit layers) in a stack slot of its own for the first CertainPathLayer store and both BuildingLayer reads (frame 0x18, ours 0x14); in ours it exists up to the regalloc IL and is folded back into [reg*2] inside GlobalRegAlloc (FoldTooCheapDefs); vanishing tests found by the sweep bring the registers closer
+Structure, frame and stack slots as in the original: the start tile has a memory home (dead address-taking) so the doubled start tile is a value of its own in its own slot (byte offset into the 16-bit layers), the loop tests on tribeID and the arms around the WalkLayer store are gone so the tile and the start height share tribeID's argument slot; the ring loops read the queue element at every use (the original's dead lea). Left: in the first ring loop the height and the destination pointer swap ebx and ebp (register-only)
 
 ## Reproduce
 
@@ -81,3 +81,14 @@ identical code to now.
 Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): best raw behind the second loop's `_height` read (0.8654 against 0.8624) at lower kind (0.9817 against 0.9847); not taken.
 
 Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): the y tests byte-sized: 331 instructions; the tribeID tests: identical code.
+
+### Doubled start tile in its own slot (2026-12-24, 79.9 -> 95.5, subagent, scratch folder `ag_pp`)
+
+`if (false) keepInMemory(&_startTile)` gives the start tile a memory home (stored at once, reloaded at each use); with
+`int const _startOffset = _startTile * 2` used as a byte offset for the first CertainPathLayer store and both
+BuildingLayer reads, the doubled tile is no longer folded into [tile*2] (FoldTooCheapDefs) and takes its own slot
+[esp+0x18]. The loop tests on tribeID (kept tribeID live) and the y arms around the WalkLayer store (no longer merge
+once the tile is memory-homed) are gone. Unit 0.8624 -> 0.9786, delta 4 -> 0, kind 1.0, register-insensitive 1.0.
+Left: ring loop 1 serves _height (key 28) before the destination pointer (key 26), so height takes ebx; in loop 2 they
+tie and come out right. Ruled out: three-arm statements in ring loop 1 on many test variables (worse or unmerged),
+loop tests moved to other variables, the offset address-taken.
