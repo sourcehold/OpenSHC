@@ -58,3 +58,18 @@ Added 2026-12-23: the eight `lea` are the trail position sums (`position[0] + 10
 top`); the original has the position as base for x and `top` as base for y. The order of the operands in the
 source (six spellings) changes nothing. Two vanishing tests on `lordFrame` around the draw buffer store flip
 two of the eight, so base and index follow the candidates' order, not the expression.
+
+## Vanishing-test sweep over the four `lea` (2026-12-24, scratch folder `cm`)
+
+Left in the full build: block 1 (lines 170 / 173) y sum, original `[top + position]`, ours `[position + top]`;
+block 2 (294 / 297) x sum, original `[position + left]`, ours `[left + position]`. `sbs_rows.py` hides these
+(base / index swaps); compare the `lea` rows of the side-by-side directly. `tuple_dump.py`: at `prelower` all
+sums are `[mem], local` alike; the order differs from `codegen` on (block 2 x: `lea [left + load + 10]`).
+
+Three identical arms around single statements (armsweep, tests on lordFrame / i / left / top / next at lines
+147, 176, 178, 279, 280, 300, 302, 402, 423, 425, 439, 120) flip whole blocks: tests on lordFrame at 176 / 178 or
+on left at 176 / 178 fix block 2 but flip block 3's x pair (lines 412 / 415); tests on top or left elsewhere swap
+esi / edi for top / left everywhere. Pairs of placements (72): top at 302 + left at 178 fixes block 2 and keeps
+block 3 (2 `lea` left), but `next` changes from esi to edi in block 1 (14 instructions; raw 0.9894 -> 0.9814).
+Adding a third placement to that pair (35 tries) never moves block 1. Block 1's y pair moved in none of these,
+nor with an unused local (four places), `int` / `long` for progress, or top declared before left.
