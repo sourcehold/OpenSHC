@@ -11,7 +11,6 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -20,18 +19,16 @@
 namespace OpenSHC {
 namespace AI {
 
-    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
-
     // FUNCTION: STRONGHOLDCRUSADER 0x004D3320
-    void AICState::updateAIStrengthState(int playerID, BOOLEnum isMonthlyUpdate)
+    void AICState::updateAIStrengthState(int playerID, bool isMonthlyUpdate)
     {
         int _aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (_aiType == OpenSHC::AI::AIT_NULL) {
             return;
         }
 
-        // the weekly update only runs on the extreme trail; the original tests the low byte of the flag only
-        if ((char)isMonthlyUpdate == FALSE) {
+        // the weekly update only runs on the extreme trail
+        if (!isMonthlyUpdate) {
             if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
                 return;
             }
@@ -143,7 +140,7 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].aiRecruitUnitChoiceState = _aiRecruitUnitChoice;
         }
 
-        if ((char)isMonthlyUpdate == FALSE) {
+        if (!isMonthlyUpdate) {
             return;
         }
 
