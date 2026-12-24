@@ -1,11 +1,11 @@
 # processHelpRichTextTokens (0x0045FDC0)
 
-- Score: **95.7%**
+- Score: **99.6%**
 - Source: `src/OpenSHC/Text/TextEditorState/processHelpRichTextTokens.cpp`
 
 ## Status line
 
-In the print arms except PIC the token index is kept in ebp where the original has ebx and is loaded in front of the buffer pointer, and the NEWPARAGRAPH debug part stores immediates where the original uses its zero register; the original's getWideCharOrWideCharPointer call has a known body
+In the text pass one pair of loads has its two registers exchanged and one compare stands at another place in its group; the rest of the instructions are the original's
 
 ## Reproduce
 
@@ -26,15 +26,12 @@ Everything below the next line is hand-written and kept when this file is regene
 
 ## Open
 
-1. **The token index in the print arms.** The original holds it in ebx and loads it behind the text buffer's address,
-   ours holds it in ebp and loads it in front (in PIC, FONT and STRING through eax). This comes from the call of
-   getWideCharOrWideCharPointer, which gets the address of `textMemIndex`: with that function's body visible the
-   index locals and the volatile reads are not needed and all these rows are right.
-2. **NEWPARAGRAPH, debug part.** Ours stores the flags behind the wcscpy, the original in front of it with its zero
-   register. Written in front, the function reads 65.0 here. This is right too with the body visible.
-3. **0x460A9E and 0x4612F8.** Two small places that do not depend on that call: the registers of
-   `dialogContentX + xModify` and `leftPosition` are exchanged in the first line of the second cursor, and the
-   compare of `cursorLineMove` stands behind the store to `DAT_00df3348` instead of in front of it.
+All 1,347 instructions are there. Two places differ:
+
+1. **0x460A9E**, first line of the second cursor: `dialogContentX + xModify` and `leftPosition` have each other's
+   register.
+2. **0x4612F8**: the compare of `cursorLineMove` stands behind the store to `DAT_00df3348`, in the original in front
+   of it.
 
 ## Tried for 0x460A9E
 
@@ -50,6 +47,6 @@ into a local first, a flag, the store inside the condition and the store in both
 
 ## The jump out of SOUND
 
-`goto soundDone` decides which copy of the print arms' common end survives. With a plain
+`goto soundDone` decides which copy of the print arms' common end survives, also with the callee visible. With a plain
 `break` there the listing has eight instructions fewer than the original's. All 128 combinations of a plain `break`
-and `if / else` in the seven print arms from SOUND to TAB were compiled with the callee visible; none is better.
+and `if / else` in the seven print arms from SOUND to TAB were compiled; none is better.

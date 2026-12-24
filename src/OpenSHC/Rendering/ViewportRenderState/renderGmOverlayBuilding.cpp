@@ -6,7 +6,6 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
-#include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -33,7 +32,6 @@ namespace Rendering {
     using OpenSHC::IO::Graphics::GmID;
     using OpenSHC::Map::MapType2;
     using OpenSHC::Map::Buildings::BuildingType;
-    using OpenSHC::Map::Buildings::BuildingTypeShort;
     using OpenSHC::UI::Enums::MenuViewType;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004E3980
@@ -825,8 +823,7 @@ namespace Rendering {
                         int const imageIndex = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1
                             + GMFirstPictureIndex[overlayGmID] - 1;
                         int const width = DAT_GMImageHeaders.imh[imageIndex].width;
-                        int const height = DAT_GMImageHeaders.imh[imageIndex].height;
-                        int const y = (yUnk - height) - 15 + offsetY;
+                        int const y = (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 15 + offsetY;
                         int const x = (xUnk - width / 2) + 15 + offsetX;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(
                             overlayGmID, DAT_BuildingsState.buildings[tileIndex].extraOverlayImage1, x, y, frame);
@@ -835,8 +832,7 @@ namespace Rendering {
                         int const imageIndex = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3
                             + GMFirstPictureIndex[overlayGmID] - 1;
                         int const width = DAT_GMImageHeaders.imh[imageIndex].width;
-                        int const height = DAT_GMImageHeaders.imh[imageIndex].height;
-                        int const y = (yUnk - height) - 15 + offsetY;
+                        int const y = (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 15 + offsetY;
                         int const x = (xUnk - width / 2) + 15 + offsetX;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(
                             overlayGmID, DAT_BuildingsState.buildings[tileIndex].extraOverlayImage3, x, y, frame);
@@ -846,8 +842,7 @@ namespace Rendering {
                         int const imageIndex = DAT_BuildingsState.buildings[tileIndex].extraOverlayImage9
                             + GMFirstPictureIndex[overlayGmID] - 1;
                         int const width = DAT_GMImageHeaders.imh[imageIndex].width;
-                        int const height = DAT_GMImageHeaders.imh[imageIndex].height;
-                        int const y = (yUnk - height) - 15 + offsetY;
+                        int const y = (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 15 + offsetY;
                         int const x = (xUnk - width / 2) + 15 + offsetX;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(
                             overlayGmID, DAT_BuildingsState.buildings[tileIndex].extraOverlayImage9, x, y, frame);
@@ -857,8 +852,7 @@ namespace Rendering {
                         int const imageIndex = DAT_BuildingsState.buildings[tileIndex].overlayImageID
                             + GMFirstPictureIndex[overlayGmID] - 1;
                         int const width = DAT_GMImageHeaders.imh[imageIndex].width;
-                        int const height = DAT_GMImageHeaders.imh[imageIndex].height;
-                        int const y = (yUnk - height) - 15 + offsetY;
+                        int const y = (yUnk - DAT_GMImageHeaders.imh[imageIndex].height) - 15 + offsetY;
                         int const x = (xUnk - width / 2) + 15 + offsetX;
                         DAT_TextureRenderCoreObject.renderGMWithBlending(
                             overlayGmID, DAT_BuildingsState.buildings[tileIndex].overlayImageID, x, y, frame);
@@ -1146,17 +1140,16 @@ namespace Rendering {
                 && (tileIndex == DAT_BuildingsState.menuSelectedBuildingID))
             || ((tileIndex == DAT_BuildingsState.selectedBuildingID)
                 && (DAT_BuildingsState.selectedBuildingUID == DAT_BuildingsState.buildings[tileIndex].uid))) {
-            short const maxHealth = DAT_BuildingsState.buildings[tileIndex].maxHealth;
-            if (maxHealth != 0) {
-                BuildingTypeShort const healthBarType = DAT_BuildingsState.buildings[tileIndex].buildingType;
-                if (healthBarType != OpenSHC::Map::Buildings::BT_MANORHOUSE
-                    && healthBarType != OpenSHC::Map::Buildings::BT_STONEKEEP
-                    && healthBarType != OpenSHC::Map::Buildings::BT_STRONGHOLD
-                    && healthBarType != OpenSHC::Map::Buildings::BT_KEEPFOUR
-                    && healthBarType != OpenSHC::Map::Buildings::BT_KEEPFIVE
-                    && healthBarType != OpenSHC::Map::Buildings::BT_CAMPGROUND) {
+            if (DAT_BuildingsState.buildings[tileIndex].maxHealth != 0) {
+                if (DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_MANORHOUSE
+                    && DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_STONEKEEP
+                    && DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_STRONGHOLD
+                    && DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_KEEPFOUR
+                    && DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_KEEPFIVE
+                    && DAT_BuildingsState.buildings[tileIndex].buildingType != OpenSHC::Map::Buildings::BT_CAMPGROUND) {
                     int const healthImage = DAT_DirectionAlgorithmState.computeHealthPercentage(
-                                                DAT_BuildingsState.buildings[tileIndex].currentHealth, maxHealth)
+                                                DAT_BuildingsState.buildings[tileIndex].currentHealth,
+                                                DAT_BuildingsState.buildings[tileIndex].maxHealth)
                         / 10;
                     switch (DAT_BuildingsState.buildings[tileIndex].buildingType) {
                     case OpenSHC::Map::Buildings::BT_TOWER2:
@@ -1180,8 +1173,10 @@ namespace Rendering {
                         break;
                     }
                     if (healthImage >= 0 && healthImage <= 10) {
-                        if ((healthBarType == OpenSHC::Map::Buildings::BT_GRANARY)
-                            || (healthBarType == OpenSHC::Map::Buildings::BT_ARMORY)) {
+                        if ((DAT_BuildingsState.buildings[tileIndex].buildingType
+                                == OpenSHC::Map::Buildings::BT_GRANARY)
+                            || (DAT_BuildingsState.buildings[tileIndex].buildingType
+                                == OpenSHC::Map::Buildings::BT_ARMORY)) {
                             for (slot = 0; slot < 16; ++slot) {
                                 if (DAT_BuildingsState.buildings[tileIndex].tileRefs[slot] == param_4) {
                                     break;

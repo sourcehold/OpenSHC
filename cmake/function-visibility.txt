@@ -9,6 +9,7 @@ inline OpenSHC::Rendering::ViewportRenderState::translateXYToTile
 inline OpenSHC::Map::TileMapState::processEntityDamageToBuildingCollateralWithoutUnit
 inline OpenSHC::Game::GameStateStructures::isSameTeam
 inline OpenSHC::Synchrony::GameSynchronyState::isAIPlayer
+inline OpenSHC::Map::Navigation::DirectionAlgorithmState::computeHealthPercentage
 inline OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
 
 # == proven spans (each a single translation unit of the original, proven by the image)
@@ -1728,6 +1729,31 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::UpdateFireBallista
 
 # == hand-written entries (outside the proven spans; edit here)
+# findBuildingAccessPoint: with calculateCanPlayerUnitsNavigateToAreaFromArea in front of it in the unit every byte is the
+# original's. That is the only evidence; the unit map has both in one unit by position.
+OpenSHC::Map::Navigation::PathFindingState::findBuildingAccessPoint
+    OpenSHC::Map::Navigation::PathFindingState::calculateCanPlayerUnitsNavigateToAreaFromArea
+# renderGmOverlayBuilding: the original reads the building's fields again behind the call of computeHealthPercentage
+# (0x004092C0), so it sees that body
+OpenSHC::Rendering::ViewportRenderState::renderGmOverlayBuilding
+    inline OpenSHC::Map::Navigation::DirectionAlgorithmState::computeHealthPercentage
+# LaunchSkirmishGame: with the body of GetPlayerPosition (0x0042AC60) visible the 1 added to the AI number is an
+# immediate, as in the original
+OpenSHC::UI::Actions::LaunchSkirmishGame
+    OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition
+# processHelpRichTextTokens: getWideCharOrWideCharPointer (0x0045D3C0) gets the address of the token index; the others are
+# the functions behind it up to span 7
+OpenSHC::Text::TextEditorState::processHelpRichTextTokens
+    OpenSHC::Text::TextEditorState::getWideCharOrWideCharPointer
+    OpenSHC::Text::TextEditorState::renderHelpImageHotspots
+    OpenSHC::Text::TextEditorState::bltTextToScreenIfNeedBe
+    OpenSHC::Text::TextEditorState::setDialogFrameRect
+    OpenSHC::Text::TextEditorState::drawHelpWindowBackground
+    OpenSHC::Text::TextEditorState::findHelpGraphicIndexByName
+    OpenSHC::Text::TextEditorState::findOrAddHelpGraphicName
+    OpenSHC::Text::TextEditorState::getNextHelpFontSize
+    OpenSHC::Text::TextEditorState::getPrevHelpFontSize
+    OpenSHC::Text::TextEditorState::getHelpFontName
 OpenSHC::Map::Buildings::UpdateIronMine
     inline OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
 OpenSHC::UI::MenuItems::Roundtable::MenuItemActionHandler_Roundtable_Main

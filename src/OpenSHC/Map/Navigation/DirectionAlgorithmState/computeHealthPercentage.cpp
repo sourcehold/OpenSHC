@@ -5,7 +5,7 @@ namespace Map {
     namespace Navigation {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004092C0
-        int DirectionAlgorithmState::computeHealthPercentage(int health, int maxHealth)
+        HEADER_INLINE int DirectionAlgorithmState::computeHealthPercentage(int health, int maxHealth)
         {
             if (maxHealth == 0) {
                 return 100;

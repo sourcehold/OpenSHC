@@ -135,20 +135,16 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    // The debug view arms keep the token index in a local over the print, as the original does (it
-                    // writes the index back after the call). From COLOUR to SOUND the read is volatile: a plain
-                    // read is loaded into a scratch register first and copied.
-                    // The arms from PIC to INCLUDE are written as if / else without a `break` in the debug part; SOUND
-                    // leaves through a `break` of its own behind the TAB arm (`soundDone`): that decides the
-                    // order in which MSVC merges their common tails (STRING keeps the print tail, as in the
-                    // original) and where the text code after the switch is laid out
+                    // Match-driven: the debug view arms from PIC to INCLUDE are written as if / else without a `break`
+                    // in the debug part, and SOUND leaves through a `break` of its own behind the TAB arm
+                    // (`soundDone`). That decides the order in which MSVC merges their common tails (STRING keeps the
+                    // print tail, as in the original) and where the text code after the switch is laid out
                     // (tools/compiler-internals/tailmerge_probe.py).
-                    int index = textMemIndex;
-                    Global::PrintToDestination(wideTextBuffer, u__PIC__d__S__005a583c, this->helpTextBuffer[index],
-                        this->graphicFileNames[this->helpTextBuffer[index]]);
-                    ++index;
+                    Global::PrintToDestination(wideTextBuffer, u__PIC__d__S__005a583c,
+                        this->helpTextBuffer[textMemIndex], this->graphicFileNames[this->helpTextBuffer[textMemIndex]]);
+                    ++textMemIndex;
                     Enums::HelpTextPicturePositionToken positionToken
-                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[index];
+                        = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex];
                     switch (positionToken) {
                     case Enums::HTPPT_LEFT:
                         wcscat(wideTextBuffer, u_LEFT__005a5494);
@@ -163,8 +159,8 @@ namespace Text {
                         wcscat(wideTextBuffer, u_HERE__005a5468);
                         break;
                     }
+                    textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
-                    textMemIndex = index + 2;
                 } else {
                     ++imageCount;
 
@@ -185,9 +181,9 @@ namespace Text {
                         validImageIndex = true;
                     }
                     if (validImageIndex) {
-                        Enums::HelpTextPicturePositionToken positionToken
-                            = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex + 1];
                         ++textMemIndex;
+                        Enums::HelpTextPicturePositionToken positionToken
+                            = (Enums::HelpTextPicturePositionToken)this->helpTextBuffer[textMemIndex];
                         int imageWidth = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].width;
                         int imageHeight = DAT_TextureRenderCoreObject.loadedGfxArray[99 - imageIndex].height;
                         switch (positionToken) {
@@ -274,11 +270,9 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    // plain read here: a volatile one keeps the load of helpTextBuffer from being shared with
-                    // the else part (the original loads it once, before the branch)
-                    int const index = textMemIndex;
-                    Global::PrintToDestination(wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[index]);
-                    textMemIndex = index + 2;
+                    Global::PrintToDestination(
+                        wideTextBuffer, u__FONT__d__005a5454, this->helpTextBuffer[textMemIndex]);
+                    textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                 } else {
                     int fontSize = this->helpTextBuffer[textMemIndex];
@@ -297,10 +291,9 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(wideTextBuffer, u__COLOUR__S__005a5824,
-                        DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[index]].name_0x0);
-                    textMemIndex = index + 2;
+                        DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[textMemIndex]].name_0x0);
+                    textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                 } else {
                     if (interactionModeUnk == 1) {
@@ -330,10 +323,9 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(wideTextBuffer, u__LINKCOLOUR__S__005a5804,
-                        DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[index]].name_0x0);
-                    textMemIndex = index + 2;
+                        DAT_UserHelpDefinedData.helpColors[this->helpTextBuffer[textMemIndex]].name_0x0);
+                    textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                 } else {
                     if (interactionModeUnk == 1) {
@@ -349,16 +341,15 @@ namespace Text {
                 break;
             }
             case Enums::HTT_LINK: {
-                int const index = *(int volatile*)&textMemIndex;
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     Global::PrintToDestination(wideTextBuffer, u__LINK_S__005a57ec,
-                        DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[index]]);
-                    textMemIndex = index + 2;
+                        DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[textMemIndex]]);
+                    textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                 } else {
-                    currentLinkId = this->helpTextBuffer[index];
+                    currentLinkId = this->helpTextBuffer[textMemIndex];
                     if (interactionModeUnk == 1) {
                         DAT_TextManagerObject.helpTextLinkActive = TRUE;
                     }
@@ -370,10 +361,9 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(wideTextBuffer, u__INCLUDE_S__005a57cc,
-                        DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[index]]);
-                    textMemIndex = index + 2;
+                        DAT_UserHelpDefinedData.HelpSections[this->helpTextBuffer[textMemIndex]]);
+                    textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                 } else {
                     textMemIndex += 2;
@@ -384,10 +374,9 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    int const index = *(int volatile*)&textMemIndex;
                     Global::PrintToDestination(
-                        wideTextBuffer, u__SOUND_S__005a57b0, this->soundFileNames[this->helpTextBuffer[index]]);
-                    textMemIndex = index + 2;
+                        wideTextBuffer, u__SOUND_S__005a57b0, this->soundFileNames[this->helpTextBuffer[textMemIndex]]);
+                    textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     // match-driven: this jump has to follow the `break`s of the STRING and CENTRE arms in the list of
                     // jumps to the code after the switch, see the comment in the PIC arm
@@ -405,10 +394,9 @@ namespace Text {
             }
             case Enums::HTT_ENDLINK: {
                 if (this->helpDialogSubMode == 1) {
-                    // the original sets both flags in front of the copy; the rest of the function reads far lower then
-                    wcscpy(wideTextBuffer, u__LINK__005a53d4);
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
+                    wcscpy(wideTextBuffer, u__LINK__005a53d4);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -422,9 +410,9 @@ namespace Text {
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
                     isPlainTextTokenUnk = FALSE;
-                    int const index = textMemIndex;
-                    Global::PrintToDestination(wideTextBuffer, u__STRING__d__005a5358, this->helpTextBuffer[index]);
-                    textMemIndex = index + 2;
+                    Global::PrintToDestination(
+                        wideTextBuffer, u__STRING__d__005a5358, this->helpTextBuffer[textMemIndex]);
+                    textMemIndex += 2;
                     textToRender.text = wideTextBuffer;
                     break;
                 }
@@ -514,9 +502,8 @@ namespace Text {
                 }
                 if (this->helpDialogSubMode == 1) {
                     charColor = 255;
-                    // as in ENDLINK: the original sets the flag in front of the copy
-                    wcscpy(wideTextBuffer, u__NEWPARAGRAPH__005a5790);
                     isPlainTextTokenUnk = FALSE;
+                    wcscpy(wideTextBuffer, u__NEWPARAGRAPH__005a5790);
                     textToRender.text = wideTextBuffer;
                     break;
                 }
