@@ -121,3 +121,14 @@ Left behind the chain (source lines 541-553): the original keeps a zero in esi f
   instructions lost elsewhere (3753), not kept.
 - Note for sweeps: `armsweep.sh` compares with `--sbs -s`, whose ratio is on another scale (this form:
   0.8388, 656 rows); compare its output with that baseline, not with the plain ratio 0.8626.
+
+### Register costs of `this` and the tile index (2026-12-24; `reg_scores.py --whycost layerTileIndex`, scratch `rm2/why.txt`)
+
+When the column loop's piece of `layerTileIndex` is served, ebx is its only legal register (ebp is not legal:
+candidates served earlier hold ebp inside its range, among them `positionY`, `floaterYOffset`, `overlayX`,
+`iconX`, `cursorX` and the pieces of `DAT_GmImageAddressToBeRendered` and `DAT_RenderMap_DrawSomeY`). It takes
+ebx although `this` pins ebx with 26400 there; `this` is served afterwards and is left with ebp, pinned by
+`whiteCapImage` (10400) and `innerColumn` (1600). In the original the tile has ebp from the column top to the
+end of the unit loop and is a reloaded scratch value in the floater part (where ebp is the floater y offset),
+so its piece ends earlier there. The lever to look for: what cuts the tile's piece in front of the floater
+part, so that ebp is legal for it and ebx stays free for `this`.
