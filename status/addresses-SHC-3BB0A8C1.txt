@@ -6213,7 +6213,7 @@ SHC_3BB0A8C1_0x0041F290 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0041F3B0 | 100.0% | Reimplemented; 100.0 as built with cmake/unit-padding.txt (45 symbols before its unit's first member; 99.6 unpadded: the reload of the employee count is scheduled after DAT_CurrentBuildingID's load, before it in the original; an int employeeCount measured 91.1)
 
-SHC_3BB0A8C1_0x0041F7C0 | 99.6% | the crew loop of UpdateBatteringRamBuilding (results read first, tile stores behind the height); left: the building ID global is loaded in front of the reload of employeeCount behind the copy loop (equal scheduler priority, IL order)
+SHC_3BB0A8C1_0x0041F7C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0041F9A0 | 0.0% | Pending
 
