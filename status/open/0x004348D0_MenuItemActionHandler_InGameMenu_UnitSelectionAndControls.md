@@ -5,7 +5,7 @@
 
 ## Status line
 
-Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. Two identical arms around the combat unit query in front of the loop keep its zero in ebx across the loop head, three on cursorState at wallAttackRange keep the instruction count (a dead load there; the unit ID is not reloaded yet); three on cursorState around siegeUnitSelectedUnk = TRUE put it in the original's stack slot; the height sum is written in the original's operand order. Structure as the original in the unit compile. Left: the unit ID reload at wallAttackRange, a store order behind the loop, a spill store order, and register-only swaps
+Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. Two identical arms around the combat unit query in front of the loop keep its zero in ebx across the loop head, a barrier before the break of the hit-box loop changes the predecessor order of the cursorState test block, so the wallAttackRange block gets a region of its own and reloads the unit ID from its slot as the original; three on cursorState around siegeUnitSelectedUnk = TRUE put it in the original's stack slot; the height sum is written in the original's operand order. Structure as the original in the unit compile. Left: a store order behind the loop, `push 1` where the original pushes the zero register in the unit control 22 arm, and register-only swaps
 
 ## Reproduce
 
@@ -257,3 +257,16 @@ cursorState arms around `siegeUnitSelectedUnk = TRUE` (~1374) add two references
 Left: the wallAttackRange reload; store order at ~1193 (units[targetUnitID] row offset, key 32, coloured after
 attackRange, key 60; arms around targetArea / selectionArea give delta 5-23); spill store at ~1300 (removing the barrier
 at ~1302 fixes it but moves the one at ~1027). Not real: the ~2042 load order (filter misalignment), ~1478 register-only.
+
+### wallAttackRange reload (2026-12-25, real rows 8 -> 6, build 98.5 (normalized 79.8 -> 83.4), subagent, folder `ag_usc4`)
+
+`_ReadWriteBarrier()` before the `break` of `if (!mouseRayBuildingID || buildingTarget) break;` in the hit-box do loop
+(~676); the three cursorState arms at the label and the barrier behind `combatUnitID = selectionContainsCombatUnit(1)` in
+mode 5 are gone (mode 5 uses esi, its spill store lands after the test as the original). Mechanism: in
+InsertAdditionalSplits round 6 group 1 never holds an ebp user; letting the wall-test body after the loop (~1022) skip its
+group-1 predecessor (cdb, skip_pred.py) joins it to group 4 (loop end, uses ebp), the unit checks open their own group and
+the label is split from the mode-5 edge; the barrier changes the predecessor order of the `cursorState == -2` test block.
+New row: `push 0x1` at ~1509 (mode 22 `selectionContainsCombatUnit(1)`; original `push ebp`), from the barrier form (the
+pure cdb change does not have it). Left: the store order at ~1193. Ruled out: barriers around the goto / label, 1150
+barrier positions without the arms, 340 on the best variant, do-while / goto rewrites of the condition, arms around the
+mode-22 call, arms around targetArea / selectionArea (delta 6-22). Padding unchanged (Lobby / DisplayMap still 100).

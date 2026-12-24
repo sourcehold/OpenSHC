@@ -673,6 +673,9 @@ namespace UI {
                                                 && !DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID))) {
                                             if ((!DAT_ViewportRenderState.viewportState.mouseRayBuildingID)
                                                 || (buildingTarget)) {
+                                                // Match-driven: no code; this exit gets a block of its own, so the wall test after the loop joins the
+                                                // register region of the loop end and combatUnitID is reloaded at wallAttackRange as in the original
+                                                _ReadWriteBarrier();
                                                 break;
                                             }
                                         buildingUnderMouse:
@@ -1299,8 +1302,6 @@ namespace UI {
                             // the attack-ground arm before the other modes, as the original lays it out
                             attackGround = TRUE;
                             combatUnitID = DAT_UnitsState.selectionContainsCombatUnit(1);
-                            // Match-driven: no code; memory counts as changed after the call's result is stored
-                            _ReadWriteBarrier();
                             // the building arm first, as the original lays it out
                             if (DAT_ViewportRenderState.viewportState.mouseRayBuildingID) {
                                 id = DAT_ViewportRenderState.viewportState.mouseRayBuildingID;
@@ -1338,15 +1339,7 @@ namespace UI {
                                     // the original has this block once; the unit attack checks above jump here for a
                                     // wall
                                 wallAttackRange:
-                                    // Match-driven: a test that falls away (three identical arms); cuts the register
-                                    // region here, so combatUnitID is reloaded from its stack slot after the goto above
-                                    if (cursorState > 12345678) {
-                                        unitType = DAT_UnitsState.units[combatUnitID].unitType;
-                                    } else if (cursorState > 87654321) {
-                                        unitType = DAT_UnitsState.units[combatUnitID].unitType;
-                                    } else {
-                                        unitType = DAT_UnitsState.units[combatUnitID].unitType;
-                                    }
+                                    unitType = DAT_UnitsState.units[combatUnitID].unitType;
                                     switch (unitType) {
                                     case Map::Units::UT_E_ARCHER:
                                     case Map::Units::UT_E_XBOW:
