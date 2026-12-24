@@ -250,7 +250,7 @@ namespace Map {
                     }
                     if (DAT_GameState.mapAndTime.startOfDay) {
                         // _counter and savedCounter have their address taken in code that is never run: they then live
-                        // in memory only, as in the original (frame 0xa0). Declared in this block because a tail call
+                        // in memory only, as in the original (one slot more: 0xa4 for 0xa0). Declared here because a tail call
                         // is refused inside the scope of such a local.
                         int _counter;
                         int savedCounter;

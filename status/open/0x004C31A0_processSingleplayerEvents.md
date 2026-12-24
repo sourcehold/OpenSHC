@@ -233,3 +233,13 @@ An opaque local in place of the 1 (to see whether an ebx holder there cuts `this
 ebx and the 28 reloads stay missing (`ag_events/L1.cpp`).
 
 `p4/callcount.py` on the current build: no merged call left in this function (or in any open game function).
+
+### Correction: the frame of the 81.1 form is 0xa4 (2026-12-24)
+
+The build has `add esp, 0xa4` (original 0xa0); the "frame 0xa0" above held only for the 76.3 form. Stack
+elements of the current form (`slot_probe.py`, scratch `ag_events/slots.txt`): 17 four-byte elements in 14
+colours plus the three arrays. `savedCounter`, `_counter`, `spawnX` and `spawnY` are address-taken and cannot
+share a colour; the original has 13, so there one of the two counters is in memory without its address taken
+and shares a slot. No form found: `savedCounter` alone with a dead address-taking, `_counter` volatile next to
+it, `savedCounter` volatile next to `_counter`: all the cross-jumped state (2390-2394 instructions); both in
+one two-element array: 0xa4 again.
