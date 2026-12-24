@@ -71,3 +71,9 @@ three arms on `(int)y` with `_startTile * 2`, `_startTile + _startTile` or `_sta
 CertainPathLayer store and both BuildingLayer reads: identical code to now (the front end makes the spellings one
 tuple, so the definitions compare equal and the fold still happens). Offset used for the store only: 330
 instructions, delta 7.
+
+Byte-offset local `_startOffset = _startTile * 2` used for the store and both BuildingLayer reads, with tests on it in
+the existing vanishing arms (scratch folder `pp5`): in the `(int)y` arms 330 instructions / delta 7 (as `pp3`); in
+the first `tribeID` arm 331 / delta 4, raw 0.8511: the fold stops but the offset is recomputed at each use
+(`add eax, eax`, `lea eax, [ecx + ecx]`), never given the original's own slot; in the second `tribeID` arm
+identical code to now.
