@@ -31,7 +31,9 @@ namespace Game {
             this->playerDataArray[playerID].someCount43 = 0;
             this->playerDataArray[playerID].popularity = this->mapAndTime.startingPopularity * 10;
             this->playerDataArray[playerID].storedPopularityPercent = this->playerDataArray[playerID].popularity;
-            this->playerDataArray[playerID].popularityAtLastSpeech = (short)this->playerDataArray[playerID].popularity;
+            // the named copy gives the nervousBikCountdown store below the original's operand order
+            int const popularity = this->playerDataArray[playerID].popularity;
+            this->playerDataArray[playerID].popularityAtLastSpeech = (short)popularity;
             this->playerDataArray[playerID].taxesSetting = 3;
             this->playerDataArray[playerID].rationsSetting = 2;
             int const currentPlayerRations
