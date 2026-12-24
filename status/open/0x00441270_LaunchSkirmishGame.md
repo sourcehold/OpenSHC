@@ -117,3 +117,7 @@ three stores, the stores' order, a named local for the AI number, `1u`, `TRUE` f
 `aiType = n; aiType = aiType + 1` all compile to the same code (33 rows). Three vanishing arms around the aiType
 statement (tests on playerID, position or currentPlayerSlotID) are not merged back and still use the register
 (49-52 rows).
+
+Sweep (2026-12-24, scratch folder `lsg3`): three identical arms with tests on playerID or position around each
+one-line statement of lines 241-345 (52 variants): none beats the current form (0.9483 unit-compiled; the
+AI-number block stays as it is).
