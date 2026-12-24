@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 98.9% | the armory is the original's: offsets selected by if / else with both arms writing GM id, x and y, one plain slot variable, the slot loop counter in a register through three identical arms on slot around a zero store, and the four draw position sums through front-end symbol padding (8450 bytes against 8458, kind 0.9994, delta 1); left are 8 rows in the health bar: the height table read extends through another register (movzx edx; movsx eax, dx against movzx eax; movsx eax, ax) and the switch behind the health call reads movsx from memory where the original has movzx then movsx
+SHC_3BB0A8C1_0x004E3980 | 94.8% | the health bar keeps the building type in a register where the original reads the field again before five of the six compares, and the armory's slot search adds to slot in memory where the original has it in edx; both match when computeHealthPercentage is visible to the unit and the health bar reads the field each time
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 

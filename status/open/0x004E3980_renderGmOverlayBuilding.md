@@ -1,11 +1,11 @@
 # renderGmOverlayBuilding (0x004E3980)
 
-- Score: **98.9%**
+- Score: **94.8%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderGmOverlayBuilding.cpp`
 
 ## Status line
 
-the armory is the original's: offsets selected by if / else with both arms writing GM id, x and y, one plain slot variable, the slot loop counter in a register through three identical arms on slot around a zero store, and the four draw position sums through front-end symbol padding (8450 bytes against 8458, kind 0.9994, delta 1); left are 8 rows in the health bar: the height table read extends through another register (movzx edx; movsx eax, dx against movzx eax; movsx eax, ax) and the switch behind the health call reads movsx from memory where the original has movzx then movsx
+the health bar keeps the building type in a register where the original reads the field again before five of the six compares, and the armory's slot search adds to slot in memory where the original has it in edx; both match when computeHealthPercentage is visible to the unit and the health bar reads the field each time
 
 ## Reproduce
 
@@ -254,3 +254,10 @@ Tried (exact compile against the original's bytes, `ag_rgo3/od.py`; this form is
 - vanishing arms on the height local around a zero store plus the first-test barrier: the original's
   `movzx eax; movsx eax, ax`, exactly 8458 bytes and 2377 instructions, but the bar's zero moves from ecx to
   edx and cascades (40 rows, 0.9865).
+
+## The present text
+
+It has neither the barriers nor the three arms on `slot` nor the padding symbols described above; the sections above
+are about the text of f7181e1af1 (98.9%). The named locals in front of the armory give its four sums the original's
+order. The health bar's reloads and the armory's loop counter come when computeHealthPercentage is visible to the unit,
+and the function then reads 100.
