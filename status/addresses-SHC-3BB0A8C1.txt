@@ -33901,7 +33901,7 @@ SHC_3BB0A8C1_0x004C2280 | 100.0% | Reimplemented (counted: only the resetMouseCu
 
 SHC_3BB0A8C1_0x004C3110 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C31A0 | 75.2% | the signpost row of the invasion spawn is read directly and the event repeat blocks keep the new month in a register (no volatile; kind 0.9773, delta 33, frame 0x9c against the original's 0xa0); condition loop: this is in edi where the original keeps it in ebx, and the original keeps the event index, both counters, the condition index and the spawn count on the stack; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
+SHC_3BB0A8C1_0x004C31A0 | 76.3% | frame equal (0xa0): _counter lives in memory through an address taken in dead code, the signpost row of the invasion spawn is read directly and the event repeat blocks keep the new month in a register (kind 0.9777, delta 33); condition loop: this is in edi where the original keeps it in ebx, and the original keeps the event index, the saved counter, the condition index and the spawn count on the stack; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
 
 SHC_3BB0A8C1_0x004C35B0 | 0.0% | Pending
 

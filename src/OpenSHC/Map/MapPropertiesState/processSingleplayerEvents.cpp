@@ -163,7 +163,6 @@ namespace Map {
         int _amplifiedUnitTotalForUnitType;
         int _crusaderOrArabian;
         int _repeatMonths;
-        int _counter;
         int _scenarioEventType;
         int _eventType;
         int* _pConditionIsMet;
@@ -251,6 +250,14 @@ namespace Map {
                         this->SEC_Section1080--;
                     }
                     if (DAT_GameState.mapAndTime.startOfDay) {
+                        // _counter has its address taken in code that is never run: it then lives in memory only,
+                        // as in the original (frame 0xa0). Declared in this block because a tail call is refused
+                        // inside the scope of such a local.
+                        int _counter;
+                        if (false) {
+                            void keepInMemory(int* value);
+                            keepInMemory(&_counter);
+                        }
                         if (DAT_GameCore.forceCurrentPlayerWin) {
                             DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gameEndState = 1;
                             DAT_GameCore.forceCurrentPlayerWin = 0;

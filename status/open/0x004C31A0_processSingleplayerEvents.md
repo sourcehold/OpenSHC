@@ -1,11 +1,11 @@
 # processSingleplayerEvents (0x004C31A0)
 
-- Score: **75.2%**
+- Score: **76.3%**
 - Source: `src/OpenSHC/Map/MapPropertiesState/processSingleplayerEvents.cpp`
 
 ## Status line
 
-the signpost row of the invasion spawn is read directly and the event repeat blocks keep the new month in a register (no volatile; kind 0.9773, delta 33, frame 0x9c against the original's 0xa0); condition loop: this is in edi where the original keeps it in ebx, and the original keeps the event index, both counters, the condition index and the spawn count on the stack; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
+frame equal (0xa0): _counter lives in memory through an address taken in dead code, the signpost row of the invasion spawn is read directly and the event repeat blocks keep the new month in a register (kind 0.9777, delta 33); condition loop: this is in edi where the original keeps it in ebx, and the original keeps the event index, the saved counter, the condition index and the spawn count on the stack; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
 
 ## Reproduce
 
@@ -109,3 +109,19 @@ At the same place the original keeps `_spawnUnitCount` in memory: `mov [esp+0x24
 
 Volatile scan of every local on this form (unit compile, scratch `ag_events/u*.cpp`): nothing below delta 24
 (`callResult`), none without new kind losses. Not a usable lever any more.
+
+## _counter in memory through a dead address-taken use (2026-12-24, 75.2 -> 76.3, frame 0xa0)
+
+`int _counter;` declared in the start-of-day block with `if (false) { keepInMemory(&_counter); }`: frame 0xa0 as
+in the original, unit ratio 0.8505 -> 0.8595, kind 0.9777, raw 76.3.
+
+Same trick on other locals (unit compile, scratch `ag_events/k*.cpp`):
+
+- `_spawnUnitCount`: frame 0xa0 too and the clamp block becomes the original's (`mov [esp+N], ebx` for the
+  clamp, count reloaded behind the tribe count), raw 76.0, ratio 0.8522. Together with `_counter`: ratio 0.8516,
+  below `_counter` alone, so the two do not add up yet.
+- `savedCounter` (alone or with others): the cross-jumped state (delta 644).
+- `_subIndex`: delta 43. `_counter` + `_spawnUnitCount` + `_subIndex`: ratio 0.7723.
+- `signpostIndexUnk`, `_previousScenarioEventIndex`: do not compile in that block (assigned before it).
+
+Next: the spawn count form on top of this one (what breaks when both are in memory), then `this` in ebx.
