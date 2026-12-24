@@ -69,13 +69,12 @@ namespace Map {
 
         for (int index = 0; index < 9; index++) {
             this->getTileForBrush(FALSE, index, &tile, &y, baseTile, baseY);
-            int const brushTile = *(int volatile*)&tile;
-            int const logic = this->LogicLayer[brushTile];
-            if ((logic & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) == 0 && this->BuildingLayer[brushTile] == 0) {
+            int const logic = this->LogicLayer[tile];
+            if ((logic & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) == 0 && this->BuildingLayer[tile] == 0) {
                 if ((logic & L_WALL_OR_GATEHOUSE) == 0 || (logic & L_STOCKPILE) != 0) {
                     continue;
                 }
-                int wallOwner = (this->WallOwnerLayer[brushTile] & OpenSHC::Map::LogicHelpers::WO_OWNER_MASK) + 1;
+                int wallOwner = (this->WallOwnerLayer[tile] & OpenSHC::Map::LogicHelpers::WO_OWNER_MASK) + 1;
                 if (spareOwnTeam != FALSE
                     && DAT_GameState.mapAndTime.playerTeams[playerID]
                         == DAT_GameState.mapAndTime.playerTeams[wallOwner]) {
@@ -92,28 +91,26 @@ namespace Map {
                 }
                 DAT_GameCore.battleIntensityAccumulator += damage * BDBI_PER_DAMAGE_POINT;
                 for (int hit = 0; hit < damage; hit++) {
-                    if (*(byte volatile*)&this->HeightLayer[brushTile] <= this->DefaultHeightLayer[brushTile]) {
-                        DAT_EntityState.destroyEntitiesOnTile(brushTile);
-                        this->LogicLayer[brushTile]
+                    if (this->HeightLayer[tile] <= this->DefaultHeightLayer[tile]) {
+                        DAT_EntityState.destroyEntitiesOnTile(tile);
+                        this->LogicLayer[tile]
                             &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_LOW_WALL | L_CRENEL_MERLON);
-                        byte& height = this->HeightLayer[brushTile];
-                        height = this->DefaultHeightLayer[brushTile];
-                        this->DamageLayer[brushTile] = 0;
-                        DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, brushTile);
+                        this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
+                        this->DamageLayer[tile] = 0;
+                        DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, tile);
                         DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
                         DAT_TileMapState.mapLayoutChanged = 1;
                         break;
                     }
-                    this->HeightLayer[brushTile] -= 1;
-                    char const& damageLevel = this->DamageLayer[brushTile];
-                    if (damageLevel < 200) {
-                        this->DamageLayer[brushTile] += 1;
+                    this->HeightLayer[tile] -= 1;
+                    if (this->DamageLayer[tile] < 200) {
+                        this->DamageLayer[tile] += 1;
                     }
                 }
                 continue;
             }
 
-            int buildingID = this->BuildingLayer[brushTile];
+            int buildingID = this->BuildingLayer[tile];
             if (DAT_BuildingsState.buildings[buildingID].logicalState == OpenSHC::Map::Buildings::BLS_NONE
                 || DAT_BuildingsState.buildings[buildingID].logicalState == OpenSHC::Map::Buildings::BLS_REMOVE) {
                 continue;
