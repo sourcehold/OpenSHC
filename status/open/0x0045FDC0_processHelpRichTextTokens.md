@@ -177,3 +177,7 @@ tests are not merged away: 1348-1360 instructions, 140-323 rows (scratch folder 
 
 Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
 declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).
+
+Arm sweep over the whole function (2026-12-24, scratch folder `ph5`): three identical arms with tests on lineY or
+currentHotspotIndex around each one-line statement (492 variants that compile): none beats the current form
+(0.9503; 130 give identical code).
