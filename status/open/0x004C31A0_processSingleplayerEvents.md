@@ -194,3 +194,32 @@ entry statements.
 
 Next: find in c2 where a split piece gets its first block (why the call block belongs to the ebx piece in the
 original): compare the pieces of `this` (id 8) in a trace of this form with the blocks of the calls.
+
+## Agent pass on the `this` reloads (2026-12-24, 81.1, source unchanged; scratch `ag_events2`)
+
+Fresh trace of the 81.1 form (`color_cur.txt`, `split_cur.txt`): `this` (id 8) is deferred through the early
+rounds; at checkpoint 19 `BlockSplits` cuts it into four pieces: num 43 (key 2034, the SET_WIN field stores and
+their sort calls) -> ecx, num 42 -> ecx, num 44 -> ebx, and num 40 (key -1064, 78 references, everything else
+including every other sort-call use), which is served at checkpoint 27 with ebx as its only legal register. So
+in ours the sort calls sit inside one big ebx piece and no split point lies between a case body and its call.
+
+The original's listing needs the opposite: the reload is mid-block, directly in front of the call's
+`mov ecx, this` (004c4361-4371, 004c4382-438d: `call X; mov ebx, [home]; mov ecx, ebx; call sort`, no label in
+between), and the case bodies are outside the ebx piece (the lion loop keeps the constant 1 in ebx:
+`lea ebx, [esi+1]` at 004c4e84). So the big piece did not exist as one piece when the case-local values were
+coloured.
+
+c2 side (read in Ghidra): `InsertAdditionalSplits` (0x10b15d50) groups blocks into classes by free registers
+and puts split points on class boundaries; only `BlockSplits` (0x10b16360) puts a split in front of a use
+mid-block, when the running free set is empty there. In ours the sort-call blocks reference only
+eax/ecx/edx, so they join the dispatch's class. Which path gives the original's mid-block split is open
+(`InitialSplitPoints` 0x10b0ded0 in a late round was not checked).
+
+No gain: a `self` copy with a dead address-taking or volatile, for all uses or only in the event loop (the
+cross-jumped state, 2460-2540 instructions); `continue` for `break` behind a sort call (same code).
+False lead: 33 `ColMakeSplitPointOne` calls at checkpoint 35 come from `ForceNoAirlocks` at one block head,
+not from the sort calls.
+
+Next: make something else hold ebx inside the action switch before checkpoint 27 (first candidate: the lion
+loop's constant 1), so piece num 40 is deferred and cut again; check with `ag_events2/split_probe.py` for
+`BSP ... id=8` or `MSP1` lines at the sort-call blocks.
