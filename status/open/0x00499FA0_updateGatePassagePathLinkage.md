@@ -92,3 +92,7 @@ and int locals mixed: `short y` adds two instructions).
 On the form with the barrier and the vanishing tests, which is not the present one; it solves the pair named as left above.
 
 fgootje-43's lever (a vanishing byte-sized test limits a variable to eax/ebx/ecx/edx): the first of the two `y` tests as `(char)y == 77` (scratch folder `gate8`; `unsigned char` or `signed char` the same) moves y from ebp to ebx and the row `lea` matches, but swaps ebp / ebx in the height compare (0.9514). An arm sweep on top (`gate9`, 240 variants) fixes that with three identical arms on blocked, height or tile around the first `PathLinkageLayer[tile] &= ~0x40` (0.9861, kind 0.9931, delta 2). Full build 96.2 -> 97.6, nothing else changes.
+
+Left row (2026-12-24, on the 97.6 form): arm sweep with tests and byte-sized tests on nine variables (`gate10`, 756
+variants): none above 0.9861. The row in a named local in front of the phase test (with or without a barrier), or
+the tile assigned first and `+= xEnd` after: 0.9583, kind 0.9792; the phase test behind the tile: 0.9514.

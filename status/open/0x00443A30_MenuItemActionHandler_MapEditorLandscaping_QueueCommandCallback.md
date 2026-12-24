@@ -77,3 +77,6 @@ behind it (three placements, scratch folder `qc7`): the compare cannot sink, but
 (`xor eax, eax; ...; setne`, 511 instructions). Not usable.
 
 Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): none above 0.9154.
+
+Barriers among the four reads of the all-in-front form (`Q_soyx__0`, every subset of the five gaps, scratch folder
+`qc8`, 31 variants): all 0.9134, the compare keeps its literal 0.

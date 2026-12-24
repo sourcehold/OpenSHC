@@ -162,3 +162,8 @@ local (the decrement then stands in state 0 and the zero test is inverted), 1651
 Read-write barrier sweep on the earlier form with gotos (2026-12-24, `_ReadWriteBarrier()` in front of / behind every
 statement): best raw behind state 10's frame (0.8560, 378 instructions) at delta 8 and kind 0.9573 (4 / 0.9652 without);
 not taken.
+
+## Added by later sweeps on the earlier form of this function
+
+State 0 index test as a fresh field read (scratch folder `tan10`): with a barrier in front (short or int index) or
+without, state 0's tail is again merged with state 9's (delta 13-14, kind 0.935-0.957 against 4 / 0.9652).

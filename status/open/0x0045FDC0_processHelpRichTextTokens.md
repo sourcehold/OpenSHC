@@ -53,3 +53,7 @@ and `if / else` in the seven print arms from SOUND to TAB were compiled; none is
 
 Read-write barrier sweep on the earlier form (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement):
 none above 0.9503 (with stack offsets).
+
+## Added by later sweeps on the earlier form of this function
+
+Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): the index / line-height tests byte-sized: worse (1351-1353 instructions) or identical.
