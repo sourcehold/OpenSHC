@@ -105,3 +105,21 @@ rows in the unit compile. In the build: raw 91.8, normalised 65.2 -> 81.4, 163 r
 189, but one compare of the arms does not vanish (`cmp ecx, 12345678` stays in front of the offset test) and
 the two stack slots (`slot` at 0x34, the GM id at 0x30 in the original) are still exchanged. Not committed.
 `reg_scores.py --whycost param_4` (scratch `rgo/why.txt`): `slot` takes edx because param_4 pins ecx (3000).
+
+## Health bar: a reload per compare (2026-12-24, no form found; scratch `rgo`)
+
+The original has `movzx ecx, word [buildingType]; cmp cx, K; je` six times, with nothing between the compares
+that could change the field. None of these gives it (unit compile; base kind 0.9861, delta 8):
+
+- the field read directly in every compare, with casts through ushort / int / the type, or through an inline
+  function: one load, kept (delta 10);
+- volatile reads (`ushort volatile`, `BuildingTypeShort volatile`, with casts): six loads, but `mov r16`, and
+  the instruction count becomes the original's 2373 (kind 0.9836, delta 16);
+- a scratch local assigned in every compare: folded; the same scratch written through a pointer to it: the
+  stores vanish and every compare re-extends the cached value (`movzx edx, ax`), which gives the original's
+  counts (2373 instructions, delta 4) with the wrong operand, and a lower ratio;
+- a dead store through a pointer in front of every compare (to kill the load): removed before it matters;
+- a pointer local to the field, plain or with a dead address-taking: one load.
+
+The store-through-a-pointer lever that works in giveTribeAnInstruction (a real store that may alias) has
+nothing to attach to here.
