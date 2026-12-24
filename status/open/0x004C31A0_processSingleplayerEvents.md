@@ -223,3 +223,13 @@ not from the sort calls.
 Next: make something else hold ebx inside the action switch before checkpoint 27 (first candidate: the lion
 loop's constant 1), so piece num 40 is deferred and cut again; check with `ag_events2/split_probe.py` for
 `BSP ... id=8` or `MSP1` lines at the sort-call blocks.
+
+### Lion loop constant (2026-12-24, no gain)
+
+The original keeps the constant 1 in ebx in the lion loop (`lea ebx, [esi+1]`, `add esi, ebx`,
+`mov word [..], bx`); ours has immediates. Two or three vanishing arms on `valueUnk++` and on the two tribe
+stores (test variables `newTribeID`, `valueUnk`, `spawnX`; scratch `ag_events/as1`, `as2`): same code or worse.
+An opaque local in place of the 1 (to see whether an ebx holder there cuts `this` per case): it does not take
+ebx and the 28 reloads stay missing (`ag_events/L1.cpp`).
+
+`p4/callcount.py` on the current build: no merged call left in this function (or in any open game function).

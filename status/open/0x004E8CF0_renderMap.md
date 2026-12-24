@@ -107,3 +107,17 @@ Left behind the chain (source lines 541-553): the original keeps a zero in esi f
 `cmp [flatView], esi`, `cmp [this+0xbc], esi` and the two zero stores; ours uses immediates and a late
 `xor eax, eax`. Three arms on each of the five zero stores there (test variables `tileBuildingID`,
 `layerTileIndex`, `columnUnk`; scratch `rm2/as2`): no structural gain.
+
+### Tried on the 79.1 form, no gain (2026-12-24, scratch `rm2`)
+
+- `this` used in the border arm through vanishing arms (so its piece would start at the column top, where the
+  original loads it into ebx): 18 variants (`as3`, `as4`), all more differing rows (687+ against 656).
+- Second-pass building overlay (lines 2158-2187): the original loads the misc display value into eax and
+  keeps the masked copy in ecx, so both call arms start with the same pushes and c2 hoists them in front of the
+  branch (`push; push; push; mov ecx, ebx; push esi; je; call A; jmp; call B`). Ours has the two registers
+  exchanged, the arms differ in one register and nothing is hoisted (4 pushes too many, and a second copy of
+  the colour test). A named value (ushort, uint, int, short) or a named masked value: same code.
+- `floaterYOffset += getBuildingHeightForBuildingID(...)` for the original's `add ebp, eax` at line 794: 18
+  instructions lost elsewhere (3753), not kept.
+- Note for sweeps: `armsweep.sh` compares with `--sbs -s`, whose ratio is on another scale (this form:
+  0.8388, 656 rows); compare its output with that baseline, not with the plain ratio 0.8626.
