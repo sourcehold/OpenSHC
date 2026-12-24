@@ -24391,7 +24391,7 @@ SHC_3BB0A8C1_0x00499970 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004999C0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00499DC0 | 67.1% | the original keeps one induction variable (esi = the back index) and four loop-invariant flag bases (BitFlagHelperForPathLinkage + k - 4, built as mov imm; sub esi) with the modulo arguments as lea [esi + k]; ours (and a plain eight-direction loop, a separate direction counter, or a direction-only counter) folds the flag reads into [reg + disp] and makes induction variables for back index + 1..3
+SHC_3BB0A8C1_0x00499DC0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00499FA0 | 95.8% | (counted: 95.1 since y is kept alive past the row sum by two vanishing tests, which forms the row with lea in its own register as in the original: delta 4 -> 2, kind 0.9792 -> 0.9861; the 95.8% source is kept in status/best-raw) the second translation-row lookup is written half + y so it is not CSE'd with row and the row start is reloaded as in the original; left: y is in ebp (original ebx) with the lea operands the other way round, and the original forms the second tile with lea before its loads where ours folds xEnd into the load addresses
 
