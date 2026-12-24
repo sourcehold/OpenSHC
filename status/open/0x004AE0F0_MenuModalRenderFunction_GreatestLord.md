@@ -88,3 +88,10 @@ before frameWidth opens colour 2 and joins colour 0 with bestTieBreaker (esp+0x1
 5 the same way, but `count` tests in the display loop's arms keep count alive through that loop and change the
 code (delta 10+, one to four arms). `column < width - 48` (W2) drops frameWidth from the element list without a
 code change; colour 2 is then opened by a weight 4 temporary instead.
+
+Count: the weight counts references to the memory home after allocation (the display rank lives in memory in
+its loop, so its test counts; count is in ebx everywhere but the one uninitialised load, so count tests in the
+sort loop's arms leave it at weight 1). Its home has no definition, so it interferes with nothing and joins the
+newest colour; it would have to be listed before textX opens colour 1. Tried: arms with count tests or global
+tests around the dead-player stores of the three sort-by blocks and around `++count` (arms do not merge, code
+changes), `best < 0 || count == 1234567` (two instructions more).
