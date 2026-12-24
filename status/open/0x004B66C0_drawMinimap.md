@@ -59,3 +59,10 @@ line 495; 45-60: both. No N gives both loops the original's order (the full buil
 right, line 378 swapped), so padding alone cannot finish it and no line was added.
 `real_shift_sweep.py` cannot see this (its ratio stays 0.6478 at all shifts because of the symbolic offsets);
 `enter_probe.py --shift N` shows the first pair's order directly.
+
+Completed scan (2026-12-24): N = 13-16, 18-27: line 378 only; 49-59 (odd): both; 61, 63: line 374 only. So no
+N in 0-63 gives both. The line 378 pair is the exit edge of the inner pixel loop of the first pass: reloads of
+widthFactor (edi, `[ebp+0x24]`) and xPos (edx, `[ebp+0x8]`); original widthFactor first. With N = 17 (line 374
+right) three vanishing arms around `baseX = ...` / `baseY = ...` of the first pass (tests on widthFactor,
+heightFactor, xPos, yPos, scale, pixelX, pixelY, width) either change the code (944-950 instructions) or leave
+the pair as it is (`scale`, constant in that arm).
