@@ -83,3 +83,19 @@ done check still follows state 9's decrement, so the tests of states 0 and 9 are
 
 Added 2026-12-23 (automatic sweep): tests on `index` around a one-line store: fewer differing rows (87 -> 75)
 but kinds 0.9652 -> 0.9531 and delta 4 -> 7. Not taken.
+
+## Shared store written in the source (2026-12-24, scratch `tan/g1..g4`)
+
+Original references: the store `mov [blend], ax` at 0x414521 is reached by state 9's decrement (`add eax, -1;
+jmp 0x414521`), the blend load at 0x41451a by states 6, 8, 10 (0x414265, 0x414360, 0x414403), `mov edi, 1` at
+0x414515 by the four `frame <= 0` tests, and the done check at 0x414528 by the `blend = 31` arms of states 0, 7, 9
+and state 9's `jle`. The block from 0x41451a to the `je` behind the done check is 22 bytes, over FgCodeMotion's
+20-byte copy limit, and the label at 0x414521 sits inside it. In ours the late merge cannot produce this: the
+common tail (`mov [blend], ax`, 7 bytes) is under the 21-byte minimum and the blend side has no credit
+(`tailmerge_probe.py`: `keep=203 cut=187 declined` every round), so the decrement keeps the store.
+
+Tried: `short newBlend;` at the top, the decrements as `newBlend = renderBlendStrength - 1; goto storeBlend;`,
+and `blend: newBlend = animationIndex; storeBlend: renderBlendStrength = newBlend;` (all three states, or state
+9 only; `int` too). The blend load becomes the original's `movzx eax`, ratio 0.821 -> 0.872, but kind 0.955,
+delta 10, 34-37 rows against 28: the done check is still laid out behind another state (state 0 or 7), so the
+blend block is short again and is copied into states 6, 8, 10 and the done path. Not taken.
