@@ -1,12 +1,11 @@
 # updateGatePassagePathLinkage (0x00499FA0)
 
-- Score: **95.8%**
+- Score: **96.2%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/updateGatePassagePathLinkage.cpp`
-- Best raw score kept in `status/best-raw/0x00499FA0_updateGatePassagePathLinkage.cpp` (see its header and README.md there)
 
 ## Status line
 
-(counted: 95.1 since y is kept alive past the row sum by two vanishing tests, which forms the row with lea in its own register as in the original: delta 4 -> 2, kind 0.9792 -> 0.9861; the 95.8% source is kept in status/best-raw) the second translation-row lookup is written half + y so it is not CSE'd with row and the row start is reloaded as in the original; left: y is in ebp (original ebx) with the lea operands the other way round, and the original forms the second tile with lea before its loads where ours folds xEnd into the load addresses
+y is kept alive past the row sum by two vanishing tests, which forms the row with lea in its own register as in the original; a _ReadWriteBarrier() behind the second tile keeps that tile a value of its own (lea before its loads, as in the original) instead of folding xEnd into the load addresses; the second translation-row lookup is written half + y so it is not CSE'd with row and the row start is reloaded as in the original; left: y is in ebp (original ebx) with the lea operands the other way round, and the second row load goes into eax (original edx, with the blocked copy after it)
 
 ## Reproduce
 
@@ -71,3 +70,7 @@ The second tile (gate5/gate6): named as its own const local, with height/otherHe
 `tuple_dump --at regalloc` shows the tile already as a single candidate whose loads read it directly (`[c4c(tile)]`), so
 the original's `lea` is not a lost fold. Three-arm sweep on blocked / phase over every statement (70 variants): none
 above 0.9583.
+
+### Read-write barrier behind the second tile (2026-12-24, 95.8 -> 96.2)
+
+`_ReadWriteBarrier()` right after `tile = ...[half + y].addXgetTile + xEnd;` (scratch folder `gate7`): the tile sum is no longer substituted into the two height loads, so it is formed first (`add eax, edi`, original `lea eax, [edx + edi]`) and the loads read `[eax + G]` as in the original. Unit compile 0.9583 -> 0.9722, kind 0.9861 -> 0.9931; full build 95.1 -> 96.2 (only this function changes). The barrier in front of the assignment, behind either load, or at the first tile is worse or the same; the row in a local, `tile += xEnd` or `xEnd + row` give the same code. Left: the row load goes into eax with the blocked copy before it (original edx, copy after).

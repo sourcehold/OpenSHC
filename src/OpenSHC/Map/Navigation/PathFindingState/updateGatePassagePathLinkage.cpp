@@ -9,6 +9,10 @@
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
+// MSVC intrinsic without code: the optimiser assumes memory changed here
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
@@ -69,6 +73,9 @@ namespace Map {
                 }
                 // `half + y`, not `row`: the original reloads the translation row for the second pair
                 tile = DAT_ViewportRenderState.translationMatrix[half + y].addXgetTile + xEnd;
+                // Match-driven: the barrier keeps the tile a value of its own (`lea eax, [edx + edi]` as in the original)
+                // instead of its sum being folded into the two height loads
+                _ReadWriteBarrier();
                 height = DAT_TileMapState.HeightLayer[tile];
                 otherHeight = DAT_TileMapState.DefaultHeightLayer[tile - 1];
                 if (DAT_TileMapState.LogicLayer[tile]
