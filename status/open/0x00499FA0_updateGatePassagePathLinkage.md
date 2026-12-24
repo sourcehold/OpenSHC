@@ -60,3 +60,6 @@ load, so there the setcc temporary was still live in eax, the row went to edx an
 rows: the `sete` moves with it), a `closed` local before the tile copied into `blocked` behind it (12 rows,
 same), a second variable `blocked2 = closed` behind the tile or the height, `blocked2` for the second pair, or
 `blocked = phase == GP_CLOSED ? TRUE : FALSE` (6 rows each, the copy is propagated away) do not give it.
+Sweep (scratch folder `gate4`): three identical arms around each one-line statement of the function (lines
+23-100) with tests on y, x, half, size, buildingID, xEnd or tile (154 variants): 0.9583 at best (the current
+form); the blocked copy stays in front of the row load.

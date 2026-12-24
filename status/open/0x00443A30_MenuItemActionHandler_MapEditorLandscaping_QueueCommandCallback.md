@@ -47,3 +47,7 @@ Open question: what keeps the Y and X loads behind the `cmp` in the original (in
 there when the `cmp` reads its register).
 
 Not looked at in this pass: the logic layer index in eax (ours edx) and the big rocks' `lea` operand order.
+
+Sweep (2026-12-24, scratch folder `qc3`): three identical arms with tests on tileX / tileY / snap around each
+one-line statement from line 115 to 175 (63 variants): none moves the four loads at the click test (5 rows at
+best, the current form).
