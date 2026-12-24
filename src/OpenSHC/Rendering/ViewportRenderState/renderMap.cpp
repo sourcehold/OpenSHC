@@ -1536,11 +1536,10 @@ namespace Rendering {
                                                         .playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
                                                 && (DAT_UnitsState.units[unitID].assassinNearestEnemyMicroDistance
                                                         <= 160
-                                                    || ((currentUnitState = DAT_UnitsState.units[unitID].state.generic,
-                                                        currentUnitState == OpenSHC::Map::Units::States::US_MELEE_ATTACK
-                                                            || (currentUnitState
-                                                                == OpenSHC::Map::Units::States::
-                                                                    US_MELEE_ATTACK_WALL))))) {
+                                                    || DAT_UnitsState.units[unitID].state.generic
+                                                        == OpenSHC::Map::Units::States::US_MELEE_ATTACK
+                                                    || DAT_UnitsState.units[unitID].state.generic
+                                                        == OpenSHC::Map::Units::States::US_MELEE_ATTACK_WALL)) {
                                                 DAT_TextureRenderCoreObject.renderGMWithBlending(
                                                     OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 447,
                                                     DAT_UnitsState.units[unitID].drawX + 2 + selectX,
@@ -1668,6 +1667,7 @@ namespace Rendering {
                         }
                     }
                     // ------ END RENDER UNITS ------
+                    uint const tileLogic = DAT_TileMapState.LogicLayer[layerTileIndex];
                     int entityStep = 0;
 
                     while (entityID != 0) {
@@ -1730,8 +1730,7 @@ namespace Rendering {
                             case OpenSHC::IO::Graphics::GID_ANIM_HEADS:
                                 entityHeight
                                     += DAT_RenderMap_YOffset - DAT_TileMapState.HeightLayer[layerTileIndex] + 7;
-                                if ((DAT_TileMapState.LogicLayer[layerTileIndex] & Map::LogicHelpers::L_CRENEL_MERLON)
-                                    != 0) {
+                                if ((tileLogic & Map::LogicHelpers::L_CRENEL_MERLON) != 0) {
                                     entityHeight += 18;
                                 }
                                 if (DAT_TileMapState.isViewFullyRaised == 0) {
@@ -1740,9 +1739,7 @@ namespace Rendering {
                                     } else {
                                         entityHeight = DAT_RenderMap_YOffset;
                                     }
-                                    if ((DAT_TileMapState.LogicLayer[layerTileIndex]
-                                            & Map::LogicHelpers::L_CRENEL_MERLON)
-                                        != 0) {
+                                    if ((tileLogic & Map::LogicHelpers::L_CRENEL_MERLON) != 0) {
                                         entityHeight += 18;
                                     }
                                 } else if (_flatView) {
@@ -1972,18 +1969,18 @@ namespace Rendering {
                         uint pillarFlags = (uint)(short)DAT_TileMapState.MiscDisplayLayer[layerTileIndex];
                         DAT_RenderMap_WhatToDraw = pillarFlags & Map::LogicHelpers::MD_PILLAR_SIDESUnk;
                         if ((DAT_00ed3148 & Map::LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
-                            DAT_GmImageAddressToBeRendered = DAT_TileMapState.WallGFXLayer[layerTileIndex];
+                            DAT_GmImageAddressToBeRendered = (uint)DAT_TileMapState.WallGFXLayer[layerTileIndex];
                             if (tileBuildingID != 0) {
-                                DAT_RenderMap_SecondBlitImageIndex = DAT_TileMapState.PillarGFXLayer[layerTileIndex];
+                                DAT_RenderMap_SecondBlitImageIndex
+                                    = (uint)DAT_TileMapState.PillarGFXLayer[layerTileIndex];
                             } else {
                                 DAT_RenderMap_SecondBlitImageIndex = DAT_GmImageAddressToBeRendered;
                             }
                             OpenSHC::Rendering::BlitMapImageWithVerticalClip();
                         } else {
-                            uint const pillarImage = DAT_TileMapState.PillarGFXLayer[layerTileIndex];
-                            DAT_GmImageAddressToBeRendered = pillarImage;
                             if ((DAT_00ed3148 & Map::LogicHelpers::L_RIVER) != 0) {
-                                if (pillarImage == 32) {
+                                DAT_GmImageAddressToBeRendered = (uint)DAT_TileMapState.PillarGFXLayer[layerTileIndex];
+                                if (DAT_GmImageAddressToBeRendered == 32) {
                                     DAT_GmImageAddressToBeRendered = GMFirstPictureIndex[9] + 31;
                                 } else {
                                     DAT_GmImageAddressToBeRendered += this->animationFrame16;
@@ -2003,7 +2000,8 @@ namespace Rendering {
                                     OpenSHC::Rendering::BlitMapImageWithVerticalClip();
                                 }
                             } else {
-                                DAT_RenderMap_SecondBlitImageIndex = pillarImage;
+                                DAT_GmImageAddressToBeRendered = (uint)DAT_TileMapState.PillarGFXLayer[layerTileIndex];
+                                DAT_RenderMap_SecondBlitImageIndex = DAT_GmImageAddressToBeRendered;
                                 if ((pillarFlags & Map::LogicHelpers::MD_PILLAR_Y_OFFSETUnk) != 0) {
                                     OpenSHC::Rendering::BlitMapImageWithVerticalClipAndYOffset();
                                 } else {

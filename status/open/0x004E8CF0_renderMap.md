@@ -1,11 +1,11 @@
 # renderMap (0x004E8CF0)
 
-- Score: **95.7%**
+- Score: **96.3%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp`
 
 ## Status line
 
-one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable, the pillar picture read once into a local behind the wall arm, both arms of the owner test draw the floater in each floater loop; nearly all that remains is registers and stack slots: the first entity loop keeps the tile in ebp where the original has the ground offset (DAT_RenderMap_YOffset), the flat view flag is in ebx as in the original; _flatView's zero in front of the flat pictures is in eax instead of esi; the view height and the unit ID have each other's stack slot; the picture part behind the entities has ecx and edx turned; four sums subtract the two offsets in the other order. The reading hangs on the number of locals in the whole function
+one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable, both arms of the owner test draw the floater in each floater loop; nearly all that remains is registers and stack slots: the first entity loop keeps the tile in ebp where the original has the ground offset (DAT_RenderMap_YOffset), the flat view flag is in ebx as in the original; the tile's logic value is loaded once in front of that loop, the original reads it at the test; _flatView's zero in front of the flat pictures is in eax instead of esi; the view height and the unit ID have each other's stack slot; four sums subtract the two offsets in the other order. The reading hangs on the number of locals in the whole function
 
 ## Reproduce
 
@@ -26,8 +26,8 @@ Everything below the next line is hand-written and kept when this file is regene
 
 ## Open
 
-3,791 of 3,792 instructions are there, and all eight jump tables lead to the original's arms. What differs is
-registers, stack slots and the order of a few sums:
+3,790 of 3,792 instructions are there, and all eight jump tables lead to the original's arms. What differs is
+registers, stack slots, the order of a few sums and one load in front of the first entity loop (`tileLogic`, below):
 
 1. **First entity loop.** The original has `DAT_RenderMap_YOffset` in ebp and reloads the tile from its slot; ours has
    the tile in ebp. In the compiler's colouring the tile is served before the y offset is split into small pieces.
@@ -37,8 +37,7 @@ registers, stack slots and the order of a few sums:
    the tile leaves ebp in the second entity loop and in the picture part behind it.
 2. The zero of `_flatView` in front of the flat pictures is in eax instead of esi.
 3. The view height and the unit ID have each other's stack slot.
-4. The picture part behind the entities has ecx and edx exchanged.
-5. Four sums subtract the two offsets in the other order.
+4. Four sums subtract the two offsets in the other order.
 
 ## Tried without gain
 
@@ -54,3 +53,28 @@ registers, stack slots and the order of a few sums:
   points less with 12 or more, and 14 points less with two fewer.
 - `flatImages` (three blocks) is a local for that reason only and says nothing about the original.
 - The second entity loop needs its `if` around the `do/while`. As a while loop the function loses 13 points.
+
+## Two reads moved (2026-12-24, 95.8 -> 96.3)
+
+Neither change alone brings anything, together they do:
+
+- `tileLogic` in front of the first entity loop: the tile's logic value, for the two merlon tests of the heads. The loop calls
+  five functions; neither they nor anything they call touches `LogicLayer`, and the tile stays the same. It costs one load that
+  the original does not have there (the original reads the layer at the test), so it is probably not the original's form.
+- `pillarImage` is gone: the river arm and the plain arm read `PillarGFXLayer` themselves, as the wall arm does. The picture part
+  behind the entities has the original's registers with it.
+
+Also written plainer, no effect on the reading: the assassin's state is compared twice instead of going through a local in the
+condition.
+
+### What the first entity loop needs
+
+More on the first point of the list above, from the serve order in the debugger:
+
+- The flat view flag (key -1040) takes ebx. That leaves only two values without a register, the sync status and the ground offset.
+  c2 cuts all of them at the block borders ("joint cut") only when one serve empties at least three. With a third one the ground
+  offset would get a piece for the loop alone, with only ebp left for it: the original's registers.
+- Four more reads of `this` in the floater loop (a test with a volatile, not a proposal) also force the cut and put 34 rows right,
+  but then the ground offset gets ebx and the flag ebp. So the third value is another one.
+- Tried without gain: 45 forms of the two floater loops with the flags read from the field at every use, and the three birds or
+  the two tower directions as arms of their own (the compiler does not join them).
