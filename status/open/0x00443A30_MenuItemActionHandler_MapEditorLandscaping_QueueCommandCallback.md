@@ -64,3 +64,10 @@ in front of the reads (`bool const click = ... != 0;`, also int / negated, befor
 compare first but keeps the immediate. Three arms (tests on snap / tileX / tileY) around each one-line
 statement of lines 61-200 of both forms (213 variants): the immediate stays. What is missing is the zero's
 register piece reaching that compare.
+
+Why the compare loses its register zero when the reads come first (`tuple_dump.py --at codegen,regalloc`): the test
+written into a local in front of the reads (`Cb_pre`) is already sunk to the branch at `codegen` (`cmp` line 119 after
+the four reads of lines 120-123), so at allocation the orientation load into ebx precedes the compare and the zero
+cannot stay in ebx; the scheduler then leaves the `cmp [mem], 0` in place. The original therefore had the compare
+in front of the orientation load in IL. Every placement of the reads (front / both arms, all orders) is covered by
+`qc4`; none gives that IL.
