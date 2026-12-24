@@ -167,8 +167,8 @@ namespace Map {
         int _eventType;
         int* _pConditionIsMet;
         signpostIndexUnk = 0;
-        _previousScenarioEventIndex = -1;
         int const signpostCount = DAT_GameState.mapAndTime.signpostsMapEdgeDataCounter;
+        _previousScenarioEventIndex = -1;
         if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
             if (DAT_GameCore.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
                 this->updateMilitaryCampaignMissionState();

@@ -125,3 +125,11 @@ Same trick on other locals (unit compile, scratch `ag_events/k*.cpp`):
 - `signpostIndexUnk`, `_previousScenarioEventIndex`: do not compile in that block (assigned before it).
 
 Next: the spawn count form on top of this one (what breaks when both are in memory), then `this` in ebx.
+
+## Entry (2026-12-24, 76.3)
+
+Entry statement order is now the original's store order (signpost index, signpost count, previous event index).
+Left at the entry: `this` and the zero are exchanged (original `this` ebx / zero edi, ours `this` edi / zero ebx),
+and with it every row of the function that names them. Candidate keys at stage 4 (`ag_events/color_k4.txt`):
+`this` -2735 (num 13, 98 refs), the constants num 1 -3266 and num 3 -3708. The stack slots differ too: the
+original has `this` at 0x1c and the zero's variable at 0x24, ours `this` at 0xc.
