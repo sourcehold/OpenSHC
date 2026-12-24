@@ -314,8 +314,18 @@ namespace UI {
                 DAT_TileMapState.clearKeepFootprintOnPlace = 1;
                 DAT_TileMapState.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
                 DAT_TileMapState.skipPlacementCheck = 1;
-                DAT_GameState.playerDataArray[playerID].aiType
-                    = (AI::AITypeInt)(DAT_GameSynchronyState.currentAIArray[playerID] + 1);
+                // Match-driven: tests that fall away (identical arms) put the AI number into the register of the
+                // constant 1 behind the two stores above and add an immediate 1, as the original does
+                if (DAT_GameSynchronyState.currentAIArray[playerID] == 1234567) {
+                    DAT_GameState.playerDataArray[playerID].aiType
+                        = (AI::AITypeInt)(DAT_GameSynchronyState.currentAIArray[playerID] + 1);
+                } else if (DAT_GameSynchronyState.currentAIArray[playerID] == 7654321) {
+                    DAT_GameState.playerDataArray[playerID].aiType
+                        = (AI::AITypeInt)(DAT_GameSynchronyState.currentAIArray[playerID] + 1);
+                } else {
+                    DAT_GameState.playerDataArray[playerID].aiType
+                        = (AI::AITypeInt)(DAT_GameSynchronyState.currentAIArray[playerID] + 1);
+                }
                 DAT_GameState.playerDataArray[playerID].aivID = DAT_AIVState.setupAIVMetadata(playerID);
                 int const y = keepPositions[position].y;
                 int const x = keepPositions[position].x;
@@ -326,7 +336,16 @@ namespace UI {
                     DAT_AIVPlacementFit[playerID] = DAT_AIVState.tryPlaceAIVAndReturnFitPercentage(
                         DAT_GameState.playerDataArray[playerID].aivID, whichCastle[playerID - 1]);
                 }
-                int const aivID = DAT_GameState.playerDataArray[playerID].aivID;
+                // Match-driven: three identical arms (tests that fall away) keep the player pointer of this loop on
+                // the aivID field, which the arms above would otherwise move to aiType
+                int aivID;
+                if (x == 1234567) {
+                    aivID = DAT_GameState.playerDataArray[playerID].aivID;
+                } else if (x == 7654321) {
+                    aivID = DAT_GameState.playerDataArray[playerID].aivID;
+                } else {
+                    aivID = DAT_GameState.playerDataArray[playerID].aivID;
+                }
                 if (DAT_AIVState.aivs[aivID].aivSubType != 0) {
                     DAT_AIVState.applyAIV(aivID, playerID);
                     DAT_TileMapState.placeBuilding(playerID, DAT_AIVState.keepX, DAT_AIVState.keepY,

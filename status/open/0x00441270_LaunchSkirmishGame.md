@@ -1,11 +1,11 @@
 # LaunchSkirmishGame (0x00441270)
 
-- Score: **97.1%**
+- Score: **98.1%**
 - Source: `src/OpenSHC/UI/Actions/LaunchSkirmishGame.cpp`
 
 ## Status line
 
-Frame and size equal (5057 bytes, map file name buffer of 1008 bytes at the original's offset); no store is written in two arms any more. The trail type is tested through the global after it was saved, the points and the bar level are stored directly, the tile is a local and the flag height is written in both height arguments, the neutral keep's id is cleared right behind placeBuilding, and the saves, restores and settings are in the original's order. The chosen positions are an array, which puts all saved arrays and numbers in the original's stack slots. Left: 1 added as a register to the AI number (original: as an immediate) and the scratch register rotation behind it, and the row addresses of StartGoods and StartingTroops, which are objects of their own in the original and members of RenderingDefinedData here
+Frame and size equal (5057 bytes, map file name buffer of 1008 bytes at the original's offset); no store is written in two arms any more. The trail type is tested through the global after it was saved, the points and the bar level are stored directly, the tile is a local and the flag height is written in both height arguments, the neutral keep's id is cleared right behind placeBuilding, and the saves, restores and settings are in the original's order. The chosen positions are an array, which puts all saved arrays and numbers in the original's stack slots. The AI number statement in three identical arms on vanishing tests of the AI entry (eax and an immediate 1 behind the two stores, as the original) and aivID set in three arms (the loop's player pointer stays on aivID). Left: the row addresses of StartGoods and StartingTroops, which are objects of their own in the original and members of RenderingDefinedData here
 
 ## Reproduce
 
@@ -140,3 +140,14 @@ form (0.9527 unit-compiled, kind lower).
 Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): best raw behind `startGold` (0.9559, 1122 instructions) at delta 5 (now 4); not taken.
 
 Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): the startGold tests byte-sized: identical code.
+
+### AI number and the goods rows (2026-12-24, 96.7 -> 98.1, subagent, scratch folder `ag_lsg`)
+
+The aiType statement in three identical arms on `currentAIArray[playerID] == K` tests: the AI number takes eax behind
+the two `= 1` stores and adds an immediate 1, the scratch rotation behind it lines up; that moves the loop's player
+pointer to aiType, which `int aivID` set in three arms on `x == K` puts back. Unit 0.9527 -> 0.9634, kind 0.9946 ->
+0.9964, delta 4; full build 96.7 -> 98.1. Left (delta 4): StartGoods / StartingTroops rows. As members of
+DAT_RenderingDefinedData MSVC folds the row's -100 / -80 into `symbol+offset` (`add r, G`); it folds only while the
+offset stays >= 0, so with objects of their own (0x006151F8, 0x00615358, as in the original) it keeps the 3-term `lea`.
+With the two as separate globals the unit compile is exact in structure (delta 0, kind 1.0, 0.9777), the gold read
+needs no arms. Ruled out: local / static base pointers, an offset cast, all 120 orders of the AI arm statements.
