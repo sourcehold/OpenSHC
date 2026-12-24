@@ -1,11 +1,11 @@
 # processSingleplayerEvents (0x004C31A0)
 
-- Score: **81.3%**
+- Score: **84.7%**
 - Source: `src/OpenSHC/Map/MapPropertiesState/processSingleplayerEvents.cpp`
 
 ## Status line
 
-24 of the sort calls go through the shared sortEvents block, which the compiler copies into each case with its reload of this (22 of the 28 missing mov ebx reloads appear; kind 0.9869, delta 29, 3005 of 3028 instructions); this in ebx as in the original: _counter and savedCounter live in memory through an address taken in dead code (the frame is 0xa4 against the original's 0xa0: the two cannot share a slot that way), the signpost row of the invasion spawn is read directly and the event repeat blocks keep the new month in a register (kind 0.9824, delta 54: 47 mov short of the original's 951, 28 of them the this reload in front of the sort calls); the original keeps the event index, the condition index and the spawn count on the stack too; case 8's met block is cross-jumped; the resource sums of conditions 5, 6/17 and 7 index through a row local (imul by 0xe7d and [r*4] operands, as in the original)
+frame 0xa0 and this in ebx as in the original; the sort call stands once behind the action switch and the compiler copies it into each case with its reload of this; _counter and savedCounter live in memory through a dead address-taking inside the case 3 scope so the spawn count shares their slot; conditions 10, 12 and 39 are the original's (kind 0.9907, delta 20, 3012 of 3028 instructions); open: the event row and the condition index are reloaded from the stack at every use in the original where ours keep registers, the met flag pointer and the condition element pointer have each other's registers, the post-loop 1 is in edx against eax, spawnX and spawnY slots exchanged
 
 ## Reproduce
 
@@ -301,3 +301,57 @@ No gain: three arms around a sort call or the statement before it (tests on `val
 `(int)this`: 2977-2989, no reload; on `scratchUnk`: kind 0.963); opaque `one` in the lion loop (2980, delta 52);
 named event pointer used behind the switch (2985); all conditional gotos as `break` (216 rows); all sites as
 goto (3027 instructions, 157 rows); other dead address-taking sets on this form (126-255 rows).
+
+## Sort call once behind the switch, frame 0xa0, conditions 10 / 12 / 39 (2026-12-24, 81.3 -> 84.7; scratch `ag_events4`)
+
+Unit numbers: ratio 0.9282 -> 0.9391 (with stack offsets 0.9034 -> 0.9344), kind 0.9907, delta 29 -> 20,
+3012 of 3028 instructions, frame 0xa0, differing rows (`--sbs -s`) 194 -> 82, branches landing elsewhere
+34 -> 14. `ag_events4/buildbb.py OUT 7 4 1` rebuilds the form from `ag_events3/best_break.cpp`.
+
+Action switch (the `best_break` form now wins):
+
+- SET_LOSE_AND_MESSAGE: three identical arms (tests on `valueUnk`) around its `header.month = scratchUnk`
+  store. The tail then jumps into SET_WIN_AND_MESSAGE's month step with the year in eax, as in the original.
+  A source `goto` into the WIN tail made the wrong arm keep the block.
+- The constants 0 / 1 no longer run from the condition loop into the case heads (same arms); the latch
+  `add eax, 1`, the post-loop `cmp ..., 0` and the `tl_type` dispatch are the original's.
+- No repeat site is left in the `--targets` list.
+
+Frame: the extra colour was the invasion loop's `eventIndex*57 + 0x171` temporary (weight 2). In the original
+it shares 0x18 with the condition loop's `eventIndex*57`; ours could not join because `_spawnUnitCount` had
+that colour and the two address-taken counters blocked all others. `_counter` and `savedCounter` with their
+dead address-taking are now declared inside a `case 3: { ... }` scope, so they interfere only there,
+`_spawnUnitCount` joins `_counter`'s colour and there are 13 colours. Slot order by weights with vanishing
+arms on global tests: `_counter = 0` in 3 arms, `_subIndex = 0` hoisted out of the for-init in 7 arms
+(condition loop) and 4 arms (invasion loop), case 21's value load plus its `if` in 3 arms; every reduction
+loses 48 to 87 rows.
+
+Conditions:
+
+- 12 exact: no `eventUnitType` local, the unit type read from the field in every test;
+- 10 exact: a plain `for` over `units[i]` with field reads; explicit `if (maxUnitCount <= 1) goto conditionMet;`
+  in front of both loops;
+- `conditionMet:` sits in case 19's then-arm (the original's shared copy is there);
+- case 39 exact: `conditions[_subIndex]` and `if (Section1080 > 0) break; goto conditionMet;`;
+- case 8: `goto searchOpenInvasion` puts the met copy first (one row left, `lea ecx, [edx+1]` / `add ecx, 1`).
+
+The met code (`savedCounter++; *p = 1`) behaves like the sort block: c2 copies a block reached by an
+unconditional jump into each predecessor after register allocation.
+
+Still open:
+
+1. `eventIndex*57` and `_subIndex` are loaded from the stack at every use in the original; ours keep them in
+   edx / eax from the loop head (about 60 lines of ecx / edx swaps in the resource sums and most of about 130
+   displacement-only lines in the reccmp diff);
+2. pConditionIsMet in esi and the element pointer in edi, the original the other way round (about 30 lines);
+   all met pairs as `goto conditionMet` is the natural form but tips the allocation;
+3. condition 12 hoists the player id into ebx (two extra `this` reloads);
+4. the post-loop 1 in edx (original eax) at 6 action sites; cases 13 / 14; year in ecx at the event loop head;
+   the invasion loop's `_subIndex` in ecx; zero registers in the MISSION_SPECIAL loop and case 1 head;
+5. slots: spawnX / spawnY exchanged (tie 5 / 5), `tribeID` at 0x18 (original 0x24), one store at 0x2c.
+
+No gain: a year local or field / local combinations for the date test (identical); `_subIndex` with dead
+address-taking (254-258 rows); literal `conditionIsTrue[13]` / `[14]` (111-219); met block once behind the
+condition switch (394-402) or all pairs as goto (640, frame 0x9c); per-site `goto conditionMet` for the other
+26 pairs (12 neutral singly, together `this` moves to edi, 229); a named `conditionRow` (87, memory-homed 336);
+130 single arm places (only the LOSE month store gains); spawnX / spawnY declaration swap (nothing).
