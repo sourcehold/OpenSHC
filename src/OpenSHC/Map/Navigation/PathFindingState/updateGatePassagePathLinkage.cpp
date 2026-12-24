@@ -43,8 +43,9 @@ namespace Map {
                 int height = DAT_TileMapState.HeightLayer[tile];
                 int otherHeight;
                 // Match-driven: two tests that fall away (three identical arms) keep y alive past the row sum, so the
-                // row is formed with lea in another register as in the original
-                if (y > 12345678) {
+                // row is formed with lea in another register as in the original; the byte-sized first test limits y
+                // to a byte register, which puts it in ebx as in the original
+                if ((char)y == 77) {
                     otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
                 } else if (y > 87654321) {
                     otherHeight = DAT_TileMapState.DefaultHeightLayer[tile + 1];
@@ -87,7 +88,14 @@ namespace Map {
                     blocked = TRUE;
                 }
                 if (blocked) {
-                    DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40;
+                    // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
+                    if (blocked > 12345678) {
+                        DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40;
+                    } else if (blocked > 87654321) {
+                        DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40;
+                    } else {
+                        DAT_TileMapState.PathLinkageLayer[tile] &= ~0x40;
+                    }
                     DAT_TileMapState.PathLinkageLayer[tile - 1] &= ~4;
                 } else {
                     DAT_TileMapState.PathLinkageLayer[tile] |= 0x40;

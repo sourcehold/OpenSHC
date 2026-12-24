@@ -1,11 +1,11 @@
 # updateGatePassagePathLinkage (0x00499FA0)
 
-- Score: **96.2%**
+- Score: **97.6%**
 - Source: `src/OpenSHC/Map/Navigation/PathFindingState/updateGatePassagePathLinkage.cpp`
 
 ## Status line
 
-y is kept alive past the row sum by two vanishing tests, which forms the row with lea in its own register as in the original; a _ReadWriteBarrier() behind the second tile keeps that tile a value of its own (lea before its loads, as in the original) instead of folding xEnd into the load addresses; the second translation-row lookup is written half + y so it is not CSE'd with row and the row start is reloaded as in the original; left: y is in ebp (original ebx) with the lea operands the other way round, and the second row load goes into eax (original edx, with the blocked copy after it)
+y is kept alive past the row sum by two vanishing tests, the first of them byte-sized, which limits y to a byte register (ebx, as in the original) and forms the row with lea in its own register as in the original; three identical arms on blocked around the first linkage clear restore the original's registers in the height compare; a _ReadWriteBarrier() behind the second tile keeps that tile a value of its own (lea before its loads, as in the original); the second translation-row lookup is written half + y so it is not CSE'd with row; left: the second row load goes into eax (original edx, with the blocked copy after it)
 
 ## Reproduce
 
@@ -74,3 +74,7 @@ above 0.9583.
 ### Read-write barrier behind the second tile (2026-12-24, 95.8 -> 96.2)
 
 `_ReadWriteBarrier()` right after `tile = ...[half + y].addXgetTile + xEnd;` (scratch folder `gate7`): the tile sum is no longer substituted into the two height loads, so it is formed first (`add eax, edi`, original `lea eax, [edx + edi]`) and the loads read `[eax + G]` as in the original. Unit compile 0.9583 -> 0.9722, kind 0.9861 -> 0.9931; full build 95.1 -> 96.2 (only this function changes). The barrier in front of the assignment, behind either load, or at the first tile is worse or the same; the row in a local, `tile += xEnd` or `xEnd + row` give the same code. Left: the row load goes into eax with the blocked copy before it (original edx, copy after).
+
+### Byte-sized test puts y in ebx (2026-12-24, 96.2 -> 97.6)
+
+fgootje-43's lever (a vanishing byte-sized test limits a variable to eax/ebx/ecx/edx): the first of the two `y` tests as `(char)y == 77` (scratch folder `gate8`; `unsigned char` or `signed char` the same) moves y from ebp to ebx and the row `lea` matches, but swaps ebp / ebx in the height compare (0.9514). An arm sweep on top (`gate9`, 240 variants) fixes that with three identical arms on blocked, height or tile around the first `PathLinkageLayer[tile] &= ~0x40` (0.9861, kind 0.9931, delta 2). Full build 96.2 -> 97.6, nothing else changes.
