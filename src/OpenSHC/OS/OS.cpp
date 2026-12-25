@@ -206,7 +206,10 @@
 #pragma comment(linker, "/alternatename:?__toupper@OS@OpenSHC@@YAHH@Z=_toupper")
 #pragma comment(linker, "/include:_toupper")
 
+// The debug runtime does not have it
+#ifndef _DEBUG
 #pragma comment(linker, "/include:__invalid_parameter_noinfo")
+#endif
 
 #pragma comment(linker, "/include:??2@YAPAXI@Z")
 
@@ -457,5 +460,14 @@ __declspec(naked) void __cdecl operator delete(void* _Memory) { OS_EXE_JUMP(SHC_
 
 // operator delete[]
 __declspec(naked) void __cdecl operator delete[](void* _Memory) { OS_EXE_JUMP(SHC_3BB0A8C1_0x00580E9C) }
+
+#endif
+
+#ifdef _DEBUG
+
+// Some functions take the address of a local in an `if (false)`, so that it lies in memory as in the original. The
+// optimised builds drop the call; the Debug build (/Od) keeps it and needs a function to link.
+void keepInMemory(int*) {}
+void keepInMemory(short* const*) {}
 
 #endif
