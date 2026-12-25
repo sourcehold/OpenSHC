@@ -366,30 +366,24 @@ namespace Map {
                                 /*
                                   this is from invasion event code, ignore the meaning here
                                  */
-                                // identical arms (the tests vanish): they give _counter and _subIndex the weight of
-                                // the original's stack slots
-                                if (DAT_GameState.mapAndTime.year == 12345678) {
-                                    _counter = 0;
-                                } else if (DAT_GameState.mapAndTime.month == 12345679) {
-                                    _counter = 0;
-                                } else {
-                                    _counter = 0;
-                                }
-                                if (DAT_GameState.mapAndTime.year == 12345678) {
-                                    _subIndex = 0;
-                                } else if (DAT_GameState.mapAndTime.month == 12345679) {
-                                    _subIndex = 0;
-                                } else {
-                                    _subIndex = 0;
-                                }
-                                for (; _subIndex < 40; _subIndex++) {
+                                _counter = 0;
+                                for (_subIndex = 0; _subIndex < 40; _subIndex++) {
                                     /*
                                       this condition is empty? then move to next condition
                                      */
                                     if (this->scenarioEvents[_eventIndex].data.scenario.conditions[_subIndex].enabled
                                         == 0)
-                                        continue;
-                                    _counter++;
+                                        goto nextCondition; // not `continue`: the loop latch is then the original's
+                                    // identical arms (the tests vanish): the tests are references of the event index,
+                                    // which is then served before the condition index and takes edx here; the condition
+                                    // index stays in memory, as in the original
+                                    if (_eventIndex == 12345678) {
+                                        _counter++;
+                                    } else if (_eventIndex == 12345679) {
+                                        _counter++;
+                                    } else {
+                                        _counter++;
+                                    }
                                     /*
                                       Extra event info at: 0x0165f028
                                      */
@@ -959,8 +953,15 @@ namespace Map {
                                     && (savedCounter < _counter))
                                     continue;
                                 valueUnk = this->scenarioEvents[_eventIndex].data.scenario.scenarioEventType;
-                                this->scenarioEvents[_eventIndex].header.done = 1;
-                                DAT_GameState.mapAndTime.scenarioEventTimers[valueUnk] = 1;
+                                // identical arms (the test vanishes): the constant 1 then lives in eax for these two
+                                // stores only
+                                if (valueUnk > 12345678) {
+                                    this->scenarioEvents[_eventIndex].header.done = 1;
+                                    DAT_GameState.mapAndTime.scenarioEventTimers[valueUnk] = 1;
+                                } else {
+                                    this->scenarioEvents[_eventIndex].header.done = 1;
+                                    DAT_GameState.mapAndTime.scenarioEventTimers[valueUnk] = 1;
+                                }
                                 switch (this->scenarioEvents[_eventIndex].data.scenario.scenarioEventType) {
                                 case SET_WIN_AND_MESSAGE:
                                     if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
@@ -1069,15 +1070,7 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].data.scenario.scenarioEventType = SET_LOSE;
                                         this->scenarioEvents[_eventIndex].header.year = DAT_GameState.mapAndTime.year;
                                         scratchUnk = DAT_GameState.mapAndTime.month + 1;
-                                        // identical arms (the tests vanish): the month step then merges into the one
-                                        // of SET_WIN_AND_MESSAGE
-                                        if (valueUnk > 12345678) {
-                                            this->scenarioEvents[_eventIndex].header.month = scratchUnk;
-                                        } else if (valueUnk > 87654321) {
-                                            this->scenarioEvents[_eventIndex].header.month = scratchUnk;
-                                        } else {
-                                            this->scenarioEvents[_eventIndex].header.month = scratchUnk;
-                                        }
+                                        this->scenarioEvents[_eventIndex].header.month = scratchUnk;
                                         if (scratchUnk >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
                                             this->scenarioEvents[_eventIndex].header.month = scratchUnk - 12;
@@ -1995,15 +1988,7 @@ namespace Map {
                                                 && this->scenarioEvents[valueUnk].data.invasion.repeatMonths != 0) {
                                                 this->scenarioEvents[valueUnk].data.invasion.repeatMonths = 0;
                                                 this->scenarioEvents[valueUnk].header.done = 1;
-                                                // identical arms (the tests vanish): the constant 0 then gets no
-                                                // register behind the condition loop, as in the original
-                                                if (valueUnk > 12345678) {
-                                                    this->scenarioEvents[valueUnk].header.year = 1181;
-                                                } else if (valueUnk > 87654321) {
-                                                    this->scenarioEvents[valueUnk].header.year = 1181;
-                                                } else {
-                                                    this->scenarioEvents[valueUnk].header.year = 1181;
-                                                }
+                                                this->scenarioEvents[valueUnk].header.year = 1181;
                                             }
                                             valueUnk++;
                                         } while (valueUnk < this->eventsCount);
@@ -2023,6 +2008,9 @@ namespace Map {
                                 /*
                                   Invasion
                                  */
+                                // the unit type index of the spawn loop below is set here: it then gets no register at
+                                // the loop head and is loaded from the stack at each use, as in the original
+                                _subIndex = 0;
                                 DAT_GameState.mapAndTime.isInvasionImminent = 0;
                                 DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .aiHoldBackTicks = -200;
@@ -2049,16 +2037,6 @@ namespace Map {
                                 DAT_TroopValueState.attackInfo
                                     .attackWavePlayerIDArray[DAT_TroopValueState.attackInfo.inv_count]
                                     = (char)this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian + 2;
-                                // identical arms for the weight of the _subIndex slot, see above
-                                if (DAT_GameState.mapAndTime.year == 12345678) {
-                                    _subIndex = 0;
-                                } else if (DAT_GameState.mapAndTime.month == 12345679) {
-                                    _subIndex = 0;
-                                } else if (DAT_GameState.mapAndTime.gameEndCountdown == 12345677) {
-                                    _subIndex = 0;
-                                } else {
-                                    _subIndex = 0;
-                                }
                                 for (; _subIndex < 25; _subIndex++) {
                                     /*
                                       if invasion.units[index] == 0 then index += 1 (break when not index <
@@ -2245,10 +2223,7 @@ namespace Map {
                                             }
                                             // identical arms (the tests vanish): two more references for the stack
                                             // slot of the event pointer, which then sits in front of spawnY
-                                            if (DAT_GameState.mapAndTime.month == 12345679) {
-                                                valueUnk
-                                                    = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
-                                            } else if (DAT_GameState.mapAndTime.gameEndCountdown == 12345677) {
+                                            if (DAT_GameState.mapAndTime.year == 12345678) {
                                                 valueUnk
                                                     = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
                                             } else {

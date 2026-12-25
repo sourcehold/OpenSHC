@@ -33901,7 +33901,7 @@ SHC_3BB0A8C1_0x004C2280 | 100.0% | Reimplemented (counted: only the resetMouseCu
 
 SHC_3BB0A8C1_0x004C3110 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C31A0 | 85.1% | frame 0xa0 and this in ebx as in the original; the sort call stands once behind the action switch; conditions 10, 12, 13, 14 and 39 are the original's (13 / 14 store through a one-pass loop index, which keeps the row value in ecx); the spawn coordinates and the event pointer have the original's stack slots (kind 0.9936, delta 7, 3025 of 3028 instructions); open: the condition index keeps edx at the loop head where the original gives it to the event index, the met flag pointer and the condition element pointer have each other's registers, the constant 1 in esi from the loop latch to the action sites, condition 12 hoists the player id
+SHC_3BB0A8C1_0x004C31A0 | 90.1% | frame 0xa0 and this in ebx as in the original; the sort call stands once behind the action switch; the condition loop's head and latch are the original's (the event index gets edx, the condition index is loaded from the stack, the met flag pointer in edi and the element pointer in esi), conditions 10, 12, 13, 14 and 39 match, the action sites use immediates (kind 0.9962, delta 3, 3027 of 3028 instructions); open, 36 rows: the zero register at the invasion loop head and in the MISSION_SPECIAL loop, condition 12 hoists the player id, the year load at the event loop head, the tribeID stack slot
 
 SHC_3BB0A8C1_0x004C35B0 | 0.0% | Pending
 

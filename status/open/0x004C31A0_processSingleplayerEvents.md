@@ -1,11 +1,11 @@
 # processSingleplayerEvents (0x004C31A0)
 
-- Score: **85.1%**
+- Score: **90.1%**
 - Source: `src/OpenSHC/Map/MapPropertiesState/processSingleplayerEvents.cpp`
 
 ## Status line
 
-frame 0xa0 and this in ebx as in the original; the sort call stands once behind the action switch; conditions 10, 12, 13, 14 and 39 are the original's (13 / 14 store through a one-pass loop index, which keeps the row value in ecx); the spawn coordinates and the event pointer have the original's stack slots (kind 0.9936, delta 7, 3025 of 3028 instructions); open: the condition index keeps edx at the loop head where the original gives it to the event index, the met flag pointer and the condition element pointer have each other's registers, the constant 1 in esi from the loop latch to the action sites, condition 12 hoists the player id
+frame 0xa0 and this in ebx as in the original; the sort call stands once behind the action switch; the condition loop's head and latch are the original's (the event index gets edx, the condition index is loaded from the stack, the met flag pointer in edi and the element pointer in esi), conditions 10, 12, 13, 14 and 39 match, the action sites use immediates (kind 0.9962, delta 3, 3027 of 3028 instructions); open, 36 rows: the zero register at the invasion loop head and in the MISSION_SPECIAL loop, condition 12 hoists the player id, the year load at the event loop head, the tribeID stack slot
 
 ## Reproduce
 
@@ -395,3 +395,49 @@ No gain: literal `[13]` / `[14]`, helper with constant argument, cast index, row
 pairs as goto (310-375); arms around the pointer assignment, `*p = 0` or `_counter++` (66-139); year in a
 local with a barrier (148); arms on `this` fields in condition 12's loop (128); tests on `_subIndex` in front
 of the loops (invasion head exact but a dead load remains); about 2000 single 3-arm variants.
+
+## Loop head, latch and action-site constants (2026-12-25, 85.1 -> 90.1; scratch `ag_events6`)
+
+Ratio 0.9427 -> 0.9668, kind 0.9962, delta 3 (add 317/316, jmp 113/112, lea 78/79), 3027 of 3028
+instructions, frame 0xa0, differing rows 55 -> 36, 6 branches landing elsewhere. Notes: `ag_events6/findings.txt`.
+
+Audit of the variable model (asked for after giveTribeAnInstruction): the two `keepInMemory` hacks stay.
+The original's only `lea reg, [esp+N]` rows are spawnX / spawnY; `_eventIndex` and `_subIndex` are not escaped
+(the event pointer and the element pointer survive calls). All four counters are plain candidates that lost
+the allocation. Without the hacks the best form is `ag_events6/N6.cpp` (53 rows, 0.9599, needs three met
+sites as `goto conditionMet`): `savedCounter` as a whole candidate has key -540 and is served just before the
+round ends at the invasion loop's `_subIndex` piece (-568), taking ebp from the event pointer; each met site
+as a goto lowers its key by about 60. `_counter`, `tribeID` and `_spawnUnitCount` then share slot 0x24 as in
+the original, but the slot order is wrong (group 16, `this` 14, `_subIndex` 13; original `_subIndex`, `this`,
+group), about 17 rows.
+
+Solved:
+
+1. **Condition loop head and case 8 `lea ecx, [edx+1]` exact.** In the round that splits the deferred
+   candidates `_subIndex` (benefit -212) was handled before `_eventIndex` (-228) and took edx in the block
+   behind the enabled test; the original gives edx to `_eventIndex` and `_subIndex` gets nothing (its three
+   loads and `cmp [esp+0x1c], 0x27`). Three identical arms around `_counter++` behind `_eventIndex == K` tests
+   are the extra references; tests and arms vanish. All seven registers are busy in that block, and edx goes
+   to whichever of the two is split first.
+2. **Latch exact; pConditionIsMet in edi, element pointer in esi**: `goto nextCondition` in place of
+   `continue` for the enabled test. The constant 1 no longer holds esi from the latch.
+3. **Constant 1 behind the condition loop in eax, immediates at the six action sites**: two identical arms
+   (`valueUnk > K`) around the pair `header.done = 1; scenarioEventTimers[valueUnk] = 1`.
+4. **Invasion loop head** loads `_subIndex` from the stack: `_subIndex = 0` at the start of case 1, ahead of
+   `isInvasionImminent = 0`.
+5. Removed, same or better code without: arms on `_counter = 0`, on both `_subIndex = 0` inits (the condition
+   loop is a plain `for`), the SET_LOSE_AND_MESSAGE month arms, the 1181 arms, one `crusaderArabian` arm.
+
+Still open (36 rows):
+
+- invasion head (about 12): the zero for `isInvasionImminent` and `_subIndex` is in eax and stored early; the
+  original keeps it in esi and stores `_subIndex` at the loop; `eventIndex*57` order, one load register;
+- MISSION_SPECIAL zero registers (7); condition 12's player id hoisted into ebx (3); year load at the event
+  loop head (2); `tribeID` slot 0x1c against 0x24 (3);
+- one `add [ebp+0x5b4], 1` order, one `mov ecx, esi`, one event-pointer reload register; two `G` / `G+G` rows.
+
+No gain: all 25 met pairs as goto (339-358 rows); hill climbs over the goto sites on four bases (53 without
+the hacks); `_eventIndex` tests on other statements of the block or in the 13 / 14 sub-type chains (tests
+stay, 3038-3063); more arms on the case 8 init (51-69); a zero local for case 1 (identical); fourteen
+spellings of the year test (one gives the load but `jg` for `jl`); about 530 single three-arm places with
+three test variables on the 87.7 form.
