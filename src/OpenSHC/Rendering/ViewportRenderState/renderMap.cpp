@@ -533,11 +533,13 @@ namespace Rendering {
                         }
                         tileBuildingID = (uint)DAT_TileMapState.BuildingLayer[layerTileIndex];
                         if (_flatView) {
-                            DAT_RenderMap_YOffset = 8;
+                            // Match-driven: the height store in both arms is merged back behind the editor test
                             if (this->DAT_MapEditorDisplayLayer != 0) {
+                                DAT_RenderMap_YOffset = 8;
                                 DAT_RenderMap_RowsLeft = 0;
                                 INT_00ed3154 = 0;
                             } else {
+                                DAT_RenderMap_YOffset = 8;
                                 DAT_RenderMap_RowsLeft = 0;
                                 INT_00ed3154 = 0;
                                 INT_00ed314c = (uint)DAT_TileMapState.RandomLayer[layerTileIndex] & 0xf;

@@ -1,11 +1,11 @@
 # renderMap (0x004E8CF0)
 
-- Score: **98.9%**
+- Score: **99.0%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp`
 
 ## Status line
 
-one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable; a test on unitID with two identical arms around the fire, disease and blast height choice gives the first entity loop the original's registers and the view height and unit ID their slots, a barrier in front of the tree picture makes the tree part read the ground offset from memory, and the two ballistas are separate equal cases (the original's constants); left: one xor where the original reuses esi for _flatView's zero, four sums with the two offsets in the other order, and register/order differences in the tree call arguments
+one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable; a test on unitID with two identical arms around the fire, disease and blast height choice gives the first entity loop the original's registers and the view height and unit ID their slots, a barrier in front of the tree picture makes the tree part read the ground offset from memory, and the two ballistas are separate equal cases (the original's constants); the height store of the flat view in both editor arms (merged behind the editor test, so the zero keeps esi as in the original); left: four sums with the two offsets in the other order, and register/order differences in the tree call arguments
 
 ## Reproduce
 
@@ -179,6 +179,18 @@ renderUnitAnimation arguments; display-only rows (`[ebp*4-4+G]`, `0xbfff` / `-0x
 arms on 8 variables around statements in 495-545, barriers there, other forms of the unitID test (`!=`, `<`, `>`, three
 arms); ~150 other places for the unitID test (only the switch cases work); a second test on unitID, layerTileIndex,
 entityID, organismID, tileBuildingID or entitiesDrawn in the second loop (~500 variants); a barrier on `&= L_SEA` (165 rows).
+
+### The extra xor fixed (2026-12-25, 98.9 -> 99.0, subagent, scratch folder `ag_rm12`)
+
+`DAT_RenderMap_YOffset = 8;` as the first statement of both editor arms instead of the first statement of the
+`if (_flatView)` arm: merged back between the editor cmp and its je; 3771 instructions as the original, delta 0, kind
+0.9973, ratio 0.9775, sd.py rows 42 -> 39; the flat block (535-544) matches. The cut was ColMakeSplitPoint returning to
+10b16133 (region-border split in InsertAdditionalSplits) at the last tuple of block 185, for the edge from 185 to the
+join at line 626 (region g30 via an edge block at IAS line 481, while 185 is in g8). Worse: tileBuildingID read in both
+arms of `if (_flatView)` (also fixes the xor, but shifts the scratch rotation of 640/657/677; 0.9748); barriers in the
+else arm (layout moves). real_shift_sweep `--before` 0-31: renderMap identical at every shift; the sums' symbol ids
+are numbered per function, so unit padding cannot reorder them. Left: the four sums (701, 2148, 2383, tree call), the
+tree call's argument registers / order, constant display rows.
 
 ## Findings on the earlier match/function-order source (before the merge of reimpl/progress-627)
 
