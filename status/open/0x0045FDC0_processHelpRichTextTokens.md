@@ -1,11 +1,11 @@
 # processHelpRichTextTokens (0x0045FDC0)
 
-- Score: **97.5%**
+- Score: **97.6%**
 - Source: `src/OpenSHC/Text/TextEditorState/processHelpRichTextTokens.cpp`
 
 ## Status line
 
-the two early false edges of the hotspot test share one block (a barrier arm reached by goto), so the edges into the switch join get the original's reload blocks and the constant 1 is loaded in the index test block; barriers before the NEWPARAGRAPH and TAB breaks give the non-debug exit a block of its own, so c2's split of the zero constant moves off the debug part, which keeps the zero register as the original (structure as the original in the unit compile; the NEWPARAGRAPH jne now lands on the jmp of the merged exit); the CENTRE / ENDCENTRE / NEWPARAGRAPH / TAB debug arms jump to one shared textToRender store (merged late anyway), which lowers its stack weight so the two flags take the original's slots; The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part; vanishing tests found by the sweep
+the end case stores the hotspot offset at the head of both arms behind barriers (merged after allocation, the store between the cmp and the jle as the original), with vanishing tests keeping the stack weights in the original order; the two early false edges of the hotspot test share one block (a barrier arm reached by goto), so the edges into the switch join get the original's reload blocks and the constant 1 is loaded in the index test block; barriers before the NEWPARAGRAPH and TAB breaks give the non-debug exit a block of its own, so c2's split of the zero constant moves off the debug part, which keeps the zero register as the original (structure as the original in the unit compile; the NEWPARAGRAPH jne now lands on the jmp of the merged exit); the CENTRE / ENDCENTRE / NEWPARAGRAPH / TAB debug arms jump to one shared textToRender store (merged late anyway), which lowers its stack weight so the two flags take the original's slots; The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part; vanishing tests found by the sweep
 
 ## Reproduce
 
@@ -254,3 +254,18 @@ original. Source: `if (useAlt) { if (v < ' ' && tok != NP) { if (idx == act) { b
 hotspotExit: _ReadWriteBarrier(); } }`: the barrier arm gives the two early false edges one block (without the goto an
 extra jmp is left, delta 1). Real rows 28 -> 24, kind 0.9985. Ruled out: split moves (phx.py), forced regions (skp.py),
 vanishing == 1 / == 6 compares as ternaries or goto arms (one fixes 157 but hoists the load, delta 2), other barrier places.
+
+### End case store order (2026-12-25, 97.5 -> 97.6, subagent, scratch folder `ag_ph6`)
+
+Row 1325: both arms of `if (0 < cursorLineMove)` begin with the same load and store; merged after allocation, the store
+goes between the cmp and the jle. Source: `_ReadWriteBarrier(); DAT_00df3348 = offset;` at the head of both arms (without
+the barrier the load is hoisted before the cmp); the then arm uses `int const offset` for the store and the add; in the
+else arm offset is read by two vanishing tests (three identical arms), which makes it a candidate in eax so the copies
+merge. The second load raises hotspotIndexOffset's slot weight 11 -> 12; one more stack reference each for
+tokenStartIndex (three-arm barrier construct before `hoveredTextIndex = tokenStartIndex + i`), currentFontClass (test
+around the end case's `helpContentScrollOffsetY = lineStartY`), lineEndY (test around PIC's `helpTextLinkActive = FALSE`)
+restores the slot order (13/12/12/12, slot_probe). Slot weight rules: only the first test of a three-arm chain counts;
+a read counts only where it reads the slot, not a register; ties sort by an unstable qsort (every 4-way tie at 12 failed).
+The `mov [eax], 0xffff` row is a listing difference only. Left: the NEWPARAGRAPH jne target (removing both barriers fixes
+it but delta 2; vanishing zero tests in the debug part give the piece benefit 4 but edx and an xor, delta 1; any barrier
+partner ends in a jmp and c2 does not thread jumps after allocation), the volatile index arms (6 rows), register-only rows.

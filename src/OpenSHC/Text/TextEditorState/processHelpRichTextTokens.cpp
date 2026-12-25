@@ -291,7 +291,15 @@ namespace Text {
                     textMemIndex += 2;
                     if (positionToken != Enums::HTPPT_HERE && !interactionModeUnk) {
                         ++this->imageHotspotCount;
-                        DAT_TextManagerObject.helpTextLinkActive = FALSE;
+                        // Match-driven: two tests that fall away (three identical arms); the read of lineEndY gives it
+                        // one more stack slot reference (only the first test counts), see the end case below
+                        if (lineEndY > 12345678) {
+                            DAT_TextManagerObject.helpTextLinkActive = FALSE;
+                        } else if (hotspotStepCountUnk > 87654321) {
+                            DAT_TextManagerObject.helpTextLinkActive = FALSE;
+                        } else {
+                            DAT_TextManagerObject.helpTextLinkActive = FALSE;
+                        }
                         abortProcessing = true;
                         // continue;
                     }
@@ -628,7 +636,15 @@ namespace Text {
                     this->topVisibleLineIndex += 5;
                     if (this->useAlternateHelpTab) {
                         if (lineStartY < this->helpContentScrollOffsetY) {
-                            this->helpContentScrollOffsetY = lineStartY;
+                            // Match-driven: two tests that fall away (three identical arms); one more stack slot
+                            // reference for currentFontClass (only the first test counts), see below
+                            if ((int)currentFontClass > 12345678) {
+                                this->helpContentScrollOffsetY = lineStartY;
+                            } else if (hotspotStepCountUnk > 87654321) {
+                                this->helpContentScrollOffsetY = lineStartY;
+                            } else {
+                                this->helpContentScrollOffsetY = lineStartY;
+                            }
                         }
                         if (lineEndY > this->helpContentScrollOffsetY + this->dialogContentHeight) {
                             this->helpContentScrollOffsetY = (lineEndY - this->dialogContentHeight) + 5;
@@ -637,13 +653,33 @@ namespace Text {
                         }
                     }
                 } else if (this->useAlternateHelpTab) {
-                    DAT_00df3348 = hotspotIndexOffset;
-                    if (0 < this->cursorLineMove && hotspotStepCountUnk == 1) {
-                        this->activeHelpHotspotIndex = hotspotIndexOffset + currentHotspotIndex;
-                        if (this->activeHelpHotspotIndex > this->customHelpTextLength) {
-                            this->activeHelpHotspotIndex = this->customHelpTextLength;
+                    // Match-driven: the store is written at the head of both arms, so MSVC merges the two copies after
+                    // register allocation and places them between the compare and its jump, as in the original. The
+                    // barrier keeps the load from being moved in front of the compare; in the else arm the offset is a
+                    // local read by two tests that fall away (three identical arms), which puts it in eax like the
+                    // then arm. The second load of hotspotIndexOffset raises its stack weight by one: the tests on
+                    // lineEndY, currentFontClass and tokenStartIndex (above and in the render loop) keep the slots.
+                    if (0 < this->cursorLineMove) {
+                        _ReadWriteBarrier();
+                        int const offset = hotspotIndexOffset;
+                        DAT_00df3348 = offset;
+                        if (hotspotStepCountUnk == 1) {
+                            this->activeHelpHotspotIndex = offset + currentHotspotIndex;
+                            if (this->activeHelpHotspotIndex > this->customHelpTextLength) {
+                                this->activeHelpHotspotIndex = this->customHelpTextLength;
+                            }
+                            this->cursorLineMove = 0;
                         }
-                        this->cursorLineMove = 0;
+                    } else {
+                        _ReadWriteBarrier();
+                        int const offset = hotspotIndexOffset;
+                        if (offset > 12345678) {
+                            DAT_00df3348 = offset;
+                        } else if (offset > 87654321) {
+                            DAT_00df3348 = offset;
+                        } else {
+                            DAT_00df3348 = offset;
+                        }
                     }
                     if (!hotspotHandled && this->activeHelpHotspotIndex && DAT_00df334c) {
                         --this->activeHelpHotspotIndex;
@@ -761,6 +797,15 @@ namespace Text {
                                     charYPos - this->helpContentScrollY, newCharXPos - charXPos,
                                     currentFontLineHeight + 2)) {
                                 if (isPlainTextTokenUnk) {
+                                    // Match-driven: two tests that fall away (three identical arms); one more
+                                    // stack slot reference for tokenStartIndex, see the end case
+                                    if (tokenStartIndex > 12345678) {
+                                        _ReadWriteBarrier();
+                                    } else if (lineY > 87654321) {
+                                        _ReadWriteBarrier();
+                                    } else {
+                                        _ReadWriteBarrier();
+                                    }
                                     this->hoveredTextIndex = tokenStartIndex + i;
                                     this->currentLinkId = currentLinkId;
                                 } else {
