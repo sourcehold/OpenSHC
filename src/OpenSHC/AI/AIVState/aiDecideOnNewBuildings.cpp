@@ -29,10 +29,12 @@ namespace AI {
             DAT_GameState.playerDataArray[playerID].resourceRebuildDelay = 0;
         }
 
-        if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] > 16000) {
+        if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
+            > AIVBSP_RICH_ABOVE_GOLD) {
             // rich
-            stepIncrement = 2;
-        } else if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] > 5000) {
+            stepIncrement = AIVBSP_RICH_STEP_INCREMENT;
+        } else if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
+            > AIVBSP_POOR_UP_TO_GOLD) {
             stepIncrement = 1;
         } else {
             // poor
