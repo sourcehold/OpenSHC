@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 96.3% | one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable, both arms of the owner test draw the floater in each floater loop; nearly all that remains is registers and stack slots: the first entity loop keeps the tile in ebp where the original has the ground offset (DAT_RenderMap_YOffset), the flat view flag is in ebx as in the original; the tile's logic value is loaded once in front of that loop, the original reads it at the test; _flatView's zero in front of the flat pictures is in eax instead of esi; the view height and the unit ID have each other's stack slot; four sums subtract the two offsets in the other order. The reading hangs on the number of locals in the whole function
+SHC_3BB0A8C1_0x004E8CF0 | 98.9% | one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable; a test on unitID with two identical arms around the fire, disease and blast height choice gives the first entity loop the original's registers and the view height and unit ID their slots, a barrier in front of the tree picture makes the tree part read the ground offset from memory, and the two ballistas are separate equal cases (the original's constants); left: one xor where the original reuses esi for _flatView's zero, four sums with the two offsets in the other order, and register/order differences in the tree call arguments
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 

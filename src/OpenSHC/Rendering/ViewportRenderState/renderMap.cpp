@@ -77,6 +77,9 @@
 #include "OpenSHC/Globals/INT_00ed3154.hpp"
 #include "OpenSHC/Globals/INT_00ed315c.hpp"
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 namespace OpenSHC {
 namespace Rendering {
 
@@ -1599,7 +1602,11 @@ namespace Rendering {
                                                 offsetX = 43;
                                                 offsetY = 35;
                                                 break;
+                                            // Match-driven: two equal cases give the original's constant order.
                                             case OpenSHC::Map::Units::UT_S_BALLISTA:
+                                                offsetX = 19;
+                                                offsetY = 36;
+                                                break;
                                             case OpenSHC::Map::Units::UT_S_FBALLISTA:
                                                 offsetX = 19;
                                                 offsetY = 36;
@@ -1641,7 +1648,11 @@ namespace Rendering {
                                                 offsetX = 43;
                                                 offsetY = 35;
                                                 break;
+                                            // Match-driven: two equal cases give the original's constant order.
                                             case OpenSHC::Map::Units::UT_S_BALLISTA:
+                                                offsetX = 19;
+                                                offsetY = 36;
+                                                break;
                                             case OpenSHC::Map::Units::UT_S_FBALLISTA:
                                                 offsetX = 19;
                                                 offsetY = 36;
@@ -1667,7 +1678,6 @@ namespace Rendering {
                         }
                     }
                     // ------ END RENDER UNITS ------
-                    uint const tileLogic = DAT_TileMapState.LogicLayer[layerTileIndex];
                     int entityStep = 0;
 
                     while (entityID != 0) {
@@ -1709,8 +1719,15 @@ namespace Rendering {
                             case OpenSHC::IO::Graphics::GID_BODY_DISEASE:
                             case OpenSHC::IO::Graphics::GID_BLAST_3:
                             case OpenSHC::IO::Graphics::GID_BODY_FIRE_2:
-                                if (DAT_TileMapState.isViewFullyRaised == 0 || _flatView) {
-                                    entityHeight = DAT_RenderMap_YOffset;
+                                // Match-driven: the unit ID test leaves no code (both arms are the same).
+                                if (unitID == 0) {
+                                    if (DAT_TileMapState.isViewFullyRaised == 0 || _flatView) {
+                                        entityHeight = DAT_RenderMap_YOffset;
+                                    }
+                                } else {
+                                    if (DAT_TileMapState.isViewFullyRaised == 0 || _flatView) {
+                                        entityHeight = DAT_RenderMap_YOffset;
+                                    }
                                 }
                                 break;
                             case OpenSHC::IO::Graphics::GID_BODY_BRAZIER:
@@ -1730,7 +1747,8 @@ namespace Rendering {
                             case OpenSHC::IO::Graphics::GID_ANIM_HEADS:
                                 entityHeight
                                     += DAT_RenderMap_YOffset - DAT_TileMapState.HeightLayer[layerTileIndex] + 7;
-                                if ((tileLogic & Map::LogicHelpers::L_CRENEL_MERLON) != 0) {
+                                if ((DAT_TileMapState.LogicLayer[layerTileIndex] & Map::LogicHelpers::L_CRENEL_MERLON)
+                                    != 0) {
                                     entityHeight += 18;
                                 }
                                 if (DAT_TileMapState.isViewFullyRaised == 0) {
@@ -1739,7 +1757,9 @@ namespace Rendering {
                                     } else {
                                         entityHeight = DAT_RenderMap_YOffset;
                                     }
-                                    if ((tileLogic & Map::LogicHelpers::L_CRENEL_MERLON) != 0) {
+                                    if ((DAT_TileMapState.LogicLayer[layerTileIndex]
+                                            & Map::LogicHelpers::L_CRENEL_MERLON)
+                                        != 0) {
                                         entityHeight += 18;
                                     }
                                 } else if (_flatView) {
@@ -1938,6 +1958,8 @@ namespace Rendering {
                         } while (entityID != 0);
                     }
                     if ((organismID != 0) && (organismID < 2000)) {
+                        // Match-driven: the original reads the ground offset from memory here.
+                        _ReadWriteBarrier();
                         DAT_CurrentlyRenderedSpriteID = (GmIDInt)DAT_LandscapeState.trees[organismID].treeGmID;
                         int treeImage = GMFirstPictureIndex[DAT_CurrentlyRenderedSpriteID] - 1
                             + DAT_LandscapeState.trees[organismID].spriteFrame;

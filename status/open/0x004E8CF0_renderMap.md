@@ -1,11 +1,11 @@
 # renderMap (0x004E8CF0)
 
-- Score: **96.3%**
+- Score: **98.9%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp`
 
 ## Status line
 
-one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable, both arms of the owner test draw the floater in each floater loop; nearly all that remains is registers and stack slots: the first entity loop keeps the tile in ebp where the original has the ground offset (DAT_RenderMap_YOffset), the flat view flag is in ebx as in the original; the tile's logic value is loaded once in front of that loop, the original reads it at the test; _flatView's zero in front of the flat pictures is in eax instead of esi; the view height and the unit ID have each other's stack slot; four sums subtract the two offsets in the other order. The reading hangs on the number of locals in the whole function
+one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable; a test on unitID with two identical arms around the fire, disease and blast height choice gives the first entity loop the original's registers and the view height and unit ID their slots, a barrier in front of the tree picture makes the tree part read the ground offset from memory, and the two ballistas are separate equal cases (the original's constants); left: one xor where the original reuses esi for _flatView's zero, four sums with the two offsets in the other order, and register/order differences in the tree call arguments
 
 ## Reproduce
 
@@ -157,6 +157,28 @@ mouse-ray store 749 / 762; 21 other test variables for item 1 601-675; edge draw
 barrier 1064, as a three-arm local 606-648; named misc value 605-612; one overlay local kept 521-523; first
 colour-test site in the original's store order 545-586; arms to raise floaterID2 598-691; arms on
 `tileBuildingID = BuildingLayer[...]` 474 but the tests stay in the code; about 1790 single-place arm variants.
+
+## unitID test, tree barrier, two ballista cases (2026-12-25, 96.3 -> 98.9, subagent, scratch folder `ag_rm10`)
+
+Unit compile: delta 2 -> 1 (only xor 40/41 left), kind 0.9966 -> 0.9970, ratio 0.9735 -> 0.9765, `--sbs -s` rows 84 -> 44
+(about 13 of them `-G` mask rows of the filter); 3772 instructions against 3771.
+
+1. `tileLogic` removed; the two merlon tests read `LogicLayer` directly.
+2. The unitID test of "One reference to the unit ID is missing" around the fire/disease/blast height choice: the first
+   entity loop and the view height / unit ID slots right. Alone 3779 / delta 10: the ground offset stays in ebp into the
+   tree part, where the original has the tile, and the pillar arms stop merging.
+3. `_ReadWriteBarrier()` in front of the tree's sprite statement (swept over every statement between the second entity
+   loop and the pillar part; the tree block is best): the tree part reads the ground offset from memory as the original;
+   both entity loops and the pillar part right.
+4. The two ballistas as two separate equal cases in both switches: the original's `mov ecx, 0x24; lea eax, [ecx-0x11]`.
+   Swapping the offsetY / offsetX statements instead swaps eax/ecx in every other case (0.9665).
+
+Left: the `xor eax, eax` for `_flatView`'s zero in front of the flat pictures (~537; the original reuses esi); four sums
+with the offsets in the other order (source order does not change them: symbol-number hash); the scheduling of the tree's
+renderUnitAnimation arguments; display-only rows (`[ebp*4-4+G]`, `0xbfff` / `-0x4001`). Ruled out for the zero: identical
+arms on 8 variables around statements in 495-545, barriers there, other forms of the unitID test (`!=`, `<`, `>`, three
+arms); ~150 other places for the unitID test (only the switch cases work); a second test on unitID, layerTileIndex,
+entityID, organismID, tileBuildingID or entitiesDrawn in the second loop (~500 variants); a barrier on `&= L_SEA` (165 rows).
 
 ## Findings on the earlier match/function-order source (before the merge of reimpl/progress-627)
 
