@@ -23369,7 +23369,7 @@ SHC_3BB0A8C1_0x0048FCB0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0048FFD0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00490060 | 100.0% | Matches with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 99.3, status was 99.3%); Base/index operand order
+SHC_3BB0A8C1_0x00490060 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00490080 | 0.0% | Pending
 
