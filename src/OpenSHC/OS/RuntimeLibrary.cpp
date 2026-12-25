@@ -139,21 +139,74 @@
 // LIBRARY: STRONGHOLDCRUSADER 0x0057CFAE SYMBOL
 // _DirectPlayCreate@12
 
-// pklib: the original's was built by an older compiler, so the code differs from ours (dependencies/pklib, built by
-// Visual C++ 2005). It loads a byte with xor ecx, ecx / mov cl, [edx] where ours has movzx, counts with inc/dec, and
-// keeps a copy of size for size-- != 0. It also has each file's functions in definition order (implode right after
-// crc32_pklib), where Visual C++ 2005 puts the static functions implode calls in front of it.
-// crc32.c.obj
+// pklib: the original's was built by Visual C++ 2.0 (cl 9.00) with /O2. Its three objects carry no @comp.id, which the
+// Rich header counts as id 0 (three of them), and of the compilers from 2.0 to 8.0 only 2.0 gives crc32_pklib, explode,
+// DecodeDist and GenDecodeTabs as the original has them. dependencies/recreated/lib/pklib.lib is built from
+// dependencies/pklib by that compiler (dependencies/recreated/README.md). Each object has its functions in
+// definition order, the public one first; implode.obj calls explode.obj's pk_memcpy.
+// crc32.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057CFC0 SYMBOL
 // _crc32_pklib
 
-// implode.c.obj
+// implode.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057D000 SYMBOL
 // _implode
 
-// explode.c.obj
+// implode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057D1A0 SYMBOL
+// _WriteCmpData
+
+// implode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057D520 SYMBOL
+// _FindRep
+
+// implode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057D860 SYMBOL
+// _OutputBits
+
+// implode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057D8F0 SYMBOL
+// _pk_memset
+
+// implode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057D960 SYMBOL
+// _FlushBuf
+
+// implode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057D9E0 SYMBOL
+// _SortBuffer
+
+// explode.obj
 // LIBRARY: STRONGHOLDCRUSADER 0x0057DAA0 SYMBOL
 // _explode
+
+// explode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057DC20 SYMBOL
+// _Expand
+
+// explode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057DD20 SYMBOL
+// _DecodeLit
+
+// explode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057DED0 SYMBOL
+// _DecodeDist
+
+// explode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057DF50 SYMBOL
+// _WasteBits
+
+// explode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057DFE0 SYMBOL
+// _GenDecodeTabs
+
+// explode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E020 SYMBOL
+// _GenAscTabs
+
+// explode.obj
+// LIBRARY: STRONGHOLDCRUSADER 0x0057E120 SYMBOL
+// _pk_memcpy
 
 // The import thunk of mss32.dll's AIL_shutdown, which MSS_auto_cleanup's atexit function jumps to (Audio/mss), between
 // pklib and MSS_auto_cleanup in both images.
@@ -2455,6 +2508,56 @@
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B93208
 // m_rgDLLMap
+
+// pklib's tables: crc32.obj, implode.obj and explode.obj each have their own (dependencies/pklib).
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93368
+// _crc_table
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93768
+// _implode_DistBits
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B937A8
+// _implode_DistCode
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B937E8
+// _implode_ExLenBits
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B937F8
+// _implode_LenBits
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93808
+// _implode_LenCode
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93818
+// _implode_ChBitsAsc
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93918
+// _implode_ChCodeAsc
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93BE0
+// _explode_DistBits
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93C20
+// _explode_DistCode
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93C60
+// _explode_ExLenBits
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93C70
+// _explode_LenBase
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93C90
+// _explode_LenBits
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93CA0
+// _explode_LenCode
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93CB0
+// _explode_ChBitsAsc
+
+// GLOBAL: STRONGHOLDCRUSADER 0x00B93DB0
+// _explode_ChCodeAsc
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B94154
 // atcount_cdecl
