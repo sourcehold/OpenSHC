@@ -182,7 +182,7 @@ def dump_script():
     lines = [
         '.printf ' + Q + 'PHASE ${$arg2} fn=%x base=%x' + N + Q + ', ${$arg1}, poi(${$arg1}+0x44)',
         'r $t3=poi(poi(${$arg1}+8)); r $t4=0',
-        '.while ((@$t3 != 0) & (@$t4 < 0n400)) {',
+        '.while ((@$t3 != 0) & (@$t4 < 0n6000)) {',
         '  .printf ' + Q + 'BLK %d %x num=%d' + N + Q + ', @$t4, @$t3, poi(@$t3+0x178);',
         '  r $t5=poi(@$t3+8); .while (@$t5 != 0) { .printf ' + Q + 'PRED %x' + N + Q + ', poi(@$t5+8); r $t5=poi(@$t5+4) };',
         '  r $t5=poi(@$t3+0xc); .while (@$t5 != 0) { .printf ' + Q + 'SUCC %x' + N + Q + ', poi(@$t5+0xc); r $t5=poi(@$t5) };',
