@@ -1982,7 +1982,14 @@ namespace Rendering {
                         if (0 < DAT_CurrentlyRenderedSpriteID && treeImage != 0
                             && DAT_LandscapeState.trees[organismID].spriteFrame != 0) {
                             DAT_RenderedUnitOwner = DAT_LandscapeState.trees[organismID].appleTreeColorVariation;
-                            DAT_TextureRenderCoreObject.ownerIsPaletteIndex = 1;
+                            if ((((DAT_RenderMap_DrawSomeY - DAT_LandscapeState.trees[organismID].gmOriginY)
+                                     - DAT_RenderMap_YOffset)
+                                    + 6)
+                                == 0) {
+                                DAT_TextureRenderCoreObject.ownerIsPaletteIndex = 1;
+                            } else {
+                                DAT_TextureRenderCoreObject.ownerIsPaletteIndex = 1;
+                            }
                             // renders trees
                             DAT_TextureRenderCoreObject.renderUnitAnimation(
                                 (DAT_RenderMap_DrawSomeX - DAT_LandscapeState.trees[organismID].gmOriginX) + 14,

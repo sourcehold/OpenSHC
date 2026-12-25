@@ -395,3 +395,15 @@ and flips the hitboxYOffset / drawY sums near line 1673. No effect: named tile-o
 before hashing). Leave code: arms with loads, RMWs, calls or barriers; extra `imh` fields (dead `shl`); ~100 dead
 locals (delta 7). Left: the tree call's argument order (original loads originX early into edx, ours late into eax),
 display-only rows (masks, `[ebp*4-4+G]`, `0xbfff`). Probes `tid.py`, `m.sh`, `ta.py`, `tb.py`, `tp.py`, `wr.py` in `ag_rm13`.
+
+2026-12-25, second pass (99.08 -> 99.25):
+
+- A test of the tree's Y sum with two equal arms around `ownerIsPaletteIndex = 1` makes the crow `renderGM` call match.
+  The same test on the X sum gives 99.13. The new cost is two loads of a slot that change place by one row each.
+- Tree call, still open: a temporary copied into a coloured candidate does not move the scratch register pointer. The
+  original fits only when both sums sit in eax without a step, each at its own argument, with the other five values
+  going ecx, edx, eax, ecx, edx. An assignment, `?:`, barrier or inlined helper turns the sum into a candidate, but
+  c2 then moves it in front of the whole argument list (already at `prelower`).
+- Unit loop bottom, still open: the piece of `unitID` is coloured in round 33 with every cost 0 and takes eax by class
+  order. The original's edx needs a cost on eax and ecx. The constant 36 does not give one.
+- `tuple_dump.py` stopped after 400 blocks; this function has 1740 (the tree call is block 632).
