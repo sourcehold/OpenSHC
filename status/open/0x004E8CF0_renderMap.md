@@ -410,9 +410,9 @@ display-only rows (masks, `[ebp*4-4+G]`, `0xbfff`). Probes `tid.py`, `m.sh`, `ta
 
 2026-12-25, third pass (99.25 -> 99.32):
 
-- The order of the nine initialised entry locals decides the entry stores, the slot reload order and the register at the
-  bottom of the unit loop. A sweep of swaps and moves, scored with `--sbs -s` (slots visible), found the one order that
-  fixes all three. Scoring without slots hides wrong entry stores.
+- The order of the nine initialised entry locals decides the entry stores and the slot reload order. A sweep of swaps
+  and moves, scored with `--sbs -s` (slots visible), found the one order that fixes both. Scoring without slots hides
+  wrong entry stores. It does not decide the register at the bottom of the unit loop.
 - Named intermediate values (`rowX`, `waveStep`, `rowsLeft`, ...) take symbol numbers without code and flip the
   operand order of the cliff sum.
 - Tree call, still open: without the `_ReadWriteBarrier()` in front of the tree block the call matches but for the
@@ -421,3 +421,23 @@ display-only rows (masks, `[ebp*4-4+G]`, `0xbfff`). Probes `tid.py`, `m.sh`, `ta
   to be forgotten on the paths that leave the second entity loop without a call, so the barriers now sit in front of its
   first three breaks. The test around `ownerIsPaletteIndex = 1` is gone and the crow call still matches.
 - Left: `movsx` / `mov` / `test` at the bottom of the unit loop use eax, the original edx.
+
+2026-12-25, fourth pass, unit loop bottom only (no gain, still 99.93). `next` is
+`(int)(short)DAT_UnitsState.units[unitID].nextUnitOnTheSameTile`, `sync` is the syncStatus test with its break:
+
+- Ours: the last region round cuts the bottom of `unitID` (assignment block and loop test block) off as one piece with
+  c24=2 c40=16. It is worth a register, and with all costs 0 takes eax. The original's edx comes out when the piece is
+  cut once more, per block: c24=1 and c40 at or below 0, so it is spilled, the load becomes a temporary and the rotation
+  pointer stands at edx there. The next block's test then uses that temporary.
+- Vanishing test on a value that sits in esi anyway costs nothing:
+  `int const p = (int)(unitID * sizeof(DAT_UnitsState.units[0]));` with two equal arms on `p == 12345`. It leaves the
+  piece joined (eax), also with three arms, `p > K`, `p < 0`, `&&`, and arms around the load, the break or `continue`.
+- The same test on `int const p = unitID;` gives edx, but adds a load of `p` in front (3772 instructions) and swaps two
+  reloads of esi and ebp. Both tests together keep that load and also move the entry registers (about 540 rows).
+- `if (p > 12345) { } else { if (unitID > 0) continue; break; }` behind the break, `p` in esi: edx and 3771
+  instructions, but `cmp esi, 0x3039` / `jg` stay and the `unitID != 0` test in front of the loop goes.
+- Two equal arms on `unitID > 12345`: edx in one arm, but the arms do not merge (3773 to 3779 instructions).
+- Address of `unitID` taken in dead code: about 1330 rows. `next` through a local, with or without its address taken in
+  dead code, a separate loop variable, ten spellings of the loop test, while / do / for shapes, a copy of a constant
+  held in a register: eax, or edx with more changes elsewhere.
+- Not tried: unit padding together with these forms.
