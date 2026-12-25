@@ -358,3 +358,15 @@ No gain: `pixelColour` as a TruncatedInt union, one `floaterID` for both passes,
 one-trip loops; natural forms of the floater part (402-444); block-scoped pixel colour with a dead
 address-taking (415); one shared colour test through `goto` (533); a temporary for the first-pass colour
 read (633).
+
+### The extra xor: where the zero is cut (2026-12-25, diagnosis, scratch `ag_rm11`)
+
+tuple_dump at update and color_probe --uses at stage 8: our zero's piece in esi covers blocks 181-185 (lines 527, 530,
+535) and ends at the `_flatView` test; the flat block (186: YOffset = 8 and the editor test) and the editor then-arm
+(187) get a piece of their own in eax (the extra xor); the else arm (188) gets edx as in the original. The original
+keeps esi through 186-187, so there must be no cut between 185 and 186. At stage-8 round 8 the zero is still one piece
+(275..535, 537-539, 541-544); by round 15 it is split into 322-535 (key -68), 537-539 (key -17631) and 541-544. The IAS
+region trace shows no PEDGE/SEDGE split at the 185/186 edge in any round, so the cut comes from another splitter
+(InitialSplitPoints, BlockSplits, or a ColMakeSplitPoint caller at 10b146c4 / 10c25368), not from region borders.
+Next: stage 8 with OPENSHC_USES_NTH 9-14 to find the round, then trace the ColMakeSplitPoint caller at lines 535-537
+(IAS lines are file line - 108). The sums and the tree call arguments were not reached.
