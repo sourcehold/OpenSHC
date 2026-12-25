@@ -110,14 +110,14 @@ namespace Rendering {
 
         // screenPointToTileNumber has 8 empty entries, then one table per map orientation
         int rowStartTile = 8;
-        int surfaceTop = 0;
         int _displayLayerLogicalValue = 0;
         int renderPass = 0;
         int viewHeight = 600;
-        int entitiesDrawn = 0;
         BOOLEnum _flatView = FALSE;
+        int entitiesDrawn = 0;
         int _zoomOffset = 0;
         int pixelColour = 0;
+        int surfaceTop = 0;
         if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1024x768) {
             viewHeight = 768;
         } else if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_1280x1024) {
@@ -255,10 +255,12 @@ namespace Rendering {
             }
             if (rowWidth == _viewportHeight + 1) {
                 rowWidth = _viewportHeight;
-                DAT_RenderMap_DrawSomeX = this->viewportState.rowStartDrawX + 16;
+                int const rowX = this->viewportState.rowStartDrawX + 16;
+                DAT_RenderMap_DrawSomeX = rowX;
             } else {
                 rowWidth = _viewportHeight + 1;
-                DAT_RenderMap_DrawSomeX = this->viewportState.rowStartDrawX;
+                int const rowX = this->viewportState.rowStartDrawX;
+                DAT_RenderMap_DrawSomeX = rowX;
             }
             BOOLEnum innerColumn;
             int column;
@@ -271,7 +273,8 @@ namespace Rendering {
                     OpenSHC::Rendering::RenderTerrainTilesCenterPiece();
                 } else {
                     // draw every tile
-                    DAT_GmImageAddressToBeRendered = DAT_TileMapState.GfxLayer[layerTileIndex];
+                    int const tileImage = DAT_TileMapState.GfxLayer[layerTileIndex];
+                    DAT_GmImageAddressToBeRendered = tileImage;
                     innerColumn = column >= 2 && column < rowWidth - 2;
                     int const displayLayer = this->DAT_MapEditorDisplayLayer;
                     if (displayLayer != 0) {
@@ -301,7 +304,8 @@ namespace Rendering {
                                     = GMFirstPictureIndex[38] + 64 + _displayLayerLogicalValue;
                             } else {
                                 _displayLayerLogicalValue &= 0x3f;
-                                DAT_GmImageAddressToBeRendered = GMFirstPictureIndex[38] + _displayLayerLogicalValue;
+                                int const layerImage = GMFirstPictureIndex[38] + _displayLayerLogicalValue;
+                                DAT_GmImageAddressToBeRendered = layerImage;
                             }
                         }
                     }
@@ -328,8 +332,10 @@ namespace Rendering {
                             != 0) {
                             if ((DAT_00ed3148 & Map::LogicHelpers::L_SEA) != 0) {
                                 int seaRandom = (int)(short)DAT_TileMapState.RandomLayer[layerTileIndex];
-                                INT_00ed314c = seaRandom & 0xf;
-                                INT_00ed315c = seaRandom & 0x7f;
+                                int const waveStep = seaRandom & 0xf;
+                                INT_00ed314c = waveStep;
+                                int const waveSpread = seaRandom & 0x7f;
+                                INT_00ed315c = waveSpread;
                                 // Match-driven: both tests have identical arms, which MSVC merges after register
                                 // allocation (no code is left). Read here first, the tile offset gets its compiler
                                 // temporary early, so the three pictures below subtract the ground offset first.
@@ -353,7 +359,8 @@ namespace Rendering {
                                             != 0
                                         ? 90
                                         : 0;
-                                    INT_00ed314c = (seaRandom & 0xf) + this->animationFrame16;
+                                    int const waveStep = (seaRandom & 0xf) + this->animationFrame16;
+                                    INT_00ed314c = waveStep;
                                     if (INT_00ed314c >= 16) {
                                         INT_00ed314c -= 16;
                                     }
@@ -425,7 +432,8 @@ namespace Rendering {
                                 DAT_RenderMap_YOffset
                                     = DAT_TileMapState
                                           .heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[layerTileIndex]];
-                                DAT_RenderMap_RowsLeft = (uint)DAT_TileMapState.ShowHiLayer[layerTileIndex];
+                                int const rowsLeft = (uint)DAT_TileMapState.ShowHiLayer[layerTileIndex];
+                                DAT_RenderMap_RowsLeft = rowsLeft;
                                 if ((DAT_TileMapState.Logic2Layer[layerTileIndex]
                                         & (Map::LogicHelpers::L2_THICK_SCRUB | Map::LogicHelpers::L2_STONES_OR_DUNES
                                             | Map::LogicHelpers::L2_PLATEAU_HIGH))
@@ -483,12 +491,14 @@ namespace Rendering {
                                 DAT_RenderMap_YOffset
                                     = DAT_TileMapState
                                           .heightBasedScreenYOffset[DAT_TileMapState.HeightLayer[layerTileIndex]];
-                                DAT_RenderMap_RowsLeft = (uint)DAT_TileMapState.ShowHiLayer[layerTileIndex];
+                                int const rowsLeft = (uint)DAT_TileMapState.ShowHiLayer[layerTileIndex];
+                                DAT_RenderMap_RowsLeft = rowsLeft;
                                 int const lowBits = (byte)DAT_TileMapState.RandomLayer[layerTileIndex] & 7;
                                 if (this->slowAnimationTicked != 0) {
                                     DAT_TileMapState.WallGFXLayer[layerTileIndex]++;
                                 }
-                                INT_00ed314c = (uint)DAT_TileMapState.WallGFXLayer[layerTileIndex];
+                                int const wallImage = (uint)DAT_TileMapState.WallGFXLayer[layerTileIndex];
+                                INT_00ed314c = wallImage;
                                 if (lowBits == 0) {
                                     if (INT_00ed314c >= 511) {
                                         DAT_TileMapState.WallGFXLayer[layerTileIndex] = 0;
@@ -543,7 +553,8 @@ namespace Rendering {
                             } else {
                                 INT_00ed3154 = 0;
                             }
-                            DAT_RenderMap_RowsLeft = (uint)DAT_TileMapState.ShowHiLayer[layerTileIndex];
+                            int const rowsLeft = (uint)DAT_TileMapState.ShowHiLayer[layerTileIndex];
+                            DAT_RenderMap_RowsLeft = rowsLeft;
                         }
                         tileBuildingID = (uint)DAT_TileMapState.BuildingLayer[layerTileIndex];
                         if (_flatView) {

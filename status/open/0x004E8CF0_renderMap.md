@@ -407,3 +407,13 @@ display-only rows (masks, `[ebp*4-4+G]`, `0xbfff`). Probes `tid.py`, `m.sh`, `ta
 - Unit loop bottom, still open: the piece of `unitID` is coloured in round 33 with every cost 0 and takes eax by class
   order. The original's edx needs a cost on eax and ecx. The constant 36 does not give one.
 - `tuple_dump.py` stopped after 400 blocks; this function has 1740 (the tree call is block 632).
+
+2026-12-25, third pass (99.25 -> 99.32):
+
+- The order of the nine initialised entry locals decides the entry stores, the slot reload order and the register at the
+  bottom of the unit loop. A sweep of swaps and moves, scored with `--sbs -s` (slots visible), found the one order that
+  fixes all three. Scoring without slots hides wrong entry stores.
+- Named intermediate values (`rowX`, `waveStep`, `rowsLeft`, ...) take symbol numbers without code and flip the
+  operand order of the cliff sum.
+- Tree call, still open: without the `_ReadWriteBarrier()` in front of the tree block the call matches but for the
+  ground offset, which then sits in ebp from the entity loop on.
