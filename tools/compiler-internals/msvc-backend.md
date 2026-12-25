@@ -5173,6 +5173,23 @@ Check with a disassembly before calling a `jmp` at a loop head padding: a real p
 head, this one lands behind an instruction.
 
 
+## The block behind a loop decides whether its counter is reloaded at the head or on the way back (giveTribeAnInstruction 0x00527C80)
+
+The same `jmp` past a reload as in the section above, 99.7 -> 100. A counter that gets no register in the first colouring
+is cut into pieces by `InsertAdditionalSplits` (0x10b15d50). It groups neighbouring blocks that have the same registers
+free, and cuts where the group changes. For a block whose successors are partly in its own group, the cut goes to the
+start of each successor that is not. The loop's last block has two: the loop head and the block behind the loop.
+
+- The block behind the loop is in the last block's group: the cut is at the start of the loop head. The start value goes to
+  memory and the head loads it in every pass.
+- It is not: the cut is at the end of the last block. The start value stays in its register (`xor esi, esi`) and the reload
+  is only on the way back, with a jump past it on entry.
+
+So look behind the loop, not in front of it. Here the arm had its own `return TRUE;` behind the loop, where a `break` leads
+to the same `return TRUE;` behind the switch. The compiler writes the return out again for each arm in both cases, so the
+listing does not show which one the source had. More than 800 forms of the loop and of the code in front of it changed nothing.
+
+
 ## Two values in each other's register: read the serve order, then raise the one that must come first
 
 `color_probe.py FILE --name FUNC --uses` lists the candidates in colouring order with their keys, the
@@ -5195,6 +5212,27 @@ arms raises the speed above the tribe ID: 88.3 -> 100. The variable the vanishin
 to be in a register already and unrelated to the values being ordered (`(int)unitCurrentY`, held in edi).
 Tests on `this`, on a parameter still in its stack slot or on the values themselves left one compare behind
 or moved other registers. Sweep the test variable as well as the statement.
+
+## A register known to be zero replaces a literal 0 (traceAndCommitPathPlan 0x004A97D0)
+
+Behind `if (building != 0) continue;` the compiler knows that the register of `building` holds zero. A later
+`layer[n] != 0` or `flag == 0` then compiles to `cmp word ptr [..], reg` / `cmp dword ptr [..], reg`, as long as
+`building` has another use that keeps it in its register. So a compare with a register in the listing does not say
+that the source compares with that variable: a literal 0 gives the same instruction.
+
+## The operands of a sum or a byte test are sorted by symbol number (renderGmOverlayBuilding 0x004E3980)
+
+`FactCanonSort` (0x10b26860) sorts the operands of an associative tree by a descending key, so their order in the
+source does not matter. For a local or a parameter the key is a hash of its front-end symbol number n:
+`0x10000 | ((n & 0x7ff) << 5) ^ (n >> 11)`. It grows with the number and wraps at 2048. Compiler temporaries hash
+`(n & 0x3ff) << 6`. A local gets its number at its first initialisation, not at a bare declaration.
+
+What this moves in practice:
+
+- A sum whose terms stand in the wrong order, or `test [table + i], reg` against `test reg, [layer + tile]`: change
+  which local is initialised first, or how many locals and temporaries stand in front of it. In
+  traceAndCommitPathPlan `int dir = 0;` in front of the other locals turned the operands of the linkage test.
+- A long function can change far away from an edit, only because the edit added or removed a local.
 
 ## Identical arm heads are moved in front of the branch in two phases (FgTryHeadMerge)
 

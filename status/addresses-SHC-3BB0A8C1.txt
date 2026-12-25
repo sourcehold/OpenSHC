@@ -2351,7 +2351,7 @@ SHC_3BB0A8C1_0x00407130 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00407190 | 99.8% | only one scratch register is left: the plain height load of the brazier on a wall takes ax, the original's dx
+SHC_3BB0A8C1_0x00407190 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407570 | 0.0% | Pending
 
@@ -5495,7 +5495,7 @@ SHC_3BB0A8C1_0x004138D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00413DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004140B0 | 88.7% | Size as in the original (1638 bytes): states 6, 8 and 10 set a flag that one block behind the state chain tests (blend store, done check), so the layout follows the 1/3/5 arm and jump threading removes the flag; state 0 reads the index as an int and tests the field afresh; the decrements of states 0, 7 and 9 read the blend as an unsigned short into an int and store `current - 1` into another variable (lea, written as `add eax, -1` as in the original) before the jump to the one shared store. Structure identical; left: the scratch register rotation of the table reads (register-only, not symbol-count driven)
+SHC_3BB0A8C1_0x004140B0 | 94.1% | left: the decrement shared by states 0, 7 and 9 (movzx, cmp, jle, add, jmp: 5 instructions) stands in state 0, in the original in state 9; all other differing rows are jump distances over that block (1638 bytes and 372 instructions, both as the original); which jump keeps the shared code, and the forms tried: status/open
 
 SHC_3BB0A8C1_0x00414720 | 100.0% | Reimplemented
 
@@ -11149,7 +11149,7 @@ SHC_3BB0A8C1_0x00434350 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004347F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004348D0 | 99.7% | Register allocation and code layout differ; the 24 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips. The tactical power check, the unit attack checks and the retry loop with the cursor choice behind it read as the original, and the mouse button and command blocks sit where the original has them. a barrier before the break of the hit-box loop changes the predecessor order of the cursorState test block, so the wallAttackRange block gets a region of its own and reloads the unit ID from its slot as the original; three on cursorState around siegeUnitSelectedUnk = TRUE put it in the original's stack slot; the height sum is written in the original's operand order. Structure as the original in the unit compile. a barrier at the end of the unit control 22 arm keeps its call argument 1 in the constant register as the original. Left: register-only swaps
+SHC_3BB0A8C1_0x004348D0 | 100.0% | Reimplemented; cmake/unit-padding.txt gives HandleWallTerrainMouseDrag.cpp 113 symbols to keep the functions behind it
 
 SHC_3BB0A8C1_0x00434FE0 | 0.0% | Pending
 
@@ -13581,7 +13581,7 @@ SHC_3BB0A8C1_0x0043E1B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0043E280 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0043E350 | 100.0% | Reimplemented, identical code; only the /GS cookie symbols differ (CRT)
+SHC_3BB0A8C1_0x0043E350 | 100.0% | Reimplemented, identical code; only the /GS cookie symbols differ (CRT); cmake/unit-padding.txt gives this .cpp 26 symbols to keep three functions behind it in the unit (0x004410D0, 0x00442640, 0x00443A30)
 
 SHC_3BB0A8C1_0x0043E490 | 100.0% | Reimplemented
 
@@ -13685,7 +13685,7 @@ SHC_3BB0A8C1_0x004410D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00441140 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00441270 | 100.0% | Frame and size equal (5057 bytes, map file name buffer of 1008 bytes at the original's offset); no store is written in two arms any more. The trail type is tested through the global after it was saved, the points and the bar level are stored directly, the tile is a local and the flag height is written in both height arguments, the neutral keep's id is cleared right behind placeBuilding, and the saves, restores and settings are in the original's order. The chosen positions are an array, which puts all saved arrays and numbers in the original's stack slots. The AI number statement in three identical arms on vanishing tests of the AI entry (eax and an immediate 1 behind the two stores, as the original) and aivID set in three arms (the loop's player pointer stays on aivID). StartGoods and StartingTroops are globals of their own as in the original, so their row addresses stay in a lea and the gold read is in front of the copy by itself. StartGoods, the two advantage arrays and StartingTroops are globals of their own in the original order. Identical
+SHC_3BB0A8C1_0x00441270 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00441D00 | 0.0% | Pending
 
@@ -13693,7 +13693,7 @@ SHC_3BB0A8C1_0x00442230 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00442300 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00442640 | 100.0% | Reimplemented; 100.0 as built with cmake/unit-padding.txt (38 symbols before its unit's first member; 99.3 unpadded, where the map index sum (DAT_GameSynchronyState+1078012/+1078020) takes its two loads in the other order, a tie that moves with the TU symbol count, matching-tricks.md 14)
+SHC_3BB0A8C1_0x00442640 | 100.0% | Reimplemented; 100.0 as built with cmake/unit-padding.txt (29 symbols before SetTribesPatrolButtonPressed.cpp and 26 before RenderBuildingMenu_RenderTowerAndGateHealth.cpp in its unit; 99.3 unpadded, where the map index sum (DAT_GameSynchronyState+1078012/+1078020) takes its two loads in the other order, a tie that moves with the TU symbol count, matching-tricks.md 14)
 
 SHC_3BB0A8C1_0x004429C0 | 0.0% | Pending
 
@@ -16871,13 +16871,13 @@ SHC_3BB0A8C1_0x0044B7D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0044B800 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0044B840 | 100.0% | Reimplemented, 95.6 since main's header sync 603369286 (identical code at 100.0 on its PR before; the loop-end compare is the next global's symbol in the original): the enemies' second counter sum is built in edx where the original has ecx, a tie that moves with the declaration count (source unchanged)
+SHC_3BB0A8C1_0x0044B840 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0044B890 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0044BCA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0044BCE0 | 100.0% | Matches with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 96.9, status was 96.8%); The insert position defaults to sortedCount and a separate index searches, which gives the original's two append copies and its jne on the found path without a goto; the forced ambient event is read back through a volatile read where the original reloads it from its stack slot (94.5 -> 96.9); remaining: the search index and the shift index trade eax/ecx (colouring key 176 against 168 in OrderGlobregs, the original serves the shift index first); a function-level search index and a volatile condition read measure no better
+SHC_3BB0A8C1_0x0044BCE0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0044BE40 | 0.0% | Pending
 
@@ -17039,7 +17039,7 @@ SHC_3BB0A8C1_0x00455D40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00455D90 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00455E10 | 100.0% | Matches with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 99.3, status was 99.3%); Base/index operand order: the only difference left is [ecx + esi] against our [esi + ecx] in the nervousBikCountdown store through the global (lowering picks the order, no source form moves it)
+SHC_3BB0A8C1_0x00455E10 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00455E40 | 0.0% | Pending
 
@@ -18759,7 +18759,7 @@ SHC_3BB0A8C1_0x0045F580 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F5B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0045FDC0 | 97.6% | the end case stores the hotspot offset at the head of both arms behind barriers (merged after allocation, the store between the cmp and the jle as the original), with vanishing tests keeping the stack weights in the original order; the two early false edges of the hotspot test share one block (a barrier arm reached by goto), so the edges into the switch join get the original's reload blocks and the constant 1 is loaded in the index test block; barriers before the NEWPARAGRAPH and TAB breaks give the non-debug exit a block of its own, so c2's split of the zero constant moves off the debug part, which keeps the zero register as the original (structure as the original in the unit compile; the NEWPARAGRAPH jne now lands on the jmp of the merged exit); the CENTRE / ENDCENTRE / NEWPARAGRAPH / TAB debug arms jump to one shared textToRender store (merged late anyway), which lowers its stack weight so the two flags take the original's slots; The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part; vanishing tests found by the sweep
+SHC_3BB0A8C1_0x0045FDC0 | 99.9% | In the text pass one compare stands behind a store instead of in front of it; the rest of the instructions are the original's
 
 SHC_3BB0A8C1_0x0045FEC0 | 0.0% | Pending
 
@@ -19995,7 +19995,7 @@ SHC_3BB0A8C1_0x00466E20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00466F60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00467040 | 100.0% | Reimplemented, 93.9 with main's current headers (100.0 on reimpl/UnitsState-100, same code apart from enum names): the two player-index imuls swap ecx and edx and one load and one store take edx where the original has eax, which also moves two jne displacements by a byte (#414)
+SHC_3BB0A8C1_0x00467040 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004672F0 | 100.0% | Reimplemented
 
@@ -25301,7 +25301,7 @@ SHC_3BB0A8C1_0x004A7090 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A75B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A79A0 | 95.5% | Structure, frame and stack slots as in the original: the start tile has a memory home (dead address-taking) so the doubled start tile is a value of its own in its own slot (byte offset into the 16-bit layers), the loop tests on tribeID and the arms around the WalkLayer store are gone so the tile and the start height share tribeID's argument slot; the ring loops read the queue element at every use (the original's dead lea). Left: in the first ring loop the height and the destination pointer swap ebx and ebp (register-only)
+SHC_3BB0A8C1_0x004A79A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A7F50 | 100.0% | Reimplemented
 
@@ -25315,7 +25315,7 @@ SHC_3BB0A8C1_0x004A83B0 | 100.0% | Matches with registers ignored (regmatch.py: 
 
 SHC_3BB0A8C1_0x004A8780 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A8860 | 88.4% | no building pointer (the offset is addressed [reg+G] as in the original), a vanishing test on a building field keeps DAT_TempXOffset out of a register, declaration order from a permutation climb; left: the building offset and yOffset swap ebx / ebp (yOffset key 106 is served before the offset, 63), which also moves push ebp
+SHC_3BB0A8C1_0x004A8860 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A8900 | 0.0% | Pending
 
@@ -25465,7 +25465,7 @@ SHC_3BB0A8C1_0x004A96B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A9760 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A97D0 | 100.0% | Reimplemented; identical. Match-driven forms (no code): linkage byte as a named local behind _ReadWriteBarrier, byte-sized test of the building in front of identical arms, identical arms that balance the colouring keys, curY read through a volatile alias
+SHC_3BB0A8C1_0x004A97D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A98C0 | 0.0% | Pending
 
@@ -25811,7 +25811,7 @@ SHC_3BB0A8C1_0x004AD780 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AD7C0 | 100.0% | Pending
 
-SHC_3BB0A8C1_0x004AD920 | 100.0% | Matches with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 92.5, status was 92.5%); rewritten from the listing; behind the amount test three scratch registers differ (the amount in eax, Y in ecx, X + 36 in edx in the original)
+SHC_3BB0A8C1_0x004AD920 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004ADD90 | 100.0% | Reimplemented
 
@@ -33901,7 +33901,7 @@ SHC_3BB0A8C1_0x004C2280 | 100.0% | Reimplemented (counted: only the resetMouseCu
 
 SHC_3BB0A8C1_0x004C3110 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C31A0 | 90.1% | frame 0xa0 and this in ebx as in the original; the sort call stands once behind the action switch; the condition loop's head and latch are the original's (the event index gets edx, the condition index is loaded from the stack, the met flag pointer in edi and the element pointer in esi), conditions 10, 12, 13, 14 and 39 match, the action sites use immediates (kind 0.9962, delta 3, 3027 of 3028 instructions); open, 36 rows: the zero register at the invasion loop head and in the MISSION_SPECIAL loop, condition 12 hoists the player id, the year load at the event loop head, the tribeID stack slot
+SHC_3BB0A8C1_0x004C31A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004C35B0 | 0.0% | Pending
 
@@ -35511,7 +35511,7 @@ SHC_3BB0A8C1_0x004D2F80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D30E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D3320 | 100.0% | Matches with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 97.2, status was 97.2%); choice in ebx, not ebp
+SHC_3BB0A8C1_0x004D3320 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D3780 | 100.0% | Reimplemented
 
@@ -36273,7 +36273,7 @@ SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DE300 | 100.0% | Reimplemented; identical. Match-driven forms (no code): vanishing three-arm tests; the second test of the skirmish loop arms reuses the first constant and the warchest draw-buffer store sits in two identical arms of a vanishing test, so the address temps of the progress-marker sums get ids that order their operands as in the original (FactCanonSort key = id mod 4)
+SHC_3BB0A8C1_0x004DE300 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 98.9% | the armory is the original's: offsets selected by if / else with both arms writing GM id, x and y, one plain slot variable, the slot loop counter in a register through three identical arms on slot around a zero store, and the four draw position sums through front-end symbol padding (8450 bytes against 8458, kind 0.9994, delta 1); left are 8 rows in the health bar: the height table read extends through another register (movzx edx; movsx eax, dx against movzx eax; movsx eax, ax) and the switch behind the health call reads movsx from memory where the original has movzx then movsx
+SHC_3BB0A8C1_0x004E3980 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 
@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 91.1% | this in ebx and the tile index in ebp through the column loop, the edge part, the second-pass building section (one shared colour test, overlay pushes hoisted) and the tail and third loop registers are the original's: the second-pass floater id keeps edi from the column top through identical arms around the three floater draw calls (kind 0.9906, delta 7, 3768 of 3771 instructions); open: the second-pass floater part keeps the y offset in ecx / memory against esi and hoists only one draw position, pixelColour's stack slot lies ahead of three others, the tile index register at both column tops, register swaps in the unit and entity loops
+SHC_3BB0A8C1_0x004E8CF0 | 96.3% | one local per value, layers and fields read directly, one innerColumn and one column counter for all passes, the row start in one variable, both arms of the owner test draw the floater in each floater loop; nearly all that remains is registers and stack slots: the first entity loop keeps the tile in ebp where the original has the ground offset (DAT_RenderMap_YOffset), the flat view flag is in ebx as in the original; the tile's logic value is loaded once in front of that loop, the original reads it at the test; _flatView's zero in front of the flat pictures is in eax instead of esi; the view height and the unit ID have each other's stack slot; four sums subtract the two offsets in the other order. The reading hangs on the number of locals in the whole function
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 
@@ -41651,7 +41651,7 @@ SHC_3BB0A8C1_0x00503491 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00503492 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x005034A0 | 100.0% | Reimplemented; 91.6 as built: the merlon test is nested, so both crenel arms share one copy as in the original; left: the original tests x & 1 with and ecx, 1 and re-tests ecx in the else arm (an else-if chain gives that test but no sharing, and a copy of x into eax), and it shares the epilogue with the early return
+SHC_3BB0A8C1_0x005034A0 | 100.0% | Reimplemented; depends on the number of declarations in front of the unit: with 9 or more extra ones, or 3 or more fewer, the crenel arms can stop sharing the merlon test (87.6 in quick_diff). If a header change drops this function, look there first
 
 SHC_3BB0A8C1_0x00503720 | 100.0% | Reimplemented
 
@@ -42165,7 +42165,7 @@ SHC_3BB0A8C1_0x00508870 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00508910 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00508A00 | 100.0% | Reimplemented; the second switch's branches land on the volatile reload of x where the original's skip it (ecx still holds x on those paths, only the moat path reloads); a plain read moves x into edi for the whole function (83.0)
+SHC_3BB0A8C1_0x00508A00 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00508C7C | 0.0% | Pending
 
@@ -45435,7 +45435,7 @@ SHC_3BB0A8C1_0x00517789 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051778A | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00517790 | 100.0% | 99.9 raw: Instruction scheduling differs: one byte store is placed later
+SHC_3BB0A8C1_0x00517790 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00518068 | 0.0% | Pending
 
@@ -46361,7 +46361,7 @@ SHC_3BB0A8C1_0x0051FA70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051FB80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051FB90 | 100.0% | Matches with registers ignored (regmatch.py: no line differs once register names are folded; reccmp raw 81.1, status was 96.7%); Asm differs (counted: 81.1 since the fill-first, in-memory-increment form, which is structurally closer: kind 0.9667 -> 1.0000, delta 0 -> 0; the 96.7% source is kept in status/best-raw). The counter is incremented in memory and the fill is called right after zeroing it, which gives the original's constant 1 in a callee-saved register from the entry on and its store order; left: the constant 1 and the tribe pointer swap esi/edi (keys -218 against -175, the original serves the 1 first)
+SHC_3BB0A8C1_0x0051FB90 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051FE80 | 100.0% | Reimplemented
 
@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 97.0% | the entry block is the original's: the instruction type parameter no longer has its address taken (the intercept y is a block-scoped local in its dead home), so it stays live in ecx and is reloaded early as in the original; frame 0x1c, kind 0.9949, delta 4, 2153 of 2155 instructions. Open, about 27 rows: one scratch temporary short at the fill-moat arm (the rotation is one step behind from there), the second loops of the wall and building arms, cmp cx, cx in the engineers arm, the shoot-unit melee compare in front of the destination stores
+SHC_3BB0A8C1_0x00527C80 | 100.0% | Reimplemented; needs xyAreValid as a header function in cmake/function-visibility.txt (99.8% without that line)
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
@@ -62529,7 +62529,7 @@ SHC_3BB0A8C1_0x00551980 | 100.0% | 94.1 with OPENSHC_FUNCTION_VISIBILITY_UNITS o
 
 SHC_3BB0A8C1_0x005521D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00552F80 | 100.0% | Reimplemented, 99.7 with main's current headers (100.0 on reimpl/UnitsState-100, source unchanged): the owner pushed for getBuildingThatCanStoreThisResource is loaded into eax, ecx in the original (#414)
+SHC_3BB0A8C1_0x00552F80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00553AE0 | 100.0% | 94.6 with OPENSHC_FUNCTION_VISIBILITY_UNITS off
 

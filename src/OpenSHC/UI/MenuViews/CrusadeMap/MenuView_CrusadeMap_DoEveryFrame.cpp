@@ -90,24 +90,23 @@ namespace UI {
                 - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[204].originX - 11;
             int const top = DAT_WindowAndDirectDraw.mainMenuBorderHeight
                 - DAT_TextureRenderCoreObject.gmFileHeaderColorpaletteArray[204].originY + 18;
-            // mission icons move 4 frames on from mission 19 and again from mission 35
+            // first edition only: icons move 4 frames on from mission 19 and again from 35, unless that one was skipped
             int iconShift = 0;
-            // one loop counter and one marker index serve all three trails, as in the original's register use
+            // one loop counter serves all three trails, as in the original's register use
             int i;
-            int next;
             if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_FIRST_EDITION) {
                 for (i = 0; i < DAT_GameCore.furthestSkirmishTrailMission; ++i) {
                     if (i >= 49) {
                         break;
                     }
                     if (i == DAT_GameCore.skirmishTrailProgress) {
-                        // the label of mission 35 does not fit at 800x600
+                        // the lord at mission 35 does not fit at 800x600: he stands 30 pixels further left
                         if (i == 34
                             && DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                             DAT_TextureRenderCoreObject.renderGMWithBlending(
                                 OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, lordFrame + 94,
-                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[34][0] - 20 + left,
-                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[34][1] - 26 + top, 16);
+                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][0] - 20 + left,
+                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][1] - 26 + top, 16);
                         } else {
                             DAT_TextureRenderCoreObject.renderGMWithBlending(
                                 OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, lordFrame + 94,
@@ -126,12 +125,12 @@ namespace UI {
                             DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][1] + top, 16);
                     }
                     if (i == DAT_GameCore.skirmishTrailProgress) {
-                        // the label of mission 35 does not fit at 800x600
+                        // the lord at mission 35 does not fit at 800x600: he stands 30 pixels further left
                         if (i == 34
                             && DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                             DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
-                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[34][0] - 20 + left,
-                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[34][1] - 26 + top);
+                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][0] - 20 + left,
+                                DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][1] - 26 + top);
                         } else {
                             DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
                                 DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][0] + 10 + left,
@@ -145,16 +144,7 @@ namespace UI {
                             DAT_MissionDefinedData.SkirmishTrailMissionPositions[i][1] + top);
                     } else {
                         DAT_RenderedUnitOwner = 0;
-                        // Match-driven: two tests that fall away (three identical arms); extra uses at register
-                        // colouring. One constant for both: each distinct constant is a symbol, and the symbol count
-                        // orders the operands of the progress-marker sums below (lea base/index)
-                        if (i > 12345678) {
-                            DAT_CurrentlyRenderedSpriteID = DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0];
-                        } else if (i > 12345678) {
-                            DAT_CurrentlyRenderedSpriteID = DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0];
-                        } else {
-                            DAT_CurrentlyRenderedSpriteID = DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0];
-                        }
+                        DAT_CurrentlyRenderedSpriteID = DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0];
                         DAT_TextureRenderCoreObject.renderGM(
                             (OpenSHC::DE::SHCDE::eGM)DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][0],
                             DAT_MissionDefinedData.SkirmishTrailMissionRenderData[i][1],
@@ -174,7 +164,7 @@ namespace UI {
                         DAT_MissionDefinedData.SkirmishTrailMissionPositions[progress][1] - 26 + top);
                 }
                 // animated marker on the furthest mission reached
-                next = DAT_GameCore.furthestSkirmishTrailMission;
+                int next = DAT_GameCore.furthestSkirmishTrailMission;
                 if (next > 49) {
                     next = 49;
                 }
@@ -191,7 +181,7 @@ namespace UI {
                     DAT_MissionDefinedData.SkirmishTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData.SkirmishTrailMissionPositions[next][1] + mapY);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                // "<number>. <trail name>"
+                // "<number>. <mission name>"
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.skirmishTrailProgress + 1,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
@@ -298,7 +288,7 @@ namespace UI {
                         DAT_MissionDefinedData.WarchestTrailMissionPositions[progress][1] - 26 + top);
                 }
                 // animated marker on the furthest mission reached
-                next = DAT_GameCore.furthestWarchestTrailMission;
+                int next = DAT_GameCore.furthestWarchestTrailMission;
                 if (next > 29) {
                     next = 29;
                 }
@@ -314,14 +304,8 @@ namespace UI {
                 DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)204, frame + 1,
                     DAT_MissionDefinedData.WarchestTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData.WarchestTrailMissionPositions[next][1] + mapY);
-                // Match-driven: identical arms of a test that falls away; its constant is one more symbol, which
-                // orders the operands of the progress-marker sums of the extreme trail (lea base/index)
-                if (DAT_RenderedUnitOwner > 87654321) {
-                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                } else {
-                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                }
-                // "<number>. <trail name>"
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                // "<number>. <mission name>"
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.warchestTrailProgress + 51,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
@@ -427,7 +411,7 @@ namespace UI {
                         DAT_MissionDefinedData.ExtremeTrailMissionPositions[progress][1] - 26 + top);
                 }
                 // animated marker on the furthest mission reached
-                next = DAT_GameCore.furthestExtremeTrailMission;
+                int next = DAT_GameCore.furthestExtremeTrailMission;
                 if (next > 19) {
                     next = 19;
                 }
@@ -444,7 +428,7 @@ namespace UI {
                     DAT_MissionDefinedData.ExtremeTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData.ExtremeTrailMissionPositions[next][1] + mapY);
                 DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                // "<number>. <trail name>"
+                // "<number>. <mission name>"
                 DAT_TextManagerObject.renderNumberToScreenWithBlend(DAT_GameCore.extremeTrailProgress + 1,
                     DAT_WindowAndDirectDraw.mainMenuBorderWidth + 10, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 16,
                     OpenSHC::Text::TTA_LEFT, Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);

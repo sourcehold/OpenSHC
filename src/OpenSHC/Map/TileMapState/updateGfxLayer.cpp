@@ -544,25 +544,25 @@ namespace Map {
                                                 this->WallOwnerLayer[this->scanTile] |= WO_DAMAGED_WALL_GFX;
                                             }
                                         }
-                                    }
-                                    if (cornerMain != WCT_NONE) {
-                                        cornerMain = ((cornerMain + 3) - this->mapOrientation / 2) % 4 + 1;
-                                        switch (cornerMain) {
-                                        case WCT_SOUTHEAST:
-                                            this->MiscDisplayLayer[this->scanTile] |= MD_SEA_CLIFF;
-                                            this->AlphaGFXLayer[this->scanTile] = 47;
-                                            break;
-                                        case WCT_SOUTHWEST:
-                                            this->MiscDisplayLayer[this->scanTile] |= MD_SEA_SHORE_EDGE;
-                                            this->AlphaGFXLayer[this->scanTile] = 46;
-                                            break;
-                                        case WCT_NORTHWEST:
-                                            this->MiscDisplayLayer[this->scanTile] |= MD_SEA_UNNAMED_0x80;
-                                            this->AlphaGFXLayer[this->scanTile] = 49;
-                                            break;
-                                        case WCT_NORTHEAST:
-                                            this->MiscDisplayLayer[this->scanTile] |= MD_SEA_SHORE;
-                                            this->AlphaGFXLayer[this->scanTile] = 48;
+                                        if (cornerMain != WCT_NONE) {
+                                            cornerMain = ((cornerMain + 3) - this->mapOrientation / 2) % 4 + 1;
+                                            switch (cornerMain) {
+                                            case WCT_SOUTHEAST:
+                                                this->MiscDisplayLayer[this->scanTile] |= MD_SEA_CLIFF;
+                                                this->AlphaGFXLayer[this->scanTile] = 47;
+                                                break;
+                                            case WCT_SOUTHWEST:
+                                                this->MiscDisplayLayer[this->scanTile] |= MD_SEA_SHORE_EDGE;
+                                                this->AlphaGFXLayer[this->scanTile] = 46;
+                                                break;
+                                            case WCT_NORTHWEST:
+                                                this->MiscDisplayLayer[this->scanTile] |= MD_SEA_UNNAMED_0x80;
+                                                this->AlphaGFXLayer[this->scanTile] = 49;
+                                                break;
+                                            case WCT_NORTHEAST:
+                                                this->MiscDisplayLayer[this->scanTile] |= MD_SEA_SHORE;
+                                                this->AlphaGFXLayer[this->scanTile] = 48;
+                                            }
                                         }
                                     }
                                 }

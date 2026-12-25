@@ -330,9 +330,9 @@ hidden, but they break when MSVC's inputs change, and they are easy to "clean up
   takes a register that holds only a constant away again (msvc-backend.md, "A register that holds only a constant").
 - **Casts that dodge an optimisation**: `(short)_time != 0` in `updateTribeUnitAssignments` (#279) keeps a re-test
   that value numbering would otherwise fold.
-- **Commuted operands**: `translationMatrix[half + y]` next to a `row = y + half` in `updateGatePassagePathLinkage`.
-  c2's CSE compares operand trees as written, so the commuted form is computed again, as the original does. The
-  next "simplification" to `row` would lose it.
+- **Commuted operands**: c2's CSE compares operand trees as written, so `translationMatrix[half + y]` next to a
+  `row = y + half` is computed again. `updateGatePassagePathLinkage` had that form; it now writes the lookup out for
+  each read with `y + half` and no longer needs it.
 - **Global instance instead of `this`**: calling through `DAT_*::ptr` or `DAT_*::instance` changes base-register choice.
 - **Removing an unused include**: `initializeOrAdvanceAttackWave` (#554) went back to 100% only because removing it
   lowered the translation unit's symbol count (14).

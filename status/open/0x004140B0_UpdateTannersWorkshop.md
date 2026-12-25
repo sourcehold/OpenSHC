@@ -1,11 +1,11 @@
 # UpdateTannersWorkshop (0x004140B0)
 
-- Score: **88.7%**
+- Score: **94.1%**
 - Source: `src/OpenSHC/Map/Buildings/UpdateTannersWorkshop.cpp`
 
 ## Status line
 
-Size as in the original (1638 bytes): states 6, 8 and 10 set a flag that one block behind the state chain tests (blend store, done check), so the layout follows the 1/3/5 arm and jump threading removes the flag; state 0 reads the index as an int and tests the field afresh; the decrements of states 0, 7 and 9 read the blend as an unsigned short into an int and store `current - 1` into another variable (lea, written as `add eax, -1` as in the original) before the jump to the one shared store. Structure identical; left: the scratch register rotation of the table reads (register-only, not symbol-count driven)
+left: the decrement shared by states 0, 7 and 9 (movzx, cmp, jle, add, jmp: 5 instructions) stands in state 0, in the original in state 9; all other differing rows are jump distances over that block (1638 bytes and 372 instructions, both as the original); which jump keeps the shared code, and the forms tried: status/open
 
 ## Reproduce
 
@@ -19,25 +19,6 @@ python $B/quick_diff.py src/OpenSHC/Map/Buildings/UpdateTannersWorkshop.cpp --ta
 
 A function in a function-visibility unit must be judged inside its unit (unit_variants.py); only a
 full build with reccmp counts.
-
-## Branches that land on another instruction
-
-The diff folds labels to `L`, so these do not show in it. See msvc-backend.md, "Where a
-callee-saved `pop` lands".
-
-```
-target  orig    74 jmp      ->   258 cmp edi, ebx                       ours    75 ->   181 cmp edi, ebx                       src 74
-target  orig    93 jmp      ->   256 movzx eax, word ptr [esi + G]      ours    95 ->   180 mov word ptr [esi + G], ax         src 202
-target  orig   143 jmp      ->   258 cmp edi, ebx                       ours   145 ->   181 cmp edi, ebx                       src 160
-target  orig   153 jmp      ->   256 movzx eax, word ptr [esi + G]      ours   156 ->   180 mov word ptr [esi + G], ax         src 202
-target  orig   172 jmp      ->   258 cmp edi, ebx                       ours   175 ->   181 cmp edi, ebx                       src 183
-target  orig   175 jle      ->   258 cmp edi, ebx                       ours   178 ->   181 cmp edi, ebx                       src 184
-target  orig   177 jmp      ->   257 mov word ptr [esi + G], ax         ours   188 ->   312 movzx eax, word ptr [esi + G]      src 207
-target  orig   189 jmp      ->   256 movzx eax, word ptr [esi + G]      ours   204 ->   180 mov word ptr [esi + G], ax         src 202
-target  orig   193 jle      ->   260 mov word ptr [esi + G], bx         ours   208 ->   183 mov word ptr [esi + G], bx         src 121
-target  orig   242 jle      ->   260 mov word ptr [esi + G], bx         ours   257 ->   183 mov word ptr [esi + G], bx         src 103
-target  orig   250 jle      ->   260 mov word ptr [esi + G], bx         ours   265 ->   183 mov word ptr [esi + G], bx         src 111
-```
 
 Everything below the next line is hand-written and kept when this file is regenerated.
 
@@ -145,12 +126,97 @@ around the rest of the chain): the walk now visits the chain first, but the blen
 branches (line 167 in four places) and body135 still lands in front of the done check: 0.8075, kind 0.9519 (now
 0.8209 / 0.9652).
 
+## One store behind the states (2026-12-24)
+
+The findings above describe the form with gotos. The present form has none:
+
+- States 0 and 9 have one complete arm per game mode, each with its own frame test, like states 1/3/5 and 7.
+  ecx holds 31 there, so both arms get the same scratch registers and the late merges join them into the
+  original's single index load. State 0 is then the original's up to the decrement, and the three index tests stay.
+- States 6, 8 and 10 put the index into `fadeStrength` and set `fadeIn`; `if (fadeIn)` behind the chain stores it.
+  Every state reaches that `if`, also the 1/3/5 body, so the layout puts the store last, in front of the done
+  check. The flag is known on every path: its tests are threaded away and leave no instruction. The value crosses a
+  block, which gives the `movzx eax` of the original in all three states, and their equal tails are joined.
+  Without the local (`blend = index` behind the flag) the load is `mov cx` and the decrement keeps its own store.
+
+Compiled in the unit: 1638 bytes and 372 instructions, both as the original, every register right.
+
+Left: the shared decrement (`movzx eax, [blend]; cmp; jle; add eax, -1; jmp store`) sits in state 0, the original
+has it in state 9. All other differing rows are jump distances over that block. `tailmerge_probe.py` shows why: here
+the store falls into the done check, so the late pass merges each decrement's own store into it first, state by state
+in layout order. The jumps to the store are then listed 6, 8, 10, 0, 7, 9, and the first decrement keeps the shared
+code. In the goto form the store ends in a jump; there the decrements are merged with each other at the done check,
+where they are listed 9, 7, 0, and state 9 keeps the code. So in the original the store probably did not fall into the
+done check yet when the decrements were merged.
+
+Same machine code as the present form, so not worth repeating: the flag set to FALSE in the other states (before or
+behind their code), the other polarity, a flag with three values, a second flag tested in front, an `else` with an
+assignment behind the decrement, the old strength in a local, the state in a local, state 0 outside and the rest
+of the chain with the store inside its `else`, and `goto` from the decrements (all, or state 9 only) past the store.
+Worse: index test inverted (1621 bytes), the store in the `else` from state 2 or 6 on (1660 bytes).
+The decrement written once behind the states with a flag of its own (`fadeOut`) is worse too: 1630 bytes without the
+local (the decrement then stands in state 0 and the zero test is inverted), 1651 to 1684 bytes in the other orders.
+`strength = blend - 1; goto store` in the decrements puts the block into state 9 and leaves one extra
+`movzx eax, ax` (1641 bytes); not taken, it needs three gotos.
+
+Read-write barrier sweep on the earlier form with gotos (2026-12-24, `_ReadWriteBarrier()` in front of / behind every
+statement): best raw behind state 10's frame (0.8560, 378 instructions) at delta 8 and kind 0.9573 (4 / 0.9652 without);
+not taken.
+
+## Added by later sweeps on the earlier form of this function
+
+State 0 index test as a fresh field read (scratch folder `tan10`): with a barrier in front (short or int index) or
+without, state 0's tail is again merged with state 9's (delta 13-14, kind 0.935-0.957 against 4 / 0.9652).
+
+## Further forms on the present source (2026-12-24, single-file ratio 0.9839 = the present form)
+
+- The decrement through `fadeStrength` and `fadeIn` instead of its own store, with the value as `short`, `ushort`,
+  `int` or `uint` (336 forms). One form puts the decrement into state 9 as in the original (0.9880): `fadeStrength =
+  blend; fadeIn = fadeStrength > 0; if (fadeIn) fadeStrength--;` in states 0, 7 and 9. It costs a flag that is really
+  computed (`xor ecx; setg; cmp; je`), 375 instructions and 1,645 bytes against 372 and 1,638. Not taken: the original
+  has no flag there. The `int` and `uint` forms read 0.9812 at best.
+- The states written with plain stores and no flag, as in the sibling functions that match (126 forms): 0.888 at best.
+- `switch` for the index test, the flag test and the done test (200 forms): the same code or worse.
+- The fade-out of states 0, 7 and 9 in a small inline helper: whole, its decrement only, or the store only, for each
+  choice of the three states (70 forms): the same code or worse.
+
+## Findings on the earlier match/function-order source (before the merge of reimpl/progress-627)
+
+#### The pass that moves them (2026-12-24, read from c2.dll)
+
+`dop2_InitialOptsAndSetup` calls `FgDFOReorderLoopRecog` -> `FgThreadDFOAndFreeDeadCode` (`GrInitDFOWalk`) +
+`FgChangeNextToDFOEx`: the blocks are laid out in reverse postorder of a depth-first walk that visits each block's
+successors in list order, and the list is [branch target, fall-through] as the front end built it (see `succs=`
+in the `prelower` dump: an `||` test `je body` lists the body first, the last test, built as `jne next`, lists the
+next test first). So `cmp 1; je body135` dives into body135 first, body135 finishes first and lands last, just in
+front of the done check; body24 next; then the state 6..10 chain with `doneWithBlend` / `blend`. That is exactly
+our `prelower` order. The original needs `doneWithBlend` / `blend` to finish before body135 in this walk.
+
+The front end emits `if (c) goto X;` as an inverted branch over a separate `goto X` block (`initial` dump: line
+127 `L29 = OPBRANCH; L56 = OPGOTO; doneWithBlend = OPGOTO`), so that form visits the fall-through first.
+T1 (1/3/5 and 2/4 as five `if (state == n) goto bodyN;` lines, bodies behind the chain): body135 lands right
+after the `cmp 5` test, ratio 0.7587, delta 6 - worse. Also worse: `newBlend` + `goto storeBlend` (g1-g4, 0.872
+but delta 10; the done check then follows state 0's store).
+
+Animation index read twice (2026-12-24, scratch folder `tan`): reading `animationIndex` from the building in
+the frame lookup and again in the `== 0` test (an `int` local for the lookup, X2) gives the original's index
+load (raw 0.821 -> 0.866), but state 0's `index == 0` code is then merged with state 9's and placed in front of
+the done check (kind 0.9625, delta 4 -> 14). Not taken.
+
+Dead address-taking scan (2026-12-24, `memscan.py`: `if (false) keepInMemory(&x);` behind each plain local
+declaration, one at a time; scratch folder `ms`): no local improves the unit compile (equal scores are identical code).
+
+Negated test with the 1/3/5 body as the else (scratch folder `tan9`, `state != 1 && != 3 && != 5` or `!(... || ...)`
+around the rest of the chain): the walk now visits the chain first, but the blend store is still copied into the
+branches (line 167 in four places) and body135 still lands in front of the done check: 0.8075, kind 0.9519 (now
+0.8209 / 0.9652).
+
 Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement, scratch folder `rwb`): best raw behind state 10's frame (0.8560, 378 instructions) at delta 8 and kind 0.9573 (now 4 / 0.9652); not taken.
 
 State 0 index test as a fresh field read (scratch folder `tan10`): with a barrier in front (short or int index) or
 without, state 0's tail is again merged with state 9's (delta 13-14, kind 0.935-0.957 against 4 / 0.9652).
 
-### Flag behind the chain (2026-12-24, counted 71.9 -> 88.4, subagent, scratch folder `ag_tan`)
+#### Flag behind the chain (2026-12-24, counted 71.9 -> 88.4, subagent, scratch folder `ag_tan`)
 
 `int setBlend` (0 none, 1 blend store, 2 done + blend store) set by states 6, 8, 10; behind the chain
 `if (setBlend) { if (setBlend == 2) animationDone = TRUE; newBlend = animationIndex; storeBlend: renderBlendStrength = newBlend; }`:
@@ -168,7 +234,7 @@ Symbol shift sweep (real_shift_sweep --before on this file, shifts 0-63): the fu
 shift (unit ratio 0.8898), so the build's scratch rotation (eax/ecx/edx of the table reads) is not symbol-count driven;
 it is register-only. The structural difference left is `sub eax, 1` against `add eax, -1`.
 
-### add eax, -1 (2026-12-24, 88.4 -> 88.7, subagent, scratch folder `ag_tan2`)
+#### add eax, -1 (2026-12-24, 88.4 -> 88.7, subagent, scratch folder `ag_tan2`)
 
 `int const current = (unsigned short)renderBlendStrength; if ((short)current > 0) { newBlend = current - 1; goto storeBlend; }`
 with `int newBlend` and `newBlend = (unsigned short)animationIndex` on the blend path: `x - 1` into another variable

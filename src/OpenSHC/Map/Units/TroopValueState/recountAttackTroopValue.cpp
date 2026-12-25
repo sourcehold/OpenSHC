@@ -102,12 +102,17 @@ namespace Map {
                                         DAT_TroopValueState.attackInfo.knights++;
                                     } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_HOPS_FARMER_UNK) {
                                         DAT_TroopValueState.attackInfo.pikemenSwordsmenAndMore++;
-                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARCHERS
-                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_CROSSBOWMEN
-                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_ARCHER
-                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_HORSE_ARCHER
-                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_SLINGER
-                                        || DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_FIRETHROWER) {
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARCHERS) {
+                                        DAT_TroopValueState.attackInfo.ranged++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_CROSSBOWMEN) {
+                                        DAT_TroopValueState.attackInfo.ranged++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_ARCHER) {
+                                        DAT_TroopValueState.attackInfo.ranged++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_HORSE_ARCHER) {
+                                        DAT_TroopValueState.attackInfo.ranged++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_SLINGER) {
+                                        DAT_TroopValueState.attackInfo.ranged++;
+                                    } else if (DAT_TribesState.tribes[tribeID].tribeType == AITT_ARAB_FIRETHROWER) {
                                         DAT_TroopValueState.attackInfo.ranged++;
                                     }
                                 }

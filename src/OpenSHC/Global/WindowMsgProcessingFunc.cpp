@@ -94,12 +94,8 @@ using UI::Enums::MenuModalType;
 using UI::Enums::MenuViewType;
 using WindowsHelper::Enums::BOOLEnum;
 
-/*
-  This is the WindowProc   LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
-  https://docs.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ms633573(v=vs.85)      It handles input and
-  is in theory the main communication point with the OS. SHC however also   gathers input data using other C functions.
-  - TheRedDaemon   decompilerscript: committed: 2025-01-30 21:57:43.216000
- */
+// The window procedure (WindowProc of the Windows API): it handles input and is in theory the main communication
+// point with the OS. SHC also gathers input data using other C functions.
 // FUNCTION: STRONGHOLDCRUSADER 0x004B2AE0
 LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT message, WPARAM wParam, LPARAM lParam)
 {
@@ -1416,8 +1412,8 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
               H
              */
             if (DAT_GameCore.gameMode_2 == Game::GM_EDITOR) {
-                DAT_GameCore.isTimeHalted = (BOOLEnum)(!DAT_GameCore.isTimeHalted2);
-                DAT_GameCore.isTimeHalted2 = DAT_GameCore.isTimeHalted;
+                DAT_GameCore.isTimeHalted2 = (BOOLEnum)(!DAT_GameCore.isTimeHalted2);
+                DAT_GameCore.isTimeHalted = DAT_GameCore.isTimeHalted2;
             }
             break;
         case 'Q':

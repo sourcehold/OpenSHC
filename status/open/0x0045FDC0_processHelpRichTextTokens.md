@@ -1,11 +1,11 @@
 # processHelpRichTextTokens (0x0045FDC0)
 
-- Score: **97.6%**
+- Score: **99.6%**
 - Source: `src/OpenSHC/Text/TextEditorState/processHelpRichTextTokens.cpp`
 
 ## Status line
 
-the end case stores the hotspot offset at the head of both arms behind barriers (merged after allocation, the store between the cmp and the jle as the original), with vanishing tests keeping the stack weights in the original order; the two early false edges of the hotspot test share one block (a barrier arm reached by goto), so the edges into the switch join get the original's reload blocks and the constant 1 is loaded in the index test block; barriers before the NEWPARAGRAPH and TAB breaks give the non-debug exit a block of its own, so c2's split of the zero constant moves off the debug part, which keeps the zero register as the original (structure as the original in the unit compile; the NEWPARAGRAPH jne now lands on the jmp of the merged exit); the CENTRE / ENDCENTRE / NEWPARAGRAPH / TAB debug arms jump to one shared textToRender store (merged late anyway), which lowers its stack weight so the two flags take the original's slots; The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part; vanishing tests found by the sweep
+In the text pass one compare stands behind a store instead of in front of it; the rest of the instructions are the original's
 
 ## Reproduce
 
@@ -20,147 +20,59 @@ python $B/quick_diff.py src/OpenSHC/Text/TextEditorState/processHelpRichTextToke
 A function in a function-visibility unit must be judged inside its unit (unit_variants.py); only a
 full build with reccmp counts.
 
-## Branches that land on another instruction
-
-The diff folds labels to `L`, so these do not show in it. See msvc-backend.md, "Where a
-callee-saved `pop` lands".
-
-```
-target  orig    87 jne      ->   157 mov edx, dword ptr [esp+N]         ours    86 ->   156 mov edx, dword ptr [esp+N]         src 111
-target  orig   182 ja       ->   725 add ebx, 0x2                       ours   182 ->   196 add ebp, 0x2                       src 153
-target  orig   446 jmp      ->   721 mov dword ptr [esp+N], 0xff        ours   446 ->   475 mov dword ptr [esp+N], 0xff        src 292
-target  orig   464 jne      ->   475 cmp edx, ecx                       ours   465 ->   591 cmp edx, ecx                       src 306
-target  orig   713 jne      ->   546 add dword ptr [esp+N], 0x2         ours   720 ->   661 add dword ptr [esp+N], 0x2         src 423
-target  orig   727 jmp      ->   596 lea ebp, [esp+N]                   ours   728 ->   475 mov dword ptr [esp+N], 0xff        src 430
-```
-
 Everything below the next line is hand-written and kept when this file is regenerated.
 
 <!-- notes -->
 
-## Findings (2026-12-22: 81.6 -> 86.7; kind 0.9032 -> 0.9654, delta 5 -> 9; 1342 instructions against 1347, 12 bytes short)
+## Open
 
-Read first: `tools/compiler-internals/msvc-backend.md`, "Which copy of a common tail survives". The instruction
-content of this function is almost the original's; what differs is where the late tail merges leave the shared
-code of the thirteen debug view arms, and with it where the text code after the switch is laid out.
+All 1,347 instructions are there. One place differs:
 
-Done:
+- **0x4612F8**: the compare of `cursorLineMove` stands behind the store to `DAT_00df3348`, in the original in front
+  of it.
 
-- Index local in the seven print arms (`int const index = *(int volatile*)&textMemIndex;` ... `textMemIndex =
-  index + 2;`). The original holds the index in ebx across `PrintToDestination`. A plain read is loaded into eax
-  and copied (`mov ebp, eax`), one instruction more per arm.
-- COLOUR, LINKCOLOUR, LINK and INCLUDE as `if (debug) {...} else {...} break;`. With a `break` inside the debug
-  arm the shared tail stayed in COLOUR and the text code followed it; now both are at SOUND.
-- `quick_diff.py` showed the original 74 instructions short (the end case, reached only through the jump table);
-  fixed in the tool. Scores of this function from before that fix are not comparable.
+## 0x460A9E: the cursor's x through a reference
 
-Tools: `python tools/compiler-internals/tailmerge_probe.py <unit wrapper> --name processHelpRichTextTokens
---first-line 44` (the wrapper is the `u_processHelpRichTextTokens_*.cpp` that the unit quick_diff leaves in
-`build-RelWithDebInfo/batch/unitqd/`).
+In the first drawLine of the NEWPARAGRAPH arm `dialogContentX + xModify` and `leftPosition` had each other's
+register. Local copies of the value never gave the original's order together with its instruction count: operand
+orders, a local for the argument, the sum written out in the call, `xModify` added last, const locals with names of
+their own, and more symbols in front of the unit. `int const& contentX = this->dialogContentX;` does, and so does a
+pointer to the field. The other two cursors compile to the same code either way and keep the plain local. That the
+original had a reference there is a guess.
 
-## Still open
+## Tried for 0x4612F8
 
-1. **Tail and text code one case too early.** Original: print tail in STRING (0x46096e), `lea ebp; mov [text],
-   ebp` at the end of the ENDLINK debug arm (0x460777) with the text code behind it (0x460782). Ours: both in
-   SOUND. Making the debug part of SOUND the then-arm (the original's layout: `jne` to the non-debug part) should
-   give the original's order by the rules, and gives kind 0.8709 instead: the FONT tail is declined against the
-   STRING tail because the scheduler places `mov [charColor], 255; mov [isPlain], 0` between `lea` and `push` in
-   STRING and after the `push` in the other arms (original: after the `push` in all). Source order of the two
-   stores and of the index declaration does not change the scheduling. Next: find what orders those stores
-   (`sched_probe.py` on the STRING arm), or make the argument evaluation of STRING identical to the others.
-2. **PIC position arms.** Original: each of the four arms has `add ebx, 2` between the wcscat moves and its own
-   `mov [index], ebx`, then `jmp` to the shared two instructions. Ours merges add and store into the shared tail
-   (28 bytes). `index += 2;` before the wcscat changes nothing; the common statements written once after the
-   inner switch give delta 8 but kind 0.887.
-3. tokenStartIndex stays in ebx through the arms in ours, so the index is in ebp; the original reuses ebx for
-   the index and reloads tokenStartIndex from its slot (`mov ebx, [esp+0x38]` at 0x460823).
-4. `mov ecx, [esi]` (buffer pointer) before `mov ebx, [index]` in the original, the other way round in ours.
+The compiler moves the read in front of the store only when the store cannot hit `*this`. With `DAT_00df3348` as a
+static inside the function the place is right; it is a global of the project, so that was not taken. The field read
+into a local first, a flag, the store inside the condition and the store in both arms are all worse.
 
-## Agent pass (2026-12-22: 86.7 -> 89.7; kind 0.9654 -> 0.9952, delta 9 -> 5; 1350 instructions against 1347, 32 bytes long)
+## The jump out of SOUND
 
-Open items 1 and 2 above are solved by one form: the SOUND arm's debug part is the then-arm and ends with
-`goto soundDone;`, and `soundDone: break;` stands at the end of the STRING case, behind its two `break`s. The
-print tail is then in STRING, `lea ebp; mov [text], ebp` and the text code follow the ENDLINK debug arm, and each
-PIC position arm has its own `add reg, 2` and `mov [index], reg`. The FONT debug arm reads the index plainly
-(one `mov ecx, [esi]` in front of the `jne`, as in the original, for one register copy).
+`goto soundDone` decides which copy of the print arms' common end survives, also with the callee visible. With a plain
+`break` there the listing has eight instructions fewer than the original's. All 128 combinations of a plain `break`
+and `if / else` in the seven print arms from SOUND to TAB were compiled; none is better.
 
-Mechanism (cdb probe on `FgDoCommonTailMerge`, scratch `ag_help/mprobe.py`):
+Read-write barrier sweep on the earlier form (2026-12-24, `_ReadWriteBarrier()` in front of / behind every statement):
+none above 0.9503 (with stack offsets).
 
-- The "scheduler orders the flag stores" lead was wrong: the stores sit behind the `push` at `preencode` and are
-  moved in `dop2_FinalFlowOpts` (the pairwise merge relinks matched tail nodes).
-- The six-instruction print tail is exactly 20 bytes, and a merge needs more than 20 unless the kept jump has a
-  credit. Only SOUND matches STRING over eight instructions (both push the buffer through ecx), so SOUND has to
-  be tried against STRING before FONT .. INCLUDE: a jump declined against the current keeper is not retried
-  after the keeper gains its credit.
-- Order of a label's reference list: `break`s in source order; a `goto` to a `label: break;` with no other
-  predecessor takes that `break`'s position; retargeted jumps (then-arm ends, inner-switch breaks) last;
-  references to a user label right behind the switch first.
-- `FgCodeMotion` (0x10b312c0), first loop, moves the code after the switch behind the first unconditional jump in
-  layout order whose target has no fall-through predecessor. Its second loop looks like tail duplication (a
-  block of at most 20 bytes copied in place of a jump to it), which would be where the per-arm PIC code comes
-  from; read from the decompilation, not probed.
+## Added by later sweeps on the earlier form of this function
 
-Tried, worse (ratio): SOUND debug as a plain then-arm 0.8709; `goto` from SOUND to a label after the switch
-0.9580; `soundDone: break;` at the end of the PIC or of the SOUND case 0.9573; a label in STRING with only SOUND
-jumping to it 0.8955; all print arms `goto` a label in STRING 0.8985 (the merges are the original's, the text
-code lands behind PIC LEFT); plain index reads in all arms 0.9922 with four instructions more; a `buffer` local
-in front of the volatile read 0.8946.
+Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): the index / line-height tests byte-sized: worse (1351-1353 instructions) or identical.
 
-## Still open (after this pass)
+### Slots swapped back (2026-12-24, 94.7 -> 95.9, subagent, scratch folder `ag_ph`)
 
-1. The index is in ebp (original ebx), and `mov reg, [index]` comes before `mov reg, [esi]` in the volatile
-   arms. In LINK the original loads both in front of the `jne`; ours loads them twice (two instructions, 6
-   bytes, and one `jne` goes long). `index` declared in front of LINK's `if` and used in both arms gives the two
-   loads but turns the else part's `add [index], 2` into `add reg; mov` (scratch `ag_help/vlLA.cpp`).
-2. A plain read gives a direct load into the callee-saved register only when the index is used as an address
-   again after the call (the PIC arm); no neutral way found for the other arms.
-3. NEWPARAGRAPH debug part: the original uses its zero register (`mov [isPlain], ebp`, `cmp cx, bp`), ours
-   immediates (4 bytes).
-4. The older order hunks at original lines 84, 154, 281, 1227 and 1314.
+The CENTRE, ENDCENTRE, NEWPARAGRAPH and TAB debug arms end with `goto debugText;` (label in front of the ENDLINK debug
+arm's store) instead of their own `textToRender.text = wideTextBuffer; break;`: the late tail merge makes the same
+shared store, so the code is unchanged, but textToRender loses four references (22 -> 18) against isPlain's 19 and the
+two take the original's slots (0x20 / 0x24). Three gotos tie at 19 and do not swap. Raising isPlain past 22 by arms
+always disturbs register colouring (colorGreen spilled). Unit compile `--sbs -s` 0.9503 -> 0.9636, rows 50 -> 32.
+Left: index in ebp (original ebx) and the load order in the volatile print arms; the NEWPARAGRAPH debug part uses the
+zero register in the original (`mov [isPlain], ebp`, `cmp cx, bp`); small order differences at original rows 86, 157,
+1237, 1325.
 
-Tool defect found: `quick_diff.py -d` writes `Lf` / `Lb` only on the original's side, so a `-d` diff marks every
-branch. Not fixed yet.
+## Findings on the earlier match/function-order source (before the merge of reimpl/progress-627)
 
-## 89.7 -> 93.0 (2026-12-23; scratch folder `help`)
-
-- LINK: the original loads the text buffer and the index in front of the branch on the dialog mode (a head
-  merge of the two arms). One volatile read of the index in front of the `if`, used by both arms, gives
-  that (delta 5 -> 3). The plain read hoisted there does not; the read left in the first arm takes ebp
-  there and ebx in the other arm.
-- Picture position token: read at `textMemIndex + 1` before `++textMemIndex` (`[buffer + index*2 + 2]`).
-- Slots: the original has currentFontLineHeight at 0x1c, isPlainTextTokenUnk at 0x20, tokenStartIndex at
-  0x24; ours had tokenStartIndex first. Three vanishing arms on the line height around its FONT assignment
-  raise its weight into the first slot (22 rows fewer).
-
-Still open:
-
-- isPlainTextTokenUnk (0x20) and tokenStartIndex (0x24) are exchanged. Declaration order changes nothing.
-  Vanishing arms on either variable at 20 statements: no change where the flag's value is known (folded),
-  worse behind the switch.
-- FONT: the index is read into eax and copied to ebp where the original reads it into ebx. A volatile
-  read, a named size local, or no local (`textMemIndex += 2`, kind 0.887) do not help.
-- the zero register in the NEWPARAGRAPH debug part (one `test` against one `cmp`).
-
-## The exchanged slot pair is textToRender, not tokenStartIndex (2026-12-24)
-
-`colorjoin_probe.py <unit_007.cpp> --name processHelpRichTextTokens`: one pass (frame > 0x80), every element a
-colour of its own, sorted by `StkColorCmp` (weight * 1000 / size, descending) and laid out upwards from esp+0x10.
-Weights: textMemIndex 55, leftPosition 27, hotspotStepCountUnk 26, currentFontLineHeight 24, textToRender 22,
-isPlainTextTokenUnk 19, charColor 17, ... tokenStartIndex 12. The rows at 0x20 / 0x24 are the store of
-textToRender (`mov [esp+0x20], ebp` behind getWideCharOrWideCharPointer; original 0x24) and isPlainTextTokenUnk
-(original 0x20). So the original has isPlain heavier than textToRender (or textToRender lighter): +4 for isPlain.
-
-Tried: three vanishing arms on isPlainTextTokenUnk around each of the seven small stores behind the switch
-(`hotspotHandled = TRUE`, `lineHasGlyphsUnk = TRUE/FALSE`, `hotspotStepCountUnk = 0`) and every pair of them:
-all worse (60-196 rows against 50).
-
-Also tried (2026-12-24): each of the 14 `isPlainTextTokenUnk = ...` stores alone in three identical arms on
-`this->helpDialogVariant` (no stack weight for the test): identical code each time (single-store arms merge
-before the stack layout). textToRender written once instead of in the five PIC position arms (after the inner
-switch: kind 0.904; in front of it or of the print: kind 0.950, 1364 instructions): the tail merges break.
-The `[esp + eax + 0x14c]` against `0x80` rows of the buffer are a symbolic-offset artefact of `-s`, not a diff.
-
-### Weight through tests in existing arms (2026-12-24)
+#### Weight through tests in existing arms (2026-12-24)
 
 The stack weight counts references to the memory home after allocation (GreatestLord gained its display rank
 slot by one test in existing vanishing arms). Here isPlainTextTokenUnk would need +4 (19 -> 23, textToRender
@@ -191,18 +103,7 @@ Read-write barrier sweep (2026-12-24, `_ReadWriteBarrier()` in front of / behind
 
 Byte-sized vanishing tests (2026-12-24, `(char)(v) == n` in place of one existing test, scratch folder `byte`): the index / line-height tests byte-sized: worse (1351-1353 instructions) or identical.
 
-### Slots swapped back (2026-12-24, 94.7 -> 95.9, subagent, scratch folder `ag_ph`)
-
-The CENTRE, ENDCENTRE, NEWPARAGRAPH and TAB debug arms end with `goto debugText;` (label in front of the ENDLINK debug
-arm's store) instead of their own `textToRender.text = wideTextBuffer; break;`: the late tail merge makes the same
-shared store, so the code is unchanged, but textToRender loses four references (22 -> 18) against isPlain's 19 and the
-two take the original's slots (0x20 / 0x24). Three gotos tie at 19 and do not swap. Raising isPlain past 22 by arms
-always disturbs register colouring (colorGreen spilled). Unit compile `--sbs -s` 0.9503 -> 0.9636, rows 50 -> 32.
-Left: index in ebp (original ebx) and the load order in the volatile print arms; the NEWPARAGRAPH debug part uses the
-zero register in the original (`mov [isPlain], ebp`, `cmp cx, bp`); small order differences at original rows 86, 157,
-1237, 1325.
-
-### Zero register in the NEWPARAGRAPH debug part (2026-12-24, subagent, scratch folder `ag_ph2`, no gain)
+#### Zero register in the NEWPARAGRAPH debug part (2026-12-24, subagent, scratch folder `ag_ph2`, no gain)
 
 color_probe `--uses --uses-stage 8` per re-split round: one piece of the zero constant covers lines 494-554 until about
 round 16; around round 17 c2 cuts it into [494..548] (later ebp, key -42, benefit c40 = 2) and [553-554], the debug part,
@@ -216,7 +117,7 @@ each NEWPARAGRAPH statement on lineY / tokenStartIndex / currentFontLineHeight /
 volatile arm load order a buffer local, barrier forms, textMemIndex read directly (all break tail merges). Rows 86/157:
 the constant 1 is reloaded into ecx on each edge in the original, in the join block in ours.
 
-### Zero register kept in the debug part (2026-12-24, 95.9 -> 97.3, subagent, scratch folder `ag_ph3`)
+#### Zero register kept in the debug part (2026-12-24, 95.9 -> 97.3, subagent, scratch folder `ag_ph3`)
 
 In the 11th InsertAdditionalSplits call (re-split round 17) all NEWPARAGRAPH blocks are in region 4 and the loop head
 (target of every break) in region 2 with the pre-loop block; c2 puts a split point at the last tuple of each loop-head
@@ -228,7 +129,7 @@ before TAB's break makes that exit identical so they merge after allocation (no 
 ends in a jmp); the rest as above. Ruled out: one barrier alone or behind a lineY test (extra jmp, delta 1), three arms
 with memory tests (delta 6), `__assume` on the exit (no change), a barrier before the post-switch continue (delta 47).
 
-### Render loop store, remaining rows (2026-12-24, 97.3 -> 97.4, subagent, scratch folder `ag_ph4`)
+#### Render loop store, remaining rows (2026-12-24, 97.3 -> 97.4, subagent, scratch folder `ag_ph4`)
 
 Second render loop: `int oldCharPos = charXPos;` before `lineHasGlyphsUnk = TRUE;` puts the `mov [esp+0x70], 1` store
 after `mov ebp, ebx` as the original (rows 1237/1239). Left, real: the constant 1 (rows 86/157) - in re-split round 14
@@ -243,7 +144,7 @@ test arms on the hotspot condition; for 1325 if/else with the store in both arms
 the volatile arms inline / commuted subscripts, a volatile buffer local (1341-1345 instructions), a plain read with
 FONT-style arms (1348, slots move), folding expressions.
 
-### Constant 1 via airlocks (2026-12-25, 97.4 -> 97.5, subagent, scratch folder `ag_ph5`)
+#### Constant 1 via airlocks (2026-12-25, 97.4 -> 97.5, subagent, scratch folder `ag_ph5`)
 
 Split points do not decide rows 86/157 (the ias_probe block lines are file line - 46; moving splits in IAS calls 6-14 left
 the code the same or worse). Each edge into the switch join gets a reload block (airlock; GrgAirlockEnterloads
@@ -255,7 +156,7 @@ hotspotExit: _ReadWriteBarrier(); } }`: the barrier arm gives the two early fals
 extra jmp is left, delta 1). Real rows 28 -> 24, kind 0.9985. Ruled out: split moves (phx.py), forced regions (skp.py),
 vanishing == 1 / == 6 compares as ternaries or goto arms (one fixes 157 but hoists the load, delta 2), other barrier places.
 
-### End case store order (2026-12-25, 97.5 -> 97.6, subagent, scratch folder `ag_ph6`)
+#### End case store order (2026-12-25, 97.5 -> 97.6, subagent, scratch folder `ag_ph6`)
 
 Row 1325: both arms of `if (0 < cursorLineMove)` begin with the same load and store; merged after allocation, the store
 goes between the cmp and the jle. Source: `_ReadWriteBarrier(); DAT_00df3348 = offset;` at the head of both arms (without
@@ -270,7 +171,7 @@ The `mov [eax], 0xffff` row is a listing difference only. Left: the NEWPARAGRAPH
 it but delta 2; vanishing zero tests in the debug part give the piece benefit 4 but edx and an xor, delta 1; any barrier
 partner ends in a jmp and c2 does not thread jumps after allocation), the volatile index arms (6 rows), register-only rows.
 
-### NEWPARAGRAPH target without barriers (2026-12-25, subagent, scratch folder `ag_ph7`, not taken)
+#### NEWPARAGRAPH target without barriers (2026-12-25, subagent, scratch folder `ag_ph7`, not taken)
 
 Both barriers removed and `lineHasGlyphsUnk = FALSE;` on render path 1 in three identical arms whose first test reads
 textMemIndex: delta 0, 1347, the NEWPARAGRAPH jne lands on the loop head, the debug part keeps `cmp cx, bp`, but 38 real

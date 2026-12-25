@@ -7,13 +7,17 @@
 # N. Find N with `real_shift_sweep.py OUT.jsonl --unit FILE --before` after a line `FILE 0`, and keep it only when no
 # function of the translation unit gets worse in the full build (the sweep scores them all). A header change above the
 # member can move the best N again: the build then shows the function lower, and the sweep finds the new N.
-src/OpenSHC/UI/MenuItems/InGameMenu/SetTribesPatrolButtonPressed.cpp 38
+src/OpenSHC/UI/MenuItems/InGameMenu/SetTribesPatrolButtonPressed.cpp 29
+src/OpenSHC/UI/BuildingMenus/RenderBuildingMenu_RenderTowerAndGateHealth.cpp 26
 src/OpenSHC/Synchrony/Commands/ShareGameSeedAndMultiplayerSettingsAndStartGame.cpp 51
 src/OpenSHC/Map/MapPropertiesState/spawnInvasionEventAttackWave.cpp 30
 src/OpenSHC/UI/Credits/AddCreditsImageOrBoxElement.cpp 50
 src/OpenSHC/Map/Buildings/BuildingsState/convertCommandBuildingTypeToBuildingType.cpp 45
 src/OpenSHC/Game/GameStateStructures/migrateGameStateForMapVersion.cpp 34
 src/OpenSHC/Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp 12
-src/OpenSHC/UI/MenuItems/InGameMenu/HandleWallTerrainMouseDrag.cpp 272
+src/OpenSHC/UI/MenuItems/InGameMenu/HandleWallTerrainMouseDrag.cpp 113
 src/OpenSHC/Map/Buildings/UpdateStockpile.cpp 16
 src/OpenSHC/Synchrony/GameSynchronyState/setDPlaySessionNameValue.cpp 56
+src/OpenSHC/UI/MenuItems/GameplayOptions/MenuItemRenderFunction_GameplayOptions_SpeedSlider.cpp 45
+src/OpenSHC/UI/MenuItems/SoundOptions/MenuItemRenderFunction_SoundOptions_VolumeSlider.cpp 35
+src/OpenSHC/UI/MenuItems/UnusedChooseAvailableKeeps/MenuItemActionHandler_UnusedChooseAvailableKeeps_Main.cpp 32

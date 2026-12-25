@@ -2,7 +2,6 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Location/Point8ShortXY.hpp"
@@ -52,21 +51,14 @@ namespace Map {
             this->searchQueue.currentDistance = 1;
             this->searchQueue.yQueue[0] = (short)y;
             this->searchQueue.xQueue[0] = (short)x;
-            int const _startTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
-            this->searchQueue.tilesQueue[0] = _startTile;
-            // Match-driven: a dead address-taking gives the start tile a memory home (stored at once, reloaded at
-            // each use), so the doubled index below stays a value of its own instead of folding into [tile*2]
-            if (false) {
-                void keepInMemory(int const*);
-                keepInMemory(&_startTile);
-            }
-            int const _startOffset = _startTile * 2; // byte offset into the 16-bit layers
-            *(short*)((char*)DAT_TileMapState.CertainPathLayer + _startOffset)
-                = (short)this->searchQueue.currentDistance;
+            uint _tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+            int const _startTile = _tile; // _tile is used again for the tile taken from the queue
+            this->searchQueue.tilesQueue[0] = _tile;
+            DAT_TileMapState.CertainPathLayer[_tile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             // collect the tiles within 10 steps that the tribe can reach
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
                     break;
                 }
@@ -116,7 +108,7 @@ namespace Map {
                 int _startHeight = DAT_TileMapState.HeightLayer[_startTile];
                 if ((DAT_TileMapState.LogicLayer[_startTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
                     _startHeight += DAT_BuildingsState.getBuildingHeightForBuildingID(
-                        *(short*)((char*)DAT_TileMapState.BuildingLayer + _startOffset));
+                        DAT_TileMapState.BuildingLayer[_startTile]);
                 }
                 int _height = DAT_TileMapState.HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];
                 if ((DAT_TileMapState.LogicLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]
@@ -147,7 +139,7 @@ namespace Map {
                     int _startHeight = DAT_TileMapState.HeightLayer[_startTile];
                     if ((DAT_TileMapState.LogicLayer[_startTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
                         _startHeight += DAT_BuildingsState.getBuildingHeightForBuildingID(
-                            *(short*)((char*)DAT_TileMapState.BuildingLayer + _startOffset));
+                            DAT_TileMapState.BuildingLayer[_startTile]);
                     }
                     int _height
                         = DAT_TileMapState.HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];

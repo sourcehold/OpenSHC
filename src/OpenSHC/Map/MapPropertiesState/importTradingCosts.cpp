@@ -3,7 +3,7 @@
 #include "OpenSHC/Map/MapPropertiesStateConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_RenderingDefinedData2.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -21,10 +21,10 @@ namespace Map {
             ++resourceType) {
             DAT_GameState.mapAndTime.copyOfBuyAndSalesPrice[resourceType].buyPrice
                 = DAT_GameState.mapAndTime.buyAndSalesPriceArray[resourceType].buyPrice
-                = DAT_RenderingDefinedData.BuyPricePerResource[resourceType];
+                = DAT_RenderingDefinedData2.BuyPricePerResource[resourceType];
             DAT_GameState.mapAndTime.copyOfBuyAndSalesPrice[resourceType].salesPrice
                 = DAT_GameState.mapAndTime.buyAndSalesPriceArray[resourceType].salesPrice
-                = DAT_RenderingDefinedData.SalesPricePerResource[resourceType];
+                = DAT_RenderingDefinedData2.SalesPricePerResource[resourceType];
             DAT_GameState.mapAndTime.unknownResouceFlagArray1[resourceType] = 0;
             DAT_GameState.mapAndTime.unknownResourceFlagArray2[resourceType] = 0;
             DAT_GameState.mapAndTime.isResourceTradeable[resourceType]

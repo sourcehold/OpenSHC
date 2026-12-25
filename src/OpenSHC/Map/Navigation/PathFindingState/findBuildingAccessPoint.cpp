@@ -2,8 +2,6 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
-#include "OpenSHC/Map/Navigation/Algorithms/XYPair.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -17,7 +15,6 @@
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
-        using OpenSHC::Map::Navigation::Algorithms::XYPair;
 
         /*
           Finds where a unit should stand to work on a building. Every perimeter tile of the building whose height is
@@ -43,8 +40,9 @@ namespace Map {
             int accessPoints[200][2];
             for (int n = 0; n < accessibleTilesCount; ++n) {
                 DAT_BuildingsState.setupBuildingEntrancesOffset(buildingSize, 1, accessibleIndex, 0);
-                int const yOffset = DAT_BuildingsState.DAT_TempYOffset;
-                int const accessTile = DAT_ViewportRenderState.translationMatrix[buildingY + yOffset].addXgetTile
+                int const accessTile
+                    = DAT_ViewportRenderState.translationMatrix[buildingY + DAT_BuildingsState.DAT_TempYOffset]
+                          .addXgetTile
                     + DAT_BuildingsState.DAT_TempXOffset + buildingX;
                 int const height = DAT_TileMapState.HeightLayer[accessTile];
                 if (abs(foundationHeight - height) < 32
@@ -54,20 +52,15 @@ namespace Map {
                             != 0)
                     && abs(DAT_BuildingsState.buildings[buildingID].terrainHeight - height) < 16) {
                     accessPoints[validCount][0] = accessTile;
-                    // Match-driven: two tests that fall away (three identical arms); extra uses at register colouring
-                    // (the test on the building field raises the building offset above DAT_TempXOffset)
-                    if (height > 12345678) {
-                        accessPoints[validCount][1] = 0;
-                    } else if (DAT_BuildingsState.buildings[buildingID].widthOrHeight == 87654321) {
-                        accessPoints[validCount][1] = 0;
-                    } else {
-                        accessPoints[validCount][1] = 0;
-                    }
+                    accessPoints[validCount][1] = 0;
                     for (int i = 0; i < 4; ++i) {
-                        XYPair* const dir = &DAT_ClimbLogicDefinedData.CardinalHorizontalFirstSearchOrder[i];
                         int const buildingTile
-                            = DAT_ViewportRenderState.translationMatrix[dir->y + yOffset + buildingY].addXgetTile
-                            + dir->x + DAT_BuildingsState.DAT_TempXOffset + buildingX;
+                            = DAT_ViewportRenderState
+                                  .translationMatrix[buildingY + DAT_BuildingsState.DAT_TempYOffset
+                                      + DAT_ClimbLogicDefinedData.CardinalHorizontalFirstSearchOrder[i].y]
+                                  .addXgetTile
+                            + buildingX + DAT_BuildingsState.DAT_TempXOffset
+                            + DAT_ClimbLogicDefinedData.CardinalHorizontalFirstSearchOrder[i].x;
                         if (DAT_TileMapState.BuildingLayer[buildingTile] == buildingID) {
                             accessPoints[validCount][1] = buildingTile;
                             break;

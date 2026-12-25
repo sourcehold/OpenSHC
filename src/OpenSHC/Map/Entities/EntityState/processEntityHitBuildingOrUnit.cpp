@@ -118,42 +118,35 @@ namespace Map {
                         case Map::Buildings::BT_TOWER4:
                         case Map::Buildings::BT_TOWER5:
                             this->entityArray[entityID].height = DAT_TileMapState.getTotalHeightAtTile(brazierTile);
-                            goto linkEntity;
+                            break;
+                        default:
+                            // the same removal as in the last else; written once, the wall heights change registers
+                            if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
+                                int stone;
+                                int gold;
+                                DAT_BuildingsState.getBuildingCost(Map::M_MAPPER_BRAZIER, &stone, &gold);
+                                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                    .startResources[Game::Resources::RT_GOLD] += gold;
+                            }
+                            this->markEntityDestroyed(entityID);
+                            break;
                         }
                     } else if (DAT_TileMapState.LogicLayer[brazierTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) {
-                        // Match-driven: equal arms keep each height in a register, and a struct member is not widened
-                        struct {
-                            short value;
-                        } height;
                         if (DAT_TileMapState.DamageLayer[brazierTile] != 0) {
-                            height.value = DAT_TileMapState.HeightLayer[brazierTile] + 15;
-                            if (brazierTile > 12345678) {
-                                this->entityArray[entityID].height = height.value;
-                            } else if (brazierTile > 7654321) {
-                                this->entityArray[entityID].height = height.value;
-                            } else {
-                                this->entityArray[entityID].height = height.value;
-                            }
+                            this->entityArray[entityID].height = DAT_TileMapState.HeightLayer[brazierTile] + 15;
                         } else {
-                            height.value = DAT_TileMapState.HeightLayer[brazierTile];
-                            if (height.value > 12345) {
-                                this->entityArray[entityID].height = height.value;
-                            } else if (height.value > 1234) {
-                                this->entityArray[entityID].height = height.value;
-                            } else {
-                                this->entityArray[entityID].height = height.value;
-                            }
+                            this->entityArray[entityID].height = DAT_TileMapState.HeightLayer[brazierTile];
                         }
-                        goto linkEntity;
+                    } else {
+                        if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
+                            int stone;
+                            int gold;
+                            DAT_BuildingsState.getBuildingCost(Map::M_MAPPER_BRAZIER, &stone, &gold);
+                            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                .startResources[Game::Resources::RT_GOLD] += gold;
+                        }
+                        this->markEntityDestroyed(entityID);
                     }
-                    if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
-                        int stone;
-                        int gold;
-                        DAT_BuildingsState.getBuildingCost(Map::M_MAPPER_BRAZIER, &stone, &gold);
-                        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].startResources[15]
-                            += gold;
-                    }
-                    this->markEntityDestroyed(entityID);
                 }
                 goto linkEntity;
             }
