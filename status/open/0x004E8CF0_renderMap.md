@@ -1,12 +1,11 @@
 # renderMap (0x004E8CF0)
 
-- Score: **88.9%**
+- Score: **91.1%**
 - Source: `src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp`
-- Best raw score kept in `status/best-raw/0x004E8CF0_renderMap.cpp` (see its header and README.md there)
 
 ## Status line
 
-(counted: 88.7 since the second-pass floater height is added to the offset as in the original and two arm tests use other variables for the stack slot weights, delta 12 -> 10, 3779 of 3771 instructions; best raw form in status/best-raw) this in ebx and the tile index in ebp through the column loop, the edge part is the original's (DrawSomeY in ebp, the tile reloaded into esi, plain mouse-ray stores; the arms for this sit at the colour save and restore), the second-pass overlay pushes hoisted (kind 0.9902); open: a second copy of the colour test in the second pass, floaterID2 on the stack, ebp and edi exchanged in the tail and third loop, innerColumn and pixelColour slots exchanged, register swaps in the unit and entity loops
+this in ebx and the tile index in ebp through the column loop, the edge part, the second-pass building section (one shared colour test, overlay pushes hoisted) and the tail and third loop registers are the original's: the second-pass floater id keeps edi from the column top through identical arms around the three floater draw calls (kind 0.9906, delta 7, 3768 of 3771 instructions); open: the second-pass floater part keeps the y offset in ecx / memory against esi and hoists only one draw position, pixelColour's stack slot lies ahead of three others, the tile index register at both column tops, register swaps in the unit and entity loops
 
 ## Reproduce
 
@@ -239,3 +238,48 @@ by a repeated statement or `_WriteBarrier()` (696-740); whole if / else three ti
 chain on 16 test variables with 3 to 5 arms; six forms of the second-pass first site (446+); arms around the
 floaterYOffset2 assignments (405+); arms on floaterID2 in 21 places (best 392 but the test stays); tail: 60
 single arm places, chains of 3 to 6 around the last zero stores, eight declaration orders (no register change).
+
+## floaterID2 keeps edi: second colour test, tail and third loop (2026-12-25, 88.7 -> 91.1; scratch `ag_rm5`)
+
+Ratio 0.9181 -> 0.9375, kind 0.9906, delta 10 -> 7, 3768 of 3771 instructions (was 3779), differing rows
+402 -> 333 (35 slot-only). Exact 15652 bytes `0bea6eb6`; neighbours unchanged. Raw now beats the kept
+best-raw (88.9), which is removed.
+
+Source: the second-pass first colour site is plain again (`mouseRayBuildingID = buildingID2;
+mouseRayUnitID = 0;`, no arms on `pixelColour`); in the second-pass floater loop each of the three draw calls
+sits in identical arms tested on `floaterFlags2` (`renderGMWithAlphaMask` two arms, `renderGMWithBlending`
+three, `renderGM` three). Tests and arms vanish. Other test variables or counts: 342-468 rows.
+
+One cause for three open items: `floaterID2` is read at the column top and is live but unused across the
+whole building section (key -324). The saved pixel colour's second-pass piece (key 32) was served first and
+took edi; `floaterID2` was split and spilled.
+
+- Building section (32 -> 12 rows): with more uses in loop blocks the floater ID is served first and keeps edi
+  from the column top. The pixel colour stays in memory and its reload moves the scratch rotation one step:
+  the drawbridge condition and both overlay call blocks get the original's registers, the second colour test
+  uses `cx`, the two tests merge and the overlay pushes are hoisted.
+- Third loop and tail (93 -> 21 rows): the ebp / edi exchange was a pin. The function-wide zero constant had
+  edi as its only legal register and charged it +1800 (`reg_scores.py --whycost`: "PIN +1800 by (temp)"), so
+  iconX, cursorX and the third loop's image avoided edi. With `floaterID2` in edi early the zero has no legal
+  register and the pin is gone.
+- Slots: `_zoomOffset` (0x44), the first-pass 0x48 slot and `tileBuildingID` are right.
+
+Still open:
+
+- second-pass floater part (about 58 rows, 3 instructions short): `floaterYOffset2` in ecx / memory (original
+  esi, stored once at 0x70); the original hoists DrawSomeX into ebp and DrawSomeY into edx behind the height
+  call, ours only DrawSomeY into ebp;
+- slot order at 0x30-0x3c (about 29 slot-only rows): `pixelColour` has weight 12 and sits ahead of
+  `_displayLayerLogicalValue`, `this` and `innerColumn` (all 10); the original has those three first;
+  the second-pass misc pointer shares the old `floaterID2` slot (0x20, original 0x48);
+- second-pass column top (22 rows): tile index in ecx (original eax, reloaded into esi);
+- first-pass column top (17 rows), unit and entity loop register swaps.
+
+The four older arm places (lines 306, 681, 723 and 842 / 1710) are all still needed (340-631 rows without).
+
+No gain: `pixelColour` as a TruncatedInt union, one `floaterID` for both passes, named drawbridge x / y
+(all identical); arms on `floaterID2` at 14 places (445-607); arms at the next-floater statement or flag read
+(366-714, tests stay); the whole draw `if` in three arms (90.9 in a build but two compares left, delta 17);
+one-trip loops; natural forms of the floater part (402-444); block-scoped pixel colour with a dead
+address-taking (415); one shared colour test through `goto` (533); a temporary for the first-pass colour
+read (633).

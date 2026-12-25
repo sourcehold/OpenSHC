@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 88.9% | (counted: 88.7 since the second-pass floater height is added to the offset as in the original and two arm tests use other variables for the stack slot weights, delta 12 -> 10, 3779 of 3771 instructions; best raw form in status/best-raw) this in ebx and the tile index in ebp through the column loop, the edge part is the original's (DrawSomeY in ebp, the tile reloaded into esi, plain mouse-ray stores; the arms for this sit at the colour save and restore), the second-pass overlay pushes hoisted (kind 0.9902); open: a second copy of the colour test in the second pass, floaterID2 on the stack, ebp and edi exchanged in the tail and third loop, innerColumn and pixelColour slots exchanged, register swaps in the unit and entity loops
+SHC_3BB0A8C1_0x004E8CF0 | 91.1% | this in ebx and the tile index in ebp through the column loop, the edge part, the second-pass building section (one shared colour test, overlay pushes hoisted) and the tail and third loop registers are the original's: the second-pass floater id keeps edi from the column top through identical arms around the three floater draw calls (kind 0.9906, delta 7, 3768 of 3771 instructions); open: the second-pass floater part keeps the y offset in ecx / memory against esi and hoists only one draw position, pixelColour's stack slot lies ahead of three others, the tile index register at both column tops, register swaps in the unit and entity loops
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 

@@ -2191,16 +2191,8 @@ namespace Rendering {
                                     [(short)DAT_BuildingsState.buildings[buildingID2].buildingType]
                                 >= 0) {
                             if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA.shortValue) {
-                                // Match-driven: three identical arms (fall away). With them the overlay calls below get
-                                // the original's scratch registers and their pushes are hoisted in front of the branch.
-                                if (pixelColour > 12345678) {
-                                    this->viewportState.mouseRayUnitID = 0;
-                                } else if (pixelColour > 87654321) {
-                                    this->viewportState.mouseRayUnitID = 0;
-                                } else {
-                                    this->viewportState.mouseRayUnitID = 0;
-                                }
                                 this->viewportState.mouseRayBuildingID = buildingID2;
+                                this->viewportState.mouseRayUnitID = 0;
                             } else {
                                 *this->viewportState.ptrColor = pixelColour;
                             }
@@ -2321,31 +2313,84 @@ namespace Rendering {
                                         DAT_CurrentlyRenderedSpriteID = this->floatersArray[floaterID2].gmID;
                                         floaterFlags2 = this->floatersArray[floaterID2].variation;
                                     }
+                                    // Match-driven: each of the three draw calls below sits in identical arms (two,
+                                    // three and three; tests and arms fall away). The floater ID is then used in more
+                                    // blocks of this loop, so it is coloured ahead of the saved pixel colour and keeps
+                                    // edi from the column top to here, as in the original: the pixel colour stays in
+                                    // memory, the two colour tests merge, and the zero no longer pins edi in the third
+                                    // loop and the tail.
                                     if ((floaterFlags2 & 0x20) != 0) {
-                                        DAT_TextureRenderCoreObject.renderGMWithAlphaMask(
-                                            (GmID)this->floatersArray[floaterID2].gmID,
-                                            this->floatersArray[floaterID2].imageID,
-                                            this->floatersArray[floaterID2].originX + DAT_RenderMap_DrawSomeX,
-                                            (this->floatersArray[floaterID2].originY - floaterY)
-                                                + DAT_RenderMap_DrawSomeY,
-                                            (GmID)this->floatersArray[floaterID2].gmID,
-                                            ((int)floaterFlags2 >> 16) + this->floatersArray[floaterID2].imageID, 0);
-                                    } else {
-                                        if ((floaterFlags2 & 0xffff0000) != 0) {
-                                            DAT_TextureRenderCoreObject.renderGMWithBlending(
+                                        if (floaterFlags2 > 12345678) {
+                                            DAT_TextureRenderCoreObject.renderGMWithAlphaMask(
                                                 (GmID)this->floatersArray[floaterID2].gmID,
                                                 this->floatersArray[floaterID2].imageID,
                                                 this->floatersArray[floaterID2].originX + DAT_RenderMap_DrawSomeX,
                                                 (this->floatersArray[floaterID2].originY - floaterY)
                                                     + DAT_RenderMap_DrawSomeY,
-                                                (int)floaterFlags2 >> 16);
+                                                (GmID)this->floatersArray[floaterID2].gmID,
+                                                ((int)floaterFlags2 >> 16) + this->floatersArray[floaterID2].imageID,
+                                                0);
                                         } else {
-                                            DAT_TextureRenderCoreObject.renderGM(
-                                                (eGM)this->floatersArray[floaterID2].gmID,
+                                            DAT_TextureRenderCoreObject.renderGMWithAlphaMask(
+                                                (GmID)this->floatersArray[floaterID2].gmID,
                                                 this->floatersArray[floaterID2].imageID,
                                                 this->floatersArray[floaterID2].originX + DAT_RenderMap_DrawSomeX,
                                                 (this->floatersArray[floaterID2].originY - floaterY)
-                                                    + DAT_RenderMap_DrawSomeY);
+                                                    + DAT_RenderMap_DrawSomeY,
+                                                (GmID)this->floatersArray[floaterID2].gmID,
+                                                ((int)floaterFlags2 >> 16) + this->floatersArray[floaterID2].imageID,
+                                                0);
+                                        }
+                                    } else {
+                                        if ((floaterFlags2 & 0xffff0000) != 0) {
+                                            if (floaterFlags2 > 12345678) {
+                                                DAT_TextureRenderCoreObject.renderGMWithBlending(
+                                                    (GmID)this->floatersArray[floaterID2].gmID,
+                                                    this->floatersArray[floaterID2].imageID,
+                                                    this->floatersArray[floaterID2].originX + DAT_RenderMap_DrawSomeX,
+                                                    (this->floatersArray[floaterID2].originY - floaterY)
+                                                        + DAT_RenderMap_DrawSomeY,
+                                                    (int)floaterFlags2 >> 16);
+                                            } else if (floaterFlags2 > 87654321) {
+                                                DAT_TextureRenderCoreObject.renderGMWithBlending(
+                                                    (GmID)this->floatersArray[floaterID2].gmID,
+                                                    this->floatersArray[floaterID2].imageID,
+                                                    this->floatersArray[floaterID2].originX + DAT_RenderMap_DrawSomeX,
+                                                    (this->floatersArray[floaterID2].originY - floaterY)
+                                                        + DAT_RenderMap_DrawSomeY,
+                                                    (int)floaterFlags2 >> 16);
+                                            } else {
+                                                DAT_TextureRenderCoreObject.renderGMWithBlending(
+                                                    (GmID)this->floatersArray[floaterID2].gmID,
+                                                    this->floatersArray[floaterID2].imageID,
+                                                    this->floatersArray[floaterID2].originX + DAT_RenderMap_DrawSomeX,
+                                                    (this->floatersArray[floaterID2].originY - floaterY)
+                                                        + DAT_RenderMap_DrawSomeY,
+                                                    (int)floaterFlags2 >> 16);
+                                            }
+                                        } else {
+                                            if (floaterFlags2 > 12345678) {
+                                                DAT_TextureRenderCoreObject.renderGM(
+                                                    (eGM)this->floatersArray[floaterID2].gmID,
+                                                    this->floatersArray[floaterID2].imageID,
+                                                    this->floatersArray[floaterID2].originX + DAT_RenderMap_DrawSomeX,
+                                                    (this->floatersArray[floaterID2].originY - floaterY)
+                                                        + DAT_RenderMap_DrawSomeY);
+                                            } else if (floaterFlags2 > 87654321) {
+                                                DAT_TextureRenderCoreObject.renderGM(
+                                                    (eGM)this->floatersArray[floaterID2].gmID,
+                                                    this->floatersArray[floaterID2].imageID,
+                                                    this->floatersArray[floaterID2].originX + DAT_RenderMap_DrawSomeX,
+                                                    (this->floatersArray[floaterID2].originY - floaterY)
+                                                        + DAT_RenderMap_DrawSomeY);
+                                            } else {
+                                                DAT_TextureRenderCoreObject.renderGM(
+                                                    (eGM)this->floatersArray[floaterID2].gmID,
+                                                    this->floatersArray[floaterID2].imageID,
+                                                    this->floatersArray[floaterID2].originX + DAT_RenderMap_DrawSomeX,
+                                                    (this->floatersArray[floaterID2].originY - floaterY)
+                                                        + DAT_RenderMap_DrawSomeY);
+                                            }
                                         }
                                     }
                                 }
