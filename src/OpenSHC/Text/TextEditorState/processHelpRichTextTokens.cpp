@@ -108,34 +108,45 @@ namespace Text {
             }
             tokenStartIndex = textMemIndex;
             textToRender.value = this->getWideCharOrWideCharPointer(&textMemIndex);
-            if (this->useAlternateHelpTab && textToRender.value < L' '
-                && textToRender.helpToken != Enums::HTT_NEWPARAGRAPH
-                && tokenStartIndex == this->activeHelpHotspotIndex) {
-                lineStartY = lineY;
-                lineEndY = lineY + currentFontLineHeight;
-                if (interactionModeUnk == 1) {
-                    int xModify = 0;
-                    if (centerCurrentLine) {
-                        xModify = this->lineLayoutTable[lineY].widthForCentering / 2;
-                    }
-                    hotspotIndexOffset = tokenStartIndex - currentHotspotIndex;
-                    if (this->cursorLineMove < 0) {
-                        this->activeHelpHotspotIndex = previousHotspotIndex + DAT_00df3348;
-                        if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
-                            this->activeHelpHotspotIndex = currentHotspotIndex - 1;
+            // The `< ' '` and NEWPARAGRAPH tests leave through one block (the barrier arm), so at register allocation
+            // their two edges share one reload block in front of the switch and the index test's edge gets its own:
+            // the head merge then moves the `mov ecx, 1` of the hotspot arm and of that reload in front of the
+            // index test's jne, as in the original. The hotspot arm leaves through the same block (goto), so no jump
+            // over the empty block is left.
+            if (this->useAlternateHelpTab) {
+                if (textToRender.value < L' ' && textToRender.helpToken != Enums::HTT_NEWPARAGRAPH) {
+                    if (tokenStartIndex == this->activeHelpHotspotIndex) {
+                        lineStartY = lineY;
+                        lineEndY = lineY + currentFontLineHeight;
+                        if (interactionModeUnk == 1) {
+                            int xModify = 0;
+                            if (centerCurrentLine) {
+                                xModify = this->lineLayoutTable[lineY].widthForCentering / 2;
+                            }
+                            hotspotIndexOffset = tokenStartIndex - currentHotspotIndex;
+                            if (this->cursorLineMove < 0) {
+                                this->activeHelpHotspotIndex = previousHotspotIndex + DAT_00df3348;
+                                if (this->activeHelpHotspotIndex >= currentHotspotIndex) {
+                                    this->activeHelpHotspotIndex = currentHotspotIndex - 1;
+                                }
+                                this->cursorLineMove = 0;
+                            }
+                            hotspotStepCountUnk = 0;
+                            int xPos = this->dialogContentX + xModify;
+                            int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
+                            DAT_PencilRenderCore.drawLine(xPos + leftPosition - 1, yPos + lineY - 1,
+                                xPos + leftPosition - 1, yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
+                            xPos = this->dialogContentX + xModify;
+                            yPos = this->dialogContentY - this->helpContentScrollOffsetY;
+                            DAT_PencilRenderCore.drawLine(xPos + leftPosition, yPos + lineY - 1,
+                                xPos + leftPosition, yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
+                            hotspotHandled = TRUE;
+                            goto hotspotExit; // leaves through the barrier block, see above
                         }
-                        this->cursorLineMove = 0;
                     }
-                    hotspotStepCountUnk = 0;
-                    int xPos = this->dialogContentX + xModify;
-                    int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                    DAT_PencilRenderCore.drawLine(xPos + leftPosition - 1, yPos + lineY - 1, xPos + leftPosition - 1,
-                        yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
-                    xPos = this->dialogContentX + xModify;
-                    yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                    DAT_PencilRenderCore.drawLine(xPos + leftPosition, yPos + lineY - 1, xPos + leftPosition,
-                        yPos + lineEndY + 1, COL_DARK_LIME.shortValue);
-                    hotspotHandled = TRUE;
+                } else {
+                hotspotExit:
+                    _ReadWriteBarrier(); // a block of its own at register allocation, no code
                 }
             }
 

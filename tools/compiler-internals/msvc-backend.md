@@ -5245,3 +5245,11 @@ statement split a block (UnitSelectionAndControls: zero kept in ebx across the l
 goto), or `_ReadWriteBarrier()` before a `break` gives an exit a block of its own so the split moves to it, with a
 second barrier in another exit so the two merge again (processHelpRichTextTokens). Probes: scratchpad ag_usc2/ias_probe.py,
 ag_ph3/skip_edge.py (cdb).
+
+## Airlocks: reload blocks on the edges into a join
+
+After allocation each edge into a join gets an airlock block with its reloads (GrgAirlockEnterloads, c2 0x10b59320); an
+edge reuses the previous airlock when its reload set is the same. A target with two incoming paths blocks the head merge,
+so a constant load cannot move up into a test block whose edge shares an airlock. Which edges share is set by the block
+structure: in processHelpRichTextTokens a barrier arm reached by `goto` from the inner false path gives two early false
+edges one block, and the index edge its own airlock (cdb probe: scratchpad ag_ph5/airlock.py --force).

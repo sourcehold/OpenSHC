@@ -1,11 +1,11 @@
 # processHelpRichTextTokens (0x0045FDC0)
 
-- Score: **97.4%**
+- Score: **97.5%**
 - Source: `src/OpenSHC/Text/TextEditorState/processHelpRichTextTokens.cpp`
 
 ## Status line
 
-barriers before the NEWPARAGRAPH and TAB breaks give the non-debug exit a block of its own, so c2's split of the zero constant moves off the debug part, which keeps the zero register as the original (structure as the original in the unit compile; the NEWPARAGRAPH jne now lands on the jmp of the merged exit); the CENTRE / ENDCENTRE / NEWPARAGRAPH / TAB debug arms jump to one shared textToRender store (merged late anyway), which lowers its stack weight so the two flags take the original's slots; The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part; vanishing tests found by the sweep
+the two early false edges of the hotspot test share one block (a barrier arm reached by goto), so the edges into the switch join get the original's reload blocks and the constant 1 is loaded in the index test block; barriers before the NEWPARAGRAPH and TAB breaks give the non-debug exit a block of its own, so c2's split of the zero constant moves off the debug part, which keeps the zero register as the original (structure as the original in the unit compile; the NEWPARAGRAPH jne now lands on the jmp of the merged exit); the CENTRE / ENDCENTRE / NEWPARAGRAPH / TAB debug arms jump to one shared textToRender store (merged late anyway), which lowers its stack weight so the two flags take the original's slots; The print tail is in the STRING arm and the text code behind the ENDLINK arm, as in the original (SOUND leaves through a break of its own placed behind STRING); the four PIC arms have their own index step; LINK reads the index once in front of its two arms; the picture position token is read at index + 1 before the index is stepped; the line height has its slot through two vanishing tests; kind 0.9967, delta 3. Left: the slots of isPlainTextTokenUnk and tokenStartIndex exchanged, the index in ebp (original ebx) with a register copy in FONT, the zero register in the NEWPARAGRAPH debug part; vanishing tests found by the sweep
 
 ## Reproduce
 
@@ -242,3 +242,15 @@ Ruled out: 461 single barriers (one before each statement), 224 arm / barrier va
 test arms on the hotspot condition; for 1325 if/else with the store in both arms (stores never merge: eax vs edx); for
 the volatile arms inline / commuted subscripts, a volatile buffer local (1341-1345 instructions), a plain read with
 FONT-style arms (1348, slots move), folding expressions.
+
+### Constant 1 via airlocks (2026-12-25, 97.4 -> 97.5, subagent, scratch folder `ag_ph5`)
+
+Split points do not decide rows 86/157 (the ias_probe block lines are file line - 46; moving splits in IAS calls 6-14 left
+the code the same or worse). Each edge into the switch join gets a reload block (airlock; GrgAirlockEnterloads
+0x10b59320), and an edge reuses the previous airlock when its reload set is the same. In ours the ==6 edge and the index
+test edge shared one, a two-predecessor target blocks the head merge, so `mov ecx, 1` could not move up into the index
+test block; forcing the `< ' '` and ==6 edges to share one and the index edge its own (cdb airlock.py --force) gives the
+original. Source: `if (useAlt) { if (v < ' ' && tok != NP) { if (idx == act) { body; goto hotspotExit; } } else {
+hotspotExit: _ReadWriteBarrier(); } }`: the barrier arm gives the two early false edges one block (without the goto an
+extra jmp is left, delta 1). Real rows 28 -> 24, kind 0.9985. Ruled out: split moves (phx.py), forced regions (skp.py),
+vanishing == 1 / == 6 compares as ternaries or goto arms (one fixes 157 but hoists the load, delta 2), other barrier places.
