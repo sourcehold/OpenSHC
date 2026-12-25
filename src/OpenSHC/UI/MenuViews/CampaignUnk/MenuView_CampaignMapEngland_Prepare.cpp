@@ -40,8 +40,15 @@ namespace UI {
             INT_00eb9b44 = 0;
             if (DAT_GameCore.missionNumber1to20 > 1) {
                 // field_0x28 is the first of one row per mission, each holding the state of the 20 map regions
-                Game::CampaignInfoStruct1 const* rows
-                    = &(&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2];
+                Game::CampaignInfoStruct1 const* rows;
+                // Match-driven: both arms are the same and the test leaves no code. Its two compares of memory with 3
+                // make the constant 3 a register candidate that is live while the mission number is, and that wants
+                // ecx (it is copied into the loop counter there), so the mission number gets edx as in the original.
+                if (INT_00ed3068 == 3 || INT_00ed277c == 3) {
+                    rows = &(&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2];
+                } else {
+                    rows = &(&DAT_MissionDefinedData.campaignMapRegionStates)[DAT_GameCore.missionNumber1to20 - 2];
+                }
                 // collect the regions (1 to 20) that change from the previous mission's row to this one's
                 for (int region = 1; region <= countof(rows->sub.regionStates); region++) {
                     if (rows[1].sub.regionStates[region - 1] != rows[0].sub.regionStates[region - 1]) {
