@@ -1545,6 +1545,10 @@ namespace UI {
                                 // out of range (the sum on the left, as in the original): the no-entry cursor stays
                                 if (mouseDy * mouseDy + mouseDx * mouseDx > attackRange)
                                     goto moveToTile;
+                                // Match-driven: no code; this exit gets a block of its own, so the attack cursor block
+                                // below joins the register region of the unit control test and the constant 1 stays
+                                // in ebp for the selectionContainsCombatUnit(1) call above, as in the original
+                                _ReadWriteBarrier();
                             }
                             DAT_TileMapState.pendingUnitCommand = 0;
                             DAT_TileMapState.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
