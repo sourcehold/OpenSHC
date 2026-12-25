@@ -24355,7 +24355,7 @@ SHC_3BB0A8C1_0x00496EC0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496F90 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00497080 | 100.0% | Reimplemented (counted: reccmp effective match)
+SHC_3BB0A8C1_0x00497080 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00497180 | 100.0% | Reimplemented
 
