@@ -1196,6 +1196,9 @@ namespace UI {
                                     id = DAT_UnitsState.selectionContainsCombatUnit(1);
                                 }
                                 selectionArea = DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[id].tile];
+                                // Match-driven: no code; selectionArea is stored to its stack slot here, in front of
+                                // the push for the siege engine check, as in the original
+                                _ReadWriteBarrier();
                                 if (DAT_UnitsState.selectionHasUnmannedSiegeEngine(targetUnitID)) {
                                     if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                             DAT_GameSynchronyState.currentPlayerSlotID, targetArea, selectionArea, 1)) {

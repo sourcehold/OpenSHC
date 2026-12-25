@@ -270,3 +270,17 @@ New row: `push 0x1` at ~1509 (mode 22 `selectionContainsCombatUnit(1)`; original
 pure cdb change does not have it). Left: the store order at ~1193. Ruled out: barriers around the goto / label, 1150
 barrier positions without the arms, 340 on the best variant, do-while / goto rewrites of the condition, arms around the
 mode-22 call, arms around targetArea / selectionArea (delta 6-22). Padding unchanged (Lobby / DisplayMap still 100).
+
+### selectionArea store order (2026-12-25, unit real rows 6 -> 4, kind 1.0, build 98.5 unchanged, subagent, folder `ag_usc5`)
+
+`_ReadWriteBarrier()` behind `selectionArea = ...PathConnectionLayer[units[id].tile];` (~1198) puts the selectionArea
+store before `push ebx` as the original. Left: (1) the registers at ~1193 stay swapped (one reload row at ~1201: ours
+reloads targetArea, the original selectionArea): attackRange (key 60) is coloured before the targetUnitID row offset (key
+32); ebp and edi cost the same for attackRange, edi wins by class order; the row offset would need about +29 (its key is
++74 from uses, -42 from blocks it crosses unused). (2) `push 0x1` at ~1509: with the hit-box barrier the constant-1
+piece covers line 522 to the mode-22 block with 25 refs up to IAS round 6; round 7 splits it into 526-1306 and 1355-1424
+and the mode-22 push loses its piece; without the barrier 1349-1418 is a piece of its own from round 3 and the
+526-to-mode-22 piece keeps ebp (pieces.py on --spill output). Ruled out: arms around 1202-1206 (3/5/7 arms on
+targetUnitID / cursorState / unused), attackRange ternary rewrites, arm sweeps around the mode-22 block (120) and the
+constant-1 uses at 526-549 (54), barriers before the other do-loop exits, barriers at every statement in <600,
+1030-1250, 1530-end (813; only ~1198 helps). The mode-5 statements (1303-1308) were not really tested (shifted lines).
