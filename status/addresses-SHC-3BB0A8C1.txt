@@ -5495,7 +5495,7 @@ SHC_3BB0A8C1_0x004138D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00413DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004140B0 | 94.1% | left: the decrement shared by states 0, 7 and 9 (movzx, cmp, jle, add, jmp: 5 instructions) stands in state 0, in the original in state 9; all other differing rows are jump distances over that block (1638 bytes and 372 instructions, both as the original); which jump keeps the shared code, and the forms tried: status/open
+SHC_3BB0A8C1_0x004140B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00414720 | 100.0% | Reimplemented
 

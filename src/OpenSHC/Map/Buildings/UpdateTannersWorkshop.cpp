@@ -83,8 +83,9 @@ namespace Map {
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
+            } else {
+                // One fade-out for states 0, 7 and 9: the original has it once, in state 9
+                goto fadeOut;
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 1
             || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 3
@@ -171,8 +172,8 @@ namespace Map {
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
+            } else {
+                goto fadeOut;
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 8) {
             char const frame = (char)DAT_BuildingDefinedData
@@ -205,8 +206,11 @@ namespace Map {
             }
             if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex == 0) {
                 DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength = 31;
-            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
-                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
+            } else {
+            fadeOut:
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength > 0) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderBlendStrength -= 1;
+                }
             }
         } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state == 10) {
             if (DAT_GameSynchronyState.currentGameMode == 0) {
