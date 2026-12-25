@@ -68325,7 +68325,7 @@ SHC_3BB0A8C1_0x00584001 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0058401B | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00584026 | 0.0% | instruction selection differs
+SHC_3BB0A8C1_0x00584026 | 100.0% | _WinMainCRTStartup from LIBCMT (wincrt0.obj), linked, not reimplemented; reccmp does not score library functions, compared by hand: same two instructions and the same two targets
 
 SHC_3BB0A8C1_0x00584030 | 0.0% | Pending
 

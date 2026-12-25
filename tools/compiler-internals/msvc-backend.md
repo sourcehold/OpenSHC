@@ -3433,7 +3433,7 @@ evidence of how the original was built.
 
 The status file on `main` lists eleven entries below 100%. Measured fresh (resolvers on, the ten
 `.cpp` files plus `paths.cpp` as the build list - `discoverMapFiles` does not link without it),
-with the phase dumper and the probes on each. The eleventh, 0x584026, is `_DllMainCRTStartup`,
+with the phase dumper and the probes on each. The eleventh, 0x584026, is `_WinMainCRTStartup`,
 the CRT's own entry rather than a game function, and is out of scope with `REIMPLEMENTED_CRT=0`.
 
 | function | raw / norm | class | verdict |
