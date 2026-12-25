@@ -269,3 +269,18 @@ a read counts only where it reads the slot, not a register; ties sort by an unst
 The `mov [eax], 0xffff` row is a listing difference only. Left: the NEWPARAGRAPH jne target (removing both barriers fixes
 it but delta 2; vanishing zero tests in the debug part give the piece benefit 4 but edx and an xor, delta 1; any barrier
 partner ends in a jmp and c2 does not thread jumps after allocation), the volatile index arms (6 rows), register-only rows.
+
+### NEWPARAGRAPH target without barriers (2026-12-25, subagent, scratch folder `ag_ph7`, not taken)
+
+Both barriers removed and `lineHasGlyphsUnk = FALSE;` on render path 1 in three identical arms whose first test reads
+textMemIndex: delta 0, 1347, the NEWPARAGRAPH jne lands on the loop head, the debug part keeps `cmp cx, bp`, but 38 real
+rows against 22 (a stack slot swap): the arms raise lineHasGlyphsUnk's weight 8 -> 9 above centreActive (8), and the
+unstable QSortColors then reshuffles 0x44/0x50/0x5c, 0x60/0x6c, 0x64/0x70. Mechanism: without the barriers the
+NEWPARAGRAPH debug jne goes through an airlock shared with the ENDLINK test and the first render loop's zero-trip jle (all
+three edges lack textMemIndex and need the same entry load); before IAS round 11 the render edge gets a second airlock in
+front of the shared one, which makes the shared airlock join group 2, so the split lands on the debug test block and the
+ebp zero piece is lost. A textMemIndex read on render path 1 means that edge needs no airlock, so the split moves to the
+airlock's own entry (confirmed in cdb by forcing the render edge onto its own airlock). Next: add the textMemIndex read
+without raising lineHasGlyphsUnk's weight. Ruled out: vanishing tests or barrier-only arms on ~20 variables (fold; delta
+2-8), two arms, arms around `lineY +=` / the leftPosition load (delta 9-22), around `centeringXOffset = 0` / the font line
+height store (delta 2), weight compensation on centreActive / previousHotspotIndex (54-201 rows, ties re-sorted).
