@@ -35385,7 +35385,7 @@ SHC_3BB0A8C1_0x004CFA10 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004CFB20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004CFBC0 | 100.0% | Reimplemented; only ecx/edx swap: the original keeps the unit pointer in edx and the unit type in ecx. Every form compiles to ours standalone (member, static or free function, unit reference, unit type local, switch, one condition), at any declaration count and with /GL+LTCG
+SHC_3BB0A8C1_0x004CFBC0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004CFCD0 | 100.0% | Reimplemented
 
