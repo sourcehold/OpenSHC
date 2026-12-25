@@ -40,6 +40,8 @@ namespace Map {
                   (58.4% -> 57.0%), which is the price of being right about negative sizes.
                  */
                 short const _state = this->tribes[OpenSHC::DAT_CurrentTribeID].tribeState;
+                // zeroed here, where the original clears ebx (it is the zero of the 16-bit tests below as well)
+                int _tribeUnitIndex = 0;
                 if (_state) {
                     int _tribeID = OpenSHC::DAT_CurrentTribeID;
                     if (_state != 3) {
@@ -54,29 +56,32 @@ namespace Map {
                         if (0 < _size) {
                             int _keptUnitCount = 0;
                             int const _tribeSize = (int)_size;
-                            // declared here, not with _state: the original pushes all four registers up front
-                            int _tribeUnitIndex = 0;
                             if (0 < _tribeSize) {
                                 do {
                                     _unitID = this->getSpecificUnitFromTribe(_tribeID, _tribeUnitIndex);
                                     int _unitLogicalState = DAT_UnitsState.units[_unitID].logicalState;
                                     _tribeUnitIndex++;
                                     /*
-                                      `<= 0` gives the original's `test edx, edx; jle` and
-                                      its whole state chain; it scores lower than `< 1`
-                                      (whose source is kept in status/best-raw) because
-                                      this, _tribeID and _tribeUnitIndex rotate esi/edi/ebx.
+                                      `<= 0` gives the original's `test edx, edx; jle` and its whole state chain.
+                                      Match-driven: the removal is written once per test group, with the reload of
+                                      _tribeID once behind them (the late merge joins the two calls again, the code
+                                      is the same). The second arm uses this and _tribeID but not _tribeUnitIndex,
+                                      so the colouring serves this, _tribeID, _tribeUnitIndex in that order: esi,
+                                      edi, ebx as in the original. As one `||` chain _tribeUnitIndex is served ahead
+                                      of _tribeID and the two swap edi/ebx.
                                      */
                                     if (_unitLogicalState <= 0
                                         || (2 < _unitLogicalState
-                                            && (_unitLogicalState != Map::Units::ULS_TRANSITIONING))
-                                        || DAT_UnitsState.units[_unitID].dying != 0
+                                            && _unitLogicalState != Map::Units::ULS_TRANSITIONING)) {
+                                        this->removeUnitFromTribe(_unitID, _tribeID);
+                                    } else if (DAT_UnitsState.units[_unitID].dying != 0
                                         || DAT_UnitsState.units[_unitID].tribeID != _tribeID) {
                                         this->removeUnitFromTribe(_unitID, _tribeID);
-                                        _tribeID = OpenSHC::DAT_CurrentTribeID;
                                     } else {
                                         _keptUnitCount++;
+                                        continue;
                                     }
+                                    _tribeID = OpenSHC::DAT_CurrentTribeID;
                                 } while (_tribeUnitIndex < _tribeSize);
                                 if (_keptUnitCount) {
                                     this->clans++;
