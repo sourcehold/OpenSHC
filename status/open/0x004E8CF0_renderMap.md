@@ -440,4 +440,5 @@ display-only rows (masks, `[ebp*4-4+G]`, `0xbfff`). Probes `tid.py`, `m.sh`, `ta
 - Address of `unitID` taken in dead code: about 1330 rows. `next` through a local, with or without its address taken in
   dead code, a separate loop variable, ten spellings of the loop test, while / do / for shapes, a copy of a constant
   held in a register: eax, or edx with more changes elsewhere.
-- Not tried: unit padding together with these forms.
+- Unit padding has no effect: the base at 1 to 63 and at multiples of 64 up to 1984, the free esi test at 1 to 63, the
+  other two edx forms at 16 shifts each. The code is the same at every shift.
