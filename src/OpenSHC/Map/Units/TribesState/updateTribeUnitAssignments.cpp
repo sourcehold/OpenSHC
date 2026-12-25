@@ -90,12 +90,17 @@ namespace Map {
                                 }
                             }
                         } else {
-                            short const _tribeTime = this->tribes[OpenSHC::DAT_CurrentTribeID].reservedUntilTick;
-                            if (_tribeTime) {
-                                int const _time = _tribeTime;
-                                if (_time >= (int)DAT_GameCore.mapTimeInTicks && (short)_time != 0)
-                                    continue;
-                            }
+                            /*
+                              Match-driven: the reservation tick is read from the field at each use, and the zero test
+                              comes a second time behind the join of the first two tests. With the value in a local, or
+                              with the second zero test nested in the arm of the first, the compiler folds it away; the
+                              original has it (`cmp ax, bx` twice, the time compare on a sign-extended copy in ecx).
+                             */
+                            if ((this->tribes[OpenSHC::DAT_CurrentTribeID].reservedUntilTick == 0
+                                    || (int)this->tribes[OpenSHC::DAT_CurrentTribeID].reservedUntilTick
+                                        >= (int)DAT_GameCore.mapTimeInTicks)
+                                && this->tribes[OpenSHC::DAT_CurrentTribeID].reservedUntilTick != 0)
+                                continue;
                         }
                     }
                     this->clearTribe(_tribeID);
